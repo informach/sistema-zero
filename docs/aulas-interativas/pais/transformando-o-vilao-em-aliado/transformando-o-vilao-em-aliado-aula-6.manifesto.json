@@ -6,22 +6,22 @@
   "blocks": [
     {
       "key": "video-a6-sorteio",
-      "plannedVideo": "Título: Quem é o Pedro?\n\nEntender por que contar uma história pela tela exercita o pensamento e ajudar o filho a contar sem falar por ele. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-6.roteiro.md, parte 1."
+      "plannedVideo": "Título: Dobra esse pedacinho, vó!\n\nConversar do mesmo lado que o filho, emprestando as mãos e deixando as palavras com ele. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-6.roteiro.md, parte 1."
     },
     {
       "key": "video-a6-escuta",
-      "plannedVideo": "Título: Ouvir também faz parte\n\nEntender o que o filho exercita quando escuta, ajudar a retomar um detalhe e dar um motivo pra conversa. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-6.roteiro.md, parte 2."
+      "plannedVideo": "Título: Lê como se fosse o Léo\n\nDar uma pista quando o filho mostra uma mensagem ou um áudio, voltar pro que estava fazendo e deixar ele achar o que falta. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-6.roteiro.md, parte 2."
     },
     {
       "key": "video-a6-audio",
-      "plannedVideo": "Título: Um recado do jeito dele\n\nAjudar o filho a reler e a ouvir o que vai mandar com os olhos de quem recebe, e a pensar em quem vai ver uma foto. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-6.roteiro.md, parte 3."
+      "plannedVideo": "Título: Quem pode ver essa foto?\n\nEscolher uma atividade em que o filho treina antes de mandar de verdade, acompanhar de longe e conversar depois com interesse. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-6.roteiro.md, parte 3."
     },
     {
       "key": "pratica-a6",
       "content": {
         "kind": "interactive",
         "title": "Quem tá do outro lado?",
-        "instructions": "Experimente duas maneiras de ajudar na chamada. Depois, pense em alguém conhecido com quem seu filho gosta de conversar. Depois da primeira tentativa, toque em “E se a situação mudar?” para experimentar outro caso. Prática opcional, sem nota.",
+        "instructions": "Em cada cena, escolha o que você diria e veja o que seu filho pode responder. Se a chamada cair, comece por “A conversa ficou pra depois”. Depois da primeira tentativa, toque em “E se a situação mudar?” para experimentar outro caso. Prática opcional, sem nota.",
         "hints": [],
         "required": false,
         "activity": {
@@ -48,15 +48,15 @@
       "key": "resumo-a6",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para experimentar em casa\n\nSe a outra pessoa não entender, segure a resposta e pergunte “Será que ela sabe quem é o Pedro?” Antes de mandar uma mensagem, ele lê como se fosse quem vai receber."
+        "markdown": "## Para experimentar em casa\n\nNuma chamada, empreste as mãos e deixe as palavras com ele. Antes de uma mensagem sair, peça “Lê de novo, como se você fosse o seu amigo.” Pra quando você não pode ficar perto, deixe ele treinar numa atividade e, no fim do dia, pergunte quem mandou a coisa mais engraçada."
       }
     }
   ],
   "sections": [
     {
       "key": "sorteio",
-      "title": "Quem é o Pedro?",
-      "objective": "Entender por que contar uma história pela tela exercita o pensamento e ajudar o filho a contar sem falar por ele.",
+      "title": "Dobra esse pedacinho, vó!",
+      "objective": "Conversar do mesmo lado que o filho, emprestando as mãos e deixando as palavras com ele.",
       "intent": "explanation",
       "blockKeys": ["video-a6-sorteio"],
       "workspaceKey": null,
@@ -69,8 +69,8 @@
     },
     {
       "key": "escuta",
-      "title": "Ouvir também faz parte",
-      "objective": "Entender o que o filho exercita quando escuta, ajudar a retomar um detalhe e dar um motivo pra conversa.",
+      "title": "Lê como se fosse o Léo",
+      "objective": "Dar uma pista quando o filho mostra uma mensagem ou um áudio, voltar pro que estava fazendo e deixar ele achar o que falta.",
       "intent": "explanation",
       "blockKeys": ["video-a6-escuta"],
       "workspaceKey": null,
@@ -83,8 +83,8 @@
     },
     {
       "key": "audio",
-      "title": "Um recado do jeito dele",
-      "objective": "Ajudar o filho a reler e a ouvir o que vai mandar com os olhos de quem recebe, e a pensar em quem vai ver uma foto.",
+      "title": "Quem pode ver essa foto?",
+      "objective": "Escolher uma atividade em que o filho treina antes de mandar de verdade, acompanhar de longe e conversar depois com interesse.",
       "intent": "explanation",
       "blockKeys": ["video-a6-audio", "pratica-a6", "plano-a6", "resumo-a6"],
       "workspaceKey": null,

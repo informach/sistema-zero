@@ -4,151 +4,181 @@
 
 Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com Dedé e Debinha em flat 2D. Helena conduz a observação e explica o que mudou. Cada personagem fala com a própria voz. O texto integral guia a montagem. Grave por personagem, seguindo os turnos, as pausas e a câmera no [storyboard](producao-flat2d/aula-10.storyboard.md).
 
-## Parte 1. Um plano pra uma tarde comum
+## Parte 1. O dia com tempo
 
 **Clipe:** `video-a10-rotina`
 
-**Na tela:** No "Na primeira aula, a gente trocou uma pergunta.", [na edição: Retomar as duas perguntas. A segunda permanece.] No "E você não começa do zero.", [na edição: Folhas com ícones sem nome se juntam na mesa.] No "Quando eu falo em plano, não é uma tabela na geladeira com horário pra tudo.", [na edição: Uma tabela cheia sai da mesa. Fica um cartão pequeno.] No "Vamos montar um juntos, usando o Dedé de exemplo.", [na edição: Abrir a cozinha ao entardecer. A mesma panela azul da primeira aula.] No "A primeira. Em que momento a tela já aparece?", [na edição: Dedé no sofá com o celular. Júlio ao fogão. Sem relógio em destaque.] No "A segunda. Do que ele gosta?", [na edição: A asa do avião aparece na tela do filho.] No "A terceira. O que vale a pena exercitar?", [na edição: Caderno do Dedé com uma conta certa e a linha da explicação vazia.] No "A quarta. De que jeito dá pra participar hoje?", [na edição: Júlio mexe a panela e olha na direção da sala.] No "E a quinta. O que ele vai dizer?", [na edição: Manter os dois no mesmo quadro.] No "Filho, quando esse vídeo acabar, me explica como é que você sabe qual avião é qual? Começa pela asa!", [na edição: Júlio fala da porta da cozinha, sem interromper o vídeo.] No "Fácil, pai! Eu paro o vídeo e te mostro!", [na edição: Dedé responde sem tirar os olhos da tela.] No "Quanto custou esse plano pro Júlio?", [na edição: Antes do jantar, Dedé mostra o vídeo parado na asa e aponta. Júlio escuta com o pano de prato no ombro.] No "E a tela fez a parte dela.", [na edição: A asa parada na tela e, ao lado, o caderno com a linha da explicação. Não prometer resultado na prova.] No "Agora pensa na sua casa. Em que momento do dia a tela já aparece e daria pra você entrar com uma frase?", [na edição: Sem sugerir uma opção durante a pausa. Pausa de 6 s após a fala.] No "Se o seu filho é pequeno, esse momento pede companhia.", [na edição: Um convite de cada vez. Sem associar uma idade ao Dedé.] No "Só não tenta mudar tudo de uma vez.", [na edição: Várias folhas saem da mesa. Fica uma.] No "Então, guarda assim. Um plano é uma frase certa, num momento que já existe na sua casa.", [na edição: Rever o Júlio na porta da cozinha.] No "A sua parte é escolher o momento e fazer o convite.", [na edição: Júlio fala da porta. Dedé para o vídeo na asa.] No "E sabe como você percebe que é um bom plano?", [na edição: Helena sorri. A panela no fogo.]
+**Na tela:** No "Na primeira aula, a gente trocou uma pergunta.", [na edição: As duas perguntas na tela. A primeira apaga, a segunda fica.] No "Quando eu falo em plano, não é uma tabela na geladeira com horário pra tudo.", [na edição: Uma tabela enorme encolhe até virar um cartão.] No "E toda casa tem três tipos de dia.", [na edição: Três cartões, um por vez.] No "Vamos montar um plano usando o Dedé de exemplo.", [na edição: Um cartão com cinco linhas em branco.] No "A primeira. Em que momento a tela já aparece?", [na edição: A mesa do café e o tablet no sofá.] No "A segunda. Do que ele gosta?", [na edição: Um avião entra na segunda linha.] No "A terceira. O que vale a pena exercitar?", [na edição: Um caderno com a conta certa e a explicação em branco.] No "A quarta. De que jeito dá pra participar?", [na edição: Os dois no sofá.] No "E a quinta. O que ele vai dizer?", [na edição: A última linha do cartão, em branco.] No "Filho, hoje eu tenho tempo. Me ensina a acertar o nome desses aviões?", [na edição: Júlio senta no sofá com o café na mão.] No "Senta aqui, pai! Começa olhando pra asa!", [na edição: Dedé abre espaço no sofá.] No "O Júlio chutou, errou, chutou de novo.", [na edição: O vídeo parado na asa. Os dois rindo.] No "Era a explicação que o Júlio queria que ele praticasse.", [na edição: A asa apontada. Depois, uma conta apontada do mesmo jeito.] No "E quando você senta do lado e ele pede pra você fazer tudo?", [na edição: Helena olha pro lado. Entra a mesa da sala.] No "Pai, eu não consigo fazer essa asa. Faz pra mim?", [na edição: Debinha mostra a folha com o dinossauro.] No "Quer que eu te mostre no meu ou quer que eu segure a folha?", [na edição: Júlio espera a resposta.] No "Segura aqui que eu vou tentar!", [na edição: Debinha volta a desenhar.] No "Ela sabia o que queria desenhar.", [na edição: A folha firme e a asa quase pronta.] No "E se o assunto dele não tem graça nenhuma pra você?", [na edição: O adulto sentado do lado, ouvindo.] No "Com os pequenos, o convite pode ser Vamos achar onde o cachorro se escondeu?", [na edição: Um desenho animado e um jogo, um de cada lado.] No "Agora é a sua vez.", [na edição: Uma semana com um dia em destaque.] No "Que momento é esse na sua casa?", [na edição: A semana em branco. Pausa de 6 s após a fala.] No "Achou? Então junta com o assunto que ele ama e escolhe uma frase pra começar.", [na edição: Três frases, uma por vez.] No "Então, guarda assim. No dia com tempo, você entra na brincadeira dele.", [na edição: O sofá do sábado.] No "A sua parte é escolher o momento, sentar do lado e se interessar.", [na edição: As duas partes aparecem lado a lado.] No "E sabe como você percebe que deu certo?", [na edição: Terminar com o sábado marcado no calendário.]
 
 **Fala para ElevenLabs:**
 ```text
 [warmly] Na primeira aula, a gente trocou uma pergunta. Em vez de Como é que eu tiro meu filho dessa tela?, a gente passou a pensar Como é que eu posso usar as telas pra ajudar meu filho a se desenvolver? Hoje você vai responder isso do seu jeito, pra sua casa.
 
-[interested, animated voice] E você não começa do zero. Você já sabe do que seu filho gosta, o que ele costuma fazer nas telas e onde ele mais precisa da sua ajuda. Agora isso tudo vai trabalhar pra você.
+[confident, clear, unhurried voice] Quando eu falo em plano, não é uma tabela na geladeira com horário pra tudo. É decidir, antes, uma coisa pequena. Porque, na correria, ninguém lembra de nada disso na hora.
 
-[confident, clear, unhurried voice] Quando eu falo em plano, não é uma tabela na geladeira com horário pra tudo. É decidir, antes, uma coisa pequena. Em que momento você vai entrar, o que você quer que ele exercite e o que você vai dizer. Porque, na correria, ninguém lembra de nada disso na hora.
+[interested, animated voice] E toda casa tem três tipos de dia. O dia com tempo, o dia corrido e o dia em que você não pode parar. Pra cada um, tem um dos três jeitos. Vamos começar pelo dia com tempo, que é o de fazer junto.
 
-[warmly] Vamos montar um juntos, usando o Dedé de exemplo. São cinco perguntas.
+[warmly] Vamos montar um plano usando o Dedé de exemplo. São cinco perguntas.
 
-[interested, animated voice] A primeira. Em que momento a tela já aparece? O Dedé assiste a um vídeo quase toda tarde, enquanto o Júlio faz o jantar. O Júlio não precisa inventar um horário novo. Vai aproveitar esse.
+[interested, animated voice] A primeira. Em que momento a tela já aparece? No sábado, o Dedé pega o tablet logo depois do café. O Júlio não inventa um horário novo. Aproveita esse.
 
 [interested, animated voice] A segunda. Do que ele gosta? Essa você já sabe. Avião.
 
 [confident, clear, unhurried voice] A terceira. O que vale a pena exercitar? Na escola, o Dedé acerta a conta e trava na hora de explicar como chegou nela. Então o Júlio quer que ele pratique a explicação.
 
-[confident, clear, unhurried voice] A quarta. De que jeito dá pra participar hoje? Com a panela no fogo, não dá pra sentar do lado. Vai ser uma pista, mostrando por onde começar.
+[confident, clear, unhurried voice] A quarta. De que jeito dá pra participar? Hoje tem tempo. Dá pra sentar do lado.
 
 [interested, animated voice] E a quinta. O que ele vai dizer?
 
-[warmly] Filho, quando esse vídeo acabar, me explica como é que você sabe qual avião é qual? Começa pela asa!
+[curious] Filho, hoje eu tenho tempo. Me ensina a acertar o nome desses aviões?
 
-[thoughtful] Fácil, pai! Eu paro o vídeo e te mostro!
+[thoughtful] Senta aqui, pai! Começa olhando pra asa!
 
-[warmly] Quanto custou esse plano pro Júlio? Uma frase. O Dedé viu o vídeo que já ia ver, parou bem na asa e explicou pro pai como sabia. Era essa explicação que o Júlio queria que ele praticasse.
+[warmly] O Júlio chutou, errou, chutou de novo. E o Dedé parou o vídeo na asa, voltou, apontou e explicou a diferença umas cinco vezes, com o assunto que mais ama no mundo.
 
-[confident, clear, unhurried voice] E a tela fez a parte dela. Quando faltou palavra, ele pôde voltar e apontar. É o mesmo caminho de explicar uma conta na prova. Mostrar onde e dizer por quê.
+[confident, clear, unhurried voice] Era a explicação que o Júlio queria que ele praticasse. É o mesmo caminho de explicar uma conta na prova. Mostrar onde e dizer por quê.
 
-[curious] Agora pensa na sua casa. Em que momento do dia a tela já aparece e daria pra você entrar com uma frase? [short pause]
-
-[warmly] Se o seu filho é pequeno, esse momento pede companhia. O plano pode ser sentar junto e dizer Vamos achar onde o cachorro se escondeu? Com um adolescente, pode ser uma mensagem no meio da tarde. Me conta a melhor jogada de hoje? O caminho é o mesmo. O que muda é o convite.
-
-[thoughtful] Só não tenta mudar tudo de uma vez. Quem resolve virar outra pessoa na segunda-feira costuma desistir na quarta. Uma frase que acontece vale mais do que dez que ficam na intenção.
-
-[pleased, lively voice] Então, guarda assim. Um plano é uma frase certa, num momento que já existe na sua casa.
-
-[confident, clear, unhurried voice] A sua parte é escolher o momento e fazer o convite. A parte dele é pensar, mostrar e explicar.
-
-[warmly] E sabe como você percebe que é um bom plano? Quando ele cabe até numa terça-feira corrida.
-```
-
-## Parte 2. Se a resposta for não
-
-**Clipe:** `video-a10-convite`
-
-**Na tela:** No "Todo plano encontra a vida de verdade.", [na edição: Três tardes, uma por vez, sem relógio.] No "Na primeira, outra coisa vem na frente.", [na edição: Ainda é dia. O capacete perto da porta.] No "Filho, vamos descer agora que ainda tá claro? Depois você me mostra o vídeo.", [na edição: Júlio pega o capacete. Aguardar Dedé concordar.] No "Tá. É o do gato que eu salvei pra te mostrar.", [na edição: O filho guarda o celular e pega a bicicleta. Corte para depois do passeio.] No "Cadê o gato? Não me conta, não. Quero achar sozinho!", [na edição: Capacete no gancho. É o pai que lembra do vídeo. A tela fica com Dedé.] No "Vou parar aqui, ó. Quer uma pista?", [na edição: Dedé para o vídeo num quarto cheio de coisas. O gato está dentro da mochila, com a ponta da orelha de fora.] No "Quero!", [na edição: Júlio procura no lugar errado.] No "Olha perto da porta. Tem uma coisa que não é de pano!", [na edição: A mochila fica perto da porta. Não realçar a orelha até Júlio achar.] No "Pra dar uma pista dessas, no que o Dedé precisou pensar?", [na edição: Manter a imagem parada. Sem assinalar uma resposta. Pausa de 5 s após a fala.] No "Ele precisou lembrar que o pai ainda não tinha visto.", [na edição: Júlio acha a orelha e os dois riem. Voltar à Helena depois da cena resolvida.] No "Na segunda tarde, o convite não funciona.", [na edição: Passagem de dia clara. Dedé jogando com os amigos.] No "Quando acabar, me mostra a fase que você falou ontem?", [na edição: Pai pede licença de fora da área do controle.] No "Hoje não, pai. Tô com o pessoal.", [na edição: Dedé olha para a partida com amigos. Nenhum nome ou chat visível.] No "Isso vai acontecer. E não quer dizer que o seu plano deu errado.", [na edição: Helena ao lado da cena parada.] No "Como você deixaria o convite de pé sem insistir agora?", [na edição: Manter Júlio esperando sem tocar no controle. Pausa de 4 s após a fala.] No "Tá bom. Se der vontade, depois você me chama.", [na edição: Júlio volta ao que estava fazendo.] No "Outro dia, é ele que chega com uma novidade.", [na edição: Passagem de dia clara. A partida terminou.] No "Pai, o Léo finalmente passou daquela parte!", [na edição: Dedé procura o pai por iniciativa própria.] No "Daquela que vocês ficaram tentando ontem? Como é que ele fez?", [na edição: Júlio larga o próprio aparelho e escuta.] No "O pai guardou um detalhe e, quando o filho voltou, tinha assunto.", [na edição: Quadrinhos mostram dias diferentes e uma opção sem fala.] No "Com os pequenos, o convite às vezes vem sem palavra.", [na edição: Uma criança pequena aponta a tela. O adulto olha na mesma direção.] No "E, na terceira tarde, o pedido é outro.", [na edição: Debinha com o desenho do dinossauro da aula oito.] No "Pai, eu não consigo fazer essa asa. Faz pra mim?", [na edição: Debinha estende o lápis para o pai.] No "Quer que eu te mostre no meu ou quer que eu segure a folha?", [na edição: Pai mantém as mãos fora do desenho.] No "Segura aqui que eu vou tentar.", [na edição: Pai segura só a borda. Debinha escolhe a cor e fecha o contorno.] No "Ela sabia o que queria desenhar.", [na edição: Helena deixa a mão da menina em evidência.] No "Tem dia que não dá nem pra uma frase.", [na edição: Adulto separa uma atividade no domingo e experimenta com o filho.] No "Se ele ainda é pequeno, ou se não tá dando conta, deixa pra uma hora em que você possa ficar perto.", [na edição: Na terça, o filho abre a mesma atividade. À noite, ele mostra ao adulto.] No "Então, guarda assim. Quando ele diz não, o convite continua de pé.", [na edição: Rever o Júlio saindo sem reclamar.] No "A sua parte é convidar, perguntar de que ajuda ele precisa e saber esperar.", [na edição: Júlio espera. Dedé volta com a novidade.] No "E sabe como você percebe que deu certo?", [na edição: Helena sorri. Dedé chega com o celular na mão.]
-
-**Fala para ElevenLabs:**
-```text
-[confident, clear, unhurried voice] Todo plano encontra a vida de verdade. Tem dia de chuva, tem dia de visita, tem dia em que ele diz não. E tudo bem. O plano existe pra ajudar vocês, e não pra vocês ficarem presos nele. Vamos ver três tardes diferentes.
-
-[warmly] Na primeira, outra coisa vem na frente.
-
-[warmly] Filho, vamos descer agora que ainda tá claro? Depois você me mostra o vídeo.
-
-[thoughtful] Tá. É o do gato que eu salvei pra te mostrar.
-
-[warmly] Cadê o gato? Não me conta, não. Quero achar sozinho!
-
-[curious] Vou parar aqui, ó. Quer uma pista?
-
-[warmly] Quero!
-
-[thoughtful] Olha perto da porta. Tem uma coisa que não é de pano!
-
-[curious] Pra dar uma pista dessas, no que o Dedé precisou pensar? [short pause]
-
-[pleased, lively voice] Ele precisou lembrar que o pai ainda não tinha visto. E escolher o que contar sem entregar o gato. Dessa vez quem parou o vídeo na hora certa e quem deu a pista foi o filho. Você começa ajudando e, um dia, percebe que ele aprendeu a ajudar também.
-
-[interested, animated voice] Na segunda tarde, o convite não funciona.
-
-[curious] Quando acabar, me mostra a fase que você falou ontem?
-
-[thoughtful] Hoje não, pai. Tô com o pessoal.
-
-[thoughtful] Isso vai acontecer. E não quer dizer que o seu plano deu errado. Ele só queria outra coisa naquela hora.
-
-[curious] Como você deixaria o convite de pé sem insistir agora? [short pause]
-
-[warmly] Tá bom. Se der vontade, depois você me chama.
-
-[engaging, energetic, conversational voice] Outro dia, é ele que chega com uma novidade.
-
-[thoughtful] Pai, o Léo finalmente passou daquela parte!
-
-[curious] Daquela que vocês ficaram tentando ontem? Como é que ele fez?
-
-[pleased, lively voice] O pai guardou um detalhe e, quando o filho voltou, tinha assunto. Se ele tivesse insistido, ou ficado chateado, talvez o Dedé nem viesse contar.
-
-[interested, animated voice] Com os pequenos, o convite às vezes vem sem palavra. Ele aponta pra tela, e você olha. Ele te puxa pela mão, e você diz o que dá. Quer que eu veja um pedacinho agora ou que eu sente com você depois do jantar?
-
-[warmly] E, na terceira tarde, o pedido é outro.
+[warmly] E quando você senta do lado e ele pede pra você fazer tudo?
 
 [curious] Pai, eu não consigo fazer essa asa. Faz pra mim?
 
 [curious] Quer que eu te mostre no meu ou quer que eu segure a folha?
 
-[excited] Segura aqui que eu vou tentar.
+[excited] Segura aqui que eu vou tentar!
 
-[confident, clear, unhurried voice] Ela sabia o que queria desenhar. O papel é que tava escorregando. Quando você não souber se é hora de fazer junto, de dar uma pista ou de deixar com a atividade, pergunte. Muitas vezes seu filho sabe de que ajuda precisa.
+[confident, clear, unhurried voice] Ela sabia o que queria desenhar. O papel é que tava escorregando. Quando você não souber quanto ajudar, pergunta. Muitas vezes seu filho sabe.
 
-[interested, animated voice] Tem dia que não dá nem pra uma frase. Aí entra a atividade que orienta. Num dia mais calmo, você escolhe usando aqueles quatro sinais e faz a primeira vez com ele. Quando a correria chegar, ela já tá pronta.
+[interested, animated voice] E se o assunto dele não tem graça nenhuma pra você? Senta do lado mesmo assim e pede uma coisa só. Me mostra o melhor pedaço. Você não precisa virar fã. Dez minutos de curiosidade já valem muito.
 
-[confident, clear, unhurried voice] Se ele ainda é pequeno, ou se não tá dando conta, deixa pra uma hora em que você possa ficar perto. Se ele já consegue, pode seguir sozinho. E, no fim do dia, você pede Me mostra como você fez?
+[warmly] Com os pequenos, o convite pode ser Vamos achar onde o cachorro se escondeu? Com um adolescente, Me ensina a jogar isso? Só vai devagar comigo. O caminho é o mesmo. O que muda é o convite.
 
-[pleased, lively voice] Então, guarda assim. Quando ele diz não, o convite continua de pé.
+[interested, animated voice] Agora é a sua vez. Pensa num momento da semana em que a tela já aparece e você tem um tempinho. Pode ser sábado de manhã. Pode ser depois do banho.
 
-[confident, clear, unhurried voice] A sua parte é convidar, perguntar de que ajuda ele precisa e saber esperar. A parte dele é escolher a hora.
+[curious] Que momento é esse na sua casa? [short pause]
+
+[confident, clear, unhurried voice] Achou? Então junta com o assunto que ele ama e escolhe uma frase pra começar. Me ensina? Posso jogar com você? Vamos fazer um?
+
+[pleased, lively voice] Então, guarda assim. No dia com tempo, você entra na brincadeira dele.
+
+[confident, clear, unhurried voice] A sua parte é escolher o momento, sentar do lado e se interessar. A parte dele é pensar, mostrar e explicar.
+
+[warmly] E sabe como você percebe que deu certo? Quando ele pergunta Pai, sábado que vem tem de novo?
+```
+
+## Parte 2. O dia corrido
+
+**Clipe:** `video-a10-convite`
+
+**Na tela:** No "Agora, o dia corrido.", [na edição: Um relógio, uma panela vazia e uma mochila aberta.] No "Nesse dia, o plano é uma frase.", [na edição: Um cartão com uma frase só.] No "O Júlio faz as mesmas cinco perguntas.", [na edição: O cartão do sábado. As três primeiras linhas.] No "O que muda é o jeito de participar.", [na edição: A quarta linha troca o sofá pela panela.] No "Filho, depois me explica como você sabe qual avião é qual? Começa pela asa!", [na edição: Júlio fala da cozinha, mexendo a panela.] No "Fácil, pai! Eu paro o vídeo e te mostro!", [na edição: Dedé responde da sala, com o celular na mão.] No "Quanto custou pro Júlio?", [na edição: A mesa do jantar. Um garfo voa como avião.] No "Repara que a frase tem duas partes.", [na edição: A frase se separa em duas.] No "E tem terça-feira em que nem a frase funciona.", [na edição: Outra noite. A porta do quarto encostada.] No "Filho, depois me mostra a fase que você falou ontem?", [na edição: Júlio passa na porta com a roupa dobrada.] No "Hoje não, pai. Tô com o pessoal.", [na edição: Dedé de fone, jogando com os amigos.] No "Como você deixaria o convite de pé, sem insistir?", [na edição: Os dois na porta. Nenhuma resposta. Pausa de 4 s após a fala.] No "Tá bom! Se der vontade, depois você me chama.", [na edição: Júlio sorri e segue pelo corredor.] No "No outro dia, é ele que chega com a novidade.", [na edição: O Dedé aparece na sala.] No "Pai, o Léo finalmente passou daquela parte!", [na edição: Dedé chega animado.] No "Aquela que vocês ficaram tentando? Como é que ele fez?", [na edição: Júlio larga o que tava fazendo e escuta.] No "O não de ontem não estragou nada.", [na edição: O convite continua de pé, como uma porta aberta.] No "Primeiro, escolhe a hora da correria em que a tela já aparece.", [na edição: Três momentos, um por vez.] No "Depois, monta a frase com as duas partes.", [na edição: As duas partes de cada frase, em cores diferentes.] No "E deixa a frase com a sua cara.", [na edição: O cartão com uma frase escrita à mão.] No "E se você não faz ideia do que ele tá vendo?", [na edição: Um cartão com a frase coringa.] No "Com os pequenos, a conversa vem logo em seguida, porque eles esquecem.", [na edição: Um bicho na tela. Depois, uma mensagem curta.] No "Então, guarda assim. No dia corrido, o plano é uma frase.", [na edição: A frase dividida em duas partes.] No "A sua parte é deixar a frase e saber esperar.", [na edição: As duas partes aparecem lado a lado.] No "E sabe como você percebe que deu certo?", [na edição: Terminar com o Dedé chamando da porta.]
+
+**Fala para ElevenLabs:**
+```text
+[warmly] Agora, o dia corrido. É terça-feira, você chegou tarde, a janta nem começou e a mochila de amanhã tá aberta no chão. Sentar no sofá, nem pensar.
+
+[confident, clear, unhurried voice] Nesse dia, o plano é uma frase. Você dá uma pista, volta pra panela e escuta depois. Cabe até no pior dia da semana.
+
+[interested, animated voice] O Júlio faz as mesmas cinco perguntas. O momento é a hora do jantar, quando o Dedé já vê um vídeo. O assunto é avião. O que vale a pena exercitar continua sendo a explicação.
+
+[interested, animated voice] O que muda é o jeito de participar. Com a panela no fogo, só dá pra deixar uma pista.
+
+[warmly] Filho, depois me explica como você sabe qual avião é qual? Começa pela asa!
+
+[thoughtful] Fácil, pai! Eu paro o vídeo e te mostro!
+
+[warmly] Quanto custou pro Júlio? Uma frase. O Dedé viu o vídeo que já ia ver, prestou atenção na asa e, no jantar, explicou tudo usando o garfo de avião.
+
+[confident, clear, unhurried voice] Repara que a frase tem duas partes. Onde olhar e depois me explica. É isso que você vai montar pra sua casa.
+
+[interested, animated voice] E tem terça-feira em que nem a frase funciona.
+
+[curious] Filho, depois me mostra a fase que você falou ontem?
+
+[thoughtful] Hoje não, pai. Tô com o pessoal.
+
+[curious] Como você deixaria o convite de pé, sem insistir? [short pause]
+
+[warmly] Tá bom! Se der vontade, depois você me chama.
+
+[engaging, energetic, conversational voice] No outro dia, é ele que chega com a novidade.
+
+[thoughtful] Pai, o Léo finalmente passou daquela parte!
+
+[curious] Aquela que vocês ficaram tentando? Como é que ele fez?
+
+[pleased, lively voice] O não de ontem não estragou nada. O Júlio não insistiu nem ficou chateado. Guardou o assunto e, quando o filho voltou, tinha o que perguntar.
+
+[interested, animated voice] Primeiro, escolhe a hora da correria em que a tela já aparece. A janta, o carro, a espera no médico.
+
+[interested, animated voice] Depois, monta a frase com as duas partes. Repara em quem tá mentindo nessa história e me conta no jantar. Descobre qual é o bicho mais rápido e me fala no carro.
+
+[confident, clear, unhurried voice] E deixa a frase com a sua cara. Mais curta, mais engraçada, do jeito que vocês falam em casa.
+
+[warmly] E se você não faz ideia do que ele tá vendo? Tem uma frase que serve pra tudo. Depois me conta uma coisa que eu não sei. Só com essa, ele já vai procurar, escolher e explicar.
+
+[interested, animated voice] Com os pequenos, a conversa vem logo em seguida, porque eles esquecem. Que barulho esse bicho faz? Vem me mostrar! Com um adolescente, manda uma mensagem no meio da tarde. Me conta a melhor jogada de hoje?
+
+[pleased, lively voice] Então, guarda assim. No dia corrido, o plano é uma frase. Onde olhar e me conta depois.
+
+[confident, clear, unhurried voice] A sua parte é deixar a frase e saber esperar. A parte dele é olhar com atenção e escolher a hora de contar.
 
 [warmly] E sabe como você percebe que deu certo? Quando quem faz o convite é ele.
 ```
 
-## Parte 3. Um teste que cabe na semana
+## Parte 3. O dia em que você não pode parar
 
 **Clipe:** `video-a10-semana`
 
-**Na tela:** No "Lembra das cinco perguntas que a gente fez com o Dedé?", [na edição: Retomar o avião, a explicação e a pista. Sem demonstrar o preenchimento.] No "E capricha na frase.", [na edição: Uma frase escrita à mão é riscada e refeita, sem texto legível.] No "Pense na primeira frase que você diria pro seu filho. Ela soa como você?", [na edição: Campo livre, sem preencher na pausa. Pausa de 6 s após a fala.] No "Depois de tentar, repara no que ele fez.", [na edição: Colocar o plano ao lado do fato observado. Marcar só o horário que muda.] No "Percebe que é o mesmo caminho que o Dedé fez na curva e a Debinha fez com a cabana?", [na edição: Rever a curva e a cabana por um instante. Voltar ao plano com uma linha alterada.] No "E tem dia em que o plano espera.", [na edição: Helena com a cena da mochila ao fundo. Os dois na varanda, sem tela.] No "Então, a sua primeira semana pode ser assim.", [na edição: Três momentos num calendário sem datas.] No "Se funcionou, repete com outro assunto.", [na edição: O mesmo cartão volta na semana seguinte com uma linha nova.] No "Então, guarda assim. Tenta uma vez, olha o que aconteceu e muda uma coisa só.", [na edição: Rever o cartão com uma linha alterada.] No "A sua parte é experimentar e reparar.", [na edição: O adulto anota uma linha. O filho mostra a tela.] No "E sabe como você percebe que tá funcionando?", [na edição: Helena olha para quem assiste.] No "Pra terminar, eu queria voltar com você pra cozinha do Júlio.", [na edição: Mesmo enquadramento da abertura do curso. Panela azul no fogão.] No "Pai, posso assistir mais um pouquinho?", [na edição: Dedé à porta da cozinha, celular na mão, como na primeira cena.] No "Pode, filho. Hoje você vai ver o quê?", [na edição: Júlio se vira para o filho e espera.] No "Um avião que pousa na água! Quer ver?", [na edição: Dedé inclina a tela na direção do pai.] No "Na água? Essa eu quero que você me explique!", [na edição: Júlio baixa o fogo e se aproxima. Os dois riem.] No "É a mesma cozinha, o mesmo celular e o mesmo pedido da primeira aula.", [na edição: Comparar a primeira cena e a de agora, no mesmo quadro.] No "Lá no começo, talvez você visse só a tela.", [na edição: Cinco momentos rápidos. Asa, placa, chamada, aviões de papel, seta do mapa.] No "Você tem uma ferramenta poderosa nas mãos.", [na edição: Encerrar com a escolha de uma ideia do plano. Sem chamada comercial nem outra instrução depois do plano.]
+**Na tela:** No "E tem o dia em que não dá nem pra uma frase.", [na edição: Um adulto em reunião. Um termômetro na mesa.] No "Nesse dia, quem ajuda é uma atividade que orienta.", [na edição: Um cartão guardado com antecedência.] No "Lembra das atividades que você viu aqui no curso?", [na edição: Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, as telas reais, uma por vez. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.] No "O trem dos carimbos mostrou o vagão que ficou vazio.", [na edição: Tela real do trem com um vagão vazio.] No "A foto do tucano mostrou quem ia conseguir ver.", [na edição: Tela real da foto com a lista de quem vê.] No "A busca avisou que ainda faltava conferir o assunto.", [na edição: Tela real da busca com o recado.] No "E o passarinho sumiu até a Debinha descobrir como ele volta.", [na edição: Tela real do jogo sem o passarinho.] No "Em todas elas, a criança tenta, vê o que aconteceu e continua.", [na edição: As quatro telas lado a lado.] No "Num domingo tranquilo, escolhe uma atividade com aqueles quatro sinais.", [na edição: Os quatro sinais, um por vez.] No "Faz a primeira vez com ele, pra ele saber como funciona e onde pede uma dica.", [na edição: Os dois na primeira vez. Um relógio ao lado.] No "Se ele é pequeno ou ainda não dá conta, deixa essa pra uma hora em que você possa ficar perto.", [na edição: Duas pilhas de cartões. A de fazer perto e a de fazer sozinho.] No "Nesse dia, o Júlio só conseguiu parar depois do jantar.", [na edição: A sala à noite. O tablet na mesa.] No "Filha, me mostra uma coisa que você fez hoje?", [na edição: Júlio senta no sofá.] No "O passarinho! Agora ele volta em outro lugar!", [na edição: Debinha mostra o tablet.] No "Em outro lugar? Como é que você fez isso?", [na edição: Júlio olha com curiosidade.] No "Essa conversa pode ser no fim do dia ou no fim de semana, do tamanho que couber.", [na edição: Os dois no sofá, com o tablet no meio.] No "Então, a sua primeira semana pode ser assim.", [na edição: Uma semana com três dias marcados.] No "Não precisa fazer os três logo de cara.", [na edição: Só um dos dias continua marcado.] No "Qual dos três dias você vai experimentar primeiro?", [na edição: A semana com os três dias. Nenhum marcado. Pausa de 6 s após a fala.] No "No domingo, para um minutinho e pensa em duas coisas.", [na edição: Um cartão com duas perguntas.] No "É o mesmo caminho que o Dedé fez na curva e a Debinha fez com a cabana.", [na edição: A curva, a cabana e o cartão.] No "E tem dia em que o plano espera.", [na edição: A varanda, sem nenhum aparelho.] No "Então, guarda assim. Pro dia em que você não pode parar, a ajuda fica escolhida antes.", [na edição: O cartão guardado e uma estrela.] No "A sua parte é deixar pronto, acompanhar de longe e querer saber depois.", [na edição: As duas partes aparecem lado a lado.] No "E sabe como você percebe que tá funcionando?", [na edição: Terminar com a sala tranquila.] No "Pra terminar, eu queria voltar com você pra cozinha do Júlio.", [na edição: A cozinha da primeira aula, com a panela no fogo.] No "Pai, posso assistir mais um pouquinho?", [na edição: Dedé aparece na porta, como na primeira aula.] No "Pode, filho. Hoje você vai ver o quê?", [na edição: Júlio vira pra ele, com a colher na mão.] No "Um avião que pousa na água! Quer ver?", [na edição: Dedé mostra o celular.] No "Na água? Essa eu quero que você me explique!", [na edição: Júlio abaixa o fogo e chega mais perto.] No "É a mesma cozinha, o mesmo celular e o mesmo pedido da primeira aula.", [na edição: A cozinha da primeira aula e a de agora, lado a lado.] No "Lá no começo, talvez você visse só a tela.", [na edição: Os três jeitos, um por vez.] No "Você tem uma ferramenta poderosa nas mãos.", [na edição: Helena em quadro, com calma. Encerrar no convite ao plano.]
 
 **Fala para ElevenLabs:**
 ```text
-[engaging, energetic, conversational voice] Lembra das cinco perguntas que a gente fez com o Dedé? Agora quem responde é você, pensando na sua casa. O momento, o assunto, o que vale a pena exercitar, o seu jeito de participar e a frase.
+[warmly] E tem o dia em que não dá nem pra uma frase. Você tá no meio de uma reunião ou cuidando de outro filho com febre. Esse também existe, e o plano precisa contar com ele.
 
-[warmly] E capricha na frase. Quem conhece o seu filho é você, então ela precisa ter a sua cara. Pode ser mais curta, mais engraçada, do jeito que vocês falam em casa.
+[confident, clear, unhurried voice] Nesse dia, quem ajuda é uma atividade que orienta. E o segredo é deixar ela escolhida antes, num dia mais calmo.
 
-[curious] Pense na primeira frase que você diria pro seu filho. Ela soa como você? [short pause]
+[engaging, energetic, conversational voice] Lembra das atividades que você viu aqui no curso?
 
-[interested, animated voice] Depois de tentar, repara no que ele fez. Ele me mostrou a diferença entre os motores. Olha aí, ele comparou e explicou. E se você perguntou bem na hora do pouso e ele pediu silêncio? Não precisa jogar o plano fora. Muda uma coisa só. Da próxima vez, espera o vídeo terminar.
+[interested, animated voice] O trem dos carimbos mostrou o vagão que ficou vazio.
 
-[confident, clear, unhurried voice] Percebe que é o mesmo caminho que o Dedé fez na curva e a Debinha fez com a cabana? Tentar, olhar o que aconteceu, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.
+[interested, animated voice] A foto do tucano mostrou quem ia conseguir ver.
+
+[interested, animated voice] A busca avisou que ainda faltava conferir o assunto.
+
+[interested, animated voice] E o passarinho sumiu até a Debinha descobrir como ele volta.
+
+[confident, clear, unhurried voice] Em todas elas, a criança tenta, vê o que aconteceu e continua. A ajuda já vem dentro.
+
+[interested, animated voice] Num domingo tranquilo, escolhe uma atividade com aqueles quatro sinais. Ela deixa seu filho decidir, mostra o que aconteceu, ajuda quando ele pede e ensina um pedacinho de cada vez.
+
+[interested, animated voice] Faz a primeira vez com ele, pra ele saber como funciona e onde pede uma dica. E já combina onde vai usar e a hora de guardar.
+
+[confident, clear, unhurried voice] Se ele é pequeno ou ainda não dá conta, deixa essa pra uma hora em que você possa ficar perto. Pro dia em que você não pode parar, só vale o que ele já consegue fazer sozinho.
+
+[interested, animated voice] Nesse dia, o Júlio só conseguiu parar depois do jantar.
+
+[curious] Filha, me mostra uma coisa que você fez hoje?
+
+[excited] O passarinho! Agora ele volta em outro lugar!
+
+[curious] Em outro lugar? Como é que você fez isso?
+
+[warmly] Essa conversa pode ser no fim do dia ou no fim de semana, do tamanho que couber. É assim que seu filho sente que você se interessa, mesmo quando não tava ali.
+
+[interested, animated voice] Então, a sua primeira semana pode ser assim. No dia com tempo, vocês fazem uma coisa juntos. No dia corrido, você deixa uma frase. E, no dia em que não dá pra parar, entra a atividade que já tá escolhida.
+
+[thoughtful] Não precisa fazer os três logo de cara. Quem resolve mudar tudo na segunda-feira costuma desistir na quarta. Escolhe um e começa por ele.
+
+[curious] Qual dos três dias você vai experimentar primeiro? [short pause]
+
+[interested, animated voice] No domingo, para um minutinho e pensa em duas coisas. O que ele fez? O que eu mudo na próxima? Se você perguntou bem na hora do pouso e ele pediu silêncio, da próxima vez espera o vídeo terminar.
+
+[confident, clear, unhurried voice] É o mesmo caminho que o Dedé fez na curva e a Debinha fez com a cabana. Tentar, olhar, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.
 
 [warmly] E tem dia em que o plano espera. Ele chega triste, vocês sentam um pouco na varanda e ele te conta do recreio. Seu filho vem antes do plano.
 
-[interested, animated voice] Então, a sua primeira semana pode ser assim. Hoje, você escolhe a frase. Amanhã, ou no primeiro dia que der, você fala. No fim da semana, para um minutinho e pensa em duas coisas. O que ele fez? O que eu mudo na próxima?
+[pleased, lively voice] Então, guarda assim. Pro dia em que você não pode parar, a ajuda fica escolhida antes.
 
-[confident, clear, unhurried voice] Se funcionou, repete com outro assunto. Se não funcionou, muda uma coisa e tenta de novo. É pouco, eu sei. E é de pouquinho em pouquinho que isso vira o jeito da sua casa.
-
-[pleased, lively voice] Então, guarda assim. Tenta uma vez, olha o que aconteceu e muda uma coisa só.
-
-[confident, clear, unhurried voice] A sua parte é experimentar e reparar. A parte dele é a de sempre. Pensar, escolher e testar.
+[confident, clear, unhurried voice] A sua parte é deixar pronto, acompanhar de longe e querer saber depois. A parte dele é a de sempre. Pensar, escolher e testar.
 
 [warmly] E sabe como você percebe que tá funcionando? Quando seu filho tá na tela e você sabe a hora de entrar, o que dizer e a hora de deixar com ele.
 

@@ -1,123 +1,178 @@
 # Aula 9 · O que a criança descobre quando alguém joga?
 
-Percorrer o caminho de quem cria um jogo, da ideia à correção, e reconhecer o que uma boa orientação oferece. O jogo cabe em quatro cartas.
+Jogar o jogo que o filho inventou, dar uma pista contando a própria dúvida e escolher uma aula que ensina a criar jogos.
 
 [Fala integral](../transformando-o-vilao-em-aliado-aula-9.roteiro.md) · [Direção e continuidade](README.md) · [Alinhamento](ALINHAMENTO.md)
 
-## video-a9-filhote · A ideia nasceu de um interesse
+## video-a9-filhote · Pai, acha o filhote!
 
-Entender por que criar um jogo faz a criança pensar em quem vai jogar e descobrir, jogando, o que a regra deixou de fora. Cerca de 195 s com as pausas. Cenário `sala`. Grupo de objetos `caderno`. Elenco helena, julio, dede-inventor, debinha-crianca.
+Jogar de verdade o jogo que o filho inventou e trocar de lugar com ele. Cerca de 240 s com as pausas. Cenário `sala`. Grupo de objetos `tablet`. Elenco helena, julio, debinha-crianca.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
-| 1 | “Quando o André, meu filho, era pequeno, gostava muito de jogar.” | medio-da-professora | Helena conta a lembrança em primeira pessoa. Retomar uma experiência de autoria sem projetar resultados profissionais. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Situação |
-| 2 | “Quem joga procura a resposta.” | medio-da-professora | Uma criança jogando. Depois, a mesma criança criando a regra e olhando alguém jogar. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
-| 3 | “Lembra da seta que o Dedé desenhou?” | medio-da-professora | Rever a seta no meio e depois no portão azul. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 4 | “Vamos fazer esse caminho juntos?” | medio-da-professora | Helena vira as quatro cartas para baixo, uma a uma. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 5 | “Pai, acha o filhote pela pista. Não vale chutar!” | proximo | Debinha convida Júlio para uma brincadeira de esconder, situação ilustrativa distinta do relato de Helena. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 6 | “Vamos jogar do jeito que a Debinha inventou?” | superior | Grade fixa. Árvore e pedra na primeira linha, ambas com água. Mesma ordem embaixo, sem água. Filhote oculto. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Situação |
-| 7 | “Tá perto da água!” | proximo | Ela dá a pista sem apontar. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 8 | “Agora é a sua vez de olhar as quatro cartas.” | superior | Voltar à grade completa. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Situação |
-| 9 | “Com essa pista, dá pra saber com certeza onde ele tá?” | superior | Segurar a grade completa, sem destaque, ao lado da menina. Pausa de 5 s após a fala. | Helena narra fora de quadro. Júlio e Debinha em cena | Tudo, sem pista ou som | Situação |
-| 10 | “Eu posso ir na pedra ou na árvore. As duas tão perto da água.” | proximo | Marcar toda a linha de cima. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 11 | “Ah, eu esqueci! Ele tá atrás de uma árvore!” | proximo | Cruzar as cartas das árvores com as da água. Abrir só a de cima à esquerda. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 12 | “Olha o seu trabalho.” | medio-da-professora | Helena ao lado do resultado, sem trocar cartas. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Explicação |
-| 13 | “E a Debinha? Ela imaginou o esconderijo, fez a regra e explicou do jeito dela.” | medio-da-professora | Voltar às duas cartas possíveis e ao rosto da menina ao perceber. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 14 | “O Júlio percebeu na hora que a pista tava incompleta.” | medio-da-professora | O pai olha as duas cartas e segura a fala. | Helena em pensar, neutra | Cenário e objetos fora do gesto | Comparação |
-| 15 | “Ele fez uma coisa mais simples.” | medio-da-professora | O pai aponta as duas cartas. A menina leva a mão à testa. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Comparação |
-| 16 | “Quando seu filho te chamar pra um jogo que ele inventou, a sua ajuda é jogar.” | medio-da-professora | O adulto joga com a regra da criança e para em dúvida. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 17 | “Aí espera. Se ele quiser mudar a regra no meio, deixa.” | medio-da-professora | A criança troca a pista. O adulto joga de novo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 18 | “Então, guarda assim. Inventar um jogo é pensar no que o outro vai entender.” | medio-da-professora | Rever a pista da água com as duas cartas. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
-| 19 | “A sua parte é jogar de verdade e mostrar a sua dúvida.” | medio-da-professora | Júlio joga. Debinha observa. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
-| 20 | “E sabe como você percebe que deu certo?” | medio-da-professora | Helena sorri. As quatro cartas voltam para a mesa. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 1 | “Quando o André, meu filho, era pequeno, gostava muito de jogar.” | medio-da-professora | Relato pessoal da Helena em quadro. Um controle e uma folha de rascunho ao lado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Situação |
+| 2 | “Quem joga procura a resposta.” | medio-da-professora | Dois lados. De um, quem procura. Do outro, quem desenha a regra. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
+| 3 | “O primeiro jeito é fazer junto.” | medio-da-professora | Uma carta passa da mão da criança pra mão do adulto. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 4 | “A Debinha desenhou um jogo no tablet.” | superior | Os quatro lugares, um por vez, na ordem da fala. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Situação |
+| 5 | “Pai, acha o filhote pela pista! Não vale chutar!” | proximo | Debinha segura o tablet na frente do pai. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 6 | “Tá bom! E qual é a pista?” | proximo | Júlio senta do lado. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 7 | “Ele tá perto da água!” | proximo | Debinha dá a pista, animada. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 8 | “Com essa pista, dá pra saber com certeza onde ele tá?” | proximo | Os quatro lugares visíveis, sem destaque. Pausa de 5 s após a fala. | Helena narra fora de quadro. Júlio e Debinha em cena | Tudo, sem pista ou som | Situação |
+| 9 | “Eu posso ir na pedra ou na árvore. As duas tão perto da água.” | proximo | Os dois lugares perto da água em destaque. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 10 | “Ah, eu esqueci! Ele tá atrás de uma árvore!” | proximo | A pedra apaga. Sobra um lugar. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 11 | “Então só pode ser essa aqui!” | proximo | Júlio toca na árvore perto da água. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 12 | “Achou! Agora é sua vez de esconder!” | proximo | O filhote aparece. Debinha entrega o tablet. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 13 | “Escondi! Ele tá atrás de uma pedra.” | proximo | Os quatro lugares outra vez. As duas pedras em destaque. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 14 | “Tem duas pedras, pai! Fala mais uma coisa!” | proximo | Debinha aponta pras duas pedras. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 15 | “É mesmo! Tá longe da água.” | proximo | Uma das pedras apaga. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 16 | “É essa! Achei!” | proximo | Sobra um lugar. O filhote aparece. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 17 | “Olha quanta coisa numa brincadeira de cinco minutos.” | medio-da-professora | As duas pistas, uma ao lado da outra. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Explicação |
+| 18 | “E, quando ela esconde, precisa imaginar o que o pai vai entender.” | medio-da-professora | O pai entre os dois lugares. Depois, um caderno. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 19 | “E a tela fez a parte dela.” | medio-da-professora | Uma pedra desliza pra outro lugar da tela. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 20 | “O Júlio percebeu na hora que a pista tava incompleta.” | medio-da-professora | A fala do pai cobre o jogo. | Helena em pensar, neutra | Cenário e objetos fora do gesto | Comparação |
+| 21 | “Ele jogou de verdade e contou a dúvida dele.” | medio-da-professora | Os dois lugares voltam a aparecer. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Comparação |
+| 22 | “Na sua casa, joga do jeito que ele explicar, mesmo que a regra esteja esquisita.” | medio-da-professora | Quatro cartas desenhadas à mão. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 23 | “Se ficar em dúvida, conta a sua dúvida em voz alta e espera.” | medio-da-professora | Um balão de dúvida. A regra ganha uma linha nova. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 24 | “E troca de lugar com ele.” | medio-da-professora | O tablet troca de mão. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 25 | “E se você não gosta de jogar nem jogo de carta?” | medio-da-professora | O adulto sentado do lado. Duas crianças jogam. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 26 | “Com um filho mais velho, pede um desafio dentro do jogo que ele já ama.” | medio-da-professora | Uma fase fictícia sendo montada, peça por peça. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 27 | “Então, guarda assim. Quando seu filho inventa um jogo, fazer junto é jogar de verdade.” | medio-da-professora | Os quatro lugares do jogo. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 28 | “A sua parte é jogar e contar a sua dúvida.” | medio-da-professora | As duas partes aparecem lado a lado. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
+| 29 | “E sabe como você percebe que deu certo?” | medio-da-professora | Terminar com o tablet pronto pra outra rodada. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
-- Linha 14. “Filha, essa pista não serve, tem dois lugares”
-- Linha 15. “Eu posso ir na pedra ou na árvore.”
-- Linha 16. “Olha, eu posso ir em dois lugares.”
-- Linha 20. “Peraí, vou mudar uma coisa”
+- Linha 20. “Filha, essa pista não serve”
+- Linha 21. “Eu posso ir na pedra ou na árvore.”
+- Linha 25. “Por que você escondeu aí?”
+- Linha 25. “E se ela achar de primeira, ganha o quê?”
+- Linha 26. “Monta uma que eu consiga passar?”
+- Linha 29. “Peraí, vou mudar uma coisa”
 
-**Debinha** “Pai, acha o filhote pela pista. Não vale chutar!”
+**Debinha** “Pai, acha o filhote pela pista! Não vale chutar!”
 
-**Debinha** “Tá perto da água!”
+**Júlio** “Tá bom! E qual é a pista?”
+
+**Debinha** “Ele tá perto da água!”
 
 **Júlio** “Eu posso ir na pedra ou na árvore. As duas tão perto da água.”
 
 **Debinha** “Ah, eu esqueci! Ele tá atrás de uma árvore!”
 
-**Último quadro.** Helena sorri. As quatro cartas voltam para a mesa.
+**Júlio** “Então só pode ser essa aqui!”
 
-## video-a9-pistas · Mudar uma coisa e conferir
+**Debinha** “Achou! Agora é sua vez de esconder!”
 
-Prever, testar, encontrar o problema e corrigir uma pista. Entender por que vale testar mais de uma vez. Cerca de 183 s com as pausas. Cenário `sala`. Grupo de objetos `caderno`. Elenco helena, julio, debinha-crianca.
+**Júlio** “Escondi! Ele tá atrás de uma pedra.”
 
-| Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
-|---|---|---|---|---|---|---|
-| 1 | “Agora você vai pro lugar da Debinha.” | medio-da-professora | Mostrar por um instante as duas cartas válidas. O pai acerta no chute. Voltar à grade completa. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
-| 2 | “Testar é diferente de torcer pra dar certo.” | medio-da-professora | Helena aponta a grade. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 3 | “A primeira pista era perto da água, e serviam dois lugares.” | superior | Exibir na visão de autor uma estrela discreta na árvore de cima e manter a grade. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Situação |
-| 4 | “Se ela falasse na fileira de cima, também resolvia?” | superior | Manter a grade completa. Não antecipar a eliminação. Pausa de 6 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Situação |
-| 5 | “Não. A fileira de cima tem os mesmos dois lugares perto da água.” | superior | Mostrar os dois testes em sequência. Apagar a seleção anterior antes de cada teste. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Resposta |
-| 6 | “Reparou no que você acabou de fazer?” | medio-da-professora | Voltar às quatro cartas, com a árvore de cima à vista. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Resposta |
-| 7 | “Agora dá pra enxergar as habilidades em cada decisão.” | medio-da-professora | Mostrar o esconderijo reservado à autora, o pai comparando e a pista revista. Um momento por vez. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
-| 8 | “Por isso criar um jogo exercita tanta coisa.” | medio-da-professora | Alternar planejar, observar, rever. Um verbo por ação. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 9 | “Desenha com seu filho duas árvores e duas pedras, do jeito que der.” | medio-da-professora | Separar visão de autor da visão de jogador. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 10 | “Se sobrarem dois, espera.” | medio-da-professora | Uma pista é trocada. As outras cartas ficam no lugar. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 11 | “E não precisa avisar que a pista não funciona.” | medio-da-professora | A criança dá uma pista que serve para dois lugares. O adulto continua jogando. | Helena em pensar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 12 | “Com um filho mais velho, esse mesmo teste vale pra quase tudo.” | medio-da-professora | Um filho mais velho testa uma construção e troca uma peça. Manter Helena como narradora. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 13 | “Então, guarda assim. Testar é procurar onde a ideia pode falhar, mudar uma coisa e conferir.” | medio-da-professora | Rever as duas pistas e as cartas que sobram. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
-| 14 | “A sua parte é jogar mais de uma vez.” | medio-da-professora | O adulto joga de novo. A criança observa as cartas. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
-| 15 | “E sabe como você percebe que deu certo?” | medio-da-professora | Helena sorri. A mão embaralha as quatro cartas. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+**Debinha** “Tem duas pedras, pai! Fala mais uma coisa!”
 
-**Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
+**Júlio** “É mesmo! Tá longe da água.”
 
-- Linha 3. “perto da água”
-- Linha 3. “atrás de uma árvore”
-- Linha 4. “na fileira de cima”
-- Linha 12. “Muda uma coisa só e vê o que acontece.”
-- Linha 15. “Joga de novo?”
+**Debinha** “É essa! Achei!”
 
-**Último quadro.** Helena sorri. A mão embaralha as quatro cartas.
+**Último quadro.** Terminar com o tablet pronto pra outra rodada.
 
-## video-a9-instrucoes · O que a tela acrescenta?
+## video-a9-pistas · Em qual ilha o avião pousou?
 
-Entender o que é programar, experimentar o ciclo de criação e reconhecer uma atividade que orienta bem. Cerca de 248 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, debinha-crianca.
+Jogar uma vez, contar a dúvida como pista e deixar o filho consertar o jogo. Cerca de 201 s com as pausas. Cenário `sala`. Grupo de objetos `tablet`. Elenco helena, julio, dede-inventor.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
-| 1 | “Na mesa, você cobre com a mão as cartas que não servem.” | medio-da-professora | Mostrar a mesma grade de quatro cartas. No bloco da água sobram as duas de cima. No bloco da árvore sobra a da esquerda em cima. Manter as posições e marcar o que saiu. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
-| 2 | “Quando você escreve as regras que o computador vai seguir, você tá programando.” | medio-da-professora | Apontar os dois espaços para pistas. Restaurar todas as cartas antes de trocar as condições. Não mostrar a resposta. | Helena em pensar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 3 | “Se eu pedir uma carta com árvore e com pedra ao mesmo tempo, quantas vão servir?” | medio-da-professora | Manter a grade, sem resultado. Pausa de 4 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Explicação |
-| 4 | “Nenhuma! Cada carta tem uma árvore ou tem uma pedra, nunca as duas.” | medio-da-professora | As duas árvores recebem uma marca, seguida das duas exclusões. Nenhuma carta muda de posição. Voltar aos campos editáveis. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Resposta |
-| 5 | “Agora imagina que seu filho queira inventar um jogo no computador.” | medio-da-professora | Helena interpreta a dúvida de um responsável. Não atribuir essa fala a Júlio. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Pergunta |
-| 6 | “Você não precisa ensinar.” | medio-da-professora | Helena em quadro. A tela da aula ainda não aparece. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Pergunta |
-| 7 | “Nessa aula, a ideia é um esconde-esconde.” | detalhe | Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela do jogo. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
-| 8 | “Começar... sumir. Vai, passarinho!” | proximo | Tela real. Debinha encaixa o comando de sumir e roda o jogo. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
-| 9 | “Ué! Ele sumiu e não voltou mais!” | proximo | Tela real. O cachorro continua na floresta. O pássaro não aparece. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
-| 10 | “O que você acha que faltou ela pedir pro computador?” | proximo | Manter o jogo sem o pássaro. Não mostrar os comandos que faltam. Pausa de 4 s após a fala. | Helena narra fora de quadro. Júlio e Debinha em cena | Tudo, sem pista ou som | Exemplo |
-| 11 | “O computador fez exatamente o que ela mandou.” | detalhe | Tela real da lista de objetivos. Um já cumprido, os outros com uma dica. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
-| 12 | “Ah! Tem que mandar ele voltar!” | proximo | Debinha volta para os comandos. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
-| 13 | “Ela coloca uma espera e depois manda o passarinho aparecer.” | detalhe | Tela real com Sumir, Esperar e Aparecer. O jogo roda com o pássaro escondido. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
-| 14 | “Voltou! Pai, vem jogar!” | proximo | Tela real. O pássaro aparece de novo na floresta. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
-| 15 | “Repara no que essa aula fez.” | medio-da-professora | Rever os quatro momentos, um por sinal, sem a marca em quadro. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
-| 16 | “Procura esses quatro sinais em qualquer atividade que você for escolher, de qualquer lugar.” | medio-da-professora | Os quatro sinais aparecem um por vez, sobre atividades sem marca. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 17 | “Na primeira aula, você faz junto, pra ele entender como funciona.” | medio-da-professora | Júlio ao lado na primeira vez. Depois, ele volta no fim da tarde. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 18 | “E você entra na hora em que ele te chama.” | medio-da-professora | Mostrar a reação de quem joga. Não apontar a duração a escolher. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 19 | “Um filho adolescente pode querer ir mais longe, com um jogo inteiro, com fases e placar.” | medio-da-professora | Um jogo fictício com fases. O adulto joga e um filho mais velho observa. Manter Helena como narradora. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 20 | “Então, guarda assim. Programar é explicar uma ideia tão bem que até o computador consegue fazer.” | medio-da-professora | Rever os comandos do passarinho, em ordem. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
-| 21 | “A sua parte é escolher uma aula que oriente e ser o primeiro a jogar.” | medio-da-professora | Júlio joga. Debinha olha o jogo e volta aos comandos. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
-| 22 | “E sabe como você percebe que deu certo?” | medio-da-professora | Helena sorri. O jogo parado, com os comandos ao lado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
-| 23 | “Hoje você passou por todo o caminho de quem cria um jogo.” | medio-da-professora | Rever as cartas, a pista corrigida e o convite pra jogar. Sem marca em quadro. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
-| 24 | “Agora a gente tem as peças todas.” | medio-da-professora | Encerrar na prática. Sem antecipar as pistas. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 1 | “O segundo jeito é dar uma pista e esperar.” | medio-da-professora | Uma criança com o tablet e um adulto de saída. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 2 | “E a melhor pista é a sua dúvida.” | medio-da-professora | Um balão com um ponto de interrogação passa pra mão da criança. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
+| 3 | “O Dedé gostou da ideia da irmã e fez um jogo com avião.” | superior | As quatro ilhas no tablet, sem destaque. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
+| 4 | “Joga rapidinho, pai? O avião pousou numa ilha que tem coqueiro!” | proximo | Dedé mostra o tablet pro pai. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 5 | “O Júlio tá com o saco de lixo na mão, e o caminhão já entrou na rua.” | conjunto | Júlio perto da porta. As duas ilhas com coqueiro. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
+| 6 | “O que você diria, sem consertar o jogo por ele?” | conjunto | As quatro ilhas. Nenhuma resposta marcada. Pausa de 5 s após a fala. | Helena narra fora de quadro. Júlio e Dedé em cena | Tudo, sem pista ou som | Situação |
+| 7 | “Filho, com essa pista eu posso ir em duas ilhas.” | proximo | Júlio aponta pras duas e já vai saindo. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 8 | “E desceu com o lixo.” | conjunto | A porta fecha. Dedé fica com o tablet. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Resposta |
+| 9 | “Duas? Ih, essa aqui também tem coqueiro!” | proximo | Só o Dedé em cena. Ele olha as duas ilhas. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 10 | “Se eu falar que é a grande... Não, as duas são grandes.” | proximo | Só o Dedé em cena. Ele compara o tamanho. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 11 | “Já sei! Só a do avião tem farol!” | proximo | Só o Dedé em cena. O farol fica em destaque. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 12 | “Joga de novo, pai! Tem coqueiro e tem farol!” | proximo | Dedé espera o pai na porta. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 13 | “Então só pode ser essa! Como você consertou?” | proximo | Júlio toca na ilha certa. O avião aparece. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 14 | “Procurei uma coisa que só ela tem!” | proximo | Dedé aponta pro farol. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 15 | “O Júlio jogou uma vez e contou a dúvida dele.” | medio-da-professora | A frase do pai em destaque. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
+| 16 | “O resto foi com o Dedé.” | medio-da-professora | As duas pistas que ele experimentou. Depois, um caderno. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 17 | “E a tela fez a parte dela.” | medio-da-professora | As quatro ilhas. O farol acende em uma. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 18 | “Se o Júlio diz Fala que tem farol, filho, o jogo fica pronto na hora, e o Dedé não aprende a achar uma pista boa.” | medio-da-professora | Duas falas, uma de cada lado. | Helena em pensar, neutra | Cenário e objetos fora do gesto | Comparação |
+| 19 | “Contar a sua dúvida, com carinho, ajuda muito mais.” | medio-da-professora | A dúvida do pai no centro. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Comparação |
+| 20 | “Joga uma vez, do jeito que ele explicou.” | medio-da-professora | Três balões, um por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 21 | “E, na próxima vez que jogar, repara no que mudou.” | medio-da-professora | O jogo antes e depois. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 22 | “E se ele explica, explica, e você continua sem entender nada?” | medio-da-professora | O adulto com cara de dúvida diante do jogo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 23 | “Se ele já faz jogo no computador, joga uma fase e fala Eu caí três vezes no mesmo buraco.” | medio-da-professora | Uma fase fictícia com um buraco no caminho. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 24 | “Então, guarda assim. Quando seu filho inventa um jogo, a sua dúvida é a melhor pista.” | medio-da-professora | As duas ilhas com coqueiro. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 25 | “A sua parte é jogar uma vez e contar onde ficou na dúvida.” | medio-da-professora | As duas partes aparecem lado a lado. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
+| 26 | “E sabe como você percebe que deu certo?” | medio-da-professora | Terminar com o Dedé olhando pras ilhas. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
-- Linha 1. “Mostra só a carta que tem água e tem árvore.”
-- Linha 5. “Mas, Helena, eu não sei programar. Como é que eu vou ensinar isso pra ele?”
-- Linha 17. “Me mostra o que você fez hoje?”
-- Linha 18. “Pai, vem jogar!”
-- Linha 18. “Ué, eu nem vi ele sumir”
+- Linha 18. “Fala que tem farol, filho”
+- Linha 18. “Que legal!”
+- Linha 20. “Eu fiquei na dúvida aqui.”
+- Linha 20. “Eu perdi e não entendi por quê.”
+- Linha 20. “Eu achei rápido demais.”
+- Linha 21. “Ficou diferente! O que você fez?”
+- Linha 22. “Filho, eu não entendi o que eu faço primeiro.”
+- Linha 23. “Eu caí três vezes no mesmo buraco. Era pra ser assim?”
+- Linha 26. “Não conta! Eu quero descobrir sozinho.”
+
+**Dedé** “Joga rapidinho, pai? O avião pousou numa ilha que tem coqueiro!”
+
+**Júlio** “Filho, com essa pista eu posso ir em duas ilhas.”
+
+**Dedé** “Duas? Ih, essa aqui também tem coqueiro!”
+
+**Dedé** “Se eu falar que é a grande... Não, as duas são grandes.”
+
+**Dedé** “Já sei! Só a do avião tem farol!”
+
+**Dedé** “Joga de novo, pai! Tem coqueiro e tem farol!”
+
+**Júlio** “Então só pode ser essa! Como você consertou?”
+
+**Dedé** “Procurei uma coisa que só ela tem!”
+
+**Último quadro.** Terminar com o Dedé olhando pras ilhas.
+
+## video-a9-instrucoes · O passarinho que sumiu
+
+Escolher uma aula que ensina a fazer jogos, acompanhar de longe e ser o primeiro a jogar. Cerca de 223 s com as pausas. Cenário `sala`. Grupo de objetos `tablet`. Elenco helena, julio, debinha-crianca.
+
+| Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
+|---|---|---|---|---|---|---|
+| 1 | “E quando seu filho quer fazer um jogo de verdade, daqueles de computador?” | medio-da-professora | Blocos de comando coloridos ao lado de um ponto de interrogação. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Pergunta |
+| 2 | “Você não precisa ensinar.” | medio-da-professora | Uma aula na tela, com o jogo ao lado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Pergunta |
+| 3 | “Programar é dizer pro computador o que fazer, na ordem certa.” | medio-da-professora | Três comandos em ordem. O computador faz um por vez. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
+| 4 | “Existem plataformas com aulas assim.” | medio-da-professora | Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da aula. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Exemplo |
+| 5 | “A Debinha tá fazendo um esconde-esconde.” | detalhe | Tela real com o começo do projeto. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
+| 6 | “Começar... sumir. Vai, passarinho!” | proximo | Tela real. Debinha encaixa Sumir e testa. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
+| 7 | “Ué! Ele sumiu e não voltou mais!” | proximo | Tela real sem o passarinho. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
+| 8 | “O que você acha que faltou ela pedir pro computador?” | proximo | Tela real parada. Nenhuma resposta marcada. Pausa de 4 s após a fala. | Helena narra fora de quadro. Júlio e Debinha em cena | Tudo, sem pista ou som | Exemplo |
+| 9 | “O computador fez exatamente o que ela mandou.” | detalhe | Tela real com a lista de objetivos aberta. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
+| 10 | “Ah! Tem que mandar ele voltar!” | proximo | Tela real. Debinha procura o comando. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
+| 11 | “Ela coloca uma espera e depois manda o passarinho aparecer.” | detalhe | Tela real com os comandos completos. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
+| 12 | “Voltou! Pai, vem jogar!” | proximo | Tela real com o passarinho de volta. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
+| 13 | “O Júlio só entrou na hora de jogar.” | medio-da-professora | Rever o jogo sem o passarinho e com ele de volta. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 14 | “Na hora de escolher, procura quatro sinais.” | medio-da-professora | Os quatro sinais, um por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 15 | “Os três primeiros você já conhece.” | medio-da-professora | O quarto sinal em destaque. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Passo a passo |
+| 16 | “Na primeira aula, faz com ele, pra ele entender como funciona.” | medio-da-professora | Os três momentos, um por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 17 | “Daí em diante, você acompanha de longe.” | medio-da-professora | Um jogo pronto na tela. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Passo a passo |
+| 18 | “No fim do dia ou no fim de semana, joga o que ele fez.” | medio-da-professora | O adulto joga. A criança olha, ansiosa. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 19 | “Então, guarda assim. Uma boa aula ensina um pedacinho de cada vez e deixa a ideia com o seu filho.” | medio-da-professora | O passarinho no jogo e uma estrela. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 20 | “A sua parte é escolher bem, acompanhar de longe e ser o primeiro a jogar.” | medio-da-professora | As duas partes aparecem lado a lado. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
+| 21 | “E sabe como você percebe que deu certo?” | medio-da-professora | Terminar com os comandos na tela. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 22 | “Agora olha os três jeitos juntos.” | medio-da-professora | Os três exemplos lado a lado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 23 | “Nos três, quem inventou e quem consertou foi o filho.” | medio-da-professora | Helena fala de perto. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
+| 24 | “Agora você tem todas as peças.” | medio-da-professora | Terminar com as quatro cartas e um calendário. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+
+**Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
+
+- Linha 1. “Mas, Helena, eu não sei programar. Como é que eu vou ensinar isso?”
+- Linha 18. “Ué, eu nem vi o passarinho sumir!”
+- Linha 18. “Qual parte deu mais trabalho?”
+- Linha 18. “O que mais vai ter nesse jogo?”
 - Linha 24. “O esconderijo do filhote”
 
 **Debinha** “Começar... sumir. Vai, passarinho!”
@@ -128,4 +183,4 @@ Entender o que é programar, experimentar o ciclo de criação e reconhecer uma 
 
 **Debinha** “Voltou! Pai, vem jogar!”
 
-**Último quadro.** Encerrar na prática. Sem antecipar as pistas.
+**Último quadro.** Terminar com as quatro cartas e um calendário.

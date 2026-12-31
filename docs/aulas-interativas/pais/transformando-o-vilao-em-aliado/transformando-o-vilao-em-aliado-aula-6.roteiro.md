@@ -4,177 +4,197 @@
 
 Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com Dedé e Debinha em flat 2D. Helena conduz a observação e explica o que mudou. Cada personagem fala com a própria voz. O texto integral guia a montagem. Grave por personagem, seguindo os turnos, as pausas e a câmera no [storyboard](producao-flat2d/aula-6.storyboard.md).
 
-## Parte 1. Quem é o Pedro?
+## Parte 1. Dobra esse pedacinho, vó!
 
 **Clipe:** `video-a6-sorteio`
 
-**Na tela:** No "Hoje a gente vai falar de conversa.", [na edição: Três conversas fictícias, uma por vez, sem nome de aplicativo.] No "Em casa, seu filho pode falar pela metade que você entende.", [na edição: De um lado, a casa com um bilhete dobrado. Do outro, a pessoa na chamada, sem o bilhete.] No "Lembra do aniversário da avó do Dedé?", [na edição: Voltar ao mesmo bolo da primeira aula. Celular apoiado. Pai ao lado.] No "Vó, sabe quem eu tirei? O Pedro!", [na edição: Dedé se aproxima animado. A câmera permanece fixa no aparelho do Júlio.] No "A avó olhou pra ele com aquela cara de quem não entendeu nada e perguntou Quem é o Pedro?", [na edição: Helena reproduz a pergunta da avó. Sem nova atriz.] No "Se fosse o seu filho, o que você faria nessa hora?", [na edição: Dar tempo ao adulto. Sem legenda explicativa. Pausa de 4 s após a fala.] No "É que lá na escola dele teve um...", [na edição: Pai começa a responder e para ao ver o filho levantar a mão.] No "Deixa, pai! Eu conto!", [na edição: Dedé chama o pai com um gesto.] No "Conta, filho. A vó sabe o que teve hoje na escola?", [na edição: Pai tira a mão do telefone e espera.] No "Teve amigo secreto na escola, vó! E eu tirei meu melhor amigo, o Pedro!", [na edição: Dedé olha de volta para a chamada. Não mostrar escola ou colega.] No "Agora até eu fiquei curiosa pra saber que presente ele vai escolher.", [na edição: Primeiro o resultado, depois recuperar o começo que faltava.] No "Pra consertar, ele precisou voltar, escolher por onde começar e imaginar o que a avó já sabia.", [na edição: Desenho de um bilhete dobrado, depois dois amigos. Voltar a Helena.] No "E a tela ajudou de um jeito curioso.", [na edição: Dedé e Júlio de um lado, a avó na chamada do outro. O bilhete aparece só do lado da casa.] No "Ele vai precisar disso a vida inteira.", [na edição: Mostrar uma situação por vez, na ordem da fala. Sem trocar o elenco.] No "Você reparou que o Júlio quase contou tudo pra ela?", [na edição: Repetir o começo da fala do pai e congelar.] No "Só que, se o pai conta, a avó entende e o Dedé não treina nada.", [na edição: O pai tira a mão do telefone. O filho retoma a conversa.] No "Na próxima vez que vocês ligarem pra alguém da família, experimenta assim.", [na edição: Adulto e filho antes da ligação, com o aparelho apoiado.] No "Se a pessoa não entender, segura a resposta.", [na edição: O adulto fecha a boca e espera. O filho pensa.] No "E, no fim, deixa ele conferir.", [na edição: A pessoa na chamada acena. O filho sorri.] No "Um filho mais velho pode explicar pro tio como funciona o jogo de que ele gosta ou ensinar a avó a mexer num aplicativo.", [na edição: Um filho mais velho explica um caminho pela chamada. Manter Helena como narradora.] No "Então, guarda assim. Uma chamada é um treino de contar uma história pra quem não tava lá.", [na edição: Rever a avó sem entender e, depois, a avó sorrindo.] No "A sua parte é perguntar em vez de contar.", [na edição: Júlio espera. Dedé fala com a avó.] No "E sabe como você percebe que deu certo?", [na edição: Helena sorri. A chamada continua ao fundo.]
+**Na tela:** No "Hoje é a vez da conversa pela tela.", [na edição: Helena olha pra câmera. Três telas pequenas aparecem ao lado, uma por vez.] No "Em casa, seu filho pode falar pela metade que você entende.", [na edição: Na tela da chamada, a avó só enxerga o que cabe na câmera. O resto da sala fica apagado.] No "O primeiro jeito é fazer junto.", [na edição: Pai e filho sentados do mesmo lado do aparelho. Do outro lado, a avó.] No "E fica bem mais fácil quando o assunto é uma coisa que ele adora.", [na edição: Um avião de papel cruza o quadro.] No "Lembra do aniversário da avó do Dedé?", [na edição: A mesma chamada da primeira aula. A avó aparece com uma folha em branco na mão.] No "Pai, me ajuda a ensinar a vó?", [na edição: Dedé olha pro pai, com o avião na mão.] No "Ajudo! Você explica e eu vou dobrando aqui, na frente da câmera.", [na edição: Júlio senta ao lado e pega uma folha. O celular fica apoiado na mesa.] No "Vó, dobra no meio e abre. Agora dobra esse pedacinho aqui!", [na edição: Dedé aponta pra folha do pai. O dedo dele fica fora do que a câmera mostra.] No "A avó olhou pro papel dela, olhou pra tela e perguntou Que pedacinho, meu filho?", [na edição: A avó com cara de dúvida, segurando a folha com um vinco no meio.] No "O que você acha que faltou na explicação?", [na edição: A folha da avó e a folha do pai, lado a lado. Sem revelar o canto. Pausa de 4 s após a fala.] No "Eu também fiquei na dúvida, filho. É esse canto aqui de baixo?", [na edição: Júlio segura o canto de baixo da folha, esperando.] No "Não, pai! É o de cima! Vó, leva o canto de cima até o meio!", [na edição: Dedé explica olhando pra câmera, sem apontar.] No "Assim, ó. Vou chegar o papel bem perto da câmera.", [na edição: Júlio dobra o canto de cima e aproxima a folha da câmera.] No "Agora faz igual do outro lado, vó. Ficou um bico?", [na edição: Na tela, a avó dobra o segundo canto.] No "Ficou! A avó levantou o avião dela, meio torto, e jogou.", [na edição: A avó ri. O avião sai do quadro da chamada.] No "Voou, vó! Voou!", [na edição: Dedé comemora com os braços pra cima. Júlio ri junto.] No "Repara na parte de cada um.", [na edição: Duas colunas, a do pai e a do filho. A expressão antiga troca pela nova.] No "Pra trocar uma palavra pela outra, ele precisou lembrar a ordem das dobras e imaginar o que a avó tava vendo.", [na edição: Um caderno e um balão de fala aparecem ao lado.] No "E a tela fez a parte dela.", [na edição: A chamada inteira, com os dois aviões prontos.] No "Agora imagina o Júlio falando Dá aqui, filho, que eu explico pra ela.", [na edição: O pai toma a frente da câmera e o filho some do quadro.] No "A gente faz isso sem perceber.", [na edição: O quadro volta a mostrar os dois do mesmo lado.] No "Na sua casa, dá pra fazer assim.", [na edição: Três ideias, uma por vez.] No "Depois, combina a parte de cada um.", [na edição: O celular na mão do pai e o objeto na mão do filho.] No "E, no fim, deixa ele conferir.", [na edição: A avó mostra o avião pra câmera.] No "E se ele se esconde quando a câmera liga?", [na edição: Só o avião de papel aparece na câmera, segurado por uma mão pequena.] No "E, se quem não gosta de câmera é você, nem precisa aparecer.", [na edição: As mãos do adulto em quadro. O rosto não aparece.] No "Um filho mais velho pode ensinar a avó a usar um aplicativo novo.", [na edição: Um celular com três botões sem nome.] No "Então, guarda assim. Fazer junto numa chamada é ficar do mesmo lado que o seu filho, ajudando quem tá longe a entender o que ele quer contar.", [na edição: Os três na chamada, com dois aviões.] No "A sua parte é emprestar as mãos e avisar quando não entendeu.", [na edição: As duas partes aparecem lado a lado.] No "E sabe como você percebe que deu certo?", [na edição: Terminar com a avó sorrindo na tela.]
 
 **Fala para ElevenLabs:**
 ```text
-[warmly] Hoje a gente vai falar de conversa. Chamada com a avó, áudio pra tia, mensagem pro amigo. Parece a coisa mais simples do mundo, né? Só que tem um exercício enorme escondido ali.
+[warmly] Hoje é a vez da conversa pela tela. Chamada com a avó, áudio pra tia, mensagem pro amigo. Parece a coisa mais simples do mundo, né? Só que tem um exercício enorme escondido ali.
 
-[confident, clear, unhurried voice] Em casa, seu filho pode falar pela metade que você entende. Você tava lá, conhece os amigos dele, sabe do que ele tá falando. Quem tá do outro lado da tela não sabe de nada disso. Então ele precisa pensar. O que essa pessoa ainda não sabe? Por onde é que eu começo?
+[confident, clear, unhurried voice] Em casa, seu filho pode falar pela metade que você entende. Você conhece os amigos dele e vê pra onde ele tá apontando. Quem tá do outro lado da tela não vê nada disso. Então ele precisa pensar. O que essa pessoa ainda não sabe? Por onde é que eu começo?
 
-[warmly] Lembra do aniversário da avó do Dedé? O Júlio já ia desligar quando o Dedé lembrou de uma coisa que queria contar pra ela.
+[interested, animated voice] O primeiro jeito é fazer junto. Numa conversa pela tela, você e seu filho ficam do mesmo lado, falando com alguém que tá longe. Você cuida de um pedaço, ele cuida do outro, e quem conta é ele.
 
-[thoughtful] Vó, sabe quem eu tirei? O Pedro!
+[warmly] E fica bem mais fácil quando o assunto é uma coisa que ele adora. O do Dedé, você já sabe.
 
-[interested, animated voice] A avó olhou pra ele com aquela cara de quem não entendeu nada e perguntou Quem é o Pedro?
+[interested, animated voice] Lembra do aniversário da avó do Dedé? Depois dos parabéns, ele mostrou na câmera um avião de papel que tinha feito. A avó adorou, pegou uma folha e pediu pra aprender.
 
-[curious] Se fosse o seu filho, o que você faria nessa hora? [short pause]
+[curious] Pai, me ajuda a ensinar a vó?
 
-[warmly] É que lá na escola dele teve um...
+[warmly] Ajudo! Você explica e eu vou dobrando aqui, na frente da câmera.
 
-[thoughtful] Deixa, pai! Eu conto!
+[thoughtful] Vó, dobra no meio e abre. Agora dobra esse pedacinho aqui!
 
-[curious] Conta, filho. A vó sabe o que teve hoje na escola?
+[interested, animated voice] A avó olhou pro papel dela, olhou pra tela e perguntou Que pedacinho, meu filho?
 
-[thoughtful] Teve amigo secreto na escola, vó! E eu tirei meu melhor amigo, o Pedro!
+[curious] O que você acha que faltou na explicação? [short pause]
 
-[pleased, lively voice] Agora até eu fiquei curiosa pra saber que presente ele vai escolher. Você percebeu o que faltava? O Dedé começou a história pelo pedaço que mais animou ele. A avó nem sabia que tinha tido um sorteio.
+[curious] Eu também fiquei na dúvida, filho. É esse canto aqui de baixo?
 
-[confident, clear, unhurried voice] Pra consertar, ele precisou voltar, escolher por onde começar e imaginar o que a avó já sabia. Organizar as ideias e se colocar no lugar de quem escuta. Foi isso que ele exercitou.
+[thoughtful] Não, pai! É o de cima! Vó, leva o canto de cima até o meio!
 
-[interested, animated voice] E a tela ajudou de um jeito curioso. A distância deu um motivo pra ele caprichar na história. E, como dá pra ver o rosto da avó, ele percebe na hora se ela entendeu ou não.
+[warmly] Assim, ó. Vou chegar o papel bem perto da câmera.
 
-[warmly] Ele vai precisar disso a vida inteira. Pra explicar pro médico onde dói. Pra escrever um texto que a professora entenda. Pra apresentar um trabalho, pra contar uma ideia numa entrevista de emprego.
+[curious] Agora faz igual do outro lado, vó. Ficou um bico?
 
-[thoughtful] Você reparou que o Júlio quase contou tudo pra ela? A gente faz isso sem perceber. O silêncio dura dois segundos e a gente já responde pelo filho.
+[engaging, energetic, conversational voice] Ficou! A avó levantou o avião dela, meio torto, e jogou. Ele foi parar em cima da geladeira.
 
-[confident, clear, unhurried voice] Só que, se o pai conta, a avó entende e o Dedé não treina nada. Quando o Júlio trocou a resposta por uma pergunta, a história voltou pro filho. A vó sabe o que teve hoje na escola? Isso é dar uma pista.
+[thoughtful] Voou, vó! Voou!
 
-[interested, animated voice] Na próxima vez que vocês ligarem pra alguém da família, experimenta assim. Antes de ligar, pergunta O que você quer contar pra ela hoje? Só de responder, ele já escolhe a história.
+[confident, clear, unhurried voice] Repara na parte de cada um. O Júlio emprestou as mãos. Dobrou na frente da câmera e, quando não entendeu, falou que não entendeu. O Dedé escolheu as palavras. Esse pedacinho virou o canto de cima.
 
-[interested, animated voice] Se a pessoa não entender, segura a resposta. Conta até dez e pergunta Será que ela sabe quem é o Pedro? Aí espera.
+[warmly] Pra trocar uma palavra pela outra, ele precisou lembrar a ordem das dobras e imaginar o que a avó tava vendo. Organizar as ideias e pensar em quem escuta. É disso que ele vai precisar pra explicar pro médico onde dói ou pra escrever um texto que a professora entenda.
 
-[interested, animated voice] E, no fim, deixa ele conferir. Deu pra entender, vó? Se não deu, ele tenta de outro jeito.
+[interested, animated voice] E a tela fez a parte dela. Juntou os três, mesmo com a avó longe. E, como ela só via o que cabia na câmera, o Dedé teve que caprichar na explicação.
 
-[warmly] Um filho mais velho pode explicar pro tio como funciona o jogo de que ele gosta ou ensinar a avó a mexer num aplicativo. Ensinar pela tela, sem poder apontar com o dedo, é um exercício e tanto. Ele precisa achar as palavras.
+[thoughtful] Agora imagina o Júlio falando Dá aqui, filho, que eu explico pra ela. O avião da avó ia ficar pronto bem mais rápido. Só que quem ia ensinar era o pai, e o Dedé ia ficar olhando.
 
-[pleased, lively voice] Então, guarda assim. Uma chamada é um treino de contar uma história pra quem não tava lá.
+[confident, clear, unhurried voice] A gente faz isso sem perceber. O silêncio dura dois segundos e a gente já responde pelo filho. Nessa hora, empresta as mãos e deixa as palavras com ele.
 
-[confident, clear, unhurried voice] A sua parte é perguntar em vez de contar. A parte dele é pensar no que a outra pessoa ainda não sabe.
+[interested, animated voice] Na sua casa, dá pra fazer assim. Primeiro, escolhe com ele uma pessoa e um assunto. Pode ser mostrar a coleção pro tio, ensinar uma dobradura pra madrinha ou contar pro primo como é um jogo.
 
-[warmly] E sabe como você percebe que deu certo? Quando ele mesmo para e fala Ah, é que você não sabe, vó. Deixa eu começar do começo.
+[interested, animated voice] Depois, combina a parte de cada um. Você fala e eu seguro o celular. Você explica e eu mostro. Se você não entender alguma coisa, fala. A pessoa do outro lado também não deve ter entendido.
+
+[interested, animated voice] E, no fim, deixa ele conferir. Deu pra fazer, vó? Se não deu, ele tenta explicar de outro jeito.
+
+[warmly] E se ele se esconde quando a câmera liga? Acontece muito. Aí você começa e deixa pra ele a parte mais gostosa. Vó, ele fez uma coisa. Mostra, filho? Ele pode só levantar o avião na frente da tela. Já é um jeito de conversar.
+
+[interested, animated voice] E, se quem não gosta de câmera é você, nem precisa aparecer. Fica do lado, segura o celular e vai dobrando o papel.
+
+[warmly] Um filho mais velho pode ensinar a avó a usar um aplicativo novo. E você entra como ajudante, pra treinar antes. Faz de conta que eu nunca vi essa tela. Onde é que eu aperto? Sem poder apontar com o dedo, ele precisa achar as palavras.
+
+[pleased, lively voice] Então, guarda assim. Fazer junto numa chamada é ficar do mesmo lado que o seu filho, ajudando quem tá longe a entender o que ele quer contar.
+
+[confident, clear, unhurried voice] A sua parte é emprestar as mãos e avisar quando não entendeu. A parte dele é escolher as palavras e explicar.
+
+[warmly] E sabe como você percebe que deu certo? Quando ele para no meio e fala Peraí, vó, deixa eu explicar de outro jeito.
 ```
 
-## Parte 2. Ouvir também faz parte
+## Parte 2. Lê como se fosse o Léo
 
 **Clipe:** `video-a6-escuta`
 
-**Na tela:** No "Até agora, a gente falou de contar.", [na edição: Uma pessoa fala na chamada. A criança segura a própria novidade.] No "Criança costuma querer falar logo do que é dela.", [na edição: Helena passa a vez para a sala.] No "A avó começa a contar que também tirou uma amiga num sorteio.", [na edição: Segurar o quadro dentro do aparelho, sem encerrar a chamada.] No "Vó? Vó, tá me ouvindo?", [na edição: Dedé se aproxima do celular. Conexão volta.] No "Opa, voltou. Acho que a vó tava no meio da história, filho.", [na edição: Pai aponta a tela e espera.] No "O que você acha que o Dedé vai falar agora?", [na edição: Manter o rosto de Dedé em quadro. Não revelar a resposta. Pausa de 4 s após a fala.] No "Vó, repete? Eu só ouvi até a parte que você tirou a sua amiga.", [na edição: Reabrir a chamada. Dedé espera pela avó.] No "A avó conta que deu um vaso de planta pra amiga.", [na edição: Um vaso aparece na imagem da chamada. Dedé escuta.] No "Ela gostou, vó? Ela tem lugar pra pôr?", [na edição: Dedé se inclina para a tela, curioso.] No "Ele lembrou do último pedaço que ouviu, esperou e pediu pra avó continuar dali.", [na edição: Repetir apenas o trecho lembrado. Evitar dois rótulos simultâneos.] No "E aí vem a parte de que eu mais gosto.", [na edição: Voltar ao rosto do Dedé ouvindo. O vaso continua na tela.] No "E olha a ajuda do Júlio.", [na edição: O pai aponta a tela com a mão aberta e espera.] No "Agora, eu sei o que você pode estar pensando.", [na edição: Helena deixa a frase no ar. Uma chamada que termina em dois segundos.] No "Como foi a escola?", [na edição: Uma pergunta enorme sobre a mesa. Ela encolhe até virar uma cena.] No "Eu tenho três ideias pra você.", [na edição: Um sapato molhado perto da porta. Sem insistir em perguntas.] No "A segunda é a pessoa pedir uma ajuda pro seu filho.", [na edição: Duas cores na parede dentro da chamada. Depois uma ferramenta simples, sem ponta à mostra.] No "E a terceira é voltar num detalhe.", [na edição: Uma muda num copo e, depois, a planta crescida na tela da chamada.] No "Com um filho adolescente, vale o mesmo.", [na edição: Um filho mais velho mostra uma música na chamada. Manter Helena como narradora.] No "Então, guarda assim. Ouvir é guardar o que a outra pessoa disse e se interessar por aquilo.", [na edição: Rever o vaso na tela e o rosto do Dedé.] No "A sua parte é dar um motivo pra conversa e lembrar de onde ela parou.", [na edição: Júlio aponta a tela com a mão aberta. Dedé escuta.] No "E sabe como você percebe que deu certo?", [na edição: Helena sorri. O vaso de planta na tela.]
+**Na tela:** No "O segundo jeito é dar uma pista e esperar.", [na edição: Uma pia com louça ao fundo. Um celular chega pelo canto do quadro.] No "E quase sempre a confusão tem o mesmo motivo.", [na edição: Uma mensagem sem rosto. Depois, um áudio com um dedo apontando pra fora do quadro.] No "O Léo chamou o Dedé pra jogar aquela corrida.", [na edição: A conversa na tela, com a resposta curta.] No "Pai, o Léo perguntou se eu tô bravo com ele! Eu nem tô bravo!", [na edição: Dedé chega na cozinha com o celular na mão.] No "O Júlio tá lavando a louça, com as mãos cheias de espuma.", [na edição: Júlio na pia. Só vira o rosto.] No "Que pista você daria, sem dizer o que ele tem que escrever?", [na edição: A mensagem “Não vou.” em destaque. Pausa de 4 s após a fala.] No "Lê de novo, filho, como se você fosse o Léo.", [na edição: Júlio fala por cima do ombro, sem largar o prato.] No "E voltou pra espuma, porque ainda tinha muita panela.", [na edição: Júlio de costas, na pia. Dedé sai da cozinha.] No "Não vou... Ih, parece que eu briguei com ele!", [na edição: Só o Dedé em cena. Ele relê e franze a testa.] No "Eu só tô com dor de cabeça. Vou escrever isso!", [na edição: Só o Dedé em cena. Ele começa a escrever.] No "Pai, o Léo falou pra eu melhorar logo! Amanhã a gente joga.", [na edição: Dedé volta com o celular. Júlio enxuga o último prato.] No "Que bom, filho! E o que foi que você escreveu?", [na edição: Júlio vira pra ele, curioso.] No "Que eu tava com dor de cabeça e que amanhã eu jogo!", [na edição: A mensagem nova aparece inteira.] No "Olha o que o Júlio fez.", [na edição: A frase do pai em destaque. A pia ao lado.] No "O resto foi com o Dedé.", [na edição: As duas mensagens lado a lado. Depois, um caderno.] No "E a tela fez a parte dela.", [na edição: A mensagem parada na tela, sendo relida.] No "Agora, na correria, o mais fácil é ditar.", [na edição: O dedo do adulto escrevendo no lugar da criança.] No "Mas, Helena, eu não entendo nada do que eles escrevem.", [na edição: Helena com um celular cheio de figurinhas.] No "Tia, você vem amanhã? É aqui, ó!", [na edição: Debinha grava e aponta pro convite de papel.] No "Filha, escuta esse áudio como se você fosse a tia.", [na edição: Júlio passa com a vassoura e continua andando.] No "É aqui, ó... Ih! Ela não viu o convite!", [na edição: Só a Debinha em cena. Ela escuta e olha pro papel.] No "O Júlio nem sabia que convite era aquele.", [na edição: O áudio antigo some. Entra o novo, com um relógio e uma casa.] No "Na sua casa, fica assim.", [na edição: Um balão de fala e um áudio.] No "Depois, faz uma pergunta.", [na edição: As três perguntas, uma por vez.] No "E volta pro que você tava fazendo.", [na edição: Um relógio avança. A conversa volta mais tarde.] No "Tem também a criança que não conta nada.", [na edição: A avó na tela e um silêncio do outro lado.] No "Aí a sua pista vem antes da ligação.", [na edição: O vaso com a muda ao lado do telefone tocando.] No "Com um filho adolescente, que vive em grupo de mensagem, experimenta Se alguém de fora lesse isso, ia entender que é brincadeira?", [na edição: Um grupo com vários balões. Um deles fica em destaque.] No "Então, guarda assim. Dar uma pista numa conversa é convidar seu filho a ler ou escutar no lugar de quem vai receber.", [na edição: As duas mensagens do Dedé, lado a lado.] No "A sua parte é fazer uma pergunta e deixar com ele.", [na edição: As duas partes aparecem uma ao lado da outra.] No "E sabe como você percebe que deu certo?", [na edição: Terminar com a mensagem nova na tela.]
 
 **Fala para ElevenLabs:**
 ```text
-[confident, clear, unhurried voice] Até agora, a gente falou de contar. Só que metade da conversa é ouvir. E ouvir dá trabalho. Seu filho precisa segurar a vontade de falar, guardar o que a outra pessoa disse e pensar em cima daquilo.
+[warmly] O segundo jeito é dar uma pista e esperar. Na conversa pela tela, ele serve praquela hora em que seu filho vem te mostrar uma mensagem e você tá no meio de outra coisa.
 
-[interested, animated voice] Criança costuma querer falar logo do que é dela. Adulto também, né? Olha o que aconteceu naquela mesma ligação.
+[confident, clear, unhurried voice] E quase sempre a confusão tem o mesmo motivo. Numa mensagem, a pessoa não vê a cara de quem escreveu. No áudio, ela escuta a voz e não vê o que a gente tá apontando. Sempre falta um pedaço. A sua pista ajuda seu filho a achar esse pedaço.
 
-[interested, animated voice] A avó começa a contar que também tirou uma amiga num sorteio. O Dedé já quer falar do presente dele. Só que a imagem congela.
+[interested, animated voice] O Léo chamou o Dedé pra jogar aquela corrida. O Dedé respondeu Não vou. Só isso. Um minuto depois, chegou outra mensagem.
 
-[curious] Vó? Vó, tá me ouvindo?
+[thoughtful] Pai, o Léo perguntou se eu tô bravo com ele! Eu nem tô bravo!
 
-[warmly] Opa, voltou. Acho que a vó tava no meio da história, filho.
+[interested, animated voice] O Júlio tá lavando a louça, com as mãos cheias de espuma. Não dá pra pegar o celular nem pra sentar.
 
-[curious] O que você acha que o Dedé vai falar agora? [short pause]
+[curious] Que pista você daria, sem dizer o que ele tem que escrever? [short pause]
 
-[thoughtful] Vó, repete? Eu só ouvi até a parte que você tirou a sua amiga.
+[warmly] Lê de novo, filho, como se você fosse o Léo.
 
-[interested, animated voice] A avó conta que deu um vaso de planta pra amiga.
+[engaging, energetic, conversational voice] E voltou pra espuma, porque ainda tinha muita panela.
 
-[curious] Ela gostou, vó? Ela tem lugar pra pôr?
+[thoughtful] Não vou... Ih, parece que eu briguei com ele!
 
-[warmly] Ele lembrou do último pedaço que ouviu, esperou e pediu pra avó continuar dali. Lembra da memória de trabalho e daquele freio que ajuda a esperar a vez? Aqui dá pra ver os dois em ação.
+[thoughtful] Eu só tô com dor de cabeça. Vou escrever isso!
 
-[pleased, lively voice] E aí vem a parte de que eu mais gosto. Ela gostou, vó? O Dedé tava doido pra falar do presente dele e se interessou pela história da avó. Se colocar no lugar do outro também se aprende assim, numa conversa comum.
+[thoughtful] Pai, o Léo falou pra eu melhorar logo! Amanhã a gente joga.
 
-[interested, animated voice] E olha a ajuda do Júlio. Ele não mandou o filho ficar quieto. Só lembrou de onde a conversa tinha parado. A vó tava no meio da história. Foi uma pista, e o resto foi com o Dedé.
+[curious] Que bom, filho! E o que foi que você escreveu?
 
-[thoughtful] Agora, eu sei o que você pode estar pensando. Aqui em casa não rende assim, não. Alguém liga, pergunta como foi a escola, ele responde Foi boa e acabou a conversa. Isso é muito comum. E, muitas vezes, o problema tá na pergunta. Ela é grande demais.
+[thoughtful] Que eu tava com dor de cabeça e que amanhã eu jogo!
 
-[confident, clear, unhurried voice] Como foi a escola? é o dia inteiro dentro de uma pergunta. A criança não sabe por onde começar e responde a coisa mais curta. Fica bem mais fácil quando a conversa tem um motivo.
+[confident, clear, unhurried voice] Olha o que o Júlio fez. Disse uma frase só e voltou pra louça. Ele não ditou a mensagem. Mostrou de que lugar olhar.
 
-[interested, animated voice] Eu tenho três ideias pra você. A primeira é contar uma coisa sua, bem pequena. Hoje molhei o pé inteiro numa poça na saída. Você viu o tamanho daquela poça? Pode vir uma história, uma risada ou só um vi.
+[warmly] O resto foi com o Dedé. Ele se colocou no lugar do amigo, achou o que faltava e escreveu de novo. Lembra daquele freio que ajuda a pensar antes de agir, o controle inibitório? Reler antes de enviar é um treino e tanto. Na escola, é o que ele faz quando relê a redação como se fosse a professora.
 
-[interested, animated voice] A segunda é a pessoa pedir uma ajuda pro seu filho. A avó mostra duas cores e pergunta qual fica melhor na parede. O tio mostra uma ferramenta e pergunta Pra que você acha que serve isso?
+[interested, animated voice] E a tela fez a parte dela. Falou, já foi. Na mensagem, o que ele escreveu fica ali, e dá pra ler quantas vezes ele quiser.
 
-[interested, animated voice] E a terceira é voltar num detalhe. Combina com ele antes de ligar. Da última vez a vó tava plantando uma muda. Pergunta pra ela se pegou? Aí ele já entra na conversa querendo ouvir.
+[thoughtful] Agora, na correria, o mais fácil é ditar. Escreve assim. Oi, Léo, hoje não posso. Resolve a mensagem de hoje. Só que, na próxima, ele vai precisar de você outra vez.
 
-[warmly] Com um filho adolescente, vale o mesmo. Em vez de fala com a sua avó, experimenta a vó quer saber que música você tem escutado. Ele mostra uma, ela conta qual ouvia na idade dele. E, quando você vê, a ligação já dura meia hora.
+[warmly] Mas, Helena, eu não entendo nada do que eles escrevem. É figurinha, é abreviação. Nem precisa entender. A mesma pista serve pra qualquer recado. Olha a Debinha, mandando um áudio pra tia.
 
-[pleased, lively voice] Então, guarda assim. Ouvir é guardar o que a outra pessoa disse e se interessar por aquilo.
+[excited] Tia, você vem amanhã? É aqui, ó!
 
-[confident, clear, unhurried voice] A sua parte é dar um motivo pra conversa e lembrar de onde ela parou. A parte dele é escutar e perguntar.
+[warmly] Filha, escuta esse áudio como se você fosse a tia.
 
-[warmly] E sabe como você percebe que deu certo? Quando ele pergunta por um detalhe que a outra pessoa contou, sem ninguém pedir.
+[excited] É aqui, ó... Ih! Ela não viu o convite!
+
+[warmly] O Júlio nem sabia que convite era aquele. E a pista funcionou, porque a Debinha ouviu o próprio recado com os ouvidos da tia. Apagou e gravou de novo, com o lugar e a hora.
+
+[interested, animated voice] Na sua casa, fica assim. Quando ele vier te mostrar uma mensagem, pede pra ele ler em voz alta ou escutar de novo. Só isso já ajuda a perceber muita coisa.
+
+[interested, animated voice] Depois, faz uma pergunta. Se você recebesse isso, ia entender o quê? O que a pessoa não tá vendo? Será que ela sabe quem é o Pedro? Uma só já basta.
+
+[interested, animated voice] E volta pro que você tava fazendo. Mais tarde, você quer saber E aí, o que o Léo respondeu?
+
+[thoughtful] Tem também a criança que não conta nada. A avó pergunta como foi a escola, ela responde Foi boa e acabou a conversa. A pergunta é grande demais. É o dia inteiro ali dentro.
+
+[interested, animated voice] Aí a sua pista vem antes da ligação. Enquanto o telefone chama, você diz Da última vez, a vó tava plantando uma muda. Será que pegou? E pronto, ele já entra na conversa querendo saber.
+
+[warmly] Com um filho adolescente, que vive em grupo de mensagem, experimenta Se alguém de fora lesse isso, ia entender que é brincadeira? Ele mesmo percebe quando uma piada pode machucar.
+
+[pleased, lively voice] Então, guarda assim. Dar uma pista numa conversa é convidar seu filho a ler ou escutar no lugar de quem vai receber.
+
+[confident, clear, unhurried voice] A sua parte é fazer uma pergunta e deixar com ele. A parte dele é achar o que falta e decidir o que manda.
+
+[warmly] E sabe como você percebe que deu certo? Quando ele escreve uma mensagem, para, apaga e escreve de outro jeito, sem ninguém pedir.
 ```
 
-## Parte 3. Um recado do jeito dele
+## Parte 3. Quem pode ver essa foto?
 
 **Clipe:** `video-a6-audio`
 
-**Na tela:** No "Numa mensagem, a pessoa não vê a cara de quem escreveu.", [na edição: Uma mensagem escrita sem rosto e um áudio sem imagem, um por vez.] No "E aí a tela dá uma chance que a conversa ao vivo não dá.", [na edição: A onda do áudio volta ao começo. A mensagem espera sem ser enviada.] No "Olha o que aconteceu com o Dedé.", [na edição: Mensagem fictícia no celular do Dedé. Sem nome de aplicativo.] No "Pai, o Léo perguntou se eu tô bravo com ele. Eu nem tô bravo!", [na edição: Dedé mostra a tela ao pai, sem entender.] No "Lê de novo, como se você fosse o Léo. O que dá pra entender?", [na edição: Júlio não pega o aparelho. Espera.] No "E você, o que ia entender se recebesse só Não vou?", [na edição: Manter a mensagem em quadro. Sem resposta. Pausa de 4 s após a fala.] No "Ih... Parece que eu briguei com ele. Eu só tô com dor de cabeça!", [na edição: Dedé relê e muda de expressão.] No "Vou escrever isso pra ele.", [na edição: Dedé volta a digitar. A mensagem nova não fica legível.] No "Foi só o Dedé ler no lugar do Léo que ele mesmo achou o que faltava.", [na edição: Comparar a primeira mensagem com o rosto do Dedé na hora em que escreveu.] No "Pensar em como o outro vai receber é uma habilidade enorme.", [na edição: O dedo para antes de enviar. A mensagem continua ali, esperando.] No "Com um filho menor, dá pra fazer a mesma coisa com um áudio.", [na edição: Mostrar o rascunho pausado. Convite sem dados reais.] No "Antes de mandar, vocês escutam juntos, sem olhar pro papel.", [na edição: Virar de costas e escutar. Não simular envio. O trecho novo entra no fim.] No "Então, na sua casa, fica assim.", [na edição: Três momentos com a mesma mensagem. O dedo só envia no fim.] No "Você não precisa conferir tudo o que ele manda.", [na edição: Contato familiar conhecido. Sem mostrar conversa privada ou dados da escola.] No "Com foto, a pergunta muda um pouquinho.", [na edição: Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da atividade. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.] No "O desafio é mostrar essa foto da Debinha, com o tucano que ela desenhou, só pra quem estuda com ela.", [na edição: Tela real com a foto e as três escolhas de quem pode ver.] No "Todo mundo! Aí mais gente vê meu tucano!", [na edição: Debinha escolhe Todo mundo e confere.] No "O aplicativo não dá bronca.", [na edição: Tela real. A lista de quem vê ganha pessoas desconhecidas.] No "Ih, então não. Só a turma!", [na edição: Debinha troca a escolha. A lista fica só com a turma.] No "Depois vem outra foto.", [na edição: Tela real com o pedido do Dedé para não aparecer.] No "Eu tiro ele da foto, ué.", [na edição: Debinha protege o irmão. O desenho do tucano continua na foto.] No "Ela pensou em quem ia ver e respeitou o pedido do irmão.", [na edição: Rever as duas escolhas. Voltar a Helena.] No "E dá pra brincar disso em casa.", [na edição: Mostrar dois gatos amarelos. Só um está dentro de uma caixa. A criança escolhe esse em segredo. Sem envio.] No "Se ele disser É o gato amarelo e os dois forem amarelos, como é que você vai saber?", [na edição: Mostrar as duas opções e depois a diferença. Ouvir, revisar e testar sem revelar a escolha antes da resposta.] No "Então, guarda assim. Antes de mandar, ele lê ou escuta com os olhos e os ouvidos de quem vai receber.", [na edição: Rever a mensagem do Léo e o áudio da tia.] No "A sua parte é lembrar da pergunta.", [na edição: Júlio pergunta. Dedé relê.] No "E sabe como você percebe que deu certo?", [na edição: O dedo apaga e recomeça. Helena sorri.] No "Uma ligação pra avó parece uma coisa tão pequena, né?", [na edição: Voltar ao bolo, à avó e ao vaso. A tela fica pequena no quadro.] No "E quando ele faz uma pergunta e ninguém em casa sabe a resposta?", [na edição: Um avião de papel pousa ao lado do telefone desligado.] No "Agora, faça a atividade Quem tá do outro lado?", [na edição: Encerrar na prática da conversa.]
+**Na tela:** No "Agora, o terceiro jeito.", [na edição: Um relógio e um celular na mesa.] No "O que dá pra fazer é deixar ele treinar antes, numa atividade que orienta.", [na edição: Um envio que não volta. Depois, uma seta que volta pro começo.] No "Existem plataformas com atividades assim.", [na edição: Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da atividade. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.] No "A Debinha quer mostrar uma foto dela, com o tucano que desenhou, só pra quem estuda com ela.", [na edição: Tela real da atividade, sem nenhuma escolha feita.] No "Todo mundo! Aí mais gente vê meu tucano!", [na edição: Tela real. Debinha toca em Todo mundo.] No "Quem você acha que vai conseguir ver essa foto?", [na edição: Tela real. O botão Todo mundo marcado, antes do recado. Pausa de 4 s após a fala.] No "Repara no que a atividade fez.", [na edição: Tela real com o recado da atividade. Aproximar da lista de quem vê.] No "Gente que eu nem conheço? Então não. Só a turma!", [na edição: Tela real. A lista agora só tem a turma.] No "Depois vem outra foto, e agora o Dedé aparece junto.", [na edição: Tela real da segunda rodada, com o pedido do Dedé.] No "Eu tiro ele da foto, ué. O tucano fica!", [na edição: Tela real. A foto fica só com a Debinha e o desenho.] No "Reparou que o Júlio nem apareceu?", [na edição: Rever a primeira escolha e a última. Ao fundo, Júlio trabalha na mesa.] No "E como é que você escolhe?", [na edição: As três coisas, uma por vez.] No "E olha mais uma.", [na edição: Um escudo ao lado de um balão de conversa.] No "Na primeira vez, faz com ele.", [na edição: Os três momentos, um por vez.] No "Com um filho adolescente, deixa o aplicativo arrumado com ele.", [na edição: Uma tela de configurações, com duas escolhas feitas.] No "Daí em diante, a sua parte é acompanhar de longe.", [na edição: Helena fala de perto. Um celular descansa na mesa.] No "No fim do dia ou no fim de semana, puxa o assunto.", [na edição: Um calendário e um balão de conversa.] No "Então, guarda assim. Escolher uma atividade que orienta é deixar seu filho treinar antes, num lugar onde errar não machuca ninguém.", [na edição: A tela da atividade e uma estrela.] No "A sua parte é escolher bem, acompanhar de longe e querer saber.", [na edição: As duas partes aparecem lado a lado.] No "E sabe como você percebe que deu certo?", [na edição: Terminar com o celular na mão da criança, ainda sem enviar.] No "Agora olha os três jeitos juntos.", [na edição: Os três exemplos lado a lado.] No "Nos três, quem pensou em quem tava do outro lado foi o filho.", [na edição: Helena fala de perto.] No "E quando ele faz uma pergunta e ninguém em casa sabe a resposta?", [na edição: Terminar com um ponto de interrogação ao lado de um avião de papel.]
 
 **Fala para ElevenLabs:**
 ```text
-[confident, clear, unhurried voice] Numa mensagem, a pessoa não vê a cara de quem escreveu. No áudio, ela escuta a voz e não vê o que a gente tá apontando. Sempre falta um pedaço. Por isso, antes de mandar, vale fazer uma pergunta. Se eu recebesse isso, ia entender o quê?
+[warmly] Agora, o terceiro jeito. Um dia, seu filho vai mandar uma mensagem ou uma foto sem você por perto. E tudo bem, não dá mesmo pra ficar do lado toda hora.
 
-[interested, animated voice] E aí a tela dá uma chance que a conversa ao vivo não dá. Falou, já foi. Na mensagem, seu filho pode reler. No áudio, pode se escutar e gravar de novo, antes de a outra pessoa receber.
+[confident, clear, unhurried voice] O que dá pra fazer é deixar ele treinar antes, numa atividade que orienta. Na conversa de verdade, mandou, já foi. No treino, ele escolhe, vê o que aconteceu e tenta de outro jeito, sem nenhuma foto de verdade sair do celular.
 
-[warmly] Olha o que aconteceu com o Dedé. O Léo chamou ele pra jogar. Ele respondeu Não vou. Só isso. E mandou.
+[engaging, energetic, conversational voice] Existem plataformas com atividades assim. Olha essa aqui.
 
-[thoughtful] Pai, o Léo perguntou se eu tô bravo com ele. Eu nem tô bravo!
-
-[curious] Lê de novo, como se você fosse o Léo. O que dá pra entender?
-
-[curious] E você, o que ia entender se recebesse só Não vou? [short pause]
-
-[thoughtful] Ih... Parece que eu briguei com ele. Eu só tô com dor de cabeça!
-
-[thoughtful] Vou escrever isso pra ele.
-
-[warmly] Foi só o Dedé ler no lugar do Léo que ele mesmo achou o que faltava. O Júlio deu uma pista e o filho resolveu.
-
-[confident, clear, unhurried voice] Pensar em como o outro vai receber é uma habilidade enorme. E segurar o dedo antes de enviar é aquele freio de novo, o controle inibitório. Com um filho mais velho, que vive de mensagem, essa pergunta vale ouro.
-
-[interested, animated voice] Com um filho menor, dá pra fazer a mesma coisa com um áudio. Ele quer chamar a tia pra apresentação da escola. Grava Tia, você vem amanhã? É aqui, ó! e aponta pro convite.
-
-[warmly] Antes de mandar, vocês escutam juntos, sem olhar pro papel. Filho, será que a tia vai saber onde é? Ele percebe que apontou e que ela não viu. Aí decide o que falta e grava de novo.
-
-[interested, animated voice] Então, na sua casa, fica assim. Terminou de escrever ou de gravar, espera um pouquinho. Lê ou escuta como se fosse a outra pessoa. E só depois manda.
-
-[confident, clear, unhurried voice] Você não precisa conferir tudo o que ele manda. Basta ele aprender a se fazer essa pergunta. Com os pequenos, você escolhe com quem eles falam e acompanha. Com os maiores, pergunta se querem ajuda antes de entrar na conversa.
-
-[engaging, energetic, conversational voice] Com foto, a pergunta muda um pouquinho. Quem vai ver isso? E dá pra treinar numa atividade antes de acontecer de verdade. Olha essa aqui.
-
-[interested, animated voice] O desafio é mostrar essa foto da Debinha, com o tucano que ela desenhou, só pra quem estuda com ela. Tem três opções. Só ela, a turma ou todo mundo.
+[interested, animated voice] A Debinha quer mostrar uma foto dela, com o tucano que desenhou, só pra quem estuda com ela. Dá pra escolher entre só ela, a turma ou todo mundo.
 
 [excited] Todo mundo! Aí mais gente vê meu tucano!
 
-[confident, clear, unhurried voice] O aplicativo não dá bronca. Ele mostra que, com aquele botão, gente de fora também vê a foto.
+[curious] Quem você acha que vai conseguir ver essa foto? [short pause]
 
-[excited] Ih, então não. Só a turma!
+[confident, clear, unhurried voice] Repara no que a atividade fez. Mostrou quem ia ver a foto e avisou que, com aquele botão, gente de fora também vê. E deixou a Debinha escolher de novo.
 
-[interested, animated voice] Depois vem outra foto. Dessa vez o Dedé aparece junto, e ele pediu pra não ser mostrado. E agora?
+[excited] Gente que eu nem conheço? Então não. Só a turma!
 
-[excited] Eu tiro ele da foto, ué.
+[interested, animated voice] Depois vem outra foto, e agora o Dedé aparece junto. Só que ele pediu pra não ser mostrado.
 
-[warmly] Ela pensou em quem ia ver e respeitou o pedido do irmão. Tudo numa atividade, antes de ter uma foto de verdade na mão.
+[excited] Eu tiro ele da foto, ué. O tucano fica!
 
-[interested, animated voice] E dá pra brincar disso em casa. Mostra dois desenhos parecidos. Seu filho escolhe um em segredo e grava uma pista. Você tenta descobrir qual é, só de ouvir.
+[warmly] Reparou que o Júlio nem apareceu? A atividade mostrou o que ia acontecer, e a Debinha mudou de ideia sozinha. Pensou em quem ia ver e respeitou o pedido do irmão. É uma escolha que ela vai fazer muitas vezes na vida.
 
-[pleased, lively voice] Se ele disser É o gato amarelo e os dois forem amarelos, como é que você vai saber? Quando vê que as duas respostas servem, ele pode ouvir de novo e completar É o que tá dentro da caixa! Olha o tanto que ele precisou pensar em quem ia ouvir.
+[interested, animated voice] E como é que você escolhe? Começa pelo que ele já gosta de mandar. Foto, áudio, desenho. E faz uma rodada você mesmo, olhando aquelas três coisas. O que ele precisa descobrir, o que acontece quando ele erra e o que aparece quando ele pede ajuda.
 
-[pleased, lively voice] Então, guarda assim. Antes de mandar, ele lê ou escuta com os olhos e os ouvidos de quem vai receber.
+[confident, clear, unhurried voice] E olha mais uma. Treino bom não tem desconhecido do outro lado. Confere se o aplicativo não abre conversa com estranhos nem pede foto, telefone ou endereço.
 
-[confident, clear, unhurried voice] A sua parte é lembrar da pergunta. Se você recebesse isso, ia entender o quê? A parte dele é achar o que falta e decidir se manda.
+[warmly] Na primeira vez, faz com ele. Se ele é pequeno ou ainda não dá conta, continua por perto. Se já consegue, pode deixar seguir sozinho. Já na conversa de verdade, com os pequenos, é você que escolhe com quem eles falam.
 
-[warmly] E sabe como você percebe que deu certo? Quando ele apaga uma mensagem, pensa e escreve de outro jeito, sem ninguém pedir.
+[interested, animated voice] Com um filho adolescente, deixa o aplicativo arrumado com ele. Abram as configurações uma vez e escolham quem pode ver as fotos e quem pode mandar mensagem. Aquilo fica ali, ajudando a proteger, quando você não tá.
 
-[warmly] Uma ligação pra avó parece uma coisa tão pequena, né? E olha quanta coisa seu filho pode exercitar ali. Organizar as ideias, escutar, esperar a vez, pensar em quem tá do outro lado. E ainda fica mais perto de quem mora longe.
+[confident, clear, unhurried voice] Daí em diante, a sua parte é acompanhar de longe. É saber com quem ele conversa e querer ouvir as novidades.
 
-[engaging, energetic, conversational voice] E quando ele faz uma pergunta e ninguém em casa sabe a resposta? Na próxima aula, a gente vai aproveitar esse não sei pra pesquisar com ele.
+[interested, animated voice] No fim do dia ou no fim de semana, puxa o assunto. Quem te mandou a coisa mais engraçada hoje? E a foto do tucano, quem é que pôde ver? Teve alguma mensagem em que você pensou duas vezes? Quando você pergunta com gosto, ele conta até o que você não perguntou.
 
-[pleased, lively voice] Agora, faça a atividade Quem tá do outro lado?
+[pleased, lively voice] Então, guarda assim. Escolher uma atividade que orienta é deixar seu filho treinar antes, num lugar onde errar não machuca ninguém.
+
+[confident, clear, unhurried voice] A sua parte é escolher bem, acompanhar de longe e querer saber. A parte dele é pensar em quem vai receber e decidir.
+
+[warmly] E sabe como você percebe que deu certo? Quando ele vai mandar uma foto e pergunta antes Você deixa eu mostrar essa?
+
+[warmly] Agora olha os três jeitos juntos. Na chamada com a avó, o Júlio emprestou as mãos. Na mensagem pro Léo, ele deixou uma pista e voltou pra louça. Na foto do tucano, quem orientou foi a atividade, e a conversa ficou pra depois.
+
+[confident, clear, unhurried voice] Nos três, quem pensou em quem tava do outro lado foi o filho.
+
+[engaging, energetic, conversational voice] E quando ele faz uma pergunta e ninguém em casa sabe a resposta? Na próxima aula, a gente vai aproveitar esse não sei. Agora, faça a atividade Quem tá do outro lado?
 ```

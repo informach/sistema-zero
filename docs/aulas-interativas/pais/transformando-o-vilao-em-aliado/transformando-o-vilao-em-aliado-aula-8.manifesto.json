@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-a8-interesse",
-      "plannedVideo": "Título: Um assunto, três vontades\n\nEntender o que é criar, reconhecer de quem é a ideia e fazer um convite que deixa espaço pro filho inventar. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-8.roteiro.md, parte 1."
+      "plannedVideo": "Título: Quero fazer o gato sumir\n\nCriar do lado do filho como ajudante, emprestando as mãos e deixando a ideia com ele. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-8.roteiro.md, parte 1."
     },
     {
       "key": "video-a8-recado",
-      "plannedVideo": "Título: Um recado que dá pra testar\n\nEntender por que criar pra outra pessoa ajuda a pensar, experimentar uma solução e melhorar o que não ficou claro. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-8.roteiro.md, parte 2."
+      "plannedVideo": "Título: Por onde você entrava?\n\nDar uma pista que manda a ideia pro teste, sair e deixar o filho melhorar. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-8.roteiro.md, parte 2."
     },
     {
       "key": "video-a8-truque",
-      "plannedVideo": "Título: Um truque com o celular\n\nReconhecer o caminho que uma ideia faz até ficar boa, rever o resultado e manter a experiência privada. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-8.roteiro.md, parte 3."
+      "plannedVideo": "Título: O bichinho que entrou no jogo\n\nEscolher um programa que ensina a criar e deixa a ideia com o filho, acompanhar de longe e querer ver depois. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-8.roteiro.md, parte 3."
     },
     {
       "key": "pratica-a8",
@@ -48,15 +48,15 @@
       "key": "resumo-a8",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para experimentar em casa\n\nFaça um convite que abra a ideia, como “Que bicho você inventaria?” Quando ele mostrar, use de verdade e conte o que você entendeu. Quem decide o que muda é ele."
+        "markdown": "## Para experimentar em casa\n\nQuando ele quiser criar, seja o ajudante e pergunte “Como você quer?” Se ele vier perguntar se ficou bom, diga com quem dá pra testar. E, se ele criar com um programa, no fim do dia peça pra ver."
       }
     }
   ],
   "sections": [
     {
       "key": "interesse",
-      "title": "Um assunto, três vontades",
-      "objective": "Entender o que é criar, reconhecer de quem é a ideia e fazer um convite que deixa espaço pro filho inventar.",
+      "title": "Quero fazer o gato sumir",
+      "objective": "Criar do lado do filho como ajudante, emprestando as mãos e deixando a ideia com ele.",
       "intent": "explanation",
       "blockKeys": ["video-a8-interesse"],
       "workspaceKey": null,
@@ -69,8 +69,8 @@
     },
     {
       "key": "recado",
-      "title": "Um recado que dá pra testar",
-      "objective": "Entender por que criar pra outra pessoa ajuda a pensar, experimentar uma solução e melhorar o que não ficou claro.",
+      "title": "Por onde você entrava?",
+      "objective": "Dar uma pista que manda a ideia pro teste, sair e deixar o filho melhorar.",
       "intent": "explanation",
       "blockKeys": ["video-a8-recado"],
       "workspaceKey": null,
@@ -83,8 +83,8 @@
     },
     {
       "key": "truque",
-      "title": "Um truque com o celular",
-      "objective": "Reconhecer o caminho que uma ideia faz até ficar boa, rever o resultado e manter a experiência privada.",
+      "title": "O bichinho que entrou no jogo",
+      "objective": "Escolher um programa que ensina a criar e deixa a ideia com o filho, acompanhar de longe e querer ver depois.",
       "intent": "explanation",
       "blockKeys": ["video-a8-truque", "pratica-a8", "plano-a8", "resumo-a8"],
       "workspaceKey": null,

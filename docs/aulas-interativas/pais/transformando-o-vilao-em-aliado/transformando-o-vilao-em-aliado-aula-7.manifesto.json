@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-a7-palpite",
-      "plannedVideo": "Título: Qual vai mais longe?\n\nEntender por que uma boa pesquisa começa na pergunta e ajudar o filho a descobrir o que ele quer saber. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-7.roteiro.md, parte 1."
+      "plannedVideo": "Título: Não sei, vamos ver?\n\nPesquisar e testar do lado do filho, sem entregar a resposta. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-7.roteiro.md, parte 1."
     },
     {
       "key": "video-a7-fontes",
-      "plannedVideo": "Título: Quem mostrou e como sabe?\n\nAprender três perguntas para comparar o que cada fonte mostra, sem acreditar em tudo nem desconfiar de tudo. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-7.roteiro.md, parte 2."
+      "plannedVideo": "Título: E o outro, foi até onde?\n\nDar uma pista quando o filho já chegou com uma resposta, mesmo sem entender do assunto. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-7.roteiro.md, parte 2."
     },
     {
       "key": "video-a7-testar",
-      "plannedVideo": "Título: Hora de conferir\n\nTestar o palpite, explicar a conclusão com as próprias palavras e usar a inteligência artificial como ajuda. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-7.roteiro.md, parte 3."
+      "plannedVideo": "Título: O que o tucano come?\n\nEscolher uma atividade de pesquisa que orienta, acompanhar de longe e conversar depois sobre o que o filho descobriu. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-7.roteiro.md, parte 3."
     },
     {
       "key": "pratica-a7",
@@ -48,15 +48,15 @@
       "key": "resumo-a7",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para experimentar em casa\n\nQuando ele trouxer uma resposta, façam três perguntas. Quem tá dizendo isso? O que essa pessoa mostrou? O que ainda falta saber? No fim, peça “Me explica do seu jeito?”"
+        "markdown": "## Para experimentar em casa\n\nCom tempo, fale “não sei, vamos ver?” e procurem juntos. Na correria, faça uma pergunta e saia. Quem tá dizendo isso? O que essa pessoa mostrou? O que ainda falta saber? Quando ele pesquisar sozinho, depois peça pra ele te contar o que descobriu."
       }
     }
   ],
   "sections": [
     {
       "key": "palpite",
-      "title": "Qual vai mais longe?",
-      "objective": "Entender por que uma boa pesquisa começa na pergunta e ajudar o filho a descobrir o que ele quer saber.",
+      "title": "Não sei, vamos ver?",
+      "objective": "Pesquisar e testar do lado do filho, sem entregar a resposta.",
       "intent": "explanation",
       "blockKeys": ["video-a7-palpite"],
       "workspaceKey": null,
@@ -69,8 +69,8 @@
     },
     {
       "key": "fontes",
-      "title": "Quem mostrou e como sabe?",
-      "objective": "Aprender três perguntas para comparar o que cada fonte mostra, sem acreditar em tudo nem desconfiar de tudo.",
+      "title": "E o outro, foi até onde?",
+      "objective": "Dar uma pista quando o filho já chegou com uma resposta, mesmo sem entender do assunto.",
       "intent": "explanation",
       "blockKeys": ["video-a7-fontes"],
       "workspaceKey": null,
@@ -83,8 +83,8 @@
     },
     {
       "key": "testar",
-      "title": "Hora de conferir",
-      "objective": "Testar o palpite, explicar a conclusão com as próprias palavras e usar a inteligência artificial como ajuda.",
+      "title": "O que o tucano come?",
+      "objective": "Escolher uma atividade de pesquisa que orienta, acompanhar de longe e conversar depois sobre o que o filho descobriu.",
       "intent": "explanation",
       "blockKeys": ["video-a7-testar", "pratica-a7", "plano-a7", "resumo-a7"],
       "workspaceKey": null,

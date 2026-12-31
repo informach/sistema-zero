@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-a9-filhote",
-      "plannedVideo": "Título: A ideia nasceu de um interesse\n\nEntender por que criar um jogo faz a criança pensar em quem vai jogar e descobrir, jogando, o que a regra deixou de fora. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-9.roteiro.md, parte 1."
+      "plannedVideo": "Título: Pai, acha o filhote!\n\nJogar de verdade o jogo que o filho inventou e trocar de lugar com ele. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-9.roteiro.md, parte 1."
     },
     {
       "key": "video-a9-pistas",
-      "plannedVideo": "Título: Mudar uma coisa e conferir\n\nPrever, testar, encontrar o problema e corrigir uma pista. Entender por que vale testar mais de uma vez. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-9.roteiro.md, parte 2."
+      "plannedVideo": "Título: Em qual ilha o avião pousou?\n\nJogar uma vez, contar a dúvida como pista e deixar o filho consertar o jogo. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-9.roteiro.md, parte 2."
     },
     {
       "key": "video-a9-instrucoes",
-      "plannedVideo": "Título: O que a tela acrescenta?\n\nEntender o que é programar, experimentar o ciclo de criação e reconhecer uma atividade que orienta bem. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-9.roteiro.md, parte 3."
+      "plannedVideo": "Título: O passarinho que sumiu\n\nEscolher uma aula que ensina a fazer jogos, acompanhar de longe e ser o primeiro a jogar. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-9.roteiro.md, parte 3."
     },
     {
       "key": "pratica-a9",
@@ -48,15 +48,15 @@
       "key": "resumo-a9",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para experimentar em casa\n\nJogue do jeito que ele explicou e conte a sua dúvida em voz alta. Se a pista servir pra dois lugares, espere. Quem conserta a regra é ele."
+        "markdown": "## Para experimentar em casa\n\nJogue do jeito que ele explicou. Só tem um minuto? Conte onde ficou na dúvida e deixe com ele. E, se uma aula ensinar seu filho a fazer um jogo, seja o primeiro a jogar."
       }
     }
   ],
   "sections": [
     {
       "key": "filhote",
-      "title": "A ideia nasceu de um interesse",
-      "objective": "Entender por que criar um jogo faz a criança pensar em quem vai jogar e descobrir, jogando, o que a regra deixou de fora.",
+      "title": "Pai, acha o filhote!",
+      "objective": "Jogar de verdade o jogo que o filho inventou e trocar de lugar com ele.",
       "intent": "explanation",
       "blockKeys": ["video-a9-filhote"],
       "workspaceKey": null,
@@ -69,8 +69,8 @@
     },
     {
       "key": "pistas",
-      "title": "Mudar uma coisa e conferir",
-      "objective": "Prever, testar, encontrar o problema e corrigir uma pista. Entender por que vale testar mais de uma vez.",
+      "title": "Em qual ilha o avião pousou?",
+      "objective": "Jogar uma vez, contar a dúvida como pista e deixar o filho consertar o jogo.",
       "intent": "explanation",
       "blockKeys": ["video-a9-pistas"],
       "workspaceKey": null,
@@ -83,8 +83,8 @@
     },
     {
       "key": "instrucoes",
-      "title": "O que a tela acrescenta?",
-      "objective": "Entender o que é programar, experimentar o ciclo de criação e reconhecer uma atividade que orienta bem.",
+      "title": "O passarinho que sumiu",
+      "objective": "Escolher uma aula que ensina a fazer jogos, acompanhar de longe e ser o primeiro a jogar.",
       "intent": "explanation",
       "blockKeys": ["video-a9-instrucoes", "pratica-a9", "plano-a9", "resumo-a9"],
       "workspaceKey": null,

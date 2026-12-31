@@ -29,11 +29,11 @@ As falas das aulas 1 e 2 ficaram como foram aprovadas. A aula 3 foi aprovada com
 * Os exemplos do aplicativo aparecem pela marca e pelas telas reais. A fala não diz de quem é o aplicativo.
 * Aula 4. Assistir junto, deixar uma pista rápida e ouvir depois, escolher um vídeo que ensina e pedir a explicação.
 * Aula 5. Um jeito em cada vídeo. Jogar junto, dar uma pista entre as rodadas e escolher um jogo que orienta. Tem saída pra quem não gosta de jogar e pra quem não entende de jogo. A conversa com um estranho ficou no fim.
-* Aula 6. Contar pra quem não viu, ouvir e ler o recado no lugar do outro.
-* Aula 7. Começar pela pergunta, conferir quem mostrou e usar a inteligência artificial sem entregar a parte de pensar.
-* Aula 8. Separar o que é criar, dar um destino pra ideia e melhorar uma coisa por vez.
-* Aula 9. Inventar uma pista, testar a regra e reconhecer uma boa aula.
-* Aula 10. As cinco perguntas do plano, três tardes em que o plano muda e a primeira semana.
+* Aula 6. Um jeito em cada vídeo. Ensinar a avó numa chamada, ler como se fosse o amigo e treinar quem pode ver uma foto.
+* Aula 7. Um jeito em cada vídeo. Testar junto sem saber a resposta, perguntar do que não apareceu e treinar a busca. A inteligência artificial entra com o pedido trocado.
+* Aula 8. Um jeito em cada vídeo. Ser o ajudante, mandar a ideia pro teste e escolher um programa que ensina a criar.
+* Aula 9. Um jeito em cada vídeo. Jogar de verdade, contar a dúvida e escolher uma aula de criar jogos.
+* Aula 10. Um tipo de dia em cada vídeo. O dia com tempo, o dia corrido e o dia em que não dá pra parar, com a primeira semana.
 
 A apostila passou a ter um capítulo por aula, com quadrinhos, passos, exemplos por idade e resumo. Duas leituras independentes, uma das falas e outra das páginas, apontaram o que ainda confundia. Os acertos entraram nas falas, nos desenhos e nas páginas.
 
@@ -65,7 +65,7 @@ Uma pessoa sozinha consegue testar o mapa pela leitura simulada. No modo com con
 
 ## Conferência local
 
-As verificações desta edição cobrem dez roteiros, 28 partes, dez práticas, a ordem de falas e âncoras, a separação de vozes, as pausas, a retomada no player e o certificado no fim da aula 10. O ensaio e as práticas têm verificações nas larguras de 320, 390, 768 e 1280 px. O PDF tem 106 páginas, 30 campos e 103 links no índice. O caderno digital reconhece a edição anterior das anotações e mantém as fichas novas vazias ao importar.
+As verificações desta edição cobrem dez roteiros, 28 partes, dez práticas, a ordem de falas e âncoras, a separação de vozes, as pausas, a retomada no player e o certificado no fim da aula 10. O ensaio e as práticas têm verificações nas larguras de 320, 390, 768 e 1280 px. O PDF tem 117 páginas, 30 campos e 114 links no índice. O caderno digital reconhece a edição anterior das anotações e mantém as fichas novas vazias ao importar.
 
 ## Dois resultados a verificar com as famílias
 

@@ -4,169 +4,217 @@
 
 Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com Dedé e Debinha em flat 2D. Helena conduz a observação e explica o que mudou. Cada personagem fala com a própria voz. O texto integral guia a montagem. Grave por personagem, seguindo os turnos, as pausas e a câmera no [storyboard](producao-flat2d/aula-7.storyboard.md).
 
-## Parte 1. Qual vai mais longe?
+## Parte 1. Não sei, vamos ver?
 
 **Clipe:** `video-a7-palpite`
 
-**Na tela:** No "Hoje, qualquer pergunta tem resposta em dois segundos.", [na edição: Muitas respostas aparecem de uma vez, ilegíveis. Depois só uma fica.] No "E ninguém nasce sabendo fazer isso.", [na edição: Três momentos, um por vez. Uma pergunta, uma busca, uma conferência.] No "Antes de procurar, ele precisa saber o que quer descobrir.", [na edição: Uma pergunta enorme traz uma pilha de páginas. Uma pergunta pequena traz três.] No "O Dedé gosta de avião de verdade e de avião de papel também.", [na edição: Modelo amarelo de bico fino e azul de asa larga. Folhas de mesmo tamanho.] No "Pai, qual desses dois é melhor?", [na edição: Dedé segura os aviões um ao lado do outro.] No "Melhor pra quê? Pra dar volta ou pra ir lá no fim do corredor?", [na edição: Pai olha a área livre, sem pessoas no trajeto.] No "Pra ir mais longe! Acho que é esse fininho aqui. Vamos ver se tem vídeo?", [na edição: Dedé escolhe o amarelo. Mostrar que ainda é um palpite.] No "Repara como a pergunta mudou.", [na edição: Trocar a busca genérica por uma pergunta de distância.] No "Essa é a primeira ajuda.", [na edição: Uma folha de escola com um tema enorme. O tema encolhe até virar uma pergunta.] No "E o palpite é importante.", [na edição: O avião amarelo com um ponto de interrogação ao lado.] No "O que você procuraria num vídeo pra saber se o palpite dele faz sentido?", [na edição: Sem mostrar os resultados. Pausa de 4 s após a fala.] No "Eu ia querer ver os dois modelos voando e até onde cada um chegou.", [na edição: Adulto e filho escolhem as palavras. Sem navegação real, conta ou dados da criança.] No "Escolher as palavras da busca também se treina.", [na edição: Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da atividade. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.] No "A pergunta é O que o tucano come?", [na edição: Tela real da busca com as palavras tucano, arara, comida e ninho.] No "Tucano... e comida!", [na edição: Debinha escolhe as duas palavras e aperta em Buscar.] No "Aparece uma página só, sobre o que ela queria saber.", [na edição: Tela real com o resultado e a página aberta. A resposta continua por marcar.] No "Então, quando seu filho aparecer com uma dúvida, experimenta assim.", [na edição: O filho pensa antes de mexer no aparelho.] No "Depois, pede um palpite.", [na edição: O palpite fica anotado. As palavras entram uma a uma na busca.] No "Só toma cuidado pra não responder antes.", [na edição: O adulto segura a resposta. O filho continua com os dois aviões na mão.] No "Com um filho mais velho, isso salva trabalho de escola.", [na edição: Um tema enorme encolhe até virar uma dúvida. Manter Helena como narradora.] No "Então, guarda assim. Uma pesquisa começa quando seu filho descobre o que quer saber.", [na edição: Rever a pergunta que mudou, com os dois aviões.] No "A sua parte é devolver uma pergunta e pedir um palpite.", [na edição: Júlio pergunta. Dedé escolhe o avião.] No "E sabe como você percebe que deu certo?", [na edição: Helena sorri. Uma página é deixada de lado.]
+**Na tela:** No "Hoje, qualquer pergunta tem resposta em dois segundos.", [na edição: Várias respostas aparecem ao mesmo tempo em volta de um celular.] No "O difícil é descobrir se ela faz sentido.", [na edição: As respostas somem. Fica só um ponto de interrogação.] No "O primeiro jeito é fazer junto.", [na edição: Pai e filho olham pra mesma tela, do mesmo lado.] No "E o melhor assunto é uma curiosidade que ele já tem.", [na edição: Um avião de papel cruza o quadro.] No "O Dedé dobrou dois aviões de papel.", [na edição: Os dois aviões na mão, um amarelo e um azul.] No "Pai, qual desses dois é melhor?", [na edição: Dedé mostra os dois aviões.] No "Não sei, filho. Melhor pra quê?", [na edição: Júlio pega um deles e olha de lado.] No "Pra ir mais longe! Eu acho que é o fininho.", [na edição: Dedé levanta o avião amarelo.] No "E eu acho que é o de asa larga. Como é que a gente descobre?", [na edição: Júlio levanta o avião azul.] No "E você, por onde começaria com o seu filho?", [na edição: Os dois aviões lado a lado. Nenhum resultado. Pausa de 4 s após a fala.] No "Vamos ver se tem na internet!", [na edição: Dedé corre pro tablet.] No "Boa! Que palavras a gente escreve?", [na edição: Júlio senta do lado. O tablet fica com o filho.] No "Avião de papel, longe.", [na edição: As três palavras entram na busca.] No "Apareceu de tudo. Avião de verdade, desenho pra colorir, até uma música.", [na edição: Resultados fictícios, desenhados, que não respondem à pergunta.] No "Ih, pai. Faltou falar da asa e do bico!", [na edição: Dedé volta pra busca e completa as palavras.] No "Aí melhorou. Só que uma pessoa dizia que o fininho ganha, e outra dizia que quem ganha é o de asa larga.", [na edição: Duas páginas fictícias, uma com cada avião.] No "Então vamos testar os nossos!", [na edição: Dedé já sai correndo com os aviões.] No "Foram pro corredor. O Dedé lançava, e o Júlio marcava no chão onde o avião caía.", [na edição: As marcas aparecem no chão, uma por vez.] No "O fininho ganhou a primeira! Eu falei!", [na edição: A marca amarela aparece na frente.] No "E nas outras duas, quem foi mais longe?", [na edição: Júlio aponta pras marcas.] No "O de asa larga... Ih, foi o seu, pai!", [na edição: Dedé olha as marcas azuis e ri.] No "Repara no Júlio. Ele falou não sei, deu o palpite dele e procurou junto.", [na edição: Duas colunas, a do pai e a do filho.] No "E o Dedé? Viu que a busca tava ruim, trocou as palavras e, quando olhou as marcas no chão, mudou de ideia.", [na edição: O palpite antigo e as marcas, lado a lado.] No "E a tela fez a parte dela.", [na edição: O tablet de um lado e o corredor do outro.] No "Agora imagina o Júlio falando É o de asa larga, filho, eu já sei.", [na edição: O pai responde e os aviões ficam parados na mesa.] No "Não sei, vamos ver?", [na edição: Os aviões voltam a voar.] No "Primeiro, devolve a pergunta.", [na edição: Dois balões, um com cada palpite.] No "Depois, escolham juntos as palavras da busca.", [na edição: A busca com um espaço em branco.] No "E, sempre que der, confere com as mãos.", [na edição: Marcas no chão. Depois, uma página ao lado da outra.] No "E se você chegou do trabalho sem cabeça nenhuma pra isso?", [na edição: O filho com o tablet. O adulto sentado do lado, com uma xícara.] No "E pode ser rapidinho.", [na edição: Um gelo num copo com água e outro num prato.] No "Com um filho mais velho, pesquisem uma coisa que a casa vai decidir.", [na edição: Duas telas lado a lado, com listas diferentes.] No "Então, guarda assim. Pesquisar junto é trocar a resposta pronta por não sei, vamos ver?", [na edição: Os dois aviões e a busca.] No "A sua parte é dar o seu palpite e procurar do lado dele.", [na edição: As duas partes aparecem lado a lado.] No "E sabe como você percebe que deu certo?", [na edição: Terminar com o filho apontando pra tela.]
 
 **Fala para ElevenLabs:**
 ```text
-[warmly] Hoje, qualquer pergunta tem resposta em dois segundos. É só digitar. O difícil é outra coisa. Descobrir se aquela resposta faz sentido.
+[warmly] Hoje, qualquer pergunta tem resposta em dois segundos. Seu filho digita, fala com o celular, pergunta pra inteligência artificial e pronto. Resposta não falta.
 
-[interested, animated voice] E ninguém nasce sabendo fazer isso. Seu filho aprende praticando, com as perguntas que ele já faz. Hoje a gente vai ver três momentos de uma pesquisa. Antes, durante e depois. Vamos começar pelo antes.
+[confident, clear, unhurried voice] O difícil é descobrir se ela faz sentido. E isso dá pra treinar em casa, com uma pergunta boba, num sábado de manhã.
 
-[confident, clear, unhurried voice] Antes de procurar, ele precisa saber o que quer descobrir. Parece óbvio, né? Só que uma pergunta grande demais traz um monte de resposta que não serve. Quanto mais clara a pergunta, mais fácil saber se a resposta presta.
+[interested, animated voice] O primeiro jeito é fazer junto. Numa pesquisa, isso quer dizer que os dois procuram a mesma resposta. Você não vai dar aula. Vai procurar do lado dele.
 
-[warmly] O Dedé gosta de avião de verdade e de avião de papel também. Hoje ele e o Júlio fizeram dois com folhas iguais. Um ficou com o bico fino. O outro, com a asa bem larga.
+[warmly] E o melhor assunto é uma curiosidade que ele já tem. Na casa do Dedé, adivinha? Avião.
+
+[interested, animated voice] O Dedé dobrou dois aviões de papel. Um tem o bico bem fininho. O outro tem a asa larga.
 
 [curious] Pai, qual desses dois é melhor?
 
-[curious] Melhor pra quê? Pra dar volta ou pra ir lá no fim do corredor?
+[curious] Não sei, filho. Melhor pra quê?
 
-[curious] Pra ir mais longe! Acho que é esse fininho aqui. Vamos ver se tem vídeo?
+[thoughtful] Pra ir mais longe! Eu acho que é o fininho.
 
-[interested, animated voice] Repara como a pergunta mudou. Se eu digitar melhor avião de papel, posso encontrar até um que faz pirueta. O Dedé quer saber qual vai mais longe. E já tem um palpite.
+[curious] E eu acho que é o de asa larga. Como é que a gente descobre?
 
-[confident, clear, unhurried voice] Essa é a primeira ajuda. O Júlio não respondeu. Ele devolveu uma pergunta, e foi ela que ajudou o filho a descobrir o que queria saber. Serve pra trabalho da escola também. Falar sobre os animais é enorme. O que a coruja faz de noite? já dá pra procurar.
+[curious] E você, por onde começaria com o seu filho? [short pause]
 
-[warmly] E o palpite é importante. Quem já deu um palpite procura com vontade de saber se acertou. Pesquisar vira quase uma aposta.
+[thoughtful] Vamos ver se tem na internet!
 
-[curious] O que você procuraria num vídeo pra saber se o palpite dele faz sentido? [short pause]
+[curious] Boa! Que palavras a gente escreve?
 
-[pleased, lively voice] Eu ia querer ver os dois modelos voando e até onde cada um chegou. Com essa ideia na cabeça, já dá pra pensar nas palavras da busca. Avião de papel, asa larga, bico fino, distância.
+[thoughtful] Avião de papel, longe.
 
-[engaging, energetic, conversational voice] Escolher as palavras da busca também se treina. Existe atividade feita só pra isso. Olha essa.
+[interested, animated voice] Apareceu de tudo. Avião de verdade, desenho pra colorir, até uma música. Nada do que eles queriam.
 
-[interested, animated voice] A pergunta é O que o tucano come? E a Debinha só pode escolher duas palavras.
+[thoughtful] Ih, pai. Faltou falar da asa e do bico!
 
-[excited] Tucano... e comida!
+[interested, animated voice] Aí melhorou. Só que uma pessoa dizia que o fininho ganha, e outra dizia que quem ganha é o de asa larga. E agora?
 
-[confident, clear, unhurried voice] Aparece uma página só, sobre o que ela queria saber. Ela abre, lê e marca a resposta que encontrou ali. Se escolher arara ou ninho, vem outra coisa, e ela mesma percebe que não respondeu a pergunta.
+[thoughtful] Então vamos testar os nossos!
 
-[interested, animated voice] Então, quando seu filho aparecer com uma dúvida, experimenta assim. Primeiro, devolve com uma pergunta. Você quer saber isso pra quê? ou O que exatamente você quer descobrir?
+[interested, animated voice] Foram pro corredor. O Dedé lançava, e o Júlio marcava no chão onde o avião caía. Três vezes cada um, saindo da mesma linha.
 
-[interested, animated voice] Depois, pede um palpite. O que você acha que vai dar? E aí escolham as palavras juntos. Com uma criança pequena, quem digita e escolhe o que abrir é você. Com uma maior, ela escolhe e você acompanha.
+[thoughtful] O fininho ganhou a primeira! Eu falei!
 
-[thoughtful] Só toma cuidado pra não responder antes. A gente quer ajudar e já solta É o de bico fino, eu acho. Aí a pesquisa acaba antes de começar.
+[curious] E nas outras duas, quem foi mais longe?
 
-[warmly] Com um filho mais velho, isso salva trabalho de escola. Se o tema é energia solar, pergunta O que você ainda não sabe sobre isso? Ele pode querer saber se funciona em dia de chuva. Pronto, agora ele tem o que procurar.
+[thoughtful] O de asa larga... Ih, foi o seu, pai!
 
-[pleased, lively voice] Então, guarda assim. Uma pesquisa começa quando seu filho descobre o que quer saber.
+[confident, clear, unhurried voice] Repara no Júlio. Ele falou não sei, deu o palpite dele e procurou junto. Em nenhum momento pegou o tablet pra resolver.
 
-[confident, clear, unhurried voice] A sua parte é devolver uma pergunta e pedir um palpite. A parte dele é dizer o que quer descobrir.
+[warmly] E o Dedé? Viu que a busca tava ruim, trocou as palavras e, quando olhou as marcas no chão, mudou de ideia. Lembra da flexibilidade cognitiva? É ela. Na escola, é o que ele precisa pra fazer uma experiência de Ciências ou corrigir uma conta que não bateu.
+
+[interested, animated voice] E a tela fez a parte dela. Trouxe ideias de gente que eles nem conheciam. Quem conferiu foram os dois, ali no corredor.
+
+[thoughtful] Agora imagina o Júlio falando É o de asa larga, filho, eu já sei. Ele até acertava. Só que a pesquisa acabava ali, e o Dedé não aprendia a descobrir nada.
+
+[confident, clear, unhurried voice] Não sei, vamos ver? parece pouca coisa. E é essa frase que faz seu filho procurar.
+
+[interested, animated voice] Primeiro, devolve a pergunta. O que exatamente você quer descobrir? E cada um dá um palpite. Quem arrisca um palpite procura com vontade de saber se acertou.
+
+[interested, animated voice] Depois, escolham juntos as palavras da busca. Se vier coisa demais, pergunta Que palavra tá faltando? Com os pequenos, quem digita é você.
+
+[interested, animated voice] E, sempre que der, confere com as mãos. Testa, mede, experimenta. Se não der pra testar, procurem mais alguém que explique a mesma coisa.
+
+[warmly] E se você chegou do trabalho sem cabeça nenhuma pra isso? Deixa ele no comando. Você só senta do lado e vai fazendo pergunta. Por que você escolheu essa página? O que você acha que vai dar? Ele pesquisa e você faz companhia.
+
+[interested, animated voice] E pode ser rapidinho. Será que o gelo derrete mais depressa na água ou no prato? Dois palpites, uma busca, dois gelinhos, e pronto.
+
+[interested, animated voice] Com um filho mais velho, pesquisem uma coisa que a casa vai decidir. Que celular vale a pena? Qual é o melhor caminho pro passeio? Ele procura de um lado, você procura do outro, e depois vocês comparam.
+
+[pleased, lively voice] Então, guarda assim. Pesquisar junto é trocar a resposta pronta por não sei, vamos ver?
+
+[confident, clear, unhurried voice] A sua parte é dar o seu palpite e procurar do lado dele. A parte dele é dizer o que quer saber, escolher as palavras e conferir.
 
 [warmly] E sabe como você percebe que deu certo? Quando ele olha um resultado e fala Não, não é isso que eu quero saber.
 ```
 
-## Parte 2. Quem mostrou e como sabe?
+## Parte 2. E o outro, foi até onde?
 
 **Clipe:** `video-a7-fontes`
 
-**Na tela:** No "Agora vem o durante.", [na edição: De um lado, uma pessoa que só fala. Do outro, uma pessoa com uma régua no chão.] No "Seu filho não precisa desconfiar de tudo.", [na edição: Helena em quadro.] No "Eles acharam dois resultados.", [na edição: Exemplo fictício. Marcar molde à venda. Apenas o amarelo voa.] No "Viu, pai? Falei que era o fininho!", [na edição: Dedé aponta a chegada.] No "Foi longe mesmo! E o de asa larga foi até onde?", [na edição: Júlio aguarda sem corrigir.] No "Ih, esse ele nem jogou.", [na edição: Voltar à mesa. Azul continua parado.] No "O vídeo mostra que o avião de bico fino foi longe.", [na edição: Manter separados autor, interesse e demonstração.] No "Agora olha o segundo resultado.", [na edição: Exemplo didático. Uma linha comum, régua de zero a quatro, amarelo no quatro e azul no três.] No "Agora dá pra dizer que o de bico fino sempre vai mais longe?", [na edição: Repetir o registro sem marcar resposta. Pausa de 5 s após a fala.] No "Dá pra dizer que, nessa tentativa, o de bico fino foi mais longe.", [na edição: Enquadrar a expressão nessa tentativa. Voltar às duas folhas da casa.] No "São três perguntas que cabem em qualquer pesquisa.", [na edição: Revelar uma pergunta por vez, apontando para o vendedor, a régua e o espaço vazio.] No "Testa com os dois vídeos.", [na edição: As três perguntas passam pelos dois vídeos, um por vez, sem legenda extra.] No "Com essas perguntas, seu filho exercita a análise e o pensamento crítico.", [na edição: Uma experiência, um livro antigo e uma notícia sem texto legível, um por vez.] No "E olha como aconteceu.", [na edição: Repetir a alegria de Dedé. O pai segura a crítica.] No "Ele só perguntou do outro avião.", [na edição: Dedé procura o avião azul no vídeo e não encontra.] No "Com um filho mais velho, usa as notícias que chegam no grupo da família.", [na edição: Mensagem fictícia no celular do adulto. Um filho mais velho procura outra fonte. Manter Helena como narradora.] No "Então, guarda assim. Conferir uma resposta é descobrir quem disse, o que mostrou e o que ainda falta.", [na edição: Rever o vendedor, a régua e o espaço vazio.] No "A sua parte é fazer a pergunta sem dar o veredito.", [na edição: Júlio pergunta. Dedé aponta.] No "E sabe como você percebe que deu certo?", [na edição: Helena ri. Uma mensagem no celular do adulto.]
+**Na tela:** No "O segundo jeito é dar uma pista e esperar.", [na edição: Uma criança chega com o tablet na mão.] No "Tem muita coisa que parece certa só porque tá bem contada.", [na edição: Um vídeo com muitos enfeites. Os enfeites somem e sobra um avião só.] No "Uns dias depois, o Dedé achou o vídeo de um homem que vende moldes de avião de papel.", [na edição: O vídeo mostra só o avião amarelo voando. O azul ficou em cima da mesa.] No "Pai, compra esse molde? O homem falou que esse é o campeão!", [na edição: Dedé mostra o tablet.] No "O Júlio tá com um pé pra fora de casa, indo buscar a Debinha.", [na edição: Júlio na porta, com a chave na mão.] No "O que você perguntaria, assim, na correria?", [na edição: O vídeo parado. O avião azul continua na mesa. Pausa de 4 s após a fala.] No "E o outro avião, filho? Foi até onde?", [na edição: Júlio pergunta da porta.] No "E saiu. O Dedé voltou o vídeo.", [na edição: A porta fecha. Dedé fica com o tablet.] No "Ué... Ele só jogou um! O outro ficou na mesa.", [na edição: Só o Dedé em cena. Ele aponta pro avião parado.] No "Aí ele procurou alguém que tivesse jogado os dois.", [na edição: Uma página fictícia com as duas marcas no corredor.] No "Aqui o fininho ganhou. Mas eles só jogaram uma vez!", [na edição: Só o Dedé em cena. Ele compara as duas marcas.] No "E aí, filho, descobriu do outro avião?", [na edição: Júlio volta e pendura a chave.] No "Ninguém sabe, pai! O homem nem jogou o outro!", [na edição: Dedé conta com os dois aviões na mão.] No "E o molde, a gente compra?", [na edição: Júlio pergunta sorrindo.] No "Não precisa. Eu já sei dobrar os dois!", [na edição: Dedé lança um deles.] No "Repara que o Júlio não falou que o homem tava mentindo.", [na edição: O avião azul em destaque, na mesa do vídeo.] No "O resto foi com o Dedé.", [na edição: As duas fontes lado a lado. Depois, um caderno.] No "E a tela fez a parte dela.", [na edição: O vídeo volta e a segunda página abre ao lado.] No "Mas, Helena, e se eu não entendo nada do que ele tá pesquisando?", [na edição: Três cartões vazios.] No "Quem tá dizendo isso?", [na edição: Os três cartões se preenchem, um por vez.] No "Escolhe uma, pergunta e volta pro que você tava fazendo.", [na edição: Um cartão passa pra mão da criança.] No "Pai, acharam um dinossauro vivo numa ilha!", [na edição: Debinha chega com o tablet.] No "Vivo? E quem foi que mostrou?", [na edição: Júlio passa com o cesto de roupa e continua andando.] No "Foi um moço... Ih, tem nome de filme aqui embaixo!", [na edição: Só a Debinha em cena. Ela olha de novo pra tela.] No "O Júlio usou a primeira pergunta.", [na edição: A tela com um dinossauro e uma claquete.] No "Se a gente fala Isso é mentira, o assunto morre ali.", [na edição: A resposta do adulto apaga a tela. A pergunta acende de novo.] No "Tem outra hora ótima pra uma pista.", [na edição: Uma folha pronta ao lado de um robô simples.] No "Aí você pergunta E do seu jeito, como você ia contar isso pra vó?", [na edição: A folha fecha. Fica só um balão de fala.] No "Com um filho adolescente, pega aquela notícia que chegou no grupo da família.", [na edição: Uma mensagem de grupo, com um ponto de interrogação.] No "Então, guarda assim. Dar uma pista na pesquisa é perguntar do que não apareceu.", [na edição: O avião azul na mesa.] No "A sua parte é fazer uma pergunta, sem dizer se é verdade ou mentira.", [na edição: As duas partes aparecem lado a lado.] No "E sabe como você percebe que deu certo?", [na edição: Terminar com a criança fazendo a pergunta.]
 
 **Fala para ElevenLabs:**
 ```text
-[confident, clear, unhurried voice] Agora vem o durante. Vocês acharam uma resposta. Dá pra confiar nela? Repara numa diferença. Tem gente que diz e tem gente que mostra. Esse é o melhor é alguém dizendo. Olha, eu testei os dois e marquei até onde cada um foi é alguém mostrando.
+[warmly] O segundo jeito é dar uma pista e esperar. Na pesquisa, ele serve praquela hora em que seu filho já achou a resposta e vem correndo te contar.
 
-[warmly] Seu filho não precisa desconfiar de tudo. Ele precisa aprender a perguntar como é que aquela pessoa sabe.
+[confident, clear, unhurried voice] Tem muita coisa que parece certa só porque tá bem contada. Voz bonita, vídeo bem feito, um monte de curtida. A sua pista é uma pergunta que faz ele olhar de novo. E dá pra fazer essa pergunta sem saber nada do assunto.
 
-[interested, animated voice] Eles acharam dois resultados. No primeiro, a pessoa que vende o molde diz que aquele avião é imbatível. Ela lança o de bico fino e ele atravessa a sala.
+[interested, animated voice] Uns dias depois, o Dedé achou o vídeo de um homem que vende moldes de avião de papel. No vídeo, o avião de bico fino atravessa a sala inteirinha.
 
-[thoughtful] Viu, pai? Falei que era o fininho!
+[thoughtful] Pai, compra esse molde? O homem falou que esse é o campeão!
 
-[curious] Foi longe mesmo! E o de asa larga foi até onde?
+[interested, animated voice] O Júlio tá com um pé pra fora de casa, indo buscar a Debinha. Não dá tempo nem de ver o vídeo.
 
-[thoughtful] Ih, esse ele nem jogou.
+[curious] O que você perguntaria, assim, na correria? [short pause]
 
-[warmly] O vídeo mostra que o avião de bico fino foi longe. Mas será que foi mais longe do que o de asa larga? Quem fez esse vídeo tá vendendo o molde. Isso, sozinho, não quer dizer que ele tá errado. O que faltou aqui foi a comparação.
+[curious] E o outro avião, filho? Foi até onde?
 
-[interested, animated voice] Agora olha o segundo resultado. Uma turma mostrou as dobras dos dois modelos e marcou no chão onde cada avião pousou. A mesma pessoa lançou os dois da mesma linha. O de bico fino, que é o amarelo, chegou a quatro metros. O de asa larga, o azul, chegou a três. Foi uma tentativa de cada.
+[engaging, energetic, conversational voice] E saiu. O Dedé voltou o vídeo.
 
-[curious] Agora dá pra dizer que o de bico fino sempre vai mais longe? [short pause]
+[thoughtful] Ué... Ele só jogou um! O outro ficou na mesa.
 
-[pleased, lively voice] Dá pra dizer que, nessa tentativa, o de bico fino foi mais longe. E se um deles pegou mais impulso? E se as dobras dos nossos forem diferentes? Uma tentativa é uma pista. Ainda não é uma certeza.
+[interested, animated voice] Aí ele procurou alguém que tivesse jogado os dois. E achou uma turma de escola que mediu tudo no chão.
 
-[confident, clear, unhurried voice] São três perguntas que cabem em qualquer pesquisa. Quem tá dizendo isso? O que essa pessoa mostrou? E o que ainda falta saber?
+[thoughtful] Aqui o fininho ganhou. Mas eles só jogaram uma vez!
 
-[interested, animated voice] Testa com os dois vídeos. No primeiro, quem fala é alguém que vende o molde. Ele mostrou um avião voando, e faltou o outro. No segundo, foi uma turma que quis medir. Ela mostrou os dois, saindo da mesma linha, e faltou tentar mais vezes.
+[curious] E aí, filho, descobriu do outro avião?
 
-[warmly] Com essas perguntas, seu filho exercita a análise e o pensamento crítico. Ele vai usar isso em Ciências, em História e na hora de desconfiar de uma notícia.
+[thoughtful] Ninguém sabe, pai! O homem nem jogou o outro!
 
-[thoughtful] E olha como aconteceu. O Dedé tava todo feliz, Falei que era o fininho!, e o Júlio não estragou a alegria dele dizendo Filho, esse cara só quer vender.
+[curious] E o molde, a gente compra?
 
-[confident, clear, unhurried voice] Ele só perguntou do outro avião. O Dedé olhou de novo e percebeu Esse ele nem jogou. Quem achou a falha foi o filho.
+[thoughtful] Não precisa. Eu já sei dobrar os dois!
 
-[interested, animated voice] Com um filho mais velho, usa as notícias que chegam no grupo da família. Mostra uma e pergunta Como é que a gente sabe se isso é verdade? E deixa ele procurar. Muitas vezes, ele acha mais rápido do que a gente.
+[confident, clear, unhurried voice] Repara que o Júlio não falou que o homem tava mentindo. Nem dava pra saber. Ele só perguntou do avião que não apareceu.
 
-[pleased, lively voice] Então, guarda assim. Conferir uma resposta é descobrir quem disse, o que mostrou e o que ainda falta.
+[warmly] O resto foi com o Dedé. Ele voltou, viu o que faltava, procurou outra pessoa e comparou. Isso é pensamento crítico. É o que ele vai usar pra fazer um trabalho da escola e, mais pra frente, pra não cair em golpe.
 
-[confident, clear, unhurried voice] A sua parte é fazer a pergunta sem dar o veredito. A parte dele é olhar de novo e achar o que falta.
+[interested, animated voice] E a tela fez a parte dela. Deixou ele voltar o vídeo e achar gente que fez o mesmo teste em outro lugar.
 
-[warmly] E sabe como você percebe que deu certo? Quando ele te corrige. Pai, mas quem foi que falou isso?
+[warmly] Mas, Helena, e se eu não entendo nada do que ele tá pesquisando? Fica até melhor, porque aí você não corre o risco de responder por ele. Guarda essas três perguntas. Elas servem pra vídeo, notícia, trabalho da escola e propaganda.
+
+[interested, animated voice] Quem tá dizendo isso? O que essa pessoa mostrou? E o que ainda falta saber?
+
+[interested, animated voice] Escolhe uma, pergunta e volta pro que você tava fazendo. Quando der, você quer saber o que ele achou.
+
+[excited] Pai, acharam um dinossauro vivo numa ilha!
+
+[curious] Vivo? E quem foi que mostrou?
+
+[excited] Foi um moço... Ih, tem nome de filme aqui embaixo!
+
+[confident, clear, unhurried voice] O Júlio usou a primeira pergunta. Não precisou falar que dinossauro não existe mais. Quem descobriu que era um filme foi ela.
+
+[thoughtful] Se a gente fala Isso é mentira, o assunto morre ali. Ele fica chateado e, da próxima vez, precisa vir perguntar pra você de novo. Quando você pergunta, ele aprende a conferir sozinho.
+
+[interested, animated voice] Tem outra hora ótima pra uma pista. É quando ele fala Já acabei! A inteligência artificial fez tudo. O trabalho ficou pronto. Só que a máquina fez justamente a parte em que ele ia pensar.
+
+[interested, animated voice] Aí você pergunta E do seu jeito, como você ia contar isso pra vó? E deixa ele tentar com as palavras dele.
+
+[warmly] Com um filho adolescente, pega aquela notícia que chegou no grupo da família. Como é que a gente sabe se isso é verdade? E deixa ele investigar. Ele vai adorar pegar um engano dos adultos.
+
+[pleased, lively voice] Então, guarda assim. Dar uma pista na pesquisa é perguntar do que não apareceu.
+
+[confident, clear, unhurried voice] A sua parte é fazer uma pergunta, sem dizer se é verdade ou mentira. A parte dele é olhar de novo e achar o que falta.
+
+[warmly] E sabe como você percebe que deu certo? Quando ele pergunta antes de você. Pai, mas quem foi que falou isso?
 ```
 
-## Parte 3. Hora de conferir
+## Parte 3. O que o tucano come?
 
 **Clipe:** `video-a7-testar`
 
-**Na tela:** No "Chegou o depois. Seu filho perguntou, procurou e encontrou.", [na edição: Uma resposta passa pela tela e some. Outra fica no caderno, nas palavras da criança.] No "Pai, vamos fazer três lançamentos com cada um? Eu lanço e você marca onde caiu!", [na edição: Área livre, longe do rosto. Dedé tem a ideia. O pai marca o chão, sem medir a criança.] No "Olha! O fininho ganhou a primeira. Nas outras duas foi o de asa larga!", [na edição: Três pares de marcas com formas diferentes. Amarelo à frente uma vez, azul duas.] No "Olha que legal. O Dedé foi procurar uma resposta na tela e voltou pro corredor com uma ideia de como conferir.", [na edição: Rever o palpite e o resultado lado a lado.] No "Se fosse seu filho, como você ajudaria ele a explicar o que descobriu?", [na edição: Helena espera, sem completar a frase. Pausa de 4 s após a fala.] No "Eu começaria com Você achava que o fininho ia ganhar.", [na edição: Mostrar as três marcas. Manter a que contraria a primeira conclusão.] No "E quando a resposta vem prontinha, de uma inteligência artificial?", [na edição: Outro dia. Tela com um texto pronto e ilegível. Sem marca de produto.] No "Pai, já acabei! A inteligência artificial fez tudo rapidinho.", [na edição: Dedé mostra a tela, satisfeito.] No "Ah é? Então me explica. O que faz o avião subir?", [na edição: Júlio pergunta com curiosidade, sem cobrança.] No "Hum... Tá escrito aqui, ó.", [na edição: Dedé procura a linha no texto.] No "E do seu jeito, como você ia contar pra vó?", [na edição: Júlio abaixa o texto com calma.] No "Ih, pai. Eu não sei.", [na edição: Dedé olha para o pai. Sem expressão de vergonha.] No "O trabalho ficou pronto.", [na edição: O texto pronto de um lado, o caderno do Dedé em branco do outro.] No "E não precisa proibir.", [na edição: O pedido antigo sai. Os três novos entram um por vez, na ordem da fala.] No "E ela também erra, com toda a segurança do mundo.", [na edição: Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da atividade. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.] No "A Debinha pediu pro ajudante do computador uma figura com um tucano e uma banana.", [na edição: Tela real com o pedido e a figura que o ajudante mostrou.] No "Banana tem. Mas isso não é tucano!", [na edição: Debinha compara o pedido com a figura.] No "É uma arara. Metade veio certa e metade veio errada, bem bonita, como se tivesse tudo certo.", [na edição: Tela real com a figura recusada e o recado de que o ajudante também erra.] No "Conferir é isso. Então valem as mesmas três perguntas.", [na edição: Adulto conduz. Exemplo inventado, sem inserir dados pessoais ou exigir conta.] No "Na sua casa, o combinado pode ser esse.", [na edição: Quatro momentos, um por vez. O caderno abre antes da tela.] No "E olha a idade mínima do aplicativo, viu?", [na edição: O aparelho fica com o adulto. A criança aponta.] No "Nas primeiras vezes, comparem juntos.", [na edição: Rever o Júlio junto, a pista falada e uma atividade com o palpite antes da medida.] No "Então, guarda assim. Conferir é testar a resposta e contar com as próprias palavras.", [na edição: Rever as marcas no chão e o caderno escrito pelo filho.] No "A sua parte é pedir Me explica do seu jeito?", [na edição: Júlio escuta. Dedé aponta as marcas.] No "E sabe como você percebe que deu certo?", [na edição: Helena sorri. O filho conta com gestos, sem tela.] No "Percebeu que você não precisou saber nada sobre avião de papel?", [na edição: Júlio e Dedé no corredor, agachados perto das marcas.] No "Às vezes a curiosidade termina numa boa resposta.", [na edição: Apagar o registro. Um dinossauro desenhado no papel abre a próxima aula.] No "Agora, faça a atividade Dá pra concluir isso?", [na edição: Fechar na prática. Não revelar o resultado.]
+**Na tela:** No "Agora, o terceiro jeito.", [na edição: Um relógio, um adulto trabalhando e uma criança com o tablet.] No "Nesse dia, o que ajuda é ele já ter treinado num lugar que orienta.", [na edição: Muitos quadrinhos na tela. Eles vão sumindo até sobrar uma pergunta.] No "Existem plataformas com atividades assim.", [na edição: Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da atividade. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.] No "A Debinha quer descobrir o que o tucano come.", [na edição: Tela real da busca, ainda sem palavras.] No "Tucano e ninho! Eu adoro ninho!", [na edição: Tela real. Ela escolhe Tucano e Ninho.] No "Será que essa busca responde a pergunta dela?", [na edição: Tela real. O resultado da busca, com a página ainda fechada. Pausa de 4 s após a fala.] No "Olha o que apareceu.", [na edição: Tela real com a página do ninho e o recado da atividade.] No "Ah, eu quero saber da comida! Tucano e comida!", [na edição: Tela real. A busca agora traz a página da comida.] No "Agora, sim. Ela abre a página, lê e marca a resposta.", [na edição: Tela real com o texto da página e as figuras pra marcar.] No "Ele come fruta! E bichinho pequeno também!", [na edição: Tela real. A resposta marcada.] No "E tem uma sobre a inteligência artificial.", [na edição: Tela real com o pedido e a figura.] No "A banana tá certa. Mas isso aí é uma arara!", [na edição: Tela real. Debinha compara com o pedido.] No "Metade certa, metade errada, e tudo muito bonito.", [na edição: Tela real com o recado de que o ajudante também erra.] No "O Júlio nem tava ali.", [na edição: Rever a primeira busca e a segunda. Ao fundo, Júlio trabalha na mesa.] No "Na hora de escolher, começa por um assunto que ele ama.", [na edição: Três opções, uma por vez.] No "Depois, faz uma rodada você mesmo e olha aquelas três coisas.", [na edição: As três coisas, uma por vez.] No "Ela também pode ajudar, desde que o pedido mude.", [na edição: O pedido antigo troca pelo novo.] No "Só olha antes a idade mínima do aplicativo.", [na edição: Um escudo ao lado do robô.] No "Na primeira vez, pesquisa com ele.", [na edição: Os três momentos, um por vez.] No "Daí em diante, a sua parte é acompanhar de longe e querer saber.", [na edição: Helena fala de perto.] No "No fim do dia ou no fim de semana, puxa o assunto.", [na edição: Um calendário e um balão de conversa.] No "Então, guarda assim. Escolher uma atividade de pesquisa é dar pro seu filho um lugar pra perguntar, procurar e conferir.", [na edição: A busca do tucano e uma estrela.] No "A sua parte é escolher bem, acompanhar de longe e querer saber.", [na edição: As duas partes aparecem lado a lado.] No "E sabe como você percebe que deu certo?", [na edição: Terminar com o tablet apagado e a criança falando.] No "Agora olha os três jeitos juntos.", [na edição: Os três exemplos lado a lado.] No "Nos três, quem descobriu foi o filho.", [na edição: Helena fala de perto.] No "E quando ele quer fazer uma coisa que ainda nem existe?", [na edição: Terminar com uma folha em branco ao lado de um lápis.]
 
 **Fala para ElevenLabs:**
 ```text
-[confident, clear, unhurried voice] Chegou o depois. Seu filho perguntou, procurou e encontrou. Falta uma coisa pra ele aprender de verdade. Conferir e contar com as palavras dele. Se ele só copia, a resposta passa e vai embora.
+[warmly] Agora, o terceiro jeito. Tem dia em que ele vai pesquisar sem você. A dúvida apareceu na hora em que você tá trabalhando, e ele não quer esperar.
 
-[thoughtful] Pai, vamos fazer três lançamentos com cada um? Eu lanço e você marca onde caiu!
+[confident, clear, unhurried voice] Nesse dia, o que ajuda é ele já ter treinado num lugar que orienta. Na busca de verdade vem tudo junto, propaganda, vídeo, notícia. Uma boa atividade tira esse barulho e deixa só a parte de pensar.
 
-[thoughtful] Olha! O fininho ganhou a primeira. Nas outras duas foi o de asa larga!
+[engaging, energetic, conversational voice] Existem plataformas com atividades assim. Olha essa aqui.
 
-[interested, animated voice] Olha que legal. O Dedé foi procurar uma resposta na tela e voltou pro corredor com uma ideia de como conferir. E o palpite dele nem ganhou.
+[interested, animated voice] A Debinha quer descobrir o que o tucano come. Pra buscar, ela tem que escolher duas palavras.
 
-[curious] Se fosse seu filho, como você ajudaria ele a explicar o que descobriu? [short pause]
+[excited] Tucano e ninho! Eu adoro ninho!
 
-[warmly] Eu começaria com Você achava que o fininho ia ganhar. E aí, o que aconteceu? Se ele disser O de asa larga é o melhor, dá pra perguntar Foi em todas? e olhar as marcas com ele. Mudar de ideia quando aparece uma pista nova também faz parte de pensar.
+[curious] Será que essa busca responde a pergunta dela? [short pause]
 
-[interested, animated voice] E quando a resposta vem prontinha, de uma inteligência artificial? Olha o que aconteceu com um trabalho da escola.
+[confident, clear, unhurried voice] Olha o que apareceu. Uma página sobre o ninho do tucano. A atividade não mostra a resposta. Pede pra ela conferir a ave e o assunto, e deixa buscar de novo.
 
-[thoughtful] Pai, já acabei! A inteligência artificial fez tudo rapidinho.
+[excited] Ah, eu quero saber da comida! Tucano e comida!
 
-[curious] Ah é? Então me explica. O que faz o avião subir?
+[interested, animated voice] Agora, sim. Ela abre a página, lê e marca a resposta.
 
-[thoughtful] Hum... Tá escrito aqui, ó.
+[excited] Ele come fruta! E bichinho pequeno também!
 
-[curious] E do seu jeito, como você ia contar pra vó?
+[interested, animated voice] E tem uma sobre a inteligência artificial. O pedido foi uma figura com um tucano e uma banana. O ajudante do computador mandou essa.
 
-[thoughtful] Ih, pai. Eu não sei.
+[excited] A banana tá certa. Mas isso aí é uma arara!
 
-[confident, clear, unhurried voice] O trabalho ficou pronto. Só que o Dedé não aprendeu. A máquina fez justamente a parte em que ele ia pensar.
+[confident, clear, unhurried voice] Metade certa, metade errada, e tudo muito bonito. Ela só percebeu porque comparou com o que tinha sido pedido.
 
-[interested, animated voice] E não precisa proibir. Dá pra mudar o pedido. Em vez de faz pra mim, vocês podem pedir me explica com um exemplo, me dá uma pista ou faz três perguntas pra ver se eu entendi. Aí ela vira ajuda, e quem pensa continua sendo ele.
+[warmly] O Júlio nem tava ali. A atividade avisou que faltava conferir e deixou ela tentar outra vez. Trocar a palavra, ler e comparar, isso foi tudo com ela.
 
-[warmly] E ela também erra, com toda a segurança do mundo. Seu filho precisa saber disso desde cedo. Olha essa atividade.
+[interested, animated voice] Na hora de escolher, começa por um assunto que ele ama. Bicho, espaço, futebol. Tem enciclopédia pra criança, página de museu e atividade de pesquisa, como essa.
 
-[interested, animated voice] A Debinha pediu pro ajudante do computador uma figura com um tucano e uma banana. E veio essa figura aqui.
+[interested, animated voice] Depois, faz uma rodada você mesmo e olha aquelas três coisas. O que ele precisa descobrir, o que acontece quando ele erra e o que aparece quando ele pede ajuda. Se é só apertar e copiar, procura outra.
 
-[excited] Banana tem. Mas isso não é tucano!
+[interested, animated voice] Ela também pode ajudar, desde que o pedido mude. Em vez de Faz pra mim, ele pede Me explica com um exemplo ou Me dá uma pista. E confere em outro lugar, porque a máquina erra, como você acabou de ver.
 
-[confident, clear, unhurried voice] É uma arara. Metade veio certa e metade veio errada, bem bonita, como se tivesse tudo certo. A Debinha só percebeu porque comparou a figura com o que tinha pedido.
+[confident, clear, unhurried voice] Só olha antes a idade mínima do aplicativo. Com os menores, quem usa é você, com ele do lado. E nada de escrever nome, foto ou endereço.
 
-[confident, clear, unhurried voice] Conferir é isso. Então valem as mesmas três perguntas. Quem disse? O que mostrou? O que falta? Se vocês não acharem de onde ela tirou aquilo, ainda não dá pra confiar.
+[warmly] Na primeira vez, pesquisa com ele. Se ele é pequeno ou se perde no meio do caminho, continua por perto. Quando já der conta, deixa seguir sozinho. Um filho adolescente pode ir além e te mostrar dois lugares que dizem a mesma coisa.
 
-[interested, animated voice] Na sua casa, o combinado pode ser esse. Primeiro, ele pensa e escreve o que já sabe. Depois, pede uma explicação ou uma pista. Aí confere em outro lugar. E, no fim, te conta sem olhar pra tela.
+[confident, clear, unhurried voice] Daí em diante, a sua parte é acompanhar de longe e querer saber.
 
-[confident, clear, unhurried voice] E olha a idade mínima do aplicativo, viu? Com os menores, quem usa é você, com seu filho do lado.
+[interested, animated voice] No fim do dia ou no fim de semana, puxa o assunto. O que você descobriu essa semana que eu não sei? Onde você achou isso? Era o que você tava pensando? Ele conta com as palavras dele, e você ainda descobre o que o tucano come.
 
-[warmly] Nas primeiras vezes, comparem juntos. Quando ele já souber fazer, deixa pesquisar sozinho e pede pra te mostrar. Onde você achou isso? E tem pesquisa guiada, que pede um palpite, mostra os dados e deixa ele voltar pra conferir. Com um filho adolescente, vale perguntar Que parte é sua e que parte a máquina fez?
+[pleased, lively voice] Então, guarda assim. Escolher uma atividade de pesquisa é dar pro seu filho um lugar pra perguntar, procurar e conferir.
 
-[pleased, lively voice] Então, guarda assim. Conferir é testar a resposta e contar com as próprias palavras.
+[confident, clear, unhurried voice] A sua parte é escolher bem, acompanhar de longe e querer saber. A parte dele é procurar, ler e comparar.
 
-[confident, clear, unhurried voice] A sua parte é pedir Me explica do seu jeito? A parte dele é comparar, testar e mudar de ideia se precisar.
+[warmly] E sabe como você percebe que deu certo? Quando ele consegue te explicar com a tela desligada.
 
-[warmly] E sabe como você percebe que deu certo? Quando ele consegue te explicar com o texto fechado.
+[warmly] Agora olha os três jeitos juntos. Com os aviões de papel, o Júlio procurou e testou do lado do Dedé. Com o vídeo do vendedor, ele fez uma pergunta e saiu. Com o tucano, quem orientou foi a atividade, e a conversa ficou pra depois.
 
-[confident, clear, unhurried voice] Percebeu que você não precisou saber nada sobre avião de papel? Quando seu filho perguntar uma coisa que você não sabe, dá pra responder com uma pergunta ótima. Não sei, filho. Como é que a gente descobre?
+[confident, clear, unhurried voice] Nos três, quem descobriu foi o filho.
 
-[pleased, lively voice] Às vezes a curiosidade termina numa boa resposta. Outras vezes, a criança olha pro que encontrou e diz Eu faria de outro jeito. É aí que começa a próxima aula, quando a ideia é dele.
-
-[interested, animated voice] Agora, faça a atividade Dá pra concluir isso?
+[engaging, energetic, conversational voice] E quando ele quer fazer uma coisa que ainda nem existe? Essa é a conversa da próxima aula. Agora, faça a atividade Dá pra concluir isso?
 ```

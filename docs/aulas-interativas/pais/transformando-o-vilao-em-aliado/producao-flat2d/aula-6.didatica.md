@@ -1,6 +1,6 @@
 # Aula 6 · Quando a conversa acontece pela tela
 
-Aproveitar chamadas, áudios e mensagens pra seu filho organizar o que quer contar, escutar e pensar em quem tá do outro lado.
+Ensinar alguma coisa junto numa chamada, dar uma pista antes de a mensagem sair e escolher uma atividade em que seu filho treina a conversa.
 
 [Ensaiar a aula](ensaio.html#6)
 
@@ -10,333 +10,355 @@ Parte 1 · Explicação · [Ensaiar](ensaio.html#6-1)
 
 **Helena**
 
-Hoje a gente vai falar de conversa. Chamada com a avó, áudio pra tia, mensagem pro amigo. Parece a coisa mais simples do mundo, né? Só que tem um exercício enorme escondido ali.
+Hoje é a vez da conversa pela tela. Chamada com a avó, áudio pra tia, mensagem pro amigo. Parece a coisa mais simples do mundo, né? Só que tem um exercício enorme escondido ali.
 
 **Helena**
 
-Em casa, seu filho pode falar pela metade que você entende. Você tava lá, conhece os amigos dele, sabe do que ele tá falando. Quem tá do outro lado da tela não sabe de nada disso. Então ele precisa pensar. O que essa pessoa ainda não sabe? Por onde é que eu começo?
+Em casa, seu filho pode falar pela metade que você entende. Você conhece os amigos dele e vê pra onde ele tá apontando. Quem tá do outro lado da tela não vê nada disso. Então ele precisa pensar. O que essa pessoa ainda não sabe? Por onde é que eu começo?
 
-## 2. Depois dos parabéns
+## 2. Os dois do mesmo lado
 
-Parte 1 · Situação · [Ensaiar](ensaio.html#6-2)
+Parte 1 · Explicação · [Ensaiar](ensaio.html#6-2)
+
+**Helena**
+
+O primeiro jeito é fazer junto. Numa conversa pela tela, você e seu filho ficam do mesmo lado, falando com alguém que tá longe. Você cuida de um pedaço, ele cuida do outro, e quem conta é ele.
+
+**Helena**
+
+E fica bem mais fácil quando o assunto é uma coisa que ele adora. O do Dedé, você já sabe.
+
+## 3. Me ensina a fazer um?
+
+Parte 1 · Situação · [Ensaiar](ensaio.html#6-3)
 
 **Helena narra**
 
-Lembra do aniversário da avó do Dedé? O Júlio já ia desligar quando o Dedé lembrou de uma coisa que queria contar pra ela.
+Lembra do aniversário da avó do Dedé? Depois dos parabéns, ele mostrou na câmera um avião de papel que tinha feito. A avó adorou, pegou uma folha e pediu pra aprender.
 
 **Dedé**
 
-Vó, sabe quem eu tirei? O Pedro!
+Pai, me ajuda a ensinar a vó?
 
-**Helena**
+**Júlio**
 
-A avó olhou pra ele com aquela cara de quem não entendeu nada e perguntou “Quem é o Pedro?”
+Ajudo! Você explica e eu vou dobrando aqui, na frente da câmera.
 
-**Helena**
+**Dedé**
 
-Se fosse o seu filho, o que você faria nessa hora?
+Vó, dobra no meio e abre. Agora dobra esse pedacinho aqui!
+
+**Helena narra**
+
+A avó olhou pro papel dela, olhou pra tela e perguntou “Que pedacinho, meu filho?”
+
+**Helena narra**
+
+O que você acha que faltou na explicação?
 
 Esperar 4 segundos em silêncio.
 
-## 3. Quem vai contar?
+## 4. O canto de cima
 
-Parte 1 · Impasse · [Ensaiar](ensaio.html#6-3)
-
-**Júlio**
-
-É que lá na escola dele teve um...
-
-**Dedé**
-
-Deixa, pai! Eu conto!
+Parte 1 · Resposta · [Ensaiar](ensaio.html#6-4)
 
 **Júlio**
 
-Conta, filho. A vó sabe o que teve hoje na escola?
+Eu também fiquei na dúvida, filho. É esse canto aqui de baixo?
 
 **Dedé**
 
-Teve amigo secreto na escola, vó! E eu tirei meu melhor amigo, o Pedro!
+Não, pai! É o de cima! Vó, leva o canto de cima até o meio!
 
-## 4. O pedaço que faltava
+**Júlio**
 
-Parte 1 · Explicação · [Ensaiar](ensaio.html#6-4)
+Assim, ó. Vou chegar o papel bem perto da câmera.
 
-**Helena**
+**Dedé**
 
-Agora até eu fiquei curiosa pra saber que presente ele vai escolher. Você percebeu o que faltava? O Dedé começou a história pelo pedaço que mais animou ele. A avó nem sabia que tinha tido um sorteio.
-
-**Helena**
-
-Pra consertar, ele precisou voltar, escolher por onde começar e imaginar o que a avó já sabia. Organizar as ideias e se colocar no lugar de quem escuta. Foi isso que ele exercitou.
-
-**Helena**
-
-E a tela ajudou de um jeito curioso. A distância deu um motivo pra ele caprichar na história. E, como dá pra ver o rosto da avó, ele percebe na hora se ela entendeu ou não.
-
-**Helena**
-
-Ele vai precisar disso a vida inteira. Pra explicar pro médico onde dói. Pra escrever um texto que a professora entenda. Pra apresentar um trabalho, pra contar uma ideia numa entrevista de emprego.
-
-## 5. Contar por ele ou ajudar ele a contar?
-
-Parte 1 · Comparação · [Ensaiar](ensaio.html#6-5)
-
-**Helena**
-
-Você reparou que o Júlio quase contou tudo pra ela? A gente faz isso sem perceber. O silêncio dura dois segundos e a gente já responde pelo filho.
-
-**Helena**
-
-Só que, se o pai conta, a avó entende e o Dedé não treina nada. Quando o Júlio trocou a resposta por uma pergunta, a história voltou pro filho. “A vó sabe o que teve hoje na escola?” Isso é dar uma pista.
-
-## 6. Como fazer na próxima ligação?
-
-Parte 1 · Passo a passo · [Ensaiar](ensaio.html#6-6)
-
-**Helena**
-
-Na próxima vez que vocês ligarem pra alguém da família, experimenta assim. Antes de ligar, pergunta “O que você quer contar pra ela hoje?” Só de responder, ele já escolhe a história.
-
-**Helena**
-
-Se a pessoa não entender, segura a resposta. Conta até dez e pergunta “Será que ela sabe quem é o Pedro?” Aí espera.
-
-**Helena**
-
-E, no fim, deixa ele conferir. “Deu pra entender, vó?” Se não deu, ele tenta de outro jeito.
-
-## 7. E com um filho adolescente?
-
-Parte 1 · Aplicação · [Ensaiar](ensaio.html#6-7)
-
-**Helena**
-
-Um filho mais velho pode explicar pro tio como funciona o jogo de que ele gosta ou ensinar a avó a mexer num aplicativo. Ensinar pela tela, sem poder apontar com o dedo, é um exercício e tanto. Ele precisa achar as palavras.
-
-## 8. Contar pela tela, em poucas palavras
-
-Parte 1 · Fechamento · [Ensaiar](ensaio.html#6-8)
-
-**Helena**
-
-Então, guarda assim. Uma chamada é um treino de contar uma história pra quem não tava lá.
-
-**Helena**
-
-A sua parte é perguntar em vez de contar. A parte dele é pensar no que a outra pessoa ainda não sabe.
-
-**Helena**
-
-E sabe como você percebe que deu certo? Quando ele mesmo para e fala “Ah, é que você não sabe, vó. Deixa eu começar do começo.”
-
-## 9. Metade da conversa é ouvir
-
-Parte 2 · Explicação · [Ensaiar](ensaio.html#6-9)
-
-**Helena**
-
-Até agora, a gente falou de contar. Só que metade da conversa é ouvir. E ouvir dá trabalho. Seu filho precisa segurar a vontade de falar, guardar o que a outra pessoa disse e pensar em cima daquilo.
-
-**Helena**
-
-Criança costuma querer falar logo do que é dela. Adulto também, né? Olha o que aconteceu naquela mesma ligação.
-
-## 10. E o que a avó contou?
-
-Parte 2 · Situação · [Ensaiar](ensaio.html#6-10)
+Agora faz igual do outro lado, vó. Ficou um bico?
 
 **Helena narra**
 
-A avó começa a contar que também tirou uma amiga num sorteio. O Dedé já quer falar do presente dele. Só que a imagem congela.
+Ficou! A avó levantou o avião dela, meio torto, e jogou. Ele foi parar em cima da geladeira.
 
 **Dedé**
 
-Vó? Vó, tá me ouvindo?
+Voou, vó! Voou!
 
-**Júlio**
+## 5. A parte de cada um
 
-Opa, voltou. Acho que a vó tava no meio da história, filho.
+Parte 1 · Explicação · [Ensaiar](ensaio.html#6-5)
+
+**Helena**
+
+Repara na parte de cada um. O Júlio emprestou as mãos. Dobrou na frente da câmera e, quando não entendeu, falou que não entendeu. O Dedé escolheu as palavras. “Esse pedacinho” virou “o canto de cima”.
+
+**Helena**
+
+Pra trocar uma palavra pela outra, ele precisou lembrar a ordem das dobras e imaginar o que a avó tava vendo. Organizar as ideias e pensar em quem escuta. É disso que ele vai precisar pra explicar pro médico onde dói ou pra escrever um texto que a professora entenda.
+
+**Helena**
+
+E a tela fez a parte dela. Juntou os três, mesmo com a avó longe. E, como ela só via o que cabia na câmera, o Dedé teve que caprichar na explicação.
+
+## 6. E se o pai explicasse?
+
+Parte 1 · Comparação · [Ensaiar](ensaio.html#6-6)
+
+**Helena**
+
+Agora imagina o Júlio falando “Dá aqui, filho, que eu explico pra ela”. O avião da avó ia ficar pronto bem mais rápido. Só que quem ia ensinar era o pai, e o Dedé ia ficar olhando.
+
+**Helena**
+
+A gente faz isso sem perceber. O silêncio dura dois segundos e a gente já responde pelo filho. Nessa hora, empresta as mãos e deixa as palavras com ele.
+
+## 7. Como fazer isso na próxima chamada?
+
+Parte 1 · Passo a passo · [Ensaiar](ensaio.html#6-7)
+
+**Helena**
+
+Na sua casa, dá pra fazer assim. Primeiro, escolhe com ele uma pessoa e um assunto. Pode ser mostrar a coleção pro tio, ensinar uma dobradura pra madrinha ou contar pro primo como é um jogo.
+
+**Helena**
+
+Depois, combina a parte de cada um. “Você fala e eu seguro o celular.” “Você explica e eu mostro.” Se você não entender alguma coisa, fala. A pessoa do outro lado também não deve ter entendido.
+
+**Helena**
+
+E, no fim, deixa ele conferir. “Deu pra fazer, vó?” Se não deu, ele tenta explicar de outro jeito.
+
+## 8. E se ele tem vergonha?
+
+Parte 1 · Aplicação · [Ensaiar](ensaio.html#6-8)
+
+**Helena**
+
+E se ele se esconde quando a câmera liga? Acontece muito. Aí você começa e deixa pra ele a parte mais gostosa. “Vó, ele fez uma coisa. Mostra, filho?” Ele pode só levantar o avião na frente da tela. Já é um jeito de conversar.
+
+**Helena**
+
+E, se quem não gosta de câmera é você, nem precisa aparecer. Fica do lado, segura o celular e vai dobrando o papel.
+
+## 9. E com um filho adolescente?
+
+Parte 1 · Aplicação · [Ensaiar](ensaio.html#6-9)
+
+**Helena**
+
+Um filho mais velho pode ensinar a avó a usar um aplicativo novo. E você entra como ajudante, pra treinar antes. “Faz de conta que eu nunca vi essa tela. Onde é que eu aperto?” Sem poder apontar com o dedo, ele precisa achar as palavras.
+
+## 10. Conversar junto pela tela, em poucas palavras
+
+Parte 1 · Fechamento · [Ensaiar](ensaio.html#6-10)
+
+**Helena**
+
+Então, guarda assim. Fazer junto numa chamada é ficar do mesmo lado que o seu filho, ajudando quem tá longe a entender o que ele quer contar.
+
+**Helena**
+
+A sua parte é emprestar as mãos e avisar quando não entendeu. A parte dele é escolher as palavras e explicar.
+
+**Helena**
+
+E sabe como você percebe que deu certo? Quando ele para no meio e fala “Peraí, vó, deixa eu explicar de outro jeito.”
+
+## 11. O que não vai junto na mensagem?
+
+Parte 2 · Explicação · [Ensaiar](ensaio.html#6-11)
+
+**Helena**
+
+O segundo jeito é dar uma pista e esperar. Na conversa pela tela, ele serve praquela hora em que seu filho vem te mostrar uma mensagem e você tá no meio de outra coisa.
+
+**Helena**
+
+E quase sempre a confusão tem o mesmo motivo. Numa mensagem, a pessoa não vê a cara de quem escreveu. No áudio, ela escuta a voz e não vê o que a gente tá apontando. Sempre falta um pedaço. A sua pista ajuda seu filho a achar esse pedaço.
+
+## 12. Ficou bravo comigo?
+
+Parte 2 · Situação · [Ensaiar](ensaio.html#6-12)
 
 **Helena narra**
 
-O que você acha que o Dedé vai falar agora?
+O Léo chamou o Dedé pra jogar aquela corrida. O Dedé respondeu “Não vou.” Só isso. Um minuto depois, chegou outra mensagem.
+
+**Dedé**
+
+Pai, o Léo perguntou se eu tô bravo com ele! Eu nem tô bravo!
+
+**Helena narra**
+
+O Júlio tá lavando a louça, com as mãos cheias de espuma. Não dá pra pegar o celular nem pra sentar.
+
+**Helena narra**
+
+Que pista você daria, sem dizer o que ele tem que escrever?
 
 Esperar 4 segundos em silêncio.
 
-## 11. Até onde eu ouvi?
+## 13. Parece que eu briguei
 
-Parte 2 · Resposta · [Ensaiar](ensaio.html#6-11)
-
-**Dedé**
-
-Vó, repete? Eu só ouvi até a parte que você tirou a sua amiga.
-
-**Helena narra**
-
-A avó conta que deu um vaso de planta pra amiga.
-
-**Dedé**
-
-Ela gostou, vó? Ela tem lugar pra pôr?
-
-## 12. O que ele exercitou ouvindo?
-
-Parte 2 · Explicação · [Ensaiar](ensaio.html#6-12)
-
-**Helena**
-
-Ele lembrou do último pedaço que ouviu, esperou e pediu pra avó continuar dali. Lembra da memória de trabalho e daquele freio que ajuda a esperar a vez? Aqui dá pra ver os dois em ação.
-
-**Helena**
-
-E aí vem a parte de que eu mais gosto. “Ela gostou, vó?” O Dedé tava doido pra falar do presente dele e se interessou pela história da avó. Se colocar no lugar do outro também se aprende assim, numa conversa comum.
-
-**Helena**
-
-E olha a ajuda do Júlio. Ele não mandou o filho ficar quieto. Só lembrou de onde a conversa tinha parado. “A vó tava no meio da história.” Foi uma pista, e o resto foi com o Dedé.
-
-## 13. E se a resposta é sempre “foi boa”?
-
-Parte 2 · Impasse · [Ensaiar](ensaio.html#6-13)
-
-**Helena**
-
-Agora, eu sei o que você pode estar pensando. “Aqui em casa não rende assim, não.” Alguém liga, pergunta como foi a escola, ele responde “Foi boa” e acabou a conversa. Isso é muito comum. E, muitas vezes, o problema tá na pergunta. Ela é grande demais.
-
-**Helena**
-
-“Como foi a escola?” é o dia inteiro dentro de uma pergunta. A criança não sabe por onde começar e responde a coisa mais curta. Fica bem mais fácil quando a conversa tem um motivo.
-
-## 14. Como dar um motivo pra conversa?
-
-Parte 2 · Passo a passo · [Ensaiar](ensaio.html#6-14)
-
-**Helena**
-
-Eu tenho três ideias pra você. A primeira é contar uma coisa sua, bem pequena. “Hoje molhei o pé inteiro numa poça na saída. Você viu o tamanho daquela poça?” Pode vir uma história, uma risada ou só um “vi”.
-
-**Helena**
-
-A segunda é a pessoa pedir uma ajuda pro seu filho. A avó mostra duas cores e pergunta qual fica melhor na parede. O tio mostra uma ferramenta e pergunta “Pra que você acha que serve isso?”
-
-**Helena**
-
-E a terceira é voltar num detalhe. Combina com ele antes de ligar. “Da última vez a vó tava plantando uma muda. Pergunta pra ela se pegou?” Aí ele já entra na conversa querendo ouvir.
-
-## 15. E quando ele já é grande?
-
-Parte 2 · Aplicação · [Ensaiar](ensaio.html#6-15)
-
-**Helena**
-
-Com um filho adolescente, vale o mesmo. Em vez de “fala com a sua avó”, experimenta “a vó quer saber que música você tem escutado”. Ele mostra uma, ela conta qual ouvia na idade dele. E, quando você vê, a ligação já dura meia hora.
-
-## 16. Ouvir pela tela, em poucas palavras
-
-Parte 2 · Fechamento · [Ensaiar](ensaio.html#6-16)
-
-**Helena**
-
-Então, guarda assim. Ouvir é guardar o que a outra pessoa disse e se interessar por aquilo.
-
-**Helena**
-
-A sua parte é dar um motivo pra conversa e lembrar de onde ela parou. A parte dele é escutar e perguntar.
-
-**Helena**
-
-E sabe como você percebe que deu certo? Quando ele pergunta por um detalhe que a outra pessoa contou, sem ninguém pedir.
-
-## 17. O que não vai junto na mensagem?
-
-Parte 3 · Explicação · [Ensaiar](ensaio.html#6-17)
-
-**Helena**
-
-Numa mensagem, a pessoa não vê a cara de quem escreveu. No áudio, ela escuta a voz e não vê o que a gente tá apontando. Sempre falta um pedaço. Por isso, antes de mandar, vale fazer uma pergunta. Se eu recebesse isso, ia entender o quê?
-
-**Helena**
-
-E aí a tela dá uma chance que a conversa ao vivo não dá. Falou, já foi. Na mensagem, seu filho pode reler. No áudio, pode se escutar e gravar de novo, antes de a outra pessoa receber.
-
-## 18. Ficou bravo comigo?
-
-Parte 3 · Situação · [Ensaiar](ensaio.html#6-18)
-
-**Helena**
-
-Olha o que aconteceu com o Dedé. O Léo chamou ele pra jogar. Ele respondeu “Não vou.” Só isso. E mandou.
-
-**Dedé**
-
-Pai, o Léo perguntou se eu tô bravo com ele. Eu nem tô bravo!
+Parte 2 · Resposta · [Ensaiar](ensaio.html#6-13)
 
 **Júlio**
 
-Lê de novo, como se você fosse o Léo. O que dá pra entender?
+Lê de novo, filho, como se você fosse o Léo.
 
 **Helena narra**
 
-E você, o que ia entender se recebesse só “Não vou”?
-
-Esperar 4 segundos em silêncio.
-
-## 19. Parece que eu briguei
-
-Parte 3 · Resposta · [Ensaiar](ensaio.html#6-19)
+E voltou pra espuma, porque ainda tinha muita panela.
 
 **Dedé**
 
-Ih... Parece que eu briguei com ele. Eu só tô com dor de cabeça!
+Não vou... Ih, parece que eu briguei com ele!
 
 **Dedé**
 
-Vou escrever isso pra ele.
+Eu só tô com dor de cabeça. Vou escrever isso!
+
+## 14. Ele foi contar
+
+Parte 2 · Situação · [Ensaiar](ensaio.html#6-14)
+
+**Dedé**
+
+Pai, o Léo falou pra eu melhorar logo! Amanhã a gente joga.
+
+**Júlio**
+
+Que bom, filho! E o que foi que você escreveu?
+
+**Dedé**
+
+Que eu tava com dor de cabeça e que amanhã eu jogo!
+
+## 15. O que aconteceu nesse minuto?
+
+Parte 2 · Explicação · [Ensaiar](ensaio.html#6-15)
 
 **Helena**
 
-Foi só o Dedé ler no lugar do Léo que ele mesmo achou o que faltava. O Júlio deu uma pista e o filho resolveu.
+Olha o que o Júlio fez. Disse uma frase só e voltou pra louça. Ele não ditou a mensagem. Mostrou de que lugar olhar.
 
 **Helena**
 
-Pensar em como o outro vai receber é uma habilidade enorme. E segurar o dedo antes de enviar é aquele freio de novo, o controle inibitório. Com um filho mais velho, que vive de mensagem, essa pergunta vale ouro.
-
-## 20. Um áudio pra tia
-
-Parte 3 · Aplicação · [Ensaiar](ensaio.html#6-20)
+O resto foi com o Dedé. Ele se colocou no lugar do amigo, achou o que faltava e escreveu de novo. Lembra daquele freio que ajuda a pensar antes de agir, o controle inibitório? Reler antes de enviar é um treino e tanto. Na escola, é o que ele faz quando relê a redação como se fosse a professora.
 
 **Helena**
 
-Com um filho menor, dá pra fazer a mesma coisa com um áudio. Ele quer chamar a tia pra apresentação da escola. Grava “Tia, você vem amanhã? É aqui, ó!” e aponta pro convite.
+E a tela fez a parte dela. Falou, já foi. Na mensagem, o que ele escreveu fica ali, e dá pra ler quantas vezes ele quiser.
+
+## 16. Escreve assim, filho
+
+Parte 2 · Comparação · [Ensaiar](ensaio.html#6-16)
 
 **Helena**
 
-Antes de mandar, vocês escutam juntos, sem olhar pro papel. “Filho, será que a tia vai saber onde é?” Ele percebe que apontou e que ela não viu. Aí decide o que falta e grava de novo.
+Agora, na correria, o mais fácil é ditar. “Escreve assim. Oi, Léo, hoje não posso.” Resolve a mensagem de hoje. Só que, na próxima, ele vai precisar de você outra vez.
 
-## 21. O que fazer antes de mandar?
+## 17. E se eu não entendo essas conversas?
 
-Parte 3 · Passo a passo · [Ensaiar](ensaio.html#6-21)
-
-**Helena**
-
-Então, na sua casa, fica assim. Terminou de escrever ou de gravar, espera um pouquinho. Lê ou escuta como se fosse a outra pessoa. E só depois manda.
+Parte 2 · Impasse · [Ensaiar](ensaio.html#6-17)
 
 **Helena**
 
-Você não precisa conferir tudo o que ele manda. Basta ele aprender a se fazer essa pergunta. Com os pequenos, você escolhe com quem eles falam e acompanha. Com os maiores, pergunta se querem ajuda antes de entrar na conversa.
+“Mas, Helena, eu não entendo nada do que eles escrevem. É figurinha, é abreviação.” Nem precisa entender. A mesma pista serve pra qualquer recado. Olha a Debinha, mandando um áudio pra tia.
 
-## 22. E quando é uma foto?
+**Debinha**
 
-Parte 3 · Exemplo · [Ensaiar](ensaio.html#6-22)
+Tia, você vem amanhã? É aqui, ó!
+
+**Júlio**
+
+Filha, escuta esse áudio como se você fosse a tia.
+
+**Debinha**
+
+É aqui, ó... Ih! Ela não viu o convite!
 
 **Helena**
 
-Com foto, a pergunta muda um pouquinho. Quem vai ver isso? E dá pra treinar numa atividade antes de acontecer de verdade. Olha essa aqui.
+O Júlio nem sabia que convite era aquele. E a pista funcionou, porque a Debinha ouviu o próprio recado com os ouvidos da tia. Apagou e gravou de novo, com o lugar e a hora.
+
+## 18. Como dar essa pista na sua casa?
+
+Parte 2 · Passo a passo · [Ensaiar](ensaio.html#6-18)
+
+**Helena**
+
+Na sua casa, fica assim. Quando ele vier te mostrar uma mensagem, pede pra ele ler em voz alta ou escutar de novo. Só isso já ajuda a perceber muita coisa.
+
+**Helena**
+
+Depois, faz uma pergunta. “Se você recebesse isso, ia entender o quê?” “O que a pessoa não tá vendo?” “Será que ela sabe quem é o Pedro?” Uma só já basta.
+
+**Helena**
+
+E volta pro que você tava fazendo. Mais tarde, você quer saber “E aí, o que o Léo respondeu?”
+
+## 19. E se a resposta é sempre “foi boa”?
+
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#6-19)
+
+**Helena**
+
+Tem também a criança que não conta nada. A avó pergunta como foi a escola, ela responde “Foi boa” e acabou a conversa. A pergunta é grande demais. É o dia inteiro ali dentro.
+
+**Helena**
+
+Aí a sua pista vem antes da ligação. Enquanto o telefone chama, você diz “Da última vez, a vó tava plantando uma muda. Será que pegou?” E pronto, ele já entra na conversa querendo saber.
+
+## 20. E com um filho mais velho?
+
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#6-20)
+
+**Helena**
+
+Com um filho adolescente, que vive em grupo de mensagem, experimenta “Se alguém de fora lesse isso, ia entender que é brincadeira?” Ele mesmo percebe quando uma piada pode machucar.
+
+## 21. Dar uma pista numa conversa, em poucas palavras
+
+Parte 2 · Fechamento · [Ensaiar](ensaio.html#6-21)
+
+**Helena**
+
+Então, guarda assim. Dar uma pista numa conversa é convidar seu filho a ler ou escutar no lugar de quem vai receber.
+
+**Helena**
+
+A sua parte é fazer uma pergunta e deixar com ele. A parte dele é achar o que falta e decidir o que manda.
+
+**Helena**
+
+E sabe como você percebe que deu certo? Quando ele escreve uma mensagem, para, apaga e escreve de outro jeito, sem ninguém pedir.
+
+## 22. E quando você não tá perto?
+
+Parte 3 · Explicação · [Ensaiar](ensaio.html#6-22)
+
+**Helena**
+
+Agora, o terceiro jeito. Um dia, seu filho vai mandar uma mensagem ou uma foto sem você por perto. E tudo bem, não dá mesmo pra ficar do lado toda hora.
+
+**Helena**
+
+O que dá pra fazer é deixar ele treinar antes, numa atividade que orienta. Na conversa de verdade, mandou, já foi. No treino, ele escolhe, vê o que aconteceu e tenta de outro jeito, sem nenhuma foto de verdade sair do celular.
+
+## 23. A foto do tucano
+
+Parte 3 · Exemplo · [Ensaiar](ensaio.html#6-23)
+
+**Helena**
+
+Existem plataformas com atividades assim. Olha essa aqui.
 
 **Helena narra**
 
-O desafio é mostrar essa foto da Debinha, com o tucano que ela desenhou, só pra quem estuda com ela. Tem três opções. Só ela, a turma ou todo mundo.
+A Debinha quer mostrar uma foto dela, com o tucano que desenhou, só pra quem estuda com ela. Dá pra escolher entre só ela, a turma ou todo mundo.
 
 **Debinha**
 
@@ -344,67 +366,101 @@ Todo mundo! Aí mais gente vê meu tucano!
 
 **Helena narra**
 
-O aplicativo não dá bronca. Ele mostra que, com aquele botão, gente de fora também vê a foto.
+Quem você acha que vai conseguir ver essa foto?
 
-**Debinha**
-
-Ih, então não. Só a turma!
+Esperar 4 segundos em silêncio.
 
 **Helena narra**
 
-Depois vem outra foto. Dessa vez o Dedé aparece junto, e ele pediu pra não ser mostrado. E agora?
+Repara no que a atividade fez. Mostrou quem ia ver a foto e avisou que, com aquele botão, gente de fora também vê. E deixou a Debinha escolher de novo.
 
 **Debinha**
 
-Eu tiro ele da foto, ué.
+Gente que eu nem conheço? Então não. Só a turma!
+
+**Helena narra**
+
+Depois vem outra foto, e agora o Dedé aparece junto. Só que ele pediu pra não ser mostrado.
+
+**Debinha**
+
+Eu tiro ele da foto, ué. O tucano fica!
+
+## 24. Quem ajudou a Debinha?
+
+Parte 3 · Explicação · [Ensaiar](ensaio.html#6-24)
 
 **Helena**
 
-Ela pensou em quem ia ver e respeitou o pedido do irmão. Tudo numa atividade, antes de ter uma foto de verdade na mão.
+Reparou que o Júlio nem apareceu? A atividade mostrou o que ia acontecer, e a Debinha mudou de ideia sozinha. Pensou em quem ia ver e respeitou o pedido do irmão. É uma escolha que ela vai fazer muitas vezes na vida.
 
-## 23. Uma brincadeira pra fazer com você
+## 25. Como escolher uma atividade assim?
 
-Parte 3 · Aplicação · [Ensaiar](ensaio.html#6-23)
-
-**Helena**
-
-E dá pra brincar disso em casa. Mostra dois desenhos parecidos. Seu filho escolhe um em segredo e grava uma pista. Você tenta descobrir qual é, só de ouvir.
+Parte 3 · Passo a passo · [Ensaiar](ensaio.html#6-25)
 
 **Helena**
 
-Se ele disser “É o gato amarelo” e os dois forem amarelos, como é que você vai saber? Quando vê que as duas respostas servem, ele pode ouvir de novo e completar “É o que tá dentro da caixa!” Olha o tanto que ele precisou pensar em quem ia ouvir.
-
-## 24. Mandar um recado, em poucas palavras
-
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#6-24)
+E como é que você escolhe? Começa pelo que ele já gosta de mandar. Foto, áudio, desenho. E faz uma rodada você mesmo, olhando aquelas três coisas. O que ele precisa descobrir, o que acontece quando ele erra e o que aparece quando ele pede ajuda.
 
 **Helena**
 
-Então, guarda assim. Antes de mandar, ele lê ou escuta com os olhos e os ouvidos de quem vai receber.
+E olha mais uma. Treino bom não tem desconhecido do outro lado. Confere se o aplicativo não abre conversa com estranhos nem pede foto, telefone ou endereço.
+
+## 26. A primeira vez e as outras
+
+Parte 3 · Aplicação · [Ensaiar](ensaio.html#6-26)
 
 **Helena**
 
-A sua parte é lembrar da pergunta. “Se você recebesse isso, ia entender o quê?” A parte dele é achar o que falta e decidir se manda.
+Na primeira vez, faz com ele. Se ele é pequeno ou ainda não dá conta, continua por perto. Se já consegue, pode deixar seguir sozinho. Já na conversa de verdade, com os pequenos, é você que escolhe com quem eles falam.
 
 **Helena**
 
-E sabe como você percebe que deu certo? Quando ele apaga uma mensagem, pensa e escreve de outro jeito, sem ninguém pedir.
+Com um filho adolescente, deixa o aplicativo arrumado com ele. Abram as configurações uma vez e escolham quem pode ver as fotos e quem pode mandar mensagem. Aquilo fica ali, ajudando a proteger, quando você não tá.
 
-## 25. Uma simples conversa
+## 27. Como acompanhar de longe?
 
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#6-25)
-
-**Helena**
-
-Uma ligação pra avó parece uma coisa tão pequena, né? E olha quanta coisa seu filho pode exercitar ali. Organizar as ideias, escutar, esperar a vez, pensar em quem tá do outro lado. E ainda fica mais perto de quem mora longe.
+Parte 3 · Passo a passo · [Ensaiar](ensaio.html#6-27)
 
 **Helena**
 
-E quando ele faz uma pergunta e ninguém em casa sabe a resposta? Na próxima aula, a gente vai aproveitar esse “não sei” pra pesquisar com ele.
+Daí em diante, a sua parte é acompanhar de longe. É saber com quem ele conversa e querer ouvir as novidades.
 
 **Helena**
 
-Agora, faça a atividade “Quem tá do outro lado?”
+No fim do dia ou no fim de semana, puxa o assunto. “Quem te mandou a coisa mais engraçada hoje?” “E a foto do tucano, quem é que pôde ver?” “Teve alguma mensagem em que você pensou duas vezes?” Quando você pergunta com gosto, ele conta até o que você não perguntou.
+
+## 28. Treinar antes de mandar, em poucas palavras
+
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#6-28)
+
+**Helena**
+
+Então, guarda assim. Escolher uma atividade que orienta é deixar seu filho treinar antes, num lugar onde errar não machuca ninguém.
+
+**Helena**
+
+A sua parte é escolher bem, acompanhar de longe e querer saber. A parte dele é pensar em quem vai receber e decidir.
+
+**Helena**
+
+E sabe como você percebe que deu certo? Quando ele vai mandar uma foto e pergunta antes “Você deixa eu mostrar essa?”
+
+## 29. Os três jeitos numa conversa
+
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#6-29)
+
+**Helena**
+
+Agora olha os três jeitos juntos. Na chamada com a avó, o Júlio emprestou as mãos. Na mensagem pro Léo, ele deixou uma pista e voltou pra louça. Na foto do tucano, quem orientou foi a atividade, e a conversa ficou pra depois.
+
+**Helena**
+
+Nos três, quem pensou em quem tava do outro lado foi o filho.
+
+**Helena**
+
+E quando ele faz uma pergunta e ninguém em casa sabe a resposta? Na próxima aula, a gente vai aproveitar esse “não sei”. Agora, faça a atividade “Quem tá do outro lado?”
 
 [Prática · Quem tá do outro lado?](../index.html#6)
 

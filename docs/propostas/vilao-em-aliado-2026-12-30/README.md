@@ -41,11 +41,11 @@ filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, m
 ## O que vale na implementação
 
 - **Quem comprou só o curso usa tudo.** Nada depende da assinatura.
-- **O Sistema Zero Kids aparece nas aulas 3 a 9 como exemplo**, só pela marca e pelas telas, sem dizer que é nosso. O curso vale com qualquer jogo ou vídeo que a criança já usa.
+- **O Sistema Zero Kids aparece nas aulas 3 a 10 como exemplo**, só pela marca e pelas telas, sem dizer que é nosso. Da aula 5 em diante, só no vídeo 3. O curso vale com qualquer jogo ou vídeo que a criança já usa.
 - **O filho não recebe nota**, e a tela não promete resultado na escola.
 - **Voz, lembrete e texto guardado ficam fora do bloco da aula**, porque o bloco roda sem internet e sem microfone. Por isso “Antes de
   começar”, “Antes de ir” e o plano são telas da plataforma.
-- **Roteiros e apostila já estão no foco.** As aulas 3 a 10 e a apostila inteira foram refeitas em 30/12/2026. A fala só
+- **Roteiros e apostila já estão no foco.** As aulas 3 e 4 foram refeitas em 30/12/2026 e as aulas 5 a 10, em 31/12/2026, com um jeito de ajudar por vídeo. A apostila acompanhou. A fala só
   chama a atividade pelo nome, sem explicar, então a atividade pode mudar sem nova gravação. Os textos estão no `FERRAMENTAS.md`.
 - **Títulos antigos de aula** ainda aparecem em `packages/familia/src/lib/entrada-curso.ts` e `packages/core/src/skills/index.ts`.
   Atualizar junto.

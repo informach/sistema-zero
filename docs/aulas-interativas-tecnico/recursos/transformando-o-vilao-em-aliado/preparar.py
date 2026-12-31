@@ -71,11 +71,11 @@ REMIND = [
     'Se ele quer companhia ou não sabe por onde começar, façam juntos. Se travou num detalhe, dê uma pista e espere. Se a atividade já orienta, deixe ele experimentar e depois peça pra ele mostrar como fez. Nos três jeitos, quem pensa, escolhe e testa é o seu filho.',
     'Quando ele te mostrar um vídeo, conte o que você viu e pergunte onde ele tá olhando. Não dá pra sentar agora? Deixe uma pista, volte pro que tava fazendo e depois peça pra ele contar o que descobriu.',
     'Com tempo, jogue junto ou sente do lado e pergunte por que ele escolheu aquilo. Só tem um minuto? Espere a rodada acabar e mostre onde olhar. Não pode parar? Deixe um jogo que orienta e, no fim do dia, pergunte qual foi a parte mais difícil.',
-    'Se a outra pessoa não entender, segure a resposta e pergunte “Será que ela sabe quem é o Pedro?” Antes de mandar uma mensagem, ele lê como se fosse quem vai receber.',
-    'Quando ele trouxer uma resposta, façam três perguntas. Quem tá dizendo isso? O que essa pessoa mostrou? O que ainda falta saber? No fim, peça “Me explica do seu jeito?”',
-    'Faça um convite que abra a ideia, como “Que bicho você inventaria?” Quando ele mostrar, use de verdade e conte o que você entendeu. Quem decide o que muda é ele.',
-    'Jogue do jeito que ele explicou e conte a sua dúvida em voz alta. Se a pista servir pra dois lugares, espere. Quem conserta a regra é ele.',
-    'Escolha um momento que já existe e uma frase só. Tente uma vez, olhe o que aconteceu e mude uma coisa. Se ele disser não, o convite continua de pé.',
+    'Numa chamada, empreste as mãos e deixe as palavras com ele. Antes de uma mensagem sair, peça “Lê de novo, como se você fosse o seu amigo.” Pra quando você não pode ficar perto, deixe ele treinar numa atividade e, no fim do dia, pergunte quem mandou a coisa mais engraçada.',
+    'Com tempo, fale “não sei, vamos ver?” e procurem juntos. Na correria, faça uma pergunta e saia. Quem tá dizendo isso? O que essa pessoa mostrou? O que ainda falta saber? Quando ele pesquisar sozinho, depois peça pra ele te contar o que descobriu.',
+    'Quando ele quiser criar, seja o ajudante e pergunte “Como você quer?” Se ele vier perguntar se ficou bom, diga com quem dá pra testar. E, se ele criar com um programa, no fim do dia peça pra ver.',
+    'Jogue do jeito que ele explicou. Só tem um minuto? Conte onde ficou na dúvida e deixe com ele. E, se uma aula ensinar seu filho a fazer um jogo, seja o primeiro a jogar.',
+    'No dia com tempo, façam uma coisa juntos. No dia corrido, deixe uma frase. Pro dia em que você não pode parar, deixe uma atividade escolhida antes. Comece por um só. Se ele disser não, o convite continua de pé.',
 ]
 def put(path, content):
     path.parent.mkdir(exist_ok=True, parents=True)
@@ -157,7 +157,7 @@ def scene(n, j, cid, part):
             mech='comparar-lado-a-lado' if plan=='comparacao' else 'trajeto' if ' de 0 a ' in img else 'troca-de-estado' if ix else 'aparecer'
             events.append(dict(ancora=anchor,alvo=obj,mecanismo=mech,detalhe=img))
         stop='Tudo, sem pista ou som' if pause else 'Cenário e objetos fora do gesto' if not actor else 'Boca dos ouvintes'
-        action={'julio':'Júlio','dede-inventor':'Dedé','debinha-crianca':'Debinha','zappy':'Zappy'}[actor]+' fala. Só a boca de quem fala se move.' if actor else ('Helena em '+pose+', '+expr if direto else 'Helena narra fora de quadro. '+('Só o Dedé em cena' if 'Só o Dedé em cena' in img else 'Júlio e '+cards[-1]['foco']+' em cena'))
+        action={'julio':'Júlio','dede-inventor':'Dedé','debinha-crianca':'Debinha','zappy':'Zappy'}[actor]+' fala. Só a boca de quem fala se move.' if actor else ('Helena em '+pose+', '+expr if direto else 'Helena narra fora de quadro. '+('Só o Dedé em cena' if 'Só o Dedé em cena' in img else 'Só a Debinha em cena' if 'Só a Debinha em cena' in img else 'Júlio e '+cards[-1]['foco']+' em cena'))
         if pause: img+=' Pausa de '+str(pause)+' s após a fala.'
         rows.append(f'| {ix+1} | “{anchor}” | {plan} | {img} | {action} | {stop} | {role} |')
         cues.append(f'No "{anchor}", [na edição: {img}]')

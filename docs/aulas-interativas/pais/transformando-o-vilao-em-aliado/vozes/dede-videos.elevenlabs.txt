@@ -154,39 +154,43 @@
 
 [long pause]
 
-[thoughtful] Vó, sabe quem eu tirei? O Pedro!
+[curious] Pai, me ajuda a ensinar a vó?
 
 [long pause]
 
-[thoughtful] Deixa, pai! Eu conto!
+[thoughtful] Vó, dobra no meio e abre. Agora dobra esse pedacinho aqui!
 
 [long pause]
 
-[thoughtful] Teve amigo secreto na escola, vó! E eu tirei meu melhor amigo, o Pedro!
+[thoughtful] Não, pai! É o de cima! Vó, leva o canto de cima até o meio!
 
 [long pause]
 
-[curious] Vó? Vó, tá me ouvindo?
+[curious] Agora faz igual do outro lado, vó. Ficou um bico?
 
 [long pause]
 
-[thoughtful] Vó, repete? Eu só ouvi até a parte que você tirou a sua amiga.
+[thoughtful] Voou, vó! Voou!
 
 [long pause]
 
-[curious] Ela gostou, vó? Ela tem lugar pra pôr?
+[thoughtful] Pai, o Léo perguntou se eu tô bravo com ele! Eu nem tô bravo!
 
 [long pause]
 
-[thoughtful] Pai, o Léo perguntou se eu tô bravo com ele. Eu nem tô bravo!
+[thoughtful] Não vou... Ih, parece que eu briguei com ele!
 
 [long pause]
 
-[thoughtful] Ih... Parece que eu briguei com ele. Eu só tô com dor de cabeça!
+[thoughtful] Eu só tô com dor de cabeça. Vou escrever isso!
 
 [long pause]
 
-[thoughtful] Vou escrever isso pra ele.
+[thoughtful] Pai, o Léo falou pra eu melhorar logo! Amanhã a gente joga.
+
+[long pause]
+
+[thoughtful] Que eu tava com dor de cabeça e que amanhã eu jogo!
 
 [long pause]
 
@@ -194,75 +198,127 @@
 
 [long pause]
 
-[curious] Pra ir mais longe! Acho que é esse fininho aqui. Vamos ver se tem vídeo?
+[thoughtful] Pra ir mais longe! Eu acho que é o fininho.
 
 [long pause]
 
-[thoughtful] Viu, pai? Falei que era o fininho!
+[thoughtful] Vamos ver se tem na internet!
 
 [long pause]
 
-[thoughtful] Ih, esse ele nem jogou.
+[thoughtful] Avião de papel, longe.
 
 [long pause]
 
-[thoughtful] Pai, vamos fazer três lançamentos com cada um? Eu lanço e você marca onde caiu!
+[thoughtful] Ih, pai. Faltou falar da asa e do bico!
 
 [long pause]
 
-[thoughtful] Olha! O fininho ganhou a primeira. Nas outras duas foi o de asa larga!
+[thoughtful] Então vamos testar os nossos!
 
 [long pause]
 
-[thoughtful] Pai, já acabei! A inteligência artificial fez tudo rapidinho.
+[thoughtful] O fininho ganhou a primeira! Eu falei!
 
 [long pause]
 
-[thoughtful] Hum... Tá escrito aqui, ó.
+[thoughtful] O de asa larga... Ih, foi o seu, pai!
 
 [long pause]
 
-[thoughtful] Ih, pai. Eu não sei.
+[thoughtful] Pai, compra esse molde? O homem falou que esse é o campeão!
 
 [long pause]
 
-[thoughtful] Deixa eu ver, pai. Ah, você nem falou qual é o portão.
+[thoughtful] Ué... Ele só jogou um! O outro ficou na mesa.
 
 [long pause]
 
-[curious] Vou pôr uma seta. Ô, Debinha, só pelo mapa, por onde você entrava?
+[thoughtful] Aqui o fininho ganhou. Mas eles só jogaram uma vez!
 
 [long pause]
 
-[thoughtful] Ih, ficou no meio. Peraí, vou puxar mais pra cá.
+[thoughtful] Ninguém sabe, pai! O homem nem jogou o outro!
 
 [long pause]
 
-[thoughtful] Pai, segura o celular? Quero fazer o gato sumir.
+[thoughtful] Não precisa. Eu já sei dobrar os dois!
 
 [long pause]
 
-[thoughtful] Grava um pouquinho. Agora para que eu vou tirar ele.
+[thoughtful] Pai, segura o celular? Quero fazer esse gato sumir!
 
 [long pause]
 
-[thoughtful] Ah, eu tirei antes! Me avisa quando parar.
+[thoughtful] Você filma, para, eu tiro o gato e você filma de novo!
+
+[long pause]
+
+[thoughtful] Ih! Apareceu a minha mão!
+
+[long pause]
+
+[thoughtful] Você me avisa quando parar. Aí eu tiro!
+
+[long pause]
+
+[thoughtful] Sumiu! Agora eu quero fazer você sumir!
+
+[long pause]
+
+[curious] Pai, acabei o mapa! Ficou bom?
+
+[long pause]
+
+[curious] Debinha, só pelo mapa, por onde você entrava?
+
+[long pause]
+
+[thoughtful] Não! Ih... Minha seta ficou no meio dos dois!
+
+[long pause]
+
+[curious] Vou puxar ela pra cá. E agora?
+
+[long pause]
+
+[thoughtful] Pai, agora a Debinha acertou o portão!
+
+[long pause]
+
+[thoughtful] A seta. Do jeito que tava, ninguém ia saber!
+
+[long pause]
+
+[thoughtful] Joga rapidinho, pai? O avião pousou numa ilha que tem coqueiro!
+
+[long pause]
+
+[thoughtful] Duas? Ih, essa aqui também tem coqueiro!
+
+[long pause]
+
+[thoughtful] Se eu falar que é a grande... Não, as duas são grandes.
+
+[long pause]
+
+[thoughtful] Já sei! Só a do avião tem farol!
+
+[long pause]
+
+[thoughtful] Joga de novo, pai! Tem coqueiro e tem farol!
+
+[long pause]
+
+[thoughtful] Procurei uma coisa que só ela tem!
+
+[long pause]
+
+[thoughtful] Senta aqui, pai! Começa olhando pra asa!
 
 [long pause]
 
 [thoughtful] Fácil, pai! Eu paro o vídeo e te mostro!
-
-[long pause]
-
-[thoughtful] Tá. É o do gato que eu salvei pra te mostrar.
-
-[long pause]
-
-[curious] Vou parar aqui, ó. Quer uma pista?
-
-[long pause]
-
-[thoughtful] Olha perto da porta. Tem uma coisa que não é de pano!
 
 [long pause]
 

@@ -1,20 +1,20 @@
 # Aula 9. O que a criança descobre quando alguém joga?
 
-Percorrer o caminho de quem cria um jogo, da ideia à correção, e reconhecer o que uma boa orientação oferece. O jogo cabe em quatro cartas.
+Jogar o jogo que o filho inventou, dar uma pista contando a própria dúvida e escolher uma aula que ensina a criar jogos.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#9)
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. A ideia nasceu de um interesse | Entender por que criar um jogo faz a criança pensar em quem vai jogar e descobrir, jogando, o que a regra deixou de fora. |
-| 2. Mudar uma coisa e conferir | Prever, testar, encontrar o problema e corrigir uma pista. Entender por que vale testar mais de uma vez. |
-| 3. O que a tela acrescenta? | Entender o que é programar, experimentar o ciclo de criação e reconhecer uma atividade que orienta bem. |
+| 1. Pai, acha o filhote! | Jogar de verdade o jogo que o filho inventou e trocar de lugar com ele. |
+| 2. Em qual ilha o avião pousou? | Jogar uma vez, contar a dúvida como pista e deixar o filho consertar o jogo. |
+| 3. O passarinho que sumiu | Escolher uma aula que ensina a fazer jogos, acompanhar de longe e ser o primeiro a jogar. |
 
 ### O esconderijo do filhote
 
 Escolha o esconderijo e duas pistas. Se quiser, faça uma previsão em segredo. Teste uma rodada e confira o que aconteceu.
 
-Jogue do jeito que ele explicou e conte a sua dúvida em voz alta. Se a pista servir pra dois lugares, espere. Quem conserta a regra é ele.
+Jogue do jeito que ele explicou. Só tem um minuto? Conte onde ficou na dúvida e deixe com ele. E, se uma aula ensinar seu filho a fazer um jogo, seja o primeiro a jogar.
 
 [Experimentar a prática](index.html#9) · [Roteiro](transformando-o-vilao-em-aliado-aula-9.roteiro.md)
 

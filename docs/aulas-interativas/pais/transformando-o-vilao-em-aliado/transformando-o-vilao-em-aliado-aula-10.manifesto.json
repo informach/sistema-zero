@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-a10-rotina",
-      "plannedVideo": "Título: Um plano pra uma tarde comum\n\nEntender o que é um plano pequeno, montar um completo com o Dedé e reconhecer o primeiro momento da própria casa. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 1."
+      "plannedVideo": "Título: O dia com tempo\n\nMontar um plano com cinco perguntas e entrar na brincadeira do filho num dia em que dá pra sentar com ele. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 1."
     },
     {
       "key": "video-a10-convite",
-      "plannedVideo": "Título: Se a resposta for não\n\nEncaixar o plano na vida da casa, manter o convite de pé e descobrir de que ajuda o filho precisa. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 2."
+      "plannedVideo": "Título: O dia corrido\n\nMontar uma frase que dá uma pista e pede pra ouvir depois, e saber o que fazer quando a resposta é não. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 2."
     },
     {
       "key": "video-a10-semana",
-      "plannedVideo": "Título: Um teste que cabe na semana\n\nEscolher a primeira frase, observar o que o filho fez, ajustar e perceber o que mudou desde a primeira aula. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 3."
+      "plannedVideo": "Título: O dia em que você não pode parar\n\nDeixar uma atividade que orienta escolhida antes, conversar no fim do dia e fechar o plano da primeira semana. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 3."
     },
     {
       "key": "plano-a10",
@@ -48,7 +48,7 @@
       "key": "resumo-a10",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para experimentar em casa\n\nEscolha um momento que já existe e uma frase só. Tente uma vez, olhe o que aconteceu e mude uma coisa. Se ele disser não, o convite continua de pé."
+        "markdown": "## Para experimentar em casa\n\nNo dia com tempo, façam uma coisa juntos. No dia corrido, deixe uma frase. Pro dia em que você não pode parar, deixe uma atividade escolhida antes. Comece por um só. Se ele disser não, o convite continua de pé."
       }
     },
     {
@@ -94,8 +94,8 @@
   "sections": [
     {
       "key": "rotina",
-      "title": "Um plano pra uma tarde comum",
-      "objective": "Entender o que é um plano pequeno, montar um completo com o Dedé e reconhecer o primeiro momento da própria casa.",
+      "title": "O dia com tempo",
+      "objective": "Montar um plano com cinco perguntas e entrar na brincadeira do filho num dia em que dá pra sentar com ele.",
       "intent": "explanation",
       "blockKeys": ["video-a10-rotina"],
       "workspaceKey": null,
@@ -108,8 +108,8 @@
     },
     {
       "key": "convite",
-      "title": "Se a resposta for não",
-      "objective": "Encaixar o plano na vida da casa, manter o convite de pé e descobrir de que ajuda o filho precisa.",
+      "title": "O dia corrido",
+      "objective": "Montar uma frase que dá uma pista e pede pra ouvir depois, e saber o que fazer quando a resposta é não.",
       "intent": "explanation",
       "blockKeys": ["video-a10-convite"],
       "workspaceKey": null,
@@ -122,8 +122,8 @@
     },
     {
       "key": "semana",
-      "title": "Um teste que cabe na semana",
-      "objective": "Escolher a primeira frase, observar o que o filho fez, ajustar e perceber o que mudou desde a primeira aula.",
+      "title": "O dia em que você não pode parar",
+      "objective": "Deixar uma atividade que orienta escolhida antes, conversar no fim do dia e fechar o plano da primeira semana.",
       "intent": "delivery",
       "blockKeys": [
         "video-a10-semana",

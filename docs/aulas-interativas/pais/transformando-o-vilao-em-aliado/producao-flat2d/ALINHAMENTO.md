@@ -100,11 +100,11 @@ Regras da fala, pedidas em 30/12/2026:
 | --- | --- | --- | --- |
 | 4 | Assistir junto. O filho para, volta e mostra o que viu | Deixar uma pista em dez segundos, sair e depois ouvir o que ele descobriu | Escolher um vídeo que ensina e pedir pro filho explicar o que entendeu |
 | 5 | Jogar junto, de copiloto, ou sentar do lado e perguntar | Dar uma pista num minutinho, mesmo sem entender do jogo | Escolher um jogo que orienta, acompanhar de longe e perguntar depois |
-| 6 | Contar uma história pra quem não tava lá | Ouvir e se interessar pelo que o outro disse | Ler o recado com os olhos de quem vai receber |
-| 7 | A pesquisa começa na pergunta | Quem disse, o que mostrou e o que falta | Testar a resposta e contar com as próprias palavras |
-| 8 | Criar uma ideia que é dele | Criar pra outra pessoa e testar | Olhar pro que fez e tentar mais uma vez |
-| 9 | Inventar um jogo é pensar em quem vai jogar | Mudar uma coisa e conferir | O computador segue a regra. Quatro sinais de uma boa aula |
-| 10 | Um plano pequeno, com cinco perguntas | Quando a resposta é não | Tentar uma vez e mudar uma coisa só |
+| 6 | Ensinar a avó numa chamada, emprestando as mãos | Dar uma pista antes de a mensagem sair | Treinar quem pode ver uma foto, acompanhar de longe e perguntar depois |
+| 7 | Pesquisar e testar junto, sem saber a resposta | Perguntar do que não apareceu, mesmo sem entender do assunto | Treinar a busca numa atividade que avisa quando falta conferir |
+| 8 | Ser o ajudante de uma ideia do filho | Dizer com quem ele pode testar e voltar pro que estava fazendo | Escolher um programa que ensina a criar e querer ver depois |
+| 9 | Jogar de verdade o jogo que o filho inventou | Contar a própria dúvida e deixar com ele | Escolher uma aula de criar jogos e ser o primeiro a jogar |
+| 10 | O dia com tempo. Cinco perguntas e fazer junto | O dia corrido. Uma frase com onde olhar e me conta depois | O dia em que não dá pra parar. Atividade escolhida antes e a primeira semana |
 
 Os três jeitos da aula 3 voltam com o mesmo nome. Quando a atividade orienta, vale o combinado da aula 3: junto na primeira vez, sozinho quando ele já dá conta, e a parte do adulto continua sendo acompanhar.
 
@@ -116,29 +116,30 @@ Júlio realmente não distinguiu os aviões. Dedé volta o vídeo e aponta os mo
 
 Cada vídeo fica com um jeito só, do que mais pede do pai ao que menos pede. No vídeo 1, o Júlio entra na partida. O Dedé pilota, o pai lê o mapa e conta o que vê. Não encenar o pai dizendo o caminho. Pra quem não gosta de jogar, a mesma partida volta com o Júlio sentado do lado, sem encostar no jogo, perguntando sobre as escolhas. No vídeo 2, o pai não se senta. Ele passa com o cesto de roupa, olha uma rodada, espera o carro parar, diz “Repara na placa azul” e sai de cena. O Dedé descobre sozinho e vai contar. Mostrar o ponto em que ele soltou o botão, nas três tentativas. O jogo do dinossauro é de quem não entende nada de jogo: a pista é uma pergunta. No vídeo 3, o pai não aparece durante o jogo. As telas do trem dos carimbos são de verdade, e quem orienta é o jogo. O pai volta no fim do dia, com interesse. O relato do André é experiência da família da Helena. Diante de um contato estranho, a primeira reação do pai decide se o filho vai contar de novo.
 
-### Aula 6. Quem tá do outro lado
+### Aula 6. Os três jeitos numa conversa
 
-A avó não sabe quem é o Pedro. O pai segura a resposta, e o Dedé conta o que faltou. Depois ele se perde no meio da conversa e retoma pelo último pedaço que ouviu. A mensagem “Não vou.” mostra o que se perde por escrito: o Léo achou que o Dedé tava bravo.
+No vídeo 1, o Dedé ensina a avó a dobrar um avião de papel. O Júlio dobra na frente da câmera e fala quando não entendeu. Quem escolhe as palavras é o Dedé, que troca “esse pedacinho” por “o canto de cima”. Não encenar o pai explicando pra avó. A saída pra quem não gosta de câmera é mostrar só as mãos. No vídeo 2, o Júlio tá lavando louça e diz só “Lê de novo, filho, como se você fosse o Léo.” Ele não encosta no celular. O áudio da Debinha é de quem não entende dessas conversas, e a mesma pista serve. No vídeo 3, o pai não aparece durante a atividade. As telas da foto do tucano são de verdade. Cuidado com estranho entra em duas frases, na escolha do aplicativo.
 
-### Aula 7. O que falta conferir
+### Aula 7. Os três jeitos numa pesquisa
 
-O melhor avião depende do que se quer saber. No primeiro resultado, quem vende mostra só um dos aviões. No segundo, uma turma testou os dois. Em casa, os lançamentos podem contrariar o palpite. Quando a inteligência artificial faz o trabalho, o Dedé não aprende. A saída é mudar o pedido, conferir e respeitar a idade mínima. As distâncias são fictícias.
+No vídeo 1, ninguém sabe qual avião de papel vai mais longe. O pai dá o palpite dele, procura e testa junto. São três lançamentos de cada um, e o de asa larga ganha dois. No vídeo 2, o Júlio tá com um pé pra fora de casa e pergunta “E o outro avião, filho? Foi até onde?” Não dizer que o vendedor mentiu. A turma testou os dois uma vez só, e isso também fica em aberto. As três perguntas servem pra quem não entende do assunto. No vídeo 3, a busca do tucano e a figura da arara são telas de verdade. A inteligência artificial entra com o pedido trocado, a conferência e a idade mínima. As distâncias são fictícias.
 
-### Aula 8. Uma ideia que é dele
+### Aula 8. Os três jeitos numa criação
 
-Para saber se um aplicativo deixa criar, uma pergunta basta: se outra criança usasse, ia sair igualzinho? A tela entra quando ajuda a ideia a crescer. Se a criança tá feliz no papel, deixa pintar. A seta do mapa é um teste com outra pessoa. O truque do gato mostra o caminho de toda ideia: imaginar, planejar, fazer, olhar e ajustar.
+No vídeo 1, a ideia é do Dedé e o pai é o ajudante. Os dois veem a mão aparecer, e quem inventa o aviso é o filho. Pra quem acha que não leva jeito, basta sentar do lado e perguntar, como o Júlio faz com o dinossauro da Debinha. No vídeo 2, o Júlio enrola brigadeiro e não conta que a seta ficou no meio. Ele diz com quem testar. Quem não entende do programa é a pessoa perfeita pra testar. No vídeo 3, a pergunta pra escolher é uma só: se outra criança usasse, ia sair igualzinho? O bichinho verde nasce da folha em branco e entra num jogo, com telas de verdade.
 
-### Aula 9. O que inventar um jogo acrescenta
+### Aula 9. Os três jeitos num jogo inventado
 
-A Debinha esconde o filhote e a primeira pista serve para dois lugares. Quem joga conta a dúvida em voz alta, e quem inventou percebe o que faltou. O exemplo do passarinho mostra o computador fazendo exatamente o que ela mandou. Os quatro sinais servem para escolher qualquer atividade, de qualquer lugar: uma coisa de cada vez, decisão com a criança, resultado na hora e pista em vez de resposta.
+No vídeo 1, o Júlio joga de verdade, conta a dúvida e depois troca de lugar com a Debinha. Quem não gosta de jogar vira o juiz. No vídeo 2, o jogo é das quatro ilhas do Dedé. O pai joga uma vez, diz que pode ir em duas ilhas e desce com o lixo. Não consertar o jogo por ele. No vídeo 3, o passarinho some e não volta, porque o computador faz exatamente o que a criança mandou. Os quatro sinais servem para escolher qualquer aula: a criança decide, vê o que aconteceu, recebe ajuda quando pede e aprende um pedacinho de cada vez.
 
 * Perto da água e na fileira de cima deixam duas cartas. Um acerto pode ser sorte.
 * Árvore e pedra se contradizem. Não sobra nenhuma, e a criança descobre o problema na regra.
 * Perto da água e atrás de uma árvore deixam uma carta.
+* Coqueiro deixa duas ilhas. Ilha grande também. Coqueiro e farol deixam uma.
 
-### Aula 10. Voltar à própria família
+### Aula 10. Um plano pra cada tipo de dia
 
-A aula monta um plano completo com o Dedé antes de pedir o do responsável. São cinco perguntas: quando a tela já aparece, do que ele gosta, o que vale exercitar, de que jeito dá para participar e o que dizer. Quando a resposta é não, o convite continua de pé. No dia sem tempo nenhum, entra a atividade que orienta, deixada pronta antes. O curso termina na cozinha da primeira cena, com o mesmo pedido e outra resposta do pai. A fala chama uma atividade só, o Plano Telas Aliadas.
+Cada vídeo é um tipo de dia, e cada dia usa um dos três jeitos. No dia com tempo, as cinco perguntas montam o sábado do Júlio e do Dedé. No dia corrido, as mesmas perguntas viram uma frase com duas partes, onde olhar e me conta depois. Quando a resposta é não, o convite continua de pé. No dia em que não dá pra parar, entra uma atividade escolhida antes, e as quatro telas que o curso já mostrou voltam rapidinho. O curso termina na cozinha da primeira cena, com o mesmo pedido e outra resposta do pai. A fala chama uma atividade só, o Plano Telas Aliadas.
 
 ## Como adaptar sem transformar a conversa em prova
 

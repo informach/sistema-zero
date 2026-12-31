@@ -1,20 +1,20 @@
 # Aula 8. Uma ideia que é dele
 
-Partir do que seu filho gosta de fazer, ajudar a ideia a sair da cabeça e deixar que ele decida, teste e mude.
+Ajudar o filho a fazer uma ideia dele sem tomar conta dela, dar uma pista que manda testar e escolher um programa que ensina a criar.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#8)
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. Um assunto, três vontades | Entender o que é criar, reconhecer de quem é a ideia e fazer um convite que deixa espaço pro filho inventar. |
-| 2. Um recado que dá pra testar | Entender por que criar pra outra pessoa ajuda a pensar, experimentar uma solução e melhorar o que não ficou claro. |
-| 3. Um truque com o celular | Reconhecer o caminho que uma ideia faz até ficar boa, rever o resultado e manter a experiência privada. |
+| 1. Quero fazer o gato sumir | Criar do lado do filho como ajudante, emprestando as mãos e deixando a ideia com ele. |
+| 2. Por onde você entrava? | Dar uma pista que manda a ideia pro teste, sair e deixar o filho melhorar. |
+| 3. O bichinho que entrou no jogo | Escolher um programa que ensina a criar e deixa a ideia com o filho, acompanhar de longe e querer ver depois. |
 
 ### Ateliê de ideias
 
 Monte uma proposta a partir de um interesse e de uma ação favorita. Experimente desenhar um recado que outra pessoa consiga entender.
 
-Faça um convite que abra a ideia, como “Que bicho você inventaria?” Quando ele mostrar, use de verdade e conte o que você entendeu. Quem decide o que muda é ele.
+Quando ele quiser criar, seja o ajudante e pergunte “Como você quer?” Se ele vier perguntar se ficou bom, diga com quem dá pra testar. E, se ele criar com um programa, no fim do dia peça pra ver.
 
 [Experimentar a prática](index.html#8) · [Roteiro](transformando-o-vilao-em-aliado-aula-8.roteiro.md)
 

@@ -146,59 +146,99 @@
 
 [long pause]
 
+[excited] Tia, você vem amanhã? É aqui, ó!
+
+[long pause]
+
+[excited] É aqui, ó... Ih! Ela não viu o convite!
+
+[long pause]
+
 [excited] Todo mundo! Aí mais gente vê meu tucano!
 
 [long pause]
 
-[excited] Ih, então não. Só a turma!
+[excited] Gente que eu nem conheço? Então não. Só a turma!
 
 [long pause]
 
-[excited] Eu tiro ele da foto, ué.
+[excited] Eu tiro ele da foto, ué. O tucano fica!
 
 [long pause]
 
-[excited] Tucano... e comida!
+[excited] Pai, acharam um dinossauro vivo numa ilha!
 
 [long pause]
 
-[excited] Banana tem. Mas isso não é tucano!
+[excited] Foi um moço... Ih, tem nome de filme aqui embaixo!
 
 [long pause]
 
-[excited] Pai, olha! Esse aqui eu inventei. Ele tem asa de borboleta.
+[excited] Tucano e ninho! Eu adoro ninho!
 
 [long pause]
 
-[excited] Não. Ele abre pra assustar os grandões!
+[excited] Ah, eu quero saber da comida! Tucano e comida!
 
 [long pause]
 
-[excited] Vou fazer um bichinho verde... com antena!
+[excited] Ele come fruta! E bichinho pequeno também!
 
 [long pause]
 
-[excited] Pronto! E ele tá feliz!
+[excited] A banana tá certa. Mas isso aí é uma arara!
 
 [long pause]
 
-[curious] É o laranja?
+[excited] Pai, esse dinossauro fui eu que inventei!
 
 [long pause]
 
-[excited] Ah, o do lado da árvore!
+[excited] Não! Ela abre pra assustar os grandões!
 
 [long pause]
 
-[excited] Pai, acha o filhote pela pista. Não vale chutar!
+[excited] Pelo laranja!
 
 [long pause]
 
-[excited] Tá perto da água!
+[excited] Agora é o azul, do lado da árvore!
+
+[long pause]
+
+[excited] Vai ser uma bola verde. Com antena!
+
+[long pause]
+
+[excited] Olha, ele tá rindo pra mim!
+
+[long pause]
+
+[excited] Eu toco e ele anda! Fui eu que fiz!
+
+[long pause]
+
+[excited] Pai, acha o filhote pela pista! Não vale chutar!
+
+[long pause]
+
+[excited] Ele tá perto da água!
 
 [long pause]
 
 [excited] Ah, eu esqueci! Ele tá atrás de uma árvore!
+
+[long pause]
+
+[excited] Achou! Agora é sua vez de esconder!
+
+[long pause]
+
+[excited] Tem duas pedras, pai! Fala mais uma coisa!
+
+[long pause]
+
+[excited] É essa! Achei!
 
 [long pause]
 
@@ -222,4 +262,8 @@
 
 [long pause]
 
-[excited] Segura aqui que eu vou tentar.
+[excited] Segura aqui que eu vou tentar!
+
+[long pause]
+
+[excited] O passarinho! Agora ele volta em outro lugar!

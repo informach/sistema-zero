@@ -127,12 +127,14 @@ function quadro(c,f){
      }
    }else{
      const fila=document.createElement('div')
-     fila.style.cssText='width:100%;display:flex;gap:2%;align-items:center;justify-content:center'
+     const total=f.painel.length
+     // Quatro telas de verdade ficam em duas linhas, pra dar pra enxergar.
+     const grade=total===4&&f.painel.every(k=>art[k].startsWith('data:image/webp'))
+     fila.style.cssText='width:100%;display:flex;gap:2%;align-items:center;justify-content:center'+(grade?';flex-wrap:wrap':'')
      for(const k of f.painel){
        const icon=new Image()
        icon.src=art[k];icon.alt=''
-       const total=f.painel.length
-       const largura=total===1?69:total===2?47:89/total
+       const largura=total===1?69:grade?36:total===2?47:89/total
        const altura=total===1?54:total===2?44:30
        icon.style.cssText='position:static;background:white;border-radius:3cqw;padding:1%;width:'+largura+'%;height:'+(art[k].startsWith('data:image/webp')?'auto':altura+'cqw')
        fila.append(icon)
@@ -163,9 +165,11 @@ function draw(){
  if(!quadro(c,f)){
    showImage('ambiente','room')
    const solo=f.foco==='Helena'
-   // `sozinho`: a outra pessoa já saiu de cena.
-   if(!f.sozinho||f.sozinho==='Júlio') showImage(solo||f.foco==='Zappy'?'Helena':'Júlio','host')
-   if(f.sozinho?f.sozinho!=='Júlio':!solo) showImage(f.sozinho||(f.foco==='Júlio'?(['Helena','Júlio'].includes(c.foco)?'Dedé':c.foco):f.foco),'friend')
+   // `sozinho`: quem ficou em cena. Um nome, ou dois quando o Júlio sai e os irmãos continuam.
+   const [um,dois]=(f.sozinho||'').split(' ')
+   if(dois) showImage(um,'host')
+   else if(!um||um==='Júlio') showImage(solo||f.foco==='Zappy'?'Helena':'Júlio','host')
+   if(um?um!=='Júlio':!solo) showImage(dois||um||(f.foco==='Júlio'?(['Helena','Júlio'].includes(c.foco)?'Dedé':c.foco):f.foco),'friend')
    if(opening){
      const info=lessons[n].identificacao
      showImage('identificacao','identificacao')

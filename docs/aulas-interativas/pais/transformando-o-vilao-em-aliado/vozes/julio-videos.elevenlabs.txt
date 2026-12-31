@@ -178,55 +178,87 @@
 
 [long pause]
 
-[warmly] É que lá na escola dele teve um...
+[warmly] Ajudo! Você explica e eu vou dobrando aqui, na frente da câmera.
 
 [long pause]
 
-[curious] Conta, filho. A vó sabe o que teve hoje na escola?
+[curious] Eu também fiquei na dúvida, filho. É esse canto aqui de baixo?
 
 [long pause]
 
-[warmly] Opa, voltou. Acho que a vó tava no meio da história, filho.
+[warmly] Assim, ó. Vou chegar o papel bem perto da câmera.
 
 [long pause]
 
-[curious] Lê de novo, como se você fosse o Léo. O que dá pra entender?
+[warmly] Lê de novo, filho, como se você fosse o Léo.
 
 [long pause]
 
-[curious] Melhor pra quê? Pra dar volta ou pra ir lá no fim do corredor?
+[curious] Que bom, filho! E o que foi que você escreveu?
 
 [long pause]
 
-[curious] Foi longe mesmo! E o de asa larga foi até onde?
+[warmly] Filha, escuta esse áudio como se você fosse a tia.
 
 [long pause]
 
-[curious] Ah é? Então me explica. O que faz o avião subir?
+[curious] Não sei, filho. Melhor pra quê?
 
 [long pause]
 
-[curious] E do seu jeito, como você ia contar pra vó?
+[curious] E eu acho que é o de asa larga. Como é que a gente descobre?
 
 [long pause]
 
-[curious] E com essa asa aí ele consegue voar?
+[curious] Boa! Que palavras a gente escreve?
 
 [long pause]
 
-[curious] Ih, os convidados da festa erraram o portão. E eu mandei o mapa! Me ajuda, filho?
+[curious] E nas outras duas, quem foi mais longe?
 
 [long pause]
 
-[curious] É o azul. Dá pra entender isso aí?
+[curious] E o outro avião, filho? Foi até onde?
 
 [long pause]
 
-[curious] Tá bom. O que eu faço primeiro?
+[curious] E aí, filho, descobriu do outro avião?
 
 [long pause]
 
-[warmly] Olha o cantinho aqui.
+[curious] E o molde, a gente compra?
+
+[long pause]
+
+[curious] Vivo? E quem foi que mostrou?
+
+[long pause]
+
+[curious] Seguro! E como é que ele some?
+
+[long pause]
+
+[curious] Eu também vi. O que a gente muda?
+
+[long pause]
+
+[warmly] Combinado. Eu falo já, e você tira.
+
+[long pause]
+
+[curious] Com essa asa, ele consegue voar?
+
+[long pause]
+
+[warmly] Mostra pra sua irmã e pergunta por onde ela entrava.
+
+[long pause]
+
+[curious] Boa! O que foi que você mudou?
+
+[long pause]
+
+[curious] Tá bom! E qual é a pista?
 
 [long pause]
 
@@ -234,35 +266,55 @@
 
 [long pause]
 
-[warmly] Filho, quando esse vídeo acabar, me explica como é que você sabe qual avião é qual? Começa pela asa!
+[warmly] Então só pode ser essa aqui!
 
 [long pause]
 
-[warmly] Filho, vamos descer agora que ainda tá claro? Depois você me mostra o vídeo.
+[warmly] Escondi! Ele tá atrás de uma pedra.
 
 [long pause]
 
-[warmly] Cadê o gato? Não me conta, não. Quero achar sozinho!
+[warmly] É mesmo! Tá longe da água.
 
 [long pause]
 
-[warmly] Quero!
+[warmly] Filho, com essa pista eu posso ir em duas ilhas.
 
 [long pause]
 
-[curious] Quando acabar, me mostra a fase que você falou ontem?
+[curious] Então só pode ser essa! Como você consertou?
 
 [long pause]
 
-[warmly] Tá bom. Se der vontade, depois você me chama.
-
-[long pause]
-
-[curious] Daquela que vocês ficaram tentando ontem? Como é que ele fez?
+[curious] Filho, hoje eu tenho tempo. Me ensina a acertar o nome desses aviões?
 
 [long pause]
 
 [curious] Quer que eu te mostre no meu ou quer que eu segure a folha?
+
+[long pause]
+
+[warmly] Filho, depois me explica como você sabe qual avião é qual? Começa pela asa!
+
+[long pause]
+
+[curious] Filho, depois me mostra a fase que você falou ontem?
+
+[long pause]
+
+[warmly] Tá bom! Se der vontade, depois você me chama.
+
+[long pause]
+
+[curious] Aquela que vocês ficaram tentando? Como é que ele fez?
+
+[long pause]
+
+[curious] Filha, me mostra uma coisa que você fez hoje?
+
+[long pause]
+
+[curious] Em outro lugar? Como é que você fez isso?
 
 [long pause]
 

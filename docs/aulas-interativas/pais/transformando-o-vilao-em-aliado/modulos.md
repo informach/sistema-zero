@@ -32,20 +32,20 @@ Jogar junto ou observar de perto, dar uma pista mesmo sem entender do jogo e esc
 
 ### Aula 6. Quando a conversa acontece pela tela
 
-Aproveitar chamadas, áudios e mensagens pra seu filho organizar o que quer contar, escutar e pensar em quem tá do outro lado. [Abrir aula](transformando-o-vilao-em-aliado-aula-6.md)
+Ensinar alguma coisa junto numa chamada, dar uma pista antes de a mensagem sair e escolher uma atividade em que seu filho treina a conversa. [Abrir aula](transformando-o-vilao-em-aliado-aula-6.md)
 
 ### Aula 7. Como descobrir se a resposta faz sentido?
 
-Transformar uma curiosidade em pergunta, comparar o que cada fonte mostra, testar um palpite e usar a inteligência artificial sem entregar o pensamento pra ela. [Abrir aula](transformando-o-vilao-em-aliado-aula-7.md)
+Pesquisar e testar junto, dar uma pista quando o filho já achou uma resposta e escolher uma atividade em que ele treina a pesquisa. [Abrir aula](transformando-o-vilao-em-aliado-aula-7.md)
 
 ### Aula 8. Uma ideia que é dele
 
-Partir do que seu filho gosta de fazer, ajudar a ideia a sair da cabeça e deixar que ele decida, teste e mude. [Abrir aula](transformando-o-vilao-em-aliado-aula-8.md)
+Ajudar o filho a fazer uma ideia dele sem tomar conta dela, dar uma pista que manda testar e escolher um programa que ensina a criar. [Abrir aula](transformando-o-vilao-em-aliado-aula-8.md)
 
 ### Aula 9. O que a criança descobre quando alguém joga?
 
-Percorrer o caminho de quem cria um jogo, da ideia à correção, e reconhecer o que uma boa orientação oferece. O jogo cabe em quatro cartas. [Abrir aula](transformando-o-vilao-em-aliado-aula-9.md)
+Jogar o jogo que o filho inventou, dar uma pista contando a própria dúvida e escolher uma aula que ensina a criar jogos. [Abrir aula](transformando-o-vilao-em-aliado-aula-9.md)
 
 ### Aula 10. E na minha casa, por onde eu começo?
 
-Escolher um momento que já existe na rotina, montar o convite com a cara do seu filho e saber o que ajustar depois de tentar. [Abrir aula](transformando-o-vilao-em-aliado-aula-10.md)
+Montar um plano pra três tipos de dia, o que tem tempo, o corrido e aquele em que não dá pra parar, e saber o que ajustar depois de tentar. [Abrir aula](transformando-o-vilao-em-aliado-aula-10.md)

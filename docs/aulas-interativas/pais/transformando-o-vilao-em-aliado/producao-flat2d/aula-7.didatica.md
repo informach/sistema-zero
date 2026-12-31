@@ -1,32 +1,40 @@
 # Aula 7 · Como descobrir se a resposta faz sentido?
 
-Transformar uma curiosidade em pergunta, comparar o que cada fonte mostra, testar um palpite e usar a inteligência artificial sem entregar o pensamento pra ela.
+Pesquisar e testar junto, dar uma pista quando o filho já achou uma resposta e escolher uma atividade em que ele treina a pesquisa.
 
 [Ensaiar a aula](ensaio.html#7)
 
 ## 1. Resposta não falta
 
-Parte 1 · Pergunta · [Ensaiar](ensaio.html#7-1)
+Parte 1 · Explicação · [Ensaiar](ensaio.html#7-1)
 
 **Helena**
 
-Hoje, qualquer pergunta tem resposta em dois segundos. É só digitar. O difícil é outra coisa. Descobrir se aquela resposta faz sentido.
+Hoje, qualquer pergunta tem resposta em dois segundos. Seu filho digita, fala com o celular, pergunta pra inteligência artificial e pronto. Resposta não falta.
 
 **Helena**
 
-E ninguém nasce sabendo fazer isso. Seu filho aprende praticando, com as perguntas que ele já faz. Hoje a gente vai ver três momentos de uma pesquisa. Antes, durante e depois. Vamos começar pelo antes.
+O difícil é descobrir se ela faz sentido. E isso dá pra treinar em casa, com uma pergunta boba, num sábado de manhã.
+
+## 2. Os dois sem saber
+
+Parte 1 · Explicação · [Ensaiar](ensaio.html#7-2)
 
 **Helena**
 
-Antes de procurar, ele precisa saber o que quer descobrir. Parece óbvio, né? Só que uma pergunta grande demais traz um monte de resposta que não serve. Quanto mais clara a pergunta, mais fácil saber se a resposta presta.
+O primeiro jeito é fazer junto. Numa pesquisa, isso quer dizer que os dois procuram a mesma resposta. Você não vai dar aula. Vai procurar do lado dele.
 
-## 2. Dois aviões de papel
+**Helena**
 
-Parte 1 · Situação · [Ensaiar](ensaio.html#7-2)
+E o melhor assunto é uma curiosidade que ele já tem. Na casa do Dedé, adivinha? Avião.
+
+## 3. Melhor pra quê?
+
+Parte 1 · Situação · [Ensaiar](ensaio.html#7-3)
 
 **Helena narra**
 
-O Dedé gosta de avião de verdade e de avião de papel também. Hoje ele e o Júlio fizeram dois com folhas iguais. Um ficou com o bico fino. O outro, com a asa bem larga.
+O Dedé dobrou dois aviões de papel. Um tem o bico bem fininho. O outro tem a asa larga.
 
 **Dedé**
 
@@ -34,353 +42,477 @@ Pai, qual desses dois é melhor?
 
 **Júlio**
 
-Melhor pra quê? Pra dar volta ou pra ir lá no fim do corredor?
+Não sei, filho. Melhor pra quê?
 
 **Dedé**
 
-Pra ir mais longe! Acho que é esse fininho aqui. Vamos ver se tem vídeo?
+Pra ir mais longe! Eu acho que é o fininho.
 
-## 3. Melhor pra quê?
+**Júlio**
 
-Parte 1 · Explicação · [Ensaiar](ensaio.html#7-3)
+E eu acho que é o de asa larga. Como é que a gente descobre?
 
-**Helena**
+**Helena narra**
 
-Repara como a pergunta mudou. Se eu digitar “melhor avião de papel”, posso encontrar até um que faz pirueta. O Dedé quer saber qual vai mais longe. E já tem um palpite.
-
-**Helena**
-
-Essa é a primeira ajuda. O Júlio não respondeu. Ele devolveu uma pergunta, e foi ela que ajudou o filho a descobrir o que queria saber. Serve pra trabalho da escola também. “Falar sobre os animais” é enorme. “O que a coruja faz de noite?” já dá pra procurar.
-
-**Helena**
-
-E o palpite é importante. Quem já deu um palpite procura com vontade de saber se acertou. Pesquisar vira quase uma aposta.
-
-**Helena**
-
-O que você procuraria num vídeo pra saber se o palpite dele faz sentido?
+E você, por onde começaria com o seu filho?
 
 Esperar 4 segundos em silêncio.
 
-**Helena**
+## 4. Que palavras a gente escreve?
 
-Eu ia querer ver os dois modelos voando e até onde cada um chegou. Com essa ideia na cabeça, já dá pra pensar nas palavras da busca. “Avião de papel, asa larga, bico fino, distância.”
+Parte 1 · Resposta · [Ensaiar](ensaio.html#7-4)
 
-## 4. Duas palavras e uma pergunta
+**Dedé**
 
-Parte 1 · Exemplo · [Ensaiar](ensaio.html#7-4)
+Vamos ver se tem na internet!
 
-**Helena**
+**Júlio**
 
-Escolher as palavras da busca também se treina. Existe atividade feita só pra isso. Olha essa.
+Boa! Que palavras a gente escreve?
 
-**Helena narra**
+**Dedé**
 
-A pergunta é “O que o tucano come?” E a Debinha só pode escolher duas palavras.
-
-**Debinha**
-
-Tucano... e comida!
+Avião de papel, longe.
 
 **Helena narra**
 
-Aparece uma página só, sobre o que ela queria saber. Ela abre, lê e marca a resposta que encontrou ali. Se escolher arara ou ninho, vem outra coisa, e ela mesma percebe que não respondeu a pergunta.
+Apareceu de tudo. Avião de verdade, desenho pra colorir, até uma música. Nada do que eles queriam.
 
-## 5. Como começar uma pesquisa em casa?
+**Dedé**
 
-Parte 1 · Passo a passo · [Ensaiar](ensaio.html#7-5)
+Ih, pai. Faltou falar da asa e do bico!
+
+**Helena narra**
+
+Aí melhorou. Só que uma pessoa dizia que o fininho ganha, e outra dizia que quem ganha é o de asa larga. E agora?
+
+**Dedé**
+
+Então vamos testar os nossos!
+
+## 5. Três vezes cada um
+
+Parte 1 · Situação · [Ensaiar](ensaio.html#7-5)
+
+**Helena narra**
+
+Foram pro corredor. O Dedé lançava, e o Júlio marcava no chão onde o avião caía. Três vezes cada um, saindo da mesma linha.
+
+**Dedé**
+
+O fininho ganhou a primeira! Eu falei!
+
+**Júlio**
+
+E nas outras duas, quem foi mais longe?
+
+**Dedé**
+
+O de asa larga... Ih, foi o seu, pai!
+
+## 6. O que cada um fez?
+
+Parte 1 · Explicação · [Ensaiar](ensaio.html#7-6)
 
 **Helena**
 
-Então, quando seu filho aparecer com uma dúvida, experimenta assim. Primeiro, devolve com uma pergunta. “Você quer saber isso pra quê?” ou “O que exatamente você quer descobrir?”
+Repara no Júlio. Ele falou “não sei”, deu o palpite dele e procurou junto. Em nenhum momento pegou o tablet pra resolver.
 
 **Helena**
 
-Depois, pede um palpite. “O que você acha que vai dar?” E aí escolham as palavras juntos. Com uma criança pequena, quem digita e escolhe o que abrir é você. Com uma maior, ela escolhe e você acompanha.
+E o Dedé? Viu que a busca tava ruim, trocou as palavras e, quando olhou as marcas no chão, mudou de ideia. Lembra da flexibilidade cognitiva? É ela. Na escola, é o que ele precisa pra fazer uma experiência de Ciências ou corrigir uma conta que não bateu.
 
 **Helena**
 
-Só toma cuidado pra não responder antes. A gente quer ajudar e já solta “É o de bico fino, eu acho”. Aí a pesquisa acaba antes de começar.
+E a tela fez a parte dela. Trouxe ideias de gente que eles nem conheciam. Quem conferiu foram os dois, ali no corredor.
 
-## 6. E num trabalho de adolescente?
+## 7. Eu já sei ou não sei?
 
-Parte 1 · Aplicação · [Ensaiar](ensaio.html#7-6)
-
-**Helena**
-
-Com um filho mais velho, isso salva trabalho de escola. Se o tema é “energia solar”, pergunta “O que você ainda não sabe sobre isso?” Ele pode querer saber se funciona em dia de chuva. Pronto, agora ele tem o que procurar.
-
-## 7. A boa pergunta, em poucas palavras
-
-Parte 1 · Fechamento · [Ensaiar](ensaio.html#7-7)
+Parte 1 · Comparação · [Ensaiar](ensaio.html#7-7)
 
 **Helena**
 
-Então, guarda assim. Uma pesquisa começa quando seu filho descobre o que quer saber.
+Agora imagina o Júlio falando “É o de asa larga, filho, eu já sei”. Ele até acertava. Só que a pesquisa acabava ali, e o Dedé não aprendia a descobrir nada.
 
 **Helena**
 
-A sua parte é devolver uma pergunta e pedir um palpite. A parte dele é dizer o que quer descobrir.
+“Não sei, vamos ver?” parece pouca coisa. E é essa frase que faz seu filho procurar.
+
+## 8. Como pesquisar junto em casa?
+
+Parte 1 · Passo a passo · [Ensaiar](ensaio.html#7-8)
+
+**Helena**
+
+Primeiro, devolve a pergunta. “O que exatamente você quer descobrir?” E cada um dá um palpite. Quem arrisca um palpite procura com vontade de saber se acertou.
+
+**Helena**
+
+Depois, escolham juntos as palavras da busca. Se vier coisa demais, pergunta “Que palavra tá faltando?” Com os pequenos, quem digita é você.
+
+**Helena**
+
+E, sempre que der, confere com as mãos. Testa, mede, experimenta. Se não der pra testar, procurem mais alguém que explique a mesma coisa.
+
+## 9. E se eu tô sem cabeça pra pesquisar?
+
+Parte 1 · Aplicação · [Ensaiar](ensaio.html#7-9)
+
+**Helena**
+
+E se você chegou do trabalho sem cabeça nenhuma pra isso? Deixa ele no comando. Você só senta do lado e vai fazendo pergunta. “Por que você escolheu essa página?” “O que você acha que vai dar?” Ele pesquisa e você faz companhia.
+
+**Helena**
+
+E pode ser rapidinho. “Será que o gelo derrete mais depressa na água ou no prato?” Dois palpites, uma busca, dois gelinhos, e pronto.
+
+## 10. E com um filho adolescente?
+
+Parte 1 · Aplicação · [Ensaiar](ensaio.html#7-10)
+
+**Helena**
+
+Com um filho mais velho, pesquisem uma coisa que a casa vai decidir. “Que celular vale a pena?” “Qual é o melhor caminho pro passeio?” Ele procura de um lado, você procura do outro, e depois vocês comparam.
+
+## 11. Pesquisar junto, em poucas palavras
+
+Parte 1 · Fechamento · [Ensaiar](ensaio.html#7-11)
+
+**Helena**
+
+Então, guarda assim. Pesquisar junto é trocar a resposta pronta por “não sei, vamos ver?”
+
+**Helena**
+
+A sua parte é dar o seu palpite e procurar do lado dele. A parte dele é dizer o que quer saber, escolher as palavras e conferir.
 
 **Helena**
 
 E sabe como você percebe que deu certo? Quando ele olha um resultado e fala “Não, não é isso que eu quero saber.”
 
-## 8. Alguém disse ou alguém mostrou?
+## 12. Alguém disse ou alguém mostrou?
 
-Parte 2 · Explicação · [Ensaiar](ensaio.html#7-8)
-
-**Helena**
-
-Agora vem o durante. Vocês acharam uma resposta. Dá pra confiar nela? Repara numa diferença. Tem gente que diz e tem gente que mostra. “Esse é o melhor” é alguém dizendo. “Olha, eu testei os dois e marquei até onde cada um foi” é alguém mostrando.
+Parte 2 · Explicação · [Ensaiar](ensaio.html#7-12)
 
 **Helena**
 
-Seu filho não precisa desconfiar de tudo. Ele precisa aprender a perguntar como é que aquela pessoa sabe.
+O segundo jeito é dar uma pista e esperar. Na pesquisa, ele serve praquela hora em que seu filho já achou a resposta e vem correndo te contar.
 
-## 9. O campeão do vídeo
+**Helena**
 
-Parte 2 · Situação · [Ensaiar](ensaio.html#7-9)
+Tem muita coisa que parece certa só porque tá bem contada. Voz bonita, vídeo bem feito, um monte de curtida. A sua pista é uma pergunta que faz ele olhar de novo. E dá pra fazer essa pergunta sem saber nada do assunto.
+
+## 13. O campeão do vídeo
+
+Parte 2 · Situação · [Ensaiar](ensaio.html#7-13)
 
 **Helena narra**
 
-Eles acharam dois resultados. No primeiro, a pessoa que vende o molde diz que aquele avião é imbatível. Ela lança o de bico fino e ele atravessa a sala.
+Uns dias depois, o Dedé achou o vídeo de um homem que vende moldes de avião de papel. No vídeo, o avião de bico fino atravessa a sala inteirinha.
 
 **Dedé**
 
-Viu, pai? Falei que era o fininho!
+Pai, compra esse molde? O homem falou que esse é o campeão!
 
-**Júlio**
+**Helena narra**
 
-Foi longe mesmo! E o de asa larga foi até onde?
+O Júlio tá com um pé pra fora de casa, indo buscar a Debinha. Não dá tempo nem de ver o vídeo.
 
-**Dedé**
+**Helena narra**
 
-Ih, esse ele nem jogou.
-
-## 10. E o outro avião?
-
-Parte 2 · Comparação · [Ensaiar](ensaio.html#7-10)
-
-**Helena**
-
-O vídeo mostra que o avião de bico fino foi longe. Mas será que foi mais longe do que o de asa larga? Quem fez esse vídeo tá vendendo o molde. Isso, sozinho, não quer dizer que ele tá errado. O que faltou aqui foi a comparação.
-
-**Helena**
-
-Agora olha o segundo resultado. Uma turma mostrou as dobras dos dois modelos e marcou no chão onde cada avião pousou. A mesma pessoa lançou os dois da mesma linha. O de bico fino, que é o amarelo, chegou a quatro metros. O de asa larga, o azul, chegou a três. Foi uma tentativa de cada.
-
-**Helena**
-
-Agora dá pra dizer que o de bico fino sempre vai mais longe?
-
-Esperar 5 segundos em silêncio.
-
-**Helena**
-
-Dá pra dizer que, nessa tentativa, o de bico fino foi mais longe. E se um deles pegou mais impulso? E se as dobras dos nossos forem diferentes? Uma tentativa é uma pista. Ainda não é uma certeza.
-
-## 11. Três perguntas pra qualquer resposta
-
-Parte 2 · Passo a passo · [Ensaiar](ensaio.html#7-11)
-
-**Helena**
-
-São três perguntas que cabem em qualquer pesquisa. Quem tá dizendo isso? O que essa pessoa mostrou? E o que ainda falta saber?
-
-**Helena**
-
-Testa com os dois vídeos. No primeiro, quem fala é alguém que vende o molde. Ele mostrou um avião voando, e faltou o outro. No segundo, foi uma turma que quis medir. Ela mostrou os dois, saindo da mesma linha, e faltou tentar mais vezes.
-
-**Helena**
-
-Com essas perguntas, seu filho exercita a análise e o pensamento crítico. Ele vai usar isso em Ciências, em História e na hora de desconfiar de uma notícia.
-
-## 12. Dizer que é mentira ou perguntar?
-
-Parte 2 · Comparação · [Ensaiar](ensaio.html#7-12)
-
-**Helena**
-
-E olha como aconteceu. O Dedé tava todo feliz, “Falei que era o fininho!”, e o Júlio não estragou a alegria dele dizendo “Filho, esse cara só quer vender”.
-
-**Helena**
-
-Ele só perguntou do outro avião. O Dedé olhou de novo e percebeu “Esse ele nem jogou”. Quem achou a falha foi o filho.
-
-## 13. E a notícia do grupo?
-
-Parte 2 · Aplicação · [Ensaiar](ensaio.html#7-13)
-
-**Helena**
-
-Com um filho mais velho, usa as notícias que chegam no grupo da família. Mostra uma e pergunta “Como é que a gente sabe se isso é verdade?” E deixa ele procurar. Muitas vezes, ele acha mais rápido do que a gente.
-
-## 14. Conferir a fonte, em poucas palavras
-
-Parte 2 · Fechamento · [Ensaiar](ensaio.html#7-14)
-
-**Helena**
-
-Então, guarda assim. Conferir uma resposta é descobrir quem disse, o que mostrou e o que ainda falta.
-
-**Helena**
-
-A sua parte é fazer a pergunta sem dar o veredito. A parte dele é olhar de novo e achar o que falta.
-
-**Helena**
-
-E sabe como você percebe que deu certo? Quando ele te corrige. “Pai, mas quem foi que falou isso?”
-
-## 15. Pra que serve conferir?
-
-Parte 3 · Explicação · [Ensaiar](ensaio.html#7-15)
-
-**Helena**
-
-Chegou o depois. Seu filho perguntou, procurou e encontrou. Falta uma coisa pra ele aprender de verdade. Conferir e contar com as palavras dele. Se ele só copia, a resposta passa e vai embora.
-
-## 16. E com os nossos?
-
-Parte 3 · Situação · [Ensaiar](ensaio.html#7-16)
-
-**Dedé**
-
-Pai, vamos fazer três lançamentos com cada um? Eu lanço e você marca onde caiu!
-
-**Dedé**
-
-Olha! O fininho ganhou a primeira. Nas outras duas foi o de asa larga!
-
-**Helena**
-
-Olha que legal. O Dedé foi procurar uma resposta na tela e voltou pro corredor com uma ideia de como conferir. E o palpite dele nem ganhou.
-
-**Helena**
-
-Se fosse seu filho, como você ajudaria ele a explicar o que descobriu?
+O que você perguntaria, assim, na correria?
 
 Esperar 4 segundos em silêncio.
 
-**Helena**
+## 14. Ele só jogou um
 
-Eu começaria com “Você achava que o fininho ia ganhar. E aí, o que aconteceu?” Se ele disser “O de asa larga é o melhor”, dá pra perguntar “Foi em todas?” e olhar as marcas com ele. Mudar de ideia quando aparece uma pista nova também faz parte de pensar.
-
-## 17. Já acabei, pai
-
-Parte 3 · Situação · [Ensaiar](ensaio.html#7-17)
-
-**Helena**
-
-E quando a resposta vem prontinha, de uma inteligência artificial? Olha o que aconteceu com um trabalho da escola.
-
-**Dedé**
-
-Pai, já acabei! A inteligência artificial fez tudo rapidinho.
+Parte 2 · Resposta · [Ensaiar](ensaio.html#7-14)
 
 **Júlio**
 
-Ah é? Então me explica. O que faz o avião subir?
-
-**Dedé**
-
-Hum... Tá escrito aqui, ó.
-
-**Júlio**
-
-E do seu jeito, como você ia contar pra vó?
-
-**Dedé**
-
-Ih, pai. Eu não sei.
-
-## 18. Quem foi que pensou?
-
-Parte 3 · Explicação · [Ensaiar](ensaio.html#7-18)
-
-**Helena**
-
-O trabalho ficou pronto. Só que o Dedé não aprendeu. A máquina fez justamente a parte em que ele ia pensar.
-
-**Helena**
-
-E não precisa proibir. Dá pra mudar o pedido. Em vez de “faz pra mim”, vocês podem pedir “me explica com um exemplo”, “me dá uma pista” ou “faz três perguntas pra ver se eu entendi”. Aí ela vira ajuda, e quem pensa continua sendo ele.
-
-## 19. A máquina também erra
-
-Parte 3 · Exemplo · [Ensaiar](ensaio.html#7-19)
-
-**Helena**
-
-E ela também erra, com toda a segurança do mundo. Seu filho precisa saber disso desde cedo. Olha essa atividade.
+E o outro avião, filho? Foi até onde?
 
 **Helena narra**
 
-A Debinha pediu pro ajudante do computador uma figura com um tucano e uma banana. E veio essa figura aqui.
+E saiu. O Dedé voltou o vídeo.
+
+**Dedé**
+
+Ué... Ele só jogou um! O outro ficou na mesa.
+
+**Helena narra**
+
+Aí ele procurou alguém que tivesse jogado os dois. E achou uma turma de escola que mediu tudo no chão.
+
+**Dedé**
+
+Aqui o fininho ganhou. Mas eles só jogaram uma vez!
+
+## 15. A gente compra?
+
+Parte 2 · Situação · [Ensaiar](ensaio.html#7-15)
+
+**Júlio**
+
+E aí, filho, descobriu do outro avião?
+
+**Dedé**
+
+Ninguém sabe, pai! O homem nem jogou o outro!
+
+**Júlio**
+
+E o molde, a gente compra?
+
+**Dedé**
+
+Não precisa. Eu já sei dobrar os dois!
+
+## 16. O que essa pergunta fez?
+
+Parte 2 · Explicação · [Ensaiar](ensaio.html#7-16)
+
+**Helena**
+
+Repara que o Júlio não falou que o homem tava mentindo. Nem dava pra saber. Ele só perguntou do avião que não apareceu.
+
+**Helena**
+
+O resto foi com o Dedé. Ele voltou, viu o que faltava, procurou outra pessoa e comparou. Isso é pensamento crítico. É o que ele vai usar pra fazer um trabalho da escola e, mais pra frente, pra não cair em golpe.
+
+**Helena**
+
+E a tela fez a parte dela. Deixou ele voltar o vídeo e achar gente que fez o mesmo teste em outro lugar.
+
+## 17. E se eu não entendo do assunto?
+
+Parte 2 · Passo a passo · [Ensaiar](ensaio.html#7-17)
+
+**Helena**
+
+“Mas, Helena, e se eu não entendo nada do que ele tá pesquisando?” Fica até melhor, porque aí você não corre o risco de responder por ele. Guarda essas três perguntas. Elas servem pra vídeo, notícia, trabalho da escola e propaganda.
+
+**Helena**
+
+Quem tá dizendo isso? O que essa pessoa mostrou? E o que ainda falta saber?
+
+**Helena**
+
+Escolhe uma, pergunta e volta pro que você tava fazendo. Quando der, você quer saber o que ele achou.
+
+## 18. O dinossauro da ilha
+
+Parte 2 · Exemplo · [Ensaiar](ensaio.html#7-18)
 
 **Debinha**
 
-Banana tem. Mas isso não é tucano!
+Pai, acharam um dinossauro vivo numa ilha!
+
+**Júlio**
+
+Vivo? E quem foi que mostrou?
+
+**Debinha**
+
+Foi um moço... Ih, tem nome de filme aqui embaixo!
+
+**Helena**
+
+O Júlio usou a primeira pergunta. Não precisou falar que dinossauro não existe mais. Quem descobriu que era um filme foi ela.
+
+## 19. Dizer que é mentira ou perguntar?
+
+Parte 2 · Comparação · [Ensaiar](ensaio.html#7-19)
+
+**Helena**
+
+Se a gente fala “Isso é mentira”, o assunto morre ali. Ele fica chateado e, da próxima vez, precisa vir perguntar pra você de novo. Quando você pergunta, ele aprende a conferir sozinho.
+
+## 20. E quando a máquina faz tudo?
+
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#7-20)
+
+**Helena**
+
+Tem outra hora ótima pra uma pista. É quando ele fala “Já acabei! A inteligência artificial fez tudo.” O trabalho ficou pronto. Só que a máquina fez justamente a parte em que ele ia pensar.
+
+**Helena**
+
+Aí você pergunta “E do seu jeito, como você ia contar isso pra vó?” E deixa ele tentar com as palavras dele.
+
+## 21. E a notícia do grupo?
+
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#7-21)
+
+**Helena**
+
+Com um filho adolescente, pega aquela notícia que chegou no grupo da família. “Como é que a gente sabe se isso é verdade?” E deixa ele investigar. Ele vai adorar pegar um engano dos adultos.
+
+## 22. Dar uma pista na pesquisa, em poucas palavras
+
+Parte 2 · Fechamento · [Ensaiar](ensaio.html#7-22)
+
+**Helena**
+
+Então, guarda assim. Dar uma pista na pesquisa é perguntar do que não apareceu.
+
+**Helena**
+
+A sua parte é fazer uma pergunta, sem dizer se é verdade ou mentira. A parte dele é olhar de novo e achar o que falta.
+
+**Helena**
+
+E sabe como você percebe que deu certo? Quando ele pergunta antes de você. “Pai, mas quem foi que falou isso?”
+
+## 23. E quando ele pesquisa sozinho?
+
+Parte 3 · Explicação · [Ensaiar](ensaio.html#7-23)
+
+**Helena**
+
+Agora, o terceiro jeito. Tem dia em que ele vai pesquisar sem você. A dúvida apareceu na hora em que você tá trabalhando, e ele não quer esperar.
+
+**Helena**
+
+Nesse dia, o que ajuda é ele já ter treinado num lugar que orienta. Na busca de verdade vem tudo junto, propaganda, vídeo, notícia. Uma boa atividade tira esse barulho e deixa só a parte de pensar.
+
+## 24. O que o tucano come?
+
+Parte 3 · Exemplo · [Ensaiar](ensaio.html#7-24)
+
+**Helena**
+
+Existem plataformas com atividades assim. Olha essa aqui.
 
 **Helena narra**
 
-É uma arara. Metade veio certa e metade veio errada, bem bonita, como se tivesse tudo certo. A Debinha só percebeu porque comparou a figura com o que tinha pedido.
+A Debinha quer descobrir o que o tucano come. Pra buscar, ela tem que escolher duas palavras.
+
+**Debinha**
+
+Tucano e ninho! Eu adoro ninho!
+
+**Helena narra**
+
+Será que essa busca responde a pergunta dela?
+
+Esperar 4 segundos em silêncio.
+
+**Helena narra**
+
+Olha o que apareceu. Uma página sobre o ninho do tucano. A atividade não mostra a resposta. Pede pra ela conferir a ave e o assunto, e deixa buscar de novo.
+
+**Debinha**
+
+Ah, eu quero saber da comida! Tucano e comida!
+
+**Helena narra**
+
+Agora, sim. Ela abre a página, lê e marca a resposta.
+
+**Debinha**
+
+Ele come fruta! E bichinho pequeno também!
+
+## 25. A figura que veio errada
+
+Parte 3 · Exemplo · [Ensaiar](ensaio.html#7-25)
+
+**Helena narra**
+
+E tem uma sobre a inteligência artificial. O pedido foi uma figura com um tucano e uma banana. O ajudante do computador mandou essa.
+
+**Debinha**
+
+A banana tá certa. Mas isso aí é uma arara!
+
+**Helena narra**
+
+Metade certa, metade errada, e tudo muito bonito. Ela só percebeu porque comparou com o que tinha sido pedido.
+
+## 26. Quem ajudou a Debinha?
+
+Parte 3 · Explicação · [Ensaiar](ensaio.html#7-26)
 
 **Helena**
 
-Conferir é isso. Então valem as mesmas três perguntas. Quem disse? O que mostrou? O que falta? Se vocês não acharem de onde ela tirou aquilo, ainda não dá pra confiar.
+O Júlio nem tava ali. A atividade avisou que faltava conferir e deixou ela tentar outra vez. Trocar a palavra, ler e comparar, isso foi tudo com ela.
 
-## 20. Como usar a inteligência artificial em casa?
+## 27. Como escolher onde ele pesquisa?
 
-Parte 3 · Passo a passo · [Ensaiar](ensaio.html#7-20)
-
-**Helena**
-
-Na sua casa, o combinado pode ser esse. Primeiro, ele pensa e escreve o que já sabe. Depois, pede uma explicação ou uma pista. Aí confere em outro lugar. E, no fim, te conta sem olhar pra tela.
+Parte 3 · Passo a passo · [Ensaiar](ensaio.html#7-27)
 
 **Helena**
 
-E olha a idade mínima do aplicativo, viu? Com os menores, quem usa é você, com seu filho do lado.
-
-## 21. Quando ele pesquisa sozinho
-
-Parte 3 · Aplicação · [Ensaiar](ensaio.html#7-21)
+Na hora de escolher, começa por um assunto que ele ama. Bicho, espaço, futebol. Tem enciclopédia pra criança, página de museu e atividade de pesquisa, como essa.
 
 **Helena**
 
-Nas primeiras vezes, comparem juntos. Quando ele já souber fazer, deixa pesquisar sozinho e pede pra te mostrar. “Onde você achou isso?” E tem pesquisa guiada, que pede um palpite, mostra os dados e deixa ele voltar pra conferir. Com um filho adolescente, vale perguntar “Que parte é sua e que parte a máquina fez?”
+Depois, faz uma rodada você mesmo e olha aquelas três coisas. O que ele precisa descobrir, o que acontece quando ele erra e o que aparece quando ele pede ajuda. Se é só apertar e copiar, procura outra.
 
-## 22. Conferir, em poucas palavras
+## 28. E a inteligência artificial?
 
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#7-22)
-
-**Helena**
-
-Então, guarda assim. Conferir é testar a resposta e contar com as próprias palavras.
+Parte 3 · Aplicação · [Ensaiar](ensaio.html#7-28)
 
 **Helena**
 
-A sua parte é pedir “Me explica do seu jeito?” A parte dele é comparar, testar e mudar de ideia se precisar.
+Ela também pode ajudar, desde que o pedido mude. Em vez de “Faz pra mim”, ele pede “Me explica com um exemplo” ou “Me dá uma pista”. E confere em outro lugar, porque a máquina erra, como você acabou de ver.
 
 **Helena**
 
-E sabe como você percebe que deu certo? Quando ele consegue te explicar com o texto fechado.
+Só olha antes a idade mínima do aplicativo. Com os menores, quem usa é você, com ele do lado. E nada de escrever nome, foto ou endereço.
 
-## 23. Como é que a gente descobre?
+## 29. A primeira vez e as outras
 
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#7-23)
-
-**Helena**
-
-Percebeu que você não precisou saber nada sobre avião de papel? Quando seu filho perguntar uma coisa que você não sabe, dá pra responder com uma pergunta ótima. “Não sei, filho. Como é que a gente descobre?”
+Parte 3 · Aplicação · [Ensaiar](ensaio.html#7-29)
 
 **Helena**
 
-Às vezes a curiosidade termina numa boa resposta. Outras vezes, a criança olha pro que encontrou e diz “Eu faria de outro jeito”. É aí que começa a próxima aula, quando a ideia é dele.
+Na primeira vez, pesquisa com ele. Se ele é pequeno ou se perde no meio do caminho, continua por perto. Quando já der conta, deixa seguir sozinho. Um filho adolescente pode ir além e te mostrar dois lugares que dizem a mesma coisa.
+
+## 30. Como acompanhar de longe?
+
+Parte 3 · Passo a passo · [Ensaiar](ensaio.html#7-30)
 
 **Helena**
 
-Agora, faça a atividade “Dá pra concluir isso?”
+Daí em diante, a sua parte é acompanhar de longe e querer saber.
+
+**Helena**
+
+No fim do dia ou no fim de semana, puxa o assunto. “O que você descobriu essa semana que eu não sei?” “Onde você achou isso?” “Era o que você tava pensando?” Ele conta com as palavras dele, e você ainda descobre o que o tucano come.
+
+## 31. Escolher onde ele pesquisa, em poucas palavras
+
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#7-31)
+
+**Helena**
+
+Então, guarda assim. Escolher uma atividade de pesquisa é dar pro seu filho um lugar pra perguntar, procurar e conferir.
+
+**Helena**
+
+A sua parte é escolher bem, acompanhar de longe e querer saber. A parte dele é procurar, ler e comparar.
+
+**Helena**
+
+E sabe como você percebe que deu certo? Quando ele consegue te explicar com a tela desligada.
+
+## 32. Os três jeitos numa pesquisa
+
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#7-32)
+
+**Helena**
+
+Agora olha os três jeitos juntos. Com os aviões de papel, o Júlio procurou e testou do lado do Dedé. Com o vídeo do vendedor, ele fez uma pergunta e saiu. Com o tucano, quem orientou foi a atividade, e a conversa ficou pra depois.
+
+**Helena**
+
+Nos três, quem descobriu foi o filho.
+
+**Helena**
+
+E quando ele quer fazer uma coisa que ainda nem existe? Essa é a conversa da próxima aula. Agora, faça a atividade “Dá pra concluir isso?”
 
 [Prática · Dá pra concluir isso?](../index.html#7)
 
