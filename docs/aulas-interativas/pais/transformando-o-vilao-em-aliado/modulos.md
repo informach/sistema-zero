@@ -40,7 +40,7 @@ Pesquisar junto, dar uma pista quando o filho já achou uma resposta e escolher 
 
 ### Aula 8. Uma ideia que é dele
 
-Ajudar o filho a fazer uma ideia dele sem tomar conta dela, dar uma pista que manda testar e escolher um programa que ensina a criar. [Abrir aula](transformando-o-vilao-em-aliado-aula-8.md)
+Ajudar o filho a criar na tela sem tomar conta da ideia, dar uma pista que manda testar e escolher uma plataforma com aula que ensina a criar. [Abrir aula](transformando-o-vilao-em-aliado-aula-8.md)
 
 ### Aula 9. O que a criança descobre quando alguém joga?
 

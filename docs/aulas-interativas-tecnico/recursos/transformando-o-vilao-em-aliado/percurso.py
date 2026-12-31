@@ -42,7 +42,7 @@ footer{margin:25px 0;padding:20px;border-radius:22px;background:#fff3d4}footer a
      ('jogar','No jogo do avião, o Dedé pilota e o Júlio lê o mapa. E quando o carro sai da pista bem na curva?','Veja quando jogar junto, quando dar uma pista e como escolher um jogo que já orienta.'),
      ('chamada','O Dedé ensina a avó a dobrar um avião de papel, numa chamada. “Que pedacinho, meu filho?” O que faltou na explicação?','Veja como ajudar numa conversa pela tela com tempo, na correria e quando você não tá perto.'),
      ('busca','Por que o avião deixa um risco branco no céu? O Dedé e o Júlio não sabem. E o vídeo do avião mais rápido do mundo mostra um só.','Pesquise junto, faça a pergunta certa e saiba onde ele pode treinar sozinho.'),
-     ('desenho','Um gato de pelúcia precisa sumir. Uma seta ficou entre dois portões. Um bichinho verde vai parar num jogo.','Ajude uma ideia do seu filho a existir, sem que ela vire sua.'),
+     ('desenho','Um gato de pelúcia precisa sumir do vídeo. A seta do mapa, no tablet, ficou entre dois portões. E um bichinho verde vai parar num jogo.','Ajude uma ideia do seu filho a existir, sem que ela vire sua.'),
      ('dino','A Debinha escondeu o filhote e deu uma pista. Só que dois lugares servem. E agora?','Jogue o jogo que seu filho inventou e descubra por que a sua dúvida é a melhor pista.'),
      ('coracao','Um sábado com tempo, uma terça-feira corrida e um dia em que não dá pra parar. O Júlio tem um plano pra cada um.','Responda cinco perguntas e escolha a primeira ideia pra experimentar em casa.')]
     for n,(a,(fig,hist,acao)) in enumerate(zip(aulas,casos,strict=True),1):

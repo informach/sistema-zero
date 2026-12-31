@@ -31,9 +31,101 @@ def _portoes(seta=None):
 
 SOFA='<path d="M8 80V44Q8 34 18 34H90Q100 34 100 44V80Z" fill="#7da7f2"/><rect x="3" y="50" width="17" height="30" rx="7" fill="#5e8be6"/><rect x="88" y="50" width="17" height="30" rx="7" fill="#5e8be6"/><rect x="20" y="58" width="68" height="17" rx="6" fill="#a9c6fa"/>'
 PELUCIA='<g transform="translate(35 23) scale(.36)"><path fill="#ffae59" d="M18 42l3-27 13 9q13-5 24 0l14-9 3 27q0 20-28 20T18 42" stroke-width="7"/><rect x="25" y="56" width="42" height="40" rx="16" fill="#ffae59" stroke-width="7"/><path d="M28 38q5 6 10 0m16 0q5 6 10 0" stroke-width="7"/><path d="M34 62l12 7 12-7v16l-12-7-12 7Z" fill="#3f7bf0" stroke-width="6"/></g>'
-def _quadro(miolo,mao=False):
+def _mao(x,y,e=1.05):
+    """O dedo que toca na tela. A ponta fica em x, y."""
+    return f'<g transform="translate({x-11*e} {y-4*e}) scale({e})"><path d="M8 22V7q0-3 3-3t3 3v9l8 2q4 1 4 5l-1 8q-1 5-6 5h-6q-4 0-6-3l-5-8q-1-3 2-3z" fill="#e8b083" stroke-width="2.4"/></g>'
+
+def _quadro(miolo,mao=False,gravando=False):
+    """O que aparece na tela do celular deitado: gravando (bolinha vermelha) ou passando de volta."""
     extra='<path d="M106 34L86 39Q78 41 80 46T90 48L106 47" fill="#e8b083"/>' if mao else ''
-    return f'<g>{miolo}{extra}</g><rect x="2" y="16" width="104" height="70" rx="9" stroke-width="4"/>'
+    alto='<circle cx="17" cy="22" r="3.6" fill="#ff4d4d" stroke="none"/><path d="M24 22H36" stroke="#ff4d4d" stroke-width="3"/>' if gravando else ''
+    baixo='' if gravando else '<path d="M15 71H79" stroke="#fff" stroke-width="3"/><path d="M15 71H%d" stroke="#ff5e5e" stroke-width="3"/>'%(36 if mao else 70)
+    botao='<circle cx="98" cy="44" r="5.4" fill="#ff4d4d" stroke="#fff" stroke-width="2.4"/>' if gravando else '<path d="M95.500 38.500V49.500L102.500 44Z" fill="#fff" stroke="#fff" stroke-width="1.500"/>'
+    return f'''<rect x="1.500" y="7" width="105" height="74" rx="11" fill="#243f73"/><rect x="8" y="14" width="82" height="60" rx="4" fill="#ffeccb" stroke-width="2"/>
+<svg x="9" y="15" width="80" height="58" viewBox="9 15 80 58"><g transform="translate(10.500 10) scale(.71)" stroke-width="3.800">{miolo}{extra}</g>{alto}{baixo}</svg><rect x="8" y="14" width="82" height="60" rx="4" stroke-width="2"/>{botao}'''
+
+def _app(miolo,dedo='',ativa=0,desfaz=False):
+    """Um programa de desenho aberto no tablet: ferramentas de um lado, cores embaixo, a folha no meio."""
+    gl=['<path d="M-2.600 2.600L2.600 -2.600" stroke="#fff" stroke-width="2.600"/>','<circle r="3" fill="#fff" stroke="none"/>','<path d="M-3 2.500L0 -3L3 2.500Z" fill="#fff" stroke="none"/>']
+    lado=''.join(f'<g transform="translate(17 {22+i*14})"><rect x="-5.500" y="-5.500" width="11" height="11" rx="3" fill="{c}" stroke="{"#ffce3d" if i==ativa else "none"}" stroke-width="2.400"/>{gl[i]}</g>' for i,c in enumerate(['#e0762b','#7a4df0','#17966b']))
+    cores=''.join(f'<circle cx="{33+i*11}" cy="70" r="3.700" fill="{c}" stroke="none"/>' for i,c in enumerate(['#ff5e5e','#ffca45','#35bd79','#3f86f5','#8d5cf0','#f28cb8']))
+    volta='<g transform="translate(17 64)"><rect x="-5.500" y="-5.500" width="11" height="11" rx="3" fill="%s" stroke="none"/><path d="M-2.500 -1H1.200Q3.200 -1 3.200 1T1.200 3M-0.400 -3.400L-2.800 -1L-0.400 1.400" stroke="%s" stroke-width="1.700"/></g>'%(('#ffce3d','#142d53') if desfaz else ('#dbe6f8','#5b7196'))
+    return f'''<rect x="1.500" y="5" width="105" height="78" rx="11" fill="#315abe"/><rect x="8" y="11.500" width="92" height="65" rx="5" fill="#e9effa" stroke-width="2"/>{lado}{volta}{cores}
+<rect x="27" y="15" width="69" height="48" rx="3" fill="#fff" stroke="#b9c8e2" stroke-width="1.400"/><svg x="27.700" y="15.700" width="67.600" height="46.600" viewBox="27.700 15.700 67.600 46.600">{miolo}</svg>{dedo}'''
+
+def _notebook(miolo,fundo='#fff'):
+    return f'''<rect x="9" y="3" width="90" height="65" rx="7" fill="#315abe"/><rect x="14.500" y="8.500" width="79" height="54" rx="3.500" fill="{fundo}" stroke-width="2"/><svg x="15.500" y="9.500" width="77" height="52" viewBox="15.500 9.500 77 52">{miolo}</svg><path d="M2 73H106L101 83H7Z" fill="#d5e0f4"/><path d="M45 73H63L61 77H47Z" fill="#9fb4d8" stroke-width="1.600"/>'''
+
+def _celular(miolo,fundo='#fff'):
+    return f'''<rect x="27" y="1.500" width="54" height="85" rx="9" fill="#243f73"/><rect x="32" y="9" width="44" height="68" rx="3.500" fill="{fundo}" stroke-width="2"/><svg x="33" y="10" width="42" height="66" viewBox="33 10 42 66">{miolo}</svg><path d="M50 81.700H58" stroke="#fff" stroke-width="2.400"/>'''
+
+DINO='<path fill="#5fc6a1" d="M18 51Q36 65 47 29Q53 7 72 8Q88 7 89 23Q104 24 100 36Q98 43 74 42L69 67V80H58V69L40 70V80H29L28 68Q16 64 9 43Z"/><circle fill="#193357" cx="76" cy="21" r="2"/><path d="M78 33H99"/>'
+def _asa(e=1):
+    """A asa de borboleta do dinossauro. Nasce sempre no mesmo lugar das costas e muda de tamanho."""
+    return f'''<g transform="translate(44 50) scale({e})"><path d="M0 0Q-31 -3 -37 -24Q-36 -40 -20 -35Q-3 -27 0 0Z" fill="#ffca45"/><path d="M0 0Q-25 -2 -30 10Q-29 23 -15 19Q-3 13 0 0Z" fill="#ff9d5c"/><circle cx="-22" cy="-22" r="5" fill="#8d5cf0" stroke-width="2.400"/><circle cx="-18" cy="9" r="3.200" fill="#8d5cf0" stroke-width="2.400"/></g>'''
+def _dinotela(grande=False):
+    """O dinossauro olha pra esquerda, com a asa do lado em que a mão chega. Assim o dedo não tapa a asa."""
+    vira=lambda e,x,y,m: f'<g transform="translate({x} {y}) scale(-{e} {e})" stroke-width="4.300">{m}</g>'
+    if grande:
+        return _app(vira(.5,84,21.5,DINO+_asa(1.35))+'<path d="M62 46V17.500H89" stroke="#3f86f5" stroke-width="1.600" stroke-dasharray="3 3"/><rect x="87" y="15.500" width="5" height="5" rx="1" fill="#fff" stroke="#3f86f5" stroke-width="1.600"/>',_mao(91.500,20,.72),1)
+    return _app(vira(.53,87,18,DINO+_asa()),_mao(86,49,.9))
+
+def _foguetinho(extra=''):
+    return '<g transform="translate(61 39)"><path d="M-6 13L-13 20V9L-7 4ZM6 13L13 20V9L7 4Z" fill="#3f86f5" stroke-width="2.200"/><path d="M-5 14L0 24L5 14Z" fill="#ffb03d" stroke-width="2.200"/><path d="M0 -21Q12 -10 7 14H-7Q-12 -10 0 -21Z" fill="#ff7b6a" stroke-width="2.400"/><circle cy="-4" r="4" fill="#cdf1ff" stroke-width="2.200"/></g><path d="M37 24v6M34 27h6M86 45v6M83 48h6" stroke="#ffca45" stroke-width="2.200"/>'+extra
+
+def _musica():
+    cores=['#ff7b6a','#ffca45','#4bbf92','#3f86f5']
+    acesos=[(0,0),(0,3),(1,1),(1,4),(1,5),(2,0),(2,2),(2,4),(3,1),(3,3),(3,5)]
+    grade=''.join(f'<rect x="{29+c*10.400:.1f}" y="{22+l*9.600:.1f}" width="8.200" height="7.200" rx="2" fill="{cores[l] if (l,c) in acesos else "#dfe8f7"}" stroke="none"/>' for l in range(4) for c in range(6))
+    lados=''.join(f'<circle cx="22" cy="{25.600+l*9.600:.1f}" r="2.900" fill="{cores[l]}" stroke="none"/>' for l in range(4))
+    return _notebook('<path d="M20 13V19L25.500 16Z" fill="#142d53" stroke-width="1.400"/><path d="M31 16H88" stroke="#c4d3ec" stroke-width="2.600"/><path d="M31 16H52" stroke="#ff8a4a" stroke-width="2.600"/>'+lados+grade+'<path d="M56.500 19.500V60" stroke="#142d53" stroke-width="1.700"/>','#f7faff')
+
+def _jogotela():
+    peca=lambda y,c,w: f'<rect x="19" y="{y}" width="{w}" height="8.500" rx="2.400" fill="{c}" stroke="none"/>'
+    return _notebook('<rect x="15" y="9" width="36" height="53" fill="#eef3fc" stroke="none"/>'+peca(14,'#e8a01e',25)+peca(23,'#3f86f5',21)+peca(32,'#3f86f5',25)+peca(45,'#e8a01e',21)+peca(54,'#17966b',25)+'<rect x="51" y="9" width="42" height="53" fill="#bfe9ff" stroke="none"/><path d="M50 50Q62 44 72 49T94 47V63H50Z" fill="#7fd3a2" stroke="none"/><path d="M51 9V62" stroke-width="1.800"/><g transform="translate(55 32) scale(.21)" stroke-width="7">@HEROI@</g><g transform="translate(74 30) scale(.145)" stroke-width="9"><path fill="#ffcb47" d="M54 5L68 30L96 35L76 56L80 82L54 70L28 82L32 56L12 35L40 30Z"/></g>')
+
+def _aulatela():
+    """A aula de um lado, com a professora, e a ferramenta do outro. É a tela da plataforma, em desenho."""
+    prof='<rect x="17.500" y="15" width="33" height="26" rx="3" fill="#cfe4fd" stroke-width="1.800"/><svg x="18.500" y="16" width="31" height="24" viewBox="18.500 16 31 24"><path d="M20 41Q20 32 28 32T36 41Z" fill="#dd9340" stroke-width="1.600"/><path d="M20 31Q17 19 28 18.500T36 31Q34 34 28 34T20 31Z" fill="#33231f" stroke-width="1.400"/><path d="M23.500 25Q24 21.500 28 21.500T32.500 25Q32.500 32 28 32T23.500 25Z" fill="#e8b083" stroke-width="1.400"/><circle cx="26" cy="26.300" r="1.700" stroke-width="1"/><circle cx="30.200" cy="26.300" r="1.700" stroke-width="1"/><rect x="38.500" y="21" width="10" height="13" rx="1.600" fill="#fff" stroke-width="1.400"/><circle cx="43.500" cy="27.500" r="3" stroke="#17966b" stroke-width="1.800"/></svg><path d="M19 46H49M19 51H44" stroke="#a9bbda" stroke-width="2.600"/><rect x="17.500" y="55" width="14" height="5" rx="2.500" fill="#3f86f5" stroke="none"/>'
+    fer='<rect x="55" y="13" width="36" height="47" rx="3" fill="#fff" stroke-width="1.800"/><g stroke="none"><rect x="58" y="17" width="6" height="6" rx="1.600" fill="#e0762b"/><rect x="58" y="26" width="6" height="6" rx="1.600" fill="#7a4df0"/><rect x="58" y="35" width="6" height="6" rx="1.600" fill="#17966b"/><circle cx="62" cy="55" r="2" fill="#ff5e5e"/><circle cx="68.500" cy="55" r="2" fill="#ffca45"/><circle cx="75" cy="55" r="2" fill="#35bd79"/><circle cx="81.500" cy="55" r="2" fill="#3f86f5"/></g><circle cx="78" cy="33" r="9.500" fill="#35bd79" stroke="#17794f" stroke-width="2.800"/>'
+    return _notebook(prof+fer,'#eaf0fa')+_mao(84,40,.95)
+
+def _convitetela():
+    balao=lambda x,y,c: f'<path d="M{x} {y+6}Q{x-2} {y+12} {x} {y+18}" stroke-width="1.400"/><ellipse cx="{x}" cy="{y}" rx="5" ry="6" fill="{c}" stroke-width="1.800"/>'
+    return _celular(balao(43,20,'#ff7b6a')+balao(54,17,'#ffca45')+balao(65,20,'#4bbf92')+_texto(54,46,'Festa da',7.500)+_texto(54,55,'Debinha',8.500,'#7a4df0')+'<circle cx="54" cy="67" r="6.500" fill="#17966b" stroke="none"/><path d="M50.500 67H57M54.500 64L57.500 67L54.500 70" stroke="#fff" stroke-width="1.800"/>','#fff4de')
+
+def _mapatela(seta,dedo=False):
+    """O mapa que o Dedé fez no tablet. Depois do conserto, aparece de onde a seta saiu."""
+    antes='<path d="M58.300 17V33M54 28.500L58.300 33.500L62.600 28.500" stroke="#ff9d9d" stroke-width="2.200" stroke-dasharray="2.500 3.500"/><path d="M61.500 20.500H66M64 18.300L66.300 20.500L64 22.700" stroke="#3f86f5" stroke-width="1.800"/>' if dedo else ''
+    return _app('<rect x="27" y="15" width="70" height="49" fill="#e2f5e6" stroke="none"/>'+antes+'<g transform="translate(29.500 13.500) scale(.6)" stroke-width="4.200">'+_portoes(seta)+'</g>','',1)
+
+def _mapacelular():
+    return _celular('<rect x="32" y="9" width="44" height="68" fill="#e2f5e6" stroke="none"/><rect x="32" y="9" width="44" height="13" fill="#fff" stroke="none"/>'+_texto(54,18.500,'É aqui!',7.500)+'<g transform="translate(33 28) scale(.385)" stroke-width="5">'+_portoes(69)+'</g><circle cx="54" cy="69" r="5" fill="#17966b" stroke="none"/><path d="M51.500 69L53.500 71L57 67" stroke="#fff" stroke-width="1.700"/>')
+
+def _cartaztela():
+    return _notebook('<rect x="28" y="12" width="51" height="47" rx="2" fill="#fff4c4" stroke-width="1.800"/>'+''.join(f'<circle cx="{36.500+i*11.500}" cy="24" r="5" fill="#ff9a4d" stroke-width="1.800"/>' for i in range(4))+_texto(53.500,47,'4 por 25',11)+'<path d="M82 40V53L85.500 50L88 55.500L90 54.500L87.700 49.300H92Z" fill="#fff" stroke-width="1.500"/>','#e9effa')
+
+def _slidetela():
+    return _notebook('<rect x="18" y="13" width="13" height="10" rx="1.500" fill="#fff" stroke="#3f86f5" stroke-width="1.800"/><rect x="18" y="27" width="13" height="10" rx="1.500" fill="#fff" stroke="#a9bbda" stroke-width="1.400"/><rect x="18" y="41" width="13" height="10" rx="1.500" fill="#fff" stroke="#a9bbda" stroke-width="1.400"/><rect x="35" y="13" width="54" height="42" rx="2" fill="#fff" stroke-width="1.800"/><path d="M39 49L52 27H60L72 49Z" fill="#b9805a" stroke-width="1.800"/><path d="M52 27Q56 33 60 27L63 33Q58 38 55 34Q51 38 49 32Z" fill="#ff7b52" stroke-width="1.500"/><path d="M75 24H85M75 31H85M75 38H82" stroke="#7f95ba" stroke-width="2.400"/>','#e9effa')
+
+def _programacheio():
+    botoes=''.join(f'<rect x="{18+c*9.300:.1f}" y="12" width="7" height="6" rx="1.500" fill="{["#ff7b6a","#ffca45","#4bbf92","#3f86f5","#8d5cf0","#f28cb8","#7f95ba","#ff9d5c"][c]}" stroke="none"/>' for c in range(8))
+    trilhas=''.join(f'<rect x="{x}" y="{y}" width="{w}" height="6" rx="1.500" fill="{c}" stroke="none"/>' for x,y,w,c in [(20,43,24,'#3f86f5'),(46,43,18,'#8d5cf0'),(66,43,22,'#3f86f5'),(28,51,34,'#4bbf92'),(66,51,16,'#ffca45')])
+    return _notebook(botoes+'<rect x="18" y="21" width="16" height="18" rx="2" fill="#dbe6f8" stroke="none"/><rect x="37" y="21" width="34" height="18" rx="2" fill="#243f73" stroke="none"/><path d="M50 25V35L59 30Z" fill="#fff" stroke="none"/><rect x="74" y="21" width="16" height="18" rx="2" fill="#dbe6f8" stroke="none"/>'+trilhas+'<path d="M57 41V60" stroke="#ff4d4d" stroke-width="1.700"/>','#f7faff')
+
+def _borboleta(asa='#ffca45',baixo='#ff9d5c'):
+    return f'<path d="M0 -2Q-15 -18 -17 -4Q-18 6 0 3ZM0 -2Q15 -18 17 -4Q18 6 0 3Z" fill="{asa}"/><path d="M0 2Q-13 4 -10 14Q-4 18 0 5ZM0 2Q13 4 10 14Q4 18 0 5Z" fill="{baixo}"/><path d="M0 -7V11" stroke-width="4"/>'
+def _tabletinho(x,miolo):
+    return f'<g transform="translate({x} 14)"><rect width="33" height="46" rx="6" fill="#315abe" stroke-width="2.600"/><rect x="4" y="5" width="25" height="36" rx="2" fill="#fff" stroke-width="1.500"/><g transform="translate(16.500 23)">{miolo}</g></g>'
+def _tresiguais():
+    b='<g transform="scale(.62)" stroke-width="3.600">'+_borboleta()+'</g>'
+    return ''.join(_tabletinho(x,b) for x in (1.5,37.5,73.5))+'<rect x="30" y="66" width="48" height="16" rx="8" fill="#ffce3d" stroke-width="2.600"/>'+_texto(54,77.500,'Fazer',9.500)
+def _tresdiferentes():
+    dino='<g transform="translate(-12 -9) scale(.225)" stroke-width="7">'+DINO+_asa()+'</g>'
+    peixe='<g transform="rotate(-18) scale(.8)" stroke-width="2.800"><path d="M-6 0Q2 -10 12 0Q2 10 -6 0ZM-6 0L-13 -7V7Z" fill="#3f86f5"/><path d="M2 -5V5M6 -4V4" stroke="#ffca45"/></g>'
+    return _tabletinho(1.5,'<g transform="translate(-13 -11) scale(.24)" stroke-width="6">@HEROI@</g>')+_tabletinho(37.5,dino)+_tabletinho(73.5,peixe)+''.join(f'<g transform="translate({x} 66)">{_lapis()}</g>' for x in (10,46,82))
+def _lapis():
+    return '<path d="M0 12L3 4L11 -4Q14 -5 16 -2T15 3L7 10Z" fill="#ffca45" stroke-width="2.200" transform="translate(0 4)"/>'
 
 def _carta(x,y,bicho,agua,apagada,alvo):
     arvore='<path d="M22 27V20" stroke="#8a5a32" stroke-width="5"/><path d="M22 3Q32 4 31 13T22 22T13 13T22 3Z" fill="#5cc78d"/>'
@@ -249,7 +341,6 @@ CAPITULOS={
  'ilhadino':'<rect x="3" y="6" width="102" height="76" rx="10" fill="#315abe"/><rect x="10" y="13" width="88" height="62" rx="5" fill="#9fdcf7"/><path d="M12 60Q28 44 52 47T96 58V61H12Z" fill="#ffe0a0" stroke-width="2.600"/><g transform="translate(33 15) scale(.42)"><path fill="#5fc6a1" d="M18 51Q36 65 47 29Q53 7 72 8Q88 7 89 23Q104 24 100 36Q98 43 74 42L69 67V80H58V69L40 70V80H29L28 68Q16 64 9 43Z" stroke-width="7"/><circle fill="#193357" cx="76" cy="21" r="4" stroke="none"/></g>',
  'filmedino':'<rect x="3" y="6" width="102" height="76" rx="10" fill="#315abe"/><rect x="10" y="13" width="88" height="62" rx="5" fill="#9fdcf7"/><path d="M12 60Q28 44 52 47T96 58V61H12Z" fill="#ffe0a0" stroke-width="2.600"/><g transform="translate(33 15) scale(.42)"><path fill="#5fc6a1" d="M18 51Q36 65 47 29Q53 7 72 8Q88 7 89 23Q104 24 100 36Q98 43 74 42L69 67V80H58V69L40 70V80H29L28 68Q16 64 9 43Z" stroke-width="7"/><circle fill="#193357" cx="76" cy="21" r="4" stroke="none"/></g><rect x="10" y="59" width="88" height="16" fill="#142d53" stroke="none"/>'+_texto(54,70.300,'Ilha Perdida • o filme',7,'#ffd45c'),
  # Criação: o cartaz que dá pra ler de dois jeitos e a bandeja de brigadeiro.
- 'cartazpreco':'<rect x="10" y="6" width="88" height="76" rx="7" fill="#fff4c8"/><g fill="#ff8f63"><circle cx="28" cy="29" r="9"/><circle cx="46" cy="29" r="9"/><circle cx="64" cy="29" r="9"/><circle cx="82" cy="29" r="9"/></g>'+_texto(54,66,'4 por 25',16.500),
  'brigadeiro':'<path d="M6 60H102L93 78H15Z" fill="#cfdcf2"/><g><path d="M14 60L18 48H36L40 60ZM41 60L45 48H63L67 60ZM68 60L72 48H90L94 60Z" fill="#ff8fb0"/><circle cx="27" cy="42" r="12" fill="#6b4028"/><circle cx="54" cy="42" r="12" fill="#6b4028"/><circle cx="81" cy="42" r="12" fill="#6b4028"/></g><path d="M22 38l3 3M30 45l3 1M50 37l3 2M57 45l3-2M77 38l2 3M85 44l3-1" stroke="#ffd9b0" stroke-width="2.500"/>',
  # O jogo do Dedé: as quatro ilhas, as que têm coqueiro e a que tem coqueiro e farol.
  'ilhas':_ilhas(),
@@ -293,15 +384,13 @@ CAPITULOS={
  'audio':'<rect x="4" y="22" width="100" height="44" rx="22" fill="#4ebd93"/><circle cx="27" cy="44" r="13" fill="#fff"/><path d="M23 37V51L34 44Z" fill="#142d53"/><path d="M49 38V50M57 32V56M65 39V49M73 30V58M81 37V51M89 41V47" stroke="#fff" stroke-width="4"/>',
  'corredor':_regua(4,3),
  'corredoramarelo':'<rect x="1" y="1" width="106" height="86" rx="9" fill="#fff4de"/><path d="M12 8V80" stroke="#ff5e5e" stroke-width="4"/><path d="M14 44H78" stroke="#e0a91c" stroke-dasharray="4 5" stroke-width="3"/><path d="M76 36L100 44L76 52L82 44Z" fill="#ffca45"/>',
- 'borboletas':'<g transform="translate(28 24)"><path d="M0 -2Q-15 -18 -17 -4Q-18 6 0 3Z" fill="#ffca45"/><path d="M0 -2Q15 -18 17 -4Q18 6 0 3Z" fill="#ffca45"/><path d="M0 2Q-13 4 -10 14Q-4 18 0 5Z" fill="#ff9d5c"/><path d="M0 2Q13 4 10 14Q4 18 0 5Z" fill="#ff9d5c"/><path d="M0 -7V11" stroke-width="4"/><path d="M0 -8L-4 -14M0 -8L4 -14" stroke-width="2"/></g><g transform="translate(80 24)"><path d="M0 -2Q-15 -18 -17 -4Q-18 6 0 3Z" fill="#ffca45"/><path d="M0 -2Q15 -18 17 -4Q18 6 0 3Z" fill="#ffca45"/><path d="M0 2Q-13 4 -10 14Q-4 18 0 5Z" fill="#ff9d5c"/><path d="M0 2Q13 4 10 14Q4 18 0 5Z" fill="#ff9d5c"/><path d="M0 -7V11" stroke-width="4"/><path d="M0 -8L-4 -14M0 -8L4 -14" stroke-width="2"/></g><g transform="translate(28 64)"><path d="M0 -2Q-15 -18 -17 -4Q-18 6 0 3Z" fill="#ffca45"/><path d="M0 -2Q15 -18 17 -4Q18 6 0 3Z" fill="#ffca45"/><path d="M0 2Q-13 4 -10 14Q-4 18 0 5Z" fill="#ff9d5c"/><path d="M0 2Q13 4 10 14Q4 18 0 5Z" fill="#ff9d5c"/><path d="M0 -7V11" stroke-width="4"/><path d="M0 -8L-4 -14M0 -8L4 -14" stroke-width="2"/></g><g transform="translate(80 64)"><path d="M0 -2Q-15 -18 -17 -4Q-18 6 0 3Z" fill="#ffca45"/><path d="M0 -2Q15 -18 17 -4Q18 6 0 3Z" fill="#ffca45"/><path d="M0 2Q-13 4 -10 14Q-4 18 0 5Z" fill="#ff9d5c"/><path d="M0 2Q13 4 10 14Q4 18 0 5Z" fill="#ff9d5c"/><path d="M0 -7V11" stroke-width="4"/><path d="M0 -8L-4 -14M0 -8L4 -14" stroke-width="2"/></g>',
  'corredorsoum':'<rect x="1" y="1" width="106" height="86" rx="9" fill="#fff4de"/><path d="M12 8V80" stroke="#ff5e5e" stroke-width="4"/><path d="M14 28H78" stroke="#e0a91c" stroke-dasharray="4 5" stroke-width="3"/><path d="M76 20L100 28L76 36L82 28Z" fill="#ffca45"/><path d="M20 52L44 60L20 68L26 60Z" fill="#58a6f5" stroke-dasharray="4 4"/>'+_texto(74,67,'?',26),
  'marcaszero':_marcas(0),
  'marcasuma':_marcas(1),
  'marcas':_marcas(),
- 'portoes':_portoes(),
- 'portoesmeio':_portoes(48),
- 'portoescerto':_portoes(69),
- 'sofagato':_quadro(SOFA+PELUCIA),
+ 'portoesmeio':_mapatela(48),
+ 'portoescerto':_mapatela(69,True),
+ 'sofagato':_quadro(SOFA+PELUCIA,gravando=True),
  'sofamao':_quadro(SOFA,mao=True),
  'sofavazio':_quadro(SOFA),
  'cartas':_cartas(),
@@ -340,7 +429,28 @@ CAPITULOS={
  'museu':_museu(),
  'carona':_carona(),
  'peixe':_peixe(),
+ # Aula 8: tudo o que se cria aparece dentro de uma tela, com o programa aberto.
+ 'desenhotela':_app(_foguetinho(),_mao(72,46,.95)),
+ 'desfazer':_app(_foguetinho('<path d="M44 26Q58 50 66 28T84 40" stroke="#142d53" stroke-width="3"/>'),_mao(18.500,65.500,.62),0,True),
+ 'musicatela':_musica(),
+ 'dinotela':_dinotela(),
+ 'dinoasa':_dinotela(True),
+ 'convitetela':_convitetela(),
+ 'mapacelular':_mapacelular(),
+ 'cartaotela':_app('<rect x="27" y="15" width="70" height="49" fill="#ffe3ee" stroke="none"/><path d="M46 58V45Q46 41 50 41H74Q78 41 78 45V58Z" fill="#fff" stroke-width="2.400"/><path d="M46 48Q50 53 54 48T62 48T70 48T78 48" stroke="#ff7b6a" stroke-width="3"/><path d="M62 40V31" stroke="#3f86f5" stroke-width="3.400"/><path d="M62 21Q67 27 62 30Q57 27 62 21Z" fill="#ffca45" stroke-width="1.900"/><path d="M41 60H83" stroke-width="2.400"/><path d="M37 26Q33 21 36.500 20T38.500 23Q40 19 42.500 21T38 28ZM86 30Q82 25 85.500 24T87.500 27Q89 23 91.500 25T87 32Z" fill="#ff7b6a" stroke="none"/>','',1),
+ 'cartaztela':_cartaztela(),
+ 'slidetela':_slidetela(),
+ 'programacheio':_programacheio(),
+ 'tresiguais':_tresiguais(),
+ 'aulatela':_aulatela(),
+ 'videotela':'<rect x="2" y="5" width="104" height="78" rx="10" fill="#243f73"/><rect x="9" y="12" width="90" height="44" rx="4" fill="#ffeccb" stroke-width="2"/><svg x="10" y="13" width="88" height="42" viewBox="10 13 88 42"><g transform="translate(25 10) scale(.56)" stroke-width="4.400">'+SOFA+PELUCIA+'</g></svg><g stroke="none"><rect x="9" y="62" width="27" height="13" rx="3" fill="#3f86f5"/><rect x="39" y="62" width="20" height="13" rx="3" fill="#8d5cf0"/><rect x="62" y="62" width="37" height="13" rx="3" fill="#4bbf92"/></g><path d="M47 59V79" stroke="#ff5e5e" stroke-width="3"/>',
 }
 # O personagem que a Debinha desenha na demonstração da aula 8, a partir da arte exportada do programa.
 _heroi=(Path(__file__).with_name('telas')/'heroi.svg').read_text('utf8')
 CAPITULOS['heroi']='<g transform="translate(10 0) scale(1.375)">'+re.sub(r'^<svg[^>]*>|</svg>\s*$','',_heroi.strip())+'</g>'
+# Os desenhos que mostram esse personagem dentro da tela.
+_h=CAPITULOS['heroi']
+CAPITULOS['jogotela']=_jogotela().replace('@HEROI@',_h)
+CAPITULOS['tresdiferentes']=_tresdiferentes().replace('@HEROI@',_h)
+CAPITULOS['heroitela']=_app(f'<g transform="translate(37.500 15.500) scale(.52)" stroke-width="4">{_h}</g>')
+CAPITULOS['heroinovo']=_app(f'<g transform="translate(37.500 19) scale(.48)" stroke-width="4">{_h}</g><path d="M50 24.500L48.500 16.500L55 20.500L60 15.500L65.500 20.500L72 16.500L70.500 24.500Z" fill="#ffca45" stroke-width="1.900"/><circle cx="54" cy="50.500" r="2.300" fill="#ff7b6a" stroke="none"/><circle cx="60.500" cy="53" r="2.300" fill="#ffca45" stroke="none"/><circle cx="67" cy="50.500" r="2.300" fill="#8d5cf0" stroke="none"/>')

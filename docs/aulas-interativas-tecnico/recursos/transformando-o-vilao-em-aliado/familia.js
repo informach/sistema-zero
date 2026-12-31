@@ -465,43 +465,44 @@ function conversar() {
   return h + ajuda('Experimente outra fala ou outra cena.')
 }
 const assuntos = ['Dinossauros', 'Aviões', 'Animais', 'Outro interesse']
+// Aula 8: tudo aqui se cria na tela. O convite diz em qual aparelho e o que a tela deixa fazer.
 const propostas = [
   [
-    '“Se esse dinossauro fosse se defender de outro bem maior, o que ele ia ter?” Deixe o desenho com ele.',
-    '“E se o seu avião tivesse uma asa diferente dessas?” Se ele topar, ofereça papel ou desenho na tela.',
-    '“Onde esse bicho ia dormir? Quer desenhar?” Deixe que escolha a entrada e teste se o bicho passa.',
-    '“Como seria a sua versão?” Ofereça papel ou tela pra ele mostrar do jeito dele.',
+    '“Se esse dinossauro fosse se defender de outro bem maior, o que ele ia ter?” Abra o programa de desenho e deixe a tela com ele.',
+    '“E se o seu avião tivesse uma asa que ninguém nunca viu?” Ele desenha na tela, com o dedo.',
+    '“Onde esse bicho ia dormir?” Ele desenha a toca na tela, escolhe a entrada e vê se o bicho passa.',
+    '“Como seria a sua versão?” Ele desenha na tela, do jeito dele.',
   ],
   [
-    '“Será que ele entra em pé nessa caixa?” Se quiserem, construam uma caverna que caiba nele.',
-    '“E se essa caixa fosse o hangar? Dá pra guardar o avião sem amassar as asas?”',
-    '“Onde ficaria a porta da toca?” Experimentem dobrar uma folha pra fazer a entrada.',
-    '“Dá pra montar isso com as caixas que a gente tem?” Olhem de cima e de lado.',
+    '“Onde esse dinossauro ia morar?” Ele monta a caverna num programa de blocos e vê se cabe um bicho grande.',
+    '“Como ia ser a garagem desse avião?” Num programa de blocos, ele testa se a asa passa na porta.',
+    '“Onde ficaria a porta da toca?” Ele monta na tela, gira e olha por dentro.',
+    '“Dá pra montar isso na tela?” Ele junta as peças e olha de cima e de lado.',
   ],
   [
-    '“Quer fazer o dinossauro sumir?” Experimente duas fotos. O que precisa ficar parado?',
-    '“Consegue mostrar esse avião de papel pousando em três fotos?” Deixe que ele escolha as posições.',
-    '“O que esse bichinho aprontou?” Convide a contar a história com duas fotos de um brinquedo.',
-    '“Qual é o truque que você queria tentar?” Duas fotos de um objeto podem bastar.',
+    '“Quer fazer o dinossauro sumir?” Gravem com o celular, pausem, tirem o boneco e continuem gravando.',
+    '“Consegue mostrar esse avião pousando em três fotos?” Ele escolhe as posições e passa as fotos no celular.',
+    '“O que esse bichinho aprontou?” Ele conta a história num vídeo curto, com um bicho de brinquedo.',
+    '“Qual é o truque que você queria tentar?” Gravem com o celular e vejam na hora como ficou.',
   ],
   [
-    '“Eu confundo esses dois. Me mostra a diferença?” Se ele quiser, pode gravar uma explicação pra família.',
-    '“Como você sabe qual é o grandão?” Ele pode apontar ou desenhar os motores pra explicar.',
-    '“Se eu fosse cuidar dele, o que precisava saber?” Deixe que escolha por onde começar.',
-    '“Me mostra uma coisa que eu ainda não reparei?” Espere a resposta. Pode ser só um gesto.',
+    '“Eu confundo esses dois. Me mostra a diferença?” Ele grava uma explicação no celular, só pra família.',
+    '“Como você sabe qual é o grandão?” Ele abre uma foto na tela e aponta os motores pra explicar.',
+    '“Se eu fosse cuidar dele, o que precisava saber?” Ele grava um vídeo curto com o que acha mais importante.',
+    '“Me mostra uma coisa que eu ainda não reparei?” Ele escolhe a imagem, aumenta e te explica.',
   ],
 ]
 function atelie() {
   let h = abas(['Uma ideia pra casa', 'O recado do mapa'])
   if (!s.aba) {
     h +=
-      ajuda('Comece por algo que ele já gosta de fazer, até fora da tela.') +
+      ajuda('Escolha uma coisa que ele já gosta. O convite é pra criar na tela.') +
       escolha('tema', 'Do que ele gosta?', assuntos, ['dino', 'aviao', 'gato', 'coracao']) +
       escolha(
         'fazer',
-        'E o que ele adora fazer?',
+        'O que ele quer fazer na tela?',
         ['Desenhar', 'Montar', 'Filmar', 'Explicar'],
-        ['desenho', 'modelo', 'filme', 'fala'],
+        ['desenhotela', 'modelo', 'videotela', 'fala'],
       )
     if (mostrar('tema') && mostrar('fazer'))
       h +=
@@ -509,10 +510,10 @@ function atelie() {
         nota(
           'O que deixar com ele',
           [
-            'Ele escolhe o traço. No papel ou na tela, dá pra testar duas versões e escolher uma.',
-            'Gire a peça ou o modelo digital. Ele decide se quer mudar o tamanho.',
-            'Ele planeja a sequência. Usem só objetos e guardem em privado. Dois desenhos também servem.',
-            'Ele escolhe o que mostrar. Escute e conte o que você entendeu.',
+            'O traço, a cor e a ideia são dele. Na tela, ele pode copiar o desenho, mudar a cópia e escolher um dos dois.',
+            'Ele decide o tamanho e o lugar de cada peça. Na tela, dá pra mudar e olhar de novo sem desmontar tudo.',
+            'Ele planeja a ordem. Filmem só objetos e deixem o vídeo guardado em casa. Não deu certo? É só gravar outra vez.',
+            'Ele escolhe o que mostrar. Assista e conte o que você entendeu.',
           ][s.fazer],
           'fala',
         ) +
@@ -524,7 +525,7 @@ function atelie() {
     quadro(
       'mapa',
       'Qual é a entrada?',
-      'A entrada é o portão azul, junto à árvore. Posicione a seta. Ao passar a vez, só o mapa e as opções de entrada aparecem.',
+      'Este mapa vai pro celular dos convidados. A entrada é o portão azul, junto à árvore. Posicione a seta. Ao passar a vez, só o mapa e as opções de entrada aparecem.',
     ) +
     testarMapa()
   )

@@ -128,7 +128,11 @@ No vídeo 1, ninguém sabe por que o avião deixa um risco branco no céu. A cur
 
 ### Aula 8. Os três jeitos numa criação
 
-No vídeo 1, a ideia é do Dedé e o pai é o ajudante. Os dois veem a mão aparecer, e quem inventa o aviso é o filho. Pra quem acha que não leva jeito, basta sentar do lado e perguntar, como o Júlio faz com o dinossauro da Debinha. No vídeo 2, o Júlio enrola brigadeiro e não conta que a seta ficou no meio. Ele diz com quem testar. Quem não entende do programa é a pessoa perfeita pra testar. No vídeo 3, a pergunta pra escolher é uma só: se outra criança usasse, ia sair igualzinho? O bichinho verde nasce da folha em branco e entra num jogo, com telas de verdade.
+Tudo o que se cria nesta aula é digital, e isso aparece no desenho e na fala (pedido da Helena em 31/12/2026). O desenho fica dentro do tablet, com o programa aberto e o dedo na tela. O vídeo fica no celular. O cartaz e os slides ficam no computador. Nenhuma folha de papel em cena. A fala diz em qual aparelho a pessoa está e o que a tela deixou fazer, como voltar um risco, aumentar a asa ou puxar a seta.
+
+No vídeo 1, a ideia é do Dedé e o pai é o ajudante. Os dois veem a mão aparecer no vídeo do celular, e quem inventa o aviso é o filho. Pra quem acha que não leva jeito, basta sentar do lado e perguntar, como o Júlio faz com o dinossauro que a Debinha desenha no tablet. No vídeo 2, o Júlio enrola brigadeiro e não conta que a seta do mapa ficou no meio. Ele diz com quem testar. O mapa só vai pro celular dos convidados depois do teste. Quem não entende do programa é a pessoa perfeita pra testar.
+
+No vídeo 3, quem ensina é sempre a aula, nunca “o aplicativo”. A plataforma tem a professora de um lado e a ferramenta do outro, e a criança aprende e já faz. A palavra “aplicativo” só aparece pro que faz tudo no lugar da criança. A pergunta pra escolher é uma só: se outra criança usasse, ia sair igualzinho? Na gravação, mostrar a tela real da aula com o vídeo da professora passando. A imagem do ensaio usa um desenho dela no lugar do vídeo.
 
 ### Aula 9. Os três jeitos num jogo inventado
 

@@ -306,7 +306,7 @@
 
 [long pause]
 
-[thoughtful] Você filma, para, eu tiro o gato e você filma de novo!
+[thoughtful] Você grava, pausa, eu tiro o gato e você continua!
 
 [long pause]
 
@@ -314,7 +314,7 @@
 
 [long pause]
 
-[thoughtful] Você me avisa quando parar. Aí eu tiro!
+[thoughtful] Você me avisa quando pausar. Aí eu tiro!
 
 [long pause]
 
@@ -334,7 +334,7 @@
 
 [long pause]
 
-[curious] Vou puxar ela pra cá. E agora?
+[curious] Vou puxar ela pra cá, com o dedo. E agora?
 
 [long pause]
 

@@ -250,6 +250,7 @@ def generate():
         imagens={k:icone(k) for k in D if n==1 or k not in ICONES or k=='chamada'}
         if n==2: imagens.update({k:icone(k) for k in ['chinelos','garrafa','telefone']})
         if n==4: imagens['polvo']=icone('polvo')
+        if n==8: imagens.update({k:icone(k) for k in ['desenhotela','videotela']})
         catalogo=None
         if n==1:
             from mapa_artes import recursos as catalogar
