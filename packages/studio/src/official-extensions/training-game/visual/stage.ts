@@ -1,15 +1,23 @@
 // A geometria é expressa no quadro de referência. As áreas de toque e o texto são HTML.
 export const stageRuntime = String.raw`
-// Só a apresentação passa para o português. As comparações usam a resposta original.
+// Texto autoral já está pronto, inclusive milhares, pontuação e preços.
 function pt(value){
- return String(value).replace(/R\$\s*(\d+(?:[.,]\d{1,2})?)(?!\d)/g,function(_,n){return 'R$ '+Number(n.replace(',','.')).toFixed(2).replace('.',',');}).replace(/(\d)\.(?=\d)/g,'$1,').replace(/(^|[\s(+=])-([0-9])/g,'$1−$2');
+ if(typeof value!=='number')return String(value);
+ var n=Number.isInteger(value)?value:Number(value.toPrecision(15));
+ return String(n).replace('.',',').replace(/^-/,'−');
 }
-function localize(node){
- if(node.nodeType===3){var s=pt(node.data);if(node.data!==s)node.data=s;return;}
- if(node.nodeType!==1||node.tagName==='svg')return;
- var label=node.getAttribute('aria-label');
- if(label)node.setAttribute('aria-label',pt(label));
- for(var child=node.firstChild;child;child=child.nextSibling)localize(child);
+function typedLabel(digits){
+ return digits.replace('.',',').replace(/^-/,'−');
+}
+function joinText(){
+ return Array.prototype.map.call(arguments,pt).join('');
+}
+function priceGiven(c){
+ // Lê quantias inteiras, com centavos ou milhares sem alterar a pergunta.
+ var amounts=c.question.match(/[−-]?\d+(?:\.\d{3})*(?:,\d+)?/g)||[];
+ return amounts.some(function(s){
+ return same(Number(s.replace(/\./g,'').replace(',','.').replace('−','-')),c.answer);
+ });
 }
 function layout(c,kind){
  var v=S.view,narrow=v.w<700,w=narrow?390:1013,h=narrow?740:720;
@@ -36,6 +44,7 @@ function bubble(r,x,y,w,tail,left){
  svg.innerHTML='<svg viewBox="0 0 44 34"><path d="'+(left?'M6 0Q8 18-4 30 26 26 38 0':'M6 0Q18 26 48 30 36 18 38 0')+'" fill="white" stroke="#142d53" stroke-width="4" stroke-linejoin="round"/><path d="M4-4h36v5H4z" fill="#fff"/></svg>';
  b.appendChild(svg);
 }
+function character(art){return '<g data-actor="">'+art+'</g>';}
 function actor(r,key,draw){
  var h=S.view.host,stamp=[r.w,S.look.host,key].join('/');
  if(h.dataset.pose===stamp)return;

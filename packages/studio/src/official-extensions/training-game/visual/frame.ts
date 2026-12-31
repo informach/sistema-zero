@@ -81,7 +81,6 @@ function updateView(c){
  if(v.hostId!==S.look.host){v.hostId=S.look.host;v.host.textContent='';ART.paintHost(v.host,S.look.host);}
  var said=c.feedback?c.feedback.text:c.question||'Qual é a resposta?';
  if(c.feedback&&c.feedback.kind==='try'&&c.question&&!c.rethink&&(!c.robot&&!c.sortItems||c.authored)&&said.indexOf(c.question)<0)said=c.question+' '+said;
- said=pt(said);
  if(v.message.textContent!==said||v.message.childElementCount)v.message.textContent=said;
  v.game.textContent='';
  return v;

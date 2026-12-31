@@ -30,6 +30,7 @@ function drawPath(root,c,r,pos,isWall){
  var ax=cx(pos[1]),ay=cy(pos[0]);
  actor(b,[b.x,b.y,r.rows,r.cols,pos.join(),!!crash,win,alone].join('-'),function(){
  var art=win?V.em(ax-122*s,ay-134*s,s*.98,V.robo('festa'),{an:'jv-voa'}):V.em(ax-(crash?80:58)*s,ay-120*s,crash?.95*s:.9*s,V.robo(crash?'tonto':'normal'),{an:crash?'jv-treme':'jv-boia',gira:crash?-5:0});
+ art=character(art);
  if(crash){
  var side=ax>b.w*.72?-1:1;
  art+=V.em(ax+side*88*s,ay-74*s,s,V.traco(V.P('M0-52l14 26 28-16-6 30 32 4-24 20 20 24-32-2 2 32-26-20-18 26-10-30-30 10 12-28-28-14 30-12-16-28 30 6z','#FFCB45'),4.5)+'<text x="9" y="12" text-anchor="middle" font-weight="800" font-size="25" fill="#142d53">TUM!</text>');
@@ -38,7 +39,7 @@ function drawPath(root,c,r,pos,isWall){
  });
  if(c.running)S.view.message.style.display="none";
  else if(m)bubble(b,14,78,alone?270:276,40,true);
- else if(crash)bubble(b,66,74,340,270);
+ else if(crash)bubble(b,28,74,320,248);
  else if(win)bubble(b,250,74,330,250);
  else bubble(b,296,74,330,26,true);
  if(!alone){var portrait=place(layer(root,'jt-portrait'),b,m?298:168,m?78:64,m?78:110,m?90:108);ART.paintHost(portrait,S.look.host);}

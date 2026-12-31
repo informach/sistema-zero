@@ -136,10 +136,39 @@ try {
     )
     if (clipped.length) errors.push(key + ': ' + clipped.join(','))
   }
-  for (const mobile of [false, true]) {
-    await page.setViewportSize(mobile ? { width: 390, height: 740 } : { width: 1013, height: 720 })
-
-    const suffix = mobile ? 'C' : ''
+  const measurements: Record<string, number> = {}
+  for (const width of [1013, 390, 320]) {
+    const mobile = width < 700
+    await page.setViewportSize({ width, height: width === 320 ? 640 : mobile ? 740 : 720 })
+    const suffix = width === 320 ? '320' : mobile ? 'C' : ''
+    async function checkActor(type: string, state: number) {
+      const key = [type, width, ['', 'início', 'erro', 'acerto'][state]].join('-')
+      const gap = await page.getByRole('status').evaluate((el) => {
+        const host = document.querySelector('.szt-host')!
+        const characters = Array.from(host.querySelectorAll('[data-actor]'))
+        if (!characters.length) characters.push(host)
+        const a = el.getBoundingClientRect()
+        return Math.min(
+          ...characters.map((actor) => {
+            const b = actor.getBoundingClientRect()
+            if (!a.width || !a.height || !b.width || !b.height) return -10000
+            return Math.max(b.left - a.right, a.left - b.right, b.top - a.bottom, a.top - b.bottom)
+          }),
+        )
+      })
+      measurements[key] = gap
+      if (gap <= 0) errors.push(key + ' encostou no personagem (' + gap + 'px)')
+    }
+    const questions: Record<string, string> = {
+      tocar:
+        'No fundo do mar, três grupos de peixes passaram pelas pedras. Se há quatro peixes em cada grupo, quantos peixes passaram por ali?',
+      montar:
+        'Você foi à feira comprar o lanche da tarde. O suco custa R$ 3 e o pão, R$ 5. Põe o total na bandeja para pagar os dois juntos.',
+      sequencia:
+        'O trem está quase pronto para partir! Descubra o segredo dos números nos vagões. Que número completa o último vagão?',
+      ordenar:
+        'A coruja quer subir a escada. Coloque os números nos degraus, começando pelo menor de todos e terminando com o maior.',
+    }
     if (!mobile) {
       let index = 0
       for (const list of [
@@ -181,7 +210,14 @@ try {
     await shot('Cestos' + suffix)
     for (const type of ['tocar', 'sequencia', 'ordenar', 'reta', 'vf', 'digitar', 'montar']) {
       try {
-        await openGame(type)
+        await openGame(
+          type,
+          questions[type]
+            ? rules[type] + ';g.perguntar(' + JSON.stringify(questions[type]) + ')'
+            : rules[type],
+        )
+        await checkActor(type, 1)
+        if (type === 'montar') await expect(page.locator('.jt-price b')).toHaveText('?')
         if (type === 'ordenar') await page.locator('.szt-answers button').first().click()
         if (type === 'montar') {
           await tap('Pôr uma peça de 5')
@@ -216,10 +252,14 @@ try {
         await option(false)
         await expect(page.locator('.jt-wrong')).toHaveCount(1)
         await shot('Tentar-' + type + suffix)
+        await checkActor(type, 2)
+        if (type === 'montar') await expect(page.locator('.jt-price b')).toHaveText('?')
         await option(true)
         await expect(page.locator('.jt-right')).toHaveCount(1)
         if (type === 'reta') await page.waitForTimeout(800)
         await shot('Acerto-' + type + suffix)
+        await checkActor(type, 3)
+        if (type === 'montar') await expect(page.locator('.jt-price b')).toHaveText('R$ 8,00')
         const maximum: Record<string, string> = {
           sequencia: 'g.padrao("azul,verde,rosa,amarelo")',
           ordenar: 'g.ordenarNumeros(8,1,40)',
@@ -260,12 +300,14 @@ try {
             return {
               x: b.left + b.width / 2,
               y: b.top + b.height / 2,
+              font: getComputedStyle(t).fontSize,
               cut:
                 t.scrollWidth > t.clientWidth + 1 || b.top < r.top - 1 || b.bottom > r.bottom + 1,
             }
           }),
         )
         expect(cells).toHaveLength(8)
+        expect(new Set(cells.map((c) => c.font)).size).toBe(1)
         expect(cells.some((c) => c.cut)).toBe(false)
         await tap('Conferir')
         if (count === 1) {
@@ -327,7 +369,12 @@ try {
         const host = await page.locator('.szt-host').elementHandle(),
           bg = await page.locator('.jt-back svg').elementHandle()
         const key = type === 'caixas' ? 'Caixas' : type === 'historia' ? 'Nina' : 'Robo'
-        const take = (n: number) => shot('Jt' + key + (mobile ? 'C' + (n === 1 ? '' : n) : n))
+        const take = async (n: number) => {
+          await shot(
+            'Jt' + key + (width === 320 ? '320-' + n : mobile ? 'C' + (n === 1 ? '' : n) : n),
+          )
+          if (n !== 3 || type !== 'historia') await checkActor(type, Math.min(n, 3))
+        }
         if (type === 'caixas') {
           await take(1)
           const put = async (item: string, dest: string) => {
@@ -546,9 +593,10 @@ try {
       await shot('FimDireto-' + label)
       await openGame(
         'montar',
-        'g.perguntar("Junte R$ 3.5 na bandeja.");g.certa(3.5);g.pecasParaMontar("0.5,1,2,5")',
+        'g.perguntar("Junte R$ 3,50 na bandeja.");g.certa(3.5);g.pecasParaMontar("0.5,1,2,5")',
       )
       expect(await spoken()).toContain('R$ 3,50')
+      await expect(page.locator('.jt-price b')).toHaveText('R$ 3,50')
       for (const coin of ['0,5', '1', '2']) await tap('Pôr uma peça de ' + coin)
       await expect(page.locator('.jt-coin').first()).toContainText('0,5')
       await shot('Preco-' + label)
@@ -556,6 +604,25 @@ try {
       expect(await spoken()).toContain('R$ 3,50')
       await openGame('sequencia', 'g.padrao("1,2,3,4")', true)
       await shot('Vagoes-' + label)
+      await openGame(
+        'tocar',
+        'g.sortear("a",7,7);g.sortear("b",10,10);g.perguntar(g.juntar("R$ 1.500, R$ 1.250,00 e 1.000. Qual é o maior número, ",g.conta("a","/","b")," ou ",-1.9,"?"));g.certa(0.7)',
+      )
+      const expected = 'R$ 1.500, R$ 1.250,00 e 1.000. Qual é o maior número, 0,7 ou −1,9?'
+      expect(await spoken()).toBe(expected)
+      await expect(page.getByRole('status')).toHaveText(expected)
+      await expect(button('0,7')).toBeVisible()
+      await shot('Milhar-' + label)
+      await openGame(
+        'tocar',
+        'g.perguntar("Qual foi o maior valor?");g.mostrar("grafico","A:3,B:5,C:2",0);g.certa(5)',
+      )
+      const sizes = await page
+        .locator('.szp-bars+div span')
+        .evaluateAll((nodes) => nodes.map((n) => parseFloat(getComputedStyle(n).fontSize)))
+      expect(sizes).toHaveLength(3)
+      expect(Math.min(...sizes)).toBeGreaterThanOrEqual(15)
+      await shot('Grafico-' + label)
       for (const spec of ['"balanca",12,"?"', '"plano",5,8', '"dinheiro",37,0']) {
         await openGame('tocar', 'g.certa(12);g.mostrar(' + spec + ')')
         if (spec.includes('plano')) {
@@ -582,7 +649,9 @@ try {
       await photo('Falha-' + label)
     }
   }
+  if (Object.keys(measurements).length !== 90) errors.push('Faltou medir um dos 90 estados')
   const metrics = {
+    measurements,
     bytes: Buffer.byteLength(trainingGameRuntime),
     gzip: gzipSync(trainingGameRuntime).length,
     ms4x: times,

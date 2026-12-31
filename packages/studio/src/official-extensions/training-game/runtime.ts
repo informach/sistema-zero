@@ -85,7 +85,7 @@ const trainingEngineSource = `
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
-    if (text !== undefined && text !== null) e.textContent = String(text);
+    if (text !== undefined && text !== null) e.textContent = pt(text);
     return e;
   }
   function num(v, fallback) {
@@ -205,7 +205,7 @@ const trainingEngineSource = `
     if(c.broken)board.appendChild(brokenNotice(c.broken));
     else if(c.exercise)MECH.exercise(board,c,answer,el);
     else (Object.prototype.hasOwnProperty.call(MECH,S.rules.mechanic)?MECH[S.rules.mechanic]:MECH.tocar)(board,c,answer,el);
-    if(!c.broken&&!c.exercise){composePlay(board,c,stage);localize(board);}
+    if(!c.broken&&!c.exercise)composePlay(board,c,stage);
     freezeMotion();
     drawCaption();
     if (hadFocus) {
@@ -530,7 +530,8 @@ const trainingEngineSource = `
       var items = String(list).split(',').map(function (s) { return s.trim(); }).filter(Boolean);
       S.current.vars[String(name)] = items.length ? items[Math.floor(Math.random() * items.length)] : '';
     },
-    perguntar: function (text) { if (S.current && !S.current.classifying) {S.current.question = String(text);S.current.authored=true;} },
+    juntar: joinText,
+    perguntar: function (text) { if (S.current && !S.current.classifying) {S.current.question = pt(text);S.current.authored=true;} },
     certa: function (value) { if (S.current && !S.current.classifying) S.current.answer = value; },
     erradas: function (kind) { if (S.current && !S.current.classifying) S.current.wrong = String(kind); },
     mostrar: function (piece, a, b) { if (S.current && !S.current.classifying) S.current.piece = { kind: String(piece), a: a, b: b }; },

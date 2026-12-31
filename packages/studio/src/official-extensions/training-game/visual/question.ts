@@ -51,9 +51,9 @@ function stylePiece(stage,p){
  }
  }
  if(p.kind==='grafico'){
- var max=1;eachIn(node.firstChild,function(col){max=Math.max(max,Number(col.textContent));});
+ var max=1;eachIn(node.firstChild,function(col){max=Math.max(max,Number(col.dataset.raw));});
  eachIn(node.firstChild,function(col){
- var v=Number(col.textContent);
+ var v=Number(col.dataset.raw);
  col.style.height=Math.max(0,v/max)*124+'px';
  col.dataset.value=col.textContent;
  if(v>0&&v<=10&&v%1===0){

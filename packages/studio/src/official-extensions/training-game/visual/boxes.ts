@@ -69,12 +69,12 @@ MECH.caixas=function(root,c,respond){
  var fly=win&&air;
  if(air){
  actor(r,[win,!!returned.length,many].join('-'),function(){
- if(win)return (m?'':V.P('M60 330h170M30 380h120M90 432h90M70 560h130','none','stroke="white" stroke-width="10" stroke-linecap="round" opacity=".75"'))+V.E(r.w*.5,r.h*.94,r.w*.31,16,'#000','opacity=".18"')+V.em(m?8:168,m?225:176,m?.58:1.06,V.aviao({voa:1,id:'cargo'}),{gira:-9,an:'jv-voa'});
- var a=m?12:91,y=m?176:128,s=m?.58:.78; if(returned.length&&!m){a=98;y=137;s=.76;}
+ if(win)return (m?'':V.P('M60 330h170M30 380h120M90 432h90M70 560h130','none','stroke="white" stroke-width="10" stroke-linecap="round" opacity=".75"'))+V.E(r.w*.5,r.h*.94,r.w*.31,16,'#000','opacity=".18"')+V.em(m?8:168,m?225:176,m?.58:1.06,character(V.aviao({voa:1,id:'cargo'})),{gira:-9,an:'jv-voa'});
+ var a=m?12:91,y=m?184:145,s=m?.58:.78; if(returned.length&&!m){a=98;y=149;s=.76;}
  if(many){s=m?.31:.52;a=m?r.w/2-310*s:246;y=m?166:98;}
- return V.E(a+310*s,many?m?248:242:Math.max(m?368:361,y+272*s),300*s,17*s,'#000','opacity=".2"')+V.em(a,y,s,V.aviao({id:'cargo'}),{gira:returned.length?-4:0,an:returned.length?'jv-roda':'jv-boia'})+(returned.length?V.em(m?97:many?164:271,m?179:108,m?.42:.9,V.MARCA.duvida()):'');
+ return V.E(a+310*s,many?m?248:242:Math.max(m?368:361,y+272*s),300*s,17*s,'#000','opacity=".2"')+V.em(a,y,s,character(V.aviao({id:'cargo'})),{gira:returned.length?-4:0,an:returned.length?'jv-roda':'jv-boia'})+(returned.length?V.em(m?97:many?164:271,m?179:108,m?.42:.9,V.MARCA.duvida()):'');
  });
- }else if(farm)actor(r,'farm-'+win,function(){return V.em(m?262:8,m?70:240,m?.37:1.06,V.gato({cara:win?'festa':'alegre',num:''}),{an:win?'jv-voa':'jv-respira'});});
+ }else if(farm)actor(r,'farm-'+win,function(){return V.em(m?262:8,m?70:240,m?.37:1.06,character(V.gato({cara:win?'festa':'alegre',num:''})),{an:win?'jv-voa':'jv-respira'});});
  else personalHost(r,m?84:310,m?165:80,m?222:370,m?187:235);
  function put(i,name){
  if(c.done||S.paused||c.placed[i])return;c.delivery.push(i);c.placed[i]=name;c.selected=null;c.returned=[];c.feedback=null;
@@ -135,10 +135,10 @@ MECH.caixas=function(root,c,respond){
  var x=cursor;cursor+=cw+gap;
  var y=fly&&names.length===2?(m?486:500)-i*36:cy;
  var inside=c.delivery.filter(function(k){return c.placed[k]===name;});
- var cols=Math.max(1,Math.min(4,inside.length,Math.floor(cw*r.x*.81/(inside.some(function(k){var d=pieceName(items[k]);return !d.id&&!d.project;})?74:38))));
- if(many&&inside.length>4&&cw*r.x>156)cols=Math.max(cols,2);
+ var cols=Math.max(1,Math.min(4,inside.length,Math.floor(cw*r.x*.81/(inside.some(function(k){var d=pieceName(items[k]);return !d.id&&!d.project;})?80:38))));
+ if(many&&inside.length>4&&cw*r.x>172)cols=Math.max(cols,2);
  var rows=Math.max(1,Math.ceil(inside.length/cols));
- var extra=Math.min(pending.length?116:172,(rows-1)*36);
+ var extra=Math.min(pending.length?138:188,(rows-1)*39);
  y-=extra;
  var ch=(fly?122:basket&&!m?160:128)+extra,cls='jt-crate'+(fly?' jt-lift':'');
  var box=sceneButton(root,cls,(basket?'Cesto ':'Caixa ')+name,function(){if(c.selected!=null)put(c.selected,name);});
@@ -159,14 +159,17 @@ MECH.caixas=function(root,c,respond){
  pic.style.width=Math.round(d.size*100)+'%';pic.style.maxWidth=(fly?100:106)*r.unit*d.size+'px';
  if(!pic.firstChild){
  var tag=el('span','jt-tag',items[k]);cell.appendChild(tag);
- if(!m){
- for(var size= Math.round(26*r.unit);size>=15;size--){
- tag.style.fontSize=size+'px';
- if(tag.scrollWidth<=tag.clientWidth&&tag.offsetHeight<=cell.clientHeight-1)break;
- }
- }
  }
  });
+ // Todas as etiquetas de uma caixa usam a maior fonte que cabe na mais comprida.
+ var tags=Array.from(contents.querySelectorAll('.jt-tag'));
+ if(tags.length){
+ contents.classList.add('jt-labels');
+ for(var size=Math.max(15,Math.round((m?18:26)*r.unit));size>=15;size--){
+ contents.style.setProperty('--parcel-font',size+'px');
+ if(tags.every(function(tag){return tag.scrollWidth<=tag.clientWidth&&tag.offsetHeight<=tag.parentNode.clientHeight;}))break;
+ }
+ }
  var front=layer(box,'jt-front');
  front.innerHTML=svgBox(dw,ch,V.em(0,offset,1,parts[0].slice(0,parts[0].indexOf('>')+1)+parts[1]),'none');
  var label=front.querySelector('text');label.textContent=name;label.style.fontFamily=FONT;
@@ -214,7 +217,8 @@ export const boxesCss = String.raw`
 
 .jt-boxes .jt-parcel .jt-art{height:100%;transform:translateY(6px)}.jt-parcel svg{overflow:visible}
 .jt-parcel .jt-art svg{object-position:bottom}
-.jt-boxes .jt-parcel .jt-tag{overflow-wrap:normal;line-height:1;box-shadow:none;border-width:2px;padding:2px 1px}
+.jt-packed.jt-labels{column-gap:clamp(4px,calc(8 * var(--u)),10px)}
+.jt-boxes .jt-parcel .jt-tag{font-size:var(--parcel-font,15px);overflow-wrap:normal;line-height:1;box-shadow:none;border-width:2px;padding:2px 1px}
 .jt-item .jt-tag,.jt-item .jt-art{position:relative;z-index:2}.jt-tag .jt-colour{vertical-align:middle;margin-right:3px}
 .jt-lines{z-index:1}
 .jt-parcel{display:flex;justify-content:center;align-items:end;max-height:100%;min-height:0}.jt-parcel .jt-art{height:auto;max-height:100%}

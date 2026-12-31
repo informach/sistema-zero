@@ -8,7 +8,7 @@ function feeling(text){
  return 'alegre';
 }
 function hug(num){
- return V.E(270,690,250,18,'#000','opacity=".18"')+V.em(26,556,1.12,V.banco(430))+V.braco('M290 452Q220 500 112 490','#B4C0D8')+V.em(168,170,1.2,V.gato({pose:'senta',cara:'feliz',cor:'#B4C0D8',som:'#8393B6',roupa:'#3F78E8',num:'',short:'#4A5578',tenis:'#FF9150',grande:1,abraca:1}),{an:'jv-respira'})+V.em(8,252,1,V.gato({pose:'senta',cara:'calma',num:num}),{an:'jv-respira'})+V.mao(98,494,'#B4C0D8')+V.em(176,196,1.05,V.MARCA.coracao())+V.em(70,222,.42,V.MARCA.raiva());
+ return V.E(270,690,250,18,'#000','opacity=".18"')+V.em(26,556,1.12,V.banco(430))+V.braco('M290 452Q220 500 112 490','#B4C0D8')+V.em(149,170,1.2,character(V.gato({pose:'senta',cara:'feliz',cor:'#B4C0D8',som:'#8393B6',roupa:'#3F78E8',num:'',short:'#4A5578',tenis:'#FF9150',grande:1,abraca:1})),{an:'jv-respira'})+V.em(8,252,1,character(V.gato({pose:'senta',cara:'calma',num:num})),{an:'jv-respira'})+V.mao(98,494,'#B4C0D8')+V.em(176,196,1.05,V.MARCA.coracao())+V.em(70,222,.42,V.MARCA.raiva());
 }
 function storyFigure(root,c,r,text){
  var m=r.m,face=feeling(text),cat=readyId(S.look.host)==='gata',together=/\b(contou|contar|conversou|abracou|ajudou)\b/.test(plain(text).replace(/\bnao \w+/g,'')),angry=face==='brava',num=/^pronta:(pista|campo)$/.test(S.look.scene)?'7':'';
@@ -18,7 +18,7 @@ function storyFigure(root,c,r,text){
  }
  if(cat)actor(r,[face,!!c.rethink,!!thrown].join('-'),function(){
  var mark=angry?'raiva':face;
- return V.em(m?102:thrown?30:40,m?146:158,m?.64:1.26,V.gato({num:num,pose:thrown&&thrown.id==='tenis'?'joga':'pe',cara:c.rethink&&angry?'furiosa':face}),{an:'jv-respira'})+
+ return V.em(m?102:thrown?30:40,m?144:158,m?.60:1.26,character(V.gato({num:num,pose:thrown&&thrown.id==='tenis'?'joga':'pe',cara:c.rethink&&angry?'furiosa':face})),{an:'jv-respira'})+
  (V.MARCA[mark]?V.em(m?292:thrown?212:250,m?146:122,m?.78:1,V.MARCA[mark]()):'');
  });
  else personalHost(r,m?100:30,m?138:160,m?190:380,m?270:510);
