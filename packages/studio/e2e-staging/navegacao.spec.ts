@@ -705,7 +705,18 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
     }
     try {
       if (i === 4 || i === 6) token = await login()
-      const codigo = await codigoDeAcesso(c, token, { profileId: id, name: 'Teste' }, faixa)
+      const pedir = () => codigoDeAcesso(c, token, { profileId: id, name: 'Teste' }, faixa)
+      const codigo = await pedir().catch(async (error: unknown) => {
+        const motivo = String((error as Error).message).match(
+          /: (STUDY_AUTHORITY_UNAVAILABLE|TOO_MANY_REQUESTS)$/,
+        )?.[1]
+        if (!motivo) throw error
+        const pausa = motivo === 'TOO_MANY_REQUESTS' ? 180000 : 15000
+        registrar('aguardar entrada', { faixa, motivo, pausa })
+        await p.waitForTimeout(pausa)
+        if (pausa > 60000) token = await login()
+        return pedir()
+      })
       await entrarPeloLink(p, kids)
       if (new URL(p.url()).origin !== kids || local(p) !== '/login') throw Error()
       await p.getByRole('textbox', { name: 'Código de acesso' }).fill(codigo)
@@ -749,9 +760,10 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
   async function fila() {
     while (indice < faixas.length) {
       const i = indice++
-      await verificar(faixas[[6, 0, 1, 2, 3, 4, 5][i]], i)
+      await verificar(faixas[[2, 5, 6, 0, 1, 3, 4][i]], i)
     }
   }
-  await Promise.all([fila(), fila()])
+  // Defasar as entradas dos dois navegadores, sem rajada de códigos na conta fictícia.
+  await Promise.all([fila(), new Promise<void>((resolve) => setTimeout(resolve, 60000)).then(fila)])
   if (problemas.length) throw Error(problemas.join(', '))
 })
