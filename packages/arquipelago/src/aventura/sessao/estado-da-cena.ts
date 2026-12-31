@@ -26,6 +26,7 @@ export class VistaDasIlhas {
   pup!: T.Mesh
   shadow!: T.Mesh
   ground: T.Mesh[] = []
+  readonly mapasDoTerreno: T.CanvasTexture[] = []
   pals: Morador[] = []
   camDirty = true
   personalizado: C.Avatar | Awaited<ReturnType<typeof vestirReserva>> | null = null
