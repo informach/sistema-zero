@@ -593,10 +593,16 @@ await runFamiliaComponentBrowser(
             assert.equal(await cursos.count(), 0)
           } else {
             assert.equal(await cursos.count(), nome === 'lista' ? 1 : 2)
-            assert.equal(
-              await main.getByText(/Conhecer a assinatura/).count(),
-              ['retomar', 'dupla', 'concluido'].includes(nome) ? 1 : 0,
-            )
+            assert.equal(await main.getByText(/Conhecer a assinatura/).count(), 0)
+            const bloqueado = ['compra', 'retomar', 'concluido'].includes(nome)
+            const acesso = { name: /Ver opções de acesso/ }
+            assert.equal(await cursos.getByRole('link', acesso).count(), bloqueado ? 1 : 0, nome)
+            if (bloqueado) {
+              assert.equal(
+                await cursos.last().getByRole('link', acesso).getAttribute('href'),
+                '/pacote?curso=transformando-o-vilao-em-aliado',
+              )
+            }
             if (['retomar', 'kids', 'estudo', 'dupla'].includes(nome)) {
               assert.ok(
                 (
@@ -614,13 +620,6 @@ await runFamiliaComponentBrowser(
                 .first()
                 .getByRole('link', { name: /Começar o curso/ })
                 .waitFor()
-              assert.equal(
-                await cursos
-                  .last()
-                  .getByRole('link', { name: /Ver opções/ })
-                  .getAttribute('href'),
-                '/pacote?curso=transformando-o-vilao-em-aliado',
-              )
             }
             if (nome === 'concluido')
               await main.getByRole('link', { name: 'Meus certificados' }).waitFor()
