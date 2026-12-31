@@ -159,6 +159,8 @@ for (const [i, faixa] of nomes.entries())
       const disponivel = await acoes.first().isEnabled({ timeout: 3500 })
       const durante = pendente
       registro('espera', { avisos, disponivel, durante })
+      if (durante)
+        await p.screenshot({ path: RAIZ + '/' + faixa + '-galeria.png', animations: 'disabled' })
       registro('galeria', {
         opcoes: await acoes.count(),
         dialogos: await p.getByRole('dialog').count(),
@@ -331,7 +333,19 @@ for (const [i, faixa] of nomes.entries())
           }
         }
       }
-      await p.waitForTimeout(2000)
+      etapa = 'confirmação na conta'
+      const gravacao = () =>
+        p.evaluate(() => {
+          const chave = Object.keys(localStorage).find((k) => k.startsWith('sz-sonora-v1:'))
+          if (!chave) return null
+          const banco = JSON.parse(localStorage.getItem(chave) ?? '{}')
+          const id = banco.lista?.[0]?.id
+          const estado = banco.nuvem?.[id]
+          return estado?.revisao && estado.pendente === false ? estado.revisao : null
+        })
+      await expect.poll(gravacao, { timeout: 30000, intervals: [250, 500, 1000] }).toBeTruthy()
+      const revisao = await gravacao()
+      registro('confirmada', { revisao })
       etapa = 'abrir pelo link em outro navegador'
       const id = await p.evaluate(() => {
         const chave = Object.keys(localStorage).find((k) => k.startsWith('sz-sonora-v1:'))
@@ -367,7 +381,16 @@ for (const [i, faixa] of nomes.entries())
               !!chave && JSON.parse(localStorage.getItem(chave) ?? '{}').lista?.[0]?.id === anterior
             )
           }, id))
+        const revisaoBaixada =
+          abriu &&
+          (await outra.evaluate((id) => {
+            const chave = Object.keys(localStorage).find((k) => k.startsWith('sz-sonora-v1:'))
+            return chave && JSON.parse(localStorage.getItem(chave) ?? '{}').nuvem?.[id]?.revisao
+          }, id))
+        if (abriu)
+          await mesa.screenshot({ path: RAIZ + '/' + faixa + '-link.png', animations: 'disabled' })
         registro('link', {
+          revisaoBaixada,
           botoes,
           abriu,
           selecionada,
@@ -375,6 +398,11 @@ for (const [i, faixa] of nomes.entries())
         })
         expect(botoes).toBe(0)
         expect(selecionada).toBe(true)
+        expect(revisaoBaixada).toBe(revisao)
+        if (i === 0) {
+          const pulo = outra.getByRole('button', { name: /^Efeitos, casa 1,.*Pulo/i }).first()
+          registro('edicao', { pulo: await pulo.isVisible() })
+        }
       } finally {
         await semCopia.close()
       }
