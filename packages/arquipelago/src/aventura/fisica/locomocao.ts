@@ -1,6 +1,7 @@
 import type R from '@dimforge/rapier3d-compat'
-import { estadoDeNado, superficieDeNado } from '../aguas'
+import { estadoDeNado, LAGUINHO, superficieDeNado } from '../aguas'
 import { type apoioMovel, moverCapsula, noChao } from '../contato'
+import { escadaFrontal as escada } from '../escorregador'
 import { direcao } from '../interacoes'
 import * as A from '../motor'
 import type { Pose } from '../simulacao'
@@ -51,6 +52,7 @@ interface Ambiente {
 export function criarMovimento() {
   return {
     yaw: -0.22,
+    naEscada: false,
     goal: null as Destino | null,
     tapJump: false,
     velocity: { x: 0, z: 0 },
@@ -125,6 +127,32 @@ export function locomover(
       vx = rx * f
       vz = rz * f
     }
+  }
+  // A escada frontal é mais íngreme do que a rampa que a cápsula
+  // consegue vencer. Só entra pela frente e com intenção de subir.
+  if (
+    mov.naEscada ||
+    (!mov.salto &&
+      mov.onGround &&
+      !mov.tapJump &&
+      Math.abs(user.x - escada.x) < 0.59 &&
+      user.z >= escada.inicio - 0.04 &&
+      user.z < escada.inicio + 0.19 &&
+      Math.abs(user.y - LAGUINHO.piso) < 0.18 &&
+      vz > 0.25 &&
+      vz > Math.abs(vx))
+  ) {
+    const h = clamp(user.y - LAGUINHO.piso + clamp(vz, -1, 1) * dt * 1.85, 0, escada.altura)
+    mov.naEscada = h > 0 && h < escada.altura
+    user.x += clamp(escada.x - user.x, -2 * dt, 2 * dt)
+    user.y = LAGUINHO.piso + h
+    user.z = escada.inicio + h * ((escada.fim - escada.inicio) / escada.altura)
+    body.setTranslation({ x: user.x, y: user.y + A.CORPO.doCentroAoPe, z: user.z })
+    user.angle = 0
+    user.vy = mov.velocity.x = mov.velocity.z = 0
+    mov.tapJump = false
+    mov.onGround = true
+    return
   }
   const d = max(1, hypot(vx, vz)),
     speed = mov.molhado ? 3.65 : correr() ? A.MUNDO.correr * 1.68 : A.MUNDO.andar

@@ -9,8 +9,8 @@ import {
   ProgramasDaMesa,
 } from '@sistemazero/ui/kids/computador'
 import { Check, Copy, FolderOpen, Images, Plus, Redo2, Save, Undo2 } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Campo } from '../../kids'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Campo, Ladrilho } from '../../kids'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import type { Tela } from '../comum'
 import { Digitacao } from '../digitacao'
@@ -18,6 +18,7 @@ import type { AltoDoLivre } from '../index'
 import { chaveLivre } from '../livre'
 import { Oficina } from '../oficina'
 import { programaDe } from '../programas'
+import { aplicativos } from '../suite/modelo'
 import { Arquivos } from './arquivos'
 import { Calculadora } from './calculadora'
 import { type App, atalhos, catalogo, nivel, nome } from './catalogo'
@@ -38,6 +39,7 @@ import { Planilha } from './planilha'
 import { sincronizador } from './sincronizar'
 import { Treinar } from './treinar'
 
+const SuitePessoal = lazy(() => import('../suite/pessoal'))
 export function MesaPessoal({
   config: c,
   perfil,
@@ -61,6 +63,7 @@ export function MesaPessoal({
   const [ativos, ativar] = useState<Partial<Record<App, string>>>({})
   const [atual, focar] = useState<App | null>(null)
   const [voltarA, origem] = useState<App | null>(null)
+  const posicoes = useRef(new Map<string, number>())
   const area = useRef<HTMLDivElement>(null)
   const memoria = useMemo(() => iniciar(c), [c])
   const apps = catalogo(faixa)
@@ -192,6 +195,38 @@ export function MesaPessoal({
       )
     const id = ativos[app] ?? ''
     const arquivo = arquivos.find((x) => x.id === id) ?? rascunhos.current.get(id)
+    if (faixa === 'realizador' && aplicativos.some((a) => a === app)) {
+      return (
+        <section
+          key={app}
+          tabIndex={-1}
+          className="kz-programa kz-suite-janela"
+          data-em-uso={emUso}
+          hidden={!emUso}
+          aria-label={app}
+        >
+          <Suspense fallback={<span role="status">Abrindo {app}…</span>}>
+            <SuitePessoal
+              app={app}
+              arquivo={arquivo}
+              disco={disco}
+              abrir={abrir}
+              registrar={registrar}
+              ativo={emUso && !menu}
+              perfil={perfil}
+              situacao={erro || situacao}
+              avisar={avisar}
+              fechar={janela.onFechar}
+              minimizar={janela.onMinimizar}
+              maximizar={() => ampliar(!ampliado)}
+              ampliado={ampliado}
+              sincronizar={() => atualizador.current?.atualizar()}
+              posicoes={posicoes.current}
+            />
+          </Suspense>
+        </section>
+      )
+    }
     const ir = (f: Arquivo) => abrir(f.tipo, f)
     return (
       <Programa key={app} programa={programa} {...janela}>
@@ -282,6 +317,24 @@ export function MesaPessoal({
               ].map(rosto)}
               onAbrir={abrir}
             />
+          )}
+          {faixa === 'realizador' && atual && aplicativos.some((a) => a === atual) && !ampliado && (
+            <nav className="kz-atalhos-suite" aria-label="Aplicativos">
+              {aplicativos.map((app) => {
+                const p = rosto(app)
+                return (
+                  <button
+                    type="button"
+                    key={app}
+                    aria-current={app === atual}
+                    onClick={() => abrir(app)}
+                  >
+                    <Ladrilho icone={p.icone} cor={p.cor} />
+                    <b>{app}</b>
+                  </button>
+                )
+              })}
+            </nav>
           )}
           {abertos.map(render)}
         </div>

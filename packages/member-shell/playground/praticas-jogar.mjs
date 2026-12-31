@@ -64,15 +64,15 @@ const medir = async (pg, peca, faixa) => {
     }
     // No teclado compacto as letras não mudam de fileira ao reduzir a janela.
     for (const fila of raiz.querySelectorAll('.kz-dig-fileira')) {
-      const letras = [...fila.querySelectorAll('[data-tecla]')].filter(
-        (tecla) => tecla.offsetWidth && /^[a-zç]$/i.test(tecla.dataset.tecla),
-      )
+      const teclas = [...fila.children].filter((tecla) => tecla.offsetWidth)
+      const gap = Number.parseFloat(getComputedStyle(fila).columnGap)
+      const minimo = 24 * teclas.length + gap * (teclas.length - 1)
       if (
-        fila.clientWidth >= 300 &&
-        letras.length === 10 &&
-        new Set(letras.map((l) => l.offsetTop)).size > 1
+        raiz.dataset.faixa !== 'faisca' &&
+        fila.clientWidth >= Math.ceil(minimo) &&
+        new Set(teclas.map((l) => l.offsetTop)).size > 1
       )
-        achados.add('fileira de letras quebrada')
+        achados.add('fileira de teclas quebrada')
     }
     for (const b of raiz.querySelectorAll('button')) {
       const r = b.getBoundingClientRect()

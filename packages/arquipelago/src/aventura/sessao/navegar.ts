@@ -196,6 +196,7 @@ export function prepararCaminhos({
     )
   }
   function place(x: number, z: number, view = 0) {
+    mov.naEscada = false
     mov.margemSegura = null
     mov.entradaGuiada = null
     mov.molhado = mov.nadando = false

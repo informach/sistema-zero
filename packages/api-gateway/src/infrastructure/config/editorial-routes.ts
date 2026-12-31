@@ -19,6 +19,8 @@ export function editorialGatewayRoutes(transforms: Route['transforms']): Route[]
     admin = [...TEAM_ADMIN_ROLES],
     teaching = [...TEACHING_ROLES]
   const routes: [string, Method, string, string[], number, number][] = [
+    ['ideas-list', 'GET', 'creation-ideas', admin, 120, 0],
+    ['ideas-save', 'POST', 'creation-ideas', admin, 60, 16_384],
     ['items-read', 'GET', 'editorial/items', teaching, 120, 0],
     ['item-create', 'POST', 'editorial/items', team, 30, 8_192],
     ['item-read', 'GET', 'editorial/items/:id', teaching, 240, 0],

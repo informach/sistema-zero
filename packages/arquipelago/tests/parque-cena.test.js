@@ -136,3 +136,47 @@ test('os seis carros seguem a tangente local em 3 voltas e o passageiro permanec
     }
   }
 })
+
+test('fachada, alas e passarela continuam montadas ao entrar e subir', () => {
+  const scene = new Scene()
+  const parque = construirParque({
+    scene,
+    land: () => 6,
+    baloes: new BoxGeometry(),
+    solid: () => ({ setEnabled() {} }),
+  })
+  function malhas(torre, z) {
+    parque.mostrar({ x: 112, z }, torre)
+    const visiveis = []
+    scene.traverseVisible((o) => {
+      if (o.isMesh) visiveis.push(o.id)
+    })
+    return visiveis
+  }
+  const inicial = malhas(false, -82)
+  expect(inicial.length).toBeGreaterThan(10)
+  expect(malhas(false, -96)).toEqual(inicial)
+  expect(malhas(true, -108)).toEqual(inicial)
+})
+test('o trilho fica à frente do passageiro e a câmera aceita giro sem mudar o assento', () => {
+  const parque = construirParque({
+    scene: new Scene(),
+    land: () => 6,
+    baloes: new BoxGeometry(),
+    solid: () => ({ setEnabled() {} }),
+  })
+  const hero = new Group()
+  const cam = new PerspectiveCamera(47, 1.6, 0.09, 480)
+  for (const id of ['trem', 'montanha'])
+    for (let j = 0; j < 60; j++) {
+      parque.animar(id, j / 60, 0, hero, cam, false, 1)
+      const assento = hero.position.clone(),
+        antes = cam.position.clone()
+      const frente = hero.getWorldDirection(assento.clone())
+      frente.y = 0
+      expect(assento.clone().sub(antes).dot(frente)).toBeGreaterThan(1)
+      parque.animar(id, j / 60, 0, hero, cam, false, 1, false, 0.4, 1)
+      expect(cam.position.distanceTo(antes)).toBeGreaterThan(1)
+      expect(hero.position.distanceTo(assento)).toBeLessThan(1e-6)
+    }
+})

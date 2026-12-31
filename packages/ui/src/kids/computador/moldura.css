@@ -219,6 +219,29 @@
       gap: 0.375rem;
     }
   }
+  /* No cartão estreito, o nome da rodada pode ocupar duas linhas sem empurrar o Rever. */
+  @container pratica (max-width: 36rem) {
+    .kz-missao-na-aula:has(.kz-dig, .kz-ofi) .kz-missao-momentos li[aria-current] {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      padding-block: 0.25rem;
+      > span {
+        line-height: 1.12;
+        text-wrap: balance;
+      }
+    }
+  }
+  @container pratica (max-width: 20rem) {
+    .kz-missao-na-aula:has(.kz-dig, .kz-ofi) .kz-missao-momentos li[aria-current] {
+      > svg {
+        display: none;
+      }
+      > span {
+        margin-inline: -0.375rem;
+        font-size: var(--fx-apoio);
+      }
+    }
+  }
   /* O cartão já é branco: a fala fica no cinza do fundo da plataforma. */
   .kz-missao-na-aula:not([data-cheia]) .kz-balao__caixa:not([data-resposta]) {
     background: var(--sz-ground);

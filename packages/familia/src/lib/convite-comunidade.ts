@@ -1,6 +1,7 @@
 import type { IdeiaDeCriar } from './criar'
 import { titulosCurtos } from './entrada-curso'
 import { cursoHref, FAMILIA_ROUTES } from './familia-routes'
+import { conviteDoAcervo } from './ideia-link'
 
 export const assuntos = {
   'dia-a-dia-em-casa': {
@@ -65,6 +66,18 @@ export function lerConvite(valor?: string | null): ConviteComunidade | null {
     }
   }
   if (!valor?.startsWith('criar-')) return null
+  const novo = conviteDoAcervo.exec(valor)
+  if (novo) {
+    const canal = novo[1] === 'rotina' ? 'dia-a-dia-em-casa' : 'criando-jogos'
+    return {
+      canal,
+      titulo: 'Da sua ideia em Criar',
+      pergunta:
+        'O que você experimentou? Conte o que funcionou e o que gostaria de fazer diferente.',
+      voltar: 'Voltar à ideia em Criar',
+      href: `${FAMILIA_ROUTES.criar}?ideia=${novo[2]}`,
+    }
+  }
   const ideia = valor.slice(6)
   if (!Object.hasOwn(criacoes, ideia)) return null
   const [canal, pergunta] = criacoes[ideia as IdeiaDeCriar]
@@ -77,7 +90,7 @@ export function lerConvite(valor?: string | null): ConviteComunidade | null {
   }
 }
 
-export function conviteHref(origem: 'vivi' | 'helena' | `criar-${IdeiaDeCriar}`) {
+export function conviteHref(origem: 'vivi' | 'helena' | `criar-${string}`) {
   const convite = lerConvite(origem)
   if (!convite) return FAMILIA_ROUTES.comunidade
   return `${FAMILIA_ROUTES.comunidade}?${new URLSearchParams({ canal: convite.canal, de: origem })}`

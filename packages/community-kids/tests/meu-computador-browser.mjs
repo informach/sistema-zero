@@ -127,11 +127,11 @@ async function abrirPessoal(page, nome) {
 }
 async function conferirPlanilha(page) {
   await abrirPessoal(page, 'Planilha')
-  const cabecalho = page.locator('.kz-pc-tabela th').first()
+  const cabecalho = page.locator('.kz-pc-tabela th, .kz-suite .kz-suite-board th').first()
   await cabecalho.waitFor()
   await page.evaluate(() => document.fonts.ready)
   const fixo = await cabecalho.evaluate(async (th) => {
-    const grade = th.closest('.kz-pc-tabela')
+    const grade = th.closest('.kz-pc-tabela, .kz-suite .kz-suite-board')
     const texto = document.createRange()
     texto.selectNodeContents(th)
     if (texto.getClientRects().length !== 1) return false
@@ -143,6 +143,26 @@ async function conferirPlanilha(page) {
     return th.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
   })
   assert.ok(fixo, 'o nome da coluna precisa ficar inteiro e visível durante a rolagem')
+  if (page.viewportSize().width === 1440 && (await page.locator('.kz-suite-board').count())) {
+    for (const [celula, valor] of [
+      ['A1', 'Item'],
+      ['B1', 'Valor'],
+      ['A2', 'Papel'],
+      ['B2', '25'],
+      ['A3', 'Tintas'],
+      ['B3', '32'],
+      ['A4', 'Total'],
+      ['B4', '=SOMA(B2:B3)'],
+    ]) {
+      await page.locator(`[data-id="${celula}"]`).click()
+      await page.keyboard.type(valor)
+      await page.keyboard.press('Enter')
+    }
+    assert.equal(await page.locator('[data-id="B4"]').textContent(), '57')
+    await page.getByRole('button', { name: 'Gráfico', exact: true }).click()
+    assert.equal(await page.locator('.kz-suite-bar').count(), 2)
+    assert.equal(await page.locator('.kz-suite-sum h2').textContent(), '57')
+  }
 }
 async function conferirGeometria(page) {
   await abrirPessoal(page, 'Geometria')

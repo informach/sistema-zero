@@ -185,6 +185,35 @@ async function guardarNaoPerde({ novaPagina, origin }) {
   await botao(page, 'Pôr Dó').click()
   await botao(page, 'Voltar para Minhas músicas').click()
   assert.equal((await guardadas()).length, 1)
+  // Só um aviso para o leitor de tela. Os controles de cada faixa já funcionam.
+  for (const faixa of FAIXAS) {
+    await page.goto(`${origin}/?faixa=${faixa}&cena=vazia&segurarLista`)
+    await page.getByRole('status').filter({ hasText: 'Buscando suas músicas' }).waitFor()
+    const nome =
+      faixa === 'faisca'
+        ? 'Fazer música'
+        : faixa === 'explorador'
+          ? 'Começar do zero'
+          : faixa === 'construtor' || faixa === 'inventor'
+            ? 'Novo projeto'
+            : 'Nova música'
+    assert.ok(await cartao(page, nome).isEnabled(), faixa)
+    await page.evaluate(() => window.dispatchEvent(new Event('liberar-lista')))
+  }
+  // Sem cópia local, começar antes da resposta. A lista tardia não fecha a mesa.
+  await page.goto(`${origin}/?faixa=faisca&cena=vazia&segurarLista`)
+  await page.getByRole('status').filter({ hasText: 'Buscando suas músicas' }).waitFor()
+  await cartao(page, 'Fazer música').click()
+  await botao(page, 'Pôr Dó').click()
+  await page.evaluate(() => window.dispatchEvent(new Event('liberar-lista')))
+  await page.locator('html[data-buscando]').waitFor({ state: 'detached' })
+  await botao(page, 'Voltar para Minhas músicas').click()
+  assert.equal((await guardadas()).length, 1)
+  // Com destino explícito, não disputar a mesa com a música que precisa baixar.
+  await page.goto(`${origin}/?faixa=faisca&cena=vazia&segurarLista&musica=pendente`)
+  await page.locator('html[data-buscando]').waitFor()
+  assert.equal(await cartao(page, 'Fazer música').count(), 0)
+  await page.evaluate(() => window.dispatchEvent(new Event('liberar-lista')))
   await page.close()
 }
 

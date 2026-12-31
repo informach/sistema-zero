@@ -913,7 +913,8 @@
         padding-inline: 0;
       }
       .kz-dig-tecla {
-        min-width: 1.5rem;
+        /* O mínimo de toque é o mesmo com a raiz de 16 px do Kids e a de 18 px do Família. */
+        min-width: 24px;
         flex-grow: 1;
         font-size: clamp(0.9375rem, 4.6cqi, 1.25rem);
         &::before {
@@ -960,6 +961,18 @@
     .kz-dig[data-no-programa] .kz-dig-folha .kz-dig-frase {
       --dig-letra: clamp(1.125rem, 6.5cqi, 1.6rem);
       padding-right: 3rem;
+    }
+  }
+
+  /* Dez letras e o acento precisam de 264 px, mais dez intervalos. */
+  @container kz-dig (width < 306px) {
+    .kz-dig:not([data-faixa="faisca"]) {
+      .kz-dig-teclado {
+        padding-inline: 1px;
+      }
+      .kz-dig-fileira {
+        column-gap: 1px;
+      }
     }
   }
 

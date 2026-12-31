@@ -1,9 +1,11 @@
 import type * as C from '../contratos'
 import { poseEscorregador } from '../escorregador'
+import { fracaoDoQuadro } from '../interacoes'
 import { saltoNaLona } from '../pulaPula'
 
 const { hypot } = Math
 export function poseDoAvatar({
+  alpha = 1,
   uso,
   ride,
   mission,
@@ -14,8 +16,9 @@ export function poseDoAvatar({
   molhado,
   velocity,
 }: {
+  alpha?: number
   uso: C.Uso | null
-  ride: { type: string; tipoParque?: boolean; fracao?: number } | null
+  ride: { type: string; tipoParque?: boolean; fracao?: number; fracaoAnterior?: number } | null
   mission: boolean
   editing: boolean
   time: number
@@ -43,7 +46,7 @@ export function poseDoAvatar({
   if (ride.type === 'escada') return 'subir_escada'
   if (ride.type === 'baloes' || ride.type === 'mirante') return 'parado_relaxado'
   if (ride.type === 'carrossel') return 'montado_largo'
-  if (ride.type === 'pulo') return saltoNaLona(ride.fracao ?? 0).pose
-  if (ride.type === 'toboga') return poseEscorregador(ride.fracao ?? 0)
+  if (ride.type === 'pulo') return saltoNaLona(fracaoDoQuadro(ride, alpha)).pose
+  if (ride.type === 'toboga') return poseEscorregador(fracaoDoQuadro(ride, alpha))
   return 'sentado'
 }
