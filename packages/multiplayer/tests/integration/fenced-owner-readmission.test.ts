@@ -87,6 +87,14 @@ async function roomRow(rig: MultiplayerRig, roomId: string) {
   return row!
 }
 
+/** As salas abertas agora no Colyseus do processo. */
+async function localRooms(harness: RoomsHarness): Promise<string[]> {
+  const response = await fetch(`${harness.endpoint}/internal/v1/node`, {
+    headers: { 'x-internal-token': harness.internalToken },
+  })
+  return ((await response.json()) as { rooms: string[] }).rooms
+}
+
 /** A volta de quem jogava, como a tela faz: o lugar com a geração que conhecia, e a conexão. */
 async function readmit(harness: RoomsHarness, roomId: string, actor: MultiplayerActor) {
   const seat = await post<{ seat: { reservationId: string; generation: number } }>(
@@ -159,6 +167,10 @@ dbTest(
       limits.processLeaseMs + 5_000,
     )
     await until(() => a.app.pool!.stats().rooms === 0, 'kernel liberado')
+    await untilAsync(
+      async () => !(await localRooms(a)).includes(roomId),
+      'a sala saiu do Colyseus de A',
+    )
 
     // 1. O banco ainda diz que A é o dono (a posse no prazo pelo relógio do banco), e a sala não
     //    está mais no Colyseus de A. A volta é passageira: a sala vai passar a outro processo.
