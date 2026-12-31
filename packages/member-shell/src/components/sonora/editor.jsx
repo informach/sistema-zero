@@ -22,7 +22,9 @@ import { useControleDeTempo, useSom, VOLUME } from './tempo'
 // As aulas usam a Mesa diretamente. Na galeria livre só precisamos dela ao abrir uma música.
 const Mesa = lazy(() => import('./mesa').then(({ Mesa }) => ({ default: Mesa })))
 
+const SEM_MUSICAS = { lista: [], versoes: {} }
 function inicial(conta, b) {
+  if (typeof window === 'undefined') return SEM_MUSICAS
   try {
     return lerGaleria(chaveDaConta(conta, b), b) ?? { lista: [], versoes: {} }
   } catch {
@@ -49,7 +51,16 @@ function naFaixa(musica, faixa) {
  * O Sonora livre por dentro: guarda as músicas (neste aparelho e na conta), mostra a galeria e abre
  * uma de cada vez na mesa. `Galeria` vem de fora para a aula não carregar "Minhas músicas".
  */
-export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Galeria }) {
+export function Editor({
+  faixa,
+  conta,
+  musica,
+  ajuda,
+  semVoltar,
+  aoAbrirMesa,
+  Galeria,
+  inicializando = false,
+}) {
   const som = useSom()
   const { audio, volume, ajustar } = som
   const [db, guardar] = useState(() => naFrente(inicial(conta, faixa), musica))
@@ -223,11 +234,11 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
     return (
       <Galeria
         faixa={faixa}
-        db={db}
+        db={inicializando ? SEM_MUSICAS : db}
         pronta={pronta}
         aguardandoMusica={Boolean(pedida.current)}
         falhou={falhou}
-        situacao={db.bloqueada ? 'aqui' : estado}
+        situacao={!inicializando && db.bloqueada ? 'aqui' : estado}
         conflito={!!conflito}
         sumiu={sumiu ? { aoEsquecer: () => setSumiu(false) } : null}
         semVoltar={semVoltar}

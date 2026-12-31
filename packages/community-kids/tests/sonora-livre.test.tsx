@@ -104,3 +104,22 @@ test('dentro da aula não há galeria nem barra: só Desfazer, Refazer, Baixar e
     cleanup()
   }
 })
+
+test('o primeiro HTML do Sonora oferece a galeria sem publicar dados locais nem antecipar uma música pedida', async () => {
+  const { renderToString } = await import('react-dom/server')
+  for (const faixa of AGE_BANDS) {
+    guardar(faixa, 'Teste local não serializar')
+    const conta = {
+      viewerId: VIEWER,
+      audience: 'kids' as const,
+      source: 'canonical_subject' as never,
+    }
+    const html = renderToString(<SonoraLivre faixa={faixa} conta={conta} />)
+    expect(html).toContain('Buscando suas músicas')
+    expect(html).not.toContain('Teste local não serializar')
+    expect(html).toContain('data-sonora-pronto="false"')
+    expect(renderToString(<SonoraLivre faixa={faixa} conta={conta} musica="m1" />)).not.toContain(
+      'Buscando suas músicas',
+    )
+  }
+})
