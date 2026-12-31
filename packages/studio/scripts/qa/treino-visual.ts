@@ -217,6 +217,7 @@ try {
             : rules[type],
         )
         await checkActor(type, 1)
+        await photo('Abertura-' + type + suffix)
         if (type === 'montar') await expect(page.locator('.jt-price b')).toHaveText('?')
         if (type === 'ordenar') await page.locator('.szt-answers button').first().click()
         if (type === 'montar') {
@@ -622,6 +623,14 @@ try {
         .evaluateAll((nodes) => nodes.map((n) => parseFloat(getComputedStyle(n).fontSize)))
       expect(sizes).toHaveLength(3)
       expect(Math.min(...sizes)).toBeGreaterThanOrEqual(15)
+      const labelsInside = await page.locator('.szp-bars+div span').evaluateAll((nodes) =>
+        nodes.every((el) => {
+          const panel = el.closest('.szt-stage')!.getBoundingClientRect()
+          const r = el.getBoundingClientRect()
+          return r.bottom < panel.bottom - 3 && r.left >= panel.left && r.right <= panel.right
+        }),
+      )
+      expect(labelsInside, 'legendas inteiras no painel').toBe(true)
       await shot('Grafico-' + label)
       for (const spec of ['"balanca",12,"?"', '"plano",5,8', '"dinheiro",37,0']) {
         await openGame('tocar', 'g.certa(12);g.mostrar(' + spec + ')')

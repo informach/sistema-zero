@@ -63,13 +63,14 @@ MECH.caixas=function(root,c,respond){
  else c.narration=S.view.message.textContent;
  var farm=basket&&readyId(S.look.host)==='gata';
  var air=readyId(S.look.host)==='aviao',many=items.length>4;
- if(many&&air&&!m)bubble(r,654,72,325,42,true);
+ if(air&&!m&&win)bubble(r,397,72,490,280);
+ else if(air&&!m)bubble(r,many?654:621,72,many?325:362,42,true);
  else if(farm)bubble(r,m?14:20,m?78:82,m?246:330,m?196:130);
  else if(m)bubble(r,14,78,362,270);else if(win)bubble(r,476,76,384,210);else if(returned.length)bubble(r,560,70,330,130);else bubble(r,520,70,350,160);
  var fly=win&&air;
  if(air){
  actor(r,[win,!!returned.length,many].join('-'),function(){
- if(win)return (m?'':V.P('M60 330h170M30 380h120M90 432h90M70 560h130','none','stroke="white" stroke-width="10" stroke-linecap="round" opacity=".75"'))+V.E(r.w*.5,r.h*.94,r.w*.31,16,'#000','opacity=".18"')+V.em(m?8:168,m?225:176,m?.58:1.06,character(V.aviao({voa:1,id:'cargo'})),{gira:-9,an:'jv-voa'});
+ if(win)return (m?'':V.P('M60 330h170M30 380h120M90 432h90M70 560h130','none','stroke="white" stroke-width="10" stroke-linecap="round" opacity=".75"'))+V.E(r.w*.5,r.h*.94,r.w*.31,16,'#000','opacity=".18"')+V.em(m?8:214,m?225:257,m?.58:.91,character(V.aviao({voa:1,id:'cargo'})),{gira:m?-9:-6,an:'jv-voa'});
  var a=m?12:91,y=m?184:145,s=m?.58:.78; if(returned.length&&!m){a=98;y=149;s=.76;}
  if(many){s=m?.31:.52;a=m?r.w/2-310*s:246;y=m?166:98;}
  return V.E(a+310*s,many?m?248:242:Math.max(m?368:361,y+272*s),300*s,17*s,'#000','opacity=".2"')+V.em(a,y,s,character(V.aviao({id:'cargo'})),{gira:returned.length?-4:0,an:returned.length?'jv-roda':'jv-boia'})+(returned.length?V.em(m?97:many?164:271,m?179:108,m?.42:.9,V.MARCA.duvida()):'');
@@ -189,7 +190,7 @@ MECH.caixas=function(root,c,respond){
  }else{c.successText=boxPraise(c)||(basket?'Isso! Tudo no cesto certo.':'Isso! Tudo na caixa certa.');soundCue(220,630,.4);}
  respond(got);
  },function(){c.placed={};c.delivery=[];c.selected=null;c.feedback=null;c.returned=[];render();});
- place(row,r,m?14:318,m?318:farm?326:310,m?362:377,m?66:72);row.className='jt-actions jt-confirm';root.appendChild(row);
+ place(row,r,m?14:318,m?many?288:318:farm?326:310,m?362:377,m?66:72);row.className='jt-actions jt-confirm';root.appendChild(row);
  }
 };
 `

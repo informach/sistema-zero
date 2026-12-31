@@ -51,10 +51,12 @@ function stylePiece(stage,p){
  }
  }
  if(p.kind==='grafico'){
+ var height=Math.min(159,Math.max(56,stage.clientHeight-node.lastChild.offsetHeight-24));
+ node.firstChild.style.height=height+'px';
  var max=1;eachIn(node.firstChild,function(col){max=Math.max(max,Number(col.dataset.raw));});
  eachIn(node.firstChild,function(col){
  var v=Number(col.dataset.raw);
- col.style.height=Math.max(0,v/max)*124+'px';
+ col.style.height=Math.max(0,v/max)*(height-38)+'px';
  col.dataset.value=col.textContent;
  if(v>0&&v<=10&&v%1===0){
  col.style.backgroundImage='linear-gradient(to bottom,#142d53 2px,transparent 2px)';

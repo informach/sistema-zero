@@ -154,7 +154,7 @@ function composePlay(root,c,stage){
  host.classList.add('jt-personal');
  var options=root.querySelector('.szt-answers'),train=root.querySelector('.szm-train'),row=root.querySelector('.szm-row');
  var size=options?options.childElementCount:0;
- var left=m?275:14,top=m?76:270,hw=m?104:262,hh=m?152:390;
+ var left=m?280:14,top=m?76:270,hw=m?99:262,hh=m?152:390;
  var sx=m?12:304,sw=m?366:676;
  var qx=m?12:226,qy=m?80:82,qw=m?258:475;
  if(type==='vf'){
