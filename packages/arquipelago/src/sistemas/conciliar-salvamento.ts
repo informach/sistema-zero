@@ -137,3 +137,14 @@ export function conciliarSalvamento(
     posicao: mesmosDados(base.posicao, local.posicao) ? remoto.posicao : local.posicao,
   }
 }
+
+/** Reconhece um PUT confirmado no servidor mesmo quando a resposta se perdeu. */
+export function adotarRevisao(
+  base: Salvamento | null,
+  local: Salvamento,
+  enviado: Salvamento | null,
+  recebido: Salvamento | null,
+) {
+  const origem = enviado && mesmosDados(enviado, recebido) ? enviado : base
+  return conciliarSalvamento(origem, local, recebido)
+}
