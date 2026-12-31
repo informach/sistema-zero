@@ -197,6 +197,9 @@ export function inspecao({
   )
   const xyz = (p) => [p.x, p.y, p.z]
   const pos = new T.Vector3()
+  // A ordem das formas faz parte da referência da cena. Handles do Rapier
+  // podem mudar ao remontar uma região e não identificam o mesmo obstáculo.
+  const ids = new WeakMap(solids.map(({ hit }, i) => [hit, i]))
   const contatos = []
   let modo = 'livre'
   return {
@@ -230,11 +233,13 @@ export function inspecao({
       base = performance.now()
       fisica = 0
     },
-    passo(ms, u, v, io, joy, salto, yaw, apoio) {
+    passo(ms, u, v, io, joy, salto, yaw, apoio, modoAtual) {
       fisica += performance.now() - ms
       contatos.length = 0
+      const formas = []
       for (let i = 0; i < controller.numComputedCollisions(); i++) {
         const c = controller.computedCollision(i)
+        formas.push(ids.get(c.collider) ?? null)
         contatos.push([...xyz(c.witness1), ...xyz(c.normal1)])
       }
       registros.adicionar({
@@ -247,6 +252,8 @@ export function inspecao({
         yaw,
         apoio,
         contatos: contatos.slice(),
+        formas,
+        modo: modoAtual,
       })
     },
     antes(hero, camera, estado) {

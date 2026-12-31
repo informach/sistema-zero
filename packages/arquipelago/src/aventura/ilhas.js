@@ -191,6 +191,7 @@ export async function montarIlhas(el, perfil) {
       pulo,
       mov.yaw,
       mov.onGround,
+      modoAtual(),
     )
     pose.depois(user)
     deslocando = hypot(user.x - x, user.z - z) / dt > (deslocando ? 0.055 : 0.14)

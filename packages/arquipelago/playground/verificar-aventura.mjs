@@ -938,7 +938,7 @@ const bandas = [
                 fs.mkdirSync(process.env.EVIDENCIAS, { recursive: true })
                 fs.writeFileSync(
                   resolve(process.env.EVIDENCIAS, `${f}-${ilha}-${repeticao}.json`),
-                  JSON.stringify(dados),
+                  JSON.stringify({ ...dados, progresso: estado }),
                 )
               }
               console.log(
