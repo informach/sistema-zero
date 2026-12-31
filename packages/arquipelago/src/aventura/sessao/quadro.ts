@@ -8,7 +8,7 @@ import { type modoAventura, modos } from '../interacoes'
 import type { receptorDeEntrada } from '../interface/entrada'
 import * as A from '../motor'
 import type { PerfilAventura } from '../sessao'
-import type { controleAnalogico, poseVisual, relogio } from '../simulacao'
+import type { AmostraDeControle, controleAnalogico, poseVisual, relogio } from '../simulacao'
 import type { abrirSinais } from '../sinais'
 import type {
   AtracoesDaSessao,
@@ -26,6 +26,25 @@ import type {
 import { hypot } from './matematica'
 import type { criarPasso } from './passo'
 import type { restaurarProgresso } from './progresso'
+
+interface Navegador {
+  agendar: (tick: FrameRequestCallback) => number
+  oculto: () => boolean
+  lerControle: () => AmostraDeControle | null | undefined
+}
+const navegador: Navegador = {
+  agendar: (tick) => requestAnimationFrame(tick),
+  oculto: () => document.hidden,
+  lerControle() {
+    if (!document.hasFocus()) return
+    try {
+      return navigator.getGamepads?.()[0]
+    } catch {
+      // O navegador pode bloquear o acesso a controles.
+      return
+    }
+  },
+}
 
 interface Dependencias {
   atividade: AtividadeAtual
@@ -80,88 +99,133 @@ interface Dependencias {
   resize: () => void
   sincronizar: () => void
 }
-export function criarQuadro({
-  atividade,
-  ciclo,
-  comandos,
-  descobertas,
-  indicadores,
-  lugaresDaIlha,
-  rotina,
-  trilha,
-  visao,
-  apoio,
-  buildings,
-  controle,
-  desenhar,
-  destinos,
-  dlg,
-  editor,
-  entradas,
-  executarEntrada,
-  g,
-  island,
-  limite,
-  lotX,
-  lotZ,
-  modoAtual,
-  mov,
-  offset,
-  opts,
-  passoDaAventura,
-  perfil,
-  pose,
-  sim,
-  sinais,
-  user,
-  ajustarVista,
-  animarIlhas,
-  apresentarCorpo,
-  iluminarVale,
-  orientarBusca,
-  posicionarCamera,
-  proximity,
-  remember,
-  renderizar,
-  resize,
-  sincronizar,
-}: Dependencias) {
-  function tick(t: number) {
-    if (!visao.personalizado) return
-    ciclo.frame = requestAnimationFrame(tick)
-    if (ciclo.perdido || ciclo.painel?.parado) return
+export function criarQuadro(
+  {
+    atividade,
+    ciclo,
+    comandos,
+    descobertas,
+    indicadores,
+    lugaresDaIlha,
+    rotina,
+    trilha,
+    visao,
+    apoio,
+    buildings,
+    controle,
+    desenhar,
+    destinos,
+    dlg,
+    editor,
+    entradas,
+    executarEntrada,
+    g,
+    island,
+    limite,
+    lotX,
+    lotZ,
+    modoAtual,
+    mov,
+    offset,
+    opts,
+    passoDaAventura,
+    perfil,
+    pose,
+    sim,
+    sinais,
+    user,
+    ajustarVista,
+    animarIlhas,
+    apresentarCorpo,
+    iluminarVale,
+    orientarBusca,
+    posicionarCamera,
+    proximity,
+    remember,
+    renderizar,
+    resize,
+    sincronizar,
+  }: Dependencias,
+  ambiente: Navegador = navegador,
+) {
+  // Bordas pertencem à sessão e ao modo em que foram lidas. Os eixos
+  // continuam valendo para todos os passos do quadro.
+  const botoes: { acao: boolean; pulo: boolean }[] = []
+  let geracao = sim.geracao
+  let modo: ReturnType<typeof modoAtual> | undefined
+  function limpar() {
+    botoes.length = 0
+    entradas.limpar()
+    comandos.joy[0] = comandos.joy[1] = 0
+    mov.tapJump = false
+  }
+  function interromper() {
+    if (perfil.signal.aborted) {
+      sim.pausar()
+      return true
+    }
     if (perfil.pausa()) {
       if (dlg.open) dlg.close()
-      entradas.limpar()
       mov.goal = null
-      comandos.joy = [0, 0]
-      mov.tapJump = false
-      sincronizar()
+    } else if (!dlg.open && !ambiente.oculto()) return false
+    limpar()
+    sincronizar()
+    return true
+  }
+  function consumirBotoes() {
+    if (!botoes.length) return
+    if (geracao !== sim.geracao || modo !== modoAtual()) {
+      botoes.length = 0
       return
     }
-    if (dlg.open || document.hidden) {
-      entradas.limpar()
-      mov.tapJump = false
-      comandos.joy = [0, 0]
-      sincronizar()
-      return
+    const { acao, pulo } = botoes.shift()!
+    if (acao) {
+      executarEntrada(atividade.ride ? { tipo: 'botao', id: 'exitride' } : { tipo: 'interagir' })
+      if (interromper()) return
+      if (geracao !== sim.geracao || modo !== modoAtual()) {
+        limpar()
+        if (geracao === sim.geracao) sincronizar()
+        return
+      }
     }
+    if (pulo) {
+      executarEntrada({ tipo: 'pular' })
+    }
+  }
+  function passo(dt: number) {
+    passoDaAventura(dt)
+    if (interromper()) return
+    if (modos[modoAtual()].andar) {
+      if (!editor.visitandoObra && !lugaresDaIlha.projetos?.ocupado) proximity()
+      if (interromper()) return
+      if (ciclo.time - comandos.updated > 1) {
+        if (ciclo.time - ciclo.ultimaPosicao > 6) {
+          remember()
+          ciclo.ultimaPosicao = ciclo.time
+        }
+        comandos.updated = ciclo.time
+      }
+    }
+  }
+  function tick(t: number) {
+    if (!visao.personalizado || perfil.signal.aborted) return
+    ciclo.frame = ambiente.agendar(tick)
+    if (ciclo.perdido || ciclo.painel?.parado || interromper()) return
     const intervalo = sim.quadro(t),
       dt = ciclo.painel ? ciclo.painel.tempo(intervalo) : intervalo
     ciclo.painel?.iniciar(sim.intervalo)
-    let pad: Gamepad | null | undefined
-    if (document.hasFocus() && modos[modoAtual()].controle) {
-      try {
-        pad = navigator.getGamepads?.()[0]
-      } catch {}
-    }
+    const atual = modoAtual()
+    const pad = ambiente.lerControle()
+    if (geracao !== sim.geracao || modo !== atual || !pad) botoes.length = 0
+    geracao = sim.geracao
+    modo = atual
     controle.atualizar(pad)
-    if (controle.acao) {
-      executarEntrada(atividade.ride ? { tipo: 'botao', id: 'exitride' } : { tipo: 'interagir' })
-      return
+    if (modos[atual].controle) {
+      if (controle.acao || controle.pulo) botoes.push({ acao: controle.acao, pulo: controle.pulo })
+      if (controle.x || controle.z) mov.goal = null
+    } else {
+      controle.x = controle.z = controle.giro = 0
     }
-    if (controle.pulo) executarEntrada({ tipo: 'pular' })
-    if (controle.x || controle.z) mov.goal = null
     const moving =
       controle.x ||
       controle.z ||
@@ -170,6 +234,7 @@ export function criarQuadro({
       mov.salto ||
       entradas.pendente ||
       entradas.mantida ||
+      botoes.length ||
       mov.tapJump ||
       ciclo.time - mov.trocaAgua < 0.6 ||
       (!mov.onGround && !mov.nadando) ||
@@ -188,7 +253,25 @@ export function criarQuadro({
       (g.phase === 5 && ciclo.time - trilha.started < 9) ||
       ciclo.snapshot
 
-    ciclo.alpha = sim.avancar(dt, passoDaAventura)
+    const antes = sim.tick
+    ciclo.alpha = sim.avancar(dt, passo, consumirBotoes)
+    if (perfil.signal.aborted || dlg.open || perfil.pausa()) return
+    // As dicas do segundo mapa só precisam da última posição do lote.
+    if (sim.tick !== antes || visao.camDirty) {
+      lugaresDaIlha.projetos?.proximidade(
+        user,
+        !rotina.uso &&
+          !atividade.ride &&
+          !atividade.mission &&
+          !editor.editing &&
+          !editor.visitandoObra &&
+          !mov.molhado &&
+          !indicadores.challenge,
+        indicadores.atSite,
+        indicadores.localAtual,
+        atividade.naTorre,
+      )
+    }
     if (ciclo.painel?.semCena) return
     const podeMover = modos[modoAtual()].andar
     if (!podeMover) {
@@ -209,7 +292,7 @@ export function criarQuadro({
     if (
       !desenhar(
         t,
-        Boolean(redraw || indicadores.challenge),
+        Boolean(redraw || visao.camDirty || indicadores.challenge),
         editor.editing || opts.reduce,
         Boolean(animar),
       )
@@ -232,16 +315,6 @@ export function criarQuadro({
       if (escala !== visao.renderer.getPixelRatio()) {
         visao.renderer.setPixelRatio(escala)
         resize()
-      }
-    }
-    if (podeMover) {
-      if (!editor.visitandoObra && !lugaresDaIlha.projetos?.ocupado) proximity()
-      if (ciclo.time - comandos.updated > 1) {
-        if (ciclo.time - ciclo.ultimaPosicao > 6) {
-          remember()
-          ciclo.ultimaPosicao = ciclo.time
-        }
-        comandos.updated = ciclo.time
       }
     }
     animarIlhas()

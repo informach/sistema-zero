@@ -44,7 +44,7 @@ test('dependências locais sem ciclos, domínio sem renderizador, passo de Rapie
     }
     if (arquivo !== 'fisica/mundo.ts') expect(codigo).not.toMatch(/\b(?:world|mundo)\.step\(/)
     if (
-      /^(interacoes|simulacao|escorregador|aguas|faixas|passeios|jornada|sessao|sessao\/(passo|progresso)|regras\/atividades|apresentacao\/quadro)\.ts$/.test(
+      /^(interacoes|simulacao|escorregador|aguas|faixas|passeios|jornada|sessao|sessao\/(passo|progresso)|regras\/(atividades|entorno)|apresentacao\/quadro)\.ts$/.test(
         arquivo,
       )
     ) {

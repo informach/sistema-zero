@@ -103,7 +103,7 @@ export function prepararPasseios({
     else {
       // Um destino obstruído não concede progresso nem deixa o avatar no vão.
       place(0, bz + 1)
-      renderHUD()
+      proximity(true)
     }
   }
   function chegarNaTorre() {

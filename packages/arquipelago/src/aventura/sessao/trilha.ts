@@ -5,13 +5,13 @@ import { montarSinais } from '../cenariosSinais'
 import { consolidate } from '../construcao/casa'
 import { camada, grupo as grupos } from '../contato'
 import type * as C from '../contratos'
-
 import { gems } from '../ilhas/geografia'
 import type { objetosDaIlha } from '../ilhas/objetos'
 import { type abrirLivro, ponteAberta } from '../jornada'
 import * as A from '../motor'
 import { montarRecantos } from '../recantos'
 import { pincel2D } from '../recursos/canvas'
+import { pomar } from '../regras/entorno'
 import type { abrirSinais } from '../sinais'
 import { montarAgua } from '../superficie'
 import type {
@@ -44,7 +44,6 @@ interface Dependencias {
   ico: (id: string) => string
   land: C.Terreno
   livro: ReturnType<typeof abrirLivro>
-  macas: T.Mesh[]
   mesh: ReturnType<typeof objetosDaIlha>['mesh']
   paint: ReturnType<typeof objetosDaIlha>['paint']
   scene: T.Scene<T.Object3DEventMap>
@@ -72,7 +71,6 @@ export function prepararTrilha({
   ico,
   land,
   livro,
-  macas,
   mesh,
   paint,
   scene,
@@ -80,6 +78,7 @@ export function prepararTrilha({
   sinais,
   solid,
 }: Dependencias) {
+  const macas: T.Mesh[] = []
   function atualizarPomar() {
     macas.forEach((o, j) => {
       o.visible = !!indicadores.challenge && j === g.fruit
@@ -89,14 +88,7 @@ export function prepararTrilha({
   function initExtra() {
     lugaresDaIlha.cenario = montarSinais({ scene, land, solid, shape, mesh, cube, paint, sinais })
     lugaresDaIlha.recantos = montarRecantos({ scene, land, solid, shape, cube, mesh, paint, livro })
-    for (const [x, z] of [
-      [-92, -75],
-      [-96, -73],
-      [-98, -78],
-      [-95, -81],
-      [-91, -80],
-      [-88, -77],
-    ] as const) {
+    for (const { x, z } of pomar) {
       macas.push(shape('berry', x, land(x, z) + 0.9, z, 1.12))
     }
     atualizarPomar()
