@@ -1607,7 +1607,7 @@ function escolha() {
     &#x27;&lt;p class=&quot;muted&quot;&gt;&#x27; +
     (aula === 10
       ? &#x27;Vamos completar só o que falta pra montar o plano.&#x27;
-      : &#x27;A cada aula, você guarda uma resposta. Na aula 10, elas viram sugestões pra sua família.&#x27;) +
+      : &#x27;A cada aula, você guarda uma resposta. No Plano Telas Aliadas, elas viram sugestões pra sua família.&#x27;) +
     &#x27;&lt;/p&gt;&#x27; +
     (ids.length ? botao(&#x27;cancelar&#x27;, &#x27;Voltar às respostas salvas&#x27;, &#x27;texto&#x27;) : &#x27;&#x27;)
   )
@@ -1700,7 +1700,7 @@ function contexto() {
       ? &#x27;Antes de ver o plano, complete esta resposta.&#x27;
       : etapa === 10
         ? &#x27;Vamos juntar suas respostas.&#x27;
-        : &#x27;Esta resposta vai entrar no plano da aula 10.&#x27;) +
+        : &#x27;Esta resposta vai entrar no seu plano.&#x27;) +
     &#x27;&lt;/b&gt;&#x27; +
     (etapa &gt; 2 &amp;&amp; preencheu(2, f) ? &#x27;&lt;br&gt;Pra praticar em casa · &#x27; + resposta(2, f) : &#x27;&#x27;) +
     &#x27;&lt;/div&gt;&lt;/div&gt;&#x27;
@@ -1818,7 +1818,7 @@ function pronto() {
     &#x27;&lt;p&gt;&#x27; +
     [
       &#x27;&#x27;,
-      &#x27;Na aula 2, pense nesse mesmo filho. Na aula 10, o Plano Telas Aliadas vai reunir ideias com base nas suas respostas.&#x27;,
+      &#x27;Na aula 2, pense nesse mesmo filho. Depois, o Plano Telas Aliadas vai reunir ideias com base nas suas respostas.&#x27;,
       &#x27;Na aula 3, você vai pensar em como participar desse treino.&#x27;,
       &#x27;Vamos usar essa resposta como ponto de partida. Você pode mudar de jeito até durante a mesma brincadeira.&#x27;,
       &#x27;Essa resposta ajuda a escolher um momento do vídeo.&#x27;,
@@ -1839,7 +1839,7 @@ function revisar() {
   return (
     titulo(&#x27;Respostas da família&#x27;) +
     &#x27;&lt;p&gt;Escolha uma aula pra rever o que você guardou ou mudar sua resposta.&#x27; +
-    (aula &lt; 10 ? &#x27; Na aula 10, vamos juntar essas escolhas no Plano Telas Aliadas.&#x27; : &#x27;&#x27;) +
+    (aula &lt; 10 ? &#x27; O Plano Telas Aliadas vai juntar essas escolhas.&#x27; : &#x27;&#x27;) +
     &#x27;&lt;/p&gt;&lt;div class=&quot;lista&quot;&gt;&#x27; +
     passos
       .map((s, i) =&gt;

@@ -56,7 +56,7 @@ export const etapas = (l, k) => `<ol class="passos">${l.map((t, i) => `<li class
 export const duas = (c, e = '1.25fr', d = '1fr', al = 'start') => `display:grid;grid-template-columns:${c ? 'minmax(0,1fr)' : `minmax(0,${e}) minmax(0,${d})`};gap:20px;align-items:${al}`
 /* ── a aula, como ela é hoje na Família ── */
 export const AULAS = ['A tela é mesmo a vilã?', 'O que meu filho precisa desenvolver?', 'Como ajudar meu filho a desenvolver essas habilidades?', 'Quando ele diz “vem ver esse vídeo”', 'Quando ele quer jogar', 'Quando a conversa acontece pela tela', 'Como descobrir se a resposta faz sentido?', 'Uma ideia que é dele', 'O que a criança descobre quando alguém joga?', 'E na minha casa, por onde eu começo?']
-export const PARTES = [3, 2, 3, 3, 4, 3, 3, 3, 3, 4]
+export const PARTES = [3, 2, 3, 3, 4, 3, 3, 3, 3, 3]
 const CLARO = 'background:rgb(255 255 255/.1);color:#fff;border-color:transparent'
 const gomos = (k, n) => `<nav aria-label="Partes da aula" class="col" style="gap:8px"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><span class="kicker">Parte ${k} de ${n}</span><span class="muted" style="font-size:15px">Você pode voltar a qualquer parte</span></div><ol style="list-style:none;margin:0;padding:0;display:flex;gap:10px">${Array.from({ length: n }, (_, i) => { const c = i + 1 < k ? 'var(--ok)' : i + 1 === k ? 'var(--aprender)' : 'var(--line-2)', t = i + 1 < k ? 'var(--ok)' : i + 1 === k ? 'var(--aprender)' : 'var(--ink-2)'; return `<li${i + 1 === k ? ' aria-current="step"' : ''} style="flex:1;display:flex;flex-direction:column;gap:6px"><span style="height:6px;border-radius:99px;background:${c}"></span><span style="font-weight:800;font-size:15px;color:${t}">Parte ${i + 1}</span></li>` }).join('')}</ol></nav>`
 const lista = (a, k, n) => `<aside aria-label="Aulas do curso" style="width:320px;flex:none;background:#fff;border-left:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;gap:4px"><div class="row" style="justify-content:space-between;padding:0 8px 8px"><h3>Aulas do curso</h3>${btn('Recolher', { k: 'q', st: 'padding:0 6px' })}</div><div class="col" style="gap:6px;padding:0 8px 10px"><div class="bar"><i style="width:${(a - 1) * 10}%"></i></div><span class="muted" style="font-size:15px">${a - 1} de 10 concluídas</span></div>${AULAS.map((t, i) => `<a href="#" class="la${i + 1 === a ? ' on' : ''}"><span>${i + 1 < a ? ix('check', 18, 2.8, 'color:var(--ok)') : i + 1}</span><span>Aula ${i + 1} · ${t}</span></a>${i + 1 === a ? `<ul class="lp">${Array.from({ length: n }, (_, j) => `<li style="${j + 1 < k ? 'color:var(--ok);font-weight:800' : j + 1 === k ? 'color:var(--aprender);font-weight:900' : ''}">Parte ${j + 1}${j + 1 < k ? ' · feita' : j + 1 === k ? ' · você está aqui' : ''}</li>`).join('')}</ul>` : ''}`).join('')}</aside>`
@@ -73,8 +73,8 @@ export const app = (w, x, o = {}) => cel(w) ? `<div class="tela cel" style="widt
 export const migalha = (...l) => `<nav aria-label="Caminho" class="crumbs">${l.map((t, i) => i < l.length - 1 ? `<a href="#">${t}</a>${ix('chevron-right', 15, 2.4)}` : `<span>${t}</span>`).join('')}</nav>`
 /* ── as telas ── */
 export const TELAS = []
-/** html(w). nota = post-it embaixo da prancha. novo = o que ainda não existe no sistema. */
-export const tela = (arq, titulo, w, html, nota = '', novo = '') => TELAS.push({ arq, titulo, w, html, nota, novo })
+/** html(w). nota = post-it embaixo da prancha. novo = o que ainda não existe no sistema. o = { css, letras } troca o estilo da prancha (o admin). */
+export const tela = (arq, titulo, w, html, nota = '', novo = '', o = {}) => TELAS.push({ arq, titulo, w, html, nota, novo, ...o })
 export const CSS = `${readFileSync(new URL('../../familia-mesa-2026-12-15/familia.css', import.meta.url), 'utf8').replace(/\/\* celular \*\/[\s\S]*$/, '').replace(/\/\*[\s\S]*?\*\//g, '')}
 ${readFileSync(new URL('mais.css', import.meta.url), 'utf8')}`
 export const doc = (t, html, h) => `<!doctype html>
@@ -88,9 +88,9 @@ export const doc = (t, html, h) => `<!doctype html>
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900${t.letras ?? ''}&amp;display=swap" rel="stylesheet">
 <style>
-${CSS}
+${t.css ?? CSS}
 </style>
 </helmet>
 ${html}

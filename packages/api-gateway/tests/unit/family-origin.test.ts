@@ -28,3 +28,18 @@ test('a indicação do Família exige conta ativa e fica fora da sessão do Kids
     ).toBe(false)
   }
 })
+
+test('aluno só consulta e envia ajuda pelo próprio caminho', () => {
+  const student = { kind: 'student' as const, sessionId: ID, deviceId: ID, grantId: ID }
+  for (const method of ['GET', 'POST'] as const) {
+    for (const scope of ['kids', 'family']) {
+      const path = '/auth/' + scope + '/access-help'
+      const route = registry.resolve(method, path, 'v1')?.route
+      expect(route?.service).toBe('auth')
+      expect(route?.upstreamAuth).toBe('passthrough')
+      expect(route?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
+      expect(kidsMayAccess(student, path, method, ID)).toBe(scope === 'kids')
+    }
+  }
+  expect(kidsMayAccess(student, '/auth/kids/access-help', 'DELETE', ID)).toBe(false)
+})

@@ -221,7 +221,7 @@ Escolher um jogo que orienta, fazer a primeira vez junto, acompanhar de longe e 
 
 ## video-a5-montar · Um jogo com a cara dele
 
-Montar, se quiser, um jogo simples com o assunto do filho e a habilidade que ele precisa praticar, e jogar junto na primeira vez. Cerca de 285 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor.
+Montar, se quiser, um jogo simples com o assunto do filho e a habilidade que ele precisa praticar, e jogar junto na primeira vez. Cerca de 267 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
@@ -249,24 +249,23 @@ Montar, se quiser, um jogo simples com o assunto do filho e a habilidade que ele
 | 22 | “E o que te ajudou naquele dia?” | proximo | Júlio sentado ao lado do Dedé, olhando para ele. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
 | 23 | “Contar pra você.” | proximo | Dedé encosta no ombro do pai. Tela real da cena em que a Nina conta o que sentiu. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
 | 24 | “O jogo não resolve a raiva de ninguém, e nem é pra isso.” | medio-da-professora | Júlio e Dedé conversam no sofá. O tablet já está de lado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 25 | “Se te deu vontade, são três escolhas.” | medio-da-professora | Avião, gato e bola, um por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 26 | “A segunda é o que você quer que ele exercite.” | medio-da-professora | O robô, as duas caixas e a Nina, um por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 27 | “A terceira é o tamanho do desafio.” | medio-da-professora | O mesmo caminho do robô, primeiro com poucas paredes e depois com mais uma. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 28 | “E, antes de entregar pra ele, joga uma vez até o fim.” | medio-da-professora | Júlio joga sozinho, à noite, e erra a primeira tentativa. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Passo a passo |
-| 29 | “Mas, Helena, eu não levo jeito pra isso.” | medio-da-professora | Helena fala com o responsável, com leveza. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Impasse |
-| 30 | “Na primeira vez, vocês jogam juntos.” | medio-da-professora | Júlio e Dedé no sofá. Depois, Júlio de longe. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 31 | “Pai, agora eu vou fazer um pra você! E vai ser bem difícil!” | proximo | Dedé abraça o tablet, com cara de quem já teve uma ideia. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
-| 32 | “E deixa ele fazer.” | medio-da-professora | Dedé mexe no jogo. Um filho mais velho mostra ao adulto um jogo que ele criou. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 33 | “Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.” | medio-da-professora | Rever o avião do Dedé dentro do jogo. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
-| 34 | “A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio.” | medio-da-professora | O adulto monta. O filho joga e depois muda a regra. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
-| 35 | “E sabe como você percebe que deu certo?” | medio-da-professora | Helena sorri. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
-| 36 | “E quando a própria conversa acontece pela tela?” | medio-da-professora | Retomar o bolo e voltar a Helena. Encerrar no convite à prática. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 25 | “Começa pelo mais simples.” | medio-da-professora | Tela real da página do curso. Aproximar da ferramenta, que fica em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 26 | “Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje.” | medio-da-professora | Tela real da ferramenta. As três perguntas, uma por vez, e o jogo pronto no fim. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 27 | “Aí você faz como o Júlio e monta peça por peça.” | medio-da-professora | Júlio à noite, encaixando os blocos no tablet. Depois, ele e o Dedé jogando um pronto no sofá. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Impasse |
+| 28 | “E, se não quiser montar nenhum, tá tudo certo.” | medio-da-professora | Helena fala com o responsável, com leveza. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Impasse |
+| 29 | “Na primeira vez, vocês jogam juntos.” | medio-da-professora | Júlio e Dedé no sofá. Depois, Júlio de longe. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 30 | “Pai, agora eu vou fazer um pra você! E vai ser bem difícil!” | proximo | Dedé abraça o tablet, com cara de quem já teve uma ideia. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
+| 31 | “E deixa ele fazer.” | medio-da-professora | Dedé mexe no jogo. Um filho mais velho mostra ao adulto um jogo que ele criou. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 32 | “Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.” | medio-da-professora | Rever o avião do Dedé dentro do jogo. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 33 | “A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio.” | medio-da-professora | O adulto monta. O filho joga e depois muda a regra. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
+| 34 | “E sabe como você percebe que deu certo?” | medio-da-professora | Helena sorri. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 35 | “E quando a própria conversa acontece pela tela?” | medio-da-professora | Retomar o bolo e voltar a Helena. Encerrar no convite à prática. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
-- Linha 29. “Mas, Helena, eu não levo jeito pra isso.”
-- Linha 35. “Faz mais um?”
-- Linha 36. “Uma rodada do seu lado”
+- Linha 25. “Criar um jogo”
+- Linha 34. “Faz mais um?”
+- Linha 35. “Uma rodada do seu lado”
 
 **Dedé** “Pai! Esse jogo tem o meu avião! Quem fez isso?”
 

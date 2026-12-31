@@ -279,7 +279,7 @@ await runFamiliaComponentBrowser(
               },
               profileCapacity: 1,
               allocated: 0,
-              endsAt: '2027-06-30T12:00:00.000Z',
+              endsAt: daqui(180, 9),
               resources: [{ kind: 'journey', audience: 'kids' }],
             },
           ],
@@ -442,13 +442,16 @@ await runFamiliaComponentBrowser(
           })
           await page.setViewportSize(janela)
           await main.getByRole('button', { name: 'Continuar para o passo 2' }).click()
-          await main.getByRole('heading', { name: 'De onde vem a vaga de Lia' }).waitFor()
+          await main
+            .getByRole('heading', { name: 'O acesso de Lia ao Kids', exact: true })
+            .waitFor()
           assert.equal(
             await main.getByRole('radio', { name: /Compra da família/ }).isDisabled(),
             true,
           )
           const bolsa = main.getByRole('radio', { name: /Bolsa do Sistema Zero/ })
-          await bolsa.check()
+          // A bolsa é a única opção disponível e já vem selecionada.
+          assert.equal(await bolsa.isEnabled(), true)
           assert.equal(await bolsa.isChecked(), true)
           // Com uma vaga na bolsa, o cadastro não oferece outra compra.
           assert.equal(await main.getByText('Criança extra no pacote da família').count(), 0)

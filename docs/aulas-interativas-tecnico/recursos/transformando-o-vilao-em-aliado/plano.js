@@ -131,7 +131,7 @@ function escolha() {
     '<p class="muted">' +
     (aula === 10
       ? 'Vamos completar só o que falta pra montar o plano.'
-      : 'A cada aula, você guarda uma resposta. Na aula 10, elas viram sugestões pra sua família.') +
+      : 'A cada aula, você guarda uma resposta. No Plano Telas Aliadas, elas viram sugestões pra sua família.') +
     '</p>' +
     (ids.length ? botao('cancelar', 'Voltar às respostas salvas', 'texto') : '')
   )
@@ -224,7 +224,7 @@ function contexto() {
       ? 'Antes de ver o plano, complete esta resposta.'
       : etapa === 10
         ? 'Vamos juntar suas respostas.'
-        : 'Esta resposta vai entrar no plano da aula 10.') +
+        : 'Esta resposta vai entrar no seu plano.') +
     '</b>' +
     (etapa > 2 && preencheu(2, f) ? '<br>Pra praticar em casa · ' + resposta(2, f) : '') +
     '</div></div>'
@@ -342,7 +342,7 @@ function pronto() {
     '<p>' +
     [
       '',
-      'Na aula 2, pense nesse mesmo filho. Na aula 10, o Plano Telas Aliadas vai reunir ideias com base nas suas respostas.',
+      'Na aula 2, pense nesse mesmo filho. Depois, o Plano Telas Aliadas vai reunir ideias com base nas suas respostas.',
       'Na aula 3, você vai pensar em como participar desse treino.',
       'Vamos usar essa resposta como ponto de partida. Você pode mudar de jeito até durante a mesma brincadeira.',
       'Essa resposta ajuda a escolher um momento do vídeo.',
@@ -363,7 +363,7 @@ function revisar() {
   return (
     titulo('Respostas da família') +
     '<p>Escolha uma aula pra rever o que você guardou ou mudar sua resposta.' +
-    (aula < 10 ? ' Na aula 10, vamos juntar essas escolhas no Plano Telas Aliadas.' : '') +
+    (aula < 10 ? ' O Plano Telas Aliadas vai juntar essas escolhas.' : '') +
     '</p><div class="lista">' +
     passos
       .map((s, i) =>

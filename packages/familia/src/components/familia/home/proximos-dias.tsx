@@ -99,7 +99,7 @@ export function ProximosDias({
         </p>
       )}
       {semDecisoes ? (
-        <p className="sz-linha-ok mt-2 flex items-center gap-2.5 px-3.5 py-3 font-extrabold text-[0.85rem] max-md:mt-1.5 max-md:px-3 max-md:py-2.5">
+        <p className="[body:has(#pedidos-kids)_&]:hidden [body:has([data-escolha-kids])_&]:hidden sz-linha-ok mt-2 flex items-center gap-2.5 px-3.5 py-3 font-extrabold text-[0.85rem] max-md:mt-1.5 max-md:px-3 max-md:py-2.5">
           <Check className="size-5 shrink-0" aria-hidden />
           Nenhuma decisão esperando por você.
         </p>

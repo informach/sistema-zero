@@ -13,7 +13,7 @@ import { NumerosDaPagina } from '@/components/kids/moldura/numeros-da-pagina'
 import { bandName } from '@/lib/band-tracks'
 import type { FerramentaDoCriar } from '@/lib/ferramentas-do-criar'
 import { readCreationsGrid } from '@/lib/home-data-read'
-import { comunidadeContinuarUrl } from '@/lib/links'
+
 import { nextBandToolsNotice } from '@/lib/next-band-tools'
 import { getCreativeTools } from '@/server/creative-tools'
 import { getCriacoesPorFerramenta } from '@/server/criacoes-por-ferramenta'
@@ -102,9 +102,7 @@ export default async function CriarPage() {
           ) : undefined
         }
       >
-        {faixa === 'faisca' || faixa === 'explorador' ? null : (
-          <CriacoesDasOficinas comunidade={comunidadeContinuarUrl('criar-oficinas-ao-vivo')} />
-        )}
+        {faixa === 'faisca' || faixa === 'explorador' ? null : <CriacoesDasOficinas />}
       </Criar>
     </KidsBand>
   )

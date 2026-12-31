@@ -3,6 +3,7 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import { Compass, Gift } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { EscolhaKids } from '@/components/familia/home/acesso-kids'
 import { MesaDialogo } from '@/components/familia/mesa-dialogo'
 import { apiSend } from '@/lib/api'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
@@ -101,18 +102,12 @@ function SemanaAtual({
   }, [ends, trial?.cursos])
   if (!trial) return fallback ? <p role="status">Conferindo o acesso ao Kids…</p> : null
   if (home && trial.state === 'hidden' && trial.convertedUntil && trial.needsSeat && perfis.length)
-    return (
-      <section className="sz-card flex flex-col items-start gap-2 p-5">
-        <h2 className="sz-h3">Escolha quem vai usar o Kids na assinatura</h2>
-        <p>
-          Os 7 dias gratuitos terminam em {fimDaSemana(trial.convertedUntil)} (horário de Brasília).
-          Para a criança continuar no Kids, escolha uma das vagas que já fazem parte da sua
-          assinatura. Você não paga nada a mais.
-        </p>
-        <Link href="/conta/compras#compras-vagas" prefetch={false} className="sz-btn">
-          Conferir vagas do Kids
-        </Link>
-      </section>
+    return trial.sourceId ? (
+      <EscolhaKids home ends={trial.convertedUntil} trial={trial.sourceId} />
+    ) : (
+      <Link className="sz-link" href="/minha-familia">
+        Escolher quem continua no Kids
+      </Link>
     )
   if (trial.state === 'hidden')
     return (

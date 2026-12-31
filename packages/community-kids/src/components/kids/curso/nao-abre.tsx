@@ -7,12 +7,15 @@ import { AltoDaPagina } from '../moldura/alto-da-pagina'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { useFaixa } from '../moldura/faixa'
 import { Familia } from '../moldura/familia'
+import { PedirAjuda } from '../moldura/pedir-ajuda'
 import { palavraDaVolta } from './volta'
 
 /** Um curso fechado ou que não existe: outra etapa da trilha e quem ajuda na idade da pessoa. */
 export function CursoNaoAbre({
   voltar,
+  semAcesso = false,
 }: {
+  semAcesso?: boolean
   voltar: { readonly href: string; readonly label: string }
 }) {
   const faixa = useFaixa() ?? 'construtor'
@@ -20,13 +23,15 @@ export function CursoNaoAbre({
   const jovem = desde(faixa, 'arquiteto')
   const titulo =
     faixa === 'explorador' ? 'Este curso ainda não abre para você' : 'Este curso não abre agora'
-  const frase = crianca
-    ? 'Mostre esta tela para um adulto.'
-    : `Você pode escolher outra etapa da trilha. ${
-        jovem
-          ? 'Se achar que deveria abrir, veja em Como fazer.'
-          : 'Se precisar de ajuda, chame um adulto.'
-      }`
+  const frase = semAcesso
+    ? 'Você pode escolher outra etapa da trilha.'
+    : crianca
+      ? 'Mostre esta tela para um adulto.'
+      : `Você pode escolher outra etapa da trilha. ${
+          jovem
+            ? 'Se achar que deveria abrir, veja em Como fazer.'
+            : 'Se precisar de ajuda, chame um adulto.'
+        }`
   const saida = (papel: 'seguir' | 'outro') => (
     <Botao
       papel={papel}
@@ -48,7 +53,12 @@ export function CursoNaoAbre({
         figura={crianca ? <Familia arte="adulto" faixa={faixa} /> : undefined}
         ouvir={[`${titulo}.`, frase]}
         acoes={
-          crianca ? (
+          semAcesso ? (
+            <>
+              <PedirAjuda topic="course" />
+              {saida('outro')}
+            </>
+          ) : crianca ? (
             <>
               <ChamarAdulto grande />
               {saida('outro')}

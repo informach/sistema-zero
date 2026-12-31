@@ -16,6 +16,7 @@ await fingirNavegacao({
   usePathname: () => '/criar',
   useRouter: () => ({ refresh }),
 })
+const { cenas } = await import('../src/components/kids/cena-da-ferramenta')
 const { Criar, falaDoCriar } = await import('../src/components/kids/criar/criar')
 const { escolhasDoCriar, FERRAMENTA, motivo, ORDEM } = await import(
   '../src/components/kids/criar/ferramentas'
@@ -98,13 +99,8 @@ describe('as palavras', () => {
   })
 
   test('cada escolha do Explorador tem a figura', () => {
-    for (const { explorador } of Object.values(FERRAMENTA)) {
-      const arquivo = join(
-        import.meta.dir,
-        '../public/ilustra/explorador',
-        `${explorador.arte}.svg`,
-      )
-      expect([explorador.arte, existsSync(arquivo)]).toEqual([explorador.arte, true])
+    for (const id of ORDEM) {
+      expect(existsSync(join(import.meta.dir, '../public', cenas[id]))).toBe(true)
     }
   })
 
@@ -248,7 +244,7 @@ describe('a página', () => {
     expect(screen.getByRole('status').textContent).toContain('Algumas criações não carregaram')
   })
 
-  test('a ferramenta que não abre diz o motivo e o caminho, sem preço', () => {
+  test('a ferramenta que não abre diz o motivo e o caminho, sem preço', async () => {
     const { container } = criar('explorador', {
       escolhas: [
         { id: 'estudio-completo', estado: 'cursos' },
@@ -265,8 +261,13 @@ describe('a página', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     expect(refresh).toHaveBeenCalledTimes(1)
     expect(container.textContent).not.toMatch(/R\$|assinatura|plano|pais/i)
-    fireEvent.click(screen.getByRole('button', { name: 'Mostrar para um adulto' }))
-    expect(screen.getByRole('dialog').textContent).toContain('Mostre esta tela')
+    const consulta = responder({ state: 'ready', recipient: 'Rita', binding: 'a'.repeat(64) })
+    fireEvent.click(screen.getByRole('button', { name: 'Pedir ajuda' }))
+    await screen.findByText(/Posso avisar Rita/)
+    expect(consulta.mock.calls[0]?.[1]?.method ?? 'GET').toBe('GET')
+    fireEvent.click(screen.getByRole('button', { name: 'Voltar' }))
+    expect(consulta).toHaveBeenCalledTimes(1)
+    expect(screen.queryByText('Sim, avisar')).toBeNull()
     expect(motivo({ id: 'pensa', estado: 'faixa', chega: 'Inventor' }, 'arquiteto')).toBe(
       'Chega na faixa Inventor.',
     )

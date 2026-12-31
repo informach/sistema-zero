@@ -78,6 +78,8 @@ export function kidsMayAccess(
     pathname.toLowerCase() === '/auth/profile-session/exit'
   )
     return false
+  if (pathname === '/auth/kids/access-help')
+    return claim.kind === 'student' && (method === 'GET' || method === 'POST')
   if (pathname === '/auth/kids/profile/details')
     return claim.kind === 'student' && (method === 'GET' || method === 'PATCH')
   if (pathname.toLowerCase().startsWith('/members/parents/')) return false

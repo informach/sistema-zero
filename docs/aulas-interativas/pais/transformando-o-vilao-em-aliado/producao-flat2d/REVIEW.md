@@ -28,12 +28,12 @@ As falas das aulas 1 e 2 ficaram como foram aprovadas. A aula 3 foi aprovada com
 * A atividade recebe só o convite, com o nome dela. Como funciona fica na tela da atividade, que pode mudar sem regravar o vídeo.
 * Os exemplos do aplicativo aparecem pela marca e pelas telas reais. A fala não diz de quem é o aplicativo.
 * Aula 4. Assistir junto, deixar uma pista rápida e ouvir depois, escolher um vídeo que ensina e pedir a explicação.
-* Aula 5. Um jeito em cada vídeo. Jogar junto, dar uma pista entre as rodadas e escolher um jogo que orienta. Tem saída pra quem não gosta de jogar e pra quem não entende de jogo. A conversa com um estranho ficou no fim do vídeo 3. O vídeo 4 é pra quem quiser montar um jogo com o assunto do filho. É um convite, e escolher um jogo pronto vale do mesmo jeito.
+* Aula 5. Um jeito em cada vídeo. Jogar junto, dar uma pista entre as rodadas e escolher um jogo que orienta. Tem saída pra quem não gosta de jogar e pra quem não entende de jogo. A conversa com um estranho ficou no fim do vídeo 3. O vídeo 4 é pra quem quiser um jogo com o assunto do filho. O primeiro passo é o “Criar um jogo”, na página do curso. Montar peça por peça, como o Júlio, vem depois. É um convite, e escolher um jogo pronto vale do mesmo jeito.
 * Aula 6. Um jeito em cada vídeo. Ensinar a avó numa chamada, ler como se fosse o amigo e treinar quem pode ver uma foto.
 * Aula 7. Um jeito em cada vídeo. Testar junto sem saber a resposta, perguntar do que não apareceu e treinar a busca. A inteligência artificial entra com o pedido trocado.
 * Aula 8. Um jeito em cada vídeo. Ser o ajudante, mandar a ideia pro teste e escolher um programa que ensina a criar.
 * Aula 9. Um jeito em cada vídeo. Jogar de verdade, contar a dúvida e escolher uma aula de criar jogos.
-* Aula 10. Um tipo de dia em cada vídeo. O dia com tempo, o dia corrido e o dia em que não dá pra parar, com a primeira semana.
+* Aula 10. Um tipo de dia em cada vídeo. O dia com tempo, o dia corrido e o dia em que não dá pra parar, com a primeira semana. O Plano Telas Aliadas é apresentado como ferramenta da página do curso, e a atividade é “Antes de ir”.
 
 A apostila passou a ter um capítulo por aula, com quadrinhos, passos, exemplos por idade e resumo. Duas leituras independentes, uma das falas e outra das páginas, apontaram o que ainda confundia. Os acertos entraram nas falas, nos desenhos e nas páginas.
 

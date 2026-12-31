@@ -333,9 +333,9 @@ def generate():
         plano_url='index.html#plano'+('-'+str(n) if n<10 else '')
         rotulo='Guardar meu mapa' if n==1 else 'Abrir meu Plano Telas Aliadas' if n==10 else 'Registrar minha resposta da aula '+str(n)
         plano_link=f'[{rotulo}]({plano_url})'
+        if n==10: reading.append('A atividade “Antes de ir” repete as quatro perguntas do começo do curso. Ela e as ferramentas da página do curso já têm as telas desenhadas e ainda vão ser programadas.')
         desc.extend([plano_link,CONVITES[n-1]])
         reading.append(plano_link)
-        if n==10: reading.append(f'[{name}](index.html#10)')
         catalog.extend([f'### Aula {n}. {title}',goal+f' [Abrir aula]({slug}.md)'])
         for suffix,lines in [('.md',desc),('.roteiro.md',script)]: put(OUT/(slug+suffix),'\n\n'.join(lines))
         put(PROD/f'aula-{n}.storyboard.md','\n\n'.join(story))

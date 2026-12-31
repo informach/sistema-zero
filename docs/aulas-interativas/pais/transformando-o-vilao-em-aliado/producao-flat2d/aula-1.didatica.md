@@ -266,7 +266,7 @@ Se ainda estiver na dúvida, repara no que ele procura por conta própria ou naq
 
 **Helena**
 
-Se você tem mais de um filho, escolha um deles pra começar. O que você marcar no Mapa de Interesses vai ficar guardado. Na última aula, a gente vai usar as respostas que você der ao longo do curso pra montar o Plano Telas Aliadas da sua família.
+Se você tem mais de um filho, escolha um deles pra começar. O que você marcar no Mapa de Interesses vai ficar guardado. Na página do curso, tem ferramentas pra você usar com ele em casa, e elas já vão saber do que ele gosta.
 
 **Helena**
 

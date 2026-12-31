@@ -208,6 +208,7 @@ w@m Essa conversa pode ser no fim do dia ou no fim de semana, do tamanho que cou
 i@m Então, a sua primeira semana pode ser assim. No dia com tempo, vocês fazem uma coisa juntos. No dia corrido, você deixa uma frase. E, no dia em que não dá pra parar, entra a atividade que já tá escolhida.|Uma semana com três dias marcados.
 t@m Não precisa fazer os três logo de cara. Quem resolve mudar tudo na segunda-feira costuma desistir na quarta. Escolhe um e começa por ele.|Só um dos dias continua marcado.
 ?6@m Qual dos três dias você vai experimentar primeiro?|A semana com os três dias. Nenhum marcado.
+i@m Pra te ajudar nisso, tem o Plano Telas Aliadas, na página do curso. Você responde cinco perguntas e sai com a frase da semana. Depois, ele te pergunta como foi.|Tela real da ferramenta. As cinco perguntas e a frase da semana. Gravar só quando ela estiver pronta no aplicativo.
 >Explicação|O que aconteceu de verdade?|livro|Helena
 i@m No domingo, para um minutinho e pensa em duas coisas. O que ele fez? O que eu mudo na próxima? Se você perguntou bem na hora do pouso e ele pediu silêncio, da próxima vez espera o vídeo terminar.|Um cartão com duas perguntas.
 c@m É o mesmo caminho que o Dedé fez na curva e a Debinha fez com a cabana. Tentar, olhar, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.|A curva, a cabana e o cartão.
@@ -225,4 +226,4 @@ j@p Na água? Essa eu quero que você me explique!|Júlio abaixa o fogo e chega 
 >Fechamento|Uma aliada na sua casa|coracao|Helena
 w@m É a mesma cozinha, o mesmo celular e o mesmo pedido da primeira aula. O que mudou foi o que o Júlio enxerga. E eu espero que tenha mudado aí também.|A cozinha da primeira aula e a de agora, lado a lado.
 c@m Lá no começo, talvez você visse só a tela. Agora você consegue olhar o que seu filho tá fazendo com ela, reconhecer o que ele tá exercitando e escolher a hora de entrar, de dar uma pista ou de deixar uma boa atividade orientar.|Os três jeitos, um por vez.
-p@m Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor do seu filho. Obrigada por me acompanhar até aqui. Ao concluir as aulas, você já pode emitir o seu certificado. Agora, abra o Plano Telas Aliadas e escolha a primeira ideia pra experimentar com seu filho.|Helena em quadro, com calma. Encerrar no convite ao plano.
+p@m Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor do seu filho. Obrigada por me acompanhar até aqui. Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade “Antes de ir” e veja o que mudou. Depois, abra o seu plano e escolha por onde começar.|Helena em quadro, com calma. Encerrar no convite à atividade e ao plano.

@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'; import { writeFileSync, readFileSyn
 import { TELAS, ARQ, RAIZ, REPO, doc } from './base.mjs'; import { carrega } from './carrega.mjs'; import { ATIV, CASA } from './ferramentas.mjs'
 await carrega()
 /* o foco do curso: toda atividade e toda ferramenta fecha dizendo o que a tela permitiu, e nenhuma fala de tempo de tela */
-const TEM_REGUA = /A tela (permit|ajuda)/, FECHA = new Set('Mapa1 MapaC A2Cena A2Fim A2Precisa A2C A3Momento A3Fim A3C A4Fim A5Rodadas A5Olhar A5C JogoDepois A6Fim A7Fim A8Meu A9Fim A10Plano A10Pronto A10C Ideia IdeiaC Exercita ExercitaC Plano PlanoC'.split(' ')), DE_TEMPO = /tempo de tela|tempo demais|mais um pouquinho|deslig\w+|antes de liberar|hora de parar|horário de|limite de/i
+const TEM_REGUA = /A tela (permit|ajuda)/, FECHA = new Set('Mapa1 MapaC A2Cena A2Fim A2Precisa A2C A3Momento A3Fim A3C A4Fim A5Rodadas A5Olhar A5C JogoDepois JogoNinaDepois A6Fim A7Fim A8Meu A9Fim Mudou MudouC PlanoPronto Ideia IdeiaC Exercita ExercitaC Plano PlanoC'.split(' ')), DE_TEMPO = /tempo de tela|tempo demais|mais um pouquinho|deslig\w+|antes de liberar|hora de parar|horário de|limite de/i
 for (const f of [...ATIV, ...CASA]) for (const k of ['tela', 'exercita', 'serve', 'pra']) if (!f[k]) { console.error('sem régua:', f.nome, k); process.exit(1) }
 const SUP = [process.env.DC_SUPPORT, ...['docs/propostas/', '.claude/worktrees/fin-faisca-3/docs/propostas/'].map((d) => `${REPO}${d}faisca-uniformizacao-2026-12-24/project/support.js`)].find((f) => f && existsSync(f))
 const a = process.argv.slice(2), i = a.indexOf('--abas'), ABAS = i < 0 ? 2 : +a.splice(i, 2)[1]
@@ -19,7 +19,7 @@ await Promise.all(Array.from({ length: ABAS }, async () => { const pg = await cx
     try { const html = t.html(t.w), arq = `${O}${t.arq}.dc.html`, limpo = html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
       if (/undefined|NaN|\[object/.test(html)) err.push('tem undefined/NaN: ' + (html.match(/.{50}(undefined|NaN|\[object).{20}/s)?.[0] ?? ''))
       if (!TEM_REGUA.test(html) && FECHA.has(t.arq)) err.push('fecha a atividade sem dizer o que a tela permitiu')
-      if (/^(?!Mapa$|Guia|Reuso|Treino|Protege)/.test(t.arq) && DE_TEMPO.test(limpo)) err.push('fala de tempo de tela: ' + limpo.match(DE_TEMPO)[0])
+      if (/^(?!Mapa$|Guia|Reuso|Treino|Protege|Adm)/.test(t.arq) && DE_TEMPO.test(limpo)) err.push('fala de tempo de tela: ' + limpo.match(DE_TEMPO)[0])
       if (/—|–|Vivi|\bpais\b/i.test(limpo)) err.push('palavra proibida ' + limpo.match(/.{20}(—|–|Vivi|\bpais\b)/i)?.[0])
       writeFileSync(arq, doc(t, html, 900)); await pg.setViewportSize({ width: t.w, height: 700 }); await pg.goto(`http://127.0.0.1:${s.address().port}/${t.arq}.dc.html`)
       await pg.waitForSelector('.tela', { timeout: 15000 }); await pg.evaluate(() => document.fonts.ready); await pg.waitForLoadState('load')
@@ -28,8 +28,8 @@ await Promise.all(Array.from({ length: ABAS }, async () => { const pg = await cx
           if (!q.width || vis.clipPath !== 'none') continue
           if (!c && (q.right > W.right + 1 || q.left < W.left - 1)) ruim.push('passa: ' + e.tagName + ' ' + tx)
           if (['BUTTON', 'A', 'H1', 'H2', 'H3', 'H4', 'P', 'SPAN', 'LI', 'B', 'TD', 'SECTION', 'DIV'].includes(e.tagName) && e.scrollWidth > e.clientWidth + 2 && e.clientWidth > 0 && vis.display !== 'inline' && !e.matches('[data-corta]') && !c) ruim.push('estoura: ' + e.tagName + ' ' + tx)
-          if (e.tagName === 'IMG' && !e.naturalWidth) ruim.push('img'); if (['BUTTON', 'A', 'INPUT', 'SELECT'].includes(e.tagName) && vis.display !== 'inline' && (q.height < 43.5 || q.width < 43.5)) ruim.push(`alvo ${Math.round(q.width)}x${Math.round(q.height)}: ` + tx)
-          if (e.children.length === 0 && tx && e.tagName !== 'svg' && parseFloat(vis.fontSize) < 13.5 && !e.closest('[data-mini]')) ruim.push(`letra ${parseFloat(vis.fontSize).toFixed(1)}: ${tx}`)
+          if (e.matches('textarea,input') && (e.scrollHeight > e.clientHeight + 3 || e.scrollWidth > e.clientWidth + 3)) ruim.push('texto cortado no campo: ' + e.value.slice(0, 30)); if (e.tagName === 'IMG' && !e.naturalWidth) ruim.push('img'); if (['BUTTON', 'A', 'INPUT', 'SELECT'].includes(e.tagName) && vis.display !== 'inline' && !e.closest('.adm') && (q.height < 43.5 || q.width < 43.5)) ruim.push(`alvo ${Math.round(q.width)}x${Math.round(q.height)}: ` + tx)
+          if (e.children.length === 0 && tx && e.tagName !== 'svg' && parseFloat(vis.fontSize) < (e.closest('.adm') ? 11 : 13.5) && !e.closest('[data-mini]')) ruim.push(`letra ${parseFloat(vis.fontSize).toFixed(1)}: ${tx}`)
           if (e.tagName === 'BUTTON' && e.matches('.btn') && e.scrollWidth > e.clientWidth + 1) ruim.push('botão apertado: ' + tx) }
         const tw = document.createTreeWalker(t, NodeFilter.SHOW_TEXT); for (let n; (n = tw.nextNode());) { const e = n.parentElement; if (!e || !e.getClientRects().length || e.closest('svg') || getComputedStyle(e).clipPath !== 'none') continue
           for (const m of n.data.matchAll(/[^\s-]{2,}/g)) { const g = document.createRange(); g.setStart(n, m.index); g.setEnd(n, m.index + m[0].length); if (new Set([...g.getClientRects()].filter((q) => q.width > 0).map((q) => Math.round(q.top))).size > 1) ruim.push('palavra partida: ' + m[0]) } }
