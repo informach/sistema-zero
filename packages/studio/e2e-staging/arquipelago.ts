@@ -13,6 +13,18 @@ try {
     const {page} = pessoa
     let etapa = 'login'
     await page.addInitScript(()=>{
+      const medidas=(window as any).enviosR10=[]
+      const prot=WebGL2RenderingContext.prototype as any
+      const enviar=prot.texSubImage2D
+      prot.texSubImage2D=function(...args:any[]){
+        const fonte=args.at(-1)
+        if(this.canvas.id!=='view'||!(fonte instanceof HTMLCanvasElement)||fonte.width!==3072||fonte.height!==3072)return enviar.apply(this,args)
+        const carga=Boolean(this.canvas.getRootNode().querySelector('#load'))
+        const ini=performance.now()
+        const r=enviar.apply(this,args)
+        medidas.push({carga,tempo:Math.round(performance.now()-ini)})
+        return r
+      }
       const dev=(window as any).__THREE_DEVTOOLS__=new EventTarget()
       dev.addEventListener('observe', ((e:CustomEvent)=>{
         const r=e.detail
@@ -71,11 +83,28 @@ try {
         }
         etapa='atlas'
         await atlas.waitFor({state:'attached',timeout:15000})
+        const primeiro=page.locator('#atlas [data-id="place:0"]').first()
         for (const tab of [1,0]) {
           etapa='aba'+tab
           const botao = page.locator('[data-id="mapTab:'+tab+'"]').first()
           await botao.click({timeout:25000})
           await page.locator('#atlas canvas').waitFor({state:'attached',timeout:15000})
+          if(tab===1){
+            const liberado=await primeiro.isEnabled()
+            registrar('bosque',{fase,liberado})
+            if(liberado){
+              await primeiro.evaluate(el=>el.addEventListener('click',()=>{
+                const w=window as any
+                const ini=performance.now()
+                w.intervaloR10=new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(Math.round(performance.now()-ini)))))
+              },{capture:true,once:true}))
+              await primeiro.click({timeout:30000})
+              await page.waitForFunction(()=> (window as any).cameraQA?.matrixWorld?.elements[14] < -323,null,{timeout:25000})
+              registrar('viagem',{fase,ms:await page.evaluate(()=>(window as any).intervaloR10)})
+              await page.keyboard.press('m')
+              await atlas.waitFor({state:'attached',timeout:20000})
+            }
+          }
         }
         {
           etapa='castelo'
@@ -110,6 +139,10 @@ try {
           await page.locator('#atlas [data-id="place:0"]').click({timeout:30000})
           await page.waitForTimeout(1700)
         }
+        const envios=await page.evaluate(()=>(window as any).enviosR10 as {tempo:number,carga:boolean}[])
+        const tardios=envios.filter(v=>!v.carga).length
+        registrar('R10',{fase,versao,envios,tardios})
+        if (versao>'20261231192618'&&(envios.length!==2||tardios))throw Error('R10')
         registrar('controle',{fase,ms,gl,versao:/^[0-9]{14}$/.test(versao)?versao:'outra',excecoes})
         if (!gl || excecoes) throw Error('falha do cliente')
       }
