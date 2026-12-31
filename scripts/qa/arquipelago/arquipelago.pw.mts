@@ -70,6 +70,10 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
     })
     page.on('response', (r) => {
       const url = new URL(r.url())
+      if (url.pathname.includes('animacoes-do-jogo'))
+        etapa(
+          'resposta do catálogo ' + r.status() + ' mesmo portal ' + (url.origin === contas.kids),
+        )
       if (
         perfil === 'equipe-kids' &&
         url.origin === contas.kids &&
@@ -176,6 +180,21 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
         etapa('montagem concluída')
         const fechar = page.locator('dialog[open] [data-id=close]').first()
         const dialogo = page.locator('.mundo dialog[open]')
+        if (perfil === 'equipe-kids') {
+          fase = 'catálogo de animações'
+          etapa('clipe no cliente ' + String(clipeSolicitado))
+          const resposta = await contexto.request.get(
+            contas.kids + '/api/avatar3d/' + arquivo + '?cors=1',
+            { maxRedirects: 0 },
+          )
+          etapa('consulta do clipe ' + resposta.status())
+          if (!resposta.ok()) throw Error()
+          const modelo = await resposta.body()
+          await resposta.dispose()
+          fase = 'passada no catálogo'
+          conferirPassada(modelo)
+          etapa('animação do catálogo testada')
+        }
         fase = 'abrir apoios'
         await ajuda.click({ timeout: 60000 })
         fase = 'confirmar apoios'
@@ -190,14 +209,17 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
         const pausa = page.getByRole('button', { name: 'Menu da aventura', exact: true })
         await pausa.evaluate((button) => {
           const root = button.getRootNode() as ShadowRoot
-          button.dataset.pressionado = '0'
-          button.addEventListener(
+          const dialogo = root.querySelector('dialog')!
+          const alteracoes = new MutationObserver((regs) => {
+            button.dataset.trocas = String(Number(button.dataset.trocas || 0) + regs.length)
+          })
+          alteracoes.observe(dialogo, { attributes: true, attributeFilter: ['open'] })
+          root.addEventListener(
             'click',
             () => {
               button.dataset.pressionado = '1'
-              queueMicrotask(() => {
-                button.dataset.abriu = String(!!root.querySelector('dialog[open]'))
-              })
+              button.dataset.abriu = String(dialogo.open)
+              button.dataset.conteudo = String(!!dialogo.querySelector('[data-id=classico]'))
             },
             { once: true },
           )
@@ -208,6 +230,9 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
             await pausa.evaluate((b) => ({
               pressionado: b.dataset.pressionado,
               abriu: b.dataset.abriu,
+              conteudo: b.dataset.conteudo,
+              trocas: b.dataset.trocas,
+              aberto: !!(b.getRootNode() as ShadowRoot).querySelector('dialog[open]'),
             })),
           ),
         )
@@ -237,21 +262,6 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
         await page.locator('.mundo #load').waitFor({ state: 'detached', timeout: 120000 })
       if (!salvo || erros > 0 || falhas.length > 0) throw Error()
       etapa('reabertura com leitura de progresso')
-      if (perfil === 'equipe-kids') {
-        fase = 'catálogo de animações'
-        if (!clipeSolicitado) throw Error()
-        const resposta = await contexto.request.get(
-          contas.kids + '/api/avatar3d/' + arquivo + '?cors=1',
-          { maxRedirects: 0 },
-        )
-        etapa('consulta do clipe ' + resposta.status())
-        if (!resposta.ok()) throw Error()
-        const modelo = await resposta.body()
-        await resposta.dispose()
-        fase = 'passada no catálogo'
-        conferirPassada(modelo)
-        etapa('animação do catálogo testada')
-      }
     } catch {
       if (canvas)
         etapa(
