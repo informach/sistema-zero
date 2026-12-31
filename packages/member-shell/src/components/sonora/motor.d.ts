@@ -2,7 +2,7 @@ import type { Arranjo } from '@sistemazero/core/activity-games/sonora'
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 
 /** Contrato do motor local, inclusive para os consumidores que só compilam TypeScript. */
-type Projeto = Arranjo & { band: AgeBand }
+export type Projeto = Arranjo & { band: AgeBand }
 type Toque = readonly [canal: number, nota: number]
 
 export const SR: number
