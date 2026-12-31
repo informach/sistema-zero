@@ -1008,6 +1008,7 @@ export function prepararExecucao(
       toast,
       user,
       activity,
+      chegar,
       concluirTravessia,
       desembarcar,
       goQuest,

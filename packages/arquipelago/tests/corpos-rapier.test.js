@@ -1,16 +1,30 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import R from '@dimforge/rapier3d-compat'
+import { dinamica, precisaCCD } from './fixtures/dinamica-das-ilhas'
 
 await R.init()
-const g = 9.81
+const g = dinamica.agua.gravidade
 function mundo(id, experimento) {
   test(id, () => {
     const mundo = new R.World({ x: 0, y: -g, z: 0 })
     mundo.timestep = 1 / 60
-    const caixa = (massa, x, y, z, l = 0.5) => {
-      const corpo = mundo.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(x, y, z))
-      mundo.createCollider(R.ColliderDesc.cuboid(l / 2, l / 2, l / 2).setMass(massa), corpo)
+    const caixa = (massa = dinamica.caixa.massaKg, x, y, z, l = 0.5) => {
+      const config = dinamica.caixa
+      const corpo = mundo.createRigidBody(
+        R.RigidBodyDesc.dynamic()
+          .setTranslation(x, y, z)
+          .setLinearDamping(config.amortecimentoLinear)
+          .setAngularDamping(config.amortecimentoAngular)
+          .setCanSleep(config.podeDormir),
+      )
+      mundo.createCollider(
+        R.ColliderDesc.cuboid(l / 2, l / 2, l / 2)
+          .setMass(massa)
+          .setFriction(config.atrito)
+          .setRestitution(config.restituicao),
+        corpo,
+      )
       return corpo
     }
     const fixo = (x, y, z, l, a, p) =>
@@ -27,7 +41,7 @@ for (const espessura of [0.05, 0.1, 0.2])
     mundo('F02 parede ' + espessura + ' m a ' + velocidade + ' m/s', (w, caixa, fixo) => {
       fixo(0, 0, 0, espessura, 4, 5)
       const b = caixa(1, -0.55, 1, 0, 0.09)
-      b.enableCcd(true)
+      b.enableCcd(precisaCCD(velocidade, espessura, w.timestep))
       b.setLinvel({ x: velocidade, y: 0, z: 0 }, true)
       for (let j = 0; j < 20; j++) {
         w.step()

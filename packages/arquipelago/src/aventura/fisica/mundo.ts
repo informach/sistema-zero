@@ -1,7 +1,7 @@
 import R from '@dimforge/rapier3d-compat'
-import { CORPO, MUNDO, RECUO_OBSTACULO } from '../motor'
 import { parametrosDasIlhas } from '../parametros'
 import { camada, grupo } from './camadas'
+import { CORPO, MUNDO, RECUO_OBSTACULO } from './corpo'
 
 // As ilhas usam colisores avulsos e o controlador de cápsula. Em Rapier
 // 0.19 a árvore de consultas é atualizada pela pipeline de física. Não
