@@ -91,28 +91,30 @@ test('forwarding over MessageChannel does not invent a result; only kernel confi
   }
 })
 
-test('poll says once when the confirmed state Python reads changed, never for a tick alone', async () => {
+test('the owner learns once that the room changed what Python reads, never for a tick alone', async () => {
   const data = await fixture()
   try {
-    data.owner.start()
-    expect(value(data.backend.poll()).changed).toBe(false)
+    expect(data.owner.takeChange()).toBe(false)
     value(await data.backend.request('request_action', '["update",[7,0]]'))
     await data.confirm()
-    // Pygame Zero draws only on a change: the shared value is one (SALA-PELA-TELA-20261231).
-    expect(value(data.backend.poll())).toEqual({ events: [], connected: true, changed: true })
-    expect(value(data.backend.poll()).changed).toBe(false)
+    // Pygame Zero draws only on a change: the shared value is one (PGZERO-REDESENHO-20261231).
+    expect(data.owner.takeChange()).toBe(true)
+    expect(data.owner.takeChange()).toBe(false)
     // The same value again: only the tick and the revision move.
     value(await data.backend.request('request_action', '["update",[7,0]]'))
     await data.confirm()
-    expect(value(data.backend.poll()).changed).toBe(false)
-    // Paused (Investigate), the change waits with the events for the program to run again.
-    data.owner.setEventDispatchPaused(true)
-    value(await data.backend.request('request_action', '["update",[3,0]]'))
-    await data.confirm()
-    expect(value(data.backend.poll()).changed).toBe(false)
-    data.owner.setEventDispatchPaused(false)
-    expect(value(data.backend.poll()).changed).toBe(true)
-    expect(value(data.backend.poll()).changed).toBe(false)
+    expect(data.owner.takeChange()).toBe(false)
+    // Events delivered to the program's callbacks are a change too.
+    value(data.backend.subscribe('when_started', null, 1))
+    data.owner.start()
+    expect(data.owner.takeChange()).toBe(false)
+    expect(value(data.backend.poll()).events).toEqual([1])
+    expect(data.owner.takeChange()).toBe(true)
+    expect(value(data.backend.poll()).events).toEqual([])
+    expect(data.owner.takeChange()).toBe(false)
+    // The poll the program reads keeps its shape.
+    expect(Object.keys(value(data.backend.poll())).sort()).toEqual(['connected', 'events'])
+    expect(Object.keys(data.backend)).not.toContain('takeChange')
     expect(data.errors).toEqual([])
   } finally {
     await data.close()

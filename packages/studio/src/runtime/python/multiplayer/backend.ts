@@ -99,8 +99,8 @@ export function preparePythonAuthoringSession<Handle>(
   let started = false
   let eventDispatchPaused = false
   let pending: number[] = []
-  // Python learns at its next poll that the confirmed state it reads changed: an engine that
-  // draws only on a change (Pygame Zero) draws that frame, as it would for an input event.
+  // The room changed what the program reads, or delivered events to its callbacks: an engine that
+  // draws only on a change (Pygame Zero) draws again, as it would for an input event. Owner only.
   let readable: string | null = null
   let changed = false
   const forwardConfirmed = options.onConfirmed
@@ -349,13 +349,11 @@ export function preparePythonAuthoringSession<Handle>(
         if (closed) return unavailable
         // Investigate may hold Python while the room and its presentation stay current.
         // Retain bounded notifications until the owner resumes author callbacks.
-        // A change waits with them: the program reads it when it runs again.
-        if (eventDispatchPaused) return success({ events: [], connected: true, changed: false })
+        if (eventDispatchPaused) return success({ events: [], connected: true })
         const events = pending
         pending = []
-        const readableChanged = changed
-        changed = false
-        return success({ events, connected: true, changed: readableChanged })
+        if (events.length > 0) changed = true
+        return success({ events, connected: true })
       },
       failed(code: unknown) {
         // No author exception text is exported from Python to the execution host.
@@ -388,6 +386,15 @@ export function preparePythonAuthoringSession<Handle>(
       for (const [id, entry] of subscriptions) if (entry.operation === 'when_started') enqueue(id)
     },
     /** Execution owner only, never added to the six-method Python backend. */
+    /**
+     * Execution owner only: whether the room changed what the program reads or delivered events
+     * to it since the last call (the Pygame Zero loop then calls `draw()` once more).
+     */
+    takeChange() {
+      const result = changed && !closed
+      changed = false
+      return result
+    },
     setEventDispatchPaused(paused: boolean) {
       if (closed) throw new Error('A partida desta execução não está disponível.')
       if (typeof paused !== 'boolean') throw new TypeError('Estado de pausa da execução inválido.')
