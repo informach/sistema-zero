@@ -39,7 +39,7 @@ export type Adicionar = (
 export interface Distrito {
   main: Adicionar
   putL: Adicionar
-  safe: number[][]
+  safe: [number, number, number][]
   grove: (x: number, z: number, altura: number, tipo?: number) => void
   between: (min: number, max: number) => number
   rnd: () => number
@@ -129,7 +129,7 @@ export interface Barca {
 }
 export interface Uso extends Posicao {
   a: number
-  jeito: 'sentar' | 'deitar' | 'brincar' | 'comer'
+  jeito: 'plantar' | 'sentar' | 'deitar' | 'brincar' | 'comer'
   livre?: boolean
   id?: string
   vaso?: number
@@ -140,6 +140,18 @@ export type Corrida = {
   error: ReturnType<typeof import('./faixas').avaliarRota>
 }
 export type Avatar = Awaited<ReturnType<typeof import('./avatar').vestirAvatar>>
+export type PasseioParque = Passeio & {
+  titulo: string
+  type: import('./passeios').Brinquedo | 'mirante' | 'trono' | 'escada'
+  tipoParque: true
+}
+export type Viagem =
+  | PasseioParque
+  | ((
+      | Barca
+      | { type: 'voo'; parada: number; t: number }
+      | { type: 'bridge' | 'cross' | 'night' | 'look'; t: number }
+    ) & { tipoParque?: false; atracao?: undefined })
 export interface Passeio {
   type: string
   tipoParque: boolean

@@ -1,13 +1,40 @@
-export * from '../sistemas/construcao/comodos'
-export * from '../sistemas/construcao/falas'
-export * from '../sistemas/construcao/grade'
-export * from '../sistemas/construcao/lote'
-export * from '../sistemas/construcao/obra'
-export * from '../sistemas/construcao/quintal'
-export * from '../sistemas/construcao/telhado'
-export * from '../sistemas/geografia-do-arquipelago'
-export * from '../sistemas/movimento'
-export * from '../sistemas/ponte-do-arquipelago'
+export { planta } from '../sistemas/construcao/comodos'
+export { falaDaRecusa } from '../sistemas/construcao/falas'
+export {
+  arestaDaChave,
+  arestaMaisPerto,
+  arestasDaAbertura,
+  arestasDoTrecho,
+  celulaEm,
+  chaveDaAresta,
+  chavesDosTrechos,
+  LARGURA_DA_ABERTURA,
+  pontoMaisPerto,
+} from '../sistemas/construcao/grade'
+export { chaveDaCelula, LOTE_DA_CASA_GRANDE, loteDaCabana } from '../sistemas/construcao/lote'
+export {
+  aberturaEm,
+  apagarParede,
+  esticarParede,
+  porAbertura,
+  tirarAbertura,
+  trocarPiso,
+} from '../sistemas/construcao/obra'
+export {
+  apagarCerca,
+  apagarNaCelula,
+  esticarCerca,
+  pintarCaminho,
+} from '../sistemas/construcao/quintal'
+export { retanguloDoComodo } from '../sistemas/construcao/telhado'
+export {
+  ARQUIPELAGO,
+  alturaDoTerritorio,
+  conexaoDaIlha,
+  raioDoContorno,
+} from '../sistemas/geografia-do-arquipelago'
+export { aproximarVelocidade, criarPulo, PERFIS, passoDoPulo } from '../sistemas/movimento'
+export { estadoDaPonte, modulosDaPonte } from '../sistemas/ponte-do-arquipelago'
 
 import { AVATAR_CATALOG } from '@sistemazero/avatar-quarto/avatar/pack-catalog'
 import { mundoPedido } from '../mundo/mundo-escolhido'

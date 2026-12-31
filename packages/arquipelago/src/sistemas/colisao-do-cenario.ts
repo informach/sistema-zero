@@ -1,5 +1,8 @@
 import type { CenaNoThree, TrianguloDaConsulta } from '@sistemazero/molda-cenarios-motor/runtime'
-import { Box3, Vector3 } from 'three'
+import { caixaDeConsulta } from '../geometria/consulta'
+
+type Ponto = { x: number; y: number; z: number }
+
 import { LADO_DO_SETOR, RAIO_DE_SETORES } from './setores-do-arquipelago'
 
 /** O que vai para a física do jogo: os triângulos únicos de toda a janela de setores. */
@@ -38,7 +41,7 @@ export function entidadesSoDoCorpo(
   }[],
 ): Set<string> {
   const chao = new Set<string>(),
-    medidas = new Map<string, { capsula: boolean; min: Box3['min']; max: Box3['max'] }>()
+    medidas = new Map<string, { capsula: boolean; min: Ponto; max: Ponto }>()
   for (const c of colisoes) {
     if (!c.entidade) continue
     if (c.tipo === 'terreno' || c.tipo === 'caminho' || c.tipo === 'agua') {
@@ -49,13 +52,17 @@ export function entidadesSoDoCorpo(
     if (!m)
       medidas.set(c.entidade, {
         capsula: c.tipo === 'capsula',
-        min: new Vector3(c.volume.min.x, c.volume.min.y, c.volume.min.z),
-        max: new Vector3(c.volume.max.x, c.volume.max.y, c.volume.max.z),
+        min: { ...c.volume.min },
+        max: { ...c.volume.max },
       })
     else {
       m.capsula &&= c.tipo === 'capsula'
-      m.min.min(new Vector3(c.volume.min.x, c.volume.min.y, c.volume.min.z))
-      m.max.max(new Vector3(c.volume.max.x, c.volume.max.y, c.volume.max.z))
+      m.min.x = Math.min(m.min.x, c.volume.min.x)
+      m.min.y = Math.min(m.min.y, c.volume.min.y)
+      m.min.z = Math.min(m.min.z, c.volume.min.z)
+      m.max.x = Math.max(m.max.x, c.volume.max.x)
+      m.max.y = Math.max(m.max.y, c.volume.max.y)
+      m.max.z = Math.max(m.max.z, c.volume.max.z)
     }
   }
   const so = new Set<string>()
@@ -111,12 +118,10 @@ export function prepararColisaoDoCenario(
     return true
   }
   const partes: Float64Array[] = []
-  const caixa = new Box3(new Vector3(), new Vector3())
+  const caixa = caixaDeConsulta(LADO_DO_SETOR)
   for (let sz = z - RAIO_DE_SETORES; sz <= z + RAIO_DE_SETORES; sz++)
     for (let sx = x - RAIO_DE_SETORES; sx <= x + RAIO_DE_SETORES; sx++) {
-      caixa.min.set(sx * LADO_DO_SETOR, -1e9, sz * LADO_DO_SETOR)
-      caixa.max.set((sx + 1) * LADO_DO_SETOR, 1e9, (sz + 1) * LADO_DO_SETOR)
-      partes.push(fonte.triangulosNaCaixa(caixa, MAX_VISITAS_POR_SETOR, incluir))
+      partes.push(fonte.triangulosNaCaixa(caixa(sx, sz), MAX_VISITAS_POR_SETOR, incluir))
     }
   const vertices = new Float32Array(triangulos * 9),
     verticesDoCorpo = new Float32Array(noCorpo * 9)

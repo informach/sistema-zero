@@ -1618,6 +1618,8 @@ ficam para os cursos.
   em branco.
 - **Pensa:** `jogo-de-treino` é um motor 2D em `core/pensa/limits.ts`. Sem isso, quem só tem o Jogo de
   Treino não conseguia fechar plano nenhum por blocos.
+- **História com escolhas:** a consequência de uma escolha “repensar” ocupa o lugar da pergunta só até a
+  escolha seguinte (`round.asked` em `runtimeMechanics.ts`). Antes ela continuava na cena de depois.
 - Testes: `core/essentialPackages.test.ts` (os três jogos cabem no pacote; os outros exemplos não),
   `ProjectList.hostChrome.cases.tsx`, `member-shell/tests/studio-unlocks.test.ts` e
   `pensa-scenarios.test.ts`. O `e2e/pedagogical-presentation.spec.ts` procura a gaveta Jogo de Treino

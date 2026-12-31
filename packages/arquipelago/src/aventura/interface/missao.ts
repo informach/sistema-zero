@@ -21,7 +21,7 @@ export function exibirMissao({
   $: C.Consulta
   puzzleSigns: () => void
   feedback: string
-}) {
+}): [string, string, string] {
   let a = '',
     h = '',
     d = '',

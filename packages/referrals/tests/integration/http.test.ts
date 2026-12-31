@@ -1088,3 +1088,55 @@ describe('presente Kids e adulto no HTTP (20/10/2026)', () => {
     expect(invalid.status).toBe(400)
   })
 })
+
+test('Família guarda o último link válido da conta, sem renovar na leitura nem expor a outros perfis', async () => {
+  const { app, repo } = buildApp({ internalToken: INTERNAL_TOKEN })
+  const account = '11111111-1111-4111-8111-111111111111'
+  const headers = {
+    'x-auth-user-id': account,
+    'x-auth-user-email': 'pessoa@example.org',
+    'x-internal-token': INTERNAL_TOKEN,
+  }
+  const call = (code?: string, extra: Record<string, string> = {}) =>
+    app.handle(
+      req('/referrals/me/family-origin', {
+        headers: { ...headers, ...extra, ...(code ? { 'content-type': 'application/json' } : {}) },
+        ...(code ? { method: 'POST', body: JSON.stringify({ code }) } : {}),
+      }),
+    )
+  const read = async (code?: string, extra?: Record<string, string>) =>
+    (await call(code, extra)).json()
+  for (const code of ['primeiro', 'segundo'])
+    await repo.createAmbassadorWithCode({
+      name: code,
+      email: `${code}@example.org`,
+      code,
+      pageToken: code,
+    })
+  expect(await read()).toEqual({ code: null })
+  expect(await read('primeiro')).toEqual({ code: 'primeiro' })
+  expect(await read('segundo')).toEqual({ code: 'segundo' })
+  expect(await read('invalido')).toEqual({ code: null })
+  expect(await read('primeiro', { 'x-auth-user-email': 'primeiro@example.org' })).toEqual({
+    code: null,
+  })
+  expect((await call('primeiro', { 'x-auth-account-id': account })).status).toBe(403)
+  expect((await call(undefined, { 'x-auth-impersonator-id': account })).status).toBe(403)
+  expect(
+    await read(undefined, { 'x-auth-user-id': '22222222-2222-4222-8222-222222222222' }),
+  ).toEqual({ code: null })
+  const saved = repo.familyOrigins.get(account)!
+  expect(saved.expiresAt.getTime() - Date.now()).toBeGreaterThan(29 * 86400000)
+  expect(await read()).toEqual({ code: 'segundo' })
+  expect(repo.familyOrigins.get(account)).toBe(saved)
+  const owner = repo.ambassadors.find((a) => a.email === 'segundo@example.org')!
+  owner.accountUserId = account
+  expect(await read()).toEqual({ code: null })
+  owner.accountUserId = null
+  const item = repo.codes.find((c) => c.id === saved.codeId)!
+  item.status = 'inactive'
+  expect(await read()).toEqual({ code: null })
+  item.status = 'active'
+  saved.expiresAt = new Date(0)
+  expect(await read()).toEqual({ code: null })
+})

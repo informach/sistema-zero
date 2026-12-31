@@ -28,7 +28,8 @@ import {
   VenderNaFeiraSchema,
 } from '@sistemazero/arquipelago-contracts'
 import type { ArmazemDeSalvamento, RascunhoDoJogo } from './armazem-salvamento'
-import { conciliarSalvamento, mesmosDados } from './conciliar-salvamento'
+import { escritaSequencial } from './armazem-salvamento'
+import { adotarRevisao, mesmosDados } from './conciliar-salvamento'
 
 export type SituacaoDoSalvamento =
   | 'ok'
@@ -96,7 +97,17 @@ export function criarFilaDeSalvamento(o: OpcoesDaFila): FilaDeSalvamento {
   let local = o.rascunhoInicial?.local ?? o.guardadoInicial.salvamento
   let enviado = o.rascunhoInicial?.enviado ?? null
   let remotoEmConflito: SalvamentoGuardado | null = null
-  let gravacao = Promise.resolve()
+  const armazenamento = escritaSequencial(
+    o.armazem,
+    (erro) => {
+      falhaLocal = true
+      o.aoErro(erro)
+      avisar('erro-local')
+    },
+    () => {
+      falhaLocal = false
+    },
+  )
   let falhaLocal = false
   let recusado = false
   let timer: unknown = null
@@ -129,17 +140,7 @@ export function criarFilaDeSalvamento(o: OpcoesDaFila): FilaDeSalvamento {
             ...(venda ? { venda } : {}),
           })
         : null
-    gravacao = gravacao.then(async () => {
-      try {
-        await o.armazem.gravar(dado)
-        falhaLocal = false
-      } catch (erro) {
-        falhaLocal = true
-        o.aoErro(erro)
-        avisar('erro-local')
-      }
-    })
-    return gravacao
+    return armazenamento.gravar(dado)
   }
   function armar() {
     if (
@@ -167,9 +168,7 @@ export function criarFilaDeSalvamento(o: OpcoesDaFila): FilaDeSalvamento {
       local = atual.salvamento
       return
     }
-    // A confirmação pode ter chegado ao servidor antes de a conexão cair.
-    const origem = enviado && mesmosDados(enviado, atual.salvamento) ? enviado : base.salvamento
-    const junto = conciliarSalvamento(origem, local, atual.salvamento)
+    const junto = adotarRevisao(base.salvamento, local, enviado, atual.salvamento)
     if (!junto) {
       remotoEmConflito = atual
       avisar('conflito')
@@ -259,7 +258,7 @@ export function criarFilaDeSalvamento(o: OpcoesDaFila): FilaDeSalvamento {
         avisar(remotoEmConflito ? 'conflito' : 'ok')
         if (!remotoEmConflito) await salvarAgora()
       })
-    if (parado || remotoEmConflito || !pendente()) return gravacao
+    if (parado || remotoEmConflito || !pendente()) return armazenamento.aguardar()
     recusado = false
     emVoo = enviar().finally(() => {
       emVoo = null
@@ -678,7 +677,7 @@ export function criarFilaDeSalvamento(o: OpcoesDaFila): FilaDeSalvamento {
           /* O comando durável é retomado na próxima abertura. */
         }
         await emVoo
-        await gravacao
+        await armazenamento.aguardar()
         o.armazem.fechar()
       })()
       return encerramento

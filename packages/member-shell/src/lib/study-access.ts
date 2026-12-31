@@ -81,6 +81,7 @@ export function safeStudyDestination(value: unknown): string {
   // nunca no endereço).
   if (
     url.pathname === '/sala' ||
+    url.pathname === '/arquipelago' ||
     url.pathname === '/certificados' ||
     url.pathname === '/recados' ||
     /^\/recados\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(url.pathname)

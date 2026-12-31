@@ -168,7 +168,7 @@ Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com
 
 **Clipe:** `video-a5-vinculo`
 
-**Na tela:** No "Agora, o terceiro jeito.", [na edição: Júlio trabalha na mesa. Dedé joga na sala, à vista dele.] No "Só que não é qualquer jogo.", [na edição: A placa azul do vídeo anterior se acende sozinha dentro do jogo.] No "Existem plataformas com jogos assim.", [na edição: Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela do jogo. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.] No "A Debinha adora carimbo.", [na edição: Tela real do trem dos carimbos, na rodada com três vagões vazios.] No "Estrela, lua, lua. Duas vezes! Vai, trenzinho!", [na edição: Tela real. O grupo montado, repetindo duas vezes. Debinha testa.] No "Ué! Sobrou um vagão vazio!", [na edição: Tela real. Dois vagões carimbados e o terceiro vazio.] No "Repara no que o jogo fez.", [na edição: Tela real. Aproximar do vagão vazio, depois do recado do jogo.] No "Vou ver a dica. Cada bolinha enche um vagão...", [na edição: Tela real com a dica aberta. As bolinhas são as que aparecem embaixo do número de voltas.] No "São três vagões! Então são três vezes!", [na edição: Tela real. Os três vagões carimbados.] No "O trem sai completinho.", [na edição: Tela real da rodada com quatro vagões.] No "Você viu o Júlio nessa história?", [na edição: Rever o vagão vazio e o trem completo. Ao fundo, Júlio trabalha na mesa.] No "E como é que você escolhe?", [na edição: Um jogo fictício por vez, na ordem da fala. Mostrar a ação da criança, sem pontuação.] No "Depois, joga uma rodada você mesmo.", [na edição: O adulto joga sozinho, à noite. Três destaques, um por vez.] No "E confere três cuidados de segurança.", [na edição: Mostrar um cuidado por vez no aparelho do adulto. Não simular menus de marcas.] No "Escolheu? Na primeira vez, joga junto, pra ele entender como funciona.", [na edição: Três momentos. Os dois juntos, o adulto por perto e o filho jogando sozinho.] No "Com um filho adolescente, escolhe com ele.", [na edição: Adulto e filho mais velho olham uma lista de jogos fictícios.] No "Daí em diante, a sua parte é acompanhar de longe.", [na edição: O filho joga na sala. O adulto passa, olha e segue.] No "E, no fim do dia ou no fim de semana, você puxa o assunto.", [na edição: Adulto e filho conversam no carro ou na mesa, sem aparelho.] No "Tem uma coisa que eu vivi com o meu filho, o André, que é o nosso Dedé.", [na edição: Relato pessoal da Helena em quadro. Não sugerir resultado universal.] No "E essa conversa também protege.", [na edição: Outro jogo, diferente dos anteriores. Um balão fictício, sem identificação.] No "Pai, um cara lá pediu meu número. Falou que vai me dar uma coisa.", [na edição: Dedé chama Júlio fora da partida. Nenhum contato real.] No "Qual seria a primeira coisa que você diria?", [na edição: Dedé olha para o pai. Sem resposta na imagem. Pausa de 5 s após a fala.] No "Ainda bem que você me contou. Não manda nada. Vamos olhar isso juntos.", [na edição: Pai se aproxima, sem repreender. Nenhuma resposta ao estranho.] No "Primeiro, o Júlio agradeceu.", [na edição: Apontar sequência segura, um passo por vez. O adulto conduz o encaminhamento.] No "E se ele já mandou alguma coisa ou tá sendo ameaçado?", [na edição: Mostrar os números 190 e 100, um de cada vez.] No "Então, guarda assim. Escolher um jogo que orienta é deixar a ajuda pronta dentro dele.", [na edição: Rever o vagão com o recado do jogo.] No "A sua parte é escolher bem, acompanhar de longe e depois querer saber.", [na edição: O adulto escolhe. O filho joga. Os dois conversam.] No "E sabe como você percebe que deu certo?", [na edição: Helena em quadro, com calma.] No "Agora olha os três jeitos juntos.", [na edição: O mapa do voo, a placa azul e o vagão, uma cena por vez.] No "O primeiro pede mais de você.", [na edição: As três cenas lado a lado, da que pede mais tempo à que pede menos.] No "E quando a própria conversa acontece pela tela?", [na edição: Retomar o bolo e voltar a Helena. Encerrar no convite à prática.]
+**Na tela:** No "Agora, o terceiro jeito.", [na edição: Júlio trabalha na mesa. Dedé joga na sala, à vista dele.] No "Só que não é qualquer jogo.", [na edição: A placa azul do vídeo anterior se acende sozinha dentro do jogo.] No "Existem plataformas com jogos assim.", [na edição: Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela do jogo. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.] No "A Debinha adora carimbo.", [na edição: Tela real do trem dos carimbos, na rodada com três vagões vazios.] No "Estrela, lua, lua. Duas vezes! Vai, trenzinho!", [na edição: Tela real. O grupo montado, repetindo duas vezes. Debinha testa.] No "Ué! Sobrou um vagão vazio!", [na edição: Tela real. Dois vagões carimbados e o terceiro vazio.] No "Repara no que o jogo fez.", [na edição: Tela real. Aproximar do vagão vazio, depois do recado do jogo.] No "Vou ver a dica. Cada bolinha enche um vagão...", [na edição: Tela real com a dica aberta. As bolinhas são as que aparecem embaixo do número de voltas.] No "São três vagões! Então são três vezes!", [na edição: Tela real. Os três vagões carimbados.] No "O trem sai completinho.", [na edição: Tela real da rodada com quatro vagões.] No "Você viu o Júlio nessa história?", [na edição: Rever o vagão vazio e o trem completo. Ao fundo, Júlio trabalha na mesa.] No "E como é que você escolhe?", [na edição: Um jogo fictício por vez, na ordem da fala. Mostrar a ação da criança, sem pontuação.] No "Depois, joga uma rodada você mesmo.", [na edição: O adulto joga sozinho, à noite. Três destaques, um por vez.] No "E confere três cuidados de segurança.", [na edição: Mostrar um cuidado por vez no aparelho do adulto. Não simular menus de marcas.] No "Escolheu? Na primeira vez, joga junto, pra ele entender como funciona.", [na edição: Três momentos. Os dois juntos, o adulto por perto e o filho jogando sozinho.] No "Com um filho adolescente, escolhe com ele.", [na edição: Adulto e filho mais velho olham uma lista de jogos fictícios.] No "Daí em diante, a sua parte é acompanhar de longe.", [na edição: O filho joga na sala. O adulto passa, olha e segue.] No "E, no fim do dia ou no fim de semana, você puxa o assunto.", [na edição: Adulto e filho conversam no carro ou na mesa, sem aparelho.] No "Tem uma coisa que eu vivi com o meu filho, o André, que é o nosso Dedé.", [na edição: Relato pessoal da Helena em quadro. Não sugerir resultado universal.] No "E essa conversa também protege.", [na edição: Outro jogo, diferente dos anteriores. Um balão fictício, sem identificação.] No "Pai, um cara lá pediu meu número. Falou que vai me dar uma coisa.", [na edição: Dedé chama Júlio fora da partida. Nenhum contato real.] No "Qual seria a primeira coisa que você diria?", [na edição: Dedé olha para o pai. Sem resposta na imagem. Pausa de 5 s após a fala.] No "Ainda bem que você me contou. Não manda nada. Vamos olhar isso juntos.", [na edição: Pai se aproxima, sem repreender. Nenhuma resposta ao estranho.] No "Primeiro, o Júlio agradeceu.", [na edição: Apontar sequência segura, um passo por vez. O adulto conduz o encaminhamento.] No "E se ele já mandou alguma coisa ou tá sendo ameaçado?", [na edição: Mostrar os números 190 e 100, um de cada vez.] No "Então, guarda assim. Escolher um jogo que orienta é deixar a ajuda pronta dentro dele.", [na edição: Rever o vagão com o recado do jogo.] No "A sua parte é escolher bem, acompanhar de longe e depois querer saber.", [na edição: O adulto escolhe. O filho joga. Os dois conversam.] No "E sabe como você percebe que deu certo?", [na edição: Helena em quadro, com calma.] No "Agora olha os três jeitos juntos.", [na edição: O mapa do voo, a placa azul e o vagão, uma cena por vez.] No "O primeiro pede mais de você.", [na edição: As três cenas lado a lado, da que pede mais tempo à que pede menos.] No "E dá pra ir um pouquinho além, se você quiser.", [na edição: O trem dos carimbos dá lugar a um avião desenhado à mão. Encerrar em Helena.]
 
 **Fala para ElevenLabs:**
 ```text
@@ -231,6 +231,87 @@ Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com
 [warmly] Agora olha os três jeitos juntos. No jogo do avião, o Júlio ficou ali, de copiloto. Na corrida, ele deixou uma pista e foi guardar a roupa. No trem, quem orientou foi o próprio jogo, e a conversa ficou pra depois.
 
 [confident, clear, unhurried voice] O primeiro pede mais de você. O segundo, um minutinho. O terceiro, quase nada na hora. Nos três, quem decide é o seu filho.
+
+[engaging, energetic, conversational voice] E dá pra ir um pouquinho além, se você quiser. Esse jogo que orienta pode ter a cara do seu filho. É isso que a gente vai ver agora.
+```
+
+## Parte 4. Um jogo com a cara dele
+
+**Clipe:** `video-a5-montar`
+
+**Na tela:** No "Sábado de manhã, o Dedé pega o tablet e encontra um jogo que ele nunca viu.", [na edição: Dedé no sofá, com o tablet. Júlio na mesa, fingindo que lê.] No "Pai! Esse jogo tem o meu avião! Quem fez isso?", [na edição: Dedé levanta o tablet, de olhos arregalados.] No "Fui eu.", [na edição: Júlio segura o riso.] No "Você?!", [na edição: Dedé olha para o pai e para a tela.] No "Eu mesmo! E tem uma regra secreta aí. Quero ver você descobrir.", [na edição: Júlio se levanta e vai para o sofá.] No "No terceiro jeito, quem orienta é o jogo.", [na edição: Júlio à noite, na mesa, passando por vários jogos no tablet.] No "Aí, se você quiser, dá pra montar um.", [na edição: Duas cenas, uma por vez. Júlio na mesa à noite. Dedé jogando de manhã.] No "Existem lugares em que você mesmo monta o jogo.", [na edição: Mostrar só a marca do aplicativo da família, inteira, por dois segundos. Depois, a tela em que se monta o jogo. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.] No "O Júlio nunca tinha feito um jogo na vida.", [na edição: Tela real em que se monta o jogo. Os blocos de um lado e o jogo pronto do outro.] No "Num bloco, ele escolheu o cenário.", [na edição: Tela real. Aproximar de cada bloco na ordem da fala.] No "No jogo, o avião vai levar mala e mochila, grande e pequena.", [na edição: Tela real do jogo, com as quatro etiquetas e as duas caixas vazias.] No "Que regra você testaria primeiro?", [na edição: Manter as caixas vazias. Não indicar a regra. Pausa de 5 s após a fala.] No "Mala numa caixa, mochila na outra. Fácil!", [na edição: Tela real. As malas na caixa A e as mochilas na caixa B.] No "Olha o que o jogo fez.", [na edição: Tela real. A mala pequena e a mochila grande de volta, com o recado do jogo.] No "Ué... Ficaram a mala grande e a mochila pequena. Ah! É o tamanho!", [na edição: Tela real. Dedé olha o que ficou em cada caixa.] No "Grande de um lado, pequena do outro.", [na edição: Tela real. As quatro etiquetas nas caixas certas.] No "Dá pra exercitar outras coisas também.", [na edição: Tela real do robô, com três setas escolhidas.] No "Bateu na parede? O robô volta pro começo, e ela pensa de novo por onde ir.", [na edição: Tela real. O robô de volta à largada, com o recado do jogo.] No "Aí ele chega. Planejar, testar e corrigir, tudo num jogo que você montou.", [na edição: Tela real. O robô no tesouro.] No "E esse aqui é o que eu acho mais bonito.", [na edição: Tela real da história, com a cena da corrida e as duas escolhas.] No "Joguei o tênis longe, e a raiva continuou. Igualzinho comigo, pai.", [na edição: Tela real. A consequência da escolha aparece no alto.] No "E o que te ajudou naquele dia?", [na edição: Júlio sentado ao lado do Dedé, olhando para ele.] No "Contar pra você.", [na edição: Dedé encosta no ombro do pai. Tela real da cena em que a Nina conta o que sentiu.] No "O jogo não resolve a raiva de ninguém, e nem é pra isso.", [na edição: Júlio e Dedé conversam no sofá. O tablet já está de lado.] No "Se te deu vontade, são três escolhas.", [na edição: Avião, gato e bola, um por vez.] No "A segunda é o que você quer que ele exercite.", [na edição: O robô, as duas caixas e a Nina, um por vez.] No "A terceira é o tamanho do desafio.", [na edição: O mesmo caminho do robô, primeiro com poucas paredes e depois com mais uma.] No "E, antes de entregar pra ele, joga uma vez até o fim.", [na edição: Júlio joga sozinho, à noite, e erra a primeira tentativa.] No "Mas, Helena, eu não levo jeito pra isso.", [na edição: Helena fala com o responsável, com leveza.] No "Na primeira vez, vocês jogam juntos.", [na edição: Júlio e Dedé no sofá. Depois, Júlio de longe.] No "Pai, agora eu vou fazer um pra você! E vai ser bem difícil!", [na edição: Dedé abraça o tablet, com cara de quem já teve uma ideia.] No "E deixa ele fazer.", [na edição: Dedé mexe no jogo. Um filho mais velho mostra ao adulto um jogo que ele criou.] No "Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.", [na edição: Rever o avião do Dedé dentro do jogo.] No "A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio.", [na edição: O adulto monta. O filho joga e depois muda a regra.] No "E sabe como você percebe que deu certo?", [na edição: Helena sorri.] No "E quando a própria conversa acontece pela tela?", [na edição: Retomar o bolo e voltar a Helena. Encerrar no convite à prática.]
+
+**Fala para ElevenLabs:**
+```text
+[interested, animated voice] Sábado de manhã, o Dedé pega o tablet e encontra um jogo que ele nunca viu.
+
+[curious] Pai! Esse jogo tem o meu avião! Quem fez isso?
+
+[warmly] Fui eu.
+
+[thoughtful] Você?!
+
+[warmly] Eu mesmo! E tem uma regra secreta aí. Quero ver você descobrir.
+
+[warmly] No terceiro jeito, quem orienta é o jogo. Só que, às vezes, você procura, procura, e não acha nenhum com o assunto do seu filho. Foi o que aconteceu com o Júlio.
+
+[confident, clear, unhurried voice] Aí, se você quiser, dá pra montar um. E continua sendo o terceiro jeito, porque a sua parte vem antes. Na hora de jogar, quem orienta é o jogo que você deixou pronto.
+
+[engaging, energetic, conversational voice] Existem lugares em que você mesmo monta o jogo. Olha esse aqui.
+
+[interested, animated voice] O Júlio nunca tinha feito um jogo na vida. Aqui, ele foi encaixando blocos, como peça de montar.
+
+[interested, animated voice] Num bloco, ele escolheu o cenário. No outro, pôs o avião que o Dedé desenhou. E, mais embaixo, a regra.
+
+[interested, animated voice] No jogo, o avião vai levar mala e mochila, grande e pequena. Tem duas caixas pra separar tudo, e o jogo não conta qual é a regra.
+
+[curious] Que regra você testaria primeiro? [short pause]
+
+[thoughtful] Mala numa caixa, mochila na outra. Fácil!
+
+[confident, clear, unhurried voice] Olha o que o jogo fez. Duas ficaram e duas voltaram pra ele. E não contou por quê.
+
+[thoughtful] Ué... Ficaram a mala grande e a mochila pequena. Ah! É o tamanho!
+
+[pleased, lively voice] Grande de um lado, pequena do outro. Ele testou uma ideia, viu que não servia e trocou por outra. Isso é raciocínio, e quem puxou foi um jogo que o pai dele fez.
+
+[interested, animated voice] Dá pra exercitar outras coisas também. Nesse aqui, o robô precisa chegar no tesouro. Só que tem parede no meio, e a criança monta o caminho inteiro antes de ele andar.
+
+[confident, clear, unhurried voice] Bateu na parede? O robô volta pro começo, e ela pensa de novo por onde ir.
+
+[pleased, lively voice] Aí ele chega. Planejar, testar e corrigir, tudo num jogo que você montou.
+
+[warmly] E esse aqui é o que eu acho mais bonito. Naquela semana, o Dedé perdeu a final do campeonato e chegou em casa com uma raiva enorme. Aí o Júlio montou a história da Nina, uma gatinha que também perdeu.
+
+[thoughtful] Joguei o tênis longe, e a raiva continuou. Igualzinho comigo, pai.
+
+[curious] E o que te ajudou naquele dia?
+
+[thoughtful] Contar pra você.
+
+[warmly] O jogo não resolve a raiva de ninguém, e nem é pra isso. Só que, às vezes, é mais fácil falar da Nina do que falar da gente. E, falando dela, o Dedé falou dele.
+
+[interested, animated voice] Se te deu vontade, são três escolhas. A primeira é o assunto. Avião, gato, futebol, o que seu filho adora. É por isso que ele vai querer jogar.
+
+[interested, animated voice] A segunda é o que você quer que ele exercite. Pode ser planejar, descobrir uma regra ou conversar sobre um sentimento. Escolhe uma coisa só.
+
+[interested, animated voice] A terceira é o tamanho do desafio. Começa fácil, pra ele conseguir. Se ficou fácil demais, na próxima vez você põe mais uma parede no caminho do robô.
+
+[confident, clear, unhurried voice] E, antes de entregar pra ele, joga uma vez até o fim. Erra de propósito e olha se o jogo ajuda a pensar.
+
+[warmly] Mas, Helena, eu não levo jeito pra isso. Aqui no curso mesmo você já consegue montar um bem simples, só escolhendo o assunto e o desafio. E, se não quiser, tá tudo certo. Escolher um jogo que já existe ajuda do mesmo jeito.
+
+[interested, animated voice] Na primeira vez, vocês jogam juntos. Depois, ele joga sozinho e você acompanha de longe, como a gente viu com o trem.
+
+[thoughtful] Pai, agora eu vou fazer um pra você! E vai ser bem difícil!
+
+[warmly] E deixa ele fazer. Pra montar um jogo pra outra pessoa, ele precisa pensar no que ela já sabe, no que vai achar difícil e em como ajudar. Com um filho adolescente, você já pode começar por aqui. Ele monta, e quem joga é você.
+
+[pleased, lively voice] Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.
+
+[confident, clear, unhurried voice] A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio. A parte dele é jogar, errar, descobrir e, se quiser, mudar o jogo todo.
+
+[warmly] E sabe como você percebe que deu certo? Quando ele termina e fala Faz mais um?
 
 [engaging, energetic, conversational voice] E quando a própria conversa acontece pela tela? Na próxima aula, a gente vai voltar ao aniversário da avó do Dedé. Agora, faça a atividade Uma rodada do seu lado.
 ```

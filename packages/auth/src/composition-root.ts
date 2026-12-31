@@ -131,6 +131,7 @@ import {
 } from './infrastructure/messaging/gateway-messaging-client'
 import { createStaffGateway } from './infrastructure/messaging/staff-gateway'
 import { withSentryMirror } from './infrastructure/observability/sentry'
+import { AccessHelp } from './infrastructure/persistence/drizzle/access-help'
 import { DrizzleAccessIdentityRepository } from './infrastructure/persistence/drizzle/access-identity.repository'
 import { DrizzleActivityDemoNoticeRecipientReader } from './infrastructure/persistence/drizzle/activity-demo-notice-recipient.reader'
 import { DrizzleAdultAuthDetachmentRepository } from './infrastructure/persistence/drizzle/adult-auth-detachment.repository'
@@ -895,6 +896,7 @@ export async function createApplication(env: Env): Promise<Application> {
     desktopSessions,
     studyAccess,
     schoolAccess,
+    accessHelp: new AccessHelp(db),
     learnerProfileDetails: new LearnerProfileDetailsService(
       new DrizzleLearnerProfileRepository(db, () => crypto.randomUUID()),
     ),

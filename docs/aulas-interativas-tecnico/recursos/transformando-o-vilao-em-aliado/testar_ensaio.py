@@ -47,7 +47,7 @@ with sync_playwright() as p:
      at=0;draw();return [wrong,ps,steps.length]
     }""")
     assert not bad,(engine,width,number,bad[:6])
-    assert paginas==([1] if number<3 else [1,2]),paginas
+    assert paginas==([1] if number<3 else [1,2,3] if number==5 else [1,2]),paginas
     assert not errors,errors
     total+=count
     if engine=='chrome' and width==390 and number in (1,4,7):

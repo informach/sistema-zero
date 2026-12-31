@@ -57,6 +57,7 @@ import {
   perfilDaVez,
 } from '../sistemas/perfis-de-camera'
 import { suavizarAngulo } from '../sistemas/zappy'
+import { gravarDica, lerDica } from './dica-da-camera'
 
 const IDENTIDADE = { x: 0, y: 0, z: 0, w: 1 }
 /** A câmera mira os olhos (o encaixe `olhos` da arte). */
@@ -90,24 +91,6 @@ const ABAIXO_NA_CONVERSA = 0.7
 const CAMERA_NO_ESCORREGADOR = 2.5
 /** A rapidez com que o olhar vai à frente e volta (por segundo): devagar, sem balançar nas curvas. */
 const SEGUIR_A_ANTECIPACAO = 2
-/** Guarda que a pessoa já mexeu na câmera (a dica do Zappy não volta). */
-const CHAVE_DA_DICA = 'arquipelago:camera-dica'
-
-function lerDica(): boolean {
-  try {
-    return localStorage.getItem(CHAVE_DA_DICA) === '1'
-  } catch {
-    return false
-  }
-}
-
-function gravarDica() {
-  try {
-    localStorage.setItem(CHAVE_DA_DICA, '1')
-  } catch {
-    // Sem armazenamento (aba anônima): a dica só pode voltar na próxima vez.
-  }
-}
 
 /**
  * Câmera em terceira pessoa. Arrastar (mouse ou dedo fora dos botões) gira em volta do avatar e

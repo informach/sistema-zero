@@ -19,7 +19,7 @@ export function criarCanoa({
   scene: T.Scene
   shape: C.Shape
   land: C.Terreno
-  enquadrar: (cam: T.PerspectiveCamera, u: C.Jogador) => void
+  enquadrar: (cam: T.PerspectiveCamera, u: Omit<C.Jogador, 'vy'>) => void
 }) {
   const casco = new T.Group()
   scene.add(casco)
@@ -166,7 +166,7 @@ export function criarCanoa({
     reduzir,
     maos,
   }: {
-    u: C.Jogador
+    u: Omit<C.Jogador, 'vy'>
     hero: C.Objeto
     cam: T.PerspectiveCamera
     ride: C.Barca

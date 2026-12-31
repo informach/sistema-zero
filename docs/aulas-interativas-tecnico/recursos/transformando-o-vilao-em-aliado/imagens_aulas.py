@@ -75,7 +75,17 @@ IMAGENS={
  'Uma mensagem no jogo':{1:perto('fala')},
  'Obrigado por me contar':{2:ver('coracao fala escudo'),3:perto('escudo')},
  'Escolher um jogo que orienta, em poucas palavras':{1:ver('busca estrela'),3:perto('fala')},
- 'Os três jeitos num jogo':{1:ver('mapavolta curva2 estrela'),2:ver('relogio'),3:perto('chamada')},
+ 'Os três jeitos num jogo':{1:ver('mapavolta curva2 estrela'),2:ver('relogio'),3:perto('aviao')},
+ 'Esse avião é meu!':{1:perto('jogar'),2:perto('aviao'),3:perto('aviao'),4:perto('aviao'),5:perto('busca')},
+ 'O jogo pode ter a cara dele?':{1:ver('busca aviao'),2:perto('jogar')},
+ 'O jogo que o Júlio montou':telas('familia-logo','treino-estudio','treino-blocos','treino-aviao','treino-aviao'),
+ 'Duas ficaram, duas voltaram':telas('treino-tentou','treino-voltou','treino-voltou','treino-certo'),
+ 'Três paredes e um tesouro':telas('treino-robo','treino-robo-parou','treino-robo-chegou'),
+ 'A corrida da Nina':telas('treino-nina','treino-nina-tenis')|{3:perto('coracao'),4:('tela','treino-nina-contou')},
+ 'O jogo resolve a raiva?':{1:perto('coracao')},
+ 'Por onde eu começo?':{1:ver('aviao gato bola'),2:ver('robo caixa coracao'),3:perto('robo'),4:perto('jogar')},
+ 'Agora é a vez dele':{1:perto('jogar'),2:perto('aviao')},
+ 'Montar um jogo pro seu filho, em poucas palavras':{1:ver('aviao coracao jogar'),4:perto('chamada')},
 },
 6:{
  'O que muda quando a pessoa tá longe?':{1:ver('avo audio recado'),2:ver('avoduvida')},
@@ -254,4 +264,4 @@ def aplicar(ensaios,artes):
                 elif tipo=='ver': fala['painel']=x.split()
                 else:
                     fala['painel']=x
-                    if x!='kids-logo': fala['marca']='kids-marca'
+                    if not x.endswith('-logo'): fala['marca']='familia-marca' if x.startswith('treino-') else 'kids-marca'

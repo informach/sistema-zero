@@ -50,6 +50,10 @@ def publicar(ensaios, prod, fontes, put):
     logo='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="#fff"/><image href="'+marca+'" x="350" y="330" width="900" height="240"/></svg>'
     artes['kids-marca']=marca
     artes['kids-logo']='data:image/svg+xml;base64,'+b64encode(logo.encode()).decode()
+    # O lugar em que o adulto monta o jogo aparece uma vez só, no quarto vídeo da aula 5, também sem ser nomeado.
+    familia=imagem('packages/familia/public/marca/sistema-zero-familia-horizontal-fundo-claro.svg')
+    artes['familia-marca']=familia
+    artes['familia-logo']='data:image/svg+xml;base64,'+b64encode(logo.replace(marca,familia).encode()).decode()
     for tela in sorted(Path(__file__).with_name('telas').glob('*.webp')):
         artes[tela.stem]='data:image/webp;base64,'+b64encode(tela.read_bytes()).decode()
     from imagens_aulas import aplicar, nomes

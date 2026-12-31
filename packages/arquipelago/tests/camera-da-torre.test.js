@@ -6,7 +6,6 @@ import { apresentarPasseio } from '../src/aventura/parque/apresentar'
 function cena(aspecto, cansado = false, reduce = false) {
   const hero = new Group(),
     cam = new PerspectiveCamera(47, aspecto, 0.09, 480)
-  let chegadas = 0
   const passo = (time) =>
     apresentarPasseio({
       ride: { type: 'escada', t: 0, cansado },
@@ -15,16 +14,13 @@ function cena(aspecto, cansado = false, reduce = false) {
       cam,
       opts: { reduce },
       time,
-      chegarNaTorre() {
-        chegadas++
-      },
     })
-  return { cam, hero, passo, chegadas: () => chegadas }
+  return { cam, hero, passo }
 }
 test('torre • pés e cabeça ficam entre a barra superior e a faixa de saída ao subir', () => {
   for (const aspecto of [390 / 770, 900 / 490, 844 / 320]) {
     for (const cansado of [true, false]) {
-      const { cam, hero, passo, chegadas } = cena(aspecto, cansado)
+      const { cam, hero, passo } = cena(aspecto, cansado)
       const duracao = cansado ? 4.75 : 3.3
       const anterior = new Vector3()
       for (let i = 0; i <= 180; i++) {
@@ -42,7 +38,7 @@ test('torre • pés e cabeça ficam entre a barra superior e a faixa de saída 
           expect(Math.abs(ponto.z)).toBeLessThan(1)
         }
       }
-      expect(chegadas()).toBe(1)
+      expect(hero.position.y).toBeCloseTo(2.56 + 9.1)
     }
   }
 })
@@ -53,6 +49,6 @@ test('torre • a câmera acompanha a pausa e a opção de movimento reduzido ma
   passo(2.8)
   expect(cam.position.distanceTo(inicio)).toBeCloseTo(0)
   const reduzida = cena(0.6, true, true)
-  expect(reduzida.passo(0)).toBe(true)
-  expect(reduzida.chegadas()).toBe(1)
+  reduzida.passo(0)
+  expect(reduzida.hero.position.y).toBeCloseTo(2.56 + 9.1)
 })

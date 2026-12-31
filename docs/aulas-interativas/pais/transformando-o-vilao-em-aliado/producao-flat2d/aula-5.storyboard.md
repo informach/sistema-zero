@@ -162,7 +162,7 @@ Dar uma pista entre uma rodada e outra, mesmo sem entender do jogo, e depois ouv
 
 ## video-a5-vinculo · Um jogo que já ajuda
 
-Escolher um jogo que orienta, fazer a primeira vez junto, acompanhar de longe e conversar depois com interesse. Cerca de 326 s com as pausas. Cenário `sala`. Grupo de objetos `fone`. Elenco helena, julio, dede-inventor, debinha-crianca.
+Escolher um jogo que orienta, fazer a primeira vez junto, acompanhar de longe e conversar depois com interesse. Cerca de 324 s com as pausas. Cenário `sala`. Grupo de objetos `fone`. Elenco helena, julio, dede-inventor, debinha-crianca.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
@@ -196,7 +196,7 @@ Escolher um jogo que orienta, fazer a primeira vez junto, acompanhar de longe e 
 | 28 | “E sabe como você percebe que deu certo?” | medio-da-professora | Helena em quadro, com calma. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 | 29 | “Agora olha os três jeitos juntos.” | medio-da-professora | O mapa do voo, a placa azul e o vagão, uma cena por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 | 30 | “O primeiro pede mais de você.” | medio-da-professora | As três cenas lado a lado, da que pede mais tempo à que pede menos. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
-| 31 | “E quando a própria conversa acontece pela tela?” | medio-da-professora | Retomar o bolo e voltar a Helena. Encerrar no convite à prática. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 31 | “E dá pra ir um pouquinho além, se você quiser.” | medio-da-professora | O trem dos carimbos dá lugar a um avião desenhado à mão. Encerrar em Helena. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
@@ -204,7 +204,6 @@ Escolher um jogo que orienta, fazer a primeira vez junto, acompanhar de longe e 
 - Linha 18. “Qual foi a parte mais difícil?”
 - Linha 18. “Como é que você passou?”
 - Linha 19. “e aí, você conseguiu passar daquela parte?”
-- Linha 31. “Uma rodada do seu lado”
 
 **Debinha** “Estrela, lua, lua. Duas vezes! Vai, trenzinho!”
 
@@ -217,5 +216,76 @@ Escolher um jogo que orienta, fazer a primeira vez junto, acompanhar de longe e 
 **Dedé** “Pai, um cara lá pediu meu número. Falou que vai me dar uma coisa.”
 
 **Júlio** “Ainda bem que você me contou. Não manda nada. Vamos olhar isso juntos.”
+
+**Último quadro.** O trem dos carimbos dá lugar a um avião desenhado à mão. Encerrar em Helena.
+
+## video-a5-montar · Um jogo com a cara dele
+
+Montar, se quiser, um jogo simples com o assunto do filho e a habilidade que ele precisa praticar, e jogar junto na primeira vez. Cerca de 285 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor.
+
+| Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
+|---|---|---|---|---|---|---|
+| 1 | “Sábado de manhã, o Dedé pega o tablet e encontra um jogo que ele nunca viu.” | conjunto | Dedé no sofá, com o tablet. Júlio na mesa, fingindo que lê. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
+| 2 | “Pai! Esse jogo tem o meu avião! Quem fez isso?” | proximo | Dedé levanta o tablet, de olhos arregalados. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 3 | “Fui eu.” | proximo | Júlio segura o riso. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 4 | “Você?!” | proximo | Dedé olha para o pai e para a tela. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 5 | “Eu mesmo! E tem uma regra secreta aí. Quero ver você descobrir.” | proximo | Júlio se levanta e vai para o sofá. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 6 | “No terceiro jeito, quem orienta é o jogo.” | medio-da-professora | Júlio à noite, na mesa, passando por vários jogos no tablet. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 7 | “Aí, se você quiser, dá pra montar um.” | medio-da-professora | Duas cenas, uma por vez. Júlio na mesa à noite. Dedé jogando de manhã. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
+| 8 | “Existem lugares em que você mesmo monta o jogo.” | medio-da-professora | Mostrar só a marca do aplicativo da família, inteira, por dois segundos. Depois, a tela em que se monta o jogo. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Exemplo |
+| 9 | “O Júlio nunca tinha feito um jogo na vida.” | detalhe | Tela real em que se monta o jogo. Os blocos de um lado e o jogo pronto do outro. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Exemplo |
+| 10 | “Num bloco, ele escolheu o cenário.” | detalhe | Tela real. Aproximar de cada bloco na ordem da fala. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Exemplo |
+| 11 | “No jogo, o avião vai levar mala e mochila, grande e pequena.” | detalhe | Tela real do jogo, com as quatro etiquetas e as duas caixas vazias. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Exemplo |
+| 12 | “Que regra você testaria primeiro?” | detalhe | Manter as caixas vazias. Não indicar a regra. Pausa de 5 s após a fala. | Helena narra fora de quadro. Júlio e Dedé em cena | Tudo, sem pista ou som | Exemplo |
+| 13 | “Mala numa caixa, mochila na outra. Fácil!” | proximo | Tela real. As malas na caixa A e as mochilas na caixa B. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 14 | “Olha o que o jogo fez.” | detalhe | Tela real. A mala pequena e a mochila grande de volta, com o recado do jogo. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Resposta |
+| 15 | “Ué... Ficaram a mala grande e a mochila pequena. Ah! É o tamanho!” | proximo | Tela real. Dedé olha o que ficou em cada caixa. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 16 | “Grande de um lado, pequena do outro.” | detalhe | Tela real. As quatro etiquetas nas caixas certas. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Resposta |
+| 17 | “Dá pra exercitar outras coisas também.” | detalhe | Tela real do robô, com três setas escolhidas. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Exemplo |
+| 18 | “Bateu na parede? O robô volta pro começo, e ela pensa de novo por onde ir.” | detalhe | Tela real. O robô de volta à largada, com o recado do jogo. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Exemplo |
+| 19 | “Aí ele chega. Planejar, testar e corrigir, tudo num jogo que você montou.” | detalhe | Tela real. O robô no tesouro. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Exemplo |
+| 20 | “E esse aqui é o que eu acho mais bonito.” | detalhe | Tela real da história, com a cena da corrida e as duas escolhas. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Exemplo |
+| 21 | “Joguei o tênis longe, e a raiva continuou. Igualzinho comigo, pai.” | proximo | Tela real. A consequência da escolha aparece no alto. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
+| 22 | “E o que te ajudou naquele dia?” | proximo | Júlio sentado ao lado do Dedé, olhando para ele. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
+| 23 | “Contar pra você.” | proximo | Dedé encosta no ombro do pai. Tela real da cena em que a Nina conta o que sentiu. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
+| 24 | “O jogo não resolve a raiva de ninguém, e nem é pra isso.” | medio-da-professora | Júlio e Dedé conversam no sofá. O tablet já está de lado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 25 | “Se te deu vontade, são três escolhas.” | medio-da-professora | Avião, gato e bola, um por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 26 | “A segunda é o que você quer que ele exercite.” | medio-da-professora | O robô, as duas caixas e a Nina, um por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 27 | “A terceira é o tamanho do desafio.” | medio-da-professora | O mesmo caminho do robô, primeiro com poucas paredes e depois com mais uma. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 28 | “E, antes de entregar pra ele, joga uma vez até o fim.” | medio-da-professora | Júlio joga sozinho, à noite, e erra a primeira tentativa. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Passo a passo |
+| 29 | “Mas, Helena, eu não levo jeito pra isso.” | medio-da-professora | Helena fala com o responsável, com leveza. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Impasse |
+| 30 | “Na primeira vez, vocês jogam juntos.” | medio-da-professora | Júlio e Dedé no sofá. Depois, Júlio de longe. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 31 | “Pai, agora eu vou fazer um pra você! E vai ser bem difícil!” | proximo | Dedé abraça o tablet, com cara de quem já teve uma ideia. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
+| 32 | “E deixa ele fazer.” | medio-da-professora | Dedé mexe no jogo. Um filho mais velho mostra ao adulto um jogo que ele criou. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 33 | “Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.” | medio-da-professora | Rever o avião do Dedé dentro do jogo. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 34 | “A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio.” | medio-da-professora | O adulto monta. O filho joga e depois muda a regra. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
+| 35 | “E sabe como você percebe que deu certo?” | medio-da-professora | Helena sorri. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 36 | “E quando a própria conversa acontece pela tela?” | medio-da-professora | Retomar o bolo e voltar a Helena. Encerrar no convite à prática. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+
+**Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
+
+- Linha 29. “Mas, Helena, eu não levo jeito pra isso.”
+- Linha 35. “Faz mais um?”
+- Linha 36. “Uma rodada do seu lado”
+
+**Dedé** “Pai! Esse jogo tem o meu avião! Quem fez isso?”
+
+**Júlio** “Fui eu.”
+
+**Dedé** “Você?!”
+
+**Júlio** “Eu mesmo! E tem uma regra secreta aí. Quero ver você descobrir.”
+
+**Dedé** “Mala numa caixa, mochila na outra. Fácil!”
+
+**Dedé** “Ué... Ficaram a mala grande e a mochila pequena. Ah! É o tamanho!”
+
+**Dedé** “Joguei o tênis longe, e a raiva continuou. Igualzinho comigo, pai.”
+
+**Júlio** “E o que te ajudou naquele dia?”
+
+**Dedé** “Contar pra você.”
+
+**Dedé** “Pai, agora eu vou fazer um pra você! E vai ser bem difícil!”
 
 **Último quadro.** Retomar o bolo e voltar a Helena. Encerrar no convite à prática.

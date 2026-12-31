@@ -265,6 +265,30 @@ describe('revisão de continuidade e representação do Jogo de Treino', () => {
     expect(status()).toContain('Boa escolha')
   })
 
+  test('a consequência de uma escolha sai da pergunta quando a história segue', () => {
+    boot(
+      (api) => {
+        api.cena('1', 'A Nina perdeu a corrida.')
+        api.escolha('Jogar o tênis longe', '2', 'repensar')
+        api.escolha('Contar pra alguém', '3', 'boa')
+        api.cena('2', 'O tênis voou longe, e a raiva continuou.')
+        api.cena('3', 'A raiva foi ficando menor.')
+        api.escolha('Pensar no próximo treino', '1', 'boa')
+      },
+      (api) => api.responder('historia', 2),
+    )
+    const tela = () => document.body.textContent ?? ''
+    const primeira = 'O que você faz?'
+    expect(tela()).toContain(primeira)
+    button('Jogar o tênis longe')?.click()
+    expect(tela()).toContain('O tênis voou longe')
+    expect(tela()).not.toContain(primeira)
+    button('Contar pra alguém')?.click()
+    expect(tela()).toContain('A raiva foi ficando menor.')
+    expect(tela()).not.toContain('O tênis voou longe')
+    expect(tela()).toContain(primeira)
+  })
+
   test('valores além do desenho não são substituídos silenciosamente pelo teto', () => {
     boot((api) => {
       api.mostrar('grupos', 20, 3)

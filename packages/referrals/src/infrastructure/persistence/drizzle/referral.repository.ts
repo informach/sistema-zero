@@ -5,7 +5,21 @@ import type {
   GiftSource,
   ReferralBonusAmounts,
 } from '@sistemazero/core/referrals'
-import { and, count, desc, eq, gte, ilike, inArray, isNull, lt, lte, or, sql } from 'drizzle-orm'
+import {
+  and,
+  count,
+  desc,
+  eq,
+  gt,
+  gte,
+  ilike,
+  inArray,
+  isNull,
+  lt,
+  lte,
+  or,
+  sql,
+} from 'drizzle-orm'
 import {
   CampaignUnavailableError,
   campaignSource,
@@ -44,6 +58,7 @@ import {
   codes,
   conversions,
   courseBenefits,
+  familyOrigins,
   invites,
   scholarshipRedemptions,
 } from './schema'
@@ -585,6 +600,23 @@ export class DrizzleReferralRepository implements ReferralRepository {
 
   // ── Resgates ──────────────────────────────────────────────────────────────
 
+  async rememberFamilyOrigin(accountUserId: string, codeId: string, expiresAt: Date) {
+    await this.db
+      .insert(familyOrigins)
+      .values({ accountUserId, codeId, expiresAt })
+      .onConflictDoUpdate({
+        target: familyOrigins.accountUserId,
+        set: { codeId, expiresAt },
+      })
+  }
+  async findFamilyOrigin(accountUserId: string, now: Date) {
+    const [row] = await this.db
+      .select({ code: codes })
+      .from(familyOrigins)
+      .innerJoin(codes, eq(familyOrigins.codeId, codes.id))
+      .where(and(eq(familyOrigins.accountUserId, accountUserId), gt(familyOrigins.expiresAt, now)))
+    return row ? toCode(row.code) : null
+  }
   async findCodeById(id: string): Promise<CodeRecord | null> {
     const [row] = await this.db.select().from(codes).where(eq(codes.id, id))
     return row ? toCode(row) : null

@@ -5,7 +5,6 @@ import R from '@dimforge/rapier3d-compat'
 import { estadoDeNado } from '../src/aventura/aguas'
 import { controleResolucao } from '../src/aventura/apresentacao/resolucao'
 import { agrupar } from '../src/aventura/apresentacao/setores'
-import { amostras, distribuicao } from '../src/aventura/diagnostico/medidas'
 import { FIM_ESCADA, passosEscada, percorrerEscorregador } from '../src/aventura/escorregador'
 import { propostas } from '../src/aventura/faixas'
 import { camada, grupo } from '../src/aventura/fisica/camadas'
@@ -20,6 +19,7 @@ import {
 import { atracoes, visitas } from '../src/aventura/passeios'
 import { decodificar, preparar } from '../src/aventura/recursos/decodificar'
 import { relogio } from '../src/aventura/simulacao'
+import { amostras, distribuicao } from '../src/engine/medidas'
 
 const pasta = join(import.meta.dir, '../src/aventura')
 test('dependências locais sem ciclos, domínio sem renderizador, passo de Rapier centralizado', () => {
@@ -32,21 +32,21 @@ test('dependências locais sem ciclos, domínio sem renderizador, passo de Rapie
   for (const arquivo of fontes) {
     const codigo = readFileSync(join(pasta, arquivo), 'utf8')
     const imports = (arquivo.endsWith('.ts') ? ts : tsx).scanImports(codigo).map((i) => i.path)
-    // O transpiler omite os contratos de tipos referenciados em JSDoc.
+    // O transpiler omite importações usadas apenas para tipos.
     if (arquivo.endsWith('.ts')) {
       for (const m of codigo.matchAll(/import type [^'"]+ from ['"]([^'"]+)['"]/g))
         imports.push(m[1]!)
     }
-    if (arquivo.endsWith('.js')) {
-      for (const m of codigo.matchAll(/@param\s+\{import\(['"]([^'"]+)['"]\)/g)) imports.push(m[1]!)
-    }
+    expect(arquivo.endsWith('.js')).toBeFalse()
     for (const caminho of imports) {
       expect(caminho).not.toMatch(/(?:^|\/)(?:estudio|studio|playground|scripts|tests)(?:\/|$)/)
       expect(caminho).not.toMatch(/(?:^|\/)modelos\.json$/)
     }
     if (arquivo !== 'fisica/mundo.ts') expect(codigo).not.toMatch(/\b(?:world|mundo)\.step\(/)
     if (
-      /^(interacoes|simulacao|escorregador|aguas|faixas|passeios|jornada|sessao)\.ts$/.test(arquivo)
+      /^(interacoes|simulacao|escorregador|aguas|faixas|passeios|jornada|sessao|sessao\/(passo|progresso)|regras\/atividades|apresentacao\/quadro)\.ts$/.test(
+        arquivo,
+      )
     ) {
       expect(imports.some((id) => /^(?:three|react|@dimforge)/.test(id))).toBe(false)
       expect(codigo).not.toMatch(/\b(?:window|document|localStorage)\./)

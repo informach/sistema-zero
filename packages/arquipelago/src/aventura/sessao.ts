@@ -6,6 +6,7 @@ export interface PerfilAventura {
   lerAparencia?: Plataforma['lerAparencia']
   listarCriacoesQueCabem?: Plataforma['listarCriacoesQueCabem']
   avatar: AvatarDoJogo
+  falhar: (erro: unknown) => void
   falhaAvatar: (e: unknown) => void
   estado?: AventuraDasIlhas
   pausa: () => boolean

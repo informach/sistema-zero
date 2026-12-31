@@ -946,9 +946,9 @@ Agora é a sua vez. Faça a atividade “Assiste comigo?”
 
 Jogar junto ou observar de perto, dar uma pista mesmo sem entender do jogo e escolher um jogo que já orienta seu filho.
 
-Esta aula tem três vídeos, um para cada parte.
+Esta aula tem quatro vídeos, um para cada parte.
 
-### Parte 1 de 3 · Vídeo 1 · Você pilota e eu leio o mapa
+### Parte 1 de 4 · Vídeo 1 · Você pilota e eu leio o mapa
 
 Cerca de 5 min
 
@@ -1044,7 +1044,7 @@ A sua parte é cuidar de um pedaço do jogo ou, se preferir só olhar, perguntar
 
 E sabe como você percebe que deu certo? Quando ele guarda o seu lugar no sofá e fala “Vem, copiloto!”
 
-### Parte 2 de 3 · Vídeo 2 · Repara na placa azul
+### Parte 2 de 4 · Vídeo 2 · Repara na placa azul
 
 Cerca de 5 min
 
@@ -1140,7 +1140,7 @@ A sua parte é olhar uma rodada, fazer uma pergunta e depois querer saber. A par
 
 E sabe como você percebe que deu certo? Quando ele erra e, em vez de largar tudo, fala “Já sei o que eu vou fazer!”
 
-### Parte 3 de 3 · Vídeo 3 · Um jogo que já ajuda
+### Parte 3 de 4 · Vídeo 3 · Um jogo que já ajuda
 
 Cerca de 5 min
 
@@ -1223,6 +1223,104 @@ E sabe como você percebe que deu certo? Quando ele te procura pra contar uma co
 Agora olha os três jeitos juntos. No jogo do avião, o Júlio ficou ali, de copiloto. Na corrida, ele deixou uma pista e foi guardar a roupa. No trem, quem orientou foi o próprio jogo, e a conversa ficou pra depois.
 
 O primeiro pede mais de você. O segundo, um minutinho. O terceiro, quase nada na hora. Nos três, quem decide é o seu filho.
+
+E dá pra ir um pouquinho além, se você quiser. Esse jogo que orienta pode ter a cara do seu filho. É isso que a gente vai ver agora.
+
+### Parte 4 de 4 · Vídeo 4 · Um jogo com a cara dele
+
+Cerca de 5 min
+
+#### Esse avião é meu!
+
+Sábado de manhã, o Dedé pega o tablet e encontra um jogo que ele nunca viu.
+
+Dedé pergunta “Pai! Esse jogo tem o meu avião! Quem fez isso?”
+
+Júlio diz “Fui eu.”
+
+Dedé diz “Você?!”
+
+Júlio diz “Eu mesmo! E tem uma regra secreta aí. Quero ver você descobrir.”
+
+#### O jogo pode ter a cara dele?
+
+No terceiro jeito, quem orienta é o jogo. Só que, às vezes, você procura, procura, e não acha nenhum com o assunto do seu filho. Foi o que aconteceu com o Júlio.
+
+Aí, se você quiser, dá pra montar um. E continua sendo o terceiro jeito, porque a sua parte vem antes. Na hora de jogar, quem orienta é o jogo que você deixou pronto.
+
+#### O jogo que o Júlio montou
+
+Existem lugares em que você mesmo monta o jogo. Olha esse aqui.
+
+O Júlio nunca tinha feito um jogo na vida. Aqui, ele foi encaixando blocos, como peça de montar.
+
+Num bloco, ele escolheu o cenário. No outro, pôs o avião que o Dedé desenhou. E, mais embaixo, a regra.
+
+No jogo, o avião vai levar mala e mochila, grande e pequena. Tem duas caixas pra separar tudo, e o jogo não conta qual é a regra.
+
+Que regra você testaria primeiro?
+
+#### Duas ficaram, duas voltaram
+
+Dedé diz “Mala numa caixa, mochila na outra. Fácil!”
+
+Olha o que o jogo fez. Duas ficaram e duas voltaram pra ele. E não contou por quê.
+
+Dedé diz “Ué... Ficaram a mala grande e a mochila pequena. Ah! É o tamanho!”
+
+Grande de um lado, pequena do outro. Ele testou uma ideia, viu que não servia e trocou por outra. Isso é raciocínio, e quem puxou foi um jogo que o pai dele fez.
+
+#### Três paredes e um tesouro
+
+Dá pra exercitar outras coisas também. Nesse aqui, o robô precisa chegar no tesouro. Só que tem parede no meio, e a criança monta o caminho inteiro antes de ele andar.
+
+Bateu na parede? O robô volta pro começo, e ela pensa de novo por onde ir.
+
+Aí ele chega. Planejar, testar e corrigir, tudo num jogo que você montou.
+
+#### A corrida da Nina
+
+E esse aqui é o que eu acho mais bonito. Naquela semana, o Dedé perdeu a final do campeonato e chegou em casa com uma raiva enorme. Aí o Júlio montou a história da Nina, uma gatinha que também perdeu.
+
+Dedé diz “Joguei o tênis longe, e a raiva continuou. Igualzinho comigo, pai.”
+
+Júlio pergunta “E o que te ajudou naquele dia?”
+
+Dedé diz “Contar pra você.”
+
+#### O jogo resolve a raiva?
+
+O jogo não resolve a raiva de ninguém, e nem é pra isso. Só que, às vezes, é mais fácil falar da Nina do que falar da gente. E, falando dela, o Dedé falou dele.
+
+#### Por onde eu começo?
+
+Se te deu vontade, são três escolhas. A primeira é o assunto. Avião, gato, futebol, o que seu filho adora. É por isso que ele vai querer jogar.
+
+A segunda é o que você quer que ele exercite. Pode ser planejar, descobrir uma regra ou conversar sobre um sentimento. Escolhe uma coisa só.
+
+A terceira é o tamanho do desafio. Começa fácil, pra ele conseguir. Se ficou fácil demais, na próxima vez você põe mais uma parede no caminho do robô.
+
+E, antes de entregar pra ele, joga uma vez até o fim. Erra de propósito e olha se o jogo ajuda a pensar.
+
+#### E se montar jogo não é pra mim?
+
+“Mas, Helena, eu não levo jeito pra isso.” Aqui no curso mesmo você já consegue montar um bem simples, só escolhendo o assunto e o desafio. E, se não quiser, tá tudo certo. Escolher um jogo que já existe ajuda do mesmo jeito.
+
+#### Agora é a vez dele
+
+Na primeira vez, vocês jogam juntos. Depois, ele joga sozinho e você acompanha de longe, como a gente viu com o trem.
+
+Dedé diz “Pai, agora eu vou fazer um pra você! E vai ser bem difícil!”
+
+E deixa ele fazer. Pra montar um jogo pra outra pessoa, ele precisa pensar no que ela já sabe, no que vai achar difícil e em como ajudar. Com um filho adolescente, você já pode começar por aqui. Ele monta, e quem joga é você.
+
+#### Montar um jogo pro seu filho, em poucas palavras
+
+Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.
+
+A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio. A parte dele é jogar, errar, descobrir e, se quiser, mudar o jogo todo.
+
+E sabe como você percebe que deu certo? Quando ele termina e fala “Faz mais um?”
 
 E quando a própria conversa acontece pela tela? Na próxima aula, a gente vai voltar ao aniversário da avó do Dedé. Agora, faça a atividade “Uma rodada do seu lado”.
 

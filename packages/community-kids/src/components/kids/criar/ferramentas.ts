@@ -185,7 +185,7 @@ export function escolhasDoCriar(
 /** Por que ela não abre, nas palavras da faixa. */
 export function motivo({ id, estado, chega }: Escolha, faixa: AgeBand | null): string {
   const { nome } = FERRAMENTA[id]
-  if (faixa === 'faisca') return estado === 'acesso' ? 'Peça para um adulto.' : 'Agora não abre.'
+  if (faixa === 'faisca') return 'Agora não abre.'
   if (estado === 'faixa') return chega ? `Chega na faixa ${chega}.` : 'Ainda não é da sua faixa.'
   if (faixa === 'explorador')
     return estado === 'acesso'
@@ -194,7 +194,7 @@ export function motivo({ id, estado, chega }: Escolha, faixa: AgeBand | null): s
         ? 'Os blocos chegam nos cursos.'
         : `O ${nome} não abriu agora.`
   return estado === 'acesso'
-    ? 'Não incluído nos acessos desta conta.'
+    ? 'Esta ferramenta não está disponível para você agora.'
     : estado === 'cursos'
       ? 'Os blocos para criar vêm das trilhas.'
       : 'Não foi possível consultar agora.'

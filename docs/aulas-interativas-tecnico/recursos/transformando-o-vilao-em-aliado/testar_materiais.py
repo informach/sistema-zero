@@ -32,7 +32,7 @@ with sync_playwright() as pw:
             assert page.locator('main ol').count()==2 and page.locator('main ol li').count()==12
         if file=='leitura.html':
             # Uma faixa por vídeo, a apostila só na parte 1 da aula 1 e nenhuma citação de estudo ou guia.
-            assert page.locator('h3.parte').count()==28 and page.locator('a[href="apostila.pdf"]').count()==1
+            assert page.locator('h3.parte').count()==29 and page.locator('a[href="apostila.pdf"]').count()==1
             texto=page.locator('main').inner_text()
             assert not page.locator('a[href*="pesquisa.html"],a[href*="guia.html"],a[href*="apostila.html"]').count()
             assert not any(x in texto for x in ['UNESCO','aluno','Seymour Papert','plataforma Kids','guia de bolso'])

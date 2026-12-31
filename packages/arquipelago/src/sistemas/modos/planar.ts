@@ -1,7 +1,7 @@
 import { CORPO } from '../corpo'
 import { aproximarVelocidade } from '../movimento'
 import { naColunaDaCorrente, PLANADOR, subidaDaCorrente } from '../planador'
-import { CINTURA, superficieDaAgua } from './chao'
+import { CINTURA, superficieDaAgua } from './nivel-de-nado'
 import type { AvisoDeModo, EntradaDoPasso, EstadoDoCorpo, ModoDeMovimento } from './tipos'
 import { mudarModo } from './trocas'
 

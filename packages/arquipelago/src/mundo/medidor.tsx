@@ -3,6 +3,7 @@ import { useAfterPhysicsStep, useBeforePhysicsStep, useRapier } from '@react-thr
 import { progresso } from '@sistemazero/arquipelago-contracts'
 import { useEffect, useMemo, useRef } from 'react'
 import { Box3, Mesh, type Object3D, type Skeleton, SkinnedMesh, Vector3 } from 'three'
+import { distribuicao } from '../engine/medidas'
 import { type Movimento, useJogo } from '../estado/contexto'
 import { lojaDosConvidados } from '../estado/convidados'
 import { lojaDoFarol } from '../estado/farol'
@@ -97,6 +98,8 @@ export interface MedidaDoDesenho {
   festa: ReturnType<typeof medirFesta>
   luzesDosLumis: Record<string, number[]>
   qualidade: NivelDeQualidade
+  quadros: ReturnType<ReturnType<typeof distribuicao>['resumo']>
+  fisicaMs: ReturnType<ReturnType<typeof distribuicao>['resumo']>
   metaDeQuadros: 30 | 60
   dpr: number
   amplitudeDoVento: number
@@ -269,6 +272,10 @@ interface NoNaCena {
 export function Medidor() {
   const qualidade = useQualidade()
   const ligado = useMemo(medirLigado, [])
+  const custos = useMemo(
+    () => (ligado ? { quadros: distribuicao(), fisica: distribuicao() } : null),
+    [ligado],
+  )
   const gl = useThree((s) => s.gl)
   const camera = useThree((s) => s.camera)
   const cena = useThree((s) => s.scene)
@@ -281,7 +288,9 @@ export function Medidor() {
   })
   useAfterPhysicsStep(() => {
     if (ligado) {
-      fisica.current.ms += performance.now() - fisica.current.inicio
+      const ms = performance.now() - fisica.current.inicio
+      custos?.fisica.adicionar(ms)
+      fisica.current.ms += ms
       fisica.current.passos++
     }
   })
@@ -360,7 +369,8 @@ export function Medidor() {
     }
   }, [ligado, pedidos, rastro, movimento, cena])
   useFrame((_, dt) => {
-    if (!ligado) return
+    if (!custos) return
+    custos.quadros.adicionar(dt * 1000)
     const c = conta.current
     c.tempo += dt
     c.quadros++
@@ -458,6 +468,8 @@ export function Medidor() {
       ),
       qualidade: qualidade.nivel,
       metaDeQuadros: qualidade.meta,
+      quadros: custos.quadros.resumo(),
+      fisicaMs: custos.fisica.resumo(),
       dpr: gl.getPixelRatio(),
       amplitudeDoVento: (qualidadeDaVegetacao.get(cena) ?? 1) * ventoAgora.escalaVisual,
       ondas: { ...ondasAgora },
