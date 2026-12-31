@@ -1,9 +1,4 @@
-import type {
-  AccessDecision,
-  GuardianCoverageRequest,
-  GuardianCoverageResponse,
-  LearnerAccessDecisionRequest,
-} from '@sistemazero/core/access-rights'
+import type { AccessDecision, LearnerAccessDecisionRequest } from '@sistemazero/core/access-rights'
 import type { Logger } from '@sistemazero/core/logging'
 import type { WorkContinuityService } from './application/access-rights/work-continuity.service'
 import { ActivityAssessmentPlanService } from './application/activity-attempts/activity-assessment-plan.service'
@@ -16,6 +11,7 @@ import {
 import { ActivityLearningService } from './application/activity-attempts/activity-learning.service'
 import { ActivityMeasurementService } from './application/activity-attempts/activity-measurement.service'
 import { activitySkillLabel } from './application/activity-attempts/activity-skill-label'
+import type { GuardianCoverageSource } from './application/activity-attempts/guardian-catalogue'
 import { RealizadorSummaryService } from './application/activity-attempts/realizador-summary.service'
 import { PinnedRevisionActivityRules } from './application/activity-attempts/studio-objective-rules'
 import { ActivityDemoService } from './application/activity-guidance/activity-demo.service'
@@ -80,12 +76,7 @@ export function createActivityPlayer(input: {
   studyOrigin?: import('./domain/ports/learner-legacy-access-origin-authority.port').LearnerLegacyAccessOriginAuthority
   access: { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
   continuity?: Pick<WorkContinuityService, 'prepareStart'>
-  coverage: {
-    coverage(
-      input: GuardianCoverageRequest,
-      detail?: { viaDigitalCatalog?: boolean },
-    ): Promise<GuardianCoverageResponse>
-  }
+  coverage: GuardianCoverageSource
   reader: Pick<ActivityLearnerService, 'read'>
   evaluator: ActivityObjectiveEvaluator | null
   objectiveMaterials?: ActivityObjectiveMaterials | null

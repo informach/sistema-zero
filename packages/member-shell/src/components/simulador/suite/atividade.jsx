@@ -47,23 +47,26 @@ function rascunho(tela, app, p) {
   const aberto = abertoEm(s, `aberto:${nome}`)
   const plain = s.values[`rascunho:${nome}`]
   if (app > 2) return null
+  const pesquisa = tela.pesquisa
   const name =
     s.values[`nomeEditor:${nome}`] ??
     (app === 0 ? c.write?.name : app === 2 ? c.slides?.name : p?.titulo) ??
-    aberto?.name ??
+    (pesquisa ? 'Pesquisa da feira' : aberto?.name) ??
     nome
-  const linhas = p
-    ? [p.colunas].concat(
-        p.linhas.map((l, i) => [
-          l.nome,
-          ...l.valores.map((x, j) =>
-            p.preencher && j + 1 === p.coluna ? (s.values[`cel:${i}`] ?? '') : String(x),
-          ),
-        ]),
-      )
-    : aberto
-      ? partes(aberto.body)
-      : []
+  const linhas = pesquisa
+    ? pesquisa.celulas.map((v) => [v])
+    : p
+      ? [p.colunas].concat(
+          p.linhas.map((l, i) => [
+            l.nome,
+            ...l.valores.map((x, j) =>
+              p.preencher && j + 1 === p.coluna ? (s.values[`cel:${i}`] ?? '') : String(x),
+            ),
+          ]),
+        )
+      : aberto
+        ? partes(aberto.body)
+        : []
   const data =
     app === 0
       ? paragrafo(plain ?? c.write?.lines?.join('\n') ?? '')
@@ -82,6 +85,17 @@ function rascunho(tela, app, p) {
     time: 0,
     parent: aberto?.folder ?? 'pc',
   }
+}
+function comPesquisa(anterior, celulas) {
+  const { doc, pesquisa } = anterior
+  if (pesquisa.every((v, i) => v === celulas[i])) return doc
+  const copia = structuredClone(doc)
+  celulas.forEach((v, i) => {
+    if (v === pesquisa[i]) return
+    copia.data[0].rows[i] ??= []
+    copia.data[0].rows[i][0] = v
+  })
+  return copia
 }
 /** Só comandos aceitos pelo motor entram na tentativa. Formatação, imagens e
  * anotações ficam com a janela da atividade e nunca vão ao disco pessoal. */
@@ -103,15 +117,20 @@ export default function Atividade({ tela, guia, memoria }) {
   const aberto = abertoEm(s, `aberto:${programa.id}`)
   const chaveDeArquivo = (pasta, nome) => JSON.stringify([programa.id, pasta, nome])
   const salvo = aberto && memoria.get(chaveDeArquivo(aberto.folder, aberto.name))
+  // A pesquisa e o editor usam o mesmo intervalo A1:A12. A troca de
+  // visualização preserva as demais colunas, abas e fórmulas do aluno.
+  const pesquisa = tela.pesquisa
   const doc =
-    anterior?.assinatura === assinatura
-      ? anterior.doc
-      : nativo &&
-          salvo &&
-          salvo.corpo === aberto.body &&
-          (app === 1 || salvo.corpo === nativo.plain)
-        ? { ...salvo.doc, id: nativo.id, parent: aberto.folder, name: nativo.name }
-        : nativo
+    pesquisa && anterior?.pesquisa
+      ? comPesquisa(anterior, pesquisa.celulas)
+      : anterior?.assinatura === assinatura
+        ? anterior.doc
+        : nativo &&
+            salvo &&
+            salvo.corpo === aberto.body &&
+            (app === 1 || salvo.corpo === nativo.plain)
+          ? { ...salvo.doc, id: nativo.id, parent: aberto.folder, name: nativo.name }
+          : nativo
   const nuvem = !semInternet(s)
   if (nuvem) files.push({ id: 'nuvem', name: 'Nuvem', type: 3, parent: '', versions: [], time: 0 })
   const locais = [{ id: 'pc', name: 'Este PC' }, ...files.filter((f) => f.type === 3 && !f.trash)]
@@ -180,7 +199,19 @@ export default function Atividade({ tela, guia, memoria }) {
         }
       }
     }
-    memoria.set(chave, { assinatura: proxima, doc: f })
+    let dadosPesquisa
+    if (pesquisa) {
+      const linhas = f.data[0].rows
+      dadosPesquisa = pesquisa.celulas.map((_, i) => linhas[i]?.[0] ?? '')
+      if (dadosPesquisa.some((v) => !/^\d{0,3}$/.test(v))) {
+        dizer(
+          'Use minutos inteiros de 0 a 999 na coluna A da pesquisa. Faça cálculos nas outras colunas.',
+        )
+        return
+      }
+      if (dadosPesquisa.some((v, i) => v !== pesquisa.celulas[i])) pesquisa.preencher(dadosPesquisa)
+    }
+    memoria.set(chave, { assinatura: proxima, doc: f, pesquisa: dadosPesquisa })
     refrescar((n) => n + 1)
   }
   function salvar() {

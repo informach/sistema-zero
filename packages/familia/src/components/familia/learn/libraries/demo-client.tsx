@@ -43,6 +43,13 @@ function liveDemoDeadlines(capabilities: GuardianActivityDemo['capabilities']): 
 const staleDemoCapabilities = (capabilities: GuardianActivityDemo['capabilities']) =>
   liveDemoDeadlines(capabilities).some((deadline) => deadline <= Date.now())
 
+// A demonstração do responsável não tem o botão Conferir da partida da criança.
+function instrucaoDaDemonstracao(prompt: string) {
+  return prompt === 'Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.'
+    ? 'Faça suas escolhas. Você pode mudar de ideia e tentar de novo.'
+    : prompt
+}
+
 const FAILURE = 'Não deu para abrir a atividade agora. Tente de novo.'
 const errorText = (error: unknown) =>
   error instanceof ActivityRequestError ? error.message : FAILURE
@@ -466,7 +473,9 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
 
           {workspace?.kind === 'interactive' ? (
             <div className="flex flex-col gap-3">
-              <p className="text-base leading-relaxed">{workspace.interaction.prompt}</p>
+              <p className="text-base leading-relaxed">
+                {instrucaoDaDemonstracao(workspace.interaction.prompt)}
+              </p>
               {workspace.interaction.hints.length ? (
                 <details className="sz-card-sm p-3 text-sm">
                   <summary className="cursor-pointer font-semibold">

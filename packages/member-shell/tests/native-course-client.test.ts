@@ -112,3 +112,19 @@ test('em Aprender e Desafios o pedido principal de trilhas tolera 1,5 s sem repe
   expect(await members.bandTracksReadonly('required')).toBeNull()
   expect(calls).toEqual([{ path: '/members/band-tracks', options: { timeoutMs: 5000 } }])
 })
+
+test('Meu Computador aguarda a faixa obrigatória sem pedir ranking nem repetir a consulta', async () => {
+  const calls: { path: string; options?: CallOpts }[] = []
+  const read = async <T>(path: string, options?: CallOpts): Promise<GatewayResponse<T>> => {
+    calls.push({ path, options })
+    return { status: 503, body: null as T }
+  }
+  const members = createMembersClient(
+    { gatewayFetch: read, gatewayFetchReadonly: read, gatewayFetchHmac: read },
+    { audience: 'kids' },
+  )
+  expect((await members.getGamificationReadonly({ purpose: 'required' })).status).toBe(503)
+  expect(calls).toEqual([
+    { path: '/members/gamification/me', options: { timeoutMs: 5000, query: { audience: 'kids' } } },
+  ])
+})

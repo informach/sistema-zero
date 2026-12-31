@@ -138,7 +138,7 @@ const demo = (revisionCurrent = true) => ({
   ],
 })
 
-const interactiveDemo = () => {
+const interactiveDemo = (prompt = 'Como você organizaria o começo de uma criação?') => {
   const projectDemo = demo()
   return {
     ...projectDemo,
@@ -158,7 +158,7 @@ const interactiveDemo = () => {
             interaction: {
               kind: 'ordering',
               version: 1,
-              prompt: 'Como você organizaria o começo de uma criação?',
+              prompt,
               hints: ['Pense no que precisa acontecer antes de testar.'],
               config: {
                 steps: [
@@ -334,6 +334,16 @@ describe('a tela de experimentar como adulto', () => {
 })
 
 describe('a demonstração de um desafio interativo', () => {
+  test('a orientação da Oficina na prévia não pede o botão Conferir da criança', async () => {
+    const prompt = 'Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.'
+    install(() => Response.json(interactiveDemo(prompt)))
+    render(<DemoClient {...props} />)
+    expect(
+      await screen.findByText('Faça suas escolhas. Você pode mudar de ideia e tentar de novo.'),
+    ).toBeTruthy()
+    expect(screen.queryByText(/toque em Conferir/)).toBeNull()
+  })
+
   test('explora com instrução inline, mantém escolhas entre etapas e não registra respostas', async () => {
     install(() => Response.json(interactiveDemo()))
     render(<DemoClient {...props} />)
