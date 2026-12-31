@@ -1,19 +1,11 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useRapier } from '@react-three/rapier'
-import { ILHAS, type IlhaId } from '@sistemazero/arquipelago-contracts'
 import { useReducedMotion } from '@sistemazero/avatar-quarto/use-reduced-motion'
-import { useEffect, useMemo, useRef } from 'react'
-import { MathUtils, PerspectiveCamera, Quaternion, Vector3 } from 'three'
-import { lojaDaChegada } from '../estado/chegada'
+import { useRef } from 'react'
+import { MathUtils, Vector3 } from 'three'
 import { lojaDoConforto, useConforto } from '../estado/conforto'
-import { PAINEL_DE_CONSTRUIR } from '../estado/construcao'
 import { useEstado, useJogo } from '../estado/contexto'
-import { lojaDoFarol, useFarol } from '../estado/farol'
-import { useToque } from '../estado/preferencias'
-import { ALTO_DO_FAROL, campoDaSala, vistaFinal } from '../mundo/alto-do-farol'
-import { type PalcoDaChegada, palcoDaChegada, vistaDaChegada } from '../mundo/chegada-da-ponte'
 import { GRUPOS_DO_RAIO_DA_CAMERA } from '../mundo/grupos'
-import { vistaDaLuneta } from '../mundo/luneta-medidas'
 import {
   ALTURA_DA_TERRA,
   alturaDaIlha,
@@ -32,19 +24,9 @@ import {
   giroMaisCurto,
   limitarPosicaoDaCamera,
   pesoNoAlto,
-  rodaEmPixels,
-  zoomDaPinca,
 } from '../sistemas/camera'
-import {
-  giroComVoltaSozinha,
-  METROS_DA_DISTANCIA,
-  MULTIPLICADOR_DA_RAPIDEZ,
-} from '../sistemas/conforto'
-import { PAINEL_DAS_ESTRELAS } from '../sistemas/constelacoes'
+import { giroComVoltaSozinha, MULTIPLICADOR_DA_RAPIDEZ } from '../sistemas/conforto'
 import { CORPO } from '../sistemas/corpo'
-import { SEGUNDOS_DA_VISTA } from '../sistemas/final-do-farol'
-import { CAMERA_DA_GALERIA, cameraDaGaleria, galeriaAberta } from '../sistemas/galeria-do-farol'
-import { ilhaDaLuneta, PAINEL_DA_LUNETA } from '../sistemas/luneta'
 import { MERGULHO } from '../sistemas/mergulho'
 import { superficieDaAgua } from '../sistemas/modos/chao'
 import {
@@ -54,10 +36,10 @@ import {
   misturarPerfis,
   PERFIS_DE_CAMERA,
   passoDosPesos,
-  perfilDaVez,
 } from '../sistemas/perfis-de-camera'
-import { suavizarAngulo } from '../sistemas/zappy'
-import { gravarDica, lerDica } from './dica-da-camera'
+import { useCameraEspecial } from './camera-especial'
+import { gravarDica } from './dica-da-camera'
+import { useEntradaDaCamera } from './entrada-da-camera'
 
 const IDENTIDADE = { x: 0, y: 0, z: 0, w: 1 }
 /** A câmera mira os olhos (o encaixe `olhos` da arte). */
@@ -107,44 +89,7 @@ export function Camera({
   baseDoCenario?: (x: number, z: number) => number
 } = {}) {
   const { rastro, movimento, loja, pedidos, controle } = useJogo()
-  const farol = lojaDoFarol(loja)
-  const noFarol = useFarol(loja, (s) => s.etapa !== 'fora' && s.etapa !== 'carregando')
-  const antesDoFarol = useRef({
-    ativa: false,
-    posicao: new Vector3(),
-    giro: new Quaternion(),
-    campo: 55,
-    giroDoCorpo: 0,
-    /** O giro suavizado da câmera da galeria (`null` até a primeira vista da sala). */
-    galeria: { angulo: null as number | null },
-  })
-  const antesDaChegada = useRef({
-    ativa: false,
-    ilha: null as IlhaId | null,
-    palco: null as PalcoDaChegada | null,
-    posicao: new Vector3(),
-    giro: new Quaternion(),
-  })
-  const toque = useToque()
   const dentro = useEstado((s) => s.dentroDeCasa)
-  const construindo = useEstado((s) => s.painelAberto === PAINEL_DE_CONSTRUIR)
-  const naLuneta = useEstado((s) => s.painelAberto === PAINEL_DA_LUNETA)
-  const jornada = useEstado((s) => s.jornada)
-  const tamanho = useThree((s) => s.size)
-  const panoramaDoFinal = useMemo(
-    () => vistaFinal(tamanho.width / tamanho.height),
-    [tamanho.width, tamanho.height],
-  )
-  const vista = useMemo(
-    () => vistaDaLuneta(ilhaDaLuneta(jornada), tamanho.width / tamanho.height),
-    [jornada, tamanho.width, tamanho.height],
-  )
-  const antesDaLuneta = useRef({
-    ativa: false,
-    posicao: new Vector3(),
-    giro: new Quaternion(),
-    campo: 55,
-  })
   const conforto = lojaDoConforto(loja)
   // Menos movimento: o pedido do aparelho ou a preferência do jogo (`sistemas/conforto.ts`).
   const aparelhoPedeMenos = useReducedMotion()
@@ -159,16 +104,6 @@ export function Camera({
   /** O lado da conversa: 1 à esquerda de quem olha a criança por trás, −1 à direita. */
   const ladoDaConversa = useRef<1 | -1 | null>(null)
   const camera = useThree((s) => s.camera)
-  const gl = useThree((s) => s.gl)
-  const distanciaDePartida = METROS_DA_DISTANCIA[conforto.getState().conforto.distancia]
-  const distancia = useRef(distanciaDePartida)
-  /** A distância pedida (roda, pinça, teclas); `distancia` chega nela aos poucos. */
-  const distanciaPedida = useRef(distanciaDePartida)
-  /** Segundos sem a pessoa mexer na câmera (para a volta sozinha, se ligada). */
-  const semMexer = useRef(0)
-  /** Voltando para as costas do avatar (dois cliques): o giro e a inclinação de chegada. */
-  const volta = useRef<{ giro: number; inclinacao: number } | null>(null)
-  const mexeu = useRef(lerDica())
   const alvo = useRef(new Vector3())
   const desejada = useRef(new Vector3())
   const { world, rapier } = useRapier()
@@ -177,291 +112,15 @@ export function Camera({
   const noAlto = useRef(0)
   const subida = useRef(0)
   const lado = useRef(1)
-  const arrastandoAgora = useRef(false)
   /** O último pedido de recentralizar já atendido (tecla C, analógico direito). */
   const recentrarVisto = useRef(controle.recentrar)
 
-  // O botão direito também gira a câmera; soltá-lo abria o menu do navegador por cima do jogo
-  // (retorno de quem testou, 01/11/2026). Vale em todo modo: andar, luneta e Farol.
-  useEffect(() => {
-    const el = gl.domElement
-    const semMenu = (e: Event) => e.preventDefault()
-    el.addEventListener('contextmenu', semMenu)
-    return () => el.removeEventListener('contextmenu', semMenu)
-  }, [gl])
-
-  useEffect(() => {
-    if (construindo || naLuneta || noFarol) return
-    const el = gl.domElement
-    const dedos = new Map<number, { x: number; y: number }>()
-    let pinca: { separacao: number; distancia: number } | null = null
-    let ultimoToque = { em: 0, x: 0, y: 0 }
-    const separacao = () => {
-      const [a, b] = [...dedos.values()]
-      return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0
-    }
-    const marcarQueMexeu = () => {
-      if (mexeu.current) return
-      mexeu.current = true
-      gravarDica()
-    }
-    const desce = (e: PointerEvent) => {
-      dedos.set(e.pointerId, { x: e.clientX, y: e.clientY })
-      el.setPointerCapture(e.pointerId)
-      volta.current = null
-      if (dedos.size === 2) {
-        // Dois dedos: pinça (aproximar e afastar), sem girar.
-        pinca = { separacao: separacao(), distancia: distanciaPedida.current }
-        arrastandoAgora.current = false
-        return
-      }
-      arrastandoAgora.current = true
-      // Dois toques (ou cliques) rápidos no mesmo lugar: a câmera volta para as costas.
-      const agora = performance.now()
-      const perto =
-        Math.hypot(e.clientX - ultimoToque.x, e.clientY - ultimoToque.y) < C.doisToquesPixels
-      if (agora - ultimoToque.em < C.doisToquesMs && perto) {
-        volta.current = { giro: rastro.direcao + Math.PI, inclinacao: C.inclinacaoDeVolta }
-        ultimoToque = { em: 0, x: 0, y: 0 }
-      } else ultimoToque = { em: agora, x: e.clientX, y: e.clientY }
-    }
-    const move = (e: PointerEvent) => {
-      const antes = dedos.get(e.pointerId)
-      if (!antes) return
-      dedos.set(e.pointerId, { x: e.clientX, y: e.clientY })
-      if (pinca && dedos.size >= 2) {
-        distanciaPedida.current = zoomDaPinca(
-          pinca.distancia,
-          pinca.separacao,
-          separacao(),
-          C.distanciaMinima,
-          C.distanciaMaxima,
-        )
-        marcarQueMexeu()
-        return
-      }
-      const dx = e.clientX - antes.x
-      const dy = e.clientY - antes.y
-      if (dx === 0 && dy === 0) return
-      const { rapidez, inverterVertical } = conforto.getState().conforto
-      const k = MULTIPLICADOR_DA_RAPIDEZ[rapidez]
-      semMexer.current = 0
-      rastro.giro -= dx * C.giroPorPixel * k
-      rastro.inclinacao = MathUtils.clamp(
-        rastro.inclinacao + dy * C.inclinacaoPorPixel * k * (inverterVertical ? -1 : 1),
-        C.inclinacaoMinima,
-        C.inclinacaoMaxima,
-      )
-      if (Math.abs(dx) + Math.abs(dy) > 2) marcarQueMexeu()
-    }
-    const sobe = (e: PointerEvent) => {
-      dedos.delete(e.pointerId)
-      if (dedos.size < 2) pinca = null
-      // Soltou um dos dois dedos: o outro volta a girar a partir de onde está.
-      arrastandoAgora.current = dedos.size === 1
-    }
-    const roda = (e: WheelEvent) => {
-      e.preventDefault()
-      volta.current = null
-      semMexer.current = 0
-      distanciaPedida.current = MathUtils.clamp(
-        distanciaPedida.current + rodaEmPixels(e.deltaY, e.deltaMode) * C.rodaPorPixel,
-        C.distanciaMinima,
-        C.distanciaMaxima,
-      )
-      marcarQueMexeu()
-    }
-    const tecla = (e: KeyboardEvent) => {
-      const alvo = e.target as HTMLElement | null
-      if (alvo?.closest?.('input, textarea, select, [contenteditable=true]')) return
-      const mais = e.code === 'Equal' || e.code === 'NumpadAdd'
-      const menos = e.code === 'Minus' || e.code === 'NumpadSubtract'
-      if (!mais && !menos) return
-      distanciaPedida.current = MathUtils.clamp(
-        distanciaPedida.current + (mais ? -C.passoDaTecla : C.passoDaTecla),
-        C.distanciaMinima,
-        C.distanciaMaxima,
-      )
-      marcarQueMexeu()
-    }
-    el.addEventListener('pointerdown', desce)
-    el.addEventListener('pointermove', move)
-    el.addEventListener('pointerup', sobe)
-    el.addEventListener('pointercancel', sobe)
-    el.addEventListener('wheel', roda, { passive: false })
-    window.addEventListener('keydown', tecla)
-    return () => {
-      el.removeEventListener('pointerdown', desce)
-      el.removeEventListener('pointermove', move)
-      el.removeEventListener('pointerup', sobe)
-      el.removeEventListener('pointercancel', sobe)
-      el.removeEventListener('wheel', roda)
-      window.removeEventListener('keydown', tecla)
-    }
-  }, [gl, rastro, conforto, construindo, naLuneta, noFarol])
-
-  // Mudou a distância nas preferências: a câmera vai até ela (a roda e a pinça seguem valendo).
-  useEffect(
-    () =>
-      conforto.subscribe((s, antes) => {
-        if (s.conforto.distancia !== antes.conforto.distancia)
-          distanciaPedida.current = METROS_DA_DISTANCIA[s.conforto.distancia]
-      }),
-    [conforto],
-  )
-
-  // Uma vez, se a pessoa ainda não mexeu na câmera: o Zappy conta como.
-  useEffect(() => {
-    if (mexeu.current) return
-    const t = setTimeout(() => {
-      if (mexeu.current) return
-      loja
-        .getState()
-        .dizer(
-          toque
-            ? 'Arraste a tela com um dedo para girar a câmera. Com dois dedos, chegue mais perto ou mais longe.'
-            : 'Arraste a tela com o mouse, com qualquer botão, para girar a câmera. A rodinha chega mais perto ou mais longe.',
-        )
-      mexeu.current = true
-      gravarDica()
-    }, C.dicaDepoisDeMs)
-    return () => clearTimeout(t)
-  }, [loja, toque])
-
+  const { distancia, distanciaPedida, semMexer, volta, mexeu, arrastandoAgora } =
+    useEntradaDaCamera()
+  const enquadrar = useCameraEspecial(dentro, menosMovimento)
   useFrame((_, dt) => {
-    // Uma única dona da câmera por quadro. O Construir cuida do alvo, controles e suavização.
-    if (loja.getState().painelAberto === PAINEL_DE_CONSTRUIR) return
-    // A cena da subida de posto (N02): a câmera mostra a ilha, a ponte e a travessia.
-    const cena = lojaDaChegada(loja).getState()
-    const antesC = antesDaChegada.current
-    if (cena.ilha !== null && camera instanceof PerspectiveCamera) {
-      if (!antesC.ativa || antesC.ilha !== cena.ilha) {
-        if (!antesC.ativa) {
-          antesC.posicao.copy(camera.position)
-          antesC.giro.copy(camera.quaternion)
-        }
-        antesC.ativa = true
-        antesC.ilha = cena.ilha
-        const ilha = ILHAS.find((i) => i.id === cena.ilha)
-        antesC.palco = ilha ? palcoDaChegada(ilha) : null
-      }
-      if (antesC.palco) {
-        const v = vistaDaChegada(antesC.palco, cena.tempo, cena.menosMovimento)
-        camera.position.set(v.posicao.x, v.posicao.y, v.posicao.z)
-        camera.lookAt(v.alvo.x, v.alvo.y, v.alvo.z)
-        return
-      }
-    }
-    if (antesC.ativa && cena.ilha === null && camera instanceof PerspectiveCamera) {
-      antesC.ativa = false
-      antesC.ilha = null
-      camera.position.copy(antesC.posicao)
-      camera.quaternion.copy(antesC.giro)
-      return
-    }
-    const final = farol.getState()
-    const antesF = antesDoFarol.current
-    if (final.etapa !== 'fora' && !antesF.ativa && camera instanceof PerspectiveCamera) {
-      antesF.ativa = true
-      antesF.posicao.copy(camera.position)
-      antesF.giro.copy(camera.quaternion)
-      antesF.campo = camera.fov
-      antesF.giroDoCorpo = rastro.giro
-    }
-    if (
-      final.etapa !== 'fora' &&
-      final.etapa !== 'carregando' &&
-      camera instanceof PerspectiveCamera
-    ) {
-      if ((final.etapa === 'fachos' || final.etapa === 'fim') && final.varanda) {
-        const vista = panoramaDoFinal
-        const p = final.menosMovimento ? 1 : Math.min(1, final.tempo / SEGUNDOS_DA_VISTA)
-        const k = p * p * (3 - 2 * p)
-        camera.position.set(
-          final.varanda.x + (vista.x - final.varanda.x) * k,
-          final.varanda.y + 1.8 + (vista.y - final.varanda.y - 1.8) * k,
-          final.varanda.z + (vista.z - final.varanda.z) * k,
-        )
-        // Mira abaixo do anel para deixar as seis ilhas acima do painel de fala.
-        camera.lookAt(0, -55 * k, 0)
-      } else if (galeriaAberta(loja.getState().salvamento) && !loja.getState().visita) {
-        // O modo livre (fase4-12): a câmera da galeria acompanha o lado da sala onde ela está.
-        const lado = Math.atan2(rastro.z - ALTO_DO_FAROL.z, rastro.x - ALTO_DO_FAROL.x)
-        const g = antesF.galeria
-        g.angulo =
-          g.angulo === null || menosMovimento
-            ? lado
-            : suavizarAngulo(g.angulo, lado, CAMERA_DA_GALERIA.rapidez, Math.min(dt, 0.1))
-        const vista = cameraDaGaleria(g.angulo)
-        camera.position.set(
-          ALTO_DO_FAROL.x + vista.posicao.x,
-          ALTO_DO_FAROL.y + vista.posicao.y,
-          ALTO_DO_FAROL.z + vista.posicao.z,
-        )
-        camera.lookAt(
-          ALTO_DO_FAROL.x + vista.alvo.x,
-          ALTO_DO_FAROL.y + vista.alvo.y,
-          ALTO_DO_FAROL.z + vista.alvo.z,
-        )
-        rastro.giro = vista.giro
-      } else {
-        camera.position.set(ALTO_DO_FAROL.x + 2, ALTO_DO_FAROL.y + 2.8, ALTO_DO_FAROL.z + 2.7)
-        camera.lookAt(ALTO_DO_FAROL.x - 0.7, ALTO_DO_FAROL.y + 1.3, ALTO_DO_FAROL.z - 1.2)
-        rastro.giro = Math.atan2(2.7, 3.9)
-      }
-      camera.fov =
-        final.etapa === 'sala' || final.etapa === 'pagina'
-          ? campoDaSala(tamanho.width / tamanho.height)
-          : (PERFIS_DE_CAMERA.farol.campoDeVisao ?? 65)
-      camera.updateProjectionMatrix()
-      return
-    }
-    if (antesF.ativa && final.etapa === 'fora' && camera instanceof PerspectiveCamera) {
-      antesF.ativa = false
-      antesF.galeria.angulo = null
-      camera.position.copy(antesF.posicao)
-      camera.quaternion.copy(antesF.giro)
-      camera.fov = antesF.campo
-      rastro.giro = antesF.giroDoCorpo
-      camera.updateProjectionMatrix()
-      return
-    }
-    // A luneta do mirante das Nuvens (fase4-07) escreve a vista dela enquanto está aberta.
-    const mira = loja.getState().painelAberto === PAINEL_DAS_ESTRELAS ? movimento.mira : null
-    const perfilAtual = perfilDaVez({
-      barco: movimento.modo === 'barco',
-      balao: movimento.modo === 'balao',
-      mergulho: movimento.modo === 'mergulho',
-      luneta: loja.getState().painelAberto === PAINEL_DA_LUNETA || mira !== null,
-      conversa: loja.getState().painelAberto !== null && pedidos.conversa !== null,
-      dentroDeCasa: dentro,
-      correndoPercurso: movimento.corrida !== null,
-      escorregando: movimento.modo === 'escorregar',
-    })
-    const antesL = antesDaLuneta.current
-    if (perfilAtual === 'luneta' && camera instanceof PerspectiveCamera) {
-      if (!antesL.ativa) {
-        antesL.ativa = true
-        antesL.posicao.copy(camera.position)
-        antesL.giro.copy(camera.quaternion)
-        antesL.campo = camera.fov
-      }
-      // Corte para a vista óptica, sem viajar através do mundo ou mexer no rastro do corpo.
-      const v = mira ?? vista
-      camera.position.set(v.posicao.x, v.posicao.y, v.posicao.z)
-      camera.lookAt(v.alvo.x, v.alvo.y, v.alvo.z)
-      camera.fov += (v.campo - camera.fov) * (menosMovimento ? 1 : 1 - Math.exp(-dt * 10))
-      camera.updateProjectionMatrix()
-      return
-    }
-    if (antesL.ativa && camera instanceof PerspectiveCamera) {
-      antesL.ativa = false
-      camera.position.copy(antesL.posicao)
-      camera.quaternion.copy(antesL.giro)
-      camera.fov = antesL.campo
-      camera.updateProjectionMatrix()
-      return
-    }
+    const perfilAtual = enquadrar(dt)
+    if (perfilAtual === null) return
     // O analógico direito do controle físico gira e inclina, como arrastar.
     const prefs = conforto.getState().conforto
     semMexer.current += dt
