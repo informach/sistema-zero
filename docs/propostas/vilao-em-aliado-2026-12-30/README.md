@@ -1,6 +1,8 @@
 # Transformando o vilão em aliado: atividades e tecnologia, proposta (30/12/2026)
 
-Aguarda aprovação. Nada desta pasta está no aplicativo ainda.
+A primeira ferramenta implementada é **Criar um jogo**, com 18 jogos e 85 assuntos. Ela fica desligada até a equipe escolher um curso no Admin, abrir **Ferramentas**, ligar e salvar. Confira primeiro em curso de teste. Na Família, abra o curso e use **Abrir** acima das aulas. O mapa da aula 1 fornece os assuntos apenas para a primeira ficha. O convite da pergunta 2 só aparece se uma aula publicada recolher a habilidade. A aula atual ainda não a recolhe. As demais ferramentas e as telas de atividades prontas abaixo são propostas.
+
+Para revisar os desenhos e as histórias sem abrir o curso, rode na raiz `bun --no-env-file packages/familia/scripts/revisao-jogos.ts revisao.html` e abra o arquivo. O [pedido de implementação](PROMPT-CODEX-criar-um-jogo.md) inclui as quatro regras adicionais na seção 11.
 
 O que foi pedido: refazer o curso para valer o preço pago, com aulas melhores, atividades em que a pessoa faz alguma coisa e a nossa
 tecnologia ajudando em casa. A segunda versão reviu cada atividade e cada ferramenta. Esta é a **terceira**, e ela corrige o foco.

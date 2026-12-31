@@ -1,6 +1,11 @@
 import { expect, test } from 'bun:test'
 import { confirmedFamilyInterests } from '@sistemazero/core/learning'
-import { changeState, initialState, withMap } from '../../src/application/learning/course-tools'
+import {
+  CourseToolService,
+  changeState,
+  initialState,
+  withMap,
+} from '../../src/application/learning/course-tools'
 
 test('mapa vale só para a primeira ficha e a ferramenta não substitui respostas', () => {
   const legacy = confirmedFamilyInterests({ ed: 7, passo: 2, tema: 7, segundo: 0, usos: 1 })
@@ -75,4 +80,39 @@ test('3. Mapa marcado prevalece só na primeira ficha. Mapa vazio recupera a esc
   expect(withMap(state, []).children.map((x) => x.answers.assunto)).toEqual([[6], [0]])
   changeState(state, { action: 'remove', child: state.children[0]!.id }, '6')
   expect(withMap(state, [1]).children[0]!.answers.assunto).toEqual([0])
+})
+
+test('Sem curso, com perfil infantil ou em outra conta não se chega à ficha', async () => {
+  let mode = 'study',
+    owner = 'm',
+    active = true
+  let reads = 0
+  const auth = {
+    course: async () => ({
+      mode,
+      context: { kind: 'adult_account', accountId: owner },
+      course: { courseTools: { enabled: active ? ['jogo'] : [] } },
+      assertCurrent() {},
+    }),
+  }
+  const service = new CourseToolService(auth as never, {} as never, {
+    access: async () => {
+      reads++
+      return ficha()
+    },
+  })
+  const enter = (userId = 'm') =>
+    service.access({ actor: { userId, accountId: 'm' } } as never, 'teste')
+  await expect(enter('filho')).rejects.toThrow()
+  mode = 'preview'
+  await expect(enter()).rejects.toThrow()
+  mode = 'study'
+  owner = 'outro'
+  await expect(enter()).rejects.toThrow()
+  owner = 'm'
+  active = false
+  await expect(enter()).rejects.toThrow()
+  expect(reads).toBe(0)
+  active = true
+  expect((await enter()).children.length).toBe(1)
 })

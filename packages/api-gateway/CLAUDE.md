@@ -1475,3 +1475,7 @@ os tombstones privados activity-demo-private, que precisam impedir PUT tardio.
 - Rotas `auth-support-children` (GET) e `auth-support-child-view` (POST); a entrada é controle
   permitido em leitura no `impersonation-write` (a sessão que ela emite é sempre de leitura).
 - Desenho e texto aprovado: `docs/propostas/sistema-zero-familia-2026-12-03/suporte-na-crianca-2026-12-08.md`.
+
+## Ferramentas de curso na Família
+
+A rota de ferramentas em /members/courses/:slug/tools aceita leitura e atualização só pelo fluxo de adulto. Mantenha a política de recusa infantil e o teste kids-access-policy. Não ponha nome nem respostas no endereço ou em métricas.

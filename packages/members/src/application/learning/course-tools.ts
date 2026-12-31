@@ -136,7 +136,12 @@ export class CourseToolService {
         Object.keys(cmd.data).some((x) => !keys.includes(x as Info))
       )
         invalid()
-    } else if (!course.courseTools?.enabled.includes('jogo')) throw new CourseNotFoundError()
+    } else if (
+      !course.courseTools?.enabled.length ||
+      ((cmd?.action === 'save' || cmd?.action === 'drop') &&
+        !course.courseTools.enabled.includes('jogo'))
+    )
+      throw new CourseNotFoundError()
     access.assertCurrent()
     const state = await this.store.access(context, course.id, cmd)
     access.assertCurrent()

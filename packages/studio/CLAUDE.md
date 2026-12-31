@@ -7443,3 +7443,7 @@ Lumis do Arquipélago, que mora no member-shell (`components/arquipelago-rotina/
 morar aqui como `./lumi-editor` e saiu no mesmo dia: o Estúdio não depende de pacote de jogo
 (`@sistemazero/arquipelago-contracts` saiu das dependências). Ferramenta de jogo que precisar de
 Blockly fica na plataforma e pede só o visual por esta entrada.
+
+## Ferramentas de curso na Família
+
+A extensão training-game mantém o conjunto essencial de 16 blocos. As opções extras ficam no catálogo, paleta e exemplos. Para atualizar o motor isolado da Família, rode bun --no-env-file run --cwd packages/studio gen:family-training na raiz. Verifique check:family-training e __tests__/familia.test.js. Conserve a leitura das partidas anteriores ao evoluir a definição. Nenhum projeto comum deve receber arte ou mudanças de regra da Família.

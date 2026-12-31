@@ -1,6 +1,10 @@
 # Onde, quando e como usar cada atividade e cada ferramenta
 
-Guia de **Transformando o vilão em aliado**. Serve para quem grava, para quem programa e para quem atende a família. As telas estão na [proposta](../../../propostas/vilao-em-aliado-2026-12-30/README.md), que **aguarda aprovação**: nada daqui mudou no aplicativo ainda.
+Guia de **Transformando o vilão em aliado**. Serve para quem grava, para quem programa e para quem atende a família. As telas estão na [proposta](../../../propostas/vilao-em-aliado-2026-12-30/README.md).
+
+A primeira ferramenta implementada é **Criar um jogo**, com 18 jogos e 85 assuntos. Ela fica desligada até a equipe escolher um curso no Admin, abrir **Ferramentas**, ligar e salvar. Confira primeiro em curso de teste. Na Família, abra o curso e use **Abrir** acima das aulas. O mapa da aula 1 fornece os assuntos apenas para a primeira ficha. O convite da pergunta 2 só aparece se uma aula publicada recolher a habilidade. A aula atual ainda não a recolhe. As demais ferramentas e as telas de atividades prontas abaixo são propostas.
+
+Para ampliar o catálogo, cadastre a ferramenta em tools no core e crie sua tela na Família. Uma informação precisa de nome em infoNames e validação em answersSchema. Uma atividade pronta entra em readyActivities com as chaves que recolhe e ganha uma tela em platform-activity.tsx do member-shell.
 
 Este arquivo é gerado por `docs/propostas/vilao-em-aliado-2026-12-30/gen/documento.mjs`, a partir de `gen/ferramentas.mjs`. Para mudar um texto, mude lá e rode de novo. O gerador confere se as deixas continuam iguais às dos roteiros.
 
