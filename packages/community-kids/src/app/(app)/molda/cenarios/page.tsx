@@ -21,7 +21,7 @@ export default async function CenariosPage() {
   const [session, acesso, gam] = await Promise.all([
     getSession(),
     checkCenariosAccessReadonly().catch(() => null),
-    getGamificationReadonly().catch(() => null),
+    getGamificationReadonly({ withRanking: true }).catch(() => null),
   ])
   if (acesso?.status !== 200 || acesso.body?.aberto !== true) notFound()
   // As faixas de ferramentas seguem as ferramentas da faixa etária, como no Molda; a equipe tem
