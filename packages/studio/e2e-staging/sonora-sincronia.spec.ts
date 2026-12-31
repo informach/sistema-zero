@@ -13,7 +13,7 @@ import {
 
 // Somente contas de QA da staging, sem dados pessoais no relatório.
 const i = 0
-for (const faixa of ['normal', 'lenta', 'antes', 'depois', 'durante'])
+for (const faixa of ['lenta', 'outra', 'normal', 'antes', 'depois', 'durante'])
   test(`Sonora ${faixa}`, async ({ browser }) => {
     const contas = lerContas()
     if (
@@ -116,19 +116,20 @@ for (const faixa of ['normal', 'lenta', 'antes', 'depois', 'durante'])
       })
       let chegou = false
       let original = 0
-      const comAtraso = faixa === 'lenta' || faixa === 'durante'
+      const antecipada = faixa === 'lenta' || faixa === 'outra'
+      const comAtraso = antecipada || faixa === 'durante'
       if (faixa !== 'normal')
         await p.route(
           '**/api/criacoes/livres/sonora/*/confirmar',
           async (rota) => {
-            if (faixa !== 'antes' && faixa !== 'lenta') {
+            if (faixa !== 'antes' && !antecipada) {
               const r = await rota.fetch({ timeout: 20000, maxRetries: 0 })
               original = r.status()
               if (original !== 200) return rota.fulfill({ response: r })
             }
             chegou = true
-            if (comAtraso) await Promise.race([espera, new Promise((ok) => setTimeout(ok, 11000))])
-            if (faixa === 'lenta') return rota.continue()
+            if (comAtraso) await Promise.race([espera, new Promise((ok) => setTimeout(ok, 14500))])
+            if (antecipada) return rota.continue()
             // Somente este navegador de teste recebe um erro simulado, antes ou depois da gravação.
             return rota.fulfill({
               status: 503,
@@ -148,13 +149,25 @@ for (const faixa of ['normal', 'lenta', 'antes', 'depois', 'durante'])
         try {
           await expect.poll(() => chegou, { timeout: 20000 }).toBeTruthy()
           const [musica] = await ver()
-          if (faixa === 'lenta') {
+          if (antecipada) {
             const contexto = await browser.newContext({
               storageState: { cookies: await p.context().cookies(), origins: [] },
             })
             precoce = await contexto.newPage()
             await precoce.goto(`${contas.kids}/sonora?musica=${encodeURIComponent(musica.id)}`)
-            await precoce.waitForTimeout(2400)
+            etapa = 'aviso de espera'
+            const recado = precoce
+              .getByText('Ainda não encontrei esta música', { exact: true })
+              .first()
+            await recado.waitFor({ timeout: 7500 })
+            expect(musica.pendente).toBe(true)
+            expect(
+              await precoce.getByText('Esta música não está mais aqui', { exact: true }).count(),
+            ).toBe(0)
+            expect(
+              await precoce.getByRole('button', { name: 'Ouvir o recado' }).first().isVisible(),
+            ).toBe(true)
+            expect(await precoce.getByRole('button', { name: /^Fazer música/ }).count()).toBe(0)
             registro('precoce', {
               pendente: musica.pendente,
               abriu: await precoce.locator('.sonora[data-band]').first().isVisible(),
@@ -163,7 +176,30 @@ for (const faixa of ['normal', 'lenta', 'antes', 'depois', 'durante'])
                 .first()
                 .isVisible(),
             })
-            await precoce.screenshot({ path: `${RAIZ}/espera-faisca.png`, animations: 'disabled' })
+            if (faixa === 'lenta') {
+              for (const width of [1440, 390]) {
+                await precoce.setViewportSize({ width, height: width === 390 ? 844 : 900 })
+                await precoce.waitForTimeout(200)
+                expect(
+                  await precoce.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+                ).toBeTruthy()
+                await precoce.screenshot({
+                  path: RAIZ + (width === 390 ? '/espera-celular.png' : '/espera-faisca.png'),
+                  animations: 'disabled',
+                })
+              }
+            } else {
+              etapa = 'sair do aviso'
+              await precoce
+                .getByRole('button', { name: /Ver minhas músicas/i })
+                .first()
+                .click({ timeout: 3800 })
+              await precoce
+                .getByRole('button', { name: /^Fazer música/ })
+                .first()
+                .click({ timeout: 4000 })
+              await precoce.locator('.sonora[data-band]').first().waitFor({ timeout: 5000 })
+            }
           } else {
             await p
               .getByRole('button', { name: /^Efeitos, casa 2,/ })
@@ -206,46 +242,71 @@ for (const faixa of ['normal', 'lenta', 'antes', 'depois', 'durante'])
       if (['antes', 'depois', 'durante'].includes(faixa)) expect(rede).toContain(503)
       await editor.screenshot({ path: `${RAIZ}/${faixa}-salvo.png`, animations: 'disabled' })
       if (precoce) {
-        etapa = 'galeria após a confirmação'
         const pagina = precoce
-        await expect
-          .poll(
-            async () =>
-              (await pagina.evaluate(ler)).some(
-                (x: { id: string; rev: number }) => x.id === alvo.id && x.rev === alvo.rev,
-              ),
-            { timeout: 34000, intervals: [800] },
-          )
-          .toBe(true)
-        await pagina.waitForTimeout(350)
-        const aviso = pagina.getByText('Esta música não está mais aqui', { exact: true }).first()
-        await pagina.screenshot({ path: `${RAIZ}/aviso-faisca.png`, animations: 'disabled' })
-        registro('linkAberto', {
-          baixada: true,
-          aviso: await aviso.isVisible(),
-          abriuSozinho: await precoce.locator('.sonora[data-band]').first().isVisible(),
-        })
-        if (await aviso.isVisible()) {
-          await pagina
-            .getByRole('button', { name: /Ver minhas músicas/i })
-            .first()
-            .click({ timeout: 4000 })
-          await pagina
-            .getByRole('button', { name: /Continuar/i })
-            .first()
-            .waitFor({ timeout: 4800 })
-          await pagina.screenshot({ path: `${RAIZ}/galeria-faisca.png`, animations: 'disabled' })
-          await pagina
-            .getByRole('button', { name: /Continuar/i })
-            .first()
-            .click({ timeout: 4800 })
+        if (faixa === 'lenta') {
+          etapa = 'aguardar a releitura automática'
+          const continuar = pagina.getByRole('button', { name: 'Continuar', exact: true }).first()
+          await continuar.waitFor({ timeout: 36000 })
+          const recebidas = await pagina.evaluate(ler)
+          expect(recebidas.length).toBe(1)
+          expect(recebidas[0].musica).toEqual(alvo.musica)
+          expect(recebidas[0].rev).toBe(alvo.rev)
+          expect(
+            await pagina.getByText('Ainda não encontrei esta música', { exact: true }).count(),
+          ).toBe(0)
+          expect(
+            await pagina.getByText('Esta música não está mais aqui', { exact: true }).count(),
+          ).toBe(0)
+          expect(await pagina.locator('.sonora[data-band]').count()).toBe(0)
+          for (const width of [390, 1440]) {
+            await pagina.setViewportSize({ width, height: width === 390 ? 844 : 900 })
+            await pagina.waitForTimeout(240)
+            expect(
+              await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+            ).toBeTruthy()
+            await pagina.screenshot({
+              path: RAIZ + (width === 390 ? '/galeria-celular.png' : '/galeria-faisca.png'),
+              animations: 'disabled',
+            })
+          }
+          registro('linkAberto', {
+            baixada: true,
+            aviso: false,
+            abriuSozinho: false,
+            larguras: [390, 1440],
+          })
+          etapa = 'continuar sem recarregar'
+          await continuar.click({ timeout: 5000 })
           await pagina
             .getByRole('button', { name: /^Efeitos, casa 1,.*Pulo/i })
             .first()
             .waitFor({ timeout: 8500 })
+          await pagina
+            .locator('.sonora[data-band]')
+            .first()
+            .screenshot({ path: `${RAIZ}/aberta-faisca.png`, animations: 'disabled' })
           registro('retomada', { pulo: true })
+        } else {
+          etapa = 'respeitar a escolha da criança'
+          await pagina.waitForTimeout(13200)
+          expect(await pagina.locator('.sonora[data-band]').first().isVisible()).toBe(true)
+          expect(
+            await pagina.getByRole('button', { name: /^Efeitos, casa 1,.*Pulo/i }).count(),
+          ).toBe(0)
+          await pagina
+            .getByRole('button', { name: 'Voltar para Minhas músicas' })
+            .first()
+            .click({ timeout: 4500 })
+          await pagina
+            .getByRole('button', { name: 'Continuar', exact: true })
+            .first()
+            .waitFor({ timeout: 16000 })
+          expect(
+            await pagina.getByText('Ainda não encontrei esta música', { exact: true }).count(),
+          ).toBe(0)
+          registro('semInterrupcao', { ok: true })
         }
-        await precoce.context().close()
+        await pagina.context().close()
       }
       etapa = 'sem cópia local'
       const c = await browser.newContext({
