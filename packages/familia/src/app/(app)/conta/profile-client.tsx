@@ -13,6 +13,7 @@ import { ContaGaveta } from '@/components/familia/account/conta-gaveta'
 import { apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import type { UserView } from '@/lib/types'
+import { useInterativo } from '@/lib/use-interativo'
 
 const ProfileSchema = z.object({
   firstName: z.string().trim().min(1, 'Informe seu nome.').max(100, 'Use até 100 caracteres.'),
@@ -65,6 +66,7 @@ export function PersonalDataSection({
   // pode vir com DDI/formato livre → normaliza e exibe com a máscara BR.
   const [phone, setPhone] = useState(formatTelefone(brLocalDigits(user.phone ?? '')))
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const pronto = useInterativo()
   const [saving, setSaving] = useState(false)
 
   async function onSubmit(e: React.FormEvent) {
@@ -123,7 +125,7 @@ export function PersonalDataSection({
         <div className="grid gap-4 @min-[34rem]:grid-cols-3">
           <ProfileField id="firstName" label="Nome" error={errors.firstName}>
             <Input
-              disabled={readOnly || saving}
+              disabled={!pronto || readOnly || saving}
               id="firstName"
               autoComplete="given-name"
               value={firstName}
@@ -133,7 +135,7 @@ export function PersonalDataSection({
           </ProfileField>
           <ProfileField id="lastName" label="Sobrenome" error={errors.lastName}>
             <Input
-              disabled={readOnly || saving}
+              disabled={!pronto || readOnly || saving}
               id="lastName"
               autoComplete="family-name"
               value={lastName}
@@ -143,7 +145,7 @@ export function PersonalDataSection({
           </ProfileField>
           <ProfileField id="phone" label="Telefone" error={errors.phone}>
             <Input
-              disabled={readOnly || saving}
+              disabled={!pronto || readOnly || saving}
               id="phone"
               type="tel"
               inputMode="tel"
@@ -186,25 +188,17 @@ export function PersonalDataSection({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="min-w-0 flex-1 basis-[18rem] text-[0.85rem] text-muted-foreground">
             {apelido ? `Seu apelido público é “${apelido}”. ` : ''}
-            <button
-              type="button"
+            <a
+              href="#conteudo-identidade"
               aria-controls="identidade"
-              onClick={() => {
-                const alvo = document.getElementById('identidade')
-                if (alvo instanceof HTMLDetailsElement) {
-                  alvo.open = true
-                  alvo.querySelector('summary')?.focus({ preventScroll: true })
-                  alvo.scrollIntoView({ block: 'start' })
-                }
-              }}
               className="sz-link min-h-11 text-left"
             >
               Ver o que aparece na Comunidade
-            </button>
+            </a>
           </p>
           {!readOnly ? (
-            <button type="submit" disabled={saving} className="sz-btn min-h-11">
-              {saving ? 'Salvando…' : 'Salvar dados'}
+            <button type="submit" disabled={!pronto || saving} className="sz-btn min-h-11">
+              {!pronto ? 'Preparando…' : saving ? 'Salvando…' : 'Salvar dados'}
             </button>
           ) : null}
         </div>
@@ -240,6 +234,7 @@ export function PasswordSection({
   const [newPassword, setNewPassword] = useState('')
   const [confirm, setConfirm] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const pronto = useInterativo()
   const [saving, setSaving] = useState(false)
 
   async function onSubmit(e: React.FormEvent) {
@@ -321,7 +316,7 @@ export function PasswordSection({
           className={cn('max-w-[26rem]', PASSWORD_CONTROL)}
         >
           <PasswordInput
-            disabled={saving}
+            disabled={!pronto || saving}
             id="currentPassword"
             autoComplete="current-password"
             value={currentPassword}
@@ -337,7 +332,7 @@ export function PasswordSection({
             className={PASSWORD_CONTROL}
           >
             <PasswordInput
-              disabled={saving}
+              disabled={!pronto || saving}
               id="newPassword"
               autoComplete="new-password"
               value={newPassword}
@@ -351,7 +346,7 @@ export function PasswordSection({
             className={PASSWORD_CONTROL}
           >
             <PasswordInput
-              disabled={saving}
+              disabled={!pronto || saving}
               id="confirm"
               autoComplete="new-password"
               value={confirm}
@@ -370,7 +365,7 @@ export function PasswordSection({
           </a>
           .
         </p>
-        <button type="submit" disabled={saving} className="sz-btn min-h-11 self-start">
+        <button type="submit" disabled={!pronto || saving} className="sz-btn min-h-11 self-start">
           {saving ? <Spinner /> : null}
           Alterar senha
         </button>

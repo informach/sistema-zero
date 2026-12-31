@@ -8,7 +8,15 @@ import { LoginForm } from './login-form'
  * `tests/mesa-entrada-browser.mjs` monta esta mesma tela). Mesa da família, lote 7 (prancha
  * `Login`): o sobretítulo, a frase e os três itens reais na coluna marinha.
  */
-export function LoginTela({ next, notice }: { next: string | null; notice?: ReactNode }) {
+export function LoginTela({
+  next,
+  notice,
+  codigo,
+}: {
+  next: string | null
+  notice?: ReactNode
+  codigo?: boolean
+}) {
   return (
     <AuthSplitShell
       aside={
@@ -25,7 +33,7 @@ export function LoginTela({ next, notice }: { next: string | null; notice?: Reac
         />
       }
     >
-      <LoginForm next={next} notice={notice} />
+      <LoginForm codigo={codigo} next={next} notice={notice} />
     </AuthSplitShell>
   )
 }

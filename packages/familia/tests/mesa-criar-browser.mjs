@@ -167,7 +167,7 @@ await runFamiliaComponentBrowser(
           const avulso = ['criar-avulso', 'criar-helena'].includes(nome)
           const ferramentas = main.getByRole('region', { name: 'Ferramentas' })
           assert.equal(await ferramentas.getByRole('button').count(), avulso ? 2 : 6)
-          for (const img of await ferramentas.locator('img').all())
+          for (const img of await ferramentas.locator('img:visible').all())
             await img.evaluate((img) => img.decode())
           for (const [app, href] of [
             ['Sonora', '/sonora'],
@@ -287,10 +287,22 @@ await runFamiliaComponentBrowser(
             assert.equal(await main.getByText(/^Nenhum |Nada criado/).count(), 0)
           }
           if (nome === 'criar-fechado') {
-            assert.equal(await main.getByText('O uso livre faz parte da assinatura.').count(), 3)
-            await main.getByText(/precisa liberar blocos/).waitFor()
+            assert.equal(
+              await main
+                .getByText('O uso livre faz parte da assinatura.')
+                .filter({ visible: true })
+                .count(),
+              3,
+            )
+            await main
+              .getByText(/precisa liberar blocos/)
+              .filter({ visible: true })
+              .waitFor()
             await main.getByRole('link', { name: 'Abrir o Mural do meu curso' }).waitFor()
-            await main.getByText('Falta o que você criou no Molda.').waitFor()
+            await main
+              .getByText('Falta o que você criou no Molda.')
+              .filter({ visible: true })
+              .waitFor()
           }
         }
 

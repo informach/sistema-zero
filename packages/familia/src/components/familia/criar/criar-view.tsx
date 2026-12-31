@@ -173,6 +173,7 @@ export function CriarView({
             </p>
           </div>
           <Janela
+            imediata
             titulo="Ferramentas da assinatura"
             ampla
             classe="sz-btn-outline min-h-11"
@@ -204,6 +205,7 @@ export function CriarView({
           </Link>
           {dados.experimentos && (!falhaGeral || comCriancas) ? (
             <Janela
+              imediata
               titulo="Atividades das bibliotecas"
               classe={`${classe} sz-parte-familia`}
               botao={
@@ -225,6 +227,7 @@ export function CriarView({
           ) : null}
           {mural && dados.mural ? (
             <Janela
+              imediata
               ampla
               titulo="Jogos publicados"
               classe={`${classe} sz-parte-comunidade`}

@@ -31,6 +31,7 @@ import {
 } from '@/components/familia/account/como-prefiro-usar'
 import { cn } from '@/lib/cn'
 import type { boasVindasCurso } from '@/lib/entrada-curso'
+import { useInterativo } from '@/lib/use-interativo'
 import { type OrigemDaEdicao, proximoPasso, voltaDaEdicao } from '@/lib/welcome-next'
 import { WELCOME_PURPOSE_LABELS } from '@/lib/welcome-purposes'
 
@@ -165,6 +166,7 @@ export function WelcomeClient({
     aplicarPreferenciasDeUso(proximas)
   }
   const [errors, setErrors] = useState<Errors>({})
+  const pronto = useInterativo()
   const [busy, setBusy] = useState(false)
   const [avisoDasPreferencias, setAvisoDasPreferencias] = useState(false)
 
@@ -266,7 +268,7 @@ export function WelcomeClient({
           <button
             type="button"
             className="sz-btn-outline min-h-11"
-            disabled={busy}
+            disabled={!pronto || busy}
             onClick={() => tentar((n) => n + 1)}
           >
             Tentar de novo
@@ -277,7 +279,7 @@ export function WelcomeClient({
           opcoes={PREFERENCIAS}
           valores={prefs}
           onChange={trocarPreferencia}
-          disabled={busy}
+          disabled={!pronto || busy}
           variante="caixas"
         />
       )}
@@ -344,7 +346,7 @@ export function WelcomeClient({
             <input
               id={`${ids}-firstName`}
               required
-              readOnly={busy}
+              readOnly={!pronto || busy}
               value={firstName}
               autoComplete="given-name"
               maxLength={100}
@@ -362,7 +364,7 @@ export function WelcomeClient({
             <input
               id={`${ids}-lastName`}
               required
-              readOnly={busy}
+              readOnly={!pronto || busy}
               value={lastName}
               autoComplete="family-name"
               maxLength={100}
@@ -382,7 +384,7 @@ export function WelcomeClient({
             <input
               id={`${ids}-nickname`}
               required
-              readOnly={busy}
+              readOnly={!pronto || busy}
               value={nickname}
               autoComplete="nickname"
               placeholder="Ex. Lua Azul"
@@ -443,7 +445,7 @@ export function WelcomeClient({
                   )}
                 >
                   <input
-                    disabled={busy}
+                    disabled={!pronto || busy}
                     type="checkbox"
                     name={`${ids}-purpose`}
                     value={value}
@@ -498,7 +500,7 @@ export function WelcomeClient({
                     className="size-5 shrink-0 accent-(--parte-conta)"
                     name={`${ids}-quando`}
                     checked={later === depois}
-                    disabled={busy}
+                    disabled={!pronto || busy}
                     onChange={() => setLater(depois)}
                   />
                   {depois ? 'Mais tarde, quero começar por mim' : 'Agora'}
@@ -547,11 +549,11 @@ export function WelcomeClient({
           </div>
           <button
             type="submit"
-            disabled={busy}
+            disabled={!pronto || busy}
             aria-busy={busy || undefined}
             className="sz-btn ml-auto min-h-[3rem] max-w-full whitespace-normal px-5 text-center text-[1.05rem] max-sm:w-full"
           >
-            {busy ? 'Salvando…' : acao}
+            {!pronto ? 'Preparando…' : busy ? 'Salvando…' : acao}
           </button>
         </div>
       </div>
