@@ -10,7 +10,7 @@ import type { objetosDaIlha } from '../ilhas/objetos'
 import { type abrirLivro, ponteAberta } from '../jornada'
 import * as A from '../motor'
 import { montarRecantos } from '../recantos'
-import { pincel2D } from '../recursos/canvas'
+import { pincel2D, texturaDeCor } from '../recursos/canvas'
 import { pomar } from '../regras/entorno'
 import type { abrirSinais } from '../sinais'
 import { montarAgua, prepararFundos } from '../superficie'
@@ -245,8 +245,7 @@ export function prepararTrilha({
         q.lineWidth = 5
         q.strokeText(text, symbol ? 169 : 128, 113)
       }
-      const t = new T.CanvasTexture(c)
-      t.colorSpace = T.SRGBColorSpace
+      const t = texturaDeCor(c)
       if (symbol) {
         const im = new Image()
         im.onload = () => {

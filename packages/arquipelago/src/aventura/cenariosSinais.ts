@@ -10,7 +10,7 @@ import type {
   Solido,
   Terreno,
 } from './contratos'
-import { pincel2D } from './recursos/canvas'
+import { pincel2D, texturaDeCor } from './recursos/canvas'
 import type { Sinais } from './sinais'
 import { lugares, modelo } from './sinais'
 
@@ -98,8 +98,7 @@ function tecido() {
   canvas.width = 256
   canvas.height = 176
   const ctx = pincel2D(canvas)
-  const map = new T.CanvasTexture(canvas)
-  map.colorSpace = T.SRGBColorSpace
+  const map = texturaDeCor(canvas)
   const material = new T.MeshBasicMaterial({ map, side: T.DoubleSide })
   function pintar({ cor, simbolo }: NonNullable<Sinais['bandeira']>) {
     ctx.fillStyle = '#' + tintas[cor]!.toString(16).padStart(6, '0')
@@ -168,7 +167,7 @@ export function montarSinais({
   pincel.fillStyle = brilho
   pincel.fillRect(0, 0, 64, 64)
   const aura = new T.SpriteMaterial({
-    map: new T.CanvasTexture(halo),
+    map: texturaDeCor(halo),
     depthWrite: false,
     blending: T.AdditiveBlending,
   })
