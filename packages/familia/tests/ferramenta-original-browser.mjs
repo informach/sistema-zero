@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 
@@ -142,6 +143,19 @@ await runFamiliaComponentBrowser(
       await page.waitForTimeout(500)
       await page.screenshot({ path: join(artifacts, `meu-computador-programa-${largura}.png`) })
     }
+    // Uma música nova usa o Laser do Realizador, com o eco completo inclusive no WAV.
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`${origin}/?ferramenta=sonora`)
+    await page.getByRole('button', { name: 'Nova música', exact: true }).first().click()
+    await page.getByRole('textbox', { name: 'Nome da música' }).fill('Efeitos')
+    await page.getByRole('button', { name: 'Criar', exact: true }).click()
+    await page.getByRole('tab', { name: 'Efeitos', exact: true }).click()
+    assert.equal(await page.getByRole('slider', { name: 'Eco', exact: true }).inputValue(), '15')
+    const [laser] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: 'Baixar efeito WAV' }).click(),
+    ])
+    assert.equal((await stat(await laser.path())).size, 44 + 55566 * 4)
     // Com o Estúdio, a conta guarda. Esta é a foto do cartão do Sonora em Criar.
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`${origin}/?ferramenta=sonora&musica=musica-0&conta=guarda`)

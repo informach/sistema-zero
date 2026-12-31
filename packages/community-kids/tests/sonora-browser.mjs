@@ -301,7 +301,7 @@ async function editarPistas({ novaPagina, origin }) {
 }
 
 // O Laser de uma música salva usa o motor anterior. O de uma nova inclui a cauda do eco.
-async function conferirLaser({ novaPagina, origin }) {
+async function conferirEfeitos({ novaPagina, origin }) {
   for (const [cena, tamanho] of [
     ['guarda', 55566],
     ['mesa', 18081],
@@ -323,7 +323,6 @@ async function conferirLaser({ novaPagina, origin }) {
       await botao(page, 'Criar').click()
     }
     await aba('Efeitos')(page)
-    await page.locator('select[aria-label="Sons desta música"]').selectOption({ label: 'Laser' })
     async function ouvir() {
       await page.evaluate(() => {
         window.previaSonora = null
@@ -332,27 +331,30 @@ async function conferirLaser({ novaPagina, origin }) {
       await page.waitForFunction(() => !!window.previaSonora)
       return page.evaluate(() => window.previaSonora)
     }
-    const antes = await ouvir()
-    assert.equal(antes.length, tamanho)
-    const [arquivo] = await Promise.all([
-      page.waitForEvent('download'),
-      botao(page, 'Baixar efeito').click(),
-    ])
-    const wav = readFileSync(await arquivo.path())
-    assert.equal(wav.length, 44 + tamanho * 4)
-    // O WAV estéreo pode ter um ganho diferente e é quantizado em 16 bits.
-    let aa = 0,
-      ab = 0,
-      bb = 0
-    for (const [i, a] of antes.entries()) {
-      const b = wav.readInt16LE(44 + i * 4)
-      aa += a * a
-      ab += a * b
-      bb += b * b
+    for (const label of ['Laser', 'Pulo', 'Moeda', 'Bolha', 'Estrela', 'Robô', 'Impacto']) {
+      await page.locator('select[aria-label="Sons desta música"]').selectOption({ label })
+      const antes = await ouvir()
+      if (label === 'Laser') assert.equal(antes.length, tamanho)
+      const [arquivo] = await Promise.all([
+        page.waitForEvent('download'),
+        botao(page, 'Baixar efeito').click(),
+      ])
+      const wav = readFileSync(await arquivo.path())
+      assert.equal(wav.length, 44 + antes.length * 4)
+      // O WAV estéreo pode ter um ganho diferente e é quantizado em 16 bits.
+      let aa = 0,
+        ab = 0,
+        bb = 0
+      for (const [i, a] of antes.entries()) {
+        const b = wav.readInt16LE(44 + i * 4)
+        aa += a * a
+        ab += a * b
+        bb += b * b
+      }
+      assert.ok(ab / Math.sqrt(aa * bb) > 0.99999)
+      await botao(page, 'Criar variação').click()
+      assert.deepEqual(await ouvir(), antes, label)
     }
-    assert.ok(ab / Math.sqrt(aa * bb) > 0.99999)
-    await botao(page, 'Criar variação').click()
-    assert.deepEqual(await ouvir(), antes)
     await page.close()
   }
 }
@@ -406,7 +408,7 @@ await runKidsComponentBrowser(
   },
   async (navegador) => {
     if (!so && !soFaixa) {
-      await conferirLaser(navegador)
+      await conferirEfeitos(navegador)
       await guardarNaoPerde(navegador)
       await editarPistas(navegador)
       await duplicarDoZero(navegador)
