@@ -1,11 +1,20 @@
-import { test } from '@playwright/test'
-import { codigoDeAcesso, entrarNaBorda, entrarNoKids, lerContas, novaPessoa } from './staging'
+import { createRequire } from 'node:module'
+import {
+  codigoDeAcesso,
+  entrarNaBorda,
+  entrarNoKids,
+  lerContas,
+  novaPessoa,
+} from '../../../packages/studio/e2e-staging/staging'
 
 // Exclusivo para a conta de testes do fluxo de aceite. Sem exportar identidade,
 // resposta de API, captura, código de acesso ou conteúdo do progresso.
+const { test } = createRequire(new URL('../../../packages/studio/package.json', import.meta.url))(
+  '@playwright/test',
+) as typeof import('../../../packages/studio/node_modules/@playwright/test')
 const familia = 'https://community-staging-66f2.up.railway.app'
 const jogo = '/arquipelago'
-for (const perfil of ['equipe-kids', 'crianca', 'adulto'] as const) {
+for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as const) {
   test(perfil, async ({ browser }) => {
     test.setTimeout(360_000)
     const contas = lerContas()
@@ -25,19 +34,26 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto'] as const) {
       salvo = false,
       canvas = false
     let erros = 0
+    let workers = 0
+    let avatar = 0
+    page.on('worker', () => {
+      workers++
+    })
     page.on('pageerror', () => {
       erros++
     })
     page.on('response', (r) => {
       const url = new URL(r.url())
-      if (url.pathname.startsWith('/api/avatar3d/') && !r.ok()) etapa('avatar ' + r.status())
-      if (url.pathname.startsWith('/api/study/')) etapa('entrada no Kids ' + r.status())
+      if (/model\/gltf-binary/.test(r.headers()['content-type'] ?? '') && r.ok()) avatar++
+      if (url.pathname.startsWith('/api/avatar3d/') && r.status() >= 400)
+        etapa(`avatar ${r.status()}`)
+      if (url.pathname.startsWith('/api/study/')) etapa(`entrada no Kids ${r.status()}`)
       if (!url.pathname.startsWith('/api/arquipelago/')) return
       if (r.status() >= 400) falhas.push(r.status())
       if (url.pathname.endsWith('/salvamento') && r.ok()) salvo = true
       if (/\/entrada-[a-z0-9]+\.js$/.test(url.pathname) && r.ok()) entrada = true
       if (url.pathname.endsWith('/acesso') || url.pathname.endsWith('/salvamento'))
-        etapa(url.pathname + ' ' + r.request().method() + ' ' + r.status())
+        etapa(`${url.pathname} ${r.request().method()} ${r.status()}`)
     })
     try {
       const acesso = page
@@ -49,11 +65,12 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto'] as const) {
           { timeout: 150000 },
         )
         .catch(() => null)
-      if (perfil === 'adulto') {
-        await page.goto(familia + '/login')
+      if (perfil === 'adulto' || perfil === 'equipe-familia') {
+        const conta = perfil === 'adulto' ? contas.familia : contas.admin
+        await page.goto(`${familia}/login`)
         if (new URL(page.url()).origin !== familia) throw Error()
-        await page.locator('input[type=email]:visible').first().fill(contas.familia.email)
-        await page.locator('input[type=password]:visible').first().fill(contas.familia.password)
+        await page.locator('input[type=email]:visible').first().fill(conta.email)
+        await page.locator('input[type=password]:visible').first().fill(conta.password)
         await page.getByRole('button', { name: 'Entrar', exact: true }).click()
         await page.waitForURL((url) => url.origin === familia && url.pathname !== '/login', {
           waitUntil: 'domcontentloaded',
@@ -82,7 +99,7 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto'] as const) {
       if (!liberado) {
         if (['publico-desligado', 'fora-da-lista'].includes(motivo)) etapa(motivo)
         if (
-          perfil !== 'equipe-kids' &&
+          (perfil === 'crianca' || perfil === 'adulto') &&
           ['publico-desligado', 'fora-da-lista'].includes(motivo) &&
           !salvo
         ) {
@@ -100,7 +117,7 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto'] as const) {
       const menu = page.getByRole('button', { name: 'Abrir o menu', exact: true })
       const pular = page.getByRole('button', { name: 'Pular a abertura (segure)' })
       await ajuda.or(menu).or(pular).first().waitFor({ timeout: 90000 })
-      etapa('cena em ms ' + (Date.now() - inicio))
+      etapa(`cena em ms ${Date.now() - inicio}`)
       if (await ajuda.isVisible()) {
         fase = 'apoios e movimento'
         await page.locator('#dial button').first().waitFor({ timeout: 90000 })
@@ -114,23 +131,27 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto'] as const) {
         etapa('aventura com apoios, teclado e pausa')
       } else {
         fase = 'menu clássico'
-        if (await pular.isVisible()) await page.keyboard.press('Escape')
+        if (await pular.isVisible()) {
+          await pular.focus()
+          await page.keyboard.press('Enter')
+        }
         await menu.click({ timeout: 60000 })
         await page.getByRole('button', { name: 'Continuar jogando' }).first().click()
         etapa('clássico com pausa')
       }
       fase = 'reabrir'
+      etapa(`isolado ${await page.evaluate(() => window.crossOriginIsolated)}`)
       if (!salvo || !entrada || erros > 0) throw Error()
       salvo = false
       await page.reload({ waitUntil: 'domcontentloaded' })
       await vista.waitFor({ timeout: 90000 })
       await ajuda.or(menu).or(pular).first().waitFor({ timeout: 90000 })
-      if (!salvo || erros > 0) throw Error()
+      if (!salvo || erros > 0 || falhas.length > 0) throw Error()
       etapa('reabertura com leitura de progresso')
     } catch {
-      throw Error('Verificar etapa ' + fase)
+      throw Error(`Verificar etapa ${fase}`)
     } finally {
-      etapa(JSON.stringify({ entrada, canvas, salvo, erros, falhas }))
+      etapa(JSON.stringify({ entrada, canvas, salvo, erros, falhas, workers, avatar }))
       await contexto.close()
     }
   })

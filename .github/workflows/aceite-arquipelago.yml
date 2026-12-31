@@ -44,8 +44,7 @@ jobs:
         working-directory: packages/studio
         env:
           ACEITE_CONTAS: ${{ runner.temp }}/contas-staging.json
-          ACEITE_SPEC: 'aceite-arquipelago.spec.ts'
-        run: bunx playwright test --config playwright.aceite-staging.config.ts
+        run: bunx playwright test --config ../../scripts/qa/arquipelago/playwright.config.ts
 
       - name: Apagar as contas do disco
         if: always()
