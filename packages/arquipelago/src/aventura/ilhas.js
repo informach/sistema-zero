@@ -48,7 +48,7 @@ import { destino, gems, sites } from './ilhas/geografia'
 import { montarIlha } from './ilhas/montagem'
 import { sorteio } from './ilhas/sementes'
 import { inspecao } from './inspecao'
-import { modoAventura, modos, proximaFracao } from './interacoes'
+import { modoAventura, modos } from './interacoes'
 import { acaoLocal, encaminhar } from './interface/acoes'
 import { atualizarTrecho } from './interface/conteudo'
 import {
@@ -89,8 +89,9 @@ import { montarRecantos } from './recantos'
 import { carregarAcervo } from './recursos/acervo'
 import { pincel2D } from './recursos/canvas'
 import { liberarCena } from './recursosDaCena'
+import { atravessar, avancarPasseio, faseCapi } from './regras/atividades'
 import { abrirSegundoMapa } from './segundoMapa'
-import { controleAnalogico, passo, poseVisual, relogio } from './simulacao'
+import { controleAnalogico, poseVisual, relogio } from './simulacao'
 import { abrirSinais, lugares } from './sinais'
 import { montarAgua } from './superficie'
 import tela from './tela.html' with { type: 'text' }
@@ -1290,7 +1291,7 @@ export async function montarIlhas(el, perfil) {
       stepAnim(pup, false)
       return
     }
-    const t = a ? min(1, (time - a.t) / (opts.reduce ? 0.36 : a.pts.length * 0.62)) : 0
+    const t = a ? faseCapi(a, time, opts.reduce) : 0
     function follow(o, k) {
       const points = a
           ? a.pts
@@ -1310,7 +1311,10 @@ export async function montarIlhas(el, perfil) {
     }
     follow(capi, 0)
     follow(pup, 1)
-    if (t === 1) {
+  }
+  function simularMissao() {
+    const a = running
+    if (mission && a && faseCapi(a, time, opts.reduce) === 1) {
       running = null
       if (a.error)
         feedback =
@@ -1375,6 +1379,15 @@ export async function montarIlhas(el, perfil) {
       velocity: mov.velocity,
     })
   }
+  function concluirTravessia() {
+    ride = null
+    if (visit(1, 6)) toast('O Bosque está aberto para explorar!')
+    else {
+      // Um destino obstruído não concede progresso nem deixa o avatar no vão.
+      place(0, bz + 1)
+      renderHUD()
+    }
+  }
   function chegarNaTorre() {
     ride = null
     place(122, -108, PI)
@@ -1393,8 +1406,6 @@ export async function montarIlhas(el, perfil) {
       time,
       stepAnim,
       personalizado,
-      desembarcar,
-      chegarNaTorre,
     })
   }
   function irAoMiranteAereo() {
@@ -2256,11 +2267,8 @@ export async function montarIlhas(el, perfil) {
           goQuest()
           return
         }
-        if (type === 'cross') {
-          g.phase = 6
-          visit(1, 6)
-          toast('O Bosque está aberto para explorar!')
-        } else if (type === 'sail') visit(origem === 1 ? 1 : 0, [5, 2, 15][origem])
+        if (type === 'cross') return concluirTravessia()
+        if (type === 'sail') visit(origem === 1 ? 1 : 0, [5, 2, 15][origem])
         else if (type === 'night') visit(1, 1)
         else if (type === 'look') visit(1, 5)
         proximity(true)
@@ -2834,7 +2842,7 @@ export async function montarIlhas(el, perfil) {
     entradas.consumir()
     time += dt
     if (!perfil.somenteLeitura) atualizarCuidados(dt)
-    if (ride?.atracao) ride.fracao = proximaFracao(ride, dt)
+
     if (ride?.type === 'sail')
       canoa.simular({
         u: user,
@@ -2847,6 +2855,15 @@ export async function montarIlhas(el, perfil) {
         aviso: toast,
       })
     if (modos[modoAtual()].andar) integrar(dt)
+    projetos.simular(user, dt, mov.onGround)
+    simularMissao()
+    if (ride?.type === 'cross') {
+      if (atravessar(user, time - ride.t, opts.reduce, bz, ez, terrain)) concluirTravessia()
+    } else if (ride?.tipoParque) {
+      const fim = avancarPasseio(ride, time, dt, opts.reduce)
+      if (fim === 'torre') chegarNaTorre()
+      else if (fim === 'desembarcar') desembarcar()
+    }
   }
   function tick(t) {
     frame = requestAnimationFrame(tick)
@@ -2909,9 +2926,8 @@ export async function montarIlhas(el, perfil) {
       (g.phase === 5 && time - started < 9) ||
       snapshot
 
-    const inicial = sim.tick
     alpha = sim.avancar(dt, passoDaAventura)
-    const decorrido = (sim.tick - inicial) * passo
+    if (painel?.semCena) return
     const podeMover = modos[modoAtual()].andar
     if (!podeMover) {
       pose.reset()
@@ -2967,7 +2983,7 @@ export async function montarIlhas(el, perfil) {
       localAtual,
       naTorre,
     )
-    projetos.atualizar(user, decorrido, time, mov.onGround)
+    projetos.apresentar(user, time)
     for (const casa of buildings)
       for (const [o, dir] of casa.giram)
         o.rotation.y = (dir * PI) / 2 + (opts.reduce || editor.editing ? 0 : sin(time * 1.6) * 0.68)
@@ -3112,19 +3128,12 @@ export async function montarIlhas(el, perfil) {
         cam.lookAt(0, 4, bz - 43)
       }
       if (ride?.type === 'cross') {
-        const k = opts.reduce ? 1 : min(1, f / 6.5)
-        u.z = mix(bz, ez, k)
-        u.y = terrain(0, u.z) + 0.06
         hero.rotation.y = PI
         stepAnim(hero, true)
         cam.position.set(0, 10 + u.y, u.z + 17)
         cam.lookAt(0, u.y, u.z - 5)
-        if (k === 1) {
-          click('exitride')
-          return
-        }
       }
-      if (ride.tipoParque && quadroLocal()) return
+      if (ride.tipoParque) quadroLocal()
       if (ride?.type === 'sail')
         canoa.apresentar({
           u,

@@ -24,6 +24,7 @@ import { diario } from './interface/diario'
 import { cultivar, ponteAberta } from './jornada'
 import { oficina } from './oficinas'
 import { paginasDoDiario } from './oficinas/paginas'
+import { pousou, resultadoPista } from './regras/atividades'
 
 const ordem = [4, 1, 2, 0, 3, 5]
 const animal = (id) => id >= 12 && id < 18
@@ -952,21 +953,22 @@ export function abrirSegundoMapa({
       if (dobra) dica.innerHTML += b('abrirProjeto:1', 'Dobra de Íris', 'star')
     }
   }
-  function atualizar(u, dt, t, piso) {
+  function simular(u, dt, piso) {
     tempo += dt
     if (ativo?.passo >= 0) {
       const a = ativo,
         alvo = ponto(a.passo + 1)
-      if (piso && Math.hypot(u.x - alvo.x, u.z - alvo.z) < 1.68 && Math.abs(u.y - alvo.y) < 0.43) {
+      if (pousou(u, alvo, piso)) {
         a.passo++
         a.tentativa = 0
         if (a.passo === 6) {
-          const ms = Math.max(1, Math.min(3600000, Math.round((tempo - passoInicio) * 1000)))
           const p = pagina(a.id)
           const visitas = (a.visitas ?? p.visitas ?? 0) | (a.chao ? 1 : 2)
-          const recorde = contar
-            ? Math.min(ms, a.recorde ?? p.recorde ?? ms)
-            : (a.recorde ?? p.recorde)
+          const { ms, recorde } = resultadoPista(
+            tempo - passoInicio,
+            a.recorde ?? p.recorde,
+            contar,
+          )
           a.inverterVento = a.id === 4
           const passadas = (a.d.ensaio ?? 0) | (a.chao ? 1 : 2)
           a.d.ensaio = passadas
@@ -1003,10 +1005,6 @@ export function abrirSegundoMapa({
       if (!a.pausa) a.tempo += dt
       if (a.travessia && (opts.reduce || a.tempo >= 7)) a.chegou = true
       a.elevador = a.travessia === 'copa' ? Math.min(1, opts.reduce ? 1 : a.tempo / 7) : null
-      if (a.fotoPendente != null) {
-        if (!a.visitante) foto(a.fotoPendente)
-        a.fotoPendente = null
-      }
     }
     if (ativo?.programa && !opts.reduce && !ativo.pausa) {
       const p = ativo.programa
@@ -1015,6 +1013,13 @@ export function abrirSegundoMapa({
         trocarAto(p, 1)
         desenhar()
       } else if (Math.floor(p.tempo / 3) !== p.fala) desenhar()
+    }
+  }
+  function apresentar(u, t) {
+    if (ativo?.fotoPendente != null) {
+      const a = ativo
+      if (!a.visitante) foto(a.fotoPendente)
+      a.fotoPendente = null
     }
     proximaCena =
       !ativo &&
@@ -1166,7 +1171,8 @@ export function abrirSegundoMapa({
     },
     passageiro,
     acao,
-    atualizar,
+    simular,
+    apresentar,
     proximidade,
     camera,
     get ocupado() {

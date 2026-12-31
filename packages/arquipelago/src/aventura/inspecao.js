@@ -203,6 +203,8 @@ export function inspecao({
   const contatos = []
   let modo = 'livre'
   return {
+    // Prova local de que a progressão não depende da apresentação da cena.
+    semCena: location.hostname === 'localhost' && parametros.has('semCena'),
     get parado() {
       return pausado && !um
     },

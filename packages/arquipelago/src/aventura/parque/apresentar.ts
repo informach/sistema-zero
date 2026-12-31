@@ -13,8 +13,6 @@ export function apresentarPasseio({
   time,
   stepAnim,
   personalizado,
-  desembarcar,
-  chegarNaTorre,
 }: {
   ride: C.Passeio
   parque: ReturnType<typeof import('../brinquedos').construirParque>
@@ -24,14 +22,8 @@ export function apresentarPasseio({
   time: number
   stepAnim: (o: T.Object3D, moving: boolean) => void
   personalizado: C.Avatar
-  desembarcar: () => void
-  chegarNaTorre: () => void
 }) {
   if (ride.atracao) {
-    if (ride.fracao >= 1) {
-      desembarcar()
-      return true
-    }
     parque.animar(
       ride.atracao.id,
       ride.fracao,
@@ -73,10 +65,5 @@ export function apresentarPasseio({
     const recuo = Math.min(8.5, 6.2 + Math.max(0, cam.aspect - 1.3) * 4)
     cam.position.set(118, altura + 2.4, -104.5 + recuo)
     cam.lookAt(122, altura + 0.78, -104.5)
-    if (f === 1) {
-      chegarNaTorre()
-      return true
-    }
   }
-  return false
 }
