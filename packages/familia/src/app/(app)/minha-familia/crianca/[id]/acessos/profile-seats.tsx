@@ -3,7 +3,7 @@
 import type { GrantSource, ResourceRef } from '@sistemazero/core/access-rights'
 import {
   type FamilyProfileAllocationChoice,
-  FamilyProfileAllocationPageSchema,
+  type FamilyProfileAllocationPageSchema,
   FamilyProfileAllocationReceiptSchema,
   type FamilyProfileAllocationRelease,
   type FamilyProfileSourceView,
@@ -13,6 +13,7 @@ import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTrialSeat } from '@/components/familia/home/trial-source'
 import { apiGet, apiSend } from '@/lib/api'
+import { readAllocations } from '@/lib/kids-seats'
 import { PRIMARY_ACTION, SECONDARY_ACTION } from '../../../_components/parent-actions'
 import { ParentShell } from '../../../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../../../_components/parent-ui'
@@ -47,31 +48,6 @@ function resourceName(resource: ResourceRef, source: FamilyProfileSourceView) {
   if (resource.kind === 'activity_library') return 'Biblioteca de atividades'
   if (resource.kind === 'community') return 'Comunidade'
   return 'Atividades e recursos incluídos'
-}
-
-async function readAllocations(familyId: string, profileId: string, signal: AbortSignal) {
-  const rows = new Map<string, Allocation>(),
-    cursors = new Set<string>()
-  let cursor: string | null = null
-  do {
-    const query = new URLSearchParams({ profileId, ...(cursor ? { cursor } : {}) })
-    const page = FamilyProfileAllocationPageSchema.parse(
-      await apiGet<unknown>(`/api/familia/familias/${familyId}/vagas?${query}`, undefined, {
-        signal,
-      }),
-    )
-    signal.throwIfAborted()
-    if (page.familyId !== familyId || page.profileId !== profileId)
-      throw new Error('Resposta inconsistente.')
-    for (const row of page.allocations) {
-      if (rows.has(row.id)) throw new Error('Vaga repetida na consulta.')
-      rows.set(row.id, row)
-    }
-    cursor = page.page.nextCursor
-    if (cursor && cursors.has(cursor)) throw new Error('A consulta não avançou.')
-    if (cursor) cursors.add(cursor)
-  } while (cursor)
-  return [...rows.values()]
 }
 
 /** The directory is informational; every write rechecks management, guardianship and capacity. */
@@ -281,37 +257,55 @@ export function ProfileSeats({
       )}
       {familyId && state === 'ready' && (
         <>
-          <ParentSection title="Vagas atribuídas nesta família">
+          <ParentSection title="Como este perfil entra no Kids">
+            {trialId &&
+            allocations.some((a) => a.source.id === trialId) &&
+            allocations.some(
+              (a) =>
+                a.source.kind === 'purchase' &&
+                sources.some(
+                  (s) =>
+                    s.source.id === a.source.id &&
+                    s.resources.some(
+                      (r) => r.kind === 'digital_catalog' && r.audience === 'family',
+                    ),
+                ),
+            ) ? (
+              <p className="sz-soft p-3">
+                {label} já está na assinatura. Enquanto os sete dias estiverem ativos, os dois
+                acessos aparecem aqui. Apenas um lugar da assinatura está em uso por este perfil.
+              </p>
+            ) : null}
             {trialId && allocations.some((a) => a.source.id === trialId) ? (
               <p>
-                Mesmo com o aparelho autorizado, a criança precisa de uma vaga para continuar as
-                atividades no Kids depois dos 7 dias.
+                O acesso dos sete dias termina sozinho. Você pode manter o mesmo perfil, com suas
+                atividades e criações.
               </p>
             ) : null}
             {trial?.state === 'converted' &&
             allocations.some((a) => a.source.id === trialId) &&
             !allocations.some((a) => a.source.kind === 'purchase') ? (
               <p className="sz-soft p-3">
-                Para manter o Kids após os 7 dias, escolha uma vaga disponível em “Compra da
-                família” e confirme abaixo. Você pode deixar a vaga temporária vencer normalmente.
+                Para continuar depois dos sete dias, escolha o acesso da assinatura e confirme
+                abaixo. Você não paga nada a mais.
               </p>
             ) : null}
             {allocations.length === 0 && (
               <p>Nenhuma vaga desta família está atribuída a este perfil.</p>
             )}
-            {allocations.map((item, index) => (
+            {allocations.map((item) => (
               <div key={item.id} className="sz-card flex flex-col items-start gap-3 p-5">
                 <h3 className="font-bold">
                   {item.source.kind === 'manual' && item.source.id === trialId
                     ? '7 dias gratuitos'
                     : SOURCE_NAMES[item.source.kind]}{' '}
-                  · vaga {index + 1}
                 </h3>
                 {confirmation === item.id ? (
                   <>
                     <p>
-                      Liberar esta vaga encerra o acesso que ela fornece. As criações e o progresso
-                      ficam guardados. Se a criança tiver outra vaga, ela ainda poderá usá-la.
+                      Ao retirar este acesso, a vaga fica livre para outra criança. As criações e o
+                      progresso ficam guardados. Se a criança tiver outra vaga, ela ainda poderá
+                      usá-la.
                     </p>
                     <div className="flex flex-wrap gap-3">
                       <button
@@ -329,7 +323,7 @@ export function ProfileSeats({
                           })
                         }
                       >
-                        Confirmar liberação
+                        Confirmar retirada
                       </button>
                       <button
                         type="button"
@@ -348,7 +342,7 @@ export function ProfileSeats({
                     disabled={disabled}
                     onClick={() => setConfirmation(item.id)}
                   >
-                    Liberar esta vaga
+                    Retirar este acesso
                   </button>
                 )}
               </div>

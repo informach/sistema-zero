@@ -9,6 +9,7 @@ import { PageBand, PageBody } from '@/components/community/page'
 import { ChildAvatar, ChildTone, useChildTone } from '@/components/familia/child-tone'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { Vazio } from '@/components/familia/estados'
+import { PedidosKids } from '@/components/familia/home/acesso-kids'
 import { cn } from '@/lib/cn'
 import { FAMILIA_ROUTES, recadoDaCriancaHref, recadoHref } from '@/lib/familia-routes'
 import { plainPreview } from '@/lib/plain-preview'
@@ -330,6 +331,7 @@ export function RecadosView({
     <CaixaContext.Provider value={contexto}>
       {selecionado ? <h1 className="sr-only lg:hidden">Recados</h1> : null}
       <div className={selecionado ? 'max-lg:hidden' : undefined}>
+        {viewerId ? <PedidosKids inbox /> : null}
         <PageBand
           tone="conta"
           icon={Mail}

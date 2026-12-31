@@ -104,7 +104,7 @@ await runFamiliaComponentBrowser(
     assert.equal(await radio.isDisabled(), true)
     assert.equal(await assign.isDisabled(), true)
     await retry.click()
-    await page.getByRole('button', { name: 'Liberar esta vaga', exact: true }).waitFor()
+    await page.getByRole('button', { name: 'Retirar este acesso', exact: true }).waitFor()
     assert.deepEqual(commands[0], commands[1])
     assert.equal(await radio.isDisabled(), true)
     for (const width of [390, 768, 1280]) {
@@ -115,11 +115,11 @@ await runFamiliaComponentBrowser(
       )
       await page.screenshot({ path: join(artifacts, `vagas-${width}.png`), fullPage: true })
     }
-    await page.getByRole('button', { name: 'Liberar esta vaga', exact: true }).click()
+    await page.getByRole('button', { name: 'Retirar este acesso', exact: true }).click()
     await page.getByRole('button', { name: 'Cancelar', exact: true }).click()
     assert.equal(commands.length, 2)
-    await page.getByRole('button', { name: 'Liberar esta vaga', exact: true }).click()
-    await page.getByRole('button', { name: 'Confirmar liberação', exact: true }).click()
+    await page.getByRole('button', { name: 'Retirar este acesso', exact: true }).click()
+    await page.getByRole('button', { name: 'Confirmar retirada', exact: true }).click()
     await page
       .getByText('Nenhuma vaga desta família está atribuída a este perfil.', { exact: true })
       .waitFor()

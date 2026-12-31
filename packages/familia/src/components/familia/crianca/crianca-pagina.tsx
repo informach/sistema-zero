@@ -15,6 +15,7 @@ import {
 import { useBandNames } from '@/components/familia/band-names-provider'
 import { BandLabel, ChildAvatar, useChildTone } from '@/components/familia/child-tone'
 import { useConfirmarQueEVoce } from '@/components/familia/confirmar/confirmar-dialogo'
+import { PedidosKids } from '@/components/familia/home/acesso-kids'
 import { KidsHandoffButton } from '@/components/familia/parents/kids-handoff-button'
 import type { CriancaPagina } from '@/lib/crianca-data'
 import { fraseDaProximaFaixa, proximaFaixaDaCrianca } from '@/lib/crianca-faixa'
@@ -59,6 +60,7 @@ export function CriancaPaginaView({ pagina }: { pagina: CriancaPagina }) {
         </span>
       </nav>
       <Cabecalho pagina={pagina} />
+      <PedidosKids profile={pagina.crianca.id} />
       {pagina.origem.kind === 'legado' &&
       !pagina.origem.profile.birthDate &&
       pagina.aba !== 'perfil' ? (
