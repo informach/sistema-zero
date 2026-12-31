@@ -16,7 +16,7 @@ import { lockAccessOperations, lockSource } from './access-source-ledger'
 import { paidFamilyPackageUntilOn } from './adult-family-package'
 import type { Database } from './db'
 import { readActiveEntitlements } from './entitlement.repository'
-import { trialContacts, usedTrialBenefit } from './family-trial-contacts'
+import { needsPaidSeat, trialContacts, usedTrialBenefit } from './family-trial-contacts'
 import { allocateProfileInSource, lockProfileAllocation } from './profile-allocation-state'
 import { familyTrials } from './schema'
 
@@ -44,6 +44,7 @@ export function createFamilyTrial(
     if (!scope.family) {
       if (action === 'activate' || action === 'remind') return hidden
       return db.transaction(async (tx) => {
+        if (action !== 'read') await tx.execute(sql`set local lock_timeout='1500ms'`)
         const contact = await trialContacts(tx, actor.userId, actor.sessionId, null, action)
         const now = clock()
         if (
@@ -58,7 +59,7 @@ export function createFamilyTrial(
           state: 'available' as const,
           prepare: true,
           invite: await contact.claim(now, 'invite'),
-          muted: action === 'resume' ? false : action === 'mute' || contact.muted,
+          muted: contact.muted,
         }
       })
     }
@@ -95,7 +96,16 @@ export function createFamilyTrial(
         .select()
         .from(familyTrials)
         .where(eq(familyTrials.familyId, familyId))
-      if (await paidFamilyPackageUntilOn(tx, familyId, current().toISOString())) return hidden
+      if (await paidFamilyPackageUntilOn(tx, familyId, current().toISOString())) {
+        // O plano pago encerra o convite. O rótulo da vaga anterior precisa continuar correto
+        // enquanto o responsável decide quais perfis receberão as vagas compradas.
+        if (action !== 'read' || !prior?.startedAt || !prior.endsAt || prior.endsAt <= current())
+          return hidden
+        const sourceId = trialSourceId(familyId)
+        const needsSeat = await needsPaidSeat(tx, familyId, profileIds, sourceId, current())
+        current()
+        return { ...hidden, sourceId, convertedUntil: prior.endsAt.toISOString(), needsSeat }
+      }
       for (const id of new Set([actor.userId, ...legacyAccountIds])) {
         if (
           (await readActiveEntitlements(tx, id, current())).some(
@@ -106,14 +116,16 @@ export function createFamilyTrial(
       }
       const now = current()
       await contact.preference(now)
-      const muted = action === 'resume' ? false : action === 'mute' || contact.muted
+      const muted = contact.muted
       if (prior?.endsAt) {
         if (!prior.startedAt || prior.endsAt <= now) return { state: 'expired' as const }
+        const { startedAt, endsAt } = prior
         const reminder =
           action === 'remind' &&
-          prior.endsAt.getTime() - now.getTime() <= 48 * 3600000 &&
-          (await usedTrialBenefit(tx, actor.userId, prior.startedAt, prior.endsAt)) &&
-          (await contact.claim(now, 'remind', prior.shownAt))
+          endsAt.getTime() - now.getTime() <= 48 * 3600000 &&
+          (await contact.claim(now, 'remind', prior.shownAt, () =>
+            usedTrialBenefit(tx, actor.userId, startedAt, endsAt),
+          ))
         current()
         return {
           state: 'active' as const,

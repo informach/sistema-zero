@@ -23,6 +23,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { useActiveTrial } from '@/components/familia/home/trial-source'
 import { apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
@@ -42,6 +43,7 @@ import {
   termsDocuments,
   toPayer,
 } from '@/lib/family-subscribe'
+import { fimDaSemana } from '@/lib/semana-em-familia'
 import {
   Choice,
   ORDER_BASE,
@@ -135,6 +137,7 @@ function AccountSubscribeClient({
   isViewerCurrent,
 }: SubscribeClientProps & { isViewerCurrent(): boolean }) {
   const id = useId()
+  const trial = useActiveTrial()
   const [plan, setPlan] = useState(initialPlan)
   const [extras, setExtras] = useState(0)
   const [quoteState, setQuoteState] = useState<QuoteState>({ kind: 'loading' })
@@ -341,6 +344,7 @@ function AccountSubscribeClient({
           {guaranteeText(quote) ? (
             <p className="font-bold text-[0.85rem] text-(--ok)">{guaranteeText(quote)}</p>
           ) : null}
+          <PrazoAntesDeAssinar trial={trial} />
           {/* O aceite no tamanho mínimo do texto (15px), como a prancha `Assinar`. */}
           <div className="py-2.5 text-[0.85rem]">
             <TermsAcceptance
@@ -672,6 +676,19 @@ function QuoteSummary({
         <b className="text-[1.1rem]">Total hoje</b>
         <b className="font-black text-[1.7rem]">{money(firstChargeCents(quote, credit))}</b>
       </div>
+    </div>
+  )
+}
+
+function PrazoAntesDeAssinar({ trial }: { trial: ReturnType<typeof useActiveTrial> }) {
+  if (!trial) return null
+  return (
+    <div className="sz-flat my-2 p-3 text-sm" role="note">
+      <b>Seus 7 dias vão até {fimDaSemana(trial.endsAt)} (Brasília).</b>
+      <p>
+        Se assinar agora, o pagamento é solicitado hoje e o plano começa com a confirmação. Se
+        preferir aproveitar a semana inteira, volte depois. A experiência termina sem cobrança.
+      </p>
     </div>
   )
 }

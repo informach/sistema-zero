@@ -59,6 +59,7 @@ const bandas = [
       if (/WebGL: INVALID_|WebGLProgram: Shader Error/.test(m.text())) process.exitCode = 1
       if (!m.text().includes('GPU stall')) console.log(m.text().slice(0, 450))
     })
+    const scripts = new Set()
     let falhar = false
     await p.route('http://localhost/**', (r) => {
       const f = new URL(r.request().url()).pathname.slice(1)
@@ -83,6 +84,7 @@ const bandas = [
       }
       if (modo === 'reversao' && !fs.existsSync(dist + f) && fs.existsSync(anterior + f))
         return r.fulfill({ path: anterior + f })
+      if (modo === 'livre' && f.endsWith('.js')) scripts.add(f)
       if (!fs.existsSync(dist + f)) {
         console.log('missing', f)
         return r.abort()
@@ -581,6 +583,17 @@ const bandas = [
           return replay
         }
         if (modo === 'livre') {
+          // Conferir as requisições reais, independentemente da divisão dos módulos pelo Bun.
+          for (const arquivo of scripts) {
+            const mapa = dist + arquivo + '.map'
+            if (!fs.existsSync(mapa)) continue
+            const { sources } = JSON.parse(fs.readFileSync(mapa, 'utf8'))
+            assert.ok(
+              !sources.some((s) => s.endsWith('/morada/catalog.generated.ts')),
+              'A aventura abriu com o catálogo do mundo clássico',
+            )
+          }
+          scripts.clear()
           const dial = p.locator('#dial')
           const margem = dial.locator('[data-id="margem"]')
           async function ate(tecla, condicao) {
@@ -593,10 +606,25 @@ const bandas = [
           }
           try {
             await seq('map place:2 parque estacao:barco')
-            await ate('w', () => dial.getByText('Entrar no barco').waitFor({ timeout: 30000 }))
-            // O casco é uma parada estável no raso. Ao atravessar a outra
-            // margem correndo, o texto pode mudar entre consultas do navegador.
-            await dial.getByText('Água rasa').waitFor({ timeout: 30000 })
+            // O avatar atravessa o raso e pode chegar à profundidade de nado
+            // antes de soltar a tecla. Observe a passagem, não apenas o último quadro.
+            const raso = await dial.evaluateHandle((el) => {
+              const estado = {
+                passou: false,
+                observer: new MutationObserver(() => {
+                  if (el.textContent.includes('Água rasa')) estado.passou = true
+                }),
+              }
+              estado.observer.observe(el, { childList: true, subtree: true, characterData: true })
+              return estado
+            })
+            try {
+              await ate('w', () => dial.getByText('Entrar no barco').waitFor({ timeout: 30000 }))
+              assert.ok(await raso.evaluate((e) => e.passou), 'O painel não registrou a água rasa')
+            } finally {
+              await raso.evaluate((e) => e.observer.disconnect())
+              await raso.dispose()
+            }
             await click('embarcar')
             await quadros()
             await click('exitride')

@@ -496,7 +496,6 @@ export function aprenderFamilia(cenario: string): AprenderData {
       : null,
     saved:
       cenario === 'falha-lista' ? null : cenario === 'lista' ? [{ courseId: helena.courseId }] : [],
-    convite: avulso && (iniciou || fim),
     trilhas: { state: 'ok', value: [] },
     emAndamento: iniciou
       ? [

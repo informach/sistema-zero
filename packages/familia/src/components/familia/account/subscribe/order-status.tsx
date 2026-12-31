@@ -5,6 +5,7 @@ import { Button } from '@sistemazero/ui/button'
 import { Check, LoaderCircle } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
+import { useTrialSeat } from '@/components/familia/home/trial-source'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import {
   dayText,
@@ -16,6 +17,7 @@ import {
   openPix,
   phaseCopy,
 } from '@/lib/family-subscribe'
+import { nomeDaCompra } from '@/lib/nome-da-compra'
 
 /**
  * O andamento do pedido pela conta: a fase (Pix a pagar, em andamento, liberando, liberada,
@@ -71,6 +73,7 @@ export function OrderStatus({
         </p>
       ) : null}
 
+      {phase === 'done' && kind === 'subscription' ? <ConferirVaga /> : null}
       {pix ? (
         <div className="flex flex-col items-center gap-3.5 text-center">
           {pix.qrCodeBase64 ? (
@@ -115,7 +118,7 @@ export function OrderStatus({
             className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0"
           >
             <span className="flex min-w-0 flex-col">
-              <span className="font-bold">{component.description}</span>
+              <span className="font-bold">{nomeDaCompra(component.description)}</span>
               {component.delivered && component.period ? (
                 <span className="text-muted-foreground text-sm">
                   {component.period.endsAt
@@ -161,9 +164,14 @@ export function OrderStatus({
             ) : (
               <>
                 {kind === 'subscription' ? (
-                  <Link className="sz-btn" href={FAMILIA_ROUTES.aprender}>
-                    Começar pelos meus cursos
-                  </Link>
+                  <>
+                    <Link className="sz-btn" href={FAMILIA_ROUTES.aprender}>
+                      Começar pelos meus cursos
+                    </Link>
+                    <Link className="sz-btn-outline" href={FAMILIA_ROUTES.criar}>
+                      Voltar a Criar
+                    </Link>
+                  </>
                 ) : null}
                 <Link className="sz-btn" href={FAMILIA_ROUTES.minhaFamilia}>
                   Ir para Minha família
@@ -222,6 +230,23 @@ function PixCopy({ value }: { value: string }) {
           {copied ? 'Copiado' : 'Copiar'}
         </Button>
       </div>
+    </div>
+  )
+}
+
+function ConferirVaga() {
+  const trial = useTrialSeat()
+  if (trial?.state !== 'converted' || !trial.needsSeat) return null
+  return (
+    <div className="sz-soft flex flex-col gap-2 p-4">
+      <b>Falta escolher a vaga do Kids</b>
+      <p>
+        A criança ainda está usando os 7 dias gratuitos. Para ela continuar no Kids depois, escolha
+        uma vaga em “Compra da família” e confirme. Você não paga nada a mais.
+      </p>
+      <Link className="sz-link" href="/conta/compras#compras-vagas" prefetch={false}>
+        Conferir vagas do Kids
+      </Link>
     </div>
   )
 }

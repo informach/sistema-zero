@@ -7,6 +7,7 @@ import { type FamilyPackagePlan, isFamilyPackagePlan } from '@sistemazero/core/f
 import { formatCents } from '@sistemazero/member-shell/lib/format'
 import { isValidCpf, onlyDigits } from '@sistemazero/ui/credit-card'
 import { phoneDigits } from '@sistemazero/ui/phone'
+import { nomeDaCompra } from '@/lib/nome-da-compra'
 
 /**
  * Regras puras da assinatura pela conta (`/conta/assinar`): ler a condição e o pedido da URL,
@@ -218,7 +219,7 @@ export function componentLines(quote: Quote) {
   return quote.components.map((component) => {
     const name =
       component.kind === 'extra' && component.quantity > 1
-        ? `${component.description} (${component.quantity})`
+        ? `${nomeDaCompra(component.description)} (${component.quantity})`
         : component.description
     const notes: string[] = []
     if (component.renewal)
@@ -231,7 +232,7 @@ export function componentLines(quote: Quote) {
       notes.push('Renova todo mês. Dá para pausar a renovação quando quiser.')
     return {
       componentId: component.componentId,
-      name,
+      name: nomeDaCompra(name),
       netCents: component.netCents,
       discountCents: component.discountCents,
       notes,

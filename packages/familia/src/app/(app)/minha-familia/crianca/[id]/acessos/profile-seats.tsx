@@ -11,6 +11,7 @@ import {
 import type { FamilyProfileCreationFamily } from '@sistemazero/core/profile-admission/families'
 import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
+import { useTrialSeat } from '@/components/familia/home/trial-source'
 import { apiGet, apiSend } from '@/lib/api'
 import { PRIMARY_ACTION, SECONDARY_ACTION } from '../../../_components/parent-actions'
 import { ParentShell } from '../../../_components/parent-shell'
@@ -83,6 +84,8 @@ export function ProfileSeats({
   parentName?: string
   label: string
 }) {
+  const trial = useTrialSeat()
+  const trialId = trial?.sourceId
   const [families, setFamilies] = useState<FamilyProfileCreationFamily[] | null>(null)
   const [familyId, setFamilyId] = useState('')
   const [sources, setSources] = useState<FamilyProfileSourceView[]>([])
@@ -279,19 +282,36 @@ export function ProfileSeats({
       {familyId && state === 'ready' && (
         <>
           <ParentSection title="Vagas atribuídas nesta família">
+            {trialId && allocations.some((a) => a.source.id === trialId) ? (
+              <p>
+                Mesmo com o aparelho autorizado, a criança precisa de uma vaga para continuar as
+                atividades no Kids depois dos 7 dias.
+              </p>
+            ) : null}
+            {trial?.state === 'converted' &&
+            allocations.some((a) => a.source.id === trialId) &&
+            !allocations.some((a) => a.source.kind === 'purchase') ? (
+              <p className="sz-soft p-3">
+                Para manter o Kids após os 7 dias, escolha uma vaga disponível em “Compra da
+                família” e confirme abaixo. Você pode deixar a vaga temporária vencer normalmente.
+              </p>
+            ) : null}
             {allocations.length === 0 && (
               <p>Nenhuma vaga desta família está atribuída a este perfil.</p>
             )}
             {allocations.map((item, index) => (
               <div key={item.id} className="sz-card flex flex-col items-start gap-3 p-5">
                 <h3 className="font-bold">
-                  {SOURCE_NAMES[item.source.kind]} · vaga {index + 1}
+                  {item.source.kind === 'manual' && item.source.id === trialId
+                    ? '7 dias gratuitos'
+                    : SOURCE_NAMES[item.source.kind]}{' '}
+                  · vaga {index + 1}
                 </h3>
                 {confirmation === item.id ? (
                   <>
                     <p>
                       Liberar esta vaga encerra o acesso que ela fornece. As criações e o progresso
-                      permanecem guardados; outras fontes de acesso continuam valendo.
+                      ficam guardados. Se a criança tiver outra vaga, ela ainda poderá usá-la.
                     </p>
                     <div className="flex flex-wrap gap-3">
                       <button
@@ -336,11 +356,8 @@ export function ProfileSeats({
           </ParentSection>
           <ParentSection title="Atribuir uma vaga">
             <fieldset disabled={disabled} className="flex flex-col gap-3">
-              <legend className="mb-3 text-sm">
-                Escolha uma fonte com vaga livre. A disponibilidade será conferida novamente ao
-                confirmar.
-              </legend>
-              {sources.length === 0 && <p>Não há fontes de acesso disponíveis nesta família.</p>}
+              <legend className="mb-3 text-sm">Escolha uma vaga livre e confirme abaixo.</legend>
+              {sources.length === 0 && <p>Sua família ainda não tem vagas disponíveis.</p>}
               {sources.map((item, index) => {
                 const free = Math.max(0, item.profileCapacity - item.allocated)
                 const assigned = allocations.some((row) => keyOf(row.source) === keyOf(item.source))
@@ -362,7 +379,10 @@ export function ProfileSeats({
                     />
                     <span className="flex flex-col gap-2">
                       <span className="font-bold">
-                        {SOURCE_NAMES[item.source.kind]} · opção {index + 1}
+                        {item.source.kind === 'manual' && item.source.id === trialId
+                          ? '7 dias gratuitos'
+                          : SOURCE_NAMES[item.source.kind]}{' '}
+                        · opção {index + 1}
                       </span>
                       <span>
                         {[...new Set(item.resources.map((ref) => resourceName(ref, item)))].join(

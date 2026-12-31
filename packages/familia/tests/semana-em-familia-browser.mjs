@@ -5,6 +5,9 @@ import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser
 let invite = true
 let started = false
 let count = 0
+let prepare = true
+let publico = 'just_me'
+let marco = false
 await runFamiliaComponentBrowser(
   {
     entry: 'tests/fixtures/mesa-inicio-browser.tsx',
@@ -18,10 +21,11 @@ await runFamiliaComponentBrowser(
         if (request.method === 'GET') return send({ state: 'absent' })
         let raw = ''
         for await (const chunk of request) raw += chunk
+        prepare = false
         return send({ state: 'present', requestId: JSON.parse(raw).requestId })
       }
       if (url.pathname !== '/api/familia/experimentar') return send({}, 404)
-      const popup = invite
+      const allowed = invite
       if (request.method === 'POST') {
         assert.equal(request.headers['x-sz-viewer'], '66666666-aaaa-4666-8666-666666666666')
         let text = ''
@@ -37,30 +41,60 @@ await runFamiliaComponentBrowser(
         started
           ? {
               state: 'active',
+              publico,
+              ideia: 'chave',
               startedAt: new Date().toISOString(),
               endsAt: new Date(Date.now() + 604800000).toISOString(),
             }
-          : { state: 'available', invite: popup },
+          : { state: 'available', invite: allowed, prepare, publico, marco, ideia: 'chave' },
       )
     },
   },
   async ({ page, origin, artifacts }) => {
     await page.clock.install()
-    await page.goto(`${origin}/?variacao=em-dia`)
-    await page.getByText('Conhecer o presente').waitFor()
+
+    const show = page.getByText('Ver como funcionam os 7 dias')
+    const start = page.getByText('Ativar meus 7 dias', { exact: true })
+    const dialog = page.getByRole('dialog')
+    await page.goto(`${origin}/?variacao=sem-crianca`)
+    await page.waitForLoadState('networkidle')
     await page.clock.fastForward(13000)
-    await page.getByRole('dialog').waitFor()
-    await page.screenshot({ path: join(artifacts, 'convite.png') })
-    await page.getByText('Agora não', { exact: true }).click()
-    assert.equal(started, false)
+    assert.equal(await dialog.count(), 0)
+    assert.equal(await show.count(), 0)
+    assert.equal(count, 0)
+    marco = true
     await page.reload()
-    await page.getByText('Conhecer o presente').waitFor()
+    await show.waitFor()
     await page.clock.fastForward(13000)
+    assert.equal(await dialog.count(), 0)
+    await page.screenshot({ path: join(artifacts, 'convite.png') })
+    await show.click()
+    await dialog.getByText('Agora não', { exact: true }).click()
+    await page.reload()
+    await page.waitForLoadState('networkidle')
+    assert.equal(await show.count(), 0)
     assert.equal(count, 1)
-    assert.equal(await page.getByRole('dialog').count(), 0)
-    await page.getByText('Conhecer o presente').click()
-    await page.getByText('Ativar meus 7 dias').click()
-    await page.getByRole('button', { name: 'Dia 1', exact: true }).waitFor()
+    for (const audience of ['just_me', 'child_later', 'me_and_child_now']) {
+      publico = audience
+      started = false
+      invite = true
+      prepare = true
+      await page.goto(
+        `${origin}/?variacao=${audience === 'me_and_child_now' ? 'primeira-vaga' : 'sem-crianca'}`,
+      )
+      await show.click()
+      await page.getByText('Preparar minha família', { exact: true }).click()
+      await start.waitFor()
+      assert.equal(started, false)
+      await start.click()
+      await page.getByText('Abrir roteiro').click()
+      await page.getByRole('button', { name: 'Dia 1', exact: true }).waitFor()
+      assert.equal(started, true)
+      if (audience !== 'me_and_child_now') {
+        assert.equal(await dialog.getByText('Adicionar uma criança').count(), 0)
+        await dialog.getByText('O desafio da chave').waitFor()
+      }
+    }
     for (const width of [1440, 390, 320]) {
       await page.setViewportSize({ width, height: 800 })
       for (let i = 1; i <= 7; i++) {
@@ -73,17 +107,6 @@ await runFamiliaComponentBrowser(
     }
     await page.keyboard.press('Escape')
     await page.getByText('Abrir roteiro').click()
-    assert.equal(count, 1)
-    started = false
-    invite = true
-    await page.goto(`${origin}/?variacao=primeira-vaga`)
-    await page.getByText('Preparar minha família', { exact: true }).click()
-    await page.getByText('Conhecer o presente').click()
-    assert.equal(started, false)
-    await page.getByText('Ativar meus 7 dias').click()
-    const first = page.getByRole('dialog').getByRole('link', { name: 'Adicionar uma criança' })
-    await first.waitFor()
-    assert.equal(await first.getAttribute('href'), '/minha-familia/criancas/nova')
-    assert.equal(started, true)
+    assert.equal(count, 4)
   },
 )

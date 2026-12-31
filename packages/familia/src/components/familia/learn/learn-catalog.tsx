@@ -17,7 +17,6 @@ import {
   TrilhasParaVoce,
 } from '@/components/familia/aprender/cursos/aprender-blocos'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
-import { ConviteAssinatura } from '@/components/familia/home/convite-assinatura'
 import { TrilhaDasCriancas } from '@/components/familia/learn/children-band-cards'
 import { LearnTabs } from '@/components/familia/learn/learn-tabs'
 import {
@@ -198,7 +197,6 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
             <TrilhasParaVoce trilhas={data.trilhas} />
           </>
         ) : null}
-        {!busca && acesso === 'todos' && data.convite ? <ConviteAssinatura /> : null}
       </PageBody>
     </>
   )

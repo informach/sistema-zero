@@ -56,3 +56,89 @@ export function roteiroDaSemana(band: AgeBand | null) {
 export function diaDaSemana(inicio: string, agora: number) {
   return Math.min(6, Math.max(0, Math.floor((agora - Date.parse(inicio)) / 86400000)))
 }
+
+export type Publico = 'just_me' | 'child_later' | 'me_and_child_now'
+export type Ideia = 'rotina' | 'chave'
+export type Semana = import('@sistemazero/core/family-commerce').FamilyTrialState & {
+  sourceId?: string
+  convertedUntil?: string
+  needsSeat?: boolean
+  prepare?: boolean
+  muted?: boolean
+  reminder?: boolean
+  publico?: Publico
+  ideia?: Ideia
+  marco?: boolean
+  cursos?: string[]
+  podeLembrar?: boolean
+  finalizou?: boolean
+}
+
+export function marcoDaSemana(slug: string) {
+  if (slug === 'como-ajudar-seu-filho-autista-nas-frustracoes')
+    return { aula: 3, ideia: 'rotina' as const }
+  if (slug === 'transformando-o-vilao-em-aliado') return { aula: 7, ideia: 'chave' as const }
+  return null
+}
+export function roteiroAdulto(ideia: Ideia, pessoal: boolean) {
+  const rotina = ideia === 'rotina'
+  return [
+    rotina
+      ? [
+          'Agora e depois',
+          'No Pinta, desenhe dois cartões. No primeiro, mostre a brincadeira de agora. No segundo, desenhe o que vem depois, como guardar os brinquedos.',
+          '/pinta',
+        ]
+      : [
+          'O desafio da chave',
+          'No Estúdio, escolha uma personagem, uma chave e uma porta. Comece pelo movimento. A meta é abrir a porta só depois de pegar a chave.',
+          '/estudio',
+        ],
+    [
+      'Teste uma mudança',
+      rotina
+        ? 'No Pinta, troque a segunda cena por outra transição do dia. Dá para entender a mudança só olhando?'
+        : 'No Estúdio, experimente chegar à porta sem a chave. Que regra impede a passagem?',
+      '/criar',
+    ],
+    [
+      'Um olhar diferente',
+      rotina
+        ? 'Em Transformando o vilão em aliado, investigue o que torna tão difícil parar um jogo.'
+        : 'Em Frustrações e crises no autismo, observe como antecipar uma mudança de atividade.',
+      '/aprender',
+    ],
+    [
+      'Organize uma ideia',
+      'No Pensa, faça um quadro com uma situação, o que aconteceu antes e uma alternativa que você quer testar.',
+      '/criar',
+    ],
+    [
+      'Uma conversa na Comunidade',
+      pessoal
+        ? 'Procure uma conversa sobre o tema que você estuda. Que outra perspectiva você encontrou?'
+        : 'Veja como outras famílias lidam com mudanças de rotina. Você pode só ler, sem se expor.',
+      '/comunidade',
+    ],
+    [
+      'Crie outra versão',
+      'Experimente montar um objeto da sua cena com formas simples no Molda. Que detalhe faz diferença?',
+      '/criar',
+    ],
+    [
+      'O que vale repetir?',
+      pessoal
+        ? 'Reveja suas criações e anote uma ideia para levar para a sua prática.'
+        : 'Pense no que funcionou em casa e escolha um pequeno combinado para repetir na próxima semana.',
+      '/criar',
+    ],
+  ] as const
+}
+
+export function fimDaSemana(endsAt: string) {
+  return new Date(endsAt).toLocaleString('pt-BR', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+    timeZone: 'America/Sao_Paulo',
+  })
+}

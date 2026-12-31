@@ -16,25 +16,24 @@ export async function trialContacts(
   familyId: string | null,
   action: TrialAction,
 ) {
-  const subjects = [
-    `session:${stableAccessId('trial-session', accountId, sessionId)}`,
-    `adult:${accountId}`,
-    ...(familyId ? [`family:${familyId}`] : []),
-  ]
-  if (action !== 'read') {
-    for (const subject of subjects)
-      await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`trial-contact:${subject}`},0))`,
-      )
-  }
+  const owners = [`adult:${accountId}`, ...(familyId ? [`family:${familyId}`] : [])]
+  const subjects = [`session:${stableAccessId('trial-session', accountId, sessionId)}`, ...owners]
+  // O chamador já serializa por família. O bloqueio da conta também cobre
+  // a sessão, cuja chave inclui a conta, inclusive antes de existir vínculo.
+  if (action !== 'read')
+    await tx.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${`trial-contact:adult:${accountId}`},0))`,
+    )
   const rows = await tx.select().from(contacts).where(inArray(contacts.subject, subjects))
-  const muted = rows.some((r) => r.muted)
+  const muted = action === 'mute' || (action !== 'resume' && rows.some((r) => r.muted))
+  const silenced = (now: Date) =>
+    muted || action === 'dismiss' || rows.some((r) => r.silenceUntil && r.silenceUntil > now)
   async function save(patch: Partial<Omit<typeof contacts.$inferInsert, 'subject'>>) {
-    for (const subject of subjects.filter((s) => !s.startsWith('session:') || patch.invitedAt))
-      await tx
-        .insert(contacts)
-        .values({ subject, ...patch })
-        .onConflictDoUpdate({ target: contacts.subject, set: patch })
+    const targets = patch.invitedAt ? subjects : owners
+    await tx
+      .insert(contacts)
+      .values(targets.map((subject) => ({ subject, ...patch })))
+      .onConflictDoUpdate({ target: contacts.subject, set: patch })
   }
   return {
     muted,
@@ -46,8 +45,13 @@ export async function trialContacts(
     async activate(now: Date) {
       await save({ activatedAt: now })
     },
-    async claim(now: Date, kind: 'invite' | 'remind', previous?: Date) {
-      if (muted || rows.some((r) => r.silenceUntil && r.silenceUntil > now)) return false
+    async claim(
+      now: Date,
+      kind: 'invite' | 'remind',
+      previous?: Date,
+      eligible?: () => Promise<boolean>,
+    ) {
+      if (silenced(now)) return false
       if (kind === 'invite' && (previous || rows.some((r) => r.invitedAt))) return false
       if (
         kind === 'remind' &&
@@ -57,6 +61,7 @@ export async function trialContacts(
           ))
       )
         return false
+      if (eligible && !(await eligible())) return false
       if (action === 'show' && kind === 'invite') await save({ invitedAt: now })
       if (action === 'remind' && kind === 'remind') await save({ remindedAt: now })
       return true
@@ -84,4 +89,36 @@ export async function usedTrialBenefit(tx: Tx, id: string, start: Date, end: Dat
        and (e.expires_at is null or e.expires_at>p.updated_at)))
  ) as used`)
   return row?.used === true
+}
+
+// Só conta perfis da autorização atual. Não reservar uma vaga paga em nome da família.
+export async function needsPaidSeat(
+  tx: Tx,
+  familyId: string,
+  profiles: readonly string[],
+  sourceId: string,
+  now: Date,
+) {
+  if (!profiles.length) return false
+  const at = now.toISOString()
+  const [row] = await tx.execute<{ pending: boolean }>(sql`select exists(
+  select 1 from members.profile_allocations a
+  where a.beneficiary_kind='family' and a.beneficiary_id=${familyId} and a.source_kind='manual'
+   and a.source_id=${sourceId} and a.state='active' and a.starts_at<=${at}
+   and (a.ends_at is null or a.ends_at>${at})
+   and a.profile_id in (${sql.join(
+     profiles.map((id) => sql`${id}::uuid`),
+     sql`,`,
+   )})
+   and not exists(
+     select 1 from members.profile_allocations p
+     join members.access_grant_sources s on s.id=p.source_id and s.kind=p.source_kind and s.state='confirmed'
+     join members.access_grants g on g.source_id=s.id and g.source_kind=s.kind and g.source_version=s.version
+     where p.profile_id=a.profile_id and p.beneficiary_id=a.beneficiary_id and p.beneficiary_kind='family'
+       and p.source_kind='purchase' and p.state='active' and p.starts_at<=${at} and (p.ends_at is null or p.ends_at>${at})
+       and g.status='active' and g.revoked_at is null and g.starts_at<=${at} and g.ends_at>${at}
+       and g.resource='{"kind":"digital_catalog","audience":"family"}'::jsonb
+   )
+ ) as pending`)
+  return row?.pending === true
 }

@@ -28,6 +28,7 @@ import {
   listParentCatalog,
   listParentCourses,
 } from '@/server/members'
+import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
@@ -130,8 +131,10 @@ export default async function PackageLockPage({
   const back = courseBackLink(myCourses)
   const ownsCourse = myCourses.some((entry) => entry.accessReason === 'direct-purchase')
 
+  const session = await getSession()
   return (
     <PackageLockView
+      viewerId={session?.act ? undefined : session?.id}
       title={titleFor(origin)}
       courseTitle={course?.title ?? null}
       course={

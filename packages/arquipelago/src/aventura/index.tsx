@@ -9,6 +9,8 @@ import { TelaCarregando } from '../interface/telas'
 import { salvamentoPausado } from '../sistemas/pausa'
 import type { Faixa } from './faixas'
 
+export const carregarIlhas = () => import('./ilhas.js')
+
 export function Aventura({
   faixa,
   abrirClassico,
@@ -82,7 +84,7 @@ export function Aventura({
       if (classico) abrirClassico(true)
       else plataforma.voltarParaPlataforma()
     }
-    void import('./ilhas.js')
+    void carregarIlhas()
       .then(async ({ montarIlhas }) => {
         if (signal.aborted) return
         await montarIlhas(el, {
