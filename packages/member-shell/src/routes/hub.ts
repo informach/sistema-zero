@@ -254,9 +254,10 @@ export function createHubRoutes(deps: {
       if (rawTurma !== null && (rawTurma !== '1' || audience !== 'kids')) return invalid()
       // "Minha turma": os autores da turma da oficina ao vivo vão ao hub, que filtra ANTES de
       // paginar. Sem turma (ou sem resposta), lista vazia: a tela oferece "Toda a faixa".
+      const viewer = viewerId()
       const turma =
         rawTurma === '1'
-          ? await Promise.all([members.getMyClass().catch(() => null), viewerId()]).then(
+          ? await Promise.all([members.getMyClass().catch(() => null), viewer]).then(
               ([read, me]) => {
                 const classroom = read?.status === 200 ? read.body?.classroom : null
                 return classroom && me
@@ -284,7 +285,7 @@ export function createHubRoutes(deps: {
           // "Sem resposta" (Comunidade do Família, lote 5): só o pedido exato liga.
           ...(url.searchParams.get('semResposta') === '1' ? { semResposta: true } : {}),
         }),
-        viewerId(),
+        viewer,
       ])
       if (audience === 'kids' && r.status === 200 && r.body && Array.isArray(r.body.items)) {
         const body = await wallListing(r.body)
