@@ -78,7 +78,7 @@ export function useFluxoDosPassos() {
       let p = passos.getState()
       const andandoAntes = p.situacao === 'andando'
       // A base do passo: andar, olhar e pular contam a partir de onde a fala apareceu.
-      if (p.situacao === 'andando' && !p.base)
+      if (p.situacao === 'andando' && !p.base && rastro.posePronta)
         p.definirBase({
           x: rastro.x,
           z: rastro.z,

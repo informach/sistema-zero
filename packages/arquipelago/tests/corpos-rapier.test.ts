@@ -2,7 +2,7 @@ import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import R from '@dimforge/rapier3d-compat'
 import { Quaternion, Vector3 } from 'three'
-import { dinamica, precisaCCD } from './fixtures/dinamica-das-ilhas'
+import { dinamica, medirForcas, precisaCCD } from './fixtures/dinamica-das-ilhas'
 
 await R.init()
 const g = dinamica.agua.gravidade
@@ -201,4 +201,16 @@ mundo('F10 força contínua não reaparece ao retomarmos o movimento', (w, caixa
   b.resetForces(true)
   for (let i = 0; i < 90; i++) w.step()
   assert(Math.abs(v - 1) < 0.001 && Math.abs(b.linvel().x - v) < 0.001)
+})
+
+mundo('F10 o inspetor da bancada lê massa e força resultante em SI', (w, caixa) => {
+  const b = caixa(2, 0, 4, 0)
+  w.step()
+  b.addForce({ x: 4, y: 20, z: 0 }, true)
+  const leitura = medirForcas(b, w.gravity)
+  assert.equal(leitura.massaKg, 2)
+  assert.equal(leitura.resultanteN.x, 4)
+  assert(Math.abs(leitura.resultanteN.y - 0.38) < 1e-5)
+  b.resetForces(true)
+  assert.equal(medirForcas(b, w.gravity).resultanteN.x, 0)
 })

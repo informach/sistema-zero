@@ -1,6 +1,6 @@
 import { useFrame } from '@react-three/fiber'
 import type { RefObject } from 'react'
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { type Group, MathUtils } from 'three'
 import { type LugarDeDescanso, useJogo } from '../estado/contexto'
 import { lojaDoFarol } from '../estado/farol'
@@ -64,6 +64,12 @@ export function usePoseClassica({
   empurrado,
 }: PoseClassica) {
   const { loja, controle, pedidos, movimento, rastro } = useJogo()
+  useEffect(
+    () => () => {
+      rastro.posePronta = false
+    },
+    [rastro],
+  )
   const { noCorpo, centroDesenhado, corpoDesenhado, noMundo } = useMemo(criarPoseDoCorpo, [])
   /** Quanto o desenho está acima do chão por causa da sela (m), para subir e descer suave. */
   const naSela = useRef(0)
@@ -234,6 +240,7 @@ export function usePoseClassica({
     rastro.x = centro.x
     rastro.y = centro.y
     rastro.z = centro.z
+    rastro.posePronta = true
     rastro.direcao = v.direcao
     // O Zappy olha para onde ela vai: no cipó e no tronco ela está sempre "andando".
     rastro.velocidade = v.velPedida

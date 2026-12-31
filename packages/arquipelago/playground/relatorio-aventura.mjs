@@ -32,6 +32,7 @@ linha('| Bateria | Resultado |')
 linha('|---|---|')
 for (const [nome, v] of [
   ['Pacote e banco', ENSAIOS],
+  ['Progresso e retomada sem cena', process.env.PROGRESSO],
   ['Teclado, toque e qualidade', CONTROLES],
   ['Parque, castelo e alternativa sem Worker', PARQUE],
   ['Referência das ilhas e repetição do movimento', REPETICAO],
@@ -39,38 +40,76 @@ for (const [nome, v] of [
 ])
   linha('| ' + nome + ' | ' + resultado(v) + ' |')
 linha()
-linha('### Casos técnicos')
-linha(
-  'A tabela indica o alcance das baterias acima. Uma falha de bateria exige consultar o primeiro teste com erro no log. Os casos visuais continuam abertos até a conferência em aparelhos reais.',
-)
-linha()
-linha('| ID | Caso | Evidência disponível | Condição de aceite |')
-linha('|---|---|---|---|')
-const grupos = [
-  ['F01 F02 F03 F04 F06 F07 F08 F09 F16 F19 F20 R03', 'Laboratório de colisões, cápsula e relógio'],
-  ['F05 R06', 'Apoios do parque e trajetória da escada. Conferir a pose em vídeo'],
-  ['F10 F11 F12 F13 F14', 'Corpos do laboratório Rapier'],
-  ['F15 R07', 'Margens, casco e estado de nado. Conferir a superfície em vídeo'],
-  ['F17', 'Lotes, índice e alternativas de chegada'],
-  ['F18 R09 R14', 'Controle e qualidade no navegador. Conferir a imagem em aparelho'],
-  ['R01 R02 R04 R05 R08', 'Inspeção visual pendente. Exportar a sequência do modelo'],
-  ['R10', 'Repetição e montagem. Medir entrada fria e quente em dispositivo'],
-  ['R11 R12 R13', 'Execução de viagens com desenho e duração de 45 min fora da CI'],
-]
-for (const [id, titulo, criterio] of casos) {
-  const gruposDoCaso = grupos.filter(([lista]) => lista.split(' ').includes(id))
-  assert.equal(gruposDoCaso.length, 1, id)
-  linha('| ' + [id, titulo, gruposDoCaso[0][1], criterio].join(' | ') + ' |')
+const itens = casos.map(([id, titulo, criterio]) => [id, titulo, criterio])
+let numero = 0
+for (const [grupo, lista] of criterios)
+  for (const criterio of lista)
+    itens.push(['C' + String(++numero).padStart(2, '0'), grupo, criterio])
+const evidencias = new Map()
+if (process.env.ACEITE) {
+  const lista = JSON.parse(readFileSync(process.env.ACEITE, 'utf8'))
+  assert.ok(Array.isArray(lista), 'ACEITE exige uma lista de verificações')
+  for (const item of lista) {
+    const { id, resultado, versao } = item
+    assert.ok(
+      itens.some(([chave]) => chave === id),
+      'ID desconhecido ' + id,
+    )
+    assert.ok(!evidencias.has(id), 'Resultado duplicado ' + id)
+    assert.ok(
+      ['aprovado', 'falhou', 'pendente', 'inaplicável'].includes(resultado),
+      'Resultado desconhecido ' + id,
+    )
+    for (const campo of ['teste', 'dispositivo', 'versao', 'evidencia', 'justificativa']) {
+      if (campo === 'justificativa' && resultado === 'aprovado') continue
+      assert.ok(typeof item[campo] === 'string' && item[campo].trim(), id + ' exige ' + campo)
+    }
+    if (GITHUB_SHA) assert.equal(versao, GITHUB_SHA, 'Evidência de outra versão ' + id)
+    evidencias.set(id, item)
+  }
 }
-linha()
-linha('### Critérios para revisão em aparelhos')
+const escapar = (s) =>
+  String(s)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('|', '&#124;')
+    .replace(/[\r\n]+/g, ' ')
+linha('### Verificações individuais')
 linha(
-  'O aceite exige anexar o aparelho, o navegador, a compilação e o registro de cada verificação.',
+  'A aprovação de uma bateria não aprova automaticamente nenhum caso. Cada linha requer evidência da mesma versão.',
 )
-for (const [grupo, itens] of criterios) {
-  linha()
-  linha('#### ' + grupo)
-  for (const item of itens) linha('- [ ] ' + item)
+linha()
+linha(
+  '| ID | Caso ou grupo | Critério | Teste | Resultado | Dispositivo | Versão | Evidência | Justificativa |',
+)
+linha('|---|---|---|---|---|---|---|---|---|')
+for (const [id, titulo, criterio] of itens) {
+  const item = evidencias.get(id) ?? {
+    teste: '—',
+    resultado: 'pendente',
+    dispositivo: '—',
+    versao: GITHUB_SHA ?? 'local',
+    evidencia: '—',
+    justificativa: 'Sem verificação individual registrada',
+  }
+  linha(
+    '| ' +
+      [
+        id,
+        titulo,
+        criterio,
+        item.teste,
+        item.resultado,
+        item.dispositivo,
+        item.versao,
+        item.evidencia,
+        item.justificativa ?? '—',
+      ]
+        .map(escapar)
+        .join(' | ') +
+      ' |',
+  )
 }
 const md = saida.join('\n') + '\n'
 if (GITHUB_STEP_SUMMARY) appendFileSync(GITHUB_STEP_SUMMARY, md)
