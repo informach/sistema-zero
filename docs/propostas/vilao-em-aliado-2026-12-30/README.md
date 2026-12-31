@@ -8,7 +8,7 @@ tecnologia ajudando em casa. A segunda versão reviu cada atividade e cada ferra
 **O foco do curso:** a pessoa passa a enxergar a tela como uma ferramenta poderosa e sabe usar essa ferramenta no desenvolvimento do
 filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, mede ou aconselha sobre horário, limite ou hora de parar.
 
-**Canvas:** https://claude.ai/artifact/W3R2zqkmFd3pb4evUkTRHg (116 pranchas em 11 páginas; as artes enviadas estão em `gen/blobs.json`).
+**Canvas:** https://claude.ai/artifact/W3R2zqkmFd3pb4evUkTRHg (125 pranchas em 11 páginas; as artes enviadas estão em `gen/blobs.json`).
 
 **Guia de onde, quando e como usar:** [`FERRAMENTAS.md`](../../aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/FERRAMENTAS.md), na pasta do curso.
 
@@ -39,7 +39,9 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
   “Ferramentas” do curso. **Cada ferramenta diz do que precisa saber** (nome, idade, assunto, o que exercitar), **cada atividade diz o que recolhe**, e o verificador cruza as duas coisas: mostra
   quem recolhe, a partir de qual aula a ferramenta tem tudo e o que falta. Ele avisa e não impede de publicar. Quando falta alguma coisa, a própria ferramenta pergunta à pessoa. As atividades
   continuam como “Exploração interativa”.
-- **O visual dos jogos**, desenhado em 31/12/2026 (página 10 do canvas, `gen/t8-visual.mjs` e `gen/arte-treino.mjs`), aguarda aprovação. Os três jogos do vídeo 4 da aula 5, em três momentos: o
+- **O visual dos jogos**, desenhado em 31/12/2026 e aprovado no mesmo dia (página 10 do canvas, `gen/t8-visual.mjs`, `gen/t9-tipos.mjs`, `gen/arte-treino.mjs` e
+  `gen/cenarios-treino.mjs`). O pedido ao Codex é [`PROMPT-CODEX-visual-dos-jogos.md`](PROMPT-CODEX-visual-dos-jogos.md) e vem depois do “Criar um jogo”. Tem os dez tipos de jogo, os 18 cenários e as
+  16 peças. As setas do robô ficam na tela quando ele bate, com a que bateu marcada. Os três jogos do vídeo 4 da aula 5, em três momentos: o
   começo, quando ele erra e quando ele acerta. São o exemplo de um capricho só, no motor do Jogo de Treino, para o Estúdio e para “Criar um jogo”: cenário na tela inteira, personagem grande que
   reage, peça desenhada pelo nome, movimento e festa, nos dez tipos de jogo. O quadro “Todo jogo sai com esse visual” diz de onde vem cada desenho. Depois de programado, as telas do vídeo 4
   (`telas/treino-*.webp`, na pasta do curso) são fotografadas de novo, e só então ele é gravado.
