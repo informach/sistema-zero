@@ -102,10 +102,13 @@ export function prepararEntrada({
       tocar,
     })
     comandos.cancelarPonteiro = toque.cancelar
+    const teclasDeGiro = new Map<string, string>()
     ouvir(window, 'keydown', (e) => {
       if (perfil.pausa()) return
       if (dlg.open || !ciclo.loaded || e.ctrlKey || e.metaKey || e.altKey) return
-      const evento = interpretar(e.key.toLowerCase(), e.repeat, {
+      const tecla = e.key.toLowerCase()
+      if (e.repeat) entradas.renovarGiro(tecla)
+      const evento = interpretar(tecla, e.repeat, {
         modo: modoAtual(),
         passeio: atividade.ride,
         sinal: $('#dial').classList.contains('sinal'),
@@ -114,13 +117,26 @@ export function prepararEntrada({
         saltando: !!mov.salto,
         molhado: mov.molhado,
       })
-      if (evento && executarEntrada(evento)) e.preventDefault()
+      if (evento && executarEntrada(evento)) {
+        if (evento.tipo === 'andar' && e.code && (tecla === 'q' || tecla === 'r'))
+          teclasDeGiro.set(e.code, tecla)
+        e.preventDefault()
+      }
     })
-    ouvir(window, 'keyup', (e) => {
-      entradas.receber(e.key.toLowerCase(), false)
-    })
+    // O foco pode ter passado a um botão que consome o keyup ou o
+    // modificador pode mudar a letra. Use a tecla física da pressão.
+    ouvir(
+      window,
+      'keyup',
+      (e) => {
+        entradas.receber(teclasDeGiro.get(e.code) ?? e.key.toLowerCase(), false)
+        teclasDeGiro.delete(e.code)
+      },
+      true,
+    )
     function soltar() {
       editor.vista.cancelar()
+      teclasDeGiro.clear()
       entradas.limpar()
       comandos.cancelarPonteiro?.()
       mov.goal = null
@@ -137,7 +153,10 @@ export function prepararEntrada({
         remember()
       }
     })
-    ouvir(window, 'pagehide', remember)
+    ouvir(window, 'pagehide', () => {
+      soltar()
+      remember()
+    })
   }
 
   return { input, soltar: () => aoPerder?.() }
