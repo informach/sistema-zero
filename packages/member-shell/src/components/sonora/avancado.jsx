@@ -39,10 +39,11 @@ import {
   WandSparkles,
   X,
 } from 'lucide-react'
-import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Arte } from './arte'
 import { abrirComBiblioteca, duplicarEfeito, excluirSom, identificar, retrato } from './biblioteca'
 import { Capa } from './capa-guardada'
+import { ajustarSalto, conflitoDeNotas, limitesDoGesto } from './edicao-piano'
 import { iniciais, listaDeSons, nomes, ultimoSom } from './efeitos'
 import { AplicarNaParte, EscolherSom } from './escolha'
 import { estaSoAqui } from './galeria'
@@ -59,7 +60,6 @@ import {
   renderWav,
   silence,
   sound,
-  timeline,
   transport,
 } from './musica'
 import { lengths, lerGrade, nomeDuracao, PassosNota } from './passos'
@@ -236,8 +236,15 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
     low = pitched ? base - (level ? 12 : 0) : 0,
     rows = top - low + 1,
     row = pitched ? h : c === 2 ? 49 : 65
-  const notes = (draft || b.notes).filter((n) => n.track === c && n.pitch >= low && n.pitch <= top),
-    chosen = notes.filter((n) => sel.includes(n.id))
+  const selected = useMemo(() => new Set(sel), [sel])
+  const notes = useMemo(
+    () => (draft ?? b.notes).filter((n) => n.track === c && n.pitch >= low && n.pitch <= top),
+    [draft, b.notes, c, low, top],
+  )
+  const chosen = useMemo(
+    () => (selected.size ? notes.filter((n) => selected.has(n.id)) : []),
+    [notes, selected],
+  )
   const title = (x) =>
     pitched
       ? (flat ? flats : names)[x % 12] + (x % 12 === 0 ? Math.floor(x / 12) - 1 : '')
@@ -263,7 +270,9 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
     stop(false)
     S([])
     A(true)
-    const start = timeline(p).starts[i] + Math.min(t, p.partes[i].bars * bar - 1)
+    // O transporte já ordena os eventos. Para o início só precisamos das partes anteriores.
+    let start = Math.min(t, project.partes[i].bars * bar - 1)
+    for (let j = 0; j < i; j++) start += project.partes[j].bars * bar
     run.current = transport(
       audio,
       !comMixagem && solo >= 0 ? { ...project, solo } : project,
@@ -290,7 +299,13 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
     change({ ...p, partes: p.partes.map((v, i) => (i === part ? { ...v, notes: n } : v)) })
   }
   function update(fn) {
-    edit(b.notes.map((n) => (sel.includes(n.id) ? fn(n) : n)))
+    const next = b.notes.map((n) => (selected.has(n.id) ? fn(n) : n))
+    if (
+      next.some((n, i) => n.start !== b.notes[i].start || n.pitch !== b.notes[i].pitch) &&
+      conflitoDeNotas(next, selected, c)
+    )
+      return W('espaço')
+    edit(next)
   }
   function history(from, to) {
     if (!from.current.length) return
@@ -334,21 +349,19 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
     if (span > total) return W('espaço')
     const at = clamp(t, 0, total - span)
     const copies = list.map((n) => ({ ...n, id: id(), start: n.start - begin + at }))
-    if (
-      copies.some((n) =>
-        b.notes.some((m) => m.track === c && m.pitch === n.pitch && m.start === n.start),
-      )
-    )
-      return W('espaço')
-    edit([...b.notes, ...copies])
-    S(copies.map((n) => n.id))
+    const next = [...b.notes, ...copies]
+    const ids = copies.map((n) => n.id)
+    if (conflitoDeNotas(next, new Set(ids), c)) return W('espaço')
+    if (next.length > limitesPiano.notasPorParte) return avisarLimite(true)
+    edit(next)
+    S(ids)
   }
   function duplicate() {
     if (chosen.length) paste(chosen, Math.max(...chosen.map((n) => n.start + n.duration)))
   }
   function remove() {
     if (chosen.length) {
-      edit(b.notes.filter((n) => !sel.includes(n.id)))
+      edit(b.notes.filter((n) => !selected.has(n.id)))
       S([])
     }
   }
@@ -407,20 +420,22 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
     if (n) {
       const ids =
         multi || e.shiftKey
-          ? sel.includes(n.id)
+          ? selected.has(n.id)
             ? sel.filter((x) => x !== n.id)
             : [...sel, n.id]
-          : sel.includes(n.id)
+          : selected.has(n.id)
             ? sel
             : [n.id]
       S(ids)
       stop(false)
       preview(n.pitch)
       if (c === 2) J(n.pitch)
-      if (!ids.includes(n.id)) return
+      const group = new Set(ids)
+      if (!group.has(n.id)) return
       drag.current = {
         n,
-        ids,
+        ids: group,
+        bounds: limitesDoGesto(b.notes, group),
         resize: e.target.tagName === 'I',
         x: e.clientX,
         y: e.clientY,
@@ -437,40 +452,37 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
     if (!d.moved && Math.hypot(dx, dy) < 5) return
     d.moved = true
     if (!d.n) return
-    const group = b.notes.filter((n) => d.ids.includes(n.id))
+    const { inicio, fim, grave, aguda } = d.bounds
     const delta = Math.round((d.n.start + (dx / d.w) * total) / unit) * unit - d.n.start
-    const dt = clamp(
-      Math.abs(dx) < 5 ? 0 : delta,
-      -Math.min(...group.map((n) => n.start)),
-      total - Math.max(...group.map((n) => n.start + n.duration)),
-    )
-    let dp = clamp(
-      -Math.round(dy / row),
-      low - Math.min(...group.map((n) => n.pitch)),
-      top - Math.max(...group.map((n) => n.pitch)),
-    )
-    if (inventor && pitched && !pretas && dp && black(d.n.pitch + dp)) dp += Math.sign(dp)
+    const dt = clamp(Math.abs(dx) < 5 ? 0 : delta, -inicio, total - fim)
+    let dp = clamp(-Math.round(dy / row), low - grave, top - aguda)
+    if (inventor && pitched && !pretas && dp && black(d.n.pitch + dp)) {
+      dp = ajustarSalto(dp, low - grave, top - aguda)
+    }
+    const duration = d.resize
+      ? clamp(
+          Math.round((d.n.duration + (dx / d.w) * total) / unit) * unit,
+          unit,
+          total - d.n.start,
+        )
+      : undefined
+    // Eventos dentro da mesma casa não precisam redesenhar toda a grade.
+    if (d.resize ? d.duration === duration : d.dt === dt && d.dp === dp) return
+    d.duration = duration
+    d.dt = dt
     d.next = b.notes.map((n) =>
       d.resize
         ? n === d.n
-          ? {
-              ...n,
-              original: false,
-              duration: clamp(
-                Math.round((n.duration + (dx / d.w) * total) / unit) * unit,
-                unit,
-                total - n.start,
-              ),
-            }
+          ? { ...n, original: false, duration }
           : n
-        : d.ids.includes(n.id)
+        : d.ids.has(n.id)
           ? { ...n, start: n.start + dt, pitch: n.pitch + dp }
           : n,
     )
     if (!d.resize && dp !== (d.dp || 0)) {
       preview(d.n.pitch + dp)
-      d.dp = dp
     }
+    d.dp = dp
     Q(d.next)
   }
   function up(e) {
@@ -480,14 +492,7 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
     Q(null)
     if (e.type === 'pointercancel') return
     if (d.next) {
-      const collision = d.next.some(
-        (n) =>
-          d.ids.includes(n.id) &&
-          d.next.some(
-            (m) => m.id !== n.id && m.track === c && m.pitch === n.pitch && m.start === n.start,
-          ),
-      )
-      if (!collision) edit(d.next)
+      if (!conflitoDeNotas(d.next, d.ids, c)) edit(d.next)
       return
     }
     if (d.n || d.moved) return
@@ -547,9 +552,16 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
     e.target.value = ''
   }
   const swing = (t) => t + (p.swing / 100) * (beat / 4 - Math.abs((t % (beat / 2)) - beat / 4))
-  const playingNotes = playing
-    ? notes.filter((n) => swing(n.start) <= cursor && cursor < swing(n.start + n.duration))
-    : []
+  const playingNotes = new Set()
+  const playingPitches = new Set()
+  if (playing) {
+    for (const n of notes) {
+      if (swing(n.start) <= cursor && cursor < swing(n.start + n.duration)) {
+        playingNotes.add(n)
+        playingPitches.add(n.pitch)
+      }
+    }
+  }
   const seq = Array.from({ length: rows }, (_, i) => top - i)
   function mixer(next) {
     if (!playing) {
@@ -605,10 +617,13 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
     (1 + (start % bar) / beat).toLocaleString('pt-BR')
   const jaInserido = notes.some((n) => n.pitch === fx && n.start === start)
   const alvoSom = sons[item]
-  const usos = p.partes.reduce(
-    (count, b) => count + b.notes.filter((n) => n.track === 2 && n.pitch === item).length,
-    0,
-  )
+  const usos =
+    modal === 'excluir'
+      ? p.partes.reduce(
+          (count, b) => count + b.notes.filter((n) => n.track === 2 && n.pitch === item).length,
+          0,
+        )
+      : 0
   function gerenciar(i) {
     stop(false)
     alvo(i)
@@ -1170,8 +1185,7 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
                                 data-quiet={(dark && inventor && !pretas) || undefined}
                                 aria-pressed={c === 2 ? fx === x : undefined}
                                 className={
-                                  (dark ? 'dark ' : '') +
-                                  (playingNotes.some((n) => n.pitch === x) ? 'lit' : '')
+                                  (dark ? 'dark ' : '') + (playingPitches.has(x) ? 'lit' : '')
                                 }
                                 style={{
                                   top: (i - (above ? 0.5 : 0)) * row,
@@ -1238,8 +1252,8 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
                               }
                               className={
                                 'block ' +
-                                (sel.includes(n.id) ? 'chosen ' : '') +
-                                (playingNotes.includes(n) ? 'lit' : '')
+                                (selected.has(n.id) ? 'chosen ' : '') +
+                                (playingNotes.has(n) ? 'lit' : '')
                               }
                               style={{
                                 left: `calc(${left(n.start)} + 1px)`,
