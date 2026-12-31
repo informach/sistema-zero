@@ -75,7 +75,6 @@ import { abrirVisita } from './parque/visita'
 import { atracoes, pontoDeVisita } from './passeios'
 import { montarRecantos } from './recantos'
 import { carregarAcervo } from './recursos/acervo'
-import pacote from './recursos/local'
 import { efeitosLocais, liberarCena } from './recursosDaCena'
 import { abrirSegundoMapa } from './segundoMapa'
 import { controleAnalogico, passo, poseVisual, relogio } from './simulacao'
@@ -256,7 +255,7 @@ export async function montarIlhas(el, perfil) {
   let personalizado = null,
     ultimoQuadro = 0
   function stepAnim(o, moving) {
-    if (personalizado && o === hero) {
+    if (o === hero) {
       personalizado.animar(
         moving,
         correr(),
@@ -500,10 +499,8 @@ export async function montarIlhas(el, perfil) {
     )
     shadow.castShadow = false
     shadow.rotation.x = -PI / 2
-    if (personalizado) {
-      hero = personalizado.grupo
-      scene.add(hero)
-    } else hero = actor('hero', A.ALTURA_AVATAR)
+    hero = personalizado.grupo
+    scene.add(hero)
     capi = actor('capi', 1.67)
     pup = actor('dog', 0.8)
   }
@@ -2932,8 +2929,7 @@ export async function montarIlhas(el, perfil) {
     if (ride?.type !== 'cross' && ride?.type !== 'pulo' && ride?.type !== 'toboga')
       stepAnim(hero, !ride && !uso && !editor.editing && !mission && deslocando)
     // Corrige a altura dos ombros sem deslocar a cápsula que colide com o leito.
-    if (personalizado && !ride && !editor.editing && !mission)
-      hero.position.y += personalizado.flutuacao()
+    if (!ride && !editor.editing && !mission) hero.position.y += personalizado.flutuacao()
     shadow.position.set(
       u.x,
       plataforma >= 0 && emPista >= 0
@@ -3072,7 +3068,7 @@ export async function montarIlhas(el, perfil) {
           ride,
           t: time,
           reduzir: opts.reduce,
-          maos: personalizado?.maos,
+          maos: personalizado.maos,
         })
       if (ride?.type === 'night') {
         cam.position.set(-102, land(-102, -636) + 1, -636)
@@ -3124,7 +3120,7 @@ export async function montarIlhas(el, perfil) {
       hero.position.set(x, y, z)
       hero.rotation.y = a + (jeito === 'comer' ? PI : 0)
       if (jeito === 'sentar' && !uso.livre && uso.id !== 'parasol')
-        personalizado?.sentarNaSuperficie()
+        personalizado.sentarNaSuperficie()
       const lado =
         a + (jeito === 'deitar' ? 0.7 : jeito === 'comer' ? 1.23 : uso.id === 'bear' ? -0.95 : 0.24)
       const recuo = innerWidth < 500 ? 3.8 : 2.85
@@ -3279,7 +3275,6 @@ export async function montarIlhas(el, perfil) {
       files,
       signal,
       island(g.pos?.[1]),
-      url(pacote),
       () => personalizado !== null,
       async (dados) => {
         const reserva = await vestirReserva(dados, signal)
