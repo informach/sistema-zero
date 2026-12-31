@@ -1,29 +1,67 @@
+import type { Instancia, Ponto, Posicao } from '../contratos'
+
+type Item = Instancia & { oculta?: boolean; distante?: boolean }
+interface Grupo {
+  mesh: T.InstancedMesh
+  troncos?: T.InstancedMesh
+  setores: ReturnType<typeof agrupar<Item>>
+}
+interface Observacao {
+  item: Item
+  mostrar(tronco: boolean): void
+  limpar(): void
+}
+interface Cena {
+  batch: Record<string, { items: Item[] }>
+  files: Record<string, { frames: T.BufferGeometry[]; d: number[] }>
+  common: T.Material
+  scene: T.Scene
+  lotX: number
+  lotZ: (i: number) => number
+  island: (z: number) => number
+  mix: (a: number, b: number, t: number) => number
+  perfis: readonly { detalhe: number }[]
+}
+interface Vista {
+  user: Posicao
+  yaw: number
+  editing: boolean
+  editI: number
+  mission: boolean
+  projetos: { aerea: number; atual: number }
+  qualidade: number
+  camDirty: boolean
+}
+
 import * as T from 'three'
 import { agrupar } from './setores'
 
-const { sin, cos, PI, hypot, max, min, abs, atan2 } = Math
-const TAU = PI * 2
-export function instancias({ batch, files, common, scene, lotX, lotZ, island, mix, perfis }) {
-  const grupos = []
-  let observado
+const { hypot, max, min, abs } = Math
+
+export function instancias({ batch, files, common, scene, lotX, lotZ, island, mix, perfis }: Cena) {
+  const grupos: Grupo[] = []
+  let observado: Observacao | undefined | null
   const anterior = new T.Matrix4()
   const ultimaProjecao = new T.Matrix4()
   const deslocamento = 0.28
   const limiteAngular = 0.002 // 2 - 2 cos(ângulo), cerca de 2,56 graus
-  function mudouRotacao(m) {
+  function mudouRotacao(m: T.Matrix4Tuple) {
     // Traço da rotação relativa. Inclui a rotação em torno do eixo de visão.
     const a = anterior.elements
     let traco = 0
-    for (let i = 0; i < 12; i += 4) traco += a[i] * m[i] + a[i + 1] * m[i + 1] + a[i + 2] * m[i + 2]
+    for (let i = 0; i < 12; i += 4)
+      traco += a[i]! * m[i]! + a[i + 1]! * m[i + 1]! + a[i + 2]! * m[i + 2]!
     return traco < 3 - limiteAngular
   }
   const maior = Math.max(...perfis.map((p) => p.detalhe))
   function makeBatches() {
     for (const [id, b] of Object.entries(batch)) {
-      const m = new T.InstancedMesh(files[id].frames[0], common, b.items.length)
-      b.mesh = m
-      grupos.push(b)
-      b.setores = agrupar(b.items, maior)
+      const modelo = files[id]
+      const geometria = modelo?.frames[0]
+      if (!geometria) throw Error('Modelo sem geometria: ' + id)
+      const m = new T.InstancedMesh(geometria, common, b.items.length)
+      const grupo: Grupo = Object.assign(b, { mesh: m, setores: agrupar(b.items, maior) })
+      grupos.push(grupo)
       m.frustumCulled = false
       m.castShadow = m.receiveShadow = true
       m.instanceMatrix.setUsage(T.DynamicDrawUsage)
@@ -31,26 +69,23 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
       // Apenas a copa cede à câmera. Reutiliza os vértices originais do tronco.
       if (b.items.some((a) => a.copa && a.collider)) {
         const g = m.geometry,
-          idx = g.index.array,
+          idx = g.index!.array,
+          posicao = g.getAttribute('position'),
           baixo = []
         for (let j = 0; j < idx.length; j += 3) {
           if (
-            Math.min(
-              g.attributes.position.getY(idx[j]),
-              g.attributes.position.getY(idx[j + 1]),
-              g.attributes.position.getY(idx[j + 2]),
-            ) <
-            files[id].d[1] * 0.24
+            Math.min(posicao.getY(idx[j]!), posicao.getY(idx[j + 1]!), posicao.getY(idx[j + 2]!)) <
+            modelo.d[1]! * 0.24
           )
-            baixo.push(idx[j], idx[j + 1], idx[j + 2])
+            baixo.push(idx[j]!, idx[j + 1]!, idx[j + 2]!)
         }
         const tronco = new T.BufferGeometry()
         for (const [chave, valor] of Object.entries(g.attributes)) tronco.setAttribute(chave, valor)
         tronco.setIndex(baixo)
-        b.troncos = new T.InstancedMesh(tronco, common, b.items.length)
-        b.troncos.frustumCulled = false
-        b.troncos.count = 0
-        scene.add(b.troncos)
+        grupo.troncos = new T.InstancedMesh(tronco, common, b.items.length)
+        grupo.troncos.frustumCulled = false
+        grupo.troncos.count = 0
+        scene.add(grupo.troncos)
       }
     }
   }
@@ -60,8 +95,11 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
   const view = new T.Frustum(),
     projecao = new T.Matrix4(),
     sphere = new T.Sphere()
-  let ultimaCamera
-  function atualizar(cam, { user, yaw, editing, editI, mission, projetos, qualidade, camDirty }) {
+  let ultimaCamera: T.Camera | undefined
+  function atualizar(
+    cam: T.Camera,
+    { user, yaw, editing, editI, mission, projetos, qualidade, camDirty }: Vista,
+  ) {
     cam.updateMatrixWorld()
     const mudou =
       ultimaCamera !== cam ||
@@ -106,7 +144,7 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
           )
             continue
           const d = (a.x - user.x) ** 2 + (a.z - user.z) ** 2
-          const alcance = a.dist * (a.collider || a.h > 1.6 ? 1 : perfis[qualidade].detalhe)
+          const alcance = a.dist * (a.collider || a.h > 1.6 ? 1 : perfis[qualidade]!.detalhe)
           a.distante = d > (alcance + (a.distante ? 0 : 2)) ** 2
           if (projetos?.aerea >= 0) {
             if (island(a.z) !== projetos.aerea || a.h < 1.05) continue
@@ -179,11 +217,14 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
   }
 
   return {
-    observar: (alvo) => {
+    observar: (alvo: Observacao | null | undefined) => {
       observado = alvo
     },
     montar: makeBatches,
     atualizar,
-    distancia: (u) => abs(u.x - lastX) + abs(u.z - lastZ),
+    distancia: (u: Ponto) => abs(u.x - lastX) + abs(u.z - lastZ),
   }
+}
+export function lotesDeInstancias(): Cena['batch'] {
+  return {}
 }

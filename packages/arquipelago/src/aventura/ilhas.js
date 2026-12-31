@@ -20,7 +20,7 @@ import {
 import { efeitosLocais } from './apresentacao/audio'
 import { enquadrar } from './apresentacao/camera'
 import { atoresDaMissao } from './apresentacao/capi'
-import { instancias } from './apresentacao/instancias'
+import { instancias, lotesDeInstancias } from './apresentacao/instancias'
 import { poseDoAvatar } from './apresentacao/pose'
 import { criarRenderizador, observarContexto } from './apresentacao/renderizador'
 import { controleVisual, perfisGraficos as perfis } from './apresentacao/resolucao'
@@ -154,7 +154,7 @@ export async function montarIlhas(el, perfil) {
     homeSolids = [],
     worldItems = [],
     pals = [],
-    batch = {},
+    batch = lotesDeInstancias(),
     near = [],
     time = 0,
     loaded = false,
