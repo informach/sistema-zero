@@ -180,7 +180,25 @@ test('arte real nas duas ilhas. Todos os índices, atributos e quadros são vál
   const arquivos = JSON.parse(readFileSync(join(pasta, 'modelos.json'), 'utf8'))
   let total = 0
   await preparar(arquivos, 4, (m) => {
+    // Limites do acervo aprovado. A quantização de normais é Int8.
+    expect(m.indices.length / 3).toBeLessThanOrEqual(22000)
+    expect(m.quadros.length).toBe(['capi', 'dog'].includes(m.id) ? 9 : 1)
     for (const q of m.quadros) {
+      let pe = Infinity,
+        topo = -Infinity,
+        desvio = 0
+      for (let i = 0; i < q.pos.length; i += 3) {
+        pe = Math.min(pe, q.pos[i + 1]!)
+        topo = Math.max(topo, q.pos[i + 1]!)
+        desvio = Math.max(
+          desvio,
+          Math.abs(Math.hypot(q.normal[i]!, q.normal[i + 1]!, q.normal[i + 2]!) - 1),
+        )
+      }
+      expect(desvio).toBeLessThan(0.01)
+      const margem = m.quadros.length > 1 ? 0.05 : 0.001
+      expect(Math.abs(pe / m.d[1]!)).toBeLessThan(margem)
+      expect(Math.abs(topo / m.d[1]! - 1)).toBeLessThan(margem)
       total++
       expect(q.pos.length).toBe(m.rgb.length)
       expect(q.normal.length).toBe(m.rgb.length)

@@ -125,3 +125,43 @@ test('o painel lê a posição confirmada e a pista sem mundo ou canvas', () => 
   descobertas.plataforma = 3
   expect([dados.nearLabel, dados.plataforma]).toEqual(['Ponte do Bosque', 2])
 })
+
+for (const parte of ['terreno', 'parque', 'lotes']) {
+  test('cancelamento dentro da montagem fecha o iterador de ' + parte, async () => {
+    const ac = new AbortController()
+    let tempo = 0,
+      fechou = false
+    function* construir() {
+      try {
+        tempo += 12
+        yield 'parcial'
+        throw Error('usou recurso após cancelamento')
+      } finally {
+        fechou = true
+      }
+    }
+    const { iniciar } = prepararMontagem(
+      {
+        signal: ac.signal,
+        setup: () => () => undefined,
+        terreno: () => (parte === 'terreno' ? construir() : undefined),
+        parque: () => (parte === 'parque' ? construir() : undefined),
+        lotes: () => (parte === 'lotes' ? construir() : undefined),
+        projetos() {},
+        finalizar() {
+          throw Error('abriu a partida incompleta')
+        },
+      },
+      (s) =>
+        etapasDeMontagem(
+          s,
+          () => tempo,
+          async () => ac.abort(new Error('troca de perfil')),
+        ),
+    )
+    await expect(iniciar({ tempos: [], total: 0 }, () => () => {})).rejects.toThrow(
+      'troca de perfil',
+    )
+    expect(fechou).toBeTrue()
+  })
+}

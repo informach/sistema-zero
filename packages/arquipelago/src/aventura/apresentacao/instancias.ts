@@ -57,7 +57,7 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
     return traco < 3 - limiteAngular
   }
   const maior = Math.max(...perfis.map((p) => p.detalhe))
-  function makeBatches() {
+  function* lotes() {
     for (const [id, b] of Object.entries(batch)) {
       const modelo = files[id]
       const geometria = modelo?.frames[0]
@@ -90,6 +90,7 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
         grupo.troncos.count = 0
         scene.add(grupo.troncos)
       }
+      yield 'lotes'
     }
   }
   let lastX = 9e5,
@@ -245,7 +246,12 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
     observar: (alvo: Observacao | null | undefined) => {
       observado = alvo
     },
-    montar: makeBatches,
+    lotes,
+    montar() {
+      for (const _ of lotes()) {
+        /* Uso síncrono no laboratório. */
+      }
+    },
     atualizar,
     distancia: (u: Ponto) => abs(u.x - lastX) + abs(u.z - lastZ),
   }

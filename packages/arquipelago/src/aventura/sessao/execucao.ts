@@ -762,10 +762,10 @@ export function prepararExecucao(
         },
         trilha,
       ),
-    parque: () => {
+    *parque() {
       Object.assign(
         lugaresDaIlha,
-        montarParque(
+        yield* montarParque(
           {
             cena: { scene, land, solid, baloes: files.baloes!.frames[0]! },
             mundo: { user, mov, entradas, world: colisao.world, levar, proximity, visit, remember },
@@ -779,7 +779,7 @@ export function prepararExecucao(
           { atividade, ciclo, comandos, indicadores, rotina, visao },
         ),
       )
-      initExtra()
+      yield* initExtra()
     },
     projetos: (lumi) => {
       lugaresDaIlha.projetos = montarProjetos(
@@ -802,8 +802,8 @@ export function prepararExecucao(
         },
       )
     },
-    finalizar(carga, etapasMs, montagem, diagnostico) {
-      visibilidade.montar()
+    lotes: visibilidade.lotes,
+    finalizar(carga, etapasMs, montagem, diagnostico, fatias) {
       input()
       loadProfile()
       resize()
@@ -811,6 +811,7 @@ export function prepararExecucao(
         meta,
         origemCarga,
         batch,
+        files,
         solids: colisao.solids,
         visibilidade,
         scene,
@@ -822,7 +823,7 @@ export function prepararExecucao(
         body: colisao.body,
         sim,
         faixa,
-        carga: { ...carga, etapasMs: etapasMs(), montagem: performance.now() - montagem },
+        carga: { ...carga, fatias, etapasMs: etapasMs(), montagem: performance.now() - montagem },
       })
 
       signal.throwIfAborted()

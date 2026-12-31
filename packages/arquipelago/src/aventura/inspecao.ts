@@ -22,6 +22,7 @@ type Dependencias = ReturnType<MundoDasIlhas['criarAvatar']> & {
   origemCarga: number
   meta: number
   batch: ReturnType<typeof import('./apresentacao/instancias').lotesDeInstancias>
+  files: Parameters<typeof dependenciasDaCena>[1]
   solids: Volume[]
   visibilidade: ReturnType<typeof import('./apresentacao/instancias').instancias>
   scene: T.Scene
@@ -32,6 +33,7 @@ type Dependencias = ReturnType<MundoDasIlhas['criarAvatar']> & {
   sim: ReturnType<typeof import('./simulacao').relogio>
   faixa: Faixa
   carga: Awaited<ReturnType<typeof import('./recursos/acervo').carregarAcervo>> & {
+    fatias: import('./recursos/etapas').PerfilDaMontagem
     etapasMs: Partial<Record<import('./recursos/etapas').Etapa, number>>
     montagem: number
   }
@@ -41,6 +43,7 @@ import * as T from 'three'
 import { amostras, distribuicao } from '../engine/medidas'
 import { acompanhar, referencia } from './diagnostico/cenario'
 import { custosDaCena } from './diagnostico/custos'
+import { dependenciasDaCena } from './diagnostico/dependencias'
 import { registrarPose } from './diagnostico/poses'
 import { sementes } from './ilhas/sementes'
 
@@ -49,6 +52,7 @@ export function inspecao({
   origemCarga,
   meta,
   batch,
+  files,
   solids,
   visibilidade,
   scene,
@@ -71,6 +75,7 @@ export function inspecao({
   world.medirConsulta = (ms) => {
     custosCena.quadro.consultas += ms
   }
+  const dependencias = referenciaInicial ? dependenciasDaCena(scene, files, batch) : undefined
   const painel = document.createElement('div')
   painel.style.cssText =
     'position:absolute;left:8px;top:62px;z-index:90;padding:8px;border-radius:12px;background:#082254ed;color:white;font:12px monospace;pointer-events:auto'
@@ -189,6 +194,7 @@ export function inspecao({
           JSON.stringify({
             versao: 3,
             referencia: referenciaInicial,
+            dependencias,
             objeto: item?.exportar(),
             cliente: import.meta.url.split('/').pop()?.split('?')[0],
             carga,
