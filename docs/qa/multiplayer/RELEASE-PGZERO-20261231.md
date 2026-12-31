@@ -12,6 +12,14 @@ duas coisas. **A produção não muda.**
   merge em `3f731d412e` (a `1bd100a22c`, com o MP-44) e de novo no fim.
 - **Roteiro:** os passos 2 a 6 de [`2026-12-22-python-multiplayer`](../../plans/evidencias/2026-12-22-python-multiplayer/README.md),
   com o estado de hoje.
+- **Outra frente fez a mesma preparação em paralelo** e a integrou na staging (`4a2bf9e425` e
+  `3503865b5a`, 31/12 18:52 e 19:00 -03): a mesma versão, a mesma baseline, a mesma política
+  `78711deb…` e o mesmo seletor `2b3a6dd0…` (bytes iguais aos daqui), mas com a imagem
+  [53039523687](https://github.com/informach/sistema-zero/actions/runs/53039523687) (`5db653acf6`),
+  que **não contém o MP-44**. Depois de juntar a staging, o que esta branch muda nela é só a imagem
+  fixada: a candidata, o `qualificationRun`/`qualifiedSource` do descritor, o teste que fixa a imagem
+  de staging, o registro do catálogo e este recibo (com os hosts). O seletor e a política não mudam,
+  porque a distribuição Python das duas imagens é a mesma (`dec5ba6b…`).
 - **Nada foi implantado.** Nenhum push na `staging`, nenhuma PR, nenhum deploy do Worker, nenhuma
   variável do Railway, nenhum `deploy-qualified-runtime.yml`.
 
@@ -78,9 +86,10 @@ hosts: os 12 de hoje, na mesma ordem, e o da release nova.
 
 ## Testes
 
-- `bun --no-env-file test scripts/ci/staging-sdk-publication.test.ts`: 8 de 8 (aqui). A versão
-  anterior do arquivo reprova 1 de 8 com o estado novo (`Expected: "53044958473"`, `Received:
-  "52366301479"`: exigia a mesma imagem nos dois ambientes).
+- `bun --no-env-file test scripts/ci/staging-sdk-publication.test.ts`: 8 de 8 (aqui, depois da
+  fusão). A versão de 29/12 do arquivo reprova 1 de 8 com o estado novo (`Expected:
+  "53044958473"`, `Received: "52366301479"`: exigia a mesma imagem nos dois ambientes), e a da
+  staging de hoje reprova com a imagem que contém o MP-44 (fixava `53039523687`).
 - `packages/members/tests/unit/studio-policy-configuration.test.ts` e
   `packages/studio-runtime/tests/python-promotion.test.ts`: no CI completo (a worktree não tem
   `node_modules`, e instalar não é leve).
@@ -178,15 +187,19 @@ fixada na imagem de 28/12 (`objectives-python-production.json` e o seletor de pr
    preparação de 29/12 (run 52574922324) tem o catálogo do Worker `35900195…` com os bytes exatos e
    os 12 hosts; a política `0b3c18bb…` já estava commitada. O hash de cada parte foi conferido antes
    do commit e de novo pela preparação.
-3. **O teste das duas imagens fixadas mudou.** Ele exigia a mesma imagem e a mesma distribuição em
-   staging e produção (a decisão de 28/12). Com uma release só de staging, isso deixa de valer; o
-   teste agora fixa a produção na imagem de 28/12 e exige da staging uma candidata completa, com a
-   política anterior igual à da tabela.
+3. **O teste das duas imagens fixadas.** Ele exigia a mesma imagem e a mesma distribuição em
+   staging e produção (a decisão de 28/12), o que deixa de valer numa release só de staging. A
+   versão que ficou é a da outra frente (já na staging), que fixa a produção na imagem de 28/12 e a
+   staging na imagem e na distribuição exatas; aqui só troquei a imagem de staging pela que contém
+   o MP-44 (`53044958473`/`3f731d41…`).
 4. **O teste da baseline acrescenta a origem da Escola uma vez só**, como o preparador
    (`new Set`): a baseline nova já traz a Escola nas origens.
 5. **`releaseId` `2026-12-31-multiplayer-pgzero-1`**: a data de hoje evita repetir a candidata
    substituída de 23/12 (`2026-12-23-multiplayer-pgzero-1`).
 6. **A imagem foi refeita depois do MP-44**, a pedido, para um único deploy do Worker levar as
    duas coisas. A primeira imagem e a preparação dela ficaram só como registro.
-7. **Os hosts ficam também no repositório** (como na release de 28/12), além do arquivo temporário:
+7. **Na fusão com a staging, ficou a imagem com o MP-44.** A da outra frente (`5db653acf6`) é
+   anterior ao `1bd100a22c`; com ela, o deploy do Worker não levaria o MP-44. Os demais arquivos
+   da release já eram iguais byte a byte e ficaram como na staging.
+8. **Os hosts ficam também no repositório** (como na release de 28/12), além do arquivo temporário:
    são públicos (origem e manifestos), e o comando do Members os lê de lá.

@@ -96,10 +96,7 @@ const sha256 = (bytes: string | Buffer) => createHash('sha256').update(bytes).di
 const policyFile = (sha: string) =>
   readFileSync(`packages/members/src/infrastructure/config/studio-authoring-catalogs/${sha}.json`)
 
-// Até 29/12/2026 os dois ambientes usavam a mesma imagem. Desde 31/12 a staging leva a release
-// 2026-12-31-multiplayer-pgzero-1 (o redesenho do Pygame Zero na sala) numa imagem própria, e a
-// produção continua fixada na imagem de 28/12 até a promoção dela.
-test('the reviewed releases pin production to its qualified image and staging to its own candidate', () => {
+test('Pygame Zero uses the qualified staging SDK and production stays pinned to the previous image', () => {
   const releases = JSON.parse(
     readFileSync('scripts/release/objectives-python-releases.json', 'utf8'),
   )
@@ -123,12 +120,19 @@ test('the reviewed releases pin production to its qualified image and staging to
   expect(production.beforePolicySha256).toBe(releases.production.beforePolicySha256)
   expect(production.qualificationRun).toBe('52366301479')
   expect(production.qualifiedSource).toBe('85b10e150b80401de9fcf0d11c1266f75ad3c54f')
+  expect(staging.qualificationRun).toBe('53044958473')
+  expect(staging.qualifiedSource).toBe('3f731d412ee9a00ec5b5798cad2cc4aa0552f1ba')
   expect(production.distributionSha256).toMatch(/^[0-9a-f]{64}$/)
-  expect(staging.environment).toBe('staging')
-  expect(staging.qualificationRun).toMatch(/^[0-9]+$/)
-  expect(staging.qualifiedSource).toMatch(/^[0-9a-f]{40}$/)
-  expect(staging.distributionSha256).toMatch(/^[0-9a-f]{64}$/)
-  expect(staging.beforePolicySha256).toBe(releases.staging.beforePolicySha256)
+  expect(production.distributionSha256).toBe(
+    'a2885bf484bf86e03b22d97f4d3d71198904ec152d98cc48c7b4245ccf236a08',
+  )
+  expect(staging.distributionSha256).toBe(
+    'dec5ba6b87e1119fececad668f943d63f8697dfe2f23a625fca7358bc8788993',
+  )
+  expect(releases.staging.releaseId).toBe('2026-12-31-multiplayer-pgzero-1')
+  expect(staging.beforePolicySha256).toBe(
+    '0b3c18bbeba54fb0d53ac0f3ee5750bfa68dd7532003e8cd01337a4c708fe572',
+  )
   expect(worker.vars.STUDIO_PYTHON_DISTRIBUTIONS_SHA256).toBe(production.afterSha256)
   expect(sha256(policyFile(production.afterPolicySha256))).toBe(production.afterPolicySha256)
   expect(releases.staging.schoolOrigin).toBe('https://escola-staging.up.railway.app')

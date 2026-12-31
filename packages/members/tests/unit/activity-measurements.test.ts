@@ -158,35 +158,41 @@ describe('ActivityMeasurementService', () => {
     // Synthetic Auth frame + real nominal capture. This unit does not qualify real Auth/SQL.
     const profileId = randomUUID(),
       accountId = randomUUID(),
-      sessionId = randomUUID()
-    const learner = await CurrentActivityLearner.capture(
-      {
-        resolve: async () =>
-          AccountSessionLearningStorageContextSchema.parse({
-            kind: 'learner_profile',
-            scope: {
-              state: 'resolved',
-              actor: { userId: accountId, profileId, sessionId },
-              verifiedActor: {
-                kind: 'learner',
-                actorId: accountId,
-                sessionId,
-                familyId: randomUUID(),
-                effectiveProfileId: profileId,
-                supportCaseId: null,
+      sessionId = randomUUID(),
+      familyId = randomUUID()
+    const capture = () =>
+      CurrentActivityLearner.capture(
+        {
+          resolve: async () =>
+            AccountSessionLearningStorageContextSchema.parse({
+              kind: 'learner_profile',
+              scope: {
+                state: 'resolved',
+                actor: { userId: accountId, profileId, sessionId },
+                verifiedActor: {
+                  kind: 'learner',
+                  actorId: accountId,
+                  sessionId,
+                  familyId,
+                  effectiveProfileId: profileId,
+                  supportCaseId: null,
+                  authorizationVersion: 1,
+                },
+                identity: {
+                  kind: 'learner_profile',
+                  profileId,
+                  creatorAccountSnapshotId: accountId,
+                },
                 authorizationVersion: 1,
+                checkedAt: NOW.toISOString(),
+                validUntil: new Date(NOW.getTime() + 2000).toISOString(),
               },
-              identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: accountId },
-              authorizationVersion: 1,
-              checkedAt: NOW.toISOString(),
-              validUntil: new Date(NOW.getTime() + 2000).toISOString(),
-            },
-          }),
-      },
-      profileId,
-      new Date(NOW.getTime() + 60000).toISOString(),
-      () => NOW,
-    )
+            }),
+        },
+        profileId,
+        new Date(NOW.getTime() + 60000).toISOString(),
+        () => NOW,
+      )
     const added: ActivityMeasurementCounter[][] = []
     const repository: ActivityMeasurementRepository = {
       add: async (_current, counters) => {
@@ -195,7 +201,9 @@ describe('ActivityMeasurementService', () => {
       report: async () => [],
     }
     const input = { subject: {}, actor: { userId: randomUUID() } } as never
-    const attempts = { readForMeasurement: async () => ({ learner, view: current }) }
+    const attempts = {
+      readForMeasurement: async () => ({ learner: await capture(), view: current }),
+    }
     const svc = new ActivityMeasurementService({
       attempts,
       repository,
@@ -227,6 +235,23 @@ describe('ActivityMeasurementService', () => {
     expect(reads).toBe(2)
     expect(added).toHaveLength(1)
   })
+
+  test('fila de auditoria lenta em duas leituras: terceira autorização, uma única soma', async () => {
+    const { svc, added, input, attempts } = await service()
+    const read = attempts.readForMeasurement
+    let reads = 0
+    attempts.readForMeasurement = async () => {
+      if (++reads === 1) {
+        await Bun.sleep(2000)
+        throw new ActivityAccessUnavailableError()
+      }
+      if (reads === 2) throw new LearningIdentityUnavailableError()
+      return read()
+    }
+    expect(await svc.record(input, randomUUID(), batch)).toEqual({ recorded: 1 })
+    expect(reads).toBe(3)
+    expect(added).toHaveLength(1)
+  }, 8000)
 
   test('indisponibilidade persistente, recusa e cancelamento não gravam', async () => {
     const { svc, added, input, attempts } = await service()

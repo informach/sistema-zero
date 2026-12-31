@@ -66,7 +66,12 @@ O seletor não altera direitos por conta, conquistas, privilégios de admin ou c
   [recibo com a ativação e a reversão](../qa/multiplayer/RELEASE-PGZERO-20261231.md), a
   [imagem](https://github.com/informach/sistema-zero/actions/runs/53044958473), os
   [cenários](https://github.com/informach/sistema-zero/actions/runs/53048818013) e o
-  [plano de staging](https://github.com/informach/sistema-zero/actions/runs/53048865482).
+  [plano de staging](https://github.com/informach/sistema-zero/actions/runs/53048865482). A
+  primeira candidata da mesma versão, com os mesmos seletor e política, usava a
+  [imagem 53039523687](https://github.com/informach/sistema-zero/actions/runs/53039523687)
+  (`5db653acf6`, sem o MP-44) e o
+  [plano 53042985062](https://github.com/informach/sistema-zero/actions/runs/53042985062); a
+  imagem fixada passou a ser a que contém o MP-44, para um deploy só do Worker levar os dois.
 
 - **Release Python de staging com o SDK de 28/12/2026 (MP-22)**. A política
   `d03d85039b6e6402f6ef2dbf1ccbabffaf7a4c90a8ae9b8e85d974197cb78665`
