@@ -11,7 +11,7 @@ import { defineConfig, devices } from '@playwright/test'
 export default defineConfig({
   captureGitInfo: { diff: false },
   testDir: './e2e-staging',
-  testMatch: process.env.ACEITE_SPEC ?? 'sonora.spec.ts',
+  testMatch: process.env.ACEITE_SPEC ?? 'aceite-mp22.spec.ts',
   fullyParallel: false,
   workers: 1,
   retries: 0,
