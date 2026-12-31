@@ -76,6 +76,11 @@ await runFamiliaComponentBrowser(
       for await (const chunk of request) raw += chunk
       const body = raw ? JSON.parse(raw) : null
       // The menu uses the guardian directory; its navigation has a separate browser proof.
+      if (url.pathname === '/api/familia/experimentar') {
+        assert.equal(request.method, 'GET')
+        assert.equal(url.searchParams.get('status'), '1')
+        return send({ state: 'hidden' })
+      }
       if (url.pathname === '/api/familia/learners') return send({ profiles: [], nextCursor: null })
       if (url.pathname === '/api/familia/avatares') return send({ avatars: {} })
       if (url.pathname === '/api/familia/familias/criacao')
@@ -253,17 +258,17 @@ await runFamiliaComponentBrowser(
     await capture('passo-1-tablet.png')
     await page.getByRole('button', { name: 'Continuar para o passo 2', exact: true }).click()
     await page.getByRole('radio', { name: /Compra da família/ }).check()
-    // A refreshed version invalidates the old selection; reselect explicitly.
+    // A única vaga disponível é selecionada novamente, agora com a versão atualizada.
     await page.getByRole('button', { name: 'Atualizar acessos disponíveis', exact: true }).click()
     const updatedSource = page.locator(`input[value="purchase:${sourceId}:2"]`)
     await updatedSource.waitFor()
+    assert.equal(await updatedSource.isChecked(), true)
     assert.equal(
       await page
         .getByRole('button', { name: 'Continuar para o passo 3', exact: true })
         .isDisabled(),
-      true,
+      false,
     )
-    await updatedSource.check()
     await capture('passo-2-tablet.png')
     await page.getByRole('button', { name: 'Continuar para o passo 3', exact: true }).click()
     await page.getByRole('checkbox', { name: /Li o texto acima/ }).check()
