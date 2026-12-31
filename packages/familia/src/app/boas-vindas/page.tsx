@@ -1,4 +1,6 @@
+import { sanitizeReferralCode } from '@sistemazero/core/referrals'
 import { redirect } from 'next/navigation'
+import { GuardarIndicacao } from '@/components/familia/guardar-indicacao'
 import { boasVindasCurso } from '@/lib/entrada-curso'
 import { loginHref, safeLoginNext } from '@/lib/login-next'
 import { origemDaEdicao } from '@/lib/welcome-next'
@@ -39,6 +41,12 @@ export default async function BoasVindasPage({
     <div className="min-h-screen bg-background">
       <BoasVindasTopo />
       <main>
+        {next?.startsWith('/conta/assinar?') && (
+          <GuardarIndicacao
+            viewerId={session.id}
+            code={sanitizeReferralCode(new URLSearchParams(next.split('?')[1]).get('indicacao'))}
+          />
+        )}
         <WelcomeClient
           viewerId={session.id}
           firstName={session.firstName}

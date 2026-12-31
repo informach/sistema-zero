@@ -426,6 +426,14 @@ export class InMemoryReferralRepository implements ReferralRepository {
     return { created: true, redemption }
   }
 
+  readonly familyOrigins = new Map<string, { codeId: string; expiresAt: Date }>()
+  async rememberFamilyOrigin(accountUserId: string, codeId: string, expiresAt: Date) {
+    this.familyOrigins.set(accountUserId, { codeId, expiresAt })
+  }
+  async findFamilyOrigin(accountUserId: string, now: Date) {
+    const row = this.familyOrigins.get(accountUserId)
+    return row && row.expiresAt > now ? this.findCodeById(row.codeId) : null
+  }
   async findCodeById(id: string): Promise<CodeRecord | null> {
     return this.codes.find((code) => code.id === id) ?? null
   }

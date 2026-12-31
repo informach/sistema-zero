@@ -551,3 +551,12 @@ export const schema = {
   acquisitions,
   processedWebhooks,
 }
+
+// Intenção antes da compra. Nunca é uma aquisição nem gera bônus por si só.
+export const familyOrigins = referralsSchema.table('family_origins', {
+  accountUserId: uuid().primaryKey(),
+  codeId: uuid()
+    .notNull()
+    .references(() => codes.id, { onDelete: 'cascade' }),
+  expiresAt: timestamp({ withTimezone: true }).notNull(),
+})

@@ -117,7 +117,7 @@ export function percurso(i: number) {
   }))
 }
 
-export const paginas = [
+export const paginas: [string, string, string][] = [
   [
     'O vento',
     'No alto do percurso do moinho.',
@@ -149,7 +149,7 @@ export const paginas = [
     'Capi guardou o primeiro mapa. Sem ele, ninguém lembraria como a trilha melhorou.',
   ],
 ]
-export const esconderijos = [
+export const esconderijos: [number, number, number][] = [
   [1, 108, 149],
   [2, -146, -125],
   [4, -101, -649],

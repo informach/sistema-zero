@@ -40,7 +40,7 @@ export const sites: [string, number, number, string][][] = [
   ],
 ]
 export const destino = catalogar(sites)
-export const tracks = [
+export const tracks: [number, number][][][] = [
   [
     [
       [-8.5, 40],
@@ -203,7 +203,7 @@ export const tracks = [
     ],
   ],
 ]
-export const gems = [
+export const gems: [number, number][] = [
   [-16, 16],
   [40, 34],
   [-62, 16],
@@ -227,7 +227,7 @@ export const gems = [
 ]
 
 // Patamares em coordenadas locais. As alturas são amostradas na ordem de construção.
-export const patamares = [
+export const patamares: [number, number, number][][] = [
   [
     [114, -97, 28],
     [-78, 7, 29],

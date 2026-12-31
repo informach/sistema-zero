@@ -762,7 +762,7 @@ export function construirParque({
       estante.position.x = aberto ? 99 : 102
       segredo.setEnabled(!aberto)
     },
-    mostrar(user: C.Jogador, torre: boolean, ilhaAerea = -1) {
+    mostrar(user: C.Ponto, torre: boolean, ilhaAerea = -1) {
       // A vista geral pode estar a uma ilha de distância do avatar.
       centro.set(70, 0, 18).applyQuaternion(parque.quaternion).add(parque.position)
       parque.visible =
