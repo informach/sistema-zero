@@ -1,63 +1,27 @@
-name: Verificação de Digitação e Oficina de Ideias em staging
+name: Verificação da Jornada no staging
 on:
   push:
     branches: ['validacao/digitacao-oficina-0b73d27']
 permissions:
   contents: read
 jobs:
-  conferir:
-    if: github.repository == 'informach/sistema-zero'
+  confirmar:
+    if: github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/validacao/digitacao-oficina-0b73d27'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
           sparse-checkout: |
-            scripts/qa
+            .github/actions/setup-railway
+            .railway
             scripts/ci
-            packages/studio/e2e-staging
-          fetch-depth: 1
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: '1.3.11'
-      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
-      - name: Preparar o Chromium com a versão de testes do Estúdio
-        run: |
-          mkdir "$RUNNER_TEMP/qa"
-          cp -r packages/studio/{e2e-staging,playwright.aceite-staging.config.ts} "$RUNNER_TEMP/qa/"
-          cd "$RUNNER_TEMP/qa"
-          echo '{"type":"module","private":true}' > package.json
-          npm install --ignore-scripts --no-audit --no-fund @playwright/test@1.65.1
-          ./node_modules/.bin/playwright install chromium
-      - name: Aguardar o Family de staging com a correção do 503
+            scripts/release
+      - uses: ./.github/actions/setup-railway
+      - name: Conferir a Jornada no Members de staging
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 - <<'PYTHON'
-          import re,time,subprocess,urllib.request
-          for i in range(32):
-            try:
-              with urllib.request.urlopen('https://community-staging-66f2.up.railway.app/meu-computador',timeout=14) as r:
-                sha=re.search(r'data-dpl-id="([a-f0-9]{40})"',r.read().decode()).group(1)
-              if sha=='1872b24de2a64b58dbd5df753bc8e11672b5d090' or subprocess.check_output(['gh','api','repos/informach/sistema-zero/compare/625867267...'+sha,'--jq','.status'],timeout=15).decode().strip() in ['ahead','identical']:
-                print('Family atualizado',sha[:10])
-                break
-            except Exception:
-              pass
-            time.sleep(20)
-          else:raise SystemExit('A implantação ainda não chegou ao Family')
-          PYTHON
-      - name: Preparar somente as contas fictícias do ambiente de testes
-        env:
-          SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
-        run: node scripts/qa/aceite-staging-contas.mjs "$RUNNER_TEMP/contas-staging.json"
-      - name: Conferir as duas plataformas
-        working-directory: ${{ runner.temp }}/qa
-        env:
-          ACEITE_CONTAS: ${{ runner.temp }}/contas-staging.json
-          ACEITE_SPEC: navegacao.spec.ts
-        run: ./node_modules/.bin/playwright test --config playwright.aceite-staging.config.ts
-      - name: Limpar os dados de acesso
-        if: always()
-        run: rm -f "$RUNNER_TEMP/contas-staging.json"
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: node jornada.mjs

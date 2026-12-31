@@ -1,0 +1,73 @@
+{
+  "time": "2026-12-31T18:30:15.939Z",
+  "project": "415d5a1c-5f75-432c-8445-b395d0977ce3",
+  "environment": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "services": {
+    "api-gateway": {
+      "id": "2b7748bc-d3e3-4aff-bd94-3f514b53c44f",
+      "deployments": [
+        {
+          "id": "549fb0b4-3e61-4d4f-93c1-5bdbb6f15c53",
+          "createdAt": "2026-12-31T16:04:37.007Z",
+          "status": "SUCCESS",
+          "sha": "e63ca035d5d268984745d13ba729832d1d50fbc8"
+        }
+      ]
+    },
+    "members": {
+      "id": "aa282801-ffba-477c-af6d-394b2f4f9af9",
+      "deployments": [
+        {
+          "id": "2ac06afc-b0a3-46c5-854d-4a7771fab9ba",
+          "createdAt": "2026-12-31T16:36:59.570Z",
+          "status": "SUCCESS",
+          "sha": "7a80ae33ef6a8ecdb8d05cf18124da8568b7f4e3"
+        }
+      ]
+    },
+    "community": {
+      "id": "9df1b493-4cea-4b36-bec8-7299f054c17d",
+      "deployments": [
+        {
+          "id": "7fb42340-43c7-4ca0-abd0-713c8e46be11",
+          "createdAt": "2026-12-31T18:07:52.277Z",
+          "status": "SUCCESS",
+          "sha": "1872b24de2a64b58dbd5df753bc8e11672b5d090"
+        }
+      ]
+    },
+    "community-kids": {
+      "id": "fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f",
+      "deployments": [
+        {
+          "id": "ae1d8d9c-52c9-405e-a7a7-8b715f2d35df",
+          "createdAt": "2026-12-31T18:11:24.417Z",
+          "status": "SUCCESS",
+          "sha": "f700cca0c9a03698ac2ac400f51957bbaf7966c5"
+        }
+      ]
+    },
+    "auth": {
+      "id": "8c57d71d-3a8e-48f1-9627-63f1528b9a48",
+      "deployments": [
+        {
+          "id": "9d03e238-b6cd-4bd2-a01b-7e141f7ad764",
+          "createdAt": "2026-12-31T12:24:01.417Z",
+          "status": "SUCCESS",
+          "sha": "7f8fc603fcfd41be7166962c8224544311e590e7"
+        }
+      ]
+    },
+    "messaging": {
+      "id": "93fb9f5c-3d08-43da-a3cb-4c0207bd2ee0",
+      "deployments": [
+        {
+          "id": "6ffbf6c9-ac74-46f2-bae4-2fa3ea569bf5",
+          "createdAt": "2026-12-31T04:31:13.665Z",
+          "status": "SUCCESS",
+          "sha": "81f6aa6ab3943a90206fb34be484b00d2ef1911e"
+        }
+      ]
+    }
+  }
+}
