@@ -106,3 +106,64 @@ test('fim do lote também recusa a licença que venceu antes da autorização pa
   expect(result.profiles[0]).toEqual({ profileId: f.id(0), state: 'unavailable' })
   expect(result.profiles[1]).toMatchObject({ profileId: f.id(1), state: 'covered' })
 })
+
+test('a página confere 20 licenças mas só consulta a guarda uma vez por leva de quatro', async () => {
+  const f = setup([0, 0])
+  const actor = f.actor
+  const profileIds = [f.id(0)]
+  let auth = 0
+  let checks = 0
+  let down = false
+  const service = new GuardianCoverageService({
+    guardian: {
+      authorize: async (request) => {
+        auth++
+        if (down) throw new Error('indisponível')
+        return {
+          ...request,
+          allowed: true,
+          authorizationVersion: 1,
+          validUntil: new Date(start + 2000).toISOString(),
+        }
+      },
+    },
+    rights: {
+      evidence: async () => {
+        checks++
+        return []
+      },
+    },
+    clock: () => new Date(start),
+    logger: createLogger({ level: 'error' }),
+  })
+  const page = service.forLibraryPage()
+  const read = (id = profileIds, who = actor, source = page) =>
+    source.coverage({
+      actor: who,
+      profileIds: id,
+      action: 'start',
+      resource: { kind: 'activity_library', libraryId: randomUUID(), catalogAudience: 'family' },
+    })
+  for (let i = 0; i < 5; i++) {
+    const results = await Promise.all(Array.from({ length: 4 }, () => read()))
+    expect(results.every((r) => r.profiles[0]?.state === 'not_covered')).toBe(true)
+  }
+  expect(auth).toBe(5)
+  expect(checks).toBe(20)
+  await Promise.all([
+    read(),
+    read([f.id(1)]),
+    read(profileIds, { ...actor, sessionId: randomUUID() }),
+    read(profileIds, actor, service.forLibraryPage()),
+  ])
+  expect(auth).toBe(9)
+  down = true
+  expect(
+    (await Promise.all([read(), read()])).every((r) => r.profiles[0]?.state === 'unavailable'),
+  ).toBe(true)
+  expect(auth).toBe(10)
+  expect(checks).toBe(24)
+  down = false
+  expect((await read()).profiles[0]?.state).toBe('not_covered')
+  expect(auth).toBe(11)
+})
