@@ -254,6 +254,7 @@ export async function withRoomTransaction<T>(
   db: MultiplayerDatabase,
   input: RoomLockScope,
   work: (context: RoomTransaction) => Promise<T>,
+  renewal?: 'staging-renewal',
 ): Promise<T> {
   // Snapshot before awaiting. Hash collisions only serialize unrelated owners, never bypass locks.
   if (input.authorAudience !== 'kids' && input.authorAudience !== 'adult')
@@ -267,11 +268,16 @@ export async function withRoomTransaction<T>(
     throw new Error('Escopo de anfitriões inválido.')
   let closed = new Set<string>()
   const result = await roomTransaction(db, scope, async (transaction) => {
-    await transaction.execute(sql`set local lock_timeout='1500ms'`)
+    // Em staging o commit do diário pode reter a trava do autor por mais de 3 s.
+    // A tolerância só vale na primeira espera da renovação, nunca por trava ou por tentativa.
+    const extended = renewal === 'staging-renewal'
+    const normal = sql`set local lock_timeout='1500ms'`
+    await transaction.execute(extended ? sql`set local lock_timeout='3500ms'` : normal)
     await transaction.execute(sql`set local statement_timeout='5000ms'`)
     await transaction.execute(
       sql`select pg_advisory_xact_lock(hashtextextended(${authorLockKey(scope)},0))`,
     )
+    if (extended) await transaction.execute(normal)
     for (const host of scope.hostProfileIds)
       await transaction.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${hostLockKey(host)},0))`,
@@ -344,6 +350,7 @@ export async function withCurrentRoomScope<T>(
   db: MultiplayerDatabase,
   roomId: string,
   work: (context: RoomTransaction, room: typeof rooms.$inferSelect) => Promise<T>,
+  renewal?: 'staging-renewal',
 ): Promise<
   { readonly kind: 'locked'; readonly value: T } | { readonly kind: 'missing' | 'moving' }
 > {
@@ -370,6 +377,7 @@ export async function withCurrentRoomScope<T>(
         const room = await context.lockRoom(id)
         return room ? { value: await work(context, room) } : null
       },
+      attempt === 0 ? renewal : undefined,
     )
     if (result) return { kind: 'locked', value: result.value }
     scope = await read()

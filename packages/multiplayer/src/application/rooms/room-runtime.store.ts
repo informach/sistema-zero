@@ -163,6 +163,7 @@ export class RoomRuntimeStore implements JournalStore {
       db: MultiplayerDatabase
       clock: () => Date
       processId: string
+      stagingRenewal?: boolean
     },
   ) {}
 
@@ -190,8 +191,9 @@ export class RoomRuntimeStore implements JournalStore {
       context: Parameters<Parameters<typeof withRoomTransaction>[2]>[0],
       room: Room,
     ) => Promise<T>,
+    renewal?: 'staging-renewal',
   ): Promise<T> {
-    const result = await withCurrentRoomScope(this.deps.db, roomId, work)
+    const result = await withCurrentRoomScope(this.deps.db, roomId, work, renewal)
     if (result.kind === 'locked') return result.value
     return refuse(result.kind === 'moving' ? 'SERVICE_UNAVAILABLE' : 'INVITE_INVALID')
   }
@@ -260,18 +262,22 @@ export class RoomRuntimeStore implements JournalStore {
 
   /** Renova a posse. `false`: a sala não é mais deste processo nesta geração. */
   renew(roomId: string, generation: number): Promise<boolean> {
-    return this.inRoom(roomId, async (context, room) => {
-      const now = this.deps.clock()
-      if (room.generation !== generation || room.processId !== this.deps.processId) return false
-      const renewed = await new RoomRepository(context).renewLease({
-        roomId: room.id,
-        generation,
-        processId: this.deps.processId,
-        now,
-        leaseUntil: new Date(now.getTime() + MULTIPLAYER_LIMITS_V1.processLeaseMs),
-      })
-      return renewed !== null
-    }).catch((error) => {
+    return this.inRoom(
+      roomId,
+      async (context, room) => {
+        const now = this.deps.clock()
+        if (room.generation !== generation || room.processId !== this.deps.processId) return false
+        const renewed = await new RoomRepository(context).renewLease({
+          roomId: room.id,
+          generation,
+          processId: this.deps.processId,
+          now,
+          leaseUntil: new Date(now.getTime() + MULTIPLAYER_LIMITS_V1.processLeaseMs),
+        })
+        return renewed !== null
+      },
+      this.deps.stagingRenewal ? 'staging-renewal' : undefined,
+    ).catch((error) => {
       // A vez de anfitrião passando a cada tentativa não diz nada da posse: falha passageira.
       if (error instanceof RoomRefusal && error.code !== 'SERVICE_UNAVAILABLE') return false
       throw error
