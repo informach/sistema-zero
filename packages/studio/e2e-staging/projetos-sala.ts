@@ -10,9 +10,15 @@
  * O Mundo 3D tem uma pessoa a pé só (`SZWorld3D.person`): os outros jogadores aparecem pelas réplicas
  * da partida, e o aceite os acha na cena (o projeto só diz a pose da própria pessoa).
  *
+ * MP-44: `world-3d-pro` é o mesmo Mundo 3D convertido para o Pro pela conversão REAL
+ * (`convertClassicToProTree`), como a criança faria; `world-3d-pro-react` é ele com uma biblioteca
+ * além do `three` (o React, do catálogo do compilador, num placar escrito pela criança): a execução
+ * leve não monta esse projeto, e a foto do mundo da sala sai do compilador.
+ *
  * Uso: `bun --no-env-file packages/studio/e2e-staging/projetos-sala.ts <motor>`; imprime o projeto.
  */
 import { createBlankProjectSnapshot } from '../src/core/blankProject'
+import { convertClassicToProTree } from '../src/state/convertToPro'
 import {
   familyProject,
   familyProjectFormat2,
@@ -158,7 +164,64 @@ ${PRONTA}
   },
 } as const
 
-const motor = process.argv[2] as keyof typeof MOTORES | undefined
-const fazer = motor ? MOTORES[motor] : undefined
-if (!fazer) throw new Error(`Motor desconhecido: ${motor}. Use ${Object.keys(MOTORES).join(', ')}.`)
-process.stdout.write(JSON.stringify(fazer()))
+/** O placar da criança com o React (a biblioteca além do `three`), depois do motor na página. */
+const PLACAR = `import { createElement } from 'react'
+import { createRoot } from 'react-dom/client'
+
+const lugar = document.createElement('div')
+lugar.id = 'placar'
+lugar.style.cssText = 'position:fixed;left:8px;top:8px;color:#fff;font:600 14px sans-serif;pointer-events:none'
+document.body.appendChild(lugar)
+createRoot(lugar).render(createElement('p', null, 'Mundo da família'))
+document.body.dataset.placar = 'react'
+`
+
+/** O Mundo 3D da sala no Pro, pela conversão real; com `react`, o placar com a biblioteca. */
+async function mundoPro(react: boolean) {
+  const classico = { ...MOTORES['world-3d'](), ir: null, blocksState: null }
+  const tree = await convertClassicToProTree({ ...classico, extraFiles: [] } as never)
+  if (react) {
+    const pacote = tree['package.json']
+    const pagina = tree['index.html']
+    if (pacote?.kind !== 'file' || pagina?.kind !== 'file' || !pagina.content.includes('</body>'))
+      throw new Error('A conversão não escreveu o package.json e o index.html de sempre.')
+    const manifesto = JSON.parse(pacote.content) as { dependencies?: Record<string, string> }
+    manifesto.dependencies = { ...manifesto.dependencies, react: '19.2.0', 'react-dom': '19.2.0' }
+    tree['package.json'] = { kind: 'file', content: `${JSON.stringify(manifesto, null, 2)}\n` }
+    tree['src/placar.js'] = { kind: 'file', content: PLACAR }
+    tree['index.html'] = {
+      kind: 'file',
+      content: pagina.content.replace(
+        '</body>',
+        '  <script type="module" src="/src/placar.js"></script>\n</body>',
+      ),
+    }
+  }
+  return {
+    ...classico,
+    id: `${classico.id}-pro${react ? '-react' : ''}`,
+    kind: 'pro',
+    mode: 'code',
+    tree,
+    proMeta: { templateId: 'vanilla-vite', devScript: 'dev' },
+    files: { 'index.html': '', 'style.css': '', 'script.js': '' },
+    extraFiles: [],
+  }
+}
+
+const PRO = {
+  'world-3d-pro': () => mundoPro(false),
+  'world-3d-pro-react': () => mundoPro(true),
+} as const
+
+const motor = process.argv[2] as keyof typeof MOTORES | keyof typeof PRO | undefined
+const fazer = motor
+  ? motor in PRO
+    ? PRO[motor as keyof typeof PRO]
+    : MOTORES[motor as keyof typeof MOTORES]
+  : undefined
+if (!fazer)
+  throw new Error(
+    `Motor desconhecido: ${motor}. Use ${[...Object.keys(MOTORES), ...Object.keys(PRO)].join(', ')}.`,
+  )
+process.stdout.write(JSON.stringify(await fazer()))

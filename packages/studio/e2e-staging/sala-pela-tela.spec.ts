@@ -37,6 +37,7 @@ import {
   salaDaEquipe,
   slug,
   trazerEAbrir,
+  ultimaSala,
 } from './estudio'
 import { mascarar, type Pessoa } from './staging'
 
@@ -53,11 +54,17 @@ import { mascarar, type Pessoa } from './staging'
  *
  * O grupo (`ACEITE_GRUPO`) é `javascript` (os cinco motores JS, com os projetos de
  * `projetos-sala.ts`), `python` (os cinco Python, criados pela tela), o começo do item de um motor
- * (`mp38`) ou `todos`. Sem ele, vem da ref do workflow: `qa/aceite-staging-sala-tela-js-*`,
- * `-py-*` ou `-mp38-*`.
+ * (`mp38`, `mp44` ou `mp44b`) ou `todos`. Sem ele, vem da ref do workflow:
+ * `qa/aceite-staging-sala-tela-js-*`, `-py-*`, `-mp38-*` ou `-mp44-*`.
+ *
+ * MP-44 (31/12/2026): o Mundo 3D do Pro (grupo `pro`, fora do `javascript`). A equipe traz o
+ * projeto convertido para o Pro, o editor abre na rota do Pro (`/estudio/pro/:id`) e a sala sai da
+ * aba "Quatro jogadores" de lá; a convidada recebe o jogo compilado no studio-runtime (`jogo-pro`).
+ * O `mp44` é o Mundo 3D do Pro só com o `three` (a foto do mundo pela execução leve); o `mp44b`,
+ * com o React no placar (a foto do mundo pelo compilador do studio-runtime).
  */
 
-const DA_REF = /sala-tela-(js|py|mp\d{2})-/.exec(process.env.GITHUB_REF_NAME ?? '')?.[1]
+const DA_REF = /sala-tela-(js|py|mp\d{2}[a-z]?)-/.exec(process.env.GITHUB_REF_NAME ?? '')?.[1]
 const GRUPO =
   process.env.ACEITE_GRUPO ??
   (DA_REF === 'js' ? 'javascript' : DA_REF === 'py' ? 'python' : (DA_REF ?? 'todos'))
@@ -245,7 +252,7 @@ const GANCHO_THREE = `(() => {
 interface Motor {
   readonly item: string
   readonly nome: string
-  readonly grupo: 'javascript' | 'python'
+  readonly grupo: 'javascript' | 'python' | 'pro'
   readonly leitor: () => Leitor
   /** Deixa o projeto do motor, com o Multiplayer, aberto no editor e guardado na conta. */
   preparar(equipe: Pessoa, nome: string): Promise<Json>
@@ -341,11 +348,17 @@ async function guardarEReabrir(equipe: Pessoa, nome: string) {
   })
 }
 
-function motorJs(item: string, nome: string, motor: string, leitor: () => Leitor): Motor {
+function motorJs(
+  item: string,
+  nome: string,
+  motor: string,
+  leitor: () => Leitor,
+  grupo: 'javascript' | 'pro' = 'javascript',
+): Motor {
   return {
     item,
     nome,
-    grupo: 'javascript',
+    grupo,
     leitor,
     async preparar(equipe, nomeDoProjeto) {
       const { contas } = await entrar()
@@ -427,6 +440,14 @@ const MOTORES: readonly Motor[] = [
   motorJs('mp36-jogo-3d', 'Jogo 3D', 'game-3d', () => leitorJs(0.15)),
   motorJs('mp37-jogo-3d-avancado', 'Jogo 3D Avançado', 'game-3d-advanced', () => leitorJs(0.15)),
   motorJs('mp38-mundo-3d', 'Mundo 3D', 'world-3d', leitorMundo3d),
+  motorJs('mp44-mundo-3d-pro', 'Mundo 3D do Pro', 'world-3d-pro', leitorMundo3d, 'pro'),
+  motorJs(
+    'mp44b-mundo-3d-pro-react',
+    'Mundo 3D do Pro com React',
+    'world-3d-pro-react',
+    leitorMundo3d,
+    'pro',
+  ),
   motorPython('mp39-turtle', 'Turtle', {
     ponto: /^Desenho com a tartaruga/,
     fonte: () => programaDoLaboratorio('main.py'),
@@ -451,6 +472,44 @@ const MOTORES: readonly Motor[] = [
 ]
 
 // ── A sala.
+
+/**
+ * MP-44: o jogo compilado do Pro da sala pelo BFF do Kids (`POST …/salas/:id/jogo-pro`, o pedido da
+ * página de quem joga), na sala que a equipe acabou de abrir: o studio-runtime compila a projeção.
+ */
+async function jogoProPeloBff(equipe: Pessoa) {
+  const sala = ultimaSala.get(equipe.page)
+  if (!sala) throw new Error('O aceite não viu a sala que a equipe abriu.')
+  return equipe.page.evaluate(async ({ roomId, generation }) => {
+    const sessao = document.querySelector('meta[name="sz-session"]')?.getAttribute('content') ?? ''
+    const inicio = performance.now()
+    const r = await fetch(`/api/multiplayer/salas/${roomId}/jogo-pro`, {
+      method: 'POST',
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+        'idempotency-key': `aceite-${crypto.randomUUID()}`,
+        ...(sessao ? { 'x-sz-session': sessao } : {}),
+      },
+      body: JSON.stringify({ generation }),
+      cache: 'no-store',
+    })
+    const corpo = (await r.json().catch(() => null)) as {
+      artifact?: { url?: unknown }
+      revision?: unknown
+      error?: { code?: unknown; message?: unknown }
+    } | null
+    return {
+      status: r.status,
+      ms: Math.round(performance.now() - inicio),
+      artefato: typeof corpo?.artifact?.url === 'string',
+      revisao: typeof corpo?.revision === 'string',
+      codigo: typeof corpo?.error?.code === 'string' ? corpo.error.code : null,
+      mensagem:
+        typeof corpo?.error?.message === 'string' ? corpo.error.message.slice(0, 200) : null,
+    }
+  }, sala)
+}
 
 const percentil = (lista: readonly number[], p: number) => {
   if (!lista.length) return null
@@ -522,6 +581,13 @@ async function salaPelaTela(motor: Motor, equipe: Pessoa, convidada: Pessoa, min
     aberta = true
     tempos.abrirAteSala = ms(inicioDaSala)
     evidencia.abertaUtc = new Date().toISOString()
+    // MP-44: o jogo do Pro da sala compila no studio-runtime (antes, 502 `PRO_BUILD_FAILED`).
+    if (motor.grupo === 'pro') {
+      evidencia.jogoPro = await passo(equipe, 'jogo-pro pelo BFF', () => jogoProPeloBff(equipe))
+      const jogoPro = evidencia.jogoPro as { status: number; artefato: boolean; revisao: boolean }
+      if (jogoPro.status !== 200 || !jogoPro.artefato || !jogoPro.revisao)
+        throw new Error(`O jogo do Pro da sala não compilou: ${JSON.stringify(evidencia.jogoPro)}.`)
+    }
     const codigoDaSala = (await painel.locator('[data-online-code]').textContent())?.trim() ?? ''
     if (codigoDaSala) {
       mascarar(codigoDaSala)

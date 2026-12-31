@@ -20,6 +20,7 @@ import {
   type RotaDoIndice,
 } from './ferramentas-do-criar'
 import { KIDS_REQUIRED_READ_TIMEOUT_MS } from './required-read'
+import { retryCreationList } from './retry-creation-list'
 
 type Read = GatewayModule['gatewayFetchReadonly']
 export type HomeCourseRead = GatewayResponse<NativeCourseCollectionView> | null
@@ -100,10 +101,12 @@ async function cloudRead(
 
 async function pensaRead(read: Read): Promise<HomeCreationRead> {
   const result = await safe(() =>
-    read('/members/pensa/projects', {
-      ...options,
-      query: { status: 'active' },
-    }),
+    retryCreationList(() =>
+      read('/members/pensa/projects', {
+        ...options,
+        query: { status: 'active' },
+      }),
+    ),
   )
   const parsed = PensaProjectListItemSchema.array().safeParse(
     result?.status === 200 ? result.body : null,
@@ -135,7 +138,7 @@ async function hiddenIdeas(read: Read): Promise<ReadonlySet<string>> {
 
 async function boardRead(read: Read, editable: boolean): Promise<HomeCreationRead> {
   const [result, hidden] = await Promise.all([
-    safe(() => read('/members/pensa/boards', options)),
+    safe(() => retryCreationList(() => read('/members/pensa/boards', options))),
     hiddenIdeas(read),
   ])
   const boards = PensaBoardListSchema.safeParse(result?.status === 200 ? result.body : null)

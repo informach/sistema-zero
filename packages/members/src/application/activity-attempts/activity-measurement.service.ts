@@ -5,9 +5,11 @@ import {
   ActivityMeasurementsCommandSchema,
   type ActivityMeasurementsReceipt,
 } from '@sistemazero/core/activity-attempts'
+import { canonicalJson } from '@sistemazero/core/creations'
 import { ValidationError } from '@sistemazero/core/errors'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { ActivityAccessUnavailableError } from '../../domain/activity-library/errors'
+import { MeasurementConfirmationExpiredError } from '../../domain/activity-measurements/confirmation'
 import { measurementCounters } from '../../domain/activity-measurements/measurements'
 import { localDateSaoPaulo } from '../../domain/gamification/gamification'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
@@ -36,26 +38,72 @@ export class ActivityMeasurementService {
   ): Promise<ActivityMeasurementsReceipt> {
     const parsed = ActivityMeasurementsCommandSchema.safeParse(raw)
     if (!parsed.success) throw new ValidationError('Medição inválida para esta atividade.')
-    // Só a leitura pode ser repetida. Depois de chamar add, até um erro de confirmação
-    // pode corresponder a contadores já somados pelo banco.
-    const read = () => this.deps.attempts.readForMeasurement(input, attemptId)
+    // Só repetir leituras. Compartilhar o limite entre a leitura inicial e a eventual
+    // confirmação, reservando tempo para o banco dentro dos 15 s da borda.
+    const started = performance.now()
+    let retries = 0
+    const read = async () => {
+      for (;;) {
+        signal?.throwIfAborted()
+        try {
+          return await this.deps.attempts.readForMeasurement(input, attemptId)
+        } catch (error) {
+          if (
+            !(
+              error instanceof LearningIdentityUnavailableError ||
+              error instanceof ActivityAccessUnavailableError
+            )
+          )
+            throw error
+          const elapsed = performance.now() - started
+          // Uma fila de auditoria pode consumir duas janelas consecutivas de 2 s.
+          // Não amplificar indisponibilidades imediatas com uma terceira consulta.
+          const pause = retries === 0 ? 350 : 1000
+          if (retries >= 2 || (retries === 1 && elapsed < 2000) || elapsed + pause >= 10000)
+            throw error
+          retries++
+          await delay(pause, undefined, { signal })
+          if (performance.now() - started >= 10000) throw error
+        }
+      }
+    }
+    const current = await read()
     signal?.throwIfAborted()
-    const current = await read().catch(async (error) => {
+    const counters = measurementCounters(current.view, parsed.data, this.deps.clock())
+    const deadline = Date.parse(current.learner.validUntil)
+    let committed = false
+    try {
+      await this.deps.repository.add(current, counters)
+      committed = true
+      current.learner.assertCurrent()
+    } catch (error) {
+      // Reconciliar só um COMMIT confirmado. Falha de transporte, rollback e relógio
+      // regressivo não são recibos. A segunda leitura não repete o INSERT.
       if (
         !(
-          error instanceof LearningIdentityUnavailableError ||
-          error instanceof ActivityAccessUnavailableError
+          error instanceof MeasurementConfirmationExpiredError ||
+          (committed &&
+            error instanceof LearningIdentityUnavailableError &&
+            this.deps.clock().getTime() >= deadline)
         )
       )
         throw error
-      await delay(350, undefined, { signal })
       signal?.throwIfAborted()
-      return read()
-    })
-    signal?.throwIfAborted()
-    const counters = measurementCounters(current.view, parsed.data, this.deps.clock())
-    await this.deps.repository.add(current, counters)
-    current.learner.assertCurrent()
+      const fresh = await read()
+      const original = current.learner.context.scope
+      const next = fresh.learner.context.scope
+      if (
+        canonicalJson(original.actor) !== canonicalJson(next.actor) ||
+        canonicalJson(original.identity) !== canonicalJson(next.identity) ||
+        original.authorizationVersion !== next.authorizationVersion ||
+        original.verifiedActor.familyId !== next.verifiedActor.familyId ||
+        current.view.attempt.id !== fresh.view.attempt.id ||
+        current.view.attempt.revisionId !== fresh.view.attempt.revisionId ||
+        current.view.attempt.variantId !== fresh.view.attempt.variantId
+      )
+        throw error
+      fresh.learner.assertCurrent()
+    }
     return { recorded: parsed.data.items.length }
   }
 

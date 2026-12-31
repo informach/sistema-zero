@@ -12,6 +12,11 @@ import { verifySignedWorld3dMap, world3dMapRequestToken } from './world3d-map-si
 const ROUTE = '/v1/multiplayer/world-3d-map'
 /** O runtime responde em até 90 s (o orçamento do pedido inteiro); com folga para a rede. */
 export const WORLD3D_MAP_TIMEOUT_MS = 100_000
+/**
+ * MP-44: a árvore do Pro da foto, que o runtime compila com o Vite antes da foto, responde em até
+ * 135 s (`proTotalBudgetMs` do studio-runtime); com a mesma folga.
+ */
+export const WORLD3D_PRO_MAP_TIMEOUT_MS = 145_000
 /** O maior mapa assinado (4 MiB de JSON como texto) com o envelope. */
 const MAX_RESPONSE_BYTES = 5 * 1024 * 1024
 
@@ -49,6 +54,9 @@ async function readCapped(response: Response, limit: number): Promise<string | n
  * nada do projeto roda aqui) com um `nonce` novo, manda com o token próprio e só aceita o mapa
  * cuja assinatura confere com o projeto, o documento e o `nonce` deste pedido, na validade.
  * Qualquer outra resposta falha fechada (`SavedWorldMapUnavailable('unavailable')`).
+ *
+ * MP-44 (31/12/2026): o Mundo 3D do Pro que a execução leve não monta vai como a árvore do Pro da
+ * foto (`proBuild`, texto), que o runtime compila com o Vite; a assinatura cobre esse texto.
  */
 export class StudioRuntimeWorldMapClient implements World3dMapSource {
   readonly #endpoint: URL
@@ -73,13 +81,19 @@ export class StudioRuntimeWorldMapClient implements World3dMapSource {
       built = await buildWorld3dCaptureDocument(project, nonce, signal)
     } catch (error) {
       if (error instanceof World3dCapturePageRefused) return { kind: 'world', hint: 'page' }
-      // MP-44: o Mundo 3D do Pro com bibliotecas além do `three`, região do Pinta ou cenário.
+      // MP-44: o Mundo 3D do Pro que nem o compilador do runtime monta (a região do Pinta).
       if (error instanceof World3dCaptureProHosted) return { kind: 'world', hint: 'pro-host' }
       signal.throwIfAborted()
       throw unavailable(`O documento da foto não foi montado: ${String(error)}`)
     }
-    const documentSha256 = createHash('sha256').update(built.document, 'utf8').digest('hex')
-    const deadline = AbortSignal.any([signal, AbortSignal.timeout(WORLD3D_MAP_TIMEOUT_MS)])
+    const sent = built.proBuild === undefined ? built.document : built.proBuild
+    const documentSha256 = createHash('sha256').update(sent, 'utf8').digest('hex')
+    const deadline = AbortSignal.any([
+      signal,
+      AbortSignal.timeout(
+        built.proBuild === undefined ? WORLD3D_MAP_TIMEOUT_MS : WORLD3D_PRO_MAP_TIMEOUT_MS,
+      ),
+    ])
     let status: number
     let text: string | null
     try {
@@ -93,7 +107,9 @@ export class StudioRuntimeWorldMapClient implements World3dMapSource {
           requestId: `mundo3d-${nonce}`,
           projectHash: built.projectHash,
           nonce,
-          document: built.document,
+          ...(built.proBuild === undefined
+            ? { document: built.document }
+            : { proBuild: built.proBuild }),
         }),
         redirect: 'manual',
         signal: deadline,
@@ -114,7 +130,9 @@ export class StudioRuntimeWorldMapClient implements World3dMapSource {
     if (status === 422) {
       const code = (body as { code?: unknown } | null)?.code
       if (code === 'WORLD_PENDING') return { kind: 'world', hint: 'world-pending' }
-      if (code === 'WORLD_WEBGL' || code === 'WORLD_ENGINE') return { kind: 'world', hint: 'world' }
+      // `WORLD_BUILD`: o Vite não compilou a árvore do Pro da foto (o código da criança).
+      if (code === 'WORLD_WEBGL' || code === 'WORLD_ENGINE' || code === 'WORLD_BUILD')
+        return { kind: 'world', hint: 'world' }
     }
     if (status !== 200) throw unavailable(`O studio-runtime respondeu ${status}.`)
     const verified = verifySignedWorld3dMap(

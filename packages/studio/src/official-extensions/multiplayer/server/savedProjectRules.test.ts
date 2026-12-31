@@ -274,6 +274,7 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
     const project = await prepareEditableStudioProject(source)
     const nonce = '0123456789abcdef0123456789abcdef'
     const built = await buildWorld3dCaptureDocument(project, nonce)
+    if (built.document === undefined) throw new Error('O Clássico manda o documento da foto.')
     expect(built.document).not.toContain('<script src="script.js"></script>')
     expect(built.projectHash).toBe(world3dCaptureProjectHash(project))
     const trusted = built.document.indexOf(JSON.stringify(nonce))
@@ -638,9 +639,62 @@ describe('Pro JavaScript na sala online (MP-44)', () => {
     expect(result.manifest.rulesHash).toBe(fromClassic.manifest.rulesHash)
     expect(seen).toHaveLength(1)
     const built = await buildWorld3dCaptureDocument(seen[0], '0123456789abcdef0123456789abcdef')
+    if (built.document === undefined)
+      throw new Error('O Pro só com o three monta pela execução leve.')
     expect(built.document).toContain(JSON.stringify('0123456789abcdef0123456789abcdef'))
     expect(built.document).toContain("Object.defineProperty(window, 'mp'")
     expect(built.document).not.toContain('<script defer')
+  }, 60_000)
+
+  test('MP-44: o Mundo 3D do Pro com uma biblioteca além do three manda a árvore do Pro da foto ao Vite do runtime (antes: pro-host)', async () => {
+    const classic = familyProject('cooperative', 'world-3d')
+    const { convertClassicToProTree } = await import('../../../state/convertToPro')
+    const tree = await convertClassicToProTree({ ...classic, extraFiles: [] } as never)
+    const manifest = tree['package.json']
+    const engine = tree['src/converted/sz-ext/world-3d.js']
+    if (manifest?.kind !== 'file' || engine?.kind !== 'file')
+      throw new Error('A conversão não escreveu o package.json e a cópia do motor.')
+    const dependencies = JSON.parse(manifest.content) as { dependencies?: Record<string, string> }
+    dependencies.dependencies = {
+      ...dependencies.dependencies,
+      react: '19.2.0',
+      'react-dom': '19.2.0',
+    }
+    const project = {
+      ...classic,
+      kind: 'pro',
+      mode: 'code',
+      tree: {
+        ...tree,
+        'package.json': { kind: 'file', content: JSON.stringify(dependencies, null, 2) },
+      },
+      proMeta: { templateId: 'vanilla-vite', devScript: 'dev' },
+      files: { 'index.html': '', 'style.css': '', 'script.js': '' },
+      extraFiles: [],
+    }
+    const nonce = '0123456789abcdef0123456789abcdef'
+    const built = await buildWorld3dCaptureDocument(project, nonce)
+    expect(built.document).toBeUndefined()
+    expect(built.projectHash).toBe(world3dCaptureProjectHash(project))
+    if (built.proBuild === undefined) throw new Error('O Pro com React vai ao compilador.')
+    const sent = JSON.parse(built.proBuild) as {
+      templateId: string
+      files: Record<string, string>
+      binaries?: unknown
+    }
+    expect(sent.templateId).toBe('vanilla-vite')
+    expect(sent.binaries).toBeUndefined()
+    // A cópia do motor intacta, o script da foto (com o nonce) num módulo logo depois dela, o `mp`
+    // local sem partida e as bibliotecas da criança.
+    expect(sent.files['src/converted/sz-ext/world-3d.js']).toBe(engine.content)
+    expect(sent.files['src/converted/sz-world-photo.js']).toContain(JSON.stringify(nonce))
+    expect(sent.files['index.html']).toContain(
+      '<script type="module" src="/src/converted/sz-world-photo.js"></script>',
+    )
+    expect(sent.files['src/converted/sz-ext/multiplayer.js']).toContain(
+      "Object.defineProperty(window, 'mp'",
+    )
+    expect(sent.files['package.json']).toContain('"react": "19.2.0"')
   }, 60_000)
 
   test('a cópia alterada do motor aparece no detalhe e a árvore fica como estava', async () => {
