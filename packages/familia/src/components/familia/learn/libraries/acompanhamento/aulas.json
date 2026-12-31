@@ -2,17 +2,17 @@
   "arquiteto-aula-01": [
     "Contar, comparar e transformar quantidades",
     "Um teste que dá certo não prova uma regra. Com letras no lugar dos algarismos, uma conta só mostra se a regra vale para quaisquer cartões.",
-    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+    "Invertam 42 para obter 24. Por que a diferença é múltipla de 9? Testem outro par e expliquem usando 10a + b e 10b + a."
   ],
   "arquiteto-aula-02": [
     "Frações com um inteiro de referência",
     "Toda fração é de alguma coisa, o inteiro. Quando o problema passa a falar do resto, o inteiro muda. Por isso, a fração da fração se multiplica.",
-    "Dobrem duas folhas de tamanhos diferentes ao meio. As metades têm o mesmo tamanho?"
+    "Num desenho de 30 quadrados, pintem um terço e depois metade dos que ficaram em branco. Que fração do total continua sem pintura?"
   ],
   "arquiteto-aula-03": [
     "Do desenho à generalização",
     "Num padrão que se repete, divida a posição pelo tamanho do bloco. O quociente conta os blocos inteiros, e o resto diz o lugar dentro do bloco.",
-    "Façam fileiras com 2, 5 e 8 peças. Quantas teria a décima mantendo o mesmo aumento?"
+    "Repitam um bloco de três símbolos diferentes. Qual aparece na posição 30? E na 31? Expliquem o que acontece com o resto zero."
   ],
   "arquiteto-aula-04": [
     "Contagem em etapas e por casos",
@@ -22,7 +22,7 @@
   "arquiteto-aula-05": [
     "Garantir exige olhar o pior caso",
     "Garantir é dar certo em qualquer sorteio, até no mais azarado. Monte o pior caso, o que mais adia o resultado, e some um.",
-    "Tentem guardar sete meias em seis caixas sem repetir caixa. Por que não dá?"
+    "Uma sacola tem seis fichas vermelhas, quatro azuis e três verdes. Quantas é preciso tirar sem olhar para garantir duas azuis?"
   ],
   "arquiteto-aula-06": [
     "Fatores, primos, representações e relações",
@@ -162,7 +162,7 @@
   "arquiteto-aula-33": [
     "Comprimento, massa e capacidade, a unidade importa",
     "Só dá para comparar, somar ou tirar medidas que estão na mesma unidade. Primeiro converta, depois faça a conta.",
-    "Escolham entre litro, quilo e metro para descrever uma garrafa, uma fruta e uma fita."
+    "Uma jarra tem 1,5 litro de água. Depois de encher três copos de 250 mL, quanto sobra? Mostrem o resultado nas duas unidades."
   ],
   "arquiteto-aula-34": [
     "Semanas, meses e intervalos de tempo",
@@ -172,12 +172,12 @@
   "arquiteto-aula-35": [
     "Como saber que não existe uma escolha melhor",
     "Para provar que uma escolha é a melhor, compare todas as possibilidades. A lista em ordem, sem pular nada, mostra que não falta nenhuma.",
-    "Montem o maior número com 2, 7 e 4 sem repetir. Por que o primeiro lugar importa?"
+    "Há pacotes de 6 e de 9 unidades. Qual é o menor número de pacotes para obter exatamente 30 unidades? Expliquem por que menos pacotes não bastam."
   ],
   "arquiteto-aula-36": [
     "Somar e subtrair entendendo as trocas",
     "Quando falta em uma ordem, troque 1 da ordem da esquerda por 10. Com zeros no meio, a troca desce em cadeia, uma ordem por vez.",
-    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+    "Calculem 1.003 menos 478 no papel. Sigam cada troca até as unidades e confiram a conta pela soma."
   ],
   "arquiteto-aula-37": [
     "Multiplicação pela decomposição dos fatores",
@@ -192,7 +192,7 @@
   "construtor-aula-01": [
     "O lugar de cada algarismo",
     "Cada algarismo vale pela casa em que está. A casa da esquerda é a que vale mais. O zero guarda o lugar da casa vazia.",
-    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+    "Comparem 305 e 350. Quanto vale o 5 em cada número? Mostrem a diferença com grupos de dez."
   ],
   "construtor-aula-02": [
     "Números que passam de mil",
@@ -207,7 +207,7 @@
   "construtor-aula-04": [
     "Tirar com troca",
     "Quando falta numa casa, troque 1 ficha da casa da esquerda por 10 fichas menores. O valor continua o mesmo. No fim, confira somando.",
-    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+    "Desenhem quatro pacotes de dez e dois itens soltos. Para tirar oito de 42, qual pacote vocês abririam?"
   ],
   "construtor-aula-05": [
     "Contar pares sem esquecer nenhum",
@@ -237,7 +237,7 @@
   "construtor-aula-10": [
     "Garantir é pensar no pior caso",
     "Sorte não é certeza. Para garantir, imagine o pior caso, tudo cheio até o limite, sem dar certo. Depois, ponha mais uma.",
-    "Tentem guardar sete meias em seis caixas sem repetir caixa. Por que não dá?"
+    "Misturem quatro cartões azuis e quatro amarelos. Sem olhar, quantos precisam tirar para garantir dois da mesma cor?"
   ],
   "construtor-aula-11": [
     "Padrões que se repetem",
@@ -267,7 +267,7 @@
   "construtor-aula-16": [
     "Fração, metade de quê?",
     "Uma fração sempre fala de um inteiro. Antes de calcular, pergunte, metade de quê? Quando uma parte sai, o que sobra vira o novo inteiro.",
-    "Dobrem duas folhas de tamanhos diferentes ao meio. As metades têm o mesmo tamanho?"
+    "Separem 12 peças. Guardem metade e depois metade das que sobraram. Quantas ficaram na mesa em cada etapa?"
   ],
   "construtor-aula-17": [
     "Frações na reta",
@@ -367,7 +367,7 @@
   "construtor-aula-36": [
     "A unidade importa, quilo, litro e metro",
     "Só dá para comparar medidas que estão na mesma unidade. Lembre, 1 quilo são 1.000 gramas, 1 litro são 1.000 mL e 1 quilômetro são 1.000 metros.",
-    "Escolham entre litro, quilo e metro para descrever uma garrafa, uma fruta e uma fita."
+    "Comparem um pacote de 1 kg e outro de 750 g. Qual pesa mais? Escrevam a diferença em gramas."
   ],
   "construtor-aula-37": [
     "Área, quantos quadradinhos cobrem",
@@ -382,7 +382,7 @@
   "construtor-aula-39": [
     "Como saber que não existe escolha melhor",
     "Para ter certeza de que uma escolha é a melhor, faça a lista de todas, em ordem, e compare uma por uma.",
-    "Montem o maior número com 2, 7 e 4 sem repetir. Por que o primeiro lugar importa?"
+    "Com 12 palitos iguais, montem retângulos sem quebrar palitos. Qual cerca a maior área? Listem os pares de lados possíveis."
   ],
   "construtor-aula-40": [
     "Certezas, contraexemplos e o não",
@@ -417,12 +417,12 @@
   "explorador-aula-01": [
     "Contar, comparar e transformar quantidades",
     "Cada algarismo vale pela casa em que ele está.",
-    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+    "Escrevam 24 e 42 em dois cartões. Em qual deles o 4 vale quatro dezenas? Desenhem os grupos de dez."
   ],
   "explorador-aula-02": [
     "Blocos repetidos e sequências que crescem",
     "Para seguir uma fila, conte os pulos ou ache o pedaço que volta.",
-    "Façam fileiras com 2, 5 e 8 peças. Quantas teria a décima mantendo o mesmo aumento?"
+    "Desenhem um sol, uma lua e uma estrela. Repitam a sequência duas vezes. O que vem na sétima posição?"
   ],
   "explorador-aula-03": [
     "Os cubinhos escondidos",
@@ -472,12 +472,12 @@
   "explorador-aula-12": [
     "Padrões em números, tabelas e desenhos",
     "Olhe o que chega de uma figura para a outra.",
-    "Façam fileiras com 2, 5 e 8 peças. Quantas teria a décima mantendo o mesmo aumento?"
+    "Montem fileiras com 2, 5 e 8 peças. Quantas peças entram a cada vez? Desenhem a próxima fileira."
   ],
   "explorador-aula-13": [
     "Garantir exige olhar o pior caso",
     "Para ter certeza, pense no caso mais azarado.",
-    "Tentem guardar sete meias em seis caixas sem repetir caixa. Por que não dá?"
+    "Desenhem três caixas. Como distribuir quatro bolinhas tentando pôr só uma em cada caixa? O que acontece com a quarta?"
   ],
   "explorador-aula-14": [
     "Códigos e números escondidos",
@@ -492,7 +492,7 @@
   "explorador-aula-16": [
     "Comprimento, massa e capacidade, a unidade importa",
     "Antes de comparar, ponha tudo na mesma unidade.",
-    "Escolham entre litro, quilo e metro para descrever uma garrafa, uma fruta e uma fita."
+    "Comparem uma fita de 1 metro com outra de 80 centímetros. Quantos centímetros a mais tem a fita maior?"
   ],
   "explorador-aula-17": [
     "Semanas, meses e intervalos de tempo",
@@ -502,12 +502,12 @@
   "explorador-aula-18": [
     "Como saber que não existe uma escolha melhor",
     "Para dizer que uma escolha é a melhor, teste todas.",
-    "Montem o maior número com 2, 7 e 4 sem repetir. Por que o primeiro lugar importa?"
+    "Com os cartões 2, 4 e 7, formem números de dois algarismos sem repetir cartões. Qual é o maior? Confiram todas as opções."
   ],
   "explorador-aula-19": [
     "Números até o milhar",
     "Cada casa vale dez vezes a casa da direita.",
-    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+    "Montem 1.024 com cartões de milhar, centena, dezena e unidade. O que o zero está guardando no número?"
   ],
   "explorador-aula-20": [
     "A reta dos números e a conta de cabeça",
@@ -582,7 +582,7 @@
   "inventor-aula-02": [
     "Frações com um inteiro de referência",
     "Toda fração é fração de alguma coisa. Quando o problema passa a falar do que sobrou, o que sobrou vira o novo inteiro.",
-    "Dobrem duas folhas de tamanhos diferentes ao meio. As metades têm o mesmo tamanho?"
+    "De 24 cartões, separem um terço. Depois separem um quarto dos restantes. Por que esse quarto tem menos de seis cartões?"
   ],
   "inventor-aula-03": [
     "A porcentagem precisa de uma base",
@@ -647,7 +647,7 @@
   "inventor-aula-15": [
     "Garantir exige olhar o pior caso",
     "Garantir é ter certeza, mesmo com azar. Monte o pior caso, em que você tira o máximo sem conseguir. Depois ponha mais um.",
-    "Tentem guardar sete meias em seis caixas sem repetir caixa. Por que não dá?"
+    "Há cinco peças de cada uma de três cores. Quantas é preciso retirar sem olhar para garantir três da mesma cor? Montem o pior caso."
   ],
   "inventor-aula-16": [
     "Sorteio sem devolver a peça",
@@ -687,7 +687,7 @@
   "inventor-aula-23": [
     "Somar e subtrair entendendo as trocas",
     "Quando falta numa casa, troque 1 da casa da esquerda por 10. A troca muda o jeito de escrever o número, e não a quantidade.",
-    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+    "Calculem 62 menos 28. Como transformar uma dezena em unidades? Confiram o resultado somando 28."
   ],
   "inventor-aula-24": [
     "Multiplicar com a ajuda de um retângulo",
@@ -732,17 +732,17 @@
   "inventor-aula-32": [
     "Como saber que não existe uma escolha melhor",
     "Para ter certeza da melhor escolha, faça a lista completa, em ordem. Quando os casos começam a se repetir virados, a lista acabou.",
-    "Montem o maior número com 2, 7 e 4 sem repetir. Por que o primeiro lugar importa?"
+    "Dividam dez fichas em dois grupos não vazios. Qual divisão dá o maior produto dos tamanhos dos grupos? Organizem as tentativas."
   ],
   "realizador-aula-01": [
     "Contar, comparar e transformar quantidades",
     "Um número se escreve com algarismos, de 0 a 9. Cada casa vale dez vezes a casa à direita dela. Por isso, o que um algarismo vale depende da casa em que ele está.",
-    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+    "Comparem 5.050 e 5.500. Quanto vale cada 5? Decomponham os números e expliquem de onde vem a diferença."
   ],
   "realizador-aula-02": [
     "Blocos repetidos e sequências que crescem",
     "O que se repete em blocos iguais tem posição certa. Divida a posição pelo tamanho do bloco, o quociente conta os blocos inteiros, e o resto diz o lugar dentro do bloco seguinte.",
-    "Façam fileiras com 2, 5 e 8 peças. Quantas teria a décima mantendo o mesmo aumento?"
+    "Uma escala repete quatro turnos, A, B, C e D, nessa ordem. Qual é o turno 50? E o 52? Confiram usando os restos."
   ],
   "realizador-aula-03": [
     "Reconhecer formas em qualquer posição",
@@ -792,12 +792,12 @@
   "realizador-aula-12": [
     "Padrões em números, tabelas e desenhos",
     "Num ciclo, blocos inteiros não mudam nada. Duas posições têm o mesmo elemento quando a distância entre elas é um número inteiro de blocos.",
-    "Façam fileiras com 2, 5 e 8 peças. Quantas teria a décima mantendo o mesmo aumento?"
+    "Uma sequência repete seis símbolos diferentes. As posições 17 e 101 mostram o mesmo símbolo? Justifiquem pela distância."
   ],
   "realizador-aula-13": [
     "Garantir exige olhar o pior caso",
     "Garantir é dar certo até no pior caso, o sorteio mais teimoso, que espalha tudo sem chegar à meta. Ache esse caso e tire mais um.",
-    "Tentem guardar sete meias em seis caixas sem repetir caixa. Por que não dá?"
+    "Quantas pessoas são necessárias para garantir que pelo menos três façam aniversário no mesmo mês? Expliquem o pior caso usando os 12 meses."
   ],
   "realizador-aula-14": [
     "Tempo, unidades e escalas",
@@ -807,7 +807,7 @@
   "realizador-aula-15": [
     "Frações com um inteiro de referência",
     "Uma fração é sempre de alguma coisa. Quando o problema diz “do que sobrar”, o inteiro passa a ser o que restou, e não mais o total do começo.",
-    "Dobrem duas folhas de tamanhos diferentes ao meio. As metades têm o mesmo tamanho?"
+    "De um orçamento fictício, reservem dois quintos para materiais e um quarto do restante para transporte. Que fração do total ficou livre?"
   ],
   "realizador-aula-16": [
     "O que muda e o que se conserva",
@@ -862,7 +862,7 @@
   "realizador-aula-26": [
     "Do desenho à generalização",
     "Quando um padrão se repete em blocos iguais, não é preciso desenhar até o fim. Divida a posição pelo tamanho do bloco, o resto diz qual é o elemento, por maior que seja a posição.",
-    "Façam fileiras com 2, 5 e 8 peças. Quantas teria a décima mantendo o mesmo aumento?"
+    "Um padrão repete sete cores distintas. Qual das sete cores aparece na posição 1.001? Como generalizar para qualquer múltiplo de sete?"
   ],
   "realizador-aula-27": [
     "Pontos e movimentos no plano",
@@ -982,7 +982,7 @@
   "realizador-aula-50": [
     "Comprimento, massa e capacidade, a unidade importa",
     "Antes de somar ou subtrair duas medidas, passe as duas para a mesma unidade. Isso só vale para medidas do mesmo tipo, massa com massa, capacidade com capacidade.",
-    "Escolham entre litro, quilo e metro para descrever uma garrafa, uma fruta e uma fita."
+    "Uma receita pede 1,2 kg de farinha e 750 mL de água. Há 850 g de farinha e 1 L de água. O que falta e o que sobra de cada ingrediente?"
   ],
   "realizador-aula-51": [
     "Semanas, meses e intervalos de tempo",
@@ -992,7 +992,7 @@
   "realizador-aula-52": [
     "Como saber que não existe uma escolha melhor",
     "Achar uma opção boa não prova que ela é a melhor. O que prova é a lista completa, todas as opções permitidas, em ordem, e um motivo claro para a lista acabar ali.",
-    "Montem o maior número com 2, 7 e 4 sem repetir. Por que o primeiro lugar importa?"
+    "Uma caixa comporta 24 kg. Há itens de 7, 9, 11 e 14 kg, um de cada. Qual combinação chega mais perto dos 24 kg sem exceder o limite? Provem que é a melhor."
   ],
   "realizador-aula-53": [
     "Conjuntos que se sobrepõem",
@@ -1002,7 +1002,7 @@
   "realizador-aula-54": [
     "Somar e subtrair entendendo as trocas",
     "Cada algarismo vale pela casa em que está. Quando falta para tirar, troque 1 da casa maior por 10 da casa seguinte. A troca muda a escrita do número, não o valor dele.",
-    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+    "Façam 10.000 menos 3.875 por trocas e depois por complemento. Qual caminho é mais fácil de conferir?"
   ],
   "realizador-aula-55": [
     "Multiplicação pela decomposição dos fatores",
@@ -1077,17 +1077,17 @@
   "visionario-aula-01": [
     "Contar, comparar e transformar quantidades",
     "Cada algarismo vale conforme a casa, 752 é 7 × 100 + 5 × 10 + 2. Com letras no lugar dos algarismos, dá para provar o que vale sempre, e não só nos casos testados.",
-    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+    "Escolham três algarismos diferentes de zero. Invertam o número e mostrem por que a diferença entre as duas escritas é múltipla de 99."
   ],
   "visionario-aula-02": [
     "Frações com um inteiro de referência",
     "Toda fração é fração de alguma coisa, o inteiro. Quando a segunda fração é do que restou, o inteiro mudou. Aí as partes que sobram se multiplicam.",
-    "Dobrem duas folhas de tamanhos diferentes ao meio. As metades têm o mesmo tamanho?"
+    "Uma bateria cheia gasta um quarto da carga e depois um terço do que restou. Que parte da carga inicial sobrou? Mostrem a conta por frações."
   ],
   "visionario-aula-03": [
     "Do desenho à generalização",
     "Num padrão que se repete, blocos inteiros não mudam nada. Quem decide é o resto da divisão da posição pelo tamanho do bloco.",
-    "Façam fileiras com 2, 5 e 8 peças. Quantas teria a décima mantendo o mesmo aumento?"
+    "Um painel repete cinco imagens diferentes. Qual aparece na posição 2.026? Como prever todas as posições dessa imagem?"
   ],
   "visionario-aula-04": [
     "Razões, proporcionalidade e situações que não são proporcionais",
@@ -1137,7 +1137,7 @@
   "visionario-aula-13": [
     "Garantir exige olhar o pior caso",
     "Garantir é valer em qualquer distribuição, e não só na que aconteceu. Imagine o pior caso, encha todas as caixas sem chegar à meta e some mais um.",
-    "Tentem guardar sete meias em seis caixas sem repetir caixa. Por que não dá?"
+    "Distribuam arquivos entre cinco pastas. Qual é o menor total que garante pelo menos quatro arquivos em alguma pasta? Mostrem por que um a menos pode falhar."
   ],
   "visionario-aula-14": [
     "Relações geométricas que explicam a figura",
@@ -1252,7 +1252,7 @@
   "visionario-aula-36": [
     "Comprimento, massa e capacidade, a unidade importa",
     "Uma medida é um número vezes uma unidade. Antes de comparar, somar ou subtrair, escreva tudo na mesma unidade.",
-    "Escolham entre litro, quilo e metro para descrever uma garrafa, uma fruta e uma fita."
+    "Um percurso tem 2,4 km e outro tem 1.850 m. Qual é a diferença em metros? E em quilômetros?"
   ],
   "visionario-aula-37": [
     "Semanas, meses e intervalos de tempo",
@@ -1262,12 +1262,12 @@
   "visionario-aula-38": [
     "Como saber que não existe uma escolha melhor",
     "Achar um caso bom não prova que ele é o melhor. Para provar, faça a lista completa ou mostre um limite que nenhum caso ultrapassa.",
-    "Montem o maior número com 2, 7 e 4 sem repetir. Por que o primeiro lugar importa?"
+    "Comparem os retângulos de lados inteiros positivos com perímetro 30. Qual tem a maior área? Como saber quando parar a busca?"
   ],
   "visionario-aula-39": [
     "Somar e subtrair entendendo as trocas",
     "Trocar 1 milhar por 10 centenas muda a escrita do número, e não o valor. A troca desce uma ordem por vez, até chegar onde falta.",
-    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+    "Calculem 4.002 menos 1.786. Como reagrupar um milhar até chegar às unidades sem mudar o valor inicial?"
   ],
   "visionario-aula-40": [
     "Multiplicação pela decomposição dos fatores",

@@ -150,7 +150,26 @@ await runFamiliaComponentBrowser(
           'Participar, concluir e acertar são registros diferentes. Este acompanhamento mostra o que foi observado nas atividades; não certifica domínio nem faz diagnóstico clínico.',
         skills: empty ? [] : skills,
         assessments: {
-          items: empty ? [] : old ? [{ ...exam, title: 'Simulado anterior' }] : items,
+          items: empty
+            ? []
+            : old
+              ? [
+                  {
+                    ...exam,
+                    title: 'Simulado anterior',
+                    report: {
+                      ...report,
+                      readQuestions: 0,
+                      readAloudTotal: 0,
+                      questions: report.questions.map((q) => ({
+                        ...q,
+                        theme: 'Questão 1',
+                        readAloud: 0,
+                      })),
+                    },
+                  },
+                ]
+              : items,
           next: empty || old ? null : next,
         },
       })
@@ -210,7 +229,11 @@ await runFamiliaComponentBrowser(
       )
       await back()
       await button(/Ver anteriores/).click()
-      await button(/Simulado anterior/).waitFor()
+      await button(/Simulado anterior/).click()
+      const item = page.getByRole('article').locator('summary').first()
+      assert.match(await item.innerText(), /^Questão 1/)
+      await page.getByText(/sem pedir a leitura/).waitFor()
+      await back()
       await button('Mais recentes').click()
       await button(/Entrega reservada/).waitFor()
       console.log('OK', width)

@@ -215,14 +215,20 @@ export function aplicar(f: AgeBand, n: number, b: boolean): Tarefa {
           'A comparação entre intenção e uso permite calibrar a previsão.',
         )
       case 2:
-        return preco(
-          'Qual a maior receita estimada?',
-          pessoas + ' usos a R$ 4 ou ' + usos + ' usos a R$ 5. Há capacidade para todos.',
-          [usos * 5, pessoas * 5, pessoas * 4],
-          2,
-          'Multiplique cada preço por sua própria previsão.',
-          'O ganho de volume compensou o preço menor.',
-        )
+        return {
+          previsao: [
+            { preco: 4, usos: pessoas },
+            { preco: 5, usos },
+          ],
+          ...preco(
+            'Qual a maior receita estimada?',
+            pessoas + ' usos a R$ 4 ou ' + usos + ' usos a R$ 5. Há capacidade para todos.',
+            [usos * 5, pessoas * 5, pessoas * 4],
+            2,
+            'Multiplique cada preço por sua própria previsão.',
+            'O ganho de volume compensou o preço menor.',
+          ),
+        }
       case 3:
         return valor(
           'Estime quantos pedidos ficarão sem copo.',

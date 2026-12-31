@@ -19,6 +19,7 @@ import {
   hrefCriacao,
   type ItemCriado,
   JOGOS_NA_PREVIA,
+  type ProximaPagina,
   type ResumoDaFerramenta,
 } from '@/lib/criar'
 import { cursoHref, FAMILIA_ROUTES, trilhaHref } from '@/lib/familia-routes'
@@ -74,13 +75,19 @@ type Sessao = Awaited<ReturnType<typeof getSession>>
 async function lerPintaCausal(
   session: NonNullable<Sessao>,
   canonical: boolean,
+  proxima?: ProximaPagina,
 ): Promise<Read<ResumoDaFerramenta>> {
   const { routes, request } = await adultCreationRoutes(session)
+  const sufixo = proxima?.epoch
+    ? `?${new URLSearchParams({ epoch: proxima.epoch, cursor: proxima.cursor })}`
+    : ''
   const canonicalGallery = () =>
-    routes.canonicalPintaCausalGallery.GET(request('/api/criacoes/livres/pinta/causal/gallery'))
+    routes.canonicalPintaCausalGallery.GET(
+      request(`/api/criacoes/livres/pinta/causal/gallery${sufixo}`),
+    )
   let response = canonical
     ? await canonicalGallery()
-    : await routes.pintaCausalGallery.GET(request('/api/pinta/causal/gallery'))
+    : await routes.pintaCausalGallery.GET(request(`/api/pinta/causal/gallery${sufixo}`))
   // A conta pode ter sido migrada entre a consulta do acesso e a da galeria.
   if (
     !canonical &&
@@ -91,28 +98,49 @@ async function lerPintaCausal(
   if (response.status !== 200) return FALHOU
   const page = PintaCausalGalleryPageSchema.safeParse(await response.json())
   if (!page.success) return FALHOU
-  const { entries, nextCursor } = page.data.gallery
-  const itens: ItemCriado[] = entries.slice(0, 24).map((item) => ({
+  const { entries, nextCursor, epoch } = page.data.gallery
+  const itens: ItemCriado[] = entries.map((item) => ({
     ferramenta: 'pinta',
     id: item.itemId,
     nome: item.name,
     mudouEm: item.itemUpdatedAt,
     href: hrefCriacao('pinta', item.itemId),
   }))
-  return lido({ total: itens.length, mais: entries.length > itens.length || !!nextCursor, itens })
+  return lido({
+    total: itens.length,
+    mais: !!nextCursor,
+    itens,
+    ...(nextCursor ? { proxima: { cursor: nextCursor, epoch } } : {}),
+  })
 }
 
 /**
  * O que a conta guardou no Pinta, no Molda, no Estúdio ou no Sonora: a primeira página (24), sem as lápides.
  * Com mais páginas, a contagem vira "mais de N".
  */
-async function lerCriacoes(
+export async function paginaDeCriacoes(
   key: Exclude<FerramentaComCriacoes, 'pensa'>,
   session: Sessao,
+  proxima?: ProximaPagina,
 ): Promise<Read<ResumoDaFerramenta>> {
   try {
-    const reply = await readAccountCreations(session, DA_CONTA[key])
-    if (key === 'pinta' && session && reply.status === 409) {
+    if (proxima) {
+      const state = await getCreativeToolsState()
+      if (
+        !session ||
+        state.kind !== 'ready' ||
+        state.session.id !== session.id ||
+        state.creationSource === 'migrating' ||
+        (key !== 'sonora' && toolLockReason(key, state))
+      )
+        return FALHOU
+      if (proxima.epoch)
+        return key === 'pinta'
+          ? await lerPintaCausal(session, state.creationSource === 'canonical_subject', proxima)
+          : FALHOU
+    }
+    const reply = await readAccountCreations(session, DA_CONTA[key], proxima?.cursor)
+    if (!proxima && key === 'pinta' && session && reply.status === 409) {
       const body: unknown = 'problem' in reply ? reply.problem : reply.body
       if (
         body &&
@@ -143,7 +171,12 @@ async function lerCriacoes(
           : [],
       )
       .sort((a, b) => b.mudouEm.localeCompare(a.mudouEm))
-    return lido({ total: itens.length, mais: Boolean(reply.body.nextCursor), itens })
+    return lido({
+      total: itens.length,
+      mais: Boolean(reply.body.nextCursor),
+      itens,
+      ...(reply.body.nextCursor ? { proxima: { cursor: reply.body.nextCursor, epoch: null } } : {}),
+    })
   } catch {
     return FALHOU
   }
@@ -328,10 +361,10 @@ export async function readCriar(): Promise<CriarRead> {
     lerTrilhaDeJogos(),
     lerFamiliaDoCriar(session),
     lerPlanos(),
-    lerCriacoes('pinta', session),
-    lerCriacoes('molda', session),
-    lerCriacoes('estudio', session),
-    lerCriacoes('sonora', session),
+    paginaDeCriacoes('pinta', session),
+    paginaDeCriacoes('molda', session),
+    paginaDeCriacoes('estudio', session),
+    paginaDeCriacoes('sonora', session),
     lerPublicados(),
     listParentCourses().catch(() => null),
   ])
@@ -376,6 +409,7 @@ export async function readCriar(): Promise<CriarRead> {
 
   return {
     dados: {
+      viewerId: session?.id,
       acesso,
       resumos: {
         pensa,

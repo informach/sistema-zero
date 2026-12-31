@@ -3,6 +3,7 @@ import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition
 import { resolveStudioProjectCapabilities } from '@sistemazero/core/studio/project-capabilities'
 import { selectStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
 import type { PythonProjectDocument } from '../../core/editableProject'
+import { studioRuntimeEditingAuthorityKey } from '../../runtime/authority'
 import type { StudioRuntimeEnvironment } from '../../runtime/environment'
 import { PGZERO_EXTENSION } from '../../runtime/python/pgzero/contract'
 import { supportsPythonPintaScenes } from '../../runtime/python/pintaScenesContract'
@@ -184,7 +185,11 @@ export async function changePythonExtension(options: {
 }): Promise<void> {
   const { store, expected, extension, action } = options
   const initialPolicy = options.policy()
-  const initialAuthority = initialPolicy.environment?.authority?.getSnapshot()
+  // A chave de edição: a análise desta mesma operação instala um recibo sem as capacidades de
+  // execução, e isso não é mudança de autorização (runtime/authority.ts).
+  const authorityKey = (policy: { environment: StudioRuntimeEnvironment | null }) =>
+    studioRuntimeEditingAuthorityKey(policy.environment?.authority?.getSnapshot())
+  const initialAuthority = authorityKey(initialPolicy)
   const removalPolicy = action === 'remove' ? initialPolicy : null
   let retired = false
   const unsubscribe =
@@ -199,7 +204,7 @@ export async function changePythonExtension(options: {
     if (
       initialAuthority &&
       (latestPolicy.environment !== initialPolicy.environment ||
-        latestPolicy.environment?.authority?.getSnapshot() !== initialAuthority)
+        authorityKey(latestPolicy) !== initialAuthority)
     )
       throw new Error('A autorização mudou. Tente novamente; seu código foi preservado.')
     if (retired || store.getState().project !== expected)
@@ -241,8 +246,7 @@ export async function changePythonExtension(options: {
     // Host policy callbacks may synchronously replace the project or its writer.
     if (
       retired ||
-      (initialAuthority &&
-        initialPolicy.environment?.authority?.getSnapshot() !== initialAuthority) ||
+      (initialAuthority && authorityKey(initialPolicy) !== initialAuthority) ||
       store.getState().project !== expected ||
       store.getState().editingAccess !== 'author'
     )

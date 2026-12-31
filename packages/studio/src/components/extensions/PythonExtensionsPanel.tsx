@@ -12,6 +12,7 @@ import {
   pythonExtensionInstallIssue,
   pythonRaylibSwapRival,
 } from '../../python/extensions/operations'
+import { studioRuntimeEditingAuthorityKey } from '../../runtime/authority'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { useStudioConfig } from '../../studio/config'
 import { useStudioMultiplayerChild, useStudioMultiplayerLab } from '../../studio/multiplayer-lab'
@@ -39,7 +40,9 @@ export function PythonExtensionsPanel({ open, onClose }: ExtensionsPanelProps) {
   const editingAccess = useProjectStore((state) => state.editingAccess)
   const store = useProjectStoreApi()
   const environment = useStudioRuntimeEnvironment()
-  const authority = environment?.authority?.getSnapshot()
+  // A chave de edição, não o retrato inteiro: a análise da remoção instala um recibo sem as
+  // capacidades de execução, e isso não pode cancelar a própria operação (runtime/authority.ts).
+  const authority = studioRuntimeEditingAuthorityKey(environment?.authority?.getSnapshot())
   const allowedIds = useStudioConfig().learning.allowExtensions
   const multiplayerLab = useStudioMultiplayerLab()
   const multiplayerChild = useStudioMultiplayerChild()
@@ -135,7 +138,8 @@ export function PythonExtensionsPanel({ open, onClose }: ExtensionsPanelProps) {
           project: () =>
             !owner.cancelled &&
             policyRef.current.environment === policy.environment &&
-            policy.environment?.authority?.getSnapshot() === initialAuthority &&
+            studioRuntimeEditingAuthorityKey(policy.environment?.authority?.getSnapshot()) ===
+              initialAuthority &&
             store.getState().editingAccess === 'author' &&
             store.getState().project === expected
               ? expected
@@ -171,7 +175,8 @@ export function PythonExtensionsPanel({ open, onClose }: ExtensionsPanelProps) {
           if (
             operation.current !== owner ||
             owner.cancelled ||
-            policy.environment?.authority?.getSnapshot() !== initialAuthority
+            studioRuntimeEditingAuthorityKey(policy.environment?.authority?.getSnapshot()) !==
+              initialAuthority
           )
             throw new Error(
               'O contexto da análise mudou. Tente novamente; seu código foi preservado.',

@@ -528,7 +528,11 @@ export function ActivityAssessmentReportView({
           </p>
           {report.readQuestions !== null ? (
             <p className="text-sm">
-              Pediu a leitura em {report.readQuestions} das {report.total}.
+              {questionCards
+                ? report.readQuestions === 0
+                  ? 'Fez a prova sem pedir a leitura em voz alta.'
+                  : `Pediu a leitura em voz alta em ${report.readQuestions} de ${report.total} ${report.total === 1 ? 'questão' : 'questões'}.`
+                : `Pediu a leitura em ${report.readQuestions} das ${report.total}.`}
             </p>
           ) : null}
           {visionario ? (
@@ -545,7 +549,11 @@ export function ActivityAssessmentReportView({
                   : `Deixou ${report.markedQuestions} questões marcadas para revisar.`}
             </p>
           ) : null}
-          <p className="text-sm text-muted-foreground">{ASSESSMENT_TIMING_NOTE}</p>
+          <p className="text-sm text-muted-foreground">
+            {questionCards
+              ? 'O tempo é contado enquanto a questão aparece na tela. Ouvir a leitura ajuda a acompanhar o enunciado e não conta como pista de solução.'
+              : ASSESSMENT_TIMING_NOTE}
+          </p>
         </section>
       ) : null}
       {questionCards ? (
@@ -554,7 +562,9 @@ export function ActivityAssessmentReportView({
           {report.questions.map((q) => (
             <details key={q.number} className="border-border border-t py-1">
               <summary className="min-h-11 cursor-pointer py-2 text-sm font-bold">
-                {q.number}. {q.theme}
+                {!q.theme.trim() || /^questão\s+\d+$/i.test(q.theme.trim())
+                  ? `Questão ${q.number}`
+                  : `${q.number}. ${q.theme}`}
                 <span className="ml-2 inline-block text-xs text-muted-foreground">
                   {q.outcome === 'correct'
                     ? 'Acertou'

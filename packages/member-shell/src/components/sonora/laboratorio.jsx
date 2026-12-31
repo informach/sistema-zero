@@ -441,6 +441,7 @@ export function Laboratorio({
   }
   function commit(next) {
     quiet()
+    if (next.legado && next.camadas !== som.camadas) delete next.legado
     if (isModel) {
       const nome = next.nome === som.nome ? nomeLivre(bank, nomes[fx]) : next.nome
       guardarNovo({ ...next, origem: fx, nome })
@@ -458,6 +459,7 @@ export function Laboratorio({
   }
   function editar(patch) {
     const next = { ...som, camadas: som.camadas.with(current, { ...l, ...patch }) }
+    if (next.legado) delete next.legado
     if (sliding.current) {
       sliding.current = next
       D(next)

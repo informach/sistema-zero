@@ -152,7 +152,7 @@ export function Pratica({ item, nome }: { item: Ficha; nome: string }) {
         <p className="flex gap-2 text-sm text-muted-foreground">
           <Info aria-hidden size={18} className="mt-0.5 shrink-0" />
           {s.answeredItems
-            ? 'Esses registros mostram a participação. Ainda não há acertos na primeira resposta sem pista em questões de prática individual.'
+            ? 'Os números acima mostram a participação. Para conferir os resultados das avaliações, abra “Diagnósticos e simulados”.'
             : 'Ainda não há respostas disponíveis para esta habilidade.'}
         </p>
       )}

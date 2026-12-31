@@ -66,6 +66,28 @@ function copy(input: StudioRuntimeAuthoritySnapshot): StudioRuntimeAuthoritySnap
   })
 }
 
+/**
+ * A autoridade de quem edita, sem as capacidades que só o recibo de uma execução traz. O retrato
+ * acima segue o último recibo instalado: depois de uma execução ele tem `execute`, `pause`,
+ * `publish` e `python-repl`; o recibo de uma análise (a política do Members) só repete `edit`,
+ * `export-source` e `assist`. Quem pergunta "a autorização mudou?" durante uma operação de edição
+ * (instalar ou remover uma extensão) compara esta chave: a própria análise da operação não pode
+ * contar como mudança de contexto. Tudo o mais (disponível, blocos, extensões concedidas, liberação,
+ * curadoria e as capacidades de edição) continua contando.
+ */
+export function studioRuntimeEditingAuthorityKey(
+  snapshot: StudioRuntimeAuthoritySnapshot | undefined,
+): string | undefined {
+  if (!snapshot) return undefined
+  return JSON.stringify({
+    ...snapshot,
+    capabilities: snapshot.capabilities.filter(
+      (capability) =>
+        capability === 'edit' || capability === 'export-source' || capability === 'assist',
+    ),
+  })
+}
+
 /** Owns only host authority, never the editable project or execution/session lifecycle. */
 export function createStudioRuntimeAuthority(initial: StudioRuntimeAuthoritySnapshot) {
   let snapshot = copy(initial)

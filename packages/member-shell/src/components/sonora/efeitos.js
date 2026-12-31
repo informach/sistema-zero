@@ -248,6 +248,12 @@ function sintetizar(l) {
 }
 export function renderizar(som) {
   if (cache.has(som)) return cache.get(som)
+  // Uma variação criada em uma música antiga começa com a mesma amostra, inclusive após recarregar.
+  if (som.legado) {
+    const data = sample({ fx: Array(6).fill(som.legado) }, 2, som.origem)
+    cache.set(som, data)
+    return data
+  }
   const tracks = som.camadas.filter((l) => !l.muda).map(sintetizar)
   const out = new Float32Array(Math.max(1, ...tracks.map((t) => t.length)))
   for (const track of tracks) for (let i = 0; i < track.length; i++) out[i] += track[i]

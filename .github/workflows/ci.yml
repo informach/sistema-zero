@@ -2164,7 +2164,7 @@ jobs:
         run: bunx playwright test --project=chromium --shard=${{ matrix.shard }}/${{ matrix.shardCount }}
 
       - name: Reutilizar o Pyodide verificado nesta execução
-        if: matrix.shard == 1 && needs.ci-sandbox.result == 'success'
+        if: (matrix.shard == 1 || matrix.shard == 2) && needs.ci-sandbox.result == 'success'
         uses: actions/download-artifact@v4
         with:
           name: studio-python-vendor-${{ github.sha }}
@@ -2176,6 +2176,17 @@ jobs:
         env:
           PYTHON_PROBE_OUTPUT_DIR: ../../.cache/studio-pinta-play-button
         run: bunx playwright test --config playwright.lg04.config.ts --project=chromium
+
+      # A Ponte do editor Python e as extensões (Clássico e Pro) no Chrome e no Edge do runner, com
+      # o servidor de provas e o CPython do navegador: instalar o Turtle libera a caixa de blocos
+      # mesmo quando o ambiente descarta a análise por uma execução mais nova, e a remoção confere
+      # os imports de verdade antes de mudar o documento. A parte 2 é a mais curta das quatro
+      # (19 de 50 min no run 52886409408); docs/qa/multiplayer/PONTE-CI-E-CUSTO-20261231.md.
+      - name: Ponte e extensões do editor Python (Chrome e Edge)
+        if: matrix.shard == 2
+        working-directory: packages/studio
+        timeout-minutes: 12
+        run: bunx playwright test --config playwright.python-bridge.config.ts e2e-python-editor/extension-removal.spec.ts
 
       - name: Publicar diagnóstico Playwright
         if: failure()
@@ -2190,6 +2201,7 @@ jobs:
             packages/studio/.cache/pinta-minimap-results
             packages/studio/.cache/pinta-projected-results
             .cache/studio-pinta-play-button
+            .cache/studio-python-bridge-results
           retention-days: 7
           include-hidden-files: true
 

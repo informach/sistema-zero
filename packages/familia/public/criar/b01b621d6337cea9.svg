@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 116" aria-hidden="true">
+<ellipse cx="91" cy="104" rx="55" ry="5.7" fill="#096445" opacity=".13"/>
+<rect x="37" y="15" width="107" height="72" rx="9" fill="#0c514d"/>
+<rect x="43" y="21" width="95" height="58" rx="5" fill="#9ceadd"/>
+<path fill="#0a6852" d="M37 81H144L161 97Q160 103 153 103H26Q19 103 19 97Z"/>
+<path fill="#45b596" d="M37 81H144L161 97H19Z"/>
+<path d="M52 86H130L134 90H48Z" fill="#0b6e57"/>
+<rect x="79" y="92" width="21" height="4" rx="1" fill="#e1fff3"/>
+<g transform="rotate(6 94 50)">
+<path fill="#e88d23" d="M64 69V34Q64 29 69 29H84L91 35H120V69Z"/>
+<rect x="69" y="39" width="47" height="26" rx="1" fill="#fff"/>
+<path fill="#ffc54a" d="M64 68L70 45H126L120 68Z"/>
+</g>
+<path d="M117 55L148 71L136 76L144 89L135 94L127 80L119 89Z" fill="#213562" stroke="white" stroke-width="3"/>
+<path transform="translate(28 31) scale(0.95)" fill="#11a67f" d="M0 -12Q1 -2 9 0Q1 2 0 12Q-1 2 -9 0Q-1 -2 0 -12"/>
+<path transform="translate(155 42) scale(0.7)" fill="#ffb420" d="M0 -12Q1 -2 9 0Q1 2 0 12Q-1 2 -9 0Q-1 -2 0 -12"/>
+</svg>

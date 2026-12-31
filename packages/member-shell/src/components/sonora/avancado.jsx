@@ -46,10 +46,10 @@ import { Capa } from './capa-guardada'
 import { ajustarSalto, conflitoDeNotas, limitesDoGesto } from './edicao-piano'
 import { iniciais, listaDeSons, nomes, ultimoSom } from './efeitos'
 import { AplicarNaParte, EscolherSom } from './escolha'
-import { estaSoAqui } from './galeria'
+import { criarMusica, estaSoAqui, modelosDoPiano, temSom } from './galeria'
 import { JanelaDeVersoes, MusicaPronta } from './janelas'
 import { Laboratorio } from './laboratorio'
-import { canais, criar, paleta, tambores, timbres } from './motor'
+import { canais, paleta, tambores, timbres } from './motor'
 import {
   abrirPiano,
   bar,
@@ -79,7 +79,16 @@ import { Arranjo, Variacoes } from './variacoes'
 // Cada música conserva o áudio usado nela. A edição mais recente fornece os sons pessoais.
 function abrirProjeto(musica, livre) {
   const projeto = abrirPiano(musica)
-  if (!livre || musica.band === 'inventor') return projeto
+  if (!livre) {
+    // A aula recebe o arranjo inicial do servidor. Não substitua uma resposta retomada.
+    const vazia =
+      !musica.laboratorio &&
+      !musica.partes[0].piano &&
+      !temSom(musica) &&
+      musica.fx.every(({ altura, dur, eco }) => altura === 0 && dur === 100 && eco === 0)
+    return vazia ? { ...projeto, laboratorio: modelosDoPiano() } : projeto
+  }
+  if (musica.band === 'inventor') return projeto
   const ultima = livre.musicas.reduce(
     (a, b) => ((a.bibliotecaEm ?? 0) < (b.bibliotecaEm ?? 0) ? b : a),
     musica,
@@ -673,7 +682,7 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
     let nome = 'Minha música',
       numero = 2
     while (usados.includes(nome)) nome = `Minha música ${numero++}`
-    trocarMusica(criar(faixa, nome), uid)
+    trocarMusica(criarMusica(faixa, nome), uid)
   }
   const [pedido, pedir] = useState(null)
   function abrirNaGrade(event) {

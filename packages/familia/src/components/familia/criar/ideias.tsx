@@ -1,180 +1,171 @@
 'use client'
 
-import { ArrowRight, Lightbulb } from 'lucide-react'
+import { ArrowRight, RotateCcw } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
-import { cn } from '@/lib/cn'
 import { conviteHref } from '@/lib/convite-comunidade'
-import { type CriarDados, FERRAMENTA, type FerramentaDeCriar, type IdeiaDeCriar } from '@/lib/criar'
+import { type CriarDados, FERRAMENTA, type IdeiaDeCriar } from '@/lib/criar'
 import { titulosCurtos } from '@/lib/entrada-curso'
+import { desenhos } from './desenhos'
+import { Janela } from './janela'
+import { propostas } from './propostas'
 
-type Proposta = {
-  rotulo: string
-  titulo: string
-  texto: string
-  convite: string
-  imagem: string
-  ferramenta: FerramentaDeCriar
-}
-const exemplos: Record<IdeiaDeCriar, Proposta> = {
-  projeto: {
-    rotulo: 'Minha ideia',
-    titulo: 'Quem pegou o último pedaço de bolo?',
-    texto:
-      'Invente um mistério. Anote três pistas, como um prato vazio, uma pegada e uma colher com chocolate. Escolha qual delas revelar primeiro.',
-    convite: 'Troque a ordem das pistas. Em que momento dá para adivinhar a resposta?',
-    imagem: '/entrada/40a17f65ba556395.svg',
-    ferramenta: 'pensa',
-  },
-  rotina: {
-    rotulo: 'Uma rotina',
-    titulo: 'Seu dia em três desenhos',
-    texto:
-      'Escolha três momentos de uma manhã. Desenhe um objeto para cada um, como uma xícara, uma escova de dentes e uma mochila.',
-    convite: 'E se a mochila aparecer primeiro? Troque a ordem das cenas e invente uma história.',
-    imagem: '/entrada/2afe5a1e78386536.svg',
-    ferramenta: 'pinta',
-  },
-  vivi: {
-    rotulo: 'Agora e depois',
-    titulo: 'Como mostrar que a brincadeira vai acabar?',
-    texto:
-      'Faça dois cartões. No primeiro, desenhe o carrinho em uso. No segundo, mostre onde ele vai ficar guardado. Escolha imagens que a criança reconheça.',
-    convite:
-      'Antes de guardar, mostre os cartões e conte o que vai acontecer. Observe como a criança reage.',
-    imagem: '/entrada/2afe5a1e78386536.svg',
-    ferramenta: 'pinta',
-  },
-  helena: {
-    rotulo: 'O desafio da chave',
-    titulo: 'E se a porta só abrir com a chave?',
-    texto:
-      'Desenhe um caminho com uma chave e uma porta. Teste duas rotas com um personagem. Em uma, ele passa pela chave. Na outra, vai direto à porta.',
-    convite: 'O que precisa mudar na segunda tentativa? Experimente uma regra de cada vez.',
-    imagem: '/entrada/71001c507c76fc2c.svg',
-    ferramenta: 'estudio',
-  },
-  juntos: {
-    rotulo: 'Criar juntos',
-    titulo: 'Uma pista para você, outra para mim',
-    texto:
-      'Escolham um tesouro e desenhem um mapa. Uma pessoa esconde o tesouro e a outra inventa um obstáculo no caminho.',
-    convite:
-      'Troquem de papel. Qual pista ajudou a encontrar o tesouro? O que vocês mudariam no mapa?',
-    imagem: '/entrada/71001c507c76fc2c.svg',
-    ferramenta: 'pinta',
-  },
-  casa: {
-    rotulo: 'Uma casa em 3D',
-    titulo: 'Que forma tem a sua casa?',
-    texto:
-      'Comece com uma caixa para as paredes e outra menor para a porta. Junte as peças e escolha uma forma para o telhado.',
-    convite:
-      'Observe a casa de lado. E se você virar uma das peças ou dobrar a altura das paredes?',
-    imagem: '/entrada/71001c507c76fc2c.svg',
-    ferramenta: 'molda',
-  },
-}
-
+const grupos: { nome: string; primeira: IdeiaDeCriar; outras: IdeiaDeCriar[] }[] = [
+  { nome: 'Para mim', primeira: 'projeto', outras: ['musica', 'casa'] },
+  { nome: 'Para a rotina', primeira: 'vivi', outras: ['rotina'] },
+  { nome: 'Para fazer juntos', primeira: 'juntos', outras: ['helena'] },
+]
 export function Ideias({
   acesso,
   cursos,
   inicial,
   comCriancas,
+  avulso,
 }: {
   acesso: CriarDados['acesso']
   cursos: CriarDados['cursos']
   inicial: CriarDados['ideia']
   comCriancas: boolean
+  avulso: boolean
 }) {
-  const padrao =
+  // Um link da aula ou da Comunidade sempre prevalece sobre a sugestão da conta.
+  const padrao: IdeiaDeCriar =
     inicial ??
-    (comCriancas
-      ? 'juntos'
-      : cursos?.vivi && !cursos?.helena
+    (avulso
+      ? cursos?.vivi
         ? 'vivi'
-        : cursos?.helena && !cursos?.vivi
+        : cursos?.helena
           ? 'helena'
-          : 'projeto')
+          : 'musica'
+      : comCriancas
+        ? 'juntos'
+        : 'projeto')
   const [escolha, escolher] = useState<IdeiaDeCriar>(padrao)
-  const opcoes: IdeiaDeCriar[] = ['projeto', 'rotina', 'vivi', 'helena', 'juntos', 'casa']
-  const ideia = exemplos[escolha]
-  const ferramenta = FERRAMENTA[ideia.ferramenta]
-  const estado = acesso[ideia.ferramenta]
-  const curso = escolha === 'helena' || escolha === 'vivi' ? cursos?.[escolha] : null
+  const ideia = propostas[escolha]
+  const grupo = grupos.find((g) => g.primeira === escolha || g.outras.includes(escolha))!
+  const lista = [grupo.primeira, ...grupo.outras]
+  const pos = lista.indexOf(escolha)
+  const f = FERRAMENTA[ideia.ferramenta]
+  const aberta = acesso[f.key].kind === 'aberta'
+  const curso =
+    (escolha === 'helena' || escolha === 'vivi') && cursos?.[escolha]
+      ? { href: cursos[escolha], nome: titulosCurtos[escolha] }
+      : null
+  const material =
+    escolha === 'casa'
+      ? 'caixas de papelão'
+      : escolha === 'musica'
+        ? 'sons com as mãos'
+        : 'papel e lápis'
+  const alternativa = aberta ? f.nome + (escolha === 'musica' ? '' : ` ou ${material}`) : material
+  const passos = !aberta && ideia.papel ? ideia.papel : ideia.passos
   return (
     <section
       id="ideias"
+      tabIndex={-1}
       aria-labelledby="titulo-ideias"
-      className="sz-card sz-parte-criar flex scroll-mt-5 flex-col gap-4 p-5 md:p-6"
+      className="flex scroll-mt-24 flex-col gap-3"
     >
-      <h2 id="titulo-ideias" className="sz-h2">
-        Ideias para experimentar
-      </h2>
-      <div role="group" aria-label="Escolha uma ideia" className="flex flex-wrap gap-2">
-        {opcoes.map((k) => (
-          <button
-            type="button"
-            key={k}
-            aria-pressed={escolha === k}
-            onClick={() => escolher(k)}
-            className="sz-filtro min-h-11 text-[0.85rem]"
-          >
-            {exemplos[k].rotulo}
-          </button>
-        ))}
-      </div>
-      <div className="grid items-center gap-4 rounded-2xl bg-(--parte-suave) p-4 md:grid-cols-[minmax(0,1fr)_minmax(11rem,30%)] md:gap-6 md:p-6">
-        <div className="flex min-w-0 flex-col items-start gap-3">
-          <div aria-live="polite" aria-atomic="true" className="flex flex-col gap-2.5">
-            <span className="sz-kicker flex items-center gap-1.5 text-(--parte)">
-              <Lightbulb className="size-4" aria-hidden />
-              {curso ? titulosCurtos[escolha === 'vivi' ? 'vivi' : 'helena'] : ferramenta.nome}
-            </span>
-            <h3 className="sz-h2">{ideia.titulo}</h3>
-            <p className="text-[0.95rem]">{ideia.texto}</p>
-            <p className="text-[0.95rem] font-bold">{ideia.convite}</p>
-          </div>
-          {estado.kind === 'aberta' ? (
-            <p className="text-[0.85rem] md:hidden">
-              No computador, abra o {ferramenta.nome} para criar. No celular, você pode explorar os
-              exemplos abaixo.
-            </p>
-          ) : (
-            <p className="text-[0.85rem]">
-              {escolha === 'casa'
-                ? 'Para experimentar sem o Molda, use caixas de papelão.'
-                : 'Você também pode fazer essa experiência com papel e lápis.'}
-            </p>
-          )}
-          <div
-            className={cn(
-              'flex w-full flex-wrap gap-2',
-              estado.kind !== 'aberta' && !curso && 'hidden',
-            )}
-          >
-            {estado.kind === 'aberta' ? (
-              <Link className="sz-btn max-sm:w-full" href={ferramenta.href} prefetch={false}>
-                Começar no {ferramenta.nome}
-                <ArrowRight aria-hidden />
-              </Link>
-            ) : null}
-            {curso ? (
-              <Link className="sz-btn-outline max-sm:w-full" href={curso} prefetch={false}>
-                Voltar ao curso
-              </Link>
-            ) : null}
-          </div>
-          <Link
-            href={conviteHref(`criar-${escolha}`)}
-            prefetch={false}
-            className="sz-link inline-flex min-h-11 items-center text-[0.9rem]"
-          >
-            Explorar o assunto na Comunidade
-          </Link>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="titulo-ideias" className="sz-h2">
+          Ideias para experimentar
+        </h2>
+        <div
+          role="group"
+          aria-label="Escolha uma intenção"
+          className="inline-flex max-w-full items-stretch rounded-3xl border border-border bg-card p-1 max-sm:w-full"
+        >
+          {grupos.map((g) => (
+            <button
+              key={g.nome}
+              type="button"
+              className="min-h-11 min-w-0 flex-auto rounded-3xl px-1.5 font-extrabold text-[0.87rem] leading-tight hover:bg-muted aria-pressed:bg-foreground aria-pressed:text-background sm:px-4"
+              aria-pressed={g === grupo}
+              onClick={() => {
+                if (g !== grupo) escolher(g.outras.includes(padrao) ? padrao : g.primeira)
+              }}
+            >
+              {g.nome}
+            </button>
+          ))}
         </div>
-        <img src={ideia.imagem} alt="" className="max-h-28 w-full object-contain md:max-h-52" />
       </div>
+      <article
+        className="sz-card grid items-center gap-3 overflow-hidden p-5 sm:p-7 @[42rem]/criar:grid-cols-[1.65fr_1fr]"
+        style={{
+          backgroundColor: ideia.imagem
+            ? escolha === 'helena'
+              ? '#fbe5ee'
+              : '#fff5e9'
+            : f.tagFundo,
+        }}
+      >
+        <div className="min-w-0">
+          <div aria-live="polite" aria-atomic="true" className="flex flex-col gap-2">
+            <span className="sz-kicker" style={{ color: f.tagTinta }}>
+              {curso ? `Do curso · ${curso.nome}` : alternativa}
+            </span>
+            <h3 className="text-[1.5rem] font-black leading-tight">{ideia.titulo}</h3>
+            <p className="max-w-[56ch] text-muted-foreground">{ideia.texto}</p>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Janela
+              key={escolha}
+              titulo={ideia.titulo}
+              classe="sz-btn min-h-11 max-sm:w-full"
+              botao={
+                <>
+                  Ver passo a passo
+                  <ArrowRight aria-hidden size={18} />
+                </>
+              }
+            >
+              <ol className="list-decimal space-y-3 pl-5 marker:font-black marker:text-(--link)">
+                {passos.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ol>
+              <p className="my-4 rounded-xl bg-muted p-4">
+                <strong className="block">Para pensar</strong>
+                {ideia.convite}
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                {aberta ? (
+                  <Link prefetch={false} href={f.href} className="sz-btn min-h-11">
+                    Começar no {f.nome}
+                    <ArrowRight aria-hidden />
+                  </Link>
+                ) : null}
+                {curso ? (
+                  <Link prefetch={false} href={curso.href} className="sz-btn-outline min-h-11">
+                    Voltar ao curso
+                  </Link>
+                ) : null}
+                <Link
+                  href={conviteHref(`criar-${escolha}`)}
+                  prefetch={false}
+                  className="sz-link inline-flex min-h-11 items-center text-[0.9rem]"
+                >
+                  Explorar o assunto na Comunidade
+                </Link>
+              </div>
+            </Janela>
+            <button
+              type="button"
+              onClick={() => escolher(lista[(pos + 1) % lista.length] ?? grupo.primeira)}
+              className="sz-link inline-flex min-h-11 items-center justify-center gap-2 text-[0.9rem] max-sm:w-full"
+            >
+              <RotateCcw aria-hidden size={17} />
+              Outra ideia
+            </button>
+          </div>
+        </div>
+        <img
+          alt=""
+          src={ideia.imagem ?? desenhos[f.key]}
+          className="order-first mx-auto h-36 w-full max-w-sm object-contain @[42rem]/criar:order-last @[42rem]/criar:h-auto @[42rem]/criar:max-h-60"
+        />
+      </article>
     </section>
   )
 }

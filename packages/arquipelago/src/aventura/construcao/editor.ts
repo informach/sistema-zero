@@ -1,13 +1,13 @@
 import type { Resultado } from '../../sistemas/construcao/obra'
-import type { Botao, Consulta, Estado, Objeto, Ponto, Terreno } from '../contratos'
+import type { Botao, Consulta, Estado, Ponto, Terreno } from '../contratos'
 import type { Avancar, Modal } from '../interface/tipos'
 import type { PerfilAventura } from '../sessao'
 import type { Construcao, Lote } from './casa'
 import { type Casa, ehMovel } from './catalogo'
 import { mostrarFerramentas } from './ferramentas'
 import { historicoDoLote } from './historico'
+import { type CenaDaPrevia, previaDoLote } from './previa'
 import { selecionarMovel } from './selecao'
-import { enquadrarLote } from './vista'
 
 type Entrada = Casa['decor'][number]
 interface Dependencias {
@@ -30,24 +30,9 @@ interface Dependencias {
     buildHouse(i: number, design?: Casa): void
     area: { x0: number; x1: number; z0: number; z1: number }
   }
-  cena: {
-    scene: Objeto
-    cube(
-      parent: Objeto,
-      x: number,
-      y: number,
-      z: number,
-      w: number,
-      h: number,
-      d: number,
-      cor: string,
-    ): T.Mesh<T.BufferGeometry, T.Material>
-    ray(e: PointerEvent, cam: T.Camera): void
-    caster: T.Raycaster
+  cena: CenaDaPrevia & {
     visivel(b: boolean): void
-    invalidar(): void
     soltar(): void
-    tamanho(): HTMLElement
   }
   tela: {
     $: Consulta
@@ -64,7 +49,6 @@ interface Dependencias {
   podeAbrir(): boolean
 }
 
-import * as T from 'three'
 import { projetarAnexo } from '../anexos'
 import { cameraDoLote, planta } from '../cameraDoLote'
 import { reordenar } from '../estufaCasa'
@@ -74,7 +58,6 @@ import { catalogue, furniture } from './catalogo'
 import { confirmarCasa } from './confirmar'
 
 const { abs, min, max } = Math
-const V = T.Vector3
 
 export function criarEditor({
   ilha: { island, user, bz, ez, place, lotX, lotZ, land, safeLanding, proximity, remember },
@@ -94,14 +77,12 @@ export function criarEditor({
     tab = 0,
     mark: Ponto | null = null,
     angle = 0,
-    editCam: T.OrthographicCamera,
     vista = cameraDoLote(),
     visitandoObra = false,
     soLote = false,
     cameraAberta = false,
     previaPlantas = false,
-    layoutGrid: T.LineSegments<T.BufferGeometry, T.LineBasicMaterial>,
-    ghost: T.Mesh<T.BufferGeometry, T.Material>
+    previa: ReturnType<typeof previaDoLote>
   const historico = historicoDoLote()
   let referencias: Entrada[] = [],
     originais = new WeakMap<Entrada, Entrada>()
@@ -154,28 +135,23 @@ export function criarEditor({
     soltar()
     showRoof = false
     place(lotX, lotZ(editI))
-    editCam = new T.OrthographicCamera(-20, 20, 20, -20, 0.1, 180)
-    const lines = []
-    for (let x = -16; x <= 16; x++) lines.push(x, 0, -14, x, 0, 14)
-    for (let z = -14; z <= 14; z++) lines.push(-16, 0, z, 16, 0, z)
-    const geom = new T.BufferGeometry()
-    geom.setAttribute('position', new T.Float32BufferAttribute(lines, 3))
-    layoutGrid = new T.LineSegments(geom, new T.LineBasicMaterial({ color: 0x235384 }))
-    layoutGrid.position.set(lotX, land(lotX, lotZ(editI)) + 0.15, lotZ(editI) - 2)
-    layoutGrid.material.opacity = 0.42
-    layoutGrid.material.transparent = true
-    scene.add(layoutGrid)
-    ghost = cube(scene, 0, 0, 0, 1, 0.17, 1, '#175bfa')
-    ghost.visible = false
-    ghost.material = new T.MeshBasicMaterial({
-      color: 0x175bfa,
-      transparent: true,
-      opacity: 0.46,
-      depthWrite: false,
-      depthTest: false,
+    previa = previaDoLote({
+      scene,
+      cube,
+      ray,
+      caster,
+      tamanho,
+      invalidar,
+      boxOf,
+      conflict,
+      $,
+      vista,
+      lotX,
+      centroZ: lotZ(editI),
+      editI,
+      land,
+      buildings,
     })
-    ghost.castShadow = false
-    ghost.renderOrder = 110
     $('#edit').hidden = false
     container.classList.add('editor')
     visivel(false)
@@ -207,11 +183,7 @@ export function criarEditor({
     editing = false
     container.classList.remove('editor')
     $('#edit').hidden = true
-    layoutGrid.removeFromParent()
-    layoutGrid.geometry.dispose()
-    layoutGrid.material.dispose()
-    ghost.removeFromParent()
-    ghost.material.dispose()
+    previa.remover()
     visivel(true)
     buildHouse(editI)
     place(lotX + 2.5, lotZ(editI) + 7, -0.2)
@@ -258,8 +230,8 @@ export function criarEditor({
     })
     buildings[editI]!.group.visible = !soLote
     buildings[editI]!.upper.visible = showRoof
-    if (showRoof) ghost.visible = false
-    layoutGrid.visible = !showRoof || soLote
+    if (showRoof) previa.ghost.visible = false
+    previa.layoutGrid.visible = !showRoof || soLote
     invalidar()
   }
   function mutate(next: Casa | Resultado) {
@@ -278,7 +250,7 @@ export function criarEditor({
         }
       }
     }
-    ghost.visible = false
+    previa.ghost.visible = false
     historico.registrar(temp)
     temp = candidate
     buildHouse(editI, temp)
@@ -290,8 +262,8 @@ export function criarEditor({
     editing = !andar
     soltar()
     vista.cancelar()
-    layoutGrid.visible = !andar
-    ghost.visible = false
+    previa.layoutGrid.visible = !andar
+    previa.ghost.visible = false
     $('#edit').hidden = andar
     container.classList.toggle('editor', !andar)
     container.classList.toggle('visitandoObra', andar)
@@ -338,7 +310,7 @@ export function criarEditor({
         soLote = false
       } else if (id === 'vista') vista.acao(v)
       else soLote = !soLote
-      ghost.visible = false
+      previa.ghost.visible = false
       editDraw()
       if (id === 'cameraLote') $('#edit .tools>div:nth-child(2)').scrollLeft = 0
       return
@@ -357,7 +329,7 @@ export function criarEditor({
       picked = -1
       tool = 'move'
       previaPlantas = true
-      ghost.visible = false
+      previa.ghost.visible = false
       plantasGuardadas.clear()
       temp.decor.forEach(([tipo], i) => {
         if (planta(tipo)) plantasGuardadas.add(i)
@@ -432,17 +404,8 @@ export function criarEditor({
     if (id === 'roof') showRoof = !showRoof
     if (id === 'minus' || id === 'plus') vista.acao(id)
     if (id !== 'plus' && id !== 'minus') mark = null
-    ghost.visible = false
+    previa.ghost.visible = false
     editDraw()
-  }
-  function editPoint(e: PointerEvent) {
-    ray(e, editView())
-    const q = caster.ray.intersectPlane(
-      new T.Plane(new V(0, 1, 0), -layoutGrid.position.y),
-      new V(),
-    )
-    if (!q) return
-    return { x: q.x - lotX, z: q.z - lotZ(editI) }
   }
   function editClick(e: PointerEvent) {
     if (showRoof) {
@@ -450,7 +413,7 @@ export function criarEditor({
       editDraw()
       return
     }
-    const q = editPoint(e)
+    const q = previa.editPoint(e)
     if (!q) return
     if (tool === 'move' || tool === 'erase') {
       const item = selecionarMovel(caster, buildings[editI]!.group, temp.decor, q, {
@@ -487,16 +450,13 @@ export function criarEditor({
     if (['room', 'wall', 'fence'].includes(tool)) {
       if (!mark) {
         mark = p
-        if (ghost.material instanceof T.MeshBasicMaterial) ghost.material.color.set(0x175bfa)
-        ghost.visible = true
-        ghost.scale.set(0.57, 0.32, 0.57)
-        ghost.position.set(lotX + p.x, layoutGrid.position.y + 0.15, lotZ(editI) + p.z)
+        previa.marcar(p)
         editDraw()
         return
       }
       const f = mark
       mark = null
-      ghost.visible = false
+      previa.ghost.visible = false
       editDraw()
       if (tool === 'room') {
         if (abs(p.x - f.x) < 3 || abs(p.z - f.z) < 3)
@@ -584,47 +544,10 @@ export function criarEditor({
     return mutate({ ...temp, decor })
   }
   function preview(e: PointerEvent) {
-    ghost.visible = false
-    invalidar()
-    if (!mark && !ehMovel(tool)) return
-    const q = editPoint(e)
-    if (!q || abs(q.x) > 16 || abs(q.z + 2) > 14) return
-    let p = A.pontoMaisPerto(q.x, q.z),
-      x = Math.floor(q.x) + 0.5,
-      z = Math.floor(q.z) + 0.5,
-      w: number,
-      d: number,
-      invalid = false
-    if (mark) {
-      let dx = p.x - mark.x,
-        dz = p.z - mark.z
-      if (tool !== 'room') {
-        if (abs(dx) > abs(dz)) dz = 0
-        else dx = 0
-      }
-      x = mark.x + dx / 2
-      z = mark.z + dz / 2
-      w = max(0.17, abs(dx))
-      d = max(0.17, abs(dz))
-      invalid = tool === 'room' && (w < 3 || d < 3)
-      $('.tools p').textContent =
-        (tool === 'room' ? w + ' × ' + d : max(w, d)) +
-        ' m · ' +
-        (invalid ? 'Use pelo menos 3 × 3.' : 'Toque para confirmar.')
-    } else {
-      if (!ehMovel(tool)) return false
-      const item: Entrada = [tool, x, z, angle]
-      ;({ w, d } = boxOf(item))
-      invalid = !!conflict(item, temp, buildings[editI]!.plan, picked)
-    }
-    if (ghost.material instanceof T.MeshBasicMaterial)
-      ghost.material.color.set(invalid ? 0xe83d52 : 0x175bfa)
-    ghost.visible = true
-    ghost.scale.set(w, 0.08, d)
-    ghost.position.set(lotX + x, layoutGrid.position.y + 0.05, lotZ(editI) + z)
+    return previa.preview(e, mark, tool, angle, temp, picked)
   }
   function editView() {
-    return enquadrarLote(editCam, vista, tamanho(), $, lotX, lotZ(editI), layoutGrid.position.y)
+    return previa.editView()
   }
 
   return {
@@ -648,7 +571,7 @@ export function criarEditor({
       return vista
     },
     get ghost() {
-      return ghost
+      return previa.ghost
     },
     get showRoof() {
       return showRoof
