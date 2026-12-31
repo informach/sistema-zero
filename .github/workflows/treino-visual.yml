@@ -1,0 +1,26 @@
+name: Fotografias do Jogo de Treino
+on:
+  push:
+    branches: [qa/visual-dos-jogos]
+permissions:
+  contents: read
+jobs:
+  fotos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/studio
+        run: |
+          bun node_modules/@playwright/test/cli.js install chromium
+          bun --no-env-file scripts/qa/treino-visual.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: treino-visual
+          path: packages/studio/fotos-treino
+          if-no-files-found: error
