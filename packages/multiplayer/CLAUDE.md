@@ -21,6 +21,11 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   anfitrião do escopo, em ordem de id, e trava as linhas de sala em ordem de id (`lockRoom`). Nunca
   tome os locks de dois autores na mesma transação: a sala vencida de outro autor sai na transação
   própria (`closeIfAbandoned`), antes. Uma sala fora do escopo (autor ou anfitrião) volta `null`.
+- **O escopo lido sem trava envelhece.** A vez de anfitrião pode passar (`transferHost`) entre a
+  leitura do escopo e as travas: a sala sai do escopo lido e `lockRoom` volta `null` sem ela ter
+  sumido. Transação de uma sala que já existe usa `withCurrentRoomScope` (relê e repete com o
+  anfitrião novo). Antes, a posse renovada no meio da troca voltava "perdida" e a sala acabava
+  (`lease-lost`) com quem ficou: `docs/qa/multiplayer/TURTLE-WEBKIT-20261231.md`.
 - **Quem espera a trava desiste em 1,5 s (`lock_timeout`); quem segura pode levar até 5 s por
   comando (`statement_timeout`).** Toda escrita da sala viva (diário a cada tick com efeito,
   checkpoint, posse a cada 3 s, lugares) toma as MESMAS travas do autor e do anfitrião que o
