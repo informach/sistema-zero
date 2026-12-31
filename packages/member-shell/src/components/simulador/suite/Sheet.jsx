@@ -406,7 +406,13 @@ export default function Sheet() {
     row.forEach(({ valor }, x) => {
       if (valor === undefined) return
       if (inside(y, x)) sum += valor
-      if (chart && y >= chart[0] && y <= chart[1] && x === chart[2])
+      if (
+        chart &&
+        y >= chart[0] &&
+        y <= chart[1] &&
+        x === chart[2] &&
+        !(x > 0 && /^total$/i.test(row[0]?.texto.trim()))
+      )
         pts.push([(x && row[0]?.texto) || key(y, x), valor])
     })
   })

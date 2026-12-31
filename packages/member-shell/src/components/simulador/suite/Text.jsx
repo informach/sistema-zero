@@ -3,6 +3,7 @@ import Image from '@tiptap/extension-image'
 import { TableKit } from '@tiptap/extension-table'
 import TextAlign from '@tiptap/extension-text-align'
 import { TextStyleKit } from '@tiptap/extension-text-style'
+import { TextSelection } from '@tiptap/pm/state'
 import { EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import {
@@ -73,6 +74,22 @@ export default function Text() {
     editorProps: {
       attributes: { 'aria-label': 'Meu texto', role: 'textbox', 'aria-multiline': 'true' },
       transformPastedHTML: seguro,
+      handleDOMEvents: {
+        // A seta pode recolher a seleção no navegador antes do evento
+        // selectionchange. Enter precisa partir do cursor que está na tela.
+        keydown(view, event) {
+          if (event.key !== 'Enter' || event.isComposing || view.state.selection.empty) return false
+          const cursor = view.dom.ownerDocument.getSelection()
+          if (!cursor?.isCollapsed || !view.dom.contains(cursor.anchorNode)) return false
+          const pos = view.posAtDOM(cursor.anchorNode, cursor.anchorOffset)
+          if (pos >= 0 && pos <= view.state.doc.content.size) {
+            view.dispatch(
+              view.state.tr.setSelection(TextSelection.near(view.state.doc.resolve(pos))),
+            )
+          }
+          return false
+        },
+      },
     },
     extensions: [
       StarterKit.configure({ link: { openOnClick: false } }),
