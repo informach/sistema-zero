@@ -2471,6 +2471,20 @@ jobs:
       - name: Conferir o kernel recebido para a sala
         run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
 
+      # MP-44: o driver da foto do Mundo 3D num Chromium de verdade (o documento e o jogo compilado,
+      # modo `pro`) e a foto do Mundo 3D do Pro compilada pelo Vite da imagem, de ponta a ponta, com
+      # o executor instalado acima.
+      - name: Driver da foto do Mundo 3D num Chromium de verdade
+        working-directory: packages/studio-runtime
+        run: |
+          export SZ_CHECK_CHROMIUM="$(cd ../studio && node -e "process.stdout.write(require('playwright-core').chromium.executablePath())")"
+          bun test tests/world3d-map-driver.test.ts
+      - name: Foto do Mundo 3D do Pro compilada pelo Vite da imagem
+        working-directory: packages/multiplayer
+        env:
+          SZ_WORLD3D_PRO_VITE: '1'
+        run: bun --no-env-file test tests/e2e/world3d-pro-vite.test.ts
+
       - name: Compilar o playground de produção antes da prontidão do servidor
         working-directory: packages/studio
         timeout-minutes: 5
