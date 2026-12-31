@@ -120,18 +120,32 @@ await runFamiliaComponentBrowser(
       await page.getByText('Pra quem é o jogo?', { exact: true }).first().waitFor()
       await shoot('falta-' + width)
       state.children = [ficha('Theo', 8, 'ele'), ficha('Lara', 4, 'ela'), ficha('Bia', 15, 'ela')]
+      state.children[1].source = {}
+      state.children[1].answers.exercitar = []
       state.active = 'Theo'
       await open()
+      await page.getByText('Você marcou na aula 2').waitFor()
       await click(/^Aviões/)
       await click(/^Memória/)
       await click(/^Lembra de algumas/)
       await page.locator('.gj-ready iframe').contentFrame().locator('.home').waitFor()
+      await page.locator('.gj-ready').scrollIntoViewIfNeeded()
+      const mini = page.locator('.gj-ready iframe')
+      await mini
+        .contentFrame()
+        .locator('.home img')
+        .first()
+        .evaluate((el) => el.decode())
+      await mini.screenshot({ path: join(artifacts, 'previa-' + width + '.png') })
+      await page
+        .locator('.gj-ready')
+        .screenshot({ path: join(artifacts, 'cartao-' + width + '.png') })
       await shoot('pronto-' + width)
       const start = Date.now()
       await click('Passar pro meu filho')
       await frame()
       console.log(browser, width, 'toque até abrir em ms', Date.now() - start)
-      await shoot('jogo-' + width)
+      await page.screenshot({ path: join(artifacts, 'jogo-' + width + '.png') })
       await page.evaluate(() => window.history.back())
       await page.locator('dialog.gj-play').waitFor({ state: 'hidden' })
       await click('Continuar de onde parou')
@@ -141,6 +155,11 @@ await runFamiliaComponentBrowser(
       await shoot('guardados-' + width)
       await click(/Theo, 8/)
       await page.getByRole('dialog').getByRole('button', { name: /Lara/ }).click()
+      await page.getByRole('link', { name: 'A aula 2' }).waitFor()
+      assert.equal(
+        await page.getByRole('link', { name: 'A aula 2' }).getAttribute('href'),
+        '/cursos/curso-teste/aulas/b',
+      )
       await click('Animais')
       await click(/^Explicar como pensou/)
       await page.locator('.gj-answer').first().click()

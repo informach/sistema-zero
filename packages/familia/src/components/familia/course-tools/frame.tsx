@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import engine from './engine.generated.json'
 
 const policy =
-  "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'"
+  "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'"
 function documentFor(instance: string) {
   const bridge = `(function(){
 var id=${JSON.stringify(instance)},api=window.SZTreino,started=false;
@@ -49,6 +49,8 @@ export function TrainingFrame({
   const [attempt, retry] = useState(0)
   const [source, show] = useState<{ instance: string; html: string }>()
   const [error, fail] = useState(false)
+  const suspended = useRef(paused)
+  suspended.current = paused
   const callback = useRef(onEvent)
   callback.current = onEvent
   const token = useMemo(() => ({ definition, attempt }), [definition, attempt])
@@ -81,6 +83,7 @@ export function TrainingFrame({
           return
         case 'pronto':
           clearTimeout(timer)
+          if (suspended.current) post('pausa')
           break
         case 'rodada':
           if (!Number.isInteger(m.data) || m.data < 1 || m.data > token.definition.rounds) return

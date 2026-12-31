@@ -203,6 +203,15 @@ export function BoardPreview({ game, small = false }: { game: Game; small?: bool
   const holder = useRef<HTMLDivElement>(null)
   const [near, setNear] = useState(!small)
   useEffect(() => {
+    if (!holder.current) return
+    const board = holder.current
+    const resize = () => board.style.setProperty('--board-scale', String(board.clientWidth / 390))
+    resize()
+    const sizes = new ResizeObserver(resize)
+    sizes.observe(board)
+    return () => sizes.disconnect()
+  }, [])
+  useEffect(() => {
     if (!small || !holder.current) return
     if (typeof IntersectionObserver === 'undefined') {
       setNear(true)

@@ -24,9 +24,9 @@ familyBoards.lista=function(c,a,b){
  if(c.show||c.done){
  c.q=L>=6?'Olha a ordem. Depois escolhe de trás pra frente!':'Olha bem o que vai junto!';
  var tray=sheet(a,c.target.length<=3?c.target.length:c.target.length>6?4:3);
- tray.className+=' panel';
+ tray.className+=' panel bag';tray.style.setProperty('--columns',String(c.target.length<=3?c.target.length:c.target.length>6?4:3));
  c.target.forEach(function(x){var tile=card(tray,x,null,c.done||c.found&&c.found.indexOf(x)!==-1);if(c.found&&c.found.indexOf(x)===-1)tile.className+=' wrong';});
- if(!c.done){gauge(c,b,time);click(b,'Some em '+c.left+' segundos',function(){clearTimers();c.show=false;again(c);},'soft');}
+ if(!c.done){gauge(c,b,time);click(b,'Some em '+c.left+' segundos',function(){clearTimers();c.show=false;again(c);},'soft time');}
  }else{
  c.q=L>=6?'O que tinha dentro? Marca na ordem contrária.':'Fechou. O que tinha dentro?';
  art(a,L===1?c.target[0]:K.bag,126);
@@ -139,14 +139,16 @@ familyBoards.aviao=function(c,a,b){
  var swap=L===6?c.index>=6:L>=7?Math.floor(c.index/(L===7?3:2))%2:0;
  var hero=D.custom?K.items[chosen(0,0)%8]:K.hero,other=D.custom?K.items[chosen(1,1)%8]:K.confuse;
  c.goal=swap?other:hero;c.decoy=swap?hero:other;
- c.value=(L===1&&c.index<3||c.index% (L<4?4:2)===0)?c.goal:c.decoy;
+ var at=c.index%4;
+ var valid=L===1&&c.index<3||at===0||at!==3&&random(10)<(L===3?9:L<5?6:3);
+ c.value=valid?c.goal:c.decoy;
  c.ms=period+random(700);
  delay(c,function(){if(c.value!==c.goal)done();else done('Passou! Na próxima, procura '+K.names[c.goal]+'.');},c.ms);
  }
  c.q='Só toca quando passar '+K.names[c.goal]+'.';
  var lane=box(a,'track');var moving=art(lane,c.value,112);moving.style.animation='cross '+c.ms+'ms linear forwards';moving.style.left='50%';
- if(D.preview)moving.style.animation='none';
- click(b,'Agora!',function(){if(c.value===c.goal)return done();clearTimers();c.feedback='Esse não vale!';familyRender();speak(c.feedback);delay(c,advance,1400);});
+ if(D.preview||c.done)moving.style.animation='none';
+ click(b,'Agora!',function(){if(c.value===c.goal)return done();if(c.done)return;clearTimers();c.done=true;c.feedback='Esse não vale!';familyRender();speak(c.feedback);later(advance,1400);});
 };
 familyBoards.contrario=function(c,a,b){
  if(c.setup){
@@ -190,7 +192,7 @@ familyBoards.pousa=function(c,a,b){
  });
 };
 familyBoards.torre=function(c,a,b){
- if(c.setup){c.n=chosen(1,level([2,2,3,4,5,6,7,8]))||2;c.x=5;c.tilt=0;}
+ if(c.setup){c.n=chosen(1,level([2,2,3,4,5,6,7,8]))||2;c.x=5;c.tilt=0;if(D.custom)c.order=K.items;}
  var weight=L>=7?1+(c.pick.length+c.offset)%3:1;
  c.q='Empilha '+c.n+' blocos.'+(L>=7?' Peso do próximo: '+weight+'.':'')+([5,8].indexOf(L)>=0?' Restam '+(c.n-c.pick.length)+'.':'');
  var stack=box(a,'stack');

@@ -29,7 +29,14 @@ const file = new URL(
   '../../familia/src/components/familia/course-tools/engine.generated.json',
   import.meta.url,
 )
-const output = JSON.stringify({ code, css: cssGame.trim() }, null, 2) + '\n'
+const font = readFileSync(
+  new URL('../../community-kids/public/fonts/nunito-latin-800-normal.woff2', import.meta.url),
+).toString('base64')
+const face =
+  '@font-face{font-family:Nunito;font-weight:800;src:url(data:font/woff2;base64,' +
+  font +
+  ") format('woff2')}"
+const output = JSON.stringify({ code, css: face + cssGame.trim() }, null, 2) + '\n'
 if (process.argv.includes('--check')) {
   if (readFileSync(file, 'utf8') !== output) throw Error('Rode gen:family-training')
 } else writeFileSync(file, output)

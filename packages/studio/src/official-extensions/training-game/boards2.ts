@@ -111,7 +111,7 @@ familyBoards.ordem=function(c,a,b){
  var steps=D.custom?D.custom.map(function(i){return K.alternate[i];}):K.steps;
  function photo(i){return K.items[chosen(i,i)%8];}
  c.q='O que vem primeiro? Escolhe as partes na ordem.';
- var tray=box(a,'panel compact');
+ var tray=box(a,'panel compact steps-tray');
  if(c.pick.length){
  var last=c.pick[c.playing!==undefined?c.playing:c.pick.length-1];
  art(tray,photo(last),70);box(tray,'',steps[last]);
@@ -119,7 +119,7 @@ familyBoards.ordem=function(c,a,b){
  var selected=box(tray,'row');
  c.pick.forEach(function(x,i){click(selected,String(i+1),function(){c.pick.splice(i);again(c);},'cmd','Tirar '+steps[x]).disabled=c.playing!==undefined;});
  if(c.playing!==undefined)return;
- var options=sheet(b,2);options.className+=' compact';
+ var options=sheet(b,2);options.className+=' compact steps';
  c.pool.forEach(function(x){
  if(c.pick.indexOf(x)>=0)return;
  var button=click(options,steps[x],function(){

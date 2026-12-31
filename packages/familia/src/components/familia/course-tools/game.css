@@ -281,7 +281,7 @@
   width: 390px;
   height: 640px;
   transform-origin: 0 0;
-  transform: scale(calc(100cqw / 390px));
+  transform: scale(var(--board-scale, 1));
 }
 .gj-small {
   flex: none;
