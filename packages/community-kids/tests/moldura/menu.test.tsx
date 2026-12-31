@@ -318,3 +318,52 @@ describe('onde o menu fica do lado', () => {
     }
   })
 })
+
+describe('posição no menu da conta', () => {
+  test('entrar no Criar não consulta o ranking e abrir a conta mostra só a própria posição', async () => {
+    const anterior = globalThis.fetch
+    const consultas: string[] = []
+    globalThis.fetch = (async (url: string) => {
+      if (!url.includes('/gamification/ranking')) return new Response('{}', { status: 404 })
+      consultas.push(url)
+      return Response.json({ items: [{ position: 1 }], me: { isMe: true, position: 23 } })
+    }) as unknown as typeof fetch
+    try {
+      render(
+        <Moldura rota="/criar">
+          <MenuLateral conta={contaDe('inventor')} />
+        </Moldura>,
+      )
+      expect(consultas).toEqual([])
+      fireEvent.click(screen.getByRole('button', { name: /Menu da conta/ }))
+      expect(await screen.findByText(/23º no ranking/)).toBeTruthy()
+      expect(consultas).toEqual(['/api/members/gamification/ranking?limit=1'])
+    } finally {
+      globalThis.fetch = anterior
+    }
+  })
+
+  test('respeita o controle da família antes de pedir a posição', () => {
+    const anterior = globalThis.fetch
+    const consultas: string[] = []
+    globalThis.fetch = (async (url: string) => {
+      if (url.includes('/gamification/ranking')) consultas.push(url)
+      return new Response('{}', { status: 404 })
+    }) as unknown as typeof fetch
+    try {
+      const gamification = {
+        ...NUMEROS,
+        parentControls: { ...DEFAULT_PARENT_CONTROLS, ranking: false },
+      }
+      render(
+        <Moldura rota="/criar">
+          <MenuLateral conta={contaDe('inventor', { gamification })} />
+        </Moldura>,
+      )
+      fireEvent.click(screen.getByRole('button', { name: /Menu da conta/ }))
+      expect(consultas).toEqual([])
+    } finally {
+      globalThis.fetch = anterior
+    }
+  })
+})

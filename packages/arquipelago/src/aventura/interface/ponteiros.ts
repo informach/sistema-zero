@@ -22,7 +22,8 @@ interface Controles {
 export function ligarPonteiros(s: Controles) {
   const { $, editor, projetos, mov } = s,
     { max, hypot } = Math
-  let pointer: { x: number; y: number; a: number; p: number; moved: boolean } | null = null
+  let pointer: { id: number; x: number; y: number; a: number; p: number; moved: boolean } | null =
+    null
   const joypad = $('#joystick'),
     view = $('#view')
   function stick(e: PointerEvent) {
@@ -59,7 +60,9 @@ export function ligarPonteiros(s: Controles) {
       view.setPointerCapture(e.pointerId)
       return
     }
+    if (pointer) return
     pointer = {
+      id: e.pointerId,
       x: e.clientX,
       y: e.clientY,
       a: mov.yaw,
@@ -76,7 +79,11 @@ export function ligarPonteiros(s: Controles) {
       } else if (!editor.showRoof && !editor.cameraAberta) editor.preview(e)
       return
     }
-    if (!pointer || s.emMissao() || s.pausa()) return
+    if (!pointer || pointer.id !== e.pointerId || s.emMissao() || s.pausa()) return
+    if (!e.buttons || !view.hasPointerCapture(e.pointerId)) {
+      pointer = null
+      return
+    }
     const dx = e.clientX - pointer.x,
       dy = e.clientY - pointer.y
     if (hypot(dx, dy) > 5) pointer.moved = true
@@ -92,11 +99,12 @@ export function ligarPonteiros(s: Controles) {
       s.invalidar()
     }
   }
-  view.onpointercancel = () => {
-    pointer = null
+  view.onpointercancel = (e) => {
+    if (pointer?.id === e.pointerId) pointer = null
     editor.vista.cancelar()
   }
   view.onlostpointercapture = (e) => {
+    if (pointer?.id === e.pointerId) pointer = null
     if (editor.editing) editor.vista.soltar(e.pointerId)
   }
   view.onpointerup = (e) => {
@@ -105,13 +113,14 @@ export function ligarPonteiros(s: Controles) {
         editor.editClick(e)
       return
     }
+    if (pointer?.id !== e.pointerId) return
     if (s.pausa()) {
       pointer = null
       return
     }
     const p = pointer
     pointer = null
-    if (!p || p.moved || s.emViagem()) return
+    if (p.moved || s.emViagem()) return
 
     s.tocar(e)
   }

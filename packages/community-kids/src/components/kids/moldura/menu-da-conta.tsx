@@ -21,7 +21,7 @@ import {
 import Link from 'next/link'
 import { type ReactNode, useCallback, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { linhasDoPerfil } from '@/lib/gamification-label'
+import { linhasDoPerfil, rankingShownFor } from '@/lib/gamification-label'
 import { endRenovationVisits } from '@/lib/platform-renovation-visit'
 import { leaveStudy, studyRequest } from '@/lib/study-access-client'
 import type { GamificationMeView, SessionUserWithAvatar } from '@/lib/types'
@@ -35,6 +35,7 @@ import {
   QuerSair,
   SoParaAdultos,
 } from './janelas-da-conta'
+import { PosicaoDoMenu } from './posicao-do-menu'
 import { useFechaAoSumir } from './use-menu-da-pagina'
 
 export interface ContaDoMenu {
@@ -164,7 +165,12 @@ export function MenuDaConta({
               <span className="kz-menu__resumo">
                 {linhas[0]}
                 <br />
-                {linhas[1] ?? <span aria-hidden>&nbsp;</span>}
+                {linhas[1] ??
+                  (gamification && !suporte && rankingShownFor(gamification) ? (
+                    <PosicaoDoMenu key={user.id} />
+                  ) : (
+                    <span aria-hidden>&nbsp;</span>
+                  ))}
               </span>
             ) : null
           }
