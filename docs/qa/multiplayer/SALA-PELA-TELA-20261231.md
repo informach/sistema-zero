@@ -220,6 +220,12 @@ produção não recebe a variável. A Escola e o Admin não precisam dela.
 
 - Testes locais por mexer em `.github`: `scripts/ci/ci-paralelo.test.ts` (10), `staging-deploy-workflow.test.ts`
   (32) e `configure-ubuntu-apt.test.ts` (12), um por vez, verdes; Biome nos arquivos mexidos.
+- **CI completo no SHA com a staging juntada** (`7199b13a03`, ref `qa/sala-pela-tela-h`, run
+  [52987338957](https://github.com/informach/sistema-zero/actions/runs/52987338957)): **verde**, os
+  59 jobs com `success`, o agregador `ci` incluído. Um run anterior no merge `5fc1fa4d9f` (52984756909)
+  foi cancelado: o `typecheck-0` reprovou no `member-shell/src/components/sonora/galeria.ts` (TS7016),
+  que a staging consertou em `c5f1cbc404` logo depois; o merge seguinte o trouxe.
+- O commit seguinte ao `7199b13a03` só acrescenta esta seção do recibo (sem código).
 - CI completo no primeiro SHA (`326df020e9`, run
   [52957922362](https://github.com/informach/sistema-zero/actions/runs/52957922362)): tipos (quatro
   partes), lint e as suítes do Estúdio verdes; vermelhos `community-kids-e2e` (o `mesa-*` do Família,
