@@ -63,7 +63,7 @@ try {
         const mapa = page.locator('#left [data-id=map]')
         if(await page.locator('dialog[open]').count())await page.keyboard.press('Escape')
         await page.waitForTimeout(1500)
-        const atlas=page.locator('#atlas canvas')
+        const atlas=page.locator('dialog[open] #atlas canvas')
         for(const cmd of ['botao','teclado','direto']){
           if(await atlas.count())break
           if(cmd==='botao'){
@@ -130,7 +130,7 @@ try {
                   await page.waitForTimeout(2000)
                 }else await page.waitForTimeout(1000)
               }
-              if(!await atlas.count())await page.keyboard.press('m')
+              if(!await atlas.count())await mapa.evaluate((b:HTMLButtonElement)=>b.click())
               await atlas.waitFor({state:'attached',timeout:20000})
               await botao.click({timeout:20000})
             }
