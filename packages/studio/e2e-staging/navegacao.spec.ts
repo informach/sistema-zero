@@ -61,6 +61,20 @@ async function estado(p: Page) {
     links: await p.locator('a').count(),
     alertas: await p.locator('[role=alert]').count(),
     vazio: !t.trim(),
+    titulos: await p.locator('h1,h2').count(),
+    seletores: await p.locator('button[aria-pressed]').count(),
+    relacionados: await p.locator('a[href*="crianca="]').count(),
+    codigos: await p.evaluate(() =>
+      Array.from(
+        document.querySelectorAll(
+          'main [role=alert],main h1,main h2,main [role=status],main button',
+        ),
+      )
+        .slice(0, 30)
+        .map((a) => [...a.classList].filter((x) => /^(?:kz|sz)-[a-z-]+$/.test(x)).slice(0, 2))
+        .flat()
+        .filter((e, i, a) => i === a.indexOf(e)),
+    ),
     tags: [
       'apelido',
       'boas-vindas',
@@ -94,6 +108,64 @@ async function estado(p: Page) {
       'expirou',
       'não deu',
       'application error',
+      '404',
+      'não está',
+      'tentar novamente',
+      'outra atividade',
+      'tentar de novo',
+      'indisponível',
+      'carregando',
+      'biblioteca',
+      'nenhuma',
+      'cadastre',
+      'página',
+      'não existe',
+      'próprio responsável',
+      'atividade não',
+      'tela',
+      'não achamos',
+      'não abriu',
+      'ainda não',
+      'não pode',
+      'voltar',
+      'algo',
+      'perfil',
+      'começar',
+      'abrir',
+      'nada',
+      'não foi',
+      'problema',
+      'não conseguimos',
+      'carregar',
+      'tudo',
+      'olhando para',
+      'ver mais',
+      'assinatura',
+      'conta',
+      'não tem',
+      'nova criança',
+      'família',
+      'desafio',
+      'experimente',
+      'sua turma',
+      'seu pacote',
+      'jogar',
+      'desbloquear',
+      'programas',
+      'vazio',
+      'recarregar',
+      'nesta trilha',
+      'precisa',
+      'acessar',
+      'escolha',
+      'mapa',
+      'liberada',
+      'criança',
+      'aluno',
+      'entrar',
+      'houve',
+      'voltamos',
+      'em breve',
     ].filter((k) => t.toLowerCase().includes(k)),
   }
 }
@@ -207,7 +279,14 @@ async function trilha(p: Page, app: App, family: boolean) {
     registrar('sem biblioteca', await estado(p))
     return
   }
-  await go(p, lib)
+  const status = await go(p, lib)
+  registrar('biblioteca da trilha', {
+    status,
+    app,
+    etapa: lib.startsWith('/trilhas/'),
+    direta: lib.startsWith('/bibliotecas/'),
+    idNaRota: lib.split('?')[0].split('/').length === 5,
+  })
   await p
     .locator('a[href*="/atividade/"]')
     .first()
@@ -219,7 +298,17 @@ async function trilha(p: Page, app: App, family: boolean) {
     atividade: new URL(p.url()).pathname.startsWith('/bibliotecas/atividade/'),
     lista: await p.locator('a[href*="/bibliotecas/"]').count(),
   })
-  const item = await link(p, 'a[href*="/bibliotecas/atividade/"],a[href*="/atividade/"]')
+  let item = await link(p, 'a[href*="/bibliotecas/atividade/"]')
+  if (!item && lib.startsWith('/trilhas/')) {
+    const ultimo = lib.split('?')[0].split('/').pop()!
+    if (/^[0-9a-f-]{36}$/i.test(ultimo)) {
+      const code = await go(p, '/bibliotecas/' + ultimo)
+      await p.waitForTimeout(2500)
+      item = await link(p, 'a[href*="/bibliotecas/atividade/"]')
+      registrar('mapa sem trilha', { app, code, item: !!item, ...(await estado(p)) })
+    }
+  }
+
   registrar('mapa', {
     app,
     jogos: await p.locator('a[href*="/atividade/"]').count(),
@@ -261,6 +350,8 @@ async function demo(p: Page, app: App, faixa: string) {
     area: await p.getByText(dicas[app]).count(),
   })
   const libs = p.locator('button.sz-card[aria-pressed]')
+  const todas = p.getByText('Todas as atividades', { exact: true }).first()
+  if (await todas.isVisible()) await todas.click()
   await libs.first().waitFor({ timeout: 9000 })
   const op = libs.filter({ hasText: dicas[app] }).filter({ hasText: /Básico/i })
   for (let n = 0; n < 20 && !(await op.count()); n++) {
@@ -306,7 +397,7 @@ test('navegação nas duas plataformas', async ({ browser }) => {
     throw Error('Ambiente de teste não confirmado')
   const problemas: string[] = []
   let infantil = ''
-  for (const perfil of ['Family', 'Kids A', 'Prévia infantil']) {
+  for (const perfil of ['Prévia adulta', 'Family', 'Kids A']) {
     const family = perfil === 'Family' || perfil === 'Prévia adulta'
     const equipe = perfil.startsWith('Prévia')
     const conta = equipe ? c.admin : c.familia
@@ -317,6 +408,17 @@ test('navegação nas duas plataformas', async ({ browser }) => {
     const p = pessoa.page
     p.setDefaultTimeout(15000)
     p.setDefaultNavigationTimeout(60000)
+    p.on('response', (r) => {
+      const path = new URL(r.url()).pathname
+      if (path.startsWith('/api/') && path.includes('biblioteca')) {
+        const child = path.startsWith('/api/familia/children/')
+        registrar('rede da biblioteca', {
+          status: r.status(),
+          child,
+          filtro: new URL(r.url()).searchParams.has('libraryId'),
+        })
+      }
+    })
     let erros = 0
     p.on('pageerror', () => erros++)
     let etapa = 'login'
@@ -386,11 +488,7 @@ test('navegação nas duas plataformas', async ({ browser }) => {
         if (status !== 200) throw Error()
       }
       await go(p, '/meu-computador')
-      if (
-        perfil === 'Family' &&
-        new URL(p.url()).origin === familia &&
-        local(p) === '/boas-vindas'
-      ) {
+      if (family && new URL(p.url()).origin === familia && local(p) === '/boas-vindas') {
         const nome = p.locator('input[autocomplete=given-name]')
         const sobrenome = p.locator('input[autocomplete=family-name]')
         const apelido = p.locator('input[autocomplete=nickname]')
@@ -401,7 +499,7 @@ test('navegação nas duas plataformas', async ({ browser }) => {
         ) {
           if (!(await nome.inputValue()).trim()) await nome.fill('Teste')
           if (!(await sobrenome.inputValue()).trim()) await sobrenome.fill('Oficina')
-          await apelido.fill('OficinaTeste27')
+          await apelido.fill(equipe ? 'OficinaPrevia27' : 'OficinaTeste27')
           const enviar = p.locator('form').filter({ has: apelido }).locator('button[type=submit]')
           const retorno = p
             .waitForResponse(
