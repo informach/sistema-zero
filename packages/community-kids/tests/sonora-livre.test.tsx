@@ -70,6 +70,47 @@ for (const faixa of AGE_BANDS)
     expect(guardadas(faixa)).toEqual(['Festa na lua'])
   })
 
+function receberNaFaisca() {
+  guardar('faisca', 'Chuva de verão')
+  const banco = JSON.parse(localStorage.getItem(chave('faisca')) ?? '{}')
+  // A mais recente não é a pedida pelo link.
+  banco.lista.unshift({ ...banco.lista[0], id: 'm2', nome: 'Outro som' })
+  banco.nuvem = {
+    m1: { em: 100, revisao: 1, pendente: false },
+    m2: { em: 200, revisao: 1, pendente: false },
+  }
+  localStorage.setItem(chave('faisca'), JSON.stringify(banco))
+  fireEvent(window, new Event('focus'))
+}
+
+test('Faísca: o link antecipado oferece Continuar na música certa assim que ela chega', async () => {
+  abrir('faisca', 'm1')
+  await waitFor(() => expect(existe('Ver minhas músicas')).toBe(true))
+  expect(screen.queryAllByText('Esta música não está mais aqui')).toHaveLength(0)
+  expect(screen.getByText('Ainda não encontrei esta música')).toBeTruthy()
+  receberNaFaisca()
+  await waitFor(() => expect(existe('Continuar')).toBe(true))
+  expect(existe('Ver minhas músicas')).toBe(false)
+  expect(existe('Tocar')).toBe(false)
+  fireEvent.click(botao('Continuar'))
+  await waitFor(() => expect(existe('Tocar')).toBe(true))
+  expect(screen.getByText('Chuva de verão')).toBeTruthy()
+  fireEvent.click(botao('Voltar para Minhas músicas'))
+  await waitFor(() => expect(existe('Continuar')).toBe(true))
+  expect(existe('Ver minhas músicas')).toBe(false)
+})
+
+test('Faísca: sair do aviso descarta o pedido, mesmo se a música chegar depois', async () => {
+  abrir('faisca', 'm1')
+  await waitFor(() => expect(existe('Ver minhas músicas')).toBe(true))
+  fireEvent.click(botao('Ver minhas músicas'))
+  receberNaFaisca()
+  await waitFor(() => expect(existe('Continuar')).toBe(true))
+  fireEvent.click(botao('Continuar'))
+  await waitFor(() => expect(existe('Tocar')).toBe(true))
+  expect(screen.getByText('Outro som')).toBeTruthy()
+})
+
 test('Faísca: quem entra e sai sem nenhum som não deixa uma música vazia', async () => {
   abrir('faisca')
   await waitFor(() => expect(existe(/Fazer música/)).toBe(true))

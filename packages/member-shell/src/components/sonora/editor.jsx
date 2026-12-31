@@ -82,7 +82,7 @@ export function Editor({
   const [pronta, setPronta] = useState(false)
   const [falhou, setFalhou] = useState(false)
   const [conflito, informarCopia] = useState(null)
-  const [sumiu, setSumiu] = useState(false)
+  const [ausente, setAusente] = useState(null)
   const sincronizador = useRef(null)
   const editando = useRef(false)
   const falhaLocal = useRef(false)
@@ -136,7 +136,9 @@ export function Editor({
         if (sincronizador.current !== sync) return
         setPronta(true)
         setFalhou(!ok)
-        if (ok && pedida.current) setSumiu(true)
+        // A primeira lista pode chegar antes do envio de outro aparelho. Só a
+        // primeira leitura abre a mesa. Depois disso, quem decide é a criança.
+        if (ok && pedida.current) setAusente(pedida.current)
         pedida.current = undefined
       })
     }
@@ -207,6 +209,7 @@ export function Editor({
   })
 
   function entrar(base, nova = null, uid = null) {
+    setAusente(null)
     selecionarEfeito(uid)
     informarCopia(null)
     previa.parar()
@@ -240,7 +243,7 @@ export function Editor({
         falhou={falhou}
         situacao={!inicializando && db.bloqueada ? 'aqui' : estado}
         conflito={!!conflito}
-        sumiu={sumiu ? { aoEsquecer: () => setSumiu(false) } : null}
+        sumiu={ausente ? { id: ausente, aoEsquecer: () => setAusente(null) } : null}
         semVoltar={semVoltar}
         marcas={marcas}
         ouvida={ouvindo}
