@@ -35,5 +35,5 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
     }),
     inspecaoSolicitada(location) ? import('./inspecao') : undefined,
   ])
-  sessao.iniciar(carga, lumi, diagnostico)
+  await sessao.iniciar(carga, lumi, diagnostico)
 }

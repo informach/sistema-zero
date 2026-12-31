@@ -16,6 +16,7 @@ import { salas } from '../parque/paineis'
 import { abrirVisita } from '../parque/visita'
 import type { carregarAcervo } from '../recursos/acervo'
 import { pincel2D } from '../recursos/canvas'
+import { etapasDeMontagem } from '../recursos/etapas'
 import { abrirSegundoMapa } from '../segundoMapa'
 import type { PerfilAventura } from '../sessao'
 import type { relogio } from '../simulacao'
@@ -168,14 +169,16 @@ export function prepararMontagem({
   tick,
   visit,
 }: Dependencias) {
-  function iniciar(
+  async function iniciar(
     carga: Awaited<ReturnType<typeof carregarAcervo>>,
     lumi: Awaited<ReturnType<typeof carregarLumis>>,
     diagnostico?: typeof import('../inspecao'),
   ) {
     if (signal.aborted) return
     const montagem = performance.now()
+    const etapas = etapasDeMontagem(signal)
     setup()
+    await etapas.avancar('cena')
     const recursosIlha = {
       offset,
       put,
@@ -194,7 +197,9 @@ export function prepararMontagem({
       world: colisao.world,
     }
     montarIlha(0, recursosIlha)
+    await etapas.avancar('faisca')
     ;({ trunk: trilha.trunk, alternate: trilha.alternate } = montarIlha(1, recursosIlha))
+    await etapas.avancar('bosque')
     lugaresDaIlha.parque = construirParque({ scene, land, solid, baloes: files.baloes!.frames[0]! })
     lugaresDaIlha.parque.abrir(!!g.castelo, g.castelo === 2)
     lugaresDaIlha.visitaParque = abrirVisita({
@@ -248,6 +253,7 @@ export function prepararMontagem({
       save,
     })
     initExtra()
+    await etapas.avancar('parque')
     lugaresDaIlha.projetos = abrirSegundoMapa({
       navegante,
       lumi,
@@ -364,10 +370,12 @@ export function prepararMontagem({
         mov.goal = null
       },
     })
+    await etapas.avancar('projetos')
     visibilidade.montar()
     input()
     loadProfile()
     resize()
+    const etapasMs = etapas.finalizar()
     ciclo.painel = diagnostico?.inspecao({
       meta,
       origemCarga,
@@ -383,7 +391,7 @@ export function prepararMontagem({
       body: colisao.body,
       sim,
       faixa,
-      carga: { ...carga, montagem: performance.now() - montagem },
+      carga: { ...carga, etapasMs, montagem: performance.now() - montagem },
     })
     ciclo.loaded = true
     $('#load').remove()

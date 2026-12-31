@@ -83,6 +83,8 @@ export async function carregarAcervo(
     }
   }
   const tempos: (Pick<Pacote, 'arquivo' | 'integridade' | 'setor'> & {
+    bytes: number
+    modelos: number
     rede: number
     preparacao: number
     worker: boolean
@@ -147,9 +149,11 @@ export async function carregarAcervo(
           throw Error('Modelo ausente')
       }
       tempos.push({
-        arquivo: pacotes[i]!.arquivo,
-        integridade: pacotes[i]!.integridade,
-        setor: pacotes[i]!.setor,
+        arquivo: pacote.arquivo,
+        bytes: pacote.bytes,
+        modelos: pacote.ids.length,
+        integridade: pacote.integridade,
+        setor: pacote.setor,
         rede,
         preparacao: performance.now() - t,
         worker: !!worker && !dados.reserva,

@@ -30,6 +30,7 @@ type Dependencias = ReturnType<MundoDasIlhas['criarAvatar']> & {
   sim: ReturnType<typeof import('./simulacao').relogio>
   faixa: Faixa
   carga: Awaited<ReturnType<typeof import('./recursos/acervo').carregarAcervo>> & {
+    etapasMs: Partial<Record<import('./recursos/etapas').Etapa, number>>
     montagem: number
   }
 }
