@@ -77,7 +77,7 @@ import { lugarSeguro } from './chegada-na-casa'
 import { type ApoioDasMaos, apoioDaEscada } from './maos-no-apoio'
 import { AJUSTE_MAXIMO, type AlturaDoChao } from './pes-no-chao'
 import { PlanadorAberto } from './planador-aberto'
-import { criarPoseDoCorpo } from './pose-do-corpo'
+import { criarPoseDoCorpo, pesoVisual } from './pose-do-corpo'
 
 const MEIA_ALTURA = CORPO.meiaAltura
 const RAIO = CORPO.raio
@@ -627,6 +627,8 @@ export function Personagem({
   // Zappy seguem a posição suavizada, sem tremer entre passos).
   useFrame(({ camera }, dtBruto) => {
     const dt = Math.min(dtBruto, 0.1)
+    const suave = pesoVisual(8 / 60, dt),
+      rapido = pesoVisual(12 / 60, dt)
     const vis = visual.current
     const corpoDoRapier = vis?.parent
     if (!vis || !corpoDoRapier) return
@@ -644,7 +646,7 @@ export function Personagem({
     const m = animacao.current
     let delta = v.direcao - vis.rotation.y
     delta = Math.atan2(Math.sin(delta), Math.cos(delta))
-    const giro = delta * Math.min(1, dt * 12)
+    const giro = delta * rapido
     vis.rotation.y += giro
     // No cipó o corpo pende junto com a corda (as mãos para o pivô); no planador, para a frente.
     // Nadando e boiando o clipe da arte já vem deitado: o desenho não inclina.
@@ -654,7 +656,11 @@ export function Personagem({
         : v.modo === 'planar'
           ? INCLINACAO_NO_PLANADOR
           : 0
-    vis.rotation.x = MathUtils.lerp(vis.rotation.x, inclinar, v.modo === 'cipo' ? 0.35 : 0.15)
+    vis.rotation.x = MathUtils.lerp(
+      vis.rotation.x,
+      inclinar,
+      pesoVisual(v.modo === 'cipo' ? 0.35 : 0.15, dt),
+    )
     const curva =
       v.modo === 'chao' && !nadando
         ? MathUtils.clamp(
@@ -665,10 +671,10 @@ export function Personagem({
         : 0
     // No tronco caído, o corpo pende para o lado pedido (e volta sozinho, `sistemas/modos`).
     const deLado = v.modo === 'equilibrio' ? inclinacaoNoDesenho(v) : curva
-    vis.rotation.z = MathUtils.lerp(vis.rotation.z, deLado, Math.min(1, dt * 8))
+    vis.rotation.z = MathUtils.lerp(vis.rotation.z, deLado, suave)
     // No chão, os pés no fim da cápsula. No cipó, o corpo pende das mãos: o ponto do clipe em que
     // as mãos seguram a corda fica em cima das mãos do jogo, com o giro e a inclinação do balanço.
-    v.noCipo += ((v.modo === 'cipo' ? 1 : 0) - v.noCipo) * Math.min(1, dt * 10)
+    v.noCipo += ((v.modo === 'cipo' ? 1 : 0) - v.noCipo) * pesoVisual(10 / 60, dt)
     noCorpo.copy(CORDA_NO_CORPO).applyEuler(vis.rotation)
     const k = v.noCipo
     vis.position.set(
@@ -679,13 +685,13 @@ export function Personagem({
     )
     // Na água, a origem do desenho é a superfície (é onde ela está nos clipes de nadar e boiar): sobe
     // dos pés até a cintura, que é o que o corpo do jogo põe na linha d'água.
-    naAgua.current += ((nadando ? 1 : 0) - naAgua.current) * Math.min(1, dt * 8)
+    naAgua.current += ((nadando ? 1 : 0) - naAgua.current) * suave
     vis.position.y += DESENHO_NA_AGUA.sobe * naAgua.current * (1 - k)
     // Pendurada na borda, a origem do desenho vai para onde as mãos do clipe caem na quina; subindo,
     // volta aos pés no mesmo passo em que o corpo sobe (o clipe de subir vem sem a subida).
     const penduradaAlvo = v.modo === 'borda' ? 1 - v.subindoNaBorda : 0
     if (v.modo === 'borda' && v.subindoNaBorda > 0) naBorda.current = penduradaAlvo
-    else naBorda.current += (penduradaAlvo - naBorda.current) * Math.min(1, dt * 12)
+    else naBorda.current += (penduradaAlvo - naBorda.current) * rapido
     if (naBorda.current > 0.001) {
       const b = naBorda.current
       vis.position.x -= Math.sin(vis.rotation.y) * NA_BORDA.recua * b
@@ -700,9 +706,9 @@ export function Personagem({
     const levantando = gesto.qual === 'Levantar' || gesto.qual === 'LevantarDaCama'
     if (lugar) {
       ultimoDescanso.current = lugar
-      emDescanso.current += (1 - emDescanso.current) * Math.min(1, dt * 6)
+      emDescanso.current += (1 - emDescanso.current) * pesoVisual(6 / 60, dt)
     } else if (levantando) emDescanso.current = 1
-    else emDescanso.current += (0 - emDescanso.current) * Math.min(1, dt * 8)
+    else emDescanso.current += (0 - emDescanso.current) * suave
     const d = emDescanso.current
     const ultimo = ultimoDescanso.current
     if (ultimo && d > 0.001) {
@@ -718,17 +724,17 @@ export function Personagem({
       noModo: v.noModo,
       desmontando: gesto.qual === 'Desmontar' ? progressoDoGesto(gesto) : null,
     })
-    naSela.current += (sela - naSela.current) * Math.min(1, dt * 8)
+    naSela.current += (sela - naSela.current) * suave
     if (naSela.current > 0.001) vis.position.y += naSela.current
     // Escalando, o desenho vai para a casca a distância que o clipe `escalar` tem da parede.
-    naCasca.current += ((v.modo === 'escalada' ? 1 : 0) - naCasca.current) * Math.min(1, dt * 8)
+    naCasca.current += ((v.modo === 'escalada' ? 1 : 0) - naCasca.current) * suave
     if (naCasca.current > 0.001) {
       const c = naCasca.current * AVANCO_NA_CASCA
       vis.position.x += Math.sin(vis.rotation.y) * c
       vis.position.z += Math.cos(vis.rotation.y) * c
     }
     // Empurrando, o desenho recua até a face do objeto cair onde o clipe `empurrar` a espera.
-    naEmpurrao.current += ((m.empurrando ? 1 : 0) - naEmpurrao.current) * Math.min(1, dt * 8)
+    naEmpurrao.current += ((m.empurrando ? 1 : 0) - naEmpurrao.current) * suave
     if (naEmpurrao.current > 0.001) {
       const c = naEmpurrao.current * avancoNoEmpurraoDe(empurrado.current)
       vis.position.x += Math.sin(vis.rotation.y) * c

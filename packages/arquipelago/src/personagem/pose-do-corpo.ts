@@ -25,3 +25,8 @@ export function criarPoseDoCorpo() {
 
   return { noCorpo, centroDesenhado, corpoDesenhado, noMundo }
 }
+
+/** Conserva a fração original a 60 Hz e o mesmo decaimento por segundo em outras telas. */
+export function pesoVisual(fracaoA60Hz: number, segundos: number) {
+  return 1 - (1 - fracaoA60Hz) ** (60 * segundos)
+}
