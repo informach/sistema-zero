@@ -462,3 +462,25 @@ test('a espera do acervo não impede abrir o Sonora nem exibe ideias antigas', a
   expect(screen.getByText('Quero uma ideia')).toBeTruthy()
   expect(screen.queryByText('Buscando ideias…')).toBeNull()
 })
+
+test('o HTML inicial já permite abrir e fechar o roteiro e navegar pelas ideias sem JavaScript', async () => {
+  const { renderToStaticMarkup } = await import('react-dom/server')
+  const host = document.createElement('div')
+  host.innerHTML = renderToStaticMarkup(
+    <CriarView dados={dados({ ideia: 'rotina' })} agora={AGORA} />,
+  )
+  const ideas = host.querySelector('#ideias')!
+  const trigger = ideas.querySelector('button[popovertargetaction="show"]')!
+  const panel = ideas.querySelector('dialog[popover="auto"]')!
+  expect(trigger.getAttribute('popovertarget')).toBe(panel.id)
+  expect(panel.querySelectorAll('ol li')).toHaveLength(3)
+  expect(panel.querySelector('[popovertargetaction="hide"]')?.getAttribute('popovertarget')).toBe(
+    panel.id,
+  )
+  const form = ideas.querySelector('form')!
+  expect(form.getAttribute('action')).toBe('/criar#ideias')
+  const next = ideas.querySelector('button[form]')!
+  expect(next.getAttribute('form')).toBe(form.id)
+  expect(next.getAttribute('value')).toBe('vivi')
+  expect(form.querySelectorAll('button[name=ideia]')).toHaveLength(3)
+})
