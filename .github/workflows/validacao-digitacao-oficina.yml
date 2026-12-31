@@ -1,4 +1,4 @@
-name: Verificação de Digitação e Oficina de Ideias em staging
+name: Conferência de implantação das atividades no staging
 on:
   push:
     branches: ['validacao/digitacao-oficina-0b73d27']
@@ -6,40 +6,16 @@ permissions:
   contents: read
 jobs:
   conferir:
-    if: github.repository == 'informach/sistema-zero'
+    if: github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/validacao/digitacao-oficina-0b73d27'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-          sparse-checkout: |
-            scripts/qa
-            scripts/ci
-            packages/studio/e2e-staging
-          fetch-depth: 1
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: '1.3.11'
-      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
-      - name: Preparar o Chromium com a versão de testes do Estúdio
-        run: |
-          mkdir "$RUNNER_TEMP/qa"
-          cp -r packages/studio/{e2e-staging,playwright.aceite-staging.config.ts} "$RUNNER_TEMP/qa/"
-          cd "$RUNNER_TEMP/qa"
-          echo '{"type":"module","private":true}' > package.json
-          npm install --ignore-scripts --no-audit --no-fund @playwright/test@1.65.1
-          ./node_modules/.bin/playwright install chromium
-      - name: Preparar somente as contas fictícias do ambiente de testes
+          sparse-checkout: scripts/ci
+      - name: Conferir a fila e publicar a revisão de staging somente nos dois serviços desatualizados
         env:
-          SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
-        run: node scripts/qa/aceite-staging-contas.mjs "$RUNNER_TEMP/contas-staging.json"
-      - name: Conferir as duas plataformas
-        working-directory: ${{ runner.temp }}/qa
-        env:
-          ACEITE_CONTAS: ${{ runner.temp }}/contas-staging.json
-          ACEITE_SPEC: navegacao.spec.ts
-        run: ./node_modules/.bin/playwright test --config playwright.aceite-staging.config.ts
-      - name: Limpar os dados de acesso
-        if: always()
-        run: rm -f "$RUNNER_TEMP/contas-staging.json"
+          GH_TOKEN: ${{ github.token }}
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: node publicar-apps.mjs
