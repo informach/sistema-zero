@@ -1,3 +1,26 @@
+import type { Casa } from './construcao/catalogo'
+import type { Botao, Cubo, Faixa, Objeto, Shape } from './contratos'
+import type { Avancar } from './interface/tipos'
+
+interface Vaso {
+  idx: number
+  x: number
+  z: number
+  a: number
+  objetos: Objeto[]
+  calha: Objeto
+  base: Objeto
+  cano: Objeto
+  porta: Objeto
+  plantas: Objeto[]
+  gotas?: Objeto[]
+  codigo?: number
+}
+interface Rega {
+  molhados?: number[]
+  fim?: number
+}
+
 import { niveis } from './expedicoes'
 import { plantas } from './jornada'
 
@@ -14,48 +37,56 @@ export function situacao(codigo = 0) {
     aberta: !!(codigo & PORTA),
   }
 }
-export function distribuir(vasos, indice, acao, escolha, quantidade, colheitas, bonus) {
+export function distribuir(
+  vasos: number[],
+  indice: number,
+  acao: string,
+  escolha: number,
+  quantidade: number,
+  colheitas: [number, number, number],
+  bonus: boolean,
+) {
   const proxima = vasos.slice(),
-    cesta = colheitas.slice(),
-    molhados = []
+    cesta: [number, number, number] = [...colheitas],
+    molhados: number[] = []
   while (proxima.length < quantidade) proxima.push(0)
-  const atual = proxima[indice],
+  const atual = proxima[indice]!,
     v = situacao(atual)
   if (!Number.isInteger(indice) || indice < 0 || indice >= quantidade) return
   let texto = ''
-  const aguar = (i) => {
-    const vaso = situacao(proxima[i])
+  const aguar = (i: number) => {
+    const vaso = situacao(proxima[i]!)
     if (vaso.especie < 0 || vaso.pronta) return
-    proxima[i] += 3
+    proxima[i]! += 3
     molhados.push(i)
   }
   switch (acao) {
     case 'semear':
       if (v.especie >= 0 || !plantas[escolha]) return
-      proxima[indice] += escolha + 1
+      proxima[indice]! += escolha + 1
       texto = 'Você plantou ' + plantas[escolha] + '. Agora falta água.'
       break
     case 'calha':
-      proxima[indice] ^= CALHA
+      proxima[indice]! ^= CALHA
       break
     case 'porta':
-      proxima[indice] ^= PORTA
+      proxima[indice]! ^= PORTA
       break
     case 'regar':
       aguar(indice)
       break
     case 'agua':
       for (let i = 0; i < quantidade; i++)
-        if ((proxima[i] & (CALHA | PORTA)) === (CALHA | PORTA)) aguar(i)
+        if ((proxima[i]! & (CALHA | PORTA)) === (CALHA | PORTA)) aguar(i)
       if (!molhados.length) texto = 'Encaixe uma calha e abra a comporta de um vaso com muda.'
       break
     case 'colher': {
       if (!v.pronta) return
-      const ganha = Math.min(99 - cesta[v.especie], bonus ? 2 : 1)
+      const ganha = Math.min(99 - cesta[v.especie]!, bonus ? 2 : 1)
       if (!ganha)
         return { vasos, cesta, molhados, texto: 'Cesta cheia. A planta continua no vaso.' }
-      cesta[v.especie] += ganha
-      proxima[indice] &= CALHA | PORTA
+      cesta[v.especie]! += ganha
+      proxima[indice]! &= CALHA | PORTA
       texto = ganha + ' × ' + plantas[v.especie] + ' na cesta do café, da feira e do piquenique.'
       break
     }
@@ -66,23 +97,23 @@ export function distribuir(vasos, indice, acao, escolha, quantidade, colheitas, 
     texto = 'Água nos vasos ' + molhados.map((i) => i + 1).join(', ') + '. Já pode colher.'
   return { vasos: proxima, cesta, molhados, texto }
 }
-export function reordenar(antes, codigos, novos) {
+export function reordenar<T>(antes: T[], codigos: number[], novos: T[]) {
   const livres = new Set(codigos.map((_, i) => i))
   const ordem = novos.map((v) => antes.indexOf(v))
   for (const i of ordem) livres.delete(i)
   const reserva = Array.from(livres)
-    .map((i) => codigos[i])
+    .map((i) => codigos[i]!)
     .filter(Boolean)
   return [...ordem.map((i) => (i < 0 ? (reserva.shift() ?? 0) : (codigos[i] ?? 0))), ...reserva]
 }
-export function montarVasos(decor, group, shape, cube) {
-  const locais = []
+export function montarVasos(decor: Casa['decor'], group: Objeto, shape: Shape, cube: Cubo) {
+  const locais: Vaso[] = []
   for (const [idx, [tipo, x, z, dir]] of decor.entries()) {
     if (tipo !== 'pot') continue
     const a = (dir * Math.PI) / 2,
       dx = Math.sin(a),
       dz = Math.cos(a)
-    const parte = (r, h, w, alt, d, cor) =>
+    const parte = (r: number, h: number, w: number, alt: number, d: number, cor: number) =>
       cube(group, x + dx * r, h, z + dz * r, w, alt, d, cor, a)
     const calha = parte(-0.22, 1.73, 0.16, 0.12, 0.54, 0xab603b)
     const base = parte(-0.44, 1.23, 0.13, 1, 0.13, 0x8d5941)
@@ -90,9 +121,9 @@ export function montarVasos(decor, group, shape, cube) {
     const porta = parte(-0.19, 1.87, 0.28, 0.29, 0.08, 0xffbc26)
     const objetos = [calha, base, cano, porta]
     for (const o of objetos) o.userData.decorIndex = idx
-    locais.push({ idx, x, z, a, objetos, calha, base, cano, porta })
+    locais.push({ idx, x, z, a, objetos, calha, base, cano, porta, plantas: [] })
   }
-  function atualizar(codigos) {
+  function atualizar(codigos: number[]) {
     locais.forEach((v, i) => {
       const { especie, pronta, calha, aberta } = situacao(codigos[i])
       v.calha.visible = v.base.visible = v.porta.visible = calha
@@ -102,7 +133,7 @@ export function montarVasos(decor, group, shape, cube) {
       v.codigo = codigos[i]
       for (const item of v.plantas ?? []) item.removeFromParent()
       v.plantas = []
-      function criar(modelo, x, y, z, h) {
+      function criar(modelo: string, x: number, y: number, z: number, h: number) {
         const o = shape(modelo, v.x + x, y, v.z + z, h, v.a, group)
         o.userData.decorIndex = v.idx
         v.plantas.push(o)
@@ -128,9 +159,9 @@ export function montarVasos(decor, group, shape, cube) {
       } else criar('folhas', 0, 0.81, 0, 0.63)
     })
   }
-  function animar(t, uso, reduzir) {
+  function animar(t: number, uso: Rega | null, reduzir: boolean) {
     for (const [i, v] of locais.entries()) {
-      const molhado = uso?.molhados?.includes(i) && t < uso.fim
+      const molhado = uso?.molhados?.includes(i) && t < (uso.fim ?? 0)
       if (molhado && !v.gotas)
         v.gotas = [0, 1, 2].map(() => {
           const o = cube(group, v.x, 1.6, v.z, 0.072, 0.15, 0.072, 0x04b8ff)
@@ -145,11 +176,19 @@ export function montarVasos(decor, group, shape, cube) {
   }
   return { locais, atualizar, animar }
 }
-export function painelEstufa({ vaso: i, texto }, codigos, cesta, total, faixa, b, go) {
+export function painelEstufa(
+  { vaso: i = 0, texto }: { vaso?: number; texto?: string },
+  codigos: number[],
+  cesta: number[],
+  total: number,
+  faixa: Faixa,
+  b: Botao,
+  go: Avancar,
+) {
   const v = situacao(codigos[i])
   const planta =
     v.especie < 0 ? 'Terra livre' : plantas[v.especie] + (v.pronta ? ' · pronta' : ' · muda')
-  const botao = (id, nome, icone, ligado) =>
+  const botao = (id: string, nome: string, icone: string, ligado?: boolean) =>
     b(
       'vaso-' + id,
       nome,

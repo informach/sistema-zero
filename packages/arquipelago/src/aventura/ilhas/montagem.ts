@@ -1,3 +1,47 @@
+import type {
+  Adicionar,
+  Distrito,
+  Mesh,
+  Objeto,
+  Shape,
+  Solido,
+  Terreno,
+  Volume,
+} from '../contratos'
+import type { MundoDasIlhas } from '../fisica/mundo'
+export interface Morador {
+  id: string
+  x: number
+  z: number
+  o: Objeto
+  h: number
+  distrito: number
+}
+export interface Patamar {
+  i: number
+  x: number
+  z: number
+  r: number
+  h: number
+}
+interface Montagem {
+  offset(i: number): number
+  put: Adicionar
+  flats: Patamar[]
+  land: Terreno
+  geo: (typeof A.ARQUIPELAGO)[number][]
+  lotX: number
+  shape: Shape
+  pals: Morador[]
+  solid: Solido
+  solids: Volume[]
+  shadows: [number, number, number][]
+  mapImages: HTMLCanvasElement[]
+  mesh: Mesh
+  ground: T.Mesh[]
+  world: MundoDasIlhas
+}
+
 import * as T from 'three'
 import * as A from '../motor'
 import { pincel2D } from '../recursos/canvas'
@@ -21,7 +65,7 @@ import { sorteio } from './sementes'
 
 const V = T.Vector3
 export function montarIlha(
-  i,
+  i: number,
   {
     offset,
     put,
@@ -38,21 +82,21 @@ export function montarIlha(
     mesh,
     ground,
     world,
-  },
+  }: Montagem,
 ) {
   const { between, pick, rnd } = sorteio(i ? 'bosque' : 'faisca')
-  const portoes = {}
+  const portoes: Distrito['portoes'] = {}
   const Z = offset(i),
-    paths = [],
-    safe = [],
-    road = [],
-    putL = (id, x, z, h, a = 0, b = 0, v = 0, d = 0) => put(id, x, z + Z, h, a, b, v, d)
-  function main(id, x, z, h, a = 0, block = 0.78) {
+    paths: T.Vector3[][] = [],
+    safe: [number, number, number][] = [],
+    road: T.Vector3[] = [],
+    putL: Adicionar = (id, x, z, h, a = 0, b = 0, v = 0, d = 0) => put(id, x, z + Z, h, a, b, v, d)
+  function main(id: string, x: number, z: number, h: number, a = 0, block = 0.78) {
     const o = putL(id, x, z, h, a, block, -0.07, 195)
     safe.push([x, z, max(o.w, o.d) * 0.52])
     return o
   }
-  function grove(x, z, s, k = 0) {
+  function grove(x: number, z: number, s: number, k = 0) {
     const h = s * between(0.87, 1.12)
     putL(
       pick(
@@ -74,15 +118,15 @@ export function montarIlha(
     )
     if (rnd() < 0.68) putL('bush', x + 1, z + 0.83, h * 0.16, rnd() * TAU, 0, -0.1, 46)
   }
-  for (const [x, z, r] of patamares[i]) flats.push({ i, x, z, r, h: land(x, z + Z) })
+  for (const [x, z, r] of patamares[i]!) flats.push({ i, x, z, r, h: land(x, z + Z) })
   for (const { x, z, segredo } of lugares.slice(i * 2, i * 2 + 2)) {
     flats.push({ i, x, z: z - 4, r: 13, h: land(x, Z + z - 4) })
-    safe.push([...segredo, 2])
+    safe.push([segredo[0]!, segredo[1]!, 2])
   }
   prepararPracas(i, flats, land)
-  const pista = percursos[i]
+  const pista = percursos[i]!
   flats.push({ i, x: pista.x, z: pista.z - 12, r: 18, h: land(pista.x, Z + pista.z - 12) })
-  const acesso = i
+  const acesso: [number, number][] = i
     ? [
         [-144, -134],
         [-130, -126],
@@ -95,7 +139,7 @@ export function montarIlha(
         [-130, 56],
         [-136, 51],
       ]
-  const atalhos = i
+  const atalhos: [number, number][][] = i
     ? [
         [
           [-65, 51],
@@ -125,12 +169,12 @@ export function montarIlha(
           [-124, -98],
         ],
       ]
-  for (const p of [...tracks[i], acesso, ...atalhos]) {
+  for (const p of [...tracks[i]!, acesso, ...atalhos]) {
     const pts = new T.CatmullRomCurve3(p.map(([x, z]) => new V(x, 0, z))).getSpacedPoints(
       max(
         8,
         Math.round(
-          p.reduce((v, b, j) => v + (j ? hypot(b[0] - p[j - 1][0], b[1] - p[j - 1][1]) : 0), 0) /
+          p.reduce((v, b, j) => v + (j ? hypot(b[0] - p[j - 1]![0], b[1] - p[j - 1]![1]) : 0), 0) /
             1.6,
         ),
       ),
@@ -146,7 +190,7 @@ export function montarIlha(
   q.translate(320, 320)
   q.fillStyle = i ? '#79be55' : '#9edb58'
   q.fillRect(-320, -320, 640, 640)
-  function dot(x, z, w, d, c) {
+  function dot(x: number, z: number, w: number, d: number, c: string | CanvasGradient) {
     q.fillStyle = c
     q.beginPath()
     q.ellipse(x, z, w, d, 0, 0, TAU)
@@ -155,7 +199,7 @@ export function montarIlha(
   q.beginPath()
   for (let k = 0; k <= 360; k++) {
     const a = (k * TAU) / 360,
-      r = A.raioDoContorno(geo[i], a) - 6
+      r = A.raioDoContorno(geo[i]!, a) - 6
     q.lineTo(r * cos(a), r * sin(a))
   }
   q.closePath()
@@ -187,7 +231,7 @@ export function montarIlha(
     for (const [p, pts] of paths.entries()) {
       q.beginPath()
       for (const a of pts) q.lineTo(a.x, a.z)
-      q.strokeStyle = ['#d2d759', '#e9b75e', '#ffd98d'][j]
+      q.strokeStyle = ['#d2d759', '#e9b75e', '#ffd98d'][j]!
       q.lineWidth = (i ? 4.2 : 5.4) + (p === 0 ? 1 : 0) - j * 0.52
       q.stroke()
     }
@@ -200,7 +244,7 @@ export function montarIlha(
         between(0.04, 0.14),
         pick(['#fff1b2', '#edbd72']),
       )
-  for (const [label, x, z] of sites[i]) {
+  for (const [label, x, z] of sites[i]!) {
     if (label === 'Morada' || label === 'Cabana') continue
     const w = label === 'Parque' ? 23 : label.startsWith('Praça') ? 13 : 5.2
     dot(x, z, w, w, '#f0bd69')
@@ -262,16 +306,16 @@ export function montarIlha(
     [1, floor - 18, 6],
     [-2, floor - 18, 7],
     [-5, floor - 18, 8],
-  ])
+  ] as const)
     grove(x, z, h, i ? 1 : 0)
   const recursos = { main, grove, safe, putL, between, pick, rnd, land, portoes }
   for (const [j, compor] of i ? bosque : faisca) {
-    if (!sites[i][j]) throw Error('Distrito inexistente ' + i + ':' + j)
+    if (!sites[i]![j]) throw Error('Distrito inexistente ' + i + ':' + j)
     compor(recursos)
   }
   if (i)
     for (const [k, [id, x, z, h]] of moradores.entries()) {
-      const distrito = locaisDosBichos[k]
+      const distrito = locaisDosBichos[k]!
       const o = shape(id, x, land(x, z + Z), z + Z, h, 0.25)
       pals.push({ id, x, z: z + Z, o, h, distrito })
       solid(x, z + Z, h * 0.48, h * 0.48, 0.25, false, land(x, z + Z), h)
@@ -281,7 +325,7 @@ export function montarIlha(
   for (let j = 0; j < (i ? 3350 : 1900); j++) {
     const x = between(-288, 288),
       z = between(-288, 288),
-      margin = A.raioDoContorno(geo[i], atan2(z, x)) - hypot(x, z)
+      margin = A.raioDoContorno(geo[i]!, atan2(z, x)) - hypot(x, z)
     if (
       margin < 9 ||
       gems.some(([a, b]) => hypot(a - x, b - z - Z) < 4) ||
@@ -289,7 +333,7 @@ export function montarIlha(
       solids.some((o) => abs(o.x - x) < 4 && abs(o.z - z - Z) < 4) ||
       (abs(x + 11) < 20 && abs(z - floor) < 18) ||
       safe.some(([a, b, r]) => hypot(a - x, b - z) < r + 3) ||
-      sites[i].some(([, a, b]) => hypot(a - x, b - z) < 8) ||
+      sites[i]!.some(([, a, b]) => hypot(a - x, b - z) < 8) ||
       (i && hypot((x + 92) * 0.78, z + 62) < 34) ||
       (abs(x - 8) < 30 && abs(z - 20) < 43) ||
       road.some((v) => abs(v.x - x) < 5 && abs(v.z - z) < 5)
@@ -305,8 +349,8 @@ export function montarIlha(
       )
   }
   for (let j = 0; j < road.length; j += 2) {
-    const a = road[j],
-      b = road[j + 1] || road[j - 1],
+    const a = road[j]!,
+      b = road[j + 1] || road[j - 1]!,
       ang = atan2(b.z - a.z, b.x - a.x),
       d = (rnd() < 0.5 ? -1 : 1) * between(3.4, 4.8),
       x = a.x + sin(ang) * d,
@@ -315,7 +359,7 @@ export function montarIlha(
       continue
     if (
       safe.some(([a, b, r]) => hypot(a - x, b - z) < r + 1) ||
-      sites[i].some(([, a, b]) => hypot(a - x, b - z) < 3) ||
+      sites[i]!.some(([, a, b]) => hypot(a - x, b - z) < 3) ||
       gems.some(([a, b]) => hypot(a - x, b - z - Z) < 2)
     )
       continue
@@ -333,12 +377,12 @@ export function montarIlha(
   }
   for (let j = 0; j < 200; j++) {
     const a = (TAU * j) / 200,
-      r = A.raioDoContorno(geo[i], a) - between(3, 9),
+      r = A.raioDoContorno(geo[i]!, a) - between(3, 9),
       x = cos(a) * r,
       z = sin(a) * r
     if (abs(x) > 4 && (i || z < 195 || x < -85 || x > 147)) putL('stone', x, z, between(1, 4), a, 0)
   }
-  for (const [title, x, z] of sites[i]) {
+  for (const [title, x, z] of sites[i]!) {
     if (
       title.includes('Ponte') ||
       title.includes('Capi') ||
@@ -385,7 +429,7 @@ export function montarIlha(
   const seg = 320,
     geom = new T.PlaneGeometry(640, 640, seg, seg)
   geom.rotateX(-PI / 2)
-  const pos = geom.attributes.position
+  const pos = geom.getAttribute('position')
   for (let j = 0; j < pos.count; j++) {
     const x = pos.getX(j),
       v = pos.getZ(j),

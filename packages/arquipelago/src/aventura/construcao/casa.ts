@@ -1,3 +1,46 @@
+import type { Mesh, Objeto, Shape, Solido, Terreno, Volume } from '../contratos'
+import type { MundoDasIlhas } from '../fisica/mundo'
+import type { Casa } from './catalogo'
+export interface Construcao {
+  vasos: ReturnType<typeof montarVasos>
+  group: T.Group
+  upper: T.Group
+  plan: ReturnType<typeof A.planta>
+  giram: [Objeto, number][]
+  colliders: Volume[]
+  tall: Objeto[]
+}
+export type Lote = Parameters<typeof A.planta>[1]
+interface Montagem {
+  boxGeo: T.BoxGeometry
+  mesh: Mesh
+  common: T.Material
+  buildings: Construcao[]
+  scene: Objeto
+  world: MundoDasIlhas
+  lotX: number
+  lotZ: (i: number) => number
+  land: Terreno
+  lots: Lote[]
+  editing: boolean
+  solid: Solido
+  cube: (
+    p: Objeto,
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    dy: number,
+    d: number,
+    c: string | number,
+    dir?: number,
+  ) => T.Mesh
+  shape: Shape
+  files: Record<string, { d: number[] }>
+  ordenarCulturas: (i: number, c: Casa) => number[]
+  homeSolids: Volume[]
+}
+
 import * as T from 'three'
 import * as A from '../motor'
 
@@ -8,11 +51,16 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { montarVasos } from '../estufaCasa'
 import { furniture, roofs } from './catalogo'
 
-export function consolidate(group, boxGeo, mesh, common) {
+export function consolidate(group: Objeto, boxGeo: T.BoxGeometry, mesh: Mesh, common: T.Material) {
   const list = []
   group.updateMatrixWorld(true)
   for (const child of [...group.children]) {
-    if (!child.isMesh || child.geometry !== boxGeo) continue
+    if (
+      !(child instanceof T.Mesh) ||
+      !(child.material instanceof T.MeshLambertMaterial) ||
+      child.geometry !== boxGeo
+    )
+      continue
     const geo = boxGeo.clone()
     child.updateMatrix()
     geo.applyMatrix4(child.matrix)
@@ -31,8 +79,8 @@ export function consolidate(group, boxGeo, mesh, common) {
 }
 
 export function montarCasa(
-  i,
-  design,
+  i: number,
+  design: Casa,
   {
     boxGeo,
     mesh,
@@ -51,13 +99,13 @@ export function montarCasa(
     files,
     ordenarCulturas,
     homeSolids,
-  },
+  }: Montagem,
 ) {
   const prev = buildings[i]
   if (prev) {
     scene.remove(prev.group)
     prev.group.traverse((o) => {
-      if (o.userData.join) o.geometry.dispose()
+      if (o.userData.join && o instanceof T.Mesh) o.geometry.dispose()
     })
     for (const a of prev.colliders) world.removeCollider(a.hit, true)
   }
@@ -68,18 +116,28 @@ export function montarCasa(
     oz = lotZ(i),
     h = land(ox, oz) + 0.05,
     obra = design.obra,
-    plan = A.planta(obra, lots[i]),
-    [tile, dark, wall] = roofs[design.roof],
+    plan = A.planta(obra, lots[i]!),
+    [tile, dark, wall] = roofs[design.roof]!,
     wood = '#a45932',
     tan = '#e6984d'
   group.add(upper, lower)
   scene.add(group)
   group.position.set(ox, h, oz)
 
-  const block = (x, z, w, d, angle = 0, height = 3.46) => {
+  const block = (x: number, z: number, w: number, d: number, angle = 0, height = 3.46) => {
     if (!editing) solid(x + ox, z + oz, w, d, angle, true, h, height)
   }
-  function panel(x, y, z, w, dy, d, c, dir = 0, p = lower) {
+  function panel(
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    dy: number,
+    d: number,
+    c: string | number,
+    dir = 0,
+    p = lower,
+  ) {
     return cube(p, x, y, z, w, dy, d, c, dir)
   }
   for (const room of plan.comodos) {
@@ -89,7 +147,7 @@ export function montarCasa(
       ladrilho: ['#faab76', '#ffebd5'],
     }[room.quarto && design.baseFloor ? design.baseFloor : room.piso]
     for (const c of room.celulas)
-      panel(c.x + 0.5, 0.01, c.z + 0.5, 1, 0.07, 1, colors[abs(c.x + c.z) % 2])
+      panel(c.x + 0.5, 0.01, c.z + 0.5, 1, 0.07, 1, colors[abs(c.x + c.z) % 2]!)
     const r = A.retanguloDoComodo(room)
     if (!r) {
       for (const c of room.celulas) panel(c.x + 0.5, 3.6, c.z + 0.5, 1, 0.31, 1, tile, 0, upper)
@@ -156,8 +214,15 @@ export function montarCasa(
       z = ar.z + (zAxis ? 0.5 : 0),
       rot = zAxis ? PI / 2 : 0,
       ap = obra.aberturas[A.aberturaEm(obra, ar)]
-    const edge = (v, y, w, t, c, dep = 0.24, part = upper) =>
-      panel(x + (zAxis ? 0 : v), y, z + (zAxis ? v : 0), w, t, dep, c, rot, part)
+    const edge = (
+      v: number,
+      y: number,
+      w: number,
+      t: number,
+      c: string | number,
+      dep = 0.24,
+      part = upper,
+    ) => panel(x + (zAxis ? 0 : v), y, z + (zAxis ? v : 0), w, t, dep, c, rot, part)
     if (ap?.tipo !== 'porta') {
       edge(0, 0.14, 1, 0.28, ap ? '#4ebbe9' : wood, 0.32, lower)
       edge(0, 0.65, 1, 0.86, wall)
@@ -229,13 +294,13 @@ export function montarCasa(
     }
   for (const c of obra.caminhos) panel(c.x + 0.5, 0.034, c.z + 0.5, 0.98, 0.064, 0.98, '#e1c7a0')
   if (i === 0) panel(2.5, 0.03, 1, 5, 0.08, 2, '#ca8c4c')
-  const giram = []
+  const giram: [Objeto, number][] = []
   for (const [idx, [id, x, z, dir]] of design.decor.entries()) {
     const size = furniture[id][0]
     const o = shape(id, x, 0.078, z, size, (dir * PI) / 2, lower),
-      d = files[id].d
-    const w = (size * d[0]) / d[1],
-      l = (size * d[2]) / d[1]
+      d = files[id]!.d
+    const w = (size * d[0]!) / d[1]!,
+      l = (size * d[2]!) / d[1]!
     if (id === 'rodaVento') giram.push([o, dir])
     o.userData.decorIndex = idx
     const f = ['sakura', 'orchard', 'parasol'].includes(id) ? 0.21 : id === 'flowers' ? 0.7 : 0.88

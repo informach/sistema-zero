@@ -39,7 +39,7 @@ export type Adicionar = (
 export interface Distrito {
   main: Adicionar
   putL: Adicionar
-  safe: number[][]
+  safe: [number, number, number][]
   grove: (x: number, z: number, altura: number, tipo?: number) => void
   between: (min: number, max: number) => number
   rnd: () => number

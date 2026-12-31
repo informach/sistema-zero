@@ -1,11 +1,8 @@
 caminhosIris.js
 cenariosMapa.js
 cenariosSinais.js
-construcao/casa.js
 construcao/editor.js
 estreia.js
-estufaCasa.js
 ilhas.js
-ilhas/montagem.js
 inspecao.js
 segundoMapa.js

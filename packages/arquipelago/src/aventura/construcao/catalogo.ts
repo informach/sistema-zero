@@ -22,7 +22,7 @@ export const furniture = {
   rodaVento: [2.8, 'Cata-vento do Moinho'],
 } as const satisfies Record<Movel, readonly [number, string]>
 const ids = Object.keys(furniture) as Movel[]
-export const roofs = [
+export const roofs: [string, string, string][] = [
   ['#ef5338', '#ae3223', '#ffe29b'],
   ['#129d99', '#086672', '#fff2c2'],
   ['#9262df', '#653ca1', '#ffe8dd'],
