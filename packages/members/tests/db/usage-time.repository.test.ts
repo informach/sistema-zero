@@ -155,7 +155,7 @@ test.skipIf(!url)(
       })
     const revision = async () => {
       const [row] =
-        await conn.sql`select xmin::text as rev from members.usage_time_clocks where user_id = ${userId}`
+        await conn.sql`select xmin::text || '/' || xmax::text as rev from members.usage_time_clocks where user_id = ${userId}`
       return row?.rev
     }
     try {
@@ -178,6 +178,14 @@ test.skipIf(!url)(
       expect(await beat(7000, 'pause', 'aba2')).toBe(3)
       expect(await revision()).toBe(paused)
       expect(await beat(8800, 'beat')).toBe(3)
+      // Réplicas independentes disputam a mesma parcela já com o relógio em curso.
+      const concurrent = await Promise.all(
+        Array.from({ length: 8 }, (_, i) =>
+          beat(12800, 'beat', `aba${i}`, new DrizzleUsageTimeRepository(conn.db)),
+        ),
+      )
+      expect(concurrent).toEqual(Array(8).fill(7))
+      expect(await repo.secondsOn(userId, '2026-12-12')).toBe(7)
     } finally {
       await conn.sql`delete from members.usage_time_days where user_id = ${userId}`
       await conn.sql`delete from members.usage_time_clocks where user_id = ${userId}`

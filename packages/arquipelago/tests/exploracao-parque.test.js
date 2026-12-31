@@ -41,6 +41,7 @@ function caminhar(x, z, rapido = false) {
   mov.yaw = 0
   let t = 0
   const percurso = new Set()
+  const trilha = []
   function ir(px, pz, pular = false) {
     mov.goal = { path: [{ x: px, z: pz }], best: Infinity, stall: 0 }
     mov.tapJump = pular
@@ -59,12 +60,13 @@ function caminhar(x, z, rapido = false) {
         opts: { reduce: false },
         onDeck: () => false,
       })
+      trilha.push({ y: user.y, z: user.z })
       percurso.add(mov.nadando ? 'fundo' : mov.molhado ? 'raso' : 'seco')
       if (!mov.goal && Math.abs(user.vy) < 0.001 && j > 12) break
     }
     return embarqueProximo(user.x, user.z, user.y)
   }
-  return { ir, user, mov, percurso }
+  return { ir, user, mov, percurso, trilha }
 }
 for (const [id, x, z, caminho] of [
   ['roda', 57, 12.4, [[57, 6.9]]],
@@ -117,4 +119,29 @@ test('a escolha corresponde a cada sela e cesto', () => {
   for (const opcoes of [cavalinhos, cestos])
     for (const [i, { x, z }] of opcoes.entries())
       expect(embarqueProximo(x, z, piso + 0.72)?.indice).toBe(i)
+})
+
+test('a escada lateral não prende a cápsula nem a deixa descer entre dois degraus', () => {
+  for (const x of [90.39, 90.8, 91.2]) {
+    const { ir, user, trilha } = caminhar(x, 35)
+    ir(x, 22)
+    expect(user.y).toBeGreaterThan(piso + 4.1)
+    const meio = trilha.filter((p) => p.z < 33.2 && p.z > 23.1)
+    expect(meio.length).toBeGreaterThan(200)
+    for (let i = 1; i < meio.length; i++) {
+      expect(meio[i - 1].z - meio[i].z).toBeGreaterThan(0.015)
+      expect(meio[i].y).toBeGreaterThanOrEqual(meio[i - 1].y)
+    }
+  }
+})
+test('a escada frontal permite chegar andando ao alto e escolher quando escorregar', () => {
+  for (const rapido of [true, false]) {
+    const { ir, user, mov, trilha } = caminhar(93, 18, rapido)
+    const embarque = ir(93, 22)
+    expect(embarque?.acao).toBe('Escorregar')
+    expect(mov.naEscada).toBe(false)
+    expect(user.y).toBeGreaterThan(piso + 4)
+    for (let i = 1; i < trilha.length; i++)
+      expect(Math.abs(trilha[i].y - trilha[i - 1].y)).toBeLessThan(0.09)
+  }
 })

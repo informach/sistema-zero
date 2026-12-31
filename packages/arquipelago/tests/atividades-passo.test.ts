@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import type { Passeio } from '../src/aventura/contratos'
+import { fracaoDoQuadro } from '../src/aventura/interacoes'
 import { atracoes } from '../src/aventura/passeios'
 import {
   atravessar,
@@ -66,4 +67,20 @@ test('a pista exige apoio e só substitui o recorde em prova cronometrada mais r
   expect(resultadoPista(1.35, 1800, true)).toEqual({ ms: 1350, recorde: 1350 })
   expect(resultadoPista(1.35, 900, true).recorde).toBe(900)
   expect(resultadoPista(1.35, 1800, false).recorde).toBe(1800)
+})
+
+test('a 120 Hz a pose do passeio avança também entre os passos de 60 Hz', () => {
+  for (const atracao of atracoes) {
+    const p = { ...passeio(atracao.id), atracao }
+    const r = relogio()
+    let anterior = 0
+    for (let i = 1; i <= 120; i++) {
+      const alpha = r.avancar(1 / 120, (dt) => {
+        avancarPasseio(p, i / 120, dt, false)
+      })
+      const f = fracaoDoQuadro(p, alpha)
+      if (i > 2) expect(f - anterior).toBeCloseTo(1 / (120 * atracao.segundos), 8)
+      anterior = f
+    }
+  }
 })

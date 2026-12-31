@@ -1,4 +1,5 @@
 import 'server-only'
+import { adminIdeaSchema, saveCreationIdeaSchema } from '@sistemazero/core/creation-ideas'
 import {
   contentRolesViewSchema,
   editorialItemListSchema,
@@ -93,4 +94,18 @@ export function saveContentRoles(body: unknown) {
     gatewayFetch('/members/admin/content-roles', { method: 'PUT', body }),
     contentRolesViewSchema,
   )
+}
+
+const ideasPath = '/members/admin/creation-ideas'
+export function readIdeas() {
+  return project(gatewayFetch(ideasPath), adminIdeaSchema.array())
+}
+export async function writeIdea(body: unknown) {
+  const parsed = saveCreationIdeaSchema.safeParse(body)
+  if (!parsed.success)
+    return {
+      status: 400,
+      body: { error: { code: 'INVALID_IDEA', message: 'Confira o texto e o período da ideia.' } },
+    }
+  return project(gatewayFetch(ideasPath, { method: 'POST', body: parsed.data }), adminIdeaSchema)
 }

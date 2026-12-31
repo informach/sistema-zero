@@ -37,6 +37,7 @@ export function lerMapa(
     ? Promise.resolve(documento).then((r) => {
         signal.throwIfAborted()
         if (r && 'retryCatalog' in r) return buscar()
+        if (r && 'status' in r) return falhaDoMapa(new Response(null, { status: r.status }))
         if (!r) return falhaDoMapa(new Response(null, { status: 503 }))
         return {
           data: Response.json(r.page),

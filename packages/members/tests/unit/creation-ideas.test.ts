@@ -54,11 +54,15 @@ test('agenda, expiração, prioridade da novidade, arquivo e rejeição de conte
   }
 })
 test('sessão própria, permissão, isolamento de rascunhos e edição concorrente', async () => {
+  const scopes: string[] = []
   let saves = 0
   const app = creationIdeasRoutes({
     internalToken: 'qa',
     store: {
-      list: async () => items,
+      list: async (scope) => {
+        scopes.push(scope)
+        return items
+      },
       save: async () => {
         saves++
         return null
@@ -85,7 +89,19 @@ test('sessão própria, permissão, isolamento de rascunhos e edição concorren
   }
   expect(await (await call('admin')).json()).toHaveLength(10)
   expect(await (await call('parents')).json()).toHaveLength(7)
+  expect(scopes).toEqual(['all', 'published'])
   for (const extra of [
+    { 'x-auth-app': '' },
+    { 'x-auth-app': 'kids' },
+    { 'x-auth-account-id': crypto.randomUUID() },
+    { 'x-auth-kids-context': '1' },
+    { 'x-internal-token': 'wrong' },
+  ] as Record<string, string>[]) {
+    expect((await call('parents', extra)).ok).toBe(false)
+  }
+  expect(scopes).toHaveLength(2)
+  for (const extra of [
+    { 'x-auth-app': '' },
     { 'x-auth-user-role': 'staff' },
     { 'x-auth-impersonator-id': 'other' },
     { 'x-internal-token': 'wrong' },

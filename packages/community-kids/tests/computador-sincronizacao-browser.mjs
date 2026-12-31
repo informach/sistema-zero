@@ -67,6 +67,15 @@ await runKidsComponentBrowser(
     }
     await entrar(desktop, 1440, 900)
     await abrir(desktop, 'Texto')
+    // A seta recolhe a seleção antes que o navegador informe selectionchange.
+    await campo(desktop).fill('Meu título')
+    for (const tecla of ['Control+a', 'Control+b', 'ArrowRight', 'Enter'])
+      await desktop.keyboard.press(tecla)
+    await desktop.keyboard.type('Segundo parágrafo')
+    assert.deepEqual(await campo(desktop).locator('p').allTextContents(), [
+      'Meu título',
+      'Segundo parágrafo',
+    ])
     await campo(desktop).fill('Primeira edição')
     await botao(desktop, 'Salvar').click()
     await janela(desktop)

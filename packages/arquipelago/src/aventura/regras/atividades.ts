@@ -10,6 +10,7 @@ export function faseCapi(corrida: Corrida, tempo: number, reduzir: boolean) {
 
 export function avancarPasseio(p: Passeio, tempo: number, dt: number, reduzir: boolean) {
   if (p.atracao) {
+    p.fracaoAnterior = p.fracao
     p.fracao = proximaFracao({ atracao: p.atracao, fracao: p.fracao, lento: p.lento }, dt)
     if (p.fracao === 1) return 'desembarcar'
   } else if (p.type === 'escada' && progressoTorre(tempo - p.t, p.cansado, reduzir) === 1)

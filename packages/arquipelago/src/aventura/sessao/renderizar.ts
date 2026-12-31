@@ -43,21 +43,26 @@ export function prepararRenderizacao({
   ) {
     if (
       visao.camDirty ||
+      (visao.hero.visible &&
+        visao.ultimaSombra.distanceToSquared(visao.hero.position) > 0.000001) ||
       visibilidade.distancia(user) > 1.6 ||
       ((moving || atividade.ride?.tipoParque) && t - visao.lastShadow > ciclo.ajustar.custo.sombra)
     ) {
       const texel = 52 / visao.sun.shadow.mapSize.x
-      const sx = Math.round(u.x / texel) * texel,
-        sz = Math.round(u.z / texel) * texel
-      const sy = Math.round(u.y * 4) / 4
+      const alvo = atividade.ride?.atracao ? visao.hero.position : u
+      const sx = Math.round(alvo.x / texel) * texel,
+        sz = Math.round(alvo.z / texel) * texel
+      const sy = Math.round(alvo.y * 4) / 4
       visao.sun.position.set(sx + 23, sy + 37, sz + 18)
       visao.sun.target.position.set(sx, sy, sz)
       visao.renderer.shadowMap.needsUpdate = true
+      visao.ultimaSombra.copy(visao.hero.position)
       visao.lastShadow = t
     }
     visibilidade.atualizar(visibleCam, {
       user,
       yaw: mov.yaw,
+      mirante: atividade.ride?.type === 'mirante',
       editing: editor.editing,
       editI: editor.editI,
       mission: atividade.mission,

@@ -558,7 +558,6 @@ test('o HTML transfere apenas o 503 transitório do acervo para a aba, sem reapr
   for (const [status, retryAfter] of [
     [503, undefined],
     [503, '5'],
-    [403, undefined],
     [429, undefined],
     [401, undefined],
   ] as const) {
@@ -571,6 +570,18 @@ test('o HTML transfere apenas o 503 transitório do acervo para a aba, sem reapr
     }, randomUUID())
     expect(reads).toBe(1)
     expect(result).toEqual(status === 503 && !retryAfter ? { retryCatalog: true } : null)
+  }
+})
+
+test('a recusa no documento preserva só o 403 para a trilha e a biblioteca avulsa', async () => {
+  const { initialLibraryMap } = await import('../src/routes/activity-player')
+  for (const withHint of [true, false]) {
+    const result = await initialLibraryMap(
+      async () => ({ status: 403, body: { private: 'nunca' } }),
+      library,
+      withHint,
+    )
+    expect(result).toEqual({ status: 403 })
   }
 })
 
@@ -593,7 +604,7 @@ test('a pista de simulados é opcional, booleana e só no documento avulso', asy
     )
     expect(got).toEqual(typeof hint === 'string' ? null : body)
   }
-  for (const status of [400, 403, 429]) {
+  for (const status of [400, 429]) {
     const got = await initialLibraryMap(async () => ({ status, body: null }), library, true)
     expect(got).toEqual(status === 400 ? { retryCatalog: true } : null)
   }

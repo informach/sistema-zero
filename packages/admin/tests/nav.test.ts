@@ -60,6 +60,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
         'Oficinas',
         'Comunidade',
         'Multiplayer',
+        'Ideias para experimentar',
         'Como fazer',
         'Jogo',
       ],

@@ -19,7 +19,7 @@ export default function ChartPicker({ insert }) {
   ).filter((k) => values.some((r) => r[k]?.valor !== undefined))
   const k = columns.includes(column) ? column : columns.at(-1)
   const points = values
-    .filter((row) => row[k]?.valor !== undefined && !/^total$/i.test(row[0]?.texto))
+    .filter((row) => row[k]?.valor !== undefined && !/^total$/i.test(row[0]?.texto.trim()))
     .slice(0, 10)
   const max = Math.max(...points.map((row) => Math.abs(row[k].valor)), 1)
   const caption = (x) => (x?.texto && x.valor === undefined ? x.texto : `Coluna ${letra(k)}`)

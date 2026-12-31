@@ -687,8 +687,8 @@ test('2D Avançado: a aventura com inimigos na sala online, com os avisos da cam
       a,
       screenA,
       'ArrowLeft',
-      'a saída bloqueada',
-      has('saida-bloqueada', { boss: true }),
+      'a saída bloqueada e o recuo até a parede',
+      (list) => has('saida-bloqueada', { boss: true })(list) && has('recuo')(list),
     )
     // A outra pessoa anda para a direita: a moeda, a estrela, o ponto de retorno e, na parede, o
     // guardião que passa (com a estrela, quem encosta o derrota).

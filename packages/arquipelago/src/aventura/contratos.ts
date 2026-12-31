@@ -157,6 +157,10 @@ export interface Passeio {
   tipoParque: boolean
   t: number
   fracao: number
+  inicioEscada?: Ponto
+  fracaoAnterior?: number
+  giroDaVista?: number
+  alturaDaVista?: number
   atracao?: typeof import('./passeios').atracoes[number]
   indice: number
   lento: boolean

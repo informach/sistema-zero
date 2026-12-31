@@ -53,6 +53,7 @@ export interface Tela {
   abrir: (app: AppDoComputador) => void
   /** Abre o arquivo no programa dele. `false`: ninguém nesta missão abre este tipo. */
   ler: (f: VirtualFile) => boolean
+  verEmArquivos?: (f: MachineFile) => void
   /** O que revisar, depois de Conferir: `marcaDe('campo', id)` ou `marcaDe('arquivo', id)`. */
   marcas: ReadonlySet<string>
   /** Os botões da janela, dados pelo computador. */

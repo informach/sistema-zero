@@ -213,7 +213,10 @@ export default function Atividade({ tela, guia, memoria }) {
   function launch(i, f) {
     if (app === 3 && f && files.some((x) => x.id === f.id)) {
       const origem = s.files.find((x) => x.id === f.id)
-      if (origem && sinal('abrir', f.id, `${origem.name} aberto.`) && !tela.ler(origem)) guia()
+      if (origem && sinal('abrir', f.id, `${origem.name} aberto.`) && !tela.ler(origem)) {
+        tela.verEmArquivos?.(origem)
+        guia()
+      }
       return
     }
     if (f && i === app && app === 3) {

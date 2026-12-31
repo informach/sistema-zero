@@ -410,7 +410,15 @@ function Pastas(tela: Tela) {
 
   return (
     <Janela
-      tela={tela}
+      tela={{
+        ...tela,
+        verEmArquivos: (f) => {
+          irPara(f.folder)
+          mudar(null)
+          mostrar(f.id)
+          if (f.kind === 'som') tocarSom(f.art, s.values.saida)
+        },
+      }}
       titulo={visto ? visto.name : pasta ? `Arquivos, ${pasta.name}` : undefined}
       comandos={linha}
     >

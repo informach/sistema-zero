@@ -26,16 +26,15 @@ export function creationIdeasRoutes({
       set.headers['cache-control'] = 'private, no-store'
       if (!internalToken?.trim()) throw new UnauthorizedError('Origem interna não configurada.')
       assertInternalCaller(headers['x-internal-token'], internalToken)
-      if (headers['x-auth-app'] && headers['x-auth-app'] !== 'familia')
-        throw new ForbiddenError('Use sua conta do Família.')
+      if (headers['x-auth-app'] !== 'familia') throw new ForbiddenError('Use sua conta do Família.')
     })
     .get('/members/parents/creation-ideas', async ({ headers }) => {
       resolveAdultLearnerId(headers)
-      return activeIdeas(await store.list(), Date.now())
+      return activeIdeas(await store.list('published'), Date.now())
     })
     .get('/members/admin/creation-ideas', ({ headers }) => {
       admin(headers)
-      return store.list()
+      return store.list('all')
     })
     .post(
       '/members/admin/creation-ideas',

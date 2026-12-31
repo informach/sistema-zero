@@ -31,6 +31,7 @@ interface Vista {
   projetos: { aerea: number; atual: number | undefined }
   qualidade: number
   camDirty: boolean
+  mirante?: boolean
 }
 
 import * as T from 'three'
@@ -98,7 +99,7 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
   let ultimaCamera: T.Camera | undefined
   function atualizar(
     cam: T.Camera,
-    { user, yaw, editing, editI, mission, projetos, qualidade, camDirty }: Vista,
+    { user, yaw, editing, editI, mission, projetos, qualidade, camDirty, mirante }: Vista,
   ) {
     cam.updateMatrixWorld()
     const mudou =
@@ -133,6 +134,7 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
         nearest = 99999
       for (const setor of b.setores) {
         if (
+          !mirante &&
           !(projetos?.aerea >= 0) &&
           (abs(setor.x - user.x) > setor.margem || abs(setor.z - user.z) > setor.margem)
         )
@@ -146,7 +148,10 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
           const d = (a.x - user.x) ** 2 + (a.z - user.z) ** 2
           const alcance = a.dist * (a.collider || a.h > 1.6 ? 1 : perfis[qualidade]!.detalhe)
           a.distante = d > (alcance + (a.distante ? 0 : 2)) ** 2
-          if (projetos?.aerea >= 0) {
+          if (mirante) {
+            // A luneta alcança o parque e o entorno mesmo fora do raio de caminhada.
+            if (d > 250 ** 2 || (a.h < 0.55 && d > 60 ** 2)) continue
+          } else if (projetos?.aerea >= 0) {
             if (island(a.z) !== projetos.aerea || a.h < 1.05) continue
           } else if ((!mission && a.distante) || (editing && d > 2300) || (mission && d > 3900))
             continue

@@ -49,7 +49,14 @@ await runKidsComponentBrowser(
     assert.deepEqual(await passos(), [['cel:0', '5']])
     await botao('Gráfico').click()
     assert.deepEqual((await passos()).at(-1), ['grafico', '2'])
-    await abrir('lab-0-1-2-1', 'Texto', true)
+    await abrir('lab-0-1-2-1', 'Arquivos', true)
+    await botao('Abrir Lista de compras').click()
+    await page
+      .getByText('Café: 20 pacotes. Feijão: 30 pacotes. Para o dia 22.', { exact: true })
+      .waitFor()
+    await botao('Voltar aos arquivos').click()
+    await page.reload()
+    await botao('Texto').click()
     await page.locator('.tiptap').fill('Pedido de teste')
     await botao('Salvar').click()
     assert.deepEqual(await passos(), [

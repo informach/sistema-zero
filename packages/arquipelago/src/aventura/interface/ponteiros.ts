@@ -11,6 +11,7 @@ interface Controles {
   pausa(): boolean
   emMissao(): boolean
   emViagem(): boolean
+  olharPasseio?(dx: number, dy: number): void
   inclinacao(): number
   girar(p: number): void
   aproximar(delta: number): void
@@ -75,11 +76,17 @@ export function ligarPonteiros(s: Controles) {
       } else if (!editor.showRoof && !editor.cameraAberta) editor.preview(e)
       return
     }
-    if (!pointer || s.emMissao() || s.emViagem()) return
+    if (!pointer || s.emMissao() || s.pausa()) return
     const dx = e.clientX - pointer.x,
       dy = e.clientY - pointer.y
     if (hypot(dx, dy) > 5) pointer.moved = true
     if (pointer.moved) {
+      if (s.emViagem()) {
+        s.olharPasseio?.(dx, dy)
+        pointer.x = e.clientX
+        pointer.y = e.clientY
+        return
+      }
       mov.yaw = pointer.a - dx * 0.008
       s.girar(max(0.09, Math.min(1.33, pointer.p + dy * 0.005)))
       s.invalidar()
