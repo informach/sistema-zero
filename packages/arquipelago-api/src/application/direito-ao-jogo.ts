@@ -35,6 +35,7 @@ interface Guardado {
  * O público adulto continua só pela política do jogo: não há fonte positiva para adultos na F1.
  */
 export class DireitoAoJogo {
+  private readonly consultas = new Map<string, Promise<Guardado | null>>()
   private readonly sessoes = new Map<string, Guardado>()
 
   constructor(
@@ -60,47 +61,70 @@ export class DireitoAoJogo {
     if (!leitor) return 'indisponivel'
     // Sem a sessão do Kids a prova não pode ser refeita: indisponível (entrar de novo), não "sem direito".
     if (!jogador.contaId || !jogador.sessaoId) return 'indisponivel'
-    const chave = `${jogador.id}:${jogador.sessaoId}`.toLowerCase()
+    const chave = `${jogador.contaId}:${jogador.id}:${jogador.sessaoId}`.toLowerCase()
     const agora = this.agora()
     if (!Number.isFinite(agora)) return 'indisponivel'
     const guardado = this.sessoes.get(chave)
     if (guardado && agora >= guardado.desde && guardado.ate > agora) return guardado.direito
     this.sessoes.delete(chave)
-    let decisao: AccessDecision
-    try {
-      decisao = await leitor.lerDireito({
+    // Uma abertura pode pedir salvamento, tempo e pedidos ao mesmo tempo. Só a
+    // primeira chama o Members. Quem espera confere o prazo original de novo.
+    let consulta = this.consultas.get(chave)
+    if (!consulta) {
+      consulta = this.consultar(leitor, agora, {
         userId: jogador.contaId,
         profileId: jogador.id,
         sessionId: jogador.sessaoId,
       })
+      if (this.consultas.size < MAXIMO_DE_SESSOES) this.consultas.set(chave, consulta)
+    }
+    try {
+      const resposta = await consulta
+      const fim = this.agora()
+      if (
+        !resposta ||
+        !Number.isFinite(fim) ||
+        fim < agora ||
+        fim < resposta.desde ||
+        fim >= resposta.ate
+      )
+        return 'indisponivel'
+      if (this.consultas.get(chave) === consulta) {
+        if (this.sessoes.size >= MAXIMO_DE_SESSOES) {
+          const maisAntiga = this.sessoes.keys().next().value
+          if (maisAntiga !== undefined) this.sessoes.delete(maisAntiga)
+        }
+        this.sessoes.set(chave, resposta)
+      }
+      return resposta.direito
+    } finally {
+      if (this.consultas.get(chave) === consulta) this.consultas.delete(chave)
+    }
+  }
+
+  private async consultar(
+    leitor: LeitorDoDireito,
+    agora: number,
+    ator: Parameters<LeitorDoDireito['lerDireito']>[0],
+  ): Promise<Guardado | null> {
+    let decisao: AccessDecision
+    try {
+      decisao = await leitor.lerDireito(ator)
     } catch (erro) {
       this.deps.logger?.warn('arquipelago.direito.indisponivel', {
         erro: erro instanceof Error ? erro.name : 'desconhecido',
       })
-      return 'indisponivel'
+      return null
     }
-    if (decisao.status === 'temporarily_unavailable') return 'indisponivel'
+    if (decisao.status === 'temporarily_unavailable') return null
     const direito: DireitoNoJogo = decisao.status === 'allowed' ? 'liberado' : 'negado'
     const ate =
       decisao.status === 'allowed'
         ? Math.min(Date.parse(decisao.validUntil), agora + TETO_DO_CACHE_MS)
         : agora + TETO_DO_CACHE_MS
-    // O tempo de transporte também consome a janela; resposta tardia não autoriza nem é cacheada.
-    const recebidoEm = this.agora()
-    if (
-      !Number.isFinite(recebidoEm) ||
-      recebidoEm < agora ||
-      !Number.isFinite(ate) ||
-      recebidoEm >= ate
-    )
-      return 'indisponivel'
-    if (!this.sessoes.has(chave) && this.sessoes.size >= MAXIMO_DE_SESSOES) {
-      const maisAntiga = this.sessoes.keys().next().value
-      if (maisAntiga !== undefined) this.sessoes.delete(maisAntiga)
-    }
-    this.sessoes.delete(chave)
-    this.sessoes.set(chave, { direito, desde: agora, ate })
-    return direito
+    // O tempo de transporte também consome a janela. Cada chamada confere o fim ao receber.
+    if (!Number.isFinite(ate)) return null
+    return { direito, desde: agora, ate }
   }
 
   /**
