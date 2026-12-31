@@ -11,9 +11,9 @@ import { ArrowLeft, Clock3, Laptop, ListChecks, Play } from 'lucide-react'
 import Link from 'next/link'
 import { KidsBand } from '../kids-band'
 import { AltoDaPagina } from '../moldura/alto-da-pagina'
-import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { useFaixa } from '../moldura/faixa'
 import { FamiliaNaFaixa } from '../moldura/familia-na-faixa'
+import { PedirAjuda } from '../moldura/pedir-ajuda'
 import { PedagogicalDifficultyBadges } from '../pedagogical-difficulty-badges'
 
 const APARELHO: Record<string, string> = {
@@ -121,7 +121,7 @@ export function FichaDaAtividade({
               <Botao como={Link} papel="seguir" cheio icone={ArrowLeft} href={voltar.href}>
                 {voltar.label}
               </Botao>
-              {acao.tipo === 'fechada' ? <ChamarAdulto cheio /> : null}
+              {acao.tipo === 'fechada' ? <PedirAjuda topic="activity" /> : null}
             </>
           )
         }

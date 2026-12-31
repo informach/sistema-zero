@@ -225,7 +225,7 @@ const TELAS: Record<string, () => ReactNode> = {
         ) : undefined
       }
     >
-      {lugar > 1 ? <CriacoesDasOficinas comunidade="/oferta" /> : null}
+      {lugar > 1 ? <CriacoesDasOficinas /> : null}
     </Criar>
   ),
   todas: () => (

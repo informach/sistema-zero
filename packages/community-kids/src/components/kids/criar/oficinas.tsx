@@ -8,7 +8,7 @@ import {
   TituloDaParte,
 } from '@sistemazero/member-shell/components/kids'
 import { liveRequest } from '@sistemazero/member-shell/lib/live/client'
-import { ArrowRight, Blocks, Eye, Users } from 'lucide-react'
+import { ArrowRight, Blocks, Eye } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 type CriacaoDaOficina = { id: string; title: string; updatedAt: string; canEdit: boolean }
@@ -16,9 +16,9 @@ type CriacaoDaOficina = { id: string; title: string; updatedAt: string; canEdit:
 /**
  * Os projetos feitos numa oficina ao vivo. Só aparece para quem tem algum: carregando, sem nenhum ou
  * com erro, não ocupa espaço. O projeto vencido abre só para ver e baixar uma cópia (o servidor
- * decide), e a Comunidade é o caminho para continuar.
+ * decide).
  */
-export function CriacoesDasOficinas({ comunidade }: { comunidade: string }) {
+export function CriacoesDasOficinas() {
   const [criacoes, setCriacoes] = useState<readonly CriacaoDaOficina[]>([])
   useEffect(() => {
     const controle = new AbortController()
@@ -77,12 +77,9 @@ export function CriacoesDasOficinas({ comunidade }: { comunidade: string }) {
       {criacoes.every(({ canEdit }) => canEdit) ? null : (
         <p className="kz-apoio flex flex-wrap items-center gap-x-4 gap-y-2">
           <span className="min-w-0 flex-[1_1_20rem]">
-            O que está “só para ver” continua guardado do jeito que você deixou. Para continuar
-            criando nele, peça para um adulto da sua casa conhecer a Comunidade dos Criadores.
+            Nos projetos marcados como “Só para ver”, você pode ver o que fez e baixar uma cópia. A
+            edição está desativada.
           </span>
-          <Botao como="a" papel="outro" icone={Users} href={comunidade}>
-            Conhecer a Comunidade
-          </Botao>
         </p>
       )}
     </section>

@@ -17,6 +17,7 @@ let reads = 0,
   unavailable = false
 mock.module('server-only', () => ({}))
 mock.module('next/navigation', () => ({
+  useRouter: () => ({ refresh() {} }),
   redirect: (path: string) => {
     throw new Error(`redirect:${path}`)
   },
