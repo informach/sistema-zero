@@ -22,16 +22,6 @@ export function inspecao({
   faixa,
   carga,
 }) {
-  if (
-    ![
-      'localhost',
-      '127.0.0.1',
-      'community-kids-staging.up.railway.app',
-      'community-family-staging.up.railway.app',
-    ].includes(location.hostname) ||
-    new URLSearchParams(location.search).get('depurarIlhas') !== '1'
-  )
-    return
   const parametros = new URLSearchParams(location.search)
   const item = acompanhar(batch, parametros.get('seguirModelo'))
   visibilidade.observar(item)

@@ -11,6 +11,7 @@
     "test": "bun test",
     "check": "biome check .",
     "check:fix": "biome check --write .",
+    "test:entrada": "bun scripts/orcamento-de-entrada.ts",
     "test:aventura": "node playground/verificar-aventura.mjs",
     "test:tempo-browser": "node playground/verificar-tempo-browser.mjs",
     "test:qualidade-browser": "bun build playground/verificar-qualidade-browser.ts --target=node --external playwright-core --outfile .cache/verificar-qualidade-browser.mjs && node .cache/verificar-qualidade-browser.mjs",

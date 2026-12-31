@@ -37,6 +37,7 @@ import { criarEditor } from './construcao/editor'
 import { validacaoDoLote } from './construcao/validar'
 import { acessoMovel, apoioMovel, bracoCamera, camada, grupo as grupos } from './contato'
 import { cuidar, folego, lanche, motivos, moveis } from './cuidados'
+import { inspecaoSolicitada } from './diagnostico/ativacao'
 import css from './estilos.css' with { type: 'text' }
 import { distribuir } from './estufaCasa'
 import { avaliarRota, propostas } from './faixas'
@@ -50,7 +51,6 @@ import glyphs from './icones.json'
 import { destino, gems, sites } from './ilhas/geografia'
 import { montarIlha } from './ilhas/montagem'
 import { sorteio } from './ilhas/sementes'
-import { inspecao } from './inspecao'
 import { modoAventura, modos } from './interacoes'
 import { acaoLocal, encaminhar } from './interface/acoes'
 import { atualizarTrecho } from './interface/conteudo'
@@ -2770,7 +2770,7 @@ export async function montarIlhas(el, perfil) {
     input()
     loadProfile()
     resize()
-    painel = inspecao({
+    painel = diagnostico?.inspecao({
       meta,
       origemCarga,
       batch,
@@ -3300,7 +3300,7 @@ export async function montarIlhas(el, perfil) {
     rapier = undefined
     throw erro
   })
-  const [lumi, , carga] = await Promise.all([
+  const [lumi, , carga, diagnostico] = await Promise.all([
     carregarLumis(signal),
     rapier,
     carregarAcervo(
@@ -3314,6 +3314,7 @@ export async function montarIlhas(el, perfil) {
         else personalizado = reserva
       },
     ),
+    inspecaoSolicitada(location) ? import('./inspecao') : undefined,
   ])
   if (!signal.aborted) init(carga)
 }
