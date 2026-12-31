@@ -80,7 +80,7 @@ Na atividade Duas pistas, o objetivo é ligar o carro à bandeira. Primeiro o ad
 
 ### O que as aulas 4 a 10 têm em comum desde a revisão de 30/12/2026
 
-Cada aula tem três partes, e **cada parte é um vídeo**. Toda parte segue o caminho da aula 3:
+Cada aula tem três partes, e **cada parte é um vídeo**. A aula 5 tem uma quarta, que completa a terceira. Toda parte segue o caminho da aula 3:
 
 1. A ideia, com palavras simples, antes da cena.
 2. A cena com o Dedé ou a Debinha, com pausa para quem assiste responder.
@@ -115,6 +115,8 @@ Júlio realmente não distinguiu os aviões. Dedé volta o vídeo e aponta os mo
 ### Aula 5. Os três jeitos num jogo
 
 Cada vídeo fica com um jeito só, do que mais pede do pai ao que menos pede. No vídeo 1, o Júlio entra na partida. O Dedé pilota, o pai lê o mapa e conta o que vê. Não encenar o pai dizendo o caminho. Pra quem não gosta de jogar, a mesma partida volta com o Júlio sentado do lado, sem encostar no jogo, perguntando sobre as escolhas. No vídeo 2, o pai não se senta. Ele passa com o cesto de roupa, olha uma rodada, espera o carro parar, diz “Repara na placa azul” e sai de cena. O Dedé descobre sozinho e vai contar. Mostrar o ponto em que ele soltou o botão, nas três tentativas. O jogo do dinossauro é de quem não entende nada de jogo: a pista é uma pergunta. No vídeo 3, o pai não aparece durante o jogo. As telas do trem dos carimbos são de verdade, e quem orienta é o jogo. O pai volta no fim do dia, com interesse. O relato do André é experiência da família da Helena. Diante de um contato estranho, a primeira reação do pai decide se o filho vai contar de novo.
+
+O vídeo 4 não traz um quarto jeito. Ele é o terceiro, pra quem quer ir além: a parte do adulto continua vindo antes, só que, em vez de escolher um jogo, ele monta um com o assunto do filho. É convite, nunca obrigação. Quem não quiser escolhe um jogo pronto, e a fala diz que ajuda do mesmo jeito. Mostrar primeiro o resultado, com o Dedé reconhecendo o avião dele, e só depois a tela em que o Júlio montou. Os três jogos exercitam coisas diferentes: descobrir uma regra (raciocínio), planejar um caminho e corrigir (funções executivas) e falar de um sentimento. O jogo da Nina não resolve a raiva. Ele abre a conversa, e quem ajuda o Dedé é o pai. O vídeo ensina por si: que assunto usar, o que exercitar e que tamanho de desafio escolher. O passo a passo de criar do zero fica pra um curso próprio. A chamada da atividade e o gancho da aula 6 ficam no fim deste vídeo.
 
 ### Aula 6. Os três jeitos numa conversa
 

@@ -9,6 +9,7 @@ Jogar junto ou observar de perto, dar uma pista mesmo sem entender do jogo e esc
 | 1. Você pilota e eu leio o mapa | Entrar no jogo como parceiro do filho, ou sentar do lado e perguntar sobre as decisões dele. |
 | 2. Repara na placa azul | Dar uma pista entre uma rodada e outra, mesmo sem entender do jogo, e depois ouvir como o filho resolveu. |
 | 3. Um jogo que já ajuda | Escolher um jogo que orienta, fazer a primeira vez junto, acompanhar de longe e conversar depois com interesse. |
+| 4. Um jogo com a cara dele | Montar, se quiser, um jogo simples com o assunto do filho e a habilidade que ele precisa praticar, e jogar junto na primeira vez. |
 
 ### Uma rodada do seu lado
 

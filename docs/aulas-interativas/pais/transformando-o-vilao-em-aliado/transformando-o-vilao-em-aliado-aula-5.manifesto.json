@@ -17,6 +17,10 @@
       "plannedVideo": "Título: Um jogo que já ajuda\n\nEscolher um jogo que orienta, fazer a primeira vez junto, acompanhar de longe e conversar depois com interesse. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-5.roteiro.md, parte 3."
     },
     {
+      "key": "video-a5-montar",
+      "plannedVideo": "Título: Um jogo com a cara dele\n\nMontar, se quiser, um jogo simples com o assunto do filho e a habilidade que ele precisa praticar, e jogar junto na primeira vez. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-5.roteiro.md, parte 4."
+    },
+    {
       "key": "pratica-a5",
       "content": {
         "kind": "interactive",
@@ -86,13 +90,27 @@
       "title": "Um jogo que já ajuda",
       "objective": "Escolher um jogo que orienta, fazer a primeira vez junto, acompanhar de longe e conversar depois com interesse.",
       "intent": "explanation",
-      "blockKeys": ["video-a5-vinculo", "pratica-a5", "plano-a5", "resumo-a5"],
+      "blockKeys": ["video-a5-vinculo"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
         "blockIds": ["video-a5-vinculo"]
+      }
+    },
+    {
+      "key": "montar",
+      "title": "Um jogo com a cara dele",
+      "objective": "Montar, se quiser, um jogo simples com o assunto do filho e a habilidade que ele precisa praticar, e jogar junto na primeira vez.",
+      "intent": "explanation",
+      "blockKeys": ["video-a5-montar", "pratica-a5", "plano-a5", "resumo-a5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a5-montar"]
       }
     }
   ],

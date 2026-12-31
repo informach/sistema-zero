@@ -154,6 +154,34 @@
 
 [long pause]
 
+[curious] Pai! Esse jogo tem o meu avião! Quem fez isso?
+
+[long pause]
+
+[thoughtful] Você?!
+
+[long pause]
+
+[thoughtful] Mala numa caixa, mochila na outra. Fácil!
+
+[long pause]
+
+[thoughtful] Ué... Ficaram a mala grande e a mochila pequena. Ah! É o tamanho!
+
+[long pause]
+
+[thoughtful] Joguei o tênis longe, e a raiva continuou. Igualzinho comigo, pai.
+
+[long pause]
+
+[thoughtful] Contar pra você.
+
+[long pause]
+
+[thoughtful] Pai, agora eu vou fazer um pra você! E vai ser bem difícil!
+
+[long pause]
+
 [curious] Pai, me ajuda a ensinar a vó?
 
 [long pause]

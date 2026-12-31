@@ -277,4 +277,52 @@ w@m E sabe como você percebe que deu certo? Quando ele te procura pra contar um
 >Fechamento|Os três jeitos num jogo|coracao|Helena
 w@m Agora olha os três jeitos juntos. No jogo do avião, o Júlio ficou ali, de copiloto. Na corrida, ele deixou uma pista e foi guardar a roupa. No trem, quem orientou foi o próprio jogo, e a conversa ficou pra depois.|O mapa do voo, a placa azul e o vagão, uma cena por vez.
 c@m O primeiro pede mais de você. O segundo, um minutinho. O terceiro, quase nada na hora. Nos três, quem decide é o seu filho.|As três cenas lado a lado, da que pede mais tempo à que pede menos.
+e@m E dá pra ir um pouquinho além, se você quiser. Esse jogo que orienta pode ter a cara do seu filho. É isso que a gente vai ver agora.|O trem dos carimbos dá lugar a um avião desenhado à mão. Encerrar em Helena.
+## Um jogo com a cara dele|Montar, se quiser, um jogo simples com o assunto do filho e a habilidade que ele precisa praticar, e jogar junto na primeira vez.|sala|controle
+>Situação|Esse avião é meu!|aviao|Dedé
+i@c Sábado de manhã, o Dedé pega o tablet e encontra um jogo que ele nunca viu.|Dedé no sofá, com o tablet. Júlio na mesa, fingindo que lê.
+d@p Pai! Esse jogo tem o meu avião! Quem fez isso?|Dedé levanta o tablet, de olhos arregalados.
+j@p Fui eu.|Júlio segura o riso.
+d@p Você?!|Dedé olha para o pai e para a tela.
+j@p Eu mesmo! E tem uma regra secreta aí. Quero ver você descobrir.|Júlio se levanta e vai para o sofá.
+>Explicação|O jogo pode ter a cara dele?|busca|Helena
+w@m No terceiro jeito, quem orienta é o jogo. Só que, às vezes, você procura, procura, e não acha nenhum com o assunto do seu filho. Foi o que aconteceu com o Júlio.|Júlio à noite, na mesa, passando por vários jogos no tablet.
+c@m Aí, se você quiser, dá pra montar um. E continua sendo o terceiro jeito, porque a sua parte vem antes. Na hora de jogar, quem orienta é o jogo que você deixou pronto.|Duas cenas, uma por vez. Júlio na mesa à noite. Dedé jogando de manhã.
+>Exemplo|O jogo que o Júlio montou|familia-logo|Dedé
+e@m Existem lugares em que você mesmo monta o jogo. Olha esse aqui.|Mostrar só a marca do aplicativo da família, inteira, por dois segundos. Depois, a tela em que se monta o jogo. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.
+i@d O Júlio nunca tinha feito um jogo na vida. Aqui, ele foi encaixando blocos, como peça de montar.|Tela real em que se monta o jogo. Os blocos de um lado e o jogo pronto do outro.
+i@d Num bloco, ele escolheu o cenário. No outro, pôs o avião que o Dedé desenhou. E, mais embaixo, a regra.|Tela real. Aproximar de cada bloco na ordem da fala.
+i@d No jogo, o avião vai levar mala e mochila, grande e pequena. Tem duas caixas pra separar tudo, e o jogo não conta qual é a regra.|Tela real do jogo, com as quatro etiquetas e as duas caixas vazias.
+?5@d Que regra você testaria primeiro?|Manter as caixas vazias. Não indicar a regra.
+>Resposta|Duas ficaram, duas voltaram|familia-logo|Dedé
+d@p Mala numa caixa, mochila na outra. Fácil!|Tela real. As malas na caixa A e as mochilas na caixa B.
+c@d Olha o que o jogo fez. Duas ficaram e duas voltaram pra ele. E não contou por quê.|Tela real. A mala pequena e a mochila grande de volta, com o recado do jogo.
+d@p Ué... Ficaram a mala grande e a mochila pequena. Ah! É o tamanho!|Tela real. Dedé olha o que ficou em cada caixa.
+p@d Grande de um lado, pequena do outro. Ele testou uma ideia, viu que não servia e trocou por outra. Isso é raciocínio, e quem puxou foi um jogo que o pai dele fez.|Tela real. As quatro etiquetas nas caixas certas.
+>Exemplo|Três paredes e um tesouro|familia-logo|Dedé
+i@d Dá pra exercitar outras coisas também. Nesse aqui, o robô precisa chegar no tesouro. Só que tem parede no meio, e a criança monta o caminho inteiro antes de ele andar.|Tela real do robô, com três setas escolhidas.
+c@d Bateu na parede? O robô volta pro começo, e ela pensa de novo por onde ir.|Tela real. O robô de volta à largada, com o recado do jogo.
+p@d Aí ele chega. Planejar, testar e corrigir, tudo num jogo que você montou.|Tela real. O robô no tesouro.
+>Exemplo|A corrida da Nina|familia-logo|Dedé
+w@d E esse aqui é o que eu acho mais bonito. Naquela semana, o Dedé perdeu a final do campeonato e chegou em casa com uma raiva enorme. Aí o Júlio montou a história da Nina, uma gatinha que também perdeu.|Tela real da história, com a cena da corrida e as duas escolhas.
+d@p Joguei o tênis longe, e a raiva continuou. Igualzinho comigo, pai.|Tela real. A consequência da escolha aparece no alto.
+j@p E o que te ajudou naquele dia?|Júlio sentado ao lado do Dedé, olhando para ele.
+d@p Contar pra você.|Dedé encosta no ombro do pai. Tela real da cena em que a Nina conta o que sentiu.
+>Explicação|O jogo resolve a raiva?|coracao|Helena
+w@m O jogo não resolve a raiva de ninguém, e nem é pra isso. Só que, às vezes, é mais fácil falar da Nina do que falar da gente. E, falando dela, o Dedé falou dele.|Júlio e Dedé conversam no sofá. O tablet já está de lado.
+>Passo a passo|Por onde eu começo?|busca|Helena
+i@m Se te deu vontade, são três escolhas. A primeira é o assunto. Avião, gato, futebol, o que seu filho adora. É por isso que ele vai querer jogar.|Avião, gato e bola, um por vez.
+i@m A segunda é o que você quer que ele exercite. Pode ser planejar, descobrir uma regra ou conversar sobre um sentimento. Escolhe uma coisa só.|O robô, as duas caixas e a Nina, um por vez.
+i@m A terceira é o tamanho do desafio. Começa fácil, pra ele conseguir. Se ficou fácil demais, na próxima vez você põe mais uma parede no caminho do robô.|O mesmo caminho do robô, primeiro com poucas paredes e depois com mais uma.
+c@m E, antes de entregar pra ele, joga uma vez até o fim. Erra de propósito e olha se o jogo ajuda a pensar.|Júlio joga sozinho, à noite, e erra a primeira tentativa.
+>Impasse|E se montar jogo não é pra mim?|relogio|Helena
+w@m “Mas, Helena, eu não levo jeito pra isso.” Aqui no curso mesmo você já consegue montar um bem simples, só escolhendo o assunto e o desafio. E, se não quiser, tá tudo certo. Escolher um jogo que já existe ajuda do mesmo jeito.|Helena fala com o responsável, com leveza.
+>Aplicação|Agora é a vez dele|jogar|Dedé
+i@m Na primeira vez, vocês jogam juntos. Depois, ele joga sozinho e você acompanha de longe, como a gente viu com o trem.|Júlio e Dedé no sofá. Depois, Júlio de longe.
+d@p Pai, agora eu vou fazer um pra você! E vai ser bem difícil!|Dedé abraça o tablet, com cara de quem já teve uma ideia.
+w@m E deixa ele fazer. Pra montar um jogo pra outra pessoa, ele precisa pensar no que ela já sabe, no que vai achar difícil e em como ajudar. Com um filho adolescente, você já pode começar por aqui. Ele monta, e quem joga é você.|Dedé mexe no jogo. Um filho mais velho mostra ao adulto um jogo que ele criou.
+>Fechamento|Montar um jogo pro seu filho, em poucas palavras|estrela|Helena
+p@m Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.|Rever o avião do Dedé dentro do jogo.
+c@m A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio. A parte dele é jogar, errar, descobrir e, se quiser, mudar o jogo todo.|O adulto monta. O filho joga e depois muda a regra.
+w@m E sabe como você percebe que deu certo? Quando ele termina e fala “Faz mais um?”|Helena sorri.
 e@m E quando a própria conversa acontece pela tela? Na próxima aula, a gente vai voltar ao aniversário da avó do Dedé. Agora, faça a atividade “Uma rodada do seu lado”.|Retomar o bolo e voltar a Helena. Encerrar no convite à prática.

@@ -21,7 +21,7 @@ clips=load(here/'cenas.json')['clipes']
 direction=load(root/'art/aulas/direcao'/f'{slug}.json')
 assert direction['papel']=='pais' and direction['curso']==slug
 lookup={c['clipe']:c for c in direction['clipes']}
-assert len(lookup)==len(clips)==28
+assert len(lookup)==len(clips)==29
 assert list(lookup)==[c['clipe'] for c in clips]
 assert sum('zappy' in c['elenco'] for c in clips)==0
 for filename,body in lotes(clips).items():
@@ -41,10 +41,10 @@ for n in range(1,11):
     assert edition['pausaEntrePartes']['alvoDeEdicaoSegundos']==3
     marks=[m for c in cs for m in c['marcos']]
     assert not any(c['transicoes'] for c in cs)
-    assert len(marks)==[13,14,27,30,31,29,32,29,30,27][n-1] and marks[-1]['funcao']=='Fechamento'
+    assert len(marks)==[13,14,27,30,42,29,32,29,30,27][n-1] and marks[-1]['funcao']=='Fechamento'
     assert all(mark['texto'] and 'segundos' not in mark and 'tipo' not in mark for mark in marks)
     assert not re.search('(?:Transição|Faixa) “',story+script)
-    assert len(cs)==(2 if n<=2 else 3)
+    assert len(cs)==(2 if n<=2 else 4 if n==5 else 3)
     assert any(e.get('pose')=='falando' and e['alvo']=='julio' for c in cs for e in c['eventos'])
     assert not re.search(r'cadê todo mundo|sete dias|resgatar|ativar|assinatura|comprar o curso',script,re.I)
     blocks={b['key']:b for b in m['blocks']}
@@ -157,7 +157,7 @@ for n in range(1,11):
         assert 'o que você põe no pé' in texts[1].lower() and 'essa mesma ideia funciona fora da tela' in texts[1].lower()
     if n>=4:
         # Cada parte é um vídeo inteiro: diz a ideia, a parte de cada um e como saber se deu certo.
-        assert len(sections)==len(texts)==3
+        assert len(sections)==len(texts)==(4 if n==5 else 3)
         for texto in texts:
             assert all(texto.count(x)==1 for x in ['Então, guarda assim.','A sua parte é','A parte dele é','E sabe como você percebe que']),(n,texto[:80])
         # A fala chama para a atividade pelo nome e não explica como ela funciona.
@@ -169,9 +169,9 @@ for n in range(1,11):
         # Um jeito por vídeo, do que mais pede do adulto ao que menos pede. O exemplo do aplicativo só entra no terceiro.
         baixos=[t.casefold() for t in texts]
         assert 'fazer junto' in baixos[0] and 'o segundo jeito é dar uma pista e esperar' in baixos[1] and 'o terceiro jeito' in baixos[2],n
-        assert 'o segundo jeito' not in baixos[0] and 'o terceiro jeito' not in baixos[0]+baixos[1],n
+        assert 'o segundo jeito' not in baixos[0]+''.join(baixos[3:]) and 'o terceiro jeito' not in baixos[0]+baixos[1],n
         assert 'plataformas' not in baixos[0]+baixos[1],n
-        assert [any(mark['arte']=='kids-logo' for mark in c['marcos']) for c in cs]==[False,False,True],n
+        assert [any(mark['arte']=='kids-logo' for mark in c['marcos']) for c in cs]==[False,False,True]+[False]*(len(cs)-3),n
         # No terceiro, o adulto acompanha de longe e puxa o assunto depois. Com o pequeno, continua por perto.
         assert all(x in baixos[2] for x in ['de longe','no fim do dia ou no fim de semana','pequeno','por perto','os três jeitos juntos']),n
         assert re.search('na primeira (vez|aula)',baixos[2]) and 'júlio' in baixos[2],n
@@ -182,6 +182,14 @@ for n in range(1,11):
     if n==5:
         assert 'não gosta de jogar' in texts[0].lower() and 'não entendo nada de jogo' in texts[1].lower()
         assert all(x in practice['activity']['html'] for x in ['Criar um jogo','Tentar de cabeça','Quero ver o quadro'])
+        # O quarto vídeo completa o terceiro jeito. Montar um jogo é um convite, e escolher um pronto vale do mesmo jeito.
+        montar=baixos[3]
+        assert all(x in montar for x in ['continua sendo o terceiro jeito','se você quiser','existem lugares em que você mesmo monta o jogo','aqui no curso mesmo você já consegue montar um bem simples','escolher um jogo que já existe ajuda do mesmo jeito','o jogo não resolve a raiva','na primeira vez, vocês jogam juntos'])
+        assert not re.search(r'\b(papel|estúdio|família|plataformas?|código|programar)\b',montar)
+        # A marca do lugar em que o adulto monta o jogo só aparece aqui.
+        assert [any(mark['arte']=='familia-logo' for mark in c['marcos']) for c in cs]==[False,False,False,True]
+    else:
+        assert not any(mark['arte']=='familia-logo' for c in cs for mark in c['marcos']),n
     if n==10:
         assert 'Quanto consigo acompanhar' in practice['activity']['html']
     assert not re.search(r'página (cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|dezesseis|dezessete|dezoito) ',fala),n
@@ -194,7 +202,7 @@ for n in range(1,11):
       ['toalha','memória de trabalho','na escola','controle inibitório','regulação emocional','flexibilidade cognitiva','criatividade','funções executivas','planejamento','o que entrou em ação','primeira parte desta aula','toalha certa','organizar o pensamento','cabana','filma','apaga','empurrei a cadeira','quer ver antes de apagar','pontinha','dos dois lados','deu certo','hipótese','lógica','fez o teste','celular','o que mudou foi o uso','funções executivas e o raciocínio','vida inteira','precisam ser exercitadas','planejar','resolver problemas','aliada','interesses do seu filho','recursos da tecnologia','na próxima aula'],
       ['três jeitos','mesmo desafio','fazer junto','grama','bandeirinha','com o dedo','escolheu a peça','planejamento','fazer por ele','qual você acha que é','foi ele que descobriu','dar uma pista','um minutinho','qual dessas','bandeirinha','já era a resposta','flexibilidade','chinelos','a primeira pista','contar até dez','ah, já sei','sem entregar a resposta','dias corridos','dois de montar estrada','peça certa já vem marcada','o próprio jogo','o que eu quero ajudar meu filho a desenvolver','existem aplicativos feitos pra isso','a casa que tem o sino','que seta você trocaria','outra ordem de setas','joga uma rodada','o que seu filho precisa descobrir','o que acontece quando ele erra','quando ele pede ajuda','um filho adolescente','na primeira vez, faz junto','não tá dando conta','seguir sozinho','a sua parte é acompanhar','me mostra como você fez','até no meio da brincadeira','vira uma aliada','assistindo, jogando, se comunicando, pesquisando ou criando','três jeitos de ajudar'],
       ['três jeitos de ajudar','parar e voltar','avião','dois motores','lembrar e comparar','fez junto','volta um pouquinho','não cabe ali','argumentar','então, guarda assim','dar uma pista e esperar','esconde alguma coisa','fica de olho nele','como é que você descobriu','interpretação','como foi o desenho','me conta se eu acertei','então, guarda assim','explicar o que entendeu','terceiro jeito','agora me explica','curiosidade do mundo','assunto da escola','saquinhos de cor','essa parte eu não sei','as próprias palavras','emenda um vídeo no outro','logo em seguida, vem a atividade','explicar uma coisa da aula','então, guarda assim','explicar o que entendeu','os três jeitos juntos','assiste comigo'],
-      ['três jeitos de ajudar com um vídeo','você não precisa saber jogar','o primeiro é o que pede mais','um minutinho','fazer junto','copiloto','chuva forte','combustível','planejamento','vira pra lá','deixa ele te ensinar','não gosta de jogar','senta do lado','por que você foi por ali','um filho adolescente','então, guarda assim','vem, copiloto','o segundo jeito é dar uma pista','placa azul','como é que você descobriu','flexibilidade','me dá aqui que eu passo','eu não entendo nada de jogo','bem antes de você cair','uma pergunta','chorando de raiva','então, guarda assim','já sei o que eu vou fazer','o terceiro jeito','um que orienta','existem plataformas com jogos assim','carimbo','quantas voltas enchem todos','quem orientou foi o jogo','idade indicada','na primeira vez, joga junto','acompanhar de longe','no fim do dia ou no fim de semana','falava pouco','meu número','ainda bem que você me contou','não apaga a conversa','cento e noventa','disque cem','então, guarda assim','os três jeitos juntos','uma rodada do seu lado'],
+      ['três jeitos de ajudar com um vídeo','você não precisa saber jogar','o primeiro é o que pede mais','um minutinho','fazer junto','copiloto','chuva forte','combustível','planejamento','vira pra lá','deixa ele te ensinar','não gosta de jogar','senta do lado','por que você foi por ali','um filho adolescente','então, guarda assim','vem, copiloto','o segundo jeito é dar uma pista','placa azul','como é que você descobriu','flexibilidade','me dá aqui que eu passo','eu não entendo nada de jogo','bem antes de você cair','uma pergunta','chorando de raiva','então, guarda assim','já sei o que eu vou fazer','o terceiro jeito','um que orienta','existem plataformas com jogos assim','carimbo','quantas voltas enchem todos','quem orientou foi o jogo','idade indicada','na primeira vez, joga junto','acompanhar de longe','no fim do dia ou no fim de semana','falava pouco','meu número','ainda bem que você me contou','não apaga a conversa','cento e noventa','disque cem','então, guarda assim','os três jeitos juntos','esse jogo tem o meu avião','continua sendo o terceiro jeito','você mesmo monta o jogo','é o tamanho','o robô precisa chegar no tesouro','uma gatinha que também perdeu','contar pra você','são três escolhas','aqui no curso mesmo','agora eu vou fazer um pra você','então, guarda assim','faz mais um','uma rodada do seu lado'],
       ['conversa pela tela','o que essa pessoa ainda não sabe','o primeiro jeito é fazer junto','avião de papel','esse pedacinho','o canto de cima','emprestou as mãos','organizar as ideias','dá aqui, filho','primeiro, escolhe com ele uma pessoa','se esconde quando a câmera liga','quem não gosta de câmera é você','um filho mais velho','então, guarda assim','deixa eu explicar de outro jeito','o segundo jeito é dar uma pista','não vou','cheias de espuma','como se você fosse o léo','controle inibitório','escreve assim','eu não entendo nada','escuta esse áudio','foi boa','um filho adolescente','então, guarda assim','o terceiro jeito','mandou, já foi','existem plataformas com atividades assim','todo mundo','gente de fora também vê','eu tiro ele da foto','desconhecido do outro lado','na primeira vez, faz com ele','com os pequenos','acompanhar de longe','no fim do dia ou no fim de semana','então, guarda assim','os três jeitos juntos','quem tá do outro lado'],
       ['resposta não falta','o primeiro jeito é fazer junto','melhor pra quê','que palavras a gente escreve','testar os nossos','três vezes cada um','flexibilidade cognitiva','não sei, vamos ver','devolve a pergunta','sem cabeça nenhuma','gelo derrete','um filho mais velho','então, guarda assim','o segundo jeito é dar uma pista','vende moldes','foi até onde','ele só jogou um','pensamento crítico','eu não entendo nada','quem tá dizendo isso','dinossauro vivo','isso é mentira','a inteligência artificial fez tudo','do seu jeito','um filho adolescente','então, guarda assim','o terceiro jeito','existem plataformas com atividades assim','tucano e ninho','tucano e comida','arara','enciclopédia pra criança','me dá uma pista','a máquina erra','idade mínima','na primeira vez, pesquisa com ele','acompanhar de longe','no fim do dia ou no fim de semana','então, guarda assim','os três jeitos juntos','dá pra concluir isso'],
       ['ainda não existia','o primeiro jeito é fazer junto','o ajudante','fazer esse gato sumir','apareceu a minha mão','me avisa quando parar','planejar, testar e tentar de novo','como você quer','nem precisa ir pra internet','não leva jeito nenhum','assustar os grandões','muito melhor do que você','então, guarda assim','o segundo jeito é dar uma pista','dois portões','brigadeiro','mostra pra sua irmã','pelo laranja','do lado da árvore','ficou lindo','um pedido de verdade','nunca viu na vida','quatro por vinte e cinco','um filho adolescente','então, guarda assim','o terceiro jeito','ia sair igualzinho','com antena','entra num jogo','três coisas','igualzinho ao da aula','na primeira vez, senta com ele','acompanhar de longe','no fim do dia ou no fim de semana','então, guarda assim','os três jeitos juntos','faça a atividade ateliê de ideias'],
@@ -241,4 +249,4 @@ assert not re.search('[–—]',leitura)
 assert 'Guardar na ficha' not in leitura
 for n in range(3,10):
     assert f'](index.html#{n})' in leitura and f'](index.html#plano-{n})' in leitura
-print('10 aulas, 28 clipes, 10 práticas opcionais e 10 registros do plano. Fala, âncoras, direção, lotes, critérios e certificado conferidos.')
+print('10 aulas, 29 clipes, 10 práticas opcionais e 10 registros do plano. Fala, âncoras, direção, lotes, critérios e certificado conferidos.')

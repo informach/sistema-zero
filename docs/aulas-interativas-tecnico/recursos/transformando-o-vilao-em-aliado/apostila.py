@@ -187,8 +187,9 @@ class Apostila:
         if t=='fotos':
             return f'<div class="fotos {b.get("colunas","tres")}">'+''.join(f'<figure>{self.tela(k,a)}<figcaption><b>{tx(a)}</b>{tx(c)}</figcaption></figure>' for k,a,c in b['itens'])+'</div>'
         if t=='marca':
-            logo=ROOT/'packages/community-kids/public/marca/sistema-zero-kids-horizontal-fundo-claro.svg'
-            return f'<img class="marca-do-app" src="{dados("image/svg+xml",logo.read_bytes())}" alt="Sistema Zero Kids">'
+            familia=b.get('qual')=='familia'
+            logo=ROOT/('packages/familia/public/marca/sistema-zero-familia-horizontal-fundo-claro.svg' if familia else 'packages/community-kids/public/marca/sistema-zero-kids-horizontal-fundo-claro.svg')
+            return f'<img class="marca-do-app" src="{dados("image/svg+xml",logo.read_bytes())}" alt="Sistema Zero {"Família" if familia else "Kids"}">'
         if t=='pergunta':
             sim,nao=b.get('rotulos',['Bom sinal','Procure outra'])
             return ''.join(f'<div class="pergunta"><b>{tx(q)}</b><div><p class="sim"><strong>{sim}</strong>{tx(s)}</p><p class="nao"><strong>{nao}</strong>{tx(n)}</p></div></div>' for q,s,n in b['itens'])

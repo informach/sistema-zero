@@ -48,7 +48,7 @@
       }
     ],
     "fields": [],
-    "letra": 18
+    "letra": 16.8
   },
   {
     "id": "cap1",
@@ -2468,7 +2468,8 @@
       "vai": [
         "Como jogar junto, mesmo se você não gosta de jogar",
         "Como dar uma pista sem entender do jogo",
-        "Como escolher um jogo que já orienta e acompanhar de longe"
+        "Como escolher um jogo que já orienta e acompanhar de longe",
+        "Como montar, se você quiser, um jogo com a cara do seu filho"
       ]
     },
     "fields": []
@@ -3102,78 +3103,6 @@
     "letra": 15.6
   },
   {
-    "id": "c5-montar",
-    "n": 5,
-    "title": "E se você montar um jogo pra ele?",
-    "lead": "Pode ser no papel, com tampinhas, ou num site de montar joguinho. Você não precisa saber programar.",
-    "blocos": [
-      {
-        "t": "titulo",
-        "texto": "Quantas faltam pra dez?"
-      },
-      {
-        "t": "comparar",
-        "lados": [
-          {
-            "selo": "Sete estrelas em dez espaços",
-            "texto": "Ele conta os espaços vazios ou pensa “Sete e mais quanto dá dez?”",
-            "desenho": "quadrodez"
-          },
-          {
-            "selo": "Sobrou uma!",
-            "texto": "Ele pôs quatro. Ninguém precisou dizer que tava errado. Ele viu e tenta de novo.",
-            "desenho": "sobrou",
-            "bom": true
-          }
-        ]
-      },
-      {
-        "t": "passos",
-        "itens": [
-          [
-            "coracao",
-            "Comece pelo assunto dele",
-            "Dinossauro, futebol, boneca. O jogo pode ser simples. O assunto é que chama."
-          ],
-          [
-            "estrela",
-            "Escolha uma coisa só pra treinar",
-            "Completar dez, ler palavras curtas, lembrar uma ordem."
-          ],
-          [
-            "volta",
-            "Deixe o resultado aparecer",
-            "Sobrou, faltou, não encaixou. Ele percebe sozinho e muda."
-          ]
-        ]
-      },
-      {
-        "t": "titulo",
-        "texto": "Uma ideia pra cada idade"
-      },
-      {
-        "t": "tabela",
-        "cab": ["Idade", "O jogo"],
-        "linhas": [
-          ["Até 6 anos", "Dar três frutas pra cada bicho."],
-          ["7 a 10 anos", "Um caça-palavras com os nomes do time."],
-          [
-            "11 anos ou mais",
-            "Perguntas sobre a série preferida dele, pra ele responder e depois inventar outras."
-          ]
-        ]
-      },
-      {
-        "t": "dica",
-        "titulo": "O jogo cresce junto com ele",
-        "texto": "Hoje ele conta espaço por espaço. Daqui a um tempo, responde de cabeça.",
-        "icone": "estrela"
-      }
-    ],
-    "fields": [],
-    "letra": 16.2
-  },
-  {
     "id": "c5-antes",
     "n": 5,
     "title": "Antes de um jogo novo",
@@ -3321,6 +3250,266 @@
     ],
     "fields": [],
     "letra": 17.4
+  },
+  {
+    "id": "c5-montar",
+    "n": 5,
+    "title": "Um jogo com a cara dele",
+    "lead": "Não achou nenhum jogo com o assunto do seu filho? Se você quiser, dá pra montar um. E continua sendo o **terceiro jeito**, porque a sua parte vem antes.",
+    "blocos": [
+      {
+        "t": "titulo",
+        "texto": "Olha como funciona"
+      },
+      {
+        "t": "quadrinhos",
+        "colunas": "dois",
+        "quadros": [
+          {
+            "fundo": "casa",
+            "bonecos": [["julio-espera", 8, 46]],
+            "falas": [],
+            "objeto": ["busca", 74, 26],
+            "legenda": "O Júlio procurou, procurou, e não achou um jogo com o avião do Dedé. Aí, de noite, ele montou um."
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-surpreso", 1, 34], ["julio-feliz", 57, 44]],
+            "falas": [["Dedé", "Pai! Esse jogo tem o meu avião! Quem fez isso?", "e"]],
+            "objeto": ["aviao", 45, 30],
+            "legenda": "No sábado de manhã, o Dedé pega o tablet."
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-surpreso", 1, 34], ["julio-feliz", 57, 44]],
+            "falas": [["Júlio", "Fui eu!", "d"], ["Dedé", "Você?!", "e"]]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-pensa", 1, 34], ["julio-aponta", 48, 54]],
+            "falas": [["Júlio", "E tem uma regra secreta aí. Quero ver você descobrir.", "d"]]
+          }
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Por que ainda é o terceiro jeito?"
+      },
+      {
+        "t": "comparar",
+        "lados": [
+          {
+            "selo": "Antes",
+            "texto": "Você escolhe o assunto, monta o desafio e testa.",
+            "icone": "relogio"
+          },
+          {
+            "selo": "Na hora de jogar",
+            "texto": "Quem orienta é o jogo que você deixou pronto.",
+            "icone": "jogar",
+            "bom": true
+          }
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "Só se você quiser",
+        "texto": "Escolher um jogo que já existe ajuda do mesmo jeito. Veja como na página {pag:c5-olhar}.",
+        "icone": "coracao"
+      }
+    ],
+    "fields": [],
+    "letra": 14
+  },
+  {
+    "id": "c5-montar-exemplo",
+    "n": 5,
+    "title": "O jogo que o Júlio montou",
+    "lead": "Existem lugares em que você mesmo monta o jogo. Neste, é só encaixar os blocos.",
+    "blocos": [
+      {
+        "t": "marca",
+        "qual": "familia"
+      },
+      {
+        "t": "telas",
+        "itens": [
+          [
+            "treino-blocos",
+            "O Júlio monta",
+            "Um bloco põe o cenário. Outro põe o avião que o Dedé desenhou. Mais embaixo, fica a regra."
+          ],
+          ["treino-tentou", "O Dedé testa uma ideia", "Mala numa caixa, mochila na outra."],
+          [
+            "treino-voltou",
+            "O jogo mostra o que aconteceu",
+            "Duas ficaram, duas voltaram. Por quê?"
+          ],
+          ["treino-certo", "O Dedé descobre a regra", "Grande de um lado, pequena do outro."]
+        ]
+      },
+      {
+        "t": "onde",
+        "rotulos": ["O Júlio", "O jogo", "O Dedé"],
+        "itens": [
+          "Escolheu o assunto, a regra e o tamanho do desafio.",
+          "Mostrou o que voltou e deixou tentar de novo.",
+          "Testou, comparou e trocou de ideia. Isso é **raciocínio**."
+        ]
+      },
+      {
+        "t": "helena",
+        "texto": "O Júlio nunca tinha feito um jogo na vida. Começou por um bem pequeno, com duas caixas e quatro etiquetas.",
+        "pose": "helena-feliz"
+      }
+    ],
+    "fields": [],
+    "letra": 14.2
+  },
+  {
+    "id": "c5-montar-ideias",
+    "n": 5,
+    "title": "O que o seu jogo pode exercitar?",
+    "curto": "O que dá pra exercitar",
+    "lead": "Escolha uma coisa só de cada vez. Estes três jogos foram montados com os mesmos blocos.",
+    "blocos": [
+      {
+        "t": "fotos",
+        "colunas": "tres",
+        "itens": [
+          ["treino-aviao", "Descobrir uma regra", "Ele testa, olha o que voltou e muda de ideia."],
+          [
+            "treino-robo-parou",
+            "Planejar um caminho",
+            "O robô bateu na parede. Por onde ele vai agora?"
+          ],
+          [
+            "treino-nina-tenis",
+            "Falar de um sentimento",
+            "A Nina perdeu a corrida. O que ela faz com a raiva?"
+          ]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Quando o jogo puxa a conversa"
+      },
+      {
+        "t": "quadrinhos",
+        "colunas": "dois",
+        "quadros": [
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-triste", 1, 34], ["julio-ouve", 52, 48]],
+            "falas": [
+              ["Dedé", "Joguei o tênis longe, e a raiva continuou. Igualzinho comigo, pai.", "e"]
+            ],
+            "legenda": "O Dedé perdeu a final do campeonato. Aí o Júlio montou a história da Nina, que também perdeu."
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-feliz", 1, 34], ["julio-cuida", 57, 44]],
+            "falas": [
+              ["Júlio", "E o que te ajudou naquele dia?", "d"],
+              ["Dedé", "Contar pra você.", "e"]
+            ],
+            "objeto": ["coracao", 46, 22]
+          }
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "O jogo só abre a porta",
+        "texto": "Ele não resolve a raiva de ninguém, e nem é pra isso. Só que, às vezes, é mais fácil falar da Nina do que falar da gente.",
+        "icone": "coracao"
+      },
+      {
+        "t": "titulo",
+        "texto": "Uma ideia pra cada idade"
+      },
+      {
+        "t": "tabela",
+        "cab": ["Idade", "O jogo"],
+        "linhas": [
+          ["Até 6 anos", "Separar bicho grande e bicho pequeno, com você do lado."],
+          ["7 a 10 anos", "Levar o robô até o tesouro, com uma parede a mais a cada vez."],
+          [
+            "11 anos ou mais",
+            "Uma história em que ele escolhe o que o personagem faz e vê no que dá. A próxima, quem monta é ele."
+          ]
+        ]
+      }
+    ],
+    "fields": [],
+    "letra": 14.2
+  },
+  {
+    "id": "c5-montar-casa",
+    "n": 5,
+    "title": "Montar um jogo na sua casa",
+    "curto": "Montar na sua casa",
+    "lead": "São três escolhas e um teste. Pode ser bem simples.",
+    "blocos": [
+      {
+        "t": "passos",
+        "itens": [
+          [
+            "coracao",
+            "O assunto",
+            "Avião, gato, futebol, o que o seu filho adora. É por isso que ele vai querer jogar."
+          ],
+          [
+            "busca",
+            "O que ele vai exercitar",
+            "Planejar, descobrir uma regra ou conversar sobre um sentimento. Uma coisa só."
+          ],
+          [
+            "volta",
+            "O tamanho do desafio",
+            "Comece fácil, pra ele conseguir. Ficou fácil demais? Na próxima vez, ponha mais uma parede."
+          ],
+          [
+            "jogar",
+            "O teste",
+            "Jogue uma vez até o fim. Erre de propósito e olhe se o jogo ajuda a pensar."
+          ]
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "Dá pra começar aqui no curso",
+        "texto": "Na atividade “Uma rodada do seu lado”, escolha **Criar um jogo**. Você escolhe o assunto e o desafio, e a partida fica pronta.",
+        "icone": "tablet"
+      },
+      {
+        "t": "titulo",
+        "texto": "E depois de pronto?"
+      },
+      {
+        "t": "onde",
+        "rotulos": ["Na primeira vez", "Nas outras", "Quando ele quiser"],
+        "itens": [
+          "Joguem juntos.",
+          "Ele joga sozinho e você acompanha de longe.",
+          "Ele monta um pra você. Aí, quem joga é você."
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "Com um filho adolescente",
+        "texto": "Dá pra começar pelo fim. Ele monta e você testa. Pra fazer um jogo pra outra pessoa, ele precisa pensar no que ela já sabe e no que vai achar difícil.",
+        "icone": "fala"
+      },
+      {
+        "t": "guarda",
+        "texto": "Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.",
+        "sua": "Escolher o assunto, o que ele vai exercitar e o tamanho do desafio.",
+        "dele": "Jogar, errar, descobrir e, se quiser, mudar o jogo todo.",
+        "sinal": "Deu certo quando ele termina e fala “Faz mais um?”"
+      }
+    ],
+    "fields": [],
+    "letra": 14.8
   },
   {
     "id": "cap6",
