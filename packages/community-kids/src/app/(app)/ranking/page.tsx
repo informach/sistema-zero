@@ -3,6 +3,7 @@ import { readScoreboard } from '@sistemazero/member-shell/lib/scoreboard'
 import { redirect } from 'next/navigation'
 import { RankingELiga } from '@/components/kids/espaco/ranking'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
+import { rankingShownFor } from '@/lib/gamification-label'
 import { SITUACAO } from '@/lib/situacao-do-placar'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
 import type { LeagueMeView } from '@/lib/types'
@@ -22,16 +23,21 @@ export default async function RankingPage() {
   if (!session) redirect('/login')
   if (!session.activeProfile) redirect('/perfis')
 
-  const [leagueRes, studioRes, gamRes, unlocksRes] = await Promise.all([
-    getLeagueReadonly().catch(() => null),
+  const [studioRes, gamRes, unlocksRes] = await Promise.all([
     // Reutilizar as leituras do menu nesta requisição. O cartão de XP do Mural
     // ainda exige acesso ao Estúdio livre e as ferramentas da faixa.
     checkCreativeToolsAccessReadonly().catch(() => null),
     getGamificationReadonly({ purpose: 'required' }).catch(() => null),
     getStudioUnlocksReadonly().catch(() => null),
   ])
-  const liga = readScoreboard<LeagueMeView>(leagueRes)
   const gamification = gamRes?.status === 200 ? gamRes.body : null
+  // A faixa e o controle da família já vieram com o menu. Não consultar a
+  // liga desligada, nem transformar essa escolha em erro de carregamento.
+  const liga = gamification?.rankingNotInPlan
+    ? { state: 'not-in-plan' as const }
+    : !rankingShownFor(gamification)
+      ? { state: 'hidden-by-parent' as const }
+      : readScoreboard<LeagueMeView>(await getLeagueReadonly().catch(() => null))
   const quadro = rankingFrame({
     viewerId: session.id,
     ranking: null,
