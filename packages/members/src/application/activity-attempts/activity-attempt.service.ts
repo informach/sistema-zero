@@ -109,7 +109,7 @@ import {
 type AccessReader = {
   decide(input: LearnerAccessDecisionRequest, dispatch?: 'map_read'): Promise<AccessDecision>
 }
-type Library = Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>
+type Library = Pick<DrizzleActivityLibraryRepository, 'pinnedRevision' | 'revisionExecution'>
 /** A transação da operação da criança (a mesma que `inLearnerOperation` entrega). */
 type AttemptTx = Parameters<
   Parameters<DrizzleActivityAttemptRepository['inLearnerOperation']>[5]
@@ -421,8 +421,9 @@ export class ActivityAttemptService {
     const attempt = await this.deps.repository.findAttempt(attemptId)
     if (!attempt || attempt.profileId !== learner.profileId) throw attemptErrors.notFound()
     if (isOpenAttemptState(attempt.state)) {
-      const pinned = await this.deps.library.pinnedRevision(attempt.revisionId)
-      if (pinned?.revision.withdrawal?.blocksExecution) {
+      const execution = await this.deps.library.revisionExecution(attempt.revisionId)
+      if (!execution) throw new ActivityAccessDeniedError()
+      if (execution.blocksExecution) {
         await this.deps.repository.blockWithdrawnAttempt(
           learner,
           this.deps.library,

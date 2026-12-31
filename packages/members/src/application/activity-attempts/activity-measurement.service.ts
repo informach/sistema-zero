@@ -1,3 +1,4 @@
+import { setTimeout as delay } from 'node:timers/promises'
 import {
   ACTIVITY_MEASUREMENT_REPORT_DAYS,
   type ActivityMeasurementReport,
@@ -6,8 +7,10 @@ import {
 } from '@sistemazero/core/activity-attempts'
 import { ValidationError } from '@sistemazero/core/errors'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { ActivityAccessUnavailableError } from '../../domain/activity-library/errors'
 import { measurementCounters } from '../../domain/activity-measurements/measurements'
 import { localDateSaoPaulo } from '../../domain/gamification/gamification'
+import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { ActivityMeasurementRepository } from '../../domain/ports/activity-measurement-repository.port'
 import type { ActivityAttemptService, ActivityLearnerInput } from './activity-attempt.service'
 
@@ -29,10 +32,27 @@ export class ActivityMeasurementService {
     input: ActivityLearnerInput,
     attemptId: string,
     raw: unknown,
+    signal?: AbortSignal,
   ): Promise<ActivityMeasurementsReceipt> {
     const parsed = ActivityMeasurementsCommandSchema.safeParse(raw)
     if (!parsed.success) throw new ValidationError('Medição inválida para esta atividade.')
-    const current = await this.deps.attempts.readForMeasurement(input, attemptId)
+    // Só a leitura pode ser repetida. Depois de chamar add, até um erro de confirmação
+    // pode corresponder a contadores já somados pelo banco.
+    const read = () => this.deps.attempts.readForMeasurement(input, attemptId)
+    signal?.throwIfAborted()
+    const current = await read().catch(async (error) => {
+      if (
+        !(
+          error instanceof LearningIdentityUnavailableError ||
+          error instanceof ActivityAccessUnavailableError
+        )
+      )
+        throw error
+      await delay(350, undefined, { signal })
+      signal?.throwIfAborted()
+      return read()
+    })
+    signal?.throwIfAborted()
     const counters = measurementCounters(current.view, parsed.data, this.deps.clock())
     await this.deps.repository.add(current, counters)
     current.learner.assertCurrent()

@@ -340,12 +340,14 @@ test('frame SSR novo aposenta página anterior mesmo quando a resposta antiga ch
     league: { ...league, band: ranking.band },
   })
   const placar = (quadro: typeof oldFrame) => (
-    <RankingELiga
-      key={quadro.key}
-      liga={{ situacao: 'ok', dados: quadro.league }}
-      mes={{ situacao: 'ok', dados: quadro.ranking }}
-      podePublicar={false}
-    />
+    <ComRota>
+      <RankingELiga
+        key={quadro.key}
+        liga={{ situacao: 'ok', dados: quadro.league }}
+        mes={{ situacao: 'ok', dados: quadro.ranking }}
+        podePublicar={false}
+      />
+    </ComRota>
   )
   const view = renderNaFaixa('construtor')(placar(oldFrame))
   verOMes()
@@ -375,4 +377,73 @@ test('frame SSR novo aposenta página anterior mesmo quando a resposta antiga ch
   await waitFor(() => expect(screen.queryByText('Projeto de adulto') !== null).toBe(true))
   expect(screen.queryByText('Resposta antiga') === null).toBe(true)
   expect(screen.queryByText('Bia') === null).toBe(true)
+})
+
+function telaComMesSobDemanda() {
+  return renderNaFaixa('explorador')(
+    <ComRota>
+      <RankingELiga liga={lido({ ...league, band: 'explorador' })} podePublicar={false} />
+    </ComRota>,
+  )
+}
+
+test('abrir a liga dispensa o mês e trocar de aba reaproveita o resultado', async () => {
+  const buscar = mock(async () => Response.json(ranking))
+  globalThis.fetch = Object.assign(buscar, originalFetch)
+  telaComMesSobDemanda()
+  expect(buscar).not.toHaveBeenCalled()
+  verOMes()
+  expect(screen.getByText('Buscando o ranking do mês…')).toBeTruthy()
+  await screen.findByText('Lia (você)')
+  fireEvent.click(screen.getByRole('tab', { name: 'Minha liga' }))
+  verOMes()
+  expect(buscar).toHaveBeenCalledTimes(1)
+})
+
+test('o mês de outra faixa não entra junto da liga', async () => {
+  globalThis.fetch = Object.assign(
+    mock(async () => Response.json({ ...ranking, band: 'inventor' })),
+    originalFetch,
+  )
+  telaComMesSobDemanda()
+  verOMes()
+  await screen.findByText('O ranking não veio agora')
+  expect(some('Lia (você)')).toBe(true)
+})
+
+test('o mês respeita a mudança de permissão da família e recolhe os dois placares', async () => {
+  globalThis.fetch = Object.assign(
+    mock(async () =>
+      Response.json({ error: { code: 'RANKING_HIDDEN_BY_PARENT' } }, { status: 403 }),
+    ),
+    originalFetch,
+  )
+  telaComMesSobDemanda()
+  verOMes()
+  await screen.findByText('O ranking está desligado agora')
+  expect(screen.queryByRole('tab')).toBeNull()
+})
+
+test('a liga temporariamente fora do ar tenta uma vez e mantém o mês disponível', async () => {
+  const refresh = mock(() => {})
+  const { AppRouterContext } = await import(
+    'next/dist/shared/lib/app-router-context.shared-runtime'
+  )
+  renderNaFaixa('explorador')(
+    <AppRouterContext.Provider value={{ refresh } as never}>
+      <RankingELiga
+        liga={lido<LeagueMeView>(null)}
+        tentarLiga
+        mes={lido(ranking)}
+        podePublicar={false}
+      />
+    </AppRouterContext.Provider>,
+  )
+  expect(screen.getByText(/Sua liga está demorando/)).toBeTruthy()
+  verOMes()
+  expect(screen.getByText('Lia (você)')).toBeTruthy()
+  expect(refresh).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('tab', { name: 'Minha liga' }))
+  await screen.findByText('O ranking não veio agora', {}, { timeout: 3200 })
+  expect(refresh).toHaveBeenCalledTimes(1)
 })

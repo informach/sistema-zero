@@ -87,6 +87,7 @@ async function fixture(handle?: (command: TurtleNativeCommand) => Promise<Turtle
   }
   return {
     ...data,
+    host,
     owner,
     commands,
     errors,
@@ -152,6 +153,28 @@ test('o vínculo vira a pose do Actor (pixels do centro, y para baixo) só depoi
       },
     ])
     expect(data.commands.map((item) => item.op)).toEqual(['prepare', 'capture', 'bind-player'])
+    expect(data.errors).toEqual([])
+  } finally {
+    await data.close()
+  }
+})
+
+test('o dono diz uma vez ao Pygame Zero que a sala mudou o que o programa lê', async () => {
+  const data = await fixture()
+  try {
+    // Antes da sala e do quadro confirmarem, nada muda para o programa.
+    expect(data.owner.native.changed()).toBe(false)
+    await data.confirmRoom()
+    await data.owner.ready
+    expect(data.owner.native.changed()).toBe(false)
+    const counter = () => JSON.parse(data.owner.backend.query('shared_value', '["counter"]')).value
+    expect(data.host.pushState(data.command('update', [7, 0]))).toBe(true)
+    for (let wait = 0; wait < 200 && counter() !== 7; wait++) await Bun.sleep(5)
+    expect(counter()).toBe(7)
+    expect(data.owner.native.changed()).toBe(true)
+    expect(data.owner.native.changed()).toBe(false)
+    data.owner.dispose()
+    expect(data.owner.native.changed()).toBe(false)
     expect(data.errors).toEqual([])
   } finally {
     await data.close()

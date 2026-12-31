@@ -1339,7 +1339,25 @@ esperam com `polling: 'raf'` nela dependem disso. Recibo: `docs/qa/multiplayer/M
   imagem dele pelo id do registro; atrasada, vale a aparência da definição. A pose confirmada é
   escrita direto no rect por `multiplayer/pgzero_native.py` (pixels a partir do centro, y para
   baixo); `Actor.__setattr__` trava `pos`/`x`/`y`/`angle`/`anchor` e o rect do Actor vinculado.
-- Mexer em `pgzero/py/pgzero/actor.py` ou `_sz.py` muda o Python da distribuição: rode
+- **O laço redesenha com o que a sala muda** (31/12/2026, recibo
+  `docs/qa/multiplayer/PGZERO-REDESENHO-20261231.md`). O Pygame Zero só chama o `draw()` com
+  `update`, evento com tratador, relógio ou tela nova; um programa sem `update` (o exemplo de
+  referência) deixava parado o que desenhava na pose do Actor. Na partida, a sala também é mudança:
+  `_sz.request_redraw()` marca e o `game.py` consome (`_sz.take_redraw()`) no mesmo quadro. Pedem o
+  vínculo novo e a pose confirmada que MEXE o Actor (`pgzero_native.py`, `claim`/`apply_pose`; a
+  mesma pose não pede, e a comparação só olha números exatos) e, no ponto seguro de cada quadro
+  (`interpreter.py`, `_checkpoint`), o aviso do dono da execução de que a sala mudou o que as
+  consultas leem (jogadores, vez, fim, valores, equipes, rodada e vencedor; o tick sozinho não) ou
+  entregou eventos ao programa: `takeChange()` da sessão do `backend.ts`, exposto como
+  `native.changed()` pelo `turtleWorkerOwner.ts`, que só o `install_pgzero` liga
+  (`_multiplayer_room_changed`/`_multiplayer_redraw`). O `poll` e o `authoring.py` NÃO mudaram: o
+  `autoria.py` do pacote local é cópia exata dele (`gerar.ts --check`). Fora da partida, nada muda.
+  Não ponha `update` vazio em programa de teste para esconder isso. Provas: `pgzero_native_test.py`
+  e `pgzero_installer_test.py` (o laço sem `update`), `module_test.py`, `interpreter_owner_test.py`,
+  `backend.test.ts`, `scripts/tests/python-pgzero-worker-owner.test.ts` e o `circuloNaPose` de
+  `e2e-runtime/python-multiplayer-reference-examples.spec.ts`.
+- Mexer em `pgzero/py/pgzero/actor.py`, `_sz.py`, `game.py`, nos `.py` de `multiplayer/`, no
+  `backend.ts` ou no `turtleWorkerOwner.ts` muda a distribuição Python (release nova): rode
   `pgzero/__tests__/module_test.py` e `multiplayer/__tests__/pgzero_*_test.py` (CPython 3.14.2).
 - A distribuição declara `python-multiplayer-pgzero-v1`; a release só abre o Pygame Zero na partida
   quando a entrada revisada pede `multiplayerPgzero` (`studio-runtime/scripts/python-promotion-plan.ts`).

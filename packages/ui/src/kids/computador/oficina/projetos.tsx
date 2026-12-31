@@ -11,6 +11,7 @@ import { Check, CircleCheck, Factory, TriangleAlert, Truck } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import { Desenho } from '../../icone'
 import type { Icone } from '../../tipos'
+import { CenaDaOficina, temaDoServico } from './cenas'
 import { Carta, Coluna, Combinado, Conta, Grupo, Mesa, type PropsDoQuadro } from './pecas'
 import { FiguraDaOpcao, Prototipo } from './produtos'
 
@@ -97,6 +98,7 @@ export function Fabrica({ dia, partes, rever, resultado, combinado, parada, onEs
       <Coluna>
         <Carta
           titulo="Os dias da encomenda"
+          cena="cadernos"
           ao={`Prazo: dia ${lote.prazo}`}
           className="kz-ofi-dias"
         >
@@ -201,6 +203,7 @@ export function Proposta({ dia, partes, rever, resultado, combinado, parada, onE
       <Coluna>
         <Carta className="kz-ofi-documento">
           <div className="kz-ofi-titulo">
+            <CenaDaOficina tema={temaDoServico(servico.nome)} />
             <div>
               <span>Proposta de serviço</span>
               <h3>{servico.nome}</h3>

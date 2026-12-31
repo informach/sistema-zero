@@ -50,7 +50,7 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
           const t = await new TextureLoader().loadAsync(avatarFileUrl(file))
           t.flipY = false
           t.colorSpace = SRGBColorSpace
-          vida.registrar(() => t.dispose())
+          vida.registrarExclusivo(t)
           return [id, t] as const
         }),
       ),
@@ -59,6 +59,11 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
           const parte = catalogo.parts[id]
           if (!parte) throw Error('Peça de avatar ausente')
           const { scene } = await ler(parte.file)
+          // Aqui cada GLB pertence a esta sessão. O montador do pack
+          // só descarta materiais e esqueletos, pois também atende caches.
+          scene.traverse((o) => {
+            if (o instanceof SkinnedMesh) vida.registrarExclusivo(o.geometry)
+          })
           return { encaixe, scene }
         }),
       ),

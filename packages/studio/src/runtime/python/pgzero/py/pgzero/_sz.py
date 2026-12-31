@@ -33,6 +33,9 @@ _native_motion_guard = None
 _native_draw_guard = None
 # The engine itself moving a bound Actor (a new image keeps the confirmed pose).
 _native_internal = 0
+# The room changed what the game shows (a confirmed pose, a value it reads, a room event): like an
+# input event, the game loop calls draw() in this frame (Pygame Zero draws only on a change).
+_redraw = [False]
 _decoder = None
 _root = '.'
 
@@ -107,6 +110,7 @@ def configure(transport, decoder, root, *, checkpoint=None, mission=None, native
     _root = root
     _mission_checkpoint = checkpoint
     _observe_actors = checkpoint is not None if mission is None else bool(mission)
+    _redraw[0] = False
     if native is None:
         _native_motion_guard = _native_draw_guard = None
     else:
@@ -115,6 +119,18 @@ def configure(transport, decoder, root, *, checkpoint=None, mission=None, native
             raise RuntimeError('O motor não recebeu o dono das referências desta partida.')
         _native_motion_guard = native.guard_local_motion
         _native_draw_guard = native.suppresses_draw
+
+
+def request_redraw():
+    """The room changed something the game may draw: the next frame calls draw()."""
+    _redraw[0] = True
+
+
+def take_redraw():
+    """Whether the room asked for a redraw since the last call (the game loop asks once a frame)."""
+    requested = _redraw[0]
+    _redraw[0] = False
+    return requested
 
 
 def project_path(path):

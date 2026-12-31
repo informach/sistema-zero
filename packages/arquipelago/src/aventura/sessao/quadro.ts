@@ -70,6 +70,7 @@ export function prepararLeitura(
   function limpar() {
     botoes.length = 0
     entradas.limpar()
+    controle.suspenderGiro()
     comandos.joy[0] = comandos.joy[1] = 0
     mov.tapJump = false
   }

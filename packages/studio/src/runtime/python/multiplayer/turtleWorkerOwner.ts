@@ -400,6 +400,14 @@ export function preparePythonNativeWorkerOwner(
         }
         return stringify(result)
       },
+      /**
+       * Whether the room changed what the program reads (or delivered events to it) since the
+       * last call. The Pygame Zero loop draws again with it; the other engines draw every frame.
+       */
+      changed(): boolean {
+        if (closed || !admitted) return false
+        return prepared.takeChange()
+      },
       status(): string {
         const bindings: object[] = []
         setPrototype(bindings, null)

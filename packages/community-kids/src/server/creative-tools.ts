@@ -34,7 +34,9 @@ export interface KidsCreativeTool {
 export const getCreativeTools = cache(async () => {
   const [access, gamification, session] = await Promise.all([
     checkCreativeToolsAccessReadonly().catch(() => null),
-    getGamificationReadonly({ withRanking: true }).catch(() => null),
+    // A faixa e as capacidades são obrigatórias. O placar mensal é opcional
+    // e só é consultado ao abrir o menu, nunca para decidir acesso.
+    getGamificationReadonly({ purpose: 'required' }).catch(() => null),
     getSession(),
   ])
   const body = gamification?.status === 200 ? gamification.body : null

@@ -15,7 +15,7 @@ export const dynamic = 'force-dynamic'
 /** Dias seguidos e férias, do Explorador em diante. Escondidos pela família, não existem. */
 export default async function DiasPage() {
   const { session } = await exigirMeuEspaco()
-  const gam = await getGamificationReadonly({ withRanking: true }).catch(() => null)
+  const gam = await getGamificationReadonly({ purpose: 'required' }).catch(() => null)
   const gamification = gam?.status === 200 ? (gam.body ?? null) : null
   if (gamification && !parentShowsStreak(gamification)) redirect('/perfil')
   if (!gamification)

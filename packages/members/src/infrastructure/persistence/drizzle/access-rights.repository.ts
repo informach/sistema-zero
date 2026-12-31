@@ -6,7 +6,7 @@ import {
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { Logger } from '@sistemazero/core/logging'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, eq, inArray, isNotNull, or, sql } from 'drizzle-orm'
+import { and, eq, inArray, or, sql } from 'drizzle-orm'
 import {
   type AccessSelection,
   AccessSelectionSchema,
@@ -383,6 +383,13 @@ async function readGrantEvidenceBatchRows(
   beforeSql: () => Promise<void> = async () => {},
 ) {
   if (!profileIds.length) return []
+  // Encontrar os pares pelos índices de beneficiário e de alocação, sem cruzar
+  // todos os perfis com todas as concessões. A fonte só pode ter um titular:
+  // perfil direto OU família/instituição, com uma alocação ativa por perfil.
+  const targets = sql.join(
+    profileIds.map((id) => sql`${id}::uuid`),
+    sql`, `,
+  )
   const targetProfile = sql<string>`grant_targets.profile_id`
   await beforeSql()
   const rows = await executor
@@ -403,11 +410,17 @@ async function readGrantEvidenceBatchRows(
     })
     .from(accessGrants)
     .innerJoin(
-      sql`(select unnest(array[${sql.join(
-        profileIds.map((id) => sql`${id}::uuid`),
-        sql`, `,
-      )}]::uuid[]) as profile_id) grant_targets`,
-      sql`true`,
+      sql`(
+        select g.id as grant_id, g.beneficiary_id as profile_id
+        from ${accessGrants} g
+        where g.beneficiary_kind = 'profile' and g.beneficiary_id in (${targets})
+        union all
+        select g.id, a.profile_id
+        from ${profileAllocations} a
+        join ${accessGrants} g on g.source_kind = a.source_kind and g.source_id = a.source_id
+        where a.state = 'active' and a.profile_id in (${targets})
+      ) grant_targets`,
+      sql`grant_targets.grant_id = ${accessGrants.id}`,
     )
     .innerJoin(
       accessGrantSources,
@@ -441,13 +454,6 @@ async function readGrantEvidenceBatchRows(
                 (resource) => sql`${accessGrants.resource} = ${resource}::jsonb`,
               ),
             ),
-        or(
-          and(
-            eq(accessGrants.beneficiaryKind, 'profile'),
-            eq(accessGrants.beneficiaryId, targetProfile),
-          ),
-          isNotNull(profileAllocations.id),
-        ),
         or(
           eq(accessGrants.sourceVersion, accessGrantSources.version),
           eq(accessGrantSources.state, 'revoked'),

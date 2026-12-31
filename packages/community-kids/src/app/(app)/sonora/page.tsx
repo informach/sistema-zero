@@ -20,7 +20,7 @@ export default async function SonoraPage({
   if (!session) redirect('/login/aluno')
   if (!session.activeProfile || isReadonlyImpersonation(session)) redirect('/perfis')
   const [gam, acesso, { musica }] = await Promise.all([
-    getGamificationReadonly({ withRanking: true }).catch(() => null),
+    getGamificationReadonly({ purpose: 'required' }).catch(() => null),
     checkCreativeToolsAccessReadonly().catch(() => null),
     searchParams,
   ])

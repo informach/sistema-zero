@@ -114,7 +114,6 @@ export function prepararExecucao(
       string,
       ReturnType<typeof import('../recursos/acervo').montarGeometrias>
     > = {},
-    mapImages: HTMLCanvasElement[] = [],
     scene = new T.Scene(),
     cam = new T.PerspectiveCamera(
       parametrosDasIlhas.camera.campoVerticalGraus,
@@ -642,7 +641,7 @@ export function prepararExecucao(
     island,
     livre,
     livro,
-    mapImages,
+    imagemDoMapa: (i) => visao.mapasDoTerreno[i]!.image,
     mov,
     offset,
     opts,
@@ -754,7 +753,10 @@ export function prepararExecucao(
           solid,
           solids: colisao.solids,
           shadows,
-          mapImages,
+          prepararMapa(textura) {
+            visao.mapasDoTerreno.push(textura)
+            visao.renderer.initTexture(textura)
+          },
           mesh,
           ground: visao.ground,
           world: colisao.world,

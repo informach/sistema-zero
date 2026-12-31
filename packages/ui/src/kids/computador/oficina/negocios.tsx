@@ -142,7 +142,11 @@ export function CopoCircular({
   return (
     <Mesa quadro="copos">
       <Coluna>
-        <Carta titulo="Quantas pessoas alugam em cada preço" className="kz-ofi-procura">
+        <Carta
+          cena="copos"
+          titulo="Quantas pessoas alugam em cada preço"
+          className="kz-ofi-procura"
+        >
           <p>{evento.publico} visitantes. Toque numa barra para usar o preço.</p>
           <div
             className="kz-ofi-barras"

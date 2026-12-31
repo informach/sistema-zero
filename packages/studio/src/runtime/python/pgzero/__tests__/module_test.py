@@ -676,6 +676,32 @@ def on_music_end():
         with self.assertRaises(KeyError):
             self.run_game("ICON = 'nao_existe'", 1)
 
+    def test_without_update_draw_runs_only_on_a_change_and_on_a_room_request(self):
+        # Pygame Zero 1.2.1: no update(), no event, no clock: the screen stays (keep). A change
+        # the multiplayer room confirmed asks for one frame, like an input event.
+        sent = []
+        browser = self.browser
+
+        def limited(header, payload):
+            if len(sent) == 5:
+                raise SystemExit
+            sent.append(json.loads(header)['keep'])
+            if len(sent) == 3:
+                # What the room confirmed while frame 3 was exchanged is drawn in frame 4.
+                self.sz.request_redraw()
+            return browser(header, payload)
+
+        from pgzero import runner
+        module = types.ModuleType('__main__')
+        module.__file__ = os.path.join(self.root, 'main.py')
+        runner.prepare_mod(module)
+        exec("def draw():\n    screen.draw.filled_circle((10, 10), 3, 'red')\n", module.__dict__)
+        self.sz.configure(limited, None, self.root)
+        with self.assertRaises(SystemExit):
+            runner.run_mod(module)
+        self.assertEqual(sent, [True, False, True, False, True])
+        self.assertFalse(self.sz.take_redraw())
+
     def test_drawing_in_update_reaches_the_browser(self):
         self.run_game('''
 def update():

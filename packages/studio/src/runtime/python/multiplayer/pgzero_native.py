@@ -50,7 +50,9 @@ class PgzeroNativeReferences:
     The owner supplies the actual installed Pygame Zero modules before author code. Capturing
     exposes no Python object to JavaScript, paints no replica and authorizes no play. Pygame
     Zero draws in immediate mode: the bound Actor leaves the child's frame through the engine's
-    own draw guard, and the match layer shows its image at the confirmed pose.
+    own draw guard, and the match layer shows its image at the confirmed pose. Pygame Zero calls
+    draw() only when something may have changed, so a new claim or a confirmed pose that moves
+    the Actor asks the game loop for a frame (what the child draws at the pose follows it).
     """
     def __init__(self, engine):
         for key, value in engine._definition:
@@ -75,6 +77,8 @@ class PgzeroNativeReferences:
         if previous is not None or len(self._claimed) >= self._binding_limit:
             raise ValueError('Este Actor não pode receber outro vínculo da partida.')
         self._claimed[identifier] = reference
+        # The Actor leaves the child's drawing from now on: the screen must be drawn again.
+        self._request_redraw()
 
     def release(self, reference):
         # Cleanup must work even when the Actor changed its image or was collected.
@@ -186,11 +190,20 @@ class PgzeroNativeReferences:
         if type(rect_data) is not dict:
             raise ValueError(_STALE)
         center_x, center_y = width / 2 + x, height / 2 + y
+        left, top = center_x - rotated[0], center_y - rotated[1]
+        before = (data.get('_angle'), rect_data.get('x'), rect_data.get('y'),
+                  rect_data.get('w'), rect_data.get('h'))
+        # Exact numbers only: a value the author planted never runs its own __ne__ here.
+        moved = any(type(old) not in (int, float) or old != new
+                    for old, new in zip(before, (angle, left, top, size_w, size_h)))
         data['_angle'] = angle
         data['_surf'] = surface
         data['_anchor'] = (rotated[0], rotated[1])
         rect_data['w'], rect_data['h'] = size_w, size_h
-        rect_data['x'], rect_data['y'] = center_x - rotated[0], center_y - rotated[1]
+        rect_data['x'], rect_data['y'] = left, top
+        if moved:
+            # Like an input event: Pygame Zero calls draw() again, with the Actor at the pose.
+            self._request_redraw()
 
 
 class PgzeroNativeEngine:
@@ -219,6 +232,8 @@ class PgzeroNativeEngine:
         self._surface_id = _slot(self._surface, '_id')
         self._surface_path = _slot(self._surface, '_path')
         self._rotate = sz_module.rotate
+        # The game loop's own request, captured before author code (no author callable runs).
+        self._request_redraw = sz_module.request_redraw
         # The registry object itself (path -> id), not whatever the module attribute names later.
         self._registered = sz_module._images.ids
         self._max_images = sz_module.MAX_IMAGES

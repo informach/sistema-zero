@@ -1,6 +1,9 @@
 import 'server-only'
+import { familyStudioAdmin } from '@sistemazero/core/studio/session-access'
+import { STUDIO_UNRELEASED_EXTENSION_IDS } from '@sistemazero/core/studio/unreleased-extensions'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
+import { fullStudioTools } from '@sistemazero/member-shell/server/studio-team-preview'
 import {
   canShowJavaScriptCreation,
   canShowPythonCreation,
@@ -11,25 +14,28 @@ import { getSession } from './session'
 import { shell } from './shell-context'
 
 export const getCreativeToolsState = cache(async () => {
-  const [session, access, progress, unlocks] = await Promise.all([
-    getSession(),
+  const sessionPromise = getSession()
+  const [session, access, progress, blocks] = await Promise.all([
+    sessionPromise,
     shell.members.checkCreativeToolsAccessReadonly().catch(() => null),
     shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
-    shell.members.getStudioUnlocksReadonly().catch(() => null),
+    sessionPromise.then(async (user) => {
+      if (user && familyStudioAdmin(user)) return []
+      const unlocks = await shell.members.getStudioUnlocksReadonly().catch(() => null)
+      return unlocks?.status === 200 ? unlocks.body?.blocks : null
+    }),
   ])
   // A apresentação e as capacidades de estudo seguem Realizador, inclusive para a equipe.
   const tools = progress?.status === 200 ? learnerTools(progress.body) : null
-  if (
-    !session ||
-    access?.status !== 200 ||
-    !access.body ||
-    !tools ||
-    unlocks?.status !== 200 ||
-    !unlocks.body
-  )
+  if (!session || access?.status !== 200 || !access.body || !tools || !blocks)
     return { kind: 'unavailable' as const }
   if (isReadonlyImpersonation(session)) return { kind: 'readonly' as const }
-  const tier = studioTierFromTools(tools, unlocks.body.blocks)
+  const studioAdmin = familyStudioAdmin(session)
+  const tier = studioTierFromTools(studioAdmin ? fullStudioTools(tools) : tools, blocks)
+  if (studioAdmin)
+    tier.allowedExtensions = tier.allowedExtensions.filter(
+      (id) => !STUDIO_UNRELEASED_EXTENSION_IDS.includes(id),
+    )
   return {
     kind: 'ready' as const,
     session,
@@ -38,8 +44,9 @@ export const getCreativeToolsState = cache(async () => {
     creationSource: access.body.creationSource,
     tools,
     tier,
-    showPythonCreation: canShowPythonCreation(session.role, unlocks.body.blocks),
-    showJavaScriptCreation: canShowJavaScriptCreation(session.role, unlocks.body.blocks),
+    studioAdmin,
+    showPythonCreation: studioAdmin || canShowPythonCreation(session.role, blocks),
+    showJavaScriptCreation: studioAdmin || canShowJavaScriptCreation(session.role, blocks),
     studioAvailable:
       access.body.access['estudio-completo'] === true && tier.freeStudio && tier.hasPalette,
   }
