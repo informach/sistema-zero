@@ -593,10 +593,25 @@ const bandas = [
           }
           try {
             await seq('map place:2 parque estacao:barco')
-            await ate('w', () => dial.getByText('Entrar no barco').waitFor({ timeout: 30000 }))
-            // O casco é uma parada estável no raso. Ao atravessar a outra
-            // margem correndo, o texto pode mudar entre consultas do navegador.
-            await dial.getByText('Água rasa').waitFor({ timeout: 30000 })
+            // O avatar atravessa o raso e pode chegar à profundidade de nado
+            // antes de soltar a tecla. Observe a passagem, não apenas o último quadro.
+            const raso = await dial.evaluateHandle((el) => {
+              const estado = {
+                passou: false,
+                observer: new MutationObserver(() => {
+                  if (el.textContent.includes('Água rasa')) estado.passou = true
+                }),
+              }
+              estado.observer.observe(el, { childList: true, subtree: true, characterData: true })
+              return estado
+            })
+            try {
+              await ate('w', () => dial.getByText('Entrar no barco').waitFor({ timeout: 30000 }))
+              assert.ok(await raso.evaluate((e) => e.passou), 'O painel não registrou a água rasa')
+            } finally {
+              await raso.evaluate((e) => e.observer.disconnect())
+              await raso.dispose()
+            }
             await click('embarcar')
             await quadros()
             await click('exitride')
