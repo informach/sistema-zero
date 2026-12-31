@@ -104,11 +104,11 @@ export function material(t: Theme, age: number) {
     subject = a + who
   const teenager = age >= 13
   const waiting = [
-    ['Combina um aviso', 'Pede ajuda pra saber a hora', 'Espera olhando a porta'],
+    ['Combina um aviso', 'Pede ajuda', 'Olha o relógio'],
     [
       'O aviso toca e dá tempo de voltar.',
       'Alguém mostra quanto falta. Ainda dá pra fazer outra coisa.',
-      'Cada minuto parece comprido. Uma pessoa chega pra conversar.',
+      'Cada minuto parece comprido. Dá pra escolher outra coisa enquanto espera.',
     ],
   ]
   const loss = [
@@ -133,13 +133,13 @@ export function material(t: Theme, age: number) {
         ' perguntou no grupo a que horas começa ' +
         event +
         '. A mensagem ficou sem resposta.'
-      : subject + ' chegou pra ver ' + event + '. A fila parou. Quando chega a vez?',
+      : subject + ' ' + t.stories[0],
     teenager
       ? 'No jogo online sobre ' + event + ', o time de ' + who + ' ficou fora da final.'
-      : 'No jogo de memória sobre ' + event + ', ' + who + ' viu a outra dupla ganhar.',
+      : subject + ' ' + t.stories[1],
     teenager
       ? 'Convidaram ' + who + ' pra apresentar um vídeo sobre ' + event + '. É a primeira vez.'
-      : 'Hoje tem ' + event + '. ' + who + ' hesitou na entrada.',
+      : subject + ' ' + t.stories[2],
   ]
   const stories = [waiting, loss, newThing].map(([options, outcomes], i) => ({
     text: descriptions[i]!,

@@ -1,4 +1,4 @@
-import { defaultTitle, gameTool, type Tool, tools } from '@sistemazero/core/course-tools'
+import { defaultTitle, games, gameTool, type Tool, tools } from '@sistemazero/core/course-tools'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import {
   PathnameContext,
@@ -9,6 +9,8 @@ import { CommunityFrame } from '../../src/components/community/community-frame'
 import { PageBody } from '../../src/components/community/page'
 import { CursoView } from '../../src/components/familia/aprender/cursos/curso-view'
 import { CreateGame } from '../../src/components/familia/course-tools/create-game'
+import { definition } from '../../src/components/familia/course-tools/definition'
+import { TrainingFrame } from '../../src/components/familia/course-tools/frame'
 import { cursoDataDeExemplo } from './aprender-cursos-exemplo'
 
 const MARIANA = '66666666-aaaa-4666-8666-666666666666'
@@ -69,6 +71,20 @@ if (count >= 0) {
   data.course.subtitle = null
 }
 function Fixture() {
+  const id = games.find((id) => id === new URLSearchParams(location.search).get('board'))
+  if (id) {
+    const preview = definition(
+      { game: id, age: 15, answer: 2, version: 1, seed: 15, topic: 6 },
+      'Mariana',
+      'Theo',
+      'preview',
+    )
+    return (
+      <div style={{ width: '100vw', height: '100dvh' }}>
+        <TrainingFrame definition={preview} />
+      </div>
+    )
+  }
   return (
     <AppRouterContext.Provider value={router as never}>
       <PathnameContext.Provider value={pathname}>

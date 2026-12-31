@@ -16,7 +16,12 @@
     "emotion": "ninaBrava",
     "event": "um passeio com a Nina",
     "actions": ["abre o portão", "segue o novelo", "chega à almofada"],
-    "find": "gatoFora"
+    "find": "gatoFora",
+    "stories": [
+      "espera a largada da corrida. A chuva ainda não parou.",
+      "cruza a linha atrás do cachorro por um bigode.",
+      "vai correr com outros bichos pela primeira vez."
+    ]
   },
   {
     "key": "dino",
@@ -35,7 +40,12 @@
     "emotion": "dino",
     "event": "a busca pelo ninho",
     "actions": ["acha uma pegada", "segue o rastro", "encontra o ninho"],
-    "find": "ovo"
+    "find": "ovo",
+    "stories": [
+      "cuida do ninho. A casca rachou, mas o filhote demora.",
+      "chega ao ninho depois da outra equipe na caça às pegadas.",
+      "vai mostrar o ninho a um grupo novo."
+    ]
   },
   {
     "key": "oceano",
@@ -54,7 +64,12 @@
     "emotion": "guia0",
     "event": "o passeio de barco",
     "actions": ["veste o colete", "sobe no barco", "avista o farol"],
-    "find": "barco"
+    "find": "barco",
+    "stories": [
+      "aguarda o barco. A maré ainda está baixa.",
+      "fica em segundo no jogo das conchas.",
+      "vai olhar o fundo do mar com uma máscara pela primeira vez."
+    ]
   },
   {
     "key": "planta",
@@ -73,7 +88,12 @@
     "emotion": "guia3",
     "event": "o plantio de girassóis",
     "actions": ["põe terra no pote", "planta a semente", "rega a terra"],
-    "find": "planta"
+    "find": "planta",
+    "stories": [
+      "olha o vaso todo dia. Cadê o broto?",
+      "vê outra horta ganhar a fita da feira.",
+      "vai replantar uma muda sem saber se vai dar certo."
+    ]
   },
   {
     "key": "inseto",
@@ -92,7 +112,12 @@
     "emotion": "guia1",
     "event": "a visita ao jardim",
     "actions": ["pega a lupa", "olha sob a folha", "descobre um besouro"],
-    "find": "inseto"
+    "find": "inseto",
+    "stories": [
+      "espera a borboleta sair do casulo.",
+      "acha menos joaninhas que a outra dupla no jogo de procurar.",
+      "vai olhar um besouro bem de perto pela primeira vez."
+    ]
   },
   {
     "key": "clima",
@@ -111,7 +136,12 @@
     "emotion": "guia4",
     "event": "a medição da chuva",
     "actions": ["põe o copo na varanda", "espera a chuva parar", "mede a água"],
-    "find": "clima"
+    "find": "clima",
+    "stories": [
+      "quer medir a chuva. A nuvem não sai do lugar.",
+      "fica a um ponto de ganhar o jogo das nuvens.",
+      "vai contar a previsão da semana na frente da turma."
+    ]
   },
   {
     "key": "ambiente",
@@ -130,7 +160,12 @@
     "emotion": "bentoFeliz",
     "event": "a limpeza do parque",
     "actions": ["abre uma sacola", "recolhe as garrafas", "leva tudo pra reciclar"],
-    "find": "ambiente"
+    "find": "ambiente",
+    "stories": [
+      "aguarda a coleta. O caminhão ainda não chegou.",
+      "termina a gincana da reciclagem em segundo lugar.",
+      "vai organizar o primeiro mutirão do parque."
+    ]
   },
   {
     "key": "trofeu",
@@ -149,7 +184,12 @@
     "emotion": "ninaFeliz",
     "event": "o torneio de esportes",
     "actions": ["veste o uniforme", "entra na quadra", "joga a primeira partida"],
-    "find": "trofeu"
+    "find": "trofeu",
+    "stories": [
+      "espera a chamada do time. Já chamaram três outros times.",
+      "vê outro time levantar a taça.",
+      "vai carregar a bandeira na abertura do torneio."
+    ]
   },
   {
     "key": "bola",
@@ -168,7 +208,12 @@
     "emotion": "bola",
     "event": "o treino de chutes",
     "actions": ["amarra a chuteira", "coloca a bola no chão", "chuta pro gol"],
-    "find": "bola"
+    "find": "bola",
+    "stories": [
+      "espera no banco. Quando vai entrar no jogo?",
+      "chuta na trave. O outro time ganha nos pênaltis.",
+      "vai treinar com um time novo."
+    ]
   },
   {
     "key": "futsal",
@@ -187,7 +232,12 @@
     "emotion": "guia2",
     "event": "o jogo de futsal",
     "actions": ["recebe o passe", "dribla na quadra", "toca pra colega"],
-    "find": "futsal"
+    "find": "futsal",
+    "stories": [
+      "espera a quadra secar. Ainda tem uma poça no meio.",
+      "vê o gol da vitória do outro time no último segundo.",
+      "vai jogar no gol pela primeira vez."
+    ]
   },
   {
     "key": "quadra",
@@ -206,7 +256,12 @@
     "emotion": "guia0",
     "event": "o treino de arremessos",
     "actions": ["pega a bola", "mira na cesta", "faz o arremesso"],
-    "find": "quadra"
+    "find": "quadra",
+    "stories": [
+      "espera a vez de arremessar. Ainda há uma fila.",
+      "acerta o aro. Faltou uma cesta pra ganhar.",
+      "vai cobrar um lance livre com todo mundo olhando."
+    ]
   },
   {
     "key": "volei",
@@ -225,7 +280,12 @@
     "emotion": "guia3",
     "event": "a partida de vôlei",
     "actions": ["pega a bola", "levanta o braço", "saca por cima da rede"],
-    "find": "volei"
+    "find": "volei",
+    "stories": [
+      "aguarda a vez de sacar. A rede soltou.",
+      "vê a bola cair no próprio campo no último ponto.",
+      "vai tentar um saque novo na partida."
+    ]
   },
   {
     "key": "luta",
@@ -244,7 +304,12 @@
     "emotion": "guia5",
     "event": "o treino de judô",
     "actions": ["amarra a faixa", "entra no tatame", "cumprimenta a dupla"],
-    "find": "luta"
+    "find": "luta",
+    "stories": [
+      "aguarda a chamada no tatame. A luta anterior continua.",
+      "recebe a medalha de prata. Queria o ouro.",
+      "vai treinar com outra dupla pela primeira vez."
+    ]
   },
   {
     "key": "natacao",
@@ -263,7 +328,12 @@
     "emotion": "guia4",
     "event": "a aula na piscina",
     "actions": ["tira os chinelos", "entra na piscina", "nada até a borda"],
-    "find": "natacao"
+    "find": "natacao",
+    "stories": [
+      "espera a piscina abrir. O treino anterior ainda não acabou.",
+      "toca na borda um instante depois da outra raia.",
+      "vai nadar na raia grande pela primeira vez."
+    ]
   },
   {
     "key": "skate",
@@ -282,7 +352,12 @@
     "emotion": "guia2",
     "event": "a volta de skate",
     "actions": ["ajusta o capacete", "sobe no skate", "desce a rampinha"],
-    "find": "skate"
+    "find": "skate",
+    "stories": [
+      "aguarda a vez na pista. Tem mais cinco na fila.",
+      "fica em segundo no circuito de skate.",
+      "vai experimentar uma rampa nova."
+    ]
   },
   {
     "key": "patins",
@@ -301,7 +376,12 @@
     "emotion": "guia3",
     "event": "a tarde de patins",
     "actions": ["coloca as proteções", "calça os patins", "desliza na pista"],
-    "find": "patins"
+    "find": "patins",
+    "stories": [
+      "espera os patins do tamanho certo ficarem livres.",
+      "passa pelo último cone depois da outra dupla.",
+      "vai patinar sem segurar no corrimão pela primeira vez."
+    ]
   },
   {
     "key": "bicicleta",
@@ -320,7 +400,12 @@
     "emotion": "bentoFeliz",
     "event": "o passeio de bicicleta",
     "actions": ["ajusta o banco", "sobe na bicicleta", "pedala até a praça"],
-    "find": "bicicleta"
+    "find": "bicicleta",
+    "stories": [
+      "aguarda o começo do passeio. Falta encher dois pneus.",
+      "fica em segundo na volta de bicicleta.",
+      "vai pedalar num caminho diferente."
+    ]
   },
   {
     "key": "trilha",
@@ -339,7 +424,12 @@
     "emotion": "ninaFeliz",
     "event": "a caminhada na mata",
     "actions": ["consulta o mapa", "segue a trilha", "chega à cabana"],
-    "find": "trilha"
+    "find": "trilha",
+    "stories": [
+      "espera a turma chegar pra começar a caminhada.",
+      "chega à última pista depois da outra equipe.",
+      "vai guiar a turma na primeira curva."
+    ]
   },
   {
     "key": "danca",
@@ -358,7 +448,12 @@
     "emotion": "guia0",
     "event": "o ensaio de dança",
     "actions": ["liga a música", "faz um giro", "fecha com uma pose"],
-    "find": "danca"
+    "find": "danca",
+    "stories": [
+      "espera a música começar. O som parou.",
+      "vê outra dupla ganhar o festival de dança.",
+      "vai mostrar um passo que acabou de inventar."
+    ]
   },
   {
     "key": "escalada",
@@ -377,7 +472,12 @@
     "emotion": "guia5",
     "event": "a subida na parede de escalada",
     "actions": ["confere a corda", "segura a primeira pedra", "sobe até a marca"],
-    "find": "escalada"
+    "find": "escalada",
+    "stories": [
+      "aguarda a vez na parede de escalada.",
+      "vê outra criança tocar o sino primeiro.",
+      "vai tentar o caminho novo da parede."
+    ]
   },
   {
     "key": "corrida",
@@ -396,7 +496,12 @@
     "emotion": "guia1",
     "event": "a corrida no parque",
     "actions": ["amarra o tênis", "espera o apito", "corre até a chegada"],
-    "find": "corrida"
+    "find": "corrida",
+    "stories": [
+      "espera o sinal da largada. Estão arrumando a pista.",
+      "chega um passo atrás na corrida.",
+      "vai correr o primeiro revezamento."
+    ]
   },
   {
     "key": "musica",
@@ -415,7 +520,12 @@
     "emotion": "guia4",
     "event": "o ensaio da banda",
     "actions": ["afina o instrumento", "conta até quatro", "toca a primeira nota"],
-    "find": "musica"
+    "find": "musica",
+    "stories": [
+      "espera a banda afinar os instrumentos.",
+      "vê a outra banda levar o prêmio do festival.",
+      "vai tocar com a banda pela primeira vez."
+    ]
   },
   {
     "key": "instrumento",
@@ -434,7 +544,12 @@
     "emotion": "bentoFeliz",
     "event": "o solo de violão",
     "actions": ["abre o estojo", "pega o violão", "toca o acorde"],
-    "find": "instrumento"
+    "find": "instrumento",
+    "stories": [
+      "espera a corda nova chegar pra tocar.",
+      "fica em segundo no jogo de reconhecer acordes.",
+      "vai tocar violão na frente da turma."
+    ]
   },
   {
     "key": "canto",
@@ -453,7 +568,12 @@
     "emotion": "guia0",
     "event": "o ensaio de canto",
     "actions": ["ajusta o microfone", "respira fundo", "canta o refrão"],
-    "find": "canto"
+    "find": "canto",
+    "stories": [
+      "espera o microfone funcionar pra cantar.",
+      "ouve outra voz ganhar o concurso.",
+      "vai cantar um trecho sem o grupo."
+    ]
   },
   {
     "key": "palco",
@@ -472,7 +592,12 @@
     "emotion": "guia2",
     "event": "a peça de teatro",
     "actions": ["veste a fantasia", "entra em cena", "diz a primeira fala"],
-    "find": "palco"
+    "find": "palco",
+    "stories": [
+      "espera atrás da cortina. A plateia ainda está entrando.",
+      "vê outra peça ganhar o prêmio da escola.",
+      "vai dizer a primeira fala da peça."
+    ]
   },
   {
     "key": "som",
@@ -491,7 +616,12 @@
     "emotion": "ninaFeliz",
     "event": "a entrevista do podcast",
     "actions": ["liga o gravador", "faz a pergunta", "grava a resposta"],
-    "find": "som"
+    "find": "som",
+    "stories": [
+      "espera a pessoa convidada entrar na chamada.",
+      "vê o podcast de outro grupo vencer por um voto.",
+      "vai entrevistar alguém ao vivo."
+    ]
   },
   {
     "key": "audiolivro",
@@ -510,7 +640,12 @@
     "emotion": "guia1",
     "event": "a gravação do conto",
     "actions": ["abre o livro", "liga o microfone", "lê o começo em voz alta"],
-    "find": "audiolivro"
+    "find": "audiolivro",
+    "stories": [
+      "aguarda o próximo capítulo. A gravação atrasou.",
+      "fica em segundo no jogo das vozes.",
+      "vai gravar a voz de um personagem."
+    ]
   },
   {
     "key": "magica",
@@ -529,7 +664,12 @@
     "emotion": "guia3",
     "event": "o truque das cartas",
     "actions": ["embaralha as cartas", "pede uma escolha", "revela a carta"],
-    "find": "magica"
+    "find": "magica",
+    "stories": [
+      "espera o público sentar. As cartas já estão na mão.",
+      "vê outro truque levar mais votos.",
+      "vai mostrar um truque novo."
+    ]
   },
   {
     "key": "arte",
@@ -548,7 +688,12 @@
     "emotion": "guia5",
     "event": "o desenho do parque",
     "actions": ["pega o papel", "traça o contorno", "colore o desenho"],
-    "find": "arte"
+    "find": "arte",
+    "stories": [
+      "espera pelo único lápis azul da mesa.",
+      "vê outro desenho ganhar a votação da turma.",
+      "vai mostrar um rascunho pra turma."
+    ]
   },
   {
     "key": "pintura",
@@ -567,7 +712,12 @@
     "emotion": "guia0",
     "event": "o ateliê de pintura",
     "actions": ["abre a tinta", "molha o pincel", "pinta uma árvore"],
-    "find": "pintura"
+    "find": "pintura",
+    "stories": [
+      "espera a tinta secar pra pintar por cima.",
+      "vê outra pintura escolhida pra capa.",
+      "vai experimentar tinta num quadro grande."
+    ]
   },
   {
     "key": "artesanato",
@@ -586,7 +736,12 @@
     "emotion": "guia3",
     "event": "a oficina de pulseiras",
     "actions": ["corta o fio", "passa as contas", "dá o nó"],
-    "find": "artesanato"
+    "find": "artesanato",
+    "stories": [
+      "aguarda a vez de usar a caixa de contas.",
+      "fica em segundo no desafio de montar pulseiras.",
+      "vai ensinar a fazer o primeiro nó."
+    ]
   },
   {
     "key": "dobradura",
@@ -605,7 +760,12 @@
     "emotion": "guia2",
     "event": "a oficina de origami",
     "actions": ["escolhe uma folha", "dobra as pontas", "abre as asas do avião"],
-    "find": "dobradura"
+    "find": "dobradura",
+    "stories": [
+      "aguarda mais papel pra terminar o pássaro.",
+      "vê outro avião de papel voar mais longe.",
+      "vai seguir um modelo de dobra que nunca tentou."
+    ]
   },
   {
     "key": "foto",
@@ -624,7 +784,12 @@
     "emotion": "guia4",
     "event": "a sessão de fotos",
     "actions": ["liga a câmera", "enquadra a flor", "tira a foto"],
-    "find": "foto"
+    "find": "foto",
+    "stories": [
+      "espera a luz do sol entrar pela janela.",
+      "vê outra foto escolhida pra exposição.",
+      "vai fotografar um evento pela primeira vez."
+    ]
   },
   {
     "key": "moda",
@@ -643,7 +808,12 @@
     "emotion": "ninaFeliz",
     "event": "o desfile de roupas",
     "actions": ["escolhe o tecido", "faz a roupa", "desfila com a roupa"],
-    "find": "moda"
+    "find": "moda",
+    "stories": [
+      "espera a vez de escolher um tecido.",
+      "vê outro figurino ganhar a votação.",
+      "vai mostrar uma roupa que inventou."
+    ]
   },
   {
     "key": "modelar",
@@ -662,7 +832,12 @@
     "emotion": "bentoFeliz",
     "event": "a mostra de modelos 3D",
     "actions": ["desenha um quadrado", "puxa a face pra cima", "gira o cubo"],
-    "find": "modelar"
+    "find": "modelar",
+    "stories": [
+      "espera a peça endurecer pra pintar.",
+      "vê outra escultura ganhar destaque.",
+      "vai modelar um rosto pela primeira vez."
+    ]
   },
   {
     "key": "jogar",
@@ -681,7 +856,12 @@
     "emotion": "guia5",
     "event": "a partida em dupla",
     "actions": ["liga o controle", "escolhe a fase", "começa a partida"],
-    "find": "jogar"
+    "find": "jogar",
+    "stories": [
+      "espera a vez de pegar o controle.",
+      "chega ao final com um ponto a menos.",
+      "vai entrar numa partida com um grupo novo."
+    ]
   },
   {
     "key": "blocos",
@@ -700,7 +880,12 @@
     "emotion": "guia1",
     "event": "a construção da cidade",
     "actions": ["faz a base", "levanta as paredes", "encaixa o telhado"],
-    "find": "blocos"
+    "find": "blocos",
+    "stories": [
+      "espera a última peça pra fechar o castelo.",
+      "vê a torre da outra dupla ficar mais alta.",
+      "vai montar uma ponte sem modelo."
+    ]
   },
   {
     "key": "robo",
@@ -719,7 +904,12 @@
     "emotion": "guia0",
     "event": "o teste do robô",
     "actions": ["encaixa as rodas", "liga o robô", "testa a primeira curva"],
-    "find": "robo"
+    "find": "robo",
+    "stories": [
+      "aguarda a bateria do robô carregar.",
+      "vê outro robô cruzar a linha primeiro.",
+      "vai testar o robô numa pista nova."
+    ]
   },
   {
     "key": "programar",
@@ -738,7 +928,12 @@
     "emotion": "guia4",
     "event": "a oficina de programação",
     "actions": ["escolhe o personagem", "junta os comandos", "roda o programa"],
-    "find": "programar"
+    "find": "programar",
+    "stories": [
+      "espera o programa abrir. A barra não anda.",
+      "fica a um desafio de vencer a maratona de código.",
+      "vai mostrar um programa que ainda pode travar."
+    ]
   },
   {
     "key": "cartas",
@@ -757,7 +952,12 @@
     "emotion": "guia5",
     "event": "a rodada de cartas",
     "actions": ["embaralha o monte", "distribui as cartas", "vira a primeira"],
-    "find": "cartas"
+    "find": "cartas",
+    "stories": [
+      "espera a vez de comprar uma carta.",
+      "fica com uma carta quando a outra dupla bate.",
+      "vai jogar com uma regra que acabou de aprender."
+    ]
   },
   {
     "key": "tabuleiro",
@@ -776,7 +976,12 @@
     "emotion": "guia3",
     "event": "a partida de tabuleiro",
     "actions": ["abre o tabuleiro", "escolhe o peão", "anda duas casas"],
-    "find": "tabuleiro"
+    "find": "tabuleiro",
+    "stories": [
+      "espera a próxima jogada. O dado ainda está longe.",
+      "fica uma casa atrás no fim do jogo.",
+      "vai explicar as regras de um jogo novo."
+    ]
   },
   {
     "key": "logica",
@@ -795,7 +1000,12 @@
     "emotion": "ninaFeliz",
     "event": "a caça às pistas",
     "actions": ["lê a charada", "decifra o código", "abre o cofre"],
-    "find": "logica"
+    "find": "logica",
+    "stories": [
+      "aguarda uma pista pra abrir o enigma.",
+      "vê outra equipe decifrar a senha primeiro.",
+      "vai mostrar um jeito diferente de resolver o enigma."
+    ]
   },
   {
     "key": "quadrinhos",
@@ -814,7 +1024,12 @@
     "emotion": "ninaFeliz",
     "event": "a sessão de desenhos",
     "actions": ["desenha o personagem", "muda uma pose", "assiste à animação"],
-    "find": "quadrinhos"
+    "find": "quadrinhos",
+    "stories": [
+      "espera a revista voltar à estante.",
+      "vê outra tirinha vencer por um voto.",
+      "vai ler os balões em voz alta."
+    ]
   },
   {
     "key": "filme",
@@ -833,7 +1048,12 @@
     "emotion": "bentoFeliz",
     "event": "a sessão de cinema",
     "actions": ["mostra o ingresso", "acha o assento", "assiste ao filme"],
-    "find": "filme"
+    "find": "filme",
+    "stories": [
+      "espera a sessão começar. As luzes continuam acesas.",
+      "fica em segundo no jogo de adivinhar filmes.",
+      "vai apresentar um curta que fez."
+    ]
   },
   {
     "key": "serie",
@@ -852,7 +1072,12 @@
     "emotion": "guia2",
     "event": "a estreia da série",
     "actions": ["escolhe o episódio", "dá o play", "assiste à primeira cena"],
-    "find": "serie"
+    "find": "serie",
+    "stories": [
+      "espera pelo último episódio. A estreia mudou de dia.",
+      "fica em segundo no desafio de lembrar cenas.",
+      "vai gravar uma cena da série."
+    ]
   },
   {
     "key": "anime",
@@ -871,7 +1096,12 @@
     "emotion": "guia0",
     "event": "a oficina de animação",
     "actions": ["cria a personagem", "desenha duas poses", "anima o movimento"],
-    "find": "anime"
+    "find": "anime",
+    "stories": [
+      "espera o episódio carregar. A tela travou.",
+      "vê outra equipe ganhar o jogo das personagens.",
+      "vai mostrar um desenho inspirado em anime."
+    ]
   },
   {
     "key": "humor",
@@ -890,7 +1120,12 @@
     "emotion": "guia5",
     "event": "a roda de piadas",
     "actions": ["pede a palavra", "conta a piada", "ouve a risada"],
-    "find": "humor"
+    "find": "humor",
+    "stories": [
+      "espera a vez de contar uma piada.",
+      "vê outra piada ganhar o concurso.",
+      "vai contar uma piada no palco."
+    ]
   },
   {
     "key": "criador",
@@ -909,7 +1144,12 @@
     "emotion": "guia3",
     "event": "a gravação do canal",
     "actions": ["prepara o roteiro", "grava a cena", "assiste à gravação"],
-    "find": "criador"
+    "find": "criador",
+    "stories": [
+      "aguarda o vídeo ficar pronto. Falta pouco.",
+      "vê outro vídeo escolhido pra mostra.",
+      "vai apresentar uma ideia de vídeo ao grupo."
+    ]
   },
   {
     "key": "edicao",
@@ -928,7 +1168,12 @@
     "emotion": "guia4",
     "event": "a montagem do vídeo",
     "actions": ["abre o vídeo", "corta o começo", "salva a nova versão"],
-    "find": "edicao"
+    "find": "edicao",
+    "stories": [
+      "espera terminar a exportação do vídeo.",
+      "vê outra montagem levar o prêmio.",
+      "vai editar o vídeo de toda a turma."
+    ]
   },
   {
     "key": "conto",
@@ -947,7 +1192,12 @@
     "emotion": "guia1",
     "event": "a roda de histórias",
     "actions": ["escolhe um conto", "apresenta a heroína", "conta a aventura"],
-    "find": "conto"
+    "find": "conto",
+    "stories": [
+      "espera chegar a vez de contar o final.",
+      "vê outro final ganhar a votação.",
+      "vai narrar uma história que inventou."
+    ]
   },
   {
     "key": "livro",
@@ -966,7 +1216,12 @@
     "emotion": "ninaFeliz",
     "event": "a visita à biblioteca",
     "actions": ["procura na estante", "pega o livro", "abre a primeira página"],
-    "find": "livro"
+    "find": "livro",
+    "stories": [
+      "aguarda a devolução do último exemplar.",
+      "fica em segundo no jogo de histórias.",
+      "vai abrir a roda de leitura."
+    ]
   },
   {
     "key": "escrita",
@@ -985,7 +1240,12 @@
     "emotion": "guia0",
     "event": "a oficina de escrita",
     "actions": ["inventa o começo", "escreve o conto", "relê o que escreveu"],
-    "find": "escrita"
+    "find": "escrita",
+    "stories": [
+      "espera a resposta sobre um texto que enviou.",
+      "vê outro texto ganhar o concurso.",
+      "vai ler um poema em voz alta."
+    ]
   },
   {
     "key": "manga",
@@ -1004,7 +1264,12 @@
     "emotion": "guia2",
     "event": "a feira de mangás",
     "actions": ["acha a banca", "escolhe o volume", "lê a primeira página"],
-    "find": "manga"
+    "find": "manga",
+    "stories": [
+      "espera o próximo volume chegar à banca.",
+      "fica em segundo no jogo de adivinhar capas.",
+      "vai ler mangá de trás pra frente pela primeira vez."
+    ]
   },
   {
     "key": "hq",
@@ -1023,7 +1288,12 @@
     "emotion": "guia5",
     "event": "a criação de uma tirinha",
     "actions": ["divide a folha", "desenha a cena", "preenche os balões"],
-    "find": "hq"
+    "find": "hq",
+    "stories": [
+      "espera o colega acabar de colorir a página.",
+      "vê outra história escolhida pra revista.",
+      "vai apresentar um herói que inventou."
+    ]
   },
   {
     "key": "fantasia",
@@ -1042,7 +1312,12 @@
     "emotion": "guia3",
     "event": "a festa à fantasia",
     "actions": ["escolhe a personagem", "veste a capa", "faz uma pose"],
-    "find": "fantasia"
+    "find": "fantasia",
+    "stories": [
+      "aguarda a vez de entrar no castelo de faz de conta.",
+      "fica em segundo na caça ao dragão de papel.",
+      "vai interpretar um mago pela primeira vez."
+    ]
   },
   {
     "key": "boneca",
@@ -1061,7 +1336,12 @@
     "emotion": "guia4",
     "event": "a brincadeira de casinha",
     "actions": ["arruma a casinha", "põe a mesa", "serve o chá"],
-    "find": "boneca"
+    "find": "boneca",
+    "stories": [
+      "espera a vez de brincar com a boneca.",
+      "vê outra casinha ganhar a votação.",
+      "vai inventar a voz da boneca na peça."
+    ]
   },
   {
     "key": "janelas",
@@ -1080,7 +1360,12 @@
     "emotion": "bentoBravo",
     "event": "o embarque no avião",
     "actions": ["fecha a mala", "entra no avião", "olha a pista pela janela"],
-    "find": "aviao"
+    "find": "aviao",
+    "stories": [
+      "espera no aeroporto. O voo atrasou outra vez.",
+      "vê o avião de papel da outra dupla voar mais longe.",
+      "vai voar de avião pela primeira vez."
+    ]
   },
   {
     "key": "carro",
@@ -1099,7 +1384,12 @@
     "emotion": "bentoFeliz",
     "event": "o passeio de carro",
     "actions": ["abre a porta", "afivela o cinto", "começa a viagem"],
-    "find": "carro"
+    "find": "carro",
+    "stories": [
+      "espera o carrinho sair da oficina de brinquedo.",
+      "vê o carro azul ganhar por uma roda.",
+      "vai experimentar uma pista com curvas novas."
+    ]
   },
   {
     "key": "moto",
@@ -1118,7 +1408,12 @@
     "emotion": "guia0",
     "event": "a exposição de motos",
     "actions": ["acha a entrada", "entra na exposição", "fotografa a moto"],
-    "find": "moto"
+    "find": "moto",
+    "stories": [
+      "espera a vez no simulador de moto.",
+      "fica em segundo na corrida de motos do jogo.",
+      "vai testar a moto numa pista virtual nova."
+    ]
   },
   {
     "key": "caminhao",
@@ -1137,7 +1432,12 @@
     "emotion": "guia2",
     "event": "a entrega das caixas",
     "actions": ["confere a carga", "segue o mapa", "entrega a caixa"],
-    "find": "caminhao"
+    "find": "caminhao",
+    "stories": [
+      "espera o caminhão de brinquedo terminar a descarga.",
+      "entrega a última carga depois da outra dupla.",
+      "vai manobrar o caminhão no jogo pela primeira vez."
+    ]
   },
   {
     "key": "trem",
@@ -1156,7 +1456,12 @@
     "emotion": "guia4",
     "event": "a viagem de trem",
     "actions": ["acha a plataforma", "entra no vagão", "vê a estação ficar pra trás"],
-    "find": "trem"
+    "find": "trem",
+    "stories": [
+      "aguarda o trem. O painel anuncia mais dez minutos.",
+      "vê o outro trem de brinquedo chegar primeiro.",
+      "vai passar de trem por um túnel comprido."
+    ]
   },
   {
     "key": "metro",
@@ -1175,7 +1480,12 @@
     "emotion": "guia5",
     "event": "o passeio de metrô",
     "actions": ["escolhe a linha", "entra no metrô", "desce na estação"],
-    "find": "metro"
+    "find": "metro",
+    "stories": [
+      "espera o metrô. Ainda faltam duas estações.",
+      "fica em segundo no jogo de montar linhas.",
+      "vai conhecer uma estação enorme."
+    ]
   },
   {
     "key": "onibus",
@@ -1194,7 +1504,12 @@
     "emotion": "ninaFeliz",
     "event": "a viagem de ônibus",
     "actions": ["espera no ponto", "sobe os degraus", "senta junto à janela"],
-    "find": "onibus"
+    "find": "onibus",
+    "stories": [
+      "espera o ônibus. Já passaram três de outras linhas.",
+      "fica em segundo no desafio de planejar rotas.",
+      "vai pegar uma linha diferente com a turma."
+    ]
   },
   {
     "key": "espaco",
@@ -1213,7 +1528,12 @@
     "emotion": "foguete",
     "event": "a missão na Lua",
     "actions": ["confere a nave", "inicia a contagem", "decola rumo à Lua"],
-    "find": "foguete"
+    "find": "foguete",
+    "stories": [
+      "aguarda a contagem do foguete. Faltam dez minutos.",
+      "vê o foguete da outra equipe chegar primeiro.",
+      "vai experimentar um simulador espacial."
+    ]
   },
   {
     "key": "ciencia",
@@ -1232,7 +1552,12 @@
     "emotion": "guia1",
     "event": "o experimento com água",
     "actions": ["enche o copo", "solta a pedra", "observa o fundo"],
-    "find": "ciencia"
+    "find": "ciencia",
+    "stories": [
+      "espera os cristais crescerem no copo.",
+      "vê outra experiência ganhar a feira.",
+      "vai fazer uma demonstração na frente da turma."
+    ]
   },
   {
     "key": "mapa",
@@ -1251,7 +1576,12 @@
     "emotion": "guia0",
     "event": "a missão com o mapa",
     "actions": ["localiza a partida", "segue as setas", "acha o tesouro"],
-    "find": "mapa"
+    "find": "mapa",
+    "stories": [
+      "aguarda o mapa aparecer na tela.",
+      "vê outra dupla achar o destino primeiro.",
+      "vai orientar o grupo usando só um mapa."
+    ]
   },
   {
     "key": "viagem",
@@ -1270,7 +1600,12 @@
     "emotion": "guia2",
     "event": "a viagem nas férias",
     "actions": ["faz a mala", "sobe no ônibus", "chega à praia"],
-    "find": "viagem"
+    "find": "viagem",
+    "stories": [
+      "espera a mala aparecer na esteira.",
+      "fica em segundo no jogo de adivinhar destinos.",
+      "vai conhecer uma cidade onde nunca esteve."
+    ]
   },
   {
     "key": "historia",
@@ -1289,7 +1624,12 @@
     "emotion": "guia4",
     "event": "a visita ao museu",
     "actions": ["pega o guia", "acha a vitrine", "observa a moeda antiga"],
-    "find": "historia"
+    "find": "historia",
+    "stories": [
+      "espera a entrada do museu abrir.",
+      "fica em segundo no jogo de ordenar acontecimentos.",
+      "vai contar uma história antiga no museu."
+    ]
   },
   {
     "key": "tecnica",
@@ -1308,7 +1648,12 @@
     "emotion": "bentoFeliz",
     "event": "a feira de invenções",
     "actions": ["desenha o projeto", "monta o carrinho", "testa as rodas"],
-    "find": "tecnica"
+    "find": "tecnica",
+    "stories": [
+      "espera a vez de testar a invenção.",
+      "vê outra invenção vencer a feira.",
+      "vai montar uma máquina com a equipe nova."
+    ]
   },
   {
     "key": "geografia",
@@ -1327,7 +1672,12 @@
     "emotion": "guia5",
     "event": "a visita ao planetário",
     "actions": ["acha a Terra", "localiza o continente", "aponta o país"],
-    "find": "geografia"
+    "find": "geografia",
+    "stories": [
+      "espera a vez de usar o globo.",
+      "fica em segundo no jogo dos continentes.",
+      "vai apresentar o mapa da região."
+    ]
   },
   {
     "key": "cozinha",
@@ -1346,7 +1696,12 @@
     "emotion": "guia3",
     "event": "a oficina de receitas",
     "actions": ["abre a receita", "separa os ingredientes", "mistura a massa"],
-    "find": "cozinha"
+    "find": "cozinha",
+    "stories": [
+      "espera o bolo esfriar pra decorar.",
+      "vê outra receita ganhar a prova de sabores.",
+      "vai provar uma fruta que nunca viu."
+    ]
   },
   {
     "key": "lar",
@@ -1365,7 +1720,12 @@
     "emotion": "ninaFeliz",
     "event": "a mudança do quarto",
     "actions": ["mede a parede", "move a estante", "arruma os livros"],
-    "find": "lar"
+    "find": "lar",
+    "stories": [
+      "aguarda a vez de escolher uma cor pro quarto.",
+      "vê outra maquete ganhar a votação.",
+      "vai passar a primeira noite na casa nova."
+    ]
   },
   {
     "key": "amizade",
@@ -1384,7 +1744,12 @@
     "emotion": "guia0",
     "event": "o encontro da turma",
     "actions": ["convida a turma", "recebe os amigos", "começa a brincadeira"],
-    "find": "amizade"
+    "find": "amizade",
+    "stories": [
+      "espera um amigo chegar. A brincadeira já começou.",
+      "fica em segundo no jogo em dupla.",
+      "vai entrar numa roda onde ainda não conhece ninguém."
+    ]
   },
   {
     "key": "profissao",
@@ -1403,7 +1768,12 @@
     "emotion": "guia1",
     "event": "a feira de profissões",
     "actions": ["consulta o guia", "escolhe a oficina", "experimenta uma profissão"],
-    "find": "profissao"
+    "find": "profissao",
+    "stories": [
+      "espera a vez de conhecer a oficina.",
+      "vê outra equipe vencer a gincana das profissões.",
+      "vai entrevistar alguém sobre o trabalho."
+    ]
   },
   {
     "key": "idiomas",
@@ -1422,7 +1792,12 @@
     "emotion": "guia4",
     "event": "a roda de idiomas",
     "actions": ["escuta a palavra", "repete o som", "usa numa frase"],
-    "find": "idiomas"
+    "find": "idiomas",
+    "stories": [
+      "espera a vez de falar na chamada.",
+      "fica em segundo no jogo de palavras.",
+      "vai dizer a primeira frase em outro idioma."
+    ]
   },
   {
     "key": "noticia",
@@ -1441,7 +1816,12 @@
     "emotion": "guia2",
     "event": "a reunião do jornal",
     "actions": ["faz uma entrevista", "escreve a notícia", "confere os nomes"],
-    "find": "noticia"
+    "find": "noticia",
+    "stories": [
+      "aguarda a resposta de quem vai dar a entrevista.",
+      "vê outra notícia escolhida pra primeira página.",
+      "vai apresentar as notícias da turma."
+    ]
   },
   {
     "key": "maquiagem",
@@ -1460,7 +1840,12 @@
     "emotion": "guia3",
     "event": "a oficina de maquiagem",
     "actions": ["escolhe a cor", "pega o pincel", "pinta uma estrela no rosto"],
-    "find": "maquiagem"
+    "find": "maquiagem",
+    "stories": [
+      "aguarda a vez de escolher as cores.",
+      "vê outra pintura de rosto vencer a brincadeira.",
+      "vai mostrar uma maquiagem de teatro que inventou."
+    ]
   },
   {
     "key": "colecao",
@@ -1479,7 +1864,12 @@
     "emotion": "guia0",
     "event": "a troca de figurinhas",
     "actions": ["abre o álbum", "escolhe uma repetida", "faz a troca"],
-    "find": "colecao"
+    "find": "colecao",
+    "stories": [
+      "espera a figurinha que falta chegar.",
+      "vê outra pessoa completar o álbum primeiro.",
+      "vai propor uma troca pela primeira vez."
+    ]
   },
   {
     "key": "pecas",
@@ -1498,7 +1888,12 @@
     "emotion": "robo",
     "event": "a construção da torre",
     "actions": ["separa as peças", "encaixa a base", "põe o topo"],
-    "find": "robo"
+    "find": "robo",
+    "stories": [
+      "aguarda a peça que falta pra fechar a ponte.",
+      "vê outra construção ganhar o desafio.",
+      "vai inventar uma casa sem olhar o modelo."
+    ]
   },
   {
     "key": "carrinho",
@@ -1517,7 +1912,12 @@
     "emotion": "guia1",
     "event": "a corrida de carrinhos",
     "actions": ["monta a pista", "alinha o carrinho", "solta na descida"],
-    "find": "carrinho"
+    "find": "carrinho",
+    "stories": [
+      "espera a vez na rampa de carrinhos.",
+      "vê o outro carrinho cruzar a linha primeiro.",
+      "vai testar um carrinho que montou."
+    ]
   },
   {
     "key": "tesouro",
@@ -1536,7 +1936,12 @@
     "emotion": "ninaFeliz",
     "event": "a busca pelo baú",
     "actions": ["desenrola o mapa", "encontra a chave", "abre o baú"],
-    "find": "tesouro"
+    "find": "tesouro",
+    "stories": [
+      "aguarda a primeira pista. A caixa ainda está fechada.",
+      "chega ao tesouro depois do outro grupo.",
+      "vai guiar uma caça ao tesouro."
+    ]
   },
   {
     "key": "puzzle",
@@ -1555,7 +1960,12 @@
     "emotion": "guia2",
     "event": "a montagem do quebra-cabeça",
     "actions": ["vira as peças", "separa os cantos", "monta a borda"],
-    "find": "puzzle"
+    "find": "puzzle",
+    "stories": [
+      "espera alguém achar a peça do canto.",
+      "vê a outra dupla terminar o quebra-cabeça antes.",
+      "vai tentar um quebra-cabeça sem olhar a tampa."
+    ]
   },
   {
     "key": "argila",
@@ -1574,7 +1984,12 @@
     "emotion": "guia3",
     "event": "a oficina de massinha",
     "actions": ["amassa a argila", "faz uma bola", "modela um vaso"],
-    "find": "argila"
+    "find": "argila",
+    "stories": [
+      "espera o vaso de argila secar.",
+      "vê outra peça escolhida pra exposição.",
+      "vai usar a roda de cerâmica pela primeira vez."
+    ]
   },
   {
     "key": "pipa",
@@ -1593,7 +2008,12 @@
     "emotion": "bentoFeliz",
     "event": "o festival de pipas",
     "actions": ["escolhe o papel", "monta a pipa", "prende a rabiola"],
-    "find": "pipa"
+    "find": "pipa",
+    "stories": [
+      "espera o vento voltar. A pipa ficou no chão.",
+      "vê outra pipa ficar no ar por mais tempo.",
+      "vai mostrar uma pipa que acabou de montar."
+    ]
   },
   {
     "key": "coracao",
@@ -1612,6 +2032,11 @@
     "emotion": "guia4",
     "event": "a aventura na ilha",
     "actions": ["atravessa de barco", "segue a trilha", "encontra a chave"],
-    "find": "mapa"
+    "find": "mapa",
+    "stories": [
+      "espera uma pista pra começar a aventura.",
+      "chega ao baú depois da outra equipe.",
+      "vai abrir o primeiro mapa da aventura."
+    ]
   }
 ]
