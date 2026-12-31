@@ -71,12 +71,12 @@ export const pathCss = String.raw`
 .jt-strip i>svg,.jt-dir button>svg{width:23px;height:23px;flex-shrink:0}
 .jt-actions,.jt-dir{bottom:4%;height:10%;width:31%}.jt-actions{left:48%;width:37%;gap:10px}
 .jt-actions button,.jt-dir button{display:flex;justify-content:center;align-items:center;gap:10px;height:100%;border:3px solid #142d53;border-radius:20px;box-shadow:inset 0 -7px #142d532b,0 4px #142d5344;color:white;padding:0 4px;background:#5950ef;flex:1;font:inherit;font-size:max(15px,calc(20 * var(--u)))}
-.jt-actions button:first-child{background:white;color:#142d53}.jt-actions button:last-child{background:#21a672;flex:1.4;font-size:max(18px,calc(24 * var(--u)))}.jt-actions svg{width:25px;height:25px}
+.jt-actions .szt-btn:first-child{border:3px solid #142d53;box-shadow:inset 0 -7px #142d532b,0 4px #142d5344;background:white;color:#142d53}.jt-actions button:last-child{background:#21a672;flex:1.4;font-size:max(18px,calc(24 * var(--u)))}.jt-actions svg{width:25px;height:25px}
 .jt-many .jt-dir{left:7%;width:40%}
 @container(max-width:699px){
 .jt-dir,.jt-actions,.jt-strip,.jt-many .jt-dir{left:3.5%;width:93%}
 .jt-actions{bottom:2.5%;height:9%}.jt-dir{bottom:13.5%;height:8.5%}.jt-strip{bottom:23.6%;padding:6px 9px;gap:6px;min-height:8%;border-radius:18px}
 .jt-dir button,.jt-actions button{border-radius:17px}.jt-dir button span{width:34px}
-.jt-strip .jt-hit-note{font-size:15px}
+.jt-strip i{width:44px;height:44px}.jt-strip .jt-hit-note{font-size:15px}.jt-strip:has(.jt-hit){max-height:14%}.jt-strip:has(.jt-hit) b{display:none}
 }
 `

@@ -87,6 +87,7 @@ try {
   const button = (name: string) => page.getByRole('button', { name, exact: true })
   const tap = async (name: string) => button(name).click()
   async function shot(key: string) {
+    await page.mouse.move(1, 1)
     await page.waitForTimeout(495)
     await photo(key)
     const clipped = await page.locator('.szt button').evaluateAll((nodes) =>
@@ -166,6 +167,20 @@ try {
         errors.push(type + ' ' + mobile + ': ' + String(e))
         await photo('falha-' + type + mobile)
       }
+    }
+  }
+  for (const [width, height] of [
+    [320, 640],
+    [390, 640],
+    [560, 700],
+    [1024, 768],
+    [1440, 900],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    for (const type of ['caixas', 'historia', 'caminho']) {
+      await openGame(type)
+      if (type === 'caminho') for (let i = 0; i < 3; i++) await tap('Andar para a direita')
+      await shot('quadro-' + width + '-' + type)
     }
   }
   const metrics = {

@@ -30,7 +30,7 @@ function actor(r,key,draw){
  if(h.dataset.pose===stamp)return;
  h.dataset.pose=stamp;h.textContent='';
  var image=draw();
- if(image)h.innerHTML=svgBox(r.w,r.h,image,'none');
+ if(image)h.innerHTML=svgBox(r.w,r.h,image,S.root.classList.contains('jt-path')?'none':'xMidYMid meet');
  else ART.paintHost(h,S.look.host);
 }
 function soundCue(hz,end,length){
@@ -64,9 +64,9 @@ export const stageCss = String.raw`
 .jt-play button,.jt-play .jt-scroll{pointer-events:auto}
 .jt-scene .szt-stage[hidden]{display:none}
 .jt-scene .jt-extra{position:absolute;right:1%;top:14%;background:white;border:3px solid #142d53;border-radius:18px;max-width:32%;max-height:23%;overflow:auto;pointer-events:auto}
-.jt-scene .szt-msg,.jt-scene .szm-choice{background:#fff;color:#142d53;box-shadow:0 6px #142d5340,inset 0 -6px #edf3fc;border:clamp(3px,calc(4 * var(--u)),6px) solid #142d53;border-radius:calc(26 * var(--u));font-family:inherit;font-weight:800;line-height:1.14;font-size:max(15px,calc(24 * var(--u)));padding:calc(13 * var(--u)) calc(20 * var(--u)) calc(15 * var(--u));display:block}
-.jt-tail{position:absolute;width:calc(44 * var(--u));height:calc(34 * var(--u));bottom:calc(-31 * var(--u));left:var(--tip)}.jt-tail svg{overflow:visible}
-.jt-personal{animation:jt-breathe 2.4s ease-in-out infinite}
+.jt-scene .szt-msg{z-index:2;text-align:left;text-wrap:balance}.jt-scene .szt-msg,.jt-scene .szm-choice{background:#fff;color:#142d53;box-shadow:0 6px #142d5340,inset 0 -6px #edf3fc;border:clamp(3px,calc(4 * var(--u)),6px) solid #142d53;border-radius:calc(26 * var(--u));font-family:inherit;font-weight:800;line-height:1.14;font-size:max(15px,calc(24 * var(--u)));padding:calc(13 * var(--u)) calc(20 * var(--u)) calc(15 * var(--u));display:block}
+.jt-scene .jt-talk{font-size:max(15px,calc(23 * var(--u)))}.jt-tail{position:absolute;width:calc(44 * var(--u));height:calc(34 * var(--u));bottom:calc(-31 * var(--u));left:var(--tip)}.jt-tail svg{overflow:visible}
+.jt-scene:not(.jt-path) .szt-host:not(.jt-personal){width:calc(1013 * var(--u));left:50%;transform:translateX(-50%)}@container(max-width:699px){.jt-scene:not(.jt-path) .szt-host:not(.jt-personal){width:calc(390 * var(--u))}}.jt-personal{animation:jt-breathe 2.4s ease-in-out infinite}
 .jt-scene button:active{transform:translateY(3px)}
 @container(max-width:699px){.jt-scene .szt-msg{font-size:max(15px,calc(20 * var(--u)));padding:calc(11 * var(--u)) calc(16 * var(--u)) calc(12 * var(--u))}}
 @keyframes jt-breathe{50%{transform:translateY(-4px) scale(1.008)}}
@@ -78,5 +78,5 @@ export const stageCss = String.raw`
 .jv-boia,.jv-respira{animation:jt-breathe 2.5s ease-in-out infinite}
 .jv-roda{animation:jt-tilt .45s ease}.jv-voa,.jv-pulsa{animation:jt-pop .46s ease}
 .jv-treme{animation:jt-bump .35s ease}.jv-cai{animation:jt-fall 2s ease-in both;animation-delay:0s!important}
-.jt-party:not(:empty){animation:jt-clear 2s both}@keyframes jt-clear{0%,78%{opacity:1}100%{opacity:0}}
+.jt-scene .jt-party{z-index:1}.jt-party:not(:empty){animation:jt-clear 2s both}@keyframes jt-clear{0%,78%{opacity:1}100%{opacity:0}}
 `

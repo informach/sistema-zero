@@ -50,8 +50,11 @@ function createView(){
  v.host=layer(v.question,'szt-host');v.message=layer(v.question,'szt-msg');
  v.message.setAttribute('role','status');v.message.setAttribute('aria-live','polite');
  repaintScene();
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){
+ if(S.view===v&&S.current&&!S.disposed&&!S.paused&&S.rules.mechanic==='historia')render();
+ });
  if(window.ResizeObserver){v.observer=new window.ResizeObserver(function(){
- if(S.view!==v||S.paused)return;
+ if(S.view!==v||S.paused||S.disposed)return;
  var w=v.w,h=v.h;repaintScene();
  if((w!==v.w||h!==v.h)&&S.current)render();
  });v.observer.observe(root);}

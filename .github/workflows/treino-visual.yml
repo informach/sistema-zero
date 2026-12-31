@@ -24,3 +24,9 @@ jobs:
           name: treino-visual
           path: packages/studio/fotos-treino
           if-no-files-found: error
+      - name: Conferir as regras e a arte compartilhada
+        working-directory: packages/studio
+        run: |
+          bun --no-env-file scripts/gen-training-visual.ts --check
+          bun --no-env-file scripts/gen-family-training.ts --check
+          bun --no-env-file test ./src/official-extensions/training-game/__tests__/

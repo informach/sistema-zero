@@ -68,10 +68,10 @@ MECH.historia=function(root,c,respond){
  var end=r.m?r.h-24:c.rethink?626:572;
  var width=r.m?362:S.root.classList.contains('jt-hug')?478:522;
  place(panel,r,r.m?14:r.w-width-26,top,width);
- var gap=Math.max(8,r.unit*(r.m?20:28)),height=panel.offsetHeight;
+ var gap=Math.max(8,r.unit*(r.m?14:20)),height=panel.offsetHeight;
  var y=Math.max((r.m?576:c.rethink?420:choices.length===1?346:366)*r.y,top*r.y+height+gap);
  var listHeight=choices.length===1&&!r.m?178*r.y:end*r.y-y;
- if(listHeight<choices.length*55||S.root.classList.contains('jt-list')||scene.length>110){
+ if(listHeight<choices.length*49||S.root.classList.contains('jt-list')||scene.length>110){
  S.root.classList.add('jt-dense');
  panel.style.maxHeight='33%';panel.style.overflow='auto';panel.style.pointerEvents='auto';
  panel.style.top=r.m?'25%':'14%';y=(r.m?.25:.14)*v.h+panel.offsetHeight+12;listHeight=v.h-y-14;
@@ -87,16 +87,16 @@ export const storyCss = String.raw`
 .jt-story .szm-choice .jt-art{width:min(60%,calc(117 * var(--u)));height:45%;flex:none}
 .jt-story .szm-choice:disabled{background:#edf2ff;border-style:dashed;color:#536482}
 .jt-story .szm-choice:disabled .jt-art{opacity:.5}
-.jt-story .szm-choice:hover:not(:disabled){background:#fff9df}
+.jt-story .szm-choice:focus-visible{background:#fff9df}
 .jt-throw{position:absolute;inset:0}.jt-thrown{transform:rotate(24deg);animation:jt-toss .45s both}
 .jt-story.jt-dense .jt-options{overflow:auto;flex-direction:column;padding:5px;gap:10px}
 .jt-story.jt-dense .szm-choice{flex-direction:row;flex:auto;justify-content:start;text-align:left;min-height:64px}
 .jt-story.jt-dense .jt-art{width:60px;height:48px}
 @container(max-width:699px){
-.jt-story .jt-options{flex-direction:column;gap:calc(10 * var(--u))}
+.jt-story .szm-story{font-size:max(15px,calc(20 * var(--u)));padding:calc(11 * var(--u)) calc(16 * var(--u)) calc(12 * var(--u))}.jt-story .jt-options{flex-direction:column;gap:calc(10 * var(--u))}
 .jt-story .szm-choice{flex-direction:row;justify-content:flex-start;gap:16px;text-align:left;font-size:max(15px,calc(18 * var(--u)));border-radius:18px;padding:5px 14px;max-height:84px}
 .jt-story .szm-choice .jt-art{width:calc(62 * var(--u));height:90%}
 .jt-story .jt-throw{inset:12% 18% 41% 10%}
-.jt-story.jt-dense .szt-host{height:28%;width:50%;left:23%}
+.jt-story.jt-dense .szt-host:not(.jt-personal){height:28%;width:45%;top:5%}
 }
 `
