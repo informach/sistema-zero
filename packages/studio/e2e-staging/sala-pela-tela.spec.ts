@@ -255,7 +255,9 @@ function programaDoLaboratorio(chave: string) {
 /**
  * O Pygame Zero da sala: as regras do laboratório (`pgzero`) e as naves como `Actor` do desenho
  * `jogador` (o desenho do Pinta que o exemplo de referência traz ao projeto), cada uma com a marca da
- * cor da vaga ao lado, desenhada pelo jogo na pose que a ligação confirmou.
+ * cor da vaga ao lado, desenhada pelo jogo na pose que a ligação confirmou. O `update` vazio faz o
+ * Pygame Zero desenhar a cada quadro: sem ele, o `draw` só roda quando chega um evento à janela, e
+ * a marca da outra pessoa ficaria parada na tela de quem não aperta nada (visto no run 52957831471).
  */
 function programaPygameZero() {
   const laboratorio = programaDoLaboratorio('pgzero')
@@ -287,6 +289,10 @@ def draw():
     for jogador, nave in naves.items():
         screen.draw.filled_rect(Rect((nave.x + 50, nave.y - 10), (20, 20)), CORES[jogador])
         nave.draw()
+
+
+def update():
+    pass
 
 
 pgzrun.go()
@@ -434,7 +440,9 @@ const percentil = (lista: readonly number[], p: number) => {
 
 /**
  * A pessoa segura a seta na própria tela até o personagem dela andar na tela da outra pessoa: o
- * tempo da tecla até lá (o servidor confirma e manda às duas telas).
+ * tempo da tecla até lá (o servidor confirma e manda às duas telas). A medida só começa com o
+ * personagem parado na outra tela (duas leituras seguidas, a 300 ms, no mesmo lugar): o resto da
+ * jogada anterior ainda chegando não conta como resposta a esta tecla.
  */
 async function jogadaMedida(
   leitor: Leitor,
@@ -443,9 +451,20 @@ async function jogadaMedida(
   vaga: number,
   tecla: 'ArrowLeft' | 'ArrowRight',
 ) {
-  const antes = await leitor.posicao(na, vaga)
-  if (!antes) throw new Error(`A tela da ${na.nome} não mostra o personagem da ${de.nome}.`)
   await focarTela(de.iframe)
+  let antes = await leitor.posicao(na, vaga)
+  if (!antes) throw new Error(`A tela da ${na.nome} não mostra o personagem da ${de.nome}.`)
+  const ateParar = performance.now()
+  for (let parado = false; !parado; ) {
+    if (performance.now() - ateParar > 10_000)
+      throw new Error(`O personagem da ${de.nome} não parou na tela da ${na.nome} em 10 s.`)
+    await de.pessoa.page.waitForTimeout(300)
+    const agora = await leitor.posicao(na, vaga)
+    if (!agora) throw new Error(`O personagem da ${de.nome} sumiu da tela da ${na.nome}.`)
+    parado = Math.hypot(agora[0] - antes[0], agora[1] - antes[1]) <= leitor.limiar / 4
+    antes = agora
+  }
+  const base = antes
   const inicio = performance.now()
   await de.pessoa.page.keyboard.down(tecla)
   try {
@@ -453,7 +472,7 @@ async function jogadaMedida(
       .poll(
         async () => {
           const p = await leitor.posicao(na, vaga)
-          return p ? Math.hypot(p[0] - antes[0], p[1] - antes[1]) : 0
+          return p ? Math.hypot(p[0] - base[0], p[1] - base[1]) : 0
         },
         { timeout: 15_000, intervals: [100, 150, 200] },
       )
