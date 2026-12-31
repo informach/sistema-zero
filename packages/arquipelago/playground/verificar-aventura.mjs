@@ -20,6 +20,7 @@ assert.ok(
     'viagens',
     'canoa',
     'nado',
+    'livre',
     'repetir',
     'recuperar',
     'reversao',
@@ -92,6 +93,7 @@ const bandas = [
       'controles',
       'canoa',
       'nado',
+      'livre',
       'viagens',
       'repetir',
       'destinos',
@@ -578,7 +580,61 @@ const bandas = [
             replay = JSON.parse(fs.readFileSync(await d.path()))
           return replay
         }
-        if (modo === 'nado') {
+        if (modo === 'livre') {
+          const dial = p.locator('#dial')
+          const margem = dial.locator('[data-id="margem"]')
+          async function ate(tecla, condicao) {
+            await p.keyboard.down(tecla)
+            try {
+              await condicao()
+            } finally {
+              await p.keyboard.up(tecla)
+            }
+          }
+          try {
+            await seq('map place:2 parque estacao:barco')
+            await ate('w', () => dial.getByText('Entrar no barco').waitFor({ timeout: 30000 }))
+            await click('embarcar')
+            await quadros()
+            await click('exitride')
+            for (const salto of [false, true]) {
+              // A seta do escorregador fica a um metro da borda norte,
+              // com o casco do lado oposto. Entrar pelo chão, sem usar Nadar.
+              await seq('parque estacao:toboga')
+              await ate('s', async () => {
+                if (salto) await p.keyboard.press('Space')
+                else await dial.getByText('Água rasa').waitFor({ timeout: 30000 })
+                await dial.getByText('Nadando').waitFor({ timeout: 45000 })
+              })
+              await quadros()
+              const dados = await coletar()
+              const ponto = dados.trilha.at(-1)
+              assert.equal(ponto[6], 'nadar')
+              assert.ok(Math.hypot(ponto[0] - 94, ponto[2] - 43) < 6)
+              assert.ok(dados.registros.at(-1).p[1] < 5.9)
+              await shot(salto ? 'mergulho' : 'laguinho')
+              if (salto) await click('margem')
+              else {
+                await ate('w', () => margem.waitFor({ state: 'detached', timeout: 45000 }))
+                await seq('parque estacao:barco')
+              }
+              await quadros()
+              assert.equal((await coletar()).trilha.at(-1)[6], 'livre')
+            }
+            await seq('parque estacao:carrossel')
+            await ate('w', () => dial.getByText('Montar no cavalo').waitFor({ timeout: 45000 }))
+            await click('embarcar')
+            await quadros()
+            await click('exitride')
+            await seq('parque estacao:roda')
+            await ate('w', () => dial.getByText('Girar a roda').waitFor({ timeout: 45000 }))
+            await seq('embarcar exitride')
+            console.log('OK livre', f)
+          } catch (e) {
+            console.log('Interação', await dial.innerText(), (await coletar()).trilha.at(-1))
+            throw e
+          }
+        } else if (modo === 'nado') {
           const conferir = async (estado) => {
             await quadros()
             const { trilha } = await coletar()
@@ -808,11 +864,11 @@ const bandas = [
               )
               assert.ok(dados.objeto.amostras.length >= 44)
               assert.ok(dados.referencia.formas.length > 0)
-              // Posições em mm e ordem de montagem da referência 8b63300, ponte aberta.
+              // Posições em mm e ordem de montagem do parque aberto e bacia escavada, ponte aberta.
               // A troca deliberada de cenário exige revisar as diferenças antes de mudar o hash.
               assert.equal(
                 createHash('sha256').update(JSON.stringify(dados.referencia)).digest('hex'),
-                '304f759503a13b5e20dd625432a30d1fd4895bd9fdb338a93ea532f74eb609a7',
+                '639adb0b41e2cb2b012ff462b6fcbb1980e8dd7132e9ae3d074e5c06e30f3b29',
                 'Montagem alterada. Conferir o manifesto por modelo e forma.',
               )
               const nomes = dados.referencia.itens.map((i) => i[0])

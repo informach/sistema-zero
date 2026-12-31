@@ -244,6 +244,7 @@ export function montarAgua({
   let anterior = false,
     passou = -10,
     ultimo = -10
+  let ondular: ((x: number, z: number, idade: number) => void) | undefined
   function animar({
     u,
     t,
@@ -285,6 +286,7 @@ export function montarAgua({
     }
     anterior = molhado
     uni.anel.value.z = reduzir ? 2 : t - ultimo
+    ondular?.(uni.anel.value.x, uni.anel.value.y, uni.anel.value.z)
     const idade = t - passou
     respingos.visible = !reduzir && (idade < 0.61 || (desliza && velocidade > 0.55))
     if (respingos.visible) {
@@ -334,8 +336,11 @@ export function montarAgua({
   return {
     piso,
     conectarParque: (
-      parque: Pick<ReturnType<typeof import('./brinquedos').construirParque>, 'mapas'>,
-    ) => parque.mapas(mapas[0]!, mapas[2]!),
+      parque: Pick<ReturnType<typeof import('./brinquedos').construirParque>, 'mapas' | 'ondular'>,
+    ) => {
+      parque.mapas(mapas[0]!, mapas[2]!)
+      ondular = parque.ondular
+    },
     enquadrar,
     animar,
     soltar() {

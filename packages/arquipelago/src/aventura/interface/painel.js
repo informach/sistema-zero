@@ -155,6 +155,7 @@ export function atualizarPainel({
     h = nadando ? 'Nadando' : 'Água rasa'
     d = nomes[trecho(user.x, user.z)]
     a = go('margem', 'Voltar à margem', 'footprints')
+    if (localAtual === 'barco') a += b('embarcar', 'Entrar no barco', 'sailboat')
   } else if (emPista >= 0) {
     const feitos = livro.saltos[emPista]
     h = percursos[emPista].nome
