@@ -321,7 +321,7 @@ const trainingEngineSource = `
       later(clockTick(c), 1000);
     }
     render();
-    speak(c.question);
+    speak(c.narration||c.question);
   }
   /** Caixas: roda a regra de novo para cada item e anota a caixa que a regra escolhe. */
   function classify(c) {
@@ -352,7 +352,7 @@ const trainingEngineSource = `
       c.feedback = { kind: 'ok', text: c.successText || 'Isso! A resposta é ' + c.answer + '.' };
       beep(true);
       render();
-      speak(c.feedback.text);
+      speak(c.narration||c.feedback.text);
       reportRound(true);
       S.events.hit.forEach(function (fn) { lifecycleRun(fn); });
       afterSpeech(nextRound);
@@ -366,7 +366,7 @@ const trainingEngineSource = `
           : 'Quase. Tente outra vez.';
       c.feedback = { kind: 'try', text: hint };
       render();
-      speak(hint);
+      speak(c.narration||hint);
       S.events.miss.forEach(function (fn) { lifecycleRun(fn); });
     }
   }
@@ -519,7 +519,7 @@ const trainingEngineSource = `
       var items = String(list).split(',').map(function (s) { return s.trim(); }).filter(Boolean);
       S.current.vars[String(name)] = items.length ? items[Math.floor(Math.random() * items.length)] : '';
     },
-    perguntar: function (text) { if (S.current && !S.current.classifying) S.current.question = String(text); },
+    perguntar: function (text) { if (S.current && !S.current.classifying) {S.current.question = String(text);S.current.authored=true;} },
     certa: function (value) { if (S.current && !S.current.classifying) S.current.answer = value; },
     erradas: function (kind) { if (S.current && !S.current.classifying) S.current.wrong = String(kind); },
     mostrar: function (piece, a, b) { if (S.current && !S.current.classifying) S.current.piece = { kind: String(piece), a: a, b: b }; },
@@ -609,7 +609,7 @@ const trainingEngineSource = `
     c.sortItems = items.slice(0, Math.max(1, Math.min(8, Math.round(num(count, 4)))));
     c.successText = 'Isso! Tudo na caixa certa.';
     c.missText = 'Alguns itens voltaram. Olhe a regra de novo e tente outra vez.';
-    setDefaultQuestion(c, 'Ponha cada item na caixa certa.');
+    setDefaultQuestion(c, S.look.scene==='pronta:aeroporto'?'Me ajuda com a carga? Cada coisa tem a sua caixa.':'Me ajuda a separar? Cada coisa tem a sua caixa.');
   };
   api.caixa = function (box, when) {
     var c = S.current;
@@ -647,9 +647,9 @@ const trainingEngineSource = `
     var c = S.current;
     if (!c.robot) c.robot = { rows: 5, cols: 6, start: [1, 1], goal: [5, 6], walls: [], set: 'setas' };
     c.answer = 'chegou';
-    c.successText = 'Isso! O robô chegou ao tesouro.';
+    c.successText = S.look.host==='pronta:robo'?'Cheguei! Olha quanta joia!':'O robô chegou ao tesouro!';
     c.missText = 'O robô não chegou. Mude os comandos e tente de novo.';
-    if (!c.question) c.question = 'Monte os comandos para o robô chegar ao tesouro.';
+    if (!c.question) c.question = S.look.host==='pronta:robo'?'Me leva até o baú? Monte o caminho.':'Leve o robô até o baú. Monte o caminho.';
     return c.robot;
   }
   api.malha = function (rows, cols) {

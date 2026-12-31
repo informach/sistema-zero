@@ -85,7 +85,7 @@ try {
     'SZTreino.jogo({ visual: function () { SZTreino.cenario("pronta:espaco"); }, regra: function () { SZTreino.cena("1", "Uma situação para pensar"); SZTreino.escolha("Pedir ajuda", "fim", "boa"); }, rodadas: function () { SZTreino.responder("historia", 2); } });',
   )
   for (const selector of ['.szm-story', '.szm-choice'])
-    await expect(page.locator(selector)).toHaveCSS('color', 'rgb(27, 35, 64)')
+    await expect(page.locator(selector)).toHaveCSS('color', 'rgb(20, 45, 83)')
   results.push({ scenario: 'Contraste da história em cenário escuro' })
   await mount(game('SZTreino.certa(2);', 'tocar'))
   const wrong = page.locator('.szt-answers button').filter({ hasNotText: /^2$/ }).first()
@@ -137,8 +137,9 @@ try {
   await page
     .getByRole('button', { name: 'Se houver parede à direita, andar para baixo', exact: true })
     .click()
-  await page.getByRole('button', { name: 'Rodar o robô', exact: true }).click()
-  await passed('Robô com condição')
+  await page.getByRole('button', { name: 'Andar', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('O robô chegou ao tesouro')
+  results.push({ scenario: 'Robô com condição' })
   await mount(game('SZTreino.certa(false);', 'vf'))
   await page.getByRole('button', { name: 'Falso', exact: true }).click()
   await passed('Verdadeiro ou falso')

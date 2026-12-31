@@ -159,7 +159,7 @@ describe('revisão de continuidade e representação do Jogo de Treino', () => {
     )
     expect(conditional === null).toBe(false)
     conditional?.click()
-    button('Rodar o robô')?.click()
+    button('Andar')?.click()
     await new Promise((resolve) => setTimeout(resolve, 750))
     expect(status()).toContain('O robô chegou')
   })
@@ -180,7 +180,7 @@ describe('revisão de continuidade e representação do Jogo de Treino', () => {
       },
     )
     document.querySelector<HTMLButtonElement>('[aria-label="Andar para a direita"]')?.click()
-    button('Rodar o robô')?.click()
+    button('Andar')?.click()
     button('Recomeçar')?.click()
     await new Promise((resolve) => setTimeout(resolve, 750))
     expect(misses).toBe(0)
@@ -286,7 +286,7 @@ describe('revisão de continuidade e representação do Jogo de Treino', () => {
     button('Contar pra alguém')?.click()
     expect(tela()).toContain('A raiva foi ficando menor.')
     expect(tela()).not.toContain('O tênis voou longe')
-    expect(tela()).toContain(primeira)
+    expect(tela()).toContain('E agora?')
   })
 
   test('valores além do desenho não são substituídos silenciosamente pelo teto', () => {

@@ -200,49 +200,6 @@ export const trainingMechanicsRuntime = `
       }, function () { round.order = []; render(); }));
   };
 
-  /** Separar nas caixas: toca no item e depois na caixa (sem arrastar, para todo mundo conseguir). */
-  MECH.caixas = function (root, round, respond) {
-    var items = round.sortItems || [];
-    round.placed = round.placed || {};
-    var pile = el('div', 'szm-train');
-    items.forEach(function (it, idx) {
-      if (round.placed[idx]) return;
-      var b = el('button', 'szt-ans' + (round.selected === idx ? ' szm-pick' : ''));
-      b.type = 'button';
-      b.appendChild(tile(it));
-      b.setAttribute('aria-label', 'Item ' + it);
-      b.onclick = function () { round.selected = idx; render(); };
-      pile.appendChild(b);
-    });
-    root.appendChild(pile);
-    var boxes = el('div', 'szm-boxes');
-    (round.boxes && round.boxes.length ? round.boxes : ['A', 'B']).forEach(function (name) {
-      var box = el('button', 'szm-box');
-      box.type = 'button';
-      box.setAttribute('aria-label', 'Caixa ' + name);
-      box.appendChild(el('b', '', 'Caixa ' + name));
-      var inside = el('div');
-      items.forEach(function (it, idx) { if (round.placed[idx] === name) inside.appendChild(tile(it)); });
-      box.appendChild(inside);
-      box.onclick = function () {
-        if (round.selected === undefined || round.selected === null || round.done) return;
-        round.placed[round.selected] = name;
-        round.selected = null;
-        render();
-      };
-      boxes.appendChild(box);
-    });
-    root.appendChild(boxes);
-    var all = items.every(function (it, idx) { return !!round.placed[idx]; });
-    if (!round.done && all)
-      root.appendChild(confirmRow('Conferir', function () {
-        var got = items.map(function (it, idx) { return round.placed[idx]; }).join('|');
-        if (!same(got, round.answer)) {
-          items.forEach(function (it, idx) { if (round.expectedBoxes[idx] !== round.placed[idx]) delete round.placed[idx]; });
-        }
-        respond(got);
-      }, function () { round.placed = {}; render(); }));
-  };
 
   /**
    * Pôr na reta: cada marca da reta é um botão. São 17 marcas ancoradas na resposta (a resposta é
@@ -295,22 +252,8 @@ export const trainingMechanicsRuntime = `
     var r = round.robot || { rows: 5, cols: 6, start: [1, 1], goal: [5, 6], walls: [], set: 'setas' };
     round.program = round.program || [];
     var pos = round.robotAt || r.start;
-    var grid = el('div', 'szm-grid');
-    grid.style.gridTemplateColumns = 'repeat(' + r.cols + ', auto)';
-    grid.setAttribute('aria-label', 'Labirinto de ' + r.rows + ' por ' + r.cols + '. Robô na linha ' + pos[0] + ' coluna ' + pos[1] + '. Tesouro na linha ' + r.goal[0] + ' coluna ' + r.goal[1] + '.');
     var isWall = function (row, col) { return r.walls.some(function (w) { return w[0] === row && w[1] === col; }); };
-    for (var row = 1; row <= r.rows; row++)
-      for (var col = 1; col <= r.cols; col++) {
-        var cell = el('i', 'szm-cell' + (isWall(row, col) ? ' w' : row === r.goal[0] && col === r.goal[1] ? ' g' : ''));
-        if (row === pos[0] && col === pos[1]) cell.textContent = '🤖';
-        else if (row === r.goal[0] && col === r.goal[1]) cell.textContent = '💎';
-        grid.appendChild(cell);
-      }
-    root.appendChild(grid);
-    var prog = el('div', 'szm-prog');
-    prog.setAttribute('aria-label', 'Comandos: ' + round.program.join(' '));
-    round.program.forEach(function (c) { prog.appendChild(el('span', 'szm-tile', c === 'se-parede-direita' ? 'Se → bloqueado: ↓' : c)); });
-    root.appendChild(prog);
+    drawPath(root,round,r,pos,isWall);
     var cmds = el('div', 'szm-row');
     var names = { '↑': 'para cima', '↓': 'para baixo', '←': 'para a esquerda', '→': 'para a direita' };
     ['↑', '↓', '←', '→'].forEach(function (c) {
@@ -339,9 +282,9 @@ export const trainingMechanicsRuntime = `
     }
     root.appendChild(cmds);
     if (!round.done)
-      root.appendChild(confirmRow('Rodar o robô', function () {
+      root.appendChild(confirmRow('Andar', function () {
         if (round.running || !round.program.length) return;
-        round.running = true;
+        round.running = true;round.trace=[];round.feedback=null;round.crash=false;round.hitIndex=null;
         var runId = round.robotRunId = (round.robotRunId || 0) + 1;
         var at = r.start.slice(), i = 0;
         var moves = { '↑': [-1, 0], '↓': [1, 0], '←': [0, -1], '→': [0, 1] };
@@ -350,7 +293,8 @@ export const trainingMechanicsRuntime = `
           if (i >= round.program.length) {
             round.running = false;
             var ok = at[0] === r.goal[0] && at[1] === r.goal[1];
-            if (!ok) { round.robotAt = null; round.program = []; }
+            if (!ok) { round.robotAt = null; round.program = [];round.trace=[];round.missText='Parei aqui. O que falta para chegar no baú?'; }
+            else soundCue(450,1080,.22);
             respond(ok ? 'chegou' : 'nao-chegou');
             return;
           }
@@ -362,45 +306,26 @@ export const trainingMechanicsRuntime = `
           var m = command === 'se-parede-direita' ? moves['↓'] : moves[command];
           var next = [at[0] + m[0], at[1] + m[1]];
           if (next[0] < 1 || next[1] < 1 || next[0] > r.rows || next[1] > r.cols || isWall(next[0], next[1])) {
-            round.running = false; round.robotAt = null; round.program = [];
+            round.running = false;round.crash=true;round.hitIndex=i-1;
+            var edge=!isWall(next[0],next[1]),solo=readyId(S.look.host)==='robo';
+            round.missText=solo?(edge?'Ai! Aqui acaba o chão. Por onde eu passo?':'Ai! Aqui tem pedra. Por onde eu passo?'):(edge?'O robô chegou à beira. Por onde ele passa?':'O robô bateu na pedra. Por onde ele passa?');
+            soundCue(155,75,.09);
             respond('bateu');
+            later(function(){if(S.current===round&&round.robotRunId===runId&&round.crash){round.crash=false;round.robotAt=null;round.trace=[];round.program=[];round.hitIndex=null;render();}},1500);
             return;
           }
-          at = next; round.robotAt = at.slice(); render();
+          round.trace.push(at.join(','));soundCue(420,270,.07);at = next; round.robotAt = at.slice(); render();
           later(step, S.calm ? 120 : 320);
         };
         step();
       }, function () {
         round.robotRunId = (round.robotRunId || 0) + 1;
         round.running = false;
-        round.program = []; round.robotAt = null; render();
+        round.program = []; round.robotAt = null;round.trace=[];round.feedback=null;round.crash=false;round.hitIndex=null; render();
       }));
+    pathBar(root,round,cmds);
   };
 
-  /** Escolher na história: a cena da vez e as escolhas dela. */
-  MECH.historia = function (root, round, respond) {
-    var st = round.story;
-    if (!st || !st.order.length) return MECH.tocar(root, round, respond);
-    if (!S.storyAt || !st.scenes[S.storyAt]) S.storyAt = st.order[0];
-    var id = S.storyAt;
-    root.appendChild(el('div', 'szm-story', st.scenes[id]));
-    var list = el('div');
-    list.style.cssText = 'display:flex;flex-direction:column;gap:8px;padding:4px 14px 14px';
-    (st.choices[id] || []).forEach(function (ch) {
-      var b = el('button', 'szm-choice', ch.text);
-      b.type = 'button';
-      b.onclick = function () {
-        if (round.done) return;
-        // A consequência de uma escolha a repensar ocupa a pergunta só até a escolha seguinte.
-        if (round.asked === undefined) round.asked = round.question;
-        round.question = round.asked;
-        if (ch.kind === 'boa') { S.storyAt = st.choices[ch.to] ? ch.to : st.order[0]; respond('boa'); }
-        else { round.question = st.scenes[ch.to] || round.question; respond('repensar'); }
-      };
-      list.appendChild(b);
-    });
-    root.appendChild(list);
-  };
 
   /** Verdadeiro ou falso: o jogo mostra um valor e a criança diz se é a resposta certa. */
   MECH.vf = function (root, round, respond) {

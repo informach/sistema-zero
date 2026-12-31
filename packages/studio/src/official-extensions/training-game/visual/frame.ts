@@ -1,11 +1,19 @@
+import { boxesCss, boxesRuntime } from './boxes'
 import illustrations from './illustrations.generated.json'
 import { dictionarySource } from './names'
+import { pathCss, pathRuntime } from './path'
+import { stageCss, stageRuntime } from './stage'
+import { storyCss, storyRuntime } from './story'
 export function visualRuntime(family: boolean) {
   return (
     'var V=' +
     illustrations +
     ';' +
     dictionarySource(family) +
+    stageRuntime +
+    storyRuntime +
+    boxesRuntime +
+    pathRuntime +
     String.raw`
 function layer(parent,cls){var node=el('div',cls);parent.appendChild(node);return node;}
 function svgBox(w,h,inside,fit){
@@ -56,11 +64,11 @@ function updateView(c){
  v.step=key;v.label.textContent='Rodada '+S.round+' de '+S.rules.total;v.label.appendChild(roundStars(c));
  if(v.clock)v.clock.remove();
  if(c.timeLeft!==undefined){v.clock=el('span','szt-pill szt-clock',String(c.timeLeft));v.clock.setAttribute('role','timer');v.clock.setAttribute('aria-label','Tempo: '+c.timeLeft+' segundos');v.top.insertBefore(v.clock,v.icons);}
- v.party.innerHTML=c.done&&!S.calm&&!c.timedOut?svgBox(v.w,v.h,V.festa(v.w,v.h,38),'none'):'';
+ v.party.style.display=c.done&&!S.calm?'block':'none';v.party.innerHTML=c.done&&!S.calm&&!c.timedOut?svgBox(v.w,v.h,V.festa(v.w,v.h,38),'none'):'';
  }
  if(v.hostId!==S.look.host){v.hostId=S.look.host;v.host.textContent='';ART.paintHost(v.host,S.look.host);}
  var said=c.feedback?c.feedback.text:c.question||'Qual é a resposta?';
- if(v.message.textContent!==said)v.message.textContent=said;
+ if(v.message.textContent!==said||v.message.childElementCount)v.message.textContent=said;
  v.game.textContent='';
  return v;
 }
@@ -76,7 +84,12 @@ function afterSpeech(next){
 `
   )
 }
-export const frameCss = String.raw`
+export const frameCss =
+  stageCss +
+  storyCss +
+  boxesCss +
+  pathCss +
+  String.raw`
 .szt{isolation:isolate;container-type:size;font-weight:800;color:#142d53}
 .jt-play{display:flex;flex:1;flex-direction:column;min-height:0;overflow:auto;overflow-x:hidden}
 .jt-back,.jt-party{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -86,7 +99,7 @@ export const frameCss = String.raw`
 .szt .szt-pill{font-size:clamp(15px,2.1cqw,18px);padding:10px 18px;min-height:44px}
 .szt .szt-icon{padding:12px;width:clamp(44px,5cqw,48px);height:clamp(44px,5cqw,48px)}
 .jt-stars{display:flex}.jt-stars i{width:24px;height:24px}.jt-stars:empty{display:none}
-.szt .szt-msg{font-size:inherit;color:#142d53;padding:0;text-align:left;line-height:1.17;min-height:0}
+.szt:not(.jt-scene) .szt-msg{font-size:inherit;color:#142d53;padding:0;text-align:left;line-height:1.17;min-height:0}
 .jt-art{display:block}.jt-art svg,.jt-art img{width:100%;height:100%;display:block}.jt-colour{display:inline-block;width:18px;height:18px;border:2px solid #142d53;border-radius:50%}
 .szt button{touch-action:manipulation;min-width:44px;min-height:44px;cursor:pointer}
 .szt button:focus-visible{outline:4px solid #ffbe22;outline-offset:2px;box-shadow:0 0 0 8px #142d53}

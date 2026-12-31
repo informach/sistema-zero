@@ -18,7 +18,7 @@ const rules: Record<string, string> = {
   sequencia: 'g.sequencia(2,2)',
   ordenar: 'g.ordenarNumeros(4,1,25)',
   caixas:
-    'g.separar(2,"mochila grande,mala pequena,mochila pequena,mala grande");g.caixa("A",g.itemTem("grande"));g.resto("B")',
+    'g.separar(4,"mochila grande,mala pequena,mochila pequena,mala grande");g.caixa("A",g.itemTem("grande"));g.resto("B")',
   reta: 'g.certa(7)',
   montar: 'g.certa(8);g.pecasParaMontar("1,2,5,10")',
   caminho:
@@ -35,7 +35,7 @@ async function openGame(type: string, rule = rules[type]) {
     `<!doctype html><html lang="pt-BR"><style>@font-face{font-family:Baloo; font-weight:400 800;src:url(data:font/woff2;base64,${FONTE.base64})}</style><body></body></html>`,
   )
   await page.addScriptTag({
-    content: `window.SZGameUIFont={family:'Baloo'};performance.mark('engine');${trainingGameRuntime}
+    content: `Math.random=()=>.999;window.SZGameUIFont={family:'Baloo'};performance.mark('engine');${trainingGameRuntime}
 SZTreino.runProject(function(){var g=SZTreino;g.jogo({visual:function(){g.cenario('pronta:${scenes[type] || 'feira'}');g.personagem('pronta:${type === 'caixas' ? 'aviao' : type === 'historia' ? 'gata' : 'robo'}')},regra:function(){${rule}},rodadas:function(){g.responder('${type}',4);g.rodadas(${type === 'historia' ? 2 : 3})}})})`,
   })
   times[type] = await page.evaluate(async () => {
@@ -82,6 +82,92 @@ try {
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
     return performance.now() - t
   })
+  await session.send('Emulation.setCPUThrottlingRate', { rate: 1 })
+  page.setDefaultTimeout(4200)
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  const tap = async (name: string) => button(name).click()
+  async function shot(key: string) {
+    await page.waitForTimeout(495)
+    await photo(key)
+    const clipped = await page.locator('.szt button').evaluateAll((nodes) =>
+      nodes
+        .filter((b) => {
+          const r = b.getBoundingClientRect()
+          return (
+            r.left < -1 ||
+            r.right > innerWidth + 1 ||
+            r.bottom > innerHeight + 1 ||
+            r.width < 43 ||
+            r.height < 43
+          )
+        })
+        .map((b) => b.getAttribute('aria-label') || b.textContent),
+    )
+    if (clipped.length) errors.push(key + ': ' + clipped.join(','))
+  }
+  for (const mobile of [false, true]) {
+    await page.setViewportSize(mobile ? { width: 390, height: 740 } : { width: 1013, height: 720 })
+    for (const type of ['caixas', 'caminho', 'historia']) {
+      try {
+        await openGame(type)
+        const host = await page.locator('.szt-host').elementHandle(),
+          bg = await page.locator('.jt-back svg').elementHandle()
+        const key = type === 'caixas' ? 'Caixas' : type === 'historia' ? 'Nina' : 'Robo'
+        const take = (n: number) => shot('Jt' + key + (mobile ? 'C' : n))
+        if (type === 'caixas') {
+          await take(1)
+          const put = async (item: string, dest: string) => {
+            await tap('Item ' + item)
+            await tap('Caixa ' + dest)
+          }
+          await put('mala grande', 'A')
+          await put('mochila pequena', 'B')
+          await put('mala pequena', 'A')
+          await put('mochila grande', 'B')
+          await tap('Conferir')
+          await expect(page.getByRole('status')).toContainText('Duas voltaram')
+          if (!mobile) await take(2)
+          await put('mala pequena', 'B')
+          await button('Item mochila grande').dragTo(button('Caixa A'))
+          await tap('Conferir')
+          await expect(page.getByRole('status')).toContainText('Grande de um lado')
+          if (!mobile) await take(3)
+        } else if (type === 'caminho') {
+          const right = () => tap('Andar para a direita'),
+            down = () => tap('Andar para baixo')
+          await right()
+          await right()
+          await right()
+          await take(1)
+          await tap('Andar')
+          await expect(page.getByRole('status')).toContainText('pedra')
+          if (!mobile) await take(2)
+          await tap('Recomeçar')
+          await right()
+          await right()
+          await down()
+          await down()
+          await right()
+          await tap('Andar')
+          await expect(page.getByRole('status')).toContainText('Cheguei')
+          if (!mobile) await take(3)
+        } else {
+          await take(1)
+          await tap('Jogar o tênis longe')
+          await expect(page.getByRole('status')).toContainText('voou longe')
+          if (!mobile) await take(2)
+          await tap('Contar pra alguém')
+          await expect(page.getByRole('status')).toContainText('E agora?')
+          if (!mobile) await take(3)
+        }
+        expect(await host?.evaluate((n) => n.isConnected)).toBe(true)
+        expect(await bg?.evaluate((n) => n.isConnected)).toBe(true)
+      } catch (e) {
+        errors.push(type + ' ' + mobile + ': ' + String(e))
+        await photo('falha-' + type + mobile)
+      }
+    }
+  }
   const metrics = {
     bytes: Buffer.byteLength(trainingGameRuntime),
     gzip: gzipSync(trainingGameRuntime).length,
