@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 
@@ -53,6 +54,42 @@ await runFamiliaComponentBrowser(
     const game = page.locator('dialog[open] iframe').contentFrame()
     const frame = () => game.locator('.home').waitFor()
     const leave = () => page.getByRole('button', { name: 'Sair', exact: true }).click()
+    if (browser === 'chromium') {
+      const path = new URL(
+        '../../../docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/',
+        import.meta.url,
+      )
+      const lessons = readdirSync(path).filter((name) => name.endsWith('.manifesto.json'))
+      assert.equal(lessons.length, 10)
+      let maps = 0
+      for (const name of lessons) {
+        const lesson = JSON.parse(readFileSync(new URL(name, path), 'utf8'))
+        for (const { content } of lesson.blocks) {
+          if (content?.activity?.type !== 'html') continue
+          await page.goto('about:blank')
+          await page.setContent(
+            '<!doctype html><meta charset="utf-8"><script>window.learning={save:x=>window.snapshot=x,participated(){},resize(){}}</script>' +
+              content.activity.html,
+          )
+          await page.evaluate(() =>
+            window.dispatchEvent(new CustomEvent('learning:restore', { detail: {} })),
+          )
+          if (content.title === 'Mapa de interesses do meu filho') {
+            maps++
+            assert.deepEqual(content.collects, ['assunto'])
+            for (const key of ['tema', 'passo', 'uso', 'ver'])
+              await page
+                .locator('[data-k="' + key + '"]:visible')
+                .first()
+                .click()
+            const snapshot = await page.evaluate(() => window.snapshot)
+            assert.equal(snapshot.mapa.passo, 2)
+            assert.ok(Number.isInteger(snapshot.mapa.tema))
+          } else assert.equal(content.collects?.length ?? 0, 0)
+        }
+      }
+      assert.equal(maps, 1)
+    }
     for (const width of [1440, 1024, 390, 320]) {
       await page.setViewportSize({ width, height: width === 390 ? 706 : width === 320 ? 620 : 900 })
       state.children = []

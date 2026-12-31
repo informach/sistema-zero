@@ -332,6 +332,14 @@ jobs:
           bun run check:game-2d-advanced-recipes
           bun run check:multiplayer-examples
 
+      - name: Validar a ferramenta de jogos e o catálogo da família
+        run: |
+          (cd packages/studio && bun --no-env-file run check:family-training && bun --no-env-file scripts/gen-training-art.ts --check && bun --no-env-file test ./src/official-extensions/training-game/__tests__/familia.test.js)
+          bun --no-env-file test ./packages/core/tests/course-tools.test.ts ./packages/members/tests/unit/course-tools.test.ts
+          (cd packages/familia && bun --no-env-file test ./src/components/familia/course-tools)
+          (cd packages/admin && bun --no-env-file test ./tests/course-tools.test.tsx ./tests/lesson-manifest-export.test.ts)
+          bun --no-env-file run --cwd packages/studio-runtime check:validation-profile
+
       - name: Verificar fontes, regras e exports dos kits de jogos
         working-directory: packages/studio
         run: |
@@ -351,7 +359,6 @@ jobs:
           # regional do Phaser e o runtime regional composto nos jogos 2D do Estúdio.
           (cd ../pinta && bun run check:phaser && bun run check:region-phaser && bun run check:homologacao)
           bun run check:pinta-region-runtime
-          bun run check:family-training
           bun --no-env-file test ./scripts/python/reference-game-audio.test.ts ./scripts/python/generate-visual-example-block-metadata.test.ts ./scripts/python/pgzero-art-png.test.ts
           bun run test:canvas-survival
           bun run test:grid-games
