@@ -1,0 +1,120 @@
+import assert from 'node:assert/strict'
+import { join } from 'node:path'
+import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
+
+const browser = process.env.TRAINING_BROWSER || 'chromium'
+const id = '66666666-aaaa-4666-8666-666666666666'
+const ficha = (first, idade, pronoun) => ({
+  id: first,
+  answers: { nome: { first, pronoun }, idade, assunto: [6, 0], exercitar: ['explicar'] },
+  source: { exercitar: { origin: 'activity', lessonId: 'b' } },
+  games: [],
+})
+const state = { children: [], skillLessons: ['b'] }
+let offline = false
+await runFamiliaComponentBrowser(
+  {
+    browser,
+    entry: 'tests/fixtures/criar-jogo.tsx',
+    cache: 'familia-mesa',
+    artifacts: 'jogo-' + browser,
+    sessionId: id,
+    async api(req, url, send) {
+      if (url.pathname.endsWith('/tools')) {
+        if (req.method === 'PUT') {
+          if (offline) return send({ error: { code: 'UNAVAILABLE' } }, 503)
+          let raw = ''
+          for await (const chunk of req) raw += chunk
+          const cmd = JSON.parse(raw)
+          if (cmd.action === 'select') state.active = cmd.child
+          if (cmd.action === 'save')
+            state.children
+              .find((c) => c.id === cmd.child)
+              .games.unshift({ id: crypto.randomUUID(), game: cmd.game })
+        }
+        return send(state)
+      }
+      if (url.pathname.includes('unread')) return send({ count: 0 })
+      return send({ count: 0, items: [] })
+    },
+  },
+  async ({ page, origin, artifacts }) => {
+    const open = () => page.goto(origin + '/cursos/curso-teste/ferramentas/criar-um-jogo')
+    const shoot = async (key) => {
+      await page.evaluate(() => document.fonts.ready)
+      await page.screenshot({ path: join(artifacts, key + '.png'), fullPage: true })
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+        true,
+        key,
+      )
+    }
+    const click = (name) => page.getByRole('button', { name }).first().click()
+    const game = page.locator('dialog[open] iframe').contentFrame()
+    const frame = () => game.locator('.home').waitFor()
+    const leave = () => page.getByRole('button', { name: 'Sair', exact: true }).click()
+    for (const width of [1440, 1024, 390, 320]) {
+      await page.setViewportSize({ width, height: width === 390 ? 706 : width === 320 ? 620 : 900 })
+      state.children = []
+      state.active = undefined
+      await open()
+      await page.getByText('Pra quem é o jogo?', { exact: true }).first().waitFor()
+      await shoot('falta-' + width)
+      state.children = [ficha('Theo', 8, 'ele'), ficha('Lara', 4, 'ela'), ficha('Bia', 15, 'ela')]
+      state.active = 'Theo'
+      await open()
+      await click(/^Aviões/)
+      await click(/^Memória/)
+      await click(/^Lembra de algumas/)
+      await page.locator('.gj-ready iframe').contentFrame().locator('.home').waitFor()
+      await shoot('pronto-' + width)
+      const start = Date.now()
+      await click('Passar pro meu filho')
+      await frame()
+      console.log(browser, width, 'toque até abrir em ms', Date.now() - start)
+      await shoot('jogo-' + width)
+      await page.goBack()
+      await click('Continuar de onde parei')
+      await frame()
+      await leave()
+      await page.locator('.gj-saved').first().waitFor()
+      await shoot('guardados-' + width)
+      await click(/Theo, 8/)
+      await page.getByRole('dialog').getByRole('button', { name: /Lara/ }).click()
+      await click('Animais')
+      await click(/^Explicar como pensou/)
+      await page.locator('.gj-answer').first().click()
+      await click('Jogar com ela')
+      await frame()
+      await game.getByRole('button', { name: 'Dei a pista' }).click()
+      await game.getByText('Agora é a vez de Mariana.').waitFor()
+      await leave()
+      await click(/Lara, 4/)
+      await page.getByRole('dialog').getByRole('button', { name: /Bia/ }).click()
+      await click('Aviões')
+      await click(/^Lidar com o que sente/)
+      await page.locator('.gj-answer').last().click()
+      offline = true
+      await click('Passar pra minha filha')
+      await frame()
+      await page.locator('dialog[open] .gj-alert').waitFor()
+      offline = false
+      await page.locator('dialog[open] .gj-alert button').click()
+      for (let i = 0; i < 3; i++) {
+        await game.getByText('Já contei').click()
+        await game.getByText('Continuar', { exact: true }).click()
+      }
+      await game.getByText('Devolver', { exact: true }).click()
+      await page.locator('.gj-after .gj-answer').first().press('Enter')
+      await page.locator('.gj-facts').waitFor()
+      await shoot('depois-' + width)
+      await click('Passar pra ela mudar')
+      await frame()
+      await game.locator('button.tile').first().click()
+      await game.locator('button.tile').last().click()
+      await game.getByText('Pronto!', { exact: true }).click()
+      await game.getByText('Agora é a vez de Mariana.').waitFor()
+      await leave()
+    }
+  },
+)

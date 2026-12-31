@@ -43,7 +43,7 @@ export function CreateGame(props: Props) {
       </button>
     )
   if (!profile.state) return <p role="status">Abrindo o jogo…</p>
-  return <Workspace {...props} profile={profile} key={profile.child?.id ?? 'nova'} />
+  return <Workspace key={profile.child?.id ?? 'nova'} {...props} profile={profile} />
 }
 function Workspace({
   profile,

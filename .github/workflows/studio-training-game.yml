@@ -1,10 +1,12 @@
 name: Jogo de Treino em navegador
 on:
   push:
-    branches: [staging, review/jogo-treino-20261204]
+    branches: [staging, review/jogo-treino-20261204, qa/criar-um-jogo]
     paths:
       - 'packages/studio/src/official-extensions/training-game/**'
       - 'packages/studio/scripts/qa/training-game-browser.ts'
+      - 'packages/familia/src/components/familia/course-tools/**'
+      - 'packages/familia/tests/criar-jogo-browser.mjs'
       - 'packages/studio/scripts/gen-training-art.ts'
       - 'packages/community-kids/public/zappy/speaking.webp'
       - 'packages/studio/e2e/guided-metadata.spec.ts'
@@ -16,6 +18,8 @@ on:
     paths:
       - 'packages/studio/src/official-extensions/training-game/**'
       - 'packages/studio/scripts/qa/training-game-browser.ts'
+      - 'packages/familia/src/components/familia/course-tools/**'
+      - 'packages/familia/tests/criar-jogo-browser.mjs'
       - 'packages/studio/scripts/gen-training-art.ts'
       - 'packages/community-kids/public/zappy/speaking.webp'
       - 'packages/studio/e2e/guided-metadata.spec.ts'
@@ -68,7 +72,19 @@ jobs:
       - name: Preparar navegador remoto
         working-directory: packages/studio
         run: bun node_modules/@playwright/test/cli.js install --with-deps ${{ matrix.browser }}
-      - name: Exercitar as dez mecânicas e as seis receitas
+      - name: Jogar em família nas quatro larguras
+        working-directory: packages/familia
+        env:
+          TRAINING_BROWSER: ${{ matrix.browser }}
+        run: node tests/criar-jogo-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: criar-um-jogo-${{ matrix.browser }}
+          path: .cache/familia-mesa/jogo-${{ matrix.browser }}
+          include-hidden-files: true
+      - name: Exercitar as mecânicas e as onze receitas
+        if: always()
         working-directory: packages/studio
         env:
           TRAINING_BROWSER: ${{ matrix.browser }}
