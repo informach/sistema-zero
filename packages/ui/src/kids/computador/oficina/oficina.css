@@ -249,6 +249,21 @@
     }
   }
 
+  .kz-ofi-vinheta {
+    flex: none;
+    width: clamp(3.75rem, 12cqi, 6rem);
+    height: auto;
+  }
+  .kz-ofi-titulo:has(> .kz-ofi-vinheta) {
+    align-items: center;
+    gap: 0.25rem var(--ofi-vao);
+    > :is(h3, div) {
+      min-width: 0;
+      flex: 1 1 9em;
+      overflow-wrap: anywhere;
+    }
+  }
+
   /* ── O combinado ── */
   .kz-ofi-combinado {
     ul {

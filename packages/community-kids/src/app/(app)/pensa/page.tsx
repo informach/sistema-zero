@@ -42,7 +42,7 @@ export default async function PensaPage({
   // best-effort — soluço na checagem degrada escondendo o botão, nunca trava a página.
   const [res, gam, session] = await Promise.all([
     checkPensaAccessReadonly(),
-    getGamificationReadonly().catch(() => null),
+    getGamificationReadonly({ purpose: 'required' }).catch(() => null),
     getSession(),
   ])
   // Os recados rolam na própria caixa: a rota trava a altura na janela (ver `ToolRouteRecado`).

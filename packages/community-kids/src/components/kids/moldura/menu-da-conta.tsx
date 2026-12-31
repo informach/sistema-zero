@@ -1,7 +1,13 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import { desde, ItemDoMenu, MenuAberto, passo } from '@sistemazero/member-shell/components/kids'
+import {
+  BotaoDeAbertura,
+  desde,
+  ItemDoMenu,
+  MenuAberto,
+  passo,
+} from '@sistemazero/member-shell/components/kids'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import {
   Award,
@@ -15,7 +21,7 @@ import {
 import Link from 'next/link'
 import { type ReactNode, useCallback, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { linhasDoPerfil } from '@/lib/gamification-label'
+import { linhasDoPerfil, rankingShownFor } from '@/lib/gamification-label'
 import { endRenovationVisits } from '@/lib/platform-renovation-visit'
 import { leaveStudy, studyRequest } from '@/lib/study-access-client'
 import type { GamificationMeView, SessionUserWithAvatar } from '@/lib/types'
@@ -29,6 +35,7 @@ import {
   QuerSair,
   SoParaAdultos,
 } from './janelas-da-conta'
+import { PosicaoDoMenu } from './posicao-do-menu'
 import { useFechaAoSumir } from './use-menu-da-pagina'
 
 export interface ContaDoMenu {
@@ -158,7 +165,12 @@ export function MenuDaConta({
               <span className="kz-menu__resumo">
                 {linhas[0]}
                 <br />
-                {linhas[1] ?? <span aria-hidden>&nbsp;</span>}
+                {linhas[1] ??
+                  (gamification && !suporte && rankingShownFor(gamification) ? (
+                    <PosicaoDoMenu key={user.id} />
+                  ) : (
+                    <span aria-hidden>&nbsp;</span>
+                  ))}
               </span>
             ) : null
           }
@@ -268,14 +280,14 @@ export function MenuDaConta({
   const gatilho = {
     'aria-haspopup': 'dialog',
     'aria-expanded': aberta === 'menu',
-    onClick: () => setAberta('menu'),
+    onAbrir: () => setAberta('menu'),
   } as const
   return (
     <div ref={lugar} className="shrink-0">
       {no === 'menu' ? (
         <ItemDoMenu
           {...gatilho}
-          como="button"
+          como={BotaoDeAbertura}
           className="kz-menu__item--pessoa"
           figura={
             <Rosto user={user} foto={foto} className="size-[calc(var(--fx-ladrilho)*1.05)]" />
@@ -286,9 +298,8 @@ export function MenuDaConta({
           {faixaNome || linhas[0] ? <small>{faixaNome ?? linhas[0]}</small> : null}
         </ItemDoMenu>
       ) : (
-        <button
+        <BotaoDeAbertura
           {...gatilho}
-          type="button"
           aria-label={`Menu da conta, ${nome}`}
           className="flex rounded-full"
         >
@@ -297,7 +308,7 @@ export function MenuDaConta({
             foto={foto}
             className={faixa === 'faisca' ? 'size-11 sm:max-lg:size-13' : 'size-11'}
           />
-        </button>
+        </BotaoDeAbertura>
       )}
       {/* No `<body>`: dentro do menu, a janela sumiria junto com ele quando o tablet gira. */}
       {aberta ? createPortal(janelas[aberta](), document.body) : null}

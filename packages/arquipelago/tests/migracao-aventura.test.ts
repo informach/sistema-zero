@@ -73,3 +73,20 @@ test('troca da reserva pelo perfil e cancelamento recolhem os recursos uma vez, 
   recursosDoAvatar(controller.signal).registrar(() => ordem.push('cancelado'))
   expect(ordem).toEqual(['reserva', 'textura atrasada', 'perfil', 'cancelado'])
 })
+
+test('peças do perfil liberam geometria própria uma vez, mesmo com carga após a saída', () => {
+  const sinal = new AbortController()
+  const vida = recursosDoAvatar(sinal.signal)
+  const descartes: string[] = []
+  const geometria = { dispose: () => descartes.push('malha') }
+  const atrasada = { dispose: () => descartes.push('atrasada') }
+  vida.registrarExclusivo(geometria)
+  vida.registrarExclusivo(geometria)
+  expect(descartes).toEqual([])
+  sinal.abort()
+  vida.soltar()
+  vida.registrarExclusivo(geometria)
+  vida.registrarExclusivo(atrasada)
+  vida.registrarExclusivo(atrasada)
+  expect(descartes).toEqual(['malha', 'atrasada'])
+})

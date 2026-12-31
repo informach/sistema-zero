@@ -6,7 +6,7 @@ import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
 import type { LeagueMeView, RankingLeaderboardView } from '@/lib/types'
 import {
-  checkStudioAccessReadonly,
+  checkCreativeToolsAccessReadonly,
   getGamificationReadonly,
   getLeagueReadonly,
   getRankingReadonly,
@@ -34,11 +34,10 @@ export default async function RankingPage() {
   const [rankingRes, leagueRes, studioRes, gamRes, unlocksRes] = await Promise.all([
     getRankingReadonly({ limit: 20 }).catch(() => null),
     getLeagueReadonly().catch(() => null),
-    // O jogo publicado no Mural só aparece como fonte de XP para quem abre o Estúdio livre: produto
-    // vendido à parte não vira caminho para quem não o tem. São as mesmas leituras do layout, uma
-    // vez por pedido, e sem resposta o cartão só some.
-    checkStudioAccessReadonly().catch(() => null),
-    getGamificationReadonly().catch(() => null),
+    // Reutilizar as leituras do menu nesta requisição. O cartão de XP do Mural
+    // ainda exige acesso ao Estúdio livre e as ferramentas da faixa.
+    checkCreativeToolsAccessReadonly().catch(() => null),
+    getGamificationReadonly({ purpose: 'required' }).catch(() => null),
     getStudioUnlocksReadonly().catch(() => null),
   ])
   const mes = readScoreboard<RankingLeaderboardView>(rankingRes)

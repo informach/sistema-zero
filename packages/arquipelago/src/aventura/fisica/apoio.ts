@@ -12,7 +12,10 @@ export function apoioMovel() {
     reset() {
       contato = null
     },
-    registrar(motor: R.KinematicCharacterController) {
+    registrar(motor: {
+      numComputedCollisions(): number
+      computedCollision(i: number): { normal1: { y: number }; collider: R.Collider | null } | null
+    }) {
       contato = null
       for (let j = 0; j < motor.numComputedCollisions(); j++) {
         const c = motor.computedCollision(j)

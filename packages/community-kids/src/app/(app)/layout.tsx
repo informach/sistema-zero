@@ -58,8 +58,8 @@ type Session = NonNullable<Awaited<ReturnType<typeof getSession>>>
  * Carrega avatar (fora das claims) + gamificação — best-effort e SOMENTE-LEITURA
  * (Server Component: refresh/escrita de cookie aqui LANÇA; 401 → cai no fallback).
  * Ambas são deduplicadas por request (React cache no member-shell), então chamar
- * daqui no menu E no alto do celular custa UMA ida ao gateway cada. `withRanking` traz a
- * colocação p/ o menu da conta (substitui o e-mail do responsável). Em
+ * daqui no menu E no alto do celular custa UMA ida ao gateway cada. O menu consulta a
+ * posição no ranking só ao abrir, sem atrasar o acesso às ferramentas. Em
  * sessão de PERFIL a CRIANÇA se vê em toda a navegação (nome/foto do perfil).
  */
 async function contaDoMenu(session: Session): Promise<ContaDoMenu> {
@@ -69,7 +69,7 @@ async function contaDoMenu(session: Session): Promise<ContaDoMenu> {
   // (pais) cai na foto/iniciais. Best-effort (401/erro → null → personagem padrão).
   const [me, gam, avatar, catalog, platform] = await Promise.all([
     getMeReadonly(),
-    getGamificationReadonly({ withRanking: true }),
+    getGamificationReadonly({ purpose: 'required' }),
     isProfile ? getAvatarReadonly() : Promise.resolve(null),
     // Os nomes das faixas (editáveis no admin), para o cartão do menu.
     isProfile ? ageBandsReadonly().catch(() => null) : Promise.resolve(null),
@@ -173,7 +173,7 @@ async function TopbarChrome({ session }: { session: Session }) {
  * Vigia as conquistas que chegam pelo servidor: a **faixa nova**, a **trilha completa** e o
  * **desafio** feito (trilhas por faixa, U1), e as **ferramentas** novas do Estúdio (as gavetas que
  * os cursos liberam). Só em sessão de PERFIL (kids).
- * A gamificação vem deduplicada (mesma chave `{withRanking:true}` da chrome → 1 ida ao
+ * A gamificação vem deduplicada (mesma leitura obrigatória do menu → 1 ida ao
  * gateway) e o watcher CLIENTE compara com o último visto (localStorage) e comemora.
  *
  * O chrome recebe só uma REVISÃO curta das ferramentas. A lista de ids pode ter centenas
@@ -186,29 +186,33 @@ async function TopbarChrome({ session }: { session: Session }) {
  * Não comemorar ≠ não ganhar — a conquista fica guardada e aparece quando ela tiver o produto.
  */
 /** O servidor diz que houve faixa nova ou prêmio de trilha dentro da janela de festejar. */
-function mayCelebrate(gamification: GamificationMeView | null, now: number): boolean {
+function faixaRecente(gamification: GamificationMeView | null, now: number): boolean {
   const band = gamification?.bandCelebration
-  const recentBand =
-    band != null && now - Date.parse(band.at) <= TRACK_REWARD_CELEBRATION_DAYS * 86_400_000
-  return recentBand || (gamification?.trackRewards?.length ?? 0) > 0
+  return band != null && now - Date.parse(band.at) <= TRACK_REWARD_CELEBRATION_DAYS * 86_400_000
 }
 
 async function CelebrationChrome({ session }: { session: Session }) {
   if (!session.activeProfile) return null
   // Mesma consulta de acesso do menu. Só ler a chave do Estúdio nesta resposta.
   const [gam, studioRes] = await Promise.all([
-    getGamificationReadonly({ withRanking: true }),
+    getGamificationReadonly({ purpose: 'required' }),
     checkCreativeToolsAccessReadonly().catch(() => null),
   ])
   const gamification = gam.status === 200 ? (gam.body ?? null) : null
   // As trilhas e as faixas (os nomes nas festas) só quando há o que festejar nos últimos dias: a
   // festa é rara, e o layout roda a cada página.
-  const [view, catalog] = mayCelebrate(gamification, Date.now())
-    ? await Promise.all([
-        bandTracksReadonly().catch(() => null),
-        ageBandsReadonly().catch(() => null),
-      ])
-    : [null, null]
+  const novaFaixa = faixaRecente(gamification, Date.now())
+  const conferirLiga = novaFaixa && rankingShownFor(gamification)
+  const [view, catalog, placar] =
+    novaFaixa || gamification?.trackRewards?.length
+      ? await Promise.all([
+          bandTracksReadonly().catch(() => null),
+          ageBandsReadonly().catch(() => null),
+          // Apenas a festa de mudança de faixa mostra a liga. Preserve a
+          // verificação do plano sem fazer a página esperar pelo placar.
+          conferirLiga ? getGamificationReadonly({ withRanking: true }).catch(() => null) : null,
+        ])
+      : [null, null, null]
   const studioAccess = studioRes?.body?.access?.['estudio-completo']
   const ownsStudio =
     studioRes?.status === 200 && typeof studioAccess === 'boolean' ? studioAccess : null
@@ -224,7 +228,13 @@ async function CelebrationChrome({ session }: { session: Session }) {
       badges={gamification?.badges}
       view={view}
       catalog={catalog}
-      rankingShown={rankingShownFor(gamification)}
+      rankingShown={
+        conferirLiga &&
+        placar?.status === 200 &&
+        !!placar.body &&
+        !placar.body.rankingUnavailable &&
+        rankingShownFor(placar.body)
+      }
     />
   )
 }

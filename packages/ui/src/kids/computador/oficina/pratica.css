@@ -206,7 +206,11 @@
   }
   .kz-ofi-grafico {
     display: flex;
-    gap: 2rem;
+    gap: clamp(0.5rem, 3cqi, 1.5rem);
+    > .kz-ofi-vinheta {
+      align-self: center;
+      width: min(24%, 6rem);
+    }
     justify-content: center;
     justify-self: stretch;
     align-items: end;

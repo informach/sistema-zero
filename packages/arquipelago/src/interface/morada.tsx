@@ -1,43 +1,27 @@
-import { CATALOGO_DE_OBJETOS, type ObjetoDaCasa } from '@sistemazero/arquipelago-contracts'
 import {
   applyMoradaPlacement,
   MORADA_CATALOG,
-  MORADA_HEIGHT_STEP,
   type MoradaHouse,
   type MoradaInstance,
   type MoradaPlacement,
   type MoradaTarget,
   type MoradaTrayTab,
   type MoradaVector,
-  moradaFileUrl,
   moradaInstanceWorld,
   moradaRemove,
 } from '@sistemazero/avatar-quarto/morada/catalog'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useEstado, useJogo } from '../estado/contexto'
 import { casaMoradaStore, PAINEL_DA_MORADA, useCasaMorada } from '../estado/morada'
 import { CenaMorada } from '../mundo/morada'
 import { PAINEL_DA_FOTO } from '../sistemas/modo-foto'
-import {
-  isPlantingPiece,
-  MORADA_FUNCTION,
-  moradaComfort,
-  moradaFunction,
-  moradaPieceAllowed,
-  snapMorada,
-} from '../sistemas/morada'
-import {
-  ABAS_DOS_MOVEIS,
-  alturaAjustavel,
-  alturaDoCentro,
-  BANDEJA_POR_VEZ,
-  colocarPecaAtual,
-  comAltura,
-  entraNosMoveis,
-  funcaoDaPeca,
-} from '../sistemas/morada-editor'
+import { isPlantingPiece, moradaFunction, snapMorada } from '../sistemas/morada'
 import { PlotAction, SeatActions } from './morada-acoes'
-import { MaterialEditor, RoomEditor, SlotEditor } from './morada-edicao'
+import { AjustesMorada } from './morada-ajustes'
+import { BandejaMorada, useBandeja } from './morada-bandeja'
+import { acompanharArraste, useCicloMorada } from './morada-ciclo'
+import { confirmarColocacao, type PecaNaMao, preverColocacao } from './morada-colocacao'
+import { RoomEditor } from './morada-edicao'
 
 /** A casa nativa cobre a cena antiga, com seu próprio avatar e física. Os painéis continuam sendo os do jogo. */
 const FERRAMENTAS = [
@@ -55,53 +39,6 @@ const FERRAMENTAS = [
   ['apagar', 'Apagar', '🧽'],
   ['olhar', 'Olhar', '✋'],
 ] as const
-function belongsToTool(
-  piece: (typeof MORADA_CATALOG.pieces)[string],
-  tool: string,
-  aba: MoradaTrayTab | '' = '',
-) {
-  const name = `${piece.id} ${piece.category}`
-  switch (tool) {
-    case 'parede':
-      return /parede|pilar|coluna|viga|telhado/.test(name)
-    case 'porta':
-      return /porta|portao|arco/.test(name)
-    case 'janela':
-      return /janela/.test(name)
-    case 'piso':
-      return /piso|laje|fundacao|chaos/.test(name)
-    case 'cerca':
-      return /cerca|grade|guarda_corpo|mureta/.test(name)
-    case 'caminho':
-      return /caminho|calcada|pavimento|piso/.test(name)
-    case 'objeto':
-      return Object.values(MORADA_FUNCTION).includes(piece.id)
-    case 'canteiro':
-      return isPlantingPiece(piece)
-    case 'terreno':
-      return /terreno|lote|pedra|rocha|grama/.test(name)
-    case 'escada':
-      return /escada|rampa/.test(name)
-    case 'apagar':
-    case 'olhar':
-      return false
-    case 'movel':
-      return entraNosMoveis(piece, aba)
-    default:
-      return true
-  }
-}
-
-/** A peça em andamento: nova (sem `base`) ou movida (com a peça de antes); `drag` = arrastando. */
-interface PecaNaMao {
-  base: MoradaInstance
-  drag: boolean
-}
-type Colocacao = MoradaPlacement & {
-  origin: [number, number, number]
-  world: { position: MoradaVector; rotation: number } | null
-}
-
 export function CasaMorada() {
   const { loja, plataforma } = useJogo()
   const store = casaMoradaStore(loja, plataforma)
@@ -122,7 +59,6 @@ export function CasaMorada() {
   const [target, setTarget] = useState<MoradaTarget | null>(null)
   const [moving, setMoving] = useState<PecaNaMao | null>(null)
   const [trayTab, setTrayTab] = useState<MoradaTrayTab | ''>('')
-  const [shown, setShown] = useState(BANDEJA_POR_VEZ)
   const [focus, setFocus] = useState<MoradaVector | null>(null)
   const targetRef = useRef<MoradaTarget | null>(null)
   targetRef.current = target
@@ -175,91 +111,25 @@ export function CasaMorada() {
     if (state.editing && ox !== undefined && oy !== undefined && oz !== undefined)
       setFocus([ox, oy, oz])
   }, [state.editing, ox, oy, oz])
-  // A bandeja recomeça das primeiras peças quando a busca muda.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: os filtros zeram a página.
-  useEffect(() => setShown(BANDEJA_POR_VEZ), [tool, category, query, trayTab])
-  const catalog = useMemo(
-    () =>
-      Object.values(MORADA_CATALOG.pieces).filter(
-        (p) => p.kind !== 'pet' && moradaPieceAllowed(p.id, state.owned),
-      ),
-    [state.owned],
-  )
-  const categories = useMemo(() => [...new Set(catalog.map((p) => p.category))].sort(), [catalog])
-  const results = useMemo(
-    () =>
-      catalog.filter(
-        (p) =>
-          belongsToTool(p, tool, trayTab) &&
-          (!category || p.category === category) &&
-          (!query || p.label.toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR'))),
-      ),
-    [catalog, category, query, tool, trayTab],
-  )
-  /**
-   * O modo construção compartilhado com o quarto da plataforma (26/11/2026; alvos de 01/12/2026,
-   * `moradaPlaceTarget` do core): num cômodo, a peça cai pelas mesmas regras do Meu quarto (janela e
-   * porta grudam na parede e abrem o vão, quadro na face de dentro na altura do ponteiro, enfeite em
-   * cima de mesa e estante, móvel de chão sempre no chão). No quintal segue a grade de antes.
-   */
-  const placementOf = (at: MoradaTarget): Colocacao | null => {
-    const current = state.house
-    const room = current?.rooms.find((r) => r.id === roomId)
-    if (!current || !room || !pieceId) return null
-    const result = colocarPecaAtual(current, pieceId, at, {
-      rotation,
-      roomId: room.id,
-      ...(moving ? { movingId: moving.base.id } : {}),
-    })
-    if (!result) return null
-    const world = result.instance.parentId
-      ? moradaInstanceWorld(applyMoradaPlacement(current, result), result.instance.id)
-      : null
-    return { ...result, origin: [room.origin[0], room.origin[1], room.origin[2]], world }
-  }
+
+  const { categories, results, shown, setShown } = useBandeja(state, tool, category, query, trayTab)
+  const placementOf = (at: MoradaTarget) =>
+    preverColocacao(state.house, roomId, pieceId, rotation, moving, at)
   const ghost =
     state.editing && target && pieceId && roomId && tool !== 'apagar' ? placementOf(target) : null
-  // Salvar sozinho (26/11/2026): 1 s depois do último gesto; esconder a aba grava na hora.
-  const saveRef = useRef(store.getState().save)
-  saveRef.current = store.getState().save
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a casa recomeça a contagem a cada gesto.
+
+  useCicloMorada(store, state)
+  const desligarArraste = useRef<(() => void) | null>(null)
   useEffect(() => {
-    if (!state.open || !state.editing || !state.dirty) return
-    if (state.status === 'conflict' || state.status === 'saving' || state.status === 'error') return
-    const timer = setTimeout(() => void saveRef.current(), 1000)
-    return () => clearTimeout(timer)
-  }, [state.open, state.editing, state.dirty, state.status, state.house])
-  useEffect(() => {
-    if (!state.open) return
-    const flush = () => {
-      if (store.getState().dirty) void saveRef.current()
+    if (!state.open || !state.editing || readonly) {
+      dropHandRef.current()
+      return
     }
-    const hidden = () => {
-      if (document.visibilityState === 'hidden') flush()
-    }
-    window.addEventListener('pagehide', flush)
-    document.addEventListener('visibilitychange', hidden)
     return () => {
-      window.removeEventListener('pagehide', flush)
-      document.removeEventListener('visibilitychange', hidden)
+      desligarArraste.current?.()
+      desligarArraste.current = null
     }
-  }, [state.open, store])
-  // Ctrl+Z desfaz, Ctrl+Shift+Z (ou Ctrl+Y) refaz.
-  useEffect(() => {
-    if (!state.open || !state.editing) return
-    const key = (e: KeyboardEvent) => {
-      const target = e.target
-      if (target instanceof HTMLElement && target.matches('input,select,textarea')) return
-      const mod = e.ctrlKey || e.metaKey
-      if (mod && (e.key === 'z' || e.key === 'Z' || e.key === 'y')) {
-        e.preventDefault()
-        if (e.key === 'y' || e.shiftKey) store.getState().redo()
-        else store.getState().undo()
-      }
-    }
-    window.addEventListener('keydown', key)
-    return () => window.removeEventListener('keydown', key)
-  }, [state.open, state.editing, store])
+  }, [state.open, state.editing, readonly])
   if (!state.open) return null
   const house = state.house
   function change(next: MoradaHouse) {
@@ -273,6 +143,8 @@ export function CasaMorada() {
     })
   }
   function dropHand() {
+    desligarArraste.current?.()
+    desligarArraste.current = null
     setPieceId('')
     setMoving(null)
     setTarget(null)
@@ -292,7 +164,7 @@ export function CasaMorada() {
   }
   /** Põe a peça na mão no alvo (toque, ou o soltar do arraste). */
   function confirm(at: MoradaTarget | null) {
-    if (!house || !pieceId || !state.editing) return
+    if (!house || !pieceId || !state.editing || readonly) return
     const placement = at ? placementOf(at) : null
     if (!placement?.valid) {
       const reason = placement?.reason ?? 'Aqui não dá.'
@@ -303,21 +175,11 @@ export function CasaMorada() {
       } else setNotice(reason)
       return
     }
-    const { origin: _o, world: _w, ...result } = placement
-    const instance =
-      pendingBehavior && !moving
-        ? { ...result.instance, behavior: pendingBehavior }
-        : result.instance
-    const currentInstance = moving
-      ? house.instances.find((i) => i.id === moving.base.id)
-      : undefined
-    const same =
-      currentInstance &&
-      JSON.stringify(currentInstance) === JSON.stringify(instance) &&
-      !result.replace
-    if (same || store.getState().edit(applyMoradaPlacement(house, { ...result, instance }))) {
+
+    const id = confirmarColocacao(house, placement, pendingBehavior, moving, store.getState().edit)
+    if (id !== null) {
       setNotice('')
-      setSelection(instance.id)
+      setSelection(id)
       // Parede, janela e piso continuam na mão (como no quarto); o resto e a peça movida soltam.
       if (moving || MORADA_CATALOG.pieces[pieceId]?.kind !== 'construction') {
         setPieceId('')
@@ -341,16 +203,12 @@ export function CasaMorada() {
     setMoving({ base: instance, drag: true })
     setTarget(null)
     setNotice('')
-    const finish = (ok: boolean) => {
-      window.removeEventListener('pointerup', up)
-      window.removeEventListener('pointercancel', cancel)
-      if (ok) confirmRef.current(targetRef.current)
-      else dropHandRef.current()
-    }
-    const up = () => finish(true)
-    const cancel = () => finish(false)
-    window.addEventListener('pointerup', up)
-    window.addEventListener('pointercancel', cancel)
+
+    desligarArraste.current?.()
+    desligarArraste.current = acompanharArraste(
+      () => confirmRef.current(targetRef.current),
+      () => dropHandRef.current(),
+    )
   }
   /** Mover pelo botão: a peça vai para a mão e o toque seguinte a põe. */
   function startMoving(instance: MoradaInstance) {
@@ -635,76 +493,21 @@ export function CasaMorada() {
                   )}
                 </div>
               </details>
-              <details>
-                <summary>Projetos conquistados</summary>
-                {Object.entries(MORADA_FUNCTION)
-                  .filter(
-                    ([id]) =>
-                      projects[id as ObjetoDaCasa] &&
-                      !house.instances.some((i) => i.behavior === `objeto:${id}`),
-                  )
-                  .map(([id, piece]) => (
-                    <button
-                      type="button"
-                      className="arq-botao"
-                      key={id}
-                      onClick={() => {
-                        choosePiece(piece, `objeto:${id}`)
-                      }}
-                    >
-                      {CATALOGO_DE_OBJETOS[id as ObjetoDaCasa].molde.nome}
-                    </button>
-                  ))}
-              </details>
-              {tool === 'movel' ? (
-                <fieldset className="arq-obra-abas">
-                  <legend className="arq-sr">Tipo de peça</legend>
-                  {ABAS_DOS_MOVEIS.map((aba) => (
-                    <button
-                      type="button"
-                      key={aba.id || 'todos'}
-                      className="arq-botao leve"
-                      aria-pressed={trayTab === aba.id}
-                      onClick={() => setTrayTab(aba.id)}
-                    >
-                      {aba.rotulo}
-                    </button>
-                  ))}
-                </fieldset>
-              ) : null}
-              <div className="arq-obra-escolhas rolar">
-                {results.slice(0, shown).map((piece) => (
-                  <button
-                    type="button"
-                    className="arq-obra-escolha"
-                    key={piece.id}
-                    aria-pressed={piece.id === pieceId}
-                    aria-label={piece.label}
-                    title={piece.label}
-                    onClick={() => {
-                      // A peça de um projeto conquistado já entra com a função (a geladeira).
-                      choosePiece(
-                        piece.id,
-                        tool === 'objeto'
-                          ? funcaoDaPeca(piece.id, MORADA_FUNCTION, projects, house)
-                          : undefined,
-                      )
-                    }}
-                  >
-                    <img src={moradaFileUrl(piece.thumb)} alt="" loading="lazy" />
-                    <b>{piece.label}</b>
-                  </button>
-                ))}
-                {results.length > shown ? (
-                  <button
-                    type="button"
-                    className="arq-botao leve"
-                    onClick={() => setShown((n) => n + BANDEJA_POR_VEZ)}
-                  >
-                    Mostrar mais ({results.length - shown})
-                  </button>
-                ) : null}
-              </div>
+
+              <BandejaMorada
+                {...{
+                  projects,
+                  house,
+                  choosePiece,
+                  tool,
+                  trayTab,
+                  setTrayTab,
+                  results,
+                  shown,
+                  pieceId,
+                  setShown,
+                }}
+              />
               <div className="arq-obra-acoes">
                 <button
                   type="button"
@@ -756,155 +559,24 @@ export function CasaMorada() {
                   Pronto
                 </button>
               </div>
-              <details open={!!selected}>
-                <summary>Ajustar uma peça</summary>
-                <label>
-                  Peças da casa
-                  <select
-                    value={selection ?? ''}
-                    onChange={(e) => {
-                      setSelection(e.target.value || null)
-                      dropHand()
-                      const chosen = house.instances.find((i) => i.id === e.target.value)
-                      if (chosen) focusOn(chosen)
-                    }}
-                  >
-                    <option value="">Escolha uma peça</option>
-                    {house.instances.map((i) => (
-                      <option key={i.id} value={i.id}>
-                        {MORADA_CATALOG.pieces[i.pieceId]?.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                {selected ? (
-                  <fieldset>
-                    <legend>{MORADA_CATALOG.pieces[selected.pieceId]?.label}</legend>
-                    {alturaAjustavel(MORADA_CATALOG.pieces[selected.pieceId]) &&
-                    !selected.parentId ? (
-                      <div className="arq-morada-altura">
-                        <button
-                          type="button"
-                          className="arq-botao"
-                          onClick={() =>
-                            change({
-                              ...house,
-                              instances: house.instances.map((i) =>
-                                i.id === selected.id ? comAltura(house, i, MORADA_HEIGHT_STEP) : i,
-                              ),
-                            })
-                          }
-                        >
-                          ⬆ Mais alto
-                        </button>
-                        <span aria-live="polite">{alturaDoCentro(selected)}</span>
-                        <button
-                          type="button"
-                          className="arq-botao"
-                          onClick={() =>
-                            change({
-                              ...house,
-                              instances: house.instances.map((i) =>
-                                i.id === selected.id ? comAltura(house, i, -MORADA_HEIGHT_STEP) : i,
-                              ),
-                            })
-                          }
-                        >
-                          ⬇ Mais baixo
-                        </button>
-                      </div>
-                    ) : null}
-                    {selected.roomId ? (
-                      <button
-                        type="button"
-                        className="arq-botao"
-                        onClick={() => startMoving(selected)}
-                      >
-                        Mover
-                      </button>
-                    ) : (
-                      <div className="arq-morada-position">
-                        {([0, 1, 2] as const).map((axis) => (
-                          <label key={axis}>
-                            {['X', 'Altura', 'Z'][axis]}
-                            <input
-                              type="number"
-                              step={0.5}
-                              value={selected.position[axis]}
-                              onChange={(e) => {
-                                const position: [number, number, number] = [...selected.position]
-                                position[axis] = snapMorada(Number(e.target.value))
-                                updateSelected({ position })
-                              }}
-                            />
-                          </label>
-                        ))}
-                      </div>
-                    )}
-                    <button
-                      type="button"
-                      className="arq-botao"
-                      onClick={() =>
-                        updateSelected({
-                          rotation: (selected.rotation + Math.PI / 2) % (Math.PI * 2),
-                        })
-                      }
-                    >
-                      Girar
-                    </button>
-                    <button
-                      type="button"
-                      className="arq-botao"
-                      onClick={() => {
-                        remove(selected)
-                      }}
-                    >
-                      Retirar
-                    </button>
-                    <label>
-                      Função
-                      <select
-                        value={selected.behavior ?? ''}
-                        onChange={(e) => {
-                          const { behavior: _, ...rest } = selected
-                          change({
-                            ...house,
-                            instances: house.instances.map((i) =>
-                              i.id === selected.id
-                                ? e.target.value
-                                  ? { ...rest, behavior: e.target.value }
-                                  : rest
-                                : i,
-                            ),
-                          })
-                        }}
-                      >
-                        <option value="">Decoração</option>
-                        {Object.entries(MORADA_FUNCTION)
-                          .filter(([id]) => projects[id as ObjetoDaCasa])
-                          .map(([id]) => (
-                            <option key={id} value={`objeto:${id}`}>
-                              {CATALOGO_DE_OBJETOS[id as ObjetoDaCasa].molde.nome}
-                            </option>
-                          ))}
-                      </select>
-                    </label>
-                    <SlotEditor house={house} selected={selected} apply={applyPlacement} />
-                    <MaterialEditor instance={selected} update={updateSelected} />
-                  </fieldset>
-                ) : null}
-              </details>
-              {roomId ? (
-                <details>
-                  <summary>Aconchego</summary>
-                  <p>
-                    {(() => {
-                      const c = moradaComfort(house, roomId)
-                      return `${c.total} pontos de aconchego · ${c.area} m² · ${c.variety} tipos · ${c.plants} plantas · ${c.lights} luzes`
-                    })()}
-                  </p>
-                </details>
-              ) : null}
+
+              <AjustesMorada
+                {...{
+                  house,
+                  roomId,
+                  selected,
+                  selection,
+                  setSelection,
+                  dropHand,
+                  focusOn,
+                  change,
+                  startMoving,
+                  updateSelected,
+                  remove,
+                  projects,
+                  applyPlacement,
+                }}
+              />
             </section>
           ) : null}
         </div>

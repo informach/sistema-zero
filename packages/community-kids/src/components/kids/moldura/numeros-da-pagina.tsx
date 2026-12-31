@@ -13,7 +13,7 @@ const temNoAlto = (faixa: AgeBand | null) =>
 async function Dados() {
   const { presentationBand } = await getKidsPlatformContext()
   if (!temNoAlto(presentationBand)) return null
-  const lidos = await getGamificationReadonly({ withRanking: true }).catch(() => null)
+  const lidos = await getGamificationReadonly({ purpose: 'required' }).catch(() => null)
   return <Numeros dados={lidos?.status === 200 ? (lidos.body ?? null) : null} no="pagina" />
 }
 
