@@ -171,7 +171,8 @@ function Workspace({
     setTopic(n)
     keepAge(undefined)
     launch(undefined)
-    if (child && !answers?.assunto)
+    const fromMap = child?.source.assunto
+    if (child && (!answers?.assunto || (fromMap?.origin === 'activity' && !fromMap.lessonId)))
       save({ action: 'first', child: child.id, data: { assunto: [n] } })
   }
   function chooseSkill(s: string) {
@@ -283,7 +284,11 @@ function Workspace({
               words={words}
               play={play}
               restore={restore}
-              drop={(id) => save({ action: 'drop', child: child.id, id })}
+              drop={(id) => {
+                if (id === replace) edit(undefined)
+                save({ action: 'drop', child: child.id, id })
+              }}
+              undo={(game) => save({ action: 'save', child: child.id, game })}
             />
             <Topics items={items} value={topic} select={chooseTopic} />
             <Skills
@@ -364,41 +369,45 @@ function Shelf({
   play,
   restore,
   drop,
+  undo,
   words,
 }: {
   child: Child
   play: Start
   restore: (x: SavedGame) => void
   drop: (id: string) => void
+  undo: (game: Game) => void
   words: (t: string) => string
 }) {
   const [all, expand] = useState(false),
-    [removed, hide] = useState<string>()
-  const latest = useRef(drop)
-  latest.current = drop
+    [removed, hide] = useState<SavedGame>()
   useEffect(() => {
     if (!removed) return
-    const timer = setTimeout(() => {
-      latest.current(removed)
-      hide(undefined)
-    }, 6000)
+    const timer = setTimeout(() => hide(undefined), 6000)
     return () => clearTimeout(timer)
   }, [removed])
-  if (!child.games.length) return null
+  if (!child.games.length && !removed) return null
   return (
     <section>
       <h2>Os jogos que vocês já têm</h2>
       {removed && (
         <p role="status">
           Jogo retirado.{' '}
-          <button className="sz-btn-outline" type="button" onClick={() => hide(undefined)}>
+          <button
+            className="sz-btn-outline"
+            type="button"
+            onClick={() => {
+              undo(removed.game)
+              hide(undefined)
+            }}
+          >
             Desfazer
           </button>
         </p>
       )}
       <div className="gj-grid gj-two">
         {child.games
-          .filter((x) => x.id !== removed)
+          .filter((x) => x.id !== removed?.id)
           .slice(0, all ? undefined : 4)
           .map((x) => {
             const game = x.game,
@@ -425,7 +434,14 @@ function Shelf({
                     <button type="button" onClick={() => restore(x)}>
                       Mudar
                     </button>
-                    <button type="button" disabled={!!removed} onClick={() => hide(x.id)}>
+                    <button
+                      type="button"
+                      disabled={!!removed}
+                      onClick={() => {
+                        hide(x)
+                        drop(x.id)
+                      }}
+                    >
                       Tirar
                     </button>
                   </div>

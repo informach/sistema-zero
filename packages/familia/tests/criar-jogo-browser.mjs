@@ -28,6 +28,10 @@ await runFamiliaComponentBrowser(
           for await (const chunk of req) raw += chunk
           const cmd = JSON.parse(raw)
           if (cmd.action === 'select') state.active = cmd.child
+          if (cmd.action === 'drop') {
+            const child = state.children.find((c) => c.id === cmd.child)
+            child.games = child.games.filter((x) => x.id !== cmd.id)
+          }
           if (cmd.action === 'save')
             state.children
               .find((c) => c.id === cmd.child)
@@ -192,6 +196,11 @@ await runFamiliaComponentBrowser(
       await leave()
       await page.locator('.gj-saved').first().waitFor()
       await shoot('guardados-' + width)
+      await click('Tirar')
+      await page.locator('.gj-saved').waitFor({ state: 'hidden' })
+      await click('Desfazer')
+      await page.locator('.gj-saved').waitFor()
+      assert.equal(await page.locator('.gj-saved').count(), 1)
       await click(/Theo, 8/)
       await page.getByRole('dialog').getByRole('button', { name: /Lara/ }).click()
       await page.getByRole('link', { name: 'A aula 2' }).waitFor()

@@ -116,3 +116,15 @@ test('Sem curso, com perfil infantil ou em outra conta não se chega à ficha', 
   active = true
   expect((await enter()).children.length).toBe(1)
 })
+
+test('Repetir a mesma gravação mantém o jogo. A criação do filho entra à parte', () => {
+  const state = ficha()
+  const saved = state.children[0]!.games[0]!
+  const cmd = { action: 'save' as const, child: state.active!, game: saved.game }
+  changeState(state, cmd, '4')
+  expect(state.children[0]!.games.map((g) => g.id)).toEqual([saved.id])
+  changeState(state, { ...cmd, game: { ...saved.game, custom: [0, 2] } }, '5')
+  expect(state.children[0]!.games).toHaveLength(2)
+  changeState(state, { action: 'drop', child: state.active!, id: saved.id }, '6')
+  expect(state.children[0]!.games.map((g) => g.game.custom)).toEqual([[0, 2]])
+})

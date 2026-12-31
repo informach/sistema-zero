@@ -78,9 +78,23 @@ export function changeState(state: ToolState, cmd: ToolCommand, at: string): Too
     if (child.id === state.active) state.active = state.children[0]?.id
   } else if (cmd.action === 'select') state.active = child.id
   else if (cmd.action === 'save') {
-    const id = cmd.replace ?? crypto.randomUUID()
+    // Uma nova tentativa após perder a conexão não deve duplicar o mesmo jogo.
+    const game = cmd.game
+    const existing =
+      !cmd.replace &&
+      child.games.find(
+        ({ game: g }) =>
+          g.seed === game.seed &&
+          g.version === game.version &&
+          g.game === game.game &&
+          g.topic === game.topic &&
+          g.age === game.age &&
+          g.answer === game.answer &&
+          g.custom?.join(',') === game.custom?.join(','),
+      )
+    const id = cmd.replace ?? (existing ? existing.id : crypto.randomUUID())
     if (cmd.replace && !child.games.some((x) => x.id === id)) invalid()
-    if (!cmd.replace && child.games.length >= 300) invalid()
+    if (!cmd.replace && !existing && child.games.length >= 300) invalid()
     child.games = [{ id, at, game: cmd.game }, ...child.games.filter((x) => x.id !== id)]
   } else if (cmd.action === 'drop') child.games = child.games.filter((x) => x.id !== cmd.id)
   else {
