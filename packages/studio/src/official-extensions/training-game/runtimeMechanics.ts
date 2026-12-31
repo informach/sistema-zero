@@ -43,8 +43,8 @@ export const trainingMechanicsRuntime = `
     } else if (/^[0-9]$/.test(k) && typed.length < 32) round.typed = typed + k;
     var box = S.root && S.root.querySelector('.szm-typed');
     if (box) {
-      box.textContent = (round.typed || ' ').replace('.', ',');
-      fitDigits(box);box.setAttribute('aria-label', 'Sua resposta: ' + (round.typed || 'vazia'));
+      box.textContent = pt((round.typed || ' ').replace('.', ','));
+      fitDigits(box);box.setAttribute('aria-label', 'Sua resposta: ' + pt(round.typed || 'vazia'));
     }
   }
   function submitTyped(round, respond) {

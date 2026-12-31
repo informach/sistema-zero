@@ -17,6 +17,10 @@ function stylePiece(stage,p){
  var node=stage.firstElementChild;if(!node||node.classList.contains('szp-summary'))return;
  var a=Number(p.a),b=Number(p.b);
  stage.dataset.kind=p.kind;
+ if(p.kind==='dinheiro'){
+ var notes={'R$ 2':'#89cafa','R$ 5':'#c5a6df','R$ 10':'#ff9789','R$ 20':'#ffda65'};
+ node.querySelectorAll('.szp-note').forEach(function(note){note.style.backgroundColor=notes[note.textContent];});
+ }
  if(p.kind==='grupos'){
  node.className='jt-groups';node.style.setProperty('--n',Math.min(4,a)||1);eachIn(node,drawGroup);
  }
@@ -78,6 +82,7 @@ function stylePiece(stage,p){
 }
 `
 export const questionCss = String.raw`
+.jt-classic .szt-stage[data-kind]:not([data-kind=numero]){background:#fffdf4f5;border:3px solid #142d53;border-radius:calc(22 * var(--u));box-shadow:0 6px #142d5330}
 .jt-classic .szt-stage{align-content:safe center;justify-content:safe center;align-items:safe center;color:#142d53}
 .jt-classic .szt-stage>*{flex-shrink:0}
 .jt-classic .szt-stage>.jt-groups{display:grid!important;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:end;justify-items:center;gap:calc(14 * var(--u))!important}
@@ -121,11 +126,15 @@ export const questionCss = String.raw`
 .jt-classic .szp-beam{background:#142d53;position:relative}
 .jt-classic .szp-pans{width:95%;max-width:none}
 .jt-classic .szp-pan{background:#ffcb45;border:4px solid;min-height:34px;margin-top:74px;position:relative}
-.jt-classic .szp-pan b{position:absolute;bottom:100%;color:white;background:#5e95ff;border:4px solid #142d53;border-radius:12px 12px 0 0;min-width:62%;padding:4px}
+.jt-classic .szp-pan b{position:absolute;text-align:center;left:50%;transform:translateX(-50%);bottom:100%;color:white;background:#5e95ff;border:4px solid #142d53;border-radius:12px 12px 0 0;min-width:62%;padding:4px}
 .jt-classic .szp-pan b.jt-missing-weight{border-style:dashed;background:white;color:#142d53}
 .jt-classic .szp-pan:before{content:'';position:absolute;height:72px;width:60%;bottom:100%;border-inline:4px solid}
 .jt-classic .szp-plane{background-color:#ffe9b3;background-image:linear-gradient(#b58b59 1px,transparent 1px),linear-gradient(90deg,#b58b59 1px,transparent 1px)!important;width:calc(244 * var(--u));height:calc(174 * var(--u));margin:26px;border:3px solid}
 .jt-classic .szp-plane b{font-size:15px}
+.jt-classic .szt-stage[data-kind=plano] .szp-plane{height:calc(100% - 60px);width:min(calc(100% - 65px),calc(235 * var(--u)));margin:19px 26px 36px 34px}
+.jt-classic .szt-stage[data-kind=plano] b{font-size:14px}
+.jt-classic .szt-stage[data-kind=plano] b[style*="104%"]{top:calc(100% + 15px)!important}
+.jt-classic .szt-stage[data-kind=plano] b[style*="-8%"]{left:-17px!important}
 .jt-classic .szp-dot{background:#ed5d57;outline:2px solid #142d53}
 .jt-classic .szp-bars{gap:14px;height:159px;border-bottom:4px solid}
 .jt-classic .szp-bars div{position:relative;font-size:0;border:3px solid #142d53}

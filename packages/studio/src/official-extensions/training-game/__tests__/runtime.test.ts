@@ -238,7 +238,7 @@ describe('motor do Jogo de Treino: defeitos consertados', () => {
           rodadas: () => api.responder('reta', 4),
         }),
       )
-      const mark = byText(String(right))
+      const mark = byText(String(right).replace('.', ',').replace('-', '−'))
       expect(mark === undefined, `marca ${right}`).toBe(false)
       mark?.click()
       expect(status(), `resposta ${right}`).toContain('Isso!')

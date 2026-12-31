@@ -55,7 +55,7 @@ MECH.historia=function(root,c,respond){
  c.successText=c.authored?c.question:'E agora?';
  c.transition=true;
  }
- if(c.transition)S.storyAt=ch.to;else c.storyEnded=true;c.successText=c.successText||'Boa escolha!';
+ if(c.transition)S.storyAt=ch.to;else {c.storyEnded=true;c.lastChoice=ch;}c.successText=c.successText||'Boa escolha!';
  respond('boa');
  }else{
  c.rethink=ch;c.thrown=null;
@@ -66,6 +66,7 @@ MECH.historia=function(root,c,respond){
  }
  });
  b.disabled=retry||!!c.done;
+ if(c.lastChoice===ch)b.classList.add('jt-good');
  if(c.transition)list.hidden=true;
  var image=choiceName(ch.text);
  if(image.id||image.project)token(b,image);
@@ -93,7 +94,8 @@ export const storyCss = String.raw`
 .jt-story .szm-choice{display:flex;align-items:center;justify-content:center;text-align:center;flex:1;flex-direction:column;gap:10px;font-size:max(15px,calc(21 * var(--u)));padding:6px 8px;border-radius:22px;min-width:0}
 .jt-story .szm-choice .jt-art{width:min(60%,calc(117 * var(--u)));height:45%;flex:none}
 .jt-story .szm-choice:disabled{background:#edf2ff;border-style:dashed;color:#536482}
-.jt-story .szm-choice:disabled .jt-art{opacity:.5}
+.jt-story .szm-choice:disabled:not(.jt-good) .jt-art{opacity:.5}
+.jt-story .szm-choice.jt-good:disabled{opacity:1;border:4px solid #10654a;background:#cbffe6;color:#104535;box-shadow:0 0 0 5px #ffdc56,0 6px #142d5340;animation:jt-pop .46s}
 .jt-story .szm-choice:focus-visible{background:#fff9df}
 .jt-throw{position:absolute;inset:0}.jt-thrown{transform:rotate(24deg);animation:jt-toss .45s both}
 .jt-story.jt-dense .jt-options{overflow:auto;flex-direction:column;padding:5px;gap:10px}

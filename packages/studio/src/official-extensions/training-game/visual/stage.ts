@@ -1,5 +1,16 @@
 // A geometria é expressa no quadro de referência. As áreas de toque e o texto são HTML.
 export const stageRuntime = String.raw`
+// Só a apresentação passa para o português. As comparações usam a resposta original.
+function pt(value){
+ return String(value).replace(/R\$\s*(\d+(?:[.,]\d{1,2})?)(?!\d)/g,function(_,n){return 'R$ '+Number(n.replace(',','.')).toFixed(2).replace('.',',');}).replace(/(\d)\.(?=\d)/g,'$1,').replace(/(^|[\s(+=])-([0-9])/g,'$1−$2');
+}
+function localize(node){
+ if(node.nodeType===3){var s=pt(node.data);if(node.data!==s)node.data=s;return;}
+ if(node.nodeType!==1||node.tagName==='svg')return;
+ var label=node.getAttribute('aria-label');
+ if(label)node.setAttribute('aria-label',pt(label));
+ for(var child=node.firstChild;child;child=child.nextSibling)localize(child);
+}
 function layout(c,kind){
  var v=S.view,narrow=v.w<700,w=narrow?390:1013,h=narrow?740:720;
  var r={w:w,h:h,m:narrow,unit:Math.min(v.w/w,v.h/h),x:v.w/w,y:v.h/h};

@@ -208,8 +208,8 @@ describe('revisão de continuidade e representação do Jogo de Treino', () => {
       },
       (api) => api.responder('montar', 4),
     )
-    button('+0.1')?.click()
-    button('+0.2')?.click()
+    button('+0,1')?.click()
+    button('+0,2')?.click()
     button('Conferir')?.click()
     expect(status()).toContain('Isso!')
   })

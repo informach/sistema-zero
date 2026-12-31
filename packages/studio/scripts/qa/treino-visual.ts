@@ -61,7 +61,7 @@ async function openGame(
     `<!doctype html><html lang="pt-BR"><style>@font-face{font-family:"Baloo 2"; font-weight:400 800;src:url(data:font/woff2;base64,${FONTE.base64})}</style><body></body></html>`,
   )
   await page.addScriptTag({
-    content: `Math.random=()=>${type === 'vf' ? 0.25 : 0.999};window.SZGameUIFont={family:'"Baloo 2",sans-serif'};performance.mark('engine');${trainingGameRuntime}
+    content: `window.speechSynthesis.speak=u=>{document.documentElement.dataset.spoken=u.text};Math.random=()=>${type === 'vf' ? 0.25 : 0.999};window.SZGameUIFont={family:'"Baloo 2",sans-serif'};performance.mark('engine');${trainingGameRuntime}
 SZTreino.runProject(function(){var g=SZTreino;g.jogo({visual:function(){g.cenario('pronta:${farm ? 'fazenda' : scenes[type] || 'feira'}');g.objeto('pronta:${type === 'tocar' ? 'peixe' : 'maca'}');g.personagem('pronta:${zappy ? 'zappy' : farm ? 'gata' : people[type] || 'robo'}')},regra:function(){${rule}},rodadas:function(){g.responder('${type}',${full ? 8 : 4});g.rodadas(${zappy ? 1 : type === 'historia' ? 2 : farm || ['caixas', 'caminho'].includes(type) ? 3 : 5})}})})`,
   })
   times[type] = await page.evaluate(async () => {
@@ -212,6 +212,7 @@ try {
         await shot('Tentar-' + type + suffix)
         await option(true)
         await expect(page.locator('.jt-right')).toHaveCount(1)
+        if (type === 'reta') await page.waitForTimeout(800)
         await shot('Acerto-' + type + suffix)
         const maximum: Record<string, string> = {
           sequencia: 'g.padrao("azul,verde,rosa,amarelo")',
@@ -414,6 +415,129 @@ try {
   await expect(button('Item mochila grande')).toHaveCount(0)
   await button('Item mala pequena').dragTo(page.locator('.szt-icon').first())
   await expect(button('Item mala pequena')).toBeVisible()
+  // Usa o motor real. Intercepta somente a saída para a voz do sistema operacional.
+  for (const [width, height] of [
+    [1013, 720],
+    [390, 740],
+    [320, 640],
+    [1440, 900],
+  ] as const) {
+    const label = String(width)
+    await page.setViewportSize({ width, height })
+    try {
+      const spoken = () => page.evaluate(() => document.documentElement.dataset.spoken)
+      const long =
+        'A turma juntou seis sacolas com sete figurinhas em cada uma. Se ninguém tirou nenhuma figurinha, quantas figurinhas a turma tem ao todo?'
+      for (const type of ['vf', 'digitar', 'reta']) {
+        await openGame(type, rules[type] + ';g.perguntar(' + JSON.stringify(long) + ')')
+        if (type === 'vf') await tap('Falso')
+        if (type === 'digitar') {
+          await page.keyboard.type('32')
+          await tap('Conferir')
+        }
+        if (type === 'reta') await tap('10')
+        await shot('Longa-' + type + label)
+        const msg = page.getByRole('status')
+        await expect(msg).toContainText(long)
+        if (type === 'vf') {
+          expect(await msg.textContent()).toContain('A resposta é 42? Quase. Tente outra vez.')
+          expect(await spoken()).toBe(await msg.textContent())
+        }
+        const overlaps = await msg.evaluate((el) => {
+          const a = el.getBoundingClientRect()
+          const collisions = Array.from(
+            document.querySelectorAll('.szt-host,.szt-ans,.jt-screen,.szt-stage:not([hidden])'),
+          )
+            .filter((item) => {
+              const b = item.getBoundingClientRect()
+              return (
+                b.width &&
+                b.height &&
+                b.left < a.right &&
+                b.top < a.bottom &&
+                a.left < b.right &&
+                a.top < b.bottom
+              )
+            })
+            .map((item) => item.className)
+          const range = document.createRange()
+          range.selectNodeContents(el.firstChild!)
+          if (
+            range.getBoundingClientRect().bottom > a.bottom ||
+            el.scrollWidth > el.clientWidth + 1
+          )
+            collisions.push('texto fora do balão')
+          return collisions
+        })
+        expect(overlaps, type + label).toEqual([])
+      }
+      await openGame('reta', 'g.certa(-1.1)')
+      const robot = page.locator('.szt-host')
+      const pos = () =>
+        robot.evaluate((el) => {
+          const r = el.getBoundingClientRect()
+          return { x: r.left + r.width / 2, y: r.bottom }
+        })
+      const before = await pos()
+      const wrong = button('−0,9'),
+        target = await wrong.boundingBox()
+      await wrong.click()
+      const seek = async (t: number) =>
+        robot.evaluate((el, time) => {
+          const a = el
+            .getAnimations()
+            .find((m) => m instanceof CSSAnimation && m.animationName === 'jt-undo')
+          if (!a) throw Error('Sem caminhada de volta')
+          a.pause()
+          a.currentTime = time
+        }, t)
+      await seek(925)
+      const middle = await pos()
+      await photo('Ida-' + label)
+      await seek(1850)
+      const end = await pos()
+      await photo('Volta-' + label)
+      expect(Math.hypot(middle.x - before.x, middle.y - before.y)).toBeGreaterThan(55)
+      expect(Math.abs(middle.x - (target!.x + target!.width / 2))).toBeLessThan(4)
+      expect(Math.hypot(end.x - before.x, end.y - before.y)).toBeLessThan(2)
+      await tap('−1,1')
+      await expect(page.getByRole('status')).toContainText('−1,1')
+      await page.waitForTimeout(1200)
+      await photo('Pulos-' + label)
+      await openGame('vf', 'g.certa(0.7)', false, false, true)
+      await tap('Falso')
+      expect(await spoken()).toContain('A resposta é 0,7?')
+      await shot('Voz-' + label)
+      await tap('Verdadeiro')
+      await expect(button('Jogar de novo')).toBeVisible()
+      expect(await page.locator('.jt-award p').textContent()).toBe('1 depois de tentar de novo.')
+      await shot('FimTentativa-' + label)
+      await tap('Jogar de novo')
+      await tap('Verdadeiro')
+      await expect(button('Jogar de novo')).toBeVisible()
+      expect(await page.locator('.jt-award p').textContent()).toBe('1 de primeira.')
+      await shot('FimDireto-' + label)
+      await openGame(
+        'montar',
+        'g.perguntar("Junte R$ 3.5 na bandeja.");g.certa(3.5);g.pecasParaMontar("0.5,1,2,5")',
+      )
+      expect(await spoken()).toContain('R$ 3,50')
+      for (const coin of ['0,5', '1', '2']) await tap('Pôr uma peça de ' + coin)
+      await expect(page.locator('.jt-coin').first()).toContainText('0,5')
+      await shot('Preco-' + label)
+      await tap('Conferir')
+      expect(await spoken()).toContain('R$ 3,50')
+      await openGame('sequencia', 'g.padrao("1,2,3,4")', true)
+      await shot('Vagoes-' + label)
+      for (const spec of ['"balanca",12,"?"', '"plano",5,8', '"dinheiro",37,0']) {
+        await openGame('tocar', 'g.certa(12);g.mostrar(' + spec + ')')
+        await shot('Painel-' + spec.split('"')[1] + label)
+      }
+    } catch (e) {
+      errors.push('regressão ' + label + String(e))
+      await photo('Falha-' + label)
+    }
+  }
   const metrics = {
     bytes: Buffer.byteLength(trainingGameRuntime),
     gzip: gzipSync(trainingGameRuntime).length,

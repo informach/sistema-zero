@@ -114,6 +114,7 @@ const trainingEngineSource = `
     S.root.appendChild(cap);
   }
   function speak(text) {
+    if(text!=null)text=pt(text);
     S.caption = text === undefined || text === null ? '' : String(text);
     drawCaption();
     if (!S.voice) return;
@@ -204,7 +205,7 @@ const trainingEngineSource = `
     if(c.broken)board.appendChild(brokenNotice(c.broken));
     else if(c.exercise)MECH.exercise(board,c,answer,el);
     else (Object.prototype.hasOwnProperty.call(MECH,S.rules.mechanic)?MECH[S.rules.mechanic]:MECH.tocar)(board,c,answer,el);
-    if(!c.broken&&!c.exercise)composePlay(board,c,stage);
+    if(!c.broken&&!c.exercise){composePlay(board,c,stage);localize(board);}
     freezeMotion();
     drawCaption();
     if (hadFocus) {
@@ -352,7 +353,7 @@ const trainingEngineSource = `
       if (S.tries === 0) { S.firstTry += 1; S.streak += 1; } else { S.retries += 1; S.streak = 0; }
       if (S.rules.harder > 0 && S.streak > 0 && S.streak % S.rules.harder === 0) S.level += 1;
       c.picked = value;
-      c.feedback = { kind: 'ok', text: c.successText || 'Isso! A resposta é ' + c.answer + '.' };
+      c.feedback = { kind: 'ok', text: c.successText || 'Isso! A resposta é ' + answerLabel(c) + '.' };
       if(S.rules.mechanic==='sequencia')soundCue(270,720,.16);else beep(true);
       render();
       if(c.transition)S.storySpoken=S.storyAt;
@@ -391,7 +392,10 @@ const trainingEngineSource = `
     S.root.className = 'szt' + (S.calm ? ' calm' : '');
     var over = el('div', 'szt-over');
     over.appendChild(el('h2', '', endTitle()));
-    over.appendChild(el('p', '', S.firstTry + ' de primeira e ' + S.retries + ' depois de tentar de novo.'));
+    var results=[];
+    if(S.firstTry)results.push(S.firstTry+' de primeira');
+    if(S.retries)results.push(S.retries+' depois de tentar de novo');
+    if(results.length)over.appendChild(el('p','',results.join(' e ')+'.'));
     var again = el('button', 'szt-btn', 'Jogar de novo');
     again.type = 'button';
     again.onclick = function () { api.restart(); };
