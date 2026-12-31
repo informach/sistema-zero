@@ -24,7 +24,7 @@ export default async function TentativaPage({
   const origin = origemDaAtividade(de)
   // O "Falar" do item c do simulado do Inventor e do Arquiteto: a chave "Falas gravadas" dos pais, a mesma régua do
   // Estúdio. A leitura é a do layout (a mesma requisição, em cache).
-  const gamification = await getGamificationReadonly({ withRanking: true }).catch(() => null)
+  const gamification = await getGamificationReadonly({ purpose: 'required' }).catch(() => null)
   const gravarFala = studioRecordedSpeechAllowed(
     session,
     gamification?.status === 200 ? gamification.body : null,

@@ -12,7 +12,7 @@ export const authorizeFreeStudioPro = async () => {
   const [session, access, progress, unlocks] = await Promise.all([
     getSession(),
     checkCreativeToolsAccessReadonly(),
-    getGamificationReadonly({ withRanking: true }),
+    getGamificationReadonly({ purpose: 'required' }),
     getStudioUnlocksReadonly().catch(() => null),
   ])
   const learner = learnerToolsForSession(progress.body, session)

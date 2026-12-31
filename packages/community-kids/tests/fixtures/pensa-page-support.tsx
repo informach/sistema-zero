@@ -78,7 +78,7 @@ describe('o /pensa e a sessão de suporte', () => {
       act: { sub: 'equipe-1', mode: 'readonly' },
     })
     const props = await clientProps()
-    expect(getGamificationReadonly).toHaveBeenCalledWith({ withRanking: true })
+    expect(getGamificationReadonly).toHaveBeenCalledWith({ purpose: 'required' })
     expect(props.supportReadOnly).toBe(true)
     expect(props.voiceEnabled).toBe(false)
   })
