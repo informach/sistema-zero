@@ -7,6 +7,10 @@ type Fn = (...args: unknown[]) => unknown
 type Api = Record<
   | 'runProject'
   | 'jogo'
+  | 'cena'
+  | 'escolha'
+  | 'personagem'
+  | 'cenario'
   | 'pause'
   | 'resume'
   | 'disposeAll'
@@ -518,4 +522,72 @@ describe('motor do Jogo de Treino: defeitos consertados', () => {
       /^center \/ cover no-repeat url\("(.*)"\)$/.exec(fake.style.background ?? '')?.[1] ?? ''
     expect(inner).toBe('x.png%22%29;%20color:%20red;%20background:%20url%28%5Cevil')
   })
+})
+
+describe('Cena final e devolução das peças', () => {
+  test('A última decisão conserva a Nina calma durante a festa', async () => {
+    boot((a) =>
+      a.jogo({
+        visual: () => a.personagem('pronta:gata'),
+        regra: () => {
+          a.cena('início', 'A Nina ficou brava.')
+          a.escolha('Contar', 'calma', 'boa')
+          a.cena('calma', 'Você contou tudo. A raiva foi ficando menor.')
+          a.escolha('Pensar no próximo treino', 'fim', 'boa')
+        },
+        rodadas: () => {
+          a.responder('historia', 2)
+          a.rodadas(2)
+        },
+      }),
+    )
+    const choose = (name: string) =>
+      buttons()
+        .find((b) => b.getAttribute('aria-label') === name)
+        ?.click()
+    choose('Contar')
+    expect(status()).toContain('foi ficando menor')
+    expect(document.querySelector('.szt-host')?.getAttribute('data-pose')).toContain('hug')
+    await wait(2350)
+    choose('Pensar no próximo treino')
+    expect(status()).toContain('Boa escolha!')
+    expect(status()).toContain('foi ficando menor')
+    expect(status()).not.toContain('ficou brava')
+  })
+  for (const n of [1, 2, 3]) {
+    test('Oito peças em uma das ' + n + ' caixas mantêm seus próprios lugares', () => {
+      const items = ['peteca', 'pano', 'tecido', 'sacola', 'pipoca', 'tomate', 'peruca', 'chapéu']
+      boot((a) =>
+        a.jogo({
+          visual: () => a.cenario('pronta:aeroporto'),
+          regra: () => {
+            a.separar(8, items.join(','))
+            a.caixa('A', a.itemTem('e'))
+            if (n === 3) a.caixa('C', a.itemTem('o'))
+            a.resto(n === 1 ? 'A' : 'B')
+          },
+          rodadas: () => a.responder('caixas', 4),
+        }),
+      )
+      const hit = (name: string) =>
+        buttons()
+          .find((b) => b.getAttribute('aria-label') === name)
+          ?.click()
+      for (const item of items) {
+        hit('Item ' + item)
+        hit('Caixa A')
+      }
+      expect(document.querySelectorAll('.jt-crate')).toHaveLength(n)
+      const packed = [...document.querySelectorAll<HTMLElement>('.jt-parcel')]
+      expect(packed).toHaveLength(8)
+      expect(
+        new Set(packed.map((cell) => cell.style.gridColumn + '-' + cell.style.gridRow)).size,
+      ).toBe(8)
+      byText('Conferir')?.click()
+      const expected = items.filter((item) => n !== 1 && !item.includes('e'))
+      expect(document.querySelectorAll('.jt-item')).toHaveLength(expected.length)
+      for (const item of expected)
+        expect(buttons().some((b) => b.getAttribute('aria-label') === 'Item ' + item)).toBe(true)
+    })
+  }
 })

@@ -384,7 +384,7 @@ const trainingEngineSource = `
     S.events.end.forEach(function (fn) { lifecycleRun(fn); });
   }
   function drawEnd() {
-    if(S.view){S.view.game.textContent='';S.view.top.hidden=true;S.view.top.style.display='none';S.view.question.style.display='none';}
+    if(S.view){S.view.game.textContent='';S.view.top.remove();S.view.question.style.display='none';}
     S.root.className = 'szt' + (S.calm ? ' calm' : '');
     var over = el('div', 'szt-over');
     over.appendChild(el('h2', '', 'Você jogou as ' + S.rules.total + ' rodadas'));

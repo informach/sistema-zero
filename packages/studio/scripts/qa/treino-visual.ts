@@ -26,7 +26,7 @@ const rules: Record<string, string> = {
   caminho:
     'g.malha(3,5);g.roboInicio(1,1);g.tesouro(3,4);g.parede(1,4);g.parede(2,1);g.parede(2,2)',
   vf: 'g.certa(42);g.mostrar("numero","6 × 7","")',
-  digitar: 'g.certa(42);g.perguntar("Quanto dá 7 vezes 6?")',
+  digitar: 'g.mostrar("numero","7 × 6","");g.certa(42);g.perguntar("Quanto dá 7 vezes 6?")',
   historia:
     'g.cena("1","Você é a Nina. Treinou muito e perdeu a corrida. Que raiva!");g.escolha("Jogar o tênis longe","2","repensar");g.escolha("Contar pra alguém","3","boa");g.cena("2","O tênis voou longe, e a raiva continuou.");g.cena("3","Você contou tudo. A raiva foi ficando menor.");g.escolha("Pensar no próximo treino","fim","boa")',
 }
@@ -55,7 +55,7 @@ async function openGame(type: string, rule = rules[type], full = false, farm = f
     `<!doctype html><html lang="pt-BR"><style>@font-face{font-family:"Baloo 2"; font-weight:400 800;src:url(data:font/woff2;base64,${FONTE.base64})}</style><body></body></html>`,
   )
   await page.addScriptTag({
-    content: `Math.random=()=>.999;window.SZGameUIFont={family:'"Baloo 2",sans-serif'};performance.mark('engine');${trainingGameRuntime}
+    content: `Math.random=()=>${type === 'vf' ? 0.25 : 0.999};window.SZGameUIFont={family:'"Baloo 2",sans-serif'};performance.mark('engine');${trainingGameRuntime}
 SZTreino.runProject(function(){var g=SZTreino;g.jogo({visual:function(){g.cenario('pronta:${farm ? 'fazenda' : scenes[type] || 'feira'}');g.objeto('pronta:${type === 'tocar' ? 'peixe' : 'maca'}');g.personagem('pronta:${farm ? 'gata' : people[type] || 'robo'}')},regra:function(){${rule}},rodadas:function(){g.responder('${type}',${full ? 8 : 4});g.rodadas(${type === 'historia' ? 2 : farm || ['caixas', 'caminho'].includes(type) ? 3 : 5})}})})`,
   })
   times[type] = await page.evaluate(async () => {
@@ -95,7 +95,7 @@ try {
   for (const [name, [a, b]] of Object.entries(pieces)) {
     await openGame(
       'tocar',
-      `g.mostrar("${name}",${JSON.stringify(a)},${JSON.stringify(b)});g.certa(12)`,
+      `g.perguntar("Observe as peças.");g.mostrar("${name}",${JSON.stringify(a)},${JSON.stringify(b)});g.certa(12)`,
     )
     await photo('peca-' + name)
   }
@@ -122,7 +122,8 @@ try {
             r.right > innerWidth + 1 ||
             r.bottom > innerHeight + 1 ||
             r.width < 43 ||
-            r.height < 43
+            r.height < 43 ||
+            r.top < -1
           )
         })
         .map((b) => b.getAttribute('aria-label') || b.textContent),
@@ -133,6 +134,23 @@ try {
     await page.setViewportSize(mobile ? { width: 390, height: 740 } : { width: 1013, height: 720 })
 
     const suffix = mobile ? 'C' : ''
+    if (!mobile) {
+      let index = 0
+      for (const list of [
+        'banana,maçã,laranja,uva,morango,melancia,abacaxi,pera',
+        'vaca,porco,galinha,pato,ovelha,coelho,sapo,macaco',
+        'pão,leite,queijo,bolo,pizza,sorvete,cenoura,milho',
+      ]) {
+        await openGame(
+          'caixas',
+          'g.separar(8,"' + list + '");g.caixa("A",g.itemTem("e"));g.resto("B")',
+          false,
+          true,
+        )
+        await expect(page.locator('.jt-item svg')).toHaveCount(8)
+        await shot('Grupo' + ++index)
+      }
+    }
     const fruit = 'vaca,banana,pato,morango,porco' + (mobile ? ',uva' : '')
     await openGame(
       'caixas',
@@ -155,6 +173,35 @@ try {
         if (type === 'reta') await tap('7')
         if (type === 'digitar') await page.keyboard.type('42')
         await shot('Jogo-' + type + suffix)
+        if (type === 'reta') await openGame(type)
+        const option = async (right: boolean) => {
+          if (type === 'tocar' || type === 'sequencia') await tap(right ? '12' : '13')
+          if (type === 'reta') await tap(right ? '7' : '8')
+          if (type === 'vf') await tap(right ? 'Verdadeiro' : 'Falso')
+          if (type === 'digitar') {
+            if (!right) await page.keyboard.press('Backspace')
+            else await page.keyboard.type('42')
+            await tap('Conferir')
+          }
+          if (type === 'montar') {
+            if (right) await tap('Pôr uma peça de 5')
+            else await tap('Tirar a última')
+            for (let k = 0; k < (right ? 3 : 1); k++) await tap('Pôr uma peça de 1')
+            await tap('Conferir')
+          }
+          if (type === 'ordenar') {
+            const list = await page.locator('.szt-answers button').allTextContents()
+            list.sort((a, b) => Number(a) - Number(b))
+            for (const value of right ? list : list.reverse()) await tap(value)
+            await tap('Conferir')
+          }
+        }
+        await option(false)
+        await expect(page.locator('.jt-wrong')).toHaveCount(1)
+        await shot('Tentar-' + type + suffix)
+        await option(true)
+        await expect(page.locator('.jt-right')).toHaveCount(1)
+        await shot('Acerto-' + type + suffix)
         const maximum: Record<string, string> = {
           sequencia: 'g.padrao("azul,verde,rosa,amarelo")',
           ordenar: 'g.ordenarNumeros(8,1,40)',
@@ -171,16 +218,7 @@ try {
     }
     for (const count of [1, 2, 3]) {
       try {
-        const items = [
-          'petecaX',
-          'biscoitoX',
-          'tecidoX',
-          'sacolaX',
-          'pipocaX',
-          'tomateX',
-          'perucaX',
-          'chapéuX',
-        ]
+        const items = ['peteca', 'pano', 'tecido', 'sacola', 'pipoca', 'tomate', 'peruca', 'chapéu']
         await openGame(
           'caixas',
           'g.separar(8,"' +
@@ -202,8 +240,8 @@ try {
               t = el.querySelector('.jt-tag')!,
               b = t.getBoundingClientRect()
             return {
-              x: r.left + r.width / 2,
-              y: r.top + r.height / 2,
+              x: b.left + b.width / 2,
+              y: b.top + b.height / 2,
               cut:
                 t.scrollWidth > t.clientWidth + 1 || b.top < r.top - 1 || b.bottom > r.bottom + 1,
             }
@@ -218,16 +256,29 @@ try {
         }
         const starts = await page.locator('.jt-lines g[data-index]').evaluateAll((nodes) =>
           nodes.map((g) => {
-            const p = g.querySelector('path')!.getPointAtLength(0)
-            return { idx: Number(g.getAttribute('data-index')), x: p.x, y: p.y }
+            const path = g.querySelector('path')!
+            const p = path.getPointAtLength(0),
+              end = path.getPointAtLength(path.getTotalLength())
+            return {
+              idx: Number(g.getAttribute('data-index')),
+              x: p.x,
+              y: p.y,
+              endX: end.x,
+              endY: end.y,
+            }
           }),
         )
         expect(starts.length).toBe(items.filter((x) => !x.includes('e')).length)
+        await shot('Rastro' + count + suffix)
         for (const s of starts) {
           expect(s.x).toBeCloseTo(cells[s.idx].x, 1)
           expect(s.y).toBeCloseTo(cells[s.idx].y, 1)
+          const tag = await page
+            .locator('.jt-item[data-index="' + s.idx + '"] .jt-tag')
+            .boundingBox()
+          expect(s.endX).toBeCloseTo(tag!.x + tag!.width / 2, 1)
+          expect(s.endY).toBeCloseTo(tag!.y + tag!.height / 2, 1)
         }
-        await shot('Rastro' + count + suffix)
       } catch (e) {
         errors.push('lotado ' + count + suffix + String(e))
       }

@@ -47,9 +47,10 @@ function stylePiece(stage,p){
  }
  }
  if(p.kind==='grafico'){
+ var max=1;eachIn(node.firstChild,function(col){max=Math.max(max,Number(col.textContent));});
  eachIn(node.firstChild,function(col){
  var v=Number(col.textContent);
- col.style.height=Math.max(0,v/Math.max(1,Math.max.apply(null,Array.from(node.firstChild.children,function(c){return Number(c.textContent);}))))*124+'px';
+ col.style.height=Math.max(0,v/max)*124+'px';
  col.dataset.value=col.textContent;
  if(v>0&&v<=10&&v%1===0){
  col.style.backgroundImage='linear-gradient(to bottom,#142d53 2px,transparent 2px)';

@@ -25,6 +25,7 @@ jobs:
           path: packages/studio/fotos-treino
           if-no-files-found: error
       - name: Conferir as regras e a arte compartilhada
+        if: always()
         working-directory: packages/studio
         run: |
           bun --no-env-file scripts/gen-training-visual.ts --check
