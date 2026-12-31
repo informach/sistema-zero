@@ -5,6 +5,7 @@ import type { ApoiosDeUso } from '@sistemazero/core/kids-platform'
 import { clsx } from 'clsx'
 import { Accessibility, Maximize2, Move, RotateCcw, Type, Volume2 } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
+import { BotaoDeAbertura } from './abertura'
 import { Botao } from './botao'
 import { Desenho } from './icone'
 import { Janela } from './janela'
@@ -119,10 +120,9 @@ export function Apoios({
 
   return (
     <>
-      <button
-        type="button"
+      <BotaoDeAbertura
         aria-haspopup="dialog"
-        onClick={() => {
+        onAbrir={() => {
           setFalhou(false)
           setAberta(true)
         }}
@@ -130,7 +130,7 @@ export function Apoios({
       >
         <Desenho icone={Accessibility} />
         <span>Apoios</span>
-      </button>
+      </BotaoDeAbertura>
       {aberta ? (
         <Janela
           className="kz-janela--apoios"
