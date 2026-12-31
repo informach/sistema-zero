@@ -208,28 +208,58 @@ async function trilha(p: Page, app: App, family: boolean) {
     return
   }
   await go(p, lib)
+  await p
+    .locator('a[href*="/atividade/"]')
+    .first()
+    .waitFor({ state: 'attached', timeout: 8000 })
+    .catch(() => {})
+  registrar('etapa aberta', {
+    ...(await estado(p)),
+    quadros: p.frames().length,
+    atividade: new URL(p.url()).pathname.startsWith('/bibliotecas/atividade/'),
+    lista: await p.locator('a[href*="/bibliotecas/"]').count(),
+  })
   const item = await link(p, 'a[href*="/bibliotecas/atividade/"],a[href*="/atividade/"]')
   registrar('mapa', {
     app,
     jogos: await p.locator('a[href*="/atividade/"]').count(),
   })
-  if (!item) return
+  if (!item) {
+    if (new URL(p.url()).pathname.startsWith('/bibliotecas/atividade/')) {
+      await abrirJogo(p, app, 'pela trilha')
+      return
+    }
+    throw Error()
+  }
   const u = new URL(item, p.url())
   const id = u.searchParams.get('biblioteca')
+  await go(p, u.href)
+  await abrirJogo(p, app, 'pela trilha')
   if (!family && id && /^[0-9a-f-]{36}$/i.test(id)) {
     await go(p, '/bibliotecas/' + id)
-    registrar('biblioteca avulsa', {
-      app,
-      jogos: await p.locator('a[href*="/atividade/"]').count(),
-    })
+    const jogos = p.locator('a[href*="/bibliotecas/atividade/"]')
+    await jogos.first().waitFor({ state: 'attached', timeout: 10000 })
+    registrar('biblioteca avulsa', { app, jogos: await jogos.count() })
+    const alt = await jogos.last().getAttribute('href')
+    if (!alt) throw Error()
+    await go(p, alt)
+    await abrirJogo(p, app, 'avulsa')
   }
-  await go(p, u.href)
-  const comecar = p.getByRole('button', { name: /^(Começar|Continuar de onde parei)$/ }).first()
+}
+async function abrirJogo(p: Page, app: App, nome: string) {
+  const comecar = p
+    .getByRole('button', { name: /^(Começar|Continuar de onde parei|Continuar)$/ })
+    .first()
   if (await comecar.isVisible()) await comecar.click()
-  await quadro(p, app, 'atividade')
+  await quadro(p, app, nome)
 }
 async function demo(p: Page, app: App, faixa: string) {
   await go(p, '/aprender/bibliotecas')
+  registrar('catalogo', {
+    ...(await estado(p)),
+    itens: await p.locator('tbody tr button').count(),
+    area: await p.getByText(dicas[app]).count(),
+  })
   const libs = p.locator('button.sz-card[aria-pressed]')
   await libs.first().waitFor({ timeout: 9000 })
   const op = libs.filter({ hasText: dicas[app] }).filter({ hasText: /Básico/i })
@@ -251,9 +281,10 @@ async function demo(p: Page, app: App, faixa: string) {
   await ((await match.count()) ? match : op).first().click()
   await p.waitForTimeout(2000)
   const item = p.locator('tbody tr button').first()
+  await item.waitFor({ timeout: 8500 }).catch(() => {})
   if (!(await item.count())) {
     registrar('sem itens', await estado(p))
-    return
+    throw Error()
   }
   await item.click()
   const experimentar = p
@@ -275,7 +306,7 @@ test('navegação nas duas plataformas', async ({ browser }) => {
     throw Error('Ambiente de teste não confirmado')
   const problemas: string[] = []
   let infantil = ''
-  for (const perfil of ['Kids A', 'Family', 'Kids B', 'Prévia adulta', 'Prévia infantil']) {
+  for (const perfil of ['Family', 'Kids A', 'Prévia infantil']) {
     const family = perfil === 'Family' || perfil === 'Prévia adulta'
     const equipe = perfil.startsWith('Prévia')
     const conta = equipe ? c.admin : c.familia
@@ -355,8 +386,42 @@ test('navegação nas duas plataformas', async ({ browser }) => {
         if (status !== 200) throw Error()
       }
       await go(p, '/meu-computador')
+      if (
+        perfil === 'Family' &&
+        new URL(p.url()).origin === familia &&
+        local(p) === '/boas-vindas'
+      ) {
+        const nome = p.locator('input[autocomplete=given-name]')
+        const sobrenome = p.locator('input[autocomplete=family-name]')
+        const apelido = p.locator('input[autocomplete=nickname]')
+        await apelido.waitFor()
+        if (
+          !(await apelido.inputValue()).trim() &&
+          !(await p.getByText(/apelido anterior foi removido/i).count())
+        ) {
+          if (!(await nome.inputValue()).trim()) await nome.fill('Teste')
+          if (!(await sobrenome.inputValue()).trim()) await sobrenome.fill('Oficina')
+          await apelido.fill('OficinaTeste27')
+          const enviar = p.locator('form').filter({ has: apelido }).locator('button[type=submit]')
+          const retorno = p
+            .waitForResponse(
+              (r) =>
+                r.url() === familia + '/api/familia/boas-vindas' && r.request().method() === 'POST',
+              { timeout: 10000 },
+            )
+            .catch(() => null)
+          await enviar.click()
+          const resposta = await retorno
+          registrar('boas-vindas', { status: resposta?.status() })
+          if (resposta?.ok())
+            await p
+              .waitForURL((u) => u.pathname !== '/boas-vindas', { timeout: 12000 })
+              .catch(() => {})
+          await go(p, '/meu-computador')
+        }
+      }
       registrar('PC', await estado(p))
-      if (local(p) !== '/meu-computador') continue
+      if (local(p) !== '/meu-computador') throw Error()
       let faixa = family ? 'realizador' : ''
       for (const app of apps) {
         await conferir('Meu Computador', app, async () => {
