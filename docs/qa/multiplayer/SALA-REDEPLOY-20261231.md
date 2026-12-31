@@ -8,7 +8,7 @@ Este recibo diz o que aconteceu, por que a MP-24 não cobria o caso e o conserto
 
 - **Onde:** worktree esparsa `D:/sz-sala-redeploy-20261231-b` (só `packages/multiplayer` e os
   documentos do Multiplayer), branch `fix/multiplayer-sala-redeploy-20261231`, a partir da
-  origin/staging `5c43131506`, com a origin/staging `598c81006f` juntada por merge. A pasta `D:/sz-sala-redeploy-20261231` ficou de um checkout inteiro
+  origin/staging `5c43131506`, com a origin/staging `89af2d94c4` juntada por merge. A pasta `D:/sz-sala-redeploy-20261231` ficou de um checkout inteiro
   interrompido (lento demais neste computador) e não é worktree registrada.
 - **Fontes, só leitura:** `railway logs --deployment <id>` do serviço `multiplayer` da staging nas
   implantações `c21b9a3c` (commit `381db6a814`), `d763882f` (`a4de93d731`), `97a801a9`
