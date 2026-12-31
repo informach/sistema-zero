@@ -1,5 +1,5 @@
 {
-  "id": "768128db-3b8c-463a-8651-634473e35708",
+  "id": "238e70d7-5305-4d3d-b1f0-716db1b3b437",
   "prevId": "819ae508-f12f-4ecf-bb9b-396be50f2fd0",
   "version": "7",
   "dialect": "postgresql",
@@ -4329,66 +4329,6 @@
           "value": "char_length(btrim(\"members\".\"adult_course_next_steps\".\"text\")) between 1 and 280"
         }
       },
-      "isRLSEnabled": false
-    },
-    "members.adult_course_tools": {
-      "name": "adult_course_tools",
-      "schema": "members",
-      "columns": {
-        "account_id": {
-          "name": "account_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "course_id": {
-          "name": "course_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "state": {
-          "name": "state",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "adult_course_tools_course_id_courses_id_fk": {
-          "name": "adult_course_tools_course_id_courses_id_fk",
-          "tableFrom": "adult_course_tools",
-          "tableTo": "courses",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "course_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "adult_course_tools_account_id_course_id_pk": {
-          "name": "adult_course_tools_account_id_course_id_pk",
-          "columns": [
-            "account_id",
-            "course_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "members.adult_help_collections": {
@@ -11069,12 +11009,6 @@
           "notNull": true,
           "default": true
         },
-        "course_tools": {
-          "name": "course_tools",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
         "video_before_activity": {
           "name": "video_before_activity",
           "type": "boolean",
@@ -12343,6 +12277,51 @@
           "value": "(\"members\".\"creation_history_precopies\".\"source_storage_key\" like 'creations/%' and (\"members\".\"creation_history_precopies\".\"target_storage_key\" like 'subject-creations/v1/%' or \"members\".\"creation_history_precopies\".\"target_storage_key\" like 'subject-lesson-creations/v1/%') and length(\"members\".\"creation_history_precopies\".\"target_storage_key\")<=1024 and \"members\".\"creation_history_precopies\".\"source_key_hash\"=encode(sha256(convert_to(\"members\".\"creation_history_precopies\".\"source_storage_key\",'UTF8')),'hex') and \"members\".\"creation_history_precopies\".\"target_key_hash\"=encode(sha256(convert_to(\"members\".\"creation_history_precopies\".\"target_storage_key\",'UTF8')),'hex') and \"members\".\"creation_history_precopies\".\"plan_hash\" ~ '^[0-9a-f]{64}$' and \"members\".\"creation_history_precopies\".\"closure_hash\" ~ '^[0-9a-f]{64}$' and (\"members\".\"creation_history_precopies\".\"receipt\" is null or (\"members\".\"creation_history_precopies\".\"receipt\"->>'sourceKeyHash'=\"members\".\"creation_history_precopies\".\"source_key_hash\" and \"members\".\"creation_history_precopies\".\"receipt\"->>'targetKeyHash'=\"members\".\"creation_history_precopies\".\"target_key_hash\" and \"members\".\"creation_history_precopies\".\"receipt\"->>'conversionPlanHash'=\"members\".\"creation_history_precopies\".\"plan_hash\" and \"members\".\"creation_history_precopies\".\"receipt\"->>'closureHash'=\"members\".\"creation_history_precopies\".\"closure_hash\"))) is true"
         }
       },
+      "isRLSEnabled": false
+    },
+    "members.creation_ideas": {
+      "name": "creation_ideas",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "publication": {
+          "name": "publication",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "members.creation_inventory_floors": {

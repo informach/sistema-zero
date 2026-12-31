@@ -24,6 +24,7 @@ const FAMILY_RETURNS: readonly string[] = [
   '/aprender/certificados',
   '/aprender/oficinas',
   '/aprender/percurso',
+  '/meu-computador',
   '/aprender/bibliotecas',
   '/aprender/bibliotecas/experimentar',
   '/comunidade/tema-do-mes',

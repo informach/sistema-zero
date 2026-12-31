@@ -153,3 +153,29 @@ test('indicadores pedagógicos e catálogo: leitura da equipe/professor, sem ace
     ).toBe(false)
   }
 })
+
+test('ideias do Família: só administradores editam e o Kids não acessa o acervo', () => {
+  for (const path of ['/members/admin/creation-ideas', '/members/parents/creation-ideas']) {
+    const read = registry.resolve('GET', path, 'v1')?.route
+    expect(read?.authorize?.statuses).toEqual(['active'])
+    expect(
+      kidsMayAccess(
+        {
+          kind: 'student',
+          sessionId: crypto.randomUUID(),
+          deviceId: crypto.randomUUID(),
+          grantId: crypto.randomUUID(),
+        },
+        path,
+        'GET',
+        ID,
+      ),
+    ).toBe(false)
+    const write = registry.resolve('POST', path, 'v1')?.route
+    if (path.includes('/admin/')) {
+      expect(read?.authorize?.roles).toEqual(['superadmin', 'admin'])
+      expect(write?.authorize?.roles).toEqual(['superadmin', 'admin'])
+      expect(write?.audit).toBeDefined()
+    } else expect(write).toBeUndefined()
+  }
+})

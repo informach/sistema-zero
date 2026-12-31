@@ -8007,7 +8007,18 @@ export const journeyExecutions = members.table(
   ],
 )
 
+export const creationIdeas = members.table('creation_ideas', {
+  id: text('id').primaryKey(),
+  version: integer('version').notNull().default(1),
+  publication: jsonb('publication')
+    .$type<Omit<import('@sistemazero/core/creation-ideas').IdeaWrite, 'id' | 'versao'>>()
+    .notNull(),
+  updatedBy: uuid('updated_by'),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 export const schema = {
+  creationIdeas,
   activityAttemptObjects,
   creationSubjectErasures,
   learnerProfileErasureFences,
