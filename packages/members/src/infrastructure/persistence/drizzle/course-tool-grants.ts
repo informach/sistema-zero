@@ -1,3 +1,4 @@
+import type { ToolConfig } from '@sistemazero/core/course-tools'
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm'
 import { CourseNotFoundError } from '../../../domain/course/course.errors'
 import type { Database } from './db'
@@ -70,4 +71,27 @@ export async function resolveGrants(
   const grants = pending.filter((id) => !waiting.some((l) => l.id === config.release[id]))
   await persistGrants(tx, accountId, courseId, grants, at)
   return [...already, ...grants]
+}
+
+// Sob o bloqueio do curso. Uma troca de aula antes da próxima visita não pode
+// apagar o direito de quem já a tinha concluído quando o bônus entrou no ar.
+export async function grantPastCompletions(
+  tx: Pick<Database, 'execute'>,
+  courseId: string,
+  before: ToolConfig | null | undefined,
+  after: ToolConfig,
+  at: Date,
+) {
+  for (const tool of after.enabled) {
+    const lessonId = after.release[tool]
+    if (!lessonId || lessonId === before?.release[tool]) continue
+    await tx.execute(sql`
+ insert into ${tools} as saved (account_id,course_id,state,unlocked,updated_at)
+ select user_id,course_id,'{"children":[]}'::jsonb,jsonb_build_array(${tool}::text),${at.toISOString()}::timestamptz
+ from ${lessonCompletions} where course_id=${courseId} and lesson_id=${lessonId} and subject_kind='adult_account'
+ order by user_id
+ on conflict(account_id,course_id) do update set unlocked=saved.unlocked || excluded.unlocked
+ where not (saved.unlocked @> excluded.unlocked)
+ `)
+  }
 }

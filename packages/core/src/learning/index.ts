@@ -748,9 +748,8 @@ function interactiveBlockCheck(value: unknown, publico: boolean): boolean {
       )
     }
     case 'html':
-      // ⚠️ HTML é código de terceiro num iframe: ele pode dizer "participei" sozinho. Se o
-      // bloco é ESSENCIAL para concluir a seção, a prova tem de vir de uma pergunta que o
-      // servidor corrige — senão a criança avança sem que ninguém tenha conferido nada.
+      // O HTML de coleta registra participação, inclusive quando a resposta é “ainda não sei”.
+      // Nos demais casos essenciais o servidor continua exigindo uma pergunta corrigível.
       return (
         text(a.html, 500_000) &&
         (!value.required ||

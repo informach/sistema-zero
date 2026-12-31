@@ -63,6 +63,7 @@ import type {
 import type { StudioAuthoringPolicy } from '../../../domain/studio/authoring-policy'
 import type { StudioChainCandidate } from '../../../domain/studio/chain-environment'
 import { listArtSlotBlocks } from './art-slots.repository'
+import { grantPastCompletions } from './course-tool-grants'
 import type { Database } from './db'
 import { withEditorialPublicationInTransaction } from './editorial-publication-transaction'
 import { lessonContentAvailable } from './lesson-availability'
@@ -670,6 +671,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
             modality: courses.modality,
             slug: courses.slug,
             origin: courses.origin,
+            courseTools: courses.courseTools,
             metadata: courses.metadata,
           })
           .from(courses)
@@ -764,6 +766,14 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
               })
               .where(and(eq(courses.id, course.id), eq(courses.version, expectedVersion)))
               .returning({ id: courses.id })
+            if (updated.length && course.courseTools?.enabled.length)
+              await grantPastCompletions(
+                tx,
+                course.id,
+                previous?.courseTools,
+                course.courseTools,
+                course.updatedAt,
+              )
             if (updated.length && previous?.slug !== course.slug) {
               const courseLessons = await tx
                 .select({ id: lessons.id })

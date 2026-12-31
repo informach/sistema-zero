@@ -5,7 +5,10 @@ import path from 'node:path'
 import { and, eq } from 'drizzle-orm'
 import { HistoryClassificationConflictError } from '../../src/domain/conversations/conversation-history-classification'
 import { DrizzleContentAdminRepository } from '../../src/infrastructure/persistence/drizzle/content-admin.repository'
-import { resolveGrants } from '../../src/infrastructure/persistence/drizzle/course-tool-grants'
+import {
+  grantPastCompletions,
+  resolveGrants,
+} from '../../src/infrastructure/persistence/drizzle/course-tool-grants'
 import { relabelLessonFactsSubjectKind } from '../../src/infrastructure/persistence/drizzle/lesson-fact-subject-kind-store'
 import {
   readLessonCompletion,
@@ -98,7 +101,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('Fatos de aula por sujeito (Jornada ú
         .set({ courseTools: { ...config, release: { jogo: choice } } })
         .where(eq(courses.id, courseId))
     await recordLessonCompletion(db, { ...owner, userId: other }, lessonId, courseId, now)
+    const absent = randomUUID()
+    await recordLessonCompletion(db, { ...owner, userId: absent }, lessonId, courseId, now)
     await configure(lessonId)
+    await grantPastCompletions(db, courseId, null, config, now)
+    await grantPastCompletions(db, courseId, null, config, now)
     expect(await grants(owner.userId)).toEqual([])
     expect(await grants(other)).toEqual(['jogo'])
     for (const first of [true, false])
@@ -111,6 +118,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Fatos de aula por sujeito (Jornada ú
     const next = randomUUID()
     await db.insert(lessons).values({ ...original!, id: next, slug: 'nova-' + next, sortOrder: 2 })
     await configure(next)
+    expect(await grants(absent)).toEqual(['jogo'])
     expect(await grants(owner.userId)).toEqual(['jogo'])
     expect(await grants(other)).toEqual(['jogo'])
     expect(await grants(randomUUID())).toEqual([])

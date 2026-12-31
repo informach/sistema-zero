@@ -154,6 +154,7 @@ export function ToolsTab({
   const report = review(course, config, rows ?? [], catalog)
   const { lessons } = report
   const [submitted, submit] = useState(false)
+  const [previewCount, setPreviewCount] = useState<number>()
   function toggle(t: Tool) {
     const enabled = config.enabled.includes(t.id)
     const release = { ...config.release }
@@ -168,10 +169,14 @@ export function ToolsTab({
       enabled: enabled ? config.enabled.filter((id) => id !== t.id) : [...config.enabled, t.id],
     })
   }
+  const completedCount = Math.min(
+    previewCount ?? Math.min(6, Math.floor(lessons.length / 2)),
+    lessons.length,
+  )
   const sample = releaseView(
     config,
     lessons,
-    new Set(lessons.slice(0, Math.min(6, Math.floor(lessons.length / 2))).map((l) => l.id)),
+    new Set(lessons.slice(0, completedCount).map((l) => l.id)),
     [],
     course.sequentialLock,
     null,
@@ -525,10 +530,31 @@ export function ToolsTab({
       {!!active.length && (
         <div className="space-y-3 rounded-3xl border bg-card p-6 lg:col-span-2">
           <h3 className="text-lg font-bold">Como aparece na página do curso</h3>
-          <p>Um exemplo, com o Theo, de 8 anos.</p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p>Um exemplo, com o Theo, de 8 anos.</p>
+            {!!lessons.length && (
+              <label className="flex flex-wrap items-center gap-2 text-sm">
+                Aulas concluídas
+                <select
+                  className="rounded-xl border bg-background px-3 py-2"
+                  value={completedCount}
+                  onChange={(e) => setPreviewCount(Number(e.target.value))}
+                >
+                  {Array.from({ length: lessons.length + 1 }, (_, i) => (
+                    <option key={lessons[i - 1]?.id ?? 'zero'} value={i}>
+                      {i} de {lessons.length}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
           <ToolCards
             title={config.title}
-            items={active.map((t) => ({ ...t, gate: sample.gates[t.id] }))}
+            items={active.map((t) => ({
+              ...t,
+              gate: report.unavailable[t.id] ? undefined : sample.gates[t.id],
+            }))}
             child={{ first: 'Theo', pronoun: 'ele' }}
             selector={<span className="rounded-full border bg-card px-4 py-2">Theo, 8 anos</span>}
           />

@@ -53,6 +53,11 @@ await runConsoleBrowser({
     }
     await page.getByText('Falta uma informação', { exact: true }).waitFor()
     await shot('AdmFalta')
+    const preview = page.getByRole('combobox', { name: 'Aulas concluídas' })
+    await preview.selectOption('2')
+    await page.getByText('Pra abrir quando quiser.', { exact: false }).waitFor()
+    await shot('AdmAberta')
+    await preview.selectOption('1')
     const title = page.getByRole('textbox', { name: /Título na página do curso/ })
     await title.fill('Título ainda não salvo')
     const [structure] = await Promise.all([
