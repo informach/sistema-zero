@@ -332,6 +332,12 @@ jobs:
           bun run check:game-2d-advanced-recipes
           bun run check:multiplayer-examples
 
+      - name: Conferir a arte compartilhada do Jogo de Treino
+        working-directory: packages/studio
+        run: |
+          bun --no-env-file scripts/gen-training-visual.ts --check
+          bun --no-env-file test ./src/official-extensions/training-game/__tests__/visual.test.ts
+
       - name: Validar a ferramenta de jogos e o catálogo da família
         run: |
           (cd packages/studio && bun --no-env-file run check:family-training && bun --no-env-file scripts/gen-training-art.ts --check && bun --no-env-file test ./src/official-extensions/training-game/__tests__/familia.test.js)

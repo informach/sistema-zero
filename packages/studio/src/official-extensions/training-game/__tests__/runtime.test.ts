@@ -252,7 +252,7 @@ describe('motor do Jogo de Treino: defeitos consertados', () => {
     expect(document.body.textContent).toContain('Rodada 1 de 10')
     api.resume()
     expect(dialog() === null).toBe(true)
-    await wait(1450)
+    await wait(2350)
     expect(document.body.textContent).toContain('Rodada 2 de 10')
     byText('1')?.click()
     expect(status()).toContain('Isso!')
@@ -348,7 +348,7 @@ describe('motor do Jogo de Treino: defeitos consertados', () => {
     expect(status()).toContain('O tempo acabou')
     expect(rounds).toEqual([{ round: 1, total: 10, correct: false, firstTry: false }])
     expect(misses).toBe(0)
-    await wait(1400)
+    await wait(2350)
     expect(document.body.textContent).toContain('Rodada 2 de 10')
   }, 10000)
 
@@ -493,7 +493,7 @@ describe('motor do Jogo de Treino: defeitos consertados', () => {
       }),
     )
     byText('1')?.click()
-    await wait(1400)
+    await wait(2350)
     expect(document.body.textContent).toContain('Você jogou as 1 rodadas')
     expect(ends).toBe(1)
     api.pause()

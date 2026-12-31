@@ -4,6 +4,7 @@ import { exerciseRuntime } from './exercises'
 import { trainingArtRuntime } from './runtimeArt'
 import { trainingMechanicsRuntime } from './runtimeMechanics'
 import { trainingPiecesRuntime } from './runtimePieces'
+import { frameCss, visualRuntime } from './visual/frame'
 
 /**
  * Motor do Jogo de Treino: `window.SZTreino`, em DOM (botões de verdade, leitor de tela e
@@ -34,7 +35,7 @@ const trainingEngineSource = `
       rules: { mechanic: 'tocar', options: 4, total: 10, onMiss: 'tentar', harder: 0, seconds: 0 },
       events: { hit: [], miss: [], end: [] },
       round: 0, level: 0, streak: 0, firstTry: 0, retries: 0, tries: 0,
-      current: null, root: null, timers: [], voice: true, sound: true, captions: false, calm: false,
+      current: null, root: null, timers: [], voice: true, sound: true, captions: false, calm: Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches),
       caption: '', keyListener: null
     };
   }
@@ -188,16 +189,7 @@ const trainingEngineSource = `
     document.head.appendChild(st);
   }
 
-  function dots() {
-    var d = el('span', 'szt-pill szt-dots');
-    d.setAttribute('aria-hidden', 'true');
-    for (var i = 1; i <= Math.min(S.rules.total, 20); i++) {
-      var dot = el('i', i < S.round ? 'ok' : i === S.round ? 'now' : '');
-      d.appendChild(dot);
-    }
-    return d;
-  }
-
+  /* shared-frame */
   function render() {
     if (!S.root || !S.current) return;
     var c = S.current;
@@ -205,46 +197,14 @@ const trainingEngineSource = `
     var hadFocus = focused && S.root.contains(focused);
     var focusLabel = hadFocus ? focused.getAttribute('aria-label') : null;
     var focusText = hadFocus ? focused.textContent : null;
-    S.root.innerHTML = '';
     S.root.className = 'szt' + (S.calm ? ' calm' : '');
-    ART.paintScene(S.root, S.look.scene);
-    var top = el('div', 'szt-top');
-    top.appendChild(el('span', 'szt-pill', 'Rodada ' + S.round + ' de ' + S.rules.total));
-    top.appendChild(dots());
-    if (c.timeLeft !== undefined) {
-      var clock = el('span', 'szt-pill szt-clock', '⏱ ' + c.timeLeft);
-      clock.setAttribute('role', 'timer');
-      clock.setAttribute('aria-label', 'Tempo: ' + c.timeLeft + ' segundos');
-      top.appendChild(clock);
-    }
-    var icons = el('span', 'szt-icons');
-    var hear = el('button', 'szt-icon', '🔊');
-    hear.type = 'button';
-    hear.setAttribute('aria-label', 'Ouvir a pergunta de novo');
-    hear.onclick = function () { speak(c.question); };
-    var pause = el('button', 'szt-icon', '⏸');
-    pause.type = 'button';
-    pause.setAttribute('aria-label', 'Pausar o jogo');
-    pause.onclick = function () { api.pause(); };
-    icons.appendChild(hear); icons.appendChild(pause);
-    top.appendChild(icons);
-    S.root.appendChild(top);
-    var q = el('div', 'szt-q');
-    var host = el('span', 'szt-host');
-    ART.paintHost(host, S.look.host);
-    q.appendChild(host);
-    q.appendChild(el('span', '', c.question || 'Qual é a resposta?'));
-    S.root.appendChild(q);
-    var stage = el('div', 'szt-stage');
-    if (c.piece) (Object.prototype.hasOwnProperty.call(PIECE, c.piece.kind) ? PIECE[c.piece.kind] : PIECE.numero)(stage, c.piece, S.look.object, ART);
-    S.root.appendChild(stage);
-    var msg = el('div', 'szt-msg' + (c.feedback ? ' ' + c.feedback.kind : ''), c.feedback ? c.feedback.text : '');
-    msg.setAttribute('role', 'status');
-    msg.setAttribute('aria-live', 'polite');
-    S.root.appendChild(msg);
-    if (c.broken) S.root.appendChild(brokenNotice(c.broken));
-    else if(c.exercise) MECH.exercise(S.root,c,answer,el);
-    else (Object.prototype.hasOwnProperty.call(MECH, S.rules.mechanic) ? MECH[S.rules.mechanic] : MECH.tocar)(S.root, c, answer, el);
+    var v=updateView(c), board=v.game;
+    var stage=layer(board,'szt-stage');
+    if(c.piece)(Object.prototype.hasOwnProperty.call(PIECE,c.piece.kind)?PIECE[c.piece.kind]:PIECE.numero)(stage,c.piece,S.look.object,ART);
+    if(c.broken)board.appendChild(brokenNotice(c.broken));
+    else if(c.exercise)MECH.exercise(board,c,answer,el);
+    else (Object.prototype.hasOwnProperty.call(MECH,S.rules.mechanic)?MECH[S.rules.mechanic]:MECH.tocar)(board,c,answer,el);
+    freezeMotion();
     drawCaption();
     if (hadFocus) {
       var controls = Array.prototype.slice.call(S.root.querySelectorAll('button'));
@@ -293,7 +253,7 @@ const trainingEngineSource = `
       if (c.timeLeft > 0) {
         var pill = S.root && S.root.querySelector('.szt-clock');
         if (pill) {
-          pill.textContent = '⏱ ' + c.timeLeft;
+          pill.textContent = String(c.timeLeft);
           pill.setAttribute('aria-label', 'Tempo: ' + c.timeLeft + ' segundos');
         }
         later(clockTick(c), 1000);
@@ -306,7 +266,7 @@ const trainingEngineSource = `
       render();
       speak(c.feedback.text);
       reportRound(false);
-      later(nextRound, 1300);
+      afterSpeech(nextRound);
     };
   }
 
@@ -395,7 +355,7 @@ const trainingEngineSource = `
       speak(c.feedback.text);
       reportRound(true);
       S.events.hit.forEach(function (fn) { lifecycleRun(fn); });
-      later(nextRound, 1300);
+      afterSpeech(nextRound);
     } else {
       S.tries += 1;
       c.missed = (c.missed || []).concat([value]);
@@ -420,9 +380,8 @@ const trainingEngineSource = `
     S.events.end.forEach(function (fn) { lifecycleRun(fn); });
   }
   function drawEnd() {
-    S.root.innerHTML = '';
+    if(S.view){S.view.game.textContent='';S.view.top.hidden=true;S.view.top.style.display='none';S.view.question.style.display='none';}
     S.root.className = 'szt' + (S.calm ? ' calm' : '');
-    ART.paintScene(S.root, S.look.scene);
     var over = el('div', 'szt-over');
     over.appendChild(el('h2', '', 'Você jogou as ' + S.rules.total + ' rodadas'));
     over.appendChild(el('p', '', S.firstTry + ' de primeira e ' + S.retries + ' depois de tentar de novo.'));
@@ -442,6 +401,7 @@ const trainingEngineSource = `
     S.root.setAttribute('role', 'application');
     S.root.setAttribute('aria-label', S.look.title);
     document.body.appendChild(S.root);
+    document.addEventListener('visibilitychange',freezeMotion);
     if (typeof S.game.visual === 'function') lifecycleRun(S.game.visual);
     if (typeof S.game.rodadas === 'function') lifecycleRun(S.game.rodadas);
     S.root.setAttribute('aria-label', S.look.title);
@@ -503,7 +463,7 @@ const trainingEngineSource = `
     pause: function () {
       if (S.paused || !S.root) return;
       S.paused = true;
-      holdTimers();
+      holdTimers();freezeMotion();
       if (window.speechSynthesis) try { window.speechSynthesis.cancel(); } catch (e) {}
       drawCaption();
       pausePanel();
@@ -511,7 +471,11 @@ const trainingEngineSource = `
     resume: function () {
       if (!S.paused) return;
       S.paused = false;
-      if (S.current) render(); else if (S.finished) drawEnd(); else finish();
+      var dialog=S.root.querySelector('[role="dialog"]');if(dialog)dialog.remove();
+      Array.prototype.forEach.call(S.root.children,function(node){node.removeAttribute('inert');});
+      S.root.classList.toggle('calm',S.calm);freezeMotion();
+      if(S.view&&(S.view.w!==S.root.clientWidth||S.view.h!==S.root.clientHeight)&&S.current)render();
+      drawCaption();
       var focus = S.root && (S.root.querySelector('[aria-label="Pausar o jogo"]') || S.root.querySelector('button'));
       if (focus) focus.focus();
       releaseTimers();
@@ -519,6 +483,8 @@ const trainingEngineSource = `
     disposeAll: function () {
       if (S.disposed) return;
       S.disposed = true;
+      document.removeEventListener('visibilitychange',freezeMotion);
+      if(S.view&&S.view.observer)S.view.observer.disconnect();
       document.removeEventListener('DOMContentLoaded', boot);
       var lifecycle = window.__SZProjectLifecycle;
       if (lifecycle && typeof lifecycle.dispose === 'function') lifecycle.dispose();
@@ -721,8 +687,10 @@ const trainingEngineSource = `
 })();
 `
 
-export const trainingEngine = (): string =>
+export const trainingEngine = (family = false): string =>
   trainingEngineSource
+    .replace('/* shared-frame */', () => visualRuntime(family))
+    .replace('st.textContent = CSS', () => 'st.textContent = CSS + ' + JSON.stringify(frameCss))
     .replace('/* add-training-exercises */', () => exerciseRuntime)
     .replace('var MECH = {};', `var MECH = {};\n${trainingMechanicsRuntime}`)
     .replace('var PIECE = {};', `var PIECE = {};\n${trainingPiecesRuntime}`)

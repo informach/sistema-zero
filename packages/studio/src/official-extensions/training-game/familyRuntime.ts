@@ -56,13 +56,13 @@ export const familyruntime = String.raw`
   function familyRender(){
     var root=S.root,c=S.current;if(!c)return;
     var active=document.activeElement,focus=root.contains(active)?active.getAttribute('aria-label')||active.textContent:null;
-    root.textContent='';root.className='home';root.style.backgroundImage='url("'+K.scene+'")';
+    root.textContent='';root.className='home'+(S.calm?' calm':'');freezeMotion();root.style.backgroundImage='url("'+K.scene+'")';
     if(c.pass){
       var gate=box(root,'screen');var prompt='Agora é a vez de '+c.pass.name+'.';box(gate,'',prompt,'h2');
       click(gate,'Já tá comigo',function(){var go=c.pass.go;c.pass=null;go();}).focus();say(prompt);return;
     }
     var top=box(root,'top');if(D.age<=4&&S.round===1)box(top,'pill','Joguem juntos!');box(top,'pill','Rodada '+S.round+' de '+S.rules.total);
-    var dots=box(top,'pill dots');indices(S.rules.total).forEach(function(i){box(dots,i<S.round?'lit':'','', 'i');});
+    top.lastChild.appendChild(roundStars(c));
     var head=box(root,'question');
     if(D.age<13)art(head,G==='historia'&&!D.custom?'emotion'+((c.index+D.story)%3):K.host,46);
     var text=box(head,'','');text.setAttribute('aria-live','polite');
@@ -96,7 +96,7 @@ export const familyruntime = String.raw`
     return true;
   }
   api.familia=beginFamily;
-  api.segurar=function(){if(!S.paused){S.paused=true;holdTimers();if(window.speechSynthesis)window.speechSynthesis.cancel();}};
-  api.voltar=function(){if(S.paused){S.paused=false;releaseTimers();}};
+  api.segurar=function(){if(!S.paused){S.paused=true;freezeMotion();holdTimers();if(window.speechSynthesis)window.speechSynthesis.cancel();}};
+  api.voltar=function(){if(S.paused){S.paused=false;freezeMotion();releaseTimers();}};
 
 `
