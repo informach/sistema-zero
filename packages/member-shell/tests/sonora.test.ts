@@ -132,6 +132,7 @@ test('A primeira edição conserva a altura, o início e a duração da grade an
   const antes = criar('inventor', 'Minha música')
   antes.partes = [{ mel: [10], bat: [3], bass: [], fx: [], duracoes: [[0, 10, 3]] }]
   const p = abrirPiano(antes)
+  if (!p.partes[0]) throw new Error('A grade convertida precisa de uma parte inicial')
   expect(p.partes[0].notes[0]).toMatchObject({
     pitch: 64,
     start: 240,
@@ -155,6 +156,7 @@ for (const band of ['arquiteto', 'visionario', 'realizador'] as const)
       ...Array(iniciais).fill(null),
       { nome: 'Sinal', origem: -1, uid: 'original', dono: p.id, camadas: [emBranco()] },
     ]
+    if (!p.partes[0]) throw new Error('O projeto novo precisa de uma parte inicial')
     p.partes[0].notes.push(note(2, iniciais, 0, 240))
     const duplicada = guardarPiano(duplicarEfeito(p, iniciais))
     const { musica } = documentoSonora.parse(
