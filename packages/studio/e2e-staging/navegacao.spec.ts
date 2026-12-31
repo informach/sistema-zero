@@ -26,6 +26,77 @@ const faixas = [
   'visionario',
   'realizador',
 ]
+function local(p: Page) {
+  const path = new URL(p.url()).pathname
+  return (
+    [
+      '/login',
+      '/perfis',
+      '/boas-vindas',
+      '/meu-computador',
+      '/aprender',
+      '/trilhas',
+      '/bibliotecas',
+      '/atividades',
+      '/estudio',
+      '/cursos',
+      '/perfil',
+      '/criar',
+      '/consentimento',
+      '/termos',
+      '/verificacao',
+      '/',
+      '/entrar',
+    ].find((x) => path === x || path.startsWith(x + '/')) ?? 'outra'
+  )
+}
+async function estado(p: Page) {
+  const t = await p
+    .locator('body')
+    .innerText({ timeout: 2500 })
+    .catch(() => '')
+  return {
+    local: local(p),
+    botoes: await p.locator('button').count(),
+    links: await p.locator('a').count(),
+    alertas: await p.locator('[role=alert]').count(),
+    vazio: !t.trim(),
+    tags: [
+      'apelido',
+      'boas-vindas',
+      'certificado',
+      'seu nome',
+      'conhecer',
+      'primeiro acesso',
+      'confirme',
+      'acesso',
+      'seu perfil',
+      'privacidade',
+      'plano',
+      'pagamento',
+      'outro perfil',
+      'escolher outra etapa',
+      'não abre agora',
+      'entrar',
+      'prévia',
+      'equipe',
+      'indisponível',
+      'próxima parte',
+      'aula',
+      'atividade',
+      'aceitar',
+      'autorizar',
+      'não foi possível',
+      'algo deu errado',
+      'não encontramos',
+      'não encontrada',
+      'bloqueado',
+      'expirou',
+      'não deu',
+      'application error',
+    ].filter((k) => t.toLowerCase().includes(k)),
+  }
+}
 async function go(p: Page, path: string) {
   const u = new URL(path, p.url())
   if (![familia, kids].includes(u.origin) || u.origin !== new URL(p.url()).origin) throw Error()
@@ -99,9 +170,10 @@ async function link(p: Page, s: string) {
 async function aula(p: Page, app: App, faixa: string) {
   const status = await go(p, '/cursos/' + app + '-' + faixa)
   const prox = await link(p, 'a[href*="/aulas/"]')
-  registrar('curso', { app, status, temAula: !!prox })
+  registrar('curso', { app, status, temAula: !!prox, ...(await estado(p)) })
   if (!prox) throw Error()
   await go(p, prox)
+  registrar('abriu aula', await estado(p))
   for (let i = 0; i < 3; i++) {
     if (await p.locator(boards[app] + ':visible').count()) break
     const next = p
@@ -120,7 +192,10 @@ async function trilha(p: Page, app: App, family: boolean) {
   const a = p.locator('a[href*="/trilhas/"]').filter({ hasText: dicas[app] }).first()
   const target = (await a.count()) ? await a.getAttribute('href') : null
   registrar('trilha', { app, disponivel: !!target })
-  if (!target) return
+  if (!target) {
+    registrar('trilhas', await estado(p))
+    return
+  }
   await go(p, target)
   const lib = await link(p, 'a[href*="/biblioteca/"],a[href^="/bibliotecas/"]')
   registrar('etapas', {
@@ -128,7 +203,10 @@ async function trilha(p: Page, app: App, family: boolean) {
     biblioteca: !!lib,
     cursos: await p.locator('a[href^="/cursos/"]').count(),
   })
-  if (!lib) return
+  if (!lib) {
+    registrar('sem biblioteca', await estado(p))
+    return
+  }
   await go(p, lib)
   const item = await link(p, 'a[href*="/bibliotecas/atividade/"],a[href*="/atividade/"]')
   registrar('mapa', {
@@ -173,7 +251,10 @@ async function demo(p: Page, app: App, faixa: string) {
   await ((await match.count()) ? match : op).first().click()
   await p.waitForTimeout(2000)
   const item = p.locator('tbody tr button').first()
-  if (!(await item.count())) return
+  if (!(await item.count())) {
+    registrar('sem itens', await estado(p))
+    return
+  }
   await item.click()
   const experimentar = p
     .getByRole('link', { name: 'Experimentar como adulto', exact: true })
@@ -194,7 +275,12 @@ test('navegação nas duas plataformas', async ({ browser }) => {
     throw Error('Ambiente de teste não confirmado')
   const problemas: string[] = []
   let infantil = ''
-  for (const family of [false, true]) {
+  for (const perfil of ['Kids A', 'Family', 'Kids B', 'Prévia adulta', 'Prévia infantil']) {
+    const family = perfil === 'Family' || perfil === 'Prévia adulta'
+    const equipe = perfil.startsWith('Prévia')
+    const conta = equipe ? c.admin : c.familia
+    if (!conta.email.endsWith('@teste.invalid')) throw Error('Precisa de conta de teste')
+    registrar('perfil', { perfil })
     const sistema = family ? 'Family' : 'Kids'
     const pessoa = await novaPessoa(browser, sistema)
     const p = pessoa.page
@@ -214,6 +300,7 @@ test('navegação nas duas plataformas', async ({ browser }) => {
           .innerText()
           .catch(() => '')
         registrar('nao verificado', {
+          ...(await estado(p)),
           sistema,
           app,
           nome,
@@ -234,19 +321,42 @@ test('navegação nas duas plataformas', async ({ browser }) => {
     }
     try {
       if (!family) {
-        const token = await entrarNaBorda(c, c.familia, 'responsavel')
-        const codigo = await codigoDeAcesso(c, token, c.criancas[0]!, sistema)
-        await entrarNoKids(c, pessoa, codigo, '/meu-computador')
+        const token = await entrarNaBorda(c, conta, perfil)
+        const codigo = await codigoDeAcesso(
+          c,
+          token,
+          equipe ? c.adminPerfil : c.criancas[perfil === 'Kids A' ? 0 : 1]!,
+          sistema,
+        )
+        await p.goto(kids + '/login?next=%2Festudio')
+        await p.getByRole('textbox', { name: 'Código de acesso' }).fill(codigo)
+        await p.getByRole('button', { name: 'Entrar', exact: true }).click()
+        await p
+          .waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 18000 })
+          .catch(() => {})
+        registrar('chegou', await estado(p))
+        if (local(p) === '/login') throw Error()
       } else {
         await p.goto(familia + '/login', { waitUntil: 'domcontentloaded' })
-        const login = await p.request.post(familia + '/api/auth/login', {
-          data: { email: c.familia.email, password: c.familia.password },
-          headers: { origin: familia, accept: 'application/json' },
-          maxRedirects: 0,
-        })
-        registrar('login Family', { status: login.status() })
-        if (!login.ok()) throw Error()
+        if (new URL(p.url()).origin !== familia) throw Error()
+        const status = await p.evaluate(
+          async (data) =>
+            (
+              await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'content-type': 'application/json', accept: 'application/json' },
+                body: JSON.stringify(data),
+                redirect: 'error',
+              })
+            ).status,
+          { email: conta.email, password: conta.password },
+        )
+        registrar('login Family', { status })
+        if (status !== 200) throw Error()
       }
+      await go(p, '/meu-computador')
+      registrar('PC', await estado(p))
+      if (local(p) !== '/meu-computador') continue
       let faixa = family ? 'realizador' : ''
       for (const app of apps) {
         await conferir('Meu Computador', app, async () => {
@@ -288,7 +398,7 @@ test('navegação nas duas plataformas', async ({ browser }) => {
         })
       }
     } catch {
-      registrar('falha', { sistema, etapa })
+      registrar('falha', { sistema, etapa, ...(await estado(p)) })
       problemas.push(sistema + '/' + etapa)
     } finally {
       registrar('fim', { sistema, erros })
