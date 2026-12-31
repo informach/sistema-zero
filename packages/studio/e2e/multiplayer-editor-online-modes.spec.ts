@@ -626,29 +626,60 @@ test('2D Avançado: a aventura com inimigos na sala online, com os avisos da cam
   // As cores da campanha (`CAMPAIGN_APPEARANCE`): o guardião e o terrestre.
   const BOSS = [0x8e, 0x3b, 0x9c] as const
   const WALKER = [0x7a, 0x4c, 0x2a] as const
-  // Cada pessoa toca a própria tela antes de jogar (como `walkRight`): no WebKit, trazer a janela
-  // para a frente nem sempre devolve o foco do teclado ao quadro do jogo.
-  const pressing = async (page: Page, key: string, until: () => Promise<void>) => {
-    await page.bringToFront()
-    await online(page).locator('iframe[data-online-screen]').click()
-    await page.keyboard.down(key)
+  /** A tela de cada pessoa anota as teclas que o jogo dela recebeu (apertada ou solta). */
+  for (const frame of [screenA, screenB])
+    await frame.evaluate(() => {
+      const scope = window as unknown as { __teclas: Record<string, boolean> }
+      scope.__teclas = {}
+      addEventListener('keydown', (event) => (scope.__teclas[event.key] = true), true)
+      addEventListener('keyup', (event) => (scope.__teclas[event.key] = false), true)
+    })
+  /**
+   * Cada pessoa toca a própria tela e joga (como `walkRight`). Só depois de a tela dela receber a
+   * soltura da tecla a outra janela vem para a frente: no WebKit a tecla chega à página depois de
+   * o Playwright devolver o `keyboard.up`, e uma soltura que a tela não recebeu deixa a seta presa
+   * para a ponte (a seta seguinte, ao contrário, somava zero e o herói não andava).
+   */
+  const pressing = async (
+    person: Person,
+    frame: Frame,
+    key: string,
+    until: () => Promise<void>,
+  ) => {
+    await person.page.bringToFront()
+    await online(person.page).locator('iframe[data-online-screen]').click()
+    await person.page.keyboard.down(key)
     try {
       await until()
     } finally {
-      await page.keyboard.up(key)
+      await person.page.keyboard.up(key)
+      await expect
+        .poll(
+          () =>
+            frame.evaluate(
+              (name) =>
+                (window as unknown as { __teclas: Record<string, boolean> }).__teclas[name] ===
+                false,
+              key,
+            ),
+          { timeout: 30_000, message: `a tela de ${person.name} recebeu a soltura de ${key}` },
+        )
+        .toBe(true)
     }
   }
   let closed = false
   try {
+    await online(a.page).locator('iframe[data-online-screen]').click()
+    await online(b.page).locator('iframe[data-online-screen]').click()
     await shown('o guardião nas duas telas', BOSS, true)
     // Quem abriu anda para a esquerda até a saída que pede o guardião: com ele vivo, ela põe o
     // herói antes dela (do lado esquerdo, `hero.x = Math.min(hero.x, saida.x - hero.w)`) e avisa.
-    await pressing(a.page, 'ArrowLeft', () =>
+    await pressing(a, screenA, 'ArrowLeft', () =>
       both('a saída bloqueada', has('saida-bloqueada', { boss: true })),
     )
     // A outra pessoa anda para a direita: a moeda, a estrela, o ponto de retorno e, na parede, o
     // guardião que passa (com a estrela, quem encosta o derrota).
-    await pressing(b.page, 'ArrowRight', () =>
+    await pressing(b, screenB, 'ArrowRight', () =>
       both('o guardião derrotado', has('guardiao', { id: 'chefe' })),
     )
     for (const frame of [screenA, screenB]) {
@@ -670,15 +701,15 @@ test('2D Avançado: a aventura com inimigos na sala online, com os avisos da cam
     await shown('o guardião sumiu das duas telas', BOSS, false)
     // A outra pessoa volta para a esquerda até a saída: sem o guardião, ela leva as duas pessoas
     // à fase seguinte.
-    await pressing(b.page, 'ArrowLeft', () =>
+    await pressing(b, screenB, 'ArrowLeft', () =>
       both('a fase nova', has('fase', { stageId: 'pisada', reason: 'next' })),
     )
     await shown('o terrestre nas duas telas', WALKER, true)
     // Para a direita: cai no buraco em cima do terrestre e o pisa; o fundo do buraco fica livre.
-    await pressing(a.page, 'ArrowRight', () => both('o fundo do buraco', has('fundo')))
+    await pressing(a, screenA, 'ArrowRight', () => both('o fundo do buraco', has('fundo')))
     await shown('o terrestre sumiu das duas telas', WALKER, false)
     // A outra pessoa anda até a última saída: a jornada completa, nas duas telas.
-    await pressing(b.page, 'ArrowLeft', () =>
+    await pressing(b, screenB, 'ArrowLeft', () =>
       both('o fim', has('fim', { complete: true, journey: 2 })),
     )
     // As duas telas ouviram os mesmos avisos, na mesma ordem.
