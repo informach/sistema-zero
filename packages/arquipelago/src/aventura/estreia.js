@@ -78,6 +78,7 @@ export function posicao(a, t) {
   } else z = 1.48 * Math.sin(Math.PI * f * 2) * (a.marcas[1] - 1) + 0.46 * (a.marcas[2] - 1)
   return { x: 9 * f - 4.5, z }
 }
+/** @returns {import("./interface/tipos").Menu} */
 export function painelDaPraca(lista, faixa, b, go, aviso) {
   const dica = aviso || falas[niveis[faixa]]
   return [
@@ -242,6 +243,7 @@ export function producao({ faixa, mapa, pagina, liberado, concluidas, b, go, mod
   const roteiro = structuredClone(mapa().praca ?? [])
   let aviso = '',
     cartaz = prepararAtos(roteiro, faixa)
+  /** @returns {import("./interface/tipos").Menu | undefined} */
   function menu(id, row, previa) {
     if (id === 'montarPraca') {
       const html = painelDaPraca(prepararAtos(roteiro, faixa), faixa, b, go, aviso)

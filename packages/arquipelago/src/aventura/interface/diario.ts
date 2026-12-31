@@ -1,3 +1,9 @@
+import type { Pagina } from '../expedicoes'
+import type { Diario, Linha, Menu } from './tipos'
+
+type Versao = 'rascunho' | 'atual' | 'primeira' | 'anterior'
+type Previa = (p: Pagina, versao?: Versao) => string
+
 import { especies as bichos, desenho, resumo } from '../autoria'
 import { caderno, dupla, finais, marcas } from '../bilhetes'
 import { miniatura } from '../cartoes'
@@ -6,8 +12,8 @@ import { cuidadosDoBosque } from '../habitats'
 import { rastros } from '../vida'
 
 const temporadas = ['Luz', 'Vento', 'Jardim', 'Cena']
-const titulo = (id, j, n) => locais[id].grupos[j].split('|')[n + 1]
-const assinatura = (id, v) => v.map((n, j) => titulo(id, j, n)).join(' · ')
+const titulo = (id: number, j: number, n: number) => locais[id]!.grupos[j]!.split('|')[n + 1]
+const assinatura = (id: number, v: number[]) => v.map((n, j) => titulo(id, j, n)).join(' · ')
 
 export function diario({
   praca,
@@ -22,39 +28,41 @@ export function diario({
   b,
   go,
   leitura,
-}) {
-  function previa(p, versao = p.rascunho ? 'rascunho' : 'atual') {
+}: Diario &
+  Omit<ReturnType<typeof import('../oficinas/paginas').paginasDoDiario>, 'guardar'> & {
+    praca: { menu(id: string, row: Linha, previa: Previa): Menu | undefined }
+    leitura: boolean
+  }) {
+  function previa(p: Pagina, versao: Versao = p.rascunho ? 'rascunho' : 'atual') {
     if (!p[versao]) return ''
     const r = versao === 'rascunho'
     return miniatura(
       p.id,
       desenho(
         p.id,
-        r ? p.rascunho.faixa : faixa,
-        r ? p.rascunho.pecas : p[versao],
+        r ? p.rascunho!.faixa : faixa,
+        r ? p.rascunho!.pecas : p[versao],
         p.desenhos?.[versao],
       ),
     )
   }
-  function registro(j) {
+  function registro(j: number) {
     const p = pagina(j + 12),
       d = p.desenhos?.atual
     const lugar = ['Lago', 'Casa na árvore', 'Vila', 'Clareira', 'Bosque Rosa', 'Piquenique'][j]
-    const notas = rastros[j]
-      .map((texto, i) =>
-        d?.visitasCampo & (1 << i) ? ['Manhã', 'Tarde', 'Noite'][i] + ' · ' + texto : '',
-      )
-      .filter(Boolean)
+    const notas = rastros[j]!.map((texto, i) =>
+      (d?.visitasCampo ?? 0) & (1 << i) ? ['Manhã', 'Tarde', 'Noite'][i] + ' · ' + texto : '',
+    ).filter(Boolean)
     return [
       lugar,
-      ...(d?.protecao ? [cuidadosDoBosque[j][4]] : []),
-      ...(notas.length ? notas : [p.atual ? locais[p.id].resultado : locais[p.id].convite]),
+      ...(d?.protecao ? [cuidadosDoBosque[j]![4]] : []),
+      ...(notas.length ? notas : [p.atual ? locais[p.id]!.resultado : locais[p.id]!.convite]),
     ].join('<br>')
   }
-  function menu(id, row, indice) {
+  function menu(id: string, row: Linha, indice = -1): Menu | undefined {
     if (['montarPraca', 'escolherAto'].includes(id)) return praca.menu(id, row, previa)
     if (id === 'bilheteIris' && marcas[indice]) {
-      const mask = mapa().bilhetes,
+      const mask = mapa().bilhetes ?? 0,
         par = dupla(mask, indice)
       return [
         marcas[indice][2],
@@ -74,17 +82,17 @@ export function diario({
         p = ultima === undefined ? null : pagina(ultima)
       return [
         'Minha próxima aventura',
-        (p && liberado(ultima)
+        (p && ultima !== undefined && liberado(ultima)
           ? '<div class="ultimaObra">' +
             previa(p) +
             '<p>Da última vez · ' +
-            locais[ultima].nome +
+            locais[ultima]!.nome +
             (p.rascunho ? ' · Rascunho' : ' · Estreia guardada') +
             '</p></div>'
           : '') +
           row('abrirProjeto:10', 'Quero brincar', 'Dirigir a festa no parque', 'ferris-wheel') +
           row('abrirProjeto:0', 'Quero descobrir', 'Seguir o reflexo sob a passarela', 'star') +
-          (p && liberado(ultima)
+          (p && ultima !== undefined && liberado(ultima)
             ? row(
                 'abrirProjeto:' + ultima,
                 'Quero terminar o meu',
@@ -106,10 +114,10 @@ export function diario({
 
     const final = sinais.lembrancas.length === 4 && livro.paginas.length === 6 && sinais.bandeira
     const ultima = mapa().ultima
-    const lista = (ids) =>
+    const lista = (ids: number[]) =>
       ids
         .map((j) => {
-          const l = locais[j],
+          const l = locais[j]!,
             a = pagina(j)
           return liberado(j)
             ? row(
@@ -126,21 +134,21 @@ export function diario({
     if (id === 'segundoMapa') {
       let html = '<p>Íris deixou dois desenhos do mesmo caminho. Descubra por quê.</p>'
       const recomendados = locais.map((l, i) => i).filter(liberado)
-      const escolha = recomendados[Math.floor(Date.now() / 86400000) % recomendados.length]
+      const escolha = recomendados[Math.floor(Date.now() / 86400000) % recomendados.length]!
       html += row(
         'abrirProjeto:' + escolha,
         'Ideia de hoje',
-        locais[escolha].nome,
-        locais[escolha].icone,
+        locais[escolha]!.nome,
+        locais[escolha]!.icone,
       )
       if (ultima !== undefined && liberado(ultima)) {
         const p = pagina(ultima)
         html += row(
           'abrirProjeto:' + ultima,
-          previa(p) + 'Continuar · ' + locais[ultima].nome,
+          previa(p) + 'Continuar · ' + locais[ultima]!.nome,
           p.desenhos?.rascunho || p.desenhos?.atual
             ? resumo(ultima, desenho(ultima, faixa, null, p.desenhos.rascunho ?? p.desenhos.atual))
-            : assinatura(ultima, p.rascunho?.pecas ?? p.atual ?? locais[ultima].desejo),
+            : assinatura(ultima, p.rascunho?.pecas ?? p.atual ?? locais[ultima]!.desejo),
           'play',
         )
       }
@@ -183,7 +191,7 @@ export function diario({
               'abrirProjeto:' + (12 + j),
               previa(pagina(j + 12)) + n,
               registro(j),
-              locais[12 + j].icone,
+              locais[12 + j]!.icone,
               !!pagina(12 + j).atual,
             ),
           )
@@ -218,7 +226,7 @@ export function diario({
             row('sinais', 'Os sinais da Íris', '', 'book-open') +
             row('segundoMapa', 'Voltar', '', 'arrow-left'),
         ]
-      /** @type {[number,string,string][]} */ const capitulos = [
+      /** @type {[number,string,string][]} */ const capitulos: [number, string, string][] = [
         [
           0,
           'A carta molhada',
@@ -243,20 +251,20 @@ export function diario({
       let html = ''
       for (const [j, h, texto] of capitulos) {
         if (!pagina(j).atual) {
-          html += row('abrirProjeto:' + j, h, locais[j].convite, locais[j].icone)
+          html += row('abrirProjeto:' + j, h, locais[j]!.convite, locais[j]!.icone)
           break
         }
         html += '<h3>' + h + '</h3>' + previa(pagina(j), 'atual') + '<p>' + texto + '</p>'
         html += row(
           'abrirProjeto:' + j,
-          'Revisitar · ' + locais[j].nome,
+          'Revisitar · ' + locais[j]!.nome,
           [
             'Seu percurso está no cais e chegou à festa das margens.',
             'As folhas que você escolheu dão sombra ao caminho do sapo.',
             'As lanternas da praça repetem a sua escolha.',
             'Sua exposição também aparece nas duas casas.',
-          ][[0, 1, 2, 11].indexOf(j)],
-          locais[j].icone,
+          ][[0, 1, 2, 11].indexOf(j)]!,
+          locais[j]!.icone,
         )
       }
       return ['Uma carta da Íris', html + row('segundoMapa', 'Voltar', '', 'arrow-left')]

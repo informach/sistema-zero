@@ -436,7 +436,7 @@ export function abrirSegundoMapa({
       const pg = pagina(a.exposicao)
       extra =
         '<div class="comparacao">' +
-        ['primeira', 'atual']
+        /** @type {const} */ (['primeira', 'atual'])
           .map((k) =>
             b(
               'quadro:' + k,

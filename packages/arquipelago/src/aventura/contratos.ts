@@ -140,6 +140,18 @@ export type Corrida = {
   error: ReturnType<typeof import('./faixas').avaliarRota>
 }
 export type Avatar = Awaited<ReturnType<typeof import('./avatar').vestirAvatar>>
+export type PasseioParque = Passeio & {
+  titulo: string
+  type: import('./passeios').Brinquedo | 'mirante' | 'trono' | 'escada'
+  tipoParque: true
+}
+export type Viagem =
+  | PasseioParque
+  | ((
+      | Barca
+      | { type: 'voo'; parada: number; t: number }
+      | { type: 'bridge' | 'cross' | 'night' | 'look'; t: number }
+    ) & { tipoParque?: false; atracao?: undefined })
 export interface Passeio {
   type: string
   tipoParque: boolean

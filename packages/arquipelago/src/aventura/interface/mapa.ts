@@ -1,3 +1,4 @@
+import type { Estado, Ponto } from '../contratos'
 import * as A from '../motor'
 import { pincel2D } from '../recursos/canvas'
 
@@ -20,9 +21,22 @@ export function desenharAtlas({
   offset,
   g,
   click,
+}: {
+  $: (seletor: string) => HTMLElement
+  activeMap: number
+  geo: (typeof A.ARQUIPELAGO)[number][]
+  mapImages: CanvasImageSource[]
+  atSite: string
+  mission: boolean
+  island: () => number
+  user: Ponto
+  offset: (i: number) => number
+  g: Estado
+  click: (id: string, v: string) => void
 }) {
-  const c = $('#atlas canvas'),
-    q = pincel2D(c),
+  const c = $('#atlas canvas')
+  if (!(c instanceof HTMLCanvasElement)) throw Error('Canvas do atlas ausente')
+  const q = pincel2D(c),
     i = activeMap,
     k = 0.82
   q.fillStyle = '#44cce3'
@@ -32,7 +46,7 @@ export function desenharAtlas({
   q.beginPath()
   for (let j = 0; j <= 146; j++) {
     const a = (j * TAU) / 146,
-      r = A.raioDoContorno(geo[i], a) - 6
+      r = A.raioDoContorno(geo[i]!, a) - 6
     q.lineTo(r * cos(a), r * sin(a))
   }
   q.closePath()
@@ -41,7 +55,7 @@ export function desenharAtlas({
   q.stroke()
   q.save()
   q.clip()
-  q.drawImage(mapImages[i], -320, -320, 640, 640)
+  q.drawImage(mapImages[i]!, -320, -320, 640, 640)
   if (!i) {
     q.beginPath()
     for (let z = 123; z < 239; z++) q.lineTo(centroDoRio(z), z)
@@ -57,27 +71,28 @@ export function desenharAtlas({
     q.stroke()
   }
   q.restore()
-  const pins = sites[i].map(([name, x, z], j) => {
-    const [dx, dz] = (i
-      ? {
-          0: [-21, 10],
-          7: [18, 4],
-          8: [0, -8],
-          12: [10, -1],
-          2: [4, 1],
-          13: [-1, -3],
-          14: [5, 0],
-        }
-      : {
-          0: [-20, 18],
-          1: [9, 3],
-          2: [17, 0],
-          8: [0, -9],
-          12: [0, -13],
-          4: [0, 5],
-          13: [-4, 2],
-          14: [-1, 4],
-        })[j] || [0, 0]
+  const deslocamentos: Partial<Record<number, [number, number]>> = i
+    ? {
+        0: [-21, 10],
+        7: [18, 4],
+        8: [0, -8],
+        12: [10, -1],
+        2: [4, 1],
+        13: [-1, -3],
+        14: [5, 0],
+      }
+    : {
+        0: [-20, 18],
+        1: [9, 3],
+        2: [17, 0],
+        8: [0, -9],
+        12: [0, -13],
+        4: [0, 5],
+        13: [-4, 2],
+        14: [-1, 4],
+      }
+  const pins = sites[i]!.map(([_, x, z], j): [number, number] => {
+    const [dx, dz] = deslocamentos[j] ?? [0, 0]
     q.lineWidth = 3
     q.strokeStyle = 'white'
     q.beginPath()

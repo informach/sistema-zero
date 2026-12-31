@@ -63,7 +63,7 @@ export function menuCuidados(
   decor: Casa['decor'],
   catalogo: typeof furniture,
   perto: boolean,
-) {
+): [string, string] {
   let html =
     indicadores(n) +
     (motivos(n) ? '<p>' + motivos(n) + '</p>' : '') +

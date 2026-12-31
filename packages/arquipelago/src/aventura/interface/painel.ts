@@ -1,9 +1,11 @@
 import { nomes, trecho } from '../aguas'
+import type { Consulta, Ponto, Uso, Viagem } from '../contratos'
 import { motivos } from '../cuidados'
 import { painelEstufa } from '../estufaCasa'
 import { animais as animal, percursos, ponteAberta, tarefa } from '../jornada'
 import { lugares } from '../sinais'
 import { atualizarTrecho } from './conteudo'
+import type { Painel, Tela } from './tipos'
 export function atualizarPainel({
   container,
   band,
@@ -49,11 +51,39 @@ export function atualizarPainel({
   uso,
   buildings,
   raw,
+}: Tela & {
+  container: HTMLElement
+  band: number
+  $: Consulta
+  nearLabel: string
+  livre: () => boolean
+  ritmo: { pausa: number }
+  correr: () => boolean
+  naTorre: boolean
+  molhado: boolean
+  missionUI: () => Painel
+  nadando: boolean
+  user: Ponto
+  emPista: number
+  plataforma: number
+  salto: object | null
+  paginaPerto: number
+  nearPet: number
+  challenge: number
+  frutaPerto: boolean
+  nearToken: number
+  localAtual: string
+  painelLocal: () => Painel
+  destinos: readonly string[]
+  quiet: boolean
+  uso: (Uso & { texto?: string }) | null
+  buildings: { vasos: { locais: unknown[] } }[]
+  raw: Record<string, string>
 }) {
-  container.dataset.band = band
+  container.dataset.band = String(band)
   const u = island(),
     nearHome = atSite === u + ':0'
-  atualizarTrecho($('#band'), ico(['zap', 'hammer', 'rocket'][band]) + proposta.nome)
+  atualizarTrecho($('#band'), ico(['zap', 'hammer', 'rocket'][band]!) + proposta.nome)
   atualizarTrecho(
     $('#left'),
     '<div class="pill">' +
@@ -112,21 +142,22 @@ export function atualizarPainel({
     face = 'happy',
     special = false
   if (ride) {
-    h = {
+    const titulos: Partial<Record<Viagem['type'], string>> = {
       bridge: 'A ponte está pronta!',
       cross: 'Travessia do Bosque',
 
       sail: 'Passeio de barco',
       night: 'Noite no acampamento',
       look: 'Mirante da árvore',
-    }[ride.type]
+    }
+    h = titulos[ride.type] ?? ''
     a = go(
       'exitride',
       ride.type === 'bridge' ? 'Atravessar' : ride.type === 'cross' ? 'Chegar ao Bosque' : 'Voltar',
     )
     face = 'celebrating'
     if (ride.type === 'sail') {
-      h = nomes[ride.i]
+      h = nomes[ride.i]!
       d = ride.guiado
         ? band === 0
           ? 'Toque em Remar para dirigir.'
@@ -140,7 +171,7 @@ export function atualizarPainel({
     }
     if (ride.type === 'voo') {
       h = 'Voo da Íris · ' + (ride.parada + 1) + '/4'
-      d = lugares[ride.parada].nome
+      d = lugares[ride.parada]!.nome
       a = go('proximaVista', 'Próxima vista', 'arrow-right') + b('exitride', 'Pousar', 'map-pin')
     }
     if (ride.tipoParque) {
@@ -153,12 +184,12 @@ export function atualizarPainel({
     special = true
   } else if (molhado) {
     h = nadando ? 'Nadando' : 'Água rasa'
-    d = nomes[trecho(user.x, user.z)]
+    d = nomes[trecho(user.x, user.z)]!
     a = go('margem', 'Voltar à margem', 'footprints')
     if (localAtual === 'barco') a += b('embarcar', 'Entrar no barco', 'sailboat')
   } else if (emPista >= 0) {
-    const feitos = livro.saltos[emPista]
-    h = percursos[emPista].nome
+    const feitos = livro.saltos[emPista] ?? 0
+    h = percursos[emPista]!.nome
     d =
       feitos === 6
         ? 'Você encontrou uma página!'
@@ -187,7 +218,7 @@ export function atualizarPainel({
     d = 'Um rascunho do Livro Dourado!'
     a = go('achar', 'Pegar', 'book-open')
   } else if (lembrancaPerto >= 0) {
-    h = lugares[lembrancaPerto].bicho
+    h = lugares[lembrancaPerto]!.bicho
     d = 'Uma lembrança da Íris'
     a = go(
       'guardarLembranca',
@@ -232,7 +263,7 @@ export function atualizarPainel({
     else if (atSite === '0:7') a += b('activity', 'Colher maçãs', 'apple')
     else if (atSite === '0:4' || atSite === '1:9') a += b('irSaltos:' + u, 'Parkour', 'footprints')
   } else if (nearPet >= 0 && (!g.pets.includes(nearPet) || !['1:2', '1:5'].includes(atSite))) {
-    h = animal[nearPet]
+    h = animal[nearPet]!
     d = g.pets.includes(nearPet)
       ? 'Você já conhece este bichinho.'
       : 'Adicione uma imagem ao seu diário.'
@@ -316,7 +347,7 @@ export function atualizarPainel({
   )
   if (busca >= 0 && !mission && !ride && paginaPerto < 0 && lembrancaPerto < 0) {
     const bicho = lugares[busca]
-    if (nearToken < 0) d = bicho.pista
+    if (nearToken < 0) d = bicho!.pista
     a += b('seguirBicho:' + busca, 'Seguir pista', 'footprints')
   }
   if (!ride && !mission && !molhado && destinos.includes(atSite)) {
@@ -330,10 +361,10 @@ export function atualizarPainel({
     atualizarTrecho(
       painel,
       painelEstufa(
-        uso,
+        { vaso: uso.vaso, texto: uso.texto },
         g.mapa?.vasos?.[u] ?? [],
         livro.colheitas,
-        buildings[u].vasos.locais.length,
+        buildings[u]!.vasos.locais.length,
         faixa,
         b,
         go,

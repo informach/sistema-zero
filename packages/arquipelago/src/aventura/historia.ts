@@ -1,4 +1,5 @@
 import { desenhos, tintas } from './cenariosSinais'
+import type { Diario, Linha, Menu, Modal, Painel } from './interface/tipos'
 import { ponteAberta } from './jornada'
 import { ajustar, igual, ligados, lugares, modelo, preparar, proximo } from './sinais'
 
@@ -20,8 +21,8 @@ const ajuda = {
   realizador: 'Cada peça também muda a próxima. A última muda a primeira.',
 }
 const posicoes = ['esquerda', 'meio', 'direita']
-const bolinhas = (n) => '●'.repeat(n)
-const trecho = (texto) => '<p>' + texto + '</p>'
+const bolinhas = (n: number) => '●'.repeat(n)
+const trecho = (texto: string) => '<p>' + texto + '</p>'
 export function historia({
   g,
   livro,
@@ -34,17 +35,23 @@ export function historia({
   registrar,
   renderHUD,
   toast,
+}: Diario & {
+  modal: Modal
+  visit: (ilha: number, destino: number) => void
+  registrar: () => void
+  renderHUD: () => void
+  toast: (texto: string) => void
 }) {
   let dica = false
   let bandeira = { simbolo: 0, cor: 0 }
   const prontos = () => sinais.acesos.length === 4 && ponteAberta(g)
-  const achado = (i) => sinais.lembrancas.includes(i)
-  const titulo = (i) => lugares[i].nome
-  const fim = (i) => {
+  const achado = (i: number) => sinais.lembrancas.includes(i)
+  const titulo = (i: number) => lugares[i]!.nome
+  const fim = (i: number) => {
     const s = sinais.lugares[i]
     return !!s && igual(s.valores, modelo(i, s.variacao))
   }
-  function menu(id, i, row) {
+  function menu(id: string, i: number, row: Linha): Menu | undefined {
     const desfecho = sinais.lembrancas.length === 4 && livro.paginas.length === 6
     if (id === 'sinais')
       return [
@@ -62,7 +69,7 @@ export function historia({
                   : 'Buscar ' + l.bicho.toLowerCase()
                 : sinais.lugares[k]
                   ? 'Continuar o rascunho'
-                  : pistas[k]
+                  : pistas[k]!
               return row('irSinal:' + k, l.nome, sub, l.icone, fim(k) && achado(k))
             })
             .join('') +
@@ -85,7 +92,7 @@ export function historia({
           row('paginas', 'Livro Dourado', 'Ver as pistas das páginas', 'book-open'),
       ]
     if (id === 'iniciarSinal' && i >= 0) {
-      const l = lugares[i]
+      const l = lugares[i]!
       if (fim(i))
         return [
           titulo(i),
@@ -113,8 +120,8 @@ export function historia({
     }
     if (id === 'lembranca' && i >= 0 && achado(i))
       return [
-        lugares[i].bicho,
-        trecho(lugares[i].memoria) +
+        lugares[i]!.bicho,
+        trecho(lugares[i]!.memoria) +
           trecho(sinais.lembrancas.length + ' de 4 lembranças') +
           go('sinais', 'Continuar a história', 'book-open'),
       ]
@@ -142,7 +149,7 @@ export function historia({
               b(
                 'tinta:' + j,
                 '<i style="background:#' +
-                  tintas[j].toString(16).padStart(6, '0') +
+                  tintas[j]!.toString(16).padStart(6, '0') +
                   '"></i>' +
                   nome,
                 '',
@@ -167,9 +174,9 @@ export function historia({
           go('close', 'Voltar às ilhas', 'heart'),
       ]
   }
-  function painel(i) {
+  function painel(i: number): Painel {
     const s = sinais.lugares[i],
-      l = lugares[i]
+      l = lugares[i]!
     if (!s || fim(i))
       return [
         l.nome,
@@ -208,14 +215,14 @@ export function historia({
       })
       .join('')
     return [
-      (espelho ? 'Espelho' : l.objeto[0].toUpperCase() + l.objeto.slice(1)) + ' · ' + padrao,
+      (espelho ? 'Espelho' : l.objeto[0]!.toUpperCase() + l.objeto.slice(1)) + ' · ' + padrao,
       guiar ? 'Toque no botão com a mão.' : ajuda[f],
       controles +
         (f === 'faisca' ? '' : b('dicaSinal', dica ? 'Ocultar' : 'Dica', 'lightbulb')) +
         b('iniciarSinal', '', 'book-open', 'square', 'aria-label="Ver história"'),
     ]
   }
-  function acao(id, v, i, perto, local) {
+  function acao(id: string, v: string | undefined, i: number, perto: number, local: string) {
     const k = Number(v)
     if (id === 'sinais') modal(id)
     else if (id === 'irSinal' && lugares[k]) {

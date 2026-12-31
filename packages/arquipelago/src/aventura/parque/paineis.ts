@@ -1,5 +1,7 @@
+import type { Botao, Estado, Faixa } from '../contratos'
+import type { Avancar, Icone, Linha, Menu, Painel } from '../interface/tipos'
 import { atracoes, simbolos } from '../passeios'
-export const salas = {
+export const salas: Record<string, [string, number, number, string]> = {
   patio: ['Salão real', 112, -96, 'castle'],
   biblioteca: ['Biblioteca', 102, -103, 'book-open'],
   escada: ['Torre do Sol', 122, -102, 'chevrons-up'],
@@ -7,8 +9,24 @@ export const salas = {
   passagem: ['Passagem secreta', 102, -110, 'gem'],
   saida: ['Sair do castelo', 112, -82, 'door-open'],
 }
-export function paineisDoParque({ b, band, go, g, ico, visita, ler }) {
-  function painelLocal() {
+export function paineisDoParque({
+  b,
+  band,
+  go,
+  g,
+  ico,
+  visita,
+  ler,
+}: {
+  b: Botao
+  band: number
+  go: Avancar
+  g: Estado
+  ico: Icone
+  visita: typeof import('../passeios').visitas[Faixa]
+  ler: () => { localAtual: string; sequencia: string; acao: string; aviso: string }
+}) {
+  function painelLocal(): Painel {
     const { localAtual, sequencia, acao } = ler()
     const atracao = atracoes.find((a) => a.id === localAtual)
     const mais = b('parque', 'Parque', 'ferris-wheel')
@@ -70,7 +88,7 @@ export function paineisDoParque({ b, band, go, g, ico, visita, ler }) {
         ]
     }
   }
-  function menuLocal(id, row) {
+  function menuLocal(id: string, row: Linha): Menu {
     const { localAtual, sequencia, aviso } = ler()
     if (id === 'parque')
       return [
@@ -136,9 +154,9 @@ export function paineisDoParque({ b, band, go, g, ico, visita, ler }) {
           return n === undefined
             ? '<span>' + (i + 1) + '</span>'
             : '<span class="feito" role="img" aria-label="' +
-                simbolos[n] +
+                simbolos[+n] +
                 '">' +
-                ico(['sun', 'moon', 'star'][n]) +
+                ico(['sun', 'moon', 'star'][+n]!) +
                 '</span>'
         }).join('') +
         '</div>' +

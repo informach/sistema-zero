@@ -1,3 +1,59 @@
+import type {
+  Botao,
+  Corrida,
+  Estado,
+  Faixa,
+  Jogador,
+  Passeio,
+  PasseioParque,
+  Viagem,
+} from '../contratos'
+import type { MundoDasIlhas } from '../fisica/mundo'
+import type { Avancar, Icone, Modal } from '../interface/tipos'
+import type { PerfilAventura } from '../sessao'
+
+interface Dependencias {
+  mundo: {
+    user: Jogador
+    mov: ReturnType<typeof import('../fisica/locomocao').criarMovimento>
+    entradas: { limpar(): void }
+    parque: ReturnType<typeof import('../brinquedos').construirParque>
+    world: MundoDasIlhas
+    levar(x: number, z: number): void
+    proximity(forcar: boolean): void
+    visit(ilha: number, local: number): void
+    remember(): void
+  }
+  tela: {
+    renderHUD(): void
+    modal: Modal
+    dlg: HTMLDialogElement
+    toast(t: string): void
+    b: Botao
+    band: number
+    go: Avancar
+    ico: Icone
+    enquadrar(zoom: number, pitch: number): void
+  }
+  perfil: PerfilAventura
+  g: Estado
+  faixa: Faixa
+  opts: { reduce: boolean }
+  ler(): {
+    cuidados: { energia: number }
+    time: number
+    ride: Viagem | null
+    mission: boolean
+    running: Corrida | null
+    localAtual: string
+    naTorre: boolean
+    acaoParque: string
+  }
+  trocarPasseio(r: PasseioParque | null): void
+  encerrarDesafio(): void
+  save(): boolean
+}
+
 import { registrarPasseio } from '../interacoes'
 import { atracoes, retomarEnigma, simbolos, testarSequencia, visitas } from '../passeios'
 import { embarqueProximo } from './exploracao'
@@ -15,7 +71,7 @@ export function abrirVisita({
   trocarPasseio,
   encerrarDesafio,
   save,
-}) {
+}: Dependencias) {
   let sequencia = retomarEnigma(faixa, g.enigma),
     aviso = ''
   const visita = visitas[faixa]
@@ -28,10 +84,16 @@ export function abrirVisita({
     visita,
     ler: () => ({ localAtual: ler().localAtual, acao: ler().acaoParque, sequencia, aviso }),
   })
-  function iniciar(tipo, titulo, atracao, indice = 0, fracao = 0) {
+  function iniciar(
+    tipo: PasseioParque['type'],
+    titulo: string,
+    atracao?: Passeio['atracao'],
+    indice = 0,
+    fracao = 0,
+  ) {
     remember()
     const { cuidados, time } = ler()
-    const passeio = {
+    const passeio: PasseioParque = {
       type: tipo,
       tipoParque: true,
       cansado: cuidados.energia <= 20,
@@ -56,7 +118,7 @@ export function abrirVisita({
     }
     renderHUD()
   }
-  function acaoLocal(id, v) {
+  function acaoLocal(id: string, v: string) {
     let { ride, mission, running, localAtual, naTorre } = ler()
     if (ride?.tipoParque && id === 'ritmo') {
       ride.lento = !ride.lento
@@ -115,7 +177,7 @@ export function abrirVisita({
     else if (id === 'pista') {
       aviso = visita.codigo
         .split('')
-        .map((n) => simbolos[n])
+        .map((n) => simbolos[+n])
         .join(' → ')
       modal('enigma', 'pista')
     } else if (id === 'simbolo' && localAtual === 'livros') {

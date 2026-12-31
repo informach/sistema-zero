@@ -5,15 +5,7 @@ construcao/casa.js
 construcao/editor.js
 estreia.js
 estufaCasa.js
-historia.js
 ilhas.js
 ilhas/montagem.js
 inspecao.js
-interface/dialogos.js
-interface/diario.js
-interface/mapa.js
-interface/painel.js
-livro.js
-parque/paineis.js
-parque/visita.js
 segundoMapa.js

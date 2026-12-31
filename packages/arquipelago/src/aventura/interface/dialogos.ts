@@ -1,4 +1,5 @@
 import { planta } from '../cameraDoLote'
+import type { Casa } from '../construcao/catalogo'
 import { furniture } from '../construcao/catalogo'
 import { menuCuidados } from '../cuidados'
 import { sites } from '../ilhas/geografia'
@@ -7,6 +8,7 @@ import { menuDoLivro } from '../livro'
 import { atracoes } from '../passeios'
 import { atualizarTrecho } from './conteudo'
 import { restaurarFoco } from './despacho'
+import type { Linha, Menu, Tela } from './tipos'
 export function mostrarDialogo({
   b,
   ico,
@@ -43,10 +45,29 @@ export function mostrarDialogo({
   perfil,
   dlg,
   foco,
+}: Tela & {
+  projetos?: { menu(id: string, row: Linha, indice?: number): Menu | undefined } | null
+  id: string
+  indice?: number
+  recado: string
+  pagina: number
+  dica: boolean
+  pertoDaCasa: () => boolean
+  menuLocal: (id: string, row: Linha) => Menu
+  activeMap: number
+  hunting: boolean
+  efeitos: { ativo: boolean }
+  perfis: readonly { nome: string }[]
+  qualidade: number
+  temp: Casa
+  plantasGuardadas: ReadonlySet<number>
+  perfil: { somenteLeitura: boolean }
+  dlg: HTMLDialogElement
+  foco?: string | null
 }) {
   let html = '',
     title = '',
-    row = (id, t, sub, ic, active = false) =>
+    row: Linha = (id, t, sub, ic, active = false) =>
       b(
         id,
         '<span>' +
@@ -62,7 +83,13 @@ export function mostrarDialogo({
     roteiro.menu(id, indice ?? (id === 'lembranca' ? lembrancaPerto : localSinal), row) ??
     menuDoLivro(id, { g, livro, faixa, row, b, go, recado, pagina, dica })
   if (id === 'cuidados') {
-    ;[title, html] = menuCuidados(row, cuidados, g.houses[island()].decor, furniture, pertoDaCasa())
+    ;[title, html] = menuCuidados(
+      row,
+      cuidados,
+      g.houses[island()]!.decor,
+      furniture,
+      pertoDaCasa(),
+    )
   } else if (menuLivro) {
     ;[title, html] = menuLivro
   } else if (['parque', 'cavalos', 'castelo', 'enigma'].includes(id)) {
@@ -78,17 +105,15 @@ export function mostrarDialogo({
         .join('') +
       (!mission && !ride ? b('vooMapa:' + activeMap, 'Vista aérea', 'eye') : '') +
       '</div><div id="atlas"><canvas width="510" height="510"></canvas><div class="places">' +
-      sites[activeMap]
-        .map(([n, x, z, ic], i) =>
-          b(
-            'place:' + i,
-            '<strong>' + (i + 1) + '</strong> ' + n,
-            ic,
-            atSite === activeMap + ':' + i ? 'selected' : '',
-            activeMap && !ponteAberta(g) ? 'disabled' : '',
-          ),
-        )
-        .join('') +
+      sites[activeMap]!.map(([n, x, z, ic], i) =>
+        b(
+          'place:' + i,
+          '<strong>' + (i + 1) + '</strong> ' + n,
+          ic,
+          atSite === activeMap + ':' + i ? 'selected' : '',
+          activeMap && !ponteAberta(g) ? 'disabled' : '',
+        ),
+      ).join('') +
       '</div></div><p>' +
       (activeMap && !ponteAberta(g)
         ? 'Resolva a missão e acenda o Farol para liberar a visita ao Bosque.'
@@ -204,7 +229,7 @@ export function mostrarDialogo({
         'footprints',
         efeitos.ativo,
       ) +
-      row('qualidade', 'Qualidade da imagem', perfis[qualidade].nome, 'locate-fixed') +
+      row('qualidade', 'Qualidade da imagem', perfis[qualidade]!.nome, 'locate-fixed') +
       row('hint', 'Dica da missão', '', 'lightbulb') +
       row('center', 'Centralizar câmera', '', 'locate-fixed') +
       (!ride && !mission

@@ -117,7 +117,7 @@ export function percurso(i: number) {
   }))
 }
 
-export const paginas = [
+export const paginas: [string, string, string][] = [
   [
     'O vento',
     'No alto do percurso do moinho.',

@@ -1,3 +1,4 @@
+import type { Diario, Linha, Menu } from './interface/tipos'
 import {
   animais,
   convites,
@@ -11,18 +12,33 @@ import {
 import retratos from './retratos.json'
 
 const imagens = ['deer', 'squirrel', 'bunny', 'panda', 'duck', 'sheep']
-function retrato(id) {
-  return '<img class="retrato" alt="" src="' + retratos[id] + '">'
+function retrato(id: string) {
+  const imagem = Object.hasOwn(retratos, id) ? retratos[id as keyof typeof retratos] : undefined
+  if (!imagem) return ''
+  return '<img class="retrato" alt="" src="' + imagem + '">'
 }
 
-export function menuDoLivro(id, { g, livro, faixa, row, b, go, recado, pagina, dica }) {
+export function menuDoLivro(
+  id: string,
+  {
+    g,
+    livro,
+    faixa,
+    row,
+    b,
+    go,
+    recado,
+    pagina,
+    dica,
+  }: Omit<Diario, 'sinais'> & { row: Linha; recado: string; pagina: number; dica: boolean },
+): Menu | undefined {
   const cesta = livro.colheitas.map((n, i) => n + ' × ' + plantas[i]).join(' · ')
   const fila = filaDeConvidados(livro, faixa)
   const { ordem, pista } = convites[faixa]
   const estado = tarefa(g, livro, faixa)
   const aviso = recado ? '<p role="status" class="recado">' + recado + '</p>' : ''
   if (id === 'caminho') {
-    const descrever = (rota) =>
+    const descrever = (rota: number[]) =>
       rota.map((n) => (n < 0 ? '← Esquerda' : n > 0 ? 'Direita →' : '?')).join(' · ')
     return [
       'O caminho da Capi',
@@ -62,7 +78,7 @@ export function menuDoLivro(id, { g, livro, faixa, row, b, go, recado, pagina, d
                     .map((planta, k) =>
                       b(
                         planta + ':' + j,
-                        retrato(['cenoura', 'tomato', 'folhas'][k]) +
+                        retrato(['cenoura', 'tomato', 'folhas'][k]!) +
                           ['Cenoura', 'Tomate', 'Couve'][k],
                       ),
                     )
@@ -89,7 +105,7 @@ export function menuDoLivro(id, { g, livro, faixa, row, b, go, recado, pagina, d
                   '<span class="' +
                   (i < fila.length ? 'pronto' : '') +
                   '">' +
-                  retrato(imagens[n]) +
+                  retrato(imagens[n]!) +
                   '</span>',
               )
               .join(' → ') +
@@ -108,7 +124,7 @@ export function menuDoLivro(id, { g, livro, faixa, row, b, go, recado, pagina, d
           .map((nome, j) =>
             b(
               'chamar:' + j,
-              retrato(imagens[j]) + nome,
+              retrato(imagens[j]!) + nome,
               fila.includes(j) ? 'circle-check' : '',
               (dica || faixa === 'faisca') && ordem[fila.length] === j ? 'proximo' : '',
               fila.includes(j) ? 'disabled' : '',
@@ -117,14 +133,14 @@ export function menuDoLivro(id, { g, livro, faixa, row, b, go, recado, pagina, d
           .join('') +
         '</div>' +
         (dica
-          ? '<p role="status">Agora convide ' + animais[ordem[fila.length]] + '.</p>'
+          ? '<p role="status">Agora convide ' + animais[ordem[fila.length]!] + '.</p>'
           : row('ajudaFila', 'Uma pista', 'Ver o próximo animal', 'lightbulb')),
     ]
   if (id === 'pagina')
     return [
-      paginas[pagina][0],
+      paginas[pagina]![0],
       '<p class="recado">Uma página da Íris</p><p>' +
-        paginas[pagina][2] +
+        paginas[pagina]![2] +
         '</p>' +
         row('paginas', 'Livro Dourado', livro.paginas.length + ' de 6 páginas', 'book-open'),
     ]
@@ -153,7 +169,7 @@ export function menuDoLivro(id, { g, livro, faixa, row, b, go, recado, pagina, d
           .join(''),
     ]
   if (id === 'jornada') {
-    const passos = {
+    const passos: Record<typeof estado, Parameters<Linha>> = {
       ponte: [
         'missaoCapi',
         'Ajudar a Capi',
