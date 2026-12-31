@@ -23,7 +23,10 @@ filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, m
 - **O filho.** Primeiro nome, menino ou menina e idade, no primeiro passo do mapa (aula 1). Os textos falam do Theo ou da Lara.
 - **Dez atividades, uma por aula.** Cada uma mostra o propósito no alto e usa um caso que não está no vídeo.
 - **Quatro ferramentas**, na página do curso: Ideia pra agora, O que isso exercita?, Criar um jogo e Plano Telas Aliadas.
-- **Criar um jogo** usa o motor do Jogo de Treino, com cartões no lugar dos blocos. São seis desafios. O sexto, de 31/12/2026, é uma história pra falar de um sentimento. O Estúdio aparece só no quarto vídeo da aula 5, na tela em que o Júlio monta o jogo.
+- **Criar um jogo**, refeito em 31/12/2026: a pessoa responde três perguntas (o assunto, o que vale a pena exercitar e como ele tá hoje) e o jogo sai pronto. Ele muda com
+  as três respostas e com a idade do filho. São nove habilidades, dois jogos em cada uma: as oito da aula 2, com a que a pessoa marcou lá em primeiro, e “Lidar com o que sente”.
+  O botão “Outro jogo” troca pelo segundo jogo da mesma habilidade. As telas dos 18 jogos estão na página 6 do canvas. O código fica em `gen/criar-jogo.mjs` (as três perguntas),
+  `gen/jogos.mjs` (os jogos) e `gen/arte-jogos.mjs` (desenhos, cenários e o conjunto de cada assunto). O Estúdio aparece só no quarto vídeo da aula 5, na tela em que o Júlio monta o jogo.
 - **O Jogo de Treino como curso próprio:** esboço de seis aulas, “Crie jogos pro seu filho”. Vem depois deste curso.
 
 ## O que o sistema ainda não tem
@@ -33,7 +36,8 @@ filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, m
   atividades. Hoje só o plano e o banco de ideias recebem.
 - Mostrar, na ferramenta, o que a tela permite em cada ideia. O texto das 425 já está pronto em `interesses.txt`, com a versão “ela” em
   `ideias.ts`.
-- “Criar um jogo” fora do Estúdio, com o avião que sobra quando a resposta passa de dez.
+- “Criar um jogo” fora do Estúdio. Dos 18 jogos, seis já rodam no motor do Jogo de Treino, dois pedem um ajuste pequeno e dez pedem cinco peças novas (quadro
+  “O que já roda e o que falta”). Cada um dos 85 assuntos precisa do seu conjunto: personagem, oito objetos, cenário, destino, obstáculo e três histórias. As artes nascem no Pinta.
 - A frase da semana, o “Como foi?” e o lembrete por e-mail.
 - Para vender o curso próprio a quem não assina: o Estúdio aberto na conta do adulto que comprou e o bloco do Estúdio aceito em curso para adulto
   (`packages/core/src/course/learner.ts` recusa hoje).

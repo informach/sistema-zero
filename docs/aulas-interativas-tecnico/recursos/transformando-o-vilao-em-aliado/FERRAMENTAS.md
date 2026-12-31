@@ -274,18 +274,18 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 ### Criar um jogo
 
 - **Pra quê:** Usar o assunto que ele adora pra exercitar uma coisa que ele precisa.
-- **A tela permite:** Ver na hora o que sobrou ou faltou e tentar de novo.
-- **O filho exercita:** O que a pessoa escolher: conta, planejamento, padrão, dedução, calma pra responder ou falar do que sente.
-- **Onde isso ajuda:** Na conta de cabeça, no caminho mais curto, numa sequência ou numa conversa sobre o que ele sentiu.
+- **A tela permite:** Ver na hora o que deu certo, mudar alguma coisa e tentar de novo.
+- **O filho exercita:** O que a pessoa escolher: memória, atenção, controle do impulso, persistência, planejamento, flexibilidade, explicar como pensou, raciocínio ou lidar com o que sente.
+- **Onde isso ajuda:** Depende da habilidade. A memória ajuda quando ele recebe dois pedidos de uma vez, e o planejamento, num trabalho com várias etapas.
 - **Onde:** Aula 5, depois da atividade. Fica também na página do curso.
 - **Quando:** Vocês têm cinco minutos, e ele topa um desafio.
 - **Quando não usar:** Pra completar a lição. Jogo não é prova escondida.
 - **Como:**
-  1. Escolha o assunto dele, o que vale a pena exercitar e como ele tá hoje.
-  2. Passe o aparelho pra ele e só olhe.
+  1. Escolha o assunto dele, o que vale a pena exercitar e como ele tá hoje. A idade já entra na conta.
+  2. Passe o aparelho pra ele e olhe como ele faz. Alguns jogos são pra vocês dois.
   3. Diga como ele resolveu. Depois deixe que ele mude o jogo.
 - **O que fica guardado:** Os jogos que você criou.
-- **Do que é feita:** O motor do Jogo de Treino, que já funciona no Estúdio.
+- **Do que é feita:** O motor do Jogo de Treino, com cinco peças novas.
 
 ### Plano Telas Aliadas
 
@@ -307,7 +307,7 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 
 | O que já existe | Onde entra | O que falta fazer |
 |---|---|---|
-| Jogo de Treino, do Estúdio | “Criar um jogo”, na aula 5 e na página do curso | Rodar o motor dentro da atividade, com os desenhos do curso. Mostrar o avião que sobra quando a resposta passa de dez. |
+| Jogo de Treino, do Estúdio | “Criar um jogo”, na aula 5 e na página do curso | Rodar o motor dentro da atividade. Dos 18 jogos, seis já rodam, dois pedem um ajuste e dez pedem cinco peças novas: mostrar e esconder, procurar na cena, tocar na hora certa, ajustar e tentar de novo, e dois no mesmo aparelho. |
 | As 425 ideias por assunto | As frases do fim de cada atividade, “Ideia pra agora” e o plano | Levar o mapa, o nome e a idade pra todas as atividades. O texto tá pronto: cada ideia diz o que a tela permite e sai com “ele” ou com “ela”. |
 | Plano Telas Aliadas | Aula 10 e página do curso | Virar tela da plataforma, pra guardar a frase da pessoa e lembrar por e-mail. |
 | As cinco perguntas, os quatro sinais e os cuidados | “O que isso exercita?” | Juntar tudo num resultado só: o que desenvolve, onde a pessoa entra e, no fim, a segurança. |
@@ -325,7 +325,7 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 
 ## O Jogo de Treino: no vídeo, na atividade e num curso próprio
 
-Neste curso, a pessoa **usa** um jogo: escolhe por cartões e joga com o filho em cinco minutos. O quarto vídeo da aula 5 **mostra** que dá pra montar um: o Júlio faz o jogo com o avião do Dedé, com a marca da Família num canto e sem nome, preço ou convite na fala. Quem não assina monta um bem simples em “Criar um jogo”. **Ensinar a criar do começo** fica para um curso próprio, que vem depois deste.
+Neste curso, a pessoa **usa** um jogo: responde três perguntas, e o jogo sai pronto pra jogar com o filho em cinco minutos. O quarto vídeo da aula 5 **mostra** que dá pra montar um: o Júlio faz o jogo com o avião do Dedé, com a marca da Família num canto e sem nome, preço ou convite na fala. Quem não assina tem os jogos de “Criar um jogo”, que mudam com o assunto, a habilidade, como ele tá hoje e a idade. **Ensinar a criar do começo** fica para um curso próprio, que vem depois deste.
 
 Desde 31/12/2026, todo adulto da Família começa no Estúdio com o pacote essencial do Jogo de Treino, com 16 blocos. Os três jogos do vídeo cabem nele: a regra secreta das caixas, o caminho do robô e a história da Nina. Quando mudar o pacote, conferir se os três continuam possíveis (o teste do pacote está em packages/studio).
 
