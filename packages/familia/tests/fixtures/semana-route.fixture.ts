@@ -9,6 +9,7 @@ let acting = false,
   started = false
 let audience = 'just_me',
   slug = 'transformando-o-vilao-em-aliado'
+let requests = 0
 const calls: string[] = []
 const ok = (body: unknown) => ({ body, status: 200 })
 mock.module('@/server/session', () => ({
@@ -43,6 +44,7 @@ mock.module('@/server/shell-context', () => ({
     gateway: {
       gatewayFetch: async (path: string, options: { body?: { action: string } }) => {
         if (path === '/auth/families') return ok({ families: [], nextCursor: null })
+        requests++
         if (options.body) {
           calls.push(options.body.action)
           if (options.body.action === 'activate') started = true
@@ -119,4 +121,18 @@ test('marcos exatos, consulta voluntária e pausa comercial', async () => {
   pending = false
   expect(await check('remind')).toMatchObject({ state: 'active' })
   expect(calls.at(-1)).toBe('remind')
+})
+
+test('preferências conferem a sessão e fazem só uma ida ao Members por ação', async () => {
+  const before = requests
+  acting = true
+  expect(await check('mute')).toMatchObject({ state: 'hidden' })
+  expect(requests).toBe(before)
+  acting = false
+  for (const action of ['mute', 'resume', 'dismiss']) {
+    const count = requests
+    await check(action)
+    expect(calls.at(-1)).toBe(action)
+    expect(requests - count).toBe(1)
+  }
 })

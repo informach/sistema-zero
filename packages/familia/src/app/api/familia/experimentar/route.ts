@@ -48,11 +48,13 @@ async function trial(request: Request) {
     return response.body
   }
   try {
+    // O Members valida a autorização e a elegibilidade dentro da própria ação.
+    // A preferência não precisa de uma leitura anterior nem do catálogo de ofertas.
+    if (['mute', 'resume', 'dismiss'].includes(action))
+      return NextResponse.json(await read(action), { headers })
     const state = await read()
     if (state.state === 'hidden') return hidden()
     if (!action && query.has('status')) return NextResponse.json(state, { headers })
-    if (['mute', 'resume', 'dismiss'].includes(action))
-      return NextResponse.json(await read(action), { headers })
     const kids = query.get('kids') === '1'
     const home = query.get('inicio') === '1'
     const [identity, own, parent] = await Promise.all([
