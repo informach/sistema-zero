@@ -71,7 +71,9 @@ export function abrirComBiblioteca(atual, destino, importando = false) {
     .slice(iniciais)
     .filter((s) => !s.local)
   const iguais = (a, b) =>
-    a.origem === b.origem && JSON.stringify(a.camadas) === JSON.stringify(b.camadas)
+    a.origem === b.origem &&
+    JSON.stringify(a.legado) === JSON.stringify(b.legado) &&
+    JSON.stringify(a.camadas) === JSON.stringify(b.camadas)
   const incluidos = new Set()
   lista.forEach((s, i) => {
     if (i < iniciais) return

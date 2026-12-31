@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { novoArranjo } from '@sistemazero/core/activity-games/sonora'
-import { chaveSonora, sonsDoPerfil } from '../src/components/sonora/galeria'
+import { chaveSonora, criarMusica, sonsDoPerfil } from '../src/components/sonora/galeria'
 
 test('Família usa Realizador, isolado de outras pessoas, faixas e do Kids, e fornece WAV ao Estúdio', async () => {
   const chave = chaveSonora('adult:ana', 'realizador')
@@ -49,6 +49,7 @@ import {
   novoCompasso,
   onda,
   preparar,
+  sample,
   segundos,
   wav,
 } from '../src/components/sonora/motor'
@@ -125,7 +126,14 @@ test('WAVs de pistas têm o mesmo início, fim e ganho da soma, inclusive com ba
 })
 
 import { abrirComBiblioteca, duplicarEfeito, excluirSom } from '../src/components/sonora/biblioteca'
-import { emBranco, iniciais } from '../src/components/sonora/efeitos'
+import {
+  efeito,
+  emBranco,
+  iniciais,
+  modelo,
+  nomes,
+  renderizar,
+} from '../src/components/sonora/efeitos'
 import { abrirPiano, guardarPiano, note, somDoPiano } from '../src/components/sonora/musica'
 
 test('A primeira edição conserva a altura, o início e a duração da grade anterior sem mudar o original', () => {
@@ -175,3 +183,48 @@ for (const band of ['arquiteto', 'visionario', 'realizador'] as const)
       expect(bytes.slice(44).some(Boolean)).toBe(true)
     }
   })
+
+test('Faísca, Explorador e Construtor mantêm as casas e os sons originais', () => {
+  for (const faixa of ['faisca', 'explorador', 'construtor'] as const) {
+    const nova = criarMusica(faixa, 'Casas')
+    expect(nova.partes[0]?.piano).toBeUndefined()
+    expect(nova.laboratorio).toBeUndefined()
+    expect(cabeNaFaixa(faixa, nova)).toBe(true)
+  }
+})
+for (const faixa of ['inventor', 'arquiteto', 'visionario', 'realizador'] as const) {
+  test(`${faixa} mantém os sete modelos aprovados depois de guardar e reabrir`, () => {
+    const nova = criarMusica(faixa, 'Modelos')
+    const { musica } = documentoSonora.parse(
+      JSON.parse(JSON.stringify({ v: 1, musica: nova, versoes: [] })),
+    )
+    expect(musica.laboratorio?.map((s) => s?.nome)).toEqual([...nomes])
+    expect(musica.laboratorio?.[2]?.camadas[0]).toMatchObject({ duracao: 750, eco: 15, filtro: 85 })
+    expect(musica.laboratorio?.[4]?.camadas[0]?.eco).toBe(28)
+    for (let i = 0; i < iniciais; i++) {
+      expect(efeito(musica, i)).toEqual(renderizar(modelo(i)))
+      expect(efeito(musica, i).length).toBeGreaterThan(0)
+    }
+  })
+}
+
+test('Inventor preserva o modelo antigo na variação sem ajustes, mesmo ao reabrir', () => {
+  const antiga = criar('inventor', 'Antiga')
+  antiga.fx[2] = { altura: 3, dur: 125, eco: 7 }
+  const original = sample(antiga, 2, 2)
+  const p = abrirPiano(antiga)
+  p.laboratorio = [
+    ...Array(iniciais).fill(null),
+    { ...modelo(2, p.fx[2]), nome: 'Laser 1', uid: 'teste', origem: 2, legado: p.fx[2] },
+  ]
+  const doc = { v: 1, musica: guardarPiano(p), versoes: [] }
+  const { musica } = documentoSonora.parse(doc)
+  expect(efeito(musica, 2)).toEqual(original)
+  expect(efeito(musica, iniciais)).toEqual(original)
+  expect(somDoPiano(musica, iniciais)).toEqual(somDoPiano(musica, 2))
+  expect(antiga.laboratorio).toBeUndefined()
+  const copia = musica.laboratorio?.[iniciais]
+  if (!copia) throw Error('Faltou a variação')
+  copia.origem = -1
+  expect(cabeNaFaixa('realizador', musica)).toBe(false)
+})
