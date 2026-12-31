@@ -151,7 +151,7 @@ export const MOTIVO_DO_CADEADO: Record<ToolLockReason, string> = {
   'no-blocks': 'Você ainda precisa liberar blocos de programação para criar jogos.',
 }
 
-export const IDEIAS = ['projeto', 'rotina', 'vivi', 'helena', 'juntos', 'casa'] as const
+export const IDEIAS = ['projeto', 'rotina', 'vivi', 'helena', 'juntos', 'casa', 'musica'] as const
 export type IdeiaDeCriar = (typeof IDEIAS)[number]
 export function ideiaValida(valor?: string | string[]) {
   return IDEIAS.find((key) => key === valor) ?? null
@@ -174,7 +174,9 @@ export interface ItemCriado {
 }
 
 /** O que a pessoa já criou numa ferramenta (a primeira página lida). */
+export type ProximaPagina = { cursor: string; epoch: string | null }
 export interface ResumoDaFerramenta {
+  proxima?: ProximaPagina
   /** Quantas criações há na página lida (sem as lápides). */
   total: number
   /** Há mais do que a página lida: a contagem vira "mais de N". */
@@ -219,6 +221,7 @@ export interface JogoDaFamilia {
 export type ResumosDeCriar = Record<FerramentaComCriacoes, Read<ResumoDaFerramenta>>
 
 export interface CriarDados {
+  viewerId?: string
   acesso: Record<FerramentaDeCriar, AcessoDaFerramenta>
   /** O que já foi criado em cada ferramenta; a leitura que falha nunca vira zero. */
   resumos: ResumosDeCriar

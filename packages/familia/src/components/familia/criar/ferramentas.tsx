@@ -1,8 +1,8 @@
 import {
+  ArrowRight,
   Box,
   Lightbulb,
   Lock,
-  type LucideIcon,
   Monitor,
   MonitorPlay,
   Music,
@@ -10,144 +10,135 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
-import { cn } from '@/lib/cn'
 import {
-  type AcessoDaFerramenta,
-  COM_CRIACOES,
+  type CriarDados,
   ehDaAssinatura,
   etiquetaDaFerramenta,
+  FERRAMENTA,
   FERRAMENTAS,
   type FerramentaDeCriar,
   MOTIVO_DO_CADEADO,
-  type ResumosDeCriar,
   ultimoDaFerramenta,
 } from '@/lib/criar'
+import { desenhos } from './desenhos'
 import { ExemploFerramenta } from './exemplo-ferramenta'
+import { Janela } from './janela'
 
-const ICONE: Record<FerramentaDeCriar, LucideIcon> = {
-  pensa: Lightbulb,
-  pinta: PenLine,
-  molda: Box,
-  estudio: MonitorPlay,
-  sonora: Music,
-  'meu-computador': Monitor,
-}
-
-/**
- * As seis ferramentas (prancha Criar, `.tool`): o ladrilho na cor da ferramenta, a contagem do
- * que a pessoa já criou nela, o último item e "Abrir o …". Fechada, o cadeado com o motivo (a
- * página da ferramenta explica com calma); a leitura que falhou diz "Não deu para ler agora". O que
- * fica só no aparelho diz isso na etiqueta.
- */
-export function Ferramentas({
-  acesso,
-  resumos,
-  now,
-  somenteLeitura = false,
-  porPlano = false,
-  falhaGeral = false,
-}: {
-  somenteLeitura?: boolean
-  porPlano?: boolean
-  falhaGeral?: boolean
-  acesso: Record<FerramentaDeCriar, AcessoDaFerramenta>
-  resumos: ResumosDeCriar
-  now: Date
-}) {
+const acoes = {
+  pensa: ['Planejar', Lightbulb],
+  pinta: ['Desenhar', PenLine],
+  molda: ['Modelar em 3D', Box],
+  estudio: ['Criar um jogo', MonitorPlay],
+  sonora: ['Fazer música', Music],
+  'meu-computador': ['Treinar digitação', Monitor],
+} as const
+export function IconeCriacao({ tipo }: { tipo: FerramentaDeCriar }) {
+  const Icone = acoes[tipo][1]
+  const f = FERRAMENTA[tipo]
   return (
-    <ul className="m-0 grid list-none gap-4 sm:grid-cols-2 xl:grid-cols-3 p-0">
-      {FERRAMENTAS.map((ferramenta) => {
-        const Icone = ICONE[ferramenta.key]
-        const estado = acesso[ferramenta.key]
-        const comConta = COM_CRIACOES.find(({ key }) => key === ferramenta.key)
-        const resumo = comConta ? resumos[comConta.key] : null
-        const ultimo = resumo?.state === 'ok' ? ultimoDaFerramenta(resumo.value, now) : null
-        const etiqueta =
-          !comConta || !resumo
-            ? 'Arquivos neste aparelho'
-            : resumo.state === 'ok' &&
-                (resumo.value.total || resumo.value.mais || resumo.value.soNoAparelho)
-              ? etiquetaDaFerramenta(comConta.key, resumo.value)
+    <span
+      className="grid size-11 shrink-0 place-items-center rounded-xl"
+      style={{ backgroundColor: f.tagFundo, color: f.tagTinta }}
+    >
+      <Icone size={22} aria-hidden />
+    </span>
+  )
+}
+export function Ferramentas({
+  dados,
+  now,
+  grupo,
+}: {
+  dados: CriarDados
+  now: Date
+  grupo: 'todas' | 'livres' | 'assinatura'
+}) {
+  const livres = grupo === 'livres'
+  return (
+    <ul
+      className={`grid grid-cols-2 gap-2.5 sm:gap-3 ${grupo === 'todas' ? '@[34rem]/criar:grid-cols-3 @[58rem]/criar:grid-cols-6' : grupo === 'assinatura' ? 'md:grid-cols-4' : ''}`}
+    >
+      {FERRAMENTAS.filter(
+        (f) => grupo === 'todas' || ehDaAssinatura(f.key) === (grupo === 'assinatura'),
+      ).map((f) => {
+        const acesso = dados.acesso[f.key]
+        const aberta = acesso.kind === 'aberta'
+        const resposta = f.key === 'meu-computador' ? null : dados.resumos[f.key]
+        const resumo = resposta?.state === 'ok' ? resposta.value : null
+        const ultimo = resumo && ultimoDaFerramenta(resumo, now)
+        const acao = acoes[f.key][0]
+        const aviso =
+          acesso.kind === 'fechada'
+            ? MOTIVO_DO_CADEADO[acesso.motivo]
+            : !aberta
+              ? dados.somenteLeitura
+                ? 'Somente leitura'
+                : 'Acesso não confirmado.'
               : null
-        const id = `ferramenta-${ferramenta.key}`
         return (
-          <li key={ferramenta.key} className="flex min-w-0">
-            <article
-              aria-labelledby={id}
-              className="sz-card flex min-w-0 flex-1 flex-col gap-3 p-5 max-md:p-4"
-            >
-              <ExemploFerramenta tipo={ferramenta.key} />
-              <div className="flex items-center gap-3">
-                <span
-                  aria-hidden
-                  className={cn(
-                    'grid size-10 shrink-0 place-items-center rounded-[14px] text-white',
-                    estado.kind === 'fechada' && 'saturate-[0.35]',
-                  )}
-                  style={{ backgroundColor: ferramenta.cor }}
-                >
-                  <Icone className="size-6" />
-                </span>
-
-                <h3 id={id} className="sz-h3">
-                  {ferramenta.nome}
-                </h3>
-              </div>
-              <p className="m-0 text-[0.9rem] text-muted-foreground">{ferramenta.descricao}</p>
-              {/* O pé no fundo do cartão: a etiqueta e o botão alinhados nos quatro cartões (o que varia
-                  de um cartão para outro, o cadeado e o último item, fica acima da etiqueta). */}
-              {(!falhaGeral || estado.kind === 'aberta') && (
-                <div className="mt-auto flex flex-col items-start gap-3 pt-1">
-                  {estado.kind === 'fechada' ? (
-                    <p className="m-0 flex items-start gap-1.5 font-bold text-(--aviso-texto) text-[0.85rem]">
-                      <Lock aria-hidden className="mt-0.5 size-[0.95rem] shrink-0" />
-                      {porPlano && ehDaAssinatura(ferramenta.key)
-                        ? 'Com a assinatura'
-                        : MOTIVO_DO_CADEADO[estado.motivo]}
-                    </p>
-                  ) : estado.kind === 'consultando' ? (
-                    <p className="m-0 text-[0.85rem] text-muted-foreground">
-                      {somenteLeitura ? 'Somente leitura' : 'Acesso não confirmado.'}
-                    </p>
-                  ) : null}
-                  {resumo && resumo.state !== 'ok' && !falhaGeral ? (
-                    <NaoDeuParaLer className="self-stretch">
-                      O que você criou no {ferramenta.nome} continua guardado.
-                    </NaoDeuParaLer>
-                  ) : null}
-                  {ultimo ? (
-                    <p className="m-0 font-bold text-[0.85rem] text-muted-foreground [overflow-wrap:anywhere]">
-                      {ultimo}
-                    </p>
-                  ) : null}
-                  {etiqueta ? (
+          <li key={f.key} className="flex min-w-0">
+            <Janela
+              titulo={f.nome}
+              rotulo={`${acao} · ${f.nome}`}
+              ampla
+              classe={`sz-card group flex w-full min-w-0 flex-col overflow-hidden text-left hover:border-(--link) motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 ${livres ? 'sm:flex-row sm:items-center' : ''}`}
+              botao={
+                <>
+                  <span
+                    style={{ backgroundColor: f.tagFundo }}
+                    className={`grid w-full place-items-center ${livres ? 'sm:w-1/3 sm:self-stretch' : ''}`}
+                  >
+                    <img
+                      alt=""
+                      src={desenhos[f.key]}
+                      className="h-[5rem] w-full object-contain p-1.5 sm:h-28"
+                    />
+                  </span>
+                  <span className="flex w-full flex-1 flex-col justify-between gap-1 px-2.5 py-2 text-[0.9rem] leading-tight [overflow-wrap:anywhere] sm:p-3">
+                    <span className="font-black">{acao}</span>
                     <span
-                      className="sz-tag max-w-full [overflow-wrap:anywhere]"
-                      style={{ backgroundColor: ferramenta.tagFundo, color: ferramenta.tagTinta }}
+                      className="flex items-center justify-between gap-1 text-[0.85rem] font-extrabold"
+                      style={{ color: f.tagTinta }}
                     >
-                      {etiqueta}
+                      {f.nome}
+                      {aberta ? (
+                        <ArrowRight size={16} className="shrink-0" aria-hidden />
+                      ) : (
+                        <Lock size={16} className="shrink-0" aria-hidden />
+                      )}
                     </span>
-                  ) : null}
-                  {estado.kind === 'aberta' ? (
-                    <Link
-                      href={ferramenta.href}
-                      prefetch={false}
-                      className="sz-btn-outline min-h-11 px-4 text-[0.85rem]"
-                    >
-                      Abrir o {ferramenta.nome}
-                    </Link>
-                  ) : estado.kind === 'fechada' && !porPlano ? (
-                    <Link
-                      href={ferramenta.href}
-                      prefetch={false}
-                      className="sz-btn-quiet min-h-11 text-[0.85rem]"
-                    >
-                      Ver detalhes<span className="sr-only"> do {ferramenta.nome}</span>
-                    </Link>
-                  ) : null}
-                </div>
-              )}
-            </article>
+                    {aviso && grupo === 'todas' ? (
+                      <span className="text-muted-foreground">{aviso}</span>
+                    ) : null}
+                  </span>
+                </>
+              }
+            >
+              <div className="flex flex-col items-start gap-4">
+                <p>{f.descricao}</p>
+                <ExemploFerramenta tipo={f.key} />
+                {aviso ? <p>{aviso}</p> : null}
+                {resposta && resposta.state !== 'ok' ? (
+                  <NaoDeuParaLer>Não conseguimos consultar os projetos do {f.nome}.</NaoDeuParaLer>
+                ) : null}
+                {f.key === 'meu-computador' ? (
+                  <p>Os arquivos ficam neste aparelho.</p>
+                ) : resumo && (resumo.total || resumo.mais || resumo.soNoAparelho) ? (
+                  <p>{etiquetaDaFerramenta(f.key, resumo)}</p>
+                ) : null}
+                {ultimo ? <p>{ultimo}</p> : null}
+                {aberta ? (
+                  <Link href={f.href} prefetch={false} className="sz-btn min-h-11">
+                    Abrir o {f.nome}
+                    <ArrowRight aria-hidden />
+                  </Link>
+                ) : acesso.kind === 'fechada' && grupo === 'todas' ? (
+                  <Link href={f.href} prefetch={false} className="sz-btn-outline">
+                    Ver detalhes
+                  </Link>
+                ) : null}
+              </div>
+            </Janela>
           </li>
         )
       })}

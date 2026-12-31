@@ -21,6 +21,28 @@ Recibo: `docs/qa/multiplayer/PONTE-E-PUBLICACOES-20261230.md`. O que não pode r
   aula de verdade). O happy-dom não monta o Blockly (`FocusManager` do Blockly 12 quebra no
   `addEventListener`): a prova no editor é o e2e `e2e-python-editor/extension-removal.spec.ts`.
 
+## A remoção de extensão e o retrato da autoridade (31/12/2026)
+
+Recibo: `docs/qa/multiplayer/PONTE-CI-E-CUSTO-20261231.md`. O retrato `environment.authority`
+segue o ÚLTIMO recibo instalado, e as capacidades dependem da operação: o recibo de uma execução
+traz `execute`, `pause`, `publish` e `python-repl`; o de uma análise só `edit`, `export-source` e
+`assist` (`members/src/domain/studio/runtime-policy.ts`). Por isso o retrato troca a cada análise
+depois de uma execução, de propósito (quem assina vê a execução instalada,
+`runtime/lessonEnvironment.test.ts`).
+
+- **Quem pergunta "a autorização mudou?" durante uma operação de edição compara
+  `studioRuntimeEditingAuthorityKey` (`runtime/authority.ts`), nunca o retrato inteiro.** O painel
+  "Extensões Python" (dependência do efeito, a conferência do controlador e o `assertCurrent`) e o
+  `changePythonExtension` comparavam o retrato: a análise da própria remoção instalava um recibo sem
+  `execute` e o painel cancelava a operação CALADO (o botão "Remover" não fazia nada). Visto no Pro
+  (o programa pronto para rodar deixa o recibo de execução por último) e, numa rodada, no Clássico
+  com a prévia rodando (diagnóstico do run 52964038473).
+- Teste: `python/extensions/operations.test.ts` ("the removal analysis receipt without execution
+  capabilities…"); o caso Pro do `extension-removal.spec.ts` (parte 2 do `studio-e2e-chromium`).
+- O `extension-removal.spec.ts` roda no CI desde 31/12 (Chrome e Edge do runner, servidor de provas
+  `experiments/studio-python-runtime/server.ts` e o Pyodide da revisão vindo do `ci-sandbox`). Os
+  outros specs de `e2e-python-editor` ainda não rodam em nenhum workflow automático.
+
 ## MP-38 e MP-44: o cenário do Molda no Mundo 3D e o Mundo 3D do Pro (29/12/2026)
 
 Recibo: `docs/qa/multiplayer/MP-38-44-MUNDO-MOLDA-PRO-20261229.md`. O que não pode regredir:

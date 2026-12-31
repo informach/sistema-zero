@@ -26,7 +26,7 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   sumido. Transação de uma sala que já existe usa `withCurrentRoomScope` (relê e repete com o
   anfitrião novo). Antes, a posse renovada no meio da troca voltava "perdida" e a sala acabava
   (`lease-lost`) com quem ficou: `docs/qa/multiplayer/TURTLE-WEBKIT-20261231.md`.
-- **Quem espera a trava desiste em 1,5 s (`lock_timeout`); quem segura pode levar até 5 s por
+- **Por padrão, quem espera a trava desiste em 1,5 s (`lock_timeout`); quem segura pode levar até 5 s por
   comando (`statement_timeout`).** Toda escrita da sala viva (diário a cada tick com efeito,
   checkpoint, posse a cada 3 s, lugares) toma as MESMAS travas do autor e do anfitrião que o
   `close` e a criação. Uma escrita que demora no banco (na staging de 30/12, escritas de 1 a 5 s no
@@ -35,6 +35,11 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   sessão, `wait_event`, idade da transação, comando sem valores; `watchRoomLockTimeouts`) e todo
   registro de erro leva `sqlstate`/`dbMessage` (`errorLogFields`, sem valores entre aspas). Recibo:
   `docs/qa/multiplayer/MP-23-LOCK-TIMEOUT-20261230.md`.
+- **Experimento de 31/12 somente com `APP_ENV=staging`.** A primeira espera pela trava do autor em
+  `RoomRuntimeStore.renew` admite até 3,5 s. O banco aguardava `WalSync` ou `WALWrite` no commit
+  da transação anterior. A trava do anfitrião, a releitura após troca de anfitrião, o diário,
+  os pedidos da tela e produção continuam com 1,5 s. A posse de 10 s e a geração não mudam.
+  Conferir `tests/db/room-owner.test.ts`, `room.lease_renew_failed` e `room.lock_holder`.
 - **Gatilhos de guarda (migration 0002, `--custom`).** O vínculo da publicação na sala é imutável,
   sala fechada não muda, troca de processo exige geração nova, só transições válidas de estado
   (`reserved` → `lobby`/`draining`/`closed`, …), posições duráveis e versões de direito não voltam.

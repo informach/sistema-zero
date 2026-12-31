@@ -1,4 +1,4 @@
-import type { Arranjo } from '@sistemazero/core/activity-games/sonora'
+import type { Projeto } from './motor'
 
-// Interface de exportação consumida pela galeria na integração do Estúdio (sem allowJs).
-export function somDoPiano(projeto: Arranjo, efeito?: number): ArrayBuffer
+/** A galeria do Estúdio usa o arranjo completo ou o efeito indicado, sempre em WAV. */
+export function somDoPiano(p: Projeto, fx?: number): ArrayBuffer

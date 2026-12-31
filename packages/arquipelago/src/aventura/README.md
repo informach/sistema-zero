@@ -256,3 +256,36 @@ DIST_ANTERIOR="$BASE" ROTA=reversao LIST=faisca bun run test:aventura
 ```
 
 Defina `BASE` com o diretório completo do cliente anterior. O teste de entrada inspeciona as dependências estáticas do pacote publicado. O relatório de diagnóstico só é carregado sob demanda. Compare trajetórias no mesmo navegador. Guarde separadamente os tempos de CPU e de GPU, o tempo descartado pelo relógio e os passos perdidos. Um teste em GPU por software cobre comportamento e recuperação de contexto. Para medir o desempenho do aparelho, use hardware real com os modelos do catálogo.
+
+### Responsabilidades e contratos da Aventura
+
+A entrada em `ilhas.ts` cria a sessão. Cada chamada a `sessao/execucao.ts` instancia o estado do jogador e da cena e conecta os serviços. Os adaptadores recebem os tipos específicos de que precisam. Nenhuma sessão reaproveita controles, câmera, mundo Rapier ou relógio de outra. Mudanças de perfil devem cancelar a montagem anterior antes de instalar ouvintes. Os receptores de `sessao/acao-*.ts` mantêm a ordem do despacho. Mantenha a recusa de uma ação como resposta terminal.
+
+`sessao/quadro.ts` lê o tempo e agenda a simulação e a apresentação. `sessao/passo.ts` não lê o DOM ou o relógio do navegador. A pose visual, a câmera, a iluminação, as ilhas e a submissão do quadro têm adaptadores distintos. Um ajuste de qualidade atua só sobre a apresentação. O passo compartilhado fica em `engine/tempo.ts`. A escala e o movimento macro permanecem em `mundo/medidas.ts`. Ao alterar valores em `aventura/parametros.ts`, atualize a revisão e confira a trajetória. Essa revisão identifica a configuração de ensaio e independe da versão do salvamento.
+
+### Montagem por região
+
+A montagem cede a execução ao navegador entre etapas se já consumiu pelo menos 8 ms. Uma etapa indivisível pode levar mais tempo. A troca de perfil interrompe a próxima etapa e o sinal de cancelamento é conferido também após a espera. A ordem de criação dos volumes faz parte da referência espacial.
+
+Para conferir as dependências reais dos lotes, use o replay do **mesmo build**. O inventário verifica a integridade dos arquivos e conta as instâncias de cada setor na Faísca e no Bosque, nessa ordem.
+
+```sh
+node playground/auditar-regioes.mjs dist/cliente .cache/candidato/construtor-0-0.json
+```
+
+Há elementos do Bosque na Faísca e vice-versa. O descarte integral de um pacote por distância removeria modelos usados pela outra região. Personagens e objetos fora dos lotes também podem compartilhar recursos. Por isso o jogo antecipa a leitura da margem inicial, preserva ambas as ilhas e só libera a interação com os pisos, a ponte e os volumes instalados. Reavaliar o descarte após separar os recursos compartilhados e comparar memória e tempo de retorno.
+
+### Comparação de desempenho no Chromium
+
+Use diretórios distintos para as versões e para as evidências. O comando abaixo alterna a ordem de cinco pares, com 15 s de aquecimento e 90 s de movimento por execução. A montagem inicial e a reabertura com progresso sintético medem do início da sessão à retirada da tela de carga. A página e o módulo de entrada já foram carregados. A interceptação local não mede o cache HTTP da plataforma.
+
+```sh
+W=1120 H=790 LIST=explorador ILHA=0 node playground/comparar-desempenho.mjs "$BASE" dist/cliente .cache/comparacao
+VIS=1 ANIMAR=1 FIXA=1 ROTA=medir LIST=explorador ILHA=1 EVIDENCIAS=.cache/fixa bun run test:aventura
+```
+
+Use `ILHA=1` para medir movimento no Bosque, `REDUZIR=1` para movimento reduzido e `FIXA=1` para impedir a adaptação de qualidade apenas no diagnóstico local. Para comparar com a qualidade fixa, os dois clientes precisam oferecer essa opção. Use `GPU_NATIVA=1` em máquinas com aceleração e confira o renderizador registrado. O modo padrão aceita SwiftShader. Registre à parte dispositivo, SO, alimentação, taxa de atualização e aquecimento. O teste usa o avatar reserva quando não recebe os recursos de QA.
+
+Cada `medida.json` registra intervalos entre callbacks de animação, custos dos quadros do jogo, métricas do DOM, tarefas longas, recursos e passos descartados. O indicador `custosLimitados` informa quando a janela dos custos internos atingiu 1.800 amostras. Os intervalos do navegador cobrem toda a medição e não garantem apresentação física na tela. GPU sem consulta válida fica sem amostras. A coleta de lixo forçada pertence ao ensaio separado de viagens.
+
+Em `comparacao.json`, a variação é a mediana das diferenças relativas de cada par. Investigue quando superar tanto 5% quanto o desvio absoluto mediano relativo da base. Confira também o pior valor e os limites em milissegundos. A ausência de regressão relativa não comprova que o aparelho alcançou a meta. Reduza `PARES`, `AQUECER` e `MEDIR` apenas para conferir a instrumentação.
