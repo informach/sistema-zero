@@ -1,0 +1,1287 @@
+{
+  "arquiteto-aula-01": [
+    "Contar, comparar e transformar quantidades",
+    "Um teste que dá certo não prova uma regra. Com letras no lugar dos algarismos, uma conta só mostra se a regra vale para quaisquer cartões.",
+    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+  ],
+  "arquiteto-aula-02": [
+    "Frações com um inteiro de referência",
+    "Toda fração é de alguma coisa, o inteiro. Quando o problema passa a falar do resto, o inteiro muda. Por isso, a fração da fração se multiplica.",
+    "Dobrem duas folhas de tamanhos diferentes ao meio. As metades têm o mesmo tamanho?"
+  ],
+  "arquiteto-aula-03": [
+    "Do desenho à generalização",
+    "Num padrão que se repete, divida a posição pelo tamanho do bloco. O quociente conta os blocos inteiros, e o resto diz o lugar dentro do bloco.",
+    "Façam fileiras com 2, 5 e 8 peças. Quantas teria a décima mantendo o mesmo aumento?"
+  ],
+  "arquiteto-aula-04": [
+    "Contagem em etapas e por casos",
+    "Se cada escolha deixa sempre a mesma quantidade de opções na etapa seguinte, multiplique. Se há combinação proibida, conte por casos ou tire só as proibidas.",
+    "Listem os números de dois algarismos feitos com 1, 2 e 3 agrupando pela dezena."
+  ],
+  "arquiteto-aula-05": [
+    "Garantir exige olhar o pior caso",
+    "Garantir é dar certo em qualquer sorteio, até no mais azarado. Monte o pior caso, o que mais adia o resultado, e some um.",
+    "Tentem guardar sete meias em seis caixas sem repetir caixa. Por que não dá?"
+  ],
+  "arquiteto-aula-06": [
+    "Fatores, primos, representações e relações",
+    "O primeiro encontro de dois ritmos é o menor múltiplo comum, o MMC. O produto dos dois também é um encontro, mas nem sempre é o primeiro.",
+    "Escrevam 36 como produto de primos. Que pares de fatores formam 36?"
+  ],
+  "arquiteto-aula-07": [
+    "Divisibilidade e o que sobra",
+    "Dividir é formar grupos iguais até não caber mais nenhum. Por isso, o resto é sempre menor que o divisor.",
+    "Tentem distribuir 24 peças igualmente entre três, quatro e cinco potes."
+  ],
+  "arquiteto-aula-08": [
+    "Pares, ímpares e impossibilidades",
+    "Todo ímpar são pares de bolinhas e uma sozinha, 2a + 1. Contando as sozinhas, dá para provar que uma coisa é impossível sem testar tudo.",
+    "Juntem dois grupos ímpares de fichas. As duas peças soltas formam um par?"
+  ],
+  "arquiteto-aula-09": [
+    "Transformar relações em equações",
+    "Dê uma letra à quantidade menor, escreva a maior com ela e monte a equação. A resposta precisa valer em todas as condições do problema.",
+    "Dois cadernos iguais e uma caneta de três custam 17. Quanto custa cada caderno?"
+  ],
+  "arquiteto-aula-10": [
+    "Equações, restrições e soluções que precisam voltar ao início",
+    "Com duas quantidades desconhecidas, escreva duas equações. Some ou substitua para uma letra sumir e, no fim, volte ao enunciado para conferir.",
+    "Dois números têm soma 11 e produto 24. Como verificar as possibilidades?"
+  ],
+  "arquiteto-aula-11": [
+    "Bases diferentes e porcentagens de trás para frente",
+    "Toda porcentagem é de uma base, o valor antes daquela mudança. Depois da mudança, a base é outra. Antes da conta, pergunte, por cento de quê?",
+    "Se 80 é o preço depois de um desconto de 20%, qual era o preço inicial?"
+  ],
+  "arquiteto-aula-12": [
+    "Razões, proporcionalidade e situações que não são proporcionais",
+    "Escala é uma razão, 1 , 4 000 quer dizer que 1 cm no mapa vale 4 000 cm de verdade. A unidade é a mesma dos dois lados.",
+    "Se uma receita para dois leva três ovos, quantos são necessários para seis?"
+  ],
+  "arquiteto-aula-13": [
+    "Ligar tabelas, expressões e gráficos",
+    "Uma regra leva cada entrada a uma única saída. Duas regras empatam quando a mesma entrada dá a mesma saída.",
+    "Desenhem o custo de uma viagem com taxa inicial e valor por quilômetro. Onde a linha começa?"
+  ],
+  "arquiteto-aula-14": [
+    "Pontos e movimentos no plano",
+    "O par (x, y) é um endereço, x diz quanto andar na horizontal, e y, quanto subir. A distância entre dois pontos é a reta, e não o caminho pela malha.",
+    "Marquem os pontos (2, 3) e (3, 2) em uma grade. O que muda ao inverter a ordem?"
+  ],
+  "arquiteto-aula-15": [
+    "Mesma forma, medidas que mudam por fatores",
+    "Ampliar pelo fator k multiplica todo comprimento por k. A área cresce em duas direções, vai vezes k e, de novo, vezes k.",
+    "Dobrem a largura e a altura de um retângulo. O que acontece com a área?"
+  ],
+  "arquiteto-aula-16": [
+    "Distâncias com triângulos retângulos",
+    "No triângulo retângulo, os quadrados dos dois lados menores somam o quadrado do lado maior. Os comprimentos não se somam assim.",
+    "Desenhem um canto com lados de três e quatro quadrados. Quanto mede a diagonal?"
+  ],
+  "arquiteto-aula-17": [
+    "Relações geométricas que explicam a figura",
+    "As diagonais de um canto cortam uma figura de n lados em n − 2 triângulos. Como cada um soma 180°, os ângulos internos somam (n − 2) × 180°.",
+    "Tracem uma diagonal num retângulo. Como comparar os dois triângulos formados?"
+  ],
+  "arquiteto-aula-18": [
+    "Construções, vistas, planificações e volume",
+    "Volume é quantos cubinhos cabem. Numa caixa, é a área da base vezes a altura. A pirâmide é sempre a mesma fração da caixa de mesma base e mesma altura.",
+    "Montem uma escada de blocos e desenhem duas vistas. Qual mostra melhor a altura?"
+  ],
+  "arquiteto-aula-19": [
+    "Ordem, repetição e restrições",
+    "Trocar dois objetos iguais não cria um jeito novo. Ponha os objetos em fila, com separadores entre as caixas, cada fila é uma distribuição.",
+    "Quantos códigos de dois lugares podem ser feitos com 1, 2 e 3? E sem repetir?"
+  ],
+  "arquiteto-aula-20": [
+    "Contar chances sem supor igualdade indevida",
+    "A chance é casos favoráveis ÷ casos possíveis, se todos os casos têm a mesma chance. Quando a peça sorteada não volta, reconte a urna antes da próxima.",
+    "Sorteiem a soma de dois dados. É tão provável sair dois quanto sete? Listem os pares."
+  ],
+  "arquiteto-aula-21": [
+    "Dedução em cadeia e análise de procedimentos",
+    "Uma regra com todo garante a ida, quem está no grupo tem o que ela diz. Ela não garante a volta. Quando o fim de uma regra é o começo de outra, as duas formam uma cadeia.",
+    "Ana chegou antes de Beto e Beto antes de Carla. Quem chegou primeiro?"
+  ],
+  "arquiteto-aula-22": [
+    "O que uma transformação não consegue mudar",
+    "Invariante é aquilo que nenhuma jogada permitida muda. Se ele vale uma coisa no começo e outra no alvo, nenhuma sequência de jogadas chega lá.",
+    "Comecem com seis fichas e acrescentem sempre duas. Por que o total nunca será nove?"
+  ],
+  "arquiteto-aula-23": [
+    "Reais, raízes e potências sem regras inventadas",
+    "A raiz quadrada de A é o número não negativo que, vezes ele mesmo, dá A. Num quadrado de área A, ela é a medida do lado.",
+    "Comparem a raiz de uma soma com a soma das raízes usando 9 e 16. O que percebem?"
+  ],
+  "arquiteto-aula-24": [
+    "Códigos e números escondidos",
+    "Um símbolo ou uma letra esconde sempre o mesmo número. Para achá-lo, faça a mesma operação nos dois lados da igualdade e confira o valor em todas as pistas.",
+    "Escrevam estrela mais estrela igual a 14. Quanto vale estrela mais três?"
+  ],
+  "arquiteto-aula-25": [
+    "Média, mediana e conclusões sustentadas pelos dados",
+    "A mediana é o valor do meio da lista em ordem. A média é a soma repartida igualmente. Um valor muito alto puxa a média e pode não mexer na mediana.",
+    "Ordenem 1, 2, 3, 4 e 30. Qual medida representa melhor o centro desse grupo?"
+  ],
+  "arquiteto-aula-26": [
+    "Sinais, frações e operações com significado",
+    "Quando há duas condições, a resposta precisa servir nas duas. Com a soma e a diferença de dois números, dá para achar cada um deles.",
+    "Usem uma reta numérica e partam de menos um. Onde chegam ao somar metade?"
+  ],
+  "arquiteto-aula-27": [
+    "Conjuntos que se sobrepõem",
+    "Quando dois grupos se cruzam, quem está nos dois é contado duas vezes na soma dos grupos. Por isso, o meio sai uma vez da conta.",
+    "Façam listas de objetos vermelhos e de objetos redondos. O que aparece nas duas?"
+  ],
+  "arquiteto-aula-28": [
+    "Duas condições precisam valer ao mesmo tempo",
+    "Um sistema são duas relações que valem juntas. Se elas têm uma parte igual, tire uma da outra, a parte igual some, e sobra uma letra só.",
+    "Dois números somam dez e a diferença é quatro. Qual par atende às duas condições?"
+  ],
+  "arquiteto-aula-29": [
+    "Seguir, desfazer e explicar um procedimento",
+    "Para voltar à entrada, desfaça do último passo para o primeiro, com a operação inversa. Para conferir, rode a máquina para a frente, na ordem dela.",
+    "Inventem uma regra de dois passos e descubram como voltar ao início pelo caminho inverso."
+  ],
+  "arquiteto-aula-30": [
+    "Somar linhas, colunas e diagonais sem tentar às cegas",
+    "No quadrado mágico, toda linha, coluna e diagonal tem a mesma soma. Some todos os números e divida por 3, essa é a soma de cada linha.",
+    "Desenhem três casas de uma linha que deve somar 15. Se duas têm 8 e 1, quanto falta?"
+  ],
+  "arquiteto-aula-31": [
+    "Lados, cantos e decomposições de polígonos",
+    "Corte o polígono em triângulos com diagonais que saem de um canto só. Cada triângulo soma 180°, e os triângulos juntos dão a soma dos ângulos.",
+    "Desenhem dois pentágonos com formatos diferentes. O que garante que ambos têm cinco lados?"
+  ],
+  "arquiteto-aula-32": [
+    "Escolher e conferir as quatro operações",
+    "Na divisão, o quociente conta os grupos cheios, e o resto, o que sobrou. Quem decide o que fazer com o resto é a pergunta do problema.",
+    "Inventem uma história com oito e quatro que peça divisão e outra que peça soma."
+  ],
+  "arquiteto-aula-33": [
+    "Comprimento, massa e capacidade, a unidade importa",
+    "Só dá para comparar, somar ou tirar medidas que estão na mesma unidade. Primeiro converta, depois faça a conta.",
+    "Escolham entre litro, quilo e metro para descrever uma garrafa, uma fruta e uma fita."
+  ],
+  "arquiteto-aula-34": [
+    "Semanas, meses e intervalos de tempo",
+    "Quando o tempo passa por uma hora cheia, parta o intervalo em dois, até o marco e depois do marco. Com datas, o marco é o fim do mês.",
+    "Marquem uma quarta-feira e avancem dez dias. Em que dia da semana vão parar?"
+  ],
+  "arquiteto-aula-35": [
+    "Como saber que não existe uma escolha melhor",
+    "Para provar que uma escolha é a melhor, compare todas as possibilidades. A lista em ordem, sem pular nada, mostra que não falta nenhuma.",
+    "Montem o maior número com 2, 7 e 4 sem repetir. Por que o primeiro lugar importa?"
+  ],
+  "arquiteto-aula-36": [
+    "Somar e subtrair entendendo as trocas",
+    "Quando falta em uma ordem, troque 1 da ordem da esquerda por 10. Com zeros no meio, a troca desce em cadeia, uma ordem por vez.",
+    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+  ],
+  "arquiteto-aula-37": [
+    "Multiplicação pela decomposição dos fatores",
+    "Abra cada fator em partes. Cada parte de um fator multiplica cada parte do outro. Com duas partes em cada um, são quatro produtos.",
+    "Calculem 7 vezes 13 como 7 vezes 10 mais 7 vezes 3. Como desenhar os dois grupos?"
+  ],
+  "arquiteto-aula-38": [
+    "Dividir em etapas e interpretar o resto",
+    "Divida em etapas, grupos de 100, de 10 e de 1. Se um tamanho não cabe, a etapa vale 0, e esse zero fica no quociente.",
+    "Separem 17 peças em grupos de cinco. Como conferir o resultado por multiplicação?"
+  ],
+  "construtor-aula-01": [
+    "O lugar de cada algarismo",
+    "Cada algarismo vale pela casa em que está. A casa da esquerda é a que vale mais. O zero guarda o lugar da casa vazia.",
+    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+  ],
+  "construtor-aula-02": [
+    "Números que passam de mil",
+    "Para ler um número grande, separe os milhares do resto e leia primeiro os milhares. Cada casa vale dez vezes a casa que está à direita dela.",
+    "Leiam 1.205 e 12.050. Quanto vale o 2 em cada número?"
+  ],
+  "construtor-aula-03": [
+    "Somar com troca e pensar antes",
+    "Antes de somar, pense perto de quanto vai dar. Na conta, dez fichas de uma casa viram uma ficha da casa da esquerda.",
+    "Juntem 18 e 15 em dezenas e unidades. Quando é preciso formar outra dezena?"
+  ],
+  "construtor-aula-04": [
+    "Tirar com troca",
+    "Quando falta numa casa, troque 1 ficha da casa da esquerda por 10 fichas menores. O valor continua o mesmo. No fim, confira somando.",
+    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+  ],
+  "construtor-aula-05": [
+    "Contar pares sem esquecer nenhum",
+    "Uma tabela mostra todos os pares, sem esquecer nenhum. Se algum par não vale, conte todos e tire o proibido.",
+    "Escolham duas de quatro frutas. Quantas duplas diferentes podem montar?"
+  ],
+  "construtor-aula-06": [
+    "Multiplicar cortando em pedaços",
+    "Um retângulo grande pode ser cortado em pedaços fáceis de contar. Depois, some todos os pedaços, sem esquecer nenhum.",
+    "Calculem 7 vezes 13 como 7 vezes 10 mais 7 vezes 3. Como desenhar os dois grupos?"
+  ],
+  "construtor-aula-07": [
+    "Dividir em etapas e cuidar da sobra",
+    "Tire primeiro os grupos grandes e depois os menores. O que sobra no fim é o resto. A pergunta decide o que fazer com ele.",
+    "Separem 17 peças em grupos de cinco. Como conferir o resultado por multiplicação?"
+  ],
+  "construtor-aula-08": [
+    "Dividir por número de dois algarismos",
+    "Antes da conta, pense em quantos grupos de dez cabem. Assim você já sabe perto de quanto vai dar. Depois, tire de um em um.",
+    "Com 156 peças em pacotes de 12, quantos pacotes ficam completos?"
+  ],
+  "construtor-aula-09": [
+    "Que conta resolve?",
+    "Juntar é conta de mais. Tirar é conta de menos. Grupos iguais é conta de vezes. Repartir igual é dividir. Desenhe a história antes de escolher.",
+    "Inventem uma história com oito e quatro que peça divisão e outra que peça soma."
+  ],
+  "construtor-aula-10": [
+    "Garantir é pensar no pior caso",
+    "Sorte não é certeza. Para garantir, imagine o pior caso, tudo cheio até o limite, sem dar certo. Depois, ponha mais uma.",
+    "Tentem guardar sete meias em seis caixas sem repetir caixa. Por que não dá?"
+  ],
+  "construtor-aula-11": [
+    "Padrões que se repetem",
+    "Numa fila que se repete, ache o bloco que volta sempre e pule de bloco em bloco. O que sobra mostra quem está no lugar que você procura.",
+    "Coloquem uma colher e dois garfos em sequência. O que vem depois do segundo garfo?"
+  ],
+  "construtor-aula-12": [
+    "Múltiplos e filas que crescem",
+    "Um número está na fila do 6 quando dá para dividir por 6 sem sobra. Numa fila que cresce sempre igual, conte os saltos, e não as figuras.",
+    "Façam duas filas de múltiplos, de três e de quatro. Onde se encontram primeiro depois do zero?"
+  ],
+  "construtor-aula-13": [
+    "O mesmo dos dois lados",
+    "Balança reta quer dizer que os dois lados pesam o mesmo. Se você faz o mesmo nos dois lados, ela continua reta.",
+    "Montem duas pilhas iguais e acrescentem três peças a cada uma. O que permaneceu igual?"
+  ],
+  "construtor-aula-14": [
+    "O número que falta",
+    "Para achar o número escondido, desfaça a conta, do fim para o começo. Num código, comece pela pista mais simples.",
+    "Pensem num número que dobra e vira 18. Como conferir o número original?"
+  ],
+  "construtor-aula-15": [
+    "Quem está nos dois grupos",
+    "Quem faz as duas coisas fica no meio dos dois aros e é contado uma vez só. Quem não faz nenhuma fica do lado de fora.",
+    "Façam listas de objetos vermelhos e de objetos redondos. O que aparece nas duas?"
+  ],
+  "construtor-aula-16": [
+    "Fração, metade de quê?",
+    "Uma fração sempre fala de um inteiro. Antes de calcular, pergunte, metade de quê? Quando uma parte sai, o que sobra vira o novo inteiro.",
+    "Dobrem duas folhas de tamanhos diferentes ao meio. As metades têm o mesmo tamanho?"
+  ],
+  "construtor-aula-17": [
+    "Frações na reta",
+    "Cada fração tem um lugar na reta. O número de baixo diz em quantas partes iguais o inteiro foi cortado. O de cima diz quantas partes você conta.",
+    "Tracem uma reta de zero a um. Onde ficam um quarto, metade e três quartos?"
+  ],
+  "construtor-aula-18": [
+    "Frações com o mesmo valor",
+    "Frações equivalentes têm nomes diferentes e o mesmo tamanho. Para comparar duas frações, corte os dois inteiros em pedaços iguais.",
+    "Dobrem uma tira ao meio e outra igual em quatro. Quantos quartos cobrem metade?"
+  ],
+  "construtor-aula-19": [
+    "Números com vírgula",
+    "Antes da vírgula ficam os inteiros. Depois dela, os décimos e os centésimos. Para comparar, olhe casa por casa, a partir dos inteiros.",
+    "Ordenem cartões com 0,5, 0,05 e 0,50. Quais têm o mesmo valor?"
+  ],
+  "construtor-aula-20": [
+    "A chance de acontecer",
+    "Primeiro, liste tudo o que pode sair. Se as partes são iguais, a chance é uma fração, as partes que servem, entre todas as partes.",
+    "Em um dado comum, há mais chance de sair um par ou um número maior que quatro?"
+  ],
+  "construtor-aula-21": [
+    "Somar e tirar com vírgula, o troco",
+    "Ponha vírgula embaixo de vírgula e some cada casa com a sua. Dez décimos viram um inteiro. O troco é o que falta do preço até o dinheiro entregue.",
+    "Simulem uma compra de 6,75 paga com 10. Como conferir o troco?"
+  ],
+  "construtor-aula-22": [
+    "Multiplicar e dividir com vírgula",
+    "Para multiplicar, faça primeiro os reais e depois os centavos. Para dividir, troque o real que sobra por moedas menores e continue repartindo.",
+    "Dividam 12,60 em três partes iguais. Como conferir multiplicando?"
+  ],
+  "construtor-aula-23": [
+    "Por cento, uma parte de quê?",
+    "Por cento quer dizer de cada cem. 100% é o inteiro, 50% é a metade, e 25% é um quarto. Antes de calcular, pergunte, por cento de quê?",
+    "Pintem 25 casas de uma grade de cem. Que fração foi pintada?"
+  ],
+  "construtor-aula-24": [
+    "Dobro, triplo e partes diferentes",
+    "O dobro são 2 barras iguais, e o triplo são 3. Para repartir, conte quantas barras iguais há ao todo. Só depois divida.",
+    "Repartam 12 fichas entre dois potes deixando em um o dobro do outro. Como conferir?"
+  ],
+  "construtor-aula-25": [
+    "Receita para mais gente",
+    "Primeiro, ache quanto vale para uma parte menor. Depois, multiplique. E pergunte sempre, se eu dobrar um, o outro dobra?",
+    "Se uma receita para dois leva três ovos, quantos são necessários para seis?"
+  ],
+  "construtor-aula-26": [
+    "A escala do mapa",
+    "A escala diz quanto vale, de verdade, cada centímetro do mapa. Meça no mapa, faça a conta e passe para metros.",
+    "Desenhem uma planta usando um centímetro para cada metro. Quanto mede a sala no papel?"
+  ],
+  "construtor-aula-27": [
+    "Onde fica no mapa",
+    "Num mapa em casas, a letra diz a coluna, e o número diz a linha. Na rua, a direita é sempre a de quem anda.",
+    "Fiquem frente a frente e levantem a mão direita. O que cada pessoa vê?"
+  ],
+  "construtor-aula-28": [
+    "Dois números para um lugar",
+    "Dois números dizem um lugar. O primeiro conta os passos para a direita, e o segundo, os passos para cima. A contagem começa no zero.",
+    "Marquem os pontos (2, 3) e (3, 2) em uma grade. O que muda ao inverter a ordem?"
+  ],
+  "construtor-aula-29": [
+    "Contar caminhos",
+    "Em cada esquina, some os caminhos que chegam por baixo e os que chegam pela esquerda. Assim nenhum fica de fora.",
+    "Desenhem uma grade de duas por duas casas. Quantos trajetos mínimos ligam dois cantos opostos?"
+  ],
+  "construtor-aula-30": [
+    "Ampliar e reduzir sem deformar",
+    "Para ampliar ou reduzir sem entortar, multiplique ou divida todos os lados pelo mesmo número. Os cantos não mudam.",
+    "Dobrem a largura e a altura de um retângulo. O que acontece com a área?"
+  ],
+  "construtor-aula-31": [
+    "Cantos e nomes das figuras",
+    "O esquadro mostra se um canto é reto, menor ou maior que o reto. Os lados e os cantos dão o nome da figura. Linhas que saem de um canto só cortam a figura em triângulos.",
+    "Desenhem dois pentágonos com formatos diferentes. O que garante que ambos têm cinco lados?"
+  ],
+  "construtor-aula-32": [
+    "Espelhar e deslizar",
+    "Espelhar vira a figura, cada casa fica do outro lado, com a mesma distância do espelho. Deslizar só muda a figura de lugar, sem girar e sem virar.",
+    "Dobrem uma folha e desenhem metade de um coração. Como completar o outro lado?"
+  ],
+  "construtor-aula-33": [
+    "Girar em quartos de volta",
+    "Quatro quartos de volta fazem uma volta inteira. Só o que sobra das voltas inteiras muda a direção. Girar muda a posição da figura, e não o tamanho.",
+    "Girem uma seta em quartos de volta. Quantos giros fazem a seta voltar ao início?"
+  ],
+  "construtor-aula-34": [
+    "Prismas, pirâmides, cilindros e cones",
+    "Cada parte lisa de um sólido é uma face. Duas faces se encontram na aresta, e as arestas se encontram no vértice. A base ajuda a dar o nome do sólido.",
+    "Comparem uma caixa e uma lata. Quais partes são planas e quais são curvas?"
+  ],
+  "construtor-aula-35": [
+    "Blocos de cubos, o volume",
+    "O volume é o espaço que o bloco ocupa. Conte uma camada e veja quantas camadas iguais há. Se as camadas são diferentes, conte cada uma.",
+    "Montem um bloco de duas camadas e contem as peças sem desmontar. Como conferir?"
+  ],
+  "construtor-aula-36": [
+    "A unidade importa, quilo, litro e metro",
+    "Só dá para comparar medidas que estão na mesma unidade. Lembre, 1 quilo são 1.000 gramas, 1 litro são 1.000 mL e 1 quilômetro são 1.000 metros.",
+    "Escolham entre litro, quilo e metro para descrever uma garrafa, uma fruta e uma fita."
+  ],
+  "construtor-aula-37": [
+    "Área, quantos quadradinhos cobrem",
+    "Área é quantos quadradinhos cobrem a figura por dentro. Conte linhas iguais. Duas metades fazem um inteiro. Se falta um pedaço, ache o todo e tire o pedaço.",
+    "Cubram um retângulo com quadradinhos iguais. Quantos cabem sem sobreposição?"
+  ],
+  "construtor-aula-38": [
+    "Perímetro, a volta da figura",
+    "Perímetro é a medida da volta toda. Escolha um canto, some lado por lado e pare no mesmo canto. Figuras com a mesma volta podem ter áreas diferentes.",
+    "Contornem um livro com barbante e comparem com a soma das medidas dos quatro lados."
+  ],
+  "construtor-aula-39": [
+    "Como saber que não existe escolha melhor",
+    "Para ter certeza de que uma escolha é a melhor, faça a lista de todas, em ordem, e compare uma por uma.",
+    "Montem o maior número com 2, 7 e 4 sem repetir. Por que o primeiro lugar importa?"
+  ],
+  "construtor-aula-40": [
+    "Certezas, contraexemplos e o não",
+    "Uma regra com “todo” vale para cada um daquele tipo. Um contraexemplo derruba a frase. O contrário de “todos” é “pelo menos um não”.",
+    "Testem a frase “todo múltiplo de três é ímpar”. Qual número resolve a dúvida?"
+  ],
+  "construtor-aula-41": [
+    "Horas, minutos e segundos",
+    "Uma hora tem 60 minutos, e um minuto tem 60 segundos. Para achar quanto tempo passou, ande primeiro até a hora cheia.",
+    "Marquem 8h45 e avancem meia hora. O que acontece com o ponteiro das horas?"
+  ],
+  "construtor-aula-42": [
+    "Semanas, meses e calendário",
+    "A cada 7 dias, volta o mesmo dia da semana. Antes de virar a página do mês, veja quantos dias ele tem.",
+    "Marquem uma quarta-feira e avancem dez dias. Em que dia da semana vão parar?"
+  ],
+  "construtor-aula-43": [
+    "Ler tabelas e gráficos",
+    "Na tabela, o número fica no encontro da linha com a coluna. No gráfico de figuras, leia a legenda primeiro, ela diz quanto vale cada figura.",
+    "Façam uma tabela de horários da semana. Como achar o compromisso de terça à tarde?"
+  ],
+  "construtor-aula-44": [
+    "Temperatura, a mais alta e a mais baixa",
+    "O termômetro mostra a temperatura em graus Celsius. Quanto mudou é a diferença, a mais alta menos a mais baixa.",
+    "Anotem temperaturas de três dias e calculem a diferença entre a maior e a menor."
+  ],
+  "construtor-aula-45": [
+    "Fazer uma pesquisa e contar o que descobriu",
+    "Faça a mesma pergunta para todos e anote cada resposta uma vez só. A conclusão fala de quem respondeu e do que os números mostram.",
+    "Façam um gráfico de votos para três sabores. Qual foi a diferença entre os dois primeiros?"
+  ],
+  "explorador-aula-01": [
+    "Contar, comparar e transformar quantidades",
+    "Cada algarismo vale pela casa em que ele está.",
+    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+  ],
+  "explorador-aula-02": [
+    "Blocos repetidos e sequências que crescem",
+    "Para seguir uma fila, conte os pulos ou ache o pedaço que volta.",
+    "Façam fileiras com 2, 5 e 8 peças. Quantas teria a décima mantendo o mesmo aumento?"
+  ],
+  "explorador-aula-03": [
+    "Os cubinhos escondidos",
+    "Num bloco de cubinhos, alguns ficam escondidos. Conte por camadas.",
+    "Montem um bloco de duas camadas e contem as peças sem desmontar. Como conferir?"
+  ],
+  "explorador-aula-04": [
+    "O pedaço que falta",
+    "Um desenho de barras mostra o que falta e o que é igual.",
+    "Desenhem uma barra de dez partes com quatro cobertas. Quantas ficam visíveis?"
+  ],
+  "explorador-aula-05": [
+    "O que uma medida realmente conta",
+    "Medir é contar quantas vezes a unidade cabe, do começo até o fim.",
+    "Meçam duas mesas com o mesmo lápis. Por que trocar de lápis poderia confundir?"
+  ],
+  "explorador-aula-06": [
+    "Localizar, girar e mudar de perspectiva",
+    "Para explicar um caminho, conte os passos e combine de quem é a direita.",
+    "Desenhem uma caixa vista de cima e de lado. Quais medidas aparecem em cada vista?"
+  ],
+  "explorador-aula-07": [
+    "Contar com organização",
+    "Escolha uma coisa e combine com todas as outras. Só depois troque.",
+    "Listem todas as duplas possíveis entre cinco personagens e confiram por quem aparece primeiro."
+  ],
+  "explorador-aula-08": [
+    "Ler dados antes de calcular",
+    "Leia o nome antes de contar. Ele diz o que cada barra conta.",
+    "Comparem duas colunas de uma tabela de temperaturas. O que cada linha representa?"
+  ],
+  "explorador-aula-09": [
+    "Igualdades que se mantêm",
+    "Se eu tiro o mesmo dos dois lados, a balança continua reta.",
+    "Montem duas pilhas iguais e acrescentem três peças a cada uma. O que permaneceu igual?"
+  ],
+  "explorador-aula-10": [
+    "Caminhos possíveis, curtos e permitidos",
+    "O que conta é quantos quarteirões você anda. Curva não aumenta o caminho.",
+    "Façam um mapa em quadradinhos. Como chegar ao canto oposto sem atravessar uma casa bloqueada?"
+  ],
+  "explorador-aula-11": [
+    "Compor sem perder a geometria",
+    "Girar a peça pode fazer ela caber. Contar por linhas é mais rápido.",
+    "Cortem um quadrado de papel na diagonal. Quantas figuras diferentes os dois triângulos formam?"
+  ],
+  "explorador-aula-12": [
+    "Padrões em números, tabelas e desenhos",
+    "Olhe o que chega de uma figura para a outra.",
+    "Façam fileiras com 2, 5 e 8 peças. Quantas teria a décima mantendo o mesmo aumento?"
+  ],
+  "explorador-aula-13": [
+    "Garantir exige olhar o pior caso",
+    "Para ter certeza, pense no caso mais azarado.",
+    "Tentem guardar sete meias em seis caixas sem repetir caixa. Por que não dá?"
+  ],
+  "explorador-aula-14": [
+    "Códigos e números escondidos",
+    "Num código, o mesmo desenho vale sempre o mesmo número.",
+    "Escrevam estrela mais estrela igual a 14. Quanto vale estrela mais três?"
+  ],
+  "explorador-aula-15": [
+    "Escolher e conferir as quatro operações",
+    "Quem decide o que fazer com a sobra é a pergunta.",
+    "Inventem uma história com oito e quatro que peça divisão e outra que peça soma."
+  ],
+  "explorador-aula-16": [
+    "Comprimento, massa e capacidade, a unidade importa",
+    "Antes de comparar, ponha tudo na mesma unidade.",
+    "Escolham entre litro, quilo e metro para descrever uma garrafa, uma fruta e uma fita."
+  ],
+  "explorador-aula-17": [
+    "Semanas, meses e intervalos de tempo",
+    "Para medir um tempo, conte quanto se anda. Onde você já está não conta.",
+    "Marquem uma quarta-feira e avancem dez dias. Em que dia da semana vão parar?"
+  ],
+  "explorador-aula-18": [
+    "Como saber que não existe uma escolha melhor",
+    "Para dizer que uma escolha é a melhor, teste todas.",
+    "Montem o maior número com 2, 7 e 4 sem repetir. Por que o primeiro lugar importa?"
+  ],
+  "explorador-aula-19": [
+    "Números até o milhar",
+    "Cada casa vale dez vezes a casa da direita.",
+    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+  ],
+  "explorador-aula-20": [
+    "A reta dos números e a conta de cabeça",
+    "Primeiro os saltos grandes, depois os pequenos.",
+    "Comparem 28 mais 14 com dois saltos de dez e quatro numa reta. Onde vocês chegam?"
+  ],
+  "explorador-aula-21": [
+    "Somar e tirar com troca",
+    "10 unidades viram 1 dezena. E 1 dezena vira 10 unidades.",
+    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+  ],
+  "explorador-aula-22": [
+    "Vezes e a tabuada",
+    "Vezes conta grupos iguais.",
+    "Organizem quatro grupos de três peças. Como a arrumação mostra a multiplicação?"
+  ],
+  "explorador-aula-23": [
+    "Repartir, metade, dobro e triplo",
+    "Repartir é dar o mesmo tanto para cada um.",
+    "Dividam doze peças igualmente entre três pessoas. Qual é o dobro de cada parte?"
+  ],
+  "explorador-aula-24": [
+    "Metade, terça, quarta, quinta e décima parte",
+    "O nome da parte diz em quantos pedaços iguais eu cortei.",
+    "Dobrem duas folhas de tamanhos diferentes ao meio. As metades têm o mesmo tamanho?"
+  ],
+  "explorador-aula-25": [
+    "Sólidos e a caixa aberta",
+    "Olhe as faces, planas ou redondas, com ponta ou sem ponta.",
+    "Abram uma caixa vazia pela emenda. Quais faces ficam opostas quando ela é montada?"
+  ],
+  "explorador-aula-26": [
+    "Figuras planas e figuras congruentes",
+    "Olhe os lados e os cantos da figura, não a posição dela.",
+    "Recortem duas cópias do mesmo triângulo e girem uma delas. Ainda se encaixam?"
+  ],
+  "explorador-aula-27": [
+    "Espelho, dobra e deslize",
+    "No espelho, cada ponto fica à mesma distância, do outro lado da linha.",
+    "Dobrem uma folha e desenhem metade de um coração. Como completar o outro lado?"
+  ],
+  "explorador-aula-28": [
+    "Horas, minutos e segundos",
+    "O ponteiro pequeno diz a hora. O grande conta os minutos.",
+    "Marquem 8h45 e avancem meia hora. O que acontece com o ponteiro das horas?"
+  ],
+  "explorador-aula-29": [
+    "Litro, quilo e metro",
+    "Coisa grande, unidade grande. Coisa pequena, unidade pequena.",
+    "Escolham entre litro, quilo e metro para descrever uma garrafa, uma fruta e uma fita."
+  ],
+  "explorador-aula-30": [
+    "Vai sair? A chance",
+    "Antes de dizer o que vai sair, veja tudo o que pode sair.",
+    "Ponham três meias azuis e uma branca em uma sacola. Qual cor tem mais chance de sair?"
+  ],
+  "explorador-aula-31": [
+    "A pesquisa da turma",
+    "Conte cada resposta uma vez só, contou, marca.",
+    "Façam um gráfico de votos para três sabores. Qual foi a diferença entre os dois primeiros?"
+  ],
+  "explorador-aula-32": [
+    "Pistas, pares e verdade",
+    "Teste cada pista e tire o que não combina, até sobrar um só.",
+    "Escolham três objetos e descrevam um sem dizer o nome. Que pista ajudou mais?"
+  ],
+  "inventor-aula-01": [
+    "Como formar o maior número?",
+    "O valor de um algarismo depende da casa em que ele está. Por isso, para montar ou comparar números, comece pela casa da esquerda, ela é a que vale mais.",
+    "Montem o maior número com 2, 7 e 4 sem repetir. Por que o primeiro lugar importa?"
+  ],
+  "inventor-aula-02": [
+    "Frações com um inteiro de referência",
+    "Toda fração é fração de alguma coisa. Quando o problema passa a falar do que sobrou, o que sobrou vira o novo inteiro.",
+    "Dobrem duas folhas de tamanhos diferentes ao meio. As metades têm o mesmo tamanho?"
+  ],
+  "inventor-aula-03": [
+    "A porcentagem precisa de uma base",
+    "10% quer dizer 10 em cada 100, ou seja, um décimo. Um décimo de quê? Do valor daquele momento, que se chama base. Quando o valor muda, a base muda junto.",
+    "Comparem 10% de 50 e 10% de 80. Qual é a diferença?"
+  ],
+  "inventor-aula-04": [
+    "Da escala do mapa à distância real",
+    "A escala diz quanto vale cada centímetro do mapa. Duas medidas são proporcionais quando, se uma dobra, a outra dobra também. Nem toda situação é assim.",
+    "Num mapa em que 1 cm representa 2 km, quanto mede um caminho de 4 cm?"
+  ],
+  "inventor-aula-05": [
+    "Divisibilidade e o que sobra",
+    "Ao formar grupos iguais, o que sobra é o resto. Ele é sempre menor que o grupo, se não for, ainda cabe mais um grupo.",
+    "Tentem distribuir 24 peças igualmente entre três, quatro e cinco potes."
+  ],
+  "inventor-aula-06": [
+    "Pares, ímpares e impossibilidades",
+    "Um número ímpar forma pares, e sobra um. Um número par não deixa sobra. Só de olhar as sobras, dá para provar que algumas coisas são impossíveis.",
+    "Juntem dois grupos ímpares de fichas. As duas peças soltas formam um par?"
+  ],
+  "inventor-aula-07": [
+    "Quando dois ritmos se encontram",
+    "Dois sinais que se repetem se encontram nos números que estão nas duas listas de múltiplos. O primeiro desses números é o mínimo múltiplo comum.",
+    "Batam palmas a cada dois segundos e toquem a mesa a cada três. Quando os sons coincidem?"
+  ],
+  "inventor-aula-08": [
+    "Dois números escondidos nas barras",
+    "Às vezes você sabe a soma de dois valores e a diferença entre eles. Tire a diferença, as partes ficam iguais. Reparta e devolva a diferença ao maior.",
+    "Dois números somam dez e a diferença é quatro. Qual par atende às duas condições?"
+  ],
+  "inventor-aula-09": [
+    "O que se repete na sequência?",
+    "Quando um padrão se repete, ache o bloco. Depois divida a posição pelo tamanho do bloco e olhe a sobra, ela diz o lugar dentro dele.",
+    "Alternem duas palmas e um toque na mesa. Qual é o próximo som?"
+  ],
+  "inventor-aula-10": [
+    "Caminhos e distâncias na malha",
+    "No ponto (3, 4), o primeiro número diz quanto andar para a direita, e o segundo, quanto subir. Ir reto é mais curto que andar pelas linhas.",
+    "Façam um mapa em quadradinhos. Como chegar ao canto oposto sem atravessar uma casa bloqueada?"
+  ],
+  "inventor-aula-11": [
+    "A soma dos ângulos de um polígono",
+    "Os três ângulos de um triângulo somam sempre 180°. Corte uma figura em triângulos, a partir de um canto só, e você descobre a soma dos ângulos dela.",
+    "Dividam um pentágono em triângulos a partir de um vértice. Qual é a soma dos ângulos internos?"
+  ],
+  "inventor-aula-12": [
+    "Área e perímetro são perguntas diferentes",
+    "A área conta o que cabe por dentro. O perímetro, ou contorno, mede a borda. São perguntas diferentes, uma pode diminuir enquanto a outra aumenta.",
+    "Montem dois retângulos com doze quadradinhos. Qual tem a volta maior?"
+  ],
+  "inventor-aula-13": [
+    "O volume do prisma e da pirâmide",
+    "O volume diz quanto espaço um sólido ocupa. Num bloco, conte os cubinhos de uma camada e multiplique pelo número de camadas, área da base × altura.",
+    "Desenhem um prisma e uma pirâmide de mesma base e altura. Comparem os volumes usando as fórmulas."
+  ],
+  "inventor-aula-14": [
+    "Combinações com um par proibido",
+    "Para contar pares, faça uma tabela, cada par tem uma casa só. Multiplique as linhas pelas colunas e depois tire as casas proibidas.",
+    "Formem duplas entre quatro pessoas imaginárias. Quantas restam se duas não puderem ficar juntas?"
+  ],
+  "inventor-aula-15": [
+    "Garantir exige olhar o pior caso",
+    "Garantir é ter certeza, mesmo com azar. Monte o pior caso, em que você tira o máximo sem conseguir. Depois ponha mais um.",
+    "Tentem guardar sete meias em seis caixas sem repetir caixa. Por que não dá?"
+  ],
+  "inventor-aula-16": [
+    "Sorteio sem devolver a peça",
+    "A chance é uma fração, em cima, os casos que servem, embaixo, todos os casos possíveis. Tirou e não devolveu? Os números mudam.",
+    "Comparem tirar duas fichas de um saco com e sem reposição. O que muda no segundo sorteio?"
+  ],
+  "inventor-aula-17": [
+    "Pistas, certezas e contraexemplos",
+    "Uma regra com todo garante algo sobre cada caso daquele tipo e não diz nada dos outros. Para derrubar uma conclusão, basta um contraexemplo.",
+    "Testem a frase “todo múltiplo de três é ímpar”. Qual número resolve a dúvida?"
+  ],
+  "inventor-aula-18": [
+    "O que uma transformação não consegue mudar",
+    "Para saber se algo é impossível, procure o que nenhuma jogada muda, é o invariante. Se o começo e o fim não combinam nisso, não dá para chegar.",
+    "Comecem com seis fichas e acrescentem sempre duas. Por que o total nunca será nove?"
+  ],
+  "inventor-aula-19": [
+    "Códigos e números escondidos",
+    "Para achar um número escondido, tire dos dois lados o que você já conhece. Só depois reparta. Com várias pistas, comece pela que tem um símbolo só.",
+    "Escrevam estrela mais estrela igual a 14. Quanto vale estrela mais três?"
+  ],
+  "inventor-aula-20": [
+    "Média ou mediana?",
+    "A mediana é o valor do meio, com tudo em ordem. A média é a soma repartida igualmente. Um valor exagerado puxa a média, mas quase não mexe na mediana.",
+    "Comparem a média e a mediana de 2, 3 e 10. O que muda ao trocar 10 por 40?"
+  ],
+  "inventor-aula-21": [
+    "Como conferir a soma e a diferença?",
+    "Quando você sabe a soma e a diferença de dois números, tire a diferença primeiro, as duas partes ficam iguais. Depois reparta e devolva a diferença ao maior.",
+    "Dois números somam dez e a diferença é quatro. Qual par atende às duas condições?"
+  ],
+  "inventor-aula-22": [
+    "Conjuntos que se sobrepõem",
+    "Quem está nos dois grupos entra duas vezes na soma deles. Para contar as pessoas, some os dois grupos e tire o meio uma vez só.",
+    "Façam listas de objetos vermelhos e de objetos redondos. O que aparece nas duas?"
+  ],
+  "inventor-aula-23": [
+    "Somar e subtrair entendendo as trocas",
+    "Quando falta numa casa, troque 1 da casa da esquerda por 10. A troca muda o jeito de escrever o número, e não a quantidade.",
+    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+  ],
+  "inventor-aula-24": [
+    "Multiplicar com a ajuda de um retângulo",
+    "Corte cada número em dezenas e unidades. O retângulo vira quatro pedaços fáceis, e a soma dos quatro é o resultado da multiplicação.",
+    "Calculem 7 vezes 13 como 7 vezes 10 mais 7 vezes 3. Como desenhar os dois grupos?"
+  ],
+  "inventor-aula-25": [
+    "Dividir em etapas e interpretar o resto",
+    "Para dividir, tire primeiro os grupos grandes e depois os menores. Pare quando não couber mais nenhum grupo, o que sobra é o resto.",
+    "Separem 17 peças em grupos de cinco. Como conferir o resultado por multiplicação?"
+  ],
+  "inventor-aula-26": [
+    "Dos triângulos aos ângulos do polígono",
+    "De um canto, as diagonais cortam o polígono em triângulos, 2 a menos que os lados. Como cada triângulo soma 180°, dá para somar os ângulos sem medir.",
+    "Tracem diagonais a partir de um vértice de um hexágono. Quantos triângulos aparecem?"
+  ],
+  "inventor-aula-27": [
+    "Somar linhas, colunas e diagonais sem tentar às cegas",
+    "Num quadrado mágico, linhas, colunas e diagonais têm a mesma soma. Para achá-la, some todos os números e reparta pelas três linhas.",
+    "Desenhem três casas de uma linha que deve somar 15. Se duas têm 8 e 1, quanto falta?"
+  ],
+  "inventor-aula-28": [
+    "Como desfazer as operações da máquina?",
+    "Para voltar ao começo, desfaça cada passo com a operação inversa, do último para o primeiro. Somar se desfaz tirando, multiplicar, dividindo.",
+    "Uma máquina dobra um número, soma três e devolve 17. Que passos levam ao início?"
+  ],
+  "inventor-aula-29": [
+    "Quando a sobra pede outra caixa?",
+    "A divisão conta os grupos cheios e mostra a sobra. Depois da conta, volte à pergunta, é ela que decide o que fazer com a sobra.",
+    "Se cabem quatro pessoas em cada carro, quantos carros levam 13 pessoas?"
+  ],
+  "inventor-aula-30": [
+    "Quanto cabe em gramas e quilogramas?",
+    "Só dá para comparar, somar ou subtrair medidas que estão na mesma unidade. Um quilo são mil gramas, 1 kg = 1 000 g.",
+    "Juntem dois pacotes de 250 gramas. Quantos faltam para um quilo?"
+  ],
+  "inventor-aula-31": [
+    "Quanto tempo passa da hora marcada?",
+    "Escolha um marco, uma hora cheia ou a virada do mês. Ele corta o tempo em dois pedaços, o de antes e o de depois.",
+    "Marquem 8h45 e avancem meia hora. O que acontece com o ponteiro das horas?"
+  ],
+  "inventor-aula-32": [
+    "Como saber que não existe uma escolha melhor",
+    "Para ter certeza da melhor escolha, faça a lista completa, em ordem. Quando os casos começam a se repetir virados, a lista acabou.",
+    "Montem o maior número com 2, 7 e 4 sem repetir. Por que o primeiro lugar importa?"
+  ],
+  "realizador-aula-01": [
+    "Contar, comparar e transformar quantidades",
+    "Um número se escreve com algarismos, de 0 a 9. Cada casa vale dez vezes a casa à direita dela. Por isso, o que um algarismo vale depende da casa em que ele está.",
+    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+  ],
+  "realizador-aula-02": [
+    "Blocos repetidos e sequências que crescem",
+    "O que se repete em blocos iguais tem posição certa. Divida a posição pelo tamanho do bloco, o quociente conta os blocos inteiros, e o resto diz o lugar dentro do bloco seguinte.",
+    "Façam fileiras com 2, 5 e 8 peças. Quantas teria a décima mantendo o mesmo aumento?"
+  ],
+  "realizador-aula-03": [
+    "Reconhecer formas em qualquer posição",
+    "Vista é o que se enxerga olhando de um lado só. Cada vista mostra uma parte do objeto e esconde outra. Para contar tudo, descubra o que ficou escondido.",
+    "Procurem dois objetos com faces retangulares. O que eles têm em comum?"
+  ],
+  "realizador-aula-04": [
+    "Desenhar a relação que importa",
+    "Um bom desenho guarda a relação do problema, o total, as partes iguais e a parte diferente. E ele mostra que a parte diferente sai primeiro.",
+    "Desenhem uma barra de dez partes com quatro cobertas. Quantas ficam visíveis?"
+  ],
+  "realizador-aula-05": [
+    "O que uma medida realmente conta",
+    "Medir é contar quantas vezes uma unidade cabe no que se mede. O número só diz qual medida é maior quando as duas usam a mesma unidade. Um metro tem 100 centímetros.",
+    "Meçam duas mesas com o mesmo lápis. Por que trocar de lápis poderia confundir?"
+  ],
+  "realizador-aula-06": [
+    "Localizar, girar e mudar de perspectiva",
+    "Dois números localizam uma esquina, quadras a leste e quadras ao norte. Para contar os trajetos que passam por ela, multiplique os trechos de antes pelos de depois.",
+    "Desenhem uma caixa vista de cima e de lado. Quais medidas aparecem em cada vista?"
+  ],
+  "realizador-aula-07": [
+    "Contar com organização",
+    "Para contar combinações sem repetir nem esquecer, monte uma tabela, cada casa é um par. Conte linhas vezes colunas e tire as casas proibidas.",
+    "Listem todas as duplas possíveis entre cinco personagens e confiram por quem aparece primeiro."
+  ],
+  "realizador-aula-08": [
+    "Ler dados antes de calcular",
+    "Antes de calcular, leia a escala do gráfico, onde ela começa e quanto vale cada linha. Com os dados em ordem, a mediana é o valor do meio.",
+    "Comparem duas colunas de uma tabela de temperaturas. O que cada linha representa?"
+  ],
+  "realizador-aula-09": [
+    "Igualdades que se mantêm",
+    "O sinal de igual diz que os dois lados valem o mesmo, como uma balança parada. O que você faz com um lado inteiro precisa fazer com o outro. Assim a igualdade se mantém.",
+    "Montem duas pilhas iguais e acrescentem três peças a cada uma. O que permaneceu igual?"
+  ],
+  "realizador-aula-10": [
+    "Caminhos possíveis, curtos e permitidos",
+    "Numa malha de ruas, andar só para leste e para norte dá sempre o caminho mais curto. O que muda é a ordem dos passos. Para contar, some os caminhos que chegam a cada esquina.",
+    "Façam um mapa em quadradinhos. Como chegar ao canto oposto sem atravessar uma casa bloqueada?"
+  ],
+  "realizador-aula-11": [
+    "Compor sem perder a geometria",
+    "Área é quantos quadrados de 1 m de lado cobrem uma superfície. A área do todo é a soma das áreas das partes. Por isso você pode cortar a figura ou completar e tirar o que falta.",
+    "Cortem um quadrado de papel na diagonal. Quantas figuras diferentes os dois triângulos formam?"
+  ],
+  "realizador-aula-12": [
+    "Padrões em números, tabelas e desenhos",
+    "Num ciclo, blocos inteiros não mudam nada. Duas posições têm o mesmo elemento quando a distância entre elas é um número inteiro de blocos.",
+    "Façam fileiras com 2, 5 e 8 peças. Quantas teria a décima mantendo o mesmo aumento?"
+  ],
+  "realizador-aula-13": [
+    "Garantir exige olhar o pior caso",
+    "Garantir é dar certo até no pior caso, o sorteio mais teimoso, que espalha tudo sem chegar à meta. Ache esse caso e tire mais um.",
+    "Tentem guardar sete meias em seis caixas sem repetir caixa. Por que não dá?"
+  ],
+  "realizador-aula-14": [
+    "Tempo, unidades e escalas",
+    "Uma hora tem 60 minutos, e a calculadora conta em base dez. Para achar a duração, vá até a hora cheia, some as horas inteiras e junte os minutos que faltam.",
+    "Qual dura mais, 90 minutos ou uma hora e vinte? Confiram no relógio."
+  ],
+  "realizador-aula-15": [
+    "Frações com um inteiro de referência",
+    "Uma fração é sempre de alguma coisa. Quando o problema diz “do que sobrar”, o inteiro passa a ser o que restou, e não mais o total do começo.",
+    "Dobrem duas folhas de tamanhos diferentes ao meio. As metades têm o mesmo tamanho?"
+  ],
+  "realizador-aula-16": [
+    "O que muda e o que se conserva",
+    "Num giro ou num rodízio, a volta inteira devolve tudo ao começo. Só o resto da divisão muda a posição, ele diz quantos passos andar a partir de agora.",
+    "Troquem a posição de dois copos várias vezes. Quais características da coleção permanecem?"
+  ],
+  "realizador-aula-17": [
+    "Área e perímetro são perguntas diferentes",
+    "O perímetro mede a borda, em metros. A área conta quantos quadrados de 1 m de lado cobrem a superfície, em metros quadrados. Antes da conta, veja qual delas a pergunta pede.",
+    "Montem dois retângulos com doze quadradinhos. Qual tem a volta maior?"
+  ],
+  "realizador-aula-18": [
+    "Listar, separar e contar pelo complementar",
+    "Para contar o que pode, às vezes é mais fácil contar tudo e tirar o que não pode. Isso se chama contar pelo complementar, o complementar é a parte que falta para completar o todo.",
+    "Listem os números de dois algarismos feitos com 1, 2 e 3 agrupando pela dezena."
+  ],
+  "realizador-aula-19": [
+    "Pistas, certezas e contraexemplos",
+    "Uma regra com todo vale para cada caso do grupo, sem exceção. Casos que confirmam são pistas. Um só caso que desmente uma frase, o contraexemplo, já a derruba.",
+    "Testem a frase “todo múltiplo de três é ímpar”. Qual número resolve a dúvida?"
+  ],
+  "realizador-aula-20": [
+    "A porcentagem precisa de uma base",
+    "Por cento quer dizer a cada cem, 25% são 25 em cada 100, ou um quarto. Toda porcentagem é de algum valor. Esse valor é a base, e ela muda quando o preço muda.",
+    "Comparem 10% de 50 e 10% de 80. Qual é a diferença?"
+  ],
+  "realizador-aula-21": [
+    "Razões, proporcionalidade e situações que não são proporcionais",
+    "Razão é a comparação de duas medidas por divisão. Duas medidas são proporcionais quando crescem pelo mesmo fator. Comprimento no mapa e distância real são, lado e área, não.",
+    "Se uma receita para dois leva três ovos, quantos são necessários para seis?"
+  ],
+  "realizador-aula-22": [
+    "Divisibilidade e o que sobra",
+    "Dividir é formar grupos iguais e ver o que sobra. O que sobra é o resto, sempre menor que o tamanho do grupo. Em tudo o que se repete em ciclo, é o resto que mostra onde se parou.",
+    "Tentem distribuir 24 peças igualmente entre três, quatro e cinco potes."
+  ],
+  "realizador-aula-23": [
+    "Pares, ímpares e impossibilidades",
+    "Par é o número que se separa em duplas sem sobra, 2k, com k inteiro. Ímpar deixa um sem dupla, 2k + 1. Olhar só essa sobra, a paridade, prova que certas coisas são impossíveis.",
+    "Juntem dois grupos ímpares de fichas. As duas peças soltas formam um par?"
+  ],
+  "realizador-aula-24": [
+    "Fatores, primos, representações e relações",
+    "Primo é o inteiro maior que 1 que só se divide por 1 e por ele mesmo, 2, 3, 5, 7… Todo inteiro maior que 1 é primo ou é um produto de primos, de um jeito só.",
+    "Escrevam 36 como produto de primos. Que pares de fatores formam 36?"
+  ],
+  "realizador-aula-25": [
+    "Transformar relações em equações",
+    "Equação é uma igualdade com um valor desconhecido, escrito como letra. Diga o que cada letra representa, use todas as condições do problema e volte a elas para conferir.",
+    "Dois cadernos iguais e uma caneta de três custam 17. Quanto custa cada caderno?"
+  ],
+  "realizador-aula-26": [
+    "Do desenho à generalização",
+    "Quando um padrão se repete em blocos iguais, não é preciso desenhar até o fim. Divida a posição pelo tamanho do bloco, o resto diz qual é o elemento, por maior que seja a posição.",
+    "Façam fileiras com 2, 5 e 8 peças. Quantas teria a décima mantendo o mesmo aumento?"
+  ],
+  "realizador-aula-27": [
+    "Pontos e movimentos no plano",
+    "Um par ordenado, como (5, 12), é um endereço no plano, primeiro a horizontal, depois a vertical. Com os endereços de dois pontos, dá para calcular a distância entre eles.",
+    "Marquem os pontos (2, 3) e (3, 2) em uma grade. O que muda ao inverter a ordem?"
+  ],
+  "realizador-aula-28": [
+    "Relações geométricas que explicam a figura",
+    "Polígono é uma figura fechada de lados retos. Partindo a figura em triângulos, que somam 180° cada, dá para saber quanto somam os ângulos dela sem medir nenhum.",
+    "Tracem uma diagonal num retângulo. Como comparar os dois triângulos formados?"
+  ],
+  "realizador-aula-29": [
+    "Construções, vistas, planificações e volume",
+    "Volume é o espaço que um sólido ocupa, conta quantos cubinhos cabem nele. Uma pirâmide ocupa um terço da caixa que tem a mesma base e a mesma altura.",
+    "Montem uma escada de blocos e desenhem duas vistas. Qual mostra melhor a altura?"
+  ],
+  "realizador-aula-30": [
+    "Contagem em etapas e por casos",
+    "Numa escolha em etapas, multiplique as opções, se cada opção da primeira combina com todas as da segunda. Se isso muda de um caso para outro, conte cada caso e some.",
+    "Listem os números de dois algarismos feitos com 1, 2 e 3 agrupando pela dezena."
+  ],
+  "realizador-aula-31": [
+    "Contar chances sem supor igualdade indevida",
+    "A chance é uma fração, em cima, os casos que interessam, embaixo, todos os possíveis. Essa conta só vale quando todos os casos têm a mesma chance de acontecer.",
+    "Sorteiem a soma de dois dados. É tão provável sair dois quanto sete? Listem os pares."
+  ],
+  "realizador-aula-32": [
+    "O que uma transformação não consegue mudar",
+    "Invariante é o que continua igual em toda jogada permitida. Se o começo e o alvo têm invariantes diferentes, nenhuma sequência de jogadas leva de um ao outro.",
+    "Comecem com seis fichas e acrescentem sempre duas. Por que o total nunca será nove?"
+  ],
+  "realizador-aula-33": [
+    "Equações, restrições e soluções que precisam voltar ao início",
+    "Resolver a conta não encerra o problema. A resposta precisa voltar ao enunciado, cumprir todas as condições e fazer sentido como medida, quantidade ou preço.",
+    "Dois números têm soma 11 e produto 24. Como verificar as possibilidades?"
+  ],
+  "realizador-aula-34": [
+    "Bases diferentes e porcentagens de trás para frente",
+    "Subir ou descer uma porcentagem é multiplicar por um fator. Para descobrir o valor de antes, faça o caminho de volta, divida pelo mesmo fator.",
+    "Se 80 é o preço depois de um desconto de 20%, qual era o preço inicial?"
+  ],
+  "realizador-aula-35": [
+    "Ligar tabelas, expressões e gráficos",
+    "Uma função é uma regra que liga cada entrada a uma única saída. Em f(x), a entrada é x, e a saída é f(x). A tabela, a conta e o gráfico mostram a mesma regra.",
+    "Desenhem o custo de uma viagem com taxa inicial e valor por quilômetro. Onde a linha começa?"
+  ],
+  "realizador-aula-36": [
+    "Mesma forma, medidas que mudam por fatores",
+    "Figuras semelhantes têm a mesma forma, ângulos iguais e lados correspondentes na mesma razão. Essa razão é o fator k. Cada lado fica k vezes maior, a área, k × k vezes.",
+    "Dobrem a largura e a altura de um retângulo. O que acontece com a área?"
+  ],
+  "realizador-aula-37": [
+    "Distâncias com triângulos retângulos",
+    "Num triângulo com ângulo reto, os lados que formam esse ângulo são os catetos, a e b. O lado de frente para ele, o maior, é a hipotenusa, c. E vale a² + b² = c².",
+    "Desenhem um canto com lados de três e quatro quadrados. Quanto mede a diagonal?"
+  ],
+  "realizador-aula-38": [
+    "Ordem, repetição e restrições",
+    "Ao repartir objetos iguais, só importa quantos cada um recebe. Cada jeito de repartir vira uma fila de bolinhas e barras. Contar os jeitos é contar as filas.",
+    "Quantos códigos de dois lugares podem ser feitos com 1, 2 e 3? E sem repetir?"
+  ],
+  "realizador-aula-39": [
+    "Dedução em cadeia e análise de procedimentos",
+    "A regra se A, então B garante que todo caso de A é caso de B. Ela nada diz sobre os casos fora de A. E também não garante a volta, se B, então A.",
+    "Ana chegou antes de Beto e Beto antes de Carla. Quem chegou primeiro?"
+  ],
+  "realizador-aula-40": [
+    "Estrutura algébrica para economizar contas",
+    "Um polinômio é uma soma de potências de x multiplicadas por números, como x² + 3x + 1. O resto da divisão dele por x − a é o valor dele em x = a. Não é preciso dividir.",
+    "Desenhem um quadrado de lado x mais 1 e separem as partes. Qual é a soma das áreas?"
+  ],
+  "realizador-aula-41": [
+    "Sequências definidas pelo próximo passo",
+    "Numa sequência, a_n é o termo da posição n. Às vezes, a regra diz como cada termo sai dos anteriores. Para ela andar, é preciso dar também o começo.",
+    "Comecem em 2, dobrem e somem 1 a cada rodada. Quais são os três termos seguintes?"
+  ],
+  "realizador-aula-42": [
+    "Passar de exemplos para uma prova",
+    "Muitos exemplos não provam uma afirmação sobre todo número. A prova por indução tem duas partes, a base confere o primeiro caso, e o passo leva de cada caso ao seguinte.",
+    "Montem uma fila de dominós. O que é preciso garantir sobre a primeira peça e cada par de vizinhas?"
+  ],
+  "realizador-aula-43": [
+    "Escolher coordenadas para revelar relações",
+    "O par (x, y) diz quanto um ponto está para a direita e quanto está para cima da origem. A distância entre dois pontos sai das diferenças entre os pares, e não da origem.",
+    "Marquem os cantos de um retângulo e calculem o ponto médio das diagonais."
+  ],
+  "realizador-aula-44": [
+    "Relacionar ângulos e medidas",
+    "Num triângulo com ângulo reto, escolha primeiro um dos outros ângulos. O seno dele é o lado de frente, chamado oposto, dividido pela hipotenusa. Ele só depende do ângulo.",
+    "Desenhem uma rampa mais inclinada e outra mais suave. Como comparar o ângulo com o chão?"
+  ],
+  "realizador-aula-45": [
+    "Dependência, condicionamento e equiprobabilidade",
+    "Quando todos os casos têm a mesma chance, a chance é o número de casos que servem dividido pelo total. Para “pelo menos um”, conte o contrário, “nenhum”, e tire de 1.",
+    "Usem cartões de 1 a 10. Se o número sorteado é par, qual a chance de ser maior que 6?"
+  ],
+  "realizador-aula-46": [
+    "Argumentos com quantificadores e conectivos",
+    "Uma regra com todo garante os casos de dentro do grupo e se cala sobre os de fora. A volta dela é outra afirmação e precisa de um argumento próprio.",
+    "Testem a frase “todo múltiplo de três é ímpar”. Qual número resolve a dúvida?"
+  ],
+  "realizador-aula-47": [
+    "Escrever para que outra pessoa possa conferir",
+    "Uma prova mostra o que nunca muda, diz por quê e compara isso com o alvo. Quem lê confere cada passo, sem precisar confiar em quem escreveu.",
+    "Expliquem por escrito uma solução sem mostrar a conta original. Outra pessoa consegue refazê-la?"
+  ],
+  "realizador-aula-48": [
+    "Códigos e números escondidos",
+    "Uma letra marca o lugar do número que falta. Fazer o mesmo nos dois lados mantém a igualdade. O valor achado precisa valer em todas as condições do problema.",
+    "Escrevam estrela mais estrela igual a 14. Quanto vale estrela mais três?"
+  ],
+  "realizador-aula-49": [
+    "Escolher e conferir as quatro operações",
+    "Dividir é perguntar quantos grupos cabem e quanto sobra, total = tamanho × grupos + resto. Quem decide a resposta é o que essa sobra significa.",
+    "Inventem uma história com oito e quatro que peça divisão e outra que peça soma."
+  ],
+  "realizador-aula-50": [
+    "Comprimento, massa e capacidade, a unidade importa",
+    "Antes de somar ou subtrair duas medidas, passe as duas para a mesma unidade. Isso só vale para medidas do mesmo tipo, massa com massa, capacidade com capacidade.",
+    "Escolham entre litro, quilo e metro para descrever uma garrafa, uma fruta e uma fita."
+  ],
+  "realizador-aula-51": [
+    "Semanas, meses e intervalos de tempo",
+    "Uma hora tem 60 minutos, e não 100. Para somar tempo, pare na hora cheia, complete até ela, veja quanto sobrou e troque cada 60 minutos por 1 hora.",
+    "Marquem uma quarta-feira e avancem dez dias. Em que dia da semana vão parar?"
+  ],
+  "realizador-aula-52": [
+    "Como saber que não existe uma escolha melhor",
+    "Achar uma opção boa não prova que ela é a melhor. O que prova é a lista completa, todas as opções permitidas, em ordem, e um motivo claro para a lista acabar ali.",
+    "Montem o maior número com 2, 7 e 4 sem repetir. Por que o primeiro lugar importa?"
+  ],
+  "realizador-aula-53": [
+    "Conjuntos que se sobrepõem",
+    "Quem está em dois grupos aparece nas duas listas. Para contar todas as pessoas, some os dois grupos e tire uma vez quem está nos dois, essas pessoas foram contadas em dobro.",
+    "Façam listas de objetos vermelhos e de objetos redondos. O que aparece nas duas?"
+  ],
+  "realizador-aula-54": [
+    "Somar e subtrair entendendo as trocas",
+    "Cada algarismo vale pela casa em que está. Quando falta para tirar, troque 1 da casa maior por 10 da casa seguinte. A troca muda a escrita do número, não o valor dele.",
+    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+  ],
+  "realizador-aula-55": [
+    "Multiplicação pela decomposição dos fatores",
+    "Fatores são os números que se multiplicam. Corte cada um em dezenas e unidades, o retângulo da conta vira quatro áreas. Some as quatro, e nenhum pedaço fica de fora.",
+    "Calculem 7 vezes 13 como 7 vezes 10 mais 7 vezes 3. Como desenhar os dois grupos?"
+  ],
+  "realizador-aula-56": [
+    "Dividir em etapas e interpretar o resto",
+    "Dividir é tirar grupos completos e ver o que sobra. Dá para tirar aos poucos, primeiro os grupos grandes, depois os menores. O resto é sempre menor que o tamanho do grupo.",
+    "Separem 17 peças em grupos de cinco. Como conferir o resultado por multiplicação?"
+  ],
+  "realizador-aula-57": [
+    "Lados, cantos e decomposições de polígonos",
+    "Diagonal é o segmento que liga dois cantos (vértices) não vizinhos. As diagonais de um só canto cortam o polígono em triângulos, dois a menos que os lados. Cada triângulo soma 180°.",
+    "Desenhem dois pentágonos com formatos diferentes. O que garante que ambos têm cinco lados?"
+  ],
+  "realizador-aula-58": [
+    "Média, mediana e conclusões sustentadas pelos dados",
+    "A média é o total repartido em partes iguais. A mediana é o valor do meio, com os dados em ordem. Um valor muito alto puxa a média e quase não mexe na mediana.",
+    "Ordenem 1, 2, 3, 4 e 30. Qual medida representa melhor o centro desse grupo?"
+  ],
+  "realizador-aula-59": [
+    "Sinais, frações e operações com significado",
+    "Quando você sabe a soma e a diferença de duas partes, tire a diferença do total, o que fica se divide em duas partes iguais. Depois, devolva a diferença à parte maior.",
+    "Usem uma reta numérica e partam de menos um. Onde chegam ao somar metade?"
+  ],
+  "realizador-aula-60": [
+    "Somar linhas, colunas e diagonais sem tentar às cegas",
+    "Se todas as linhas de uma grade somam igual, dá para achar essa soma antes de pôr qualquer número, some todos e divida pelo número de linhas.",
+    "Desenhem três casas de uma linha que deve somar 15. Se duas têm 8 e 1, quanto falta?"
+  ],
+  "realizador-aula-61": [
+    "Seguir, desfazer e explicar um procedimento",
+    "Um procedimento é uma lista de passos em ordem. Para voltar do resultado ao começo, desfaça do último passo para o primeiro, cada um com a operação contrária.",
+    "Inventem uma regra de dois passos e descubram como voltar ao início pelo caminho inverso."
+  ],
+  "realizador-aula-62": [
+    "Reais, raízes e potências sem regras inventadas",
+    "A raiz quadrada de um número é o lado do quadrado que tem aquela área. Ela é uma só e nunca é negativa. Uma regra com raízes só vale quando dá para mostrar por quê.",
+    "Comparem a raiz de uma soma com a soma das raízes usando 9 e 16. O que percebem?"
+  ],
+  "realizador-aula-63": [
+    "Duas condições precisam valer ao mesmo tempo",
+    "Num sistema, a resposta cumpre duas condições ao mesmo tempo. Se uma parte é igual nas duas, tire uma condição da outra, essa parte some.",
+    "Dois números somam dez e a diferença é quatro. Qual par atende às duas condições?"
+  ],
+  "realizador-aula-64": [
+    "Equações funcionais, escolhas que revelam a regra",
+    "Às vezes a função não vem pronta, vem só uma regra que ela cumpre. Escolha entradas que a tabela já tem e ponha na regra. Cada boa escolha mostra uma saída nova.",
+    "Se a soma das entradas vira soma das saídas, o que precisa acontecer com a entrada zero?"
+  ],
+  "realizador-aula-65": [
+    "Retas, planos e distâncias em três dimensões",
+    "Um ponto do espaço tem três coordenadas, x, y e z. Numa reta, as três dependem de um número só, t. Por isso, trocar x, y e z na equação do plano deixa uma letra só para achar.",
+    "Escolham duas arestas de uma caixa que não se cruzam nem são paralelas. Elas estão no mesmo plano?"
+  ],
+  "realizador-aula-66": [
+    "Área e volume nos sólidos usuais",
+    "A pirâmide ocupa um terço do prisma de mesma base e mesma altura, e o cone, um terço do cilindro. Volume = área da base × altura ÷ 3, com a altura perpendicular à base.",
+    "Dobrem todas as arestas de um cubo de papel. Por qual fator mudam a área e o volume?"
+  ],
+  "realizador-aula-67": [
+    "Quando objetos iguais mudam a contagem",
+    "Para repartir peças iguais, desenhe uma fila de bolinhas e barras, as barras separam os grupos. Cada fila é uma divisão. Contar as divisões é escolher o lugar das barras.",
+    "Organizem as letras de OVO em todas as ordens distintas. Quantas existem?"
+  ],
+  "realizador-aula-68": [
+    "Raízes, estimativas e operações que preservam o valor",
+    "Para saber entre quais inteiros fica uma raiz, procure os quadrados vizinhos, o maior que cabe e o primeiro que passa. A raiz fica entre os lados deles.",
+    "Entre quais inteiros está a raiz quadrada de 30? Confiram pelos quadrados vizinhos."
+  ],
+  "visionario-aula-01": [
+    "Contar, comparar e transformar quantidades",
+    "Cada algarismo vale conforme a casa, 752 é 7 × 100 + 5 × 10 + 2. Com letras no lugar dos algarismos, dá para provar o que vale sempre, e não só nos casos testados.",
+    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+  ],
+  "visionario-aula-02": [
+    "Frações com um inteiro de referência",
+    "Toda fração é fração de alguma coisa, o inteiro. Quando a segunda fração é do que restou, o inteiro mudou. Aí as partes que sobram se multiplicam.",
+    "Dobrem duas folhas de tamanhos diferentes ao meio. As metades têm o mesmo tamanho?"
+  ],
+  "visionario-aula-03": [
+    "Do desenho à generalização",
+    "Num padrão que se repete, blocos inteiros não mudam nada. Quem decide é o resto da divisão da posição pelo tamanho do bloco.",
+    "Façam fileiras com 2, 5 e 8 peças. Quantas teria a décima mantendo o mesmo aumento?"
+  ],
+  "visionario-aula-04": [
+    "Razões, proporcionalidade e situações que não são proporcionais",
+    "Duas medidas são proporcionais quando a razão entre elas não muda, y = k × x. Crescer junto não basta. E, se os comprimentos crescem k vezes, a área cresce k² vezes.",
+    "Se uma receita para dois leva três ovos, quantos são necessários para seis?"
+  ],
+  "visionario-aula-05": [
+    "Fatores, primos, representações e relações",
+    "Dois ciclos se encontram nos múltiplos comuns. O primeiro encontro é o MMC, o mínimo múltiplo comum, e a decomposição em primos chega direto a ele.",
+    "Escrevam 36 como produto de primos. Que pares de fatores formam 36?"
+  ],
+  "visionario-aula-06": [
+    "Equações, restrições e soluções que precisam voltar ao início",
+    "Resolver a equação dá candidatos. Só é solução o candidato que volta ao enunciado e cumpre o que ele pede, ser inteiro, não ser negativo, conferir na conta original.",
+    "Dois números têm soma 11 e produto 24. Como verificar as possibilidades?"
+  ],
+  "visionario-aula-07": [
+    "Ligar tabelas, expressões e gráficos",
+    "Uma função dá uma única saída para cada entrada x. Tabela, fórmula e gráfico contam a mesma regra, e cada um deixa ver uma coisa.",
+    "Desenhem o custo de uma viagem com taxa inicial e valor por quilômetro. Onde a linha começa?"
+  ],
+  "visionario-aula-08": [
+    "Estrutura algébrica para economizar contas",
+    "O resto da divisão de um polinômio P(x) por x − a é P(a). Em vez de fazer a divisão, basta trocar x por a.",
+    "Desenhem um quadrado de lado x mais 1 e separem as partes. Qual é a soma das áreas?"
+  ],
+  "visionario-aula-09": [
+    "Sequências definidas pelo próximo passo",
+    "Numa recorrência, cada termo sai dos anteriores. A regra sozinha não basta, é preciso dizer também com que valores a sequência começa.",
+    "Comecem em 2, dobrem e somem 1 a cada rodada. Quais são os três termos seguintes?"
+  ],
+  "visionario-aula-10": [
+    "Passar de exemplos para uma prova",
+    "Exemplos sugerem, não provam. Na prova por indução, a base mostra que a afirmação começa certa e o passo mostra que ela passa de um número para o seguinte.",
+    "Montem uma fila de dominós. O que é preciso garantir sobre a primeira peça e cada par de vizinhas?"
+  ],
+  "visionario-aula-11": [
+    "Ordem, repetição e restrições",
+    "Quando os escolhidos têm o mesmo papel, a conta com ordem repete cada escolha. Conte com ordem e divida pelo número de repetições.",
+    "Quantos códigos de dois lugares podem ser feitos com 1, 2 e 3? E sem repetir?"
+  ],
+  "visionario-aula-12": [
+    "Contagem em etapas e por casos",
+    "Escolhas em etapas se multiplicam quando a segunda tem sempre o mesmo número de opções. Se esse número muda, separe em casos e some.",
+    "Listem os números de dois algarismos feitos com 1, 2 e 3 agrupando pela dezena."
+  ],
+  "visionario-aula-13": [
+    "Garantir exige olhar o pior caso",
+    "Garantir é valer em qualquer distribuição, e não só na que aconteceu. Imagine o pior caso, encha todas as caixas sem chegar à meta e some mais um.",
+    "Tentem guardar sete meias em seis caixas sem repetir caixa. Por que não dá?"
+  ],
+  "visionario-aula-14": [
+    "Relações geométricas que explicam a figura",
+    "As diagonais que saem de um canto cortam um polígono convexo de n lados em n − 2 triângulos. Cada triângulo soma 180°, e não é preciso medir nada.",
+    "Tracem uma diagonal num retângulo. Como comparar os dois triângulos formados?"
+  ],
+  "visionario-aula-15": [
+    "Mesma forma, medidas que mudam por fatores",
+    "Figuras semelhantes têm a mesma forma, todos os lados crescem pelo mesmo fator k. Os comprimentos crescem k vezes, e a área, k² vezes.",
+    "Dobrem a largura e a altura de um retângulo. O que acontece com a área?"
+  ],
+  "visionario-aula-16": [
+    "Distâncias com triângulos retângulos",
+    "Num triângulo com ângulo reto, a hipotenusa fica de frente para ele, e os outros dois lados são os catetos. Vale a² + b² = c², com c na hipotenusa.",
+    "Desenhem um canto com lados de três e quatro quadrados. Quanto mede a diagonal?"
+  ],
+  "visionario-aula-17": [
+    "Escolher coordenadas para revelar relações",
+    "Com coordenadas, cada ponto vira um par de números, quanto andar para o lado e quanto subir. A distância em linha reta sai por Pitágoras.",
+    "Marquem os cantos de um retângulo e calculem o ponto médio das diagonais."
+  ],
+  "visionario-aula-18": [
+    "Construções, vistas, planificações e volume",
+    "O volume do prisma é a área da base vezes a altura. O da pirâmide com a mesma base e a mesma altura é um terço disso.",
+    "Montem uma escada de blocos e desenhem duas vistas. Qual mostra melhor a altura?"
+  ],
+  "visionario-aula-19": [
+    "Relacionar ângulos e medidas",
+    "Num triângulo retângulo, o seno de um ângulo agudo é o cateto oposto dividido pela hipotenusa. Ele mede o ângulo, e não o tamanho da figura.",
+    "Desenhem uma rampa mais inclinada e outra mais suave. Como comparar o ângulo com o chão?"
+  ],
+  "visionario-aula-20": [
+    "Dependência, condicionamento e equiprobabilidade",
+    "Contar casos só funciona quando todos têm a mesma chance. E, para multiplicar chances, é preciso saber se um resultado muda o outro.",
+    "Usem cartões de 1 a 10. Se o número sorteado é par, qual a chance de ser maior que 6?"
+  ],
+  "visionario-aula-21": [
+    "Argumentos com quantificadores e conectivos",
+    "Uma frase com para todo cai com um único contraexemplo. E “se p, então q” não garante a volta, “se q, então p”.",
+    "Testem a frase “todo múltiplo de três é ímpar”. Qual número resolve a dúvida?"
+  ],
+  "visionario-aula-22": [
+    "O que uma transformação não consegue mudar",
+    "Invariante é o que nenhuma jogada permitida muda. Se ele vale uma coisa no começo e outra no alvo, nenhuma sequência de jogadas chega lá.",
+    "Comecem com seis fichas e acrescentem sempre duas. Por que o total nunca será nove?"
+  ],
+  "visionario-aula-23": [
+    "Escrever para que outra pessoa possa conferir",
+    "Uma boa prova dá nome às coisas, faz a conta para um caso qualquer e termina na conclusão pedida. Quem lê confere cada linha, sem adivinhar nada.",
+    "Expliquem por escrito uma solução sem mostrar a conta original. Outra pessoa consegue refazê-la?"
+  ],
+  "visionario-aula-24": [
+    "Equações funcionais, escolhas que revelam a regra",
+    "Uma equação funcional diz como a função se comporta, sem dar a fórmula. Bons valores de x e y revelam a regra, e a prova mostra para que números ela vale.",
+    "Se a soma das entradas vira soma das saídas, o que precisa acontecer com a entrada zero?"
+  ],
+  "visionario-aula-25": [
+    "Retas, planos e distâncias em três dimensões",
+    "No espaço, um ponto tem três coordenadas, x, y e z. Para achar onde uma reta fura um plano, troque x, y e z pelos valores da reta, sobra uma conta só em t.",
+    "Escolham duas arestas de uma caixa que não se cruzam nem são paralelas. Elas estão no mesmo plano?"
+  ],
+  "visionario-aula-26": [
+    "Área e volume nos sólidos usuais",
+    "A pirâmide ocupa um terço do prisma de mesma base e mesma altura, V = A_b × h ÷ 3. A altura h é medida em pé, perpendicular à base de área A_b.",
+    "Dobrem todas as arestas de um cubo de papel. Por qual fator mudam a área e o volume?"
+  ],
+  "visionario-aula-27": [
+    "Códigos e números escondidos",
+    "Para achar um número escondido, faça a mesma operação nos dois lados da igualdade até ele ficar sozinho. Depois confira o valor em todas as pistas.",
+    "Escrevam estrela mais estrela igual a 14. Quanto vale estrela mais três?"
+  ],
+  "visionario-aula-28": [
+    "Média, mediana e conclusões sustentadas pelos dados",
+    "A média reparte o total por igual. A mediana é o valor do meio, com os dados em ordem. Um valor muito distante puxa a média e pode não mexer na mediana.",
+    "Ordenem 1, 2, 3, 4 e 30. Qual medida representa melhor o centro desse grupo?"
+  ],
+  "visionario-aula-29": [
+    "Sinais, frações e operações com significado",
+    "Com a soma S e a diferença D de dois números, dá para achar os dois. O maior é (S + D)/(2), e o menor é (S − D)/(2). O desenho em barras mostra por quê.",
+    "Usem uma reta numérica e partam de menos um. Onde chegam ao somar metade?"
+  ],
+  "visionario-aula-30": [
+    "Conjuntos que se sobrepõem",
+    "Quem está nos dois grupos é contado duas vezes quando você soma os totais. Por isso, some os dois grupos e tire uma vez quem está nos dois.",
+    "Façam listas de objetos vermelhos e de objetos redondos. O que aparece nas duas?"
+  ],
+  "visionario-aula-31": [
+    "Duas condições precisam valer ao mesmo tempo",
+    "Num sistema, o mesmo par de números precisa servir nas duas equações. Subtrair uma equação da outra mantém a igualdade e pode fazer uma letra sumir.",
+    "Dois números somam dez e a diferença é quatro. Qual par atende às duas condições?"
+  ],
+  "visionario-aula-32": [
+    "Seguir, desfazer e explicar um procedimento",
+    "Para achar o que entrou numa máquina, desfaça os passos do último para o primeiro, cada um com a operação contrária. Depois rode a ida e confira.",
+    "Inventem uma regra de dois passos e descubram como voltar ao início pelo caminho inverso."
+  ],
+  "visionario-aula-33": [
+    "Quando objetos iguais mudam a contagem",
+    "Com objetos iguais, só importa quantos ficam em cada caixa. Uma fila com barras entre as caixas troca essa contagem por outra, escolher lugares.",
+    "Organizem as letras de OVO em todas as ordens distintas. Quantas existem?"
+  ],
+  "visionario-aula-34": [
+    "Raízes, estimativas e operações que preservam o valor",
+    "A raiz quadrada de n é o número não negativo que, ao quadrado, dá n, o lado do quadrado de área n. Os quadrados vizinhos dizem entre quais inteiros ela fica.",
+    "Entre quais inteiros está a raiz quadrada de 30? Confiram pelos quadrados vizinhos."
+  ],
+  "visionario-aula-35": [
+    "Escolher e conferir as quatro operações",
+    "Dividir para guardar deixa um resto. Se a sobra também precisa de lugar, conte mais um grupo. O resto é sempre menor que o divisor.",
+    "Inventem uma história com oito e quatro que peça divisão e outra que peça soma."
+  ],
+  "visionario-aula-36": [
+    "Comprimento, massa e capacidade, a unidade importa",
+    "Uma medida é um número vezes uma unidade. Antes de comparar, somar ou subtrair, escreva tudo na mesma unidade.",
+    "Escolham entre litro, quilo e metro para descrever uma garrafa, uma fruta e uma fita."
+  ],
+  "visionario-aula-37": [
+    "Semanas, meses e intervalos de tempo",
+    "Semanas inteiras não mudam o dia da semana, divida os dias por 7 e ande só o resto. No relógio é igual, com 60 minutos no lugar de 7 dias.",
+    "Marquem uma quarta-feira e avancem dez dias. Em que dia da semana vão parar?"
+  ],
+  "visionario-aula-38": [
+    "Como saber que não existe uma escolha melhor",
+    "Achar um caso bom não prova que ele é o melhor. Para provar, faça a lista completa ou mostre um limite que nenhum caso ultrapassa.",
+    "Montem o maior número com 2, 7 e 4 sem repetir. Por que o primeiro lugar importa?"
+  ],
+  "visionario-aula-39": [
+    "Somar e subtrair entendendo as trocas",
+    "Trocar 1 milhar por 10 centenas muda a escrita do número, e não o valor. A troca desce uma ordem por vez, até chegar onde falta.",
+    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+  ],
+  "visionario-aula-40": [
+    "Multiplicação pela decomposição dos fatores",
+    "Corte cada fator em dezenas e unidades. O retângulo vira quatro pedaços, e o produto é a soma das quatro áreas.",
+    "Calculem 7 vezes 13 como 7 vezes 10 mais 7 vezes 3. Como desenhar os dois grupos?"
+  ],
+  "visionario-aula-41": [
+    "Dividir em etapas e interpretar o resto",
+    "Dividir a por b é escrever a = b × q + r, com o resto r de 0 até b − 1. Os grupos podem sair em etapas, o resultado é o mesmo.",
+    "Separem 17 peças em grupos de cinco. Como conferir o resultado por multiplicação?"
+  ],
+  "visionario-aula-42": [
+    "Somar linhas, colunas e diagonais sem tentar às cegas",
+    "No quadrado mágico 3 por 3, as linhas, as colunas e as duas diagonais têm a mesma soma. Dá para achar a soma e o centro antes de começar.",
+    "Desenhem três casas de uma linha que deve somar 15. Se duas têm 8 e 1, quanto falta?"
+  ]
+}

@@ -317,7 +317,9 @@ function ExplainedAnswer({
 export function ActivityAssessmentReportView({
   report,
   grading,
+  questionCards = false,
 }: {
+  questionCards?: boolean
   report: ActivityAssessmentReport
   /** Só na área do responsável: marcar a nota do item c. */
   grading?: AssessmentGrading
@@ -546,113 +548,171 @@ export function ActivityAssessmentReportView({
           <p className="text-sm text-muted-foreground">{ASSESSMENT_TIMING_NOTE}</p>
         </section>
       ) : null}
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-sm">
-          <caption className="sr-only">Questão por questão</caption>
-          <thead>
-            <tr className="text-left text-muted-foreground">
-              <th scope="col" className="p-2">
-                Nº
-              </th>
-              <th scope="col" className="p-2">
-                Tema
-              </th>
-              <th scope="col" className="p-2">
-                Resposta
-              </th>
-              <th scope="col" className="p-2">
-                <span aria-hidden="true">✓/✗</span>
-                <span className="sr-only">Resultado</span>
-              </th>
-              <th scope="col" className="p-2">
-                O erro indica
-              </th>
-              {processo ? (
+      {questionCards ? (
+        <section aria-label="Questão por questão">
+          <h4 className="mb-2 font-extrabold">Questão por questão</h4>
+          {report.questions.map((q) => (
+            <details key={q.number} className="border-border border-t py-1">
+              <summary className="min-h-11 cursor-pointer py-2 text-sm font-bold">
+                {q.number}. {q.theme}
+                <span className="ml-2 inline-block text-xs text-muted-foreground">
+                  {q.outcome === 'correct'
+                    ? 'Acertou'
+                    : q.outcome === 'blank'
+                      ? 'Em branco'
+                      : q.outcome === 'recorded'
+                        ? 'Registrada'
+                        : 'Para rever'}
+                </span>
+              </summary>
+              <div className="space-y-2 pb-3 text-sm">
+                {q.lesson !== null ? <p>Aula {two(q.lesson)}</p> : null}
+                <p className="rounded-xl bg-muted p-3">
+                  <strong className="block">Resposta</strong>
+                  {q.answer
+                    ? [q.answer.letter, q.answer.text].filter(Boolean).join(' · ')
+                    : 'Ficou em branco.'}
+                </p>
+                {q.correctLetter ? (
+                  <p>
+                    <strong>Alternativa correta</strong> · {q.correctLetter}
+                  </p>
+                ) : null}
+                {q.grade !== null ? <p>Nota · {q.grade}</p> : null}
+                {q.errorKind ? <p>{ACTIVITY_ERROR_KIND_LABELS[q.errorKind]}</p> : null}
+                {q.errorHint ? <p>{q.errorHint}</p> : null}
+                {q.flagged && !arquiteto ? <p>Marcada para revisar.</p> : null}
+                {processo ? (
+                  <p>
+                    {visionario
+                      ? comoFez(q, metodos)
+                      : q.checkMethod
+                        ? metodos[q.checkMethod]
+                        : q.flagged
+                          ? 'Ficou de verificar.'
+                          : null}
+                    {!visionario && q.struckCorrect ? ' Riscou a alternativa correta.' : null}
+                  </p>
+                ) : null}
+                {colunasDeTempo && q.activeSeconds !== null ? (
+                  <p>Tempo na questão · {questionTime(q.activeSeconds)}</p>
+                ) : null}
+                {colunasDeTempo && q.readAloud !== null ? (
+                  <p>Leituras em voz alta · {q.readAloud}</p>
+                ) : null}
+              </div>
+            </details>
+          ))}
+        </section>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-sm">
+            <caption className="sr-only">Questão por questão</caption>
+            <thead>
+              <tr className="text-left text-muted-foreground">
                 <th scope="col" className="p-2">
-                  {visionario ? 'Como fez' : 'Conferiu por'}
+                  Nº
                 </th>
-              ) : null}
-              {colunasDeTempo ? (
-                <>
-                  <th scope="col" className="p-2">
-                    Tempo
-                  </th>
-                  <th scope="col" className="p-2">
-                    Ouviu
-                  </th>
-                </>
-              ) : null}
-            </tr>
-          </thead>
-          <tbody>
-            {report.questions.map((question) => (
-              <tr key={question.number} className="border-t border-border align-top">
-                <th scope="row" className="p-2 text-left font-bold">
-                  {question.number}
+                <th scope="col" className="p-2">
+                  Tema
                 </th>
-                <td className="p-2">
-                  {question.theme}
-                  {question.lesson !== null ? (
-                    <span className="text-xs text-muted-foreground">
-                      {' '}
-                      · aula {two(question.lesson)}
-                    </span>
-                  ) : null}
-                  {question.flagged && !arquiteto ? (
-                    <span className="text-muted-foreground"> · marcada para revisar</span>
-                  ) : null}
-                </td>
-                <td className="p-2">
-                  {question.answer
-                    ? question.answer.letter
-                      ? `${question.answer.letter} · ${question.answer.text}`
-                      : question.answer.text
-                    : 'em branco'}
-                </td>
-                <td className="p-2">
-                  <Mark question={question} />
-                </td>
-                <td className="p-2 text-muted-foreground">
-                  {question.errorKind ? (
-                    <strong className="text-foreground">
-                      {ACTIVITY_ERROR_KIND_LABELS[question.errorKind]}.{' '}
-                    </strong>
-                  ) : null}
-                  {question.errorHint ?? ''}
-                </td>
-                {processo && visionario ? (
-                  <td className="p-2 text-muted-foreground">{comoFez(question, metodos)}</td>
-                ) : processo ? (
-                  <td className="p-2">
-                    {question.checkMethod
-                      ? metodos[question.checkMethod]
-                      : question.flagged
-                        ? 'ficou de verificar'
-                        : ''}
-                    {question.struckCorrect ? (
-                      <span className="block text-xs text-muted-foreground">riscou a certa</span>
-                    ) : null}
-                  </td>
+                <th scope="col" className="p-2">
+                  Resposta
+                </th>
+                <th scope="col" className="p-2">
+                  <span aria-hidden="true">✓/✗</span>
+                  <span className="sr-only">Resultado</span>
+                </th>
+                <th scope="col" className="p-2">
+                  O erro indica
+                </th>
+                {processo ? (
+                  <th scope="col" className="p-2">
+                    {visionario ? 'Como fez' : 'Conferiu por'}
+                  </th>
                 ) : null}
                 {colunasDeTempo ? (
                   <>
-                    <td className="whitespace-nowrap p-2">
-                      {question.activeSeconds === null ? (
-                        <NotMeasured />
-                      ) : (
-                        questionTime(question.activeSeconds)
-                      )}
-                    </td>
-                    <td className="whitespace-nowrap p-2">
-                      <ReadAloud times={question.readAloud} />
-                    </td>
+                    <th scope="col" className="p-2">
+                      Tempo
+                    </th>
+                    <th scope="col" className="p-2">
+                      Ouviu
+                    </th>
                   </>
                 ) : null}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {report.questions.map((question) => (
+                <tr key={question.number} className="border-t border-border align-top">
+                  <th scope="row" className="p-2 text-left font-bold">
+                    {question.number}
+                  </th>
+                  <td className="p-2">
+                    {question.theme}
+                    {question.lesson !== null ? (
+                      <span className="text-xs text-muted-foreground">
+                        {' '}
+                        · aula {two(question.lesson)}
+                      </span>
+                    ) : null}
+                    {question.flagged && !arquiteto ? (
+                      <span className="text-muted-foreground"> · marcada para revisar</span>
+                    ) : null}
+                  </td>
+                  <td className="p-2">
+                    {question.answer
+                      ? question.answer.letter
+                        ? `${question.answer.letter} · ${question.answer.text}`
+                        : question.answer.text
+                      : 'em branco'}
+                  </td>
+                  <td className="p-2">
+                    <Mark question={question} />
+                  </td>
+                  <td className="p-2 text-muted-foreground">
+                    {question.errorKind ? (
+                      <strong className="text-foreground">
+                        {ACTIVITY_ERROR_KIND_LABELS[question.errorKind]}.{' '}
+                      </strong>
+                    ) : null}
+                    {question.errorHint ?? ''}
+                  </td>
+                  {processo && visionario ? (
+                    <td className="p-2 text-muted-foreground">{comoFez(question, metodos)}</td>
+                  ) : processo ? (
+                    <td className="p-2">
+                      {question.checkMethod
+                        ? metodos[question.checkMethod]
+                        : question.flagged
+                          ? 'ficou de verificar'
+                          : ''}
+                      {question.struckCorrect ? (
+                        <span className="block text-xs text-muted-foreground">riscou a certa</span>
+                      ) : null}
+                    </td>
+                  ) : null}
+                  {colunasDeTempo ? (
+                    <>
+                      <td className="whitespace-nowrap p-2">
+                        {question.activeSeconds === null ? (
+                          <NotMeasured />
+                        ) : (
+                          questionTime(question.activeSeconds)
+                        )}
+                      </td>
+                      <td className="whitespace-nowrap p-2">
+                        <ReadAloud times={question.readAloud} />
+                      </td>
+                    </>
+                  ) : null}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
       {explained.length ? (
         <section aria-label="Itens explicados" className="flex flex-col gap-2">
           <h5 className="font-semibold">Itens explicados</h5>
