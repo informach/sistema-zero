@@ -1,4 +1,5 @@
 import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
+import { errorLogFields } from '../../infrastructure/observability/error-fields'
 import type { TrustedNodeRoute } from '../../infrastructure/presence/node-registry'
 
 /** Uma sala aberta neste processo, como a drenagem precisa. */
@@ -146,7 +147,7 @@ export class NodeDrainService {
         peers = await this.deps.peers()
       } catch (error) {
         log('node.drain_peers_unavailable', {
-          name: error instanceof Error ? error.name : 'unknown',
+          ...errorLogFields(error),
         })
       }
       for (const room of initial) {
@@ -175,7 +176,7 @@ export class NodeDrainService {
             log('node.drain_handoff_failed', {
               roomId: room.roomId,
               node: peer.node,
-              name: error instanceof Error ? error.name : 'unknown',
+              ...errorLogFields(error),
               ...(error instanceof HandOffRefused
                 ? { status: error.status, code: error.code }
                 : {}),

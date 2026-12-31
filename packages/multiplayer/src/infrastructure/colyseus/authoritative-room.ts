@@ -41,6 +41,7 @@ import {
 import type { PublicationVisibilityVerdict } from '../../domain/ports/publication-visibility.port'
 import { RoomKernelError } from '../../domain/ports/room-kernel.port'
 import { RoomRefusal } from '../../domain/room-refusal'
+import { errorLogFields } from '../observability/error-fields'
 import type { SocketAdmission } from '../socket/socket-admission'
 import { ConnectionBudget, RoomOutputBudget } from './connection-budget'
 import { type FixedRateTicker, startFixedRateTicker } from './fixed-rate-ticker'
@@ -383,8 +384,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       try {
         return await this.#admit(client, options, context)
       } catch (error) {
-        if (!(error instanceof RoomRefusal))
-          log('room.join_failed', { name: error instanceof Error ? error.name : 'unknown' })
+        if (!(error instanceof RoomRefusal)) log('room.join_failed', { ...errorLogFields(error) })
         throw new ServerError(ROOM_JOIN_REFUSED_CODE, refusalOf(error))
       }
     }
@@ -550,7 +550,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
           log('room.seat_write_failed', {
             roomId: this.roomId,
             kind: write.kind,
-            name: error instanceof Error ? error.name : 'unknown',
+            ...errorLogFields(error),
           })
           this.#pendingWrites.push(write)
           this.#waiting = true
@@ -623,7 +623,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       } catch (error) {
         log('room.sweep_failed', {
           roomId: this.roomId,
-          name: error instanceof Error ? error.name : 'unknown',
+          ...errorLogFields(error),
         })
       } finally {
         this.#sweeping = false
@@ -807,7 +807,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       } catch (error) {
         log('room.checkpoint_failed', {
           roomId: this.roomId,
-          name: error instanceof Error ? error.name : 'unknown',
+          ...errorLogFields(error),
         })
       }
     }
@@ -843,7 +843,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
           this.#lastCheckpointSeq = previous
         log('room.checkpoint_failed', {
           roomId: this.roomId,
-          name: error instanceof Error ? error.name : 'unknown',
+          ...errorLogFields(error),
         })
       }
     }
@@ -868,7 +868,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         } catch (error) {
           log('room.journal_failed', {
             roomId: this.roomId,
-            name: error instanceof Error ? error.name : 'unknown',
+            ...errorLogFields(error),
           })
           return false
         }
@@ -931,7 +931,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       } catch (error) {
         log('room.journal_failed', {
           roomId: this.roomId,
-          name: error instanceof Error ? error.name : 'unknown',
+          ...errorLogFields(error),
         })
       } finally {
         this.#flushing = false
@@ -1108,7 +1108,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         this.#lease.failed()
         log('room.lease_renew_failed', {
           roomId: this.roomId,
-          name: error instanceof Error ? error.name : 'unknown',
+          ...errorLogFields(error),
         })
         owned = this.#lease.fresh(now())
       }
@@ -1256,7 +1256,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       } catch (error) {
         log('room.kernel_recovery_failed', {
           roomId: this.roomId,
-          name: error instanceof Error ? error.name : 'unknown',
+          ...errorLogFields(error),
           reason: (error as { reason?: unknown }).reason ?? null,
         })
         await this.#fail('SERVICE_UNAVAILABLE')
@@ -1389,7 +1389,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       } catch (error) {
         log('room.host_transfer_failed', {
           roomId: this.roomId,
-          name: error instanceof Error ? error.name : 'unknown',
+          ...errorLogFields(error),
         })
       } finally {
         this.#handingOver = false
@@ -1419,7 +1419,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       } catch (error) {
         log('room.hostless_write_failed', {
           roomId: this.roomId,
-          name: error instanceof Error ? error.name : 'unknown',
+          ...errorLogFields(error),
         })
       } finally {
         this.#storingHostless = false
@@ -1541,7 +1541,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
             .catch((error) =>
               log('room.close_failed', {
                 roomId: this.roomId,
-                name: error instanceof Error ? error.name : 'unknown',
+                ...errorLogFields(error),
               }),
             )
       }
@@ -1579,7 +1579,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
           await this.#writeHostless(runtime).catch((error) =>
             log('room.hostless_write_failed', {
               roomId: this.roomId,
-              name: error instanceof Error ? error.name : 'unknown',
+              ...errorLogFields(error),
             }),
           )
         await runtime.durability.commit()
@@ -1588,14 +1588,14 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         } catch (error) {
           log('room.transfer_checkpoint_failed', {
             roomId: this.roomId,
-            name: error instanceof Error ? error.name : 'unknown',
+            ...errorLogFields(error),
           })
         }
         released = await deps.store.release(runtime.opened.roomId, runtime.opened.generation)
       } catch (error) {
         log('room.transfer_failed', {
           roomId: this.roomId,
-          name: error instanceof Error ? error.name : 'unknown',
+          ...errorLogFields(error),
         })
       }
       await runtime.authority.dispose()

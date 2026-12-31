@@ -30,6 +30,7 @@ import clipes from './apresentacao/clipes.json'
 import { maosDaCanoa } from './apresentacao/remada'
 import { medirSola } from './apresentacao/sola'
 import { ALTURA_AVATAR } from './motor'
+import { recursosDoAvatar } from './recursos/vida-avatar'
 
 /** Montagem fora do Canvas React. Usa o mesmo catálogo, esqueleto, textura e peças do perfil.
  * A ilha continua disponível com o avatar inicial enquanto as peças estão em trânsito. */
@@ -38,10 +39,8 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
   const slots = withBaseBottom(catalogo, avatarDoPack(avatar.slots))
   const loader = new GLTFLoader()
   const ler = (f: string) => loader.loadAsync(avatarFileUrl(f))
-  const liberar: Array<() => void> = []
-  function soltar() {
-    for (const limpar of liberar.splice(0)) limpar()
-  }
+  signal.throwIfAborted()
+  const vida = recursosDoAvatar(signal)
   try {
     const [base, animacoes, texturas, modelos] = await Promise.all([
       ler(catalogo.base.skeleton.file),
@@ -51,7 +50,7 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
           const t = await new TextureLoader().loadAsync(avatarFileUrl(file))
           t.flipY = false
           t.colorSpace = SRGBColorSpace
-          liberar.push(() => t.dispose())
+          vida.registrar(() => t.dispose())
           return [id, t] as const
         }),
       ),
@@ -71,6 +70,7 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
     const mapas = new Map(texturas)
     for (const { encaixe, scene } of modelos) {
       const ossos = ossosComOsDoObjeto(scene, rig.ossos, (n) => n.startsWith('Roda_'))
+      vida.registrar(() => ossos.soltar())
       const modelo = prepararPecaDoPack(
         scene,
         ossos.ossos,
@@ -78,10 +78,7 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
         undefined,
         camadaDoEncaixe(encaixe),
       )
-      liberar.push(
-        () => modelo.soltar(),
-        () => ossos.soltar(),
-      )
+      vida.registrar(() => modelo.soltar())
       if (modelo.faltando.length) throw Error('Peça incompatível com o esqueleto')
       for (const parte of modelo.pecas) {
         const mesh = new SkinnedMesh(parte.geometry, parte.material)
@@ -93,9 +90,9 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
         corpo.add(mesh)
       }
     }
-    return animarCorpo(corpo, rig, animacoes, liberar, soltar, signal)
+    return animarCorpo(corpo, rig, animacoes, vida)
   } catch (e) {
-    soltar()
+    vida.soltar()
     throw e
   }
 }
@@ -123,22 +120,18 @@ export async function vestirReserva(dados: string, signal: AbortSignal) {
       for (const m of Array.isArray(o.material) ? o.material : [o.material]) recursos.add(m)
     }
   })
-  const liberar: Array<() => void> = [
-    () => {
-      for (const r of recursos) r.dispose()
-      recursos.clear()
-    },
-  ]
-  function soltar() {
-    for (const limpar of liberar.splice(0)) limpar()
-  }
+  const vida = recursosDoAvatar(signal)
+  vida.registrar(() => {
+    for (const r of recursos) r.dispose()
+    recursos.clear()
+  })
   try {
     signal.throwIfAborted()
-    const animado = animarCorpo(corpo, { cena: glb.scene, ossos }, glb, liberar, soltar, signal)
+    const animado = animarCorpo(corpo, { cena: glb.scene, ossos }, glb, vida)
     animado.grupo.userData.reserva = true
     return animado
   } catch (e) {
-    soltar()
+    vida.soltar()
     throw e
   }
 }
@@ -146,9 +139,7 @@ function animarCorpo(
   corpo: Group,
   rig: { cena: Object3D; ossos: ReadonlyMap<string, Object3D> },
   animacoes: { animations: AnimationClip[] },
-  liberar: Array<() => void>,
-  soltar: () => void,
-  signal: AbortSignal,
+  vida: ReturnType<typeof recursosDoAvatar>,
 ) {
   const mixer = new AnimationMixer(rig.cena)
   const acoes = new Map<string, AnimationAction>()
@@ -189,10 +180,9 @@ function animarCorpo(
     eixo = new Vector3()
   corpo.position.y = -caixa.min.y
   grupo.scale.setScalar(ALTURA_AVATAR / altura)
-  liberar.push(() => mixer.stopAllAction())
-  signal.addEventListener('abort', soltar, { once: true })
+  vida.registrar(() => mixer.stopAllAction())
   return {
-    soltar,
+    soltar: vida.soltar,
     grupo,
     maos,
     subirDegraus(passos: number, sentido: 1 | -1, aproximacao: number) {
