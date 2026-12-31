@@ -4,7 +4,9 @@ import {
   ActivityMeasurementReportSchema,
   LearnerLibraryPageSchema,
 } from '@sistemazero/core/activity-attempts'
+import type { PgTransactionConfig } from 'drizzle-orm/pg-core'
 import { DrizzleActivityLibraryRepository } from '../../src/infrastructure/persistence/drizzle/activity-library.repository'
+import type { Database } from '../../src/infrastructure/persistence/drizzle/db'
 import { activityMeasurements } from '../../src/infrastructure/persistence/drizzle/schema'
 import {
   type ActivityPlayerHarness,
@@ -175,6 +177,53 @@ describe.skipIf(!accessRightsDatabaseUrl)('medição agregada do Jogo de Treino'
       `/members/admin/library-activities/${published.activity.revision.activityId}/measurements`,
     )
     expect(refused.status).toBe(403)
+  })
+
+  test('COMMIT confirmado depois da janela: valida de novo e soma uma única vez', async () => {
+    h.setNow(new Date())
+    const kid = h.child()
+    const id = await attemptFor(kid)
+    const sql = h.database.connection.sql
+    const total = async () =>
+      Number(
+        (
+          await sql`select coalesce(sum(seconds),0)::text as n from members.activity_measurements`
+        )[0]?.n,
+      )
+    const before = await total()
+    const original = h.db.transaction.bind(h.db)
+    let delayed = false
+    type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+    const afterTransaction = async <T>(
+      work: (tx: Tx) => Promise<T>,
+      config?: PgTransactionConfig,
+    ): Promise<T> => {
+      const result = await original(work, config)
+      // Só avançar o relógio depois de outra conexão enxergar a soma confirmada.
+      if (!delayed && (await total()) > before) {
+        delayed = true
+        h.setNow(new Date(h.now().getTime() + 2100))
+      }
+      return result
+    }
+    const observer = spyOn(h.db, 'transaction').mockImplementation(afterTransaction)
+    try {
+      const response = await h.call(
+        h.studentHeaders(kid),
+        'POST',
+        `/members/activity-attempts/${id}/measurements`,
+        {
+          items: [{ kind: 'time', afterCompletion: false, stepId: projectStep, seconds: 7 }],
+        },
+      )
+      expect(delayed).toBe(true)
+      expect(await total()).toBe(before + 7)
+      expect(response.status).toBe(200)
+      expect(response.body).toEqual({ recorded: 1 })
+    } finally {
+      observer.mockRestore()
+      h.setNow(new Date())
+    }
   })
 
   for (const timing of ['before_insert', 'deferred_insert'] as const) {

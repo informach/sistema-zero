@@ -10,6 +10,7 @@ import {
   ActivityAccessDeniedError,
   ActivityRevisionWithdrawnError,
 } from '../../../domain/activity-library/errors'
+import { MeasurementConfirmationExpiredError } from '../../../domain/activity-measurements/confirmation'
 import type {
   ActivityMeasurementCounter,
   ActivityMeasurementView,
@@ -138,9 +139,9 @@ export class DrizzleActivityMeasurementRepository implements ActivityMeasurement
           if (!window?.current) throw new LearningIdentityUnavailableError()
           learner.assertCurrent()
         },
+        () => new MeasurementConfirmationExpiredError(),
       ),
     )
-    learner.assertCurrent()
   }
 
   async report(activityId: string, since: string): Promise<readonly ActivityMeasurementRow[]> {
