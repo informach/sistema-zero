@@ -382,7 +382,7 @@ async function conferirAcervo(p: Page, crianca: string, tudo: boolean) {
       let acao = false
       if (app === 'digitacao') {
         const frase = await alvo.locator('.kz-dig-frase').first().getAttribute('aria-label')
-        if (frase && /^[a-z]$/i.test(frase[0]!)) {
+        if (frase && /^[a-z0-9]$/i.test(frase[0]!)) {
           await alvo.focus()
           await p.keyboard.type(frase[0]!)
           await alvo.locator('.kz-dig-letra[data-estado=feita]').first().waitFor({ timeout: 3000 })
@@ -394,6 +394,14 @@ async function conferirAcervo(p: Page, crianca: string, tudo: boolean) {
           await opcao.click()
           await alvo.locator('button[aria-pressed=true]').first().waitFor({ timeout: 3500 })
           acao = true
+        } else {
+          const b = alvo.locator('button.kz-escolha:enabled,button.kz-quadrado:enabled').first()
+          if (await b.isVisible()) {
+            const before = await alvo.innerText()
+            await b.click()
+            await p.waitForTimeout(300)
+            acao = (await alvo.innerText()) !== before
+          }
         }
       }
       registrar('demonstracao', { n, app, faixa, acao })
@@ -418,6 +426,16 @@ test('Family autenticado', async ({ browser }) => {
     p.setDefaultTimeout(12000)
     let erros = 0
     p.on('pageerror', () => erros++)
+    const repetidas = new Set<string>()
+    p.on('request', (r) => {
+      if (r.method() === 'POST' && new URL(r.url()).pathname.endsWith('/demonstracoes')) {
+        const corpo = r.postData()
+        if (corpo) {
+          if (repetidas.has(corpo)) registrar('mesma operação', { equipe })
+          repetidas.add(corpo)
+        }
+      }
+    })
     p.on('response', async (r) => {
       const path = new URL(r.url()).pathname
       if (
