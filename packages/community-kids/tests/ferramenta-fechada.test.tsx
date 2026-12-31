@@ -46,6 +46,9 @@ describe('fora do acesso da conta', () => {
         expect(screen.getByRole('heading', { name: /não está disponível agora/ })).toBeTruthy()
         for (const link of screen.getAllByRole('link', { name: 'Voltar para Criar' }))
           expect(link.getAttribute('href')).toBe('/criar')
+        expect(container.querySelector('.kz-foto img')?.getAttribute('src')).toBe(
+          `/ilustra/ferramentas/${ferramenta}.webp`,
+        )
         expect(externo()).toBeNull()
         expect(container.textContent).not.toMatch(
           /assinatura|R\$|Comunidade|comprar|tudo liberado/i,

@@ -17,6 +17,7 @@ import { BookOpen, ChevronRight, Cloud, Flag, Lock, Route } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import type { FerramentaDoCriar } from '@/lib/ferramentas-do-criar'
+import { CenaDaFerramenta } from '../cena-da-ferramenta'
 import { useFaixa } from '../moldura/faixa'
 import { PedirAjuda } from '../moldura/pedir-ajuda'
 import { ToolArt } from '../tool-art'
@@ -58,7 +59,7 @@ function EscolhaPequena({ escolha, faisca }: { escolha: Escolha; faisca: boolean
         faisca ? (
           <ToolArt tool={escolha.id} />
         ) : (
-          <img src={`/ilustra/explorador/${explorador.arte}.svg`} alt="" />
+          <CenaDaFerramenta ferramenta={escolha.id} noBotao />
         )
       }
     />

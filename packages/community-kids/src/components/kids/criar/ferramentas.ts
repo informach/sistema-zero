@@ -17,7 +17,7 @@ type Entrada = {
   cor: CorDeFuncao
   /** O que se faz nela: na Faísca e no Explorador ela aparece pelo verbo. */
   faisca: { titulo: string; frase: string }
-  explorador: { titulo: string; frase: string; arte: string }
+  explorador: { titulo: string; frase: string }
 }
 type Ferramenta = Entrada & {
   /** Até o Explorador, a plaquinha da criação diz o que ela é, e não o nome da ferramenta. */
@@ -37,7 +37,7 @@ export const FERRAMENTA: Record<FerramentaComCriacoes, Ferramenta> &
     icone: Blocks,
     cor: 'azul',
     faisca: { titulo: 'Criar um jogo', frase: 'no Estúdio' },
-    explorador: { titulo: 'Criar um jogo', frase: 'No Estúdio, com blocos', arte: 'c-sapo2' },
+    explorador: { titulo: 'Criar um jogo', frase: 'No Estúdio, com blocos' },
     tipo: 'Jogo',
     criacoes: 'Jogos do Estúdio',
     galeria: 'Abrir galeria',
@@ -49,7 +49,7 @@ export const FERRAMENTA: Record<FerramentaComCriacoes, Ferramenta> &
     icone: Palette,
     cor: 'roxo',
     faisca: { titulo: 'Desenhar', frase: 'no Pinta' },
-    explorador: { titulo: 'Desenhar', frase: 'No Pinta', arte: 'd-gatoheroi' },
+    explorador: { titulo: 'Desenhar', frase: 'No Pinta' },
     tipo: 'Desenho',
     criacoes: 'Desenhos do Pinta',
     galeria: 'Abrir galeria',
@@ -61,7 +61,7 @@ export const FERRAMENTA: Record<FerramentaComCriacoes, Ferramenta> &
     icone: Box,
     cor: 'teal',
     faisca: { titulo: 'Montar', frase: 'no Molda' },
-    explorador: { titulo: 'Montar em 3D', frase: 'No Molda, com peças', arte: 'm-castelo' },
+    explorador: { titulo: 'Montar em 3D', frase: 'No Molda, com peças' },
     tipo: 'Modelo',
     criacoes: 'Criações do Molda',
     galeria: 'Abrir galeria',
@@ -73,7 +73,7 @@ export const FERRAMENTA: Record<FerramentaComCriacoes, Ferramenta> &
     icone: Lightbulb,
     cor: 'laranja',
     faisca: { titulo: 'Nova ideia', frase: 'no Pensa' },
-    explorador: { titulo: 'Planejar uma ideia', frase: 'No Pensa, com figuras', arte: 'p-sapo' },
+    explorador: { titulo: 'Planejar uma ideia', frase: 'No Pensa, com figuras' },
     tipo: 'Ideia',
     criacoes: 'Ideias do Pensa',
     galeria: 'Abrir minhas ideias',
@@ -85,7 +85,7 @@ export const FERRAMENTA: Record<FerramentaComCriacoes, Ferramenta> &
     icone: Music,
     cor: 'rosa',
     faisca: { titulo: 'Fazer música', frase: 'no Sonora' },
-    explorador: { titulo: 'Fazer uma música', frase: 'No Sonora, com cores', arte: 's-xilofone' },
+    explorador: { titulo: 'Fazer uma música', frase: 'No Sonora, com cores' },
     tipo: 'Música',
     criacoes: 'Músicas do Sonora',
     galeria: 'Abrir galeria',
@@ -100,7 +100,6 @@ export const FERRAMENTA: Record<FerramentaComCriacoes, Ferramenta> &
     explorador: {
       titulo: 'Usar o computador',
       frase: 'No Meu Computador',
-      arte: 't-computador',
     },
   },
 }

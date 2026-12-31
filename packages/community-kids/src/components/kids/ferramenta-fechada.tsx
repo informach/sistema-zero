@@ -4,7 +4,6 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import {
   Botao,
   type CorDeFuncao,
-  Foto,
   type Icone,
   Recado,
 } from '@sistemazero/member-shell/components/kids'
@@ -28,6 +27,7 @@ import {
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
+import { CenaDaFerramenta } from './cena-da-ferramenta'
 import { KidsBand } from './kids-band'
 import { AltoDaPagina } from './moldura/alto-da-pagina'
 
@@ -47,7 +47,6 @@ export type FerramentaDaPorta = 'estudio' | 'pinta' | 'molda' | 'pensa'
 type Porta = {
   nome: string
   faria: string
-  arte: string
   guardado: string
   dentro: readonly (readonly [Icone, CorDeFuncao, string])[]
 }
@@ -56,7 +55,6 @@ const PORTA: Record<FerramentaDaPorta, Porta> = {
   estudio: {
     nome: 'Estúdio',
     faria: 'Aqui você faria os seus jogos com blocos.',
-    arte: 'h-robo',
     guardado: 'Seus jogos continuam guardados.',
     dentro: [
       [Blocks, 'azul', 'Monte jogos com blocos que viram código'],
@@ -67,7 +65,6 @@ const PORTA: Record<FerramentaDaPorta, Porta> = {
   pinta: {
     nome: 'Pinta',
     faria: 'Aqui você desenharia personagens e lugares.',
-    arte: 'd-dragao',
     guardado: 'Seus desenhos continuam guardados.',
     dentro: [
       [Image, 'roxo', 'Desenhe personagens, cenários e peças'],
@@ -78,7 +75,6 @@ const PORTA: Record<FerramentaDaPorta, Porta> = {
   molda: {
     nome: 'Molda',
     faria: 'Aqui você montaria coisas em 3D com formas.',
-    arte: 'm-castelo',
     guardado: 'Seus modelos continuam guardados.',
     dentro: [
       [Box, 'teal', 'Monte modelos 3D com caixas, rampas, cilindros e bolas'],
@@ -89,7 +85,6 @@ const PORTA: Record<FerramentaDaPorta, Porta> = {
   pensa: {
     nome: 'Pensa',
     faria: 'Aqui você planejaria um jogo com figuras.',
-    arte: 'p-sapo',
     guardado: 'Suas ideias continuam guardadas.',
     dentro: [
       [Lightbulb, 'laranja', 'Registre ideias com palavras, desenhos e imagens'],
@@ -122,10 +117,6 @@ function VoltarParaCriar({ principal = false }: { principal?: boolean }) {
   )
 }
 
-function Arte({ de }: { de: string }) {
-  return <Foto src={`/ilustra/explorador/${de}.svg`} />
-}
-
 export function FerramentaForaDoAcesso({
   ferramenta,
   opensAt = null,
@@ -135,7 +126,7 @@ export function FerramentaForaDoAcesso({
   opensAt?: AgeBand | null
   earned?: boolean
 }) {
-  const { nome, arte, guardado } = PORTA[ferramenta]
+  const { nome, guardado } = PORTA[ferramenta]
   if (!earned && opensAt)
     return <FerramentaDeOutraFaixa ferramenta={ferramenta} opensAt={opensAt} />
   const titulo = `O ${nome} não está disponível agora`
@@ -147,7 +138,11 @@ export function FerramentaForaDoAcesso({
       <Recado
         daPagina
         titulo={titulo}
-        figura={<Arte de={arte} />}
+        figura={
+          <CenaDaFerramenta
+            ferramenta={ferramenta === 'estudio' ? 'estudio-completo' : ferramenta}
+          />
+        }
         ouvir={[titulo, texto]}
         acoes={
           <>
@@ -177,7 +172,7 @@ export function FerramentaDeOutraFaixa({
 }) {
   const faixa = useFaixa()
   const crianca = faixa === 'faisca' || faixa === 'explorador'
-  const { nome, arte } = PORTA[ferramenta]
+  const { nome } = PORTA[ferramenta]
   const chega = opensAt && defaultBandName(opensAt)
   const titulo = chega
     ? `O ${nome} chega na faixa ${chega}`
@@ -220,7 +215,11 @@ export function FerramentaDeOutraFaixa({
       <Recado
         daPagina
         titulo={titulo}
-        figura={<Arte de={arte} />}
+        figura={
+          <CenaDaFerramenta
+            ferramenta={ferramenta === 'estudio' ? 'estudio-completo' : ferramenta}
+          />
+        }
         ouvir={[`${titulo}.`, `${texto}${nasAulas}`]}
         acoes={
           <>
@@ -258,7 +257,7 @@ export function EstudioSemBlocos() {
           daPagina
           titulo={titulo}
           ouvir={[titulo]}
-          figura={<Arte de="c-sinos" />}
+          figura={<CenaDaFerramenta ferramenta="estudio-completo" />}
           acoes={
             <Botao como={Link} grande papel="seguir" icone={Play} href="/trilhas" prefetch={false}>
               Ir para a aula
