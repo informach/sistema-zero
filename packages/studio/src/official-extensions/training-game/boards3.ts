@@ -22,7 +22,7 @@ familyBoards.pista=function(c,a,b){
  }
 };
 function pictureGrid(parent,arr,size,fn){
- var g=sheet(parent,size);g.className+=' board';
+ var g=sheet(parent,size);g.className+=' board square';
  arr.forEach(function(x,i){
  var tile=x===null?(fn?click(g,'+',function(){fn(i);},'tile','Lugar '+(i+1)):box(g,'tile')):card(g,K.items[x%8],fn?function(){fn(i);}:null,false,'Lugar '+(i+1)+' '+K.names[K.items[x%8]]);
  if(x>=8)tile.firstChild.className+=' tilt';
@@ -70,7 +70,7 @@ familyBoards.quanto=function(c,a,b){
  box(b,'panel',(c.first===c.second?'Deu igual!':'Deu diferente!')+(D.answer===2||D.age>=10?' Conta um pro outro por quê.':' Como foi pra você?'));
  click(b,'Outra situação',advance);return;
  }
- if(D.custom){var pair=box(a,'row');D.custom.forEach(function(i){art(pair,K.items[i],95);});}else art(a,c.order[0],124);
+ if(D.custom){var pair=box(a,'row');D.custom.forEach(function(i){art(pair,K.items[i],95);});}else art(a,K.situationArt[c.index%K.situationArt.length],155);
  faces(b,count,function(i){
  if(c.first===undefined){c.first=i;pass(D.adult,function(){again(c);});}
  else{c.second=i;again(c);}
@@ -80,7 +80,7 @@ familyBoards.historia=function(c,a,b){
  var story=K.stories[(c.index+D.story)%3];
  c.q=story.text;
  var panel=box(a,'panel');
- art(panel,D.custom?K.items[chosen(0,0)%8]:K.emotion,119);
+ art(panel,D.custom?K.items[chosen(0,0)%8]:'emotion'+((c.index+D.story)%3),119);
  if(c.exit!==undefined){
  box(panel,'',D.custom?'Conte como a história continua.':story.outcomes[c.exit]);
  if(D.age>=10)box(b,'pill','Por que essa?');
@@ -141,7 +141,7 @@ function familyEdit(c,a,b){
  if(G==='fechou'&&!step)tags=['No primeiro passo','No segundo','No terceiro'];
  if(G==='pista'&&step)tags=K.clues[K.items[c.pick[0]]];
  if(G==='ordem')tags=K.alternate.slice(0,8);
- if(G==='todos')tags=['Pintinhas','Listras','Amarelo','Verde'];
+ if(G==='todos')tags=['Pintinhas','Listras','Cor lisa','Estrelas'];
  if(G==='caminho'&&!step)tags=['Esquerda','Direita'];
  var choices=tags||ids;
  var row=sheet(a,choices.length<=6?2:4);
@@ -155,6 +155,7 @@ function familyEdit(c,a,b){
  again(c);
  }
  var btn=tags?click(row,x,pick,'soft'):card(row,x,pick,many?c.pick.indexOf(i)>=0:c.pick[step]===i);
+ if(G==='todos')art(btn,'find'+i,52);
  if(tags&&c.pick[step]===i)btn.className+=' hot';
  if(step&&['aviao','agora','ordem','todos'].indexOf(G)>=0&&i===c.pick[0])btn.disabled=true;
  });

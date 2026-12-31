@@ -357,6 +357,8 @@ export function ToolsTab({
             <a
               className="inline-flex items-center rounded-xl border bg-card px-3 py-2 font-bold hover:bg-muted"
               href="?aba=estrutura"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               Ver as atividades do curso
             </a>

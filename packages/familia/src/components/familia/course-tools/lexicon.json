@@ -938,5 +938,50 @@
     "name": "o Tito",
     "traits": [],
     "clues": ["Tito", "rosto", "cabelo", "sorriso", "olhos"]
+  },
+  "goleiro": {
+    "name": "o goleiro",
+    "clues": ["defesa", "luvas", "trave", "goleiro", "gol"],
+    "traits": []
+  },
+  "faixa": {
+    "name": "a faixa",
+    "clues": ["faixa", "nó", "cintura", "quimono", "judô"],
+    "traits": []
+  },
+  "cesta": {
+    "name": "a cesta",
+    "clues": ["cesta", "aro", "rede", "arremesso", "basquete"],
+    "traits": []
+  },
+  "capacete": {
+    "name": "o capacete",
+    "clues": ["capacete", "cabeça", "proteção", "queda", "prender"],
+    "traits": []
+  },
+  "toalha": {
+    "name": "a toalha",
+    "clues": ["banho", "toalha", "secar", "pano", "felpuda"],
+    "traits": []
+  },
+  "bota": {
+    "name": "a bota",
+    "clues": ["bota", "cano", "sola", "calçar", "trilha"],
+    "traits": []
+  },
+  "estacao": {
+    "name": "a estação",
+    "clues": ["estação", "trem", "plataforma", "embarque", "vagão"],
+    "traits": []
+  },
+  "peao": {
+    "name": "o peão",
+    "clues": ["peão", "jogar", "tabuleiro", "andar", "casa"],
+    "traits": []
+  },
+  "bolaMar": {
+    "name": "a boia",
+    "clues": ["boia", "flutuar", "anel", "piscina", "inflar"],
+    "traits": []
   }
 }

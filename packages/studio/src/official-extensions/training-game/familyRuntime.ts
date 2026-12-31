@@ -64,7 +64,7 @@ export const familyruntime = String.raw`
     var top=box(root,'top');if(D.age<=4&&S.round===1)box(top,'pill','Joguem juntos!');box(top,'pill','Rodada '+S.round+' de '+S.rules.total);
     var dots=box(top,'pill dots');indices(S.rules.total).forEach(function(i){box(dots,i<S.round?'lit':'','', 'i');});
     var head=box(root,'question');
-    if(D.age<13)art(head,K.host,46);
+    if(D.age<13)art(head,G==='historia'&&!D.custom?'emotion'+((c.index+D.story)%3):K.host,46);
     var text=box(head,'','');text.setAttribute('aria-live','polite');
     var body=box(root,'body'),stage=box(body,'stage'),controls=box(body,'controls');
     if(authoring)familyEdit(c,stage,controls);else familyBoards[G](c,stage,controls);

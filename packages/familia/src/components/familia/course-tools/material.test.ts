@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { games, topicIds } from '@sistemazero/core/course-tools'
+import { searchArt } from './definition'
 import images from './drawings.json'
 import { ages, levelFor, lexicon, material, themes, titleFor, topicOf } from './material'
 import backgrounds from './scenes.json'
@@ -14,7 +15,18 @@ test('Todos os interesses com arte, regra, histórias e escolhas que cabem na te
     expect(id in images).toBe(true)
     expect(new Set(d.clues).size).toBe(5)
   }
+  const stories = themes.flatMap((t) => t.narratives)
+  for (const key of ['older', 'options', 'outcomes'] as const)
+    expect(new Set(stories.map((s) => JSON.stringify(s[key]))).size).toBe(255)
   for (const t of themes) {
+    expect(new Set(t.items.map((x) => lexicon[x]!.name)).size).toBe(8)
+    expect(new Set(t.stepArt).size).toBe(10)
+    expect(new Set([t.hero, t.goal, t.wall, t.confuse]).size).toBe(4)
+    for (const id of t.stepArt) expect(id in images).toBe(true)
+    expect(new Set(material(t, 8).rule.items)).toEqual(new Set(t.items))
+    const variants = [0, 1, 2, 3].map((i) => decodeURIComponent(searchArt(t.find, i)))
+    expect(new Set(variants).size).toBe(4)
+    for (const svg of variants) if (svg.includes('<pattern')) expect(svg).toContain('url(#print)')
     expect(t.scene in backgrounds).toBe(true)
     expect(new Set(t.items).size).toBe(8)
     expect(new Set([t.hero, t.goal, t.wall]).size).toBe(3)

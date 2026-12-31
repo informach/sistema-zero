@@ -1,4 +1,11 @@
-import { defaultTitle, games, gameTool, type Tool, tools } from '@sistemazero/core/course-tools'
+import {
+  defaultTitle,
+  games,
+  gameTool,
+  type Tool,
+  tools,
+  topicIds,
+} from '@sistemazero/core/course-tools'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import {
   PathnameContext,
@@ -73,8 +80,18 @@ if (count >= 0) {
 function Fixture() {
   const id = games.find((id) => id === new URLSearchParams(location.search).get('board'))
   if (id) {
+    const params = new URLSearchParams(location.search)
+    const topic = topicIds.findIndex((x) => x === params.get('topic'))
+    if (topic < 0) throw Error('Assunto ausente')
     const preview = definition(
-      { game: id, age: 15, answer: 2, version: 1, seed: 15, topic: 6 },
+      {
+        game: id,
+        age: Number(params.get('age')),
+        answer: params.has('hard') ? 2 : 1,
+        version: 1,
+        seed: 15,
+        topic,
+      },
       'Mariana',
       'Theo',
       'preview',

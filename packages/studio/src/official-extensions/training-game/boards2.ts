@@ -1,4 +1,7 @@
 export const boards2 = String.raw`
+function arrowIcon(button,d){
+ button.innerHTML='<svg width="30" height="30" aria-hidden="true" viewBox="0 0 32 32"><path transform="rotate('+(d*90)+' 16 16)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" d="M16 27V5M6 15 16 5 26 15"/></svg>';
+}
 function neighbor(c,pos,d){
  var n=pos+[-c.w,1,c.w,-1][d];
  return n<0||n>=c.w*c.h||d===1&&n%c.w===0||d===3&&pos%c.w===0?-1:n;
@@ -41,7 +44,7 @@ function gridSetup(c){
 familyBoards.caminho=familyBoards.fechou=function(c,a,b){
  if(c.setup)gridSetup(c);
  var closing=G==='fechou';
- var arrows=['↑','→','↓','←'],words=['cima','direita','baixo','esquerda'];
+ var words=['cima','direita','baixo','esquerda'];
  var path=plan(c),max=L>=(closing?6:5)?path.length:Math.min(24,path.length+3);
  var compress=!closing&&L>=7;
  var groups=0;path.forEach(function(d,i){if(i===0||path[i-1]!==d)groups++;});
@@ -67,17 +70,17 @@ familyBoards.caminho=familyBoards.fechou=function(c,a,b){
  }
  function slots(){return c.pick.length-(c.repeat||[]).length;}
  c.pick.forEach(function(d,i){
- click(queue,arrows[d],function(){c.edit=i;again(c);},'cmd'+(i===c.edit?' wrong':''),'Mudar passo '+(i+1)+' '+words[d]).disabled=c.run;
+ var cmd=click(queue,'',function(){c.edit=i;again(c);},'cmd'+(i===c.edit?' wrong':''),'Mudar passo '+(i+1)+' '+words[d]);cmd.disabled=c.run;arrowIcon(cmd,d);
  });
- if(!c.pick.length)box(queue,'','Escolha as setas');
+ if(!c.pick.length)box(queue,'','Escolhe as setas');
  if(max===path.length)box(queue,'',slots()+'/'+budget);
  var buttons=box(b,'row');
- arrows.forEach(function(v,d){click(buttons,v,function(){put(d);},'action',words[d]).disabled=c.run;});
+ words.forEach(function(v,d){var btn=click(buttons,'',function(){put(d);},'action',v);btn.disabled=c.run;arrowIcon(btn,d);});
  click(buttons,'↶',function(){c.pick.pop();c.repeat=(c.repeat||[]).filter(function(i){return i<c.pick.length;});c.edit=-1;again(c);},'action','Apagar último passo').disabled=c.run;
  if(compress)click(buttons,'×2',function(){if(c.pick.length&&c.pick.length<max){c.repeat=(c.repeat||[]).concat(c.pick.length);put(c.pick[c.pick.length-1]);}},'action','Repetir último passo').disabled=c.run;
  function stop(i,t){
  c.run=false;c.pos=c.start;c.edit=i;c.passed=false;
- miss(t,function(){message('Tenta começar assim: '+path.slice(0,Math.min(path.length,Math.max(2,i+1))).map(function(x){return arrows[x];}).join(' '));});
+ miss(t,function(){message('Tenta começar assim: '+path.slice(0,Math.min(path.length,Math.max(2,i+1))).map(function(x){return words[x];}).join(' '));});
  }
  function walk(i){
  if(i===c.pick.length)return stop(-1,'Ainda falta um pedaço. Completa o caminho.');
@@ -109,17 +112,17 @@ familyBoards.ordem=function(c,a,b){
  if(!D.custom&&(L===1||L===3))c.pick=[0];
  }
  var steps=D.custom?D.custom.map(function(i){return K.alternate[i];}):K.steps;
- function photo(i){return K.items[chosen(i,i)%8];}
+ function photo(i){return K.stepArt[chosen(i,i)];}
  c.q='O que vem primeiro? Escolhe as partes na ordem.';
- var tray=box(a,'panel compact steps-tray');
- if(c.pick.length){
- var last=c.pick[c.playing!==undefined?c.playing:c.pick.length-1];
- art(tray,photo(last),70);box(tray,'',steps[last]);
- }else box(tray,'','A história começa aqui');
- var selected=box(tray,'row');
- c.pick.forEach(function(x,i){click(selected,String(i+1),function(){c.pick.splice(i);again(c);},'cmd','Tirar '+steps[x]).disabled=c.playing!==undefined;});
- if(c.playing!==undefined)return;
- var options=sheet(b,2);options.className+=' compact steps';
+ var tray=sheet(a,c.target.length>4?2:1);tray.className+=' slots';
+ c.target.forEach(function(i){
+ var x=c.pick[i],filled=x!==undefined;
+ var slot=filled?click(tray,'',function(){c.pick.splice(i);again(c);},'slot full','Tirar '+steps[x]):box(tray,'slot');
+ box(slot,'ordinal',String(i+1));
+ if(filled){slot.disabled=c.playing!==undefined;if(c.playing===i)slot.className+=' hot';art(slot,photo(x),56);if(c.target.length<=4)box(slot,'',steps[x]);}
+ });
+ if(c.playing!==undefined){art(b,photo(c.pick[c.playing]),108);box(b,'panel',steps[c.pick[c.playing]]);return;}
+ var options=sheet(b,2);options.className+=' steps'+(c.pool.length>6?' dense':'');
  c.pool.forEach(function(x){
  if(c.pick.indexOf(x)>=0)return;
  var button=click(options,steps[x],function(){
@@ -132,7 +135,7 @@ familyBoards.ordem=function(c,a,b){
  again(c);delay(c,play,1450);
  }
  delay(c,play,1450);
- },'tile');art(button,photo(x),36);
+ },'tile');art(button,photo(x),78);
  });
 };
 familyBoards.regra=familyBoards.secreta=function(c,a,b){
@@ -157,6 +160,10 @@ familyBoards.regra=familyBoards.secreta=function(c,a,b){
  c.q=secret?'Que regra será que tem aqui? Testa uma ideia.':(switches&&c.index%2===0?'A regra mudou! ':'')+explain;
  if(!secret&&L===3&&c.index===3)c.q+=' Na próxima, a regra muda.';
  if(secret&&L>=7&&!c.spoken){c.q='Fala a regra em voz alta. Depois testa.';click(b,'Já falei',function(){c.spoken=true;again(c);});}
+ if(!S.bins||S.bins.rule!==rule||secret&&c.setup){
+ var examples=rule===3?[K.rule.yes[0],K.rule.items.filter(function(k){return K.rule.yes.indexOf(k)<0;})[0]]:rule===2?[K.goal,K.hero]:[K.items[0],K.items[1]];
+ S.bins={rule:rule,values:examples.map(function(key,i){return [{id:key,color:rule===0?i:0,big:rule===1?i:0}];})};
+ }
  var piece=box(a,'panel');piece.style.background=color?'#ffb05d':'#74afff';art(piece,id,big?125:67);
  if(secret&&c.last)box(a,'pill',c.last);
  var row=sheet(b,2);
@@ -164,9 +171,11 @@ familyBoards.regra=familyBoards.secreta=function(c,a,b){
  var entry=click(row,secret?['Caixa A','Caixa B'][i]:labels[i],function(){
  if(i!==value){c.last=K.names[id]+' voltou.';return miss(secret?'Voltou! O que combina aqui?':'Olha a regra de novo.',explain);}
  c.last=K.names[id]+' foi pra caixa '+(i?'B':'A')+'.';
- if(++c.cursor>=c.n)return done();again(c);
+ S.bins.values[i].push({id:id,color:color,big:big});if(++c.cursor>=c.n)return done();again(c);
  },'soft');
- if(!secret&&!rule)entry.style.background=i?'#ffb05d':'#74afff';
+ entry.className+=' bin';if(!secret&&!rule)entry.style.background=i?'#ffe1c4':'#d9edff';
+ var samples=box(entry,'samples');
+ S.bins.values[i].slice(-3).forEach(function(sample){var token=box(samples,'token');token.style.background=sample.color?'#ffb05d':'#74afff';art(token,sample.id,sample.big?46:28);});
  entry.disabled=secret&&L>=7&&!c.spoken;
  if(L===1&&c.index===0&&i===value)art(entry,id,42);
  });

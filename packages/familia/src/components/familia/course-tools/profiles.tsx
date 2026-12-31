@@ -115,7 +115,7 @@ export function ChildForm({
               }}
             >
               {x.first}
-              {x.age != null ? ', ' + x.age + ' anos' : ''}
+              {x.age != null ? ', ' + x.age + (x.age === 1 ? ' ano' : ' anos') : ''}
             </button>
           ))}
           <button
@@ -249,7 +249,7 @@ export function ChildSelector({
                 onClick={() => apply({ action: 'select', child: x.id })}
               >
                 {x.id === child.id && <Check size={18} />}
-                {x.answers.nome?.first}, {x.answers.idade} anos
+                {x.answers.nome?.first}, {x.answers.idade} {x.answers.idade === 1 ? 'ano' : 'anos'}
               </button>
             ))}
             <button type="button" className="sz-btn" onClick={() => change('add')}>

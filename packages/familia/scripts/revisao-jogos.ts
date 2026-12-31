@@ -41,7 +41,22 @@ const section = themes
       '<p>' +
       t.items.map((id) => lexicon[id]!.clues.join(', ')).join('<br>') +
       '</p></details><h3>O que vem primeiro?</h3>' +
-      kit.steps.join(' ') +
+      '<div>' +
+      kit.steps
+        .map(
+          (step, i) =>
+            '<article>' +
+            art(kit.stepArt[i]!) +
+            (i < 8 ? i + 1 + '. ' : 'De fora · ') +
+            step +
+            '</article>',
+        )
+        .join('') +
+      '</div><h3>A regra secreta</h3>' +
+      kit.rule.label +
+      '<div>' +
+      kit.rule.yes.map(art).join('') +
+      '</div>' +
       [8, 15]
         .map(
           (age) =>
@@ -67,7 +82,13 @@ const section = themes
       ages
         .map(
           (age) =>
-            '<p><b>Até ' + age + ' anos</b> · ' + material(t, age).situations.join(' / ') + '</p>',
+            '<p><b>Até ' +
+            age +
+            ' anos</b> · ' +
+            material(t, age)
+              .situations.map((text, i) => art(material(t, age).situationArt[i]!) + text)
+              .join(' ') +
+            '</p>',
         )
         .join('') +
       '<a href="#inicio">Voltar aos assuntos</a></section>'

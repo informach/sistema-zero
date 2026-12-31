@@ -53,7 +53,7 @@ function play(game, level, age, answer, topic, rounds = 1, edit = false, custom)
       options: ['A', 'B', 'C'],
       outcomes: ['D', 'E', 'F'],
     })),
-    situations: ['Sua vez'],
+    situations: ['Sua vez'], situationArt: [topic.hero], rule:{items:topic.items,yes:topic.sortBy.yes,label:topic.sortBy.label},
   }
   let changed
   expect(
@@ -160,7 +160,7 @@ function play(game, level, age, answer, topic, rounds = 1, edit = false, custom)
           break
         case 'contrario':
           if (!c.ready) tick()
-          else tap((c.same ? c.side : 1 - c.side) ? 'Direita' : 'Esquerda')
+          else tap(S.root.querySelectorAll('.directions .action')[c.same ? c.side : 1 - c.side])
           break
         case 'pousa':
           slider(0, c.x - c.wind)
@@ -168,7 +168,8 @@ function play(game, level, age, answer, topic, rounds = 1, edit = false, custom)
           tap('Tentar')
           break
         case 'torre':
-          slider(0, 4 + (c.offset % 3))
+          expect(S.root.querySelector('.axis').style.left).toBe('50%')
+          slider(0, 5)
           tap('Colocar')
           break
         case 'caminho':

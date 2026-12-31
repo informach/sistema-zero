@@ -34,7 +34,7 @@ export function titleFor(game: Game['game'], t: Theme) {
           ? 'A mochila de ' + t.who
           : 'A mala de ' + t.who
     case 'aviao':
-      return 'Só vale ' + article(t.hero)
+      return (/^(os|as) /.test(article(t.hero)) ? 'Só valem ' : 'Só vale ') + article(t.hero)
     case 'pousa':
       return 'Mira no alvo de ' + t.who
     case 'caminho':
@@ -99,99 +99,33 @@ export function situations(t: Theme, age: number) {
   ]
 }
 export function material(t: Theme, age: number) {
-  const { who, event, actions } = t,
-    a = t.pronoun === 'ela' ? 'A ' : 'O ',
-    subject = a + who
-  const teenager = age >= 13
-  const waiting = [
-    ['Combina um aviso', 'Pede ajuda', 'Olha o relógio'],
-    [
-      'O aviso toca e dá tempo de voltar.',
-      'Alguém mostra quanto falta. Ainda dá pra fazer outra coisa.',
-      'Cada minuto parece comprido. Dá pra escolher outra coisa enquanto espera.',
-    ],
-  ]
-  const loss = [
-    ['Conta como foi', 'Pede ajuda pra tentar de novo', 'Faz uma pausa'],
-    [
-      'Uma pessoa ouve e conta que já passou por isso.',
-      'Os dois descobrem uma coisa pra mudar na próxima vez.',
-      'A vontade de falar volta um pouco mais tarde.',
-    ],
-  ]
-  const newThing = [
-    ['Olha primeiro', 'Pede ajuda a quem já conhece', 'Experimenta só o começo'],
-    [
-      'Depois de ver como começa, dá vontade de tentar.',
-      'Uma pessoa mostra o primeiro passo e fica por perto.',
-      'Ainda dá um frio na barriga, mas o primeiro passo já saiu.',
-    ],
-  ]
-  const descriptions = [
-    teenager
-      ? subject +
-        ' perguntou no grupo a que horas começa ' +
-        event +
-        '. A mensagem ficou sem resposta.'
-      : subject + ' ' + t.stories[0],
-    teenager
-      ? 'No jogo online sobre ' + event + ', o time de ' + who + ' ficou fora da final.'
-      : subject + ' ' + t.stories[1],
-    teenager
-      ? 'Convidaram ' + who + ' pra apresentar um vídeo sobre ' + event + '. É a primeira vez.'
-      : subject + ' ' + t.stories[2],
-  ]
-  const stories = [waiting, loss, newThing].map(([options, outcomes], i) => ({
-    text: descriptions[i]!,
+  const subject = (t.pronoun === 'ela' ? 'A ' : 'O ') + t.who
+  const stories = t.narratives.map((story, i) => ({
+    text: subject + ' ' + (age >= 13 ? story.older : t.stories[i]),
+    options: story.options,
+    outcomes: story.outcomes,
     feeling: ['Que impaciência!', 'Que frustração!', 'Que medo de começar!'][i]!,
-    options: options!,
-    outcomes: outcomes!,
   }))
-  const steps = [
-    subject + ' se prepara pra ' + event + '.',
-    who + ' ' + actions[0] + '.',
-    'Depois, ' + who + ' ' + actions[1] + '.',
-    'Então ' + who + ' ' + actions[2] + '.',
-    who + ' tira uma foto do resultado.',
-    'Escolhe uma moldura pra foto.',
-    'Põe a foto na moldura.',
-    'Pendura o quadro na parede.',
-    'Prepara uma sopa.',
-    'Costura um botão.',
-  ]
-  const alternate = [
-    'Escolhe o tema do álbum.',
-    'Separa as fotos.',
-    'Abre o álbum vazio.',
-    'Cola a primeira foto.',
-    'Escreve a legenda.',
-    'Enfeita a página.',
-    'Fecha o álbum.',
-    'Guarda na estante.',
-    'Enche o copo.',
-    'Calça os patins.',
-  ]
-  const traits = ['voa', 'rodas', 'patas', 'redondo']
-  const trait = traits[topicOf(t) % 4]!
-  const ids = Object.keys(lexicon)
-  const yes = ids.filter((id) => lexicon[id]!.traits.includes(trait)).slice(0, 4)
-  const no = t.items
-    .filter((x) => !lexicon[x]!.traits.includes(trait))
-    .concat(ids.filter((x) => !lexicon[x]!.traits.length))
-  const rule = {
-    yes,
-    items: yes.flatMap((x, i) => [x, no[i]!]),
-    label:
-      ['Voa', 'Tem rodas', 'Tem quatro patas', 'É redondo'][traits.indexOf(trait)] +
-      ' vai pra caixa A.',
-  }
+  const { yes, label } = t.sortBy
+  const others = t.items.filter((x) => !yes.includes(x))
+  const items = Array.from({ length: Math.max(yes.length, others.length) }, (_, i) => [
+    ...yes.slice(i, i + 1),
+    ...others.slice(i, i + 1),
+  ]).flat()
+  const situationArt = [
+    ['relogio', 'blocos', t.hero, 'musica', 'boneca'],
+    ['tabuleiro', 'puzzle', t.hero, 'chuva', 'jogar'],
+    ['relogio', 'escrita', t.hero, 'jogar', 'amizade'],
+    ['fala', 'livro', t.hero, 'desenho', 'palco'],
+    ['chamada', 'jogar', t.hero, 'aulas', 'fala'],
+  ][band(age)]!
   return {
     ...t,
     stories,
-    steps,
-    alternate,
+    alternate: t.steps,
     situations: situations(t, age),
-    rule,
+    situationArt,
+    rule: { yes, items, label: label + '? Vai pra caixa A.' },
     planes: t.key === 'janelas',
     football: t.key === 'bola',
   }

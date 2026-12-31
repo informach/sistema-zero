@@ -103,38 +103,62 @@ await runFamiliaComponentBrowser(
         ),
       )
       assert.equal(Object.keys(catalog).length, 18)
-      for (const id of Object.keys(catalog)) {
-        await page.setViewportSize({ width: 390, height: 640 })
-        await page.goto(origin + '/?board=' + id)
-        const root = page.frameLocator('iframe').locator('.home')
-        await root.waitFor()
-        await root.evaluate(async (el) => {
-          await document.fonts.ready
-          await Promise.all([...el.querySelectorAll('img')].map((img) => img.decode()))
-        })
-        for (const width of [390, 320, 1024]) {
-          await page.setViewportSize({ width, height: width === 320 ? 560 : 640 })
-          const details = await root.evaluate(async (el) => {
-            await new Promise((resolve) =>
-              requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      const cuts = []
+      const topics = ['gato', 'dino', 'bola', 'janelas', 'espaco', 'pecas']
+      for (const topic of topics)
+        for (const age of [8, 4, 15])
+          for (const id of Object.keys(catalog)) {
+            await page.setViewportSize({ width: 390, height: 640 })
+            const key = 'mesa-' + id + '-' + topic + '-' + age + '-'
+            await page.goto(
+              origin +
+                '/?board=' +
+                id +
+                '&age=' +
+                age +
+                '&topic=' +
+                topic +
+                (age === 15 && topic === 'pecas' ? '&hard' : ''),
             )
-            const clipped = [...el.querySelectorAll('button,.tile,.question')].filter((button) => {
-              const r = button.getBoundingClientRect()
-              return (
-                r.bottom > innerHeight + 1 ||
-                r.right > innerWidth + 1 ||
-                r.left < -1 ||
-                r.top < -1 ||
-                r.width < 43 ||
-                r.height < 43
-              )
+            const root = page.frameLocator('iframe').locator('.home')
+            await root.waitFor()
+            await root.evaluate(async (el) => {
+              await document.fonts.ready
+              await Promise.all([...el.querySelectorAll('img')].map((img) => img.decode()))
             })
-            return clipped.length
-          })
-          if (details) console.log('Rever tabuleiro', id, width, details)
-          await page.screenshot({ path: join(artifacts, 'mesa-' + id + '-' + width + '.png') })
-        }
-      }
+            for (const width of topic === 'pecas' || age === 8 ? [390, 1024, 320] : [390, 1024]) {
+              await page.setViewportSize({ width, height: width === 320 ? 560 : 640 })
+              const details = await root.evaluate(async (el) => {
+                await new Promise((resolve) =>
+                  requestAnimationFrame(() => requestAnimationFrame(resolve)),
+                )
+                const clipped = [
+                  ...el.querySelectorAll('button,.tile,.question,.top,.slot,.track img,.art'),
+                ].filter((button) => {
+                  const r = button.getBoundingClientRect()
+                  return (
+                    r.bottom > innerHeight + 1 ||
+                    r.right > innerWidth + 1 ||
+                    r.left < -1 ||
+                    r.top < -1 ||
+                    (button.matches('button,.tile') && (r.width < 43 || r.height < 43)) ||
+                    (button.matches('.track img') &&
+                      (r.right > button.parentElement.getBoundingClientRect().right + 1 ||
+                        r.left < button.parentElement.getBoundingClientRect().left - 1))
+                  )
+                })
+                return clipped.map(
+                  (x) => x.className + ' ' + JSON.stringify(x.getBoundingClientRect().toJSON()),
+                )
+              })
+              if (details.length) {
+                console.error('Tabuleiro cortado', key, width, details[0])
+                cuts.push(key + width)
+              }
+              await page.screenshot({ path: join(artifacts, key + width + '.png') })
+            }
+          }
+      assert.deepEqual(cuts, [], 'Há tabuleiros cortados ou alvos pequenos')
     }
     for (const width of [1440, 1024, 390, 320]) {
       await page.setViewportSize({ width, height: width === 390 ? 706 : width === 320 ? 620 : 900 })
