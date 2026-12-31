@@ -27,8 +27,7 @@ jobs:
           mkdir "$RUNNER_TEMP/qa"
           cp -r packages/studio/{e2e-staging,playwright.aceite-staging.config.ts} "$RUNNER_TEMP/qa/"
           cd "$RUNNER_TEMP/qa"
-          printf %s
- type:module > package.json
+          echo '{"type":"module","private":true}' > package.json
           npm install --ignore-scripts --no-audit --no-fund @playwright/test@1.65.1
           ./node_modules/.bin/playwright install chromium
       - name: Preparar somente as contas fictícias do ambiente de testes
