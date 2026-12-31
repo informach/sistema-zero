@@ -3,7 +3,7 @@
 O host Kids informa a faixa efetiva do perfil ao montar o cliente. O jogo usa o mundo anterior quando a página não fornece essa informação. Quem já jogava também pode entrar nesse mundo pelo menu da aventura.
 
 - `index.tsx` integra a tela ao contexto do jogo. Usa as mesmas permissões, revisão de salvamento, recuperação de conflitos, pausa e limite de tempo. O campo opcional `aventura` mantém os lotes da aventura independentes da Morada anterior. O diário grava os animais descobertos. As capturas de tela ficam na sessão.
-- `motor.ts` seleciona a escala macro e reutiliza os módulos de movimento, geografia, pontes, grade e construção. `ilhas.ts` compõe a tela, a sessão e a carga. O AbortSignal encerra ouvintes, animação e recursos gráficos. A inicialização do WASM pode ser compartilhada. O mundo, a câmera, os comandos e os recursos do avatar pertencem a cada sessão.
+- `fisica/corpo.ts` seleciona a escala macro e os parâmetros da cápsula. `motor.ts` mantém os atalhos de geografia, pontes, grade e construção para o restante da cena. `ilhas.ts` compõe a tela, a sessão e a carga. O AbortSignal encerra ouvintes, animação e recursos gráficos. A inicialização do WASM pode ser compartilhada. O mundo, a câmera, os comandos e os recursos do avatar pertencem a cada sessão.
 - `faixas.ts` define a proposta de cada faixa. Uma mudança de faixa durante a trilha reinicia as placas sem apagar os lotes ou os baús. A ponte já liberada continua aberta.
 - `avatar.ts` usa as peças do avatar da conta. Se a conexão com o catálogo falhar, continua disponível o personagem de partida.
 - `modelos.json` contém os modelos otimizados da versão 3D aprovada, derivados dos pacotes de informach/artes-3d e dos personagens da plataforma. Cada chave identifica uma malha compactada em gzip, codificada em base64, com dimensões, posições, índices, normais e cores. O playground e a publicação separam o material comum e as duas ilhas, com hash e integridade por arquivo. Não há acesso ao GitHub durante o jogo. Os ícones em `icones.json` vêm do Lucide, com a licença nesta pasta.
@@ -220,7 +220,7 @@ Para regenerar a reserva, execute `node scripts/gerar-reserva.mjs <pasta>` com a
 
 ### Remada
 
-O casco calcula o movimento e a câmera. O módulo `apresentacao/remada.ts` orienta a pá e posiciona os braços nos encaixes da haste usando os comprimentos reais do esqueleto. A correção é visual e é retirada antes de cada atualização da animação. O modo de movimento reduzido mantém a pegada em repouso. Se a arte do remo mudar, rever o eixo, o centro, a folga no casco e os alcances em `tests/remada.test.ts`. O ensaio `ROTA=canoa` mede a mudança da posição do avatar no modo manual e na retomada do passeio guiado nos três pontos de embarque.
+Em `fisica/remar.ts`, o passo manual e a volta guiada retornam a próxima pose sem consumir o estado recebido. A simulação aplica essa pose uma vez por passo. `fisica/casco.ts` verifica o trecho navegável e amostra a altura nos quatro extremos. `canoa.ts` aplica a pose visual, a remada e a câmera. O módulo `apresentacao/remada.ts` orienta a pá e posiciona os braços nos encaixes da haste usando os comprimentos reais do esqueleto. A correção é visual e é retirada antes de cada atualização da animação. O modo de movimento reduzido mantém a pegada em repouso. Se a arte do remo mudar, rever o eixo, o centro, a folga no casco e os alcances em `tests/remada.test.ts`. O ensaio `ROTA=canoa` mede a mudança da posição do avatar no modo manual e na retomada do passeio guiado nos três pontos de embarque.
 
 ### Conferência antes da homologação em aparelhos
 
@@ -241,13 +241,40 @@ O casco calcula o movimento e a câmera. O módulo `apresentacao/remada.ts` orie
 
 ### Verificação da sessão
 
+#### Montagem e encerramento
+
+`ilhas.ts` abre um escopo por perfil. Cada aquisição registra sua liberação em `recursos/escopo.ts`. Falha de montagem e saída cancelam o sinal local antes de percorrer a pilha na ordem inversa. Uma segunda saída é inofensiva. A inicialização do Rapier é compartilhada entre sessões. Cada sessão cria e libera seu próprio mundo.
+
+| Recursos | Responsável e momento da liberação |
+| --- | --- |
+| Nós da tela, ouvintes, áudio, avatar e transferências | O sinal local desliga os adaptadores. `recursos/acervo.ts` encerra o Worker e rejeita a operação interrompida. O avatar que chega tarde é liberado sem substituir o atual. |
+| Animação, captura e temporizador da interface | `sessao/montar.ts` cancela o último RAF e remove a captura. `sessao/execucao.ts` limpa o temporizador e fecha o diálogo. |
+| Mundo WASM e sombra | `sessao/escala-e-cena.ts` registra ambos durante a criação. O mundo só admite sincronização das consultas com zero corpos rígidos. |
+| Água, malhas, materiais, texturas e renderizador | `sessao/trilha.ts` registra a liberação dos mapas dos uniformes. `recursosDaCena.ts` deduplica os recursos da cena, dos quadros e das fontes dos Lumis. O renderizador ativo é liberado por último. |
+
+`sessao/canvas.ts` acompanha a geração WebGL desde a criação da cena. Ao perder o contexto, a montagem espera a restauração antes de avançar. Os dados de CPU continuam disponíveis. O cancelamento libera também a espera. Para exercitar essa passagem no Chromium, compile o cliente e rode `ROTA=contexto LIST=construtor VIS=1 bun run test:aventura`.
+
+Use `node scripts/medir-sessao.mjs` ao revisar os contratos. O relatório conta pares de arquivo e módulo externo à sessão, membros diretos e os campos públicos do primeiro nível de objetos. Tipos da plataforma também entram nessa última soma. Revise contratos acima de 12 membros e considere todos os participantes da operação ao comparar uma extração.
+
+#### Passo e apresentação
+
+`sessao/quadro.ts` agenda a leitura, o avanço, os efeitos e a apresentação. `sessao/exibicao.ts` separa a proximidade de projetos das decisões de redesenho, resolução e câmera. A proximidade continua ativa com o desenho desligado.
+
 O navegador lê os dispositivos, acumula o intervalo e chama `sessao/passo.ts` a 60 Hz. Cada passo consome as entradas, atualiza os cuidados, trata a canoa, prepara os pisos, integra o personagem e resolve projetos, missão e viagem. As regras de conclusão ficam em `regras/atividades.ts`. Somente depois disso `apresentacao/quadro.ts` decide se o desenho pode dormir. A opção local de diagnóstico `semCena` permite testar esse limite.
+
+Em `sessao/quadro.ts`, um toque do controle fica na fila até o primeiro passo disponível. Os eixos valem para todos os passos do quadro. No mesmo toque, a ação ou a saída da atração precede o pulo. Mudar de modo, pausar ou encerrar a sessão invalida as intenções antigas. Uma interação sem alvo preserva o tempo. O diagnóstico separa pausas, passos perdidos por sobrecarga e segundos cortados.
+
+Depois da viagem, `regras/entorno.ts` avalia a posição física, os pontos de interesse e os pousos. A sessão aplica os efeitos antes de decidir se vai desenhar. A chegada por mapa e a restauração do perfil usam a mesma reavaliação após acertar a posição. O salvamento periódico conserva os filtros de `sessao/retomada.ts`. Os rótulos mudam quando muda a interação disponível ou há atualização explícita.
+
+Na referência `90fa739`, uma ação sem alvo durante um segundo deixava 58, 59 e 59 passos a 30, 60 e 120 Hz, respectivamente. Sem desenho, a consulta de proximidade e a tentativa periódica de guardar a posição não aconteciam. Os testes de regressão exigem 600 passos em dez segundos ativos a 30, 60, 120 e 144 Hz e com intervalos irregulares. O teste da ponte compara a fase e o salvamento com desenho contínuo, intermitente, em repouso e sem cena.
 
 A composição do terreno usa os patamares de `ilhas/relevo.ts`. A instalação das malhas e dos volumes usa `ilhas/objetos.ts`. Preserve a ordem das chamadas e das sementes. O editor tem prioridade na cadeia de comandos e os gestos de câmera e de edição entram por `interface/ponteiros.ts`.
 
 ```sh
 bun run build
-bun test tests/sessao-ilhas.test.ts tests/arquitetura-aventura.test.ts
+bun test tests/sessao-ilhas.test.ts tests/arquitetura-aventura.test.ts tests/quadro-da-aventura.test.ts
+ROTA=progresso LIST=construtor bun run test:aventura
+ROTA=progresso LIST=construtor SEM_CENA=1 bun run test:aventura
 ROTA=travessia LIST=faisca bun run test:aventura
 DIST="$BASE" ROTA=repetir LIST=construtor EVIDENCIAS=.cache/referencia bun run test:aventura
 ROTA=repetir LIST=construtor EVIDENCIAS=.cache/candidato bun run test:aventura

@@ -18,6 +18,7 @@ import {
   readResponse,
   registrarPermissao,
 } from '@/app/(app)/minha-familia/_components/consent-card'
+import { BotaoDeAbertura } from '@/components/familia/botao-de-abertura'
 import { ChildAvatar, useChildTone } from '@/components/familia/child-tone'
 import { MesaDialogo } from '@/components/familia/mesa-dialogo'
 import { schoolTurnsZappyOff, schoolZappyUnconfirmed } from '@/lib/child-school'
@@ -71,10 +72,10 @@ export function InicioPermissoes(props: Props) {
           </p>
         </div>
         {chaves.leitura.state === 'ok' ? (
-          <button
-            type="button"
+          <BotaoDeAbertura
+            aviso="Abrindo as opções de voz e do Zappy…"
             className="sz-btn min-h-11 gap-2 max-sm:w-full"
-            onClick={() => {
+            onAbrir={() => {
               avisar(false)
               abrir(true)
             }}
@@ -82,7 +83,7 @@ export function InicioPermissoes(props: Props) {
           >
             <SlidersHorizontal className="size-5" aria-hidden />
             Voz e Zappy
-          </button>
+          </BotaoDeAbertura>
         ) : null}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 border-border border-t pt-3">

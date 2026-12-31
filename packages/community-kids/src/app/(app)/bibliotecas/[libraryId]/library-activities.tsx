@@ -90,8 +90,9 @@ export function LibraryActivities({
   // No acesso direto, deixar o JavaScript inicial carregar antes dos arquivos do jogo.
   // Depois da montagem, a arte e os recursos vêm em paralelo com a conferência do acervo.
   useEffect(() => {
-    if (desenho) prepararMapa(desenho)
-  }, [desenho])
+    // Com o roteiro no documento, as paradas só precisam da arte e do progresso.
+    if (desenho) prepararMapa(desenho, roteiro && jogo === null ? 'janela' : 'abrir')
+  }, [desenho, roteiro, jogo])
   const entry = useLearningEntry()
   const origem = trilhaId ? origemDoMapa(trilhaId) : undefined
   const saida = trilhaId

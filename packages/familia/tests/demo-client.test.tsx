@@ -270,6 +270,39 @@ describe('a tela de experimentar como adulto', () => {
     expect(screen.queryByTestId('palco') === null).toBe(true)
   })
 
+  const unavailable = () =>
+    Response.json(
+      { error: { code: 'ACTIVITY_UNAVAILABLE', message: 'Tente mais tarde.' } },
+      { status: 503 },
+    )
+
+  test('recupera a abertura temporariamente indisponível com a mesma operação', async () => {
+    install(() => (calls.length === 1 ? unavailable() : Response.json(demo())))
+    render(<DemoClient {...props} />)
+    expect(
+      await screen.findByRole('heading', { name: 'Jogo de treino' }, { timeout: 2500 }),
+    ).toBeTruthy()
+    expect(calls).toHaveLength(2)
+    expect(calls[1]).toEqual(calls[0])
+  })
+
+  test('mantém a opção de tentar manualmente depois de dois 503', async () => {
+    install(unavailable)
+    render(<DemoClient {...props} />)
+    expect(await screen.findByText('Tente mais tarde.', {}, { timeout: 2500 })).toBeTruthy()
+    expect(calls).toHaveLength(2)
+    expect(screen.getByRole('button', { name: 'Tentar novamente' })).toBeTruthy()
+  })
+
+  test('a troca de sessão cancela a repetição da abertura', async () => {
+    install(unavailable)
+    render(<DemoClient {...props} />)
+    await waitFor(() => expect(calls).toHaveLength(1))
+    act(() => window.dispatchEvent(new Event('sz:session-changed')))
+    await new Promise((resolve) => setTimeout(resolve, 550))
+    expect(calls).toHaveLength(1)
+  })
+
   test('recusa do servidor mostra a frase e tenta de novo', async () => {
     install(() =>
       Response.json(

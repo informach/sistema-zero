@@ -146,6 +146,28 @@ function Activity({
     }
   }, [key, content.hints.length, recordedGame])
 
+  // Repetir uma única vez com a mesma resposta. Um bloqueio de acesso,
+  // uma nova edição ou uma troca de atividade nunca autoriza o reenvio.
+  async function confirmarIdentidade<T>(send: () => Promise<T>, atual: () => boolean) {
+    try {
+      return await send()
+    } catch (error) {
+      if (
+        !recordedGame ||
+        !error ||
+        typeof error !== 'object' ||
+        !('status' in error && error.status === 503) ||
+        !('code' in error && error.code === 'LEARNING_IDENTITY_UNAVAILABLE') ||
+        !mounted.current ||
+        !atual()
+      )
+        throw error
+      await new Promise((resolve) => setTimeout(resolve, 350))
+      if (!mounted.current || !atual()) throw error
+      return send()
+    }
+  }
+
   const persistRef = useRef<() => void>(() => {})
   persistRef.current = () => {
     if (!execution || !block.blockRevision || !current.current.dirty) return
@@ -166,7 +188,10 @@ function Activity({
       if (entry.replaced) return
       if (pendingDraft.current === entry) pendingDraft.current = null
       try {
-        const data = await execution.saveProgress(block.id, snapshot)
+        const data = await confirmarIdentidade(
+          () => execution.saveProgress(block.id, snapshot),
+          () => current.current === draft && !checking.current,
+        )
         if (current.current !== draft) return
         callback.current?.(data)
         setStatus('Respostas salvas.')
@@ -273,22 +298,10 @@ function Activity({
       submitted.dirty = false
     }
     try {
-      const send = () => execution.attempt(block.id, command)
-      const data = await send().catch(async (error: unknown) => {
-        // Uma nova conferência de identidade no servidor, com a MESMA tentativa.
-        // Nunca repete acesso negado, sessão expirada ou erro de resposta.
-        if (
-          !recordedGame ||
-          !error ||
-          typeof error !== 'object' ||
-          !('status' in error && error.status === 503) ||
-          !('code' in error && error.code === 'LEARNING_IDENTITY_UNAVAILABLE')
-        )
-          throw error
-        await new Promise((resolve) => setTimeout(resolve, 350))
-        if (!mounted.current || current.current !== submitted) throw error
-        return send()
-      })
+      const data = await confirmarIdentidade(
+        () => execution.attempt(block.id, command),
+        () => current.current === submitted,
+      )
       setError('')
       setResult(data.attempt.result)
       callback.current?.(data.progress)

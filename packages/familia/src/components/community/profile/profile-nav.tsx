@@ -2,13 +2,14 @@
 
 import { ChevronDown } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Expansor } from '@/components/familia/expansor'
 import { cn } from '@/lib/cn'
 import type { ParteDaConta } from '@/lib/conta'
 
 // O menu compacto também abre as seções recolhidas, inclusive ao repetir o mesmo link.
 export function ProfileNav({ partes }: { partes: readonly ParteDaConta[] }) {
-  const [expandido, setExpandido] = useState(false)
+  const opcoes = useRef<HTMLDetailsElement>(null)
   const ancoras = partes.filter((parte) => parte.href.startsWith('#'))
   const [active, setActive] = useState(ancoras[0]?.id ?? '')
   const ids = ancoras.map((parte) => parte.id).join(' ')
@@ -65,18 +66,17 @@ export function ProfileNav({ partes }: { partes: readonly ParteDaConta[] }) {
       aria-label="Partes da conta"
       className="sz-card relative p-2.5 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto"
     >
-      <button
-        type="button"
-        className="flex min-h-11 w-full items-center justify-between px-3 font-extrabold lg:hidden"
-        aria-controls="opcoes-conta"
-        aria-expanded={expandido}
-        onClick={() => setExpandido(!expandido)}
+      <Expansor
+        ref={opcoes}
+        painel="opcoes-conta"
+        visibilidade="lg:hidden"
+        classe="flex min-h-11 w-full items-center justify-between px-3 font-extrabold"
       >
-        Opções da conta <ChevronDown aria-hidden className={expandido ? 'rotate-180' : ''} />
-      </button>
+        Opções da conta <ChevronDown aria-hidden className="group-open:rotate-180" />
+      </Expansor>
       <div
         id="opcoes-conta"
-        className={cn('grid gap-1 sm:grid-cols-2 lg:grid-cols-1', !expandido && 'max-lg:hidden')}
+        className="hidden gap-1 peer-open:grid sm:grid-cols-2 lg:grid lg:grid-cols-1"
       >
         {partes.map((parte) => {
           if (!parte.href.startsWith('#'))
@@ -95,7 +95,7 @@ export function ProfileNav({ partes }: { partes: readonly ParteDaConta[] }) {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
                 const alvo = document.getElementById(parte.id)
                 if (alvo instanceof HTMLDetailsElement) alvo.open = true
-                setExpandido(false)
+                if (opcoes.current) opcoes.current.open = false
                 setActive(parte.id)
                 requestAnimationFrame(() => {
                   if (!alvo) return

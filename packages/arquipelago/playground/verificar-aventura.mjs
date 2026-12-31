@@ -25,7 +25,9 @@ assert.ok(
     'repetir',
     'medir',
     'travessia',
+    'progresso',
     'recuperar',
+    'contexto',
     'reversao',
     'destinos',
     'poses',
@@ -98,6 +100,7 @@ const bandas = [
       'controles',
       'canoa',
       'travessia',
+      'progresso',
       'nado',
       'livre',
       'viagens',
@@ -111,7 +114,7 @@ const bandas = [
         (diagnostico
           ? '?depurarIlhas=1' +
             (modo === 'medir' && process.env.FIXA ? '&qualidadeFixa' : '') +
-            (modo === 'travessia'
+            (modo === 'travessia' || (modo === 'progresso' && process.env.SEM_CENA)
               ? '&semCena'
               : modo === 'repetir'
                 ? '&registrarCena&seguirModelo=tree:0'
@@ -259,8 +262,39 @@ const bandas = [
         console.log('OK cancelamento', f)
         falhar = true
       }
+      if (modo === 'contexto') {
+        // Perder o dispositivo na primeira cessão da montagem. O jogo pode
+        // retomar o JS, mas não pode abrir os controles antes da restauração.
+        await p.evaluate(() => {
+          const ceder = scheduler.yield.bind(scheduler)
+          scheduler.yield = async () => {
+            const host = [...document.querySelectorAll('#game *')].find((a) =>
+              a.shadowRoot?.querySelector('#view'),
+            )
+            const canvas = host?.shadowRoot.querySelector('#view')
+            if (!canvas) return ceder()
+            scheduler.yield = ceder
+            const ext = canvas.getContext('webgl2').getExtension('WEBGL_lose_context')
+            await new Promise((resolve) => {
+              canvas.addEventListener(
+                'webglcontextlost',
+                () => {
+                  window.restaurarMontagem = () => ext.restoreContext()
+                  resolve()
+                },
+                { once: true },
+              )
+              ext.loseContext()
+            })
+          }
+        })
+        await p.evaluate((f) => start(f), f)
+        await p.waitForFunction(() => !!window.restaurarMontagem)
+        assert.equal(await p.locator('#dial button').count(), 0)
+        await p.evaluate(() => window.restaurarMontagem())
+      }
       const inicioFrio = performance.now()
-      await p.evaluate((f) => start(f), f)
+      if (modo !== 'contexto') await p.evaluate((f) => start(f), f)
       if (modo === 'recuperar') {
         const tentar = p.getByRole('button', { name: 'Tentar de novo', exact: true })
         await tentar.waitFor({ timeout: 120000 })
@@ -269,11 +303,11 @@ const bandas = [
         assert.equal(falhar, false)
       }
       await p.locator('#dial button').first().waitFor({ timeout: 180000 })
-      if (modo === 'recuperar') {
+      if (modo === 'recuperar' || modo === 'contexto') {
         assert.equal(await p.locator('#view').count(), 1)
         await seq('map place:2 parque estacao:roda embarcar exitride')
         await p.waitForFunction(() => dados()?.brinquedos?.length === 1, null, { timeout: 50000 })
-        console.log('OK recuperação', f)
+        console.log('OK recuperação', modo, f)
         continue
       }
       if (modo === 'medir') await p.locator('.mundo #load').waitFor({ state: 'detached' })
@@ -622,7 +656,35 @@ const bandas = [
             replay = JSON.parse(fs.readFileSync(await d.path()))
           return replay
         }
-        if (modo === 'medir') {
+        if (modo === 'progresso') {
+          // Cada pouso deve chegar ao serviço, mesmo se nenhum quadro for submetido.
+          for (const ilha of [0, 1]) {
+            await seq(`map mapTab:${ilha} place:12 retomarPista`)
+            for (let j = 1; j <= 6; j++) {
+              await p.locator('#dial [data-id="saltar"]:enabled').waitFor()
+              await click('saltar')
+              await p.waitForFunction(
+                ([i, passo]) => dados().livro.saltos[i] === passo,
+                [ilha, j],
+                { timeout: 15000 },
+              )
+            }
+            await p.locator('dialog[open]').waitFor()
+            await click('close')
+            assert.deepEqual(await p.evaluate(() => dados().livro.paginas), ilha ? [0, 3] : [0])
+          }
+          await p.evaluate((faixa) => start(faixa), f)
+          await p.locator('#dial button').first().waitFor({ timeout: 90000 })
+          for (const ilha of [0, 1]) {
+            await seq(`map mapTab:${ilha} place:12`)
+            await p.locator(`#dial [data-id="ler:${3 * ilha}"]`).waitFor()
+          }
+          console.log(
+            'OK dois percursos e reabertura',
+            f,
+            process.env.SEM_CENA ? 'sem cena' : 'com cena',
+          )
+        } else if (modo === 'medir') {
           assert.ok(vis && process.env.ANIMAR)
           await medir({ p, c, seq, coletar, faixa: f, versao, fria, quente })
         } else if (modo === 'livre') {

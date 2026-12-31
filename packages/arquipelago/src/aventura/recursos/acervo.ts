@@ -18,14 +18,18 @@ export function montarGeometrias(m: Malha) {
   return { d: m.d, frames }
 }
 
-function noWorker(
-  worker: Worker,
+export function noWorker(
+  worker: Pick<Worker, 'onmessage' | 'onerror' | 'onmessageerror' | 'postMessage'>,
   dados: Record<string, string>,
   signal: AbortSignal,
   instalar: (m: Malha) => void,
 ) {
   return new Promise<void>((resolve, reject) => {
+    signal.throwIfAborted()
+    let ativo = true
     const encerrar = (falha?: unknown) => {
+      if (!ativo) return
+      ativo = false
       signal.removeEventListener('abort', cancelar)
       worker.onmessage = worker.onerror = worker.onmessageerror = null
       clearTimeout(prazo)
@@ -37,6 +41,7 @@ function noWorker(
     signal.addEventListener('abort', cancelar, { once: true })
     worker.onerror = worker.onmessageerror = () => encerrar(Error('Falha na preparação paralela'))
     worker.onmessage = ({ data }) => {
+      if (!ativo) return
       if (data.fim) encerrar()
       else if (data.falhou) encerrar(Error('Pacote incompatível'))
       else

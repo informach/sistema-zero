@@ -1,4 +1,3 @@
-import type * as T from 'three'
 import type * as C from '../contratos'
 import type { criarMovimento } from '../fisica/locomocao'
 import {
@@ -16,6 +15,7 @@ import {
   tarefa,
 } from '../jornada'
 import * as A from '../motor'
+import { pomar, registrarPouso } from '../regras/entorno'
 import type { PerfilAventura } from '../sessao'
 import type { AtracoesDaSessao, VistaDasIlhas } from './estado-da-cena'
 import type {
@@ -24,7 +24,7 @@ import type {
   IndicadoresLocais,
   RotinaDoJogador,
 } from './estado-do-jogador'
-import { abs, PI } from './matematica'
+import { PI } from './matematica'
 import type { restaurarProgresso } from './progresso'
 
 interface Dependencias {
@@ -39,7 +39,6 @@ interface Dependencias {
   faixa: C.Faixa
   g: ReturnType<typeof restaurarProgresso>
   livro: ReturnType<typeof abrirLivro>
-  macas: T.Mesh[]
   mov: ReturnType<typeof criarMovimento>
   perfil: PerfilAventura
   save: () => boolean
@@ -66,7 +65,6 @@ export function prepararDescobertas({
   faixa,
   g,
   livro,
-  macas,
   mov,
   perfil,
   save,
@@ -81,47 +79,38 @@ export function prepararDescobertas({
   routeTo,
   visit,
 }: Dependencias) {
-  function registrar() {
+  function gravarDescoberta() {
     lugaresDaIlha.cenario.atualizar()
     lugaresDaIlha.recantos.atualizar()
     if (save()) void perfil.confirmar()
+  }
+  function registrar() {
+    gravarDescoberta()
     renderHUD()
   }
-  function pegarPagina(j: number) {
+  function pegarPagina(j: number, noPouso = false) {
     descobertas.pagina = j
     if (!livro.paginas.includes(j)) livro.paginas.push(j)
     descobertas.paginaPerto = -1
-    registrar()
+    if (noPouso) gravarDescoberta()
+    else registrar()
     modal('pagina')
   }
   function detectarSalto(i: number) {
-    const { p, plataformas } = lugaresDaIlha.recantos.pistas[i]!
-    const noCircuito =
-      abs(user.x - p.x) < 6 && user.z <= p.z + 5.2 - 700 * i && user.z >= p.z - 28 - 700 * i
-    const j =
-      noCircuito && mov.onGround
-        ? plataformas.findIndex(
-            (t) =>
-              abs(user.x - t.x) < t.largura / 2 + 0.08 &&
-              abs(user.z - t.z) < t.largura / 2 + 0.08 &&
-              abs(t.y - user.y) < 0.16,
-          )
-        : -1
-    const pista = noCircuito ? i : -1
-    if (pista === descobertas.emPista && descobertas.plataforma === j) return false
-    descobertas.emPista = pista
-    descobertas.plataforma = j
-    if (j === livro.saltos[i]! + 1) {
-      livro.saltos[i] = j
-      if (j === 6) {
-        if (!livro.paginas.includes(3 * i)) pegarPagina(3 * i)
-        else {
-          registrar()
-          toast('Percurso completo!')
-        }
-      } else registrar()
+    const resultado = registrarPouso(
+      user,
+      i,
+      mov.onGround,
+      lugaresDaIlha.recantos.pistas[i]!.plataformas,
+      descobertas,
+      livro,
+    )
+    if (resultado === 'pagina') pegarPagina(3 * i, true)
+    else if (resultado === 'avancou' || resultado === 'repetiu') {
+      gravarDescoberta()
+      if (resultado === 'repetiu') toast('Percurso completo!')
     }
-    return true
+    return resultado !== 'igual'
   }
   function acaoDaJornada(id: string, v = '') {
     if (atividade.mission || atividade.running) return false
@@ -215,8 +204,8 @@ export function prepararDescobertas({
       indicadores.challenge = 0
       atualizarPomar()
       proximity(true)
-    } else if (id === 'irMaca' && indicadores.challenge && macas[g.fruit]) {
-      const alvo = macas[g.fruit]!.position
+    } else if (id === 'irMaca' && indicadores.challenge && pomar[g.fruit]) {
+      const alvo = pomar[g.fruit]!
       routeTo(alvo.x, alvo.z)
     } else if (id === 'sairPista' && descobertas.emPista >= 0) {
       visit(descobertas.emPista, descobertas.emPista ? 9 : 4)

@@ -194,3 +194,45 @@ test('degrau baixo, rampa e canto fechado conservam o apoio', () =>
     expect(u.x).toBeLessThan(5.9)
     expect(u.z).toBeLessThan(1.9)
   }))
+
+test('F04 no ar, a parede bloqueia apenas a componente normal', () =>
+  laboratorio(({ w, caixa, u, andar }) => {
+    caixa(0.7, 2, 0, 0.05, 2, 4)
+    w.step()
+    u.y = 1.5
+    u.vy = 2
+    for (let i = 0; i < 20; i++) andar(1 / 60, 3, 2)
+    expect(u.x).toBeLessThan(0.65 - CORPO.raio)
+    expect(u.z).toBeCloseTo((2 * 20) / 60, 3)
+    expect(u.y).toBeGreaterThan(1)
+  }))
+
+test('F05 descer três degraus de 15 cm conserva a altura dentro da aderência', () =>
+  laboratorio(({ w, caixa, u, andar }) => {
+    for (let j = 0; j < 3; j++) caixa(j, (3 - j) * 0.075, 0, 0.5, (3 - j) * 0.075, 1)
+    w.step()
+    u.y = 0.47
+    for (let i = 0; i < 120; i++) {
+      const antes = u.y
+      andar(1 / 60, 1.6, 0)
+      expect(u.y - antes).toBeLessThan(0.01)
+      expect(antes - u.y).toBeLessThan(0.18)
+    }
+    expect(u.x).toBeGreaterThan(3)
+    expect(u.y).toBeLessThan(0.04)
+  }))
+
+test('F07 a rampa de 65 graus supera o limite de subida do avatar', () =>
+  laboratorio(({ w, caixa, u, andar }) => {
+    const a = (65 * Math.PI) / 180
+    caixa(1 + 2 * Math.cos(a), 2 * Math.sin(a), 0, 2, 0.09, 2).setRotation({
+      x: 0,
+      y: 0,
+      z: Math.sin(a / 2),
+      w: Math.cos(a / 2),
+    })
+    w.step()
+    for (let i = 0; i < 150; i++) andar(1 / 60, 2, 0)
+    expect(u.x).toBeLessThan(1.4)
+    expect(u.y).toBeLessThan(0.25)
+  }))

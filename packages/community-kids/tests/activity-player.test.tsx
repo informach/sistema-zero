@@ -359,11 +359,12 @@ describe('player da atividade', () => {
       await waitFor(() => expect(screen.queryByText(/jogo Regra/) !== null).toBe(true))
       monotonic.at += 10_500
       tick()
+      expect(items()).toEqual([])
+      Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' })
+      fireEvent(document, new Event('visibilitychange'))
       expect(items()).toEqual([
         { kind: 'time', stepId: PLAYER_IDS.play, seconds: 10, afterCompletion: false },
       ])
-      Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' })
-      fireEvent(document, new Event('visibilitychange'))
       const hiddenCount = items().length
       monotonic.at += 30_000
       tick()
@@ -384,11 +385,19 @@ describe('player da atividade', () => {
             .reduce((sum, item) => sum + (item.kind === 'time' ? item.seconds : 0), 0),
         ).toBe(12),
       )
-      monotonic.at += 10_000
-      tick()
-      expect(items().filter((item) => item.afterCompletion)).toEqual([
-        { kind: 'time', stepId: PLAYER_IDS.play, seconds: 10, afterCompletion: true },
-      ])
+      for (let i = 1; i <= 3; i++) {
+        monotonic.at += 10_000
+        tick()
+        expect(items().filter((item) => item.afterCompletion)).toHaveLength(i === 3 ? 3 : 0)
+      }
+      expect(items().filter((item) => item.afterCompletion)).toEqual(
+        Array(3).fill({
+          kind: 'time',
+          stepId: PLAYER_IDS.play,
+          seconds: 10,
+          afterCompletion: true,
+        }),
+      )
     } finally {
       view.unmount()
       if (visibility) Object.defineProperty(document, 'visibilityState', visibility)

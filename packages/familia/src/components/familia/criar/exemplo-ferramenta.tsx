@@ -15,6 +15,7 @@ export function ExemploFerramenta({ tipo }: { tipo: FerramentaDeCriar }) {
   const [arquivo, descricao] = exemplos[tipo]
   return (
     <img
+      loading="lazy"
       src={`/criar/${arquivo}.webp`}
       width={1440}
       height={820}

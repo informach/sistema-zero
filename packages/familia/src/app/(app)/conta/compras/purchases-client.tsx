@@ -66,6 +66,7 @@ import {
   SUBSCRIPTION_STATUS_LABELS,
   type SubscriptionPauseReminderDays,
 } from '@/lib/types'
+import { useInterativo } from '@/lib/use-interativo'
 
 const LIMIT = 20
 
@@ -988,6 +989,7 @@ export function PurchasesClient({
   onRegularizada?: () => void
   semRenovacao?: string
 } = {}) {
+  const pronto = useInterativo()
   const [page, setPage] = useState<Paginated<LinhaDoHistorico> | null>(null)
   const [offset, setOffset] = useState(0)
   const [kind, setKind] = useState<PaymentKind | null>(null)
@@ -1057,13 +1059,18 @@ export function PurchasesClient({
           Histórico
         </h2>
         <div role="group" aria-label="Mostrar no histórico" className="flex flex-wrap gap-2">
+          {!pronto && (
+            <span role="status" className="text-sm">
+              Preparando os filtros…
+            </span>
+          )}
           {FILTROS_DO_HISTORICO.map((filtro) => (
             <button
               key={filtro.id}
               type="button"
               className="sz-filtro min-h-11 text-[0.85rem]"
               aria-pressed={kind === filtro.kind}
-              disabled={loading && kind === filtro.kind}
+              disabled={!pronto || (loading && kind === filtro.kind)}
               onClick={() => void load(0, filtro.kind, daFamilia)}
             >
               {filtro.rotulo}

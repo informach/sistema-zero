@@ -750,7 +750,7 @@ await runFamiliaComponentBrowser(
           assert.deepEqual(cadastro, [
             { firstName: 'Mariana', lastName: 'Lima', phone: '11987654321' },
           ])
-          await dados.getByRole('button', { name: 'Ver o que aparece na Comunidade' }).click()
+          await dados.getByRole('link', { name: 'Ver o que aparece na Comunidade' }).click()
           const perfil = main.locator('#identidade')
           await perfil.getByRole('checkbox').uncheck()
           await perfil.getByRole('button', { name: 'Salvar preferências' }).click()

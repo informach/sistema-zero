@@ -218,7 +218,11 @@ describe('Criar', () => {
         agora={AGORA}
       />,
     )
-    expect(screen.getByText('O uso livre faz parte da assinatura.')).toBeTruthy()
+    expect(
+      within(screen.getByRole('button', { name: /· Pensa$/ })).getByText(
+        'O uso livre faz parte da assinatura.',
+      ),
+    ).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Quero uma ideia' }).getAttribute('href')).toBe(
       '#ideias',
     )

@@ -5,15 +5,15 @@ import { montarSinais } from '../cenariosSinais'
 import { consolidate } from '../construcao/casa'
 import { camada, grupo as grupos } from '../contato'
 import type * as C from '../contratos'
-
 import { gems } from '../ilhas/geografia'
 import type { objetosDaIlha } from '../ilhas/objetos'
 import { type abrirLivro, ponteAberta } from '../jornada'
 import * as A from '../motor'
 import { montarRecantos } from '../recantos'
 import { pincel2D } from '../recursos/canvas'
+import { pomar } from '../regras/entorno'
 import type { abrirSinais } from '../sinais'
-import { montarAgua } from '../superficie'
+import { montarAgua, prepararFundos } from '../superficie'
 import type {
   AtracoesDaSessao,
   ColisaoDasIlhas,
@@ -25,6 +25,8 @@ import { cos, sin } from './matematica'
 import type { restaurarProgresso } from './progresso'
 
 interface Dependencias {
+  registrarRecurso: import('../recursos/escopo').Escopo['registrar']
+
   atividade: AtividadeAtual
   colisao: ColisaoDasIlhas
   indicadores: IndicadoresLocais
@@ -44,7 +46,6 @@ interface Dependencias {
   ico: (id: string) => string
   land: C.Terreno
   livro: ReturnType<typeof abrirLivro>
-  macas: T.Mesh[]
   mesh: ReturnType<typeof objetosDaIlha>['mesh']
   paint: ReturnType<typeof objetosDaIlha>['paint']
   scene: T.Scene<T.Object3DEventMap>
@@ -53,6 +54,7 @@ interface Dependencias {
   solid: C.Solido
 }
 export function prepararTrilha({
+  registrarRecurso,
   atividade,
   colisao,
   indicadores,
@@ -72,7 +74,6 @@ export function prepararTrilha({
   ico,
   land,
   livro,
-  macas,
   mesh,
   paint,
   scene,
@@ -80,28 +81,26 @@ export function prepararTrilha({
   sinais,
   solid,
 }: Dependencias) {
+  const macas: T.Mesh[] = []
   function atualizarPomar() {
     macas.forEach((o, j) => {
       o.visible = !!indicadores.challenge && j === g.fruit
     })
     visao.camDirty = true
   }
-  function initExtra() {
+  function* initExtra() {
     lugaresDaIlha.cenario = montarSinais({ scene, land, solid, shape, mesh, cube, paint, sinais })
+    yield 'sinais'
     lugaresDaIlha.recantos = montarRecantos({ scene, land, solid, shape, cube, mesh, paint, livro })
-    for (const [x, z] of [
-      [-92, -75],
-      [-96, -73],
-      [-98, -78],
-      [-95, -81],
-      [-91, -80],
-      [-88, -77],
-    ] as const) {
+    for (const { x, z } of pomar) {
       macas.push(shape('berry', x, land(x, z) + 0.9, z, 1.12))
     }
     atualizarPomar()
     scene.add(trilha.trail)
+    yield 'recantos'
+    const geometrias = yield* prepararFundos(land)
     visao.aguas = montarAgua({
+      geometrias,
       scene,
       land,
       mesh,
@@ -112,6 +111,7 @@ export function prepararTrilha({
         visao.camDirty = true
       },
     })
+    registrarRecurso(() => visao.aguas.soltar())
     visao.aguas.conectarParque(lugaresDaIlha.parque)
     lugaresDaIlha.canoa = criarCanoa({ scene, shape, land, enquadrar: visao.aguas.enquadrar })
     const pts = []
@@ -125,6 +125,7 @@ export function prepararTrilha({
     )
     scene.add(visao.stars)
 
+    yield 'agua'
     for (const p of A.modulosDaPonte(bridge)) {
       const o = new T.Group()
       o.position.set(p.x, p.y, p.z)
@@ -148,6 +149,7 @@ export function prepararTrilha({
         for (const y of [0.5, 1.1]) cube(o, k, y, 0, 0.1, 0.13, p.comprimento + 0.03, '#ffe3a1')
       }
       consolidate(o, boxGeo, mesh, common)
+      yield 'ponte'
     }
     trilha.beam = mesh(
       new T.SphereGeometry(1.56, 16, 12),
@@ -169,6 +171,7 @@ export function prepararTrilha({
       trilha.tokens.push({ x, z, o, j })
     }
     syncExtra()
+    yield 'consultas'
   }
   function syncExtra() {
     const opened = ponteAberta(g)

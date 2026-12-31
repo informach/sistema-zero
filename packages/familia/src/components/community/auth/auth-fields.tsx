@@ -3,9 +3,10 @@
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Info, Mail } from 'lucide-react'
-import type { ReactNode } from 'react'
+import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { z } from 'zod'
 import { cn } from '@/lib/cn'
+import { useInterativo } from '@/lib/use-interativo'
 
 /**
  * Campos de entrada com rótulo em cima, erro escrito logo abaixo e avisos persistentes.
@@ -276,8 +277,20 @@ export function clockTime(date: Date): string {
   return date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
 }
 
-/** O botão principal de cada formulário: largura cheia. */
+/** Os campos só aceitam dados quando o envio já é tratado pelo aplicativo. */
+export function FormularioDeAcesso({ children, ...props }: ComponentPropsWithoutRef<'form'>) {
+  const pronto = useInterativo()
+  return (
+    <form {...props}>
+      <fieldset disabled={!pronto} className="contents">
+        {children}
+      </fieldset>
+    </form>
+  )
+}
+
 export function SubmitButton({ loading, children }: { loading: boolean; children: ReactNode }) {
+  const pronto = useInterativo()
   return (
     <button
       type="submit"
@@ -286,7 +299,7 @@ export function SubmitButton({ loading, children }: { loading: boolean; children
       className="sz-btn min-h-[3rem] w-full text-[1.05rem]"
     >
       {loading ? <Spinner /> : null}
-      {children}
+      {pronto ? children : 'Preparando o acesso…'}
     </button>
   )
 }

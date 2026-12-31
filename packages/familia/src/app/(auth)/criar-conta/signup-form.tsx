@@ -7,6 +7,7 @@ import {
   describedBy,
   EMAIL_HINT_ERROR,
   Field,
+  FormularioDeAcesso,
   inputClass,
   looksLikeEmail,
   MIN_PASSWORD,
@@ -79,7 +80,7 @@ export function SignupForm({ next }: { next: string | null }) {
         title="Criar a sua conta"
         lead="Use um e-mail seu: é por ele que você entra e recebe os recados da compra."
       />
-      <form noValidate onSubmit={onSubmit} className="flex flex-col gap-5">
+      <FormularioDeAcesso noValidate onSubmit={onSubmit} className="flex flex-col gap-5">
         <Field id="firstName" label="Nome" error={errors.firstName}>
           <input
             id="firstName"
@@ -136,7 +137,7 @@ export function SignupForm({ next }: { next: string | null }) {
         ) : (
           <SubmitButton loading={loading}>Criar a conta</SubmitButton>
         )}
-      </form>
+      </FormularioDeAcesso>
       <p className="text-center">
         Já tem conta?{' '}
         <Link href={loginHref(next)} className="sz-link font-bold">

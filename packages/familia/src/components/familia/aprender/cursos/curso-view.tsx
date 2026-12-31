@@ -3,7 +3,7 @@
 import { COURSE_HELP_BODY_MAX } from '@sistemazero/core/learning/course-help'
 import { Award, Check, Download, FileText, Lock, Play, Star } from 'lucide-react'
 import Link from 'next/link'
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { CourseAccessNote } from '@/components/community/course-access-note'
 import { CourseRatingFlow } from '@/components/community/course-rating-flow'
 import { BOTAO_PEQUENO } from '@/components/familia/aprender/cursos/aprender-blocos'
@@ -476,7 +476,13 @@ function LinhaDaAula({
  */
 function DuvidaDoCurso({ courseSlug }: { courseSlug: string }) {
   const ids = useId()
+  const campo = useRef<HTMLTextAreaElement>(null)
   const [text, setText] = useState('')
+  // A pessoa pode começar a escrever no HTML inicial, antes do primeiro onChange.
+  useEffect(() => {
+    const rascunho = campo.current?.value
+    if (rascunho) setText(rascunho)
+  }, [])
   const [state, setState] = useState<
     { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent'; threadId: string } | { kind: 'error' }
   >({ kind: 'idle' })
@@ -511,6 +517,7 @@ function DuvidaDoCurso({ courseSlug }: { courseSlug: string }) {
         Sua dúvida sobre este curso
       </label>
       <textarea
+        ref={campo}
         id={`${ids}-texto`}
         rows={3}
         value={text}

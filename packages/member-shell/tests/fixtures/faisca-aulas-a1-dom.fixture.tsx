@@ -375,3 +375,52 @@ test('Rascunho lento só envia a última edição na fila e a falha antiga não 
     localStorage.removeItem('sz:learning:qa:qa-fila:faca:r1')
   }
 })
+
+test('Rascunho atual da aula repete uma indisponibilidade de identidade sem duplicar a tentativa', async () => {
+  const { block } = aulaGravada()
+  const { container, root, tap } = criarTela()
+  const envios: unknown[] = []
+  const adapter: LearningExecutionAdapter = {
+    context: 'recorded',
+    viewerId: 'qa',
+    scopeId: 'qa-retomada',
+    progress: [],
+    saveProgress: async (blockId, input) => {
+      envios.push(input)
+      if (envios.length === 1) throw { status: 503, code: 'LEARNING_IDENTITY_UNAVAILABLE' }
+      return {
+        ...input,
+        blockId,
+        positionSeconds: null,
+        attemptsCount: 0,
+        updatedAt: new Date().toISOString(),
+        result: null,
+      }
+    },
+    attempt: async () => {
+      throw new Error('Não houve entrega')
+    },
+  }
+  try {
+    await act(async () =>
+      root.render(
+        <LearningExecutionProvider value={adapter}>
+          <InteractiveLessonBlock block={block} />
+        </LearningExecutionProvider>,
+      ),
+    )
+    await tap('Peça 1')
+    await tap('Lugar 1')
+    await act(async () => {
+      window.dispatchEvent(new Event('pagehide'))
+      await new Promise((resolve) => setTimeout(resolve, 450))
+    })
+    expect(envios).toHaveLength(2)
+    expect(envios[1]).toEqual(envios[0])
+    expect(container.textContent).toContain('Respostas salvas.')
+  } finally {
+    await act(async () => root.unmount())
+    container.remove()
+    localStorage.removeItem('sz:learning:qa:qa-retomada:faca:r1')
+  }
+})

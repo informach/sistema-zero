@@ -69,6 +69,7 @@ export default async function LoginPage({ searchParams }: LoginProps) {
             <LoginForm
               next={next}
               curso
+              pedido={typeof pedido === 'string' ? pedido : undefined}
               emailInicial={email}
               senha={modo === 'senha'}
               notice={
@@ -88,6 +89,7 @@ export default async function LoginPage({ searchParams }: LoginProps) {
   }
   return (
     <LoginTela
+      codigo={modo === 'codigo'}
       next={next}
       notice={
         // O link de acesso de suporte (gerado no painel) já foi usado ou venceu.
