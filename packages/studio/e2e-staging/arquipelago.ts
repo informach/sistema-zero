@@ -11,6 +11,7 @@ try {
     if (!conta.email.endsWith('@teste.invalid') || !contas.kids.includes('staging')) throw Error('ambiente incorreto')
     const pessoa = await novaPessoa(browser,quem)
     const {page} = pessoa
+    await page.emulateMedia({ reducedMotion:'reduce' })
     let etapa = 'login'
     await page.addInitScript(()=>{
       const medidas=(window as any).enviosR10=[]
@@ -90,8 +91,51 @@ try {
           await botao.click({timeout:25000})
           await page.locator('#atlas canvas').waitFor({state:'attached',timeout:15000})
           if(tab===1){
+            if(!(await primeiro.isEnabled())&&fase==='fria'){
+              etapa='missao'
+              await page.keyboard.press('Escape')
+              await atlas.waitFor({state:'detached',timeout:10000})
+              const op=(id:string)=>page.locator('#dial [data-id="'+id+'"]:visible').first()
+              const usar=async(id:string)=>{
+                registrar('acao',{id})
+                await op(id).click({timeout:20000})
+                await page.waitForTimeout(600)
+              }
+              let farol=false
+              for(let i=0;i<14;i++){
+                if(await op('exitride').count()){
+                  await usar('exitride')
+                  farol=true
+                }else if(farol)break
+                else if(await op('symbol:0').count())await usar('symbol:0')
+                else if(await op('turn:0l').count()){
+                  await usar('turn:0l')
+                  await usar('turn:1r')
+                  await usar('test')
+                  await op('quest').waitFor({state:'visible',timeout:60000})
+                }else if(await op('quest').count()){
+                  const txt=await op('quest').innerText()
+                  if(/Atravessar/i.test(txt))break
+                  await usar('quest')
+                  if(/Acender/i.test(txt))farol=true
+                }else if(await page.locator('[data-id=mission]:visible').count())
+                  await page.locator('[data-id=mission]:visible').first().click({timeout:15000})
+                else await page.waitForTimeout(850)
+              }
+              await page.waitForTimeout(1500)
+              await mapa.evaluate((b:HTMLButtonElement)=>b.click())
+              await atlas.waitFor({state:'attached',timeout:15000})
+              await page.locator('[data-id="mapTab:0"]').first().click({timeout:20000})
+              await primeiro.click({timeout:20000})
+              await atlas.waitFor({state:'detached',timeout:12000})
+              await page.waitForTimeout(2500)
+              await mapa.evaluate((b:HTMLButtonElement)=>b.click())
+              await atlas.waitFor({state:'attached',timeout:15000})
+              await botao.click({timeout:15000})
+            }
             const liberado=await primeiro.isEnabled()
             registrar('bosque',{fase,liberado})
+            if(!liberado)throw Error('ponte')
             if(liberado){
               await primeiro.evaluate(el=>el.addEventListener('click',()=>{
                 const w=window as any
@@ -101,7 +145,7 @@ try {
               await primeiro.click({timeout:30000})
               await page.waitForFunction(()=> (window as any).cameraQA?.matrixWorld?.elements[14] < -323,null,{timeout:25000})
               registrar('viagem',{fase,ms:await page.evaluate(()=>(window as any).intervaloR10)})
-              await page.keyboard.press('m')
+              await mapa.evaluate((b:HTMLButtonElement)=>b.click())
               await atlas.waitFor({state:'attached',timeout:20000})
             }
           }
