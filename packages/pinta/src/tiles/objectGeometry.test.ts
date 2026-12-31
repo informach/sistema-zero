@@ -17,7 +17,9 @@ import {
   resizeObjectFromHandle,
 } from './objectGeometry'
 
-const perto = (a: number, b: number): void => expect(Math.abs(a - b)).toBeLessThan(1e-6)
+const perto = (a: number, b: number): void => {
+  expect(Math.abs(a - b)).toBeLessThan(1e-6)
+}
 const obj = (input: Parameters<typeof createMapObject>[0]): TilemapObject => createMapObject(input)
 /** Triângulo torto de propósito: espelhar os pontos mudaria o que o toque acerta. */
 const triangulo = (extra: Partial<TilemapObject> = {}): TilemapObject =>

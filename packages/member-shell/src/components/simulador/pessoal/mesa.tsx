@@ -18,7 +18,7 @@ import type { AltoDoLivre } from '../index'
 import { chaveLivre } from '../livre'
 import { Oficina } from '../oficina'
 import { programaDe } from '../programas'
-import { aplicativos } from '../realizador/modelo'
+import { aplicativos } from '../suite/modelo'
 import { Arquivos } from './arquivos'
 import { Calculadora } from './calculadora'
 import { type App, atalhos, catalogo, nivel, nome } from './catalogo'
@@ -39,7 +39,7 @@ import { Planilha } from './planilha'
 import { sincronizador } from './sincronizar'
 import { Treinar } from './treinar'
 
-const SuitePessoal = lazy(() => import('../realizador/pessoal'))
+const SuitePessoal = lazy(() => import('../suite/pessoal'))
 export function MesaPessoal({
   config: c,
   perfil,

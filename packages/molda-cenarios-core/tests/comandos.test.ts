@@ -73,13 +73,14 @@ describe('transações de cenário', () => {
     expect(r.documento.iluminacao.noite).toBe(true)
     expect(d).toEqual(documento())
   })
-  test('recusa revisão vencida', () =>
+  test('recusa revisão vencida', () => {
     expect(() =>
       executarLote(
         { documento: documento(), revisao: 4 },
         { revisaoEsperada: 3, comandos: [{ tipo: 'iluminacao.definir', noite: true }] },
       ),
-    ).toThrow(ConflitoDeCenario))
+    ).toThrow(ConflitoDeCenario)
+  })
   test('lote inválido não aplica parcialmente', () => {
     const d = documento()
     expect(() =>
@@ -192,6 +193,7 @@ describe('transações de cenário', () => {
       ]),
     ).toBe(false)
   })
-  test('catálogo desconhecido não é substituído silenciosamente', () =>
-    expect(() => validarDocumento(documento(), new Map())).toThrow(/Modelo ausente/))
+  test('catálogo desconhecido não é substituído silenciosamente', () => {
+    expect(() => validarDocumento(documento(), new Map())).toThrow(/Modelo ausente/)
+  })
 })

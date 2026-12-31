@@ -117,7 +117,7 @@ const ativa = (name: string): boolean =>
   screen.getByRole('button', { name }).getAttribute('aria-pressed') === 'true'
 const espera = (): Promise<void> => act(async () => Bun.sleep(0))
 /** O salvamento demora um instante: quem diz a verdade é o disco, relido até refletir a edição. */
-const noDisco = (check: () => Promise<void>): Promise<void> => waitFor(check, { timeout: 5000 })
+const noDisco = <T,>(check: () => Promise<T>): Promise<T> => waitFor(check, { timeout: 5000 })
 
 async function mapaDoDisco(): Promise<TilemapAsset> {
   const conferir = createGalleryStore()
