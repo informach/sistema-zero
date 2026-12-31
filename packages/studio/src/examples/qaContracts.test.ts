@@ -74,7 +74,7 @@ beforeAll(() => {
   }
 })
 
-describe('contrato transversal dos 200 exemplos da KitGallery', () => {
+describe('contrato transversal dos 205 exemplos da KitGallery', () => {
   it('Duelo starts with the same block identities used after its first hydration', () => {
     const entry = catalogEntries().find((entry) => entry.key === 'game-2d:Duelo de Heróis')!
     const original = structuredClone(entry.ir)
@@ -101,11 +101,12 @@ describe('contrato transversal dos 200 exemplos da KitGallery', () => {
 
     expect(catalogKeys).toEqual(contractKeys)
     // 196 desde 07/12/2026; +4 exemplos de estados, contagem e sinais da Cena Viva em 08/12.
-    expect(catalogKeys).toHaveLength(200)
-    expect(new Set(catalogKeys).size).toBe(200)
+    // Mais cinco jogos de treino, com todos os 200 exemplos anteriores preservados.
+    expect(catalogKeys).toHaveLength(205)
+    expect(new Set(catalogKeys).size).toBe(205)
   })
 
-  it('mantém a classificação acordada: 159 jogos, 29 demos e 12 explorações', () => {
+  it('mantém a classificação acordada: 164 jogos, 29 demos e 12 explorações', () => {
     // 131 até 13/09/2026: "Chuva de números" e "Quiz de números" entraram como JOGOS.
     // 136 até 24/10/2026: "Pega-Estrelas" e "Meu herói do Molda" (Jogo 3D, review 3D lote 7).
     // 138 até 24/10/2026: "Caça às Estrelas" (Mundo 3D, review 3D lote 10).
@@ -117,7 +118,7 @@ describe('contrato transversal dos 200 exemplos da KitGallery', () => {
     for (const contract of EXAMPLE_QA_CONTRACTS) counts[contract.experience] += 1
     // Review 2D: nove receitas básicas e dez avançadas são demonstrações.
     // 155 desde 07/12/2026; +4 criações de estados, contagem e sinais da Cena Viva em 08/12.
-    expect(counts).toEqual({ game: 159, demo: 29, exploration: 12 })
+    expect(counts).toEqual({ game: 164, demo: 29, exploration: 12 })
   })
 
   const contractsByKey = new Map<string, ExampleQAContract>(
