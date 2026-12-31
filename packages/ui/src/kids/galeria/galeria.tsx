@@ -395,7 +395,7 @@ export function Galeria(props: PropsDaGaleria) {
         {abertura}
         {jovem ? (
           <Lembrete icone={CircleHelp} ouvir={<Dizer frases={[aviso]} />}>
-            <span role="status">{aviso}</span>
+            {aviso}
           </Lembrete>
         ) : (
           <>
