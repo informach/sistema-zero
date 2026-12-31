@@ -2327,3 +2327,7 @@ usa gestos reais e adianta somente o relógio do navegador depois de regar.
 O Quadro pede `apresentacaoDosDesafios: true` na porta do serviço para receber resumo e print.
 Um host anterior ignora a opção e devolve a vista compacta, que continua aceita pelo jogo.
 Não colocar parâmetros livres na URL da porta nem afrouxar a conferência do contrato.
+
+## Responsabilidades após a divisão do parque, do clássico e da interface
+
+Consulte `PADROES.md` e `src/aventura/README.md`. Mantenha a ordem dos selos e a identificação de versões publicadas. Uma recusa do editor preserva o lote e o histórico. A pose do clássico lê o movimento resolvido. Os gestos da câmera e da Morada precisam soltar seus ouvintes ao encerrar. Execute a verificação das fronteiras com `bun run typecheck` e registre separadamente os casos físicos, os visuais e os aparelhos usados. A divisão preserva os contratos do host e os dados salvos.

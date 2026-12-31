@@ -21,6 +21,8 @@ import type { EstadoDoJogo, LojaDoJogo } from './loja'
 
 /** Posição do personagem, lida a cada quadro pela câmera e pelo Zappy (fora do React). */
 export interface Rastro {
+  /** A origem inicial ainda não representa o corpo até a primeira pose do clássico. */
+  posePronta?: boolean
   x: number
   y: number
   z: number

@@ -190,7 +190,6 @@ export function prepararExecucao(
     lots = [baseLot, { ...A.loteDaCabana('bosque', area), limites: baseLot.limites }]
 
   const buildings: Construcao[] = []
-  const inside = false
   const { boxOf, overlapBox, conflict, accessible } = validacaoDoLote(files)
 
   const g = restaurarProgresso(perfil, baseLot)
@@ -808,6 +807,7 @@ export function prepararExecucao(
       loadProfile()
       resize()
       ciclo.painel = diagnostico?.inspecao({
+        terreno: terrain,
         meta,
         origemCarga,
         batch,

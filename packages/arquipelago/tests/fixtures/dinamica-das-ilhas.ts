@@ -14,3 +14,21 @@ export const dinamica = {
 export function precisaCCD(velocidade: number, espessura: number, dt: number) {
   return Math.abs(velocidade) * dt >= espessura / 2
 }
+
+// Forças externas contínuas no laboratório, sem os impulsos de contato.
+export function medirForcas(
+  corpo: import('@dimforge/rapier3d-compat').RigidBody,
+  gravidade: import('@dimforge/rapier3d-compat').Vector,
+) {
+  const massaKg = corpo.mass(),
+    f = corpo.userForce(),
+    fator = massaKg * corpo.gravityScale()
+  return {
+    massaKg,
+    resultanteN: {
+      x: f.x + gravidade.x * fator,
+      y: f.y + gravidade.y * fator,
+      z: f.z + gravidade.z * fator,
+    },
+  }
+}

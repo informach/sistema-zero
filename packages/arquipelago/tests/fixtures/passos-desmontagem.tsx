@@ -77,6 +77,11 @@ try {
   setSystemTime(new Date('2026-10-30T12:00:00Z'))
   await montar()
   assert.equal(passos.getState().tela.cartao, true)
+  assert.equal(
+    passos.getState().base,
+    null,
+    'o tutorial não mede uma caminhada a partir da origem provisória',
+  )
   await act(async () => loja.getState().dizer('A ponte ficou pronta.'))
   assert.ok(host.textContent?.includes('A ponte ficou pronta.'))
   const antes = structuredClone(progresso())
@@ -88,9 +93,12 @@ try {
   assert.deepEqual(progresso(), antes, 'desmontar não conclui nem apaga a fila')
   assert.equal(JSON.stringify(loja.getState().salvamento), salvo)
   setSystemTime(new Date('2026-10-30T12:00:08Z'))
+  contexto.rastro.x = 12
+  contexto.rastro.posePronta = true
   await montar()
   assert.equal(passos.getState().tela.cartao, true)
   assert.deepEqual(progresso(), antes, 'remontar retoma a mesma fala e fila')
+  assert.equal(passos.getState().base?.x, 12)
   assert.ok(
     !host.textContent?.includes('A ponte ficou pronta.'),
     'recado vencido não ganha novo prazo ao voltar',

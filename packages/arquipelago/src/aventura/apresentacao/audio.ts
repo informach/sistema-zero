@@ -4,6 +4,7 @@ export function efeitosLocais(signal: AbortSignal) {
     ativo = false,
     distancia = 0,
     ruido: AudioBuffer | undefined,
+    ultimaTransicao = -1,
     ultimo = -1
   signal.addEventListener(
     'abort',
@@ -53,7 +54,8 @@ export function efeitosLocais(signal: AbortSignal) {
       if (!transicao && distancia < (agua ? 1.7 : 0.94)) return
       distancia = 0
       const inicio = som.currentTime
-      if (!transicao && inicio - ultimo < 0.12) return
+      if (inicio - (transicao ? ultimaTransicao : ultimo) < 0.12) return
+      if (transicao) ultimaTransicao = inicio
       ultimo = inicio
       const fonte = som.createBufferSource(),
         volume = som.createGain(),

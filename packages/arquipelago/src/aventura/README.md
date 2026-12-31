@@ -23,7 +23,7 @@ A Ilha Faísca oferece as mesmas nove atrações às sete faixas desde o início
 No castelo, a porta central dá acesso ao salão. Entre pelas aberturas laterais ou use Salas para visitar o trono, a biblioteca e a escada. Na passarela, use os controles de caminhada ou toque no piso. A estante usa uma sequência por faixa, com dica opcional e tentativa sem perda dos símbolos corretos.
 
 - A ordem de `atracoes` em `passeios.ts` identifica os selos já salvos. Preserve os índices. As chaves opcionais `brinquedos` e `castelo` ficam dentro de `aventura`. Castelo 1 indica a passagem aberta e 2 indica o tesouro encontrado.
-- `brinquedos.ts` agrupa as partes rígidas por pivô, separa as cestas do modelo de balões e calcula o ponto do passageiro na mesma curva do veículo. As posições salvas permanecem em terra firme.
+- `brinquedos.ts` coordena as fábricas de `parque/`. A montagem agrupa as partes rígidas por pivô, separa as cestas do modelo de balões e calcula o ponto do passageiro na mesma curva do veículo. As posições salvas permanecem em terra firme.
 - Rode `bun test tests/parque.test.ts tests/parque-cena.test.js` em packages/arquipelago para verificar as estações, as trajetórias, as duas câmeras, as pistas e a abertura da passagem. No navegador, confira também o desembarque antecipado, o retorno ao perfil, o movimento na torre e o acesso ao Bosque.
 
 ## Objetos da horta, dos percursos e do piquenique
@@ -141,7 +141,7 @@ Dentro de `packages/arquipelago`, use a versão do Bun da CI e instale o Chromiu
 
 ```sh
 bun run typecheck
-bun test tests/contexto-aventura.test.js tests/migracao-aventura.test.ts tests/arquitetura-aventura.test.ts tests/corpos-rapier.test.js tests/apoios-do-parque.test.js tests/laboratorio-ilhas.test.js tests/aguas.test.ts
+bun test tests/contexto-aventura.test.js tests/migracao-aventura.test.ts tests/arquitetura-aventura.test.ts tests/corpos-rapier.test.ts tests/apoios-do-parque.test.js tests/laboratorio-ilhas.test.ts tests/aguas.test.ts
 bun run build
 node node_modules/playwright-core/cli.js install chromium
 ROTA=parque bun run test:aventura
@@ -316,3 +316,23 @@ Use `ILHA=1` para medir movimento no Bosque, `REDUZIR=1` para movimento reduzido
 Cada `medida.json` registra intervalos entre callbacks de animação, custos dos quadros do jogo, métricas do DOM, tarefas longas, recursos e passos descartados. O indicador `custosLimitados` informa quando a janela dos custos internos atingiu 1.800 amostras. Os intervalos do navegador cobrem toda a medição e não garantem apresentação física na tela. GPU sem consulta válida fica sem amostras. A coleta de lixo forçada pertence ao ensaio separado de viagens.
 
 Em `comparacao.json`, a variação é a mediana das diferenças relativas de cada par. Investigue quando superar tanto 5% quanto o desvio absoluto mediano relativo da base. Confira também o pior valor e os limites em milissegundos. A ausência de regressão relativa não comprova que o aparelho alcançou a meta. Reduza `PARES`, `AQUECER` e `MEDIR` apenas para conferir a instrumentação.
+
+## Registro de aceite
+
+O parque separa primitivas, montagem dos volumes, câmera e fábricas por atração. As duas atrações sobre trilhos compartilham a fábrica. Em `oficinas/`, `abrir.ts` valida o projeto antes de trocar a cena, `acoes.ts` encaminha comandos, `quadro.ts` simula a atividade e `proximidade.ts` produz pistas. O editor de lote usa `construcao/comandos.ts` e `alteracao.ts` para validar a proposta antes de gravar o histórico.
+
+Em localhost ou nos hosts de staging autorizados em `diagnostico/ativacao.ts`, use `?depurarIlhas=1` e o botão **Formas**. A linha laranja mede uma consulta vertical independente da decisão de apoio. O segmento verde marca o apoio registrado, o vermelho mostra a normal, o branco projeta 250 ms de velocidade e a cruz rosa identifica um sensor. As amostras azuis comparam o leito com o nível de nado. Massa e forças externas em unidades SI ficam nos testes da bancada Rapier. Os registros de diagnóstico não devem conter identificação ou dados de contas.
+
+`node playground/relatorio-aventura.mjs` produz 66 linhas. Para anexar decisões, forneça uma lista JSON em `ACEITE`. Use os IDs F01 a F20, R01 a R14 e C01 a C32, estes últimos na ordem dos critérios do catálogo. Exemplo de entrada para uma verificação em aberto:
+
+```json
+[{"id":"R13","resultado":"pendente","teste":"Sessão de 45 minutos","dispositivo":"Chromium local","versao":"local","evidencia":"viagens.log","justificativa":"Falta medir a sessão inteira no aparelho de referência"}]
+```
+
+Aceitam-se `aprovado`, `falhou`, `pendente` e `inaplicável`. Justifique todas as decisões exceto aprovações. A CI exige que a versão informada coincida com `GITHUB_SHA`. Ausência de registro deixa o item pendente. O resumo de baterias é independente da tabela individual.
+
+```sh
+ROTA=progresso LIST=construtor SEM_CENA=1 bun run test:aventura
+ROTA=reversao DIST_ANTERIOR="$BASE" LIST=faisca bun run test:aventura
+ACEITE=.cache/aceite.json node playground/relatorio-aventura.mjs > .cache/relatorio.md
+```

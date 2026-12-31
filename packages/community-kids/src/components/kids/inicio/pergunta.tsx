@@ -2,7 +2,7 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { KidsPlatformPreferences } from '@sistemazero/core/kids-platform'
-import { desde, Escolhas, Nota } from '@sistemazero/member-shell/components/kids'
+import { desde, Escolhas, Nota, useInterativo } from '@sistemazero/member-shell/components/kids'
 import { ListOrdered } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
@@ -32,6 +32,7 @@ function Pergunta<T extends string>({
   guardar: (valor: T) => Omit<KidsPlatformPreferences, 'version'>
 }) {
   const router = useRouter()
+  const pronta = useInterativo()
   const [escolhida, setEscolhida] = useState(resposta)
   const [salvando, setSalvando] = useState(false)
   const [erro, setErro] = useState(false)
@@ -59,6 +60,7 @@ function Pergunta<T extends string>({
     >
       <p className="kz-apoio">{frase}</p>
       <Escolhas
+        desligada={!pronta || salvando}
         ladoALado
         rotulo={titulo}
         escolhidas={escolhida ? [escolhida] : []}
