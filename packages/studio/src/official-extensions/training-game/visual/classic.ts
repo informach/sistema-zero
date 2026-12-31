@@ -103,7 +103,7 @@ function prepareRoad(opts,host,c,r){
 }
 function fitDigits(box){
  var n=box.textContent.length;
- box.style.fontSize='max(15px,calc('+Math.min(76,Math.floor(472/Math.max(1,n)))+' * var(--u)))';
+ box.style.fontSize='max(15px,calc('+Math.min(S.view.w<700?53:76,Math.floor(472/Math.max(1,n)))+' * var(--u)))';
 }
 function composePlay(root,c,stage){
  var type=S.rules.mechanic;
@@ -133,13 +133,13 @@ function composePlay(root,c,stage){
  if(type==='ordenar'||type==='montar'){top=m?76:292;hh=m?145:340;}
  place(host,r,left,top,hw,hh);
  bubble(r,qx,qy,qw,m?200:58,!m);
- if(v.message.scrollHeight>v.message.clientHeight+32*r.unit)v.message.style.overflow='auto';
+ if(v.message.scrollHeight>v.message.clientHeight+49*r.unit)v.message.style.overflow='auto';
  c.narration=v.message.textContent;
  stage.hidden=!c.piece;stage.className='szt-stage jt-scroll';
  if(c.piece){
  place(stage,r,sx,m?239:182,sw,m?220:245);
  if(type==='vf')place(stage,r,m?14:285,m?275:88,m?362:440,m?168:146);
- if(type==='digitar')place(stage,r,m?56:317,m?232:264,m?278:282,76);
+ if(type==='digitar')place(stage,r,m?56:317,m?229:264,m?278:282,m?55:76);
  if(type!=='tocar'&&type!=='vf'&&type!=='digitar')place(stage,r,sx,m?220:174,sw,m?69:94);
  stylePiece(stage,c.piece);
  }
@@ -147,7 +147,7 @@ function composePlay(root,c,stage){
  if(type==='digitar'){
  var typed=root.querySelector('.szm-typed'),keys=root.querySelector('.szm-keys');
  var panel=layer(root,'jt-screen');place(panel,r,m?32:282,m?214:213,m?326:360,m?157:244);
- place(typed,r,m?46:304,m?c.piece?296:230:c.piece?333:254,m?298:316,m?65:102);
+ place(typed,r,m?46:304,m?c.piece?282:230:c.piece?333:254,m?298:316,m?62:102);
  fitDigits(typed);
  place(keys,r,m?15:690,m?419:198,m?360:282,m?222:338);
  place(row,r,m?15:690,m?659:558,m?360:282,m?59:68);
@@ -180,7 +180,9 @@ function composePlay(root,c,stage){
  eachIn(options,function(b,i){
  var value=type==='sequencia'?b.getAttribute('aria-label'):b.textContent;
  if(type==='montar'){
- var n=Number(value.slice(1));b.textContent='';stock(b,V.em(51,51,1,V.moeda(n,46,n<2?'#f5b66f':n<5?'#dce6f7':'#ffcb45')),102,102);
+ var n=Number(value.slice(1));b.textContent='';
+ stock(b,V.em(51,51,1,V.moeda('',46,n<2?'#f5b66f':n<5?'#dce6f7':'#ffcb45')),102,102);
+ var label=el('span','jt-denomination');label.appendChild(el('span','szt-sr','+'));label.appendChild(document.createTextNode(String(n)));b.appendChild(label);
  }else if(type==='sequencia'){
  wagon(b,value,'#7760eb',false);
  }else if(type==='tocar'){
@@ -193,7 +195,7 @@ function composePlay(root,c,stage){
 export const classicCss = String.raw`
 .jt-classic .szt-stage{padding:0;overflow:auto;pointer-events:auto}
 .jt-classic .szt-stage[hidden]{display:none}
-.jt-classic .szt-msg{max-height:21%;pointer-events:auto}
+.jt-classic .szt-msg{max-height:21%;pointer-events:auto;overflow:visible}
 .jt-classic .szt-host.jt-personal{animation:jt-breathe 2.6s infinite}
 .jt-classic.jt-right .szt-host.jt-personal,.jt-champion{animation:jt-pop .46s 2}
 .jt-classic.jt-wrong .szt-host.jt-personal{animation:jt-tilt .4s}
@@ -222,7 +224,7 @@ export const classicCss = String.raw`
 .jt-car,.jt-loco,.jt-sequencia .szt-ans{position:relative;display:grid;place-items:center;aspect-ratio:116/128;color:white;font-size:max(17px,calc(30 * var(--u)));padding:0 0 16%;line-height:1;min-width:0}
 .jt-car:last-child{color:#5145de}.jt-loco{padding:0;aspect-ratio:174/134}
 .jt-long .jt-car{font-size:max(15px,calc(23 * var(--u)))}
-.jt-sequencia .szt-ans{width:auto;height:calc(116 * var(--u));padding:0 0 calc(22 * var(--u));font-size:max(22px,calc(42 * var(--u)))}
+.jt-sequencia .szt-ans{width:84%;max-width:calc(105 * var(--u));height:auto;padding:0 0 calc(22 * var(--u));font-size:max(22px,calc(42 * var(--u)))}
 .jt-sequencia .jt-painted .jt-tag{position:absolute!important;top:98%;color:#142d53;font-size:max(15px,calc(16 * var(--u)));padding:2px 4px;border-width:2px;max-width:none;white-space:nowrap}
 .jt-sequencia .jt-car.jt-painted{margin-bottom:29px}
 .jt-sequencia .jt-long{padding-bottom:4px;row-gap:6px}
@@ -266,6 +268,13 @@ export const classicCss = String.raw`
 .jt-montar .jt-board{font-size:max(26px,calc(44 * var(--u)));padding:12px 20px}
 .jt-montar .szt-ans,.jt-digitar .szt-ans,.jt-screen{border:4px solid #142d53;border-radius:18px;background:white;box-shadow:inset 0 -7px #142d5321,0 5px #142d5344}
 .jt-montar .szt-ans .jt-stock{inset:5%}
+.jt-montar .jt-denomination{font-size:max(17px,calc(27 * var(--u)));line-height:1}
+.jt-montar .szt-ans:has(.jt-denomination){padding:0}
+.jt-sequencia .jt-long .jt-car,.jt-sequencia .jt-long .jt-loco{margin-bottom:32px}
+.jt-sequencia .szt-answers .jt-painted .jt-tag{font-size:15px}
+.jt-sequencia .szt-answers .jt-painted{padding:0}
+.jt-classic .szt-msg .jt-tail{bottom:calc(-26 * var(--u))}
+.jt-digitar .jt-scroll .szp-number{font-size:max(21px,calc(42 * var(--u)))}
 .jt-montar .jt-actions{flex-direction:column;align-items:start}
 .jt-montar .jt-actions button{width:100%}.jt-montar .jt-actions button:first-child{width:80%}
 .jt-digitar .szm-keys{display:grid;grid-template-columns:repeat(3,1fr)}
@@ -294,6 +303,8 @@ export const classicCss = String.raw`
 .jt-montar .jt-actions{flex-direction:row}.jt-montar .jt-actions button:first-child{width:44%}
 .jt-classic .szt-answers .szt-ans{border-radius:14px}
 .jt-classic .szt-answers .szt-ans:not(.jt-word){font-size:clamp(17px,5.8cqw,32px)}
+.jt-sequencia .szt-answers .szt-ans{width:87%;max-width:92px;min-height:44px}
+.jt-sequencia .jt-long .jt-car.jt-painted .jt-tag{letter-spacing:-.35px}
 .jt-classic .jt-packed-options .szt-ans{height:calc(68 * var(--u))}
 .jt-classic .jt-packed-options{gap:6px}
 .jt-classic .jt-packed-options .jt-picture .jt-art{height:32px}

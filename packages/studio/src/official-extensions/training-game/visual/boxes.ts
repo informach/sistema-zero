@@ -181,7 +181,8 @@ MECH.caixas=function(root,c,respond){
 };
 `
 export const boxesCss = String.raw`
-.jt-boxes .jt-tag{overflow-wrap:normal}.jt-boxes .jt-parcel{position:relative}.jt-boxes .jt-parcel .jt-tag{position:relative;z-index:1}
+.jt-boxes .jt-tag{overflow-wrap:normal}
+@container(max-width:699px){.jt-boxes:has(.jt-shelves) .jt-talk{font-size:18px;text-wrap:pretty}}.jt-boxes .jt-parcel{position:relative}.jt-boxes .jt-parcel .jt-tag{position:relative;z-index:1}
 .jt-boxes .jt-pile{z-index:2}
 .jt-crate,.jt-item{padding:0;border:none;background:none;font:inherit;color:inherit}
 .jt-crate>svg,.jt-deck>svg{display:block;overflow:visible}
