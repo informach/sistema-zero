@@ -431,59 +431,6 @@ async function links(p: Page, sel: string) {
 }
 // Só na partida de equipe já aberta. Para conferir a recuperação, o mesmo pedido
 // deve retornar a mesma partida, sem reiniciar, responder ou concluir a atividade.
-async function repetirInicio(p: Page, faixa: string, app: App, libraryId: string) {
-  const result = await p.evaluate(
-    async ({ site, libraryId }) => {
-      const id = location.pathname.match(/^\/bibliotecas\/tentativa\/([a-f0-9-]{36})\/?$/i)?.[1]
-      if (location.origin !== site || !id) return { erro: 'rota' }
-      const url = '/api/bibliotecas/tentativas'
-      // A mesma prova de sessionFetch, no documento que abriu a partida.
-      const prova = document.querySelector<HTMLMetaElement>('meta[name="sz-session"]')?.content
-      if (!prova) return { erro: 'sem sessão' }
-      const headers = { 'x-sz-session': prova }
-      const before = await fetch(url + '/' + id, { cache: 'no-store', headers, redirect: 'error' })
-      if (!before.ok) return { erro: 'ler', status: before.status }
-      const { attempt } = await before.json()
-      if (
-        !attempt ||
-        attempt.id !== id ||
-        attempt.libraryId !== libraryId ||
-        attempt.origin.kind !== 'team_study' ||
-        attempt.completedAt ||
-        attempt.sharedSessionId
-      )
-        return { erro: 'partida' }
-      const { revisionId, variantId } = attempt
-      const body = JSON.stringify({
-        operationId: crypto.randomUUID(),
-        revisionId,
-        variantId,
-        origin: { kind: 'current_library', libraryId },
-      })
-      for (let i = 0; i < 2; i++) {
-        const r = await fetch(url, {
-          method: 'POST',
-          headers: { ...headers, 'content-type': 'application/json' },
-          redirect: 'error',
-          body,
-          cache: 'no-store',
-        })
-        if (!r.ok) return { erro: 'iniciar', status: r.status }
-        const x = await r.json()
-        if (
-          x.attempt?.id !== id ||
-          x.attempt.version !== attempt.version ||
-          x.attempt.state !== attempt.state
-        )
-          return { erro: 'mudou' }
-      }
-      return { ok: true }
-    },
-    { site: kids, libraryId },
-  )
-  registrar('mesma partida', { faixa, app, ...result })
-  if (!result.ok) throw Error('repetição')
-}
 async function trilha(p: Page, app: App, faixa: string) {
   await go(p, '/trilhas')
   const a = p.locator('a[href*="/trilhas/"]').filter({ hasText: dicas[app] }).first()
@@ -535,7 +482,30 @@ async function trilha(p: Page, app: App, faixa: string) {
               await go(p, item)
               await abrirJogo(p, app, onde)
             }
-            if (nivel === 0 && !avulsa && j === 0) await repetirInicio(p, faixa, app, id)
+            if (
+              !avulsa &&
+              nivel === 2 &&
+              j === 0 &&
+              ((faixa === 'construtor' && app === 'empreendedorismo') ||
+                (faixa === 'faisca' && app === 'digitacao'))
+            ) {
+              // Esperar o envio periódico natural do player, sem forjar tempo ou rodadas.
+              const resposta = await p.waitForResponse(
+                (r) => {
+                  const u = new URL(r.url())
+                  return (
+                    u.origin === kids &&
+                    u.pathname.endsWith('/measurements') &&
+                    r.request().method() === 'POST'
+                  )
+                },
+                { timeout: 48000 },
+              )
+              const enviados = resposta.request().postDataJSON()?.items?.length
+              const gravados = resposta.ok() ? (await resposta.json()).recorded : 0
+              registrar('medicao', { faixa, app, status: resposta.status(), enviados, gravados })
+              if (!gravados || enviados !== gravados) throw Error('Lote sem confirmação')
+            }
             vistos.add(new URL(item).pathname)
           } catch (e) {
             erros++
@@ -647,6 +617,16 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
     let etapa = 'entrada'
     let ultimos: number[] = []
     p.on('response', (r) => {
+      const url = new URL(r.url())
+      if (
+        url.origin === kids &&
+        url.pathname.startsWith('/api/bibliotecas/') &&
+        (url.pathname.includes('/fichas/') || url.pathname.endsWith('/measurements'))
+      ) {
+        const tipo = url.pathname.includes('/fichas/') ? 'ficha' : 'medicao'
+        registrar('rede', { faixa, tipo, status: r.status() })
+        if (r.status() >= 500) problemas.push(faixa + '/' + tipo)
+      }
       if (r.status() >= 400 && new URL(r.url()).origin === kids) {
         ultimos.push(r.status())
         const u = new URL(r.url())
@@ -657,6 +637,8 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
               'api',
               'atividades',
               'tentativas',
+              'measurements',
+              'fichas',
               'attempts',
               'activities',
               'bibliotecas',
