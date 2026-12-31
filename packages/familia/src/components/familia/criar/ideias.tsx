@@ -50,10 +50,9 @@ export function Ideias({
   const pos = lista.indexOf(ideia)
   const f = FERRAMENTA[ideia.ferramenta]
   const aberta = acesso[f.key].kind === 'aberta'
+  const hrefCurso = ideia.curso ? cursos?.[ideia.curso] : undefined
   const curso =
-    ideia.curso && cursos?.[ideia.curso]
-      ? { href: cursos[ideia.curso], nome: titulosCurtos[ideia.curso] }
-      : null
+    ideia.curso && hrefCurso ? { href: hrefCurso, nome: titulosCurtos[ideia.curso] } : null
   const alternativa = aberta ? f.nome : ideia.material
   const origem = idDoAcervo.test(escolha) ? `${ideia.grupo}-${escolha}` : escolha
   const passos = !aberta && ideia.papel ? ideia.papel : ideia.passos
