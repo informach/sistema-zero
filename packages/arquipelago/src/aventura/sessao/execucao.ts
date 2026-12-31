@@ -251,7 +251,6 @@ export function prepararExecucao(
   const fotos: string[] = []
   const save = gravacaoDaAventura(perfil, g, opts, () => rotina.cuidados, toast)
 
-  const macas: T.Mesh[] = []
   const destinos = ['0:5', '1:2', '0:15']
 
   // Interface da plataforma e controles de entrada
@@ -524,7 +523,6 @@ export function prepararExecucao(
       user,
       atualizarPomar: () => atualizarPomar(),
       proximity: (forcar) => proximity(forcar),
-      renderHUD: () => renderHUD(),
       sincronizar,
     })
   const { cultivarEmCasa, usarMovel, atualizarCuidados } = prepararCuidados({
@@ -576,7 +574,6 @@ export function prepararExecucao(
     ico,
     land,
     livro,
-    macas,
     mesh,
     paint,
     scene,
@@ -662,7 +659,6 @@ export function prepararExecucao(
     faixa,
     g,
     livro,
-    macas,
     mov,
     perfil,
     save,
@@ -682,16 +678,11 @@ export function prepararExecucao(
     descobertas,
     indicadores,
     rotina,
-    trilha,
-    visao,
-    bz,
-    ez,
+    regiao: { tokens: trilha.tokens, moradores: visao.pals, inicio: bz, fim: ez, offset },
     g,
     island,
     livro,
-    macas,
     mov,
-    offset,
     roteiro,
     save,
     sinais,

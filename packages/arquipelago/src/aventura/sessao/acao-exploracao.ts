@@ -30,6 +30,7 @@ interface Dependencias {
   loadProfile: () => void
   modal: (id: string, foco?: string | null, indice?: number) => void
   place: (x: number, z: number, view?: number) => void
+  proximity: (force?: boolean) => void
   puzzleSigns: () => void
   renderHUD: () => void
   visit: (i: number, j: number) => true | void
@@ -55,6 +56,7 @@ export function acaoExploracao({
   loadProfile,
   modal,
   place,
+  proximity,
   puzzleSigns,
   renderHUD,
   visit,
@@ -115,6 +117,7 @@ export function acaoExploracao({
         atividade.running = null
         atividade.mission = false
         place(-4.8, 46.4, -0.62)
+        proximity(true)
         puzzleSigns()
         $('#view').classList.remove('grayscale')
       }

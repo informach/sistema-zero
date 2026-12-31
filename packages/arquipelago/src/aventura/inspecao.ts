@@ -197,6 +197,7 @@ export function inspecao({
             corteMs: sim.segundosCortados * 1000,
             apresentados: apresentados.resumo(),
             descartados: sim.perdidos,
+            pausas: sim.pausas,
             recursos: {
               ...renderer.info.memory,
               programas: renderer.info.programs?.length,

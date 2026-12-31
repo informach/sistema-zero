@@ -59,6 +59,7 @@ export function acaoDescobertas({
       const foto = chegar(pet.x + 0.55, pet.z + 4, 4)
       if (!foto) return
       place(foto.x, foto.z, 0)
+      proximity(true)
       visao.pitch = 0.14
       visao.zoom = 5.5
       ciclo.snapshot = () => {

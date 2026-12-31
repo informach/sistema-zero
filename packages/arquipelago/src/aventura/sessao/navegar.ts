@@ -43,7 +43,6 @@ interface Dependencias {
   user: C.Jogador
   atualizarPomar: () => void
   proximity: (force?: boolean) => void
-  renderHUD: () => void
   sincronizar: () => void
 }
 export function prepararCaminhos({
@@ -73,7 +72,6 @@ export function prepararCaminhos({
   user,
   atualizarPomar,
   proximity,
-  renderHUD,
   sincronizar,
 }: Dependencias) {
   function permitido(x: number, z: number) {
@@ -254,7 +252,6 @@ export function prepararCaminhos({
     proximity(true)
     g.pos = [user.x, user.z, mov.yaw]
     save()
-    renderHUD()
     return true
   }
 

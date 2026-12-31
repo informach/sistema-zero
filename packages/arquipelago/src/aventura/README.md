@@ -243,11 +243,19 @@ O casco calcula o movimento e a câmera. O módulo `apresentacao/remada.ts` orie
 
 O navegador lê os dispositivos, acumula o intervalo e chama `sessao/passo.ts` a 60 Hz. Cada passo consome as entradas, atualiza os cuidados, trata a canoa, prepara os pisos, integra o personagem e resolve projetos, missão e viagem. As regras de conclusão ficam em `regras/atividades.ts`. Somente depois disso `apresentacao/quadro.ts` decide se o desenho pode dormir. A opção local de diagnóstico `semCena` permite testar esse limite.
 
+Em `sessao/quadro.ts`, um toque do controle fica na fila até o primeiro passo disponível. Os eixos valem para todos os passos do quadro. No mesmo toque, a ação ou a saída da atração precede o pulo. Mudar de modo, pausar ou encerrar a sessão invalida as intenções antigas. Uma interação sem alvo preserva o tempo. O diagnóstico separa pausas, passos perdidos por sobrecarga e segundos cortados.
+
+Depois da viagem, `regras/entorno.ts` avalia a posição física, os pontos de interesse e os pousos. A sessão aplica os efeitos antes de decidir se vai desenhar. A chegada por mapa e a restauração do perfil usam a mesma reavaliação após acertar a posição. O salvamento periódico conserva os filtros de `sessao/retomada.ts`. Os rótulos mudam quando muda a interação disponível ou há atualização explícita.
+
+Na referência `90fa739`, uma ação sem alvo durante um segundo deixava 58, 59 e 59 passos a 30, 60 e 120 Hz, respectivamente. Sem desenho, a consulta de proximidade e a tentativa periódica de guardar a posição não aconteciam. Os testes de regressão exigem 600 passos em dez segundos ativos a 30, 60, 120 e 144 Hz e com intervalos irregulares. O teste da ponte compara a fase e o salvamento com desenho contínuo, intermitente, em repouso e sem cena.
+
 A composição do terreno usa os patamares de `ilhas/relevo.ts`. A instalação das malhas e dos volumes usa `ilhas/objetos.ts`. Preserve a ordem das chamadas e das sementes. O editor tem prioridade na cadeia de comandos e os gestos de câmera e de edição entram por `interface/ponteiros.ts`.
 
 ```sh
 bun run build
-bun test tests/sessao-ilhas.test.ts tests/arquitetura-aventura.test.ts
+bun test tests/sessao-ilhas.test.ts tests/arquitetura-aventura.test.ts tests/quadro-da-aventura.test.ts
+ROTA=progresso LIST=construtor bun run test:aventura
+ROTA=progresso LIST=construtor SEM_CENA=1 bun run test:aventura
 ROTA=travessia LIST=faisca bun run test:aventura
 DIST="$BASE" ROTA=repetir LIST=construtor EVIDENCIAS=.cache/referencia bun run test:aventura
 ROTA=repetir LIST=construtor EVIDENCIAS=.cache/candidato bun run test:aventura
