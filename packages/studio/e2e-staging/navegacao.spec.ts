@@ -490,20 +490,41 @@ async function trilha(p: Page, app: App, faixa: string) {
                 (faixa === 'faisca' && app === 'digitacao'))
             ) {
               // Esperar o envio periódico natural do player, sem forjar tempo ou rodadas.
-              const resposta = await p.waitForResponse(
-                (r) => {
-                  const u = new URL(r.url())
-                  return (
-                    u.origin === kids &&
-                    u.pathname.endsWith('/measurements') &&
-                    r.request().method() === 'POST'
-                  )
-                },
-                { timeout: 48000 },
-              )
-              const enviados = resposta.request().postDataJSON()?.items?.length
-              const gravados = resposta.ok() ? (await resposta.json()).recorded : 0
-              registrar('medicao', { faixa, app, status: resposta.status(), enviados, gravados })
+              const dados = await p.evaluate(async () => {
+                // O player só lê response.ok. Ler a cópia no navegador para não depender
+                // do término da transferência de um corpo que a aplicação não consome.
+                const enviar = window.fetch
+                return new Promise<{ enviados: number; gravados: number; status: number }>(
+                  (resolve, reject) => {
+                    const timer = window.setTimeout(() => {
+                      window.fetch = enviar
+                      reject(new Error('Sem recibo dentro do prazo'))
+                    }, 48000)
+                    window.fetch = async (recurso, opcoes) => {
+                      const req = recurso instanceof Request ? recurso : null
+                      const u = new URL(req ? req.url : String(recurso), location.href)
+                      const monitorar =
+                        u.origin === location.origin &&
+                        u.pathname.startsWith('/api/bibliotecas/tentativas/') &&
+                        u.pathname.endsWith('/measurements') &&
+                        (opcoes?.method || req?.method) === 'POST'
+                      if (!monitorar) return enviar.call(window, recurso, opcoes)
+                      window.fetch = enviar
+                      const resposta = await enviar.call(window, recurso, opcoes)
+                      const copia = resposta.clone()
+                      void (async () => {
+                        const enviados = JSON.parse(String(opcoes?.body)).items.length
+                        const gravados = copia.ok ? (await copia.json()).recorded : 0
+                        clearTimeout(timer)
+                        resolve({ enviados, gravados, status: copia.status })
+                      })().catch(reject)
+                      return resposta
+                    }
+                  },
+                )
+              })
+              const { enviados, gravados } = dados
+              registrar('medicao', { faixa, app, ...dados })
               if (!gravados || enviados !== gravados) throw Error('Lote sem confirmação')
             }
             vistos.add(new URL(item).pathname)
