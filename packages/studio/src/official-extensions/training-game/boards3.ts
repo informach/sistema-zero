@@ -96,7 +96,7 @@ familyBoards.historia=function(c,a,b){
  if(D.answer===2){box(b,'panel','O que acontece depois?');click(b,'Continuar',advance);return;}
  story.options.slice(0,D.answer===0?2:3).forEach(function(x,i){
  var btn=click(b,D.age<5?'':x,function(){c.exit=i;again(c);},'soft',x);
- if(D.age<=6){btn.className+=' row';art(btn,['talk','help','wait'][i],46);}
+ if(D.age<=6){btn.className+=' row';art(btn,story.art[i],58,x);}
  });
  if(D.age<=6)c.q+=' '+story.options.slice(0,D.answer===0?2:3).join(' ');
 };

@@ -21,6 +21,9 @@ test('Todos os interesses com arte, regra, histórias e escolhas que cabem na te
   for (const t of themes) {
     expect(new Set(t.items.map((x) => lexicon[x]!.name)).size).toBe(8)
     expect(new Set(t.stepArt).size).toBe(10)
+    const drawing = (id: string) => (images as Record<string, string>)[id]
+    expect(new Set(t.items.map(drawing)).size).toBe(8)
+    expect(new Set(t.stepArt.map(drawing)).size).toBe(10)
     expect(new Set([t.hero, t.goal, t.wall, t.confuse]).size).toBe(4)
     for (const id of t.stepArt) expect(id in images).toBe(true)
     expect(new Set(material(t, 8).rule.items)).toEqual(new Set(t.items))
@@ -43,6 +46,8 @@ test('Todos os interesses com arte, regra, histórias e escolhas que cabem na te
       for (const story of kit.stories) {
         expect(story.options.some((x) => x.includes('ajuda'))).toBe(true)
         expect(story.outcomes).toHaveLength(3)
+        expect(new Set(story.art).size).toBe(3)
+        for (const id of story.art) expect(id in images).toBe(true)
         for (const text of [
           story.text + ' ' + story.feeling + ' ' + story.options.join(' '),
           ...story.outcomes,

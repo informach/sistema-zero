@@ -102,6 +102,7 @@ export function material(t: Theme, age: number) {
   const subject = (t.pronoun === 'ela' ? 'A ' : 'O ') + t.who
   const stories = t.narratives.map((story, i) => ({
     text: subject + ' ' + (age >= 13 ? story.older : t.stories[i]),
+    art: story.art,
     options: story.options,
     outcomes: story.outcomes,
     feeling: ['Que impaciência!', 'Que frustração!', 'Que medo de começar!'][i]!,

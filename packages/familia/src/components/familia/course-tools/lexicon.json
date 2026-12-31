@@ -983,5 +983,30 @@
     "name": "a boia",
     "clues": ["boia", "flutuar", "anel", "piscina", "inflar"],
     "traits": []
+  },
+  "sol": {
+    "name": "o sol",
+    "clues": ["sol", "quente", "amarelo", "brilho", "dia"],
+    "traits": []
+  },
+  "folhaverde": {
+    "name": "a folha verde",
+    "clues": ["folha", "árvore", "natureza", "verde", "ramo"],
+    "traits": []
+  },
+  "lapis": {
+    "name": "o lápis",
+    "clues": ["lápis", "ponta", "desenhar", "escrever", "borracha"],
+    "traits": []
+  },
+  "vaso": {
+    "name": "o vaso",
+    "clues": ["vaso", "barro", "planta", "cerâmica", "terra"],
+    "traits": []
+  },
+  "tinta": {
+    "name": "a lata de tinta",
+    "clues": ["lata", "tinta", "pincel", "pintar", "cor"],
+    "traits": []
   }
 }

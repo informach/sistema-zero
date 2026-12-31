@@ -40,6 +40,15 @@ await runConsoleBrowser({
     }
     await page.getByText('Falta uma informação', { exact: true }).waitFor()
     await shot('AdmFalta')
+    const title = page.getByRole('textbox', { name: /Título na página do curso/ })
+    await title.fill('Título ainda não salvo')
+    const [structure] = await Promise.all([
+      page.context().waitForEvent('page'),
+      page.getByRole('link', { name: 'Ver as atividades do curso' }).click(),
+    ])
+    await structure.waitForURL('**/?aba=estrutura')
+    await structure.close()
+    assert.equal(await title.inputValue(), 'Título ainda não salvo')
     await Promise.all([
       page.waitForResponse((response) => response.request().method() === 'PATCH'),
       page.getByRole('button', { name: 'Salvar ferramentas' }).click(),

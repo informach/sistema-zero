@@ -11,6 +11,11 @@ export const cssGame = String.raw`
 .rank{position:absolute;left:0;bottom:0;border-radius:50%;background:#142d53;color:white;padding:2px 5px}
 .top .pill{white-space:nowrap;flex:none}.top .dots{flex:0 1 auto;overflow:hidden}
 @media(max-width:430px){.top .dots:has(i:nth-child(9)),.top .pill+.pill+.dots{display:none}}
+.home .question>.art{flex:none}
+.home .question>div{min-width:0}
+.home .body .steps-tray{width:100%}
+.home .body .steps .tile{align-items:center}
+.home .slots .slot{min-height:46px}
 .home .route{position:relative;width:min(90%,360px);height:min(100%,340px)}
 .route svg{width:100%;height:100%}.route .light,.route img,.landscape button{position:absolute;transform:translate(-50%,-50%)}
 .route .light{font-size:24px;opacity:1;border:3px solid #142d53;color:#102956;box-shadow:0 0 0 4px #ffffff90}
@@ -26,7 +31,7 @@ export const cssGame = String.raw`
 .opposite img{max-width:39%;max-height:75%;bottom:11%}
 .directions{width:100%}.directions .action{flex:1;height:clamp(60px,11vh,88px)}.directions svg{height:40px;width:40px}.action svg,.cmd svg{vertical-align:middle}
 .airfield{height:90%;width:100%;max-height:320px;position:relative}
-.strip{position:absolute;inset:auto 0 25px;height:48px;border-radius:9px;background:#56617c;border:2px solid #253650}
+.arc{position:absolute;bottom:74px;left:11%;width:55%;height:calc(55% - 74px);border:4px dotted #4a49ae;border-left:none;border-bottom:none;border-top-right-radius:100%}.strip{position:absolute;inset:auto 0 25px;height:48px;border-radius:9px;background:#56617c;border:2px solid #253650}
 .strip:before{content:'';position:absolute;inset:48% 4% auto;border-top:4px dashed white}
 .zone{position:absolute;bottom:0;height:100%;background:#53e1bbce;border:2px solid #09835f;transform:translateX(-50%);display:grid;place-items:center;border-radius:5px}
 .landing{position:absolute;transform:translateX(-50%);border-radius:100%;background:white;min-width:23px;line-height:23px;box-shadow:0 2px #102956}
@@ -47,12 +52,14 @@ export const cssGame = String.raw`
 .home .steps.dense .tile img{width:48px;height:48px}
 .bin{border:3px solid #4053ae;min-height:94px}.token{padding:2px;border-radius:10px}.samples{display:flex;gap:3px;align-items:end;justify-content:center;margin-top:5px;min-height:40px}
 .home .square{width:min(100%,51vh,390px);aspect-ratio:1;grid-auto-rows:1fr}
-.home .square .tile{min-height:0}.home .square .art{position:absolute;inset:8%;width:84%;height:84%;max-height:84%}
+.home .square .tile{min-height:0}.home .square .tile img{max-height:84%}.home .square .art{position:absolute;inset:8%;width:84%;height:84%;max-height:84%}
 @media(min-width:700px){.home .body:has(.landscape){grid-template-rows:minmax(0,1fr);gap:12px}.home .steps .tile img{width:88px;height:75px}.home .steps.dense .tile img{height:53px;width:60px}.home .square{width:min(100%,57vh,420px)}}
 @media(max-width:699px){
- .home .body:has(.steps){grid-template-rows:minmax(0,1fr) auto}
+ .home .body:has(.steps){grid-template-rows:minmax(0,1fr) auto}.home .body:has(.steps) .controls{max-height:100%}
  .home .body:has(.dense) .slots{display:flex;gap:2px;justify-content:center}
  .home .body:has(.dense) .slot{padding:1px;min-width:0;flex:1;flex-direction:column;justify-content:center}
+ .home .body:has(.dense) .slots:has(button){display:grid;grid-template-columns:repeat(4,1fr)!important;grid-auto-rows:44px}
+ .home .body:has(.dense) .slots:has(button) .slot{flex-direction:row;min-height:44px;gap:2px}
  .home .body:has(.dense) .slot .art{height:27px}
  .home .body:has(.dense) .slot .ordinal{font-size:14px;width:21px;line-height:21px}
  .home .body:has(.dense) .steps{gap:5px;grid-auto-rows:auto}

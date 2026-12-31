@@ -51,13 +51,14 @@
     ],
     "narratives": [
       {
-        "older": "inscreveu a gata na corrida da escola. A chuva adiou a largada.",
+        "older": "treinou o mês inteiro. A chuva adiou a corrida do parque.",
         "options": ["Ensaiar a saída", "Pedir ajuda com o horário", "Ouvir a chuva"],
         "outcomes": [
           "As patas ficam prontas na linha.",
           "O juiz avisa quando a pista secar.",
           "As gotas vão ficando espaçadas."
-        ]
+        ],
+        "art": ["corrida", "amizade", "chuva"]
       },
       {
         "older": "viu o vídeo da corrida. O cachorro cruzou um instante antes.",
@@ -66,16 +67,18 @@
           "Dá pra ver como foi apertado.",
           "O treinador mostra um atalho permitido.",
           "Os dois combinam uma revanche."
-        ]
+        ],
+        "art": ["trofeu", "amizade", "cachorro"]
       },
       {
         "older": "entrou na equipe de corrida com bichos que ainda não conhece.",
-        "options": ["Cheirar a pista", "Pedir ajuda na largada", "Conhecer um colega"],
+        "options": ["Explorar a pista", "Pedir ajuda na largada", "Conhecer um colega"],
         "outcomes": [
           "O caminho já parece familiar.",
           "Uma amiga corre junto no começo.",
           "O coelho também é estreante."
-        ]
+        ],
+        "art": ["pegada", "amizade", "ratinho"]
       }
     ]
   },
@@ -137,7 +140,8 @@
           "Fica fácil comparar os intervalos.",
           "Ele explica as pausas do filhote.",
           "Uma rachadura cresce devagar."
-        ]
+        ],
+        "art": ["relogio", "amizade", "busca"]
       },
       {
         "older": "viu a equipe rival achar o ninho antes na trilha de fósseis.",
@@ -146,7 +150,8 @@
           "Surge uma pegada sob as folhas.",
           "A dupla identifica a bifurcação.",
           "O outro grupo seguiu o tamanho das marcas."
-        ]
+        ],
+        "art": ["trilha", "amizade", "pegada"]
       },
       {
         "older": "vai explicar a réplica do ninho na mostra de ciências.",
@@ -155,7 +160,8 @@
           "Uma pergunta abre a conversa.",
           "Um colega apresenta a primeira peça.",
           "O caminho das pegadas ajuda a lembrar."
-        ]
+        ],
+        "art": ["ovo", "amizade", "modelo"]
       }
     ]
   },
@@ -217,7 +223,8 @@
           "A marca na pilastra mostra a subida.",
           "Ele prevê a hora do embarque.",
           "A bateria fica pronta pro passeio."
-        ]
+        ],
+        "art": ["mar", "amizade", "foto"]
       },
       {
         "older": "ficou por uma concha na disputa de espécies marinhas.",
@@ -226,7 +233,8 @@
           "Duas espécies parecidas se destacam.",
           "A parceira mostra como fez os grupos.",
           "As conchas viram arte na areia."
-        ]
+        ],
+        "art": ["pecas", "amizade", "volta"]
       },
       {
         "older": "vai testar uma máscara no passeio da escola.",
@@ -235,7 +243,8 @@
           "A água rasa deixa ver o fundo.",
           "A tira fica confortável.",
           "Uma colega ensina o sinal de pausa."
-        ]
+        ],
+        "art": ["barco", "amizade", "filme"]
       }
     ]
   },
@@ -251,7 +260,7 @@
     "goal": "planta",
     "wall": "pedra",
     "confuse": "inseto",
-    "items": ["planta", "agua", "folha", "pote", "inseto", "borboleta", "chuva", "ambiente"],
+    "items": ["planta", "agua", "folhaverde", "vaso", "inseto", "borboleta", "chuva", "ambiente"],
     "bag": "mochila",
     "emotion": "guia3",
     "event": "o plantio de girassóis",
@@ -262,7 +271,7 @@
       "vai replantar uma muda sem saber se vai dar certo."
     ],
     "sortBy": {
-      "yes": ["planta", "folha", "inseto", "borboleta"],
+      "yes": ["planta", "folhaverde", "inseto", "borboleta"],
       "label": "É ser vivo ou parte de planta"
     },
     "steps": [
@@ -278,12 +287,12 @@
       "Apita a partida."
     ],
     "stepArt": [
-      "pote",
+      "vaso",
       "pedra",
       "planta",
       "agua",
-      "clima",
-      "folha",
+      "sol",
+      "folhaverde",
       "inseto",
       "foto",
       "bola",
@@ -297,7 +306,8 @@
           "O calendário mostra que ainda é cedo.",
           "Uma colega nota a terra úmida.",
           "O primeiro desenho serve pra comparar."
-        ]
+        ],
+        "art": ["relogio", "amizade", "desenho"]
       },
       {
         "older": "ficou em segundo na mostra de hortas urbanas.",
@@ -306,7 +316,8 @@
           "Descobre um jeito de economizar água.",
           "A turma sugere outra janela.",
           "A salada rende elogios."
-        ]
+        ],
+        "art": ["planta", "amizade", "pote"]
       },
       {
         "older": "vai trocar a primeira muda de vaso no clube de ciências.",
@@ -315,7 +326,8 @@
           "O vaso fica pronto antes da troca.",
           "Uma dupla segura o torrão inteiro.",
           "Vê como soltar as bordas."
-        ]
+        ],
+        "art": ["vaso", "amizade", "filme"]
       }
     ]
   },
@@ -328,10 +340,19 @@
     "pronoun": "ele",
     "host": "guia1",
     "hero": "inseto",
-    "goal": "folha",
+    "goal": "folhaverde",
     "wall": "pedra",
     "confuse": "passarinho",
-    "items": ["inseto", "borboleta", "planta", "busca", "foto", "folha", "pedra", "passarinho"],
+    "items": [
+      "inseto",
+      "borboleta",
+      "planta",
+      "busca",
+      "foto",
+      "folhaverde",
+      "pedra",
+      "passarinho"
+    ],
     "bag": "mochila",
     "emotion": "guia1",
     "event": "a visita ao jardim",
@@ -360,7 +381,7 @@
     "stepArt": [
       "busca",
       "planta",
-      "folha",
+      "folhaverde",
       "inseto",
       "foto",
       "livro",
@@ -377,7 +398,8 @@
           "A cor mudou no último dia.",
           "A professora mostra a casca bem de perto.",
           "A câmera observa durante o intervalo."
-        ]
+        ],
+        "art": ["foto", "amizade", "filme"]
       },
       {
         "older": "viu a outra dupla achar mais joaninhas no inventário do jardim.",
@@ -386,7 +408,8 @@
           "Encontra uma escondida na sombra.",
           "Aprende a observar sem tocar.",
           "O mapa revela um canteiro esquecido."
-        ]
+        ],
+        "art": ["folhaverde", "amizade", "mapa"]
       },
       {
         "older": "vai examinar um besouro na oficina de microscopia.",
@@ -395,7 +418,8 @@
           "As antenas parecem menos assustadoras.",
           "O monitor ajusta a distância.",
           "Contar até seis acalma a curiosidade."
-        ]
+        ],
+        "art": ["foto", "amizade", "inseto"]
       }
     ]
   },
@@ -438,7 +462,7 @@
       "Quebra um ovo."
     ],
     "stepArt": [
-      "clima",
+      "sol",
       "nuvem",
       "vento",
       "chuva",
@@ -457,7 +481,8 @@
           "Uma nuvem escurece.",
           "O grupo consulta o radar.",
           "As marcas facilitam a leitura."
-        ]
+        ],
+        "art": ["nuvem", "amizade", "copo"]
       },
       {
         "older": "ficou a um ponto no desafio de meteorologia.",
@@ -466,7 +491,8 @@
           "Reconhece a nuvem de chuva.",
           "A equipe compara duas formações.",
           "Os colegas topam uma rodada extra."
-        ]
+        ],
+        "art": ["sol", "amizade", "fala"]
       },
       {
         "older": "vai apresentar o tempo no jornal da escola.",
@@ -475,7 +501,8 @@
           "As cidades guiam a fala.",
           "Uma amiga faz sinal de início.",
           "Ouve a própria voz antes."
-        ]
+        ],
+        "art": ["mapa", "amizade", "som"]
       }
     ]
   },
@@ -490,8 +517,8 @@
     "hero": "garrafa",
     "goal": "caixa",
     "wall": "tempestade",
-    "confuse": "folha",
-    "items": ["ambiente", "garrafa", "planta", "caixa", "folha", "agua", "mapa", "borboleta"],
+    "confuse": "folhaverde",
+    "items": ["ambiente", "garrafa", "planta", "caixa", "folhaverde", "agua", "mapa", "borboleta"],
     "bag": "mochila",
     "emotion": "bentoFeliz",
     "event": "a limpeza do parque",
@@ -502,7 +529,7 @@
       "vai organizar o primeiro mutirão do parque."
     ],
     "sortBy": {
-      "yes": ["planta", "folha", "borboleta"],
+      "yes": ["planta", "folhaverde", "borboleta"],
       "label": "Cresce ou vive no jardim"
     },
     "steps": [
@@ -533,7 +560,8 @@
       {
         "older": "organizou uma coleta. A turma pergunta no grupo pelo caminhão.",
         "options": ["Conferir o trajeto", "Pedir ajuda ao porteiro", "Separar o papel"],
-        "outcomes": ["Faltam duas ruas.", "Ele combina um aviso.", "O material fica seco."]
+        "outcomes": ["Faltam duas ruas.", "Ele combina um aviso.", "O material fica seco."],
+        "art": ["mapa", "amizade", "folha"]
       },
       {
         "older": "viu a turma vizinha vencer a campanha de reciclagem.",
@@ -542,7 +570,8 @@
           "O total supera o mês anterior.",
           "Descobre caixas misturadas.",
           "A outra turma empresta cartazes."
-        ]
+        ],
+        "art": ["garrafa", "amizade", "fala"]
       },
       {
         "older": "vai coordenar voluntários no parque pela primeira vez.",
@@ -551,7 +580,8 @@
           "Cada grupo ganha uma área.",
           "Um colega recebe os primeiros.",
           "Todos veem onde começar."
-        ]
+        ],
+        "art": ["trilha", "amizade", "mapa"]
       }
     ]
   },
@@ -613,7 +643,8 @@
           "As pernas despertam.",
           "O técnico aponta a lista.",
           "O tempo passa na torcida."
-        ]
+        ],
+        "art": ["tenis", "poucas", "amizade"]
       },
       {
         "older": "viu a taça ir pra outra escola.",
@@ -622,7 +653,8 @@
           "O time comemora uma defesa.",
           "A capitã sugere passes curtos.",
           "Recebe um cumprimento dos rivais."
-        ]
+        ],
+        "art": ["bola", "amizade", "trofeu"]
       },
       {
         "older": "vai conduzir a bandeira no desfile dos times.",
@@ -631,7 +663,8 @@
           "O ritmo acompanha a banda.",
           "Uma colega indica a fila.",
           "A bandeira fica firme."
-        ]
+        ],
+        "art": ["pegada", "amizade", "corrida"]
       }
     ]
   },
@@ -693,7 +726,8 @@
           "Nota um espaço na defesa.",
           "Descobre onde pode entrar.",
           "Um colega responde com o polegar."
-        ]
+        ],
+        "art": ["bola", "poucas", "amizade"]
       },
       {
         "older": "acertou a trave no último pênalti do interclasse.",
@@ -702,7 +736,8 @@
           "O grupo lembra as outras jogadas.",
           "A goleira sugere mirar um canto.",
           "Aos poucos dá pra falar."
-        ]
+        ],
+        "art": ["fala", "amizade", "vento"]
       },
       {
         "older": "vai treinar com uma equipe que já joga junta.",
@@ -711,7 +746,8 @@
           "Um colega devolve a bola.",
           "O capitão mostra onde ficar.",
           "Já chamam pelo nome na roda."
-        ]
+        ],
+        "art": ["bola", "amizade", "escrita"]
       }
     ]
   },
@@ -773,7 +809,8 @@
           "Surge uma jogada ensaiada.",
           "O responsável isola a poça.",
           "Todos ficam prontos pra entrar."
-        ]
+        ],
+        "art": ["mapa", "poucas", "amizade"]
       },
       {
         "older": "viu o placar virar a um segundo da sirene.",
@@ -782,7 +819,8 @@
           "Entende por onde veio o passe.",
           "A dupla combina cobrir a lateral.",
           "A sirene para de ecoar na cabeça."
-        ]
+        ],
+        "art": ["fone", "amizade", "relogio"]
       },
       {
         "older": "aceitou substituir o goleiro na final da turma.",
@@ -791,7 +829,8 @@
           "Segura uma bola lenta.",
           "Aprende a fechar o canto.",
           "A defesa sabe quando recuar."
-        ]
+        ],
+        "art": ["goleiro", "amizade", "apito"]
       }
     ]
   },
@@ -853,7 +892,8 @@
           "O pulso fica mais solto.",
           "O auxiliar abre outra cesta.",
           "Percebe onde a bola bate."
-        ]
+        ],
+        "art": ["quadra", "amizade", "escrita"]
       },
       {
         "older": "viu a bola rodar no aro e sair na final.",
@@ -862,7 +902,8 @@
           "Percebe a força do braço.",
           "Uma amiga mostra a tabela.",
           "A diferença era de poucos centímetros."
-        ]
+        ],
+        "art": ["volta", "amizade", "filme"]
       },
       {
         "older": "vai bater o primeiro lance livre do campeonato.",
@@ -871,7 +912,8 @@
           "O barulho parece menor.",
           "O treinador ensina uma rotina.",
           "O ritmo organiza a respiração."
-        ]
+        ],
+        "art": ["cesta", "amizade", "quadra"]
       }
     ]
   },
@@ -933,7 +975,8 @@
           "Encontra uma altura confortável.",
           "A organização ajusta o suporte.",
           "A dupla escolhe a diagonal."
-        ]
+        ],
+        "art": ["volei", "amizade", "estrela"]
       },
       {
         "older": "deixou a bola cair entre dois colegas no ponto decisivo.",
@@ -942,7 +985,8 @@
           "Na dúvida alguém grita minha.",
           "O time treina o primeiro toque.",
           "Os dois assumem a dúvida."
-        ]
+        ],
+        "art": ["fala", "amizade", "fone"]
       },
       {
         "older": "quer estrear um saque diferente no torneio.",
@@ -951,7 +995,8 @@
           "A bola cruza a rede.",
           "A parceira mostra onde soltar.",
           "Ganha confiança antes de recuar."
-        ]
+        ],
+        "art": ["tenis", "amizade", "volei"]
       }
     ]
   },
@@ -1009,7 +1054,8 @@
       {
         "older": "aguarda a chamada no torneio de judô. O combate foi prorrogado.",
         "options": ["Alongar os ombros", "Pedir ajuda na chave", "Rever a faixa"],
-        "outcomes": ["A tensão diminui.", "Descobre quantas lutas faltam.", "O nó fica seguro."]
+        "outcomes": ["A tensão diminui.", "Descobre quantas lutas faltam.", "O nó fica seguro."],
+        "art": ["luta", "amizade", "faixa"]
       },
       {
         "older": "recebeu prata na categoria que queria vencer.",
@@ -1018,7 +1064,8 @@
           "Lembra o caminho até a final.",
           "O mestre corrige a postura.",
           "Descobre qual defesa funcionou."
-        ]
+        ],
+        "art": ["trofeu", "amizade", "fala"]
       },
       {
         "older": "mudou de academia e vai formar uma dupla.",
@@ -1027,7 +1074,8 @@
           "O parceiro retribui.",
           "Recebe uma demonstração lenta.",
           "Ambos começam devagar."
-        ]
+        ],
+        "art": ["amizade", "poucas", "relogio"]
       }
     ]
   },
@@ -1089,7 +1137,8 @@
           "Faltam cinco minutos.",
           "A equipe aponta a próxima raia.",
           "Entende onde começar a voltar."
-        ]
+        ],
+        "art": ["relogio", "amizade", "natacao"]
       },
       {
         "older": "ficou um décimo atrás no campeonato de natação.",
@@ -1098,7 +1147,8 @@
           "Bateu a própria marca.",
           "O técnico demonstra o impulso.",
           "A colega oferece um treino junto."
-        ]
+        ],
+        "art": ["relogio", "poucas", "amizade"]
       },
       {
         "older": "vai trocar a piscina curta pela olímpica.",
@@ -1107,7 +1157,8 @@
           "Encontra o próprio ritmo.",
           "Ele acompanha pela borda.",
           "Vê as marcas de distância."
-        ]
+        ],
+        "art": ["natacao", "amizade", "agua"]
       }
     ]
   },
@@ -1169,7 +1220,8 @@
           "Nota um jeito de pousar.",
           "Uma amiga testa o ângulo.",
           "Decide começar na parte plana."
-        ]
+        ],
+        "art": ["volta", "amizade", "porta"]
       },
       {
         "older": "não passou pra final do circuito da cidade.",
@@ -1178,7 +1230,8 @@
           "Enxerga onde pisou.",
           "Um colega mostra a posição do pé.",
           "Surge uma combinação inédita."
-        ]
+        ],
+        "art": ["filme", "amizade", "risco"]
       },
       {
         "older": "recebeu convite pra treinar numa pista maior.",
@@ -1187,7 +1240,8 @@
           "Entende a inclinação.",
           "Ele acompanha na rampa baixa.",
           "Testa o equilíbrio com calma."
-        ]
+        ],
+        "art": ["trilha", "amizade", "skate"]
       }
     ]
   },
@@ -1249,7 +1303,8 @@
           "O kit fica separado.",
           "A atendente confere a devolução.",
           "Identifica a área de treino."
-        ]
+        ],
+        "art": ["capacete", "amizade", "mapa"]
       },
       {
         "older": "derrubou um cone no circuito de duplas e ficou atrás.",
@@ -1258,7 +1313,8 @@
           "Localiza a curva difícil.",
           "A dupla sugere abrir espaço.",
           "Passa sem derrubar o cone."
-        ]
+        ],
+        "art": ["pedra", "amizade", "patins"]
       },
       {
         "older": "vai patinar longe da barra no encontro do clube.",
@@ -1267,7 +1323,8 @@
           "Descobre onde apoiar o peso.",
           "Ela acompanha ao lado.",
           "Já sabe como parar."
-        ]
+        ],
+        "art": ["amizade", "poucas", "apito"]
       }
     ]
   },
@@ -1329,7 +1386,8 @@
           "Encontra uma parada com sombra.",
           "Os pneus ficam prontos.",
           "Ninguém sai antes da hora."
-        ]
+        ],
+        "art": ["mapa", "amizade", "fala"]
       },
       {
         "older": "ficou atrás na última subida do passeio competitivo.",
@@ -1338,7 +1396,8 @@
           "Percebe onde cansou.",
           "Descobre uma opção mais leve.",
           "Um colega acompanha a subida."
-        ]
+        ],
+        "art": ["trilha", "poucas", "amizade"]
       },
       {
         "older": "vai conhecer uma ciclovia com o grupo do bairro.",
@@ -1347,7 +1406,8 @@
           "Reconhece o primeiro cruzamento.",
           "Combina seguir perto dele.",
           "Marca onde vai reencontrar a turma."
-        ]
+        ],
+        "art": ["volta", "amizade", "casa"]
       }
     ]
   },
@@ -1409,7 +1469,8 @@
           "Aparece um vazio.",
           "O grupo descobre quem falta.",
           "Reconhece um canto novo."
-        ]
+        ],
+        "art": ["garrafa", "amizade", "passarinho"]
       },
       {
         "older": "achou a última pista da corrida de orientação tarde demais.",
@@ -1418,7 +1479,8 @@
           "Encontra um desvio curto.",
           "Aprende a conferir o norte.",
           "O grupo ri do caminho comprido."
-        ]
+        ],
+        "art": ["mapa", "amizade", "fala"]
       },
       {
         "older": "assumiu a primeira etapa da caminhada do clube.",
@@ -1427,7 +1489,8 @@
           "Todos confirmam a direção.",
           "O guia confirma a curva.",
           "A ponte vira ponto de encontro."
-        ]
+        ],
+        "art": ["porta", "amizade", "planta"]
       }
     ]
   },
@@ -1489,7 +1552,8 @@
           "A dupla mantém o ritmo.",
           "O técnico encontra o cabo solto.",
           "Todos lembram onde começar."
-        ]
+        ],
+        "art": ["musica", "amizade", "danca"]
       },
       {
         "older": "viu a coreografia rival conquistar o júri jovem.",
@@ -1498,7 +1562,8 @@
           "Vê como a dupla melhorou.",
           "A colega sugere um giro.",
           "A música volta a divertir."
-        ]
+        ],
+        "art": ["filme", "amizade", "danca"]
       },
       {
         "older": "vai ensinar uma sequência criada pro grupo da escola.",
@@ -1507,7 +1572,8 @@
           "A turma acompanha o começo.",
           "Um amigo marca os tempos.",
           "Fica mais fácil observar."
-        ]
+        ],
+        "art": ["tenis", "poucas", "amizade"]
       }
     ]
   },
@@ -1569,7 +1635,8 @@
           "Identifica as primeiras pedras.",
           "O monitor anuncia a próxima dupla.",
           "Os dedos descansam."
-        ]
+        ],
+        "art": ["arte", "poucas", "amizade"]
       },
       {
         "older": "tocou o sino depois da outra equipe na escalada cronometrada.",
@@ -1578,7 +1645,8 @@
           "Nota uma parada longa.",
           "A técnica mostra onde pôr o pé.",
           "Os amigos lembram o esforço."
-        ]
+        ],
+        "art": ["escalada", "amizade", "fala"]
       },
       {
         "older": "vai estrear na parede inclinada da academia.",
@@ -1587,7 +1655,8 @@
           "Descobre uma pausa no meio.",
           "Confere os equipamentos com ele.",
           "Sente como apoiar a mão."
-        ]
+        ],
+        "art": ["mapa", "amizade", "pedra"]
       }
     ]
   },
@@ -1649,12 +1718,18 @@
           "O corpo continua aquecido.",
           "O fiscal confirma a posição.",
           "Consegue se concentrar."
-        ]
+        ],
+        "art": ["tenis", "amizade", "trofeu"]
       },
       {
         "older": "ficou fora do pódio por um passo.",
         "options": ["Ler a marca", "Pedir ajuda na arrancada", "Caminhar com a equipe"],
-        "outcomes": ["O tempo caiu dois segundos.", "Testa uma nova posição.", "O cansaço diminui."]
+        "outcomes": [
+          "O tempo caiu dois segundos.",
+          "Testa uma nova posição.",
+          "O cansaço diminui."
+        ],
+        "art": ["relogio", "poucas", "amizade"]
       },
       {
         "older": "vai fechar o revezamento da escola pela primeira vez.",
@@ -1663,7 +1738,8 @@
           "A passagem sai sem tropeço.",
           "O colega combina uma palavra.",
           "Localiza a linha da sua raia."
-        ]
+        ],
+        "art": ["volta", "amizade", "corrida"]
       }
     ]
   },
@@ -1725,7 +1801,8 @@
           "A bateria acompanha.",
           "Agora dá pra ouvir a voz.",
           "A banda confirma a ordem."
-        ]
+        ],
+        "art": ["relogio", "amizade", "musica"]
       },
       {
         "older": "viu outra banda vencer o festival estudantil.",
@@ -1734,7 +1811,8 @@
           "A turma ainda canta junto.",
           "Surge uma segunda voz.",
           "Combinam tocar juntos."
-        ]
+        ],
+        "art": ["fone", "poucas", "amizade"]
       },
       {
         "older": "estreia na banda da escola hoje.",
@@ -1743,7 +1821,8 @@
           "A melodia traz segurança.",
           "O baterista conta até quatro.",
           "As notas se encontram."
-        ]
+        ],
+        "art": ["canto", "amizade", "instrumento"]
       }
     ]
   },
@@ -1805,7 +1884,8 @@
           "A mão aprende a batida.",
           "Localizam uma corda reserva.",
           "Encontra uma pausa esquecida."
-        ]
+        ],
+        "art": ["instrumento", "amizade", "livro"]
       },
       {
         "older": "confundiu dois acordes na final do quiz da banda.",
@@ -1814,7 +1894,8 @@
           "Uma nota muda.",
           "Ele toca cada som separado.",
           "O ouvido reconhece o intervalo."
-        ]
+        ],
+        "art": ["fone", "amizade", "canto"]
       },
       {
         "older": "vai tocar violão na apresentação de talentos.",
@@ -1823,7 +1904,8 @@
           "A primeira parte flui.",
           "O professor confere as cordas.",
           "Um amigo sorri na frente."
-        ]
+        ],
+        "art": ["instrumento", "amizade", "guia1"]
       }
     ]
   },
@@ -1885,7 +1967,8 @@
           "A voz fica aquecida.",
           "O som volta ao monitor.",
           "O verso difícil vem à cabeça."
-        ]
+        ],
+        "art": ["som", "amizade", "livro"]
       },
       {
         "older": "viu outra voz escolhida pro solo do coral.",
@@ -1894,7 +1977,8 @@
           "Encontra espaço na harmonia.",
           "A regente indica uma respiração.",
           "Recebe convite pra um dueto."
-        ]
+        ],
+        "art": ["fone", "poucas", "amizade"]
       },
       {
         "older": "vai abrir a canção sem acompanhamento.",
@@ -1903,7 +1987,8 @@
           "A nota sai firme.",
           "O pianista dá a referência.",
           "A primeira palavra já sai."
-        ]
+        ],
+        "art": ["musica", "amizade", "canto"]
       }
     ]
   },
@@ -1965,7 +2050,8 @@
           "Reconhece o cenário familiar.",
           "A colega combina um gesto.",
           "A primeira frase fica fresca."
-        ]
+        ],
+        "art": ["palco", "amizade", "livro"]
       },
       {
         "older": "viu o prêmio da mostra ir pra outra peça.",
@@ -1974,7 +2060,8 @@
           "Descobre qual cena emocionou.",
           "A diretora sugere outra pausa.",
           "O grupo celebra a estreia."
-        ]
+        ],
+        "art": ["fone", "poucas", "amizade"]
       },
       {
         "older": "abre a peça da formatura com uma fala longa.",
@@ -1983,7 +2070,8 @@
           "Cada respiração lembra uma parte.",
           "Uma colega acompanha o texto.",
           "O personagem ganha um jeito próprio."
-        ]
+        ],
+        "art": ["escrita", "amizade", "som"]
       }
     ]
   },
@@ -2045,7 +2133,8 @@
           "O ruído aparece antes da entrevista.",
           "Um colega confirma o horário.",
           "A introdução fica pronta."
-        ]
+        ],
+        "art": ["fone", "amizade", "som"]
       },
       {
         "older": "ficou a um voto na escolha do podcast escolar.",
@@ -2054,7 +2143,8 @@
           "Pedem episódios mais curtos.",
           "A dupla reduz a abertura.",
           "Descobre um formato de entrevista."
-        ]
+        ],
+        "art": ["fala", "amizade", "fone"]
       },
       {
         "older": "vai entrevistar a diretora ao vivo.",
@@ -2063,7 +2153,8 @@
           "A conversa se solta.",
           "Uma colega organiza perguntas.",
           "A convidada completa a ideia."
-        ]
+        ],
+        "art": ["escrita", "amizade", "relogio"]
       }
     ]
   },
@@ -2125,7 +2216,8 @@
           "Lembra a última pista.",
           "Descobre o horário de envio.",
           "Surge uma hipótese surpreendente."
-        ]
+        ],
+        "art": ["fone", "amizade", "conto"]
       },
       {
         "older": "confundiu dois narradores no desafio de vozes.",
@@ -2134,7 +2226,8 @@
           "Uma voz respira mais cedo.",
           "A dupla aponta o sotaque.",
           "As diferenças ficam claras."
-        ]
+        ],
+        "art": ["relogio", "amizade", "canto"]
       },
       {
         "older": "assumiu a narração do vilão na radionovela.",
@@ -2143,7 +2236,8 @@
           "O vilão ganha mistério.",
           "O grupo marca a intenção.",
           "Escolhe a mais natural."
-        ]
+        ],
+        "art": ["fala", "amizade", "som"]
       }
     ]
   },
@@ -2170,8 +2264,8 @@
       "vai mostrar um truque novo."
     ],
     "sortBy": {
-      "label": "É feito de papel",
-      "yes": ["cartas", "foto", "convite"]
+      "label": "Mostra uma mensagem ou uma imagem em papel",
+      "yes": ["foto", "convite"]
     },
     "steps": [
       "Anuncia a sessão.",
@@ -2201,7 +2295,8 @@
       {
         "older": "espera o auditório lotar pra abrir a noite de talentos.",
         "options": ["Contar as cartas", "Pedir ajuda na porta", "Aquecer os dedos"],
-        "outcomes": ["Confirma o baralho inteiro.", "A amiga sinaliza a hora.", "A mão fica ágil."]
+        "outcomes": ["Confirma o baralho inteiro.", "A amiga sinaliza a hora.", "A mão fica ágil."],
+        "art": ["cartas", "amizade", "magica"]
       },
       {
         "older": "viu um truque rival vencer o voto popular.",
@@ -2210,7 +2305,8 @@
           "O público adorou o sumiço.",
           "Um amigo sugere contar devagar.",
           "A carta aparece num bolso."
-        ]
+        ],
+        "art": ["filme", "amizade", "borboleta"]
       },
       {
         "older": "vai testar uma ilusão inédita no palco.",
@@ -2219,7 +2315,8 @@
           "Surge um voluntário conhecido.",
           "A assistente confere a tampa.",
           "A carta desliza sem prender."
-        ]
+        ],
+        "art": ["convite", "amizade", "magica"]
       }
     ]
   },
@@ -2265,7 +2362,7 @@
       "planta",
       "foto",
       "folha",
-      "arte",
+      "lapis",
       "risco",
       "desenho",
       "pintura",
@@ -2281,7 +2378,8 @@
           "O desenho ganha volume.",
           "Uma amiga oferece outro azul.",
           "O espaço fica livre pro fim."
-        ]
+        ],
+        "art": ["lapis", "amizade", "nuvem"]
       },
       {
         "older": "não teve o desenho escolhido pra estampa da turma.",
@@ -2290,7 +2388,8 @@
           "Descobre fãs do traço.",
           "O contorno ganha força.",
           "O desenho ganha outro uso."
-        ]
+        ],
+        "art": ["escrita", "amizade", "estrela"]
       },
       {
         "older": "vai mostrar o esboço no clube de ilustração.",
@@ -2299,7 +2398,8 @@
           "O grupo pergunta pela técnica.",
           "Um colega sugere linhas de apoio.",
           "As sugestões ficam mais úteis."
-        ]
+        ],
+        "art": ["busca", "amizade", "desenho"]
       }
     ]
   },
@@ -2315,7 +2415,7 @@
     "goal": "quadrodez",
     "wall": "chuva",
     "confuse": "copo",
-    "items": ["pintura", "copo", "agua", "desenho", "arte", "folha", "pote", "caixa"],
+    "items": ["pintura", "copo", "agua", "desenho", "arte", "folha", "tinta", "caixa"],
     "bag": "caixa",
     "emotion": "guia0",
     "event": "o ateliê de pintura",
@@ -2326,7 +2426,7 @@
       "vai experimentar tinta num quadro grande."
     ],
     "sortBy": {
-      "yes": ["copo", "pote", "caixa"],
+      "yes": ["copo", "tinta", "caixa"],
       "label": "São recipientes"
     },
     "steps": [
@@ -2345,10 +2445,10 @@
       "desenho",
       "copo",
       "agua",
-      "pote",
+      "tinta",
       "pintura",
       "arte",
-      "clima",
+      "sol",
       "quadrodez",
       "bola",
       "passarinho"
@@ -2361,7 +2461,8 @@
           "A mistura fica pronta.",
           "A equipe libera uma mesa seca.",
           "O próximo traço sai limpo."
-        ]
+        ],
+        "art": ["arte", "amizade", "agua"]
       },
       {
         "older": "viu outra capa escolhida pra revista de artes.",
@@ -2370,7 +2471,8 @@
           "Descobre uma textura bonita.",
           "A turma mostra onde caberia o título.",
           "As cores chamam atenção no corredor."
-        ]
+        ],
+        "art": ["busca", "amizade", "quadrodez"]
       },
       {
         "older": "vai pintar o primeiro mural da escola.",
@@ -2379,7 +2481,8 @@
           "A parede vira partes menores.",
           "Dois colegas seguram o modelo.",
           "A primeira cor indica o caminho."
-        ]
+        ],
+        "art": ["risco", "amizade", "pintura"]
       }
     ]
   },
@@ -2441,12 +2544,14 @@
           "Evita cortar curto.",
           "Recebe parte das contas.",
           "A sequência fica decidida."
-        ]
+        ],
+        "art": ["novelo", "amizade", "arte"]
       },
       {
         "older": "ficou em segundo na mostra de pulseiras.",
         "options": ["Provar o fecho", "Pedir ajuda no acabamento", "Trocar modelos"],
-        "outcomes": ["Nota onde apertou.", "Aprende a esconder o fio.", "Cada dupla ensina um nó."]
+        "outcomes": ["Nota onde apertou.", "Aprende a esconder o fio.", "Cada dupla ensina um nó."],
+        "art": ["chave", "amizade", "modelo"]
       },
       {
         "older": "vai ensinar o nó inicial na oficina jovem.",
@@ -2455,7 +2560,8 @@
           "Todos veem a volta.",
           "Alguém mantém o fio esticado.",
           "A primeira pulseira começa."
-        ]
+        ],
+        "art": ["novelo", "amizade", "artesanato"]
       }
     ]
   },
@@ -2517,7 +2623,8 @@
           "Confirma o espaço que falta.",
           "Um colega traz uma sobra.",
           "Aprende a fazer a asa menor."
-        ]
+        ],
+        "art": ["passarinho", "amizade", "folha"]
       },
       {
         "older": "viu outro avião cruzar a quadra na competição de distância.",
@@ -2526,7 +2633,8 @@
           "Uma ponta está mais alta.",
           "Aprende a soltar sem torcer.",
           "O voo fica mais reto."
-        ]
+        ],
+        "art": ["aviao", "amizade", "dobradura"]
       },
       {
         "older": "vai seguir um diagrama difícil no clube de origami.",
@@ -2535,7 +2643,8 @@
           "Entende o sentido das dobras.",
           "A monitora demonstra uma inversão.",
           "Os cantos ficam visíveis."
-        ]
+        ],
+        "art": ["mapa", "amizade", "folha"]
       }
     ]
   },
@@ -2593,7 +2702,8 @@
       {
         "older": "espera a luz certa pro ensaio da escola.",
         "options": ["Ajustar o enquadramento", "Pedir ajuda na cortina", "Testar a sombra"],
-        "outcomes": ["A janela sai do canto.", "Entra luz suave.", "Surge outra ideia de retrato."]
+        "outcomes": ["A janela sai do canto.", "Entra luz suave.", "Surge outra ideia de retrato."],
+        "art": ["foto", "amizade", "sol"]
       },
       {
         "older": "ficou fora da seleção de fotos do grêmio.",
@@ -2602,7 +2712,8 @@
           "Percebe o tema comum.",
           "O rosto ganha destaque.",
           "A imagem encontra companhia."
-        ]
+        ],
+        "art": ["quadrodez", "amizade", "serie"]
       },
       {
         "older": "vai fotografar a festa de encerramento.",
@@ -2611,7 +2722,8 @@
           "Descobre os melhores ângulos.",
           "Sabe quando será a homenagem.",
           "Confere a luz nos rostos."
-        ]
+        ],
+        "art": ["relogio", "poucas", "amizade"]
       }
     ]
   },
@@ -2673,7 +2785,8 @@
           "O molde fica pronto.",
           "Aparece um retalho estampado.",
           "Duas cores se destacam."
-        ]
+        ],
+        "art": ["moda", "amizade", "tenis"]
       },
       {
         "older": "viu outro figurino escolhido pro espetáculo.",
@@ -2682,7 +2795,8 @@
           "Descobre que permite dançar.",
           "A barra ganha movimento.",
           "A peça também entra em cena."
-        ]
+        ],
+        "art": ["moda", "poucas", "amizade"]
       },
       {
         "older": "vai apresentar a primeira coleção na feira criativa.",
@@ -2691,7 +2805,8 @@
           "O público entende as cores.",
           "Uma amiga veste a primeira peça.",
           "O processo rende perguntas."
-        ]
+        ],
+        "art": ["fala", "amizade", "desenho"]
       }
     ]
   },
@@ -2749,7 +2864,12 @@
       {
         "older": "espera a impressão do protótipo pra apresentação de tecnologia.",
         "options": ["Conferir as camadas", "Pedir ajuda no painel", "Preparar a fala"],
-        "outcomes": ["Vê o topo se formar.", "A monitora estima o tempo.", "O roteiro fica pronto."]
+        "outcomes": [
+          "Vê o topo se formar.",
+          "A monitora estima o tempo.",
+          "O roteiro fica pronto."
+        ],
+        "art": ["blocos", "amizade", "fala"]
       },
       {
         "older": "viu outro modelo ir pra vitrine do laboratório.",
@@ -2758,7 +2878,8 @@
           "Descobre um lado sem detalhes.",
           "Uma colega indica um relevo.",
           "O braço já dobra."
-        ]
+        ],
+        "art": ["volta", "amizade", "tecnica"]
       },
       {
         "older": "vai modelar um rosto digital pro curta da turma.",
@@ -2767,7 +2888,8 @@
           "A cabeça ganha forma.",
           "O colega mostra a simetria.",
           "O personagem ganha expressão."
-        ]
+        ],
+        "art": ["bola", "amizade", "humor"]
       }
     ]
   },
@@ -2829,7 +2951,8 @@
           "Entende a missão do time.",
           "Recebe um convite pro próximo turno.",
           "Domina o salto curto."
-        ]
+        ],
+        "art": ["filme", "amizade", "jogar"]
       },
       {
         "older": "terminou a final online um ponto atrás.",
@@ -2838,7 +2961,8 @@
           "Acha uma moeda esquecida.",
           "A equipe ensina a sequência.",
           "Descobre que gosta de defender."
-        ]
+        ],
+        "art": ["serie", "amizade", "volta"]
       },
       {
         "older": "vai estrear no grupo de estratégia da turma.",
@@ -2847,7 +2971,8 @@
           "Reconhece os sinais.",
           "Um colega explica o objetivo.",
           "Fica responsável pelo mapa."
-        ]
+        ],
+        "art": ["busca", "amizade", "robo"]
       }
     ]
   },
@@ -2905,7 +3030,8 @@
       {
         "older": "espera o colega entrar no servidor com a peça da torre.",
         "options": ["Construir a entrada", "Pedir ajuda no chat", "Revisar a base"],
-        "outcomes": ["O portão já abre.", "A equipe localiza outro bloco.", "Descobre um vão."]
+        "outcomes": ["O portão já abre.", "A equipe localiza outro bloco.", "Descobre um vão."],
+        "art": ["porta", "amizade", "blocos"]
       },
       {
         "older": "viu a dupla rival passar sua torre por um bloco.",
@@ -2914,7 +3040,8 @@
           "Identifica um teto duplo.",
           "Um amigo propõe reforçar os cantos.",
           "A torre ganha um mirante."
-        ]
+        ],
+        "art": ["casa", "amizade", "lar"]
       },
       {
         "older": "vai construir uma ponte no mundo compartilhado sem tutorial.",
@@ -2923,7 +3050,8 @@
           "Descobre a distância.",
           "Uma colega divide o vão.",
           "O avatar consegue passar."
-        ]
+        ],
+        "art": ["risco", "amizade", "caminhao"]
       }
     ]
   },
@@ -2981,7 +3109,8 @@
       {
         "older": "espera o robô carregar antes da demonstração do clube.",
         "options": ["Inspecionar as rodas", "Pedir ajuda na bateria", "Simular comandos"],
-        "outcomes": ["Nota um eixo solto.", "Confirma quanto falta.", "Descobre uma curva a mais."]
+        "outcomes": ["Nota um eixo solto.", "Confirma quanto falta.", "Descobre uma curva a mais."],
+        "art": ["tecnica", "amizade", "programar"]
       },
       {
         "older": "viu o robô rival terminar primeiro a prova de velocidade.",
@@ -2990,7 +3119,8 @@
           "Nota a curva mais aberta.",
           "A dupla calibra a leitura.",
           "Encontra uma pausa longa."
-        ]
+        ],
+        "art": ["mapa", "amizade", "programar"]
       },
       {
         "older": "vai testar o robô num labirinto surpresa.",
@@ -2999,7 +3129,8 @@
           "Localiza a primeira parede.",
           "Um amigo observa o sensor.",
           "O robô avança sem bater."
-        ]
+        ],
+        "art": ["mapa", "amizade", "robo"]
       }
     ]
   },
@@ -3061,7 +3192,8 @@
           "Já sabe qual bloco buscar.",
           "O monitor confere a rede.",
           "Percebe uma condição nova."
-        ]
+        ],
+        "art": ["logica", "amizade", "livro"]
       },
       {
         "older": "ficou a um teste de vencer o desafio de programação.",
@@ -3070,7 +3202,8 @@
           "Descobre um caso esquecido.",
           "A parceira nota um sinal trocado.",
           "A falha aparece no último bloco."
-        ]
+        ],
+        "art": ["programar", "amizade", "blocos"]
       },
       {
         "older": "vai demonstrar um aplicativo ainda instável.",
@@ -3079,7 +3212,8 @@
           "Tem uma cópia funcionando.",
           "Um colega encontra o ponto frágil.",
           "A turma sugere melhorias."
-        ]
+        ],
+        "art": ["tablet", "amizade", "fala"]
       }
     ]
   },
@@ -3141,7 +3275,8 @@
           "Aparece uma dupla.",
           "O grupo mostra quem vem antes.",
           "Uma sequência fica possível."
-        ]
+        ],
+        "art": ["cartas", "amizade", "busca"]
       },
       {
         "older": "ficou com a última carta na semifinal de duplas.",
@@ -3150,7 +3285,8 @@
           "A diferença é pequena.",
           "A dupla explica o descarte.",
           "A mesa aceita outra mão."
-        ]
+        ],
+        "art": ["trofeu", "amizade", "cartas"]
       },
       {
         "older": "entrou numa mesa com regras diferentes.",
@@ -3159,7 +3295,8 @@
           "Entende a inversão.",
           "O grupo simula uma rodada.",
           "Descobre quantas pode comprar."
-        ]
+        ],
+        "art": ["livro", "amizade", "fala"]
       }
     ]
   },
@@ -3221,7 +3358,8 @@
           "Tem alternativa se fecharem um.",
           "O juiz informa o tempo.",
           "Descobre um atalho."
-        ]
+        ],
+        "art": ["mapa", "amizade", "tabuleiro"]
       },
       {
         "older": "parou uma casa antes do fim no torneio do clube.",
@@ -3230,7 +3368,8 @@
           "Percebe uma volta desnecessária.",
           "Conhece a casa de bônus.",
           "A turma troca as peças."
-        ]
+        ],
+        "art": ["filme", "amizade", "volta"]
       },
       {
         "older": "vai apresentar um jogo autoral aos amigos.",
@@ -3239,7 +3378,8 @@
           "Os colegas veem como começar.",
           "Uma amiga distribui o material.",
           "Todos sabem onde chegar."
-        ]
+        ],
+        "art": ["peao", "amizade", "trofeu"]
       }
     ]
   },
@@ -3297,7 +3437,8 @@
       {
         "older": "aguarda a pista do grupo na sala de enigmas.",
         "options": ["Reler o código", "Pedir ajuda na busca", "Separar as chaves"],
-        "outcomes": ["Uma letra se repete.", "Uma colega olha atrás do mapa.", "Só duas cabem."]
+        "outcomes": ["Uma letra se repete.", "Uma colega olha atrás do mapa.", "Só duas cabem."],
+        "art": ["programar", "amizade", "chave"]
       },
       {
         "older": "viu a senha resolvida pela equipe vizinha primeiro.",
@@ -3306,7 +3447,8 @@
           "Entende o padrão dos números.",
           "O colega separa os símbolos.",
           "Chega a vez de desafiar."
-        ]
+        ],
+        "art": ["logica", "amizade", "escrita"]
       },
       {
         "older": "vai defender uma solução diferente na feira de lógica.",
@@ -3315,7 +3457,8 @@
           "O grupo acompanha a ideia.",
           "Uma amiga anota cada passo.",
           "A turma procura o caminho inverso."
-        ]
+        ],
+        "art": ["livro", "amizade", "fala"]
       }
     ]
   },
@@ -3358,7 +3501,7 @@
       "Rema no rio."
     ],
     "stepArt": [
-      "arte",
+      "lapis",
       "desenho",
       "tablet",
       "quadrinhos",
@@ -3377,7 +3520,8 @@
           "Descobre um salto entre poses.",
           "O colega abre só o começo.",
           "A fala cabe no movimento."
-        ]
+        ],
+        "art": ["desenho", "amizade", "som"]
       },
       {
         "older": "viu outra animação escolhida pra abertura da feira.",
@@ -3386,7 +3530,8 @@
           "Nota pausas entre gestos.",
           "A dupla alonga o salto.",
           "O boneco ganha uma surpresa."
-        ]
+        ],
+        "art": ["quadrinhos", "amizade", "filme"]
       },
       {
         "older": "vai dublar uma personagem nova no curta da escola.",
@@ -3395,7 +3540,8 @@
           "A voz ganha o ritmo do corpo.",
           "O amigo pausa antes da fala.",
           "Um combina com o desenho."
-        ]
+        ],
+        "art": ["corrida", "amizade", "canto"]
       }
     ]
   },
@@ -3457,7 +3603,8 @@
           "Reconhece um diretor.",
           "A equipe avisa sobre o ajuste.",
           "Os amigos inventam três começos."
-        ]
+        ],
+        "art": ["escrita", "amizade", "filme"]
       },
       {
         "older": "ficou por um título no quiz do cineclube.",
@@ -3466,7 +3613,8 @@
           "O figurino entrega a época.",
           "A amiga reconhece a melodia.",
           "O grupo escolhe o próximo filme."
-        ]
+        ],
+        "art": ["serie", "amizade", "folha"]
       },
       {
         "older": "vai apresentar o curta autoral no auditório.",
@@ -3475,7 +3623,8 @@
           "O público fica atento.",
           "O colega testa o arquivo.",
           "A primeira frase quebra o gelo."
-        ]
+        ],
+        "art": ["fala", "poucas", "amizade"]
       }
     ]
   },
@@ -3537,7 +3686,8 @@
           "Uma pista reaparece.",
           "Os amigos acham outro dia.",
           "Surge uma suspeita nova."
-        ]
+        ],
+        "art": ["filme", "amizade", "fala"]
       },
       {
         "older": "ficou atrás no desafio de reconhecer cenas da temporada.",
@@ -3546,7 +3696,8 @@
           "Lembra onde a cena aconteceu.",
           "A colega reconhece a casa.",
           "Os amigos adivinham na hora."
-        ]
+        ],
+        "art": ["serie", "amizade", "palco"]
       },
       {
         "older": "vai gravar o episódio piloto da série da turma.",
@@ -3555,7 +3706,8 @@
           "O diálogo flui melhor.",
           "Uma fita indica onde parar.",
           "Vê como fica em cena."
-        ]
+        ],
+        "art": ["livro", "amizade", "foto"]
       }
     ]
   },
@@ -3617,7 +3769,8 @@
           "Todos param no mesmo minuto.",
           "A colega reduz a qualidade.",
           "Notam um detalhe da vilã."
-        ]
+        ],
+        "art": ["relogio", "amizade", "fala"]
       },
       {
         "older": "ficou fora da final do quiz de personagens de anime.",
@@ -3626,7 +3779,8 @@
           "A cor distingue os irmãos.",
           "A dupla lembra os apelidos.",
           "Organiza as pistas do elenco."
-        ]
+        ],
+        "art": ["moda", "amizade", "escrita"]
       },
       {
         "older": "vai apresentar sua arte no encontro de fãs.",
@@ -3635,7 +3789,8 @@
           "Explica as escolhas de traço.",
           "Ganha espaço perto dos amigos.",
           "O público reconhece a expressão."
-        ]
+        ],
+        "art": ["desenho", "amizade", "anime"]
       }
     ]
   },
@@ -3697,7 +3852,8 @@
           "Entende o clima do público.",
           "A organização confirma a vez.",
           "O final ganha suspense."
-        ]
+        ],
+        "art": ["amizade", "poucas", "relogio"]
       },
       {
         "older": "viu outro meme ganhar o voto da turma.",
@@ -3706,7 +3862,8 @@
           "Uma frase fez muita gente rir.",
           "O amigo encurta o texto.",
           "A piada ganha outro sentido."
-        ]
+        ],
+        "art": ["fala", "amizade", "foto"]
       },
       {
         "older": "vai fazer humor no palco pela primeira vez.",
@@ -3715,7 +3872,8 @@
           "O público responde junto.",
           "Uma dupla entra em cena.",
           "A expressão já provoca risos."
-        ]
+        ],
+        "art": ["fala", "amizade", "humor"]
       }
     ]
   },
@@ -3767,7 +3925,7 @@
       "criador",
       "telefone",
       "bicicleta",
-      "folha"
+      "folhaverde"
     ],
     "narratives": [
       {
@@ -3777,7 +3935,8 @@
           "O título fica mais legível.",
           "A equipe corrige uma palavra.",
           "Nasce uma série de dicas."
-        ]
+        ],
+        "art": ["quadrodez", "amizade", "escrita"]
       },
       {
         "older": "viu outro vídeo escolhido pra campanha da escola.",
@@ -3786,7 +3945,8 @@
           "Percebe onde ficou longa.",
           "Uma pergunta chama atenção.",
           "Os colegas conhecem o processo."
-        ]
+        ],
+        "art": ["chamada", "amizade", "palco"]
       },
       {
         "older": "vai propor uma pauta no conselho do canal estudantil.",
@@ -3795,7 +3955,8 @@
           "A equipe visualiza a ideia.",
           "Uma colega traz uma pesquisa.",
           "O grupo entende o foco."
-        ]
+        ],
+        "art": ["foto", "amizade", "fala"]
       }
     ]
   },
@@ -3857,7 +4018,8 @@
           "A pasta tem lugar suficiente.",
           "O grupo segura a sessão.",
           "Confere os nomes do elenco."
-        ]
+        ],
+        "art": ["tablet", "amizade", "escrita"]
       },
       {
         "older": "ficou em segundo na mostra de montagem rápida.",
@@ -3866,7 +4028,8 @@
           "Nota um silêncio comprido.",
           "O parceiro suaviza a troca.",
           "A cena muda de sentido."
-        ]
+        ],
+        "art": ["edicao", "amizade", "volta"]
       },
       {
         "older": "vai montar o vídeo de despedida da turma.",
@@ -3875,7 +4038,8 @@
           "O material ganha uma linha do tempo.",
           "Todos indicam uma lembrança.",
           "A turma aprova o ritmo."
-        ]
+        ],
+        "art": ["relogio", "amizade", "filme"]
       }
     ]
   },
@@ -3937,7 +4101,8 @@
           "Aparece uma pista esquecida.",
           "A colega conta onde parou.",
           "Um deles encaixa na pista."
-        ]
+        ],
+        "art": ["livro", "amizade", "conto"]
       },
       {
         "older": "viu a turma votar por outro desfecho na oficina.",
@@ -3946,7 +4111,8 @@
           "Descobre duas emoções possíveis.",
           "O professor indica uma pausa.",
           "O personagem volta numa continuação."
-        ]
+        ],
+        "art": ["livro", "amizade", "escrita"]
       },
       {
         "older": "vai narrar o conto no sarau.",
@@ -3955,7 +4121,8 @@
           "As falas ganham companhia.",
           "Uma amiga faz a tempestade.",
           "O olhar encontra o público."
-        ]
+        ],
+        "art": ["boneca", "amizade", "fala"]
       }
     ]
   },
@@ -4017,7 +4184,8 @@
           "Descobre o tema central.",
           "Ela encontra a versão em áudio.",
           "O nome está no topo."
-        ]
+        ],
+        "art": ["livro", "amizade", "relogio"]
       },
       {
         "older": "ficou a uma pergunta no torneio literário.",
@@ -4026,7 +4194,8 @@
           "Encontra o detalhe escondido.",
           "Uma amiga mostra a página.",
           "A frase vira marcador."
-        ]
+        ],
+        "art": ["livro", "amizade", "lapis"]
       },
       {
         "older": "vai conduzir o clube de leitura pela primeira vez.",
@@ -4035,7 +4204,8 @@
           "O grupo reconhece a cena.",
           "Um colega começa os comentários.",
           "Todos fazem previsões."
-        ]
+        ],
+        "art": ["escrita", "amizade", "conto"]
       }
     ]
   },
@@ -4079,7 +4249,7 @@
     ],
     "stepArt": [
       "folha",
-      "arte",
+      "lapis",
       "escrita",
       "desenho",
       "livro",
@@ -4097,7 +4267,8 @@
           "Vê uma frase que pode encurtar.",
           "O editor confirma o recebimento.",
           "A espera rende uma nova ideia."
-        ]
+        ],
+        "art": ["livro", "amizade", "lapis"]
       },
       {
         "older": "ficou fora da coletânea de poemas da escola.",
@@ -4106,7 +4277,8 @@
           "Encontra uma imagem forte.",
           "A amiga testa outras palavras.",
           "O poema ganha um ouvinte."
-        ]
+        ],
+        "art": ["escrita", "poucas", "amizade"]
       },
       {
         "older": "vai ler versos pessoais na noite de poesia.",
@@ -4115,7 +4287,8 @@
           "A voz ganha ritmo.",
           "Alguém escuta sem interromper.",
           "O resto vem com calma."
-        ]
+        ],
+        "art": ["risco", "amizade", "livro"]
       }
     ]
   },
@@ -4177,7 +4350,8 @@
           "Lembra a promessa do herói.",
           "O vendedor confere a remessa.",
           "O grupo imagina a próxima cena."
-        ]
+        ],
+        "art": ["manga", "amizade", "fala"]
       },
       {
         "older": "confundiu as capas na final da feira de mangás.",
@@ -4186,7 +4360,8 @@
           "Os números esclarecem a ordem.",
           "A colega aponta a capa alternativa.",
           "Identifica o volume que faltava."
-        ]
+        ],
+        "art": ["livro", "amizade", "colecao"]
       },
       {
         "older": "recebeu um mangá que começa pelo lado oposto ao habitual.",
@@ -4195,7 +4370,8 @@
           "Uma seta indica a direção.",
           "Ele mostra o primeiro quadro.",
           "O diálogo passa a fazer sentido."
-        ]
+        ],
+        "art": ["mapa", "amizade", "fala"]
       }
     ]
   },
@@ -4257,7 +4433,8 @@
           "Uma fala muda de lugar.",
           "Outra pessoa assume o fundo.",
           "A edição ganha título."
-        ]
+        ],
+        "art": ["fala", "amizade", "desenho"]
       },
       {
         "older": "viu outra HQ escolhida pra revista da escola.",
@@ -4266,7 +4443,8 @@
           "A passagem de tempo fica clara.",
           "Um amigo indica uma cena confusa.",
           "A história cabe em três quadros."
-        ]
+        ],
+        "art": ["hq", "amizade", "livro"]
       },
       {
         "older": "vai apresentar um herói autoral na feira de quadrinhos.",
@@ -4275,7 +4453,8 @@
           "As pessoas imaginam uma batalha.",
           "A dupla divide os balões.",
           "O público conhece o motivo da capa."
-        ]
+        ],
+        "art": ["escudo", "amizade", "fala"]
       }
     ]
   },
@@ -4337,7 +4516,8 @@
           "O tecido solta dos pés.",
           "O guia informa a próxima sessão.",
           "O personagem ganha uma defesa."
-        ]
+        ],
+        "art": ["fantasia", "amizade", "magica"]
       },
       {
         "older": "ficou atrás na caçada ao dragão da gincana.",
@@ -4346,7 +4526,8 @@
           "O símbolo indicava o telhado.",
           "A equipe revela uma passagem.",
           "O dragão vira aliado."
-        ]
+        ],
+        "art": ["busca", "amizade", "mapa"]
       },
       {
         "older": "vai interpretar um mago na aventura do grupo.",
@@ -4355,7 +4536,8 @@
           "A primeira ação fica definida.",
           "O narrador lembra a missão.",
           "O mago encontra seu jeito."
-        ]
+        ],
+        "art": ["magica", "amizade", "som"]
       }
     ]
   },
@@ -4417,7 +4599,8 @@
           "O cenário fica pronto.",
           "A dupla traz uma cama pequena.",
           "As sombras ficam suaves."
-        ]
+        ],
+        "art": ["casa", "amizade", "sol"]
       },
       {
         "older": "viu outra maquete vencer a mostra de miniaturas.",
@@ -4426,7 +4609,8 @@
           "Percebe o efeito das janelas.",
           "O professor compara os móveis.",
           "A personagem ganha espaço."
-        ]
+        ],
+        "art": ["sol", "amizade", "almofada"]
       },
       {
         "older": "vai dar voz à boneca no filme da turma.",
@@ -4435,7 +4619,8 @@
           "Surge um jeito de falar.",
           "Uma amiga lê a outra voz.",
           "A frase muda de tom."
-        ]
+        ],
+        "art": ["som", "amizade", "cara3"]
       }
     ]
   },
@@ -4497,7 +4682,8 @@
           "Um avião ganha o céu.",
           "A equipe confirma a nova hora.",
           "O grupo decide o primeiro passeio."
-        ]
+        ],
+        "art": ["aviao", "amizade", "mapa"]
       },
       {
         "older": "viu outro projeto ganhar o desafio de voo planado.",
@@ -4506,7 +4692,8 @@
           "A diferença cabe em um passo.",
           "Um amigo alinha as asas.",
           "O avião fica mais tempo no ar."
-        ]
+        ],
+        "art": ["risco", "amizade", "folha"]
       },
       {
         "older": "vai embarcar no primeiro intercâmbio da escola.",
@@ -4515,7 +4702,8 @@
           "Os bancos parecem familiares.",
           "Uma comissária explica os sons.",
           "A rota mostra onde está."
-        ]
+        ],
+        "art": ["janelas", "amizade", "mapa"]
       }
     ]
   },
@@ -4577,7 +4765,8 @@
           "A pintura fica decidida.",
           "O amigo encontra o prazo.",
           "Descobre uma reta longa."
-        ]
+        ],
+        "art": ["arte", "amizade", "mapa"]
       },
       {
         "older": "ficou atrás por meia roda na corrida online.",
@@ -4586,7 +4775,8 @@
           "A câmera mostra o instante exato.",
           "O colega aponta o ponto de frear.",
           "A aderência melhora."
-        ]
+        ],
+        "art": ["trofeu", "amizade", "tecnica"]
       },
       {
         "older": "vai estrear no circuito virtual de curvas fechadas.",
@@ -4595,7 +4785,8 @@
           "Reconhece a sequência.",
           "O guia destaca a direção.",
           "Memoriza a curva difícil."
-        ]
+        ],
+        "art": ["carro", "amizade", "volta"]
       }
     ]
   },
@@ -4657,7 +4848,8 @@
           "Entende o indicador de velocidade.",
           "Confirma o número da vez.",
           "Prefere o circuito curto."
-        ]
+        ],
+        "art": ["tablet", "amizade", "mapa"]
       },
       {
         "older": "terminou em segundo na liga virtual de motos.",
@@ -4666,7 +4858,8 @@
           "A segunda foi mais rápida.",
           "Aprende a reduzir antes da curva.",
           "A moto não derrapa."
-        ]
+        ],
+        "art": ["volta", "amizade", "moto"]
       },
       {
         "older": "vai testar uma moto virtual em pista de chuva.",
@@ -4675,7 +4868,8 @@
           "A pista aparece sem rivais.",
           "A colega indica o freio.",
           "O piloto fica no traçado."
-        ]
+        ],
+        "art": ["jogar", "amizade", "risco"]
       }
     ]
   },
@@ -4737,7 +4931,8 @@
           "Localiza a caixa da frente.",
           "A central indica a doca livre.",
           "Evita duas ruas fechadas."
-        ]
+        ],
+        "art": ["escrita", "amizade", "mapa"]
       },
       {
         "older": "entregou a última caixa tarde na competição de logística.",
@@ -4746,7 +4941,8 @@
           "Descobre a demora na carga.",
           "A colega sugere inverter as entregas.",
           "A primeira fica na frente."
-        ]
+        ],
+        "art": ["relogio", "amizade", "caixa"]
       },
       {
         "older": "vai manobrar a carreta virtual entre cones.",
@@ -4755,7 +4951,8 @@
           "Enxerga o espaço inteiro.",
           "O instrutor mostra a seta.",
           "Consegue realinhar a carreta."
-        ]
+        ],
+        "art": ["busca", "amizade", "caminhao"]
       }
     ]
   },
@@ -4817,7 +5014,8 @@
           "Identifica a plataforma.",
           "O professor confirma a conexão.",
           "Outro trem passa com doze."
-        ]
+        ],
+        "art": ["relogio", "amizade", "trem"]
       },
       {
         "older": "viu a outra maquete ferroviária completar o circuito antes.",
@@ -4826,7 +5024,8 @@
           "A curva tem uma folga.",
           "O grupo alinha duas peças.",
           "O trajeto fica mais curto."
-        ]
+        ],
+        "art": ["mapa", "amizade", "estacao"]
       },
       {
         "older": "vai atravessar o túnel mais longo do passeio.",
@@ -4835,7 +5034,8 @@
           "Descobre quando a luz volta.",
           "As duas conversam no túnel.",
           "A luz interna continua acesa."
-        ]
+        ],
+        "art": ["fala", "amizade", "trem"]
       }
     ]
   },
@@ -4897,7 +5097,8 @@
           "O marcador avança.",
           "O agente mostra a cor certa.",
           "Os amigos esperam no ponto combinado."
-        ]
+        ],
+        "art": ["relogio", "amizade", "telefone"]
       },
       {
         "older": "montou a segunda melhor rede no jogo de transporte.",
@@ -4906,7 +5107,8 @@
           "Uma linha ficou isolada.",
           "A turma sugere outra estação.",
           "O passageiro troca menos vezes."
-        ]
+        ],
+        "art": ["metro", "amizade", "mapa"]
       },
       {
         "older": "vai trocar de linha na estação central com a turma.",
@@ -4915,7 +5117,8 @@
           "A placa azul indica a saída.",
           "O atendente mostra o corredor.",
           "Reconhece o símbolo de conexão."
-        ]
+        ],
+        "art": ["arte", "amizade", "escrita"]
       }
     ]
   },
@@ -4977,7 +5180,8 @@
           "Descarta uma linha parecida.",
           "Um fiscal indica a plataforma.",
           "O veículo está a duas ruas."
-        ]
+        ],
+        "art": ["onibus", "amizade", "mapa"]
       },
       {
         "older": "escolheu um percurso mais longo no desafio de mobilidade.",
@@ -4986,7 +5190,8 @@
           "Encontra duas extras.",
           "Uma dupla indica o expresso.",
           "Chega sem trocar de ônibus."
-        ]
+        ],
+        "art": ["estacao", "amizade", "volta"]
       },
       {
         "older": "vai usar uma linha nova no passeio da escola.",
@@ -4995,7 +5200,8 @@
           "Reconhece a parada pelo prédio.",
           "O grupo combina um aviso.",
           "Descobre o nome do ponto."
-        ]
+        ],
+        "art": ["casa", "amizade", "mapa"]
       }
     ]
   },
@@ -5053,7 +5259,8 @@
       {
         "older": "aguarda o lançamento transmitido pelo clube de astronomia.",
         "options": ["Conferir os segundos", "Pedir ajuda na transmissão", "Identificar as partes"],
-        "outcomes": ["A contagem recomeça.", "O grupo explica a pausa.", "Localiza os motores."]
+        "outcomes": ["A contagem recomeça.", "O grupo explica a pausa.", "Localiza os motores."],
+        "art": ["relogio", "amizade", "foguete"]
       },
       {
         "older": "viu o outro foguete chegar primeiro na simulação orbital.",
@@ -5062,7 +5269,8 @@
           "Uma curva gastou combustível.",
           "A parceira sugere um ajuste.",
           "A órbita fica menor."
-        ]
+        ],
+        "art": ["mapa", "amizade", "satelite"]
       },
       {
         "older": "vai pilotar a cápsula no simulador da feira.",
@@ -5071,7 +5279,8 @@
           "Identifica a altitude.",
           "O monitor aponta a alavanca.",
           "Aprende a reduzir o impulso."
-        ]
+        ],
+        "art": ["tablet", "amizade", "lua"]
       }
     ]
   },
@@ -5087,7 +5296,7 @@
     "goal": "pedra",
     "wall": "caixa",
     "confuse": "garrafa",
-    "items": ["ciencia", "copo", "garrafa", "agua", "pedra", "folha", "busca", "relogio"],
+    "items": ["ciencia", "copo", "garrafa", "agua", "pedra", "folhaverde", "busca", "relogio"],
     "bag": "mochila",
     "emotion": "guia1",
     "event": "o experimento com água",
@@ -5118,7 +5327,7 @@
       "copo",
       "agua",
       "pedra",
-      "folha",
+      "folhaverde",
       "busca",
       "desenho",
       "escrita",
@@ -5133,7 +5342,8 @@
           "Vê pontinhos no fundo.",
           "A professora indica a borda.",
           "Fica possível medir o crescimento."
-        ]
+        ],
+        "art": ["busca", "amizade", "relogio"]
       },
       {
         "older": "viu outro experimento levar a medalha da feira.",
@@ -5142,7 +5352,8 @@
           "Surge uma nova pergunta.",
           "A colega propõe um gráfico.",
           "O resultado se confirma."
-        ]
+        ],
+        "art": ["livro", "amizade", "copo"]
       },
       {
         "older": "vai demonstrar um experimento ao vivo pra escola.",
@@ -5151,7 +5362,8 @@
           "A bancada fica em ordem.",
           "A dupla divide as etapas.",
           "Os colegas fazem previsões."
-        ]
+        ],
+        "art": ["ciencia", "amizade", "fala"]
       }
     ]
   },
@@ -5213,7 +5425,8 @@
           "Identifica o ponto de partida.",
           "A dupla abre a cópia salva.",
           "Reconhece a estrada tracejada."
-        ]
+        ],
+        "art": ["mapa", "amizade", "livro"]
       },
       {
         "older": "chegou depois dos rivais no desafio de navegação.",
@@ -5222,7 +5435,8 @@
           "O desvio aparece no papel.",
           "Compara distâncias reais.",
           "Encontra uma rota mais direta."
-        ]
+        ],
+        "art": ["mapa", "amizade", "risco"]
       },
       {
         "older": "vai guiar a equipe com um mapa impresso.",
@@ -5231,7 +5445,8 @@
           "Todos alinham os mapas.",
           "Uma amiga traduz os símbolos.",
           "A primeira parada fica clara."
-        ]
+        ],
+        "art": ["estrela", "amizade", "trilha"]
       }
     ]
   },
@@ -5293,7 +5508,8 @@
           "Reconhece o número do voo.",
           "A equipe confirma a esteira.",
           "Identifica a alça conhecida."
-        ]
+        ],
+        "art": ["viagem", "amizade", "arte"]
       },
       {
         "older": "confundiu a última cidade no quiz da excursão.",
@@ -5302,7 +5518,8 @@
           "Uma torre revela o destino.",
           "Um amigo localiza a cidade.",
           "Descobre a bandeira."
-        ]
+        ],
+        "art": ["convite", "amizade", "busca"]
       },
       {
         "older": "vai conhecer uma cidade nova com o grupo de intercâmbio.",
@@ -5311,7 +5528,8 @@
           "A praça vira referência.",
           "Recebe um mapa do centro.",
           "O primeiro passeio ganha forma."
-        ]
+        ],
+        "art": ["geografia", "amizade", "mapa"]
       }
     ]
   },
@@ -5373,7 +5591,8 @@
           "Ordena as décadas.",
           "Recebe um catálogo prévio.",
           "Identifica uma construção antiga."
-        ]
+        ],
+        "art": ["relogio", "amizade", "historia"]
       },
       {
         "older": "inverteu duas datas na gincana de história.",
@@ -5382,7 +5601,8 @@
           "O antes fica claro.",
           "A colega encontra uma carta datada.",
           "As roupas indicam a época."
-        ]
+        ],
+        "art": ["risco", "amizade", "foto"]
       },
       {
         "older": "vai apresentar um objeto antigo na visita guiada.",
@@ -5391,7 +5611,8 @@
           "O público imagina a época.",
           "A dupla explica os costumes.",
           "Os visitantes sugerem usos."
-        ]
+        ],
+        "art": ["livro", "amizade", "fala"]
       }
     ]
   },
@@ -5453,7 +5674,8 @@
           "Uma roda precisa de ajuste.",
           "Descobre a vez da equipe.",
           "O circuito fica claro."
-        ]
+        ],
+        "art": ["pecas", "amizade", "desenho"]
       },
       {
         "older": "viu outra máquina premiada na feira tecnológica.",
@@ -5462,7 +5684,8 @@
           "Descobre uma peça mais leve.",
           "O grupo simplifica o mecanismo.",
           "Encontra uma vantagem da invenção."
-        ]
+        ],
+        "art": ["robo", "amizade", "tecnica"]
       },
       {
         "older": "vai construir um mecanismo com estudantes de outra turma.",
@@ -5471,7 +5694,8 @@
           "O grupo entende a proposta.",
           "Dois colegas dividem a tarefa.",
           "A primeira roda gira."
-        ]
+        ],
+        "art": ["desenho", "amizade", "volta"]
       }
     ]
   },
@@ -5533,7 +5757,8 @@
           "Encontra dois vizinhos.",
           "A colega mostra os meridianos.",
           "Nota a diferença de horas."
-        ]
+        ],
+        "art": ["geografia", "amizade", "relogio"]
       },
       {
         "older": "trocou dois continentes na disputa da turma.",
@@ -5542,7 +5767,8 @@
           "Uma península vira referência.",
           "O professor destaca o oceano.",
           "Os limites ficam visíveis."
-        ]
+        ],
+        "art": ["mapa", "amizade", "pintura"]
       },
       {
         "older": "vai apresentar o relevo da cidade no seminário.",
@@ -5551,7 +5777,8 @@
           "Todos reconhecem a subida.",
           "Um amigo mostra as alturas.",
           "O vale se destaca."
-        ]
+        ],
+        "art": ["casa", "amizade", "arte"]
       }
     ]
   },
@@ -5613,7 +5840,8 @@
           "A mistura fica lisa.",
           "A equipe calcula a espera.",
           "As cores ficam decididas."
-        ]
+        ],
+        "art": ["cozinha", "amizade", "desenho"]
       },
       {
         "older": "ficou em segundo no concurso de receitas da escola.",
@@ -5622,7 +5850,8 @@
           "Nota um tempero forte.",
           "A cozinheira sugere equilibrar o sal.",
           "O prato ganha admiradores."
-        ]
+        ],
+        "art": ["pote", "amizade", "livro"]
       },
       {
         "older": "vai conhecer uma fruta regional na oficina de culinária.",
@@ -5631,7 +5860,8 @@
           "Lembra outra fruta conhecida.",
           "A colega mostra a polpa.",
           "Descobre que tem sementes macias."
-        ]
+        ],
+        "art": ["panela", "amizade", "busca"]
       }
     ]
   },
@@ -5689,7 +5919,8 @@
       {
         "older": "espera a família escolher a cor do quarto compartilhado.",
         "options": ["Comparar amostras", "Pedir ajuda na mistura", "Propor duas paredes"],
-        "outcomes": ["A luz muda o tom.", "Encontram um meio-termo.", "Cada lado ganha uma cor."]
+        "outcomes": ["A luz muda o tom.", "Encontram um meio-termo.", "Cada lado ganha uma cor."],
+        "art": ["arte", "amizade", "casa"]
       },
       {
         "older": "viu outra maquete vencer a mostra de interiores.",
@@ -5698,7 +5929,8 @@
           "Descobre espaço pra leitura.",
           "Um colega sugere outra janela.",
           "O corredor fica livre."
-        ]
+        ],
+        "art": ["almofada", "amizade", "porta"]
       },
       {
         "older": "vai dormir pela primeira vez no apartamento novo.",
@@ -5707,7 +5939,8 @@
           "A almofada lembra o quarto antigo.",
           "O livro favorito reaparece.",
           "Os sons começam a fazer sentido."
-        ]
+        ],
+        "art": ["livro", "amizade", "fone"]
       }
     ]
   },
@@ -5769,7 +6002,8 @@
           "A amiga avisa que está a caminho.",
           "A turma reserva uma cadeira.",
           "Conhece outro jeito de brincar."
-        ]
+        ],
+        "art": ["telefone", "poucas", "amizade"]
       },
       {
         "older": "ficou em segundo com a melhor amiga no torneio da turma.",
@@ -5778,7 +6012,8 @@
           "Ela também ficou chateada.",
           "O grupo sugere dividir funções.",
           "As duas voltam a rir."
-        ]
+        ],
+        "art": ["fala", "amizade", "bola"]
       },
       {
         "older": "vai encontrar colegas novos no clube da escola.",
@@ -5787,7 +6022,8 @@
           "Uma colega apresenta o grupo.",
           "Um amigo explica a brincadeira.",
           "O grupo escolhe testar."
-        ]
+        ],
+        "art": ["chamada", "amizade", "estrela"]
       }
     ]
   },
@@ -5849,7 +6085,8 @@
           "Surge uma pergunta sobre rotina.",
           "Confirma a próxima turma.",
           "Conhece uma segunda profissão."
-        ]
+        ],
+        "art": ["escrita", "amizade", "loja"]
       },
       {
         "older": "viu outra equipe vencer o quiz de carreiras.",
@@ -5858,7 +6095,8 @@
           "Descobre uma profissão nova.",
           "Os colegas ligam objetos a funções.",
           "O grupo tenta adivinhar."
-        ]
+        ],
+        "art": ["profissao", "amizade", "fala"]
       },
       {
         "older": "vai entrevistar uma profissional pro projeto de futuro.",
@@ -5867,7 +6105,8 @@
           "Ela conta a primeira experiência.",
           "Um colega ordena as perguntas.",
           "A conversa fica natural."
-        ]
+        ],
+        "art": ["fala", "amizade", "busca"]
       }
     ]
   },
@@ -5929,7 +6168,8 @@
           "Reconhece uma saudação.",
           "A professora repete devagar.",
           "A frase fica à mão."
-        ]
+        ],
+        "art": ["fone", "amizade", "escrita"]
       },
       {
         "older": "ficou a uma palavra na competição de vocabulário.",
@@ -5938,7 +6178,8 @@
           "Encontra o som diferente.",
           "Uma imagem explica o sentido.",
           "A palavra fica na memória."
-        ]
+        ],
+        "art": ["livro", "amizade", "lapis"]
       },
       {
         "older": "vai se apresentar no idioma que começou a estudar.",
@@ -5947,7 +6188,8 @@
           "Recebe um cumprimento.",
           "Um amigo dá o começo.",
           "A mensagem chega antes das palavras."
-        ]
+        ],
+        "art": ["fala", "poucas", "amizade"]
       }
     ]
   },
@@ -6009,7 +6251,8 @@
           "Uma data precisa de revisão.",
           "Um colega sugere outra fonte.",
           "A pergunta principal fica clara."
-        ]
+        ],
+        "art": ["busca", "amizade", "escrita"]
       },
       {
         "older": "viu outra reportagem ocupar a capa do jornal.",
@@ -6018,7 +6261,8 @@
           "Encontra seu texto na página dois.",
           "A editora sugere um verbo forte.",
           "Surge uma pauta pra semana."
-        ]
+        ],
+        "art": ["noticia", "amizade", "livro"]
       },
       {
         "older": "vai apresentar o boletim ao vivo no intervalo.",
@@ -6027,7 +6271,8 @@
           "O nome difícil sai bem.",
           "A colega organiza as notas.",
           "A fala fica mais clara."
-        ]
+        ],
+        "art": ["som", "amizade", "vento"]
       }
     ]
   },
@@ -6089,7 +6334,8 @@
           "Encontra uma cor de destaque.",
           "A colega separa dois tons.",
           "O desenho ocupa a espera."
-        ]
+        ],
+        "art": ["moda", "amizade", "desenho"]
       },
       {
         "older": "viu outra proposta escolhida pra caracterização do elenco.",
@@ -6098,7 +6344,8 @@
           "Descobre que o azul some.",
           "Uma colega sugere contorno.",
           "O desenho combina com o guardião."
-        ]
+        ],
+        "art": ["sol", "amizade", "palco"]
       },
       {
         "older": "vai apresentar a caracterização da vilã ao diretor.",
@@ -6107,7 +6354,8 @@
           "Explica o formato das sobrancelhas.",
           "O técnico acende o refletor.",
           "A personagem ganha vida."
-        ]
+        ],
+        "art": ["desenho", "amizade", "humor"]
       }
     ]
   },
@@ -6169,7 +6417,8 @@
           "Só resta um número.",
           "A turma examina as repetidas.",
           "A página fica preparada."
-        ]
+        ],
+        "art": ["escrita", "amizade", "livro"]
       },
       {
         "older": "viu um colega fechar o álbum antes na feira de trocas.",
@@ -6178,7 +6427,8 @@
           "Nota quanto já conseguiu.",
           "Um colega oferece a repetida certa.",
           "Descobre uma edição diferente."
-        ]
+        ],
+        "art": ["livro", "amizade", "colecao"]
       },
       {
         "older": "vai negociar uma carta rara no clube.",
@@ -6187,7 +6437,8 @@
           "Descobre o que interessa à dupla.",
           "O grupo explica as séries.",
           "A outra pessoa escolhe com calma."
-        ]
+        ],
+        "art": ["fala", "amizade", "cartas"]
       }
     ]
   },
@@ -6249,7 +6500,8 @@
           "A base se mantém firme.",
           "Um colega acha um encaixe curvo.",
           "Descobre que duas peças cabem."
-        ]
+        ],
+        "art": ["blocos", "amizade", "risco"]
       },
       {
         "older": "viu a ponte rival suportar mais peso no torneio.",
@@ -6258,7 +6510,8 @@
           "O meio cedeu primeiro.",
           "A equipe sugere uma coluna.",
           "A ponte suporta mais um bloco."
-        ]
+        ],
+        "art": ["busca", "amizade", "pecas"]
       },
       {
         "older": "vai projetar uma casa modular sem manual.",
@@ -6267,7 +6520,8 @@
           "O tamanho fica definido.",
           "A dupla testa duas inclinações.",
           "A janela encontra lugar."
-        ]
+        ],
+        "art": ["modelo", "amizade", "blocos"]
       }
     ]
   },
@@ -6325,7 +6579,8 @@
       {
         "older": "aguarda a pista de testes da competição de carrinhos.",
         "options": ["Girar as rodas", "Pedir ajuda na largada", "Medir a rampa"],
-        "outcomes": ["Uma delas prende.", "O colega confere a trava.", "Entende a inclinação."]
+        "outcomes": ["Uma delas prende.", "O colega confere a trava.", "Entende a inclinação."],
+        "art": ["volta", "amizade", "trilha"]
       },
       {
         "older": "viu a miniatura rival cruzar a faixa primeiro.",
@@ -6334,7 +6589,8 @@
           "Um eixo ficou torto.",
           "O grupo calcula a diferença.",
           "Descobre o efeito da curva."
-        ]
+        ],
+        "art": ["tecnica", "amizade", "mapa"]
       },
       {
         "older": "vai testar um carrinho artesanal no torneio.",
@@ -6343,7 +6599,8 @@
           "As rodas giram juntas.",
           "Um amigo segura a rampa.",
           "A primeira descida fica tranquila."
-        ]
+        ],
+        "art": ["carrinho", "amizade", "blocos"]
       }
     ]
   },
@@ -6405,7 +6662,8 @@
           "Todos estão presentes.",
           "A monitora confirma o canal.",
           "Descobre uma pista extra."
-        ]
+        ],
+        "art": ["amizade", "poucas", "livro"]
       },
       {
         "older": "encontrou o baú depois da equipe rival no acampamento.",
@@ -6414,7 +6672,8 @@
           "Encontra uma marca ignorada.",
           "O guia explica a estrela.",
           "O grupo achou todas as chaves."
-        ]
+        ],
+        "art": ["trilha", "amizade", "moedas"]
       },
       {
         "older": "vai organizar a caça ao tesouro da escola.",
@@ -6423,7 +6682,8 @@
           "A ordem fica clara.",
           "Uma dupla testa a caminhada.",
           "A missão começa a tomar forma."
-        ]
+        ],
+        "art": ["escrita", "amizade", "chave"]
       }
     ]
   },
@@ -6485,7 +6745,8 @@
           "Outra lateral fica pronta.",
           "A dupla procura os tons claros.",
           "Aparece uma peça virada."
-        ]
+        ],
+        "art": ["pecas", "amizade", "caixa"]
       },
       {
         "older": "viu a outra equipe concluir o mosaico antes no torneio.",
@@ -6494,7 +6755,8 @@
           "Duas peças ficaram trocadas.",
           "O grupo encontra uma repetição.",
           "A dupla termina em conjunto."
-        ]
+        ],
+        "art": ["puzzle", "amizade", "modelo"]
       },
       {
         "older": "aceitou a montagem às cegas sem a imagem de referência.",
@@ -6503,7 +6765,8 @@
           "O céu começa a aparecer.",
           "Uma amiga encontra a base.",
           "As estradas ligam dois grupos."
-        ]
+        ],
+        "art": ["arte", "amizade", "risco"]
       }
     ]
   },
@@ -6516,10 +6779,10 @@
     "pronoun": "ela",
     "host": "guia3",
     "hero": "argila",
-    "goal": "pote",
+    "goal": "vaso",
     "wall": "pedra",
     "confuse": "caixa",
-    "items": ["argila", "pote", "agua", "modelo", "desenho", "caixa", "planta", "boneca"],
+    "items": ["argila", "vaso", "agua", "modelo", "desenho", "caixa", "planta", "boneca"],
     "bag": "malaAzul",
     "emotion": "guia3",
     "event": "a oficina de massinha",
@@ -6530,7 +6793,7 @@
       "vai usar a roda de cerâmica pela primeira vez."
     ],
     "sortBy": {
-      "yes": ["pote", "caixa"],
+      "yes": ["vaso", "caixa"],
       "label": "É recipiente"
     },
     "steps": [
@@ -6549,8 +6812,8 @@
       "desenho",
       "argila",
       "agua",
-      "pote",
-      "clima",
+      "vaso",
+      "sol",
       "pintura",
       "planta",
       "foto",
@@ -6565,7 +6828,8 @@
           "Define uma faixa azul.",
           "A professora mostra a mudança de cor.",
           "O vaso ganha nome."
-        ]
+        ],
+        "art": ["pintura", "amizade", "escrita"]
       },
       {
         "older": "viu outra escultura ir pra vitrine da oficina.",
@@ -6574,7 +6838,8 @@
           "Nota a diferença de textura.",
           "O colega ensina a nivelar.",
           "Outra peça completa a obra."
-        ]
+        ],
+        "art": ["busca", "amizade", "pote"]
       },
       {
         "older": "vai experimentar o torno na oficina de cerâmica.",
@@ -6583,7 +6848,8 @@
           "Entende como centralizar a massa.",
           "A instrutora mostra o apoio.",
           "As paredes se sustentam."
-        ]
+        ],
+        "art": ["filme", "amizade", "vaso"]
       }
     ]
   },
@@ -6630,7 +6896,7 @@
       "desenho",
       "novelo",
       "pipa",
-      "clima",
+      "sol",
       "vento",
       "nuvem",
       "foto",
@@ -6645,7 +6911,8 @@
           "A rabiola fica alinhada.",
           "O instrutor mostra a direção do vento.",
           "Desfaz um nó."
-        ]
+        ],
+        "art": ["pipa", "amizade", "novelo"]
       },
       {
         "older": "viu outra pipa durar mais na disputa de voo.",
@@ -6654,7 +6921,8 @@
           "A outra balança menos.",
           "A dupla centraliza o fio.",
           "A pipa sobe mais estável."
-        ]
+        ],
+        "art": ["pipa", "amizade", "folhaverde"]
       },
       {
         "older": "vai apresentar a própria pipa no encontro do clube.",
@@ -6663,7 +6931,8 @@
           "Os colegas reconhecem o losango.",
           "Um colega segura a armação.",
           "O espaço livre dá confiança."
-        ]
+        ],
+        "art": ["pecas", "amizade", "trilha"]
       }
     ]
   },
@@ -6725,7 +6994,8 @@
           "Um brilho aparece na água.",
           "Uma colega confirma a partida.",
           "O mapa fica à mão."
-        ]
+        ],
+        "art": ["mapa", "amizade", "mochila"]
       },
       {
         "older": "chegou ao baú virtual depois dos amigos na missão cooperativa.",
@@ -6734,7 +7004,8 @@
           "Descobre uma ponte curta.",
           "Um amigo marca a entrada.",
           "Todos escolhem uma lembrança."
-        ]
+        ],
+        "art": ["filme", "amizade", "moedas"]
       },
       {
         "older": "vai abrir o mapa de uma aventura criada pelos amigos.",
@@ -6743,7 +7014,8 @@
           "Vê onde o barco para.",
           "A equipe aponta o farol.",
           "Já sabe por onde voltar."
-        ]
+        ],
+        "art": ["barco", "amizade", "estrela"]
       }
     ]
   }

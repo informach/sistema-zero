@@ -51,7 +51,7 @@ familyBoards.rota=function(c,a,b){
  }
  if(c.setup){
  var count=Math.min(10,level([2,2,3,4,6,7,8,8])+Math.min(2,Math.floor(c.index/2)));
- c.target=D.custom||indices(count).map(function(_,i){return i?random(4):c.offset%4;});play();
+ c.target=D.custom||indices(count).map(function(_,i){return i?random(4):c.offset%4;});play();if(D.preview){c.step=Math.min(1,c.target.length-1);c.hot=c.target[c.step];}
  }
  c.q=c.wait?'Olha as luzes acendendo.':L===8?'Repete de trás pra frente.':'Agora repete a rota.';
  var board=box(a,'route');
@@ -86,13 +86,15 @@ familyBoards.mudou=function(c,a,b){
  var size=L<3?6:L<6?9:12;
  if(c.setup){
  c.target=D.custom?D.custom.slice(0,-1).map(function(n){return n%size;}):mix(indices(size)).slice(0,level([1,1,2,3,5,5,7,7]));
- c.pieces=indices(size).map(function(i){return (D.custom?K.items:c.order)[i%8];});
+ var central=size===6?2:size===9?4:5;
+ var figures=[K.hero].concat(c.order,[K.confuse,K.goal,K.wall]).filter(function(x,i,all){return all.indexOf(x)===i;});
+ c.pieces=indices(size).map(function(i){return D.custom?K.items[i%8]:figures[(i+figures.length-central)%figures.length];});
  timedSearch(c);
  }
  c.q='Compare as duas cenas. '+(c.target.length===1?'Tem uma diferença.':'São '+c.target.length+' diferenças.');
  function scene(parent,right){
  var grid=box(parent,'landscape');
- var places=size===6?[[16,24],[82,19],[49,48],[15,77],[78,76],[52,85]]:size===9?[[13,16],[46,20],[83,15],[22,49],[56,53],[88,47],[12,83],[41,82],[77,83]]:[[12,16],[36,19],[59,15],[86,20],[14,50],[40,53],[65,48],[88,53],[12,84],[35,82],[60,85],[85,81]];
+ var places=size===6?[[16,24],[82,19],[49,48],[15,77],[78,76],[52,85]]:size===9?[[16,16],[47,19],[83,16],[18,48],[52,51],[84,47],[14,82],[40,81],[76,82]]:[[12,16],[36,19],[59,15],[86,20],[14,50],[40,53],[65,48],[88,53],[12,84],[35,82],[60,85],[85,81]];
  grid.style.background='center / cover url("'+K.scene+'")';
  c.pieces.forEach(function(piece,i){
  var changed=c.target.indexOf(i)!==-1,found=c.pick.indexOf(i)!==-1;
@@ -103,13 +105,13 @@ familyBoards.mudou=function(c,a,b){
  again(c);
  },found,'Lugar '+(i+1)+' no desenho '+(right?'de baixo':'de cima'));
  item.style.left=places[i][0]+'%';item.style.top=places[i][1]+'%';
- if(size===6&&i===2)item.style.width='32%';
+ if(size!==12&&i===(size===6?2:4))item.style.width='32%';
  var img=item.firstChild;
  if(changed&&right){
  var type=D.custom?D.custom[D.custom.length-1]-20:(c.index+i)%3;
  if(type===0)img.style.visibility='hidden';
  else if(type===1)img.style.filter='hue-rotate(150deg) saturate(2)';
- else img.style.transform='translate(20%,-10%) rotate(36deg) scale(.76)';
+ else img.style.transform='rotate(36deg) scale(.72)';
  }
  if((L===1||c.help)&&changed&&!found)item.className+=' mark';
  });
@@ -196,10 +198,11 @@ familyBoards.pousa=function(c,a,b){
  var lane=box(a,'airfield');var strip=box(lane,'strip');
  var zone=box(strip,'zone');zone.style.left=(c.x*8+6)+'%';zone.style.width=(2*c.width+1)*8+'%';
  if(!K.planes)art(zone,K.goal,43);
- var flight=art(lane,K.hero,78),last=c.marks[c.marks.length-1];
+ var flight=art(lane,K.planes?'janelas':K.hero,78),last=c.marks[c.marks.length-1];
  flight.style.left=last===undefined?'11%':limit(6+8*last,11,89)+'%';
  flight.style.setProperty('--lift',-(35+c.height*9)+'%');
  if(c.flying)flight.className+=' flying';c.flying=false;
+ if(last===undefined&&K.planes){flight.style.bottom='55%';var arc=box(lane,'arc');arc.style.width=(c.x*8-5)+'%';}
  c.marks.forEach(function(x,i){var m=box(strip,'landing',String(i+1));m.style.left=limit(6+8*x,4,96)+'%';m.style.top=(i%3)*20+'px';m.title='Tentativa '+(i+1);});
 
  slider(b,'Força',c.power,function(x){c.power=x;},1,10);if(L>=7)slider(b,'Altura',c.height,function(x){c.height=x;},1,5);

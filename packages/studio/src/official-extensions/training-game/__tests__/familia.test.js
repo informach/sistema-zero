@@ -50,7 +50,7 @@ function play(game, level, age, answer, topic, rounds = 1, edit = false, custom)
     stories: [0, 1, 2].map(() => ({
       text: 'Espera',
       feeling: 'E agora?',
-      options: ['A', 'B', 'C'],
+      art: ['talk','help','wait'], options: ['A', 'B', 'C'],
       outcomes: ['D', 'E', 'F'],
     })),
     situations: ['Sua vez'], situationArt: [topic.hero], rule:{items:topic.items,yes:topic.sortBy.yes,label:topic.sortBy.label},

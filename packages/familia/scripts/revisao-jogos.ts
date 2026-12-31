@@ -71,7 +71,9 @@ const section = themes
                   '</b><p>' +
                   st.feeling +
                   '</p>' +
-                  st.options.map((x, i) => '<p>' + x + ' → ' + st.outcomes[i] + '</p>').join('') +
+                  st.options
+                    .map((x, i) => art(st.art[i]!) + '<p>' + x + ' → ' + st.outcomes[i] + '</p>')
+                    .join('') +
                   '</article>',
               )
               .join('') +

@@ -28,10 +28,8 @@ export function searchArt(id: string, index: number) {
     '</g></pattern></defs>'
   return data(
     base
-      .replace(
-        /fill="(?!#142d53|#183458|#ade6da|#154164)(?:#[0-9a-f]+|white)"/gi,
-        'fill="url(#print)"',
-      )
+      .replaceAll('fill="#fff"', id === 'robo' ? 'fill="#142d53"' : 'fill="#fff"')
+      .replace(/fill="(?!#142d53|#183458|#ade6da)(?:#[0-9a-f]+|white)"/gi, 'fill="url(#print)"')
       .replace(/<svg[^>]*>/, (root) => root + pattern),
   )
 }
@@ -81,7 +79,9 @@ export function definition(
     t.find,
     t.confuse,
     ...kit.rule.items,
+    ...(kit.planes ? ['janelas'] : []),
     ...kit.stepArt,
+    ...kit.stories.flatMap((st) => st.art),
     ...kit.situationArt,
     ...t.items,
   ])
