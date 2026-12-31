@@ -79,6 +79,9 @@ for (const [i, faixa] of nomes.entries())
         )
       }
     }
+    const rotaLista = /\/api\/(?:criacoes\/livres|creations)\/sonora(?:\?.*)?$/
+    const iniciar = /^(Fazer música|Começar do zero|Nova música|Novo projeto)/
+    let pendente = false
     const rede: number[] = []
     p.on('response', (r) => {
       if (r.url().includes('/api/criacoes/') && r.request().method() !== 'GET')
@@ -122,6 +125,17 @@ for (const [i, faixa] of nomes.entries())
           }
         }
         etapa = 'entrar'
+        await p.route(
+          rotaLista,
+          async (rota) => {
+            if (rota.request().method() !== 'GET') return rota.continue()
+            pendente = true
+            await new Promise((r) => setTimeout(r, 2400))
+            pendente = false
+            await rota.continue().catch(() => {})
+          },
+          { times: 1 },
+        )
         await p.goto(contas.kids + '/sonora')
         const campo = p.getByRole('textbox', { name: 'Código de acesso' })
         await campo.fill(codigo, { timeout: 30000 })
@@ -138,6 +152,13 @@ for (const [i, faixa] of nomes.entries())
         .first()
         .waitFor({ timeout: 15000 })
         .catch(() => {})
+      const avisos = await p
+        .getByRole('status')
+        .filter({ hasText: 'Buscando suas músicas' })
+        .count()
+      const disponivel = await acoes.first().isEnabled({ timeout: 3500 })
+      const durante = pendente
+      registro('espera', { avisos, disponivel, durante })
       registro('galeria', {
         opcoes: await acoes.count(),
         dialogos: await p.getByRole('dialog').count(),
@@ -160,6 +181,8 @@ for (const [i, faixa] of nomes.entries())
       }
       etapa = 'editor'
       await editor.waitFor({ timeout: 12000 })
+      registro('abertura', { antesDaLista: pendente })
+      await p.waitForTimeout(2700)
       const band = await editor.getAttribute('data-band')
       registro('abriu', { band })
       expect(band).toBe(faixa)
@@ -309,6 +332,54 @@ for (const [i, faixa] of nomes.entries())
         }
       }
       await p.waitForTimeout(2000)
+      etapa = 'abrir pelo link em outro navegador'
+      const id = await p.evaluate(() => {
+        const chave = Object.keys(localStorage).find((k) => k.startsWith('sz-sonora-v1:'))
+        return chave ? JSON.parse(localStorage.getItem(chave) ?? '{}').lista?.[0]?.id : undefined
+      })
+      if (!id) throw Error('Música ausente')
+      const semCopia = await browser.newContext({
+        storageState: { cookies: await p.context().cookies(), origins: [] },
+      })
+      try {
+        const outra = await semCopia.newPage()
+        let botoes = -1
+        await outra.route(
+          rotaLista,
+          async (rota) => {
+            await new Promise((r) => setTimeout(r, 1000))
+            botoes = await outra.getByRole('button', { name: iniciar }).count()
+            await rota.continue().catch(() => {})
+          },
+          { times: 1 },
+        )
+        await outra.goto(contas.kids + '/sonora?musica=' + encodeURIComponent(id))
+        const mesa = outra.locator('.sonora[data-band],.sonora-piano').first()
+        const abriu = await mesa
+          .waitFor({ timeout: 14000 })
+          .then(() => true)
+          .catch(() => false)
+        const selecionada =
+          abriu &&
+          (await outra.evaluate((anterior) => {
+            const chave = Object.keys(localStorage).find((k) => k.startsWith('sz-sonora-v1:'))
+            return (
+              !!chave && JSON.parse(localStorage.getItem(chave) ?? '{}').lista?.[0]?.id === anterior
+            )
+          }, id))
+        registro('link', {
+          botoes,
+          abriu,
+          selecionada,
+          caminho: new URL(outra.url()).pathname === '/sonora',
+        })
+        expect(botoes).toBe(0)
+        expect(selecionada).toBe(true)
+      } finally {
+        await semCopia.close()
+      }
+      expect(avisos).toBe(1)
+      expect(durante && disponivel).toBe(true)
       registro('fim', { rede, erros: pessoa.erros.filter((x) => !x.startsWith('console:')).length })
     } catch (e) {
       registro('interrompido', {
