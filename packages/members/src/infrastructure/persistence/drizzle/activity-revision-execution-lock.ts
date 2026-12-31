@@ -7,9 +7,8 @@ import { activities, activityLibraries, activityRevisions } from './schema'
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 /** Same library → activity order as publish/withdraw. Read withdrawal AFTER obtaining the lock. */
-export async function lockActivityExecution(
+export async function lockRevisionParents(
   tx: Tx,
-  library: Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>,
   revisionId: string,
   beforeSql: () => Promise<void>,
 ) {
@@ -31,6 +30,15 @@ export async function lockActivityExecution(
     .from(activities)
     .where(eq(activities.id, revision.activityId))
     .for('share')
+}
+
+export async function lockActivityExecution(
+  tx: Tx,
+  library: Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>,
+  revisionId: string,
+  beforeSql: () => Promise<void>,
+) {
+  await lockRevisionParents(tx, revisionId, beforeSql)
   const pinned = await library.pinnedRevision(revisionId, tx, beforeSql)
   if (!pinned) throw new ActivityAccessDeniedError()
   return pinned

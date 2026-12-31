@@ -4,6 +4,7 @@ import {
   ActivityMeasurementReportSchema,
   LearnerLibraryPageSchema,
 } from '@sistemazero/core/activity-attempts'
+import { DrizzleActivityLibraryRepository } from '../../src/infrastructure/persistence/drizzle/activity-library.repository'
 import { activityMeasurements } from '../../src/infrastructure/persistence/drizzle/schema'
 import {
   type ActivityPlayerHarness,
@@ -145,15 +146,23 @@ describe.skipIf(!accessRightsDatabaseUrl)('medição agregada do Jogo de Treino'
     const kid = h.child()
     const path = `/members/activity-attempts/${await attemptFor(kid)}`
     const view = spyOn(h.player.attempts, 'view')
+    const full = spyOn(DrizzleActivityLibraryRepository.prototype, 'pinnedRevision')
+    const check = spyOn(DrizzleActivityLibraryRepository.prototype, 'revisionExecution')
     try {
       const recorded = await h.call(h.studentHeaders(kid), 'POST', `${path}/measurements`, {
         items: [{ kind: 'time', afterCompletion: false, stepId: projectStep, seconds: 5 }],
       })
       expect(recorded.status).toBe(200)
       expect(view).not.toHaveBeenCalled()
+      expect(full).toHaveBeenCalledTimes(1)
+      // Antes da autorização e novamente na transação, depois das travas.
+      expect(check).toHaveBeenCalledTimes(2)
+      expect(check.mock.calls[1]?.[1]).toBeDefined()
       expect((await h.call(h.studentHeaders(kid), 'GET', path)).status).toBe(200)
       expect(view).toHaveBeenCalledTimes(1)
     } finally {
+      full.mockRestore()
+      check.mockRestore()
       view.mockRestore()
     }
   })
