@@ -16,12 +16,26 @@ interface Owner {
 }
 interface Job {
   owner: Owner
+  /** Vezes que o pedido começou (a primeira e as refeitas depois de um cancelamento por fora). */
+  attempts: number
+  settled: boolean
   current(): boolean
   reject(error: unknown): void
   execute(session: Pick<PythonAnalysisSession, 'parse' | 'render'>): Promise<void>
 }
 const cancelled = () =>
   new DOMException('Análise substituída por uma edição mais recente.', 'AbortError')
+/** O pedido que segue valendo e é cancelado por fora começa de novo até esta conta. */
+const MAX_ATTEMPTS = 3
+const isAbort = (error: unknown) =>
+  error !== null && typeof error === 'object' && (error as { name?: unknown }).name === 'AbortError'
+/** O ambiente encerrado diz o motivo dele; sem motivo próprio, este. Nunca um `AbortError`. */
+function closedEnvironment(environment: StudioRuntimeEnvironment) {
+  const reason: unknown = environment.signal?.reason
+  return reason instanceof Error && !isAbort(reason)
+    ? reason
+    : new Error('O ambiente Python deste editor foi encerrado. Reabra o Estúdio para continuar.')
+}
 
 function abortable<T>(
   promise: Promise<T>,
@@ -50,6 +64,16 @@ function abortable<T>(
  * One parser per editor, one operation in flight and at most one waiting gesture.
  * New typing supersedes work without terminating/reloading CPython for every key.
  * Cancellation of the owner (project/host/writer/unmount) still destroys the parser.
+ *
+ * `run` só rejeita com `AbortError` quando o pedido deixou de valer para quem pediu: um pedido
+ * mais novo dele, o `current()` falso, a troca do dono ou o controlador descartado. Quem pede
+ * ignora esse erro e espera a análise nova (o `refresh` do `PythonBlocklyEditor` fica em
+ * "Atualizando os blocos a partir do código…" até ela). Na troca do dono (projeto, manifesto,
+ * ambiente, vez de escrever) quem pede é remontado com o dono novo. O pedido que segue valendo
+ * e é cancelado POR FORA com o mesmo dono (o ambiente descartou a autorização da análise porque
+ * outra mais nova, de execução por exemplo, chegou antes: `contextEnvironmentCore`) começa de
+ * novo, até `MAX_ATTEMPTS` vezes. O ambiente encerrado recusa com o motivo (`closedEnvironment`).
+ * Sem isso a Ponte ficava parada sem erro (FALHAS-STAGING-20261230, 1b).
  */
 export function createPythonAnalysisController(options: {
   project(): PythonProjectDocument | null
@@ -87,16 +111,24 @@ export function createPythonAnalysisController(options: {
     // A host policy/current callback can synchronously retire this owner.
     if (!owns(job.owner) || active !== job || pending) throw cancelled()
   }
-  function retire() {
+  function retire(reason: () => unknown = cancelled) {
     const previous = owner
     owner = undefined
-    pending?.reject(cancelled())
+    pending?.reject(reason())
     pending = undefined
-    active?.reject(cancelled())
+    active?.reject(reason())
     previous?.releaseAuthority?.()
     previous?.abort.abort()
     previous?.session?.dispose()
     previous?.release?.()
+  }
+  /** O pedido ainda vale para quem pediu (o `current` dele pode lançar: aí não vale). */
+  function wanted(job: Job) {
+    try {
+      return job.current()
+    } catch {
+      return false
+    }
   }
   function failWaiting(current: Owner, error: unknown) {
     if (pending?.owner !== current) return
@@ -107,7 +139,7 @@ export function createPythonAnalysisController(options: {
     const project = options.project()
     const environment = options.environment()
     if (disposed || !project || !environment) throw cancelled()
-    environment.signal?.throwIfAborted()
+    if (environment.signal?.aborted) throw closedEnvironment(environment)
     if (owner && owns(owner)) return owner
     retire()
     const release = selectStudioRuntimeRelease(environment.catalog, project.runtime)
@@ -127,7 +159,7 @@ export function createPythonAnalysisController(options: {
     }
     owner = current
     const authorityLost = () => {
-      if (owner === current) retire()
+      if (owner === current) retire(() => closedEnvironment(environment))
     }
     environment.signal?.addEventListener('abort', authorityLost, { once: true })
     current.releaseAuthority = () => environment.signal?.removeEventListener('abort', authorityLost)
@@ -202,7 +234,22 @@ export function createPythonAnalysisController(options: {
           }
           await abortable(job.execute(guarded), job.owner.abort.signal)
         } catch (error) {
-          job.reject(error)
+          // Cancelado por fora (o dono continua o mesmo e o pedido ainda vale): ninguém mais vai
+          // pedir esta análise. A troca do dono continua cancelando: quem pede é remontado com o
+          // dono novo (o `PythonBlocklyEditor` depende do ambiente, da vez de escrever e do
+          // projeto).
+          const again =
+            isAbort(error) &&
+            !job.settled &&
+            !disposed &&
+            !pending &&
+            owns(job.owner) &&
+            wanted(job)
+          if (!again) job.reject(error)
+          else if (job.attempts >= MAX_ATTEMPTS)
+            job.reject(
+              new Error('A análise do código foi interrompida mais de uma vez. Tente de novo.'),
+            )
           // A transport failure can close its session. Do not keep a rejected boot
           // promise or a dead parser forever; a later gesture may explicitly retry.
           if ((!job.owner.session || job.owner.session.closed) && owns(job.owner)) {
@@ -212,6 +259,18 @@ export function createPythonAnalysisController(options: {
             job.owner.session?.dispose()
             job.owner.release?.()
             owner = undefined
+          }
+          if (again && !job.settled) {
+            // O mesmo dono refaz o pedido (com autorização e sessão novas se o começo caiu).
+            active = undefined
+            try {
+              job.owner = getOwner()
+            } catch (cause) {
+              job.reject(cause)
+              continue
+            }
+            job.attempts++
+            pending = job
           }
         } finally {
           if (active === job) active = undefined
@@ -239,12 +298,18 @@ export function createPythonAnalysisController(options: {
         pending?.reject(cancelled())
         const job: Job = {
           owner: currentOwner,
+          attempts: 1,
+          settled: false,
           current: request.current,
-          reject,
+          reject(error) {
+            job.settled = true
+            reject(error)
+          },
           async execute(parser) {
             const result = await request.execute(parser)
             check(job)
             request.commit?.(result)
+            job.settled = true
             resolve(result)
           },
         }
