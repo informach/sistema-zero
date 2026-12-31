@@ -60,20 +60,16 @@ import { objetosDaIlha } from './ilhas/objetos'
 import { relevoDasIlhas } from './ilhas/relevo'
 import { sorteio } from './ilhas/sementes'
 import { modoAventura, modos } from './interacoes'
+import { receptorDoEditor } from './interface/acaoEditor'
 import { acaoLocal, encaminhar } from './interface/acoes'
 import { atualizarTrecho } from './interface/conteudo'
-import {
-  continuar,
-  criarDespacho,
-  fecharDialogo,
-  focoDeTeclado,
-  restaurarFoco,
-} from './interface/despacho'
+import { continuar, criarDespacho, focoDeTeclado, restaurarFoco } from './interface/despacho'
 import { mostrarDialogo } from './interface/dialogos'
 import { acionarBotao, interpretar, receptorDeEntrada } from './interface/entrada'
 import { desenharAtlas } from './interface/mapa'
 import { exibirMissao } from './interface/missao'
 import { atualizarPainel } from './interface/painel'
+import { ligarPonteiros } from './interface/ponteiros'
 import {
   abrirLivro,
   animais as animal,
@@ -1307,7 +1303,7 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
         camDirty = true
       },
       soltar: () => {
-        pointer = null
+        cancelarPonteiro?.()
       },
       tamanho: () => renderer.domElement,
     },
@@ -1318,14 +1314,14 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
     podeAbrir: () =>
       !mission && !ride && !running && !uso && !projetos?.ocupado && !perfil.somenteLeitura,
   })
+  let cancelarPonteiro: (() => void) | undefined
   let hunting = false,
     timer = 0,
     nearToken = -1,
     nearPet = -1,
     nearLabel = '',
     updated = 0,
-    joy: [number, number] = [0, 0],
-    pointer: { x: number; y: number; a: number; p: number; moved: boolean } | null = null
+    joy: [number, number] = [0, 0]
   function toast(t: string) {
     clearTimeout(timer)
     $('#note').hidden = false
@@ -1734,34 +1730,9 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
     if (acao) return encaminhar(acao, executarAcao)
   }
   const executarAcao = criarDespacho({
-    edicao(id, v) {
-      if (editor.visitandoObra) {
-        if (id === 'voltarObra' || id === 'pause') editor.visitarObra(false)
-        if (id === 'jump') mov.tapJump = true
-        return
-      }
-      if (dlg.open && fecharDialogo(id)) dlg.close()
+    edicao: receptorDoEditor(editor, mov, dlg, el, toast, () => {
       camDirty = true
-      if (editor.previaPlantas && id === 'incluirPlanta') {
-        if (editor.plantasGuardadas.has(Number(v))) editor.plantasGuardadas.delete(Number(v))
-        else editor.plantasGuardadas.add(Number(v))
-        editor.previewJardim()
-        return
-      }
-      if (editor.previaPlantas && id !== 'guardarPlantas') editor.cancelarPrevia()
-      if (id === 'close') return
-      if (id === 'full') {
-        if (document.fullscreenElement) document.exitFullscreen()
-        else el.requestFullscreen()?.catch(() => toast('Use o modo de tela cheia do navegador.'))
-        return
-      }
-      if (editor.editing) {
-        if (id === 'pause' || id === 'band' || id === 'help') return
-        editor.editorAction(id, v)
-        return
-      }
-      return continuar
-    },
+    }),
     cuidados(id, v) {
       if (uso) {
         if (uso.id === 'pot' && id.startsWith('vaso-')) return cultivarEmCasa(id, v)
@@ -2207,123 +2178,56 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
     $('#pin').onclick = () => {
       if (g.phase < 2) click('quest')
     }
-    const joypad = $('#joystick'),
-      view = $('#view')
-    function stick(e: PointerEvent) {
-      const r = joypad.getBoundingClientRect(),
-        x = (e.clientX - r.left) / r.width - 0.5,
-        y = (e.clientY - r.top) / r.height - 0.5,
-        d = max(0.29, hypot(x, y))
-      joy = [x / d, y / d]
-      mov.goal = null
-      $('#knob').style.transform = 'translate(' + joy[0] * 32 + 'px,' + joy[1] * 32 + 'px)'
-    }
-    joypad.onpointerdown = (e) => {
-      joypad.setPointerCapture(e.pointerId)
-      stick(e)
-    }
-    joypad.onpointermove = (e) => {
-      if (joypad.hasPointerCapture(e.pointerId)) stick(e)
-    }
-    const soltarJoystick = () => {
-      joy = [0, 0]
-      $('#knob').style.transform = ''
-    }
-    joypad.onlostpointercapture = soltarJoystick
-    view.onpointerdown = (e) => {
-      if (projetos?.ocupado && !projetos.correndo) {
-        projetos.tocar(e, view)
+    const toque = ligarPonteiros({
+      $,
+      editor,
+      mov,
+      projetos,
+      pausa: () => perfil.pausa(),
+      emMissao: () => mission,
+      emViagem: () => !!ride,
+      girar: (p) => {
+        pitch = p
+      },
+      inclinacao: () => pitch,
+      aproximar: (delta) => {
+        zoom = clamp(zoom + delta, 4.7, 30)
+      },
+      invalidar: () => {
         camDirty = true
-        return
-      }
-      if (editor.editing) {
-        editor.ghost.visible = false
-        editor.vista.iniciar(e.pointerId, e.clientX, e.clientY)
-        view.setPointerCapture(e.pointerId)
-        return
-      }
-      pointer = {
-        x: e.clientX,
-        y: e.clientY,
-        a: mov.yaw,
-        p: pitch,
-        moved: false,
-      }
-      view.setPointerCapture(e.pointerId)
-    }
-    view.onpointermove = (e) => {
-      if (editor.editing) {
-        if (editor.vista.tocando) {
-          editor.vista.arrastar(e.pointerId, e.clientX, e.clientY, e.shiftKey)
-          camDirty = true
-        } else if (!editor.showRoof && !editor.cameraAberta) editor.preview(e)
-        return
-      }
-      if (!pointer || mission || ride) return
-      const dx = e.clientX - pointer.x,
-        dy = e.clientY - pointer.y
-      if (hypot(dx, dy) > 5) pointer.moved = true
-      if (pointer.moved) {
-        mov.yaw = pointer.a - dx * 0.008
-        pitch = clamp(pointer.p + dy * 0.005, 0.09, 1.33)
-        camDirty = true
-      }
-    }
-    view.onpointercancel = () => {
-      pointer = null
-      editor.vista.cancelar()
-    }
-    view.onlostpointercapture = (e) => {
-      if (editor.editing) editor.vista.soltar(e.pointerId)
-    }
-    view.onpointerup = (e) => {
-      if (editor.editing) {
-        if (editor.vista.soltar(e.pointerId) && !editor.cameraAberta && !perfil.pausa())
-          editor.editClick(e)
-        return
-      }
-      if (perfil.pausa()) {
-        pointer = null
-        return
-      }
-      const p = pointer
-      pointer = null
-      if (!p || p.moved || ride) return
-
-      if (mission) {
-        if (!band && !running)
-          missionAction(
-            'go',
-            e.clientX < (sidePuzzle() ? $('#dial').offsetLeft : innerWidth) / 2 ? 'l' : 'r',
-          )
-        return
-      }
-      if (uso) return
-      ray(e)
-      if (livre() && pertoDaCasa()) {
-        const casa = buildings[island()]!
-        casa.group.updateMatrixWorld(true)
-        const toque = caster
-          .intersectObject(casa.group, true)
-          .find((h) => h.object.visible && (casa.upper.visible || h.object.parent !== casa.upper))
-        const j: unknown = toque?.object.userData.decorIndex
-        const movel = typeof j === 'number' ? g.houses[island()].decor[j] : undefined
-        if (toque && typeof j === 'number' && movel && moveis[movel[0]]) {
-          if (!acessoMovel(R, world, body, user, toque.point))
-            return toast('Chegue mais perto do móvel pelo lado livre.')
-          return usarMovel(j)
+      },
+      mover: (x, z) => {
+        joy = [x, z]
+      },
+      tocar(e) {
+        if (mission) {
+          if (!band && !running)
+            missionAction(
+              'go',
+              e.clientX < (sidePuzzle() ? $('#dial').offsetLeft : innerWidth) / 2 ? 'l' : 'r',
+            )
+          return
         }
-      }
-      pointWalk()
-    }
-    view.onwheel = (e) => {
-      if (editor.editing) {
-        e.preventDefault()
-        editor.vista.aproximar(Math.exp(-e.deltaY * 0.0016))
-        editor.ghost.visible = false
-      } else zoom = clamp(zoom + e.deltaY * 0.013, 4.7, 30)
-      camDirty = true
-    }
+        if (uso) return
+        ray(e)
+        if (livre() && pertoDaCasa()) {
+          const casa = buildings[island()]!
+          casa.group.updateMatrixWorld(true)
+          const toque = caster
+            .intersectObject(casa.group, true)
+            .find((h) => h.object.visible && (casa.upper.visible || h.object.parent !== casa.upper))
+          const j: unknown = toque?.object.userData.decorIndex
+          const movel = typeof j === 'number' ? g.houses[island()].decor[j] : undefined
+          if (toque && typeof j === 'number' && movel && moveis[movel[0]]) {
+            if (!acessoMovel(R, world, body, user, toque.point))
+              return toast('Chegue mais perto do móvel pelo lado livre.')
+            return usarMovel(j)
+          }
+        }
+        pointWalk()
+      },
+    })
+    cancelarPonteiro = toque.cancelar
     ouvir(window, 'keydown', (e) => {
       if (perfil.pausa()) return
       if (dlg.open || !loaded || e.ctrlKey || e.metaKey || e.altKey) return
@@ -2344,10 +2248,10 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
     function soltar() {
       editor.vista.cancelar()
       entradas.limpar()
-      pointer = null
+      cancelarPonteiro?.()
       mov.goal = null
       mov.tapJump = false
-      soltarJoystick()
+      toque.soltarJoystick()
       camDirty = true
     }
     observarContexto(renderer.domElement, signal, {
@@ -2570,7 +2474,8 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
       parar() {
         entradas.limpar()
         joy = [0, 0]
-        pointer = mov.goal = mov.salto = null
+        cancelarPonteiro?.()
+        mov.goal = mov.salto = null
         mov.tapJump = false
         mov.velocity = { x: 0, z: 0 }
         camDirty = true

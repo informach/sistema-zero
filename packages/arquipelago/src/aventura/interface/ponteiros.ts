@@ -1,0 +1,126 @@
+import type { criarEditor } from '../construcao/editor'
+import type { Consulta } from '../contratos'
+import type { criarMovimento } from '../fisica/locomocao'
+import type { abrirSegundoMapa } from '../segundoMapa'
+
+interface Controles {
+  $: Consulta & ((s: '#view') => HTMLCanvasElement)
+  editor: ReturnType<typeof criarEditor>
+  projetos: Pick<ReturnType<typeof abrirSegundoMapa>, 'ocupado' | 'correndo' | 'tocar'>
+  mov: Pick<ReturnType<typeof criarMovimento>, 'goal' | 'yaw'>
+  pausa(): boolean
+  emMissao(): boolean
+  emViagem(): boolean
+  inclinacao(): number
+  girar(p: number): void
+  aproximar(delta: number): void
+  invalidar(): void
+  mover(x: number, z: number): void
+  tocar(e: PointerEvent): void
+}
+export function ligarPonteiros(s: Controles) {
+  const { $, editor, projetos, mov } = s,
+    { max, hypot } = Math
+  let pointer: { x: number; y: number; a: number; p: number; moved: boolean } | null = null
+  const joypad = $('#joystick'),
+    view = $('#view')
+  function stick(e: PointerEvent) {
+    const r = joypad.getBoundingClientRect(),
+      x = (e.clientX - r.left) / r.width - 0.5,
+      y = (e.clientY - r.top) / r.height - 0.5,
+      d = max(0.29, hypot(x, y))
+    const joy = [x / d, y / d] as const
+    s.mover(joy[0], joy[1])
+    mov.goal = null
+    $('#knob').style.transform = 'translate(' + joy[0] * 32 + 'px,' + joy[1] * 32 + 'px)'
+  }
+  joypad.onpointerdown = (e) => {
+    joypad.setPointerCapture(e.pointerId)
+    stick(e)
+  }
+  joypad.onpointermove = (e) => {
+    if (joypad.hasPointerCapture(e.pointerId)) stick(e)
+  }
+  const soltarJoystick = () => {
+    s.mover(0, 0)
+    $('#knob').style.transform = ''
+  }
+  joypad.onlostpointercapture = soltarJoystick
+  view.onpointerdown = (e) => {
+    if (projetos?.ocupado && !projetos.correndo) {
+      projetos.tocar(e, view)
+      s.invalidar()
+      return
+    }
+    if (editor.editing) {
+      editor.ghost.visible = false
+      editor.vista.iniciar(e.pointerId, e.clientX, e.clientY)
+      view.setPointerCapture(e.pointerId)
+      return
+    }
+    pointer = {
+      x: e.clientX,
+      y: e.clientY,
+      a: mov.yaw,
+      p: s.inclinacao(),
+      moved: false,
+    }
+    view.setPointerCapture(e.pointerId)
+  }
+  view.onpointermove = (e) => {
+    if (editor.editing) {
+      if (editor.vista.tocando) {
+        editor.vista.arrastar(e.pointerId, e.clientX, e.clientY, e.shiftKey)
+        s.invalidar()
+      } else if (!editor.showRoof && !editor.cameraAberta) editor.preview(e)
+      return
+    }
+    if (!pointer || s.emMissao() || s.emViagem()) return
+    const dx = e.clientX - pointer.x,
+      dy = e.clientY - pointer.y
+    if (hypot(dx, dy) > 5) pointer.moved = true
+    if (pointer.moved) {
+      mov.yaw = pointer.a - dx * 0.008
+      s.girar(max(0.09, Math.min(1.33, pointer.p + dy * 0.005)))
+      s.invalidar()
+    }
+  }
+  view.onpointercancel = () => {
+    pointer = null
+    editor.vista.cancelar()
+  }
+  view.onlostpointercapture = (e) => {
+    if (editor.editing) editor.vista.soltar(e.pointerId)
+  }
+  view.onpointerup = (e) => {
+    if (editor.editing) {
+      if (editor.vista.soltar(e.pointerId) && !editor.cameraAberta && !s.pausa())
+        editor.editClick(e)
+      return
+    }
+    if (s.pausa()) {
+      pointer = null
+      return
+    }
+    const p = pointer
+    pointer = null
+    if (!p || p.moved || s.emViagem()) return
+
+    s.tocar(e)
+  }
+  view.onwheel = (e) => {
+    if (editor.editing) {
+      e.preventDefault()
+      editor.vista.aproximar(Math.exp(-e.deltaY * 0.0016))
+      editor.ghost.visible = false
+    } else s.aproximar(e.deltaY * 0.013)
+    s.invalidar()
+  }
+
+  return {
+    soltarJoystick,
+    cancelar() {
+      pointer = null
+    },
+  }
+}
