@@ -15,7 +15,7 @@ jobs:
   aceite:
     name: aceite-staging
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
 
@@ -32,6 +32,23 @@ jobs:
       - name: Instalar o Chromium do Playwright
         working-directory: packages/studio
         run: bunx playwright install --with-deps chromium
+
+      - name: Esperar o retorno direto da nova versão antes de criar os perfis de teste
+        run: |
+          node --input-type=module <<'JS'
+          import { setTimeout as aguardar } from 'node:timers/promises'
+          for (let n = 0; n < 30; n++) {
+            const res = await fetch('https://community-kids-staging.up.railway.app/sonora', {
+              cache: 'no-store', signal: AbortSignal.timeout(12000)
+            }).catch(() => null)
+            if (res?.ok && (await res.text()).replaceAll(String.fromCharCode(92), '').includes('"destination":"/sonora"')) {
+              console.log('O login do Kids já aponta para o Sonora.')
+              process.exit(0)
+            }
+            await aguardar(30000)
+          }
+          throw Error('A nova versão do Kids ainda não respondeu.')
+          JS
 
       # O segredo vira um arquivo fora do repositório, com cada valor mascarado no log antes de
       # qualquer passo usar. Nada do segredo vai para a saída nem para os artefatos.
