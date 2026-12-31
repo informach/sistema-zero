@@ -278,7 +278,7 @@
     ],
     "allowed": "Mostrar pra que lado ir e ver na hora se deu certo.",
     "more": "O aviso vem um pouco mais rápido.",
-    "make": "Ele escolhe pra que lado vai o goleiro, e quem faz o contrário é você. (Fora do futebol, o que confunde do assunto.)",
+    "make": "Ele escolhe pra que lado vai o goleiro, e quem faz o contrário é você.",
     "help": "Quando ele espera a vez de falar ou lê a pergunta até o fim."
   },
   "pousa": {
@@ -789,7 +789,7 @@
       }
     ],
     "allowed": "Testar uma escolha, ver o que acontece e escolher de novo, sem ninguém se machucar.",
-    "more": "Pergunte só isso: “E o que te ajudou naquele dia?” Outra hora, tem mais uma história da Nina. (Em “Hoje não quis conversar”, só a segunda frase.)",
+    "more": "Pergunte só isso: “E o que te ajudou naquele dia?” Outra hora, tem mais uma história da Nina.",
     "make": "Ele inventa o que a Nina faz e o que acontece depois. Quem joga é você.",
     "help": "em “esperar”, “Quando ele precisar esperar e a paciência acabar.”; em “perder”, “Quando ele perder de verdade e chegar em casa com raiva.”; em “medo do novo”, “Quando ele for pra um lugar novo e der um frio na barriga.”"
   },

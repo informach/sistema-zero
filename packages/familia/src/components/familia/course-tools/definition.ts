@@ -99,5 +99,18 @@ export function adapt(text: string, first: string, girl: boolean, topic: number)
       .replace(/seu filho/g, 'sua filha')
       .replace(/pra ele/g, 'pra ela')
       .replace(/\b(Ele|ele|dele|nele|filho|sozinho|bravo)\b/g, (x) => words[x]!)
-  return line.replace(/Theo/g, () => first)
+  if (theme.key !== 'bola') {
+    const object = lexicon[theme.confuse]!.name
+    line = line
+      .replace(/O goleiro/g, () => object[0]!.toUpperCase() + object.slice(1))
+      .replace(/o goleiro/g, () => object)
+    if (object.startsWith('a ')) line = line.replace(/fica parado/g, 'fica parada')
+  }
+  const bag =
+    theme.key === 'bola'
+      ? 'sacola'
+      : theme.bag === 'caixa' || theme.bag === 'mochila'
+        ? theme.bag
+        : 'mala'
+  return line.replace(/\bmala\b/g, bag).replace(/Theo/g, () => first)
 }
