@@ -110,9 +110,12 @@ export function prepararVistaLocal({
     }
     // Em telas baixas, reserve a faixa do mapa e a dos controles do passeio.
     const fixa = atividade.ride?.atracao && opts.reduce
-    const escala = fixa
-      ? clamp((visao.alturaDaCena - 185) / (visao.alturaDaCena * 0.6), 0.48, 1)
-      : 1
+    const escala =
+      atividade.ride?.type === 'mirante'
+        ? clamp(cam.aspect * 1.38, 1.18, 2.85)
+        : fixa
+          ? clamp((visao.alturaDaCena - 185) / (visao.alturaDaCena * 0.6), 0.48, 1)
+          : 1
     if (cam.zoom !== escala) {
       cam.zoom = escala
       cam.updateProjectionMatrix()

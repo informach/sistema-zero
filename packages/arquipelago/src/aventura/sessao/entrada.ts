@@ -50,6 +50,7 @@ interface Dependencias {
   livre: () => boolean
   modoAtual: () => ReturnType<typeof modoAventura>
   mov: ReturnType<typeof criarMovimento>
+  opts: { reduce: boolean }
   ouvir: ReturnType<typeof montarTela>['ouvir']
   perfil: PerfilAventura
   pertoDaCasa: () => boolean
@@ -92,6 +93,7 @@ export function prepararEntrada({
   livre,
   modoAtual,
   mov,
+  opts,
   ouvir,
   perfil,
   pertoDaCasa,
@@ -127,6 +129,15 @@ export function prepararEntrada({
       pausa: () => perfil.pausa(),
       emMissao: () => atividade.mission,
       emViagem: () => !!atividade.ride,
+      olharPasseio(dx, dy) {
+        const p = atividade.ride
+        if (!p?.tipoParque || (!p.atracao && p.type !== 'mirante') || opts.reduce) return
+        const luneta = p.type === 'mirante'
+        const limite = luneta ? 0.42 : Math.PI
+        p.giroDaVista = clamp((p.giroDaVista ?? 0) - dx * (luneta ? 0.002 : 0.008), -limite, limite)
+        p.alturaDaVista = clamp((p.alturaDaVista ?? 0) + dy * 0.012, -1.5, 3)
+        visao.camDirty = true
+      },
       girar: (p) => {
         visao.pitch = p
       },

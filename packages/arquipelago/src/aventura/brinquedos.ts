@@ -130,6 +130,7 @@ export function construirParque({
     base = 0,
     giro = 0,
     circular = false,
+    inclinacao = 0,
   ) {
     const hit = solid(
       eixoX(x, z),
@@ -143,6 +144,12 @@ export function construirParque({
       circular,
     )
     if (hit) hit.funcao = 'atração'
+    if (inclinacao) {
+      const rotacao = new T.Quaternion().setFromEuler(
+        new T.Euler(inclinacao, giro + origem.angulo, 0, 'YXZ'),
+      )
+      hit?.setRotation?.(rotacao)
+    }
   }
   montarAcessos(volume, (x, z, w, d, topo, base, alternar, redondo) => {
     const cor = alternar ? azul : mel,
@@ -592,7 +599,7 @@ export function construirParque({
   caixa(barco, 0, 1.14, 1.48, 1.8, 0.27, 0.21, mel)
   const lago = lagoDoBarco(parque, barco)
   pontos.barco = (f: number) => lago.navegar(f)
-  // Pátio, salão, biblioteca, passagem e mirante. A fachada some pela face interna.
+  // Pátio, salão, biblioteca, passagem e mirante. A câmera recua até o obstáculo mais próximo.
   const piso = land(112, -100),
     castelo = grupo(scene, 0, piso, 0),
     fachada = grupo(castelo),
@@ -712,8 +719,15 @@ export function construirParque({
   caixa(adarve, 112, 8.68, -108, 25, 0.64, 5, 0xdb8646)
   for (let k = 0; k <= 24; k++) caixa(adarve, 100 + k, 9, -108, 0.94, 0.1, 5, 0xffcc75)
   for (const z of [-110.46, -105.54]) {
-    caixa(adarve, 112, 9.95, z, 25, 0.19, 0.2, sombra)
-    for (let k = 0; k <= 24; k += 2) caixa(adarve, 100 + k, 9.52, z, 0.2, 1, 0.22, sombra)
+    // Deixe a boca da escada livre, com um montante de cada lado.
+    if (z === -105.54) {
+      caixa(adarve, 110.25, 9.95, z, 21.5, 0.19, 0.2, sombra)
+      caixa(adarve, 123.75, 9.95, z, 1.5, 0.19, 0.2, sombra)
+      for (const x of [121, 123]) caixa(adarve, x, 9.52, z, 0.2, 1, 0.22, sombra)
+    } else caixa(adarve, 112, 9.95, z, 25, 0.19, 0.2, sombra)
+    for (let k = 0; k <= 24; k += 2) {
+      if (z !== -105.54 || k !== 22) caixa(adarve, 100 + k, 9.52, z, 0.2, 1, 0.22, sombra)
+    }
   }
   for (const x of [100, 124]) caixa(adarve, x, 9.55, -108, 0.21, 1.1, 5, sombra)
   // Luneta da torre oeste. Fica do lado externo do guarda-corpo, fora do caminho.
@@ -762,18 +776,13 @@ export function construirParque({
       estante.position.x = aberto ? 99 : 102
       segredo.setEnabled(!aberto)
     },
-    mostrar(user: C.Ponto, torre: boolean, ilhaAerea = -1) {
+    mostrar(user: C.Ponto, _torre: boolean, ilhaAerea = -1) {
       // A vista geral pode estar a uma ilha de distância do avatar.
       centro.set(70, 0, 18).applyQuaternion(parque.quaternion).add(parque.position)
       parque.visible =
         ilhaAerea >= 0 ? ilhaAerea === 0 : Math.hypot(user.x - centro.x, user.z - centro.z) < 184
       castelo.visible =
         ilhaAerea >= 0 ? ilhaAerea === 0 : Math.hypot(user.x - 112, user.z + 102) < 187
-      if (ilhaAerea >= 0) torre = false
-      const dentro = ilhaAerea < 0 && user.x > 96 && user.x < 128 && user.z < -87 && user.z > -117
-      fachada.visible = !dentro
-      adarve.visible = torre || !dentro
-      alas.visible = !torre
     },
     animar(
       id: Brinquedo,
@@ -784,6 +793,8 @@ export function construirParque({
       fixa: boolean,
       t: number,
       lento = false,
+      giro = 0,
+      altura = 0,
     ) {
       const [x, y, z, a, inclinacao = 0, orientacao] =
         id === 'barco' && t !== undefined
@@ -804,13 +815,23 @@ export function construirParque({
       } else {
         const [dx, dy, dz] = cameraDoVeiculo(id, a)
         if (id === 'pulo') {
-          cam.position.set(x + 2.5, 4.9, z + 8.7)
+          cam.position.set(
+            x + 2.5 * cos(giro) + 8.7 * sin(giro),
+            4.9 + altura,
+            z + 8.7 * cos(giro) - 2.5 * sin(giro),
+          )
           cam.lookAt(x, 2.35 + 0.28 * y, z)
           aplicarOrigem(cam)
           return
         }
-        cam.position.set(x + dx, y + dy, z + dz)
-        cam.lookAt(x, y + 0.94, z)
+        const trilho = id === 'trem' || id === 'montanha'
+        const adiante = trilho ? Math.min(2.7, cam.aspect * 2.6) : 0
+        cam.position.set(
+          x + dx * cos(giro) + dz * sin(giro),
+          y + Math.max(1.35, dy + altura + (id === 'trem' ? Math.max(0, 1 - cam.aspect) * 3 : 0)),
+          z + dz * cos(giro) - dx * sin(giro),
+        )
+        cam.lookAt(x + adiante * sin(a + giro), y + 0.94, z + adiante * cos(a + giro))
       }
       aplicarOrigem(cam)
     },
@@ -843,9 +864,9 @@ function cameraDoVeiculo(id: Brinquedo, a: number): [number, number, number] {
     case 'barco':
       return [-7.2 * cos(a), 3.4, 7.2 * sin(a)]
     case 'montanha':
-      return [3.8 * sin(a + 1.2), 4, 3.8 * cos(a + 1.2)]
+      return [-5.6 * sin(a), 3.9, -5.6 * cos(a)]
     case 'trem':
-      return [7 * sin(a + 0.76), 4.6, 7 * cos(a + 0.76)]
+      return [-7 * sin(a), 5.1, -7 * cos(a)]
     default:
       return [0, 3.4, 7.2]
   }

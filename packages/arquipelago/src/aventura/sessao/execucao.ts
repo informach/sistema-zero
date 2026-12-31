@@ -768,6 +768,7 @@ export function prepararExecucao(
     livre,
     modoAtual,
     mov,
+    opts,
     ouvir,
     perfil,
     pertoDaCasa,

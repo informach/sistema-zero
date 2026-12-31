@@ -335,11 +335,22 @@ const bandas = [
           await seq('ritmo exitride')
         }
         await seq('map place:9')
-        await seq(
-          'map place:9 sala:patio castelo sala:real sentar exitride castelo sala:escada subir',
-        )
+        await seq('map place:9 sala:patio')
+        await shot('sala')
+        await seq('castelo sala:real sentar exitride castelo sala:escada')
+        await shot('escada')
+        await click('subir')
         await p.locator('[data-id=descer]').first().waitFor({ timeout: 51000 })
-        await seq('descer castelo sala:biblioteca castelo sala:saida')
+        await shot('patamar')
+        await p.keyboard.down('a')
+        try {
+          await p.locator('#dial [data-id=olhar]').waitFor({ timeout: 150000 })
+        } finally {
+          await p.keyboard.up('a')
+        }
+        await click('olhar')
+        await shot('luneta')
+        await seq('exitride descer castelo sala:biblioteca castelo sala:saida')
         await p.waitForFunction(() => dados()?.brinquedos?.length === 9, null, { timeout: 50000 })
         console.log('OK', f)
       } else if (modo === 'projetos') {
@@ -941,7 +952,7 @@ const bandas = [
               // A troca deliberada de cenário exige revisar as diferenças antes de mudar o hash.
               assert.equal(
                 createHash('sha256').update(JSON.stringify(dados.referencia)).digest('hex'),
-                '639adb0b41e2cb2b012ff462b6fcbb1980e8dd7132e9ae3d074e5c06e30f3b29',
+                '8491a70fff4caa75e2d2b93956605b27569a641bd3c708ab1f9ee6074996615e',
                 'Montagem alterada. Conferir o manifesto por modelo e forma.',
               )
               const nomes = dados.referencia.itens.map((i) => i[0])
