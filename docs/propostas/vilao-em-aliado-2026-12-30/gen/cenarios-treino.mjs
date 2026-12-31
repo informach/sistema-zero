@@ -88,7 +88,7 @@ export const LUGAR = {
   aeroporto: ['Aeroporto', 'carga', 'cone', '#E8EDF7', '#93A3C4', 326], espaco: ['Espaço', 'metal', 'pedra', '#FBD9B0', '#B0653F', 262, 1], pista: ['Pista de corrida', 'papelao', 'cone', '#FFE3D2', '#C2573A', 372], dinos: ['Vale dos dinossauros', 'cesto', 'pedra', '#F6E3AE', '#B98A4A', 372],
   feira: ['Feira', 'cesto', 'arbusto', '#FFF1D6', '#CFA468', 340], fazenda: ['Fazenda', 'cesto', 'feno', '#F3DCA6', '#B98A4A', 340], mar: ['Fundo do mar', 'metal', 'coral', '#FBE9BE', '#C79B56', 380, 1], sala: ['Sala de aula', 'papelao', 'livros', '#E3F0FF', '#8FB4E0', 350],
   floresta: ['Floresta', 'cesto', 'arbusto', '#E9F3C4', '#8FAE5A', 350], quintal: ['Quintal', 'papelao', 'arbusto', '#FFF1D6', '#C9A05C', 350], quarto: ['Quarto', 'papelao', 'blocos', '#FFF6E6', '#B6A4F7', 350], campo: ['Campo de futebol', 'papelao', 'cone', '#F2FBEA', '#5FAE5B', 330],
-  colina: ['Colina', 'cesto', 'pedra', '#FFF1D6', '#C9A05C', 350], teatro: ['Teatro', 'papelao', 'blocos', '#FFE9B8', '#A66C34', 350, 1], atelier: ['Ateliê', 'papelao', 'latas', '#fff', '#B9C8E4', 350], oficina: ['Oficina', 'metal', 'pneus', '#F0F5FC', '#8C9BB7', 340],
+  colina: ['Colina', 'cesto', 'pedra', '#FFF1D6', '#C9A05C', 350], teatro: ['Teatro', 'papelao', 'caixasom', '#FFE9B8', '#A66C34', 350, 1], atelier: ['Ateliê', 'papelao', 'latas', '#fff', '#B9C8E4', 350], oficina: ['Oficina', 'metal', 'pneus', '#F0F5FC', '#8C9BB7', 340],
   cinema: ['Cinema', 'papelao', 'poltrona', '#FFE3EC', '#8E2F52', 340, 1], biblioteca: ['Biblioteca', 'papelao', 'livros', '#FFF1D6', '#A66C34', 360],
 }
 /** Os ids dos degradês mudam por prancha: dois cenários na mesma página não podem dividir o mesmo id. */
@@ -104,3 +104,5 @@ export const vagao = (t, f = '#5E95FF', vazio) => traco(`${L('M-22 92H8', 7)}${R
 export const moeda = (t, r, f = '#FFCB45') => traco(`${C(0, 0, r, f)}${C(0, 0, r * .76, 'none', 'stroke="#C98F22" stroke-width="3.5"')}<text x="0" y="${r * .34}" text-anchor="middle" font-family="'Baloo 2',Nunito,sans-serif" font-weight="800" font-size="${r * .92}" fill="${T}" stroke="none">${t}</text>`, 4.5)
 export const toco = (h, t, f = '#F0BC7C') => traco(`${P(`M6 18v${h - 18}h116V18z`, '#A9713F')}${L(`M34 34v${Math.max(8, h - 60)}M92 40v${Math.max(8, h - 70)}`, 4, '#7A4F33')}${E(64, 18, 60, 19, f)}${E(64, 18, 38, 11, 'none', 'stroke="#C98A4B" stroke-width="3.5"')}${t ? '' : ''}`, 4.5)
 export { aviao, bau, em }
+/* o que lugares-treino.mjs usa para desenhar no mesmo jeito */
+export { CORES, G, L, arvore, deg, flores, n, nuvem, tufo, v, varal }

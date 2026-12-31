@@ -25,13 +25,15 @@ A medida é simples. Ponha a sua tela ao lado do print: se a sua parecer mais po
 | Entra | Fica de fora |
 |---|---|
 | Os dez tipos de jogo, com visual, movimento e reação ao acerto e ao erro | Tipo de jogo novo |
-| Os 18 cenários de tela cheia | Cenário 3D |
+| Os 30 cenários de tela cheia | Cenário 3D |
 | As 16 peças que mostram a pergunta | Mudar a conta ou a regra de qualquer peça |
 | Personagem grande, que fala e reage | Voz gravada. A voz continua sendo a do aparelho |
 | Peça desenhada pelo nome que a pessoa escreveu | Inteligência artificial para desenhar |
 | Duas escolhas novas na história: a cara e quem aparece junto | Mudar as perguntas ou os textos do “Criar um jogo” |
 | As setas do robô que ficam depois da batida | Curso, aula, publicação e produção |
 | O mesmo visual nos 18 jogos do “Criar um jogo” | |
+| Os oito que contam os jogos, em tamanho grande, com sete caras | |
+| Um lugar certo para cada um dos 85 assuntos | |
 
 ## 3. Onde ler o desenho
 
@@ -40,9 +42,14 @@ Você não tem acesso ao canvas e não precisa dele. Tudo está em `docs/propost
 | Arquivo em `gen/` | O que tem |
 |---|---|
 | `arte-treino.mjs` | Avião, robô, Gata, gato adulto, dinossauro, pedra, baú, caixa de carga, esteira, ninho, banco, marcas de emoção, confete e quatro cenários |
-| `cenarios-treino.mjs` | Os outros 14 cenários, as quatro caixas, os dez obstáculos, a Coruja, o trem, os vagões, a moeda e o toco. A tabela `LUGAR` diz a caixa, o obstáculo e o chão de cada cenário |
+| `cenarios-treino.mjs` | Os outros 14 cenários, as quatro caixas, dez obstáculos, a Coruja, o trem, os vagões, a moeda e o toco. A tabela `LUGAR` diz a caixa, o obstáculo e o chão de cada cenário |
 | `t8-visual.mjs` | Caixas, robô e história em três momentos e no celular, o balão, os botões, as cores e os movimentos (`MOVE`, `JOGO`) |
 | `t9-tipos.mjs` | Os outros sete tipos, o quadro dos cenários e o quadro das peças |
+| `lugares-treino.mjs` | Mais 12 cenários e mais sete obstáculos, no mesmo formato de `cenarios-treino.mjs` |
+| `gente-treino.mjs` e `feicao.mjs` | Bento, Tito, Bia, Lia, Luna, Léo e Beto de corpo inteiro, as sete caras com o braço de cada uma, e o retrato de 72 px |
+| `assuntos-treino.mjs` | Os nove desenhos que mudam, o nome falado de cada obstáculo e a tabela dos 85 assuntos |
+| `assuntos.json` | A mesma tabela já resolvida: quem conta, cenário, o que sai do começo, onde chega e o que atrapalha. É esta que você usa |
+| `t10-assuntos.mjs` | Quatro jogos do “Criar um jogo” montados, e os quadros de quem conta, das caras, dos assuntos e dos desenhos |
 
 **Use esses desenhos.** São funções que devolvem SVG para qualquer largura e altura. Passe para o motor e adapte. Não redesenhe do zero e não
 troque por versão mais simples.
@@ -59,7 +66,8 @@ Se os arquivos ainda não estiverem na `origin/staging`, leia da branch `staging
 | Escolher na história | `JtNina1`, `JtNina2`, `JtNina3`, `JtNinaC` |
 | Os outros sete tipos | `JtTocar`, `JtSequencia`, `JtOrdem`, `JtReta`, `JtMontar`, `JtVf`, `JtDigitar` |
 | Outro assunto | `JtOvos` |
-| Quadros da equipe | `JtRegra` (a regra geral), `JtCenarios` (os 18), `JtPecas` (as 16) |
+| “Criar um jogo” com a cara nova | `JtMar`, `JtTrem`, `JtCozinha`, `JtSkate`, e no celular `JtMarC` e `JtTremC` |
+| Quadros da equipe | `JtRegra` (a regra geral), `JtCenarios` (os 30), `JtPecas` (as 16), `JtQuem` (quem conta), `JtCaras` (as sete caras), `JtAssuntos` (os 85), `JtDesenhos` (os que mudam) |
 
 Os quadros da equipe são explicação. Não viram tela.
 
@@ -121,14 +129,16 @@ letra abaixo de 15 px.
   saltar do fundo.
 - **Contraste:** texto sempre em cartão, balão ou placa. Nunca direto em cima do cenário.
 
-## 7. Os 18 cenários
+## 7. Os 30 cenários
 
-| Já existem no Estúdio | Já existem na Família | Novo |
+| Já existem no Estúdio | Já existem na Família | Novos |
 |---|---|---|
-| `feira`, `fazenda`, `espaco`, `mar`, `sala`, `floresta` | `aeroporto`, `dinos`, `quintal`, `quarto`, `campo`, `espaco`, `colina`, `teatro`, `atelier`, `oficina`, `cinema`, `biblioteca` | `pista` |
+| `feira`, `fazenda`, `espaco`, `mar`, `sala`, `floresta` | `aeroporto`, `dinos`, `quintal`, `quarto`, `campo`, `espaco`, `colina`, `teatro`, `atelier`, `oficina`, `cinema`, `biblioteca` | `pista`, `cozinha`, `piscina`, `quadra`, `cidade`, `estacao`, `praca`, `montanha`, `praia`, `laboratorio`, `estudio`, `museu`, `castelo` |
 
 - Todos usam o desenho novo. **Os nomes por dentro não mudam**: `pronta:feira` continua sendo a feira. É assim que o jogo antigo melhora sozinho.
-- Os 18 entram na lista do bloco “Cenário”, com miniatura do desenho de verdade.
+- Os 30 entram na lista do bloco “Cenário”, com miniatura do desenho de verdade. O nome de cada um está em `LUGAR`. `estudio` se chama “Estúdio de
+  gravação”, para ninguém confundir com o Estúdio da plataforma.
+- `feira` e `fazenda` não aparecem em nenhum dos 85 assuntos. Ficam só no Estúdio.
 - O cenário cobre o quadro inteiro, em qualquer formato. A linha do chão fica entre 40% e 55% da altura, para o personagem pisar nela.
 - Cada cenário traz a caixa, o obstáculo e o chão dele, como em `LUGAR`. **O tesouro é sempre o baú**, porque o bloco se chama “Tesouro”.
 - Quem usou um desenho do Pinta como cenário continua com ele, cobrindo a tela. Caixa de papelão, pedra e chão claro completam.
@@ -140,11 +150,15 @@ letra abaixo de 15 px.
 e a Coruja são desenhados. O Zappy usa as imagens oficiais de `packages/community-kids/public/zappy/` (`happy`, `speaking`, `thinking`,
 `celebrating`), e a marca de emoção completa o que elas não têm. Se empacotar mais imagens dele, estenda o `gen-training-art.ts` e o `--check`.
 
+**Quem conta os jogos do “Criar um jogo”** (Nina, Bento, Tito, Bia, Lia, Luna, Léo e Beto) tem as mesmas sete caras, cada uma com o braço dela, em
+`gente-treino.mjs`. A Nina é a Gata do Estúdio. Os outros sete não entram na lista de personagens do Estúdio. Eles **substituem** os bustos `guia0` a `guia5` e o
+do Bento em todo lugar em que apareciam, com o retrato de `retrato()` onde a cabeça já basta. O rosto não leva número nem nome.
+
 **O que a pessoa desenhou no Pinta** fica com a cara do desenho. Nunca desenhe olho, boca ou roupa em cima. Ele ganha sombra, respiração, pulo,
 tremida e a marca de emoção do lado.
 
-**As marcas de emoção** (`MARCA`) aparecem em cima de qualquer personagem: nuvem de raiva, interrogação, coração. Acrescente gota (triste) e
-tremido (medo), no mesmo traço.
+**As marcas de emoção** (`MARCA`) aparecem em cima de qualquer personagem: nuvem de raiva, interrogação, coração, nuvem de chuva
+(triste) e tremido (medo). Todas já estão desenhadas.
 
 **Quando muda sozinho:**
 
@@ -173,6 +187,8 @@ respostas escritas.
 6. Não achou: uma **plaquinha** com o nome, bem desenhada. O jogo funciona igual. **Plaquinha é melhor que desenho errado**: na dúvida,
    plaquinha. Nome com dois sentidos (manga, bota, banco) só vira desenho se o resto do texto resolver.
 7. Número vira placa de número, nunca desenho.
+8. Os nove desenhos de `DESENHOS` entram no dicionário com o nome do quadro `JtDesenhos`. `tenis` troca o que existe, que tinha um gato dentro. Os outros oito são
+   novos: avião de papel, cesta, caixa de correio, estante, lixeira de reciclar, cartola, mesa e barraca. “Avião” continua sendo o avião de verdade.
 
 **O nome escrito aparece sempre**, numa etiqueta embaixo do desenho, exatamente como a pessoa digitou. A regra do jogo olha para o texto, e às
 vezes o jogo é sobre a palavra.
@@ -358,12 +374,21 @@ acerto escolhido no bloco continua mandando. O botão de som desliga todos. Nenh
 
 A mecânica, as perguntas, os textos, as idades, os oito degraus e o fim continuam como no pedido anterior e nos prints `Jg*`. Muda a arte:
 
-- Os cenários passam a ser os novos.
-- Até 12 anos, quem conta aparece grande, com balão, como nos prints `Jt*`. **A partir dos 13, continua sem personagem**, com a pergunta num
+- **Cada assunto tem o seu lugar**, em `assuntos.json`: `cena` é o cenário, `quem` é quem conta, `heroi` é o que anda, `chegar` é onde ele chega. O cenário vale nos 18
+  jogos daquele assunto. Troque os campos correspondentes do `themes.json`: em 57 dos 85 o cenário muda, em 10 muda o lugar de chegar e em 1 muda o que anda.
+- **O que atrapalha no caminho** vem de um de dois campos. `obstaculo` é um dos 17 do cenário (`OBSTACULO`), em pé, com sombra. `caminho` é um desenho do dicionário, como a chuva ou o vento.
+  Os dois substituem o `wall` no quadriculado. Nos jogos em que o `wall` é só mais uma figura, continua o desenho que está lá hoje. `NO_CAMINHO` tem a fala de cada um: “Ai! Aqui tem chuva. Por onde eu passo?” e “O robô parou na chuva. Por onde ele passa?”. Quando quem anda não é o robô, troque
+  pelo nome de quem anda: “O peixe bateu no coral.” Coisa sólida bate. Água, chuva, vento, nuvem e tempestade fazem parar, sem “TUM!”.
+- Só mude o texto que falava do desenho trocado. No Artesanato, por exemplo, o novelo agora chega na cesta, e não na caixa.
+- O lugar de chegar e a bagagem nunca são o mesmo desenho. Rode o teste de coisas parecidas do `material.test.ts` com a tabela nova.
+- Todo quadriculado do `caminho` continua tendo saída, como já é hoje.
+- Até 12 anos, quem conta aparece grande, com balão, como em `JtMar`, `JtTrem`, `JtCozinha` e `JtSkate`. **A partir dos 13, continua sem personagem**, com a pergunta num
   cartão. O resto é igual.
 - Mala, caixa, trem, chão, obstáculo, baú, placas, botões, confete e sons são os mesmos do Estúdio.
 - As marcas de rodada são as mesmas estrelas, com a mesma regra. Substituem as bolinhas.
-- `caminho` ganha as setas que ficam. `historia` usa as caras e quem aparece junto.
+- `caminho` ganha as setas que ficam. `historia` usa as caras e quem aparece junto, e cada escolha tem o desenho dela (`JtSkate`).
+- `ordem` usa o quadro numerado de `JtTrem`: o próximo lugar fica aceso, e cada parte entra com desenho e texto. `lista` põe as coisas no ar, com o nome embaixo, e a
+  caixa do cenário no chão (`JtCozinha`). As coisas somem de verdade quando o tempo acaba. No modo calmo, só desaparecem.
 - A miniatura do cartão continua sendo a primeira tela do jogo, parada. Sai bonita sem trabalho extra.
 - Nos jogos de tempo e de atenção (`aviao`, `contrario`, `mudou`, `todos`), o movimento do cenário fica parado durante a rodada. Ele não pode
   distrair nem parecer pista.
@@ -374,7 +399,8 @@ Olhe cada um dos 18 ao lado do print e ao lado dos jogos do Estúdio. Eles têm 
 
 - Meça o motor antes e depois, cru e comprimido, e registre no `CLAUDE.md`.
 - Teto do Jogo de Treino no Estúdio: **90 KB comprimidos a mais** do que hoje, com cenários, personagens e desenhos. Guarde os cenários como função,
-  não como SVG pronto: os 18 juntos dão 272 KB prontos e cerca de um décimo disso como função.
+  não como SVG pronto: os 30 juntos passam de 400 KB prontos e ficam perto de um décimo disso como função.
+- Os sete que contam os jogos e a tabela dos 85 assuntos vão só para a Família. O Estúdio não carrega.
 - Se passar do teto, leve só os cenários e desenhos que o projeto usa. Se o texto do projeto não deixar saber, leve todos.
 - Nada disso entra no Estúdio de quem não usa a extensão.
 - Num aparelho simples (processador quatro vezes mais lento), a primeira tela do jogo responde em até 1 s, e o toque responde em até 100 ms.
@@ -391,10 +417,11 @@ Um commit por passo que se sustenta sozinho.
 3. **Os três jogos do vídeo**, em três momentos e no celular. *Pronto quando:* ficam iguais aos 12 prints. **Pare aqui e mostre as fotos antes de
    seguir.**
 4. **Os outros sete tipos e as 16 peças.**
-5. **Os 18 cenários**, com a lista do bloco e as miniaturas.
+5. **Os 30 cenários**, com a lista do bloco e as miniaturas.
 6. **As setas do robô.**
 7. **Os dois campos da história**, com ida e volta entre blocos e código.
-8. **Os 18 jogos da Família.**
+8. **Os 18 jogos da Família**, com quem conta em tamanho grande e a tabela dos 85 assuntos. *Pronto quando:* `JtMar`, `JtTrem`, `JtCozinha` e `JtSkate` ficam iguais aos
+   prints.
 9. **Exemplos da extensão, capas e o que o Zappy sabe** sobre os blocos.
 10. **Conferência final**, documentação e staging.
 
@@ -414,9 +441,11 @@ Sem `.env`, e com teste novo na parte certa do CI (`scripts/ci/ci-paralelo-passo
 - **Movimento:** o cenário e o personagem são os mesmos elementos depois de um toque e depois de um segundo de relógio.
 - **Navegador, no GitHub:** Chromium, Firefox e WebKit. Quadros de 320 × 640, 390 × 640, 560 × 700 (o painel do Estúdio), 1024 × 768, 1013 × 720 e
   1440 × 900. Os dez tipos, no normal e no cheio. Só com teclado. Modo calmo. Movimento reduzido. Sem internet.
-- **Folha de fotos:** os dez tipos nos 18 cenários (180 fotos) e as 16 peças, numa página só, para olhar tudo de uma vez. Olhe mesmo: desenho cortado,
+- **Folha de fotos:** os dez tipos nos 30 cenários (300 fotos) e as 16 peças, numa página só, para olhar tudo de uma vez. Outra folha com os 85 assuntos: o jogo do caminho
+  e o da lista de cada um, no celular (170 fotos). Olhe mesmo: desenho cortado,
   texto em cima de desenho, personagem flutuando, peça escondida.
-- **Comparação com os prints:** as 20 telas de jogo, na mesma largura, lado a lado.
+- **Os 85 assuntos:** cenário, desenhos e nomes existem para todos, nada se repete no mesmo jogo, e todo quadriculado tem saída.
+- **Comparação com os prints:** as 26 telas de jogo, na mesma largura, lado a lado.
 - **Conferências de gerados:** `check:validation-profile`, `check:family-training`, `gen-training-art.ts --check`, `check:pro-engine-copies` e as outras que o CI
   acusar.
 
@@ -427,7 +456,7 @@ Sem `.env`, e com teste novo na parte certa do CI (`scripts/ci/ci-paralelo-passo
 - Integre na `staging` pelo fluxo do repositório, com o CI completo verde. O deploy de staging dos apps e do `studio-runtime` acompanha.
 - Depois de integrar, apague a branch `qa/visual-dos-jogos` e o seu worktree.
 - **Não publique curso ou aula e não mexa na produção.**
-- Deixe em Downloads uma página só, com as fotos de antes e de depois dos dez tipos, os três jogos do vídeo em três momentos e a folha dos 18
-  cenários.
+- Deixe em Downloads uma página só, com as fotos de antes e de depois dos dez tipos, os três jogos do vídeo em três momentos, a folha dos 30
+  cenários e a dos 85 assuntos.
 - No fim, conte em português, sem termo técnico: o que ficou pronto, como ver no Estúdio e no “Criar um jogo”, o que foi testado com o
   resultado real e o que ficou de fora, se ficou.

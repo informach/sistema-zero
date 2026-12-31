@@ -2,6 +2,7 @@
 const T = '#142d53'
 export const P = (d, f = 'none', x = '') => `<path d="${d}" fill="${f}" ${x}/>`, C = (x, y, r, f = 'none', e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`, E = (x, y, a, b, f = 'none', e = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`
 export const R = (x, y, w, h, r = 6, f = 'none', e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`
+import { feicao } from './feicao.mjs'
 const SEM = 'stroke="none"', L = (d, w = 4, c = T) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`
 export const traco = (x, w = 4) => `<g stroke="${T}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none">${x}</g>`
 /** Põe um desenho num lugar. an: a animação; org: o ponto em volta do qual ele mexe. */
@@ -67,14 +68,15 @@ export const robo = (cara = 'normal') => traco(`${E(65, 156, 46, 8, '#000', SEM 
   <g ${cara === 'tonto' ? 'transform="rotate(-9 65 80)"' : ''}>${L('M65 22V8', 5)}${C(65, 6, 8, cara === 'tonto' ? '#FFCB45' : '#F76B61')}${R(2, 42, 14, 26, 6, '#FF9150')}${R(114, 42, 14, 26, 6, '#FF9150')}${R(12, 20, 106, 70, 28, '#7FAEFF')}${P('M26 34q8-10 22-10', 'none', 'stroke="#D3E4FF" stroke-width="6"')}${R(24, 34, 82, 44, 18, T)}
   ${cara === 'tonto' ? L('M40 48l12 12M52 48 40 60M78 48l12 12M90 48 78 60', 5, '#FFE28A') + L('M54 70q5-6 10 0t10 0', 4, '#FFE28A') : cara === 'festa' ? L('M38 56q8-12 16 0M76 56q8-12 16 0', 5, '#7CF3FF') + P('M54 62h22q-2 12-11 12T54 62z', '#7CF3FF', SEM) : E(46, 54, 7, 9, '#7CF3FF', SEM) + E(84, 54, 7, 9, '#7CF3FF', SEM) + C(48, 51, 2.6, '#fff', SEM) + C(86, 51, 2.6, '#fff', SEM) + L('M56 67q9 7 18 0', 4, '#7CF3FF')}</g>
   ${cara === 'tonto' ? `<g class="jv-roda" style="transform-origin:50% 50%">${estrela(18, 8, 10, '#FFCB45', 'stroke-width="2.5"')}${estrela(66, -14, 8, '#FFCB45', 'stroke-width="2.5"')}${estrela(112, 6, 11, '#FFCB45', 'stroke-width="2.5"')}</g>` : ''}`, 4.5)
-const tenis = (f = '#5E95FF') => `${P('M0 34V8Q0 0 9 0h13q6 0 8 6 6 12 26 14 16 3 16 14z', f)}${P('M-2 34h76v5q0 7-8 7H6q-8 0-8-7z', '#fff')}${L('M26 12l8-6M33 18l8-6', 3, '#fff')}${P('M4 14q8 2 16-2', 'none', 'stroke="#fff" stroke-width="4"')}`
+export const tenis = (f = '#5E95FF') => `${P('M0 34V8Q0 0 9 0h13q6 0 8 6 6 12 26 14 16 3 16 14z', f)}${P('M-2 34h76v5q0 7-8 7H6q-8 0-8-7z', '#fff')}${L('M26 12l8-6M33 18l8-6', 3, '#fff')}${P('M4 14q8 2 16-2', 'none', 'stroke="#fff" stroke-width="4"')}`
 /** O braço de quem abraça: passa por trás do outro, e só a mão aparece na frente. */
 export const braco = (d, f) => traco(membro(d, 27, f), 5.5), mao = (x, y, f) => traco(C(x, y, 20, f) + L(`M${x + 2} ${y - 8}h-14M${x + 2} ${y + 1}h-15M${x + 2} ${y + 10}h-13`, 3.5), 5.5)
 export const tenisSolto = (f) => traco(tenis(f), 4.5)
 /** Gente do jogo: a Nina, o pai dela e quem mais precisar. cara: brava, furiosa, calma, feliz. pose: pe, joga, senta. 300 × 440, os pés no 150,432. */
-export const gato = (o = {}) => { const { cor = '#FF9F5A', som = '#E87434', roupa = '#2FBF9B', short = '#2C4A8F', cara = 'brava', pose = 'pe', num = '7', tenis: tt = '#5E95FF', grande } = o, brava = cara === 'brava' || cara === 'furiosa', sentado = pose === 'senta', pe = sentado ? 392 : 396
+const NOVAS = new Set(['alegre', 'triste', 'medo', 'duvida', 'festa'])
+export const gato = (o = {}) => { const { cor = '#FF9F5A', som = '#E87434', roupa = '#2FBF9B', short = '#2C4A8F', cara = 'brava', pose = cara === 'festa' ? 'festa' : 'pe', num = '7', tenis: tt = '#5E95FF', grande } = o, brava = cara === 'brava' || cara === 'furiosa', sentado = pose === 'senta', pe = sentado ? 392 : 396
   const sapato = (x, vira) => `<g transform="translate(${x} ${pe - 12}) scale(${vira ? -.86 : .86} .86)">${tenis(tt)}</g>`, pata = (x) => E(x, pe + 18, 26, 14, cor) + L(`M${x - 7} ${pe + 14}v9M${x + 7} ${pe + 14}v9`, 3)
-  const bracos = pose === 'joga' ? membro('M108 226Q70 238 58 276', 24, cor) + C(57, 284, 19, cor) + ''
+  const bracos = pose === 'festa' ? '' : pose === 'joga' ? membro('M108 226Q70 238 58 276', 24, cor) + C(57, 284, 19, cor) + ''
     : sentado ? (o.abraca ? '' : membro('M110 232Q84 262 112 296', 24, cor) + C(118, 300, 17, cor)) + membro('M190 232q26 30-2 64', 24, cor) + C(182, 300, 17, cor)
       : membro('M108 226Q62 244 74 300', 24, cor) + membro('M192 226q46 18 34 74', 24, cor) + C(76, 308, 21, cor) + C(224, 308, 21, cor) + L('M66 304h13M66 312h12M221 304h13M222 312h12', 3.5)
   return traco(`${sentado ? '' : E(150, 432, 92, 13, '#000', SEM + ' opacity=".18"')}${membro(sentado ? 'M196 322q70 8 62-52-3-24-20-20' : 'M190 316q78 6 72-66-4-36-26-26', 20, cor)}
@@ -83,15 +85,17 @@ export const gato = (o = {}) => { const { cor = '#FF9F5A', som = '#E87434', roup
   ${bracos}
   <g ${pose === 'joga' ? 'transform="rotate(5 150 200)"' : sentado && !grande ? 'transform="rotate(-6 150 206)"' : ''}>${P('M60 126 50 38q-1-14 12-7l50 30q38-12 76 0l50-30q13-7 12 7l-10 88q4 84-90 84t-90-84z', cor)}${P('M66 54l5 40 28-24zM234 54l-5 40-28-24z', '#FFC2B0', 'stroke-width="3"')}
   ${L('M150 62v26M128 66l5 20M172 66l-5 20', 9, som)}${L('M64 142l22 4M66 164l20-2M236 142l-22 4M234 164l-20-2', 8, som)}
-  ${E(150, 170, 52, 32, '#FFEBDA', SEM)}${cara === 'furiosa' ? E(92, 168, 17, 11, '#FF5B4F', SEM + ' opacity=".55"') + E(208, 168, 17, 11, '#FF5B4F', SEM + ' opacity=".55"') : E(92, 170, 15, 10, '#FF8F86', SEM + ' opacity=".5"') + E(208, 170, 15, 10, '#FF8F86', SEM + ' opacity=".5"')}
+  ${E(150, 170, 52, 32, '#FFEBDA', SEM)}${NOVAS.has(cara) ? feicao(cara, { nariz: P('M140 150h20l-10 11z', T) }) : `${cara === 'furiosa' ? E(92, 168, 17, 11, '#FF5B4F', SEM + ' opacity=".55"') + E(208, 168, 17, 11, '#FF5B4F', SEM + ' opacity=".55"') : E(92, 170, 15, 10, '#FF8F86', SEM + ' opacity=".5"') + E(208, 170, 15, 10, '#FF8F86', SEM + ' opacity=".5"')}
   ${cara === 'calma' ? L('M94 134q14 13 28 0M178 134q14 13 28 0', 6) : E(108, 132, 13, 17, T, SEM) + E(192, 132, 13, 17, T, SEM) + C(113, 125, 5, '#fff', SEM) + C(197, 125, 5, '#fff', SEM)}
   ${brava ? P('M88 112l38 16v-12L88 98zM212 112l-38 16v-12l38-14z', cor, SEM) + L('M88 108l36 15M212 108l-36 15', 8) : ''}
-  ${P('M140 152h20l-10 11z', T)}${cara === 'furiosa' ? P('M124 192q26-26 52 0-10 6-26 6t-26-6z', '#fff') + L('M137 180v15M150 177v20M163 180v15', 3) : brava ? L('M150 163v7M126 190q24-20 48 0', 5) : L('M150 163v7M124 172q13 18 26 0 13 18 26 0', 5)}
-  ${L('M58 150 22 142M58 164l-38 6M242 150l36-8M242 164l38 6', 3.5)}</g>${pose === 'joga' ? membro('M190 228Q262 226 284 132', 24, cor) + C(287, 122, 21, cor) + L('M276 110l-6-13M288 105v-14M300 110l7-12', 4.5) : ''}`, 5.5) }
+  ${P('M140 152h20l-10 11z', T)}${cara === 'furiosa' ? P('M124 192q26-26 52 0-10 6-26 6t-26-6z', '#fff') + L('M137 180v15M150 177v20M163 180v15', 3) : brava ? L('M150 163v7M126 190q24-20 48 0', 5) : L('M150 163v7M124 172q13 18 26 0 13 18 26 0', 5)}`}
+  ${L('M58 150 22 142M58 164l-38 6M242 150l36-8M242 164l38 6', 3.5)}</g>${pose === 'festa' ? membro('M108 226Q50 222 24 146', 24, cor) + membro('M192 226Q250 222 276 146', 24, cor) + C(22, 136, 21, cor) + C(278, 136, 21, cor) + L('M12 124l-4-12M22 120v-14M32 124l5-12M268 124l-5-12M278 120v-14M288 124l4-12', 4.5) : ''}${pose === 'joga' ? membro('M190 228Q262 226 284 132', 24, cor) + C(287, 122, 21, cor) + L('M276 110l-6-13M288 105v-14M300 110l7-12', 4.5) : ''}`, 5.5) }
 /** O que o personagem sente, em cima da cabeça dele: serve para qualquer personagem, até para um desenho do Pinta. */
 export const MARCA = {
   raiva: (s = 1) => `<g transform="scale(${s})"><g class="jv-treme">${traco(P('M-58 18q-22-2-20-22t26-20q4-26 34-26 16 0 24 10 12-14 32-8t20 24q22 2 20 22t-24 20z', '#5B6484'), 5)}${L('M-46 0q12-22 26-4t-2 14-6-22 26-16 14 22-18 4 4-24 28-4 2 22-14 6 8-22 28-6', 5, '#fff')}${traco(P('M-16 26l-12 20h12l-8 20 26-28H-10l8-12zM30 26l-9 14h10l-6 15 20-21H33l6-8z', '#FFCB45'), 4)}</g></g>`,
   duvida: (s = 1) => `<g transform="scale(${s})"><g class="jv-boia">${traco(C(0, 0, 36, '#fff') + C(-30, 42, 9, '#fff') + C(-44, 60, 5, '#fff'), 5)}${L('M-12-8q0-14 13-14t13 13q0 8-13 14v6M1 21v1', 8, '#4F46E5')}</g></g>`,
+  triste: (s = 1) => `<g transform="scale(${s})"><g class="jv-boia">${traco(P('M-50 12q-20-2-18-20t24-18q4-22 30-22 15 0 22 9 11-12 29-7t18 21q20 2 18 20t-22 17z', '#A9B8D3'), 5)}${traco([-34, 0, 34].map((x, i) => P(`M${x} ${24 + (i % 2) * 10}q9 12 9 19a9 9 0 0 1-18 0q0-7 9-19z`, '#8FD6FF')).join(''), 4)}</g></g>`,
+  medo: (s = 1) => `<g transform="scale(${s})"><g class="jv-treme">${L('M-44-20q10-12 0-24t0-24M-16-28q10-12 0-24t0-24M16-28q-10-12 0-24t0-24M44-20q-10-12 0-24t0-24', 15)}${L('M-44-20q10-12 0-24t0-24M-16-28q10-12 0-24t0-24M16-28q-10-12 0-24t0-24M44-20q-10-12 0-24t0-24', 7, '#C3B3FA')}</g></g>`,
   coracao: (s = 1) => `<g transform="scale(${s})"><g class="jv-pulsa">${traco(P('M0 34Q-46 4-40-18T-8-30q8 4 8 12 0-8 8-12 26-10 32 12T0 34z', '#FF6F7D'), 5)}${L('M-26-14q2-8 10-9', 5, '#fff')}</g></g>`,
 }
 /** A mãe dinossauro. 340 × 380, em pé no 170,372. */
