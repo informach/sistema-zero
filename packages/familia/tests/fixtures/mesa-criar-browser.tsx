@@ -174,6 +174,7 @@ function criar(): CriarDados {
   const fechado = variacao === 'fechado'
   const pinta: Read<ResumoDaFerramenta> = lido({
     total: 24,
+    proxima: { cursor: 'dois', epoch: null },
     mais: true,
     itens: [
       item('pinta', 1, 'Coruja da floresta', atras(4, 10, 12)),
@@ -184,6 +185,7 @@ function criar(): CriarDados {
     ],
   })
   return {
+    viewerId: MARIANA,
     acesso: fechado
       ? {
           ...ABERTAS,

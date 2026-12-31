@@ -12,6 +12,7 @@ import { homeRequest } from './home-request'
 export async function readAccountCreations(
   session: SessionUser | null,
   tool: 'pinta' | 'molda' | 'studio' | 'sonora',
+  cursor?: string,
 ) {
   const state = await getCreativeToolsState()
   if (
@@ -21,9 +22,14 @@ export async function readAccountCreations(
     state.creationSource === 'migrating'
   )
     return { status: 503, body: null }
-  if (state.creationSource !== 'canonical_subject') return shell.members.listCreationsReadonly(tool)
+  if (state.creationSource !== 'canonical_subject')
+    return cursor
+      ? shell.members.listCreations(tool, { cursor, limit: 24 })
+      : shell.members.listCreationsReadonly(tool)
   const { request, routes } = await adultCreationRoutes(session)
-  const req = request(`/api/criacoes/livres/${tool}?limit=24`)
+  const params = new URLSearchParams({ limit: '24' })
+  if (cursor) params.set('cursor', cursor)
+  const req = request(`/api/criacoes/livres/${tool}?${params}`)
   const response = await routes.nativeFreeList.GET(req, { params: Promise.resolve({ tool }) })
   const body: unknown = await response.json()
   if (!response.ok) return { status: response.status, body: null, problem: body }

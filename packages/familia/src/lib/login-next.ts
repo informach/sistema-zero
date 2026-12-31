@@ -87,7 +87,7 @@ export function safeLoginNext(raw: unknown): string | null {
   if (url.origin !== BASE) return null
   if (url.pathname === '/criar')
     return voltaComFiltros(url, {
-      ideia: ['projeto', 'casa', 'rotina', 'vivi', 'helena', 'juntos'],
+      ideia: ['projeto', 'casa', 'rotina', 'vivi', 'helena', 'juntos', 'musica'],
     })
   if (url.pathname === '/aprender')
     return voltaComFiltros(url, {
@@ -112,6 +112,7 @@ export function safeLoginNext(raw: unknown): string | null {
         'criar-vivi',
         'criar-helena',
         'criar-juntos',
+        'criar-musica',
       ],
     })
   if (
