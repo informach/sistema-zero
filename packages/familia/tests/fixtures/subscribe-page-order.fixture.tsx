@@ -34,19 +34,33 @@ beforeEach(() => {
   meUnavailable = false
   network.length = 0
 })
+let originSignal: AbortSignal | undefined
 let originReads = 0
 let unavailableOrigin = false
+let originResponse: { status: number; retryAfter?: string; body?: { code: unknown } } | undefined
+let holdPayer: Promise<void> | undefined
 beforeEach(() => {
+  originSignal = undefined
   originReads = 0
   unavailableOrigin = false
+  originResponse = undefined
+  holdPayer = undefined
 })
 mock.module('@/server/shell-context', () => ({
   shell: {
     gateway: {
-      gatewayFetch: async (path: string, options: { method: string }) => {
+      gatewayFetchReadonly: async (
+        path: string,
+        options: { method: string; signal: AbortSignal; timeoutMs: number },
+      ) => {
         expect(path).toBe('/referrals/me/family-origin')
         expect(options.method).toBe('GET')
+        expect(options.timeoutMs).toBe(3000)
+        expect(options.signal).toBeInstanceOf(AbortSignal)
+        if (unavailableOrigin && originSignal) expect(options.signal).toBe(originSignal)
+        originSignal = options.signal
         originReads++
+        if (originResponse) return originResponse
         return unavailableOrigin ? { status: 503 } : { status: 200, body: { code: 'origem-qa' } }
       },
     },
@@ -57,6 +71,7 @@ mock.module('@/server/session', () => ({ getSession: async () => session }))
 mock.module('@/server/auth', () => ({
   getMeReadonly: async () => {
     meReads++
+    if (holdPayer) await holdPayer
     if (meUnavailable) throw new Error('Leitura própria indisponível.')
     return {
       status: 200,
@@ -122,6 +137,7 @@ test('pedido na URL não ultrapassa a guarda regular própria da página', async
   ]
   for (const viewer of denied) {
     session = viewer
+    await renderPage()
     const html = await renderPage(orderId)
     expect(html).toContain('A assinatura é feita na conta do próprio adulto')
     expect(html).not.toContain('Conferindo o seu pedido…')
@@ -158,8 +174,39 @@ test('só consulta a origem para um pedido novo sem link e não perde a indicaç
   expect(originReads).toBe(0)
   await renderPage()
   expect(originReads).toBe(1)
+  originSignal = undefined
   unavailableOrigin = true
   expect(await renderPage()).toContain('Atualize a página')
   expect(originReads).toBe(3)
   expect(network).toEqual([])
+})
+
+test('a origem começa sem esperar os dados do pagador e aceita ausência explícita', async () => {
+  let release!: () => void
+  holdPayer = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  originResponse = { status: 200, body: { code: null } }
+  const pending = renderPage()
+  await Bun.sleep(0)
+  release()
+  expect(meReads).toBe(1)
+  expect(originReads).toBe(1)
+  expect(await pending).toContain('Preparar sua família')
+})
+
+test('não repete recusas, pausas nem respostas inválidas e não descarta a indicação', async () => {
+  for (const response of [
+    { status: 401 },
+    { status: 403 },
+    { status: 429 },
+    { status: 503, retryAfter: '2' },
+    { status: 200, body: { code: 5 } },
+    { status: 200, body: { code: '../inválido' } },
+  ]) {
+    originResponse = response
+    originReads = 0
+    expect(await renderPage()).toContain('Atualize a página')
+    expect(originReads).toBe(1)
+  }
 })
