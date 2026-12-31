@@ -1,7 +1,8 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useInterativo } from '@sistemazero/ui/kids'
+import { useEffect, useState } from 'react'
 import { ComAjudaAoLado, useAjudaAoLado } from '../creator/ajuda-ao-lado'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from '../creator/embedded-app-loading'
 import { ExploradorHostDaFerramenta } from '../creator/explorador-host'
@@ -9,10 +10,6 @@ import { useFocusMode } from '../creator/focus-mode'
 import type { Conta } from './conta'
 import { Editor } from './editor'
 import { GaleriaDeMusicas } from './galeria-de-musicas'
-
-const assinar = () => () => {}
-const noCliente = () => true
-const noServidor = () => false
 
 const MOLDURA = `${EMBEDDED_APP_FRAME} h-full`
 
@@ -35,7 +32,7 @@ export function SonoraLivre({
 }) {
   // A galeria pode vir no HTML sem dados locais. Uma música indicada na URL
   // só abre depois que o navegador identifica a cópia do aparelho.
-  const pronto = useSyncExternalStore(assinar, noCliente, noServidor)
+  const pronto = useInterativo()
   const [naMesa, aoAbrirMesa] = useState(false)
   const { setWorkspaceActive } = useFocusMode()
   useEffect(() => {
