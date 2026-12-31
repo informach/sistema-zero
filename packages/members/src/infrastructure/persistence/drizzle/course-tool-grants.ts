@@ -32,12 +32,18 @@ export async function resolveGrants(
   at: Date,
   required?: string,
 ) {
-  const [row] = await tx
-    .select({ config: courses.courseTools, already: tools.unlocked })
+  // Trancar apenas o curso. O lado opcional do LEFT JOIN não admite
+  // FOR SHARE e o PostgreSQL rejeita o nome com schema em FOR SHARE OF.
+  const lockedCourse = tx
+    .select({ id: courses.id, config: courses.courseTools })
     .from(courses)
-    .leftJoin(tools, and(eq(tools.accountId, accountId), eq(tools.courseId, courses.id)))
     .where(eq(courses.id, courseId))
-    .for('share', { of: courses })
+    .for('share')
+    .as('locked_course')
+  const [row] = await tx
+    .select({ config: lockedCourse.config, already: tools.unlocked })
+    .from(lockedCourse)
+    .leftJoin(tools, and(eq(tools.accountId, accountId), eq(tools.courseId, lockedCourse.id)))
   const config = row?.config
   if (required && !config?.enabled.includes(required)) throw new CourseNotFoundError()
   if (!config?.enabled.length) return []
