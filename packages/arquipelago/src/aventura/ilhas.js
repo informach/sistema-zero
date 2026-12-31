@@ -1,3 +1,4 @@
+import {casaInicial} from './construcao/inicial'
 import R from '@dimforge/rapier3d-compat'
 import * as T from 'three'
 import { perfilDoAparelho } from '../sistemas/qualidade'
@@ -652,21 +653,7 @@ export async function montarIlhas(el, perfil) {
     baseLot = { ...A.LOTE_DA_CASA_GRANDE, ocupadas: [], area },
     lots = [baseLot, { ...A.loteDaCabana('bosque', area), limites: baseLot.limites }]
   /** @returns {import('./contratos').Estado['houses'][number]} */
-  function firstHouse(i) {
-    const obra = structuredClone(baseLot.obraInicial)
-    if (i) obra.paredes = structuredClone([...baseLot.paredesTravadas])
-    return {
-      obra,
-      roof: i ? 1 : 0,
-      decor: [
-        ['bed', -4, -6, 0],
-        ['desk', -0.5, -6.8, 0],
-        ['sofa', -3.6, -2, 1],
-        ['bear', -1, -1.5, 0],
-        ['floorlamp', -5.44, -3.53, 0],
-      ],
-    }
-  }
+
 
   const buildings = []
   const inside = false
@@ -705,7 +692,7 @@ export async function montarIlhas(el, perfil) {
   function fresh() {
     return {
       phase: 0,
-      houses: [firstHouse(0), firstHouse(1)],
+      houses: [casaInicial(baseLot,0), casaInicial(baseLot,1)],
       pos: null,
       found: [],
       pets: [],
@@ -1493,6 +1480,7 @@ export async function montarIlhas(el, perfil) {
     $('#note').textContent = t
     timer = window.setTimeout(() => ($('#note').hidden = true), 3200)
   }
+  /** @param {T.Camera} [c] */
   function ray(e, c = cam) {
     const r = $('#view').getBoundingClientRect()
     caster.setFromCamera(

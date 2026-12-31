@@ -1,3 +1,69 @@
+import type { Resultado } from '../../sistemas/construcao/obra'
+import type { Botao, Consulta, Estado, Objeto, Ponto, Terreno } from '../contratos'
+import type { Avancar, Modal } from '../interface/tipos'
+import type { PerfilAventura } from '../sessao'
+import type { Construcao, Lote } from './casa'
+import { type Casa, ehMovel } from './catalogo'
+import { mostrarFerramentas } from './ferramentas'
+import { historicoDoLote } from './historico'
+import { selecionarMovel } from './selecao'
+import { enquadrarLote } from './vista'
+
+type Entrada = Casa['decor'][number]
+interface Dependencias {
+  ilha: {
+    island(): number
+    user: Ponto
+    bz: number
+    ez: number
+    place(x: number, z: number, view?: number): void
+    lotX: number
+    lotZ(i: number): number
+    land: Terreno
+    safeLanding(): void
+    proximity(forcar?: boolean): void
+    remember(): void
+  }
+  obra: ReturnType<typeof import('./validar').validacaoDoLote> & {
+    lots: Lote[]
+    buildings: Construcao[]
+    buildHouse(i: number, design?: Casa): void
+    area: { x0: number; x1: number; z0: number; z1: number }
+  }
+  cena: {
+    scene: Objeto
+    cube(
+      parent: Objeto,
+      x: number,
+      y: number,
+      z: number,
+      w: number,
+      h: number,
+      d: number,
+      cor: string,
+    ): T.Mesh<T.BufferGeometry, T.Material>
+    ray(e: PointerEvent, cam: T.Camera): void
+    caster: T.Raycaster
+    visivel(b: boolean): void
+    invalidar(): void
+    soltar(): void
+    tamanho(): HTMLElement
+  }
+  tela: {
+    $: Consulta
+    container: HTMLElement
+    b: Botao
+    go: Avancar
+    modal: Modal
+    toast(t: string): void
+    dlg: HTMLDialogElement
+  }
+  perfil: PerfilAventura
+  g: Estado
+  save(): boolean
+  podeAbrir(): boolean
+}
+
 import * as T from 'three'
 import { projetarAnexo } from '../anexos'
 import { cameraDoLote, planta } from '../cameraDoLote'
@@ -7,7 +73,7 @@ import * as A from '../motor'
 import { catalogue, furniture } from './catalogo'
 import { confirmarCasa } from './confirmar'
 
-const { sin, cos, abs, min, max } = Math
+const { abs, min, max } = Math
 const V = T.Vector3
 
 export function criarEditor({
@@ -19,28 +85,27 @@ export function criarEditor({
   g,
   save,
   podeAbrir,
-}) {
+}: Dependencias) {
   const { signal } = perfil
   let editing = false,
     editI = 0,
-    temp,
-    history = [],
-    redo = [],
+    temp: Casa,
     tool = 'room',
     tab = 0,
-    mark = null,
+    mark: Ponto | null = null,
     angle = 0,
-    editCam,
+    editCam: T.OrthographicCamera,
     vista = cameraDoLote(),
     visitandoObra = false,
     soLote = false,
     cameraAberta = false,
     previaPlantas = false,
-    layoutGrid,
-    ghost
-  let referencias = [],
-    originais = new WeakMap()
-  function ordenarCulturas(i, design) {
+    layoutGrid: T.LineSegments<T.BufferGeometry, T.LineBasicMaterial>,
+    ghost: T.Mesh<T.BufferGeometry, T.Material>
+  const historico = historicoDoLote()
+  let referencias: Entrada[] = [],
+    originais = new WeakMap<Entrada, Entrada>()
+  function ordenarCulturas(i: number, design: Casa) {
     const codigos = g.mapa?.vasos?.[i] ?? []
     return editing && design === temp
       ? reordenar(
@@ -50,7 +115,7 @@ export function criarEditor({
         )
       : codigos
   }
-  const plantasGuardadas = new Set()
+  const plantasGuardadas = new Set<number>()
   function semPlantas() {
     return {
       ...temp,
@@ -76,11 +141,10 @@ export function criarEditor({
     if (user.z < bz && user.z > ez) editI = 0
     picked = -1
     editing = true
-    temp = structuredClone(g.houses[editI])
+    temp = structuredClone(g.houses[editI]!)
     referencias = temp.decor.filter((v) => v[0] === 'pot')
-    originais = new WeakMap()
-    history = []
-    redo = []
+    originais = new WeakMap<Entrada, Entrada>()
+    historico.limpar()
     tab = 0
     tool = 'room'
     angle = 0
@@ -118,11 +182,11 @@ export function criarEditor({
     buildHouse(editI, temp)
     editDraw()
   }
-  function endBuild(commit) {
+  function endBuild(commit: boolean) {
     let semCopia = false
     if (commit) {
       if (editI !== 0 && editI !== 1) throw RangeError('Lote desconhecido')
-      if (!accessible(temp, buildings[editI].plan))
+      if (!accessible(temp, buildings[editI]!.plan))
         return toast('Um cômodo ficou sem acesso. Coloque uma porta ou libere a passagem.')
       try {
         const resultado = confirmarCasa({
@@ -172,162 +236,56 @@ export function criarEditor({
         .catch(() => {
           if (!signal.aborted && !editing) toast('Aguardando sincronização da casa.')
         })
-    } else if (history.length) toast('Você saiu sem salvar as mudanças.')
+    } else if (historico.podeDesfazer) toast('Você saiu sem salvar as mudanças.')
   }
   function editDraw() {
-    const hints = {
-      move: 'Toque no objeto que quer mover ou girar.',
-      oficinaLote: 'Escolha um lado ou toque no centro da oficina. Inclui porta, janelas e móveis.',
-      estufaLote:
-        'Escolha um lado ou toque no centro da estufa. Mova os vasos e plante no quintal.',
-      room: 'Toque em dois cantos opostos de uma área livre para fechar o cômodo.',
-      wall: 'Marque as duas pontas da parede.',
-      fence: 'Marque as duas pontas da cerca.',
-      path: 'Toque no quintal para colocar uma pedra.',
-      porta: 'Toque no meio de uma parede livre com 3 quadrados.',
-      'janela-grande': 'Toque numa parede livre com 3 quadrados.',
-      erase: 'Toque no objeto ou na linha que quer apagar.',
-      paint: 'Toque em Cor da casa para mudar o telhado e a fachada.',
-    }
-    let tools = catalogue[tab]
-      .filter(([id]) => id !== 'rodaVento' || g.mapa?.paginas.some((p) => p.id === 4 && p.atual))
-      .map(([id, t, ic]) => b('pick:' + id, t, ic, id === tool ? 'selected' : ''))
-      .join('')
-    if (tab === 3 && temp.decor.some(([id]) => planta(id)))
-      tools = b('plantas', 'Guardar plantas', 'leaf') + tools
-    if (tab !== 1)
-      tools =
-        b('pick:move', 'Mover', 'move', tool === 'move' || picked >= 0 ? 'selected' : '') + tools
-    if (furniture[tool])
-      tools =
-        '<div class="spin">' +
-        b('rotate', 'Girar ' + Math.round(angle * 90) + '°', 'rotate-cw') +
-        '</div>' +
-        tools
-    if (tool === 'oficinaLote' || tool === 'estufaLote')
-      tools =
-        b('anexo:esq', 'À esquerda', 'arrow-left') +
-        b('anexo:dir', 'À direita', 'arrow-right') +
-        tools
-    if (cameraAberta) {
-      tools =
-        b('vista:mover', 'Mover', 'move', vista.girando ? '' : 'selected') +
-        b('vista:girar', 'Girar e inclinar', 'move-3d', vista.girando ? 'selected' : '') +
-        b('vista:inicio', 'Enquadrar', 'maximize') +
-        b('visitarObra', 'Passear', 'footprints') +
-        (g.mapa?.primeiras?.[editI] ? b('obraInicial', 'Primeira versão', 'star') : '') +
-        (g.mapa?.anteriores?.[editI] ? b('obraAnterior', 'Versão anterior', 'undo-2') : '') +
-        b('vista:cima', 'De cima', 'grid-3x3') +
-        b('vista:q', '45°', 'rotate-ccw', '', 'aria-label="Girar à esquerda"') +
-        b('vista:e', '45°', 'rotate-cw', '', 'aria-label="Girar à direita"') +
-        b('vista:subir', 'Elevar', 'arrow-up') +
-        b('vista:baixar', 'Baixar', 'arrow-down') +
-        b(
-          'soLote',
-          soLote ? 'Mostrar casa' : 'Ver só o lote',
-          soLote ? 'eye' : 'eye-off',
-          soLote ? 'selected' : '',
-        )
-    }
-    const scroll = $('#edit .tools>div:nth-child(2)')?.scrollLeft || 0
-    atualizarTrecho(
-      $('#edit'),
-      '<div class="row"><div>' +
-        b('cancel', '', 'x', '', 'aria-label="Sair sem salvar"') +
-        b(
-          'undo',
-          '',
-          'undo-2',
-          '',
-          'aria-label="Desfazer" ' + (!history.length ? 'disabled' : ''),
-        ) +
-        b('redo', '', 'redo-2', '', 'aria-label="Refazer" ' + (!redo.length ? 'disabled' : '')) +
-        '</div><div>' +
-        b('minus', '', 'zoom-out', '', 'aria-label="Afastar"') +
-        b('plus', '', 'zoom-in', '', 'aria-label="Aproximar"') +
-        b(
-          'roof',
-          '<span>Telhado</span>',
-          'house',
-          showRoof ? 'selected' : '',
-          'aria-label="Telhado"',
-        ) +
-        b('save', 'Salvar', 'check', 'finish') +
-        '</div></div>' +
-        '<div class="tools"><div class="tabs">' +
-        b(
-          'cameraLote',
-          '<span>Câmera</span>',
-          'camera',
-          cameraAberta ? 'selected' : '',
-          'aria-label="Câmera"',
-        ) +
-        ['Construir', 'Cores', 'Móveis', 'Jardim']
-          .map((n, j) => b('tab:' + j, n, '', !cameraAberta && tab === j ? 'selected' : ''))
-          .join('') +
-        '</div><div>' +
-        tools +
-        (!cameraAberta && tab > 1
-          ? b('pick:erase', 'Apagar', 'trash-2', tool === 'erase' ? 'selected' : '')
-          : '') +
-        '</div><p>' +
-        (cameraAberta
-          ? 'Arraste para ajustar a vista. Use dois dedos para o zoom. Toque em Câmera para voltar.'
-          : showRoof
-            ? 'Prévia da casa. Toque no telhado para continuar.'
-            : mark
-              ? 'Toque no segundo ponto.'
-              : picked >= 0
-                ? furniture[tool][1] + ' · Toque no novo lugar ou em Girar.'
-                : hints[tool] ||
-                  (furniture[tool]
-                    ? 'Toque para colocar. Arraste para mover a câmera.'
-                    : 'Toque dentro de um cômodo para mudar o piso.')) +
-        '</p></div>',
-    )
-    const list = $('#edit .tools>div:nth-child(2)')
-    list.scrollLeft = scroll
-    const select = picked >= 0 ? null : list.querySelector('.selected')
-    if (picked >= 0) list.scrollLeft = 0
-    if (select) {
-      const r = select.getBoundingClientRect(),
-        v = list.getBoundingClientRect()
-      const margin = list.querySelector('.spin')?.offsetWidth || 0
-      if (r.left < v.left + margin || r.right > v.right)
-        list.scrollLeft += r.left - v.left - margin - 10
-    }
-    buildings[editI].group.visible = !soLote
-    buildings[editI].upper.visible = showRoof
+    mostrarFerramentas({
+      $,
+      g,
+      editI,
+      tab,
+      tool,
+      temp,
+      b,
+      angle,
+      cameraAberta,
+      vista,
+      soLote,
+      historico,
+      showRoof,
+      mark,
+      picked,
+    })
+    buildings[editI]!.group.visible = !soLote
+    buildings[editI]!.upper.visible = showRoof
     if (showRoof) ghost.visible = false
     layoutGrid.visible = !showRoof || soLote
     invalidar()
   }
-  function mutate(next) {
-    if (next.ok === false) {
+  function mutate(next: Casa | Resultado) {
+    if ('ok' in next && !next.ok) {
       toast(A.falaDaRecusa(next) || 'Escolha outro lugar.')
       return
     }
-    const candidate = next.obra && next.ok ? { ...temp, obra: next.obra } : next
+    const candidate = 'ok' in next ? { ...temp, obra: next.obra } : next
     if (candidate.obra !== temp.obra) {
-      const plan = A.planta(candidate.obra, lots[editI])
+      const plan = A.planta(candidate.obra, lots[editI]!)
       for (const entry of candidate.decor) {
         const msg = conflict(entry, candidate, plan, -1, true)
-        if (msg && msg !== conflict(entry, temp, buildings[editI].plan, -1, true)) {
+        if (msg && msg !== conflict(entry, temp, buildings[editI]!.plan, -1, true)) {
           toast('Mova primeiro o objeto ' + furniture[entry[0]][1] + '.')
           return false
         }
       }
     }
     ghost.visible = false
-    history.push(temp)
-    if (history.length > 60) history.shift()
-    redo = []
+    historico.registrar(temp)
     temp = candidate
     buildHouse(editI, temp)
     editDraw()
     return true
   }
-  function visitarObra(andar) {
+  function visitarObra(andar: boolean) {
     visitandoObra = andar
     editing = !andar
     soltar()
@@ -347,8 +305,8 @@ export function criarEditor({
       editDraw()
     }
   }
-  function incluirAnexo(x, z) {
-    const lote = lots[editI]
+  function incluirAnexo(x: number, z: number) {
+    const lote = lots[editI]!
     const a = projetarAnexo(temp.obra, lote, x, z, tool === 'estufaLote')
     if (!a) return toast('Reserve uma área livre de 8 × 12 dentro do lote.')
     const planta = A.planta(a.obra, lote)
@@ -365,7 +323,7 @@ export function criarEditor({
       toast('Anexo pronto. Use Passear para entrar ou Desfazer para retirar.')
     }
   }
-  function editorAction(id, v) {
+  function editorAction(id: string, v = '') {
     if (id === 'anexo' && (tool === 'oficinaLote' || tool === 'estufaLote'))
       return incluirAnexo(v === 'esq' ? -15 : 7, -10)
     if (id === 'visitarObra') {
@@ -425,7 +383,7 @@ export function criarEditor({
       return
     }
     if (id === 'cancel') {
-      if (history.length) modal('discard')
+      if (historico.podeDesfazer) modal('discard')
       else endBuild(false)
       return
     }
@@ -441,19 +399,18 @@ export function criarEditor({
       if (picked >= 0) tool = 'move'
       picked = -1
     }
-    if (id === 'undo' && history.length) {
-      redo.push(temp)
-      temp = history.pop()
+    if (id === 'undo' && historico.podeDesfazer) {
+      temp = historico.desfazer(temp)
       buildHouse(editI, temp)
     }
-    if (id === 'redo' && redo.length) {
-      history.push(temp)
-      temp = redo.pop()
+    if (id === 'redo' && historico.podeRefazer) {
+      temp = historico.refazer(temp)
       buildHouse(editI, temp)
     }
     if (id === 'tab') {
+      if (!catalogue[+v]) return
       tab = +v
-      tool = catalogue[tab][0][0]
+      tool = catalogue[tab]![0]![0]
       showRoof = false
     }
     if (id === 'pick') {
@@ -468,7 +425,7 @@ export function criarEditor({
       const old = angle
       angle = (Math.round(angle) + 1) % 4
       if (picked >= 0) {
-        const [, x, z] = temp.decor[picked]
+        const [, x, z] = temp.decor[picked]!
         if (!putDecor(x, z, true)) angle = old
       }
     }
@@ -478,7 +435,7 @@ export function criarEditor({
     ghost.visible = false
     editDraw()
   }
-  function editPoint(e) {
+  function editPoint(e: PointerEvent) {
     ray(e, editView())
     const q = caster.ray.intersectPlane(
       new T.Plane(new V(0, 1, 0), -layoutGrid.position.y),
@@ -487,7 +444,7 @@ export function criarEditor({
     if (!q) return
     return { x: q.x - lotX, z: q.z - lotZ(editI) }
   }
-  function editClick(e) {
+  function editClick(e: PointerEvent) {
     if (showRoof) {
       showRoof = false
       editDraw()
@@ -496,22 +453,16 @@ export function criarEditor({
     const q = editPoint(e)
     if (!q) return
     if (tool === 'move' || tool === 'erase') {
-      buildings[editI].group.updateMatrixWorld(true)
-      let item = caster
-        .intersectObject(buildings[editI].group, true)
-        .find((h) => h.object.userData.decorIndex != null)?.object.userData.decorIndex
-      if (item == null) {
-        const j = temp.decor.findIndex((d) =>
-          overlapBox(boxOf(d), { x: q.x, z: q.z, w: 0.05, d: 0.05 }),
-        )
-        if (j >= 0) item = j
-      }
-      if (item != null) {
+      const item = selecionarMovel(caster, buildings[editI]!.group, temp.decor, q, {
+        boxOf,
+        overlapBox,
+      })
+      if (item >= 0) {
         if (tool === 'erase')
           return mutate({ ...temp, decor: temp.decor.filter((_, k) => k !== item) })
         picked = item
-        tool = temp.decor[item][0]
-        angle = temp.decor[item][3]
+        tool = temp.decor[item]![0]
+        angle = temp.decor[item]![3]
         editDraw()
         return
       }
@@ -520,7 +471,7 @@ export function criarEditor({
     let p = A.pontoMaisPerto(q.x, q.z),
       c = A.celulaEm(q.x, q.z),
       ar = A.arestaMaisPerto(q.x, q.z),
-      l = lots[editI],
+      l = lots[editI]!,
       o = temp.obra
     if (
       q.x < area.x0 - 0.25 ||
@@ -536,7 +487,7 @@ export function criarEditor({
     if (['room', 'wall', 'fence'].includes(tool)) {
       if (!mark) {
         mark = p
-        ghost.material.color.set(0x175bfa)
+        if (ghost.material instanceof T.MeshBasicMaterial) ghost.material.color.set(0x175bfa)
         ghost.visible = true
         ghost.scale.set(0.57, 0.32, 0.57)
         ghost.position.set(lotX + p.x, layoutGrid.position.y + 0.15, lotZ(editI) + p.z)
@@ -552,8 +503,8 @@ export function criarEditor({
           return toast('Deixe pelo menos 3 quadrados de cada lado.')
         const points = [f, { x: p.x, z: f.z }, p, { x: f.x, z: p.z }, f]
         for (let j = 1; j < 5; j++) {
-          const a = points[j - 1],
-            d = points[j],
+          const a = points[j - 1]!,
+            d = points[j]!,
             r = A.esticarParede(o, l, a, d)
           if (!r.ok && r.motivo !== 'nada') return mutate(r)
           if (r.ok) o = r.obra
@@ -565,12 +516,12 @@ export function criarEditor({
           z1 = max(f.z, p.z),
           x = Math.floor((x0 + x1 - 1) / 2),
           z = Math.floor((z0 + z1 - 1) / 2)
-        for (const ar of /** @type {const} */ ([
+        for (const ar of [
           { x, z: z1, eixo: 'x' },
           { x: x1, z, eixo: 'z' },
           { x: x0, z, eixo: 'z' },
           { x, z: z0, eixo: 'x' },
-        ])) {
+        ] as const) {
           const r = A.porAbertura(o, l, 'porta', ar)
           if (!r.ok || r.aviso) continue
           const proposal = { ...temp, obra: r.obra },
@@ -579,7 +530,7 @@ export function criarEditor({
             proposal.decor.some(
               (d) =>
                 conflict(d, proposal, plan, -1, true) &&
-                !conflict(d, temp, buildings[editI].plan, -1, true),
+                !conflict(d, temp, buildings[editI]!.plan, -1, true),
             )
           )
             continue
@@ -595,9 +546,9 @@ export function criarEditor({
     }
     if (tool === 'porta' || tool === 'janela-grande') return mutate(A.porAbertura(o, l, tool, ar))
     if (tool === 'tabua' || tool === 'ladrilho' || tool === 'azulejo') {
-      const plan = buildings[editI].plan,
+      const plan = buildings[editI]!.plan,
         j = plan.comodoDe.get(A.chaveDaCelula(c))
-      if (plan.comodos[j]?.quarto) return mutate({ ...temp, baseFloor: tool })
+      if (j !== undefined && plan.comodos[j]?.quarto) return mutate({ ...temp, baseFloor: tool })
       return mutate(A.trocarPiso(o, l, c, tool))
     }
     if (tool === 'path') return mutate(A.pintarCaminho(o, l, [c], 'pedra'))
@@ -609,11 +560,12 @@ export function criarEditor({
         return mutate(A.apagarCerca(o, [ar]))
       return mutate(A.apagarParede(o, l, [ar]))
     }
-    if (furniture[tool]) return putDecor(c.x + 0.5, c.z + 0.5)
+    if (ehMovel(tool)) return putDecor(c.x + 0.5, c.z + 0.5)
   }
-  function putDecor(x, z, rotate = false) {
-    const item = [tool, x, z, angle],
-      msg = conflict(item, temp, buildings[editI].plan, picked)
+  function putDecor(x: number, z: number, rotate = false) {
+    if (!ehMovel(tool)) return false
+    const item: Entrada = [tool, x, z, angle],
+      msg = conflict(item, temp, buildings[editI]!.plan, picked)
     if (msg) {
       toast(msg)
       return false
@@ -622,7 +574,7 @@ export function criarEditor({
     const decor = temp.decor.slice()
     if (picked < 0) decor.push(item)
     else {
-      if (item[0] === 'pot') originais.set(item, originais.get(decor[picked]) ?? decor[picked])
+      if (item[0] === 'pot') originais.set(item, originais.get(decor[picked]!) ?? decor[picked]!)
       decor[picked] = item
       if (!rotate) {
         picked = -1
@@ -631,17 +583,17 @@ export function criarEditor({
     }
     return mutate({ ...temp, decor })
   }
-  function preview(e) {
+  function preview(e: PointerEvent) {
     ghost.visible = false
     invalidar()
-    if (!mark && !furniture[tool]) return
+    if (!mark && !ehMovel(tool)) return
     const q = editPoint(e)
     if (!q || abs(q.x) > 16 || abs(q.z + 2) > 14) return
     let p = A.pontoMaisPerto(q.x, q.z),
       x = Math.floor(q.x) + 0.5,
       z = Math.floor(q.z) + 0.5,
-      w,
-      d,
+      w: number,
+      d: number,
       invalid = false
     if (mark) {
       let dx = p.x - mark.x,
@@ -660,37 +612,19 @@ export function criarEditor({
         ' m · ' +
         (invalid ? 'Use pelo menos 3 × 3.' : 'Toque para confirmar.')
     } else {
-      const item = [tool, x, z, angle]
+      if (!ehMovel(tool)) return false
+      const item: Entrada = [tool, x, z, angle]
       ;({ w, d } = boxOf(item))
-      invalid = !!conflict(item, temp, buildings[editI].plan, picked)
+      invalid = !!conflict(item, temp, buildings[editI]!.plan, picked)
     }
-    ghost.material.color.set(invalid ? 0xe83d52 : 0x175bfa)
+    if (ghost.material instanceof T.MeshBasicMaterial)
+      ghost.material.color.set(invalid ? 0xe83d52 : 0x175bfa)
     ghost.visible = true
     ghost.scale.set(w, 0.08, d)
     ghost.position.set(lotX + x, layoutGrid.position.y + 0.05, lotZ(editI) + z)
   }
   function editView() {
-    const w = tamanho().clientWidth,
-      h = tamanho().clientHeight,
-      top = $('#edit .row').getBoundingClientRect().bottom - $('#bar').offsetHeight + 8,
-      bot = $('.tools').getBoundingClientRect().top - $('#bar').offsetHeight - 8
-    const { x, z, dx, dy, dz, escala: scale, giro } = vista.ajustar(w, bot - top)
-    const mid = (top + bot) / 2
-    Object.assign(editCam, {
-      left: -w / 2 / scale,
-      right: w / 2 / scale,
-      top: mid / scale,
-      bottom: (mid - h) / scale,
-    })
-    const cx = lotX + x,
-      cz = lotZ(editI) - 2 + z,
-      cy = layoutGrid.position.y + 2
-    editCam.position.set(cx + dx, cy + dy, cz + dz)
-    editCam.up.set(-sin(giro), 0, -cos(giro))
-    editCam.lookAt(cx, cy, cz)
-    editCam.updateProjectionMatrix()
-    editCam.updateMatrixWorld()
-    return editCam
+    return enquadrarLote(editCam, vista, tamanho(), $, lotX, lotZ(editI), layoutGrid.position.y)
   }
 
   return {

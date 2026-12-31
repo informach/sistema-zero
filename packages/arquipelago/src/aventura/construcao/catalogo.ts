@@ -28,7 +28,8 @@ export const roofs: [string, string, string][] = [
   ['#9262df', '#653ca1', '#ffe8dd'],
   ['#196bd7', '#10479f', '#f6faff'],
 ]
-export const catalogue = [
+export const ehMovel = (id: string): id is Movel => Object.hasOwn(furniture, id)
+export const catalogue: [string, string, string][][] = [
   [
     ['room', 'Cômodo', 'square-plus'],
     ['oficinaLote', 'Oficina 8 × 12', 'hammer'],
@@ -46,17 +47,17 @@ export const catalogue = [
   ],
   ids
     .slice(0, 8)
-    .map((id, j) => [
+    .map((id, j): [string, string, string] => [
       id,
       furniture[id][1],
-      ['bed', 'table', 'sofa', 'armchair', 'rabbit', 'armchair', 'lightbulb', 'flower-2'][j],
+      ['bed', 'table', 'sofa', 'armchair', 'rabbit', 'armchair', 'lightbulb', 'flower-2'][j]!,
     ]),
   [
     ['fence', 'Cerca', 'fence'],
     ['path', 'Caminho', 'route'],
     ...ids
       .slice(8)
-      .map((id, j) => [
+      .map((id, j): [string, string, string] => [
         id,
         furniture[id][1],
         [
@@ -70,7 +71,7 @@ export const catalogue = [
           'tent',
           'sprout',
           'wind',
-        ][j],
+        ][j]!,
       ]),
   ],
 ]

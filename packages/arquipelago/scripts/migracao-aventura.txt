@@ -1,7 +1,6 @@
 caminhosIris.js
 cenariosMapa.js
 cenariosSinais.js
-construcao/editor.js
 estreia.js
 ilhas.js
 inspecao.js
