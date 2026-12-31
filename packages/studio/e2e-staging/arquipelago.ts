@@ -90,50 +90,6 @@ try {
           await botao.click({timeout:25000})
           await page.locator('#atlas canvas').waitFor({state:'attached',timeout:15000})
           if(tab===1){
-            if(!(await primeiro.isEnabled()) && fase==='fria'){
-              etapa='capi'
-              await page.keyboard.press('Escape')
-              await atlas.waitFor({state:'detached',timeout:10000})
-              const op=(id:string)=>page.locator('#dial [data-id="'+id+'"]:visible').first()
-              const usar=async (id:string)=>{
-                registrar('acao',{id})
-                await op(id).evaluate((b:HTMLButtonElement)=>b.click(),undefined,{timeout:12000})
-                await page.waitForTimeout(650)
-              }
-              let curvas=0, rodadas=0
-              for(let i=0;i<42;i++){
-                if(await atlas.count())break
-                if(await op('exitride').count()){
-                  await usar('exitride')
-                  break
-                }
-                if(await op('quest').count()){
-                  const txt=await op('quest').innerText()
-                  if(/Atravessar/.test(txt))break
-                  await usar('quest')
-                  if(/Acender/.test(txt)){
-                    await page.waitForTimeout(3500)
-                    if(await op('exitride').count())await usar('exitride')
-                    break
-                  }
-                }else if(await op('go:l').count()){
-                  await usar(curvas++?'go:r':'go:l')
-                }else if(await op('symbol:0').count()) await usar('symbol:0')
-                else if(await op('mode:gray').count()) await usar('mode:gray')
-                else if(await op('signal').count()) await usar('signal')
-                else if(await op('validar').count())await usar('validar')
-                else if(await op('turn:0l').count()){
-                  const desvio=rodadas++>0 || /desvio|mudou/i.test(await page.locator('#dial').innerText())
-                  await usar(desvio?'turn:0r':'turn:0l')
-                  await usar(desvio?'turn:1l':'turn:1r')
-                  await usar('test')
-                  await page.waitForTimeout(2000)
-                }else await page.waitForTimeout(1000)
-              }
-              if(!await atlas.count())await mapa.evaluate((b:HTMLButtonElement)=>b.click())
-              await atlas.waitFor({state:'attached',timeout:20000})
-              await botao.click({timeout:20000})
-            }
             const liberado=await primeiro.isEnabled()
             registrar('bosque',{fase,liberado})
             if(liberado){
@@ -154,7 +110,10 @@ try {
           etapa='castelo'
           const opcao=page.locator('#atlas [data-id="place:9"]')
           await opcao.click({timeout:30000})
+          await atlas.waitFor({state:'detached',timeout:12000})
           await page.waitForTimeout(2000)
+          registrar('pronto',{fase,paineis:await page.locator('dialog[open]').count()})
+          await page.locator('#view').evaluate((el:HTMLCanvasElement)=>el.focus())
           const ler=()=>page.evaluate(()=>{
             const c=(window as any).cameraQA
             if(!c)throw Error('camera')
