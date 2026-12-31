@@ -6,7 +6,7 @@ O host Kids informa a faixa efetiva do perfil ao montar o cliente. O jogo usa o 
 - `motor.ts` seleciona a escala macro e reutiliza os módulos de movimento, geografia, pontes, grade e construção. `ilhas.js` mantém a cena, os controles e o editor no escopo de cada montagem. A fachada coordena os módulos descritos abaixo. O AbortSignal encerra os ouvintes, a animação e os recursos gráficos.
 - `faixas.ts` define a proposta de cada faixa. Uma mudança de faixa durante a trilha reinicia as placas sem apagar os lotes ou os baús. A ponte já liberada continua aberta.
 - `avatar.ts` usa as peças do avatar da conta. Se a conexão com o catálogo falhar, continua disponível o personagem de partida.
-- `modelos.json` contém os modelos otimizados da versão 3D aprovada, derivados dos pacotes de informach/artes-3d e dos personagens da plataforma. Cada chave identifica uma malha compactada em gzip, codificada em base64, com dimensões, posições, índices, normais e cores. O build separa o material comum e as duas ilhas, com hash e integridade por arquivo. Não há acesso ao GitHub durante o jogo. Os ícones em `icones.json` vêm do Lucide, com a licença nesta pasta.
+- `modelos.json` contém os modelos otimizados da versão 3D aprovada, derivados dos pacotes de informach/artes-3d e dos personagens da plataforma. Cada chave identifica uma malha compactada em gzip, codificada em base64, com dimensões, posições, índices, normais e cores. O playground e a publicação separam o material comum e as duas ilhas, com hash e integridade por arquivo. Não há acesso ao GitHub durante o jogo. Os ícones em `icones.json` vêm do Lucide, com a licença nesta pasta.
 
 ## Conferência
 
@@ -14,7 +14,7 @@ Execute os testes do pacote e de arquipelago-contracts e compile o cliente. Em /
 
 ## Conferência do carregamento
 
-Na primeira visita de um perfil Kids com faixa, confira no painel de rede se a aventura carregou o JSON dos modelos e apenas as peças do avatar usado. A entrada não deve antecipar os oito modelos GLB da cena clássica. Abra o mundo anterior pelo menu e confira se os modelos passam a carregar e se o personagem continua animado. Repita com um perfil sem faixa, que começa no mundo clássico.
+Na primeira visita de um perfil Kids com faixa, confira no painel de rede se a aventura carregou os três pacotes de modelos e apenas as peças do avatar usado. A entrada não deve antecipar os oito modelos GLB da cena clássica. Abra o mundo anterior pelo menu e confira se os modelos passam a carregar e se o personagem continua animado. Repita com um perfil sem faixa, que começa no mundo clássico.
 
 ## Parque e Castelo do Sol
 
@@ -141,7 +141,7 @@ Dentro de `packages/arquipelago`, use a versão do Bun da CI e instale o Chromiu
 
 ```sh
 bun run typecheck
-bun test tests/arquitetura-aventura.test.ts tests/corpos-rapier.test.js tests/apoios-do-parque.test.js tests/laboratorio-ilhas.test.js tests/aguas.test.ts
+bun test tests/contexto-aventura.test.js tests/migracao-aventura.test.ts tests/arquitetura-aventura.test.ts tests/corpos-rapier.test.js tests/apoios-do-parque.test.js tests/laboratorio-ilhas.test.js tests/aguas.test.ts
 bun run build
 node node_modules/playwright-core/cli.js install chromium
 ROTA=parque bun run test:aventura
@@ -156,6 +156,10 @@ Omitir LIST executa as sete faixas. VIS=1 mantém as chamadas de desenho e permi
 
 A rota de viagens compara os contadores da mesma margem, alterna trinta vezes e força perda e recuperação WebGL. O painel ?depurarIlhas=1, em localhost ou staging, exporta dados locais. Valores ausentes de GPU ficam nulos. Separar as esperas de repouso de quadros lentos. Não transferir informações de contas para o ensaio. Para reverter no staging, restaurar o pacote completo pelo deploy anterior do serviço do jogo. O formato do salvamento não mudou.
 
+Ao perder o contexto WebGL, a aventura libera os recursos da geração anterior, inclusive as texturas de ossos, os mapas de água e os recursos internos do renderizador. A cena, o avatar e o estado da simulação permanecem na memória. O mesmo canvas recebe outro renderizador na restauração. O painel passa a medir essa nova instância. Na saída normal, cada adaptador continua responsável pelas suas peças.
+
+Para testar a saída após a restauração, rode `ROTA=viagens VIS=1 MEMORIA=1 bun run test:aventura` sem filtrar as faixas. Execute com e sem a pasta do avatar. A bateria força a perda do contexto, confere a retomada de movimento e desmonta inclusive a última sessão. Uma operação WebGL inválida reprova a execução. Use esperas de locators para evitar que o próprio teste retenha elementos de perfis anteriores.
+
 ### Conferência por versão
 
 - `ROTA=repetir LIST=construtor bun run test:aventura` compara 44 passos duas vezes em cada ilha. O erro máximo permitido é 0,1 mm por coordenada e a primeira divergência interrompe o ensaio. A referência de cenário usa os IDs, ordem de inserção, posição e tamanho em milímetros dos modelos em lote e os volumes estáticos da revisão 8b63300. Para alterações de arte deliberadas, exporte com EVIDENCIAS, compare a seção referencia e confira as âncoras antes de atualizar o hash.
@@ -166,7 +170,7 @@ A rota de viagens compara os contadores da mesma margem, alterna trinta vezes e 
 - `fisica/indice.ts` acelera consultas por setores de 16 m. Um apoio deslocado troca de setor. A substituição de um lote retira apenas seus próprios registros. A consulta final ainda usa as dimensões e o estado de ativação de cada colisor.
 - O arquivo do personagem substituto é baixado apenas quando o avatar da conta ainda não está disponível ao terminar a preparação dos modelos. A animação de partida continua completa quando o catálogo não responde.
 - `ROTA=recuperar LIST=faisca bun run test:aventura` interrompe uma transferência, confirma a tela de erro, tenta novamente e registra um passeio sem duplicar a tela.
-- `ROTA=reversao LIST=visionario DIST_ANTERIOR=/caminho/do/cliente/anterior bun run test:aventura` alterna duas compilações locais no mesmo perfil sintético e confere os lotes e os selos. O utilitário não chama serviços de publicação.
+- `ROTA=reversao DIST_ANTERIOR=/caminho/do/cliente/anterior bun run test:aventura` alterna duas compilações locais no mesmo perfil sintético e confere os lotes e os selos. O utilitário não chama serviços de publicação.
 
 ### Distritos e deslocamentos
 
@@ -176,7 +180,24 @@ Os índices do mapa pertencem às missões. Manter a ordem de `ilhas/geografia.t
 2. Consultar o índice de navegação com os colisores atuais. Validar a ilha em cada tentativa. Para a foto, limitar a busca à vizinhança do animal.
 3. Só depois mover, mudar o enquadramento e gravar. A visita solicitada não usa o ponto de emergência de outra região. A rotina de recuperação automática pode recorrer à posição segura anterior.
 
-Para uma futura avaliação no Estúdio, os módulos independentes da interface são o relógio de `simulacao.ts`, o índice espacial de `fisica/indice.ts`, os limites de setores de `apresentacao/setores.ts` e as séries de `diagnostico/medidas.ts`. Conservar os dados narrativos, os destinos, as regras específicas de faixa e o salvamento dentro da aventura. Não há importação entre os dois clientes.
+### Decisão 24 — encerramento da migração
+
+A entrada React e o Worker de decodificação são as raízes do grafo de módulos. O teste de arquitetura verifica módulos desconectados, ciclos e importações da ferramenta de build, de testes, do Estúdio ou do acervo bruto. Alterações no acervo exigem reiniciar o servidor do playground.
+
+O desenvolvimento ainda carregava o cenário inteiro em um único arquivo e mantinha um personagem de nove quadros. A publicação precisava substituir esse carregador e excluir o personagem. Agora ambos usam `scripts/arte-da-aventura.ts`. O contrato em `recursos/manifesto.ts` valida setores, dependências e IDs antes de iniciar as transferências. O teste de migração compara os modelos descompactáveis com a fonte e verifica o esqueleto e os clipes da reserva. A vida útil dos dois avatares é controlada em `recursos/vida-avatar.ts`, inclusive quando chegam texturas após o cancelamento.
+
+Continuam disponíveis o mundo clássico do menu, a animação completa sem catálogo e a decodificação na página quando o navegador bloqueia o Worker. Cada caso atende a uma função permanente. Não há seletor de migração. Para comparar versões, use `ROTA=repetir` com pastas de evidências separadas, verifique posição, velocidade e contatos nos 44 passos de cada repetição e execute `ROTA=reversao` com os dois pacotes completos. Em caso de regressão, restaure o deploy anterior inteiro no serviço de staging. Nunca misture entradas, arquivos e manifesto de versões diferentes em uma publicação. O teste em aparelhos continua registrado separadamente.
+
+### Componentes para futura avaliação pelo Estúdio
+
+| Módulo | Finalidade | Limite de reutilização |
+| --- | --- | --- |
+| `simulacao.ts` | Relógio de passo fixo | O cliente fornece o tempo e define quando pausar. |
+| `fisica/indice.ts` | Consulta espacial de volumes | Quem move ou retira um objeto atualiza o índice. |
+| `apresentacao/setores.ts` | Agrupamento por limites espaciais | O renderizador decide a visibilidade de cada grupo. |
+| `diagnostico/medidas.ts` | Amostragem e distribuição de custos | O cliente define métricas, unidades e origem dos tempos. |
+
+Manter narrativa, destinos, regras de faixa e salvamento dentro da aventura. Não há importação entre os dois clientes.
 
 ### Geometria, fauna e entradas
 
@@ -187,7 +208,7 @@ Para uma futura avaliação no Estúdio, os módulos independentes da interface 
 
 ### Perfil e reserva animada
 
-A montagem publicada solicita a reserva somente se o avatar ainda não ficou pronto. O pacote de reserva comprimido inclui o personagem de referência do Sistema Zero com cores nos vértices, oito peças, um esqueleto e os 20 movimentos de `apresentacao/clipes.json`. O adaptador do perfil e a reserva compartilham a mistura de animações, o alinhamento dos pés e o apoio do quadril. Se o perfil chegar depois, ele assume a vez e a reserva libera seus recursos. O arquivo original de nove quadros de desenvolvimento fica fora dos pacotes publicados.
+A montagem solicita a reserva somente se o avatar ainda não ficou pronto. O pacote de reserva comprimido inclui o personagem de referência do Sistema Zero com cores nos vértices, oito peças, um esqueleto e os 20 movimentos de `apresentacao/clipes.json`. O adaptador do perfil e a reserva compartilham a mistura de animações, o alinhamento dos pés e o apoio do quadril. Se o perfil chegar depois, ele assume a vez e a reserva libera seus recursos.
 
 Para regenerar a reserva, execute `node scripts/gerar-reserva.mjs <pasta>` com as oito peças GLB do avatar de referência e o arquivo `animacoes-do-jogo.glb` do catálogo na mesma pasta. O script usa Sharp apenas durante a preparação da arte. Rode `bun test tests/avatar-reserva.test.ts` e confira as poses antes de atualizar o pacote.
 
