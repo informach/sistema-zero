@@ -30,6 +30,7 @@ import { atoresDaMissao } from './apresentacao/capi'
 import { instancias } from './apresentacao/instancias'
 import { marcadores } from './apresentacao/marcadores'
 import { poseDoAvatar } from './apresentacao/pose'
+import { cadenciaDeDesenho } from './apresentacao/quadro'
 import { criarRenderizador, observarContexto } from './apresentacao/renderizador'
 import { controleVisual, perfisGraficos as perfis } from './apresentacao/resolucao'
 import { vestirAvatar, vestirReserva } from './avatar'
@@ -99,8 +100,9 @@ import { montarRecantos } from './recantos'
 import { carregarAcervo } from './recursos/acervo'
 import { pincel2D } from './recursos/canvas'
 import { liberarCena } from './recursosDaCena'
-import { atravessar, avancarPasseio, faseCapi } from './regras/atividades'
+import { faseCapi } from './regras/atividades'
 import { abrirSegundoMapa } from './segundoMapa'
+import { criarPasso } from './sessao/passo'
 import { gravacaoDaAventura, restaurarProgresso } from './sessao/progresso'
 import { controleAnalogico, poseVisual, relogio } from './simulacao'
 import { abrirSinais, lugares } from './sinais'
@@ -2651,19 +2653,19 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
   }
   let ajustar = controleVisual(qualidade, meta)
   let lastShadow = 0,
-    lastPaint = 0,
     snapshot: (() => void) | null = null
   // O desenho pode dormir. O avanço da atividade e o consumo de comandos
   // ocorrem antes de decidir se há uma imagem nova a apresentar.
   function modoAtual() {
     return modoAventura(uso, editor.editing, mission, ride, projetos, mov.nadando)
   }
-  function passoDaAventura(dt: number) {
-    entradas.consumir()
-    time += dt
-    if (!perfil.somenteLeitura) atualizarCuidados(dt)
-
-    if (ride?.type === 'sail') {
+  const passoDaAventura = criarPasso({
+    consumir: () => entradas.consumir(),
+    avancar: (dt) => (time += dt),
+    somenteLeitura: perfil.somenteLeitura,
+    atualizarCuidados,
+    viagem: () => ride,
+    navegar(ride, dt, time) {
       const inicio = painel ? performance.now() : 0
       canoa.simular({
         u: user,
@@ -2676,19 +2678,22 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
         aviso: toast,
       })
       painel?.medirFisica(inicio)
-    }
-    projetos.prepararPisos()
-    if (modos[modoAtual()].andar) integrar(dt)
-    projetos.simular(user, dt, mov.onGround)
-    simularMissao()
-    if (ride?.type === 'cross') {
-      if (atravessar(user, time - ride.t, opts.reduce, bz, ez, terrain)) concluirTravessia()
-    } else if (ride?.tipoParque) {
-      const fim = avancarPasseio(ride, time, dt, opts.reduce)
-      if (fim === 'torre') chegarNaTorre()
-      else if (fim === 'desembarcar') desembarcar()
-    }
-  }
+    },
+    prepararPisos: () => projetos.prepararPisos(),
+    podeAndar: () => modos[modoAtual()].andar,
+    integrar,
+    simularProjetos: (dt) => projetos.simular(user, dt, mov.onGround),
+    simularMissao,
+    jogador: user,
+    inicio: bz,
+    fim: ez,
+    terreno: terrain,
+    reduzir: () => opts.reduce,
+    concluirTravessia,
+    chegarNaTorre,
+    desembarcar,
+  })
+  const desenhar = cadenciaDeDesenho()
   function tick(t: number) {
     if (!personalizado) return
     frame = requestAnimationFrame(tick)
@@ -2770,9 +2775,7 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
         (atSite === '0:8' && sinais.bandeira) ||
         projetos?.pertoDeCena)
     if (
-      !redraw &&
-      t - lastPaint < (editor.editing || opts.reduce ? 20000 : animar ? 42 : 900) &&
-      !challenge
+      !desenhar(t, Boolean(redraw || challenge), editor.editing || opts.reduce, Boolean(animar))
     ) {
       painel?.repouso()
       return
@@ -2784,7 +2787,6 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
         resize()
       }
     }
-    lastPaint = t
     if (podeMover) {
       if (!editor.visitandoObra && !projetos?.ocupado) proximity()
       if (time - updated > 1) {

@@ -57,3 +57,65 @@ test('uma recusa permite tentar de novo, uma confirmação deduplica e uma pausa
   expect(salvar()).toBe(false)
   expect(tentativas).toBe(3)
 })
+
+import { cadenciaDeDesenho } from '../src/aventura/apresentacao/quadro'
+import type { Viagem } from '../src/aventura/contratos'
+import { criarPasso } from '../src/aventura/sessao/passo'
+
+test('120 passos sem desenho mantêm a ordem da física e concluem a ponte uma única vez', () => {
+  let tempo = 0,
+    chegadas = 0
+  let viagem: Viagem | null = null
+  const ordem: string[] = []
+  const jogador = { x: 0, y: 0, z: 0, angle: 0, vy: 0 }
+  const passo = criarPasso({
+    consumir: () => ordem.push('entrada'),
+    avancar(dt) {
+      tempo += dt
+      return tempo
+    },
+    somenteLeitura: true,
+    atualizarCuidados: () => {
+      throw Error('somente leitura')
+    },
+    viagem: () => viagem,
+    navegar: () => {
+      throw Error('fora da canoa')
+    },
+    prepararPisos: () => ordem.push('pisos'),
+    podeAndar: () => true,
+    integrar: () => ordem.push('corpo'),
+    simularProjetos: () => ordem.push('projetos'),
+    simularMissao() {
+      ordem.push('missão')
+      if (!viagem && !chegadas) viagem = { type: 'cross', t: tempo }
+    },
+    jogador,
+    inicio: 0,
+    fim: -10,
+    terreno: () => 2,
+    reduzir: () => true,
+    concluirTravessia() {
+      viagem = null
+      chegadas++
+    },
+    chegarNaTorre: () => {
+      throw Error('fora da torre')
+    },
+    desembarcar: () => {
+      throw Error('fora do parque')
+    },
+  })
+  const desenhar = cadenciaDeDesenho()
+  for (let i = 0; i < 120; i++) {
+    ordem.length = 0
+    passo(1 / 60)
+    expect(desenhar((i * 1000) / 60, false, true, true)).toBe(false)
+    expect(ordem).toEqual(['entrada', 'pisos', 'corpo', 'projetos', 'missão'])
+    expect(chegadas).toBe(1)
+  }
+  expect(jogador.z).toBe(-10)
+  expect(desenhar(2000, true, true, true)).toBe(true)
+  expect(desenhar(2041, false, false, true)).toBe(false)
+  expect(desenhar(2042, false, false, true)).toBe(true)
+})
