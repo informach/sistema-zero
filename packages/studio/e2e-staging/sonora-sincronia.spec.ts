@@ -100,9 +100,10 @@ for (const faixa of ['normal', 'lenta', 'antes', 'depois', 'durante'])
         const k = Object.keys(localStorage).find((k) => k.startsWith('sz-sonora-v1:'))
         if (!k) return []
         const banco = JSON.parse(localStorage.getItem(k) ?? '{}')
-        return banco.lista.map((m: { id: string; seq: number[][]; nome: string }) => ({
+        return banco.lista.map((m: { id: string; partes: { fx: number[] }[]; nome: string }) => ({
           id: m.id,
-          sons: m.seq,
+          sons: m.partes[0].fx,
+          musica: m,
           copia: m.nome.includes('cópia'),
           rev: banco.nuvem?.[m.id]?.revisao ?? 0,
           pendente: banco.nuvem?.[m.id]?.pendente !== false,
@@ -164,6 +165,10 @@ for (const faixa of ['normal', 'lenta', 'antes', 'depois', 'durante'])
             })
             await precoce.screenshot({ path: `${RAIZ}/espera-faisca.png`, animations: 'disabled' })
           } else {
+            await p
+              .getByRole('button', { name: /^Efeitos, casa 2,/ })
+              .first()
+              .click({ timeout: 5000 })
             await hit('Pôr Bolha')
             await p.waitForTimeout(300)
           }
@@ -183,23 +188,63 @@ for (const faixa of ['normal', 'lenta', 'antes', 'depois', 'durante'])
       await p.waitForTimeout(1200)
       const local = await ver()
       const alvo = local.find(
-        (m: { sons: number[][] }) => m.sons.length === (faixa === 'durante' ? 2 : 1),
+        (m: { sons: number[] }) => m.sons.length === (faixa === 'durante' ? 2 : 1),
       )
       registro('gravado', {
         original,
         rede,
         tamanho: local.length,
-        sequencias: local.map((m: { sons: number[][] }) => m.sons),
+        sequencias: local.map((m: { sons: number[] }) => m.sons),
         copia: alvo?.copia,
         rev: alvo?.rev,
       })
       expect(alvo).toBeTruthy()
+      expect(alvo.sons).toEqual(faixa === 'durante' ? [0, 11] : [0])
+      expect(local.length).toBe(faixa === 'durante' ? 2 : 1)
+      if (faixa === 'durante') expect(alvo.copia).toBeTruthy()
+      if (['depois', 'durante'].includes(faixa)) expect(original).toBe(200)
+      if (['antes', 'depois', 'durante'].includes(faixa)) expect(rede).toContain(503)
       await editor.screenshot({ path: `${RAIZ}/${faixa}-salvo.png`, animations: 'disabled' })
       if (precoce) {
-        await precoce.waitForTimeout(2800)
+        etapa = 'galeria após a confirmação'
+        const pagina = precoce
+        await expect
+          .poll(
+            async () =>
+              (await pagina.evaluate(ler)).some(
+                (x: { id: string; rev: number }) => x.id === alvo.id && x.rev === alvo.rev,
+              ),
+            { timeout: 34000, intervals: [800] },
+          )
+          .toBe(true)
+        await pagina.waitForTimeout(350)
+        const aviso = pagina.getByText('Esta música não está mais aqui', { exact: true }).first()
+        await pagina.screenshot({ path: `${RAIZ}/aviso-faisca.png`, animations: 'disabled' })
         registro('linkAberto', {
+          baixada: true,
+          aviso: await aviso.isVisible(),
           abriuSozinho: await precoce.locator('.sonora[data-band]').first().isVisible(),
         })
+        if (await aviso.isVisible()) {
+          await pagina
+            .getByRole('button', { name: /Ver minhas músicas/i })
+            .first()
+            .click({ timeout: 4000 })
+          await pagina
+            .getByRole('button', { name: /Continuar/i })
+            .first()
+            .waitFor({ timeout: 4800 })
+          await pagina.screenshot({ path: `${RAIZ}/galeria-faisca.png`, animations: 'disabled' })
+          await pagina
+            .getByRole('button', { name: /Continuar/i })
+            .first()
+            .click({ timeout: 4800 })
+          await pagina
+            .getByRole('button', { name: /^Efeitos, casa 1,.*Pulo/i })
+            .first()
+            .waitFor({ timeout: 8500 })
+          registro('retomada', { pulo: true })
+        }
         await precoce.context().close()
       }
       etapa = 'sem cópia local'
@@ -229,6 +274,12 @@ for (const faixa of ['normal', 'lenta', 'antes', 'depois', 'durante'])
           animations: 'disabled',
         })
         expect(mesmoSom && pulo && copia?.rev === alvo.rev).toBe(true)
+        expect(copia.musica).toEqual(alvo.musica)
+        expect(recebidas.length).toBe(local.length)
+        if (faixa === 'durante')
+          expect(
+            recebidas.some((m: { sons: number[] }) => m.sons.length === 1 && m.sons[0] === 0),
+          ).toBeTruthy()
       } finally {
         await c.close()
       }
