@@ -59,6 +59,7 @@ const bandas = [
       if (/WebGL: INVALID_|WebGLProgram: Shader Error/.test(m.text())) process.exitCode = 1
       if (!m.text().includes('GPU stall')) console.log(m.text().slice(0, 450))
     })
+    const scripts = new Set()
     let falhar = false
     await p.route('http://localhost/**', (r) => {
       const f = new URL(r.request().url()).pathname.slice(1)
@@ -83,6 +84,7 @@ const bandas = [
       }
       if (modo === 'reversao' && !fs.existsSync(dist + f) && fs.existsSync(anterior + f))
         return r.fulfill({ path: anterior + f })
+      if (modo === 'livre' && f.endsWith('.js')) scripts.add(f)
       if (!fs.existsSync(dist + f)) {
         console.log('missing', f)
         return r.abort()
@@ -581,6 +583,17 @@ const bandas = [
           return replay
         }
         if (modo === 'livre') {
+          // Conferir as requisições reais, independentemente da divisão dos módulos pelo Bun.
+          for (const arquivo of scripts) {
+            const mapa = dist + arquivo + '.map'
+            if (!fs.existsSync(mapa)) continue
+            const { sources } = JSON.parse(fs.readFileSync(mapa, 'utf8'))
+            assert.ok(
+              !sources.some((s) => s.endsWith('/morada/catalog.generated.ts')),
+              'A aventura abriu com o catálogo do mundo clássico',
+            )
+          }
+          scripts.clear()
           const dial = p.locator('#dial')
           const margem = dial.locator('[data-id="margem"]')
           async function ate(tecla, condicao) {

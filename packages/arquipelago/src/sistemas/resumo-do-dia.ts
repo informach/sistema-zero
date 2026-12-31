@@ -12,7 +12,7 @@ import {
   percursosPorExtenso,
   type Salvamento,
 } from '@sistemazero/arquipelago-contracts'
-import { NOMES_DOS_CONVIDADOS } from './visitas-dos-moradores'
+import { NOMES_DOS_CONVIDADOS } from './nomes-dos-convidados'
 
 /** Os nomes no resumo: os convidáveis e o Nico, que já mora na sua ilha (A19). */
 const NOMES_DOS_MORADORES = { ...NOMES_DOS_CONVIDADOS, nico: 'Nico' } as const

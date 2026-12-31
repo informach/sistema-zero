@@ -2,6 +2,8 @@
 
 Jogo 3D independente das comunidades Kids e adulta. A integração com a plataforma usa os contratos de `@sistemazero/arquipelago-contracts`; acesso, salvamento e tempo são atendidos por `@sistemazero/arquipelago-api`.
 
+No Kids com faixa definida, a aventura carrega os módulos das ilhas em paralelo com o salvamento, depois da confirmação de acesso. O mundo anterior e o catálogo de móveis da Morada entram ao escolher **Mundo anterior**. Para adultos e perfis sem faixa, o mundo clássico abre diretamente. Para conferir a separação com o build local, execute `bun run build` e `ROTA=livre bun run test:aventura`. Esse ensaio usa perfis simulados e confere os módulos requisitados com os mapas de código do build.
+
 A casa, o quarto e a construção usam a biblioteca Morada e uma única casa da plataforma, com revisão e recuperação de conflitos. Casa/Construir e os portais abrem a cena nativa em escala 1; as ilhas mantêm sua física atual durante a transição. Pinta/Molda, projetos, coleções, horta e progresso continuam no jogo. Detalhes e limites de projeção da autoria estão em [CLAUDE.md](./CLAUDE.md).
 
 No Kids, o responsável define o limite diário de tempo livre. Os segundos ativos são guardados por perfil e enviados em eventos idempotentes. Uma falha de envio pausa o jogo para permitir a recuperação. Na comunidade adulta não há limite diário. O dia usa o relógio do aparelho; essa confiança deve ser avaliada na validação de produção.
