@@ -53,7 +53,8 @@ export class World3dMapPreparation {
       maxJobs: deps.maxJobs ?? 4,
       maxEntries: deps.maxEntries ?? 32,
       failureBackoffMs: deps.failureBackoffMs ?? 30_000,
-      jobTimeoutMs: deps.jobTimeoutMs ?? 120_000,
+      // MP-44: cabe a árvore do Pro da foto, que o runtime compila antes da foto (145 s no cliente).
+      jobTimeoutMs: deps.jobTimeoutMs ?? 160_000,
     }
   }
 

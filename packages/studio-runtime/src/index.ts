@@ -112,8 +112,8 @@ import {
 import { authorizeArtifact, pinRoomRevision, serveRoomLease, serveRoomSource } from './room-pins'
 import { fetchWithRuntimeTokens, isRuntimeAuthorized, runtimeTokens } from './runtime-auth'
 import {
-  parseWorld3dMapRequest,
   readWorld3dMapReport,
+  readWorld3dMapRequest,
   sha256Hex,
   signWorld3dMap,
   WORLD3D_MAP_COMMAND,
@@ -1353,6 +1353,10 @@ async function warmProjectCheck(
  * `POST /v1/multiplayer/world-3d-map` (`world3d-map.ts`): a foto do mundo do Mundo 3D no contêiner
  * 3D do `/v1/check`, sem internet, assinada com a chave própria. O token do pedido é conferido
  * antes de ler o corpo; o `INTERNAL_TOKEN` do Members não abre esta rota.
+ *
+ * MP-44 (31/12/2026): a árvore do Pro da foto (`proBuild`) é compilada aqui pelo Vite, como no
+ * `/v1/check` do Pro (a configuração confiável, os materiais conferidos pelo sha256 e os cenários
+ * trocados pelos da imagem), e o driver fotografa o que o Vite gerou (`dist/`).
  */
 async function runWorld3dMap(
   request: Request,
@@ -1370,16 +1374,21 @@ async function runWorld3dMap(
     return world3dMapJson({ ok: false, code: 'INVALID_REQUEST', message: 'Método inválido.' }, 405)
   if (!isRuntimeAuthorized(request, await world3dMapRequestToken(secret)))
     return world3dMapJson({ ok: false, code: 'INVALID_REQUEST', message: 'Não autorizado.' }, 401)
-  let input: ReturnType<typeof parseWorld3dMapRequest>
+  let input: Awaited<ReturnType<typeof readWorld3dMapRequest>>
   try {
-    input = parseWorld3dMapRequest(
+    input = await readWorld3dMapRequest(
       await readJsonBodyWithLimit(request, WORLD3D_MAP_LIMITS.maxRequestBytes),
     )
+    if (input.kind === 'pro') await verifyBuildBinaries(input.build.binaries)
   } catch (error) {
     const message =
-      error instanceof World3dMapRequestError ? error.message : 'Pedido da foto do mundo inválido.'
+      error instanceof World3dMapRequestError || error instanceof InvalidBuildRequestError
+        ? error.message
+        : 'Pedido da foto do mundo inválido.'
     return world3dMapJson({ ok: false, code: 'INVALID_REQUEST', message }, 400)
   }
+  const totalBudgetMs =
+    input.kind === 'pro' ? WORLD3D_MAP_LIMITS.proTotalBudgetMs : WORLD3D_MAP_LIMITS.totalBudgetMs
   if (!(await env.BUILD_RATE_LIMITER.limit({ key: `mundo3d-${input.projectHash}` })).success)
     return world3dMapJson(
       { ok: false, code: 'RATE_LIMITED', message: 'Muitos pedidos em pouco tempo.' },
@@ -1397,15 +1406,24 @@ async function runWorld3dMap(
   let reusable = false
   try {
     await sandbox.mkdir(cwd, { recursive: true })
+    if (input.kind === 'pro') {
+      const compiled = await compileWorld3dProBuild(sandbox, cwd, input.build, started)
+      if (compiled === 'refused') {
+        reusable = true
+        return world3dMapRefused('WORLD_BUILD')
+      }
+      if (compiled === 'failed') return world3dMapFailed()
+    }
     const runTimeout = Math.min(
       WORLD3D_MAP_LIMITS.runTimeoutMs,
-      WORLD3D_MAP_LIMITS.totalBudgetMs - (Date.now() - started),
+      totalBudgetMs - (Date.now() - started),
     )
     if (runTimeout < WORLD3D_MAP_LIMITS.minRunMs) return world3dMapFailed()
-    await sandbox.writeFile(`${cwd}/world.html`, input.document)
+    if (input.kind === 'document') await sandbox.writeFile(`${cwd}/world.html`, input.document)
     await sandbox.writeFile(
       `${cwd}/world3d-options.json`,
       JSON.stringify({
+        mode: input.kind,
         nonce: input.nonce,
         worldReadyMs: Math.min(WORLD3D_MAP_LIMITS.worldReadyMs, runTimeout - 10_000),
         deadlineMs: runTimeout - 5_000,
@@ -1426,7 +1444,7 @@ async function runWorld3dMap(
     return world3dMapJson(
       await signWorld3dMap(secret, {
         projectHash: input.projectHash,
-        documentSha256: await sha256Hex(input.document),
+        documentSha256: await sha256Hex(input.kind === 'pro' ? input.proBuild : input.document),
         nonce: input.nonce,
         map: report.map,
         now: new Date(),
@@ -1439,6 +1457,61 @@ async function runWorld3dMap(
     await finishCheckSandbox(sandbox, cwd, reusable, reservation)
   }
 }
+
+/**
+ * A árvore do Pro da foto compilada no contêiner (MP-44, 31/12/2026), pelo MESMO caminho do
+ * `/v1/check` do Pro: os arquivos da árvore, o `package.json` e o `vite.config` confiáveis, os
+ * materiais (já conferidos pelo sha256) e os cenários trocados pelos da imagem; o Vite gera `dist/`.
+ * `refused` é o projeto que não compila (o erro do Vite é da criança); `failed`, o executor.
+ */
+async function compileWorld3dProBuild(
+  sandbox: ReturnType<typeof getSandbox>,
+  cwd: string,
+  build: import('./contracts').ProBuildRequest,
+  started: number,
+): Promise<'compiled' | 'refused' | 'failed'> {
+  await Promise.all(
+    Object.entries(build.files).map(async ([path, content]) => {
+      const slash = path.lastIndexOf('/')
+      if (slash > 0) await sandbox.mkdir(`${cwd}/${path.slice(0, slash)}`, { recursive: true })
+      await sandbox.writeFile(`${cwd}/${path}`, content)
+    }),
+  )
+  await Promise.all([
+    sandbox.writeFile(
+      `${cwd}/package.json`,
+      trustedPackageJson(build.templateId, build.dependencies),
+    ),
+    sandbox.writeFile(
+      `${cwd}/vite.config.mjs`,
+      trustedViteConfig(build.templateId, build.dependencies),
+    ),
+  ])
+  for (const [path, entry] of Object.entries(build.binaries ?? {})) {
+    await sandbox.mkdir(`${cwd}/${path.slice(0, path.lastIndexOf('/'))}`, { recursive: true })
+    await sandbox.writeFile(`${cwd}/${path}`, entry.base64, { encoding: 'base64' })
+  }
+  // R3: os arquivos derivados dos cenários saem da imagem, nunca do pedido.
+  if (hasStudioProScene3DFiles(build.binaries)) {
+    const canonical = await sandbox.exec(SCENE3D_CANONICAL_COMMAND, { cwd, timeout: 15_000 })
+    if (!canonical.success) return 'refused'
+  }
+  const timeout = Math.min(
+    WORLD3D_MAP_LIMITS.proBuildTimeoutMs,
+    WORLD3D_MAP_LIMITS.proTotalBudgetMs - WORLD3D_MAP_LIMITS.minRunMs - (Date.now() - started),
+  )
+  if (timeout < 5_000) return 'failed'
+  const compiled = await sandbox.exec(WORLD3D_PRO_BUILD_COMMAND, { cwd, timeout })
+  if (compiled.success) return 'compiled'
+  const output = `${compiled.stdout}\n${compiled.stderr}`.trim()
+  // Sem a mensagem de erro do Vite (tempo esgotado, contêiner caiu), é falha do executor.
+  console.error('studio-runtime world3d map build failed', capOutput(output))
+  return /error/i.test(output) ? 'refused' : 'failed'
+}
+
+/** O Vite da imagem, o mesmo do `/v1/check` do Pro. */
+const WORLD3D_PRO_BUILD_COMMAND =
+  'ln -s /opt/sz-runtime/node_modules ./node_modules && node /opt/sz-runtime/node_modules/vite/bin/vite.js build --config ./vite.config.mjs --configLoader native'
 
 function checkFailed(): Response {
   return checkJson(

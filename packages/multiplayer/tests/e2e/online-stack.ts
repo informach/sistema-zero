@@ -233,6 +233,10 @@ const worldRuntime = Bun.serve({
     } catch {
       return Response.json({ ok: false, code: 'INVALID_REQUEST' }, { status: 400 })
     }
+    // MP-44: a árvore do Pro da foto pede o Vite da imagem, que o ensaio não tem (a rota do Worker
+    // a compila; `studio-runtime/tests/world3d-map.test.ts`). Os projetos do ensaio não a pedem.
+    if (input.kind !== 'document')
+      return Response.json({ ok: false, code: 'INVALID_REQUEST' }, { status: 400 })
     const dir = await mkdtemp(join(tmpdir(), 'sz-ensaio-mundo3d-'))
     try {
       await writeFile(join(dir, 'world.html'), input.document)

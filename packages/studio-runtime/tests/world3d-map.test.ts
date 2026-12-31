@@ -44,9 +44,32 @@ const body = {
   nonce: NONCE,
   document: DOCUMENT,
 }
+/** MP-44: a árvore do Pro da foto, em texto, com o script da foto (o nonce) num módulo dela. */
+const PRO_FILES = {
+  'index.html':
+    '<!doctype html><html><body><script type="module" src="/src/main.js"></script></body></html>',
+  'src/main.js': `var token = ${JSON.stringify(NONCE)};\n`,
+}
+const proBuildText = (files: Record<string, string> = PRO_FILES, extra: object = {}) =>
+  JSON.stringify({ templateId: 'vanilla-vite', files, ...extra })
+const PRO_BUILD = proBuildText()
+const proBody = {
+  requestId: body.requestId,
+  projectHash: PROJECT,
+  nonce: NONCE,
+  proBuild: PRO_BUILD,
+}
+const VITE = 'vite/bin/vite.js build --config ./vite.config.mjs'
 
 function setup(
-  options: { report?: unknown; ran?: boolean; secret?: string | null; threeD?: boolean } = {},
+  options: {
+    report?: unknown
+    ran?: boolean
+    secret?: string | null
+    threeD?: boolean
+    /** A saída do Vite da árvore do Pro (MP-44). */
+    vite?: { success: boolean; stderr: string }
+  } = {},
 ) {
   const written = new Map<string, string>()
   const commands: string[] = []
@@ -74,6 +97,7 @@ function setup(
       commands.push(command)
       if (command.includes('world3d-map.mjs'))
         return { success: options.ran ?? true, stdout: '', stderr: 'falhou' }
+      if (command.includes(VITE) && options.vite) return { stdout: '', ...options.vite }
       return { success: true, stdout: '', stderr: '' }
     },
   }
@@ -221,6 +245,77 @@ describe(`POST ${WORLD3D_MAP_ROUTE}`, () => {
     }
   })
 
+  test('MP-44: a árvore do Pro da foto compila pelo Vite no contêiner 3D, e a assinatura cobre o texto mandado', async () => {
+    const context = setup()
+    const response = await context.call(proBody)
+    expect(response.status).toBe(200)
+    const signed = (await response.json()) as SignedMap
+    expect(signed.envelope).toMatchObject({
+      projectHash: PROJECT,
+      nonce: NONCE,
+      documentSha256: await sha256Hex(PRO_BUILD),
+    })
+    expect(await verify(SECRET, signed)).toBe(true)
+    // Os arquivos da árvore, o package.json e o vite.config confiáveis; nenhum documento solto.
+    expect(context.written.get('src/main.js')).toBe(PRO_FILES['src/main.js'])
+    expect(context.written.get('index.html')).toBe(PRO_FILES['index.html'])
+    expect(context.written.has('package.json')).toBe(true)
+    expect(context.written.has('vite.config.mjs')).toBe(true)
+    expect(context.written.has('world.html')).toBe(false)
+    expect(JSON.parse(context.written.get('world3d-options.json') ?? '{}')).toMatchObject({
+      mode: 'pro',
+      nonce: NONCE,
+    })
+    // O Vite antes do driver, no contêiner 3D do `/v1/check`.
+    const vite = context.commands.findIndex((command) => command.includes(VITE))
+    const photo = context.commands.indexOf('node /opt/sz-runtime/world3d-map.mjs')
+    expect(vite).toBeGreaterThanOrEqual(0)
+    expect(photo).toBeGreaterThan(vite)
+    expect(context.namespaces).toEqual([context.threeD])
+  })
+
+  test('MP-44: a árvore do Pro que o Vite não compila volta como recusa do mundo; o executor que caiu, como falha', async () => {
+    const refused = await setup({
+      vite: { success: false, stderr: 'error during build: src/main.js (1:4): Unexpected token' },
+    }).call(proBody)
+    expect(refused.status).toBe(422)
+    expect(await refused.json()).toMatchObject({ ok: false, code: 'WORLD_BUILD' })
+    const context = setup({ vite: { success: false, stderr: '' } })
+    const failed = await context.call(proBody)
+    expect(failed.status).toBe(500)
+    expect(context.commands).not.toContain('node /opt/sz-runtime/world3d-map.mjs')
+  })
+
+  test('MP-44: a árvore do Pro fora da régua é recusada antes do contêiner', async () => {
+    const cases: unknown[] = [
+      // Sem o nonce do script da foto em nenhum arquivo.
+      { ...proBody, proBuild: proBuildText({ 'index.html': PRO_FILES['index.html'] }) },
+      // O documento e a árvore juntos.
+      { ...proBody, document: DOCUMENT },
+      // Os caminhos que a rota escreve ou lê, e a saída do Vite.
+      { ...proBody, proBuild: proBuildText({ ...PRO_FILES, 'world3d-result.json': '{}' }) },
+      { ...proBody, proBuild: proBuildText({ ...PRO_FILES, 'world.html': '<p></p>' }) },
+      { ...proBody, proBuild: proBuildText({ ...PRO_FILES, 'dist/index.html': '<p></p>' }) },
+      // Texto que não é a árvore, modelo desconhecido e campo a mais.
+      { ...proBody, proBuild: 'não é json' },
+      { ...proBody, proBuild: JSON.stringify({ templateId: 'outro', files: PRO_FILES }) },
+      { ...proBody, proBuild: proBuildText(PRO_FILES, { extra: true }) },
+      // Material que não confere com o sha256 declarado.
+      {
+        ...proBody,
+        proBuild: proBuildText(PRO_FILES, {
+          binaries: { 'public/studio-assets/a.png': { base64: 'AAAA', sha256: 'c'.repeat(64) } },
+        }),
+      },
+    ]
+    for (const payload of cases) {
+      const context = setup()
+      const response = await context.call(payload)
+      expect(response.status).toBe(400)
+      expect(context.commands).toEqual([])
+    }
+  })
+
   test('relatório quebrado, mapa grande demais ou driver que falhou nunca viram mapa assinado', async () => {
     const huge = {
       ...MAP,
@@ -249,7 +344,7 @@ describe(`POST ${WORLD3D_MAP_ROUTE}`, () => {
 
 describe('régua da foto do mundo', () => {
   test('o pedido só aceita o documento com o nonce do script confiável', () => {
-    expect(parseWorld3dMapRequest(body)).toEqual(body)
+    expect(parseWorld3dMapRequest(body)).toEqual({ kind: 'document', ...body })
     expect(() =>
       parseWorld3dMapRequest({
         ...body,

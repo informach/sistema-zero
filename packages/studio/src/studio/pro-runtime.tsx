@@ -29,6 +29,13 @@ export interface StudioProRuntimeAdapter {
   /** Cotas do compilador remoto; o Studio as impõe antes de persistir/compilar. */
   limits?: StudioProBuildLimits
   prepareDependencies?: PrepareProDependencies
+  /**
+   * MP-44 (31/12/2026): a página não roda o documento da execução leve do Pro (os módulos dele são
+   * `blob:`, e a CSP estrita das páginas da sala, `/sala` e `/jogar/<id>/sala`, não aceita
+   * `blob:` em `script-src`; o quadro `srcdoc` herda a política da página). O jogo vem sempre
+   * deste compilador.
+   */
+  hostedOnly?: boolean
   build(input: StudioProRuntimeBuildInput): Promise<StudioProRuntimeBuildResult>
 }
 
