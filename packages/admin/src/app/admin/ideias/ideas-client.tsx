@@ -10,7 +10,7 @@ import { Button } from '@sistemazero/ui/button'
 import { Card, CardContent } from '@sistemazero/ui/card'
 import { Input } from '@sistemazero/ui/input'
 import { Select } from '@sistemazero/ui/select'
-import { Copy, Plus } from 'lucide-react'
+import { Copy, Info, Plus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { apiGet } from '@/lib/api'
@@ -101,7 +101,7 @@ export function IdeasClient() {
       <AdminHeader
         community="Família"
         title="Ideias para experimentar"
-        description="Organize as sugestões da página Criar. A cada segunda, o destaque muda em cada grupo. Uma ideia nova ganha destaque assim que entra no ar."
+        description="Organize e agende as sugestões que as pessoas encontram em Criar, no Família."
         action={
           <Button onClick={() => open({})}>
             <Plus /> Nova ideia
@@ -124,22 +124,66 @@ export function IdeasClient() {
         <p role="status">Buscando as ideias…</p>
       ) : (
         <>
-          <section aria-label="Destaques da semana" className="grid gap-3 lg:grid-cols-3">
-            {Object.entries(ideaGroups).map(([k, name]) => {
-              const first = active.find((x) => x.grupo === k)
-              return (
-                <Card key={k}>
-                  <CardContent className="space-y-1 pt-5">
-                    <p className="text-xs font-semibold text-muted-foreground">
-                      {name} · Em destaque
-                    </p>
-                    <p className="font-semibold [overflow-wrap:anywhere]">
-                      {first?.titulo ?? 'Sem ideia publicada'}
-                    </p>
-                  </CardContent>
-                </Card>
-              )
-            })}
+          <section aria-labelledby="titulo-destaques" className="space-y-3">
+            <div>
+              <h2 id="titulo-destaques" className="text-lg font-bold">
+                Destaques de cada grupo
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                A ideia mais recente assume o destaque do grupo assim que entra no ar. Quando há
+                outras opções, o destaque muda às segundas, à meia-noite de Brasília.
+              </p>
+            </div>
+            <div className="grid gap-3 lg:grid-cols-3">
+              {Object.entries(ideaGroups).map(([k, name]) => {
+                const first = active.find((x) => x.grupo === k)
+                return (
+                  <Card key={k}>
+                    <CardContent className="space-y-1 pt-5">
+                      <p className="text-xs font-semibold text-muted-foreground">
+                        {name}
+                        {first && ` · ${ideaTools[first.ferramenta]}`}
+                      </p>
+                      <p className="font-semibold [overflow-wrap:anywhere]">
+                        {first?.titulo ?? 'Sem ideia publicada'}
+                      </p>
+                    </CardContent>
+                  </Card>
+                )
+              })}
+            </div>
+            <div className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 text-sm">
+              <Info className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+              <div className="min-w-0 space-y-2">
+                <p>
+                  <strong>A primeira ideia pode variar de pessoa para pessoa.</strong> Por exemplo,
+                  se o desenho em destaque usa o Pinta, quem ainda não tem acesso a ele pode ver
+                  primeiro uma ideia de música no Sonora.
+                </p>
+                <details>
+                  <summary className="cursor-pointer font-semibold text-primary">
+                    Como o Família escolhe por onde começar?
+                  </summary>
+                  <ol className="mt-2 list-decimal space-y-2 pl-5">
+                    <li>Quem abre um link de uma ideia disponível vai direto para ela.</li>
+                    <li>
+                      Para quem só tem acesso às ferramentas livres, o Família procura primeiro uma
+                      ideia ligada a um curso que a pessoa já tem. Se não encontrar, procura uma
+                      ideia de uma ferramenta que ela pode usar.
+                    </li>
+                    <li>
+                      Nos demais casos, quem acompanha uma criança começa em “Para fazer juntos”.
+                      Quem usa o Família por conta própria começa em “Para mim”. Se o grupo estiver
+                      vazio, aparece outra ideia disponível.
+                    </li>
+                  </ol>
+                  <p className="mt-2">
+                    As outras sugestões continuam disponíveis. A pessoa pode trocar de grupo ou
+                    tocar em “Outra ideia” quando houver mais de uma opção.
+                  </p>
+                </details>
+              </div>
+            </div>
           </section>
           <Card>
             <CardContent className="space-y-4 pt-5">
@@ -176,8 +220,7 @@ export function IdeasClient() {
                 </Select>
               </div>
               <p className="text-sm text-muted-foreground">
-                Horário de Brasília. Quem chega por uma aula pode ver primeiro a ideia ligada ao
-                curso.
+                Datas e horários de publicação seguem o horário de Brasília.
               </p>
               {!list.length && <p>Nenhuma ideia encontrada.</p>}
               <ul className="divide-y">

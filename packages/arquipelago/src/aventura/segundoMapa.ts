@@ -579,14 +579,14 @@ export function abrirSegundoMapa({
   ) {
     localSolar = sala
     if (!livreParaJogar || ativo || area >= 0 || leitura) {
-      dica.hidden = true
+      if (!dica.hidden) dica.hidden = true
       return
     }
     if (caminhada !== null) {
       const passo = salasDoSol[caminhada]!
       const chegou = sala === passo.sala
       const chave = 'castelo-' + caminhada + sala
-      dica.hidden = false
+      if (dica.hidden) dica.hidden = false
       if (chave !== perto) {
         perto = chave
         atualizarTrecho(
@@ -598,7 +598,7 @@ export function abrirSegundoMapa({
       return
     }
     if (torre) {
-      dica.hidden = true
+      if (!dica.hidden) dica.hidden = true
       return
     }
     const eco = marcas.findIndex(
@@ -606,7 +606,7 @@ export function abrirSegundoMapa({
     )
     if (eco !== -1) {
       const chave = 'eco' + eco
-      dica.hidden = false
+      if (dica.hidden) dica.hidden = false
       if (chave !== perto) {
         perto = chave
         atualizarTrecho(
@@ -621,7 +621,7 @@ export function abrirSegundoMapa({
       return
     }
     if (Math.hypot(u.x - 13, u.z - 32.8) < 8.8) {
-      dica.hidden = false
+      if (dica.hidden) dica.hidden = false
       if (perto !== 'praca') {
         perto = 'praca'
         atualizarTrecho(
@@ -648,7 +648,8 @@ export function abrirSegundoMapa({
     if (porLocal) j = vinculo
     const dobra = (local === '1:2' || local === '1:9') && !!pagina(0).atual && liberado(1)
     const chave = local + '/' + j + '/' + porLocal + dobra
-    dica.hidden = j < 0 && !casa && !dobra
+    const ocultar = j < 0 && !casa && !dobra
+    if (dica.hidden !== ocultar) dica.hidden = ocultar
     if (chave !== perto) {
       perto = chave
       localDeEntrada = local

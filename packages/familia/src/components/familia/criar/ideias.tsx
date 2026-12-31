@@ -3,7 +3,7 @@
 import { type ActiveIdea, ideaArt, ideaGroups } from '@sistemazero/core/creation-ideas'
 import { ArrowRight, RotateCcw } from 'lucide-react'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { conviteHref } from '@/lib/convite-comunidade'
 import { type CriarDados, FERRAMENTA } from '@/lib/criar'
 import { titulosCurtos } from '@/lib/entrada-curso'
@@ -25,6 +25,7 @@ export function Ideias({
   comCriancas: boolean
   avulso: boolean
 }) {
+  const formId = useId()
   const [selected, escolher] = useState<string | null>(null)
   if (!acervo)
     return (
@@ -67,7 +68,11 @@ export function Ideias({
         <h2 id="titulo-ideias" className="sz-h2">
           Ideias para experimentar
         </h2>
-        <div
+        {/* Antes da hidratação, cada botão abre a mesma ideia pelo link que a página já aceita. */}
+        <form
+          id={formId}
+          action="/criar#ideias"
+          method="get"
           role="group"
           aria-label="Escolha uma intenção"
           className="inline-flex max-w-full items-stretch rounded-3xl border border-border bg-card p-1 max-sm:w-full"
@@ -75,18 +80,20 @@ export function Ideias({
           {grupos.map(([grupo, nome]) => (
             <button
               key={nome}
-              type="button"
+              type="submit"
+              name="ideia"
+              value={grupo === padrao.grupo ? padrao.id : preferida(grupo)!.id}
               className="min-h-11 min-w-0 flex-auto rounded-3xl px-1.5 font-extrabold text-[0.87rem] leading-tight hover:bg-muted aria-pressed:bg-foreground aria-pressed:text-background sm:px-4"
               aria-pressed={grupo === ideia.grupo}
-              onClick={() => {
-                if (grupo !== ideia.grupo)
-                  escolher(grupo === padrao.grupo ? padrao.id : preferida(grupo)!.id)
+              onClick={(event) => {
+                event.preventDefault()
+                if (grupo !== ideia.grupo) escolher(event.currentTarget.value)
               }}
             >
               {nome}
             </button>
           ))}
-        </div>
+        </form>
       </div>
       {inicial && !linked ? (
         <p role="status">Essa ideia não está mais disponível. Que tal experimentar outra?</p>
@@ -112,6 +119,7 @@ export function Ideias({
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
             <Janela
               key={escolha}
+              imediata
               titulo={ideia.titulo}
               classe="sz-btn min-h-11 max-sm:w-full"
               botao={
@@ -153,8 +161,14 @@ export function Ideias({
             </Janela>
             {lista.length > 1 ? (
               <button
-                type="button"
-                onClick={() => escolher(lista[(pos + 1) % lista.length]!.id)}
+                type="submit"
+                form={formId}
+                name="ideia"
+                value={lista[(pos + 1) % lista.length]!.id}
+                onClick={(event) => {
+                  event.preventDefault()
+                  escolher(event.currentTarget.value)
+                }}
                 className="sz-link inline-flex min-h-11 items-center justify-center gap-2 text-[0.9rem] max-sm:w-full"
               >
                 <RotateCcw aria-hidden size={17} />

@@ -8,10 +8,15 @@ export function relogio() {
   let saldo = 0,
     anterior: number | null = null
   return {
+    get geracao() {
+      return epoca
+    },
+    pausas: 0,
     perdidos: 0,
     segundosCortados: 0,
     tick: 0,
     pausar() {
+      if (anterior !== null || saldo > 0) this.pausas++
       epoca++
       saldo = 0
       anterior = null
@@ -25,17 +30,21 @@ export function relogio() {
       this.segundosCortados += tempo - aceito
       return aceito
     },
-    avancar(dt: number, simular: (dt: number) => void) {
+    avancar(dt: number, simular: (dt: number) => void, preparar?: () => void) {
       saldo += dt
       const n = Math.floor((saldo + 1e-10) / passo)
       saldo = Math.max(0, saldo - n * passo)
       const geracao = epoca
-      this.perdidos += Math.max(0, n - maximo)
+      // Uma ação pode abrir um diálogo ou teleportar. Só contar um passo
+      // quando ele realmente começar, depois de validar a geração.
       for (let i = 0; i < Math.min(maximo, n); i++) {
-        if (geracao !== epoca) break
+        preparar?.()
+        if (geracao !== epoca) return 0
         this.tick++
         simular(passo)
+        if (geracao !== epoca) return 0
       }
+      this.perdidos += Math.max(0, n - maximo)
       return saldo / passo
     },
   }
@@ -85,6 +94,10 @@ export function poseVisual() {
     },
   }
 }
+export interface AmostraDeControle {
+  axes: readonly number[]
+  buttons: readonly { pressed: boolean }[]
+}
 // A borda do botão não depende de quantos passos físicos cabem no quadro.
 export function controleAnalogico() {
   let a = false,
@@ -95,7 +108,7 @@ export function controleAnalogico() {
     giro: 0,
     pulo: false,
     acao: false,
-    atualizar(pad?: Pick<Gamepad, 'axes' | 'buttons'> | null) {
+    atualizar(pad?: AmostraDeControle | null) {
       const x = pad?.axes[0] || 0,
         y = pad?.axes[1] || 0,
         r = Math.hypot(x, y)

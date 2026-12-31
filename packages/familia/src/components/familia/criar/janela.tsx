@@ -1,15 +1,17 @@
 'use client'
 
 import { X } from 'lucide-react'
-import { type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, useId, useRef, useState } from 'react'
 
-/** Uma única superfície para exemplos, passo a passo e listas. Só monta o conteúdo ao abrir. */
+/** Exemplos e listas montam sob demanda. Um roteiro curto pode vir no HTML e abrir
+ * pelo navegador mesmo enquanto o JavaScript da página está chegando. */
 export function Janela({
   titulo,
   rotulo,
   botao,
   classe,
   ampla = false,
+  imediata = false,
   children,
 }: {
   titulo: string
@@ -17,8 +19,11 @@ export function Janela({
   botao: ReactNode
   classe: string
   ampla?: boolean
+  imediata?: boolean
   children: ReactNode
 }) {
+  const id = useId()
+  const alvo = imediata ? id : undefined
   const ref = useRef<HTMLDialogElement>(null)
   const [aberta, mostrar] = useState(false)
   return (
@@ -28,15 +33,29 @@ export function Janela({
         aria-haspopup="dialog"
         aria-label={rotulo}
         className={classe}
-        onClick={() => {
-          mostrar(true)
-          ref.current?.showModal()
-          ref.current?.scrollTo?.(0, 0)
+        popoverTarget={alvo}
+        popoverTargetAction={imediata ? 'show' : undefined}
+        onClick={(event) => {
+          // Depois da hidratação, o diálogo modal cuida do foco e da tecla Escape.
+          event.preventDefault()
+          const janela = ref.current
+          if (!janela || janela.open) return
+          if (
+            imediata &&
+            typeof janela.showPopover === 'function' &&
+            janela.matches(':popover-open')
+          )
+            return
+          if (!imediata) mostrar(true)
+          janela.showModal()
+          janela.scrollTo?.(0, 0)
         }}
       >
         {botao}
       </button>
       <dialog
+        id={alvo}
+        popover={imediata ? 'auto' : undefined}
         aria-label={titulo}
         ref={ref}
         onClose={() => mostrar(false)}
@@ -48,12 +67,19 @@ export function Janela({
             type="button"
             aria-label="Fechar"
             className="grid size-11 shrink-0 place-items-center rounded-full bg-muted hover:text-(--link)"
-            onClick={() => ref.current?.close()}
+            popoverTarget={alvo}
+            popoverTargetAction={imediata ? 'hide' : undefined}
+            onClick={(event) => {
+              // Se já estava aberto antes de hidratar, o navegador continua cuidando do fechamento.
+              if (imediata && !ref.current?.open) return
+              event.preventDefault()
+              ref.current?.close()
+            }}
           >
             <X aria-hidden />
           </button>
         </div>
-        {aberta ? children : null}
+        {imediata || aberta ? children : null}
       </dialog>
     </>
   )

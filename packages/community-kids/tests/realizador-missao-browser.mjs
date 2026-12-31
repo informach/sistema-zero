@@ -8,6 +8,7 @@ for (const arquivo of [
   'bibliotecas/computacao-realizador-intermediario.json',
   'bibliotecas/matematica-realizador-intermediario.json',
   'cursos/computacao/aula-1.manifesto.json',
+  'cursos/computacao/aula-8.manifesto.json',
 ]) {
   const url = new URL(
     '../../../docs/aulas-interativas/realizador/simuladores/' + arquivo,
@@ -42,6 +43,30 @@ await runKidsComponentBrowser(
       await page.locator('.kz-suite-window').first().waitFor()
     }
     const passos = async () => JSON.parse(await page.locator('[data-jogada]').textContent())
+    // A missão de pesquisa abre a Planilha guiada automaticamente.
+    await page.goto(origin + '/?aula#rl-0-8-3')
+    await botao('Abrir Planilha').click()
+    await page.locator('.kz-suite-window').first().waitFor()
+    const celula = (id) => page.locator(`[data-id="${id}"]`)
+    assert.equal(await celula('A1').textContent(), '2')
+    assert.equal(await celula('A12').textContent(), '17')
+    for (const [id, valor] of [
+      ['A1', '12'],
+      ['B1', '=SOMA(A1:A2)'],
+    ]) {
+      await celula(id).click()
+      await page.keyboard.type(valor)
+      await page.keyboard.press('Enter')
+    }
+    assert.equal(await celula('B1').textContent(), '17')
+    await botao('Etapas da missão').click()
+    assert.equal(await page.getByLabel('Célula A1', { exact: true }).inputValue(), '12')
+    await page.getByLabel('Célula A2', { exact: true }).fill('7')
+    await botao('Abrir Planilha').click()
+    await celula('A2').waitFor()
+    assert.equal(await celula('A2').textContent(), '7')
+    assert.equal(await celula('B1').textContent(), '19')
+    assert.deepEqual(await passos(), [])
     await abrir('lab-1-1-2-1', 'Planilha')
     await page.locator('[data-id="B2"]').click()
     await page.keyboard.type('5')
