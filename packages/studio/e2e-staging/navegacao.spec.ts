@@ -190,7 +190,7 @@ async function entrarPeloLink(p: Page, site: string) {
   })
 }
 async function quadro(p: Page, app: App, onde: string) {
-  const el = p.locator(boards[app] + ':visible').first()
+  const el = p.locator(boards[app] + ':not([inert] *):not([data-demonstracao] *):visible').first()
   await el.waitFor({ timeout: 9500 })
   await p.evaluate(() => document.fonts.ready)
   const dados = await el.evaluate((e) => {
@@ -243,9 +243,10 @@ async function quadro(p: Page, app: App, onde: string) {
   registrar(onde, { app, ...dados })
   const tela = p.viewportSize()
   if (tela) {
+    let problema = false
     for (const largura of [390, 320]) {
       await p.setViewportSize({ width: largura, height: 844 })
-      await p.waitForTimeout(350)
+      await p.waitForTimeout(700)
       const compacto = await el
         .evaluate((e) => {
           const menu = document.querySelector('.kz-missao-momentos')
@@ -267,6 +268,11 @@ async function quadro(p: Page, app: App, onde: string) {
           const pv = e.closest('.kz-programa__dentro')
           return {
             min,
+            larguraApp: e.getBoundingClientRect().width,
+            escala: e.getBoundingClientRect().width / e.offsetWidth,
+            botoes: e.querySelectorAll('button.kz-dig-tecla:enabled').length,
+            previa: !!e.closest('.kz-telinha'),
+            palco: !!e.closest('.kz-jogo'),
             corte: pv ? Math.max(0, pv.scrollWidth - pv.clientWidth) : 0,
             excesso: Math.max(
               0,
@@ -287,11 +293,11 @@ async function quadro(p: Page, app: App, onde: string) {
         compacto.menu > 0 ||
         compacto.teclas.some((n) => n > 1)
       ) {
-        await p.setViewportSize(tela)
-        throw Error()
+        problema = true
       }
     }
     await p.setViewportSize(tela)
+    if (problema) throw Error()
     if (
       app === 'empreendedorismo' &&
       onde === 'computador' &&
@@ -429,9 +435,37 @@ async function trilha(p: Page, app: App, permitida: boolean) {
 }
 async function abrirJogo(p: Page, app: App, nome: string) {
   const comecar = p
-    .getByRole('button', { name: /^(Começar|Continuar de onde parei|Continuar)$/ })
+    .getByRole('button', {
+      name: /^(Vamos!|Continuar o jogo|Jogar de novo|Começar|Continuar de onde parei|Continuar)$/,
+    })
     .first()
-  if (await comecar.isVisible()) await comecar.click()
+  const jogo = p.locator(boards[app] + ':not([inert] *):not([data-demonstracao] *):visible').first()
+  await comecar.or(jogo).first().waitFor({ timeout: 12000 })
+  if (await comecar.isVisible()) {
+    const tamanho = p.viewportSize()!
+    const previa = p.locator('[data-demonstracao] [inert] ' + boards[app]).first()
+    if (await previa.isVisible()) {
+      await p.setViewportSize({ width: 390, height: 844 })
+      await p.waitForTimeout(550)
+      registrar('exemplo sem interação', {
+        app,
+        nome,
+        min: await previa.evaluate((e) =>
+          Math.min(
+            1000,
+            ...[...e.querySelectorAll('.kz-dig-tecla')]
+              .filter((t) => t.getBoundingClientRect().width)
+              .map((t) => t.getBoundingClientRect().width),
+          ),
+        ),
+      })
+      await p.setViewportSize(tamanho)
+    }
+    await comecar.click()
+  }
+  await jogo.waitFor({ timeout: 15000 })
+  if (app === 'digitacao')
+    await jogo.locator('button.kz-dig-tecla:enabled').first().click({ trial: true, timeout: 7000 })
   await quadro(p, app, nome)
 }
 async function conferirAcervo(p: Page, crianca: string, tudo: boolean) {
