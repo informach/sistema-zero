@@ -1,17 +1,10 @@
-import R from '@dimforge/rapier3d-compat'
 import * as T from 'three'
 import { perfilDoAparelho } from '../../sistemas/qualidade'
 import {
   centroDoRio,
-  dentroDaBoia,
-  LAGO,
-  MAR,
   margemDoLago,
-  NIVEL_PARQUE,
   nivel,
   noLaguinho,
-  nomes,
-  passeio,
   praia,
   rio,
   sobrePassarela,
@@ -19,37 +12,28 @@ import {
 } from '../aguas'
 import { efeitosLocais } from '../apresentacao/audio'
 import { enquadrar } from '../apresentacao/camera'
-import { atoresDaMissao } from '../apresentacao/capi'
 import { instancias } from '../apresentacao/instancias'
 import { marcadores } from '../apresentacao/marcadores'
-import { poseDoAvatar } from '../apresentacao/pose'
 import { cadenciaDeDesenho } from '../apresentacao/quadro'
-import { criarRenderizador, observarContexto } from '../apresentacao/renderizador'
 import { controleVisual, perfisGraficos as perfis } from '../apresentacao/resolucao'
 import type { vestirReserva } from '../avatar'
-import { construirParque } from '../brinquedos'
-import { criarCanoa } from '../canoa'
 import celebrando from '../celebrating.webp'
-import { montarSinais } from '../cenariosSinais'
 import type { Construcao } from '../construcao/casa'
-import { consolidate, montarCasa } from '../construcao/casa'
+import { montarCasa } from '../construcao/casa'
 import { criarEditor } from '../construcao/editor'
 import { validacaoDoLote } from '../construcao/validar'
-import { acessoMovel, apoioMovel, bracoCamera, camada, grupo as grupos } from '../contato'
+import { apoioMovel, camada, grupo as grupos } from '../contato'
 import type * as C from '../contratos'
-import { cuidar, folego, lanche, motivos, moveis } from '../cuidados'
-import { distribuir } from '../estufaCasa'
-import { avaliarRota, propostas } from '../faixas'
+import { lanche } from '../cuidados'
+import { propostas } from '../faixas'
 import { teclado } from '../fisica/comandos'
 import { criarMovimento, locomover } from '../fisica/locomocao'
-import { MundoDasIlhas } from '../fisica/mundo'
 import { navegacao } from '../fisica/navegacao'
 import feliz from '../happy.webp'
 import { historia } from '../historia'
 import glyphs from '../icones.json'
-import { destino, gems, sites } from '../ilhas/geografia'
+import { sites } from '../ilhas/geografia'
 import type { Patamar } from '../ilhas/montagem'
-import { montarIlha } from '../ilhas/montagem'
 import { objetosDaIlha } from '../ilhas/objetos'
 import { relevoDasIlhas } from '../ilhas/relevo'
 import { sorteio } from '../ilhas/sementes'
@@ -58,45 +42,20 @@ import { receptorDoEditor } from '../interface/acaoEditor'
 import { acaoLocal, encaminhar } from '../interface/acoes'
 import { atualizarTrecho } from '../interface/conteudo'
 import { continuar, criarDespacho, focoDeTeclado, restaurarFoco } from '../interface/despacho'
-import { mostrarDialogo } from '../interface/dialogos'
-import { acionarBotao, interpretar, receptorDeEntrada } from '../interface/entrada'
-import { desenharAtlas } from '../interface/mapa'
-import { exibirMissao } from '../interface/missao'
-import { atualizarPainel } from '../interface/painel'
-import { ligarPonteiros } from '../interface/ponteiros'
+import { acionarBotao, receptorDeEntrada } from '../interface/entrada'
 import type { montarTela } from '../interface/tela'
-import {
-  abrirLivro,
-  animais as animal,
-  convidar,
-  convites,
-  cultivar,
-  esconderijos,
-  filaDeConvidados,
-  locaisDosBichos,
-  paginas,
-  percursos,
-  plantas,
-  ponteAberta,
-  tarefa,
-} from '../jornada'
-import type { carregarLumis } from '../lumisDaPraca'
+import { abrirLivro, animais as animal, locaisDosBichos, ponteAberta } from '../jornada'
 import * as A from '../motor'
-import { apresentarPasseio } from '../parque/apresentar'
-import { embarqueProximo, noParque } from '../parque/exploracao'
-import { salas } from '../parque/paineis'
-import { abrirVisita } from '../parque/visita'
-import { atracoes, pontoDeVisita } from '../passeios'
-import { montarRecantos } from '../recantos'
-import type { carregarAcervo } from '../recursos/acervo'
+import { atracoes } from '../passeios'
 import { pincel2D } from '../recursos/canvas'
 import { liberarCena } from '../recursosDaCena'
-import { faseCapi } from '../regras/atividades'
-import { abrirSegundoMapa } from '../segundoMapa'
 import type { PerfilAventura } from '../sessao'
 import { controleAnalogico, poseVisual, relogio } from '../simulacao'
 import { abrirSinais, lugares } from '../sinais'
-import { montarAgua } from '../superficie'
+import { prepararCuidados } from './cuidados'
+import { prepararDescobertas } from './descobertas'
+import { prepararEntrada } from './entrada'
+import { prepararCena } from './escala-e-cena'
 import {
   AtracoesDaSessao,
   CicloDeQuadros,
@@ -111,8 +70,17 @@ import {
   IndicadoresLocais,
   RotinaDoJogador,
 } from './estado-do-jogador'
+import { abs, atan2, clamp, cos, hypot, max, min, mix, PI, sin, smooth } from './matematica'
+import { prepararMissao } from './missao'
+import { prepararMontagem } from './montar'
+import { prepararCaminhos } from './navegar'
+import { prepararPaineis } from './paineis'
+import { prepararPasseios } from './passeio'
 import { criarPasso } from './passo'
 import { gravacaoDaAventura, restaurarProgresso } from './progresso'
+import { prepararProximidade } from './proximidade'
+import { prepararRetomada } from './retomada'
+import { prepararTrilha } from './trilha'
 
 const url = (path: string) => new URL(path, import.meta.url).href
 const raw = { happy: url(feliz), celebrating: url(celebrando) }
@@ -135,15 +103,6 @@ export function prepararExecucao(
   const comandos = new ComandosDaTela()
   const proposta = propostas[faixa],
     band = proposta.tamanho
-  const V = T.Vector3,
-    { sin, cos, PI, hypot, max, min, abs, atan2 } = Math,
-    TAU = PI * 2,
-    clamp = (v: number, l: number, h: number) => max(l, min(h, v)),
-    mix = (a: number, b: number, t: number) => a + (b - a) * t,
-    smooth = (t: number) => {
-      const n = clamp(t, 0, 1)
-      return n * n * (3 - 2 * n)
-    }
   const flats: Patamar[] = []
   const { between: brilho } = sorteio('luzes')
 
@@ -284,105 +243,6 @@ export function prepararExecucao(
     )
   const ambiente = new T.HemisphereLight(0xfffbf9, 0xffe7de, 1.54)
   const visibilidade = instancias({ batch, files, common, scene, lotX, lotZ, island, mix, perfis })
-  function setup() {
-    visao.renderer = criarRenderizador($('#view'), limite())
-    scene.background = fundoDaCena
-    scene.fog = nevoa
-    scene.add(ambiente)
-    visao.sun = new T.DirectionalLight(0xfff4d5, 2.28)
-    visao.sun.castShadow = true
-    visao.sun.shadow.mapSize.set(1024, 1024)
-    Object.assign(visao.sun.shadow.camera, {
-      left: -26,
-      right: 26,
-      top: 26,
-      bottom: -26,
-      near: 0.5,
-      far: 122,
-    })
-    visao.sun.shadow.camera.updateProjectionMatrix()
-    visao.sun.shadow.normalBias = 0.034
-    visao.sun.shadow.bias = -0.00026
-    visao.sun.shadow.radius = 2
-    scene.add(visao.sun, visao.sun.target)
-    visao.sky = mesh(
-      new T.SphereGeometry(362, 36, 24),
-      new T.ShaderMaterial({
-        side: T.BackSide,
-        depthWrite: false,
-        vertexShader:
-          'varying vec3 w;void main(){w=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-        fragmentShader:
-          'varying vec3 w;void main(){float h=normalize(w).y;gl_FragColor=vec4(mix(vec3(.83,.958,1.),vec3(.19,.704,.994),smoothstep(-.08,.42,h)),1.);}',
-      }),
-      0,
-      0,
-      0,
-    )
-    visao.sky.castShadow = false
-    const clouds = new T.InstancedMesh(
-      new T.SphereGeometry(1, 9, 7),
-      new T.MeshBasicMaterial({ color: 0xfffcf4, fog: false }),
-      120,
-    )
-    visao.sky.add(clouds)
-    const mtx = new T.Object3D()
-    const { between } = sorteio('ceu')
-    for (let k = 0; k < 24; k++) {
-      const a = (k * TAU) / 24,
-        y = between(24, 84)
-      for (let j = 0; j < 5; j++) {
-        const s = between(5, 12)
-        mtx.position.set(
-          cos(a) * 235 + between(-16, 16),
-          y + s * 0.34,
-          sin(a) * 235 + between(-13, 13),
-        )
-        mtx.rotation.set(0, 0, 0)
-        mtx.scale.set(s * 1.8, s * 0.85, s * 1.5)
-        mtx.updateMatrix()
-        clouds.setMatrixAt(k * 5 + j, mtx.matrix)
-      }
-    }
-    colisao.world = new MundoDasIlhas()
-    ;({ controller: colisao.controller, body: colisao.body } = colisao.world.criarAvatar())
-    colisao.braco = bracoCamera(R, colisao.world, colisao.body)
-    const texture = document.createElement('canvas')
-    texture.width = texture.height = 128
-    const pen = pincel2D(texture),
-      gradient = pen.createRadialGradient(64, 64, 0, 64, 64, 64)
-    gradient.addColorStop(0, '#562d12a6')
-    gradient.addColorStop(0.54, '#47281866')
-    gradient.addColorStop(1, '#48200200')
-    pen.fillStyle = gradient
-    pen.fillRect(0, 0, 128, 128)
-    visao.shadow = mesh(
-      new T.PlaneGeometry(1.58, 1.18),
-      new T.MeshBasicMaterial({
-        map: new T.CanvasTexture(texture),
-        transparent: true,
-        depthWrite: false,
-      }),
-      0,
-      0,
-      0,
-    )
-    visao.shadow.castShadow = false
-    visao.shadow.rotation.x = -PI / 2
-    if (!visao.personalizado) throw Error('Avatar indisponível')
-    visao.hero = visao.personalizado.grupo
-    scene.add(visao.hero)
-    visao.capi = actor('capi', 1.67)
-    visao.pup = actor('dog', 0.8)
-    trilha.apresentarMissao = atoresDaMissao(
-      visao.capi,
-      visao.pup,
-      files.capi!.d[1]!,
-      files.dog!.d[1]!,
-      land,
-      stepAnim,
-    )
-  }
 
   function onDeck(x: number, z: number) {
     return ponteAberta(g) && z < bz && z > ez && abs(x) <= 2.17
@@ -390,119 +250,6 @@ export function prepararExecucao(
   function dry(x: number, z: number) {
     if (z < bz && z > ez && abs(x) < 2.61 && ponteAberta(g)) return onDeck(x, z)
     return land(x, z) > nivel(x, z) + 0.16
-  }
-  function permitido(x: number, z: number) {
-    if (z < bz && z > ez && abs(x) < 2.61) return onDeck(x, z) && user.y > 1
-    return dentroDaBoia(x, z, island()) || onDeck(x, z)
-  }
-  function irDireto(x: number, z: number) {
-    mov.goal = { path: [{ x, z }], best: Infinity, stall: 0 }
-    marcarDestino(x, z)
-    visao.camDirty = true
-  }
-
-  function safeLanding() {
-    const remota = !ponteAberta(g) && island()
-    const p = navegante.chegada(
-      remota ? 11 : user.x,
-      remota ? 30 : user.z,
-      (z) => ponteAberta(g) || !island(z),
-    )
-    if (!p) {
-      toast('Procure um ponto livre no mapa.')
-      return
-    }
-    if (p.x !== user.x || p.z !== user.z) place(p.x, p.z, remota ? 0.18 : mov.yaw)
-  }
-  function pointWalk() {
-    if (atividade.naTorre) {
-      const ponto = caster.ray.intersectPlane(
-        new T.Plane(new V(0, 1, 0), -lugaresDaIlha.parque.piso - 9.06),
-        new V(),
-      )
-      if (ponto)
-        mov.goal = {
-          path: [{ x: clamp(ponto.x, 100.6, 123.4), z: clamp(ponto.z, -109.88, -106.12) }],
-          best: Infinity,
-          stall: 0,
-        }
-      return
-    }
-    let a = caster.intersectObjects(visao.ground, false).find((r) => r.point.y > 0.1)?.point
-    if (noParque(user.x, user.z)) {
-      const p = lugaresDaIlha.parque.apontar(caster)
-      if (
-        p &&
-        noParque(p.x, p.z) &&
-        hypot(p.x - user.x, p.z - user.z) < 14 &&
-        (!a || p.distanceTo(cam.position) < a.distanceTo(cam.position))
-      )
-        return irDireto(p.x, p.z)
-      if (a && noParque(a.x, a.z) && hypot(a.x - user.x, a.z - user.z) < 10 && dry(a.x, a.z))
-        return irDireto(a.x, a.z)
-    }
-    if (ponteAberta(g)) {
-      const slope = (bridge.origem.y - bridge.destino.y) / (bz - ez)
-      const q = caster.ray.intersectPlane(
-        new T.Plane(new V(0, 1, -slope), slope * bz - bridge.origem.y - 0.09),
-        new V(),
-      )
-      if (q && onDeck(q.x, q.z) && (!a || q.distanceTo(cam.position) < a.distanceTo(cam.position)))
-        a = q
-    }
-    if (user.y > 3.5) {
-      const p = caster.ray.intersectPlane(new T.Plane(new V(0, 1, 0), -rio.altura), new V())
-      if (
-        p &&
-        sobrePassarela(p.x, p.z) &&
-        (!a || p.distanceTo(cam.position) < a.distanceTo(cam.position))
-      )
-        return routeTo(p.x, p.z)
-    }
-    for (const altura of [NIVEL_PARQUE, LAGO, MAR]) {
-      const p = caster.ray.intersectPlane(new T.Plane(new V(0, 1, 0), -altura), new V())
-      if (
-        p &&
-        nivel(p.x, p.z) === altura &&
-        land(p.x, p.z) < altura &&
-        permitido(p.x, p.z) &&
-        (!a || p.distanceTo(cam.position) < a.distanceTo(cam.position)) &&
-        hypot(p.x - user.x, p.z - user.z) < 65
-      )
-        return irDireto(p.x, p.z)
-    }
-    if (mov.molhado && a && permitido(a.x, a.z) && hypot(a.x - user.x, a.z - user.z) < 65)
-      return irDireto(a.x, a.z)
-    if (!a || !dry(a.x, a.z)) {
-      mov.goal = null
-      visao.camDirty = true
-      return toast('Toque perto de você para andar ou nadar.')
-    }
-    routeTo(a.x, a.z)
-  }
-  function routeTo(x: number, z: number) {
-    mov.goal = null
-    visao.camDirty = true
-    mov.goal = navegante.rota(user, x, z, toast) ?? null
-    if (mov.goal?.x !== undefined && mov.goal.z !== undefined) marcarDestino(mov.goal.x, mov.goal.z)
-  }
-  function marcarDestino(x: number, z: number) {
-    if (!visao.beacon) {
-      visao.beacon = mesh(
-        new T.RingGeometry(0.38, 0.59, 40),
-        new T.MeshBasicMaterial({ color: 0xffdc32, side: T.DoubleSide }),
-        0,
-        0,
-        0,
-      )
-      visao.beacon.rotation.x = -PI / 2
-      visao.beacon.castShadow = false
-    }
-    visao.beacon.position.set(
-      x,
-      (user.y > 3.5 && sobrePassarela(x, z) ? rio.altura : max(nivel(x, z), terrain(x, z))) + 0.18,
-      z,
-    )
   }
 
   // Construção e colisões dos dois lotes
@@ -563,149 +310,6 @@ export function prepararExecucao(
     descobertas.emPista < 0
   const correr = () =>
     opts.fast && (!livre() || !mov.onGround || (rotina.cuidados.fome > 20 && !rotina.ritmo.pausa))
-  function cultivarEmCasa(id: string, v = '') {
-    if (rotina.uso?.vaso === undefined) return
-    const i = island(),
-      casa = buildings[i]!.vasos,
-      n = casa.locais.length
-    if (id === 'vaso-sair') return click('levantar')
-    const sel = id === 'vaso-anterior' ? -1 : id === 'vaso-proximo' ? 1 : 0
-    if (sel) {
-      casa.animar(ciclo.time, null, true)
-      usarMovel(casa.locais[(rotina.uso.vaso + n + sel) % n]!.idx)
-    } else {
-      const antes = g.mapa,
-        antiga = livro.colheitas,
-        lotes: [number[], number[]] = structuredClone(antes?.vasos ?? [[], []])
-      const r = distribuir(
-        lotes[i],
-        rotina.uso.vaso,
-        id.slice(5),
-        +v,
-        n,
-        antiga,
-        rotina.cuidados.diversao > 20,
-      )
-      if (!r) return
-      lotes[i] = r.vasos
-      g.mapa = { paginas: [], ...antes, vasos: lotes }
-      livro.colheitas = r.cesta
-      if (!save()) {
-        g.mapa = antes
-        livro.colheitas = antiga
-        return
-      }
-      casa.atualizar(r.vasos)
-      rotina.uso.texto = r.texto
-      rotina.uso.molhados = r.molhados
-      rotina.uso.fim = ciclo.time + 2
-      if (id === 'vaso-colher') void perfil.confirmar()
-      renderHUD()
-    }
-    const painel = $('#dial')
-    ;(
-      painel.querySelector<HTMLElement>('[data-id="' + id + '"]') ??
-      painel.querySelector<HTMLElement>(
-        '[data-id="vaso-regar"],[data-id="vaso-colher"],[data-id^="vaso-semear"]',
-      )
-    )?.focus({ preventScroll: true })
-  }
-  function usarMovel(indice: number) {
-    const i = island(),
-      decor = g.houses[i].decor[indice]
-    if (!livre() || !pertoDaCasa() || !decor) return
-    const interacao = moveis[decor[0]]
-    if (!interacao) return
-    const [id, x, z, dir] = decor,
-      [acao, jeito, h, frente] = interacao,
-      a = (dir * PI) / 2
-    mov.goal = null
-    entradas.limpar()
-    comandos.joy = [0, 0]
-    mov.tapJump = false
-    mov.velocity = { x: 0, z: 0 }
-    rotina.uso = {
-      id,
-      acao,
-      jeito,
-      a,
-      x: lotX + x + sin(a) * frente,
-      y: buildings[i]!.group.position.y + 0.08 + h,
-      z: lotZ(i) + z + cos(a) * frente,
-    }
-    if (id === 'pot')
-      Object.assign(rotina.uso, {
-        vaso: buildings[i]!.vasos.locais.findIndex((o) => o.idx === indice),
-      })
-    if (jeito === 'comer') {
-      rotina.cuidados = lanche(rotina.cuidados, true)
-      if (id === 'desk') {
-        visao.frutaNaMesa ??= shape('berry', 0, 0, 0, 0.38)
-        visao.frutaNaMesa.position.set(lotX + x, rotina.uso.y + 1.39, lotZ(i) + z)
-        visao.frutaNaMesa.visible = true
-      }
-    }
-    save()
-    renderHUD()
-  }
-  function atualizarCuidados(dt: number) {
-    if (
-      !rotina.uso &&
-      !atividade.ride &&
-      !mov.salto &&
-      !mov.goal &&
-      !comandos.joy[0] &&
-      !comandos.joy[1] &&
-      !entradas.mantida &&
-      ciclo.time - rotina.ultimaAcao > 45
-    )
-      return
-    const antes = motivos(rotina.cuidados, rotina.ritmo.pausa),
-      estavaEmPausa = rotina.ritmo.pausa > 0
-    const correndo =
-      livre() && !rotina.uso && correr() && hypot(mov.velocity.x, mov.velocity.z) > 1.5
-    rotina.ritmo = folego(rotina.cuidados, rotina.ritmo, dt, correndo)
-    rotina.cuidados = cuidar(
-      rotina.cuidados,
-      dt,
-      rotina.uso?.jeito,
-      correndo,
-      !!(
-        atividade.ride?.atracao ||
-        mov.salto ||
-        editor.editing ||
-        lugaresDaIlha.projetos?.ocupado ||
-        indicadores.challenge
-      ),
-    )
-    rotina.tempoCuidado += dt
-    if (
-      rotina.tempoCuidado >= 25 &&
-      !editor.editing &&
-      !lugaresDaIlha.projetos?.ocupado &&
-      !atividade.mission &&
-      !atividade.ride
-    ) {
-      rotina.tempoCuidado = 0
-      save()
-    }
-    const depois = motivos(rotina.cuidados, rotina.ritmo.pausa)
-    if (antes !== depois && livre() && !rotina.uso) {
-      renderHUD()
-      if (depois && !rotina.ritmo.pausa && !estavaEmPausa) toast(depois)
-    }
-    if (rotina.uso) {
-      const k =
-        rotina.uso.jeito === 'brincar'
-          ? 'diversao'
-          : rotina.uso.jeito === 'comer'
-            ? 'fome'
-            : 'energia'
-      const medidor = raiz.querySelector('#medidorUso'),
-        texto = Math.round(rotina.cuidados[k]) + '%'
-      if (medidor && medidor.textContent !== texto) medidor.textContent = texto
-    }
-  }
   const livro = abrirLivro(g)
   g.livro = livro
   const sinais = abrirSinais(livro)
@@ -715,544 +319,13 @@ export function prepararExecucao(
   }
   const fotos: string[] = []
   const save = gravacaoDaAventura(perfil, g, opts, () => rotina.cuidados, toast)
-  function place(x: number, z: number, view = 0) {
-    mov.margemSegura = null
-    mov.entradaGuiada = null
-    mov.molhado = mov.nadando = false
-    mov.trocaAgua = -1
-    mov.mudouAgua = true
-    mov.salto = null
-    mov.onGround = true
-    atividade.naTorre = false
-    mov.jump = A.criarPulo()
-    sincronizar()
-    user.x = x
-    user.z = z
-    user.y = terrain(x, z) + 0.12
-    user.vy = 0
-    mov.goal = null
-    mov.velocity = { x: 0, z: 0 }
-    user.angle = view + 0.22
-    mov.yaw = view
-    visao.zoom = 10.2
-    visao.pitch = 0.23
-    visao.camDirty = true
-    entradas.limpar()
-    mov.onGround = true
-    mov.tapJump = false
-  }
 
   // Distribuição das trilhas e dos modelos
 
   // Primeira aventura e atividades livres
 
   const macas: T.Mesh[] = []
-  function atualizarPomar() {
-    macas.forEach((o, j) => {
-      o.visible = !!indicadores.challenge && j === g.fruit
-    })
-    visao.camDirty = true
-  }
-  function initExtra() {
-    lugaresDaIlha.cenario = montarSinais({ scene, land, solid, shape, mesh, cube, paint, sinais })
-    lugaresDaIlha.recantos = montarRecantos({ scene, land, solid, shape, cube, mesh, paint, livro })
-    for (const [x, z] of [
-      [-92, -75],
-      [-96, -73],
-      [-98, -78],
-      [-95, -81],
-      [-91, -80],
-      [-88, -77],
-    ] as const) {
-      macas.push(shape('berry', x, land(x, z) + 0.9, z, 1.12))
-    }
-    atualizarPomar()
-    scene.add(trilha.trail)
-    visao.aguas = montarAgua({
-      scene,
-      land,
-      mesh,
-      shape,
-      cube,
-      solid,
-      atualizar: () => {
-        visao.camDirty = true
-      },
-    })
-    visao.aguas.conectarParque(lugaresDaIlha.parque)
-    lugaresDaIlha.canoa = criarCanoa({ scene, shape, land, enquadrar: visao.aguas.enquadrar })
-    const pts = []
-    for (let j = 0; j < 900; j++)
-      pts.push(-102 + brilho(-96, 96), land(-102, -636) + brilho(6, 86), -636 - brilho(16, 92))
-    const starGeo = new T.BufferGeometry()
-    starGeo.setAttribute('position', new T.Float32BufferAttribute(pts, 3))
-    visao.stars = new T.Points(
-      starGeo,
-      new T.PointsMaterial({ color: 0xfff2a6, size: 0.29, fog: false }),
-    )
-    scene.add(visao.stars)
-
-    for (const p of A.modulosDaPonte(bridge)) {
-      const o = new T.Group()
-      o.position.set(p.x, p.y, p.z)
-      o.rotation.x = -p.inclinacao
-      scene.add(o)
-      trilha.spans.push(o)
-      for (let j = 0; j < 9; j++)
-        cube(
-          o,
-          0,
-          -0.12,
-          ((j - 4) * p.comprimento) / 9,
-          5,
-          0.4,
-          p.comprimento / 9 - 0.012,
-          j % 2 ? '#d98947' : '#eba764',
-        )
-      for (const k of [-2.4, 2.4]) {
-        cube(o, k, 0.64, 0, 0.24, 1.68, 0.24, '#743a1c')
-        cube(o, k, 1.37, 0, 0.35, 0.15, 0.35, '#ffe8a2')
-        for (const y of [0.5, 1.1]) cube(o, k, y, 0, 0.1, 0.13, p.comprimento + 0.03, '#ffe3a1')
-      }
-      consolidate(o, boxGeo, mesh, common)
-    }
-    trilha.beam = mesh(
-      new T.SphereGeometry(1.56, 16, 12),
-      new T.MeshBasicMaterial({ color: 0xfff487 }),
-      10,
-      land(10, -23) + 19.7,
-      -23,
-    )
-    for (const [x, z] of gems) {
-      const y = land(x, z)
-      const o = shape('box', x, y, z, 1.13, 0.35),
-        j = mesh(
-          new T.OctahedronGeometry(0.43),
-          new T.MeshBasicMaterial({ color: 0xffcf00 }),
-          x,
-          y + 2,
-          z,
-        )
-      trilha.tokens.push({ x, z, o, j })
-    }
-    syncExtra()
-  }
-  function syncExtra() {
-    const opened = ponteAberta(g)
-    trilha.tokens.forEach(({ o, j }, i) => {
-      o.visible = j.visible = !g.found.includes(i)
-    })
-    trilha.beam.visible = opened
-    for (const o of trilha.spans) o.visible = opened
-    for (const a of colisao.bridgeSolids) colisao.world.removeCollider(a, true)
-    colisao.bridgeSolids = []
-    if (opened) {
-      const desnivel = bridge.destino.y - bridge.origem.y
-      const a = R.ColliderDesc.cuboid(
-          bridge.largura / 2,
-          0.26,
-          Math.hypot(bridge.comprimento, desnivel) / 2 + 0.23,
-        ).setTranslation(0, (bridge.origem.y + bridge.destino.y) / 2 + 0.08 - 0.26, (bz + ez) / 2),
-        ang = Math.atan2(desnivel, bridge.comprimento)
-      a.setRotation({ x: sin(ang / 2), y: 0, z: 0, w: cos(ang / 2) })
-      colisao.bridgeSolids.push(
-        colisao.world.createCollider(a.setCollisionGroups(grupos(camada.mundo))),
-      )
-    }
-    colisao.world.sincronizar()
-    visao.camDirty = true
-  }
-  function chegar(x: number, z: number, alcance = 20) {
-    const i = island(z)
-    const p = navegante.destinoLivre(
-      x,
-      z,
-      (b) => island(b) === i && (!i || ponteAberta(g)),
-      alcance,
-    )
-    if (!p) toast('Procure um ponto livre no mapa.')
-    return p
-  }
-  function visit(i: number, j: number) {
-    if (i && !ponteAberta(g)) return toast('Ajude a Capi e acenda o Farol para abrir a ponte.')
-    if (atividade.ride || atividade.running) return
-    const vista = destino(i, j, offset(i), cam.aspect, !!sinais.bandeira)
-    if (!vista) return
-    const p = chegar(vista.x, vista.z)
-    if (!p) return
-    atividade.mission = false
-    indicadores.quiet = g.free = g.phase === 3
-    indicadores.feedback = ''
-    place(p.x, p.z, vista.rumo)
-    if (p.x === vista.x && p.z === vista.z) {
-      visao.zoom = vista.zoom
-      visao.pitch = vista.inclinacao
-      user.angle = vista.olhar
-    }
-    if (i && g.phase === 5) g.phase = 6
-    if (!indicadores.challenge) atualizarPomar()
-    proximity(true)
-    g.pos = [user.x, user.z, mov.yaw]
-    save()
-    renderHUD()
-    return true
-  }
-  function goQuest() {
-    switch (g.phase) {
-      case 0:
-        visit(0, 1)
-        g.phase = 1
-        break
-      case 1:
-        g.phase = 2
-        break
-      case 2:
-        indicadores.challenge = 0
-        if (faixa === 'inventor') {
-          g.dirs = [-1, -1]
-          g.mode = 'sign'
-        }
-        place(10, -671)
-        atividade.mission = true
-        g.faixaDaTrilha = faixa
-        g.phase = 3
-        break
-      case 3:
-        atividade.mission = true
-        place(10, -671)
-        break
-      case 4:
-        if (indicadores.atSite !== '0:8') {
-          place(10, -13)
-          safeLanding()
-          proximity(true)
-          break
-        } else {
-          g.phase = 5
-          trilha.started = ciclo.time
-          syncExtra()
-          place(0, bz + 4)
-          atividade.ride = { type: 'bridge', t: ciclo.time }
-        }
-        break
-      case 5:
-        atividade.ride = { type: 'cross', t: ciclo.time }
-        place(0, bz + 1)
-        break
-      default:
-        modal('map')
-        return
-    }
-    indicadores.quiet = g.free = false
-    save()
-    renderHUD()
-  }
-  function missionUI() {
-    return exibirMissao({
-      g,
-      band,
-      faixa,
-      proposta,
-      b,
-      ico,
-      running: atividade.running,
-      $,
-      puzzleSigns,
-      feedback: indicadores.feedback,
-    })
-  }
-  function setRock() {
-    for (const o of [trilha.trunk, trilha.alternate]) {
-      if (!o?.collider) throw Error('Faltou o colisor da trilha da Capi')
-      const desvio = !atividade.mission && livro.rotaFinal ? livro.rotaFinal[0] === 1 : g.weather
-      const active = o === trilha.trunk ? !desvio : desvio
-      if (o.collider.isEnabled() !== active) {
-        o.collider.setEnabled(active)
-        colisao.world.sincronizar()
-      }
-      o.visible = active
-    }
-  }
-  function puzzleSigns() {
-    for (const o of [...trilha.trail.children]) {
-      trilha.trail.remove(o)
-      if (!(o instanceof T.Sprite)) continue
-      o.material.map?.dispose()
-      o.material.dispose()
-    }
-    setRock()
-    if (!atividade.mission && g.phase < 4 && !ponteAberta(g)) return
-    const direcoes = !atividade.mission && livro.rotaFinal ? livro.rotaFinal : g.dirs
-    const k = (!atividade.mission && livro.rotaFinal ? livro.rotaFinal[0] === 1 : g.weather)
-      ? 1
-      : -1
-    function label(x: number, z: number, text: string, color = '#fff5bf', symbol = '') {
-      const c = document.createElement('canvas')
-      c.width = 256
-      c.height = 160
-      const q = pincel2D(c)
-      q.fillStyle = '#79401c'
-      q.beginPath()
-      q.roundRect(0, 0, 256, 160, 24)
-      q.fill()
-      q.fillStyle = color
-      q.beginPath()
-      q.roundRect(10, 10, 236, 136, 19)
-      q.fill()
-      q.fillStyle = '#092357'
-      q.textAlign = 'center'
-      q.font = '900 113px sans-serif'
-      q.fillText(text, symbol ? 169 : 128, 113)
-      if (text === '←' || text === '→') {
-        q.strokeStyle = '#092357'
-        q.lineWidth = 5
-        q.strokeText(text, symbol ? 169 : 128, 113)
-      }
-      const t = new T.CanvasTexture(c)
-      t.colorSpace = T.SRGBColorSpace
-      if (symbol) {
-        const im = new Image()
-        im.onload = () => {
-          q.drawImage(im, 24, 44, 70, 70)
-          t.needsUpdate = true
-        }
-        im.src =
-          'data:image/svg+xml,' +
-          encodeURIComponent(
-            ico(symbol).replace(
-              '<svg',
-              '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="none" stroke="#175bfa" stroke-width="2.5"',
-            ),
-          )
-      }
-      const o = new T.Sprite(new T.SpriteMaterial({ map: t, depthTest: false }))
-      o.position.set(x, land(x, z - 700) + 2, z - 700)
-      if (atividade.mission) {
-        o.scale.set(5, 3.125, 1)
-        o.renderOrder = 100
-      } else {
-        o.scale.set(1.54, 0.96, 1)
-        o.material.depthTest = true
-        o.position.y -= 0.35
-      }
-      trilha.trail.add(o)
-    }
-    if (!g.weather || g.signal) label(10 - k * 7, 11, '×', '#ffdf91')
-    if (!band && atividade.mission) {
-      if (faixa === 'explorador' && g.dirs[0]) {
-        label(10, 20, '←')
-        label(-1, 5, '←')
-        label(6, 5, '→')
-      } else {
-        label(4, 20, '←')
-        label(16, 20, '→')
-      }
-    } else if (g.mode || g.phase >= 4 || ponteAberta(g)) {
-      for (let j = 0; j < 2; j++)
-        label(
-          j ? 10 + (direcoes[0] || k) * 7 : 10,
-          j ? 5 : 20,
-          direcoes[j] === 1 ? '→' : direcoes[j] ? '←' : String(j + 1),
-          '#fffcdd',
-          band === 1 ? ['leaf', 'star', 'paw-print'][g.mark] : '',
-        )
-    }
-    visao.camDirty = true
-  }
-  function missionAction(id: string, v = '') {
-    if (atividade.running) return
-    indicadores.feedback = ''
-    if (id === 'symbol') {
-      g.mode = 'sign'
-      g.mark = +v
-    }
-    if (id === 'mode' && (v === 'sign' || v === 'gray' || v === 'mute' || v === '')) g.mode = v
-    if (id === 'signal') g.signal = true
-    if (id === 'bad')
-      indicadores.feedback =
-        g.mode === 'gray'
-          ? 'As cores parecem iguais. Tente uma forma.'
-          : 'Sem áudio, o aviso não chega. Use uma marca visível.'
-    if (id === 'turn') g.dirs[Number(v[0])] = v[1] === 'l' ? -1 : 1
-    if (id === 'incompleto')
-      indicadores.feedback = 'Sem som e sem cores, procure uma forma com uma instrução.'
-    if (id === 'validar' && faixa === 'realizador' && g.etapa === 1) {
-      g.etapa = 2
-      resgate()
-      return
-    }
-    if (id === 'go') {
-      const lado = v === 'l' ? -1 : 1
-      if (faixa === 'explorador') {
-        if (!g.dirs[0]) {
-          if (lado === 1) indicadores.feedback = 'Uma pedra! Tente a outra seta.'
-          else g.dirs = [-1, 0]
-          save()
-          renderHUD()
-          return
-        }
-        g.dirs[1] = lado
-      } else g.dirs = [lado, 1]
-    }
-    if (id === 'test' || id === 'go') {
-      const [a] = g.dirs,
-        error = avaliarRota(g.dirs, g.weather),
-        blocked = error === 1,
-        miss = error === 2
-      const points = [
-        [10, 25],
-        [10, 21],
-        [10 + a * 7, 15],
-      ]
-      if (!blocked) points.push([10 + a * 7, 6], miss ? [10 + a * 15, 1] : [10, -8])
-      livro.primeiraRota ??= [...g.dirs]
-      atividade.running = { t: ciclo.time, pts: points, error }
-    }
-    save()
-    renderHUD()
-  }
-  function simularMissao() {
-    const a = atividade.running
-    if (atividade.mission && a && faseCapi(a, ciclo.time, opts.reduce) === 1) {
-      atividade.running = null
-      if (a.error)
-        indicadores.feedback =
-          a.error === 1
-            ? 'Tem uma pedra! Troque a primeira direção.'
-            : 'A trilha termina aqui. Troque a segunda direção.'
-      else if ((band === 2 || faixa === 'arquiteto') && !g.weather) {
-        g.weather = true
-        g.signal = faixa === 'arquiteto'
-        indicadores.feedback =
-          faixa === 'arquiteto'
-            ? 'Uma pedra fechou a passagem. Refaça a rota.'
-            : 'A primeira rota funcionou. Uma pedra fechou a passagem. Como avisar?'
-      } else if (faixa === 'realizador') {
-        g.etapa = 1
-      } else return resgate()
-      save()
-      renderHUD()
-    }
-  }
-  function resgate() {
-    atividade.mission = false
-    livro.rotaFinal = [...g.dirs]
-    const revisita = ponteAberta(g)
-    g.phase = revisita ? 6 : 4
-    if (revisita) place(10, -706)
-    else place(11, 30, 0.18)
-    safeLanding()
-    g.pos = [user.x, user.z, mov.yaw]
-    proximity(true)
-    puzzleSigns()
-    setRock()
-    $('#view').classList.remove('grayscale')
-    toast(revisita ? 'Novo caminho guardado no Livro Dourado!' : 'Você encontrou a primeira luz!')
-    if (save()) void perfil.confirmar()
-    renderHUD()
-  }
-  function desembarcar() {
-    lugaresDaIlha.visitaParque.desembarcar()
-  }
-  function levar(x: number, z: number) {
-    const p = chegar(x, z)
-    if (!p) return
-    place(p.x, p.z)
-    proximity(true)
-    remember()
-  }
-  function poseDoPasseio() {
-    return poseDoAvatar({
-      uso: rotina.uso,
-      ride: atividade.ride,
-      mission: atividade.mission,
-      editing: editor.editing,
-      time: ciclo.time,
-      trocaAgua: mov.trocaAgua,
-      nadando: mov.nadando,
-      molhado: mov.molhado,
-      velocity: mov.velocity,
-    })
-  }
-  function concluirTravessia() {
-    atividade.ride = null
-    if (visit(1, 6)) toast('O Bosque está aberto para explorar!')
-    else {
-      // Um destino obstruído não concede progresso nem deixa o avatar no vão.
-      place(0, bz + 1)
-      renderHUD()
-    }
-  }
-  function chegarNaTorre() {
-    atividade.ride = null
-    place(122, -108, PI)
-    atividade.naTorre = true
-    user.y = lugaresDaIlha.parque.piso + 9.06
-    visao.pitch = 0.33
-    proximity(true)
-  }
-  function quadroLocal() {
-    if (!atividade.ride?.tipoParque || !visao.personalizado) return
-    return apresentarPasseio({
-      ride: atividade.ride,
-      parque: lugaresDaIlha.parque,
-      hero: visao.hero,
-      cam,
-      opts,
-      time: ciclo.time,
-      stepAnim,
-      personalizado: visao.personalizado,
-    })
-  }
-  function irAoMiranteAereo() {
-    if (atividade.ride?.type !== 'voo') return
-    const { x, z } = lugares[atividade.ride.parada]!
-    place(x, z + offset(atividade.ride.parada >> 1))
-    atividade.ride.t = ciclo.time
-    indicadores.nearLabel = atividade.ride.parada < 2 ? 'Ilha Faísca' : 'Bosque dos Bichos'
-    renderHUD()
-  }
   const destinos = ['0:5', '1:2', '0:15']
-  function embarcar(i: number) {
-    remember()
-    atividade.ride = lugaresDaIlha.canoa.iniciar(i, opts.reduce)
-    const p = passeio(i, atividade.ride.fase)
-    place(p.x, p.z)
-    user.y = nivel(p.x, p.z)
-    renderHUD()
-  }
-  function activity() {
-    const [i, j] = indicadores.atSite.split(':').map(Number)
-    if (indicadores.challenge && indicadores.frutaPerto) {
-      g.fruit++
-      if (g.fruit >= 6) {
-        indicadores.challenge = 0
-        g.fruit = 0
-        toast('Cesta cheia! Você colheu 6 maçãs.')
-      }
-      atualizarPomar()
-      save()
-      proximity(true)
-      return
-    }
-    if (i === 0 && j === 7) {
-      indicadores.challenge = 1
-      if (g.fruit >= 6) g.fruit = 0
-      atualizarPomar()
-      proximity(true)
-    }
-    if (destinos.includes(indicadores.atSite)) return embarcar(destinos.indexOf(indicadores.atSite))
-    if (i === 1 && j === 1) {
-      atividade.ride = { type: 'night', t: ciclo.time }
-      place(-102, -636)
-    }
-    if (i === 1 && j === 5) {
-      atividade.ride = { type: 'look', t: ciclo.time }
-      place(153, -620)
-    }
-    save()
-    renderHUD()
-  }
 
   // Interface da plataforma e controles de entrada
   const icones: Record<string, string> = glyphs
@@ -1273,7 +346,19 @@ export function prepararExecucao(
   const dlg = $('dialog')
 
   const editor = criarEditor({
-    ilha: { island, user, bz, ez, place, lotX, lotZ, land, safeLanding, proximity, remember },
+    ilha: {
+      island,
+      user,
+      bz,
+      ez,
+      place: (x, z, vista) => place(x, z, vista),
+      lotX,
+      lotZ,
+      land,
+      safeLanding: () => safeLanding(),
+      proximity: (force?: boolean) => proximity(force),
+      remember: () => remember(),
+    },
     obra: { lots, buildings, buildHouse, area, accessible, conflict, boxOf, overlapBox },
     cena: {
       scene,
@@ -1291,7 +376,15 @@ export function prepararExecucao(
       },
       tamanho: () => visao.renderer.domElement,
     },
-    tela: { $, container, b, go, modal, toast, dlg },
+    tela: {
+      $,
+      container,
+      b,
+      go,
+      modal: (...args: Parameters<typeof modal>) => modal(...args),
+      toast,
+      dlg,
+    },
     perfil,
     g,
     save,
@@ -1320,280 +413,6 @@ export function prepararExecucao(
       c,
     )
   }
-  function proximity(force = false) {
-    force ||= mov.mudouAgua
-    mov.mudouAgua = false
-    let d = 1e5,
-      site = '',
-      i = island(),
-      label = '',
-      tok = -1,
-      pet = -1
-    sites[i]!.forEach(([name, x, z], j) => {
-      const f = hypot(user.x - x, user.z - z - offset(i))
-      if (f < d) {
-        d = f
-        site = i + ':' + j
-        label = name
-      }
-    })
-    if (d > 12) site = ''
-    const animalPerto = lugares.findIndex(
-      ({ segredo: [x, z] }, k) =>
-        sinais.acesos.includes(k) && hypot(x - user.x, z + offset(k >> 1) - user.z) < 3.2,
-    )
-    if (animalPerto !== descobertas.lembrancaPerto) {
-      descobertas.lembrancaPerto = animalPerto
-      force = true
-    }
-    if (site !== indicadores.atSite) roteiro.limparDica()
-    descobertas.localSinal = site === i + ':13' ? 2 * i : site === i + ':14' ? 2 * i + 1 : -1
-    if (indicadores.challenge && site !== '0:7') {
-      indicadores.challenge = 0
-      toast('Sua cesta ficou guardada no pomar.')
-    }
-    if (!indicadores.challenge && macas.some((o) => o.visible)) atualizarPomar()
-    const maca = indicadores.challenge && macas[g.fruit]?.position
-    const perto =
-      !!maca &&
-      hypot(maca.x - user.x, maca.z - user.z) < (rotina.cuidados.diversao > 20 ? 3.6 : 2.45)
-    if (perto !== indicadores.frutaPerto) {
-      indicadores.frutaPerto = perto
-      force = true
-    }
-    const folha =
-      esconderijos.find(
-        ([j, x, z]) => !livro.paginas.includes(j) && hypot(user.x - x, user.z - z) < 3,
-      )?.[0] ?? -1
-    if (folha !== descobertas.paginaPerto) {
-      descobertas.paginaPerto = folha
-      force = true
-    }
-    if (!atividade.mission && !atividade.ride && detectarSalto(i)) force = true
-    if (d > 27) label = i ? 'Bosque dos Bichos' : 'Ilha Faísca'
-    if (!atividade.mission && !atividade.ride && g.phase === 5 && user.z <= ez) {
-      g.phase = 6
-      force = true
-      save()
-    }
-    if (mov.molhado) label = nomes[trecho(user.x, user.z)]!
-    else if (user.z < bz && user.z > ez && abs(user.x) < 3) {
-      label = 'Ponte do Bosque'
-      site = ''
-    }
-    trilha.tokens.forEach(({ x, z }, j) => {
-      if (!g.found.includes(j) && hypot(x - user.x, z - user.z) < 7) tok = j
-    })
-    visao.pals.forEach(({ x, z }, j) => {
-      if (hypot(x - user.x, z - user.z) < 10) pet = j
-    })
-    const embarque = embarqueProximo(user.x, user.z, user.y)
-    const acao = embarque?.acao ?? ''
-    const local = atividade.naTorre
-      ? user.x < 104
-        ? 'mirante'
-        : 'passarela'
-      : (embarque?.id ?? pontoDeVisita(user.x, user.z, !!g.castelo))
-    if (local && !mov.molhado) {
-      label = local === 'parque' || atracoes.some((a) => a.id === local) ? 'Parque' : 'Castelo'
-    }
-    if (local !== indicadores.localAtual || acao !== indicadores.acaoParque) {
-      indicadores.acaoParque = acao
-      indicadores.localAtual = local
-      force = true
-    }
-    if (
-      force ||
-      site !== indicadores.atSite ||
-      label !== indicadores.nearLabel ||
-      tok !== indicadores.nearToken ||
-      pet !== indicadores.nearPet
-    ) {
-      indicadores.nearLabel = label
-      indicadores.atSite = site
-      indicadores.nearToken = tok
-      indicadores.nearPet = pet
-      renderHUD()
-    }
-  }
-  function registrar() {
-    lugaresDaIlha.cenario.atualizar()
-    lugaresDaIlha.recantos.atualizar()
-    if (save()) void perfil.confirmar()
-    renderHUD()
-  }
-  function pegarPagina(j: number) {
-    descobertas.pagina = j
-    if (!livro.paginas.includes(j)) livro.paginas.push(j)
-    descobertas.paginaPerto = -1
-    registrar()
-    modal('pagina')
-  }
-  function detectarSalto(i: number) {
-    const { p, plataformas } = lugaresDaIlha.recantos.pistas[i]!
-    const noCircuito =
-      abs(user.x - p.x) < 6 && user.z <= p.z + 5.2 - 700 * i && user.z >= p.z - 28 - 700 * i
-    const j =
-      noCircuito && mov.onGround
-        ? plataformas.findIndex(
-            (t) =>
-              abs(user.x - t.x) < t.largura / 2 + 0.08 &&
-              abs(user.z - t.z) < t.largura / 2 + 0.08 &&
-              abs(t.y - user.y) < 0.16,
-          )
-        : -1
-    const pista = noCircuito ? i : -1
-    if (pista === descobertas.emPista && descobertas.plataforma === j) return false
-    descobertas.emPista = pista
-    descobertas.plataforma = j
-    if (j === livro.saltos[i]! + 1) {
-      livro.saltos[i] = j
-      if (j === 6) {
-        if (!livro.paginas.includes(3 * i)) pegarPagina(3 * i)
-        else {
-          registrar()
-          toast('Percurso completo!')
-        }
-      } else registrar()
-    }
-    return true
-  }
-  function acaoDaJornada(id: string, v = '') {
-    if (atividade.mission || atividade.running) return false
-    if (
-      atividade.ride?.tipoParque &&
-      ['irHorta', 'irMesa', 'irFoto', 'irSaltos', 'pistaPagina', 'missaoCapi'].includes(id)
-    )
-      desembarcar()
-    if (id === 'caminho') modal('caminho')
-    else if (id === 'verTrilha' && ponteAberta(g)) visit(1, 7)
-    else if (id === 'horta' && indicadores.atSite === '0:3') modal('horta')
-    else if (id === 'jornada' || id === 'paginas' || id === 'percursos') modal(id)
-    else if (id === 'missaoCapi') click('mission')
-    else if (id === 'irHorta') visit(0, 3)
-    else if (id === 'irMesa') visit(1, 10)
-    else if (id === 'irFoto') visit(1, locaisDosBichos[2]!)
-    else if (id === 'irSaltos' && percursos[+v]) visit(+v, 12)
-    else if (id === 'pistaPagina' && paginas[+v]) {
-      const destinos: [number, number][] = [
-        [0, 12],
-        [0, 6],
-        [0, 11],
-        [1, 12],
-        [1, 1],
-        [1, 3],
-      ]
-      visit(...destinos[+v]!)
-      if (+v < 3 || ponteAberta(g)) toast(paginas[+v]![1])
-    } else if (id === 'ler' && livro.paginas.includes(+v)) {
-      descobertas.pagina = +v
-      modal('pagina')
-    } else if (id === 'achar' && descobertas.paginaPerto >= 0) pegarPagina(descobertas.paginaPerto)
-    else if (
-      (plantas.some((planta) => planta === id) || id === 'regar' || id === 'colher') &&
-      indicadores.atSite === '0:3'
-    ) {
-      const especie = livro.canteiros[+v]?.planta
-      let resultado = cultivar(livro, +v, id)
-      if (resultado && especie && id === 'colher' && rotina.cuidados.diversao > 20) {
-        const indice = plantas.indexOf(especie)
-        if (livro.colheitas[indice]! < 99) {
-          livro.colheitas[indice]!++
-          resultado += ' Bom humor! Mais uma na cesta.'
-        }
-      }
-      if (resultado) {
-        g.farm = 0
-        registrar()
-        toast(resultado)
-      }
-    } else if ((id === 'convites' || id === 'reconvidar') && ponteAberta(g)) {
-      descobertas.recado = ''
-      descobertas.dica = false
-      if (id === 'reconvidar') {
-        delete livro.convidados
-        save()
-      }
-      modal('convites')
-    } else if (id === 'ajudaFila') {
-      descobertas.dica = true
-      modal('convites', 'chamar:' + convites[faixa].ordem[filaDeConvidados(livro, faixa).length])
-    } else if (id === 'chamar' && ponteAberta(g)) {
-      descobertas.dica = false
-      const ok = convidar(livro, faixa, +v)
-      if (ok) {
-        save()
-        if (filaDeConvidados(livro, faixa).length === convites[faixa].ordem.length) {
-          dlg.close()
-          registrar()
-          modal('jornada')
-          return true
-        }
-      }
-      descobertas.recado = ok
-        ? 'Convite entregue! Quem vem depois?'
-        : 'Tente outro bicho. Seus acertos continuam na fila.'
-      modal(
-        'convites',
-        'chamar:' +
-          (ok ? animal.findIndex((_, i) => !filaDeConvidados(livro, faixa).includes(i)) : +v),
-      )
-    } else if (
-      id === 'festejar' &&
-      indicadores.atSite === '1:10' &&
-      tarefa(g, livro, faixa) === 'mesa'
-    ) {
-      livro.piquenique = true
-      registrar()
-      modal('festa')
-    } else if (id === 'fimPomar') {
-      indicadores.challenge = 0
-      atualizarPomar()
-      proximity(true)
-    } else if (id === 'irMaca' && indicadores.challenge && macas[g.fruit]) {
-      const alvo = macas[g.fruit]!.position
-      routeTo(alvo.x, alvo.z)
-    } else if (id === 'sairPista' && descobertas.emPista >= 0) {
-      visit(descobertas.emPista, descobertas.emPista ? 9 : 4)
-    } else if (
-      (id === 'retomarPista' || id === 'repetirPista') &&
-      descobertas.emPista >= 0 &&
-      !mov.salto
-    ) {
-      const i = descobertas.emPista
-      if (id === 'repetirPista') livro.saltos[i] = 0
-      const t = lugaresDaIlha.recantos.pistas[i]!.plataformas[livro.saltos[i]!]
-      if (!t) return true
-      place(t.x, t.z)
-      user.y = t.y + 0.04
-      user.angle = PI
-      visao.pitch = 0.54
-      visao.zoom = 7.5
-      proximity(true)
-      registrar()
-    } else if (
-      id === 'saltar' &&
-      descobertas.emPista >= 0 &&
-      !mov.salto &&
-      mov.onGround &&
-      descobertas.plataforma === livro.saltos[descobertas.emPista]
-    ) {
-      const destino =
-        lugaresDaIlha.recantos.pistas[descobertas.emPista]!.plataformas[descobertas.plataforma + 1]
-      if (!destino) return true
-      const v0 = A.MUNDO.pulo
-      const duracao =
-        (v0 + Math.sqrt(v0 * v0 - 2 * A.MUNDO.gravidade * (destino.y - user.y))) / A.MUNDO.gravidade
-      mov.salto = {
-        vx: (destino.x - user.x) / duracao,
-        vz: (destino.z - user.z) / duracao,
-        tempo: 0,
-      }
-      mov.tapJump = true
-      mov.goal = null
-    } else return false
-    return true
-  }
 
   const roteiro = historia({
     g,
@@ -1602,121 +421,12 @@ export function prepararExecucao(
     faixa,
     b,
     go,
-    modal,
-    visit,
-    registrar,
-    renderHUD,
+    modal: (...args: Parameters<typeof modal>) => modal(...args),
+    visit: (...args: Parameters<typeof visit>) => visit(...args),
+    registrar: (...args: Parameters<typeof registrar>) => registrar(...args),
+    renderHUD: (...args: Parameters<typeof renderHUD>) => renderHUD(...args),
     toast,
   })
-  function renderHUD() {
-    if (editor.editing || editor.visitandoObra || lugaresDaIlha.projetos?.ocupado) return
-    visao.camDirty = true
-    return atualizarPainel({
-      container,
-      band,
-      island,
-      atSite: indicadores.atSite,
-      $,
-      ico,
-      proposta,
-      mission: atividade.mission,
-      nearLabel: indicadores.nearLabel,
-      b,
-      g,
-      livre,
-      cuidados: rotina.cuidados,
-      ritmo: rotina.ritmo,
-      opts,
-      correr,
-      naTorre: atividade.naTorre,
-      ride: atividade.ride,
-      molhado: mov.molhado,
-      go,
-      missionUI,
-      nadando: mov.nadando,
-      user,
-      emPista: descobertas.emPista,
-      livro,
-      plataforma: descobertas.plataforma,
-      salto: mov.salto,
-      paginaPerto: descobertas.paginaPerto,
-      lembrancaPerto: descobertas.lembrancaPerto,
-      sinais,
-      nearPet: indicadores.nearPet,
-      localSinal: descobertas.localSinal,
-      roteiro,
-      challenge: indicadores.challenge,
-      frutaPerto: indicadores.frutaPerto,
-      faixa,
-      nearToken: indicadores.nearToken,
-      localAtual: indicadores.localAtual,
-      painelLocal: lugaresDaIlha.visitaParque.painelLocal,
-      destinos,
-      quiet: indicadores.quiet,
-      uso: rotina.uso,
-      buildings,
-      raw,
-    })
-  }
-  function modal(id: string, foco?: string | null, indice?: number) {
-    mostrarDialogo({
-      b,
-      ico,
-      projetos: lugaresDaIlha.projetos,
-      id,
-      indice,
-      roteiro,
-      lembrancaPerto: descobertas.lembrancaPerto,
-      localSinal: descobertas.localSinal,
-      g,
-      livro,
-      faixa,
-      go,
-      recado: descobertas.recado,
-      pagina: descobertas.pagina,
-      dica: descobertas.dica,
-      cuidados: rotina.cuidados,
-      island,
-      pertoDaCasa,
-      menuLocal: lugaresDaIlha.visitaParque.menuLocal,
-      activeMap: comandos.activeMap,
-      mission: atividade.mission,
-      ride: atividade.ride,
-      atSite: indicadores.atSite,
-      sinais,
-      hunting: indicadores.hunting,
-      opts,
-      efeitos,
-      perfis,
-      qualidade: ciclo.qualidade,
-      proposta,
-      temp: editor.temp,
-      plantasGuardadas: editor.plantasGuardadas,
-      perfil,
-      dlg,
-      foco,
-    })
-    entradas.limpar()
-    mov.goal = null
-    mov.tapJump = false
-    comandos.joy = [0, 0]
-    if (id === 'map') drawMap()
-  }
-  function drawMap() {
-    return desenharAtlas({
-      $,
-      activeMap: comandos.activeMap,
-      geo,
-      mapImages,
-      atSite: indicadores.atSite,
-      mission: atividade.mission,
-      island,
-      user,
-      offset,
-      g,
-      click,
-    })
-  }
   function click(chave: string, valor?: string) {
     const acao = acaoLocal(chave, valor, {
       ilha: comandos.activeMap,
@@ -1726,432 +436,10 @@ export function prepararExecucao(
     })
     if (acao) return encaminhar(acao, executarAcao)
   }
-  const executarAcao = criarDespacho({
-    edicao: receptorDoEditor(editor, mov, dlg, el, toast, () => {
-      visao.camDirty = true
-    }),
-    cuidados(id, v) {
-      if (rotina.uso) {
-        if (rotina.uso.id === 'pot' && id.startsWith('vaso-')) return cultivarEmCasa(id, v)
-        if (['levantar', 'pause', 'help'].includes(id)) {
-          if (rotina.uso.id === 'pot') buildings[island()]!.vasos.animar(ciclo.time, null, true)
-          const casa = rotina.uso.id != null
-          rotina.uso = null
-          if (casa && !atividade.naTorre && !mov.molhado) safeLanding()
-          if (visao.frutaNaMesa) visao.frutaNaMesa.visible = false
-          save()
-          proximity(true)
-          if (id !== 'levantar') modal(id)
-        }
-        return
-      }
-      if (livre()) {
-        if (id === 'cuidados' || (id === 'speed' && rotina.cuidados.fome <= 20))
-          return modal('cuidados')
-        if (id === 'irCasa') {
-          levar(lotX + 2.5, lotZ(island()) + 3)
-          return modal('cuidados')
-        }
-        if (id === 'descansoLivre' || id === 'dancaLivre') {
-          if (!mov.onGround) return toast('Espere chegar ao chão.')
-          mov.goal = null
-          entradas.limpar()
-          comandos.joy = [0, 0]
-          mov.tapJump = false
-          mov.velocity = { x: 0, z: 0 }
-          rotina.uso = {
-            jeito: id === 'dancaLivre' ? 'brincar' : 'sentar',
-            x: user.x,
-            y: user.y,
-            z: user.z,
-            a: mov.yaw,
-            livre: true,
-          }
-          renderHUD()
-          return
-        }
-        if (id === 'usarMovel') return usarMovel(Number(v))
-        if (id === 'lanche') {
-          rotina.cuidados = lanche(rotina.cuidados)
-          save()
-          renderHUD()
-          return toast('Fruta da mochila · alimentação ' + Math.round(rotina.cuidados.fome) + '%')
-        }
-        if (id === 'speed' && rotina.ritmo.pausa)
-          return toast('Respire um pouco. A corrida já vai voltar.')
-      }
-      return continuar
-    },
-    projetos(id, v) {
-      if (!atividade.ride && !atividade.mission && lugaresDaIlha.projetos?.acao(id, v)) return
-      if (
-        atividade.ride?.tipoParque &&
-        ((id === 'place' && (!comandos.activeMap || ponteAberta(g))) ||
-          (id === 'animal' && ponteAberta(g) && !fotos[Number(v)]) ||
-          (id === 'build' && !perfil.somenteLeitura))
-      )
-        desembarcar()
-      if (
-        id === 'voar' &&
-        !atividade.ride &&
-        !atividade.mission &&
-        sinais.bandeira &&
-        ponteAberta(g) &&
-        indicadores.atSite === '0:8'
-      ) {
-        remember()
-        atividade.ride = { type: 'voo', t: ciclo.time, parada: 0 }
-        irAoMiranteAereo()
-        return
-      }
-      if (atividade.ride?.type === 'voo' && id === 'proximaVista') {
-        atividade.ride.parada = (atividade.ride.parada + 1) % lugares.length
-        irAoMiranteAereo()
-        return
-      }
-      if (
-        id === 'seguirBicho' &&
-        !atividade.ride &&
-        !atividade.mission &&
-        lugares[Number(v)] &&
-        sinais.acesos.includes(Number(v))
-      ) {
-        const [x, z] = lugares[Number(v)]!.segredo
-        routeTo(x, z + offset(Number(v) >> 1))
-        return
-      }
-      return continuar
-    },
-    jornada(id, v) {
-      const localDoTeclado = focoDeTeclado(raiz)
-      if (
-        !atividade.mission &&
-        !atividade.ride &&
-        !atividade.running &&
-        roteiro.acao(id, v, descobertas.localSinal, descobertas.lembrancaPerto, indicadores.atSite)
-      ) {
-        if (!dlg.open && localDoTeclado && ['rodar', 'dicaSinal'].includes(id)) {
-          restaurarFoco($('#dial'), localDoTeclado)
-        }
-        return
-      }
-      if (acaoDaJornada(id, v)) return
-      if (lugaresDaIlha.visitaParque.acaoLocal(id, v ?? '')) return
-      return continuar
-    },
-    apoios(id, v) {
-      if (id === 'mapTab') {
-        comandos.activeMap = Number(v)
-        modal('map')
-        return
-      }
-      if (id === 'map') comandos.activeMap = atividade.mission ? 0 : island()
-      if (id === 'leave' || id === 'classico') {
-        remember()
-        save()
-        void perfil.sair(id === 'classico')
-        return
-      }
-      if (['help', 'hint', 'pause', 'map', 'book', 'reset'].includes(id)) {
-        modal(id)
-        return
-      }
-      if (id === 'efeitos') {
-        if (!efeitos.alternar()) toast('Áudio indisponível neste navegador.')
-        modal('help')
-        return
-      }
-      if (id === 'qualidade') {
-        ciclo.qualidade = (ciclo.qualidade + 1) % perfis.length
-        visao.renderer.setPixelRatio(limite())
-        ciclo.ajustar = controleVisual(ciclo.qualidade, meta)
-        resize()
-        modal('help')
-        return
-      }
-      if (id === 'reduce') {
-        opts.reduce = !opts.reduce
-        if (atividade.ride?.atracao && opts.reduce) atividade.ride.lento = true
-        if (opts.reduce && atividade.ride?.type === 'sail') {
-          atividade.ride.camera = 0
-          atividade.ride.altura = 5.4
-        }
-        if (atividade.ride?.atracao) renderHUD()
-        save()
-        modal('help')
-        return
-      }
-      if (id === 'unstick') {
-        indicadores.challenge = 0
-        visit(island(), island() ? 7 : 1)
-        return
-      }
-      if (id === 'hunt') {
-        indicadores.hunting = !indicadores.hunting
-        return
-      }
-      if (id === 'center') {
-        visao.pitch = 0.28
-        mov.yaw = 0
-        visao.zoom = 10
-        visao.camDirty = true
-        return
-      }
-      return continuar
-    },
-    exploracao(id, v) {
-      if (id === 'again') {
-        if (ponteAberta(g)) livro.ponte = true
-        Object.assign(g, {
-          etapa: 0,
-          phase: 0,
-          free: false,
-          mode: '',
-          dirs: [0, 0],
-          weather: false,
-          signal: false,
-          pos: null,
-        })
-        loadProfile()
-        save()
-        return
-      }
-      if (id === 'animal' && atividade.mission) {
-        toast('Termine a missão para visitar os animais.')
-        return
-      }
-      if (id === 'animal' && fotos[Number(v)]) {
-        dlg.className = ''
-        dlg.setAttribute('aria-label', animal[Number(v)]!)
-        atualizarTrecho(
-          dlg,
-          '<div class="row"><h2>' +
-            animal[Number(v)] +
-            '</h2>' +
-            b('close', '', 'x', 'square', 'aria-label="Fechar"') +
-            '</div><img style="width:100%;border-radius:14px" src="' +
-            fotos[Number(v)] +
-            '">' +
-            go('book', 'Meu diário', 'book-open'),
-        )
-        dlg.showModal()
-        return
-      }
-      if (id === 'animal') {
-        if (!ponteAberta(g)) {
-          toast('Acenda o Farol para visitar o Bosque.')
-          return
-        }
-        visit(1, locaisDosBichos[Number(v)]!)
-        return
-      }
-      if (id === 'explore' || id === 'mission') {
-        if (atividade.ride) {
-          click('exitride')
-          if (atividade.ride) click('exitride')
-        }
-        indicadores.quiet = g.free = id === 'explore'
-        if (atividade.mission && indicadores.quiet) {
-          atividade.running = null
-          atividade.mission = false
-          place(-4.8, 46.4, -0.62)
-          puzzleSigns()
-          $('#view').classList.remove('grayscale')
-        }
-        if (!indicadores.quiet && !atividade.mission && g.phase === 6) modal('caminho')
-        if (!indicadores.quiet && !atividade.mission && g.phase < 6) {
-          indicadores.challenge = 0
-          if (g.phase === 3) goQuest()
-          else if (g.phase < 4) visit(0, 1)
-          else if (g.phase === 4) visit(0, 8)
-          else visit(0, 10)
-        }
-        save()
-        renderHUD()
-        return
-      }
-      if (id === 'place') {
-        if (comandos.activeMap && !ponteAberta(g)) return
-        // Ao escolher outro destino, encerra o deslocamento antes de visitar.
-        if (atividade.ride?.type === 'cross' || atividade.ride?.type === 'sail') click('exitride')
-        if (atividade.running || atividade.ride) return toast('Termine o passeio primeiro.')
-        const anterior = indicadores.challenge
-        const emMissao = atividade.mission
-        indicadores.challenge = 0
-        if (!visit(comandos.activeMap, Number(v))) {
-          indicadores.challenge = anterior
-          return
-        }
-        if (emMissao) $('#view').classList.remove('grayscale')
-        puzzleSigns()
-        return
-      }
-      if (id === 'build') {
-        if (perfil.somenteLeitura) return toast('Construção indisponível em modo de leitura.')
-        if (atividade.mission || atividade.ride)
-          return toast('Termine o passeio ou volte à sua ilha pelo mapa.')
-        indicadores.challenge = 0
-        editor.startBuild()
-        return
-      }
-      if (id === 'quest') {
-        if (indicadores.quiet) {
-          click('mission')
-        } else goQuest()
-        return
-      }
-      if (id === 'activity') {
-        activity()
-        return
-      }
-      return continuar
-    },
-    agua(id, v) {
-      if (atividade.ride?.type === 'sail' && (id === 'remar' || id === 'guiar')) {
-        atividade.ride.guiado = id === 'guiar'
-        atividade.ride.vel = 0
-        entradas.limpar()
-        comandos.joy = [0, 0]
-        renderHUD()
-        return
-      }
-      if (
-        id === 'nadar' &&
-        !atividade.ride &&
-        !atividade.mission &&
-        destinos.includes(indicadores.atSite)
-      ) {
-        const tipo = destinos.indexOf(indicadores.atSite)
-        remember()
-        const origem = [praia, margemDoLago, { x: -34, z: 149 }][tipo]!
-        place(origem.x, origem.z, [PI, 0, PI / 2][tipo])
-        mov.entradaGuiada = tipo
-        user.angle = mov.yaw + PI
-        if (tipo === 1) irDireto(-89, -750)
-        else if (tipo === 2) irDireto(centroDoRio(149), 149)
-        else irDireto(23, 234)
-        proximity(true)
-        return
-      }
-      if (id === 'margem' && mov.molhado) {
-        if (noLaguinho(user.x, user.z)) {
-          const cais = atracoes.find((a) => a.id === 'barco')
-          if (cais) levar(cais.x, cais.z)
-          return
-        }
-        if (mov.margemSegura && island(mov.margemSegura.z) === island()) {
-          place(mov.margemSegura.x, mov.margemSegura.z, mov.margemSegura.yaw)
-          proximity(true)
-          remember()
-          return
-        }
-        const tipo = mov.entradaGuiada ?? trecho(user.x, user.z)
-        return visit(island(), tipo === 1 ? 2 : tipo === 2 ? 15 : island() ? 6 : 5)
-      }
-      return continuar
-    },
-    desembarque(id, v) {
-      if (id === 'exitride' && atividade.ride?.tipoParque) return desembarcar()
-      if (id === 'exitride' && atividade.ride) {
-        const anterior = atividade.ride,
-          { type } = anterior
-        atividade.ride = null
-        if (type === 'voo') {
-          visit(anterior.parada >> 1, 13 + (anterior.parada % 2))
-          return
-        }
-        if (type === 'bridge') {
-          trilha.started = -50
-          for (const o of trilha.spans) o.visible = true
-          goQuest()
-          return
-        }
-        if (type === 'cross') return concluirTravessia()
-        if (type === 'sail') visit(anterior.i === 1 ? 1 : 0, [5, 2, 15][anterior.i]!)
-        else if (type === 'night') visit(1, 1)
-        else if (type === 'look') visit(1, 5)
-        proximity(true)
-        return
-      }
-      return continuar
-    },
-    descobertas(id, v) {
-      if (id === 'collect' && indicadores.nearToken >= 0) {
-        g.found.push(indicadores.nearToken)
-        toast('Baú encontrado! ' + g.found.length + ' de 20.')
-        syncExtra()
-        save()
-        proximity(true)
-        return
-      }
-      if (id === 'photo' && indicadores.nearPet >= 0 && !ciclo.snapshot) {
-        const n = indicadores.nearPet,
-          pet = visao.pals[n]!,
-          owner = g
-        const foto = chegar(pet.x + 0.55, pet.z + 4, 4)
-        if (!foto) return
-        place(foto.x, foto.z, 0)
-        visao.pitch = 0.14
-        visao.zoom = 5.5
-        ciclo.snapshot = () => {
-          if (g !== owner || editor.editing || atividade.mission || atividade.ride) return
-          const c = document.createElement('canvas')
-          c.width = 440
-          c.height = 248
-          const ctx = pincel2D(c),
-            v = visao.renderer.domElement
-          const w = min(v.width, (v.height * 440) / 248),
-            h = (w * 248) / 440
-          ctx.drawImage(v, (v.width - w) / 2, (v.height - h) / 2, w, h, 0, 0, 440, 248)
-          if (!g.pets.includes(n)) g.pets.push(n)
-          fotos[n] = c.toDataURL('image/jpeg', 0.86)
-          if (save()) {
-            void perfil.confirmar()
-            toast(animal[n] + ' entrou no diário!')
-          } else toast('Foto disponível nesta sessão.')
-          renderHUD()
-        }
-        return
-      }
-      return continuar
-    },
-    missao(id, v) {
-      if (id === 'jump') executarEntrada({ tipo: 'pular' })
-      if (id === 'speed') {
-        opts.fast = !opts.fast
-        save()
-        renderHUD()
-      }
-      if (atividade.mission) missionAction(id, v)
-    },
-  })
   ouvir(raiz, 'click', (e) => {
     if (perfil.pausa()) return
     acionarBotao(e.target, click)
   })
-  function loadProfile() {
-    atividade.naTorre = false
-    lugaresDaIlha.parque.zerar()
-    indicadores.hunting = false
-    indicadores.quiet = !!g.free
-    indicadores.challenge = 0
-    atividade.ride = null
-    atividade.running = null
-    indicadores.feedback = ''
-    atividade.mission = !indicadores.quiet && g.phase === 3
-    $('#view').classList.remove('grayscale')
-    puzzleSigns()
-    trilha.started = -50
-    buildHouse(0)
-    buildHouse(1)
-    syncExtra()
-    atualizarPomar()
-    if (atividade.mission) place(10, -671)
-    else if (g.pos) place(...g.pos)
-    else place(-4.8, 46.4, -0.62)
-    if (!atividade.mission) safeLanding()
-    proximity(true)
-  }
 
   const executarEntrada = receptorDeEntrada({
     botao: click,
@@ -2179,154 +467,6 @@ export function prepararExecucao(
       return true
     },
   })
-  function input() {
-    $('[data-id=pause]').innerHTML = ico('arrow-left')
-    $('.mark').innerHTML = ico('compass')
-    $('#help').innerHTML = ico('sliders-horizontal') + '<span>Apoios</span>'
-    $('#full').innerHTML = ico('maximize')
-    $('#full').hidden = !document.fullscreenEnabled
-    $('#knob').innerHTML = ico('move')
-    $('#pin').onclick = () => {
-      if (g.phase < 2) click('quest')
-    }
-    const toque = ligarPonteiros({
-      $,
-      editor,
-      mov,
-      projetos: lugaresDaIlha.projetos,
-      pausa: () => perfil.pausa(),
-      emMissao: () => atividade.mission,
-      emViagem: () => !!atividade.ride,
-      girar: (p) => {
-        visao.pitch = p
-      },
-      inclinacao: () => visao.pitch,
-      aproximar: (delta) => {
-        visao.zoom = clamp(visao.zoom + delta, 4.7, 30)
-      },
-      invalidar: () => {
-        visao.camDirty = true
-      },
-      mover: (x, z) => {
-        comandos.joy = [x, z]
-      },
-      tocar(e) {
-        if (atividade.mission) {
-          if (!band && !atividade.running)
-            missionAction(
-              'go',
-              e.clientX < (sidePuzzle() ? $('#dial').offsetLeft : innerWidth) / 2 ? 'l' : 'r',
-            )
-          return
-        }
-        if (rotina.uso) return
-        ray(e)
-        if (livre() && pertoDaCasa()) {
-          const casa = buildings[island()]!
-          casa.group.updateMatrixWorld(true)
-          const toque = caster
-            .intersectObject(casa.group, true)
-            .find((h) => h.object.visible && (casa.upper.visible || h.object.parent !== casa.upper))
-          const j: unknown = toque?.object.userData.decorIndex
-          const movel = typeof j === 'number' ? g.houses[island()].decor[j] : undefined
-          if (toque && typeof j === 'number' && movel && moveis[movel[0]]) {
-            if (!acessoMovel(R, colisao.world, colisao.body, user, toque.point))
-              return toast('Chegue mais perto do móvel pelo lado livre.')
-            return usarMovel(j)
-          }
-        }
-        pointWalk()
-      },
-    })
-    comandos.cancelarPonteiro = toque.cancelar
-    ouvir(window, 'keydown', (e) => {
-      if (perfil.pausa()) return
-      if (dlg.open || !ciclo.loaded || e.ctrlKey || e.metaKey || e.altKey) return
-      const evento = interpretar(e.key.toLowerCase(), e.repeat, {
-        modo: modoAtual(),
-        passeio: atividade.ride,
-        sinal: $('#dial').classList.contains('sinal'),
-        foco: !!raiz.activeElement?.matches('button'),
-        torre: atividade.naTorre,
-        saltando: !!mov.salto,
-        molhado: mov.molhado,
-      })
-      if (evento && executarEntrada(evento)) e.preventDefault()
-    })
-    ouvir(window, 'keyup', (e) => {
-      entradas.receber(e.key.toLowerCase(), false)
-    })
-    function soltar() {
-      editor.vista.cancelar()
-      entradas.limpar()
-      comandos.cancelarPonteiro?.()
-      mov.goal = null
-      mov.tapJump = false
-      toque.soltarJoystick()
-      visao.camDirty = true
-    }
-    observarContexto(visao.renderer.domElement, signal, {
-      perder() {
-        ciclo.perdido = true
-        // Retire os vínculos da geração anterior enquanto o contexto ainda
-        // está perdido. Geometrias e imagens na CPU permanecem para reenvio.
-        liberarCena(scene, files, 'contexto-perdido')
-        // Os mapas da água são uniforms de shader, fora dos materiais padrão.
-        visao.aguas?.soltar()
-        visao.sun.shadow.dispose()
-        visao.sun.shadow.map = null
-        // A tabela de iluminação do Three pertence ao renderizador. Liberar
-        // também essa geração antes de o navegador restaurar o mesmo canvas.
-        visao.renderer.dispose()
-        soltar()
-        sincronizar()
-        toast('A imagem foi pausada. Recuperando a cena…')
-      },
-      restaurar() {
-        visao.renderer = criarRenderizador($('#view'), limite())
-        ciclo.perdido = false
-        ciclo.painel?.restaurar(visao.renderer)
-        sincronizar()
-        visao.renderer.shadowMap.needsUpdate = true
-        resize()
-        toast('Cena recuperada.')
-      },
-      falhar: perfil.falhar,
-    })
-    ouvir(window, 'blur', soltar)
-    ouvir(document, 'visibilitychange', () => {
-      sincronizar()
-      if (document.hidden) {
-        soltar()
-        remember()
-      }
-    })
-    ouvir(window, 'pagehide', remember)
-  }
-  function remember() {
-    if (editor.visitandoObra || lugaresDaIlha.projetos?.ocupado) return
-    if (
-      ciclo.loaded &&
-      !editor.editing &&
-      !atividade.mission &&
-      !atividade.ride &&
-      !atividade.naTorre &&
-      !mov.molhado &&
-      dry(user.x, user.z) &&
-      (!noParque(user.x, user.z) || Math.abs(user.y - land(user.x, user.z)) < 0.18) &&
-      !sobrePassarela(user.x, user.z)
-    ) {
-      const arredondar = (n: number) => Math.round(n * 100) / 100
-      const p: [number, number, number] = [
-        arredondar(user.x),
-        arredondar(user.z),
-        arredondar(mov.yaw),
-      ]
-      if (g.pos?.every((n, j) => n === p[j])) return
-      g.pos = p
-      save()
-    }
-  }
 
   // Simulação em passos fixos e desenho
   function sidePuzzle() {
@@ -2359,227 +499,6 @@ export function prepararExecucao(
       aberta: ponteAberta(g),
     })
   }
-  function iniciar(
-    carga: Awaited<ReturnType<typeof carregarAcervo>>,
-    lumi: Awaited<ReturnType<typeof carregarLumis>>,
-    diagnostico?: typeof import('../inspecao'),
-  ) {
-    if (signal.aborted) return
-    const montagem = performance.now()
-    setup()
-    const recursosIlha = {
-      offset,
-      put,
-      flats,
-      land,
-      geo,
-      lotX,
-      shape,
-      pals: visao.pals,
-      solid,
-      solids: colisao.solids,
-      shadows,
-      mapImages,
-      mesh,
-      ground: visao.ground,
-      world: colisao.world,
-    }
-    montarIlha(0, recursosIlha)
-    ;({ trunk: trilha.trunk, alternate: trilha.alternate } = montarIlha(1, recursosIlha))
-    lugaresDaIlha.parque = construirParque({ scene, land, solid, baloes: files.baloes!.frames[0]! })
-    lugaresDaIlha.parque.abrir(!!g.castelo, g.castelo === 2)
-    lugaresDaIlha.visitaParque = abrirVisita({
-      mundo: {
-        user,
-        mov,
-        entradas,
-        parque: lugaresDaIlha.parque,
-        world: colisao.world,
-        levar,
-        proximity,
-        visit,
-        remember,
-      },
-      tela: {
-        renderHUD,
-        modal,
-        dlg,
-        toast,
-        b,
-        band,
-        go,
-        ico,
-        enquadrar: (z, p) => {
-          visao.zoom = z
-          visao.pitch = p
-        },
-      },
-      perfil,
-      g,
-      faixa,
-      opts,
-      ler: () => ({
-        cuidados: rotina.cuidados,
-        time: ciclo.time,
-        ride: atividade.ride,
-        mission: atividade.mission,
-        running: atividade.running,
-        localAtual: indicadores.localAtual,
-        naTorre: atividade.naTorre,
-        acaoParque: indicadores.acaoParque,
-      }),
-      trocarPasseio: (r) => {
-        atividade.ride = r
-        comandos.joy = [0, 0]
-        sincronizar()
-      },
-      encerrarDesafio: () => {
-        indicadores.challenge = 0
-      },
-      save,
-    })
-    initExtra()
-    lugaresDaIlha.projetos = abrirSegundoMapa({
-      navegante,
-      lumi,
-      perfil,
-      parque: lugaresDaIlha.parque,
-      scene,
-      land,
-      shape,
-      cube,
-      solid,
-      world: colisao.world,
-      g,
-      livro,
-      sinais,
-      faixa,
-      b,
-      go,
-      $,
-      container,
-      modal,
-      save,
-      toast,
-      place,
-      safeLanding,
-      opts,
-      leitura: perfil.somenteLeitura,
-      chegarNaSala(qual) {
-        if (qual === 'escada' && atividade.naTorre) {
-          place(102, -108, PI)
-          atividade.naTorre = true
-          user.y = lugaresDaIlha.parque.piso + 9.06
-          visao.pitch = 0.33
-          proximity(true)
-          return
-        }
-        const sala = salas[qual]
-        if (!sala) return
-        const [, x, z] = sala
-        levar(x, z)
-      },
-      invalidar() {
-        visao.camDirty = true
-      },
-      foto(n) {
-        ciclo.snapshot = () => {
-          if (!lugaresDaIlha.projetos.ocupado) return
-          const c = document.createElement('canvas'),
-            v = visao.renderer.domElement
-          c.width = 440
-          c.height = 248
-          const w = min(v.width, (v.height * 440) / 248),
-            h = (w * 248) / 440
-          pincel2D(c).drawImage(
-            v,
-            (v.width - w) / 2,
-            max(0, (v.height - h) / 2 - v.height * 0.14),
-            w,
-            h,
-            0,
-            0,
-            440,
-            248,
-          )
-          fotos[n] = c.toDataURL('image/jpeg', 0.85)
-          toast('Foto no Diário durante esta sessão.')
-        }
-      },
-      parar() {
-        entradas.limpar()
-        comandos.joy = [0, 0]
-        comandos.cancelarPonteiro?.()
-        mov.goal = mov.salto = null
-        mov.tapJump = false
-        mov.velocity = { x: 0, z: 0 }
-        visao.camDirty = true
-      },
-      retomar() {
-        safeLanding()
-        proximity(true)
-        remember()
-      },
-      atualizarHorta() {
-        lugaresDaIlha.recantos.atualizar()
-      },
-      guiar(p, como, vento = 0) {
-        if (como === 'inicio') {
-          user.y = p.y + 0.04
-          visao.pitch = 0.52
-          visao.zoom = 8
-          return
-        }
-        if (como === 'andar') {
-          mov.goal = { path: [p], best: Infinity, stall: 0 }
-          return
-        }
-        if (!mov.onGround || mov.salto) return
-        const v = A.MUNDO.pulo * (como === 'cipo' ? 1.18 : como === 'impulso' ? 1.06 : 1),
-          grav = A.MUNDO.gravidade
-        const d = v * v - 2 * grav * (p.y - user.y)
-        if (d < 0 || hypot(user.x - p.x, user.z - p.z) > 6) {
-          toast('Use Retomar para voltar à última plataforma.')
-          return
-        }
-        const duracao = (v + Math.sqrt(d)) / grav
-        const aceleracao = como === 'impulso' ? vento * 6 : 0
-        mov.salto = {
-          impulso: v,
-          aceleracao,
-          vx: (p.x - user.x) / duracao - aceleracao * duracao * 0.5,
-          vz: (p.z - user.z) / duracao,
-          tempo: 0,
-        }
-        mov.tapJump = true
-        mov.goal = null
-      },
-    })
-    visibilidade.montar()
-    input()
-    loadProfile()
-    resize()
-    ciclo.painel = diagnostico?.inspecao({
-      meta,
-      origemCarga,
-      batch,
-      solids: colisao.solids,
-      visibilidade,
-      scene,
-      world: colisao.world,
-      renderer: visao.renderer,
-      container,
-      signal,
-      controller: colisao.controller,
-      body: colisao.body,
-      sim,
-      faixa,
-      carga: { ...carga, montagem: performance.now() - montagem },
-    })
-    ciclo.loaded = true
-    $('#load').remove()
-    ciclo.frame = requestAnimationFrame(tick)
-  }
   function resize() {
     const w = innerWidth,
       h = max(1, innerHeight - $('#bar').offsetHeight)
@@ -2602,40 +521,6 @@ export function prepararExecucao(
       mov.nadando,
     )
   }
-  const passoDaAventura = criarPasso({
-    consumir: () => entradas.consumir(),
-    avancar: (dt) => (ciclo.time += dt),
-    somenteLeitura: perfil.somenteLeitura,
-    atualizarCuidados,
-    viagem: () => atividade.ride,
-    navegar(ride, dt, time) {
-      const inicio = ciclo.painel ? performance.now() : 0
-      lugaresDaIlha.canoa.simular({
-        u: user,
-        ride,
-        t: time,
-        dt,
-        reduzir: opts.reduce,
-        io,
-        joy: [comandos.joy[0] + controle.x, comandos.joy[1] + controle.z],
-        aviso: toast,
-      })
-      ciclo.painel?.medirFisica(inicio)
-    },
-    prepararPisos: () => lugaresDaIlha.projetos.prepararPisos(),
-    podeAndar: () => modos[modoAtual()].andar,
-    integrar,
-    simularProjetos: (dt) => lugaresDaIlha.projetos.simular(user, dt, mov.onGround),
-    simularMissao,
-    jogador: user,
-    inicio: bz,
-    fim: ez,
-    terreno: terrain,
-    reduzir: () => opts.reduce,
-    concluirTravessia,
-    chegarNaTorre,
-    desembarcar,
-  })
   const desenhar = cadenciaDeDesenho()
   function tick(t: number) {
     if (!visao.personalizado) return
@@ -3120,6 +1005,832 @@ export function prepararExecucao(
     }
   }
 
+  const { setup } = prepararCena({
+    colisao,
+    trilha,
+    visao,
+    $,
+    actor,
+    ambiente,
+    files,
+    fundoDaCena,
+    land,
+    limite,
+    mesh,
+    nevoa,
+    scene,
+    stepAnim,
+  })
+  const { permitido, irDireto, safeLanding, pointWalk, routeTo, place, chegar, visit } =
+    prepararCaminhos({
+      atividade,
+      indicadores,
+      lugaresDaIlha,
+      visao,
+      bridge,
+      bz,
+      cam,
+      caster,
+      dry,
+      entradas,
+      ez,
+      g,
+      island,
+      land,
+      mesh,
+      mov,
+      navegante,
+      offset,
+      onDeck,
+      save,
+      sinais,
+      sincronizar,
+      terrain,
+      toast,
+      user,
+      atualizarPomar: (...args) => atualizarPomar(...args),
+      proximity: (...args) => proximity(...args),
+      renderHUD: (...args) => renderHUD(...args),
+    })
+  const { cultivarEmCasa, usarMovel, atualizarCuidados } = prepararCuidados({
+    atividade,
+    ciclo,
+    comandos,
+    indicadores,
+    lugaresDaIlha,
+    rotina,
+    visao,
+    $,
+    buildings,
+    click,
+    correr,
+    editor,
+    entradas,
+    g,
+    island,
+    livre,
+    livro,
+    lotX,
+    lotZ,
+    mov,
+    perfil,
+    pertoDaCasa,
+    raiz,
+    save,
+    shape,
+    toast,
+    renderHUD: (...args) => renderHUD(...args),
+  })
+  const { atualizarPomar, initExtra, syncExtra, setRock, puzzleSigns } = prepararTrilha({
+    atividade,
+    colisao,
+    indicadores,
+    lugaresDaIlha,
+    trilha,
+    visao,
+    band,
+    boxGeo,
+    bridge,
+    brilho,
+    bz,
+    common,
+    cube,
+    ez,
+    faixa,
+    g,
+    ico,
+    land,
+    livro,
+    macas,
+    mesh,
+    paint,
+    scene,
+    shape,
+    sinais,
+    solid,
+  })
+  const { goQuest, missionUI, missionAction, simularMissao } = prepararMissao({
+    atividade,
+    ciclo,
+    indicadores,
+    trilha,
+    $,
+    b,
+    band,
+    bz,
+    faixa,
+    g,
+    ico,
+    livro,
+    mov,
+    opts,
+    perfil,
+    proposta,
+    save,
+    toast,
+    user,
+    modal: (...args) => modal(...args),
+    place,
+    proximity: (...args) => proximity(...args),
+    puzzleSigns,
+    renderHUD: (...args) => renderHUD(...args),
+    safeLanding,
+    setRock,
+    syncExtra,
+    visit,
+  })
+  const {
+    desembarcar,
+    levar,
+    poseDoPasseio,
+    concluirTravessia,
+    chegarNaTorre,
+    quadroLocal,
+    irAoMiranteAereo,
+    activity,
+  } = prepararPasseios({
+    atividade,
+    ciclo,
+    indicadores,
+    lugaresDaIlha,
+    rotina,
+    visao,
+    bz,
+    cam,
+    destinos,
+    editor,
+    g,
+    mov,
+    offset,
+    opts,
+    save,
+    stepAnim,
+    toast,
+    user,
+    atualizarPomar,
+    chegar,
+    place,
+    proximity: (...args) => proximity(...args),
+    remember: (...args) => remember(...args),
+    renderHUD: (...args) => renderHUD(...args),
+    visit,
+  })
+  const { registrar, detectarSalto, acaoDaJornada } = prepararDescobertas({
+    atividade,
+    descobertas,
+    indicadores,
+    lugaresDaIlha,
+    rotina,
+    visao,
+    click,
+    dlg,
+    faixa,
+    g,
+    livro,
+    macas,
+    mov,
+    perfil,
+    save,
+    toast,
+    user,
+    atualizarPomar,
+    desembarcar,
+    modal: (...args) => modal(...args),
+    place,
+    proximity: (...args) => proximity(...args),
+    renderHUD: (...args) => renderHUD(...args),
+    routeTo,
+    visit,
+  })
+  const { proximity } = prepararProximidade({
+    atividade,
+    descobertas,
+    indicadores,
+    rotina,
+    trilha,
+    visao,
+    bz,
+    ez,
+    g,
+    island,
+    livro,
+    macas,
+    mov,
+    offset,
+    roteiro,
+    save,
+    sinais,
+    toast,
+    user,
+    atualizarPomar,
+    detectarSalto,
+    renderHUD: (...args) => renderHUD(...args),
+  })
+  const { renderHUD, modal } = prepararPaineis({
+    atividade,
+    ciclo,
+    comandos,
+    descobertas,
+    indicadores,
+    lugaresDaIlha,
+    rotina,
+    visao,
+    $,
+    b,
+    band,
+    buildings,
+    click,
+    container,
+    correr,
+    destinos,
+    dlg,
+    editor,
+    efeitos,
+    entradas,
+    faixa,
+    g,
+    geo,
+    go,
+    ico,
+    island,
+    livre,
+    livro,
+    mapImages,
+    mov,
+    offset,
+    opts,
+    perfil,
+    pertoDaCasa,
+    proposta,
+    raw,
+    roteiro,
+    sinais,
+    user,
+    missionUI,
+  })
+  const { input } = prepararEntrada({
+    atividade,
+    ciclo,
+    colisao,
+    comandos,
+    lugaresDaIlha,
+    rotina,
+    visao,
+    $,
+    band,
+    buildings,
+    caster,
+    click,
+    dlg,
+    editor,
+    entradas,
+    executarEntrada,
+    files,
+    g,
+    ico,
+    island,
+    limite,
+    livre,
+    modoAtual,
+    mov,
+    ouvir,
+    perfil,
+    pertoDaCasa,
+    raiz,
+    ray,
+    resize,
+    scene,
+    sidePuzzle,
+    signal,
+    sincronizar,
+    toast,
+    user,
+    missionAction,
+    pointWalk,
+    remember: (...args) => remember(...args),
+    usarMovel,
+  })
+  const { loadProfile, remember } = prepararRetomada({
+    atividade,
+    ciclo,
+    indicadores,
+    lugaresDaIlha,
+    trilha,
+    $,
+    buildHouse,
+    dry,
+    editor,
+    g,
+    land,
+    mov,
+    save,
+    user,
+    atualizarPomar,
+    place,
+    proximity,
+    puzzleSigns,
+    safeLanding,
+    syncExtra,
+  })
+  const { iniciar } = prepararMontagem({
+    atividade,
+    ciclo,
+    colisao,
+    comandos,
+    indicadores,
+    lugaresDaIlha,
+    rotina,
+    trilha,
+    visao,
+    $,
+    b,
+    band,
+    batch,
+    container,
+    cube,
+    dlg,
+    entradas,
+    faixa,
+    files,
+    flats,
+    fotos,
+    g,
+    geo,
+    go,
+    ico,
+    land,
+    livro,
+    lotX,
+    mapImages,
+    mesh,
+    meta,
+    mov,
+    navegante,
+    offset,
+    opts,
+    origemCarga,
+    perfil,
+    put,
+    resize,
+    save,
+    scene,
+    shadows,
+    shape,
+    signal,
+    sim,
+    sinais,
+    sincronizar,
+    solid,
+    tick,
+    toast,
+    user,
+    visibilidade,
+    initExtra,
+    input,
+    levar,
+    loadProfile,
+    modal,
+    place,
+    proximity,
+    remember,
+    renderHUD,
+    safeLanding,
+    setup,
+    visit,
+  })
+  const executarAcao = criarDespacho({
+    edicao: receptorDoEditor(editor, mov, dlg, el, toast, () => {
+      visao.camDirty = true
+    }),
+    cuidados(id, v) {
+      if (rotina.uso) {
+        if (rotina.uso.id === 'pot' && id.startsWith('vaso-')) return cultivarEmCasa(id, v)
+        if (['levantar', 'pause', 'help'].includes(id)) {
+          if (rotina.uso.id === 'pot') buildings[island()]!.vasos.animar(ciclo.time, null, true)
+          const casa = rotina.uso.id != null
+          rotina.uso = null
+          if (casa && !atividade.naTorre && !mov.molhado) safeLanding()
+          if (visao.frutaNaMesa) visao.frutaNaMesa.visible = false
+          save()
+          proximity(true)
+          if (id !== 'levantar') modal(id)
+        }
+        return
+      }
+      if (livre()) {
+        if (id === 'cuidados' || (id === 'speed' && rotina.cuidados.fome <= 20))
+          return modal('cuidados')
+        if (id === 'irCasa') {
+          levar(lotX + 2.5, lotZ(island()) + 3)
+          return modal('cuidados')
+        }
+        if (id === 'descansoLivre' || id === 'dancaLivre') {
+          if (!mov.onGround) return toast('Espere chegar ao chão.')
+          mov.goal = null
+          entradas.limpar()
+          comandos.joy = [0, 0]
+          mov.tapJump = false
+          mov.velocity = { x: 0, z: 0 }
+          rotina.uso = {
+            jeito: id === 'dancaLivre' ? 'brincar' : 'sentar',
+            x: user.x,
+            y: user.y,
+            z: user.z,
+            a: mov.yaw,
+            livre: true,
+          }
+          renderHUD()
+          return
+        }
+        if (id === 'usarMovel') return usarMovel(Number(v))
+        if (id === 'lanche') {
+          rotina.cuidados = lanche(rotina.cuidados)
+          save()
+          renderHUD()
+          return toast('Fruta da mochila · alimentação ' + Math.round(rotina.cuidados.fome) + '%')
+        }
+        if (id === 'speed' && rotina.ritmo.pausa)
+          return toast('Respire um pouco. A corrida já vai voltar.')
+      }
+      return continuar
+    },
+    projetos(id, v) {
+      if (!atividade.ride && !atividade.mission && lugaresDaIlha.projetos?.acao(id, v)) return
+      if (
+        atividade.ride?.tipoParque &&
+        ((id === 'place' && (!comandos.activeMap || ponteAberta(g))) ||
+          (id === 'animal' && ponteAberta(g) && !fotos[Number(v)]) ||
+          (id === 'build' && !perfil.somenteLeitura))
+      )
+        desembarcar()
+      if (
+        id === 'voar' &&
+        !atividade.ride &&
+        !atividade.mission &&
+        sinais.bandeira &&
+        ponteAberta(g) &&
+        indicadores.atSite === '0:8'
+      ) {
+        remember()
+        atividade.ride = { type: 'voo', t: ciclo.time, parada: 0 }
+        irAoMiranteAereo()
+        return
+      }
+      if (atividade.ride?.type === 'voo' && id === 'proximaVista') {
+        atividade.ride.parada = (atividade.ride.parada + 1) % lugares.length
+        irAoMiranteAereo()
+        return
+      }
+      if (
+        id === 'seguirBicho' &&
+        !atividade.ride &&
+        !atividade.mission &&
+        lugares[Number(v)] &&
+        sinais.acesos.includes(Number(v))
+      ) {
+        const [x, z] = lugares[Number(v)]!.segredo
+        routeTo(x, z + offset(Number(v) >> 1))
+        return
+      }
+      return continuar
+    },
+    jornada(id, v) {
+      const localDoTeclado = focoDeTeclado(raiz)
+      if (
+        !atividade.mission &&
+        !atividade.ride &&
+        !atividade.running &&
+        roteiro.acao(id, v, descobertas.localSinal, descobertas.lembrancaPerto, indicadores.atSite)
+      ) {
+        if (!dlg.open && localDoTeclado && ['rodar', 'dicaSinal'].includes(id)) {
+          restaurarFoco($('#dial'), localDoTeclado)
+        }
+        return
+      }
+      if (acaoDaJornada(id, v)) return
+      if (lugaresDaIlha.visitaParque.acaoLocal(id, v ?? '')) return
+      return continuar
+    },
+    apoios(id, v) {
+      if (id === 'mapTab') {
+        comandos.activeMap = Number(v)
+        modal('map')
+        return
+      }
+      if (id === 'map') comandos.activeMap = atividade.mission ? 0 : island()
+      if (id === 'leave' || id === 'classico') {
+        remember()
+        save()
+        void perfil.sair(id === 'classico')
+        return
+      }
+      if (['help', 'hint', 'pause', 'map', 'book', 'reset'].includes(id)) {
+        modal(id)
+        return
+      }
+      if (id === 'efeitos') {
+        if (!efeitos.alternar()) toast('Áudio indisponível neste navegador.')
+        modal('help')
+        return
+      }
+      if (id === 'qualidade') {
+        ciclo.qualidade = (ciclo.qualidade + 1) % perfis.length
+        visao.renderer.setPixelRatio(limite())
+        ciclo.ajustar = controleVisual(ciclo.qualidade, meta)
+        resize()
+        modal('help')
+        return
+      }
+      if (id === 'reduce') {
+        opts.reduce = !opts.reduce
+        if (atividade.ride?.atracao && opts.reduce) atividade.ride.lento = true
+        if (opts.reduce && atividade.ride?.type === 'sail') {
+          atividade.ride.camera = 0
+          atividade.ride.altura = 5.4
+        }
+        if (atividade.ride?.atracao) renderHUD()
+        save()
+        modal('help')
+        return
+      }
+      if (id === 'unstick') {
+        indicadores.challenge = 0
+        visit(island(), island() ? 7 : 1)
+        return
+      }
+      if (id === 'hunt') {
+        indicadores.hunting = !indicadores.hunting
+        return
+      }
+      if (id === 'center') {
+        visao.pitch = 0.28
+        mov.yaw = 0
+        visao.zoom = 10
+        visao.camDirty = true
+        return
+      }
+      return continuar
+    },
+    exploracao(id, v) {
+      if (id === 'again') {
+        if (ponteAberta(g)) livro.ponte = true
+        Object.assign(g, {
+          etapa: 0,
+          phase: 0,
+          free: false,
+          mode: '',
+          dirs: [0, 0],
+          weather: false,
+          signal: false,
+          pos: null,
+        })
+        loadProfile()
+        save()
+        return
+      }
+      if (id === 'animal' && atividade.mission) {
+        toast('Termine a missão para visitar os animais.')
+        return
+      }
+      if (id === 'animal' && fotos[Number(v)]) {
+        dlg.className = ''
+        dlg.setAttribute('aria-label', animal[Number(v)]!)
+        atualizarTrecho(
+          dlg,
+          '<div class="row"><h2>' +
+            animal[Number(v)] +
+            '</h2>' +
+            b('close', '', 'x', 'square', 'aria-label="Fechar"') +
+            '</div><img style="width:100%;border-radius:14px" src="' +
+            fotos[Number(v)] +
+            '">' +
+            go('book', 'Meu diário', 'book-open'),
+        )
+        dlg.showModal()
+        return
+      }
+      if (id === 'animal') {
+        if (!ponteAberta(g)) {
+          toast('Acenda o Farol para visitar o Bosque.')
+          return
+        }
+        visit(1, locaisDosBichos[Number(v)]!)
+        return
+      }
+      if (id === 'explore' || id === 'mission') {
+        if (atividade.ride) {
+          click('exitride')
+          if (atividade.ride) click('exitride')
+        }
+        indicadores.quiet = g.free = id === 'explore'
+        if (atividade.mission && indicadores.quiet) {
+          atividade.running = null
+          atividade.mission = false
+          place(-4.8, 46.4, -0.62)
+          puzzleSigns()
+          $('#view').classList.remove('grayscale')
+        }
+        if (!indicadores.quiet && !atividade.mission && g.phase === 6) modal('caminho')
+        if (!indicadores.quiet && !atividade.mission && g.phase < 6) {
+          indicadores.challenge = 0
+          if (g.phase === 3) goQuest()
+          else if (g.phase < 4) visit(0, 1)
+          else if (g.phase === 4) visit(0, 8)
+          else visit(0, 10)
+        }
+        save()
+        renderHUD()
+        return
+      }
+      if (id === 'place') {
+        if (comandos.activeMap && !ponteAberta(g)) return
+        // Ao escolher outro destino, encerra o deslocamento antes de visitar.
+        if (atividade.ride?.type === 'cross' || atividade.ride?.type === 'sail') click('exitride')
+        if (atividade.running || atividade.ride) return toast('Termine o passeio primeiro.')
+        const anterior = indicadores.challenge
+        const emMissao = atividade.mission
+        indicadores.challenge = 0
+        if (!visit(comandos.activeMap, Number(v))) {
+          indicadores.challenge = anterior
+          return
+        }
+        if (emMissao) $('#view').classList.remove('grayscale')
+        puzzleSigns()
+        return
+      }
+      if (id === 'build') {
+        if (perfil.somenteLeitura) return toast('Construção indisponível em modo de leitura.')
+        if (atividade.mission || atividade.ride)
+          return toast('Termine o passeio ou volte à sua ilha pelo mapa.')
+        indicadores.challenge = 0
+        editor.startBuild()
+        return
+      }
+      if (id === 'quest') {
+        if (indicadores.quiet) {
+          click('mission')
+        } else goQuest()
+        return
+      }
+      if (id === 'activity') {
+        activity()
+        return
+      }
+      return continuar
+    },
+    agua(id, v) {
+      if (atividade.ride?.type === 'sail' && (id === 'remar' || id === 'guiar')) {
+        atividade.ride.guiado = id === 'guiar'
+        atividade.ride.vel = 0
+        entradas.limpar()
+        comandos.joy = [0, 0]
+        renderHUD()
+        return
+      }
+      if (
+        id === 'nadar' &&
+        !atividade.ride &&
+        !atividade.mission &&
+        destinos.includes(indicadores.atSite)
+      ) {
+        const tipo = destinos.indexOf(indicadores.atSite)
+        remember()
+        const origem = [praia, margemDoLago, { x: -34, z: 149 }][tipo]!
+        place(origem.x, origem.z, [PI, 0, PI / 2][tipo])
+        mov.entradaGuiada = tipo
+        user.angle = mov.yaw + PI
+        if (tipo === 1) irDireto(-89, -750)
+        else if (tipo === 2) irDireto(centroDoRio(149), 149)
+        else irDireto(23, 234)
+        proximity(true)
+        return
+      }
+      if (id === 'margem' && mov.molhado) {
+        if (noLaguinho(user.x, user.z)) {
+          const cais = atracoes.find((a) => a.id === 'barco')
+          if (cais) levar(cais.x, cais.z)
+          return
+        }
+        if (mov.margemSegura && island(mov.margemSegura.z) === island()) {
+          place(mov.margemSegura.x, mov.margemSegura.z, mov.margemSegura.yaw)
+          proximity(true)
+          remember()
+          return
+        }
+        const tipo = mov.entradaGuiada ?? trecho(user.x, user.z)
+        return visit(island(), tipo === 1 ? 2 : tipo === 2 ? 15 : island() ? 6 : 5)
+      }
+      return continuar
+    },
+    desembarque(id, v) {
+      if (id === 'exitride' && atividade.ride?.tipoParque) return desembarcar()
+      if (id === 'exitride' && atividade.ride) {
+        const anterior = atividade.ride,
+          { type } = anterior
+        atividade.ride = null
+        if (type === 'voo') {
+          visit(anterior.parada >> 1, 13 + (anterior.parada % 2))
+          return
+        }
+        if (type === 'bridge') {
+          trilha.started = -50
+          for (const o of trilha.spans) o.visible = true
+          goQuest()
+          return
+        }
+        if (type === 'cross') return concluirTravessia()
+        if (type === 'sail') visit(anterior.i === 1 ? 1 : 0, [5, 2, 15][anterior.i]!)
+        else if (type === 'night') visit(1, 1)
+        else if (type === 'look') visit(1, 5)
+        proximity(true)
+        return
+      }
+      return continuar
+    },
+    descobertas(id, v) {
+      if (id === 'collect' && indicadores.nearToken >= 0) {
+        g.found.push(indicadores.nearToken)
+        toast('Baú encontrado! ' + g.found.length + ' de 20.')
+        syncExtra()
+        save()
+        proximity(true)
+        return
+      }
+      if (id === 'photo' && indicadores.nearPet >= 0 && !ciclo.snapshot) {
+        const n = indicadores.nearPet,
+          pet = visao.pals[n]!,
+          owner = g
+        const foto = chegar(pet.x + 0.55, pet.z + 4, 4)
+        if (!foto) return
+        place(foto.x, foto.z, 0)
+        visao.pitch = 0.14
+        visao.zoom = 5.5
+        ciclo.snapshot = () => {
+          if (g !== owner || editor.editing || atividade.mission || atividade.ride) return
+          const c = document.createElement('canvas')
+          c.width = 440
+          c.height = 248
+          const ctx = pincel2D(c),
+            v = visao.renderer.domElement
+          const w = min(v.width, (v.height * 440) / 248),
+            h = (w * 248) / 440
+          ctx.drawImage(v, (v.width - w) / 2, (v.height - h) / 2, w, h, 0, 0, 440, 248)
+          if (!g.pets.includes(n)) g.pets.push(n)
+          fotos[n] = c.toDataURL('image/jpeg', 0.86)
+          if (save()) {
+            void perfil.confirmar()
+            toast(animal[n] + ' entrou no diário!')
+          } else toast('Foto disponível nesta sessão.')
+          renderHUD()
+        }
+        return
+      }
+      return continuar
+    },
+    missao(id, v) {
+      if (id === 'jump') executarEntrada({ tipo: 'pular' })
+      if (id === 'speed') {
+        opts.fast = !opts.fast
+        save()
+        renderHUD()
+      }
+      if (atividade.mission) missionAction(id, v)
+    },
+  })
+  const passoDaAventura = criarPasso({
+    consumir: () => entradas.consumir(),
+    avancar: (dt) => (ciclo.time += dt),
+    somenteLeitura: perfil.somenteLeitura,
+    atualizarCuidados,
+    viagem: () => atividade.ride,
+    navegar(ride, dt, time) {
+      const inicio = ciclo.painel ? performance.now() : 0
+      lugaresDaIlha.canoa.simular({
+        u: user,
+        ride,
+        t: time,
+        dt,
+        reduzir: opts.reduce,
+        io,
+        joy: [comandos.joy[0] + controle.x, comandos.joy[1] + controle.z],
+        aviso: toast,
+      })
+      ciclo.painel?.medirFisica(inicio)
+    },
+    prepararPisos: () => lugaresDaIlha.projetos.prepararPisos(),
+    podeAndar: () => modos[modoAtual()].andar,
+    integrar,
+    simularProjetos: (dt) => lugaresDaIlha.projetos.simular(user, dt, mov.onGround),
+    simularMissao,
+    jogador: user,
+    inicio: bz,
+    fim: ez,
+    terreno: terrain,
+    reduzir: () => opts.reduce,
+    concluirTravessia,
+    chegarNaTorre,
+    desembarcar,
+  })
   ouvir(window, 'resize', () => {
     if (ciclo.loaded && !ciclo.perdido) resize()
   })
