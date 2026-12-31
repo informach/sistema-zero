@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { sql } from 'drizzle-orm'
 import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
 import { familyCourseSupplements } from '../../src/domain/access-rights/access-facts'
 import { TRIAL_MS } from '../../src/domain/access-rights/family-trial'
@@ -20,8 +21,9 @@ test.skipIf(!accessRightsDatabaseUrl)(
     try {
       const { db } = store.connection
       let familyId = randomUUID()
-      const profileIds = [randomUUID(), randomUUID()],
-        accountId = randomUUID()
+      const profileIds = [randomUUID(), randomUUID()]
+      let linked = true
+      let accountId = randomUUID()
       const actor = { userId: accountId, sessionId: randomUUID() }
       let now = Date.now()
       const proof = () => ({
@@ -37,7 +39,9 @@ test.skipIf(!accessRightsDatabaseUrl)(
           checkoutScope: async () => ({
             op: 'checkout_scope',
             ...proof(),
-            family: { familyId, familyVersion: 1, profileIds: profiles, legacyAccountIds: [] },
+            family: !linked
+              ? null
+              : { familyId, familyVersion: 1, profileIds: profiles, legacyAccountIds: [] },
           }),
           selectionScope: async () => ({
             op: 'selection_scope',
@@ -67,7 +71,7 @@ test.skipIf(!accessRightsDatabaseUrl)(
       now += 86400000
       const [a, b] = await Promise.all([trial(actor, 'activate'), trial(actor, 'activate')])
       expect(a).toEqual(b)
-      expect(a).toEqual({
+      expect(a).toMatchObject({
         state: 'active',
         startedAt: new Date(now).toISOString(),
         endsAt: new Date(now + TRIAL_MS).toISOString(),
@@ -132,11 +136,37 @@ test.skipIf(!accessRightsDatabaseUrl)(
           ).toBe('covered')
         }
       }
-      now += TRIAL_MS
+      now += 5 * 86400000
+      expect(await trial(actor, 'remind')).toEqual(a)
+      await db.execute(
+        sql`insert into members.pensa_boards(id, subject_kind,subject_id,subject_generation,title,revision,request_id,document,updated_at) values(gen_random_uuid(),'adult_account',${accountId},'1','QA',1,gen_random_uuid(),'{}',${new Date(now - 100).toISOString()})`,
+      )
+      expect(await trial(actor, 'remind')).toEqual(a)
+      actor.sessionId = randomUUID()
+      const reminders = await Promise.all([trial(actor, 'remind'), trial(actor, 'remind')])
+      expect(reminders.filter((r) => r.reminder)).toHaveLength(1)
+      now += 2 * 86400000
       expect(await trial(actor, 'activate')).toEqual({ state: 'expired' })
       familyId = randomUUID()
       profiles = []
       selected = []
+      expect(await trial(actor, 'activate')).toEqual({ state: 'hidden' })
+      linked = false
+      accountId = actor.userId = randomUUID()
+      expect(await trial(actor, 'activate')).toEqual({ state: 'hidden' })
+      expect(await trial(actor, 'read')).toMatchObject({
+        state: 'available',
+        prepare: true,
+        invite: true,
+      })
+      await trial(actor, 'mute')
+      expect(await trial(actor, 'read')).toMatchObject({ muted: true, invite: false })
+      await trial(actor, 'resume')
+      await trial(actor, 'dismiss')
+      linked = true
+      expect(await trial(actor, 'read')).toMatchObject({ invite: false })
+      now += 31 * 86400000
+      expect(await trial(actor, 'read')).toMatchObject({ invite: true })
       const list = () =>
         new DrizzleFamilyProfileSourcesReader(db).list(familyId, new Date(now), () => {}, {
           cursor: null,
