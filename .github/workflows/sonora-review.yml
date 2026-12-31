@@ -1,4 +1,4 @@
-name: Sonora Faísca em staging
+name: Sonora · Duração das notas em staging
 
 on:
   push:
@@ -61,7 +61,7 @@ jobs:
         working-directory: packages/studio
         env:
           ACEITE_CONTAS: ${{ runner.temp }}/contas-staging.json
-          ACEITE_SPEC: 'sonora-sincronia.spec.ts'
+          ACEITE_SPEC: 'sonora-borda.spec.ts'
         run: bunx playwright test --config playwright.aceite-staging.config.ts
 
       - name: Apagar as contas do disco
