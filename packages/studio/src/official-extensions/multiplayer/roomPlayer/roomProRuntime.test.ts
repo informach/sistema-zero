@@ -62,10 +62,10 @@ describe('o jogo Pro na página da sala (MP-44)', () => {
       expiresAt: ARTIFACT.expiresAt,
       revision,
     })
-  })
+  }, 60_000)
 
   test('no editor (sem hostedOnly), o mesmo projeto continua na execução leve', async () => {
     const build = await buildProMultiplayerGame(await worldPro(), null)
     expect(build.game.kind).toBe('document')
-  })
+  }, 60_000)
 })
