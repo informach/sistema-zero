@@ -29,6 +29,7 @@ export const PENSA_LIMITS = {
 const runtimeDimensions: Readonly<Record<string, '2d' | '3d'>> = {
   'game-2d': '2d',
   'game-2d-advanced': '2d',
+  'jogo-de-treino': '2d',
   'game-3d': '3d',
   'game-3d-advanced': '3d',
   'world-3d': '3d',

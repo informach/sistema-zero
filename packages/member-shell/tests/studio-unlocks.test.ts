@@ -128,6 +128,19 @@ describe('studioTierFromTools: the Studio modes come from the band tools', () =>
     )
   })
 
+  test('quem só tem o Jogo de Treino (o essencial do Realizador e do adulto) começa por ele', () => {
+    const tools = learnerToolsFixture(['studio'], { band: 'realizador' })
+    const pack = STUDIO_ESSENTIAL_PACKAGES.realizador
+    const tier = studioTierFromTools(tools, pack.blocks)
+    expect(tier.hasPalette).toBe(true)
+    expect(tier.allowedExtensions).toEqual([pack.extensionId])
+    expect(tier.initialExtensions).toEqual(['jogo-de-treino'])
+    // Com outros jogos conquistados, o ponto de partida volta a ser uma escolha.
+    expect(
+      studioTierFromTools(tools, [...pack.blocks, 'sz_g2d_create_ship']).initialExtensions,
+    ).toEqual([])
+  })
+
   test('Cena Viva (C7b-a): inicial e no jeito da faixa só na Faísca e na Explorador, liberada pelos blocos', () => {
     const blocks = ['sz_frame_cv_comecar', 'sz_cv_andar', 'sz_g2d_create_ship']
     const faisca = studioTierFromTools(learnerToolsFixture(['studio'], { band: 'faisca' }), blocks)

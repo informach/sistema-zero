@@ -1578,6 +1578,29 @@ liga a extensão; a equipe vê tudo). Repasse do que falta nas bibliotecas:
   Relatório: `docs/qa/2026-12-04-jogo-de-treino.md`; não confundir as 16 peças atuais com todas as
   representações da proposta, nem o motor com a conclusão das integrações P1-10/P1-11.
 
+### O Jogo de Treino é o essencial do Realizador e do adulto (31/12/2026)
+
+Decisão dela: o pacote essencial do **Realizador** (`core/essentialPackages.ts`), que é também o do
+adulto do Família, trocou o Jogo 2D pelo **começo do Jogo de Treino** (trocou, não somou). A pessoa
+já monta sozinha uma história com escolhas, o caminho do robô e as caixas com uma regra simples.
+Contas e sorteios, padrões, "e / ou / não", dificuldade, tempo e os sons e recados de acerto e erro
+ficam para os cursos.
+
+- **Versão 2 do pacote.** TIRAR bloco exige versão nova: a concessão do members é congelada por faixa
+  e versão, então quem já tinha a versão 1 fica com o Jogo 2D e ganha o Jogo de Treino.
+- As três áreas (`sz_frame_jt_*`) não entram na lista: não estão no `SERVER_BLOCK_CATALOG` e aparecem
+  quando a paleta oferece um bloco da extensão.
+- **Projeto novo:** `JS_STARTING_EXTENSIONS` (`ProjectList.tsx`) oferece o Jogo de Treino também sem a
+  apresentação da faixa (o Realizador usa o Estúdio original). Quem só tem essa extensão abre a janela
+  com ela já escolhida (`initialExtensions` do member-shell); "Em branco" continua ao lado e continua
+  em branco.
+- **Pensa:** `jogo-de-treino` é um motor 2D em `core/pensa/limits.ts`. Sem isso, quem só tem o Jogo de
+  Treino não conseguia fechar plano nenhum por blocos.
+- Testes: `core/essentialPackages.test.ts` (os três jogos cabem no pacote; os outros exemplos não),
+  `ProjectList.hostChrome.cases.tsx`, `member-shell/tests/studio-unlocks.test.ts` e
+  `pensa-scenarios.test.ts`. O `e2e/pedagogical-presentation.spec.ts` procura a gaveta Jogo de Treino
+  no Realizador (não há gaveta de Programação).
+
 ## Executor dos testes isolados (05/12/2026)
 
 `bun run test` primeiro confere o executor com quatro testes Node, depois mantém os

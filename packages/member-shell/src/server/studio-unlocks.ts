@@ -26,6 +26,8 @@ export { extensionsForBlocks }
 /** Os tipos que o catálogo do Studio conhece hoje. */
 const KNOWN_BLOCKS = new Set(SERVER_BLOCK_CATALOG.map((entry) => entry.type))
 
+const TRAINING_GAME_ID = 'jogo-de-treino'
+
 /**
  * Oferta de Python pela linguagem conquistada, após o gate do Estúdio Completo.
  * O catálogo homologado e a autorização atual ainda decidem os ambientes disponíveis.
@@ -73,6 +75,9 @@ export function studioTierFromTools(
     privileged ||
     python ||
     palette.some((type) => extensionsForBlocks([type])[0] !== CENA_VIVA_EXTENSION_ID)
+  // Quem só tem o Jogo de Treino (o essencial do Realizador e do adulto) começa por ele: sem a
+  // extensão instalada, a paleta de um projeto em branco não teria nenhum bloco para oferecer.
+  const treino = allowedExtensions.length === 1 && allowedExtensions[0] === TRAINING_GAME_ID
   return {
     freeStudio: studio,
     level: 'avancado-3d',
@@ -80,7 +85,7 @@ export function studioTierFromTools(
     hasPalette: privileged || palette.length > 0 || python,
     allowedExtensions,
     presentationPolicy: { band: tools.band, catalog: tools.catalog },
-    initialExtensions: cenaViva ? [CENA_VIVA_EXTENSION_ID] : [],
+    initialExtensions: cenaViva ? [CENA_VIVA_EXTENSION_ID] : treino ? [TRAINING_GAME_ID] : [],
     ...(cenaViva ? { cenaViva, cenaVivaOtherGames: otherGames } : {}),
     allowedModes: bridge ? ['blocks', 'bridge'] : ['blocks'],
     allowLevelReveal: false,

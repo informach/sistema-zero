@@ -4670,6 +4670,9 @@ vinha instalado e isso MASCARAVA um defeito: a
 paleta do Construtor parecia completa ao criar o projeto e perdia as áreas
 ⚡/🔁 ao reabrir. A curadoria de áreas do studio hoje deriva do NÍVEL e não do que
 está instalado, então o campo deixou de influenciar a paleta.
+Duas exceções, e nas duas a pessoa ainda escolhe na janela "Novo projeto": a Cena Viva na Faísca e
+no Explorador, e o Jogo de Treino para quem só tem essa extensão (o essencial do Realizador e do
+adulto, 31/12/2026). O campo só marca o ponto de partida; "Em branco" continua sem extensão.
 
 **Fase 5 (07/2026) — plays/jornada/desafio/arte no shell:**
 - **Contador de jogadas:** o `studioPlay.GET` (público) deduplica por **`ip:playId`** (TTL 30min,

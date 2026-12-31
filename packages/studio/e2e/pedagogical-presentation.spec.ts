@@ -39,7 +39,11 @@ for (const band of AGE_BANDS) {
     if (criaNoPalco) await page.locator('.sz-cv-fantasma').waitFor()
     if (!criaNoPalco)
       await expect(
-        page.locator('.blocklyToolboxCategory').filter({ hasText: 'Programação' }),
+        page
+          .locator('.blocklyToolboxCategory')
+          // O essencial do Realizador é o Jogo de Treino, sem a gaveta de Programação.
+          .filter({ hasText: band === 'realizador' ? 'Jogo de Treino' : 'Programação' })
+          .first(),
       ).toBeVisible()
     await page
       .locator('.blocklyToolboxCategory')
