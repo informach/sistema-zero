@@ -332,6 +332,14 @@ async function trilha(p: Page, app: App, permitida: boolean) {
         .catch(() => {})
       if (local(p) === '/bibliotecas' && new URL(p.url()).pathname.includes('/atividade/')) {
         await abrirJogo(p, app, 'pela trilha')
+        const u = new URL(p.url())
+        if (u.searchParams.has('biblioteca')) {
+          u.searchParams.forEach((_, k) => {
+            if (k !== 'biblioteca' && k !== 'revisao') u.searchParams.delete(k)
+          })
+          await go(p, u.href)
+          await abrirJogo(p, app, 'avulsa')
+        }
         continue
       }
       const jogos = await caminhos(p, sel)
@@ -352,8 +360,15 @@ async function trilha(p: Page, app: App, permitida: boolean) {
       await p.locator(sel).first().waitFor({ state: 'attached', timeout: 10000 })
       const avulsas = await caminhos(p, sel)
       registrar('lista', { tipo: 'avulsas', app, n, quantidade: avulsas.length })
-      await go(p, avulsas.at(-1)!)
-      await abrirJogo(p, app, 'avulsa')
+      for (const [k, href] of avulsas.entries()) {
+        try {
+          await go(p, href)
+          await abrirJogo(p, app, 'avulsa')
+        } catch {
+          falhas++
+          registrar('erro', { app, tipo: 'avulsa', n, k, tags: (await estado(p)).tags })
+        }
+      }
     } catch {
       falhas++
       registrar('erro', { app, tipo: 'mapa', n, tags: (await estado(p)).tags })
@@ -366,6 +381,13 @@ async function abrirJogo(p: Page, app: App, nome: string) {
     .getByRole('button', { name: /^(Começar|Continuar de onde parei|Continuar)$/ })
     .first()
   if (await comecar.isVisible()) await comecar.click()
+  const retry = p.getByRole('button', { name: /Tentar de novo/i }).first()
+  if (await retry.isVisible()) {
+    registrar('repeticao', { app, nome })
+    await retry.click()
+    await p.waitForTimeout(1800)
+    if (await comecar.isVisible()) await comecar.click()
+  }
   await quadro(p, app, nome)
 }
 test('navegação nas duas plataformas', async ({ browser }) => {
@@ -391,6 +413,16 @@ test('navegação nas duas plataformas', async ({ browser }) => {
     p.setDefaultNavigationTimeout(60000)
     let erros = 0
     p.on('pageerror', () => erros++)
+    p.on('response', (r) => {
+      const path = new URL(r.url()).pathname
+      if (r.status() >= 400 && path.includes('/bibliotecas/'))
+        registrar('rede', {
+          status: r.status(),
+          pasta: path.includes('acervo'),
+          tentativas: path.includes('tentativas'),
+          metodo: r.request().method(),
+        })
+    })
     let etapa = 'login'
     async function conferir(nome: string, app: App, fn: () => Promise<unknown>) {
       etapa = nome
