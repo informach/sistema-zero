@@ -215,7 +215,8 @@ export function inspecao({
       sim.pausar()
       return 1 / 60
     },
-    restaurar() {
+    restaurar(novoRenderizador) {
+      renderer = novoRenderizador
       consulta = null
       entrada = 0
       timer = gl.getExtension('EXT_disjoint_timer_query_webgl2')

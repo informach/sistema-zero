@@ -407,16 +407,20 @@ export async function montarIlhas(el, perfil) {
     )
   const ambiente = new T.HemisphereLight(0xfffbf9, 0xffe7de, 1.54)
   const visibilidade = instancias({ batch, files, common, scene, lotX, lotZ, island, mix, perfis })
-  function setup() {
-    renderer = new T.WebGLRenderer({
+  function criarRenderizador() {
+    const novo = new T.WebGLRenderer({
       antialias: true,
       canvas: $('#view'),
       powerPreference: 'high-performance',
     })
-    renderer.setPixelRatio(limite())
-    renderer.shadowMap.enabled = true
-    renderer.shadowMap.type = T.PCFShadowMap
-    renderer.shadowMap.autoUpdate = false
+    novo.setPixelRatio(limite())
+    novo.shadowMap.enabled = true
+    novo.shadowMap.type = T.PCFShadowMap
+    novo.shadowMap.autoUpdate = false
+    return novo
+  }
+  function setup() {
+    renderer = criarRenderizador()
     scene.background = new T.Color(0x91deff)
     scene.fog = new T.FogExp2(0xbeeafa, 0.0103)
     scene.add(ambiente)
@@ -2474,20 +2478,23 @@ export async function montarIlhas(el, perfil) {
       perdido = true
       // Retire os vínculos da geração anterior enquanto o contexto ainda
       // está perdido. Geometrias e imagens na CPU permanecem para reenvio.
-      liberarCena(scene, files)
+      liberarCena(scene, files, 'contexto-perdido')
+      // Os mapas da água são uniforms de shader, fora dos materiais padrão.
+      aguas?.soltar()
       sun.shadow.dispose()
       sun.shadow.map = null
+      // A tabela de iluminação do Three pertence ao renderizador. Liberar
+      // também essa geração antes de o navegador restaurar o mesmo canvas.
+      renderer.dispose()
       soltar()
       sincronizar()
       toast('A imagem foi pausada. Recuperando a cena…')
     })
     ouvir(renderer.domElement, 'webglcontextrestored', () => {
+      renderer = criarRenderizador()
+      painel?.restaurar(renderer)
       perdido = false
-      painel?.restaurar()
       sincronizar()
-      renderer.shadowMap.enabled = true
-      renderer.shadowMap.type = T.PCFShadowMap
-      renderer.shadowMap.autoUpdate = false
       renderer.shadowMap.needsUpdate = true
       resize()
       toast('Cena recuperada.')
@@ -3244,7 +3251,7 @@ export async function montarIlhas(el, perfil) {
       liberarCena(scene, files)
       sun?.shadow.dispose()
       aguas?.soltar()
-      renderer?.dispose()
+      if (!perdido) renderer?.dispose()
       world?.free()
       raiz.replaceChildren()
     },
