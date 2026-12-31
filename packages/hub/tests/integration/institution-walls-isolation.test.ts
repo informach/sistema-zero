@@ -485,12 +485,20 @@ describe('my-walls sem permissão guardada (o Kids lê em toda página)', () => 
       })
     // Não há cache de permissão: cada leitura consulta a fonte qualificada de novo.
     const perRead = (ctx.members.calls - before) / 2
-    expect(perRead).toBeGreaterThanOrEqual(1)
-    expect(Number.isInteger(perRead)).toBe(true)
+    expect(perRead).toBe(1)
+    // O detalhe consulta a faixa e a oficina uma vez e a autorização do espaço uma vez.
+    const detailCalls = ctx.members.calls
+    const detail = await ctx.app.handle(
+      jsonRequest('GET', '/hub/spaces/mural-dos-criadores', { headers: child.headers }),
+    )
+    expect(detail.status).toBe(200)
+    expect(ctx.members.calls - detailCalls).toBe(2)
+    ctx.members.communitiesByUser.set(child.accountId, new Set(['mural-dos-criadores-visitante']))
+    expect(await read()).toMatchObject({ creators: 'open', walls: [{ canPublish: false }] })
     // A licença do Mural acaba: a leitura seguinte já responde fechado, sem esperar o TTL.
     ctx.members.communitiesByUser.set(child.accountId, new Set(['estudio-completo']))
     const beforeRevocationRead = ctx.members.calls
     expect(await read()).toEqual({ creators: 'locked', walls: [], defaultWall: null })
-    expect(ctx.members.calls).toBeGreaterThan(beforeRevocationRead)
+    expect(ctx.members.calls - beforeRevocationRead).toBe(1)
   })
 })

@@ -137,17 +137,31 @@ export class AccessResolutionService {
     private readonly wallCache?: MicroCache<boolean>,
     private readonly qualifiedAccess?: HubAccessSource,
   ) {}
-  private readonly personalBands = new WeakMap<Actor, Promise<AgeBand | null>>()
-  private async personalBand(actor: Actor): Promise<AgeBand | null> {
-    let result = this.personalBands.get(actor)
+  // A faixa e a permissão da oficina vêm da mesma consulta sem referências.
+  // Cada pedido tem sua própria autoridade, inclusive ao trocar de perfil.
+  private readonly personalFacts = new WeakMap<
+    HubAccessAuthority,
+    Promise<Pick<CourseAccess, 'personalBand' | 'liveMural'>>
+  >()
+  private async personalAccess(actor: Actor) {
+    const operation = actor.currentAccess
+    if (!operation || !actor.currentIdentity) throw new HubActorIdentityUnavailableError()
+    operation.assertCurrent()
+    let result = this.personalFacts.get(operation)
     if (!result) {
-      result = this.resolveCourseAccess(actor, [], []).then((facts) => facts.personalBand ?? null)
-      this.personalBands.set(actor, result)
+      result = this.resolveCourseAccess(actor, [], []).then(({ personalBand, liveMural }) => ({
+        personalBand,
+        liveMural,
+      }))
+      this.personalFacts.set(operation, result)
     }
-    const band = await result
-    actor.currentIdentity?.assertCurrent()
-    actor.currentAccess?.assertCurrent()
-    return band
+    const facts = await result
+    actor.currentIdentity.assertCurrent()
+    operation.assertCurrent()
+    return facts
+  }
+  private async personalBand(actor: Actor): Promise<AgeBand | null> {
+    return (await this.personalAccess(actor)).personalBand ?? null
   }
   isAgeFilteredSpace(space: Space): boolean {
     return space.audience === 'kids' && !space.institution
@@ -163,7 +177,9 @@ export class AccessResolutionService {
     identity.assertCurrent()
     if (identity.kind === 'adult_account') return space.audience === 'adult'
     if (space.audience !== 'kids' || space.institution) return false
-    const band = await this.personalBand(actor)
+    return this.bandAllows(await this.personalBand(actor), space, mode)
+  }
+  private bandAllows(band: AgeBand | null, space: Space, mode: 'read' | 'publish') {
     if (band === null) return false
     // A Faísca convive só no Mural: põe o jogo com um adulto e responde com figura. No Clube ela lê.
     return mode === 'read' || band !== 'faisca' || space.slug === MURAL_SLUG
@@ -203,7 +219,7 @@ export class AccessResolutionService {
   }
   private async liveMural(actor: Actor): Promise<boolean> {
     try {
-      return (await this.resolveCourseAccess(actor, [], [])).liveMural === 'allowed'
+      return (await this.personalAccess(actor)).liveMural === 'allowed'
     } catch {
       return false
     }
@@ -241,11 +257,7 @@ export class AccessResolutionService {
     throw new HubInstitutionAuthorityUnavailableError()
   }
 
-  /**
-   * O access-check da CONTA nas refs de comunidade pedidas, pelo MESMO micro-cache da leitura (lote
-   * 17: a guarda do Mural dos Criadores e o degrau em `GET /hub/my-walls`, que o Kids lê em toda
-   * página). Lança se o members falhar: quem chama decide (fechado).
-   */
+  /** Consulta a fonte qualificada para as referências pedidas dentro da janela atual. */
   async accountCommunityAccess(
     actor: Actor,
     communityRefs: string[],
@@ -258,6 +270,14 @@ export class AccessResolutionService {
       undefined,
       space ? this.communityTargets([space], communityRefs) : undefined,
     )
+    return this.accountOf(access, communityRefs, space)
+  }
+
+  private accountOf(
+    access: CourseAccess,
+    communityRefs: string[],
+    space?: Space,
+  ): AccountCommunityAccess {
     return {
       ...(access.familyCommunity &&
       space &&
@@ -277,6 +297,40 @@ export class AccessResolutionService {
         : {}),
       ...(access.fullPlan === undefined ? {} : { fullPlan: access.fullPlan }),
       ...(access.familyTier === undefined ? {} : { familyTier: access.familyTier }),
+    }
+  }
+
+  /** Uma prova por pedido de my-walls. A faixa e os dois conjuntos de permissões
+   * vêm da mesma resposta do Members, sem guardar a licença para outro pedido. */
+  async creatorsWallPermissions(actor: Actor, space: Space) {
+    if (space.institution || space.audience !== 'kids' || space.slug !== MURAL_SLUG)
+      return { read: false, interact: false, account: null }
+    if (actor.privileged) return { read: true, interact: true, account: null }
+    const config = this.readConfig(space)
+    const { courseRefs, communityRefs } = this.collectAccessRefs([config, space.accessConfig])
+    const refs = [...new Set([...communityRefs, MURAL_FULL_ACCESS, MURAL_VISITOR_ACCESS])]
+    const access = await this.resolveCourseAccess(
+      actor,
+      courseRefs,
+      refs,
+      undefined,
+      this.communityTargets([space], refs),
+    )
+    const account = this.accountOf(access, refs, space)
+    const band = access.personalBand ?? null
+    if (actor.currentIdentity?.kind !== 'learner_profile' || !this.bandAllows(band, space, 'read'))
+      return { read: false, interact: false, account }
+    const live = this.isMural(space) && access.liveMural === 'allowed'
+    return {
+      read: live || this.evaluate(config, actor, space.audience, access, { space, mode: 'read' }),
+      interact:
+        this.bandAllows(band, space, 'publish') &&
+        (live ||
+          this.evaluate(space.accessConfig, actor, space.audience, access, {
+            space,
+            mode: 'publish',
+          })),
+      account,
     }
   }
 
