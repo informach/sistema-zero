@@ -382,6 +382,8 @@ export async function initialLibraryMap(
       ...(withAssessmentHint ? { withAssessmentHint: 'true' } : {}),
     },
   })
+  // A primeira leitura deve mostrar o mesmo aviso de acesso que a navegação pela trilha.
+  if (catalog.status === 403) return { status: 403 as const }
   // O Gateway já tenta de novo. Só a aba pode recuperar uma falha transitória.
   if (catalog.status === 503 && !catalog.retryAfter) return { retryCatalog: true as const }
   // Na troca de versão, um Members anterior recusa o parâmetro novo. A aba
