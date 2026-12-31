@@ -123,3 +123,53 @@ test('WAVs de pistas têm o mesmo início, fim e ganho da soma, inclusive com ba
   expect(som.every((x, i) => Math.abs(x - mel[i]! - fx[i]!) <= 1)).toBe(true)
   expect(onda(p)[0].length * 2).toBe(som.length)
 })
+
+import { abrirComBiblioteca, duplicarEfeito, excluirSom } from '../src/components/sonora/biblioteca'
+import { emBranco, iniciais } from '../src/components/sonora/efeitos'
+import { abrirPiano, guardarPiano, note, somDoPiano } from '../src/components/sonora/musica'
+
+test('A primeira edição conserva a altura, o início e a duração da grade anterior sem mudar o original', () => {
+  const antes = criar('inventor', 'Minha música')
+  antes.partes = [{ mel: [10], bat: [3], bass: [], fx: [], duracoes: [[0, 10, 3]] }]
+  const p = abrirPiano(antes)
+  expect(p.partes[0].notes[0]).toMatchObject({
+    pitch: 64,
+    start: 240,
+    duration: 720,
+    original: false,
+  })
+  expect(antes.partes[0]?.piano).toBeUndefined()
+  const { musica } = documentoSonora.parse({
+    v: 1,
+    musica: guardarPiano(p),
+    versoes: [{ data: 1, p: antes }],
+  })
+  expect(abrirPiano(musica)).toEqual(p)
+  expect(cabeNaFaixa('construtor', musica)).toBe(false)
+})
+
+for (const band of ['arquiteto', 'visionario', 'realizador'] as const)
+  test(`Biblioteca de ${band} mantém o vínculo da cópia ao salvar, reabrir e usar em outra música`, () => {
+    const p = abrirPiano(criar(band, 'Original'))
+    p.laboratorio = [
+      ...Array(iniciais).fill(null),
+      { nome: 'Sinal', origem: -1, uid: 'original', dono: p.id, camadas: [emBranco()] },
+    ]
+    p.partes[0].notes.push(note(2, iniciais, 0, 240))
+    const duplicada = guardarPiano(duplicarEfeito(p, iniciais))
+    const { musica } = documentoSonora.parse(
+      JSON.parse(JSON.stringify({ v: 1, musica: duplicada, versoes: [] })),
+    )
+    expect(musica.laboratorio?.at(-1)?.fonteUid).toBe('original')
+    expect(cabeNaFaixa('inventor', musica)).toBe(false)
+    const nova = abrirComBiblioteca(abrirPiano(musica), abrirPiano(criar(band, 'Outra')))
+    nova.partes[0].notes.push(note(2, iniciais + 1, 240, 240))
+    const editada = excluirSom(nova, iniciais)
+    expect(editada.partes[0].notes[0].pitch).toBe(iniciais)
+    expect(musica.laboratorio?.[iniciais]?.nome).toBe('Sinal')
+    for (const canal of [undefined, iniciais]) {
+      const bytes = new Uint8Array(somDoPiano(guardarPiano(editada), canal))
+      expect(new TextDecoder().decode(bytes.slice(0, 4))).toBe('RIFF')
+      expect(bytes.slice(44).some(Boolean)).toBe(true)
+    }
+  })

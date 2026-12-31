@@ -1,4 +1,4 @@
-import { type Arranjo, SONORA } from '@sistemazero/core/activity-games/sonora'
+import { type Arranjo, pulsosPorTempo, SONORA } from '@sistemazero/core/activity-games/sonora'
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import { INSTRUMENTOS } from './instrumentos'
 import { paleta } from './motor'
@@ -17,6 +17,17 @@ const n = (x: number) => String(Math.round(x * 10) / 10)
 function passos(p: Arranjo & { band: AgeBand }): (readonly [passo: number, nota: number])[] {
   if (SONORA[p.band].sequencia && !p.partes[0]?.camadas)
     return p.seq.map(([, nota], passo) => [passo, nota])
+  for (const canal of [0, 3, 1, 2]) {
+    const b = p.partes.find((a) => a.piano?.notes.some((n) => n.track === canal))?.piano
+    if (b) {
+      const casas = new Set(
+        b.notes
+          .filter((n) => n.track === canal)
+          .map((n) => 8 * Math.floor((n.start * 4) / (b.bars * pulsosPorTempo)) + (n.pitch % 8)),
+      )
+      return [...casas].map((x) => [x >> 3, x % 8])
+    }
+  }
   for (const pista of ['mel', 'bass', 'bat', 'fx'] as const) {
     const parte = p.partes.find((a) => a[pista].length)
     if (parte) return parte[pista].map((casa) => [Math.floor(casa / 8), casa % 8])
