@@ -908,5 +908,35 @@
     "name": "a raiva",
     "clues": ["raiva", "bravo", "muito", "zangado", "rosto"],
     "traits": []
+  },
+  "guia0": {
+    "name": "a Bia",
+    "traits": [],
+    "clues": ["Bia", "rosto", "cabelo", "sorriso", "olhos"]
+  },
+  "guia1": {
+    "name": "o Beto",
+    "traits": [],
+    "clues": ["Beto", "rosto", "cabelo", "sorriso", "olhos"]
+  },
+  "guia2": {
+    "name": "o Léo",
+    "traits": [],
+    "clues": ["Léo", "rosto", "cabelo", "sorriso", "olhos"]
+  },
+  "guia3": {
+    "name": "a Lia",
+    "traits": [],
+    "clues": ["Lia", "rosto", "cabelo", "sorriso", "olhos"]
+  },
+  "guia4": {
+    "name": "a Luna",
+    "traits": [],
+    "clues": ["Luna", "rosto", "cabelo", "sorriso", "olhos"]
+  },
+  "guia5": {
+    "name": "o Tito",
+    "traits": [],
+    "clues": ["Tito", "rosto", "cabelo", "sorriso", "olhos"]
   }
 }
