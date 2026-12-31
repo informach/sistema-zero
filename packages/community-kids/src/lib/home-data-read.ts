@@ -19,6 +19,7 @@ import {
   type FerramentaDoCriar,
   type RotaDoIndice,
 } from './ferramentas-do-criar'
+import { KIDS_REQUIRED_READ_TIMEOUT_MS } from './required-read'
 
 type Read = GatewayModule['gatewayFetchReadonly']
 export type HomeCourseRead = GatewayResponse<NativeCourseCollectionView> | null
@@ -246,7 +247,7 @@ export async function readHomeCourseCollection(read: Read): Promise<HomeCourseRe
   return validateCollection(
     await safe(() =>
       read<NativeCourseCollectionView>('/members/courses', {
-        ...options,
+        timeoutMs: KIDS_REQUIRED_READ_TIMEOUT_MS,
         query: { audience: 'kids' },
       }),
     ),
