@@ -177,7 +177,7 @@ describe('a tela do cadeado', () => {
     expect(html).toContain(`ou R$ 3.190 por 12 meses (${FAMILY_PACKAGE_BOARD_TEXT.anualPorMes})`)
     expect(html).toContain('Criança extra: R$ 49,90 por mês')
     expect(html).toContain('href="/conta/assinar"')
-    expect(html).toContain('Assinar o pacote')
+    expect(html).toContain('Ver planos e pagamento')
     expect(html).toContain('href="/cursos/meu-curso"')
     expect(html).toContain('Cancelamento pela conta, quando quiser.')
     expect(html).not.toContain('Mural do meu curso')

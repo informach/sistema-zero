@@ -653,7 +653,7 @@ await runFamiliaComponentBrowser(
         }
 
         if (nome.startsWith('pacote')) {
-          await main.getByText('Ainda não está na sua conta').waitFor()
+          await main.getByText('Assinatura do Sistema Zero').waitFor()
           await main
             .getByText('Cancelamento pela conta, quando quiser.', { exact: false })
             .waitFor()
@@ -665,7 +665,7 @@ await runFamiliaComponentBrowser(
           await itens.getByText('2 adultos e 2 crianças').waitFor()
           assert.doesNotMatch(await main.innerText(), /\bpais\b/i)
           assert.match(
-            await main.getByRole('link', { name: 'Assinar o pacote' }).getAttribute('href'),
+            await main.getByRole('link', { name: 'Ver planos e pagamento' }).getAttribute('href'),
             /^\/conta\/assinar\?de=%2Fpacote/,
           )
         }

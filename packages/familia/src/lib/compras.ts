@@ -297,12 +297,16 @@ export type VagaDaCrianca = {
 
 /** As vagas de uma criança, sem repetir a mesma origem e a mesma data. */
 export function vagasDaCrianca(
-  rows: readonly { source: Pick<GrantSource, 'kind'>; startsAt?: string }[],
+  rows: readonly { source: Pick<GrantSource, 'kind'> & { id?: string }; startsAt?: string }[],
+  trialId?: string,
 ): VagaDaCrianca['vagas'] {
   const vistas = new Set<string>()
   const vagas: { origem: string; desde: string | null }[] = []
   for (const row of rows) {
-    const origem = ORIGEM_DA_VAGA[row.source.kind] ?? 'Outra fonte'
+    const origem =
+      trialId && row.source.kind === 'manual' && row.source.id === trialId
+        ? '7 dias gratuitos'
+        : (ORIGEM_DA_VAGA[row.source.kind] ?? 'Outra fonte')
     const desde = row.startsAt ?? null
     const chave = `${origem}|${desde}`
     if (vistas.has(chave)) continue

@@ -11,6 +11,7 @@ import {
 import type { FamilyProfileCreationFamily } from '@sistemazero/core/profile-admission/families'
 import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
+import { useTrialSource } from '@/components/familia/home/trial-source'
 import { apiGet, apiSend } from '@/lib/api'
 import { PRIMARY_ACTION, SECONDARY_ACTION } from '../../../_components/parent-actions'
 import { ParentShell } from '../../../_components/parent-shell'
@@ -83,6 +84,7 @@ export function ProfileSeats({
   parentName?: string
   label: string
 }) {
+  const trialId = useTrialSource()
   const [families, setFamilies] = useState<FamilyProfileCreationFamily[] | null>(null)
   const [familyId, setFamilyId] = useState('')
   const [sources, setSources] = useState<FamilyProfileSourceView[]>([])
@@ -285,7 +287,10 @@ export function ProfileSeats({
             {allocations.map((item, index) => (
               <div key={item.id} className="sz-card flex flex-col items-start gap-3 p-5">
                 <h3 className="font-bold">
-                  {SOURCE_NAMES[item.source.kind]} · vaga {index + 1}
+                  {item.source.kind === 'manual' && item.source.id === trialId
+                    ? '7 dias gratuitos'
+                    : SOURCE_NAMES[item.source.kind]}{' '}
+                  · vaga {index + 1}
                 </h3>
                 {confirmation === item.id ? (
                   <>
@@ -362,7 +367,10 @@ export function ProfileSeats({
                     />
                     <span className="flex flex-col gap-2">
                       <span className="font-bold">
-                        {SOURCE_NAMES[item.source.kind]} · opção {index + 1}
+                        {item.source.kind === 'manual' && item.source.id === trialId
+                          ? '7 dias gratuitos'
+                          : SOURCE_NAMES[item.source.kind]}{' '}
+                        · opção {index + 1}
                       </span>
                       <span>
                         {[...new Set(item.resources.map((ref) => resourceName(ref, item)))].join(

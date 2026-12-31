@@ -24,6 +24,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useBandNames } from '@/components/familia/band-names-provider'
 import { useChildTone } from '@/components/familia/child-tone'
+import { useTrialSource } from '@/components/familia/home/trial-source'
 import {
   demoHref,
   type LibraryChild,
@@ -105,6 +106,7 @@ function ViewerLibrariesClient({
   bands = {},
   isCurrent,
 }: Props & { isCurrent(): boolean }) {
+  const trialId = useTrialSource()
   const names = useBandNames()
   const active = useRef(true)
   const current = useCallback(() => active.current && isCurrent(), [isCurrent])
@@ -456,7 +458,7 @@ function ViewerLibrariesClient({
                         ) : null}
                         {item.access === 'included' ? (
                           <span className="sz-tag sz-tag-ok max-w-full whitespace-normal py-0.5">
-                            Incluído na sua assinatura
+                            {trialId ? 'Incluída nos 7 dias' : 'Incluída no acesso atual'}
                           </span>
                         ) : null}
                       </span>

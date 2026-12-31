@@ -89,7 +89,6 @@ export interface AprenderData {
   /** A família tem criança (as abas mostram Bibliotecas). */
   temCrianca: boolean
   /** O relógio da leitura (ISO): "sexta-feira" no dia da anotação, igual no servidor e no navegador. */
-  convite?: boolean
   agora: string
 }
 

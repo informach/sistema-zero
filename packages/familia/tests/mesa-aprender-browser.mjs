@@ -5,7 +5,7 @@ import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser
 
 // Aprender da Mesa da família (lote 4: Bibliotecas, Oficinas, Certificados e Seu percurso), com o
 // CSS e as fontes reais, a 1440 e a 390 px. Confere os blocos de cada prancha (chips da criança,
-// "Incluído na sua assinatura", a tabela com "Para Theo", a ficha com o guia; o próximo encontro com
+// "Incluída no acesso atual", a tabela com "Para Theo", a ficha com o guia; o próximo encontro com
 // "A sala abre 15 minutos antes" e "Você esteve"; a lista e a prévia do certificado; a semana, "Onde
 // parei", a ideia marcada como feita e o ranking desligado de saída), as cinco abas de Aprender, a
 // letra de no mínimo 15 px, os alvos de 44 px e a página sem rolagem para o lado. As fotos ficam em
@@ -273,8 +273,8 @@ await runFamiliaComponentBrowser(
             'page',
           )
           await chips.getByRole('link', { name: 'Sofia' }).waitFor()
-          await main.getByText('Incluído na sua assinatura').first().waitFor()
-          assert.equal(await main.getByText('Incluído na sua assinatura').count(), 2)
+          await main.getByText('Incluída no acesso atual').first().waitFor()
+          assert.equal(await main.getByText('Incluída no acesso atual').count(), 2)
           assert.equal(await main.getByText('Avulsa', { exact: true }).count(), 0)
           await main.getByRole('heading', { name: /^Matemática olímpica/ }).waitFor()
           await main.getByRole('button', { name: 'Moedas do mercadinho' }).waitFor()

@@ -5,6 +5,7 @@ import { FamilyProfileCreationDirectorySchema } from '@sistemazero/core/profile-
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChildAvatar } from '@/components/familia/child-tone'
 import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
+import { readTrialSource } from '@/components/familia/home/trial-source'
 import { apiGet } from '@/lib/api'
 import { type CriancaDaFamilia, type VagaDaCrianca, vagasDaCrianca } from '@/lib/compras'
 
@@ -79,13 +80,17 @@ export function OrigemDasVagas({ criancas }: { criancas: readonly CriancaDaFamil
     const { signal } = controller
     setEstado({ kind: 'lendo' })
     try {
-      const ids = await familias(signal)
+      const [ids, trialId] = await Promise.all([familias(signal), readTrialSource(signal)])
       const linhas = await Promise.all(
         criancas.map(async (crianca) => {
           const rows = (
             await Promise.all(ids.map((familyId) => vagas(familyId, crianca.profileId, signal)))
           ).flat()
-          return { profileId: crianca.profileId, nome: crianca.nome, vagas: vagasDaCrianca(rows) }
+          return {
+            profileId: crianca.profileId,
+            nome: crianca.nome,
+            vagas: vagasDaCrianca(rows, trialId),
+          }
         }),
       )
       if (!signal.aborted) setEstado({ kind: 'ok', linhas })
