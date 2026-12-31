@@ -490,7 +490,12 @@ test.each([
 ] as const)('active staff bypasses %s achievement gates, while support cannot execute even as staff', async (kind) => {
   const f = await setup(kind)
   f.state.owned = false
-  const staff = { ...f.actor, userId: f.actor.accountId, privileged: true }
+  const staff = {
+    ...f.actor,
+    userId: f.actor.accountId,
+    privileged: true,
+    studioGrant: 'staff-preview' as const,
+  }
   expect((await f.service.options(staff)).canCreatePython).toBe(true)
   f.state.reads.length = 0
   expect((await f.service.execute(staff, f.request)).projectId).toBe(f.project.id)
@@ -625,8 +630,14 @@ test('tools unavailable denies a new child runtime operation; staff keeps every 
   await expect(f.service.options(f.actor)).rejects.toBeInstanceOf(KidsJourneyUnavailableError)
   // Trilhas por faixa (T8): a equipe tem todas as ferramentas, sem ler a fonte da criança.
   expect(
-    (await f.service.options({ ...f.actor, userId: f.actor.accountId, privileged: true }))
-      .canCreatePython,
+    (
+      await f.service.options({
+        ...f.actor,
+        userId: f.actor.accountId,
+        privileged: true,
+        studioGrant: 'staff-preview' as const,
+      })
+    ).canCreatePython,
   ).toBe(true)
   expect(f.state.reads.some(({ port }) => port === 'palette' || port === 'frozen')).toBe(false)
 })
@@ -641,7 +652,7 @@ test('prévia da equipe em perfil próprio confere os direitos de novo ao execut
       input.profileId === f.actor.userId && input.accountId === f.actor.accountId && proof.valid,
   })
   f.state.blocks = []
-  const staff = { ...f.actor, privileged: true }
+  const staff = { ...f.actor, privileged: true, studioGrant: 'staff-preview' as const }
   expect(await f.service.options(staff)).toMatchObject({
     teamPreview: true,
     canCreatePython: true,
@@ -658,4 +669,34 @@ test('prévia da equipe em perfil próprio confere os direitos de novo ao execut
   await expect(f.service.options({ ...staff, readOnly: true })).rejects.toThrow('suporte')
   await expect(f.service.options(f.actor)).rejects.toThrow('curso')
   expect(f.state.frozen).toEqual([])
+})
+
+test('Família admin abre Python e JS no Clássico, Ponte e Pro só com o catálogo aprovado, sem congelar conquistas', async () => {
+  for (const kind of ['classic', 'pro'] as const) {
+    const f = await setup(kind)
+    f.state.owned = false
+    f.state.blocks = []
+    const adult = {
+      ...f.actor,
+      audience: 'adult' as const,
+      userId: f.actor.accountId,
+      privileged: true,
+      studioGrant: 'family-admin' as const,
+    }
+    const options = await f.service.options(adult)
+    expect(options).toMatchObject({
+      canCreateJavaScript: true,
+      canCreatePython: true,
+      canCreatePro: true,
+      pythonCuration: { allowedModes: ['blocks', 'bridge'] },
+    })
+    expect(options.teamPreview).toBeUndefined()
+    const request = { ...f.request, context: { ...f.request.context, audience: 'adult' as const } }
+    const decision = await f.service.execute(adult, request)
+    expect(decision.blockIds).toEqual(options.catalog?.releases[0]?.blockIds)
+    expect(decision.blockIds).toContain('sz_py_pass')
+    expect(f.state.reads).toEqual([])
+    expect(f.state.frozen).toEqual([])
+    await expect(f.service.execute(adult, f.request)).rejects.toThrow('público')
+  }
 })

@@ -5289,7 +5289,13 @@ export const studioBuilderJobs = members.table(
     accountId: uuid('account_id').notNull(),
     userId: uuid('user_id').notNull(),
     projectId: varchar('project_id', { length: 128 }).notNull(),
-    execution: jsonb('execution').$type<{ parentOrigin: string; privileged: boolean }>().notNull(),
+    execution: jsonb('execution')
+      .$type<{
+        parentOrigin: string
+        privileged: boolean
+        studioGrant?: import('@sistemazero/core/studio/session-access').StudioGrant
+      }>()
+      .notNull(),
     objective: text('objective').notNull(),
     model: varchar('model', { length: 160 }).notNull(),
     binaries: jsonb('binaries')

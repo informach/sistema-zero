@@ -393,7 +393,7 @@ describe('quem pode hospedar, pela regra do editor', () => {
       return role
     })
     family.controls.multiplayerHost = false
-    const start = ask({ edge: { ...studentEdge, 'x-auth-user-role': 'admin' } })
+    const start = ask({ edge: { ...studentEdge, 'x-auth-user-role': 'staff' } })
     const resume = ask({ edge: null, teamPreview: true })
     for (const input of [start, resume]) {
       expect(await service.decide(input)).toMatchObject({

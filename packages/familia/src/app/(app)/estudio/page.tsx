@@ -52,7 +52,7 @@ export default async function StudioPage({
         taskId={query.missao && /^[0-9a-f-]{36}$/i.test(query.missao) ? query.missao : null}
         pintaOwned={state.access.pinta === true && state.tools.capabilities.includes('pinta')}
         moldaOwned={state.access.molda === true && state.tools.capabilities.includes('molda')}
-        showExamples={state.tools.catalog === 'all'}
+        showExamples={state.studioAdmin || state.tools.catalog === 'all'}
         multiplayerLab={false}
         exampleFilesBaseUrl={studioExampleFilesBase()}
         showPythonCreation={state.showPythonCreation}
