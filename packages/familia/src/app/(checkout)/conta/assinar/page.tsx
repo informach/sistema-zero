@@ -7,8 +7,7 @@ import { SubscribeClient } from '@/components/familia/account/subscribe/subscrib
 import { GuardarIndicacao } from '@/components/familia/guardar-indicacao'
 import { voltaDoAssinar } from '@/lib/assinar'
 import { readOrderId, readSubscribePlan } from '@/lib/family-subscribe'
-import { readOwnCheckout } from '@/server/own-checkout'
-import { shell } from '@/server/shell-context'
+import { readSubscriptionCheckout } from '@/server/own-checkout'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Assinatura da família' }
@@ -29,7 +28,12 @@ export default async function SubscribePage({
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
   const params = await searchParams
-  const [buyer, cabecalhos] = await Promise.all([readOwnCheckout(), headers()])
+  const orderId = readOrderId(params.pedido)
+  const link = sanitizeReferralCode(params.indicacao)
+  const [{ buyer, origin }, cabecalhos] = await Promise.all([
+    readSubscriptionCheckout(!orderId && !link),
+    headers(),
+  ])
   const host = cabecalhos.get('x-forwarded-host') ?? cabecalhos.get('host')
   const proto = cabecalhos.get('x-forwarded-proto') ?? 'https'
   const volta = voltaDoAssinar(
@@ -37,28 +41,17 @@ export default async function SubscribePage({
     cabecalhos.get('referer'),
     host ? `${proto.split(',')[0]?.trim()}://${host.split(',')[0]?.trim()}` : null,
   )
-  const orderId = readOrderId(params.pedido)
-  const link = sanitizeReferralCode(params.indicacao)
-  let indicacao = link
-  if (buyer && !orderId && !link) {
-    const read = () =>
-      shell.gateway
-        .gatewayFetch<{ code: string | null }>('/referrals/me/family-origin', { method: 'GET' })
-        .catch(() => null)
-    let saved = await read()
-    if (saved?.status !== 200) saved = await read()
-    if (saved?.status !== 200 || !saved.body || !Object.hasOwn(saved.body, 'code')) {
-      return (
-        <AssinarMoldura volta={volta}>
-          <section className="sz-card flex max-w-[44rem] flex-col gap-2 p-6" role="alert">
-            <h2 className="sz-h3">Não conseguimos conferir os dados da sua conta</h2>
-            <p>Atualize a página para tentar de novo. Nenhum pedido foi feito nesta etapa.</p>
-          </section>
-        </AssinarMoldura>
-      )
-    }
-    indicacao = sanitizeReferralCode(saved.body.code)
+  if (origin === undefined) {
+    return (
+      <AssinarMoldura volta={volta}>
+        <section className="sz-card flex max-w-[44rem] flex-col gap-2 p-6" role="alert">
+          <h2 className="sz-h3">Não conseguimos conferir os dados da sua conta</h2>
+          <p>Atualize a página para tentar de novo. Nenhum pedido foi feito nesta etapa.</p>
+        </section>
+      </AssinarMoldura>
+    )
   }
+  const indicacao = link ?? origin
   return (
     <AssinarMoldura volta={volta}>
       {buyer ? (
