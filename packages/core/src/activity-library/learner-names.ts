@@ -321,61 +321,67 @@ const por = (slug: string, [title, invitation]: Nome, label: string) => {
   nomes[slug] = { title, invitation, label }
 }
 const OFICINA: Record<string, Nome> = {
-  faisca: ['A feirinha do Zappy', 'Veja o pedido e entregue o que cada amigo quer.'],
+  faisca: ['A feirinha do Zappy', 'Monte a cesta com as frutas que o Zappy pediu.'],
   explorador: ['Minha quitanda', 'Atenda cada pedido pelo valor combinado.'],
-  construtor: ['Barraca de limonada', 'Estime a procura, escolha o lote e calcule a receita.'],
+  construtor: ['Barraca de limonada', 'Venda a quantidade pedida sem sobras e com lucro.'],
   inventor: [
     'Laboratório de ideias',
     'Teste um protótipo que resolva as duas necessidades da pessoa.',
   ],
   arquiteto: [
     'Fábrica de cadernos',
-    'Calcule o tamanho dos lotes, o ritmo de produção e o material.',
+    'Escolha material e equipe para entregar no prazo com o lucro pedido.',
   ],
   visionario: [
     'Copo Circular',
-    'Compare preços, estime a procura e planeje a quantidade de copos.',
+    'Planeje aluguéis para atingir a meta de reutilização com lucro e sem sobras.',
   ],
-  realizador: ['Proposta de serviço', 'Confira as condições, os custos e a entrada de um serviço.'],
+  realizador: [
+    'Proposta de serviço',
+    'Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.',
+  ],
 }
 for (const [faixa, nome] of Object.entries(OFICINA))
   por(`empreendedorismo-${faixa}-basico`, nome, 'Oficina de Ideias')
 
 const EMPREENDEDORISMO: Record<string, Tres> = {
   faisca: [
-    ['Festa na feira', 'Conte os produtos e descubra o que se repete.'],
-    ['Cestas de presente', 'Complete os pedidos e troque o que veio errado.'],
-    ['A feira do bairro', 'Atenda três amigos, complete um pedido e corrija uma troca.'],
+    ['Festa das frutas', 'Conte três frutas e confira o que o cliente pediu.'],
+    ['Cestas de presente', 'Descubra qual fruta aparece duas vezes e complete a cesta.'],
+    ['A feira do bairro', 'Atenda três clientes e confira cada cesta antes de entregar.'],
   ],
   explorador: [
     ['O preço da cesta', 'Some os preços de três frutas e use o valor combinado.'],
     ['Clientes diferentes', 'Respeite o gosto de cada pessoa e o limite de moedas.'],
-    ['A última encomenda', 'Monte um pacote, calcule o troco e confira uma encomenda.'],
+    ['A última encomenda', 'Prepare três cestas com pedidos e orçamentos diferentes.'],
   ],
   construtor: [
     ['O custo do suco', 'Ajuste a produção à procura e pague os ingredientes.'],
     ['Limonada sem sobras', 'Mude o preço para alcançar a meta de vendas com lucro.'],
-    ['O festival de limonada', 'Revise as vendas, feche o caixa e planeje o próximo lote.'],
+    ['O festival de limonada', 'Planeje três vendas com custos e públicos diferentes.'],
   ],
   inventor: [
     ['Ideias para a escola', 'Crie soluções acessíveis e teste como funcionam.'],
     ['Testes com a comunidade', 'Ouça as pessoas e melhore um serviço de cada vez.'],
-    ['Um quiosque para todos', 'Teste o atendimento e antecipe dificuldades na entrega.'],
+    ['Um quiosque para todos', 'Adapte o atendimento e a entrega às necessidades de três pessoas.'],
   ],
   arquiteto: [
     ['Da compra à entrega', 'Combine o prazo do fornecedor com o ritmo da equipe.'],
     ['Produção sob medida', 'Atenda lotes diferentes preservando a margem de cada encomenda.'],
-    ['A gráfica do bairro', 'Planeje o prazo, confira os custos e preserve o lucro do pedido.'],
+    ['A gráfica do bairro', 'Entregue três lotes no prazo e garanta o lucro de cada contrato.'],
   ],
   visionario: [
     ['O público do evento', 'Compare a demanda a diferentes preços e calcule os custos.'],
     ['Impacto sem desperdício', 'Decida quando a divulgação compensa e evite capacidade ociosa.'],
-    ['O circuito sustentável', 'Compare o impacto do evento e teste se a operação se paga.'],
+    [
+      'O circuito sustentável',
+      'Substitua descartáveis em três eventos e mantenha a operação viável.',
+    ],
   ],
   realizador: [
     ['Caixa antes da entrega', 'Negocie um adiantamento que cubra o início do trabalho.'],
     ['Contratos com margem', 'Ajuste preço e entrada aos limites de cada cliente.'],
-    ['A carteira de clientes', 'Revise a reserva, o aceite e o resultado de uma proposta.'],
+    ['A carteira de clientes', 'Feche três propostas com lucro sem ficar sem caixa.'],
   ],
 }
 for (const [faixa, [meio, fim, desafio]] of Object.entries(EMPREENDEDORISMO)) {
