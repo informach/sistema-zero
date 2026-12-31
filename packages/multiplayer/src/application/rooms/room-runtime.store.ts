@@ -122,6 +122,13 @@ const blobColumns = (row: {
 type Room = typeof rooms.$inferSelect
 type RoomWork<T> = (context: RoomTransaction, room: Room) => Promise<T>
 
+/**
+ * A sala que já abriu e segue aberta no banco: se não está no Colyseus de quem pede, ela está
+ * passando de processo (posse perdida, eleição, retomada) ou já está em outro. Fechada,
+ * `draining` (a varredura não a retoma) ou só reservada, não.
+ */
+const PASSING_TO_ANOTHER_PROCESS = new Set<Room['status']>(['lobby', 'running', 'recovering'])
+
 export interface OpenedRoom {
   readonly teamPreview?: true
   roomId: string
@@ -251,9 +258,15 @@ export class RoomRuntimeStore implements JournalStore {
   open(roomId: string): Promise<OpenedRoom> {
     return this.inRoom(roomId, async (context, room) => {
       const now = this.deps.clock()
+      // Só a reserva nova abre. Sala que já abriu e não está no Colyseus deste processo (cercada
+      // pela posse que não renovou, ou já de outro processo) volta só pela retomada, com geração
+      // nova: nunca revive na mesma geração. Até a eleição, a recusa é passageira, e a admissão
+      // seguinte descobre a geração nova (ou que a sala acabou). Na staging de 31/12/2026, o
+      // processo vivo que tinha perdido a posse respondia `STALE_GENERATION` à volta de quem
+      // jogava, a tela encerrava a sessão e a sala retomada fechava vazia
+      // (`docs/qa/multiplayer/SALA-REDEPLOY-20261231.md`).
+      if (PASSING_TO_ANOTHER_PROCESS.has(room.status)) return refuse('SERVICE_UNAVAILABLE')
       if (room.processId !== this.deps.processId) return refuse('STALE_GENERATION')
-      // Só a reserva nova abre. Sala que já abriu (e foi cercada ou caiu) volta só pela
-      // recuperação, com geração nova: nunca revive na mesma geração.
       if (room.status !== 'reserved' || room.leaseUntil <= now) return refuse('STALE_GENERATION')
       const opened = await new RoomRepository(context).transition({
         roomId: room.id,
