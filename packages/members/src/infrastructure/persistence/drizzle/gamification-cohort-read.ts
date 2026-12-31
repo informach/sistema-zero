@@ -56,7 +56,9 @@ type PhysicalRow = {
   profileId: string | null
 }
 
-/** Captura completa no snapshot do chamador. Os200 itens são página, não população máxima. */
+const COHORT_PAGE_SIZE = 200
+
+/** Captura completa no snapshot do chamador. O tamanho da página não limita a população. */
 export async function captureGamificationCohortOn(
   tx: CohortReadTransaction,
   scope: CohortScope,
@@ -137,7 +139,7 @@ export async function captureGamificationCohortOn(
           ),
         )
         .orderBy(gamificationProfiles.userId)
-        .limit(200)
+        .limit(COHORT_PAGE_SIZE)
     } else {
       const currentWeek = weeklyPeriodKey(localDateSaoPaulo(new Date(window.assertCurrent())))
       rows = await tx
@@ -171,7 +173,7 @@ export async function captureGamificationCohortOn(
           ),
         )
         .orderBy(leagueMembership.userId)
-        .limit(200)
+        .limit(COHORT_PAGE_SIZE)
     }
     window.assertCurrent()
     if (rows.length === 0) break
@@ -232,6 +234,10 @@ export async function captureGamificationCohortOn(
     if (invalid.length) throw new LearningSubjectClassificationRequiredError()
     const last = rows.at(-1)
     if (!last || (after !== null && last.userId <= after)) return window.fail()
+    // As duas consultas já aplicam todos os filtros antes do LIMIT. Na mesma
+    // leitura repetível, uma página curta encerra a captura. Evitar refazer a
+    // soma de XP e as provas só para descobrir que a próxima página está vazia.
+    if (rows.length < COHORT_PAGE_SIZE) break
     after = last.userId
   }
   const body = { scope, xpSnapshot, candidates }
