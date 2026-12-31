@@ -2,6 +2,7 @@ import { BookOpen, CheckCircle2, Lock, Play } from 'lucide-react'
 import Link from 'next/link'
 import { Barra } from '@/components/familia/aprender/cursos/aprender-blocos'
 import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
+import { useActiveTrial } from '@/components/familia/home/trial-source'
 import {
   andamentoDoCurso,
   aulasDoCurso,
@@ -14,6 +15,7 @@ import { lockedCourseLink } from '@/lib/continuity'
 import { entradaCurso } from '@/lib/entrada-curso'
 import { cursoHref, FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { LearnCourse } from '@/lib/learn-shelves'
+import { fimDaSemana } from '@/lib/semana-em-familia'
 import { SaveCourseButton } from './save-course-button'
 
 export type Cartoes = {
@@ -30,6 +32,7 @@ export function CursosEmCartoes({
   cursos: readonly LearnCourse[]
   dados: Cartoes
 }) {
+  const trial = useActiveTrial()
   const { emAndamento, agora, salvos, onSavedChange } = dados
   return (
     <div className={cn('grid gap-5', cursos.length > 1 && 'lg:grid-cols-2')}>
@@ -143,6 +146,14 @@ export function CursosEmCartoes({
                 </>
               ) : texto ? (
                 <p className="text-[0.94rem] text-muted-foreground">{texto}</p>
+              ) : null}
+              {!fechado &&
+              trial &&
+              curso.fimDoPacote &&
+              Date.parse(curso.fimDoPacote) === Date.parse(trial.endsAt) ? (
+                <p className="text-sm font-bold text-(--parte)">
+                  Incluído nos 7 dias até {fimDaSemana(trial.endsAt)} (Brasília)
+                </p>
               ) : null}
               {!fechado && curso.prazo ? (
                 <p className="text-[0.85rem] text-muted-foreground">

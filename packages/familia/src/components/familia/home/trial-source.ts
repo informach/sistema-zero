@@ -3,24 +3,39 @@
 import { useEffect, useState } from 'react'
 import type { Semana } from '@/lib/semana-em-familia'
 
-export async function readTrialSource(signal: AbortSignal): Promise<string | undefined> {
+async function activeTrial(signal: AbortSignal) {
   try {
     const r = await fetch('/api/familia/experimentar?status=1', { cache: 'no-store', signal })
     if (!r.ok) return
     const trial: Semana = await r.json()
-    return trial.state === 'active' ? trial.sourceId : undefined
+    if (trial.state === 'active' && Date.parse(trial.endsAt) > Date.now()) return trial
   } catch {
     return
   }
 }
-export function useTrialSource() {
-  const [source, setSource] = useState<string>()
+export async function readTrialSource(signal: AbortSignal) {
+  return (await activeTrial(signal))?.sourceId
+}
+export function useActiveTrial() {
+  const [trial, setTrial] = useState<Awaited<ReturnType<typeof activeTrial>>>()
   useEffect(() => {
     const controller = new AbortController()
-    void readTrialSource(controller.signal).then((id) => {
-      if (!controller.signal.aborted) setSource(id)
+    let timer: ReturnType<typeof setTimeout> | undefined
+    void activeTrial(controller.signal).then((value) => {
+      if (controller.signal.aborted || !value) return
+      setTrial(value)
+      timer = setTimeout(
+        () => setTrial(undefined),
+        Math.max(0, Date.parse(value.endsAt) - Date.now()),
+      )
     })
-    return () => controller.abort()
+    return () => {
+      controller.abort()
+      clearTimeout(timer)
+    }
   }, [])
-  return source
+  return trial
+}
+export function useTrialSource() {
+  return useActiveTrial()?.sourceId
 }

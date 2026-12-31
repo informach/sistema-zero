@@ -161,9 +161,14 @@ export function OrderStatus({
             ) : (
               <>
                 {kind === 'subscription' ? (
-                  <Link className="sz-btn" href={FAMILIA_ROUTES.aprender}>
-                    Começar pelos meus cursos
-                  </Link>
+                  <>
+                    <Link className="sz-btn" href={FAMILIA_ROUTES.aprender}>
+                      Começar pelos meus cursos
+                    </Link>
+                    <Link className="sz-btn-outline" href={FAMILIA_ROUTES.criar}>
+                      Voltar a Criar
+                    </Link>
+                  </>
                 ) : null}
                 <Link className="sz-btn" href={FAMILIA_ROUTES.minhaFamilia}>
                   Ir para Minha família

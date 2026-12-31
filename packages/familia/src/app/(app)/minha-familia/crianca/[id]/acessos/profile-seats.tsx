@@ -281,6 +281,12 @@ export function ProfileSeats({
       {familyId && state === 'ready' && (
         <>
           <ParentSection title="Vagas atribuídas nesta família">
+            {trialId && allocations.some((a) => a.source.id === trialId) ? (
+              <p>
+                O aparelho pode continuar autorizado depois dos 7 dias. Para abrir atividades no
+                Kids, o perfil também precisa de uma vaga vigente.
+              </p>
+            ) : null}
             {allocations.length === 0 && (
               <p>Nenhuma vaga desta família está atribuída a este perfil.</p>
             )}

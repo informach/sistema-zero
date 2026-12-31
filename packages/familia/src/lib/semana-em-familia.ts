@@ -132,3 +132,11 @@ export function roteiroAdulto(ideia: Ideia, pessoal: boolean) {
     ],
   ] as const
 }
+
+export function fimDaSemana(endsAt: string) {
+  return new Date(endsAt).toLocaleString('pt-BR', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+    timeZone: 'America/Sao_Paulo',
+  })
+}

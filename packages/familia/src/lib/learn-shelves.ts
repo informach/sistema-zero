@@ -11,6 +11,7 @@ import type { CatalogCourseView, CourseProgress } from '@/lib/types'
 export type LearnCourse = CatalogCourseView & {
   progress: CourseProgress | null
   compraAvulsa?: boolean
+  fimDoPacote?: string | null
   prazo?: string | null
   /** Última aula efetivamente acessada, vinda de Meus cursos; o catálogo não inventa início. */
   continueLessonId?: string | null

@@ -77,6 +77,19 @@ function renderClient(over: Partial<Parameters<typeof SubscribeClient>[0]> = {})
 }
 
 describe('a tela de assinar o pacote', () => {
+  test('a semana não gera pedido nem adia a cobrança de uma assinatura voluntária', async () => {
+    install({
+      '/assinatura/cotacao': () => Response.json(quoteView()),
+      '/experimentar?status=1': () =>
+        Response.json({ state: 'active', endsAt: new Date(Date.now() + 86400000).toISOString() }),
+      '/card-config': () =>
+        Response.json({ available: false, accountIdentifier: null, environment: 'sandbox' }),
+    })
+    renderClient()
+    expect(await screen.findByText(/o pagamento é solicitado hoje/)).toBeTruthy()
+    expect(posts('/pedido')).toHaveLength(0)
+  })
+
   test('só pede os dados do pagador e a configuração do cartão com cotação disponível', async () => {
     let enabled = false
     install({

@@ -180,7 +180,9 @@ export async function readAprender(now: Date = new Date()): Promise<AprenderRead
     const item = porId.get(c.courseId)
     return c.hasAccess && item?.accessReason === 'direct-purchase'
       ? { ...c, compraAvulsa: true, prazo: prazoDoCurso(item) }
-      : c
+      : c.hasAccess && item?.accessReason === 'parents'
+        ? { ...c, fimDoPacote: item.access?.expiresAt }
+        : c
   })
   const watching = ordemDeContinuar(
     continueWatching(courses),
