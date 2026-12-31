@@ -103,7 +103,7 @@ export function PackageLockView({
         </h2>
         <p className="text-[0.85rem] text-muted-foreground">
           {courseOffer?.creditoNoPacote
-            ? 'Dá para comprar só este curso. Se assinar o pacote depois, o valor dele pode virar desconto na primeira cobrança, dentro do limite e do prazo do curso.'
+            ? 'Dá para comprar só este curso. Se preferir assinar, confira o valor final no resumo antes de pagar.'
             : 'Dá para comprar só este curso. Quem assina o pacote já tem este curso.'}
         </p>
         <div className="flex flex-wrap items-center justify-between gap-2.5">

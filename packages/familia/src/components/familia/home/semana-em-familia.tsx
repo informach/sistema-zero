@@ -7,7 +7,13 @@ import { MesaDialogo } from '@/components/familia/mesa-dialogo'
 import { apiSend } from '@/lib/api'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { FamilySubscribeSetupReceiptSchema } from '@/lib/family-subscribe-setup'
-import { diaDaSemana, roteiroAdulto, roteiroDaSemana, type Semana } from '@/lib/semana-em-familia'
+import {
+  diaDaSemana,
+  fimDaSemana,
+  roteiroAdulto,
+  roteiroDaSemana,
+  type Semana,
+} from '@/lib/semana-em-familia'
 
 type Action = 'show' | 'activate' | 'mute' | 'resume' | 'dismiss' | 'remind'
 async function requestTrial(url: string, viewerId: string, action?: Action): Promise<Semana> {
@@ -150,13 +156,7 @@ function SemanaAtual({
     : roteiroAdulto(trial.ideia ?? 'rotina', pessoal)
   const hoje = ativo ? diaDaSemana(trial.startedAt, agora) : 0
   const [titulo, atividade, href] = roteiro[dia] ?? roteiro[0]
-  const termino = ends
-    ? new Date(ends).toLocaleString('pt-BR', {
-        dateStyle: 'short',
-        timeStyle: 'short',
-        timeZone: 'America/Sao_Paulo',
-      })
-    : ''
+  const termino = ends ? fimDaSemana(ends) : ''
   const icon = ativo ? <Compass aria-hidden /> : <Gift aria-hidden />
   const tituloConvite = kids
     ? 'Quer conhecer o Kids por 7 dias?'
@@ -174,7 +174,8 @@ function SemanaAtual({
       : 'Imagine uma porta, uma chave e uma personagem. O que acontece se ela chegar à porta primeiro? Esboce no papel e, nos 7 dias gratuitos, teste a regra criando um jogo no Estúdio.'
   const aviso = erro ? (
     <p role="alert">
-      Não conseguimos confirmar essa ação. Tente novamente ou consulte Compras e assinatura.
+      Não conseguimos confirmar essa ação. Tente novamente. Se o acesso não aparecer, consulte
+      Compras e assinatura.
     </p>
   ) : null
   async function mudar(action: Action | 'prepare') {
@@ -193,13 +194,13 @@ function SemanaAtual({
           ),
         )
         if (receipt.requestId !== id.current) throw new Error()
+        // O recibo comprova apenas o vínculo. Evita disputar a propagação da família
+        // com outra consulta. Na ativação, o servidor confere novamente todos os direitos.
+        setTrial((value) => (value?.state === 'available' ? { ...value, prepare: false } : value))
+        return
       }
-      const next = await requestTrial(url, viewerId, action === 'prepare' ? undefined : action)
-      if (
-        next.state === 'hidden' ||
-        (action === 'prepare' && next.prepare) ||
-        (action === 'activate' && next.state !== 'active')
-      )
+      const next = await requestTrial(url, viewerId, action)
+      if (next.state === 'hidden' || (action === 'activate' && next.state !== 'active'))
         throw new Error()
       if (action === 'activate') {
         if (home) {
@@ -219,7 +220,6 @@ function SemanaAtual({
         ideia: trial?.ideia,
         cursos: trial?.cursos,
         marco: trial?.marco,
-        ...(action === 'prepare' && next.state === 'available' ? { invite: true } : {}),
       })
     } catch {
       setErro(true)
@@ -322,7 +322,7 @@ function SemanaAtual({
           {opcoes}
         </div>
       ) : null}
-      {ativo && local === 'compras' ? avulsos : null}
+      {ativo && (local === 'compras' || local === 'pacote') ? avulsos : null}
       {espontaneo || local === 'compras' ? opcoes : null}
       {!open ? aviso : null}
       <MesaDialogo
