@@ -69,5 +69,6 @@ test('material de editor, malha avulsa e objeto não observado nunca são exclus
   expect(mapa.bed?.usos).toContain('editor')
   expect(Object.values(mapa).every((d) => d.residencia === 'compartilhado')).toBeTrue()
   geo.dispose()
-  ator.material.dispose()
+  if (Array.isArray(ator.material)) for (const m of ator.material) m.dispose()
+  else ator.material.dispose()
 })
