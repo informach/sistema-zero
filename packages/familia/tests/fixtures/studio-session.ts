@@ -1,4 +1,5 @@
 import { expect, mock, test } from 'bun:test'
+import type { LearnerToolsView } from '@sistemazero/core/creator-tools'
 import { STUDIO_UNRELEASED_EXTENSION_IDS } from '@sistemazero/core/studio/unreleased-extensions'
 import { allCatalogExtensions } from '@sistemazero/studio/earned-extensions'
 
@@ -11,7 +12,7 @@ const regular = {
 }
 let session: object = regular
 let reads = 0
-const tools = {
+const tools: LearnerToolsView = {
   band: 'realizador',
   capabilities: ['studio', 'pinta'],
   upcoming: [],
