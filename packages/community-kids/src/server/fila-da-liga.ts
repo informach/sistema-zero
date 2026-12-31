@@ -3,7 +3,7 @@
  * com muitas leituras simultâneas na mesma instância do Kids. A fila só
  * guarda sinais, nunca credenciais, placares ou resultados de outro perfil.
  */
-export function filaDaLiga(limite = 3, esperaMs = 3500) {
+export function filaDaLiga(limite = 2, esperaMs = 5000) {
   let emCurso = 0
   const fila = new Set<() => void>()
 
@@ -12,7 +12,7 @@ export function filaDaLiga(limite = 3, esperaMs = 3500) {
       emCurso++
       return
     }
-    if (fila.size >= limite * 2) throw new Error('Fila da liga cheia')
+    if (fila.size >= limite * 3) throw new Error('Fila da liga cheia')
     await new Promise<void>((resolve, reject) => {
       const liberar = () => {
         clearTimeout(prazo)

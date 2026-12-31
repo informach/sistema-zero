@@ -14,7 +14,7 @@ test('a liga limita leituras simultâneas sem misturar resultados das sete conta
     }),
   )
   expect(await Promise.all(leituras)).toEqual([0, 1, 2, 3, 4, 5, 6])
-  expect(pico).toBe(3)
+  expect(pico).toBe(2)
 })
 
 test('falha ou expiração não deixa leitura presa nem inicia uma consulta atrasada', async () => {
@@ -40,4 +40,20 @@ test('falha ou expiração não deixa leitura presa nem inicia uma consulta atra
   const seguinte = ler(async () => 7)
   await expect(falha).rejects.toThrow('Sem rede')
   expect(await seguinte).toBe(7)
+})
+
+test('uma fila cheia não disputa a consulta que já começou', async () => {
+  const ler = filaDaLiga(1)
+  let liberar!: () => void
+  const emCurso = ler(
+    () =>
+      new Promise<void>((resolve) => {
+        liberar = resolve
+      }),
+  )
+  const fila = [1, 2, 3].map((i) => ler(async () => i))
+  await expect(ler(async () => 4)).rejects.toThrow('cheia')
+  liberar()
+  await emCurso
+  expect(await Promise.all(fila)).toEqual([1, 2, 3])
 })
