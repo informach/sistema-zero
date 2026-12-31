@@ -1,6 +1,7 @@
 import type { LinhaDoCombinado } from '@sistemazero/core/activity-games/oficina'
 import { Check, Minus, Plus, RotateCcw } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { Cartao } from '../../cartao'
 import { Desenho } from '../../icone'
 import { Ladrilho } from '../../ladrilho'
 import { BotaoDeDesenho } from '../../quadrado'
@@ -28,7 +29,7 @@ export const Carta = ({
   className?: string
   children: ReactNode
 }) => (
-  <section className={`kz-carta kz-carta--branca kz-ofi-carta ${className}`} aria-label={titulo}>
+  <Cartao como="section" solto className={`kz-ofi-carta ${className}`} aria-label={titulo}>
     {titulo ? (
       <div className="kz-ofi-titulo">
         <h3>{titulo}</h3>
@@ -36,7 +37,7 @@ export const Carta = ({
       </div>
     ) : null}
     {children}
-  </section>
+  </Cartao>
 )
 
 /** O que o pedido exige, à vista o tempo todo. Só o Conferir põe o sinal em cada linha. */
@@ -92,10 +93,12 @@ export function Grupo({
       <h3>{nome}</h3>
       <div>
         {opcoes.map((o, i) => (
-          <button
+          <Cartao
+            como="button"
+            solto
             key={o.nome}
             type="button"
-            className="kz-carta kz-escolha kz-ofi-opcao"
+            className="kz-escolha kz-ofi-opcao"
             aria-pressed={i === escolhida}
             data-rever={(rever && i === escolhida) || undefined}
             disabled={parada}
@@ -106,7 +109,7 @@ export function Grupo({
             {o.apoio?.map((t) => (
               <span key={t}>{t}</span>
             ))}
-          </button>
+          </Cartao>
         ))}
       </div>
     </div>

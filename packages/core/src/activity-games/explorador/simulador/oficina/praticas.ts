@@ -19,11 +19,13 @@ const criar = {
   visionario: eventos,
   realizador: servicos,
 }
-const cache = new Map<string, Tarefa>()
+/** Identifica o contexto da ilustração sem depender da redação do enunciado. */
+export type PraticaGuiada = Tarefa & { etapa: number; biblioteca: boolean }
+const cache = new Map<string, PraticaGuiada>()
 
 /** As edições antigas e a partida livre conservam seu próprio formato de resposta.
  * A simulação completa só entra depois que os controles foram ensinados. */
-export function praticaDaOficina(f: AgeBand, dia: number): Tarefa | null {
+export function praticaDaOficina(f: AgeBand, dia: number): PraticaGuiada | null {
   if (!Number.isInteger(dia) || dia < INICIO_PRATICAS || dia >= INICIO_PRATICAS + 57) return null
   const id = f + ':' + dia
   const salva = cache.get(id)
@@ -43,8 +45,9 @@ export function praticaDaOficina(f: AgeBand, dia: number): Tarefa | null {
     t.meta = t.meta.map(mover)
     if (t.antes) t.antes = t.antes.map(mover)
   }
-  cache.set(id, t)
-  return t
+  const pratica = { ...t, etapa: n, biblioteca: b }
+  cache.set(id, pratica)
+  return pratica
 }
 export function pronta(t: Tarefa, valor: string) {
   const posicoes = lerPosicoes(t, valor)

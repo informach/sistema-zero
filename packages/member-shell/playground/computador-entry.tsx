@@ -7,7 +7,7 @@ import type { ActivityFaiscaGameState, FaiscaGameConfig } from '@sistemazero/cor
 import { createFaiscaGameState } from '@sistemazero/core/activity-games'
 import { reproduzir, simLogica } from '@sistemazero/core/activity-games/simulador'
 import { avancoDaDigitacao } from '@sistemazero/ui/kids/computador/avanco'
-import { BarraDoJogo } from '@sistemazero/ui/kids/jogo'
+import { BarraDoJogo, Rodadas } from '@sistemazero/ui/kids/jogo'
 import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -44,6 +44,7 @@ document.documentElement.dataset.community = 'kids'
 function Pagina({ missao }: { missao: Missao }) {
   const { solution, prompt, hints } = missao
   const [config] = useState(() => ({ ...missao.config, band: band as never }))
+  const rodadas = missoes.filter((m) => m.arquivo === missao.arquivo && m.chave === missao.chave)
   const n = pedido.get('n')
   const [state, mudar] = useState<ActivityFaiscaGameState>(() => {
     const vazio = createFaiscaGameState(config)
@@ -131,7 +132,29 @@ function Pagina({ missao }: { missao: Missao }) {
               barra: (apoio) => (
                 <BarraDoJogo
                   voltar={<Voltar href="#" para="a trilha" />}
-                  placa={<Placa nome={config.title} lugar={missao.arquivo} cor="roxo" />}
+                  placa={
+                    <Placa
+                      nome={config.title}
+                      lugar={config.apps[0] ?? missao.arquivo}
+                      cor={config.typing ? 'azul' : config.workshop ? 'laranja' : 'roxo'}
+                    />
+                  }
+                  rodadas={
+                    rodadas.length > 1 ? (
+                      <Rodadas
+                        feitas={rodadas.map((r) => r === missao && result?.result === 'passed')}
+                        agora={missao.rodada}
+                        abrir={(i) => ({
+                          onClick: () => {
+                            const url = new URL(location.href)
+                            url.searchParams.set('r', String(i))
+                            url.searchParams.delete('n')
+                            location.assign(url)
+                          },
+                        })}
+                      />
+                    ) : undefined
+                  }
                   apoio={apoio}
                 />
               ),

@@ -128,7 +128,26 @@ export function OficinaDoPc({
   const linhas = (dica ? aDica : (resposta?.fala ?? pedido)).filter((t) => t !== undefined)
   const acabou = resultado === 'certa' && rodada === 2 && certas.every(Boolean)
   return (
-    <Programa {...janela}>
+    <Programa
+      {...janela}
+      titulo={
+        tarefa ? undefined : (
+          <>
+            <span>{janela.programa.nome}</span>
+            <span className="kz-ofi-rodadas">
+              {/* Quem ainda não lê conta pelas estrelas. */}
+              <span className={desde(faixa, 'explorador') ? undefined : 'sr-only'}>
+                Rodada {rodada + 1} de 3
+              </span>
+              <Estrelas
+                acesas={certas.filter(Boolean).length}
+                lado="calc(var(--fx-ladrilho) * 0.6)"
+              />
+            </span>
+          </>
+        )
+      }
+    >
       <Fala
         largo
         pose={resultado === 'certa' ? 'celebrating' : dica || resultado ? 'thinking' : 'speaking'}
@@ -205,16 +224,6 @@ export function OficinaDoPc({
                 onClick={() => guardar(historico.slice(0, -1))}
               />
             ) : null}
-            <span className="kz-ofi-rodadas">
-              {/* Quem ainda não lê conta pelas estrelas. */}
-              <span className={desde(faixa, 'explorador') ? undefined : 'sr-only'}>
-                Rodada {rodada + 1} de 3
-              </span>
-              <Estrelas
-                acesas={certas.filter(Boolean).length}
-                lado="calc(var(--fx-ladrilho) * 0.6)"
-              />
-            </span>
             {resultado === 'certa' ? (
               <Botao
                 papel="seguir"

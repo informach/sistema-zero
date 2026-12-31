@@ -178,8 +178,15 @@ export function MesaPessoal({
         <Digitacao
           key={app}
           {...tela}
-          pessoal={(abrirTreino) => (
-            <Treinar n={n} chave={chave} ativo={emUso && !menu} voltar={abrirTreino} />
+          pessoal={(abrirTreino, som) => (
+            <Treinar
+              faixa={faixa}
+              som={som}
+              n={n}
+              chave={chave}
+              ativo={emUso && !menu}
+              voltar={abrirTreino}
+            />
           )}
         />
       )
@@ -233,7 +240,7 @@ export function MesaPessoal({
           voltar={voltar}
           apoios={apoios}
           ouvir={
-            voltar ? (
+            voltar && atual !== 'Digitação' && atual !== 'Oficina de Ideias' ? (
               <ZappyOuvirButton
                 textos={['Meu Computador', recado || frase].filter(Boolean)}
                 textoLivre
