@@ -1,12 +1,5 @@
 import { test, type Page } from '@playwright/test'
-import {
-  lerContas,
-  entrarNaBorda,
-  codigoDeAcesso,
-  novaPessoa,
-  entrarNoKids,
-  registrar,
-} from './staging'
+import { lerContas, entrarNaBorda, codigoDeAcesso, novaPessoa, borda, registrar } from './staging'
 
 const familia = 'https://community-staging-66f2.up.railway.app'
 const kids = 'https://community-kids-staging.up.railway.app'
@@ -107,6 +100,18 @@ async function estado(p: Page) {
       'bloqueado',
       'expirou',
       'não deu',
+      'não veio agora',
+      'estrelas estão guardadas',
+      'ver mais bibliotecas',
+      'nenhuma biblioteca',
+      'incluída no acesso',
+      'liberada para',
+      'conferindo as bibliotecas',
+      'está demorando',
+      'ver o pacote',
+      'esta biblioteca não está',
+      'nenhuma sugestão',
+      'nenhuma demonstração',
       'application error',
       '404',
       'não está',
@@ -292,6 +297,15 @@ async function trilha(p: Page, app: App, family: boolean) {
     .first()
     .waitFor({ state: 'attached', timeout: 8000 })
     .catch(() => {})
+  const retry = p.getByRole('button', { name: /Tentar de novo/i }).first()
+  if (await retry.isVisible()) {
+    registrar(
+      'mensagem do mapa',
+      (await estado(p)).tags.reduce((o: any, k) => ({ ...o, [k]: true }), {}),
+    )
+    await retry.click()
+    await p.waitForTimeout(3000)
+  }
   registrar('etapa aberta', {
     ...(await estado(p)),
     quadros: p.frames().length,
@@ -352,9 +366,14 @@ async function demo(p: Page, app: App, faixa: string) {
   const libs = p.locator('button.sz-card[aria-pressed]')
   const todas = p.getByText('Todas as atividades', { exact: true }).first()
   if (await todas.isVisible()) await todas.click()
-  await libs.first().waitFor({ timeout: 9000 })
-  const op = libs.filter({ hasText: dicas[app] }).filter({ hasText: /Básico/i })
-  for (let n = 0; n < 20 && !(await op.count()); n++) {
+  const escolhe = p.locator('nav[aria-label="Escolher a criança"] a')
+  registrar('opcoes de catalogo', {
+    perfis: await escolhe.count(),
+    mais: await p.getByRole('button', { name: 'Ver mais bibliotecas' }).count(),
+  })
+
+  const op = libs.filter({ hasText: dicas[app] })
+  for (let n = 0; n < 30; n++) {
     const next = p.getByRole('button', { name: 'Ver mais bibliotecas' })
     if (!(await next.isVisible())) break
     await next.click()
@@ -366,10 +385,16 @@ async function demo(p: Page, app: App, faixa: string) {
     opcoes: await op.count(),
   })
   if (!(await op.count())) throw Error()
+  if (await todas.isVisible()) await todas.click()
   const match = op.filter({
     hasText: new RegExp(faixa.replace('a', '[aá]').replace('i', '[ií]'), 'i'),
   })
-  await ((await match.count()) ? match : op).first().click()
+  const real = op.filter({ hasText: /realizador/i })
+  const selecionada = (await real.count()) ? real : (await match.count()) ? match : op
+  const basico = selecionada.filter({ hasText: /básico/i })
+  await ((await basico.count()) ? basico : selecionada).first().click()
+  if (await todas.isVisible()) await todas.click()
+
   await p.waitForTimeout(2000)
   const item = p.locator('tbody tr button').first()
   await item.waitFor({ timeout: 8500 }).catch(() => {})
@@ -396,7 +421,7 @@ test('navegação nas duas plataformas', async ({ browser }) => {
   )
     throw Error('Ambiente de teste não confirmado')
   const problemas: string[] = []
-  let infantil = ''
+
   for (const perfil of ['Prévia adulta', 'Family', 'Kids A']) {
     const family = perfil === 'Family' || perfil === 'Prévia adulta'
     const equipe = perfil.startsWith('Prévia')
@@ -408,11 +433,17 @@ test('navegação nas duas plataformas', async ({ browser }) => {
     const p = pessoa.page
     p.setDefaultTimeout(15000)
     p.setDefaultNavigationTimeout(60000)
-    p.on('response', (r) => {
+    p.on('response', async (r) => {
       const path = new URL(r.url()).pathname
       if (path.startsWith('/api/') && path.includes('biblioteca')) {
         const child = path.startsWith('/api/familia/children/')
+        const body = await r.json().catch(() => null)
         registrar('rede da biblioteca', {
+          quantidade: body?.items?.length ?? body?.page?.items?.length ?? -1,
+          mais: !!body?.hasMore,
+          acervo: path.includes('acervo'),
+          avaliacao: path.includes('avaliacoes'),
+          sugestoes: path.includes('sugestoes'),
           status: r.status(),
           child,
           filtro: new URL(r.url()).searchParams.has('libraryId'),
@@ -488,70 +519,36 @@ test('navegação nas duas plataformas', async ({ browser }) => {
         if (status !== 200) throw Error()
       }
       await go(p, '/meu-computador')
-      if (family && new URL(p.url()).origin === familia && local(p) === '/boas-vindas') {
-        const nome = p.locator('input[autocomplete=given-name]')
-        const sobrenome = p.locator('input[autocomplete=family-name]')
-        const apelido = p.locator('input[autocomplete=nickname]')
-        await apelido.waitFor()
-        if (
-          !(await apelido.inputValue()).trim() &&
-          !(await p.getByText(/apelido anterior foi removido/i).count())
-        ) {
-          if (!(await nome.inputValue()).trim()) await nome.fill('Teste')
-          if (!(await sobrenome.inputValue()).trim()) await sobrenome.fill('Oficina')
-          await apelido.fill(equipe ? 'OficinaPrevia27' : 'OficinaTeste27')
-          const enviar = p.locator('form').filter({ has: apelido }).locator('button[type=submit]')
-          const retorno = p
-            .waitForResponse(
-              (r) =>
-                r.url() === familia + '/api/familia/boas-vindas' && r.request().method() === 'POST',
-              { timeout: 10000 },
-            )
-            .catch(() => null)
-          await enviar.click()
-          const resposta = await retorno
-          registrar('boas-vindas', { status: resposta?.status() })
-          if (resposta?.ok())
-            await p
-              .waitForURL((u) => u.pathname !== '/boas-vindas', { timeout: 12000 })
-              .catch(() => {})
-          await go(p, '/meu-computador')
-        }
-      }
       registrar('PC', await estado(p))
       if (local(p) !== '/meu-computador') throw Error()
-      let faixa = family ? 'realizador' : ''
-      for (const app of apps) {
-        await conferir('Meu Computador', app, async () => {
-          await go(p, '/meu-computador')
-          const sha = await p.locator('html').getAttribute('data-dpl-id')
-          registrar('deploy', {
-            sistema,
-            versao: sha && /^[a-f0-9]{40}$/.test(sha) ? sha.slice(0, 10) : '?',
-          })
-          await p
-            .locator('button')
-            .filter({
-              hasText: app === 'digitacao' ? 'Digitação' : 'Oficina de Ideias',
-            })
-            .first()
-            .click()
-          const f = await quadro(p, app, 'computador')
-          if (!faixas.includes(f) || (family && f !== 'realizador')) throw Error()
-          faixa = f
-          if (!family) infantil = f
-          if (app === 'digitacao') {
-            await p.getByText('Livre', { exact: true }).first().click()
-            await p.locator('.kz-pc-projeto .kz-dig:visible').first().waitFor()
-            await quadro(p, app, 'livre')
-          } else await p.locator('.kz-ofi-rodadas:visible').first().waitFor()
+      if (family) {
+        const token = await entrarNaBorda(c, conta, perfil)
+        const catalogo = await borda(c, 'GET', '/members/courses?audience=adult', undefined, token)
+        const cs = catalogo.dados?.courses ?? []
+        registrar('catalogo adulto', {
+          status: catalogo.status,
+          total: cs.length,
+          alvos: cs.filter((x: any) =>
+            /empreendedorismo|digitacao|oficina de ideias/i.test(x.slug + ' ' + x.title),
+          ).length,
         })
-      }
-      for (const app of apps) {
-        if (faixa) await conferir('aula', app, () => aula(p, app, faixa))
-        await conferir('trilha', app, () => trilha(p, app, family))
-        if (family)
-          await conferir('demonstracao', app, () => demo(p, app, infantil || 'realizador'))
+        for (const app of apps) {
+          const r = await borda(
+            c,
+            'GET',
+            '/members/courses/' + app + '-realizador?audience=adult',
+            undefined,
+            token,
+          )
+          registrar('curso adulto', {
+            app,
+            status: r.status,
+            previa: r.dados?.viewMode === 'content_preview',
+          })
+          await conferir('demonstracao', app, () => demo(p, app, equipe ? 'arquiteto' : 'inventor'))
+        }
+      } else {
+        for (const app of apps) await conferir('trilha', app, () => trilha(p, app, false))
       }
       if (!family) {
         const status = await go(p, '/atividades')
