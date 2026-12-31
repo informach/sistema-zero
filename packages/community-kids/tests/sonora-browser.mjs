@@ -62,7 +62,9 @@ async function tocarAVista(page) {
   await casasDoDedo(page)
   if (page.viewportSize().width < 1100) return
   const passou = await page.evaluate(() => {
-    const pe = document.querySelector('.son-transporte').getBoundingClientRect()
+    const pe = document
+      .querySelector('.son-transporte,.sonora-piano footer,.labtitle')
+      .getBoundingClientRect()
     const casas = [...document.querySelectorAll('.son-casa, .son-guardado')]
     const ultima = Math.max(0, ...casas.map((casa) => casa.getBoundingClientRect().bottom))
     return Math.round(Math.max(pe.bottom - innerHeight, ultima - pe.top))
@@ -130,7 +132,10 @@ async function guardarNaoPerde({ novaPagina, origin }) {
   await botao(page, 'Nova música').first().click()
   await page.getByRole('textbox', { name: 'Nome da música' }).fill('Minha trilha')
   await botao(page, 'Criar').click()
-  await page.getByRole('button', { name: 'Dó, passo 1', exact: true }).click()
+  const grade = page.locator('.sheet')
+  const altura = await grade.evaluate((el) => el.clientHeight)
+  await grade.click({ position: { x: 8, y: altura - 16 } })
+  await botao(page, 'Alongar nota').waitFor()
 
   // A versão que não coube não aparece como guardada.
   await botao(page, 'Versões').click()
@@ -154,7 +159,7 @@ async function guardarNaoPerde({ novaPagina, origin }) {
   await botao(page, 'Guardar').click()
   await botao(page, 'Voltar para Minhas músicas').click()
   await page.getByText('A música não foi guardada.').waitFor()
-  assert.equal(await page.locator('.son-mesa').count(), 1)
+  assert.equal(await page.locator('.son-mesa,.sonora-piano').count(), 1)
   await semEspaco(false)
   await botao(page, 'Voltar para Minhas músicas').click()
   await page.getByRole('button', { name: 'Abrir Minha edição' }).first().waitFor()
@@ -166,13 +171,13 @@ async function guardarNaoPerde({ novaPagina, origin }) {
     return JSON.parse(localStorage.getItem(chave)).lista[0].id
   })
   await page.goto(`${origin}/?faixa=realizador&cena=guarda&musica=${id}`)
-  await page.locator('.son-mesa').waitFor()
+  await page.locator('.son-mesa,.sonora-piano').waitFor()
 
   // Na Faísca, quem entra e sai sem pôr nenhum som não deixa uma música vazia para trás.
   await page.goto(`${origin}/?faixa=faisca&cena=vazia`)
   await page.goto(`${origin}/?faixa=faisca&cena=guarda`)
   await cartao(page, 'Fazer música').click()
-  await page.locator('.son-mesa').waitFor()
+  await page.locator('.son-mesa,.sonora-piano').waitFor()
   await botao(page, 'Voltar para Minhas músicas').click()
   assert.deepEqual(await guardadas(), [])
   await cartao(page, 'Fazer música').click()
@@ -190,13 +195,14 @@ async function editarPistas({ novaPagina, origin }) {
   for (const faixa of FAIXAS) {
     await page.setViewportSize({ width: 1366, height: 650 })
     await page.goto(`${origin}/?faixa=${faixa}&cena=mesa`)
-    await page.locator('.son-mesa').waitFor()
+    await page.locator('.son-mesa,.sonora-piano').waitFor()
     if (PEQUENOS.includes(faixa)) {
       const casa = (c, i) => page.getByRole('button', { name: new RegExp(`^${c}, casa ${i},`) })
       const longa = faixa === 'faisca' ? 'Comprida' : 'Longa'
       await casa('Melodia', 1).click()
       await botao(page, longa).click()
       await botao(page, 'Pôr Ré').click()
+      if (faixa === 'explorador') await botao(page, 'Usar Ré').click()
       assert.equal(await botao(page, longa).getAttribute('aria-pressed'), 'true')
       assert.equal(await page.locator('dialog[open],[role=dialog]').count(), 0)
       await aba('Ritmo')(page)
@@ -229,6 +235,29 @@ async function editarPistas({ novaPagina, origin }) {
       await botao(page, 'Próximas casas').click()
       await botao(page, 'Casas anteriores').click()
       await botao(page, 'Melodia, casa 1, Ré').waitFor()
+    } else if (faixa !== 'construtor') {
+      await aba('Melodia')(page)
+      const nota = page.locator('.sheet .block').first()
+      const largura = () => nota.evaluate((el) => el.getBoundingClientRect().width)
+      const inicial = await largura()
+      await nota.click()
+      await botao(page, 'Alongar nota').click()
+      assert.ok((await largura()) > inicial)
+      await botao(page, 'Desfazer').click()
+      assert.equal(await largura(), inicial)
+      await botao(page, 'Copiar pista').click()
+      await botao(page, 'Copiar para a parte B').click()
+      assert.equal(await botao(page, 'B').getAttribute('aria-pressed'), 'true')
+      if (['inventor', 'arquiteto'].includes(faixa)) {
+        await aba('Arranjo')(page)
+        await botao(page, 'Ritmo da parte A').click()
+      } else {
+        await aba('Mixagem')(page)
+        if (faixa === 'visionario') await botao(page, 'Mixagem completa').click()
+        await page.getByRole('slider', { name: 'Volume Baixo' }).waitFor()
+        await aba('Ritmo')(page)
+      }
+      await page.locator('.sheet').waitFor()
     } else {
       await aba('Melodia')(page)
       const nota = botao(page, 'Dó, passo 1')
@@ -254,19 +283,7 @@ async function editarPistas({ novaPagina, origin }) {
       assert.equal(await botao(page, 'Dó, passo 3').getAttribute('aria-pressed'), 'true')
       await botao(page, 'Desfazer').click()
       assert.equal(await botao(page, 'Dó, passo 3').getAttribute('aria-pressed'), 'false')
-      if (faixa !== 'construtor') {
-        await botao(page, 'Copiar Melodia para B').click()
-        await botao(page, 'Substituir em B').click()
-        assert.equal(await botao(page, 'Parte B').getAttribute('aria-pressed'), 'true')
-        assert.equal(await botao(page, 'Dó, passo 2').getAttribute('aria-pressed'), 'true')
-      }
-      await aba(
-        faixa === 'construtor'
-          ? 'Juntar'
-          : ['inventor', 'arquiteto'].includes(faixa)
-            ? 'Arranjo'
-            : 'Mixagem',
-      )(page)
+      await aba('Juntar')(page)
       const comecos = await page
         .locator('.son-trechos > button:first-child')
         .evaluateAll((botoes) => botoes.map((b) => Math.round(b.getBoundingClientRect().left)))
@@ -282,6 +299,45 @@ async function editarPistas({ novaPagina, origin }) {
   await page.close()
 }
 
+async function duplicarDoZero({ novaPagina, origin }) {
+  const page = await novaPagina()
+  page.setDefaultTimeout(6000)
+  await page.setViewportSize({ width: 1366, height: 900 })
+  for (const faixa of FAIXAS.slice(4)) {
+    await page.goto(`${origin}/?faixa=${faixa}&cena=mesa`)
+    await aba('Efeitos')(page)
+    for (const acao of [
+      'Do zero',
+      'Inserir na música',
+      'Duplicar parte',
+      'Editar som',
+      'Opções de Efeito 1',
+      'Duplicar',
+    ]) {
+      await botao(page, acao).click()
+    }
+    await botao(page, 'Usar na parte A').waitFor()
+    await page.goto(`${origin}/?faixa=${faixa}&cena=guarda&musica=musica-0`)
+    await aba('Efeitos')(page)
+    await botao(page, 'Efeito 1 · cópia').first().click()
+    await botao(page, 'Opções de Efeito 1 · cópia').click()
+    await botao(page, 'Renomear').click()
+    await page.getByRole('textbox', { name: 'Nome do efeito' }).fill('Sinal')
+    await botao(page, 'Salvar nome').click()
+    await page.reload()
+    await aba('Efeitos')(page)
+    await botao(page, 'Sinal').first().click()
+    await botao(page, 'Usar na parte A').waitFor()
+    assert.equal(await botao(page, 'Usar na parte B').count(), 0)
+    await botao(page, 'Usar na parte C').click()
+    await botao(page, 'Confirmar troca').click()
+    await botao(page, 'Editar som').click()
+    await botao(page, 'Usar na parte A').waitFor()
+    assert.equal(await botao(page, 'Usar na parte C').count(), 0)
+  }
+  await page.close()
+}
+
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/sonora-browser.tsx',
@@ -294,6 +350,7 @@ await runKidsComponentBrowser(
     if (!so && !soFaixa) {
       await guardarNaoPerde(navegador)
       await editarPistas(navegador)
+      await duplicarDoZero(navegador)
     }
     if (process.argv.includes('--sem-telas')) return
     await conferirTelas(navegador, {

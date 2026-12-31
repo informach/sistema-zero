@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AudioSonora, eventos, hora, segundos, tamanho } from './motor.js'
+import { abrirPiano, transport } from './musica'
 
 /** O volume de quem ainda não escolheu. */
 export const VOLUME = 0.54
@@ -29,6 +30,7 @@ export function useControleDeTempo(audio, p, repetir, aoPasso) {
   const [tocando, tocar] = useState(false)
   const [pos, set] = useState(-1)
   const id = useRef(null)
+  const piano = useRef(null)
   const marca = useRef(0)
   const live = useRef(p)
   const loop = useRef(repetir)
@@ -36,6 +38,8 @@ export function useControleDeTempo(audio, p, repetir, aoPasso) {
   loop.current = repetir
   const parar = useCallback(
     (pausa = false) => {
+      piano.current?.()
+      piano.current = null
       clearInterval(id.current)
       id.current = null
       audio.sessao()
@@ -54,6 +58,17 @@ export function useControleDeTempo(audio, p, repetir, aoPasso) {
     live.current = outra
     audio.mix(outra)
     tocar(true)
+    if (outra.partes[0]?.piano) {
+      piano.current = transport(
+        audio,
+        abrirPiano(outra),
+        0,
+        false,
+        () => {},
+        () => parar(),
+      )
+      return
+    }
     let s = desde
     let next = ctx.currentTime + 0.038
     let fila = []
@@ -113,6 +128,7 @@ export function useControleDeTempo(audio, p, repetir, aoPasso) {
     document.addEventListener('visibilitychange', off)
     return () => {
       document.removeEventListener('visibilitychange', off)
+      piano.current?.()
       clearInterval(id.current)
       audio.sessao()
     }

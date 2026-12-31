@@ -27,6 +27,7 @@ import { SeatRepository } from '../../infrastructure/persistence/drizzle/seat.re
 import {
   type MultiplayerDatabase,
   roomAuthorScope,
+  withCurrentRoomScope,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
 import { CLOCK_SKEW_LIMIT_MS } from '../operations/clock-skew'
@@ -177,6 +178,12 @@ export class RoomRuntimeStore implements JournalStore {
     return room ?? null
   }
 
+  /**
+   * A sala travada no escopo de agora: a vez de anfitrião que passa no meio (`transferHost`) não faz
+   * a sala parecer sumida para a escrita do processo dono (`withCurrentRoomScope`). A troca que
+   * continua a cada tentativa é passageira: `SERVICE_UNAVAILABLE`, que a posse trata como falha de
+   * renovação (não como posse perdida).
+   */
   private async inRoom<T>(
     roomId: string,
     work: (
@@ -184,17 +191,9 @@ export class RoomRuntimeStore implements JournalStore {
       room: Room,
     ) => Promise<T>,
   ): Promise<T> {
-    const known = await this.scope(roomId)
-    if (!known) return refuse('INVITE_INVALID')
-    return withRoomTransaction(
-      this.deps.db,
-      roomAuthorScope(known, [known.hostProfileId]),
-      async (context) => {
-        const room = await context.lockRoom(roomId)
-        if (!room) return refuse('INVITE_INVALID')
-        return work(context, room)
-      },
-    )
+    const result = await withCurrentRoomScope(this.deps.db, roomId, work)
+    if (result.kind === 'locked') return result.value
+    return refuse(result.kind === 'moving' ? 'SERVICE_UNAVAILABLE' : 'INVITE_INVALID')
   }
 
   /** De quem é a reserva ainda válida desta sala e geração (leitura, sem consumir). */
@@ -273,7 +272,8 @@ export class RoomRuntimeStore implements JournalStore {
       })
       return renewed !== null
     }).catch((error) => {
-      if (error instanceof RoomRefusal) return false
+      // A vez de anfitrião passando a cada tentativa não diz nada da posse: falha passageira.
+      if (error instanceof RoomRefusal && error.code !== 'SERVICE_UNAVAILABLE') return false
       throw error
     })
   }

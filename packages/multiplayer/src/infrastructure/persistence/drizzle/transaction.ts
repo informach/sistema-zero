@@ -322,3 +322,57 @@ export async function withRoomTransaction<T>(
         }
   return result
 }
+
+/** Quantas vezes a transação de uma sala relê o escopo quando a vez de anfitrião passa no meio. */
+const CURRENT_SCOPE_ATTEMPTS = 3
+
+/**
+ * A transação de uma sala que já existe, no escopo de travas que o banco tem AGORA (o público e o
+ * autor, que não mudam, e o anfitrião de agora). O escopo é lido sem trava, e a vez de anfitrião
+ * pode passar adiante (`transferHost`) entre a leitura e as travas: aí a sala sai do escopo lido
+ * (`lockRoom` volta `null`) sem ter sumido. Em vez de tratar a sala como inexistente, a leitura e a
+ * transação repetem com o anfitrião novo.
+ *
+ * Antes, a posse que a sala renova a cada 3 s, começada no meio de uma troca, voltava "não é mais
+ * sua" e a sala acabava (`lease-lost`) com quem ficou nela (run 52898618997 do CI, a sala online do
+ * Turtle no WebKit; `docs/qa/multiplayer/TURTLE-WEBKIT-20261231.md`).
+ *
+ * - `missing`: a sala não existe;
+ * - `moving`: a vez de anfitrião passou adiante em todas as tentativas (passageiro).
+ */
+export async function withCurrentRoomScope<T>(
+  db: MultiplayerDatabase,
+  roomId: string,
+  work: (context: RoomTransaction, room: typeof rooms.$inferSelect) => Promise<T>,
+): Promise<
+  { readonly kind: 'locked'; readonly value: T } | { readonly kind: 'missing' | 'moving' }
+> {
+  const id = roomId.toLowerCase()
+  const read = async () => {
+    const [scope] = await db
+      .select({
+        audience: rooms.audience,
+        authorProfileId: rooms.authorProfileId,
+        hostProfileId: rooms.hostProfileId,
+      })
+      .from(rooms)
+      .where(eq(rooms.id, id))
+    return scope ?? null
+  }
+  let scope = await read()
+  for (let attempt = 0; attempt < CURRENT_SCOPE_ATTEMPTS; attempt++) {
+    if (!scope) return { kind: 'missing' }
+    const known = scope
+    const result = await withRoomTransaction(
+      db,
+      roomAuthorScope(known, [known.hostProfileId]),
+      async (context) => {
+        const room = await context.lockRoom(id)
+        return room ? { value: await work(context, room) } : null
+      },
+    )
+    if (result) return { kind: 'locked', value: result.value }
+    scope = await read()
+  }
+  return scope ? { kind: 'moving' } : { kind: 'missing' }
+}
