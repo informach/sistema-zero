@@ -28,6 +28,7 @@ const delivery = z
         userId: z.string().uuid(),
         accountId: z.string().uuid(),
         privileged: z.boolean(),
+        studioGrant: z.enum(['family-admin', 'staff-preview']).optional(),
         audience: z.enum(['kids', 'adult']).optional(),
       })
       .strict(),

@@ -12,10 +12,14 @@ import {
   abrirQuatroTelas,
   type Focar,
   focarTela,
+  heroi,
   jogarExemplo,
   mesmaDecisao,
   type PlanoDoExemplo,
+  type Sala,
+  sala,
   usarExemplo,
+  VAGAS,
 } from './fixtures/multiplayer-reference-examples/sala'
 
 /**
@@ -24,7 +28,9 @@ import {
  * laboratório e a galeria da equipe ligados), com o Python REAL da release de QA: a seção
  * "Exemplos de referência" troca o `main.py`, as quatro telas abrem (quatro execuções protegidas,
  * cada uma com o seu Pyodide), cada jogador anda só o seu personagem pela seta da tela dele e o
- * Jogador 1 joga o que o exemplo pede, conferido no que a sala confirmou para cada tela.
+ * Jogador 1 joga o que o exemplo pede, conferido no que a sala confirmou para cada tela. No Pygame
+ * Zero (programa sem `update`), o círculo que o jogo desenha na pose do Jogador 1 segue a pose nas
+ * outras telas (`circuloNaPose`).
  *
  * Depois, o "Baixar o código" do mesmo editor entrega o zip do exemplo (conferido como na MP-49) e
  * o guarda em `MP51_BAIXADOS/<navegador>/<exemplo>.zip`; o passo seguinte do job roda os zips no
@@ -147,6 +153,72 @@ const focar: Focar = async (page, vaga) => {
   )
 }
 
+/** A cor do Jogador 1 nos exemplos (`CORES` do programa, a primeira de `SLOT_COLORS`). */
+const COR_DO_JOGADOR_1 = [56, 189, 248] as const
+/** O raio do círculo que o exemplo do Pygame Zero desenha na pose de cada personagem. */
+const RAIO = 22
+
+/** Kernel → pixel do Pygame Zero (640 × 480, a partir do centro, y desce, 32 por unidade). */
+const noJogo = ([x, y]: readonly number[]) => [320 + x! * 32, 240 - y! * 32] as const
+
+/** A cor de um ponto na tela do jogo da criança (o primeiro canvas do quadro, não a camada). */
+async function corNaTela(page: Page, vaga: number, [x, y]: readonly number[]) {
+  return page
+    .frameLocator(`iframe[title="Tela do Jogador ${vaga}"]`)
+    .locator('canvas')
+    .first()
+    .evaluate(
+      (canvas, [px, py]) => {
+        const tela = canvas as HTMLCanvasElement
+        const razao = tela.width / 640
+        const ponto = tela
+          .getContext('2d')!
+          .getImageData(Math.round(px! * razao), Math.round(py! * razao), 1, 1).data
+        return [ponto[0]!, ponto[1]!, ponto[2]!]
+      },
+      [x, y],
+    )
+}
+
+const daCor = (cor: readonly number[]) =>
+  cor.every((valor, indice) => Math.abs(valor - COR_DO_JOGADOR_1[indice]!) <= 3)
+
+/**
+ * PGZERO-REDESENHO-20261231: o programa do exemplo do Pygame Zero não tem `update` e desenha o
+ * círculo da cor da vaga na pose do Actor ligado. O Pygame Zero só chama o `draw` quando algo muda;
+ * a pose que a sala confirma é uma mudança. Depois de o Jogador 1 andar, as outras telas desenham o
+ * círculo dele onde a sala o deixou (e não onde ele começou), sem tecla nenhuma nelas.
+ */
+async function circuloNaPose(page: Page, plano: PlanoDoExemplo, inicio: Sala) {
+  const atual = await sala(page)
+  let conferidas = 0
+  for (const vista of VAGAS.filter((vaga) => vaga !== 1)) {
+    const agora = noJogo(heroi(atual, vista, 1, plano))
+    // Outro círculo por cima (desenhado depois) esconderia o do Jogador 1: essa tela não conta.
+    const coberto = VAGAS.some((dono) => {
+      if (dono === 1) return false
+      const [x, y] = noJogo(heroi(atual, vista, dono, plano))
+      return Math.hypot(x - agora[0], y - agora[1]) < RAIO + 2
+    })
+    if (coberto) continue
+    await expect
+      .poll(async () => daCor(await corNaTela(page, vista, agora)), {
+        message: `o círculo do Jogador 1 não está na pose dele na tela ${vista}`,
+        timeout: 15_000,
+        intervals: [250],
+      })
+      .toBe(true)
+    const antes = noJogo(heroi(inicio, vista, 1, plano))
+    if (Math.hypot(antes[0] - agora[0], antes[1] - agora[1]) > 2 * RAIO + 4)
+      expect(
+        daCor(await corNaTela(page, vista, antes)),
+        `o círculo do Jogador 1 ficou onde ele começou na tela ${vista}`,
+      ).toBe(false)
+    conferidas++
+  }
+  expect(conferidas, 'nenhuma tela teve o círculo do Jogador 1 à vista').toBeGreaterThan(0)
+}
+
 test.describe('MP-51: a tela de cada exemplo de referência Python e o zip baixado', () => {
   for (const plano of planos.filter((item) => item.linguagem === 'python'))
     test(`${plano.nome} (${plano.id})`, async ({ page, browserName }) => {
@@ -155,12 +227,14 @@ test.describe('MP-51: a tela de cada exemplo de referência Python e o zip baixa
       const jogo = await abrirEditor(page, plano, erros)
       await usarExemplo(page, plano)
       await abrirQuatroTelas(page, 420_000, erros)
+      const inicio = await sala(page)
       try {
         await jogarExemplo(page, focar, plano)
       } catch (erro) {
         throw new Error(`${String(erro)}\nConsole das telas:\n${erros.slice(-12).join('\n')}`)
       }
       await mesmaDecisao(page)
+      if (plano.motor === 'python-pgzero') await circuloNaPose(page, plano, inicio)
       await page.getByRole('button', { name: 'Encerrar' }).click()
       await expect(page.locator('iframe[title^="Tela do Jogador"]')).toHaveCount(0)
 

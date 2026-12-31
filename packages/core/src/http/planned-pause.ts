@@ -20,9 +20,14 @@ export const HUB_REPORT_HISTORY_PLANNED_PAUSE = 'hub-report-history'
  */
 export const MULTIPLAYER_CAPACITY_PLANNED_PAUSE = 'multiplayer-capacity'
 
+// A janela para confirmar os participantes do placar acabou. Repetir o mesmo
+// pedido na hora acumula novas consultas e pode bloquear todo o Members.
+export const CURRENT_COHORT_PLANNED_PAUSE = 'current-cohort'
+
 export const PLANNED_PAUSES: readonly string[] = [
   CREATION_SOURCE_PLANNED_PAUSE,
   HUB_REPORT_HISTORY_PLANNED_PAUSE,
+  CURRENT_COHORT_PLANNED_PAUSE,
   MULTIPLAYER_CAPACITY_PLANNED_PAUSE,
 ]
 

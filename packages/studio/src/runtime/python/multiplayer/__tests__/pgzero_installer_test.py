@@ -37,6 +37,11 @@ class Worker:
         self.live = True
         self.commands = []
         self.bindings = {}
+        self.room_changed = False
+
+    def changed(self):
+        changed, self.room_changed = self.room_changed, False
+        return changed
 
     def status(self):
         return json.dumps({'version': 1, 'live': self.live, 'bindings': list(self.bindings.values())})
@@ -171,6 +176,28 @@ def draw():
         for ops in drawn:
             self.assertEqual(ops, [1.0, 0.0, 0.0, 0.0, 255.0])
         self.assertTrue(all(header['actors'] == [] for header, _ in self.frames))
+
+    def test_a_program_without_update_draws_again_when_the_room_changes_what_it_reads(self):
+        # Pygame Zero calls draw() only on a change. The room changing a value the program reads
+        # (or delivering an event) is one, like an input event (PGZERO-REDESENHO-20261231).
+        sent = []
+
+        async def exchange(header, payload):
+            sent.append(json.loads(header)['keep'])
+            if len(sent) == 6:
+                raise SystemExit
+            if len(sent) == 3:
+                self.worker.room_changed = True
+            return json.dumps({'events': [], 'now': 1000 / 60 * len(sent)})
+
+        self.owner.prepare_multiplayer()
+        self.owner.install_pgzero(PGZERO, exchange, self.decode, self.worker,
+                                  REFERENCE_SOURCE, CONTROLLER_SOURCE, json.dumps(NATIVE_LIMITS))
+        self.install_namespace()
+        result = self.execute("def draw():\n    screen.clear()\n")
+        self.assertTrue(result['ok'], result)
+        # Frame 2 shows the first draw; the change seen with frame 3 is drawn and sent with frame 4.
+        self.assertEqual(sent, [True, False, True, False, True, True])
 
     def test_author_pgzero_file_is_refused_without_evaluating_or_overriding_it(self):
         marker = Path(self.directory.name) / 'marker.txt'

@@ -11,6 +11,7 @@ import {
   createStudioRuntimeCatalog,
   selectStudioRuntimeRelease,
 } from '@sistemazero/core/studio/runtime-catalog'
+import { familyStudioAdmin } from '@sistemazero/core/studio/session-access'
 import { StudioTutorEnvironmentSchema } from '@sistemazero/core/studio/tutor-environment'
 import { hasStudioLanguageAchievement } from '@sistemazero/studio/course-language-access'
 import type { PythonCatalogEntry } from '@sistemazero/studio/python-authoring'
@@ -32,6 +33,7 @@ import { validatePythonAnalysisDecision } from '../server/python-analysis-decisi
 import type { SessionModule } from '../server/session'
 import { createStudioAiTransport } from '../server/studio-ai-transport'
 import {
+  fullStudioTools,
   studioTeamLab,
   studioTeamPreviewTools,
   unreleasedExtensionsRefused,
@@ -530,7 +532,9 @@ export function createStudioZappyRoutes(deps: {
       const tools =
         audience === 'kids'
           ? await studioTeamPreviewTools(learner, user, async () => members.studioFreeOptions())
-          : learner
+          : familyStudioAdmin(user)
+            ? fullStudioTools(learner)
+            : learner
       if (
         audience === 'adult'
           ? !learnerIdentity(user, 'adult') || !hasTool(tools, 'ai')

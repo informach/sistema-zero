@@ -174,7 +174,7 @@ function SemOficina({ agenda }: { agenda: LearnerCatalogView }) {
       ? null
       : crianca
         ? 'Quando a professora Helena marcar um encontro para você, ele aparece aqui.'
-        : 'Os encontros aparecem aqui quando houver uma vaga confirmada para você. Você pode ver os Recados ou pedir orientação à equipe.'
+        : 'Os encontros aparecem aqui após a confirmação da vaga. Veja os Recados ou peça ajuda à equipe.'
   // A agenda pode ter mais uma página, e a vaga estar nela.
   if (agenda.hasMore) return null
   return (

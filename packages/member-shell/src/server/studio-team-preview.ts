@@ -1,6 +1,5 @@
 import type { CreatorCapability, LearnerToolsView } from '@sistemazero/core/creator-tools'
 import { STUDIO_UNRELEASED_EXTENSION_IDS } from '@sistemazero/core/studio/unreleased-extensions'
-import { isPrivilegedRole } from '../lib/studio-tier'
 
 /**
  * A pré-visualização do Estúdio da equipe e o laboratório das extensões em construção: UMA regra,
@@ -22,7 +21,7 @@ export type StudioTeamPreviewSession = {
 
 /**
  * Só para as portas do Estúdio. A faixa, as conquistas e os demais serviços continuam os do
- * perfil. A equipe, num perfil, na staging, com a prova do Members (`teamPreview` das opções do
+ * perfil. O papel staff, num perfil, na staging, com a prova do Members (`teamPreview` das opções do
  * Estúdio livre), recebe o catálogo inteiro (`catalog: 'all'`) e o Estúdio, a Ponte e o Pro.
  */
 export async function studioTeamPreviewTools(
@@ -36,7 +35,7 @@ export async function studioTeamPreviewTools(
     session.activeProfile.accountId === session.id ||
     session.status !== 'active' ||
     session.act ||
-    !isPrivilegedRole(session.role) ||
+    session.role !== 'staff' ||
     (session.kids && session.kids.kind !== 'student')
   )
     return learner
@@ -50,6 +49,11 @@ export async function studioTeamPreviewTools(
     options.teamPreview !== true
   )
     return learner
+  return fullStudioTools(learner)
+}
+
+/** Só a visão do Estúdio recebe o catálogo completo. As ferramentas da faixa ficam intactas. */
+export function fullStudioTools(learner: LearnerToolsView): LearnerToolsView {
   const capabilities = new Set<CreatorCapability>(learner.capabilities)
   for (const key of ['studio', 'bridge', 'pro'] as const) capabilities.add(key)
   return { ...learner, capabilities: [...capabilities], catalog: 'all' }
@@ -57,10 +61,10 @@ export async function studioTeamPreviewTools(
 
 /**
  * O laboratório das extensões em construção (o Multiplayer): o catálogo inteiro com papel de
- * equipe. É a mesma regra do `multiplayerLab` da galeria do Kids, que liga a extensão no editor.
+ * staff. O passe administrativo do Família não habilita o laboratório. É a mesma regra do `multiplayerLab` da galeria do Kids, que liga a extensão no editor.
  */
 export function studioTeamLab(tools: LearnerToolsView, role: string | undefined): boolean {
-  return tools.catalog === 'all' && isPrivilegedRole(role)
+  return tools.catalog === 'all' && role === 'staff'
 }
 
 /**

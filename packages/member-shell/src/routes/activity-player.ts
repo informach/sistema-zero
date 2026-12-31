@@ -20,6 +20,7 @@ import {
   RecordActivityInteractionCommandSchema,
   SharedLearningSessionListSchema,
   SharedLearningSessionViewSchema,
+  StartActivityAttemptCommandSchema,
   SubmitActivityInteractionsCommandSchema,
 } from '@sistemazero/core/activity-attempts'
 import { ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT } from '@sistemazero/core/activity-attempts/catalogue-page'
@@ -443,11 +444,46 @@ export function createActivityPlayerRoutes(deps: {
     body?: unknown,
     query?: Record<string, string>,
   ) {
-    const result = await call(request, path, method, body, query)
+    return validated(await call(request, path, method, body, query), schema)
+  }
+
+  function validated(result: Awaited<ReturnType<ActivityGateway>>, schema: z.ZodType) {
     if (result.status >= 400) return upstreamError(result)
     const parsed = schema.safeParse(result.body)
     if (!parsed.success) return UNAVAILABLE()
     return reply(parsed.data)
+  }
+
+  /** Na abertura e na retomada, um 503 transitório pode vir da auditoria de acesso.
+   * Repetir uma vez dentro do prazo original. Cada chamada passa pela autorização do Members. */
+  async function openPlayer(
+    request: Request,
+    input: { method: 'GET'; attemptId: string } | { method: 'POST'; body: unknown },
+  ) {
+    const path = input.method === 'GET' ? attempt(input.attemptId) : '/members/activity-attempts'
+    const options =
+      input.method === 'GET' ? { method: input.method } : { method: input.method, body: input.body }
+    const timeoutMs = input.method === 'GET' ? 8_000 : 20_000
+    const deadline = performance.now() + timeoutMs
+    const { signal } = request
+    const first = await deps.gateway(path, { ...options, signal, timeoutMs })
+    if (first.status !== 503 || first.retryAfter) return validated(first, ActivityPlayerViewSchema)
+    if (input.method === 'POST') {
+      // Só repetir o início de biblioteca. Perfil + operationId identificam a mesma partida.
+      const command = StartActivityAttemptCommandSchema.safeParse(input.body)
+      if (
+        !command.success ||
+        !['family_library', 'current_library'].includes(command.data.origin.kind)
+      )
+        return upstreamError(first)
+    }
+    if (deadline - performance.now() < 1200) return upstreamError(first)
+    await delay(150, undefined, { signal })
+    const remaining = Math.floor(deadline - performance.now())
+    if (remaining <= 0) return upstreamError(first)
+    signal.throwIfAborted()
+    const second = await deps.gateway(path, { ...options, signal, timeoutMs: remaining })
+    return validated(second, ActivityPlayerViewSchema)
   }
 
   return {
@@ -728,8 +764,7 @@ export function createActivityPlayerRoutes(deps: {
         if (body instanceof Response) return body
         return guarded(
           request,
-          () =>
-            forward(request, '/members/activity-attempts', 'POST', ActivityPlayerViewSchema, body),
+          () => openPlayer(request, { method: 'POST', body }),
           'activity.start_failed',
         )
       },
@@ -742,13 +777,7 @@ export function createActivityPlayerRoutes(deps: {
         if (!uuid(attemptId)) return failure('NOT_FOUND', 'Atividade não encontrada.', 404)
         return guarded(
           request,
-          () =>
-            forward(
-              request,
-              `/members/activity-attempts/${attemptId}`,
-              'GET',
-              ActivityPlayerViewSchema,
-            ),
+          () => openPlayer(request, { method: 'GET', attemptId }),
           'activity.attempt_failed',
         )
       },

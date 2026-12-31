@@ -22,7 +22,7 @@ const staffProfile = {
   'x-auth-user-id': PROFILE,
   'x-auth-account-id': ACCOUNT,
   'x-auth-profile-name': 'Perfil%20Equipe%20QA',
-  'x-auth-user-role': 'admin',
+  'x-auth-user-role': 'staff',
   'x-auth-user-status': 'active',
   'x-auth-kids-context': 'student',
 }
@@ -120,6 +120,73 @@ const host = (edge: Record<string, string>, extensions: string[], language = 'ja
   language,
   edge,
   extensions,
+})
+
+const regular = {
+  'x-auth-user-id': ACCOUNT,
+  'x-auth-user-status': 'active',
+  'x-auth-app': 'familia',
+  'x-auth-regular-session-id': crypto.randomUUID(),
+  'x-auth-session-expires-at': new Date(Date.now() + 60_000).toISOString(),
+}
+
+for (const role of ['admin', 'superadmin']) {
+  test(`Família e Kids de ${role} em staging mantêm paletas independentes`, async () => {
+    const { editor, room, reads } = setup({
+      earned: [GAME_2D_BLOCK],
+      capabilities: ['studio'],
+      staging: true,
+    })
+    const adult = resolveStudioFreeActor({ ...regular, 'x-auth-user-role': role }, 'adult')
+    for (const language of ['javascript', 'python'] as const)
+      expect(await editor.execute(adult, 'existing-pro', language)).toEqual({
+        blocks: null,
+        pro: true,
+        modes: ['blocks', 'bridge'],
+      })
+    expect(reads).toEqual([])
+    const headers = { ...staffProfile, 'x-auth-user-role': role }
+    expect(() => resolveStudioFreeActor(headers, 'adult')).toThrow()
+    const child = resolveStudioFreeActor(headers, 'kids')
+    expect(await editor.execute(child)).toEqual({
+      blocks: [GAME_2D_BLOCK],
+      pro: false,
+      modes: ['blocks'],
+    })
+    expect(reads).toEqual(['tools', 'palette'])
+    await expect(editor.execute(child, 'creation', 'python')).rejects.toThrow('curso Python')
+    await expect(editor.execute(child, 'existing-pro')).rejects.toThrow('faixa')
+    expect(await room.decide(host(headers, ['world-3d']))).toMatchObject({
+      allowed: false,
+      reason: 'extension_locked',
+    })
+    expect((await editor.execute(adult)).blocks).toBeNull()
+    await expect(editor.execute({ ...adult, userId: PROFILE })).rejects.toThrow('adulta')
+    await expect(editor.execute({ ...adult, readOnly: true })).rejects.toThrow('suporte')
+    const empty = setup({ earned: [], capabilities: ['studio'], staging: true })
+    await expect(empty.editor.execute(child, 'discovery')).rejects.toThrow('curso')
+    const younger = setup({ earned: [GAME_2D_BLOCK], capabilities: [], staging: true })
+    await expect(younger.editor.execute(child)).rejects.toThrow('faixa')
+  })
+}
+
+test('o passe exige sessão própria e regular do Família com papel administrativo ativo', () => {
+  for (const extra of [
+    { 'x-auth-user-role': 'staff' },
+    { 'x-auth-user-role': 'customer' },
+    { 'x-auth-app': 'escola' },
+    { 'x-auth-app': 'kids' },
+    { 'x-auth-app': undefined },
+    { 'x-auth-user-status': 'inactive' },
+    { 'x-auth-regular-session-id': undefined },
+    { 'x-auth-impersonator-id': SUPPORT },
+    { 'x-auth-account-id': ACCOUNT },
+    { 'x-auth-desktop-device-id': SUPPORT },
+  ]) {
+    expect(
+      resolveStudioFreeActor({ ...regular, 'x-auth-user-role': 'admin', ...extra }, 'adult'),
+    ).not.toHaveProperty('studioGrant')
+  }
 })
 
 describe('a borda é uma só para o editor e para a sala', () => {

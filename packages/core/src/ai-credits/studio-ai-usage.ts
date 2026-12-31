@@ -7,6 +7,7 @@ export interface StudioAiActor {
   accountId: string
   userId: string
   privileged: boolean
+  studioGrant?: import('../studio/session-access').StudioGrant
 }
 export interface StudioAiRunRequest {
   runId: string
