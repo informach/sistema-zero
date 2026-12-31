@@ -37,11 +37,13 @@ function repaintScene(){
  var view=S.view;if(!view)return;
  var w=S.root.clientWidth||1013,h=S.root.clientHeight||720;
  var key=readyId(S.look.scene),id=key==='espaco'?'planeta':key==='dinos'?'vale':key;
- if(view.w===w&&view.h===h&&view.art===S.look.scene)return;
+ var crowded=id==='aeroporto'&&!!(S.current&&S.current.sortItems&&S.current.sortItems.length>4);
+ if(view.w===w&&view.h===h&&view.art===S.look.scene&&view.crowded===crowded)return;
+ view.crowded=crowded;
  view.w=w;view.h=h;view.art=S.look.scene;
  var f=Object.prototype.hasOwnProperty.call(V.CENARIO,id)&&V.CENARIO[id];
  if(f){
- var ratio=id==='pista'?(w<700?.41:.515):id==='planeta'?.36:id==='fazenda'&&w<700?.319:V.LUGAR[id]?V.LUGAR[id][5]/720:.455;
+ var ratio=crowded?.30:id==='pista'?(w<700?.41:.515):id==='planeta'?.36:id==='fazenda'&&w<700?.319:V.LUGAR[id]?V.LUGAR[id][5]/720:.455;
  view.back.innerHTML=svgBox(w,h,f(w,h,h*ratio),'none');
  }else ART.paintScene(view.back,S.look.scene);
 }

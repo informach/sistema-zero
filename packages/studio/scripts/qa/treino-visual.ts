@@ -281,6 +281,26 @@ try {
         )
         expect(starts.length).toBe(items.filter((x) => !x.includes('e')).length)
         await shot('Rastro' + count + suffix)
+        // Teste de pintura inclusive no texto que ficou na caixa. As linhas normalmente ignoram toques.
+        const onTop = await page.locator('.jt-lines').evaluate((lines) => {
+          const labels = Array.from(
+            document.querySelectorAll<HTMLElement>('.jt-parcel .jt-tag,.jt-item .jt-tag'),
+          )
+          const probe = document.createElement('style')
+          probe.textContent = '.jt-lines,.jt-lines *,.jt-tag{pointer-events:auto!important}'
+          document.head.appendChild(probe)
+          try {
+            return labels.every((label) => {
+              const r = label.getBoundingClientRect()
+              const layers = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+              const line = layers.findIndex((n) => lines === n || lines.contains(n))
+              return line >= 0 && layers.indexOf(label) >= 0 && layers.indexOf(label) < line
+            })
+          } finally {
+            probe.remove()
+          }
+        })
+        expect(onTop).toBe(true)
         for (const s of starts) {
           expect(s.x).toBeCloseTo(cells[s.idx].x, 1)
           expect(s.y).toBeCloseTo(cells[s.idx].y, 1)
