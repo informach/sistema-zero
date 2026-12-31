@@ -1,8 +1,7 @@
 import * as T from 'three'
 import { perfilDoAparelho } from '../../sistemas/qualidade'
-import { nivel, rio, sobrePassarela } from '../aguas'
+import { nivel } from '../aguas'
 import { efeitosLocais } from '../apresentacao/audio'
-import { enquadrar } from '../apresentacao/camera'
 import { instancias } from '../apresentacao/instancias'
 import { marcadores } from '../apresentacao/marcadores'
 import { cadenciaDeDesenho } from '../apresentacao/quadro'
@@ -48,8 +47,12 @@ import { acaoExploracao } from './acao-exploracao'
 import { acaoJornada } from './acao-jornada'
 import { acaoMissao } from './acao-missao'
 import { acaoProjetos } from './acao-projetos'
+import { criarAnimarIlhas } from './animar-ilhas'
+import { criarOrientarBusca } from './bussola'
+import { criarApresentarCorpo } from './corpo-visual'
 import { prepararCuidados } from './cuidados'
 import { prepararDescobertas } from './descobertas'
+import { criarPosicionarCamera } from './enquadramento'
 import { prepararEntrada } from './entrada'
 import { prepararCena } from './escala-e-cena'
 import {
@@ -66,7 +69,8 @@ import {
   IndicadoresLocais,
   RotinaDoJogador,
 } from './estado-do-jogador'
-import { abs, atan2, clamp, cos, hypot, max, min, mix, PI, sin, smooth } from './matematica'
+import { criarIluminarVale } from './luz-e-agua'
+import { abs, cos, hypot, max, min, mix, sin } from './matematica'
 import { prepararMissao } from './missao'
 import { prepararMontagem } from './montar'
 import { prepararCaminhos } from './navegar'
@@ -75,8 +79,11 @@ import { prepararPasseios } from './passeio'
 import { criarPasso } from './passo'
 import { gravacaoDaAventura, restaurarProgresso } from './progresso'
 import { prepararProximidade } from './proximidade'
+import { criarQuadro } from './quadro'
+import { criarRenderizar } from './renderizar'
 import { prepararRetomada } from './retomada'
 import { prepararTrilha } from './trilha'
+import { criarAjustarVista } from './vista-local'
 
 const url = (path: string) => new URL(path, import.meta.url).href
 const raw = { happy: url(feliz), celebrating: url(celebrando) }
@@ -518,488 +525,6 @@ export function prepararExecucao(
     )
   }
   const desenhar = cadenciaDeDesenho()
-  function tick(t: number) {
-    if (!visao.personalizado) return
-    ciclo.frame = requestAnimationFrame(tick)
-    if (ciclo.perdido || ciclo.painel?.parado) return
-    if (perfil.pausa()) {
-      if (dlg.open) dlg.close()
-      entradas.limpar()
-      mov.goal = null
-      comandos.joy = [0, 0]
-      mov.tapJump = false
-      sincronizar()
-      return
-    }
-    if (dlg.open || document.hidden) {
-      entradas.limpar()
-      mov.tapJump = false
-      comandos.joy = [0, 0]
-      sincronizar()
-      return
-    }
-    const intervalo = sim.quadro(t),
-      dt = ciclo.painel ? ciclo.painel.tempo(intervalo) : intervalo
-    ciclo.painel?.iniciar(sim.intervalo)
-    let pad: Gamepad | null | undefined
-    if (document.hasFocus() && modos[modoAtual()].controle) {
-      try {
-        pad = navigator.getGamepads?.()[0]
-      } catch {}
-    }
-    controle.atualizar(pad)
-    if (controle.acao) {
-      executarEntrada(atividade.ride ? { tipo: 'botao', id: 'exitride' } : { tipo: 'interagir' })
-      return
-    }
-    if (controle.pulo) executarEntrada({ tipo: 'pular' })
-    if (controle.x || controle.z) mov.goal = null
-    const moving =
-      controle.x ||
-      controle.z ||
-      controle.giro ||
-      mov.goal ||
-      mov.salto ||
-      entradas.pendente ||
-      entradas.mantida ||
-      mov.tapJump ||
-      ciclo.time - mov.trocaAgua < 0.6 ||
-      (!mov.onGround && !mov.nadando) ||
-      hypot(mov.velocity.x, mov.velocity.z) > 0.005 ||
-      comandos.joy[0] ||
-      comandos.joy[1]
-    const redraw =
-      ciclo.painel?.redesenhar() ||
-      visao.camDirty ||
-      rotina.uso ||
-      moving ||
-      atividade.running ||
-      atividade.ride ||
-      (lugaresDaIlha.projetos?.animar && !opts.reduce) ||
-      lugaresDaIlha.projetos?.transicao ||
-      (g.phase === 5 && ciclo.time - trilha.started < 9) ||
-      ciclo.snapshot
-
-    ciclo.alpha = sim.avancar(dt, passoDaAventura)
-    if (ciclo.painel?.semCena) return
-    const podeMover = modos[modoAtual()].andar
-    if (!podeMover) {
-      pose.reset()
-      apoio.reset()
-    }
-    const animar =
-      !opts.reduce &&
-      !editor.editing &&
-      (mov.molhado ||
-        destinos.includes(indicadores.atSite) ||
-        hypot(user.x - 94, user.z - 43) < 31 ||
-        user.y < 3 ||
-        hypot(user.x, user.z - offset(island())) > 170 ||
-        (descobertas.localSinal >= 0 && sinais.acesos.includes(descobertas.localSinal)) ||
-        (indicadores.atSite === '0:8' && sinais.bandeira) ||
-        lugaresDaIlha.projetos?.pertoDeCena)
-    if (
-      !desenhar(
-        t,
-        Boolean(redraw || indicadores.challenge),
-        editor.editing || opts.reduce,
-        Boolean(animar),
-      )
-    ) {
-      ciclo.painel?.repouso()
-      return
-    }
-    if (
-      (moving || atividade.ride || atividade.running || mov.nadando) &&
-      !editor.editing &&
-      !ciclo.snapshot &&
-      dt
-    ) {
-      const escala = ciclo.ajustar.atualizar(
-        sim.intervalo,
-        visao.renderer.getPixelRatio(),
-        limite(),
-      )
-      if (escala !== visao.renderer.getPixelRatio()) {
-        visao.renderer.setPixelRatio(escala)
-        resize()
-      }
-    }
-    if (podeMover) {
-      if (!editor.visitandoObra && !lugaresDaIlha.projetos?.ocupado) proximity()
-      if (ciclo.time - comandos.updated > 1) {
-        if (ciclo.time - ciclo.ultimaPosicao > 6) {
-          remember()
-          ciclo.ultimaPosicao = ciclo.time
-        }
-        comandos.updated = ciclo.time
-      }
-    }
-    lugaresDaIlha.projetos.proximidade(
-      user,
-      !rotina.uso &&
-        !atividade.ride &&
-        !atividade.mission &&
-        !editor.editing &&
-        !editor.visitandoObra &&
-        !mov.molhado &&
-        !indicadores.challenge,
-      indicadores.atSite,
-      indicadores.localAtual,
-      atividade.naTorre,
-    )
-    lugaresDaIlha.projetos.apresentar(user, ciclo.time)
-    for (const casa of buildings)
-      for (const [o, dir] of casa.giram)
-        o.rotation.y =
-          (dir * PI) / 2 + (opts.reduce || editor.editing ? 0 : sin(ciclo.time * 1.6) * 0.68)
-    lugaresDaIlha.recantos.mostrar(user.x, user.z, lugaresDaIlha.projetos.aerea)
-    lugaresDaIlha.cenario.mostrar(user, ciclo.time, opts.reduce, lugaresDaIlha.projetos.aerea)
-    trilha.apresentarMissao(
-      atividade.mission,
-      g.phase >= 4 || ponteAberta(g),
-      atividade.running,
-      ciclo.time,
-      opts.reduce,
-    )
-    if (ponteAberta(g) && ciclo.time - trilha.started < 10) {
-      const phase = A.estadoDaPonte(true, trilha.started, ciclo.time)
-      trilha.spans.forEach((o, j) => {
-        o.visible =
-          opts.reduce ||
-          phase === 'aberta' ||
-          j < (trilha.spans.length * (ciclo.time - trilha.started)) / 8
-      })
-    }
-    let u =
-        atividade.ride ||
-        editor.editing ||
-        atividade.mission ||
-        rotina.uso ||
-        lugaresDaIlha.projetos.ocupado
-          ? user
-          : pose.ler(user, ciclo.alpha),
-      visibleCam: T.Camera = cam
-    visao.hero.visible = !editor.editing
-    visao.hero.position.set(u.x, u.y, u.z)
-    visao.hero.rotation.set(0, u.angle, 0, 'YXZ')
-    if (!atividade.ride && !atividade.naTorre && u.x > 97 && u.x < 127 && u.z < -89 && u.z > -115) {
-      visao.hero.position.y +=
-        smooth(min(u.x - 97, 127 - u.x, -89 - u.z, u.z + 115) * 3) *
-        (0.09 + 0.07 * smooth((2.55 - abs(u.x - 112)) * 3))
-    }
-    if (
-      atividade.ride?.type !== 'cross' &&
-      atividade.ride?.type !== 'pulo' &&
-      atividade.ride?.type !== 'toboga'
-    )
-      stepAnim(
-        visao.hero,
-        !atividade.ride && !rotina.uso && !editor.editing && !atividade.mission && ciclo.deslocando,
-      )
-    // Corrige a altura dos ombros sem deslocar a cápsula que colide com o leito.
-    if (!atividade.ride && !editor.editing && !atividade.mission)
-      visao.hero.position.y += visao.personalizado.flutuacao()
-    visao.shadow.position.set(
-      u.x,
-      descobertas.plataforma >= 0 && descobertas.emPista >= 0
-        ? lugaresDaIlha.recantos.pistas[descobertas.emPista]!.plataformas[descobertas.plataforma]!
-            .y + 0.03
-        : u.y > 3.5 && sobrePassarela(u.x, u.z)
-          ? rio.altura + 0.035
-          : terrain(u.x, u.z) + 0.093,
-      u.z,
-    )
-    const i = island(),
-      inHome = buildings[i]!.plan.dentro.has(A.chaveDaCelula(A.celulaEm(u.x - lotX, u.z - lotZ(i))))
-    let rumoBau: number | undefined, distanciaBau: number | undefined
-    if (
-      indicadores.hunting &&
-      !editor.editing &&
-      !atividade.mission &&
-      !atividade.ride &&
-      indicadores.nearToken < 0 &&
-      !(u.z < bz && u.z > ez)
-    ) {
-      let dst = Infinity,
-        heading = 0
-      for (const [indice, t] of trilha.tokens.entries()) {
-        if (g.found.includes(indice) || island(t.z) !== i) continue
-        const dx = t.x - u.x,
-          dz = t.z - u.z,
-          r = hypot(dx, dz)
-        if (r < dst) {
-          dst = r
-          heading = atan2(dx, -dz) + mov.yaw
-        }
-      }
-      if (!isFinite(dst)) {
-        indicadores.hunting = false
-        toast('Você já encontrou todos os baús desta ilha!')
-      } else {
-        rumoBau = heading
-        distanciaBau = dst
-      }
-    }
-    marcacao.bussola(rumoBau, distanciaBau)
-    if (visao.beacon)
-      visao.beacon.visible = !!mov.goal && !atividade.mission && !atividade.ride && !editor.editing
-    const dentroCastelo = !atividade.ride && u.x > 96 && u.x < 128 && u.z < -87 && u.z > -117
-    lugaresDaIlha.parque.mostrar(
-      lugaresDaIlha.projetos.visitanteCastelo ?? u,
-      atividade.naTorre || atividade.ride?.type === 'escada',
-      lugaresDaIlha.projetos.aerea,
-    )
-    enquadrar({
-      dentroCastelo,
-      naTorre: atividade.naTorre,
-      inHome,
-      zoom: visao.zoom,
-      cam,
-      pitch: visao.pitch,
-      nadando: mov.nadando,
-      localAtual: indicadores.localAtual,
-      u,
-      yaw: mov.yaw,
-      land,
-      ride: atividade.ride,
-      mission: atividade.mission,
-      editing: editor.editing,
-      terrain,
-      mix,
-      molhado: mov.molhado,
-      aguas: visao.aguas,
-      localSinal: descobertas.localSinal,
-      offset,
-      smooth,
-      projetos: lugaresDaIlha.projetos,
-      uso: rotina.uso,
-      braco: colisao.braco,
-      dt,
-      lotX,
-      lotZ,
-      i,
-      buildings,
-      time: ciclo.time,
-    })
-    if (atividade.mission) {
-      const w = innerWidth,
-        h = visao.renderer.domElement.clientHeight,
-        top = 8,
-        side = sidePuzzle(),
-        pane = side ? $('#dial').offsetLeft - 8 : w,
-        base = side ? h - 8 : $('#dial').getBoundingClientRect().top - $('#bar').offsetHeight - 12
-      const sc = min(pane / 28, max(100, base - top) / 33),
-        mid = (top + base) / 2
-      Object.assign(visao.questCam, {
-        left: -pane / 2 / sc,
-        right: (w - pane / 2) / sc,
-        top: mid / sc,
-        bottom: (mid - h) / sc,
-      })
-      visao.questCam.position.set(10, 69, -649)
-      visao.questCam.lookAt(10, 19, -692)
-      visao.questCam.updateProjectionMatrix()
-      visao.questCam.updateMatrixWorld()
-      visibleCam = visao.questCam
-      visao.hero.rotation.y = PI
-    }
-    lugaresDaIlha.canoa.casco.visible = atividade.ride?.type === 'sail'
-    visao.shadow.visible = !editor.editing && !atividade.ride && !atividade.naTorre && !mov.molhado
-    if (!atividade.mission) trilha.trail.visible = !editor.editing && island() === 1
-    else trilha.trail.visible = true
-    if (atividade.ride) {
-      const f = atividade.ride.type === 'voo' ? ciclo.time - atividade.ride.t : 0
-      if (atividade.ride?.type === 'voo') {
-        lugaresDaIlha.cenario.voar(cam, visao.hero, u, f, opts.reduce)
-      }
-      if (atividade.ride?.type === 'bridge') {
-        cam.position.set(-24, 29, bz + 13)
-        cam.lookAt(0, 4, bz - 43)
-      }
-      if (atividade.ride?.type === 'cross') {
-        visao.hero.rotation.y = PI
-        stepAnim(visao.hero, true)
-        cam.position.set(0, 10 + u.y, u.z + 17)
-        cam.lookAt(0, u.y, u.z - 5)
-      }
-      if (atividade.ride.tipoParque) quadroLocal()
-      if (atividade.ride?.type === 'sail')
-        lugaresDaIlha.canoa.apresentar({
-          u,
-          hero: visao.hero,
-          cam,
-          ride: atividade.ride,
-          t: ciclo.time,
-          reduzir: opts.reduce,
-          maos: visao.personalizado.maos,
-        })
-      if (atividade.ride?.type === 'night') {
-        cam.position.set(-102, land(-102, -636) + 1, -636)
-        cam.lookAt(-101, land(-102, -636) + 6, -646)
-      }
-      if (atividade.ride?.type === 'look') {
-        cam.position.set(153, land(153, -630) + 16, -623)
-        cam.lookAt(108, 13, -670)
-      }
-    }
-    visao.sky.material.uniformsNeedUpdate = false
-    // O crepúsculo acompanha a entrada no vale, inclusive quando se chega a pé.
-    const vale = lugares[2]
-    const intensidade =
-      (!atividade.ride && !atividade.mission && !editor.editing) || atividade.ride?.type === 'voo'
-        ? smooth((19 - hypot(u.x - vale.x, u.z - vale.z - offset(1))) / 11)
-        : 0
-    const night = atividade.ride?.type === 'night' || intensidade > 0.98
-    visao.stars.visible = night
-    visao.sky.visible = !night
-    fundoDaCena.set(night ? 0x182954 : 0x91deff)
-    visao.sun.intensity = atividade.ride?.type === 'night' ? 0.32 : mix(2.28, 0.55, intensidade)
-    nevoa.color.set(night ? 0x213458 : 0xbeeafa)
-    ambiente.intensity = mix(1.54, 0.8, intensidade)
-    if (
-      atividade.ride?.type !== 'barco' &&
-      !(lugaresDaIlha.projetos.ocupado && !lugaresDaIlha.projetos.correndo)
-    )
-      lugaresDaIlha.parque.repouso(ciclo.time, opts.reduce)
-    visao.aguas.animar({
-      aerea: lugaresDaIlha.projetos.aerea,
-      gotas: ciclo.ajustar.custo.gotas,
-      u,
-      t: ciclo.time,
-      reduzir: opts.reduce,
-      noite: night,
-      molhado: mov.molhado,
-      barco: atividade.ride?.type === 'sail',
-      velocidade:
-        atividade.ride?.type === 'sail'
-          ? atividade.ride.vel
-          : hypot(mov.velocity.x, mov.velocity.z),
-    })
-    for (const a of trilha.tokens) {
-      a.j.rotation.y = ciclo.time
-      a.j.position.y = a.o.position.y + 2 + 0.17 * sin(2 * ciclo.time)
-    }
-    const panoramica =
-      atividade.ride?.type === 'mirante' || (atividade.ride?.atracao && opts.reduce)
-    nevoa.density = panoramica
-      ? 0.0018
-      : editor.editing
-        ? 0.0019
-        : atividade.mission
-          ? 0.0046
-          : 0.0103
-    if (editor.editing) visibleCam = editor.editView()
-    if (rotina.uso) {
-      const { x, y, z, a, jeito } = rotina.uso
-      if (!rotina.uso.livre) buildings[i]!.upper.visible = false
-      visao.shadow.visible = false
-      visao.hero.position.set(x, y, z)
-      visao.hero.rotation.y = a + (jeito === 'comer' ? PI : 0)
-      if (jeito === 'sentar' && !rotina.uso.livre && rotina.uso.id !== 'parasol')
-        visao.personalizado.sentarNaSuperficie()
-      const lado =
-        a +
-        (jeito === 'deitar'
-          ? 0.7
-          : jeito === 'comer'
-            ? 1.23
-            : rotina.uso.id === 'bear'
-              ? -0.95
-              : 0.24)
-      const recuo = innerWidth < 500 ? 3.8 : 2.85
-      cam.position.set(x + sin(lado) * recuo, y + 3.55, z + cos(lado) * recuo)
-      cam.lookAt(x, y + 0.37, z)
-      if (rotina.uso.id === 'pot') {
-        visao.hero.visible = false
-        buildings[i]!.vasos.animar(ciclo.time, rotina.uso, opts.reduce)
-        cam.position.set(x + sin(a) * 2.3, y + 4.2, z + cos(a) * 2.3)
-        cam.lookAt(x, y + 0.04, z)
-      }
-    }
-    const vistaProjeto = lugaresDaIlha.projetos.camera(innerWidth, visao.alturaDaCena)
-    for (const p of visao.pals) p.o.visible = !vistaProjeto
-    for (const [j, t] of trilha.tokens.entries())
-      t.o.visible = t.j.visible =
-        (!vistaProjeto || lugaresDaIlha.projetos.aerea >= 0) && !g.found.includes(j)
-    if (vistaProjeto) {
-      visibleCam = vistaProjeto
-      nevoa.density = lugaresDaIlha.projetos.aerea >= 0 ? 0.00006 : 0.0022
-      visao.sky.visible = false
-      visao.hero.visible = visao.shadow.visible = false
-      lugaresDaIlha.projetos.passageiro(visao.hero)
-      const hora = lugaresDaIlha.projetos.horario
-      fundoDaCena.set(
-        hora === 2
-          ? 0x213458
-          : lugaresDaIlha.projetos.entardecer || hora === 1
-            ? 0xffab89
-            : 0x82d9fe,
-      )
-      if (hora >= 0) {
-        nevoa.color.copy(fundoDaCena)
-        visao.sun.intensity = [2.28, 1.72, 0.54][hora]!
-        ambiente.intensity = hora === 2 ? 1.02 : 1.54
-        visao.stars.visible = hora === 2
-      }
-    }
-    // Em telas baixas, reserve a faixa do mapa e a dos controles do passeio.
-    const fixa = atividade.ride?.atracao && opts.reduce
-    const escala = fixa
-      ? clamp((visao.alturaDaCena - 185) / (visao.alturaDaCena * 0.6), 0.48, 1)
-      : 1
-    if (cam.zoom !== escala) {
-      cam.zoom = escala
-      cam.updateProjectionMatrix()
-    }
-    cam.updateMatrixWorld()
-    visao.sky.position.copy(visibleCam.position)
-
-    marcacao.passageiro(!!fixa, visao.hero.position, cam, visao.alturaDaCena)
-    marcacao.destino(
-      !atividade.mission &&
-        !editor.editing &&
-        !atividade.ride &&
-        !indicadores.quiet &&
-        !indicadores.localAtual &&
-        g.phase < 2 &&
-        indicadores.atSite !== '0:1' &&
-        indicadores.nearToken < 0,
-      cam,
-    )
-    if (
-      visao.camDirty ||
-      visibilidade.distancia(user) > 1.6 ||
-      ((moving || atividade.ride?.tipoParque) && t - visao.lastShadow > ciclo.ajustar.custo.sombra)
-    ) {
-      const texel = 52 / visao.sun.shadow.mapSize.x
-      const sx = Math.round(u.x / texel) * texel,
-        sz = Math.round(u.z / texel) * texel
-      const sy = Math.round(u.y * 4) / 4
-      visao.sun.position.set(sx + 23, sy + 37, sz + 18)
-      visao.sun.target.position.set(sx, sy, sz)
-      visao.renderer.shadowMap.needsUpdate = true
-      visao.lastShadow = t
-    }
-    visibilidade.atualizar(visibleCam, {
-      user,
-      yaw: mov.yaw,
-      editing: editor.editing,
-      editI: editor.editI,
-      mission: atividade.mission,
-      projetos: lugaresDaIlha.projetos,
-      qualidade: ciclo.qualidade,
-      camDirty: visao.camDirty,
-    })
-    visao.camDirty = false
-    ciclo.painel?.antes(visao.hero, visibleCam, atividade.ride?.type ?? modoAtual())
-    visao.renderer.render(scene, visibleCam)
-    ciclo.painel?.fim(sim.intervalo)
-    if (ciclo.snapshot) {
-      ciclo.snapshot()
-      ciclo.snapshot = null
-    }
-  }
 
   const { setup } = prepararCena({
     colisao,
@@ -1377,7 +902,6 @@ export function prepararExecucao(
     sinais,
     sincronizar,
     solid,
-    tick,
     toast,
     user,
     visibilidade,
@@ -1392,7 +916,168 @@ export function prepararExecucao(
     renderHUD,
     safeLanding,
     setup,
+    tick: (...args) => tick(...args),
     visit,
+  })
+  const { animarIlhas } = criarAnimarIlhas({
+    atividade,
+    ciclo,
+    indicadores,
+    lugaresDaIlha,
+    rotina,
+    trilha,
+    buildings,
+    editor,
+    g,
+    mov,
+    opts,
+    user,
+  })
+  const { apresentarCorpo } = criarApresentarCorpo({
+    atividade,
+    ciclo,
+    descobertas,
+    lugaresDaIlha,
+    rotina,
+    visao,
+    cam,
+    editor,
+    pose,
+    stepAnim,
+    terrain,
+    user,
+  })
+  const { orientarBusca } = criarOrientarBusca({
+    atividade,
+    indicadores,
+    trilha,
+    visao,
+    bz,
+    editor,
+    ez,
+    g,
+    island,
+    marcacao,
+    mov,
+    toast,
+  })
+  const { posicionarCamera } = criarPosicionarCamera({
+    atividade,
+    ciclo,
+    colisao,
+    descobertas,
+    indicadores,
+    lugaresDaIlha,
+    rotina,
+    trilha,
+    visao,
+    $,
+    buildings,
+    bz,
+    cam,
+    editor,
+    island,
+    land,
+    lotX,
+    lotZ,
+    mov,
+    offset,
+    opts,
+    sidePuzzle,
+    stepAnim,
+    terrain,
+    quadroLocal,
+  })
+  const { iluminarVale } = criarIluminarVale({
+    atividade,
+    ciclo,
+    lugaresDaIlha,
+    trilha,
+    visao,
+    ambiente,
+    editor,
+    fundoDaCena,
+    mov,
+    nevoa,
+    offset,
+    opts,
+  })
+  const { ajustarVista } = criarAjustarVista({
+    atividade,
+    ciclo,
+    indicadores,
+    lugaresDaIlha,
+    rotina,
+    trilha,
+    visao,
+    ambiente,
+    buildings,
+    cam,
+    editor,
+    fundoDaCena,
+    g,
+    marcacao,
+    nevoa,
+    opts,
+  })
+  const { renderizar } = criarRenderizar({
+    atividade,
+    ciclo,
+    lugaresDaIlha,
+    visao,
+    editor,
+    modoAtual,
+    mov,
+    scene,
+    sim,
+    user,
+    visibilidade,
+  })
+  const { tick } = criarQuadro({
+    atividade,
+    ciclo,
+    comandos,
+    descobertas,
+    indicadores,
+    lugaresDaIlha,
+    rotina,
+    trilha,
+    visao,
+    apoio,
+    buildings,
+    controle,
+    desenhar,
+    destinos,
+    dlg,
+    editor,
+    entradas,
+    executarEntrada,
+    g,
+    island,
+    limite,
+    lotX,
+    lotZ,
+    modoAtual,
+    mov,
+    offset,
+    opts,
+    passoDaAventura: (...args) => passoDaAventura(...args),
+    perfil,
+    pose,
+    resize,
+    sim,
+    sinais,
+    sincronizar,
+    user,
+    ajustarVista,
+    animarIlhas,
+    apresentarCorpo,
+    iluminarVale,
+    orientarBusca,
+    posicionarCamera,
+    proximity,
+    remember,
+    renderizar,
   })
   const executarAcao = criarDespacho({
     edicao: receptorDoEditor(editor, mov, dlg, el, toast, () => {

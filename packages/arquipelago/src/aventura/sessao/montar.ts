@@ -85,7 +85,6 @@ interface Dependencias {
   sinais: ReturnType<typeof abrirSinais>
   sincronizar: () => void
   solid: C.Solido
-  tick: (t: number) => void
   toast: (t: string) => void
   user: C.Jogador
   visibilidade: ReturnType<typeof instancias>
@@ -100,6 +99,7 @@ interface Dependencias {
   renderHUD: () => void
   safeLanding: () => void
   setup: () => void
+  tick: (t: number) => void
   visit: (i: number, j: number) => true | void
 }
 export function prepararMontagem({
@@ -151,7 +151,6 @@ export function prepararMontagem({
   sinais,
   sincronizar,
   solid,
-  tick,
   toast,
   user,
   visibilidade,
@@ -166,6 +165,7 @@ export function prepararMontagem({
   renderHUD,
   safeLanding,
   setup,
+  tick,
   visit,
 }: Dependencias) {
   function iniciar(
