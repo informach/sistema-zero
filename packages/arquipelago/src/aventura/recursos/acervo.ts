@@ -68,7 +68,16 @@ export async function carregarAcervo(
   let worker: Worker | undefined
   if (typeof Worker !== 'undefined') {
     try {
-      worker = new Worker(new URL(manifesto.worker, import.meta.url), { type: 'module' })
+      // Separar da versão imutável entregue antes do isolamento do Worker.
+      const url = new URL(manifesto.worker, import.meta.url)
+      url.searchParams.set('coep', '1')
+      worker = new Worker(url, { type: 'module' })
+      // A rede pode recusar o módulo antes de chegar o primeiro pacote.
+      // Até noWorker instalar seus tratadores, cair direto na leitura local.
+      worker.onerror = () => {
+        worker?.terminate()
+        worker = undefined
+      }
     } catch {
       /* Caminho local em navegadores restritos. */
     }

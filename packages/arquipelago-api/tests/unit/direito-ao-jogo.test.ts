@@ -204,3 +204,36 @@ describe('o perfil é da família do responsável (16/12/2026, permissões por c
     expect(await new DireitoAoJogo({ leitor: null }).daConta(responsavel, PERFIL)).toBeNull()
   })
 })
+
+test('abertura simultânea compartilha só a consulta da mesma conta, perfil e sessão', async () => {
+  const chamadas: unknown[] = []
+  const direito = new DireitoAoJogo({
+    agora: () => 1000,
+    leitor: leitor(async () => liberado(3000), chamadas),
+  })
+  const respostas = await Promise.all([
+    direito.comDireito(crianca),
+    direito.comDireito({ ...crianca, somenteLeitura: true }),
+    direito.comDireito({ ...crianca, contaId: OUTRO }),
+    direito.comDireito({ ...crianca, id: OUTRO }),
+    direito.comDireito({ ...crianca, sessaoId: OUTRO }),
+  ])
+  expect(chamadas).toHaveLength(4)
+  expect(respostas.every((r) => r.direito === 'liberado')).toBe(true)
+  expect(respostas[1]?.somenteLeitura).toBe(true)
+})
+
+test('consulta compartilhada que falha não deixa permissão nem prende nova tentativa', async () => {
+  let chamadas = 0
+  const direito = new DireitoAoJogo({
+    agora: () => 1000,
+    leitor: leitor(async () => {
+      if (++chamadas === 1) throw Error('indisponível')
+      return { status: 'denied', reason: 'not_covered' }
+    }),
+  })
+  const lote = await Promise.all([direito.comDireito(crianca), direito.comDireito(crianca)])
+  expect(lote.map((r) => r.direito)).toEqual(['indisponivel', 'indisponivel'])
+  expect((await direito.comDireito(crianca)).direito).toBe('negado')
+  expect(chamadas).toBe(2)
+})

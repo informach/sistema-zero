@@ -38,6 +38,7 @@ import { criarArmazemDeSalvamento, JogoAbertoEmOutraAbaError } from './sistemas/
 import { criarFilaDeTempo } from './sistemas/fila-tempo'
 import { criarGerenteTempo } from './sistemas/gerente-tempo'
 import { trocarItensAntigos } from './sistemas/itens'
+import { lerNaAbertura } from './sistemas/leitura-inicial'
 import { salvamentoPausado } from './sistemas/pausa'
 import { criarFilaDeSalvamento, type FilaDeSalvamento } from './sistemas/salvar'
 import { criarSessaoTempo } from './sistemas/sessao-tempo'
@@ -73,7 +74,7 @@ async function carregar(plataforma: Plataforma): Promise<Situacao> {
   const perfil = chaveDePerfil(plataforma)
   const fechamento = fechamentos.get(perfil)
   if (fechamento) await fechamento
-  const acessoResp = await plataforma.servico.buscar('/acesso')
+  const acessoResp = await lerNaAbertura(plataforma.servico, '/acesso')
   if (acessoResp.status !== 200) throw new Error(`acesso ${acessoResp.status}`)
   const acesso = AcessoSchema.parse(acessoResp.corpo)
   if (!acesso.liberado) return { tipo: 'bloqueado', motivo: acesso.motivo ?? 'desligado' }
@@ -92,7 +93,7 @@ async function carregar(plataforma: Plataforma): Promise<Situacao> {
 
   // Avatar e quarto vêm da plataforma; se falharem, o jogo abre com o padrão (nunca trava).
   const [salvo, jornada, avatar, quarto, mundoClassico] = await Promise.all([
-    plataforma.servico.buscar('/salvamento'),
+    lerNaAbertura(plataforma.servico, '/salvamento'),
     plataforma.lerJornada(),
     plataforma.lerAvatar().catch((e) => {
       plataforma.relatarErro(e, 'avatar')
