@@ -139,100 +139,54 @@ function diagnostico(r: any) {
   }
 }
 const base = '/members/admin/access-rights/'
-test('concessão individual com prazo para as contas de teste', async () => {
+test('verificar a situação da sessão administrativa e a distribuição', async () => {
   try {
-    const contas = await identidades()
-    const adm = contas[0]!
-    confere(adm.admin && contas.every((a) => a.ok && a.mesmo))
-    const admin = adm.token
-    const { cursos, libs } = await catalogo(admin)
-    const endsAt = new Date(Date.now() + 30 * 86400000).toISOString()
-    const fim = endsAt.slice(0, 10)
-    for (const a of contas) {
-      for (const area of areas) {
-        const slug = area + '-realizador'
-        const curso = cursos.find((i) => i.slug === slug && i.status === 'published')
-        confere(curso && uuid(curso.id))
-        const ficha = await api(admin, '/members/admin/courses/' + curso.id)
-        const detalhe = ficha.dados?.course ?? ficha.dados
-        registrar('ficha', {
-          status: ficha.status,
-          slug: detalhe?.slug === slug,
-          origem: seg(detalhe?.origin),
-          destino: seg(detalhe?.destination),
-          aud: seg(detalhe?.audience),
-        })
-        const r = await borda(
-          c,
-          'POST',
-          '/members/admin/entitlements',
-          { mode: 'course', userId: a.conta.userId, courseRef: slug, expiresAt: endsAt },
-          admin,
-        )
-        registrar('matrícula', {
-          equipe: a.equipe,
-          area,
-          ...diagnostico(r),
-          quantidade: r.dados?.granted?.length,
-          fim,
-        })
-        const v = await api(a.token, '/members/courses/' + slug + '?audience=adult')
-        registrar('sala', { equipe: a.equipe, area, ...diagnostico(v) })
-      }
+    const todos = await identidades()
+    const a = todos[0]!
+    confere(a.admin && todos.every((x) => x.ok && x.mesmo))
+    for (const conta of todos) {
+      const me = await api(conta.token, '/auth/me')
+      registrar('cadastro', {
+        equipe: conta.equipe,
+        preparada: me.dados?.user?.passwordSet === true,
+        pendente: me.dados?.user?.passwordSet === false,
+      })
     }
-    for (const a of contas) {
-      for (const child of a.esperado) {
-        const st = await api(admin, base + 'profiles/' + child.profileId)
-        registrar('estado', {
-          equipe: a.equipe,
-          ...diagnostico(st),
-          correto: st.dados?.profileId === child.profileId,
-        })
-        if (st.status !== 200 || st.dados?.profileId !== child.profileId) continue
-        for (const area of areas)
-          for (const nivel of niveis) {
-            const lib = libs.find(
-              (l) =>
-                l.slug === area + '-realizador-' + nivel && (l.status ?? l.state) === 'published',
-            )
-            confere(lib && uuid(lib.id))
-            if (
-              st.dados.grants.some(
-                (g: any) => g.resource?.libraryId === lib.id && g.status === 'active',
-              )
-            )
-              continue
-            const r = await borda(
-              c,
-              'POST',
-              base + 'manual-grants',
-              {
-                operationId: crypto.randomUUID(),
-                profileId: child.profileId,
-                resource: {
-                  kind: 'activity_library',
-                  libraryId: lib.id,
-                  catalogAudience: 'family',
-                },
-                actions: ['read', 'start', 'continue', 'execute', 'edit', 'mediate'],
-                endsAt,
-                reason:
-                  'Staging — conferência do Family em conta fictícia, Digitação e Oficina de Ideias.',
-              },
-              admin,
-            )
-            registrar('biblioteca liberada', {
-              area,
-              nivel,
-              equipe: a.equipe,
-              ...diagnostico(r),
-              fim,
-            })
-            if (r.status !== 200 && r.status !== 201) throw Error()
-          }
-      }
+    for (const recurso of ['profiles/' + todos[1]!.esperado[0]!.profileId, 'shadow?days=1']) {
+      const r = await api(a.token, base + recurso)
+      registrar('sessão', { ...diagnostico(r) })
+    }
+    const { cursos, libs } = await catalogo(a.token)
+    for (const area of areas) {
+      const curso = cursos.find((x) => x.slug === area + '-realizador')
+      const ficha = await api(a.token, '/members/admin/courses/' + curso.id)
+      const dados = ficha.dados?.course ?? ficha.dados
+      registrar('ficha', {
+        area,
+        origem: seg(dados?.origin),
+        plataforma: seg(dados?.destination),
+        versao: Number.isInteger(dados?.version),
+        modulos: ficha.dados?.modules?.length,
+        publicadas: ficha.dados?.modules
+          ?.flatMap((m: any) => m.lessons ?? [])
+          .filter((l: any) => l.isPublished).length,
+        faixa: seg(dados?.ageBand),
+      })
+      const lib = libs.find((l) => l.slug === area + '-realizador-basico')
+      const r = await borda(
+        c,
+        'POST',
+        base + 'coverage',
+        {
+          profileId: todos[1]!.esperado[0]!.profileId,
+          resource: { kind: 'activity_library', libraryId: lib.id, catalogAudience: 'family' },
+          action: 'start',
+        },
+        a.token,
+      )
+      registrar('cobertura', { ...diagnostico(r) })
     }
   } catch {
-    throw Error('Verificar o resultado da concessão de teste')
+    throw Error('Não foi possível concluir a verificação')
   }
 })
