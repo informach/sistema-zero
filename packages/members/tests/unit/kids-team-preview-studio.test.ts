@@ -184,9 +184,8 @@ test('o passe exige sessão própria e regular do Família com papel administrat
     { 'x-auth-desktop-device-id': SUPPORT },
   ]) {
     expect(
-      resolveStudioFreeActor({ ...regular, 'x-auth-user-role': 'admin', ...extra }, 'adult')
-        .studioGrant,
-    ).toBeUndefined()
+      resolveStudioFreeActor({ ...regular, 'x-auth-user-role': 'admin', ...extra }, 'adult'),
+    ).not.toHaveProperty('studioGrant')
   }
 })
 

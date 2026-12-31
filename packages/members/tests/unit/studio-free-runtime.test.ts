@@ -693,7 +693,7 @@ test('Família admin abre Python e JS no Clássico, Ponte e Pro só com o catál
     expect(options.teamPreview).toBeUndefined()
     const request = { ...f.request, context: { ...f.request.context, audience: 'adult' as const } }
     const decision = await f.service.execute(adult, request)
-    expect(decision.blockIds).toEqual(options.catalog?.releases[0]?.blockIds)
+    expect(decision.blockIds).toEqual(options.catalog?.releases[0]?.blockIds ?? [])
     expect(decision.blockIds).toContain('sz_py_pass')
     expect(f.state.reads).toEqual([])
     expect(f.state.frozen).toEqual([])
