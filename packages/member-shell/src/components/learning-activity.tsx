@@ -22,6 +22,7 @@ import { LearningHtml } from './learning-html'
 import { useLessonCopy } from './lesson-copy-context'
 import { useLessonPlayer } from './lesson-player-context'
 import { useLessonPreview } from './lesson-preview-context'
+import { PlatformActivityView } from './platform-activity'
 import { ProjectPlayActivityView } from './project-play-activity'
 import { SceneActivityView } from './scene-activity'
 
@@ -406,9 +407,16 @@ function Activity({
       : undefined
   const body = (
     <fieldset disabled={busy && !jogo && !faisca} className="min-w-0 space-y-5">
+      {a.type === 'platform' && (
+        <PlatformActivityView id={a.readyId} answers={answers} onChange={set} />
+      )}
       {a.type === 'html' && (
         <LearningHtml
           html={a.html}
+          courseSlug={execution?.courseSlug}
+          lessonId={execution?.scopeId}
+          blockId={block.id}
+          collects={content.collects}
           title={content.title}
           answers={answers}
           familyInterests={

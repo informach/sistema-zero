@@ -1049,6 +1049,15 @@ const CourseBodyProperties = {
   sequentialLock: t.Optional(t.Union([t.Boolean(), t.Null()])),
   // Vídeo antes da atividade. AUSENTE: create → `false` (padrão DESLIGADO); update →
   // PRESERVA a atual (mesma régua do sequentialLock).
+  courseTools: t.Optional(
+    t.Union([
+      t.Null(),
+      t.Object({
+        title: t.String({ minLength: 1, maxLength: 100 }),
+        enabled: t.Array(t.String({ maxLength: 50 }), { maxItems: 30 }),
+      }),
+    ]),
+  ),
   videoBeforeActivity: t.Optional(t.Union([t.Boolean(), t.Null()])),
   // Carga horária do certificado, em horas inteiras (1 a 200). AUSENTE: create → 1;
   // update → PRESERVA a atual (mesma régua do videoBeforeActivity).

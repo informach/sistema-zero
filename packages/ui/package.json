@@ -6,6 +6,7 @@
   "private": true,
   "module": "src/index.ts",
   "exports": {
+    "./course-tools": "./src/course-tools.tsx",
     ".": "./src/index.ts",
     "./cn": "./src/lib/cn.ts",
     "./phone": "./src/lib/phone.ts",

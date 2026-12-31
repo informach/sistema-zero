@@ -41,6 +41,7 @@ import { lazy, Suspense, useId, useMemo, useRef, useState } from 'react'
 
 export { EMPTY_LEARNING, newLearningActivity } from '../../lib/learning-form-defaults'
 
+import { infoNames, infos, readyActivities, tools } from '@sistemazero/core/course-tools'
 // ⚠️ Caminho relativo, e não o alias `@/`: o ensaio visual do kids compila este arquivo pelo
 // CAMINHO, e lá o alias do admin não existe.
 import { conferirMissao } from '../../lib/missoes-do-computador/conferir'
@@ -158,6 +159,15 @@ export const ACTIVITY_KINDS = [
     label: 'Experiência em HTML',
     hint: 'Uma página sua, isolada num quadro. Para o que as cenas não cobrem.',
   },
+  ...(readyActivities.length
+    ? [
+        {
+          type: 'platform' as const,
+          label: 'Atividade pronta da plataforma',
+          hint: 'As perguntas do começo e do fim do curso, com voz e com o texto guardado.',
+        },
+      ]
+    : []),
 ] as const satisfies readonly { type: LearningActivity['type']; label: string; hint: string }[]
 
 function ChoiceFields({
@@ -357,7 +367,7 @@ export function LearningBuilder({
 
       <fieldset className="space-y-2">
         <legend className="mb-2 text-sm font-medium">Tipo de atividade</legend>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           {ACTIVITY_KINDS.map((kind) => (
             <label
               key={kind.type}
@@ -373,7 +383,23 @@ export function LearningBuilder({
                   name={`${id}-kind`}
                   value={kind.type}
                   checked={a.type === kind.type}
-                  onChange={() => aplicar(trocarTipo(value, kind.type, memoria.current))}
+                  onChange={() => {
+                    const ready = readyActivities[0]
+                    if (kind.type === 'platform' && ready)
+                      onChange({
+                        ...value,
+                        activity: { type: 'platform', readyId: ready.id },
+                        collects: ready.collects,
+                        prediction: undefined,
+                        checkpoint: undefined,
+                        semPerguntaFinal: undefined,
+                      })
+                    else {
+                      const next = trocarTipo(value, kind.type, memoria.current)
+                      if (a.type === 'platform') next.bloco.collects = undefined
+                      aplicar(next)
+                    }
+                  }}
                   className="accent-primary"
                 />
                 {kind.label}
@@ -582,6 +608,69 @@ export function LearningBuilder({
         </Field>
       )}
 
+      {a.type === 'platform' && (
+        <fieldset>
+          <legend>Qual atividade?</legend>
+          {readyActivities.map((r) => (
+            <label key={r.id}>
+              <input
+                type="radio"
+                checked={a.readyId === r.id}
+                onChange={() =>
+                  onChange({
+                    ...value,
+                    activity: { type: 'platform', readyId: r.id },
+                    collects: r.collects,
+                  })
+                }
+              />
+              {r.title}
+            </label>
+          ))}
+        </fieldset>
+      )}
+      <fieldset className="rounded-2xl border border-primary/30 bg-primary/5 p-5">
+        <legend className="float-left w-full font-bold">O que esta atividade recolhe</legend>
+        <p className="mb-3 text-sm text-muted-foreground">
+          Marque o que a pessoa responde aqui. As ferramentas do curso e as outras aulas aproveitam.
+        </p>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {infos.map((key) => {
+            const checked = value.collects?.includes(key) ?? false
+            const users = tools.filter((t) => t.requires.includes(key)).map((t) => t.title)
+            return (
+              <label
+                key={key}
+                className={
+                  'flex items-start gap-2 rounded-xl border p-3 text-sm ' +
+                  (checked ? 'border-primary/40 bg-primary/5' : 'bg-card')
+                }
+              >
+                <input
+                  type="checkbox"
+                  className="mt-1 size-4 accent-primary"
+                  disabled={a.type === 'platform'}
+                  checked={checked}
+                  onChange={() =>
+                    onChange({
+                      ...value,
+                      collects: checked
+                        ? value.collects?.filter((k) => k !== key)
+                        : [...(value.collects ?? []), key],
+                    })
+                  }
+                />
+                <span>
+                  <b>{infoNames[key]}</b>
+                  <small className="mt-1 block text-muted-foreground">
+                    Quem usa: {users.join(', ') || 'Nenhuma ferramenta'}
+                  </small>
+                </span>
+              </label>
+            )
+          })}
+        </div>
+      </fieldset>
       <Field label="Pistas (uma por linha)" htmlFor={`${id}-hints`}>
         <Textarea
           id={`${id}-hints`}

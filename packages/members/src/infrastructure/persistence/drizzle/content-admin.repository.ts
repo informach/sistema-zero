@@ -109,6 +109,7 @@ const toCourse = (r: CourseRow): Course => ({
   status: r.status,
   audience: r.audience,
   sequentialLock: r.sequentialLock,
+  courseTools: r.courseTools,
   videoBeforeActivity: r.videoBeforeActivity,
   workloadHours: r.workloadHours,
   modality: r.modality,
@@ -358,6 +359,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       // Idem: o service normaliza; `?? true` cobre chamada direta (padrão LIGADO).
       sequentialLock: fields.sequentialLock ?? true,
       // Idem: `?? false` cobre chamada direta (padrão DESLIGADO).
+      courseTools: fields.courseTools,
       videoBeforeActivity: fields.videoBeforeActivity ?? false,
       workloadHours: fields.workloadHours ?? DEFAULT_WORKLOAD_HOURS,
       // Idem: o service normaliza; `?? 'iniciante'` cobre chamada direta.
@@ -439,6 +441,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         status: 'draft' as const,
         audience: overrides.audience,
         sequentialLock: src.sequentialLock,
+        courseTools: src.courseTools,
         videoBeforeActivity: src.videoBeforeActivity,
         workloadHours: src.workloadHours,
         level: src.level,
@@ -726,6 +729,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
                 status: course.status,
                 audience: course.audience,
                 sequentialLock: course.sequentialLock,
+                courseTools: course.courseTools,
                 videoBeforeActivity: course.videoBeforeActivity,
                 workloadHours: course.workloadHours,
                 level: course.level,

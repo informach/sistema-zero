@@ -466,6 +466,7 @@ export interface CourseRatingView {
 
 /** `GET /members/courses/:slug` — detalhe com módulos/aulas (outline). */
 export interface CourseDetailView {
+  courseTools?: import('@sistemazero/core/course-tools').ToolConfig | null
   ratingState?: 'known' | 'classification_pending'
   accessReason?:
     | 'journey'

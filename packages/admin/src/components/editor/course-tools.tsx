@@ -1,0 +1,377 @@
+'use client'
+import {
+  checkTools,
+  defaultTitle,
+  infoNames,
+  infos,
+  type Source,
+  type Tool,
+  type ToolConfig,
+  tools,
+} from '@sistemazero/core/course-tools'
+import type { LessonDraft, LessonDraftDocument } from '@sistemazero/core/learning'
+import { ToolArt, ToolCards } from '@sistemazero/ui/course-tools'
+import { ArrowDown, ArrowUp, Check, GripVertical, Minus, TriangleAlert } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { toast } from 'sonner'
+import { LoadError } from '@/components/admin/empty-state'
+import { apiGet, apiSend } from '@/lib/api'
+import type { CourseTreeView, LessonBlockContent } from '@/lib/types'
+
+type Doc = LessonDraftDocument<LessonBlockContent>
+export function sources(doc: Doc, lesson: number, href: string): Source[] {
+  return doc.blocks.flatMap(({ content: c }) =>
+    c.kind === 'interactive'
+      ? [
+          {
+            lesson,
+            href,
+            title: c.title,
+            collects: c.collects,
+            readyId: c.activity.type === 'platform' ? c.activity.readyId : undefined,
+          },
+        ]
+      : [],
+  )
+}
+async function readSources(
+  course: CourseTreeView,
+  signal: AbortSignal,
+  local?: { id: string; doc: Doc },
+) {
+  const lessons = course.modules.flatMap((m) => m.lessons)
+  const all: Source[] = []
+  for (let i = 0; i < lessons.length && !signal.aborted; i += 3) {
+    const batch = await Promise.all(
+      lessons.slice(i, i + 3).map(async (l, j) => {
+        const doc =
+          l.id === local?.id
+            ? local.doc
+            : (
+                await apiGet<LessonDraft<LessonBlockContent>>(
+                  '/api/members/lessons/' + l.id + '/draft',
+                )
+              ).document
+        return sources(doc, i + j + 1, '/admin/membros/cursos/' + course.id + '/aulas/' + l.id)
+      }),
+    )
+    all.push(...batch.flat())
+  }
+  return all
+}
+export function ReviewTools({ courseId, id, doc }: { courseId: string; id: string; doc: Doc }) {
+  const [warnings, set] = useState<string[]>([])
+  useEffect(() => {
+    const controller = new AbortController()
+    async function load() {
+      const course = await apiGet<CourseTreeView>('/api/members/courses/' + courseId)
+      if (!course.courseTools?.enabled.length && !tools.length) return
+      const rows = await readSources(course, controller.signal, { id, doc })
+      if (!controller.signal.aborted)
+        set(checkTools(course.courseTools?.enabled ?? [], rows).warnings)
+    }
+    void load().catch(() => {
+      if (!controller.signal.aborted)
+        set(['Não foi possível conferir as ferramentas. Você pode continuar.'])
+    })
+    return () => controller.abort()
+  }, [courseId, id, doc])
+  return (
+    <>
+      {warnings.map((text) => (
+        <p key={text} className="rounded-xl border border-warning/30 bg-warning/10 p-3">
+          {text}
+        </p>
+      ))}
+    </>
+  )
+}
+export function ToolsTab({
+  course,
+  canWrite,
+  reload,
+  catalog = tools,
+}: {
+  course: CourseTreeView
+  canWrite: boolean
+  reload: () => Promise<void>
+  catalog?: readonly Tool[]
+}) {
+  const [config, set] = useState<ToolConfig>(
+    course.courseTools ?? { title: defaultTitle, enabled: [] },
+  )
+  const [order, sort] = useState(() => [
+    ...config.enabled,
+    ...catalog.map((t) => t.id).filter((id) => !config.enabled.includes(id)),
+  ])
+  const [attempt, retry] = useState(0)
+  const [rows, show] = useState<Source[] | null>(null)
+  const [failed, fail] = useState(false)
+  const [busy, wait] = useState(false)
+  useEffect(() => {
+    const controller = new AbortController()
+    fail(false)
+    void readSources(course, controller.signal)
+      .then((r) => {
+        if (!controller.signal.aborted) show(r)
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) fail(true)
+      })
+    return () => controller.abort()
+  }, [course, attempt])
+  const list = order.flatMap((id) => catalog.filter((t) => t.id === id))
+  const report = checkTools(config.enabled, rows ?? [], catalog)
+  const active = list.filter((t) => config.enabled.includes(t.id))
+  function move(id: string, pos: number) {
+    if (!canWrite || !order.includes(id) || pos < 0 || pos >= order.length) return
+    const copy = order.filter((x) => x !== id)
+    copy.splice(pos, 0, id)
+    sort(copy)
+  }
+  async function save() {
+    wait(true)
+    try {
+      const { slug, title, subtitle, description, status, coverImageUrl, salesPageUrl, version } =
+        course
+      await apiSend('/api/members/courses/' + course.id, 'PATCH', {
+        slug,
+        title,
+        subtitle,
+        description,
+        status,
+        coverImageUrl,
+        salesPageUrl,
+        version,
+        courseTools: { title: config.title.trim(), enabled: active.map((t) => t.id) },
+      })
+      toast.success('Ferramentas salvas.')
+      await reload()
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Não foi possível salvar.')
+    } finally {
+      wait(false)
+    }
+  }
+  if (failed) return <LoadError what="as atividades" onRetry={() => retry(attempt + 1)} />
+  if (!rows) return <p role="status">Conferindo as atividades…</p>
+  return (
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <fieldset
+        disabled={!canWrite || busy}
+        className="min-w-0 rounded-3xl border bg-card p-6 text-sm"
+      >
+        <h2 className="text-lg font-bold">Ferramentas do curso</h2>
+        <p className="text-muted-foreground">
+          Ligue as que este curso usa e arraste para mudar a ordem. Elas ficam na página do curso,
+          acima das aulas.
+        </p>
+        <label className="mt-5 block font-semibold">
+          Título na página do curso
+          <input
+            maxLength={100}
+            className="my-2 block w-full rounded-xl border bg-background px-3 py-2 font-normal"
+            value={config.title}
+            onChange={(e) => set({ ...config, title: e.target.value })}
+          />
+        </label>
+        <p className="mb-4 text-xs text-muted-foreground">
+          Quando a pessoa já cadastrou o filho, sai com o nome dele: “
+          {config.title.replace('do seu filho', 'do Theo')}”.
+        </p>
+        <ul className="divide-y">
+          {list.map((t, i) => {
+            const result = report.checks.find((x) => x.tool === t)
+            const n = result?.missing.length ?? 0
+            return (
+              <li
+                key={t.id}
+                className="py-5"
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => move(e.dataTransfer.getData('text/plain'), i)}
+              >
+                <div className="flex items-start gap-3">
+                  <div className="flex flex-col">
+                    <button
+                      type="button"
+                      draggable={canWrite}
+                      className="cursor-grab py-2"
+                      aria-label={'Mover ' + t.title}
+                      onDragStart={(e) => e.dataTransfer.setData('text/plain', t.id)}
+                      onKeyDown={(e) => {
+                        if (['ArrowUp', 'ArrowDown'].includes(e.key)) {
+                          e.preventDefault()
+                          move(t.id, i + (e.key === 'ArrowUp' ? -1 : 1))
+                        }
+                      }}
+                    >
+                      <GripVertical size={17} />
+                    </button>
+                    {list.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          aria-label={'Subir ' + t.title}
+                          disabled={!i}
+                          onClick={() => move(t.id, i - 1)}
+                        >
+                          <ArrowUp size={16} />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={'Descer ' + t.title}
+                          disabled={i === list.length - 1}
+                          onClick={() => move(t.id, i + 1)}
+                        >
+                          <ArrowDown size={16} />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                  <ToolArt art={t.art} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap justify-between gap-2">
+                      <strong>{t.title}</strong>
+                      <label className="flex items-center gap-2">
+                        {result ? 'Ligada' : 'Desligada'}
+                        <input
+                          type="checkbox"
+                          role="switch"
+                          aria-checked={!!result}
+                          aria-label={t.title}
+                          className="h-5 w-10 cursor-pointer appearance-none rounded-full bg-muted-foreground/40 p-0.5 before:block before:size-4 before:rounded-full before:bg-white checked:bg-primary checked:before:translate-x-5"
+                          checked={!!result}
+                          onChange={() =>
+                            set({
+                              ...config,
+                              enabled: result
+                                ? config.enabled.filter((id) => id !== t.id)
+                                : [...config.enabled, t.id],
+                            })
+                          }
+                        />
+                      </label>
+                    </div>
+                    <p>{t.description}</p>
+                    <p className="text-xs text-muted-foreground">{t.audience}</p>
+                    {result ? (
+                      <div
+                        className={
+                          'mt-3 rounded-2xl p-4 ' +
+                          (n
+                            ? 'bg-amber-50 dark:bg-amber-950'
+                            : 'bg-emerald-50 dark:bg-emerald-950')
+                        }
+                      >
+                        <strong className="flex items-center gap-2">
+                          {n ? <TriangleAlert size={16} /> : <Check size={16} />}
+                          {n === 1
+                            ? 'Falta uma informação'
+                            : n
+                              ? 'Faltam ' + n + ' informações'
+                              : 'Tem tudo o que precisa a partir da aula ' + result.from}
+                        </strong>
+                        <div className="mt-3 grid gap-3 md:grid-cols-2">
+                          {t.requires.map((k) => (
+                            <div key={k}>
+                              {infoNames[k]}
+                              {report.byInfo.get(k)?.length ? (
+                                report.byInfo.get(k)?.map((source) => (
+                                  <a
+                                    key={source.href + source.title}
+                                    className="block text-xs text-primary"
+                                    href={source.href}
+                                  >
+                                    Aula {source.lesson} · {source.title}
+                                  </a>
+                                ))
+                              ) : (
+                                <small className="block">
+                                  Nenhuma atividade deste curso recolhe
+                                </small>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="mt-3 rounded-xl bg-muted p-3">
+                        <b>Precisa de: </b>
+                        {t.requires.map((k) => infoNames[k].toLowerCase()).join('; ')}.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+        <div className="flex flex-wrap items-center gap-3 border-t pt-4">
+          <button
+            type="button"
+            className="rounded-full bg-primary px-4 py-2 font-bold text-primary-foreground disabled:opacity-50"
+            disabled={!config.title.trim()}
+            onClick={save}
+          >
+            Salvar ferramentas
+          </button>
+          Vale na página do curso assim que você salvar.
+        </div>
+      </fieldset>
+      <aside className="space-y-4 text-sm">
+        {report.warnings.length > 0 && (
+          <div className="space-y-3 rounded-3xl border border-amber-300 bg-amber-50 p-5 dark:bg-amber-950">
+            <b>O que fazer com o aviso</b>
+            <p>
+              Alguma atividade já pergunta isso? Abra a atividade e marque em “O que esta atividade
+              recolhe”.
+            </p>
+            <p>
+              Nenhuma pergunta? Inclua uma atividade, ou deixe assim: a própria ferramenta pergunta
+              antes de começar.
+            </p>
+            <p>O aviso não impede de salvar nem de publicar.</p>
+            <a className="block font-bold" href="?aba=estrutura">
+              Ver as atividades do curso
+            </a>
+          </div>
+        )}
+        <div className="space-y-3 rounded-3xl border bg-card p-5">
+          <b>O que este curso recolhe</b>
+          {infos.map((k) => {
+            const first = report.byInfo.get(k)?.[0]
+            return (
+              <div key={k} className="flex gap-2">
+                {first ? <Check size={16} /> : <Minus size={16} />}
+                <div>
+                  {infoNames[k]}
+                  <small className="block">
+                    {first ? 'Aula ' + first.lesson : 'Ninguém recolhe'}
+                  </small>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+        <div className="rounded-3xl border bg-card p-5">
+          <b>E se a pessoa abrir antes?</b>
+          <p className="mt-2">
+            A ferramenta pergunta só o que falta e continua. A resposta fica guardada para as aulas.
+          </p>
+        </div>
+      </aside>
+      {!!active.length && (
+        <div className="space-y-3 rounded-3xl border bg-card p-6 lg:col-span-2">
+          <h3 className="text-lg font-bold">Como aparece na página do curso</h3>
+          <p>Um exemplo, com o Theo, de 8 anos.</p>
+          <ToolCards
+            title={config.title}
+            items={active}
+            child={{ first: 'Theo', pronoun: 'ele' }}
+            selector={<span className="rounded-full border bg-card px-4 py-2">Theo, 8 anos</span>}
+          />
+        </div>
+      )}
+    </div>
+  )
+}

@@ -307,7 +307,7 @@ def generate():
                 instructions=CONVITES[n-1]+' Registro opcional, sem nota. As escolhas ficam no progresso do responsável.',
                 hints=[],required=False,activity=dict(type='html',html=atividade))
         if n==10: incluir_plano()
-        add('pratica-a'+str(n),apos=parte_pratica,kind='interactive',title=name,instructions=instructions+('' if n==1 else ' Depois da primeira tentativa, toque em “E se a situação mudar?” para experimentar outro caso.')+' Prática opcional, sem nota.',hints=[],required=False,activity=dict(type='html',html=practice))
+        add('pratica-a'+str(n),apos=parte_pratica,kind='interactive',title=name,instructions=instructions+('' if n==1 else ' Depois da primeira tentativa, toque em “E se a situação mudar?” para experimentar outro caso.')+' Prática opcional, sem nota.',hints=[],required=False,activity=dict(type='html',html=practice),**({'collects':['assunto']} if n==1 else {}))
         if n!=10: incluir_plano()
         add('resumo-a'+str(n),kind='rich_text',markdown=('## O que fica desta aula\n\n' if n==2 else '## Para experimentar em casa\n\n')+REMIND[n-1])
         if n==1: add('apostila',apos=1,kind='materials',title='Apostila do curso: '+TITLE,bookPreview=True,items=[])
