@@ -53,6 +53,16 @@ O seletor não altera direitos por conta, conquistas, privilégios de admin ou c
 
 ## Catálogos empacotados
 
+- **Redesenho do Pygame Zero em staging (MP-40)**. A versão `2026-12-31-multiplayer-pgzero-1`
+  usa a [imagem 53039523687](https://github.com/informach/sistema-zero/actions/runs/53039523687)
+  e o [plano 53042985062](https://github.com/informach/sistema-zero/actions/runs/53042985062).
+  A política do Members é `78711debd458a921c8e3ccd8c4a34830cfbc3473f4786d409265dfc93ddc9d78`.
+  O seletor do Worker é `2b3a6dd0f2b993990ebef8aea0b23e8aec86deeb04954c8e8d8c262a062d528c`.
+  Selecione os 13 hosts juntos. Os 12 anteriores continuam disponíveis para os projetos salvos.
+  Para reverter, use a política `0b3c18bbeba54fb0d53ac0f3ee5750bfa68dd7532003e8cd01337a4c708fe572`
+  e os 12 hosts de `scripts/release/objectives-python-baselines/staging.json` com o Worker anterior.
+  A produção permanece na imagem anterior até uma promoção separada.
+
 - **Release Python de staging com o SDK de 28/12/2026 (MP-22)**. A política
   `d03d85039b6e6402f6ef2dbf1ccbabffaf7a4c90a8ae9b8e85d974197cb78665`
   declara a versão `2026-12-28-multiplayer-sdk-1`, com os mesmos cinco motores do Multiplayer
