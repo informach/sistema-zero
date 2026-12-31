@@ -30,7 +30,7 @@ function fixture(
       gatewayFetchReadonly: async (path, opts) => {
         reads++
         expect(path).toBe('/members/gamification/league/me')
-        expect(opts?.query).toEqual({ audience: 'kids' })
+        expect(opts?.query).toEqual({ audience: 'kids', view: 'position' })
         options.abort?.abort()
         return {
           status: 200,
