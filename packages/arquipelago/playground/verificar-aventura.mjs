@@ -594,6 +594,9 @@ const bandas = [
           try {
             await seq('map place:2 parque estacao:barco')
             await ate('w', () => dial.getByText('Entrar no barco').waitFor({ timeout: 30000 }))
+            // O casco é uma parada estável no raso. Ao atravessar a outra
+            // margem correndo, o texto pode mudar entre consultas do navegador.
+            await dial.getByText('Água rasa').waitFor({ timeout: 30000 })
             await click('embarcar')
             await quadros()
             await click('exitride')
@@ -601,17 +604,27 @@ const bandas = [
               // A seta do escorregador fica a um metro da borda norte,
               // com o casco do lado oposto. Entrar pelo chão, sem usar Nadar.
               await seq('parque estacao:toboga')
-              await ate('s', async () => {
-                if (salto) await p.keyboard.press('Space')
-                else await dial.getByText('Água rasa').waitFor({ timeout: 30000 })
-                await dial.getByText('Nadando').waitFor({ timeout: 45000 })
-              })
+              if (salto) await click('jump')
+              await ate('s', () => dial.getByText('Nadando').waitFor({ timeout: 45000 }))
               await quadros()
               const dados = await coletar()
               const ponto = dados.trilha.at(-1)
               assert.equal(ponto[6], 'nadar')
               assert.ok(Math.hypot(ponto[0] - 94, ponto[2] - 43) < 6)
               assert.ok(dados.registros.at(-1).p[1] < 5.9)
+              const caminho = dados.registros.filter(
+                ({ p: [x, , z] }) => Math.abs(x - 93) < 0.3 && z >= 34.95 && z < 39,
+              )
+              if (salto)
+                assert.ok(
+                  caminho.some(({ p }) => p[1] > 6.58),
+                  'O salto não saiu do chão',
+                )
+              else
+                assert.ok(
+                  caminho.some(({ p }) => p[1] > 5.88 && p[1] < 6.2),
+                  'Não pisou no raso',
+                )
               await shot(salto ? 'mergulho' : 'laguinho')
               if (salto) await click('margem')
               else {
