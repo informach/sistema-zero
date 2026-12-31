@@ -35,8 +35,17 @@ async function prova(nivel, modo) {
       navigator.getGamepads = () => [window.pad]
     })
   const nome = `${nivel}-${modo}`
-  const passo = (n, render = false) =>
-    page.evaluate(([n, render]) => window.ensaio(n, render), [n, render])
+  const passo = async (n, render = false) => {
+    const u = await page.evaluate(([n, render]) => window.ensaio(n, render), [n, render])
+    if (render) {
+      const delta = u.azimute - u.yaw
+      assert(
+        Math.abs(Math.atan2(Math.sin(delta), Math.cos(delta))) < 1e-5,
+        `${nome} • câmera desviou ${delta} rad`,
+      )
+    }
+    return u
+  }
   const foto = async (sufixo) => {
     await passo(0, true)
     await page.screenshot({ path: `${raiz}/${nome}-${sufixo}.png` })
@@ -109,6 +118,14 @@ async function prova(nivel, modo) {
   try {
     await page.goto(base + nivel + (controle ? '&noite&paleta=teal' : ''))
     const primeiro = await abrir()
+    if (nivel === 8 && modo === 'teclado') {
+      await page.keyboard.down('w')
+      await passo(26, true)
+      await page.keyboard.up('w')
+      await passo(18, true)
+      await page.reload()
+      await abrir()
+    }
     await foto('entrada')
     const pulo = await acao('Space', 'pular', 0)
     assert(pulo.y > primeiro.y)
@@ -117,7 +134,7 @@ async function prova(nivel, modo) {
       await page.evaluate(() => {
         window.pad.axes[2] = 0.85
       })
-      assert(Math.abs((await passo(12)).yaw) > 0.1)
+      assert(Math.abs((await passo(12, true)).yaw) > 0.1)
       await page.evaluate(() => {
         window.pad.axes[2] = -0.85
       })
@@ -138,11 +155,11 @@ async function prova(nivel, modo) {
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
       }
       await giro(75)
-      assert(Math.abs((await passo(1)).yaw) > 0.1)
+      assert(Math.abs((await passo(1, true)).yaw) > 0.1)
       await giro(-75)
     } else {
       await page.keyboard.down('q')
-      assert(Math.abs((await passo(15)).yaw) > 0.1)
+      assert(Math.abs((await passo(15, true)).yaw) > 0.1)
       await page.keyboard.up('q')
       await page.keyboard.down('r')
       await passo(15)
@@ -150,7 +167,7 @@ async function prova(nivel, modo) {
     }
     const repouso = await passo(1)
     assert(Math.abs(repouso.yaw) < 0.01)
-    assert.equal((await passo(3600)).yaw, repouso.yaw)
+    assert.equal((await passo(3600, true)).yaw, repouso.yaw)
     await page.locator('#dica').click()
     await foto('dica')
     for (const [j, [id, a, b, path]] of sala.steps.entries()) {
