@@ -25,6 +25,8 @@ import { cos, sin } from './matematica'
 import type { restaurarProgresso } from './progresso'
 
 interface Dependencias {
+  registrarRecurso: import('../recursos/escopo').Escopo['registrar']
+
   atividade: AtividadeAtual
   colisao: ColisaoDasIlhas
   indicadores: IndicadoresLocais
@@ -52,6 +54,7 @@ interface Dependencias {
   solid: C.Solido
 }
 export function prepararTrilha({
+  registrarRecurso,
   atividade,
   colisao,
   indicadores,
@@ -104,6 +107,7 @@ export function prepararTrilha({
         visao.camDirty = true
       },
     })
+    registrarRecurso(() => visao.aguas.soltar())
     visao.aguas.conectarParque(lugaresDaIlha.parque)
     lugaresDaIlha.canoa = criarCanoa({ scene, shape, land, enquadrar: visao.aguas.enquadrar })
     const pts = []

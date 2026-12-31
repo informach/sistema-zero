@@ -126,6 +126,7 @@ export function inspecao({
   let timer = gl.getExtension('EXT_disjoint_timer_query_webgl2')
   const trilha: [...XYZ, ...XYZ, string][] = [],
     tempos: number[] = [],
+    correcoes = amostras<{ tick: number; posicao: number[]; piso: number; modo: string }>(64),
     registros = amostras<Registro>(3600),
     custos = amostras(1800)
   const quadros = distribuicao(),
@@ -198,6 +199,7 @@ export function inspecao({
             apresentados: apresentados.resumo(),
             descartados: sim.perdidos,
             pausas: sim.pausas,
+            correcoes: correcoes.valores(),
             recursos: {
               ...renderer.info.memory,
               programas: renderer.info.programs?.length,
@@ -279,6 +281,9 @@ export function inspecao({
       const ms = performance.now() - inicio
       fisica += ms
       custosFisica.adicionar(ms)
+    },
+    corrigirQueda(u: Ponto & { y: number }, piso: number, modo: string) {
+      correcoes.adicionar({ tick: sim.tick, posicao: [u.x, u.y, u.z], piso, modo })
     },
     passo(
       u: Jogador,
