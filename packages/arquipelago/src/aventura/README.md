@@ -3,7 +3,7 @@
 O host Kids informa a faixa efetiva do perfil ao montar o cliente. O jogo usa o mundo anterior quando a página não fornece essa informação. Quem já jogava também pode entrar nesse mundo pelo menu da aventura.
 
 - `index.tsx` integra a tela ao contexto do jogo. Usa as mesmas permissões, revisão de salvamento, recuperação de conflitos, pausa e limite de tempo. O campo opcional `aventura` mantém os lotes da aventura independentes da Morada anterior. O diário grava os animais descobertos. As capturas de tela ficam na sessão.
-- `motor.ts` seleciona a escala macro e reutiliza os módulos de movimento, geografia, pontes, grade e construção. `ilhas.js` mantém a cena, os controles e o editor no escopo de cada montagem. A fachada coordena os módulos descritos abaixo. O AbortSignal encerra os ouvintes, a animação e os recursos gráficos.
+- `motor.ts` seleciona a escala macro e reutiliza os módulos de movimento, geografia, pontes, grade e construção. `ilhas.ts` compõe a tela, a sessão e a carga. O AbortSignal encerra ouvintes, animação e recursos gráficos. A inicialização do WASM pode ser compartilhada. O mundo, a câmera, os comandos e os recursos do avatar pertencem a cada sessão.
 - `faixas.ts` define a proposta de cada faixa. Uma mudança de faixa durante a trilha reinicia as placas sem apagar os lotes ou os baús. A ponte já liberada continua aberta.
 - `avatar.ts` usa as peças do avatar da conta. Se a conexão com o catálogo falhar, continua disponível o personagem de partida.
 - `modelos.json` contém os modelos otimizados da versão 3D aprovada, derivados dos pacotes de informach/artes-3d e dos personagens da plataforma. Cada chave identifica uma malha compactada em gzip, codificada em base64, com dimensões, posições, índices, normais e cores. O playground e a publicação separam o material comum e as duas ilhas, com hash e integridade por arquivo. Não há acesso ao GitHub durante o jogo. Os ícones em `icones.json` vêm do Lucide, com a licença nesta pasta.
@@ -116,9 +116,9 @@ No mapa, abra **Porto do Nico**, **Rio das Estrelas** ou **Lago da Lua**. Teste 
 
 ### Oficinas e continuidade
 
-- `oficinas.js` distribui as ações, ajudas e condições para estrear entre os módulos de oficinas. O painel e os toques no cenário chamam as mesmas ações. `palcos.js` desenha o resultado e `caminhosIris.js` associa os lugares a pistas da história.
-- `autoria.js` reabre as assinaturas de três símbolos dos saves antigos. Ao editar, a página guarda também o desenho detalhado. Preservar a assinatura de estreia mesmo quando ela ainda não tem desenho. A visita em dupla usa uma cópia no mesmo aparelho.
-- No parque, `expositor.js` solicita à plataforma as criações compatíveis com a tela do fliperama. Guardar só o identificador da obra. Testar também sem galeria, com a obra excluída e com a conexão interrompida. O efeito opcional Bolha em `bolha.json` é uma amostra mono de 8 bits a 11.025 Hz do banco de efeitos do Sonora.
+- `oficinas.ts` distribui as ações, ajudas e condições para estrear entre os módulos de oficinas. O painel e os toques no cenário chamam as mesmas ações. `palcos.ts` desenha o resultado e `caminhosIris.ts` associa os lugares a pistas da história.
+- `autoria.ts` reabre as assinaturas de três símbolos dos saves antigos. Ao editar, a página guarda também o desenho detalhado. Preservar a assinatura de estreia mesmo quando ela ainda não tem desenho. A visita em dupla usa uma cópia no mesmo aparelho.
+- No parque, `expositor.ts` solicita à plataforma as criações compatíveis com a tela do fliperama. Guardar só o identificador da obra. Testar também sem galeria, com a obra excluída e com a conexão interrompida. O efeito opcional Bolha em `bolha.json` é uma amostra mono de 8 bits a 11.025 Hz do banco de efeitos do Sonora.
 - Rodar `bun test tests/oficinas-iris.test.js`. No jogo, completar as duas rotas de cada pista, testar uma lacuna impossível, reabrir o rascunho e conferir a melhor marca após estrear. Voltar à estreia do rio depois de abrir o Lago da Lua e alternar os pontos de vista do ensaio.
 
 ## Responsabilidades e unidades
@@ -166,7 +166,7 @@ Para testar a saída após a restauração, rode `ROTA=viagens VIS=1 MEMORIA=1 b
 - `ROTA=viagens VIS=1 MINUTOS=45 LIST=construtor bun run test:aventura` mede por 45 minutos. Compare a mesma margem e observe a memória JS após a coleta de lixo. Registre navegador, GPU e dispositivo separadamente.
 - `node playground/relatorio-aventura.mjs` lista os 34 casos técnicos e os 32 critérios de aceite. A CI anexa ao resumo do job o resultado real de cada bateria. O checklist de hardware continua manual.
 - A opção local `?depurarIlhas=1&registrarCena&seguirModelo=tree:0` inclui o manifesto de posições e monitora o primeiro modelo tree, mesmo quando a posição dele muda no buffer. O tempo de envio de shaders mede chamadas síncronas na CPU, separado da consulta de GPU.
-- A sessão do parque usa `parque/visita.js`, as telas usam `parque/paineis.js` e a pose usa `parque/apresentar.ts`. O editor fica em `construcao/editor.js`. O salvamento é confirmado em `construcao/confirmar.js` e a operação local restaura o lote e o diário se o host recusar.
+- A sessão do parque usa `parque/visita.ts`, as telas usam `parque/paineis.ts` e a pose usa `parque/apresentar.ts`. O editor fica em `construcao/editor.ts`. O salvamento é confirmado em `construcao/confirmar.ts` e a operação local restaura o lote e o diário se o host recusar.
 - `fisica/indice.ts` acelera consultas por setores de 16 m. Um apoio deslocado troca de setor. A substituição de um lote retira apenas seus próprios registros. A consulta final ainda usa as dimensões e o estado de ativação de cada colisor.
 - O arquivo do personagem substituto é baixado apenas quando o avatar da conta ainda não está disponível ao terminar a preparação dos modelos. A animação de partida continua completa quando o catálogo não responde.
 - `ROTA=recuperar LIST=faisca bun run test:aventura` interrompe uma transferência, confirma a tela de erro, tenta novamente e registra um passeio sem duplicar a tela.
@@ -233,7 +233,26 @@ O casco calcula o movimento e a câmera. O módulo `apresentacao/remada.ts` orie
 
 ### Verificação dos módulos e atualização dos controles
 
-- Execute `bun run typecheck` no pacote. O compilador verifica os arquivos TypeScript com `strict` e `noUncheckedIndexedAccess`. A entrada da aventura é a implementação com JSDoc em `ilhas.js`. O contrato do perfil vem de `sessao.ts`.
-- A segunda passagem do compilador usa `checkJs` com resolução de dependências e verificação de nulidade. Ela relata todos os diagnósticos do programa de transição. Somente nos módulos JavaScript enumerados em `scripts/migracao-aventura.txt` são aceitos parâmetros sem tipo e acessos por índice sem prova estática de existência. Ao converter um desses arquivos para TypeScript, remova o nome da lista. A migração é gradual.
+- Execute `bun run typecheck` no pacote. A Aventura inteira usa `strict` e `noUncheckedIndexedAccess`. O contrato do perfil vem de `sessao.ts`. O verificador impede que arquivos saiam do programa ou voltem a usar as exceções da migração.
+- `sessao/execucao.ts` conecta os sistemas da sessão. `sessao/progresso.ts` restaura uma cópia dos dados e deduplica apenas gravações aceitas. A fila compartilhada mantém a ordem das revisões e trata conflitos. O escritor não persiste quando o perfil pausa, cancela ou tem acesso de leitura.
 - Ações passam por `acaoLocal`, `encaminhar` e `criarDespacho`. O receptor só permite que o próximo seja chamado quando retorna `continuar`. Uma recusa também consome o comando. Preserve o identificador completo do botão, inclusive o argumento. O teste de controles pressiona Enter e verifica foco, identidade do elemento e área de toque após a mudança de qualidade.
 - Durante o movimento, partículas, sombras e resolução usam tempos distintos de queda e de recuperação. A escolha de perfil continua definindo o teto. Os controles gráficos não alteram o relógio da física, a sequência das sementes, os destinos ou os objetivos das sete faixas.
+
+
+### Verificação da sessão
+
+O navegador lê os dispositivos, acumula o intervalo e chama `sessao/passo.ts` a 60 Hz. Cada passo consome as entradas, atualiza os cuidados, trata a canoa, prepara os pisos, integra o personagem e resolve projetos, missão e viagem. As regras de conclusão ficam em `regras/atividades.ts`. Somente depois disso `apresentacao/quadro.ts` decide se o desenho pode dormir. A opção local de diagnóstico `semCena` permite testar esse limite.
+
+A composição do terreno usa os patamares de `ilhas/relevo.ts`. A instalação das malhas e dos volumes usa `ilhas/objetos.ts`. Preserve a ordem das chamadas e das sementes. O editor tem prioridade na cadeia de comandos e os gestos de câmera e de edição entram por `interface/ponteiros.ts`.
+
+```sh
+bun run build && bun run test:entrada
+bun test tests/sessao-ilhas.test.ts tests/arquitetura-aventura.test.ts
+ROTA=travessia LIST=faisca bun run test:aventura
+DIST="$BASE" ROTA=repetir LIST=construtor EVIDENCIAS=.cache/referencia bun run test:aventura
+ROTA=repetir LIST=construtor EVIDENCIAS=.cache/candidato bun run test:aventura
+node playground/comparar-aventura.mjs .cache/referencia .cache/candidato
+DIST_ANTERIOR="$BASE" ROTA=reversao LIST=faisca bun run test:aventura
+```
+
+Defina `BASE` com o diretório completo do cliente anterior. O teste de entrada inspeciona as dependências estáticas do pacote publicado. O relatório de diagnóstico só é carregado sob demanda. Compare trajetórias no mesmo navegador. Guarde separadamente os tempos de CPU e de GPU, o tempo descartado pelo relógio e os passos perdidos. Um teste em GPU por software cobre comportamento e recuperação de contexto. Para medir o desempenho do aparelho, use hardware real com os modelos do catálogo.
