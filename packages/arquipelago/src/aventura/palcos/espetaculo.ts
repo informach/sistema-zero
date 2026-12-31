@@ -31,7 +31,7 @@ export function espetaculo(
     const intervalo = [3, 4, 6][d.intervalo] ?? 4,
       final = tt % (3 * intervalo) > 2.5 * intervalo
     const ato = individual >= 0 ? individual : atos[Math.floor(tt / intervalo) % 3]!
-    const tocando = !a || a.rodar
+    const tocando = !a || !!a.rodar
     publico(d, tt, tocando, a?.reduzir, atos.indexOf(ato), individual < 0 && final)
     fitas.forEach((m) => {
       m.visible = false

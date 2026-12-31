@@ -1,14 +1,10 @@
-bilhetes.js
 caminhosIris.js
-cartoes.js
 cenariosMapa.js
 cenariosSinais.js
 construcao/casa.js
 construcao/editor.js
 estreia.js
 estufaCasa.js
-expositor.js
-habitats.js
 historia.js
 ilhas.js
 ilhas/montagem.js
@@ -20,6 +16,4 @@ interface/painel.js
 livro.js
 parque/paineis.js
 parque/visita.js
-recantos.js
 segundoMapa.js
-vida.js

@@ -1,6 +1,8 @@
+import type { Estado, Faixa, Objeto, Ponto, Shape, Terreno } from './contratos'
 import { niveis } from './expedicoes'
+import type { Cena } from './palcos/pecas'
 // Cada marca tem uma irmã na outra ilha. Nenhuma depende da ordem da visita.
-/** @type {[number,number,string,string,string,string,string][]} */ export const marcas = [
+export const marcas: [number, number, string, string, string, string, string][] = [
   [
     143,
     112,
@@ -56,13 +58,13 @@ import { niveis } from './expedicoes'
     'Íris achou a linha que faltava. O desenho bordado é um pão com uma estrela.',
   ],
 ]
-export const dupla = (mask, i) => (mask & (9 << (i % 3))) === 9 << (i % 3)
+export const dupla = (mask: number, i: number) => (mask & (9 << (i % 3))) === 9 << (i % 3)
 export const finais = [
   'A canção das ondas uniu a praia ao lago.',
   'As flores de Íris agora crescem nas duas ilhas.',
   'Uma cortina de estrelas aponta para Vila Doce.',
 ]
-export function caderno(mask, faixa) {
+export function caderno(mask: number, faixa: Faixa) {
   return (
     '<h3>Os seis bilhetes de Íris</h3><p>Encontre as marcas a pé. Cada uma tem um par na outra ilha.</p>' +
     marcas
@@ -83,7 +85,19 @@ export function caderno(mask, faixa) {
       : '')
   )
 }
-export function trilhasSecretas({ g, painel, land, shape, emblema }) {
+export function trilhasSecretas({
+  g,
+  painel,
+  land,
+  shape,
+  emblema,
+}: {
+  g: Estado
+  painel: Objeto
+  land: Terreno
+  shape: Shape
+  emblema: Cena['emblema']
+}) {
   const cenas = marcas.map(([x, z], i) => {
     const y = land(x, z)
     const marca = emblema(painel, x, y + 2.25, z, i % 3, 0.82)
@@ -91,11 +105,11 @@ export function trilhasSecretas({ g, painel, land, shape, emblema }) {
       const a = (j * Math.PI * 2) / 7,
         dx = x + Math.cos(a) * 2.3,
         dz = z + Math.sin(a) * 2.3
-      return shape(['daisy', 'tulip', 'sunflower'][i % 3], dx, land(dx, dz), dz, 0.92, a, painel)
+      return shape(['daisy', 'tulip', 'sunflower'][i % 3]!, dx, land(dx, dz), dz, 0.92, a, painel)
     })
     return { x, z, y, marca, jardim }
   })
-  return (u, t, longe) => {
+  return (u: Ponto, t: number, longe: boolean) => {
     const mask = g.mapa?.bilhetes ?? 0
     cenas.forEach(({ x, z, y, marca, jardim }, i) => {
       const perto = longe || (u.x - x) ** 2 + (u.z - z) ** 2 < 80 ** 2

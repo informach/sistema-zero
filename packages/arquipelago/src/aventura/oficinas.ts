@@ -95,13 +95,20 @@ export function oficina(e: Oficina, contexto: Contexto) {
   const instrucoes = renderizar()
   if (!instrucoes) throw RangeError('Oficina sem instruções')
   const [convite, ajuda] = instrucoes
-  if (id >= 12 && id <= 17) {
+  if (
+    estado.id === 12 ||
+    estado.id === 13 ||
+    estado.id === 14 ||
+    estado.id === 15 ||
+    estado.id === 16 ||
+    estado.id === 17
+  ) {
     if (e.campo) {
       linhas.length = 0
       acoes.clear()
     }
     observar(estado)
   }
-  if (id === 10) festa(estado)
+  if (estado.id === 10) festa(estado)
   return { linhas, acoes, convite, ajuda }
 }

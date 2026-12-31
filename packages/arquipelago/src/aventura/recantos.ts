@@ -1,10 +1,12 @@
 import * as T from 'three'
+import type { Adicionar, Colisor, Cubo, Mesh, Objeto, Shape, Solido, Terreno } from './contratos'
+import type { Livro } from './jornada'
 import { esconderijos, percurso, percursos, plantas } from './jornada'
 import { pincel2D } from './recursos/canvas'
 
 // Posições locais na ilha. Reserve o corredor inteiro antes de semear a mata.
-export function prepararRecantos(i, put, safe) {
-  const p = percursos[i]
+export function prepararRecantos(i: number, put: Adicionar, safe: number[][]) {
+  const p = percursos[i]!
   safe.push([p.x, p.z - 12, 18])
   for (const [, x, z] of esconderijos) if (z < -323 === !!i) safe.push([x, z + 700 * i, 3])
   for (const lado of [-1, 1]) {
@@ -69,7 +71,7 @@ export function prepararRecantos(i, put, safe) {
   }
 }
 
-function numero(j) {
+function numero(j: number) {
   const c = document.createElement('canvas')
   c.width = c.height = 128
   const ctx = pincel2D(c)
@@ -83,13 +85,31 @@ function numero(j) {
   ctx.font = '900 84px system-ui'
   ctx.textAlign = 'center'
   ctx.fillStyle = '#fff'
-  ctx.fillText(j || '↑', 64, 94)
+  ctx.fillText(String(j || '↑'), 64, 94)
   const map = new T.CanvasTexture(c)
   map.colorSpace = T.SRGBColorSpace
   return new T.MeshBasicMaterial({ map, transparent: true })
 }
 
-export function montarRecantos({ scene, land, solid, shape, mesh, cube, paint, livro }) {
+export function montarRecantos({
+  scene,
+  land,
+  solid,
+  shape,
+  mesh,
+  cube,
+  paint,
+  livro,
+}: {
+  scene: Objeto
+  land: Terreno
+  solid: Solido
+  shape: Shape
+  mesh: Mesh
+  cube: Cubo
+  paint: (c: number) => T.Material
+  livro: Livro
+}) {
   const numeros = Array.from({ length: 7 }, (_, j) => numero(j))
   const placa = new T.PlaneGeometry(1.36, 1.36)
   const pistas = percursos.map((p, i) => {
@@ -102,7 +122,7 @@ export function montarRecantos({ scene, land, solid, shape, mesh, cube, paint, l
       solid(x, z, largura, largura, 0, false, piso, h + 0.08)
       const tampa = cube(grupo, x, y - 0.12, z, largura, 0.24, largura, 0xffcb30)
       cube(grupo, x, y - 0.26, z, largura - 0.06, 0.072, largura - 0.06, 0xfff4d4)
-      const n = mesh(placa, numeros[j], x, y + 0.012, z, grupo)
+      const n = mesh(placa, numeros[j]!, x, y + 0.012, z, grupo)
       n.rotation.x = -Math.PI / 2
       n.castShadow = false
       if (j) {
@@ -113,7 +133,7 @@ export function montarRecantos({ scene, land, solid, shape, mesh, cube, paint, l
       }
       return { x, y, z, largura, tampa }
     })
-    const fim = plataformas[6]
+    const fim = plataformas[6]!
     const premio = shape('livro', fim.x, fim.y + 1.4, fim.z - 0.9, 0.2, 0, grupo)
     premio.rotation.x = 0.7
     for (const lado of [-1, 1]) {
@@ -136,7 +156,7 @@ export function montarRecantos({ scene, land, solid, shape, mesh, cube, paint, l
     solid(x, 6, 3.56, 1.8, 0, false, y, 0.79)
     const vaso = shape('horta', x, y, 6, 0.78, 0, horta)
     cube(horta, x, y + 0.53, 6, 3.23, 0.21, 1.48, 0x984e2a)
-    const placaDoVaso = mesh(placa, numeros[j + 1], x, y + 0.55, 7.02, horta)
+    const placaDoVaso = mesh(placa, numeros[j + 1]!, x, y + 0.55, 7.02, horta)
     placaDoVaso.scale.setScalar(0.54)
     placaDoVaso.rotation.x = -0.3
     const brotos = [-1, 0, 1].map((dx) => shape('grass', x + dx, y + 0.6, 6, 0.5, 0, horta))
@@ -146,7 +166,7 @@ export function montarRecantos({ scene, land, solid, shape, mesh, cube, paint, l
     })
     return { vaso, brotos, maduras }
   })
-  const barreiras = []
+  const barreiras: Colisor[] = []
   const festa = new T.Group()
   scene.add(festa)
   const piso = land(70, -566)
@@ -164,7 +184,7 @@ export function montarRecantos({ scene, land, solid, shape, mesh, cube, paint, l
     shape('folhas', 71.2, mesa, -566, 0.58, 0, festa),
   ]
   // A ovelha já vive junto à mesa. Deixe livres a entrada e a posição da foto.
-  for (const [id, x, z, h] of /** @type {const} */ ([
+  for (const [id, x, z, h] of [
     ['capi', 66.7, -566, 2],
     ['dog', 67.9, -568, 1.25],
     ['bunny', 69.5, -568.5, 1.3],
@@ -172,7 +192,7 @@ export function montarRecantos({ scene, land, solid, shape, mesh, cube, paint, l
     ['deer', 65.3, -568.5, 2.5],
     ['panda', 74.6, -568, 1.85],
     ['duck', 73, -567.5, 1.12],
-  ])) {
+  ] as const) {
     shape(id, x, land(x, z), z, h, Math.atan2((70 - x) * 0.68, -563 - z), festa)
     const barreira = solid(x, z, h * 0.55, h * 0.49, 0, false, land(x, z), h)
     barreira.setEnabled(livro.piquenique)
@@ -193,7 +213,7 @@ export function montarRecantos({ scene, land, solid, shape, mesh, cube, paint, l
   })
   function atualizar() {
     colheita.forEach((o, i) => {
-      o.visible = livro.colheitas[i] > 0
+      o.visible = (livro.colheitas[i] ?? 0) > 0
     })
     for (const b of barreiras)
       if (b.isEnabled() !== livro.piquenique) b.setEnabled(livro.piquenique)
@@ -201,9 +221,9 @@ export function montarRecantos({ scene, land, solid, shape, mesh, cube, paint, l
       pista.premio.visible = !livro.paginas.includes(i * 3)
       for (const [j, t] of pista.plataformas.entries())
         t.tampa.material = paint(
-          j <= livro.saltos[i]
+          j <= (livro.saltos[i] ?? 0)
             ? 0x009d79
-            : j === livro.saltos[i] + 1
+            : j === (livro.saltos[i] ?? 0) + 1
               ? 0xffcb30
               : i
                 ? 0x8051e8
@@ -218,7 +238,7 @@ export function montarRecantos({ scene, land, solid, shape, mesh, cube, paint, l
         o.visible = atual?.etapa === 2 && plantas[i] === atual.planta
     }
   }
-  function mostrar(x, z, aerea = -1) {
+  function mostrar(x: number, z: number, aerea = -1) {
     horta.visible = aerea === 0 || Math.hypot(x + 79, z - 6) < 82
     festa.visible = livro.piquenique && (aerea === 1 || Math.hypot(x - 70, z + 566) < 90)
     for (const { id, o, luz, x: a, z: b } of livros)

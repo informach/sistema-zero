@@ -1,4 +1,9 @@
+import type { Oficina } from './autoria'
+import type { Objeto } from './contratos'
+import type { Habitat, Investigacao } from './habitats'
 import { flutuar, investigar, montarHabitat } from './habitats'
+import type { Painel } from './oficinas/painel'
+import type { Ferramentas, Marca, Molde } from './palcos/pecas'
 
 const bichos = ['duck', 'squirrel', 'bunny', 'deer', 'panda', 'sheep']
 export const rastros = [
@@ -11,7 +16,7 @@ export const rastros = [
 ]
 const horarios = ['Manhã', 'Tarde', 'Noite']
 const lugares = ['À esquerda', 'Ao centro', 'À direita']
-export function observar({ id, e, d, n, botao, linha }) {
+export function observar({ id, e, d, n, botao, linha }: Investigacao) {
   if (!e.concluido && !e.revendo && !e.campo) return
   if (d.visitasCampo === 7) investigar({ id, e, d, n, linha, botao })
   if (e.campo) return
@@ -27,7 +32,7 @@ export function observar({ id, e, d, n, botao, linha }) {
           e.tempo = 0
           e.rodar = true
           e.recado =
-            rastros[id - 12][i] +
+            rastros[id - 12]![i] +
             (d.visitasCampo === 7 ? ' Diário completo! Escolha um local de descanso.' : '')
         },
         i === d.rotina,
@@ -54,15 +59,15 @@ export function observar({ id, e, d, n, botao, linha }) {
       ),
     )
 }
-export function criarRotina(id, grupo, obj) {
+export function criarRotina(id: number, grupo: Objeto, obj: Ferramentas['obj']) {
   if (id < 12 || id > 17) return
-  const modelo = bichos[id - 12],
+  const modelo = bichos[id - 12]!,
     animais = grupo.children.filter((o) => o.name === modelo)
   // Cada oficina movimenta seus próprios modelos. Restauramos a pose antes do próximo ensaio.
   const poses = animais.map((o) => ({ p: o.position.clone(), r: o.rotation.clone() }))
   const habitat = montarHabitat(id, obj)
   const casa = obj(
-    ['grass', 'bush', 'leaf', 'bush', 'flowers', 'bush'][id - 12],
+    ['grass', 'bush', 'leaf', 'bush', 'flowers', 'bush'][id - 12]!,
     0,
     0,
     -3,
@@ -72,13 +77,13 @@ export function criarRotina(id, grupo, obj) {
   const cascas = id === 13 ? [0, 1, 2].map(() => obj('stone', 0, 0, 0, 0.14)) : []
   const amigos = id === 17 ? [-1, 1].map(() => obj('sheep', 0, 0, 0, 0.94)) : []
   let entrou = false
-  function rotina(d, t, a, publicado, reduzir) {
+  function rotina(d: Habitat, t: number, a: Oficina | null, publicado: boolean, reduzir: boolean) {
     const mostrar = a ? !!d.visitasCampo && (a.concluido || a.revendo || a.campo) : publicado
     casa.visible = !!mostrar
     comida.visible = false
     for (const m of [...cascas, ...amigos]) m.visible = !!mostrar
     if (!mostrar) {
-      habitat({}, null, 0, 0)
+      habitat(null, null, 0, 0)
       return
     }
     entrou = true
@@ -88,7 +93,7 @@ export function criarRotina(id, grupo, obj) {
     const andar = Math.min(1, fase / 6)
     const f = andar * andar * (3 - 2 * andar)
     const lado = (d.abrigo - 1) * 3.5
-    const topo = 1.33 + (d.altura ?? 0) * 1.82
+    const topo = 1.33 + ('altura' in d ? d.altura : 0) * 1.82
     const falha = habitat(d, a, tempo, topo)
     const osc = reduzir ? 0 : Math.sin(tempo * 3.5)
     const pasto = etapa === 1,
@@ -109,7 +114,7 @@ export function criarRotina(id, grupo, obj) {
           : id === 16
             ? d.protecao
               ? 3.2
-              : (d.sombra - 1) * 3
+              : (('sombra' in d ? d.sombra : 1) - 1) * 3
             : id === 17
               ? 2.37
               : id === 15
@@ -234,19 +239,19 @@ export function criarRotina(id, grupo, obj) {
   rotina.restaurar = () => {
     if (!entrou) return
     animais.forEach((o, i) => {
-      o.position.copy(poses[i].p)
-      o.rotation.copy(poses[i].r)
+      o.position.copy(poses[i]!.p)
+      o.rotation.copy(poses[i]!.r)
     })
     entrou = false
   }
   return rotina
 }
-export function festa({ linha, botao, d, mudar }) {
-  for (const [k, nomes] of /** @type {const} */ ([
+export function festa({ linha, botao, d, mudar }: Painel<10>) {
+  for (const [k, nomes] of [
     ['plateia', ['Famílias', 'Amigos do bosque', 'Todos']],
     ['intervalo', ['3 s', '4 s', '6 s']],
     ['finale', ['Chuva de luz', 'Onda', 'Constelação']],
-  ])) {
+  ] as const) {
     linha(
       nomes.map((nome, i) =>
         botao(
@@ -262,7 +267,7 @@ export function festa({ linha, botao, d, mudar }) {
     )
   }
 }
-export function arquibancada(obj, bloco, marca) {
+export function arquibancada(obj: Ferramentas['obj'], bloco: Ferramentas['bloco'], marca: Marca) {
   const visitantes = ['capi', 'bunny', 'sheep', 'panda', 'deer', 'duck'].map((nome, j) => {
     const x = ((j % 3) - 1) * 2.5,
       z = j < 3 ? 5 : 7
@@ -270,7 +275,14 @@ export function arquibancada(obj, bloco, marca) {
     return obj(nome, x, 0.5, z, 1.65, Math.PI)
   })
   const luzes = Array.from({ length: 12 }, (_, i) => marca(0, 0, 0, i % 3, 0.55))
-  return (d, t, tocando, reduzir, ato, final) => {
+  return (
+    d: Molde<10>,
+    t: number,
+    tocando: boolean,
+    reduzir: boolean | undefined,
+    ato: number,
+    final: boolean,
+  ) => {
     visitantes.forEach((m, i) => {
       m.visible = d.plateia === 2 || Math.floor(i / 3) === d.plateia
       m.position.y =

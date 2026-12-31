@@ -41,11 +41,25 @@ export const cores = ['Azul', 'Dourada', 'Rosa']
 export const nomes = ['Esquerda', 'Centro', 'Direita']
 export const tem = (mascara: number, i: number) => !!(mascara & (1 << i))
 export type Plano = Record<string, number>
+export type Animal = 12 | 13 | 14 | 15 | 16 | 17
+function dadosDeCampo() {
+  return {
+    rotina: 0,
+    abrigo: 1,
+    visitasCampo: 0,
+    manejo: 0,
+    testesCampo: 0,
+    protecao: 0,
+  }
+}
 function modelo<I extends number, D extends Plano>(
   id: I,
   d: D,
-): I extends number ? { id: I; d: D } : never
+): I extends number
+  ? { id: I; d: I extends Animal ? D & ReturnType<typeof dadosDeCampo> : D }
+  : never
 function modelo(id: number, d: Plano) {
+  if (id >= 12 && id <= 17) Object.assign(d, dadosDeCampo())
   return { id, d }
 }
 function iniciar(id: number, faixa: Faixa, p?: Pecas | null) {
@@ -181,15 +195,6 @@ export function desenho(id: number, faixa: Faixa, p?: Pecas | null, salvo?: Plan
 function restaurar(id: number, faixa: Faixa, p?: Pecas | null, salvo?: Plano | null) {
   const projeto = iniciar(id, faixa, p)
   const d: Plano = projeto.d
-  if (id >= 12 && id <= 17)
-    Object.assign(d, {
-      rotina: 0,
-      abrigo: 1,
-      visitasCampo: 0,
-      manejo: 0,
-      testesCampo: 0,
-      protecao: 0,
-    })
   // Dados de uma versão futura não controlam índices de cenas antigas.
   if (salvo)
     for (const k of Object.keys(d)) {
@@ -371,6 +376,7 @@ interface Edicao {
   avancada?: boolean
   comparar?: boolean
   revendo?: boolean
+  ensaioCampo?: boolean
   campo?: boolean
   rastro?: Posicao[]
   inverterVento?: boolean

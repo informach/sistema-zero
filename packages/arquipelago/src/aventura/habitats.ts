@@ -1,8 +1,15 @@
+import type { Animal, Oficina, Projeto } from './autoria'
+import type { Objeto } from './contratos'
+import type { Painel } from './oficinas/painel'
+import type { Ferramentas } from './palcos/pecas'
+export type Investigacao = Pick<Painel<Animal>, 'id' | 'e' | 'd' | 'n' | 'botao' | 'linha'>
+export type Habitat = Projeto<Animal>['d']
+
 import { LAGO, onda } from './aguas'
 
 // O ensaio não apaga o último abrigo que funcionou. As três condições
 // podem ser comparadas sem esperar a hora do dia mudar.
-/** @type {[string,string[],string[],number,string][]} */ export const cuidadosDoBosque = [
+export const cuidadosDoBosque: [string, string[], string[], number, string][] = [
   [
     'Faça um berçário longe das ondas.',
     ['Juncos na curva', 'Ninho aberto', 'Juncos na enseada'],
@@ -79,8 +86,8 @@ const pistas = [
   'Sem cores, qual movimento indica que deu certo?',
   'Compare as três soluções. Depois mude a posição do abrigo e reveja o percurso.',
 ]
-export function investigar({ id, e, d, n, linha, botao }) {
-  const [pergunta, opcoes, resultados, alvo] = cuidadosDoBosque[id - 12]
+export function investigar({ id, e, d, n, linha, botao }: Investigacao) {
+  const [pergunta, opcoes, resultados, alvo] = cuidadosDoBosque[id - 12]!
   if (!e.campo) {
     linha(
       botao(
@@ -90,7 +97,7 @@ export function investigar({ id, e, d, n, linha, botao }) {
           e.campo = true
           e.rodar = true
           if (d.protecao) d.manejo = alvo
-          e.recado = pergunta + ' ' + pistas[n].replace('{alvo}', opcoes[alvo])
+          e.recado = pergunta + ' ' + pistas[n]!.replace('{alvo}', opcoes[alvo]!)
         },
         false,
         'leaf',
@@ -122,7 +129,7 @@ export function investigar({ id, e, d, n, linha, botao }) {
         e.tempo = 0
         e.rodar = true
         e.concluido = true
-        d.rotina = [0, 0, 0, 1, 1, 0][id - 12]
+        d.rotina = [0, 0, 0, 1, 1, 0][id - 12]!
         d.testesCampo |= 1 << d.manejo
         if (d.manejo === alvo) d.protecao = 1
         e.recado =
@@ -147,22 +154,22 @@ export function investigar({ id, e, d, n, linha, botao }) {
     ),
   )
 }
-export function flutuar(o, x, z, t) {
+export function flutuar(o: Objeto, x: number, z: number, t: number) {
   const v = z - 6.38
-  o.position.set(x, LAGO - o.parent.position.y - 0.08 + onda(x - 91, v - 737, t, true), v)
+  o.position.set(x, LAGO - o.parent!.position.y - 0.08 + onda(x - 91, v - 737, t, true), v)
 }
-export function montarHabitat(id, obj) {
+export function montarHabitat(id: number, obj: Ferramentas['obj']) {
   const j = id - 12,
-    alvo = cuidadosDoBosque[j][3]
+    alvo = cuidadosDoBosque[j]![3]
   const modelos = ['grass', 'cesto', 'leaf', 'bush', 'parasol', 'fence']
-  const partes = Array.from({ length: [7, 1, 3, 3, 1, 2][j] }, () =>
-    obj(modelos[j], 0, 0, 0, [1.17, 0.72, 1.62, 1.13, 2.86, 1][j]),
+  const partes = Array.from({ length: [7, 1, 3, 3, 1, 2][j]! }, () =>
+    obj(modelos[j]!, 0, 0, 0, [1.17, 0.72, 1.62, 1.13, 2.86, 1][j]!),
   )
-  const sinal = obj(['leaf', 'berry', 'grass', 'leaf', 'pink', 'leaf'][j], 0, 0, 0, 0.48)
-  return (d, a, t, topo) => {
+  const sinal = obj(['leaf', 'berry', 'grass', 'leaf', 'pink', 'leaf'][j]!, 0, 0, 0, 0.48)
+  return (d: Habitat | null, a: Oficina | null, t: number, topo: number) => {
     const ensaio = !!a?.campo,
-      ativo = ensaio || !!d.protecao
-    const v = ensaio ? d.manejo : alvo
+      ativo = ensaio || !!d?.protecao
+    const v = ensaio && d ? d.manejo : alvo
     const falha = ensaio && a.ensaioCampo && v !== alvo
     sinal.visible = ativo
     const x = (v - 1) * 3.2
@@ -174,12 +181,12 @@ export function montarHabitat(id, obj) {
           o.visible = v !== 1
           o.position.set(
             x + Math.sin(i) * 1.1,
-            LAGO - o.parent.position.y - 0.27,
+            LAGO - o.parent!.position.y - 0.27,
             -5.65 + Math.cos(i) * 0.55,
           )
           break
         case 13:
-          o.position.set([-3.7, 0, 4.7][v], v === 2 ? 0.08 : topo, v === 0 ? 0.76 : 0.15)
+          o.position.set([-3.7, 0, 4.7][v]!, v === 2 ? 0.08 : topo, v === 0 ? 0.76 : 0.15)
           break
         case 14:
           o.visible = v === 1 || i === v
@@ -199,7 +206,7 @@ export function montarHabitat(id, obj) {
       }
     })
     if (!ativo) return false
-    sinal.position.copy(partes[v % partes.length].position)
+    sinal.position.copy(partes[v % partes.length]!.position)
     sinal.position.y += id === 13 ? 0.58 : 0.26
     if (id === 13 && v === 2) sinal.position.y = 0.2 + topo * (1 - (t % 2) * 0.5)
     if (id === 16) sinal.position.set(x + 0.93, 0.03, 0.65)

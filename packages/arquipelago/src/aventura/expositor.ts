@@ -1,3 +1,18 @@
+import type { CriacaoQueCabe } from '@sistemazero/arquipelago-contracts'
+import type { AparenciaNoMundo } from '../mundo/carregar-aparencia'
+import type { Oficina } from './autoria'
+import type { Objeto, Terreno } from './contratos'
+import type { Controles } from './oficinas/controles'
+import type { PerfilAventura } from './sessao'
+
+type Obra = Oficina & {
+  passo?: number
+  pecas?: import('./expedicoes').Pecas
+  arte?: string | null
+  mais?: boolean
+  mudou?: boolean
+}
+
 import { CATALOGO_DE_OBJETOS, CriacaoQueCabeSchema } from '@sistemazero/arquipelago-contracts'
 import { Group, Mesh, MeshBasicMaterial, PlaneGeometry } from 'three'
 import { carregarAparencia } from '../mundo/carregar-aparencia'
@@ -5,19 +20,24 @@ import { amostra } from './bolha.json'
 
 // O cartaz reutiliza a tela 4:3 do fliperama. A consulta é sempre da plataforma
 // do perfil ativo. Nunca aceitar uma URL no salvamento ou gravar os bytes nele.
-export function expositor(scene, land, perfil, atualizar) {
+export function expositor(
+  scene: Objeto,
+  land: Terreno,
+  perfil: PerfilAventura,
+  atualizar: () => void,
+) {
   const molde = CATALOGO_DE_OBJETOS.fliperama.molde
   const tela = new Mesh(new PlaneGeometry(0.8, 0.6), new MeshBasicMaterial())
   tela.name = 'tela'
   const espaco = new Group()
   espaco.position.set(65, land(65, 31) + 7, 31)
   scene.add(espaco)
-  let lista = null,
+  let lista: CriacaoQueCabe[] | null = null,
     carregando = false,
     geracao = 0,
-    recurso = null,
-    som = null,
-    bolha = null
+    recurso: AparenciaNoMundo | null = null,
+    som: AudioContext | null = null,
+    bolha: AudioBuffer | null = null
   const sinal = perfil.signal
   function retirar() {
     lista = null
@@ -41,7 +61,7 @@ export function expositor(scene, land, perfil, atualizar) {
     },
     { once: true },
   )
-  async function mostrar(e) {
+  async function mostrar(e: Obra) {
     removerObra()
     if (!e.arte || !perfil.lerAparencia) return
     const vez = geracao
@@ -63,7 +83,8 @@ export function expositor(scene, land, perfil, atualizar) {
     espaco.add(suporte)
     atualizar()
   }
-  async function listar(e) {
+  async function listar(e: Obra) {
+    if (!perfil.listarCriacoesQueCabem) return
     if (carregando) return
     const vez = geracao
     lista = null
@@ -86,7 +107,7 @@ export function expositor(scene, land, perfil, atualizar) {
       }
     }
   }
-  function tocar(e) {
+  function tocar(e: Extract<Obra, { id: 10 }>) {
     if (!e.d.efeito || sinal.aborted || !window.AudioContext) return
     // Bolha do Sonora, exportada pelo motor oficial, mono de 11.025 Hz.
     try {
@@ -107,7 +128,11 @@ export function expositor(scene, land, perfil, atualizar) {
       /* O ensaio também funciona em silêncio. */
     }
   }
-  function botoes(e, linha, botao) {
+  function botoes(
+    e: Extract<Obra, { id: 10 }>,
+    linha: Controles['linha'],
+    botao: Controles['botao'],
+  ) {
     if (!e.mais || e.visitante) return
     linha(
       perfil.listarCriacoesQueCabem &&
@@ -145,7 +170,7 @@ export function expositor(scene, land, perfil, atualizar) {
             (item.ferramenta === 'pinta' ? 'Pinta · ' : 'Molda · ') +
               item.nome
                 .slice(0, 36)
-                .replace(/[&<>]/g, (s) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[s]),
+                .replace(/[&<>]/g, (s) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[s]!),
             () => {
               e.arte = item.id
               e.mudou = true
