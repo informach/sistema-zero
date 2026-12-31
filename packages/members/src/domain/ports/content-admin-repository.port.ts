@@ -89,6 +89,7 @@ export interface CourseFields {
    * Vídeo antes da atividade. `null` = "não informado": no CREATE vira `false` (padrão
    * DESLIGADO); no UPDATE **preserva a atual** (mesma régua do `sequentialLock`).
    */
+  courseTools?: import('@sistemazero/core/course-tools').ToolConfig | null
   videoBeforeActivity: boolean | null
   /**
    * Carga horária em horas inteiras (1 a 200). `null` = "não informado": no CREATE vira `1`

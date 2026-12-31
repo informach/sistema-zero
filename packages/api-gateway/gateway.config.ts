@@ -3983,6 +3983,27 @@ const config: GatewayConfigInput = {
     },
     // O próximo passo do adulto num curso (redesenho do Família pelo perfil Realizador, 12/12/2026).
     {
+      id: 'members-course-tools-get',
+      methods: ['GET'],
+      pathPattern: '/members/courses/:slug/tools',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-course-tools-put',
+      methods: ['PUT'],
+      pathPattern: '/members/courses/:slug/tools',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 4096,
+    },
+    {
       id: 'members-course-next-step-get',
       methods: ['GET'],
       pathPattern: '/members/courses/:slug/next-step',

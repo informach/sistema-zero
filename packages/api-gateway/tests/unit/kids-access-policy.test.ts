@@ -440,3 +440,8 @@ test('Marco B (B3): o "Para fazer" de casa lê só as atividades da escola da pr
   ])
     expect([outro, kidsMayAccess(student, outro, 'GET', 'crianca')]).toEqual([outro, false])
 })
+
+test('fichas do curso são exclusivas da conta adulta', () => {
+  for (const method of ['GET', 'PUT'])
+    expect(kidsMayAccess(student, '/members/courses/teste/tools', method, 'crianca')).toBe(false)
+})

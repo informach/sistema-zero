@@ -1,3 +1,4 @@
+import { infos } from '@sistemazero/core/course-tools'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
   CENA_DEEDS,
@@ -696,6 +697,7 @@ export const InteractiveBlockSchema = t.Object({
       setup: t.Optional(SceneSetupSchema),
       pilha: t.Optional(ScenePilhaSchema),
     }),
+    t.Object({ type: t.Literal('platform'), readyId: t.String({ minLength: 1, maxLength: 60 }) }),
     t.Object({ type: t.Literal('html'), html: t.String({ minLength: 1, maxLength: 500000 }) }),
     t.Object({
       type: t.Literal('project-play'),
@@ -780,6 +782,9 @@ export const InteractiveBlockSchema = t.Object({
    * gravação inteira falharia. Quem confere que ela só aparece onde tem efeito (experimentação de
    * cena, sem pergunta escrita no bloco) é o `isInteractiveBlock` do core, na publicação.
    */
+  collects: t.Optional(
+    t.Array(t.Union(infos.map((info) => t.Literal(info))), { maxItems: 5, uniqueItems: true }),
+  ),
   semPerguntaFinal: t.Optional(t.Literal(true)),
 })
 /** O que aconteceu na partida da Cena Viva; os limites finos são do core (`isCenaVivaResultRule`). */

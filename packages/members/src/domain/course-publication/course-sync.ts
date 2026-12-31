@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { remapTools } from '@sistemazero/core/course-tools'
 import { type LessonDraftDocument, remapStudioExampleContent } from '@sistemazero/core/learning'
 import { withoutCoursePedagogicalClassifications } from '@sistemazero/core/learning-difficulty'
 import type { Course, Lesson, Module } from '../course/course'
@@ -412,6 +413,9 @@ export function planCourseSync(snapshot: Snapshot, media?: MediaProof) {
   metadata.contentMirror = maps
   const course: CourseRow = {
     ...withoutLegacyPosition(source.course),
+    ...(source.course.courseTools
+      ? { courseTools: remapTools(source.course.courseTools, (id) => maps.lessons[id]) }
+      : {}),
     id: targetId,
     slug: target.course.slug,
     audience: operation === 'promote-kids' ? 'kids' : 'adult',

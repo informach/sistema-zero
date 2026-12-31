@@ -481,6 +481,7 @@ export interface CourseView {
    * A atividade de cada seção com vídeo abre só depois que o aluno assiste ao vídeo uma vez.
    * Opcional: members mais antigo que o painel não manda o campo.
    */
+  courseTools?: import('@sistemazero/core/course-tools').ToolConfig | null
   videoBeforeActivity?: boolean
   /** Carga horária do certificado, em horas inteiras (opcional: members anterior não manda). */
   workloadHours?: number

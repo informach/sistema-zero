@@ -100,6 +100,7 @@ export interface Course {
    * Vídeo antes da atividade: nas seções com vídeo e atividade, a atividade abre depois que
    * o aluno assiste ao vídeo uma vez. Default DESLIGADO; a autora liga por curso no admin.
    */
+  courseTools?: import('@sistemazero/core/course-tools').ToolConfig | null
   videoBeforeActivity: boolean
   /**
    * Carga horária do curso, em HORAS inteiras (1 a 200; padrão 1). Sai no certificado (linha da
