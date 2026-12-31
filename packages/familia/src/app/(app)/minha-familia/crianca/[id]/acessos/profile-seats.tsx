@@ -14,6 +14,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { useTrialSeat } from '@/components/familia/home/trial-source'
 import { apiGet, apiSend } from '@/lib/api'
 import { readAllocations } from '@/lib/kids-seats'
+import { assinaturaDaFamilia } from '@/lib/vagas-do-pacote'
 import { PRIMARY_ACTION, SECONDARY_ACTION } from '../../../_components/parent-actions'
 import { ParentShell } from '../../../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../../../_components/parent-ui'
@@ -160,7 +161,7 @@ export function ProfileSeats({
       setMessage(
         command.kind === 'allocate'
           ? 'Acesso confirmado. Atualizando a lista.'
-          : 'Vaga liberada. O trabalho da criança foi preservado.',
+          : 'Acesso retirado. O perfil e as criações continuam guardados.',
       )
       setRevision((value) => value + 1)
     } catch (error) {
@@ -298,7 +299,11 @@ export function ProfileSeats({
                 <h3 className="font-bold">
                   {item.source.kind === 'manual' && item.source.id === trialId
                     ? '7 dias gratuitos'
-                    : SOURCE_NAMES[item.source.kind]}{' '}
+                    : assinaturaDaFamilia(
+                          sources.find((s) => keyOf(s.source) === keyOf(item.source)),
+                        )
+                      ? 'Assinatura da família'
+                      : SOURCE_NAMES[item.source.kind]}{' '}
                 </h3>
                 {confirmation === item.id ? (
                   <>
@@ -377,7 +382,9 @@ export function ProfileSeats({
                       <span className="font-bold">
                         {item.source.kind === 'manual' && item.source.id === trialId
                           ? '7 dias gratuitos'
-                          : SOURCE_NAMES[item.source.kind]}{' '}
+                          : assinaturaDaFamilia(item)
+                            ? 'Assinatura da família'
+                            : SOURCE_NAMES[item.source.kind]}{' '}
                         {sources.length > 1 ? '· opção ' + (index + 1) : null}
                       </span>
                       <span>

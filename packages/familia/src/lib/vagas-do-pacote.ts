@@ -1,6 +1,13 @@
 import type { FamilyProfileSourceView } from '@sistemazero/core/profile-admission'
 export type VagasDoPacote = { kind: 'pacote'; limite: number; usadas: number; fim: string | null }
 
+export function assinaturaDaFamilia(item?: FamilyProfileSourceView) {
+  return (
+    item?.source.kind === 'purchase' &&
+    item.resources.some((r) => r.kind === 'digital_catalog' && r.audience === 'family')
+  )
+}
+
 /** Apenas o pacote da casa. Bolsa, escola e compras com prazos distintos
  * continuam selecionáveis na etapa de escolha da vaga, sem misturar saldos. */
 export function resumirVagas(
@@ -10,13 +17,7 @@ export function resumirVagas(
   const vigentes = fontes.filter((item) => !item.endsAt || Date.parse(item.endsAt) > agora)
   if (!vigentes.length) return null
   const [item] = vigentes
-  if (
-    !item ||
-    vigentes.length !== 1 ||
-    item.source.kind !== 'purchase' ||
-    !item.resources.some((r) => r.kind === 'digital_catalog' && r.audience === 'family')
-  )
-    return { kind: 'cadastro' }
+  if (!item || vigentes.length !== 1 || !assinaturaDaFamilia(item)) return { kind: 'cadastro' }
   return { kind: 'pacote', limite: item.profileCapacity, usadas: item.allocated, fim: item.endsAt }
 }
 export function pacoteLotado(vagas: VagasDoPacote) {
