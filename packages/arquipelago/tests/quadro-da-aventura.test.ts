@@ -378,7 +378,8 @@ test('sem cena, guarda o solo seco arredondado uma vez e ignora água, obra e to
   mov.yaw = -0.62
   for (let i = 1; i <= 900; i++) tick((i * 1000) / 60)
   expect(estado.posicoes).toBe(2)
-  expect(gravacoes).toEqual([[-4.81, 46.41, -0.62]])
+  const esperada: [number, number, number] = [-4.81, 46.41, -0.62]
+  expect(gravacoes).toEqual([esperada])
   user.x = -6
   mov.molhado = true
   remember()
@@ -392,7 +393,7 @@ test('sem cena, guarda o solo seco arredondado uma vez e ignora água, obra e to
   expect(
     restaurarProgresso({ faixa: 'faisca', estado: g }, { ...LOTE_DA_CASA_GRANDE, ocupadas: [] })
       .pos,
-  ).toEqual(gravacoes[0])
+  ).toEqual(esperada)
 })
 
 test('alvos usam as âncoras do pomar, o inventário e a altura de embarque, sem malhas', () => {
