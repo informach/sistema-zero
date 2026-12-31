@@ -4,6 +4,7 @@ import {
   causalIndexCursor,
   ownCreationIndex,
 } from '../src/lib/own-creation-index'
+import { retryCreationList } from '../src/lib/retry-creation-list'
 
 test('a fonte canônica substitui os metadados antigos, mesmo se eles ainda existirem', async () => {
   const native = mock(async () => ({
@@ -165,4 +166,25 @@ test('adotar protocolo causal no meio da lista comum reinicia os itens', async (
     { pinta: true, hadCursor: true, cursor: causalIndexCursor('cursor-comum-anterior'), causal },
   )
   expect((result.body as { restarted: boolean }).restarted).toBe(true)
+})
+
+test('a lista se recupera de uma interrupção sem repetir recusas, migrações ou respostas inválidas', async () => {
+  const temporary = { status: 503, body: { error: { code: 'SERVICE_UNAVAILABLE' } } }
+  const page = { status: 200, body: { items: [] } }
+  let calls = 0
+  expect(await retryCreationList(async () => (++calls === 1 ? temporary : page))).toEqual(page)
+  expect(calls).toBe(2)
+  for (const result of [
+    page,
+    { status: 503, body: null },
+    { status: 503, body: { error: { code: 'CREATION_SOURCE_MIGRATING' } } },
+    ...[401, 403, 404, 409, 429].map((status) => ({ status, body: null })),
+  ]) {
+    const read = mock(async () => result)
+    expect(await retryCreationList(read)).toBe(result)
+    expect(read).toHaveBeenCalledTimes(1)
+  }
+  const down = mock(async () => temporary)
+  expect(await retryCreationList(down)).toEqual(temporary)
+  expect(down).toHaveBeenCalledTimes(2)
 })
