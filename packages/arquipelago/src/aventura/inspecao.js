@@ -1,12 +1,13 @@
 import * as T from 'three'
+import { amostras, distribuicao } from '../engine/medidas'
 import { acompanhar, referencia } from './diagnostico/cenario'
-import { amostras, distribuicao } from './diagnostico/medidas'
 import { registrarPose } from './diagnostico/poses'
 import { sementes } from './ilhas/sementes'
 
 // Coleta por adesão. O arquivo fica no aparelho e contém só comandos e coordenadas.
 export function inspecao({
   origemCarga,
+  meta,
   batch,
   solids,
   visibilidade,
@@ -97,6 +98,7 @@ export function inspecao({
     registros = amostras(3600),
     custos = amostras(1800)
   const quadros = distribuicao(),
+    custosFisica = distribuicao(),
     apresentados = distribuicao()
   let anterior,
     esperas = 0,
@@ -158,7 +160,10 @@ export function inspecao({
             primeiraEntrada,
             esperas,
             motor: { three: T.REVISION, rapier: '0.19.2' },
+            meta,
             quadros: quadros.resumo(),
+            fisicaMs: custosFisica.resumo(),
+            corteMs: sim.segundosCortados * 1000,
             apresentados: apresentados.resumo(),
             descartados: sim.perdidos,
             recursos: {
@@ -235,8 +240,12 @@ export function inspecao({
       base = performance.now()
       fisica = 0
     },
-    passo(ms, u, v, io, joy, salto, yaw, apoio, modoAtual) {
-      fisica += performance.now() - ms
+    medirFisica(inicio) {
+      const ms = performance.now() - inicio
+      fisica += ms
+      custosFisica.adicionar(ms)
+    },
+    passo(u, v, io, joy, salto, yaw, apoio, modoAtual) {
       contatos.length = 0
       const formas = []
       for (let i = 0; i < controller.numComputedCollisions(); i++) {

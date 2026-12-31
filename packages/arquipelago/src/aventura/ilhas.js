@@ -1,5 +1,6 @@
 import R from '@dimforge/rapier3d-compat'
 import * as T from 'three'
+import { perfilDoAparelho } from '../sistemas/qualidade'
 import {
   centroDoRio,
   dentroDaBoia,
@@ -21,6 +22,7 @@ import { efeitosLocais } from './apresentacao/audio'
 import { enquadrar } from './apresentacao/camera'
 import { atoresDaMissao } from './apresentacao/capi'
 import { instancias, lotesDeInstancias } from './apresentacao/instancias'
+import { marcadores } from './apresentacao/marcadores'
 import { poseDoAvatar } from './apresentacao/pose'
 import { criarRenderizador, observarContexto } from './apresentacao/renderizador'
 import { controleVisual, perfisGraficos as perfis } from './apresentacao/resolucao'
@@ -185,9 +187,9 @@ export async function montarIlhas(el, perfil) {
       pulo = mov.tapJump
     const antes = mov.molhado
     physics(dt)
+    painel?.medirFisica(inicio)
     efeitos.tocar(hypot(user.x - x, user.z - z), mov.onGround, mov.molhado, antes !== mov.molhado)
     painel?.passo(
-      inicio,
       user,
       mov.velocity,
       io,
@@ -418,6 +420,12 @@ export async function montarIlhas(el, perfil) {
   let painel,
     perdido = false,
     qualidade = 1
+  const { meta } = perfilDoAparelho({
+    toque: matchMedia('(pointer: coarse)').matches,
+    userAgent: navigator.userAgent,
+    nucleos: navigator.hardwareConcurrency,
+  })
+  const marcacao = marcadores($, land)
   const perfilGrafico = () => perfis[qualidade] ?? perfis[1]
   const limite = () =>
     min(
@@ -824,7 +832,7 @@ export async function montarIlhas(el, perfil) {
       !mov.goal &&
       !joy[0] &&
       !joy[1] &&
-      !Object.keys(io).length &&
+      !entradas.mantida &&
       time - ultimaAcao > 45
     )
       return
@@ -2043,7 +2051,7 @@ export async function montarIlhas(el, perfil) {
       if (id === 'qualidade') {
         qualidade = (qualidade + 1) % perfis.length
         renderer.setPixelRatio(limite())
-        ajustar = controleVisual(qualidade)
+        ajustar = controleVisual(qualidade, meta)
         resize()
         modal('help')
         return
@@ -2763,6 +2771,7 @@ export async function montarIlhas(el, perfil) {
     loadProfile()
     resize()
     painel = inspecao({
+      meta,
       origemCarga,
       batch,
       solids,
@@ -2793,7 +2802,7 @@ export async function montarIlhas(el, perfil) {
     camDirty = true
     container.style.setProperty('--dh', $('#dial').offsetHeight + 'px')
   }
-  let ajustar = controleVisual(qualidade)
+  let ajustar = controleVisual(qualidade, meta)
   let lastShadow = 0,
     lastPaint = 0,
     snapshot = null
@@ -2807,7 +2816,8 @@ export async function montarIlhas(el, perfil) {
     time += dt
     if (!perfil.somenteLeitura) atualizarCuidados(dt)
 
-    if (ride?.type === 'sail')
+    if (ride?.type === 'sail') {
+      const inicio = painel ? performance.now() : 0
       canoa.simular({
         u: user,
         ride,
@@ -2818,6 +2828,8 @@ export async function montarIlhas(el, perfil) {
         joy: [joy[0] + controle.x, joy[1] + controle.z],
         aviso: toast,
       })
+      painel?.medirFisica(inicio)
+    }
     if (modos[modoAtual()].andar) integrar(dt)
     projetos.simular(user, dt, mov.onGround)
     simularMissao()
@@ -2871,7 +2883,7 @@ export async function montarIlhas(el, perfil) {
       mov.goal ||
       mov.salto ||
       entradas.pendente ||
-      Object.keys(io).length ||
+      entradas.mantida ||
       mov.tapJump ||
       time - mov.trocaAgua < 0.6 ||
       (!mov.onGround && !mov.nadando) ||
@@ -2917,7 +2929,7 @@ export async function montarIlhas(el, perfil) {
       return
     }
     if ((moving || ride || running || mov.nadando) && !editor.editing && !snapshot && dt) {
-      const escala = ajustar.atualizar(dt, renderer.getPixelRatio(), limite())
+      const escala = ajustar.atualizar(sim.intervalo, renderer.getPixelRatio(), limite())
       if (escala !== renderer.getPixelRatio()) {
         renderer.setPixelRatio(escala)
         resize()
@@ -2986,8 +2998,7 @@ export async function montarIlhas(el, perfil) {
     )
     const i = island(),
       inHome = buildings[i].plan.dentro.has(A.chaveDaCelula(A.celulaEm(u.x - lotX, u.z - lotZ(i))))
-    const compass = $('#finder')
-    compass.hidden = true
+    let rumoBau, distanciaBau
     if (
       hunting &&
       !editor.editing &&
@@ -3012,11 +3023,11 @@ export async function montarIlhas(el, perfil) {
         hunting = false
         toast('Você já encontrou todos os baús desta ilha!')
       } else {
-        compass.hidden = false
-        compass.firstChild.style.transform = 'rotate(' + heading + 'rad)'
-        compass.lastChild.textContent = 'Baú · ' + Math.round(dst) + ' m'
+        rumoBau = heading
+        distanciaBau = dst
       }
     }
+    marcacao.bussola(rumoBau, distanciaBau)
     if (beacon) beacon.visible = !!mov.goal && !mission && !ride && !editor.editing
     const dentroCastelo = !ride && u.x > 96 && u.x < 128 && u.z < -87 && u.z > -117
     parque.mostrar(
@@ -3202,38 +3213,18 @@ export async function montarIlhas(el, perfil) {
     cam.updateMatrixWorld()
     sky.position.copy(visibleCam.position)
 
-    const indicador = $('#passageiro')
-    indicador.hidden = !fixa
-    if (!indicador.hidden) {
-      const pt = hero.position
-        .clone()
-        .add(new V(0, 1.7, 0))
-        .project(cam)
-      const abaixo = ((1 - pt.y) * alturaDaCena) / 2 < 109
-      indicador.classList.toggle('abaixo', abaixo)
-      if (abaixo) pt.copy(hero.position).project(cam)
-      indicador.style.left = (pt.x + 1) * 50 + '%'
-      indicador.style.top = (1 - pt.y) * 50 + '%'
-    }
-    const pin = $('#pin')
-    pin.hidden = true
-    if (
+    marcacao.passageiro(!!fixa, hero.position, cam, alturaDaCena)
+    marcacao.destino(
       !mission &&
-      !editor.editing &&
-      !ride &&
-      !quiet &&
-      !localAtual &&
-      g.phase < 2 &&
-      atSite !== '0:1' &&
-      nearToken < 0
-    ) {
-      const pt = new V(10, land(10, 26) + 3.8, 26).project(cam)
-      if (pt.z < 1 && abs(pt.x) < 0.96 && abs(pt.y) < 0.76) {
-        pin.hidden = false
-        pin.style.left = (pt.x + 1) * 50 + '%'
-        pin.style.top = (1 - pt.y) * 50 + '%'
-      }
-    }
+        !editor.editing &&
+        !ride &&
+        !quiet &&
+        !localAtual &&
+        g.phase < 2 &&
+        atSite !== '0:1' &&
+        nearToken < 0,
+      cam,
+    )
     if (
       camDirty ||
       visibilidade.distancia(user) > 1.6 ||

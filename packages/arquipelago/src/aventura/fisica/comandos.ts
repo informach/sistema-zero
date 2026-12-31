@@ -29,6 +29,10 @@ export function teclado() {
       return true
     },
     limpar,
+    get mantida() {
+      for (const tecla of teclas) if (estado[tecla]) return true
+      return false
+    },
     get pendente() {
       return fila.length > 0
     },

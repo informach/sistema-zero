@@ -1,5 +1,5 @@
 import type { Camera, InstancedMesh, Material, Matrix4 } from 'three'
-import { amostras } from './medidas'
+import { amostras } from '../../engine/medidas'
 
 interface Item {
   id: string

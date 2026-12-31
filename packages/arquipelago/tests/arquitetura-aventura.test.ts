@@ -5,7 +5,6 @@ import R from '@dimforge/rapier3d-compat'
 import { estadoDeNado } from '../src/aventura/aguas'
 import { controleResolucao } from '../src/aventura/apresentacao/resolucao'
 import { agrupar } from '../src/aventura/apresentacao/setores'
-import { amostras, distribuicao } from '../src/aventura/diagnostico/medidas'
 import { FIM_ESCADA, passosEscada, percorrerEscorregador } from '../src/aventura/escorregador'
 import { propostas } from '../src/aventura/faixas'
 import { camada, grupo } from '../src/aventura/fisica/camadas'
@@ -20,6 +19,7 @@ import {
 import { atracoes, visitas } from '../src/aventura/passeios'
 import { decodificar, preparar } from '../src/aventura/recursos/decodificar'
 import { relogio } from '../src/aventura/simulacao'
+import { amostras, distribuicao } from '../src/engine/medidas'
 
 const pasta = join(import.meta.dir, '../src/aventura')
 test('dependências locais sem ciclos, domínio sem renderizador, passo de Rapier centralizado', () => {

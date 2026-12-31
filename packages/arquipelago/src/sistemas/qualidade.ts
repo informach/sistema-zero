@@ -1,3 +1,4 @@
+import { orcamentoMs } from '../engine/orcamento'
 /** Só desenho. Nenhum destes números participa do passo ou do movimento da física. */
 export type NivelDeQualidade = 'completo' | 'medio' | 'leve'
 export type PreferenciaDeQualidade = 'automatica' | 'leve' | 'completa'
@@ -60,7 +61,7 @@ export function observarQuadro(e: AmostraDeQualidade, ms: number): AmostraDeQual
   const novo = { ...e, tempo: e.tempo + ms, quadros: e.quadros + 1, desdeTroca: e.desdeTroca + ms }
   if (novo.tempo < 2000) return novo
   const media = novo.tempo / novo.quadros
-  const orcamento = 1000 / e.meta
+  const orcamento = orcamentoMs(e.meta)
   novo.ruins = media > orcamento * 1.2 ? e.ruins + 1 : 0
   novo.boas = media <= orcamento * 1.05 ? e.boas + 1 : 0
   novo.tempo = 0
