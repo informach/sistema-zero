@@ -10,6 +10,7 @@ import {
   Plus,
   RotateCcw,
   Trash2,
+  Volume2,
 } from 'lucide-react'
 import { useState } from 'react'
 import { Arte, Espaco } from './arte'
@@ -63,7 +64,19 @@ function Onda({ p, n }) {
 }
 
 /** O som que a criança escolhe agora: o instrumento, os sons para experimentar ou o efeito. */
-export function Sons({ p, faixa, canal, editar, ouvir, fx, audio, resumo, baixarEfeito }) {
+export function Sons({
+  p,
+  faixa,
+  canal,
+  editar,
+  ouvir,
+  fx,
+  audio,
+  resumo,
+  flash,
+  destacar,
+  baixarEfeito,
+}) {
   const sequencia = SONORA[p.band].sequencia > 0
   // Do Arquiteto em diante o Ouvir sai da tela.
   const comOuvir = !desde(faixa, 'arquiteto')
@@ -96,8 +109,17 @@ export function Sons({ p, faixa, canal, editar, ouvir, fx, audio, resumo, baixar
     const nomes = canal === 1 ? tambores : efeitos
     return (
       <Cartao
-        titulo={sequencia ? 'Ouça antes de usar' : 'Toque os sons'}
-        frases={comOuvir ? nomes : null}
+        titulo={
+          sequencia ? (
+            <span className="ouca">
+              <Volume2 />
+              Só ouvir
+            </span>
+          ) : (
+            'Toque os sons'
+          )
+        }
+        frases={null}
       >
         <div className="son-escolhas">
           {nomes.map((nome, i) => {
@@ -108,7 +130,11 @@ export function Sons({ p, faixa, canal, editar, ouvir, fx, audio, resumo, baixar
                 key={nome}
                 className="son-ficha"
                 aria-label={`Experimentar ${nome}`}
-                onClick={() => ouvir(canal, i)}
+                data-flash={flash === i || undefined}
+                onClick={() => {
+                  ouvir(canal, i)
+                  destacar(i)
+                }}
               >
                 <span className="son-bolinha" style={{ '--cor': corDoSom(sequencia, i) }}>
                   <Icone aria-hidden="true" />
@@ -132,6 +158,10 @@ export function Sons({ p, faixa, canal, editar, ouvir, fx, audio, resumo, baixar
         </div>
         <Onda p={p} n={fx} />
         <Regua rotulo="Altura" valor={efeito.altura} min={-12} max={12} onMudar={mudar('altura')} />
+        <div className="polos">
+          <span>Grave</span>
+          <span>Agudo</span>
+        </div>
         <Regua
           rotulo="Duração"
           valor={efeito.dur}
@@ -141,10 +171,25 @@ export function Sons({ p, faixa, canal, editar, ouvir, fx, audio, resumo, baixar
           diz={`${efeito.dur}%`}
           onMudar={mudar('dur')}
         />
+        <div className="polos">
+          <span>Curto</span>
+          <span>Longo</span>
+        </div>
         <Regua rotulo="Eco" valor={efeito.eco} diz={`${efeito.eco}%`} onMudar={mudar('eco')} />
+        <p className="usos">O ajuste vale para todos os sons de {efeitos[fx]} nesta música.</p>
+        <Botao
+          papel="outro"
+          cheio
+          icone={Play}
+          onClick={() =>
+            audio.nota({ ...p, fx: p.fx.with(fx, { altura: 0, dur: 100, eco: 0 }) }, 2, fx)
+          }
+        >
+          Ouvir original
+        </Botao>
         <div className="son-dupla">
           <Botao papel="outro" cheio icone={Play} onClick={() => ouvir(2, fx)}>
-            Ouvir
+            Meu ajuste
           </Botao>
           <BotaoDeDesenho
             icone={RotateCcw}

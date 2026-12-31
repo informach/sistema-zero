@@ -663,7 +663,10 @@ for (const faixa of ['explorador', 'construtor'] as const) {
       expect(lista.querySelectorAll('li')).toHaveLength(3)
       expect(lista.querySelector('button')).toBeNull()
     } else {
-      await view.findByText(/Seu presente permite ver e jogar os projetos/)
+      await view.findByText(
+        'Você pode ver e jogar os projetos. Os comentários e as reações estão desativados para este perfil.',
+      )
+      expect(view.queryByRole('group', { name: 'Reações' })).toBeNull()
     }
     expect(view.getByRole('link', { name: 'Jogar' })).toBeTruthy()
     expect(view.queryByRole('textbox') === null).toBe(true)

@@ -2,6 +2,12 @@
 
 [Fundamentação e protocolo de avaliação](../../../aulas-interativas/pais/transformando-o-vilao-em-aliado/pesquisa.md) · [Curso local](../../../aulas-interativas/pais/transformando-o-vilao-em-aliado/index.html#plano) · [Onde, quando e como usar cada ferramenta](FERRAMENTAS.md)
 
+## O que muda com a proposta
+
+**O plano é só ferramenta** (decisão de 31/12/2026). Ele sai das aulas, fica na página do curso e continua depois que o curso acaba. A pessoa responde às cinco perguntas na própria ferramenta, com o que já disse nas aulas 1, 2 e 3 preenchido. A atividade da aula 10 passa a ser “Antes de ir”. As telas estão na [proposta](../../../propostas/vilao-em-aliado-2026-12-30/README.md).
+
+O texto abaixo descreve **o que existe hoje**: um registro em cada aula e o plano dentro da aula 10. Os manifestos só mudam quando a ferramenta estiver programada. Até lá, não publicar esta edição, porque a fala já manda abrir o plano na página do curso.
+
 ## Decisões de implementação
 
 Cada manifesto traz um registro opcional `plano-aN`. Na segunda aula, a prática de identificação continua no fim da primeira parte e o registro aparece depois da parte sobre raciocínio. Na décima, o plano vem antes do ensaio opcional. Os critérios de conclusão de vídeo e certificado permanecem independentes.

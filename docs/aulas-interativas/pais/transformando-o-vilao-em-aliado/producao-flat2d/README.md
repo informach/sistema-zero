@@ -37,11 +37,16 @@ Para chamar uma prática, gravar apenas um convite direto. As instruções sobre
 
 ## Referências e exemplo da plataforma
 
-Na aula 5, o trem dos carimbos entra só no vídeo 3, na rodada com três vagões. Mostrar o plano com duas voltas, o vagão que ficou vazio, a dica aberta e o trem completo. O jogo de completar quantidades, com as sete estrelas e os dez espaços, fica só na atividade Criar um jogo.
+Na aula 5, o trem dos carimbos entra só no vídeo 3, na rodada com três vagões. Mostrar o plano com duas voltas, o vagão que ficou vazio, a dica aberta e o trem completo. O jogo de completar quantidades, com as sete estrelas e os dez espaços, não aparece nos vídeos.
 
 O vídeo 4 da aula 5 mostra três jogos montados de verdade no Estúdio, com blocos do Jogo de Treino que todo adulto recebe no começo. São o avião de carga, com a regra secreta das caixas, o robô com o tesouro e a corrida da Nina. O avião do primeiro jogo é o desenho do Dedé. A marca do Sistema Zero Família abre a demonstração e fica pequena num canto, como a do Kids nas outras aulas. A Helena diz só “Existem lugares em que você mesmo monta o jogo. Olha esse aqui.” Não dizer o nome nem de quem é, não falar de assinatura, preço ou acesso e não citar código. Esse lugar aparece só nesta aula. Se os blocos ou as telas mudarem, montar os três jogos de novo e refazer as fotos `treino-*`.
 
-**Antes de publicar o vídeo 4:** a atividade Criar um jogo precisa estar funcionando no aplicativo, porque a Helena diz que dá pra montar um bem simples aqui no curso. O Estúdio da Família também precisa estar no ar com o pacote do Jogo de Treino.
+**Cenas que só dá pra gravar com as ferramentas prontas no aplicativo.** Elas mostram a tela real:
+
+- Aula 5, vídeo 4, “Por onde eu começo?”: a página do curso com o “Criar um jogo” em cima das aulas, as três perguntas e o jogo pronto.
+- Aula 10, vídeo 3, “A sua primeira semana”: o Plano Telas Aliadas, na página do curso.
+
+A última fala da aula 1 cita as ferramentas da página do curso sem mostrar. O resto do curso pode ser gravado antes. O vídeo da aula 1 só vai ao ar quando as ferramentas estiverem lá, pra promessa ser verdadeira. O Estúdio da Família também precisa estar no ar com o pacote do Jogo de Treino.
 
 As aulas não citam estudos, pesquisas nem instituições. O que a gente sabe entra na fala traduzido para o pai, de forma geral, sem fazer ninguém se sentir culpado por não conseguir sentar junto. As fontes ficam na [pesquisa](../pesquisa.md), para a equipe.
 

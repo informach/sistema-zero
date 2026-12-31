@@ -50,6 +50,7 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
   const atual = useRef(p)
   const [naMesa, irParaMesa] = useState(() => Boolean(musica) && p.id === musica)
   /** Cada visita à mesa começa do zero: a pista, a parte e o Desfazer. */
+  const [efeito, selecionarEfeito] = useState(null)
   const [visita, setVisita] = useState(0)
 
   const [local, setLocal] = useState('guardado')
@@ -182,7 +183,8 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
     renomear: (id, nome) => sincronizador.current.renomearPelaFamilia(id, nome),
   })
 
-  function entrar(base, nova = null) {
+  function entrar(base, nova = null, uid = null) {
+    selecionarEfeito(uid)
     informarCopia(null)
     previa.parar()
     rascunhar(nova)
@@ -233,8 +235,8 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
     <>
       {conflito && <CopyNotice tool="sonora" name={conflito} close={() => informarCopia(null)} />}
       <Mesa
+        key={`${visita}:${p.id}`}
         {...som}
-        key={visita}
         p={p}
         atual={atual}
         faixa={faixa}
@@ -245,6 +247,14 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
           guardar((antes) => trocarMusica(antes, obj))
         }}
         livre={{
+          chave: chaveDaConta(conta, faixa),
+          familia: conta.audience === 'adult',
+          musicas: db.lista.map((m) => naFaixa(m, faixa)).filter((m) => m.band === faixa),
+          efeito,
+          abrirMusica: (obj, uid) => {
+            if (falhaLocal.current && !tentar()) return
+            entrar(trocarMusica(db, obj), null, uid)
+          },
           ajuda,
           estado,
           sair,

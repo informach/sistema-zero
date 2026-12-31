@@ -511,7 +511,7 @@
       "clipe": "video-a1-interesses",
       "aula": 1,
       "titulo": "Os interesses do seu filho",
-      "duracaoEstimadaS": 195,
+      "duracaoEstimadaS": 193,
       "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
       "objetos": ["caderno"],
@@ -885,7 +885,7 @@
         }
       ],
       "origem": "docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/transformando-o-vilao-em-aliado-aula-1.roteiro.md",
-      "hashFala": "5ddc1b5ecd8dc7b8f78eb39532422c2001f38bf6396ebed71254804372794a5a",
+      "hashFala": "9b34a99a515bae0d54e5f82dfe05aa14397fc10524aa52f3d22242640cdd31b3",
       "locutor": "helena",
       "direcao": "Encerrar a fala aqui. Em seguida, a atividade da aula. Sem recapitulação, chamada para outro material ou prévia da próxima aula."
     },
@@ -7712,7 +7712,7 @@
       "clipe": "video-a5-montar",
       "aula": 5,
       "titulo": "Um jogo com a cara dele",
-      "duracaoEstimadaS": 285,
+      "duracaoEstimadaS": 267,
       "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
       "objetos": ["controle"],
@@ -8111,61 +8111,49 @@
           "detalhe": "Júlio e Dedé conversam no sofá. O tablet já está de lado."
         },
         {
-          "ancora": "Se te deu vontade, são três escolhas.",
+          "ancora": "Começa pelo mais simples.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Se te deu vontade, são três escolhas.",
+          "ancora": "Começa pelo mais simples.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Avião, gato e bola, um por vez."
+          "detalhe": "Tela real da página do curso. Aproximar da ferramenta, que fica em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo."
         },
         {
-          "ancora": "A segunda é o que você quer que ele exercite.",
+          "ancora": "Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "A segunda é o que você quer que ele exercite.",
+          "ancora": "Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O robô, as duas caixas e a Nina, um por vez."
+          "detalhe": "Tela real da ferramenta. As três perguntas, uma por vez, e o jogo pronto no fim."
         },
         {
-          "ancora": "A terceira é o tamanho do desafio.",
+          "ancora": "Aí você faz como o Júlio e monta peça por peça.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "A terceira é o tamanho do desafio.",
+          "ancora": "Aí você faz como o Júlio e monta peça por peça.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O mesmo caminho do robô, primeiro com poucas paredes e depois com mais uma."
+          "detalhe": "Júlio à noite, encaixando os blocos no tablet. Depois, ele e o Dedé jogando um pronto no sofá."
         },
         {
-          "ancora": "E, antes de entregar pra ele, joga uma vez até o fim.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "E, antes de entregar pra ele, joga uma vez até o fim.",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio joga sozinho, à noite, e erra a primeira tentativa."
-        },
-        {
-          "ancora": "Mas, Helena, eu não levo jeito pra isso.",
+          "ancora": "E, se não quiser montar nenhum, tá tudo certo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Mas, Helena, eu não levo jeito pra isso.",
+          "ancora": "E, se não quiser montar nenhum, tá tudo certo.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
           "detalhe": "Helena fala com o responsável, com leveza."
@@ -8319,16 +8307,16 @@
           "texto": "Por onde eu começo?",
           "arte": "busca",
           "foco": "Helena",
-          "ancora": "Se te deu vontade, são três escolhas.",
+          "ancora": "Começa pelo mais simples.",
           "linha": 25
         },
         {
           "funcao": "Impasse",
-          "texto": "E se montar jogo não é pra mim?",
-          "arte": "relogio",
+          "texto": "E se eu quiser inventar o meu?",
+          "arte": "blocos",
           "foco": "Helena",
-          "ancora": "Mas, Helena, eu não levo jeito pra isso.",
-          "linha": 29
+          "ancora": "Aí você faz como o Júlio e monta peça por peça.",
+          "linha": 27
         },
         {
           "funcao": "Aplicação",
@@ -8336,7 +8324,7 @@
           "arte": "jogar",
           "foco": "Dedé",
           "ancora": "Na primeira vez, vocês jogam juntos.",
-          "linha": 30
+          "linha": 29
         },
         {
           "funcao": "Fechamento",
@@ -8344,11 +8332,11 @@
           "arte": "estrela",
           "foco": "Helena",
           "ancora": "Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.",
-          "linha": 33
+          "linha": 32
         }
       ],
       "origem": "docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/transformando-o-vilao-em-aliado-aula-5.roteiro.md",
-      "hashFala": "3ae47495615eacefbd5e97fbf224ec7a5e33e249c431e499ac8232b658bd36bc",
+      "hashFala": "ae2c321c9ec27a0495f42134ad03f0890fe9c17894bf1a47fb21bc9e6d77ea03",
       "locutor": "helena",
       "direcao": "Retomar o bolo e voltar a Helena. Encerrar no convite à prática."
     },
@@ -15496,7 +15484,7 @@
       "clipe": "video-a10-semana",
       "aula": 10,
       "titulo": "O dia em que você não pode parar",
-      "duracaoEstimadaS": 272,
+      "duracaoEstimadaS": 285,
       "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["tablet"],
@@ -15807,6 +15795,18 @@
           }
         },
         {
+          "ancora": "Pra te ajudar nisso, tem o Plano Telas Aliadas, na página do curso.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Pra te ajudar nisso, tem o Plano Telas Aliadas, na página do curso.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Tela real da ferramenta. As cinco perguntas e a frase da semana. Gravar só quando ela estiver pronta no aplicativo."
+        },
+        {
           "ancora": "No domingo, para um minutinho e pensa em duas coisas.",
           "alvo": "helena",
           "pose": "apresentar",
@@ -15972,10 +15972,10 @@
           "ancora": "Você tem uma ferramenta poderosa nas mãos.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Helena em quadro, com calma. Encerrar no convite ao plano."
+          "detalhe": "Helena em quadro, com calma. Encerrar no convite à atividade e ao plano."
         }
       ],
-      "terminaEm": "Helena em quadro, com calma. Encerrar no convite ao plano.",
+      "terminaEm": "Helena em quadro, com calma. Encerrar no convite à atividade e ao plano.",
       "transicoes": [],
       "marcos": [
         {
@@ -16024,7 +16024,7 @@
           "arte": "livro",
           "foco": "Helena",
           "ancora": "No domingo, para um minutinho e pensa em duas coisas.",
-          "linha": 20
+          "linha": 21
         },
         {
           "funcao": "Fechamento",
@@ -16032,7 +16032,7 @@
           "arte": "estrela",
           "foco": "Helena",
           "ancora": "Então, guarda assim. Pro dia em que você não pode parar, a ajuda fica escolhida antes.",
-          "linha": 23
+          "linha": 24
         },
         {
           "funcao": "Situação",
@@ -16040,7 +16040,7 @@
           "arte": "panela",
           "foco": "Dedé",
           "ancora": "Pra terminar, eu queria voltar com você pra cozinha do Júlio.",
-          "linha": 26
+          "linha": 27
         },
         {
           "funcao": "Fechamento",
@@ -16048,13 +16048,13 @@
           "arte": "coracao",
           "foco": "Helena",
           "ancora": "É a mesma cozinha, o mesmo celular e o mesmo pedido da primeira aula.",
-          "linha": 31
+          "linha": 32
         }
       ],
       "origem": "docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/transformando-o-vilao-em-aliado-aula-10.roteiro.md",
-      "hashFala": "4a2378f4312521a400b52c6a01b990fd6a38b0f19177bdde8343533b4eaebed0",
+      "hashFala": "30647efd193492bd162050658c4367f99c4adefd453c48d02cbfc38ce2b257dc",
       "locutor": "helena",
-      "direcao": "Helena em quadro, com calma. Encerrar no convite ao plano."
+      "direcao": "Helena em quadro, com calma. Encerrar no convite à atividade e ao plano."
     }
   ]
 }

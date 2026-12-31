@@ -1,7 +1,7 @@
 /** A página "Criar um jogo" do canvas: o jogo muda com as respostas, as nove habilidades com os dois jogos de cada uma, os assuntos, as idades e o que falta programar. */
 import { tag, tela, cel, FILHO } from './base.mjs'
 import { obj, cena, KIT } from './arte-jogos.mjs'; import { HABS, JOGOS, mini, nomeDe } from './jogos.mjs'
-import { H, montaJogo, vez } from './criar-jogo.mjs'; import { cJ } from './t4-em-casa.mjs'; import { viuJogo } from './t2-aulas-4-7.mjs'
+import { H, montaJogo, vez, viuJogo } from './criar-jogo.mjs'; import { cJ } from './t4-em-casa.mjs'
 import { quadro, tab, comD } from './t5-quadros.mjs'
 const TXT = (t, s) => `<div style="display:grid;gap:3px"><b style="font-size:19px;line-height:1.25">${t}</b><span style="font-size:16.500px;line-height:1.4">${s}</span></div>`
 /* ── mudou a resposta, mudou o jogo ── */

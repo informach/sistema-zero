@@ -13,6 +13,7 @@ import { collectFamilyProfileSources } from '@/app/(app)/minha-familia/criancas/
 import { apiGet, apiSend } from '@/lib/api'
 import { readAllocations } from '@/lib/kids-seats'
 import { fimDaSemana } from '@/lib/semana-em-familia'
+import { assinaturaDaFamilia } from '@/lib/vagas-do-pacote'
 import { Viewer } from './conta-com-kids'
 import { useTrialSeat } from './trial-source'
 
@@ -56,10 +57,7 @@ async function available(signal: AbortSignal, only?: Origin, trial?: string) {
       signal,
     )
     const plans = sources.filter(
-      (s) =>
-        s.source.kind === 'purchase' &&
-        (!s.endsAt || Date.parse(s.endsAt) > Date.now()) &&
-        s.resources.some((r) => r.kind === 'digital_catalog' && r.audience === 'family'),
+      (s) => assinaturaDaFamilia(s) && (!s.endsAt || Date.parse(s.endsAt) > Date.now()),
     )
     if (!plans.length || (trial && !sources.some((s) => s.source.id === trial))) continue
     const free = plans.filter((s) => s.profileCapacity > s.allocated)

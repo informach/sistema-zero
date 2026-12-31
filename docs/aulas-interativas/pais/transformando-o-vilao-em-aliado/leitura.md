@@ -140,7 +140,7 @@ E aí na sua casa, o que mais interessa ao seu filho? Se você não souber respo
 
 Se ainda estiver na dúvida, repara no que ele procura por conta própria ou naquele assunto que sempre volta nas brincadeiras.
 
-Se você tem mais de um filho, escolha um deles pra começar. O que você marcar no Mapa de Interesses vai ficar guardado. Na última aula, a gente vai usar as respostas que você der ao longo do curso pra montar o Plano Telas Aliadas da sua família.
+Se você tem mais de um filho, escolha um deles pra começar. O que você marcar no Mapa de Interesses vai ficar guardado. Na página do curso, tem ferramentas pra você usar com ele em casa, e elas já vão saber do que ele gosta.
 
 Agora, abre o mapa e marca os assuntos que interessam ao seu filho e o que ele costuma fazer nas telas.
 
@@ -1228,7 +1228,7 @@ E dá pra ir um pouquinho além, se você quiser. Esse jogo que orienta pode ter
 
 ### Parte 4 de 4 · Vídeo 4 · Um jogo com a cara dele
 
-Cerca de 5 min
+Cerca de 4 min
 
 #### Esse avião é meu!
 
@@ -1294,17 +1294,15 @@ O jogo não resolve a raiva de ninguém, e nem é pra isso. Só que, às vezes, 
 
 #### Por onde eu começo?
 
-Se te deu vontade, são três escolhas. A primeira é o assunto. Avião, gato, futebol, o que seu filho adora. É por isso que ele vai querer jogar.
+Começa pelo mais simples. Na página do curso, em cima das aulas, tem o “Criar um jogo”.
 
-A segunda é o que você quer que ele exercite. Pode ser planejar, descobrir uma regra ou conversar sobre um sentimento. Escolhe uma coisa só.
+Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje. E o jogo sai pronto. Não precisa aprender a montar nada.
 
-A terceira é o tamanho do desafio. Começa fácil, pra ele conseguir. Se ficou fácil demais, na próxima vez você põe mais uma parede no caminho do robô.
+#### E se eu quiser inventar o meu?
 
-E, antes de entregar pra ele, joga uma vez até o fim. Erra de propósito e olha se o jogo ajuda a pensar.
+Aí você faz como o Júlio e monta peça por peça. Dá pra inventar tudo, só que você precisa aprender a mexer, e isso leva um tempinho. Deixa pra depois que vocês jogarem uns prontos.
 
-#### E se montar jogo não é pra mim?
-
-“Mas, Helena, eu não levo jeito pra isso.” Aqui no curso mesmo você já consegue montar um bem simples, só escolhendo o assunto e o desafio. E, se não quiser, tá tudo certo. Escolher um jogo que já existe ajuda do mesmo jeito.
+E, se não quiser montar nenhum, tá tudo certo. Escolher um jogo que já existe ajuda do mesmo jeito.
 
 #### Agora é a vez dele
 
@@ -2546,6 +2544,8 @@ Não precisa fazer os três logo de cara. Quem resolve mudar tudo na segunda-fei
 
 Qual dos três dias você vai experimentar primeiro?
 
+Pra te ajudar nisso, tem o Plano Telas Aliadas, na página do curso. Você responde cinco perguntas e sai com a frase da semana. Depois, ele te pergunta como foi.
+
 #### O que aconteceu de verdade?
 
 No domingo, para um minutinho e pensa em duas coisas. O que ele fez? O que eu mudo na próxima? Se você perguntou bem na hora do pouso e ele pediu silêncio, da próxima vez espera o vídeo terminar.
@@ -2580,8 +2580,8 @@ Júlio diz “Na água? Essa eu quero que você me explique!”
 
 Lá no começo, talvez você visse só a tela. Agora você consegue olhar o que seu filho tá fazendo com ela, reconhecer o que ele tá exercitando e escolher a hora de entrar, de dar uma pista ou de deixar uma boa atividade orientar.
 
-Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor do seu filho. Obrigada por me acompanhar até aqui. Ao concluir as aulas, você já pode emitir o seu certificado. Agora, abra o Plano Telas Aliadas e escolha a primeira ideia pra experimentar com seu filho.
+Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor do seu filho. Obrigada por me acompanhar até aqui. Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade “Antes de ir” e veja o que mudou. Depois, abra o seu plano e escolha por onde começar.
+
+A atividade “Antes de ir” repete as quatro perguntas do começo do curso. Ela e as ferramentas da página do curso já têm as telas desenhadas e ainda vão ser programadas.
 
 [Abrir meu Plano Telas Aliadas](index.html#plano)
-
-[Meu combinado da semana](index.html#10)
