@@ -32,10 +32,10 @@ const scenes: Record<string, string> = { caixas: 'aeroporto', caminho: 'espaco',
 async function openGame(type: string, rule = rules[type]) {
   await page.goto('about:blank')
   await page.setContent(
-    `<!doctype html><html lang="pt-BR"><style>@font-face{font-family:Baloo; font-weight:400 800;src:url(data:font/woff2;base64,${FONTE.base64})}</style><body></body></html>`,
+    `<!doctype html><html lang="pt-BR"><style>@font-face{font-family:"Baloo 2"; font-weight:400 800;src:url(data:font/woff2;base64,${FONTE.base64})}</style><body></body></html>`,
   )
   await page.addScriptTag({
-    content: `Math.random=()=>.999;window.SZGameUIFont={family:'Baloo'};performance.mark('engine');${trainingGameRuntime}
+    content: `Math.random=()=>.999;window.SZGameUIFont={family:'Baloo 2'};performance.mark('engine');${trainingGameRuntime}
 SZTreino.runProject(function(){var g=SZTreino;g.jogo({visual:function(){g.cenario('pronta:${scenes[type] || 'feira'}');g.personagem('pronta:${type === 'caixas' ? 'aviao' : type === 'historia' ? 'gata' : 'robo'}')},regra:function(){${rule}},rodadas:function(){g.responder('${type}',4);g.rodadas(${type === 'historia' ? 2 : 3})}})})`,
   })
   times[type] = await page.evaluate(async () => {
@@ -108,13 +108,78 @@ try {
   }
   for (const mobile of [false, true]) {
     await page.setViewportSize(mobile ? { width: 390, height: 740 } : { width: 1013, height: 720 })
+
+    const suffix = mobile ? 'C' : ''
+    for (const count of [1, 2, 3]) {
+      try {
+        const items = [
+          'peteca',
+          'biscoito',
+          'tecido',
+          'quadro',
+          'pipoca',
+          'tomate',
+          'boneca',
+          'chapéu',
+        ]
+        await openGame(
+          'caixas',
+          'g.separar(8,"' +
+            items.join(',') +
+            '");g.caixa("A",g.itemTem("e"));' +
+            (count === 3 ? 'g.caixa("C",g.itemTem("o"));' : '') +
+            'g.resto("' +
+            (count === 1 ? 'A' : 'B') +
+            '")',
+        )
+        for (const item of items) {
+          await tap('Item ' + item)
+          await tap('Caixa A')
+        }
+        await shot('Lotado' + count + suffix)
+        const cells = await page.locator('.jt-parcel').evaluateAll((cells) =>
+          cells.map((el) => {
+            const r = el.getBoundingClientRect(),
+              t = el.querySelector('.jt-tag')!,
+              b = t.getBoundingClientRect()
+            return {
+              x: r.left + r.width / 2,
+              y: r.top + r.height / 2,
+              cut:
+                t.scrollWidth > t.clientWidth + 1 || b.top < r.top - 1 || b.bottom > r.bottom + 1,
+            }
+          }),
+        )
+        expect(cells).toHaveLength(8)
+        expect(cells.some((c) => c.cut)).toBe(false)
+        await tap('Conferir')
+        if (count === 1) {
+          await expect(page.getByRole('status')).toContainText('Isso!')
+          continue
+        }
+        const starts = await page.locator('.jt-lines g[data-index]').evaluateAll((nodes) =>
+          nodes.map((g) => {
+            const p = g.querySelector('path')!.getPointAtLength(0)
+            return { idx: Number(g.getAttribute('data-index')), x: p.x, y: p.y }
+          }),
+        )
+        expect(starts.length).toBe(items.filter((x) => !x.includes('e')).length)
+        for (const s of starts) {
+          expect(s.x).toBeCloseTo(cells[s.idx].x, 1)
+          expect(s.y).toBeCloseTo(cells[s.idx].y, 1)
+        }
+        await shot('Rastro' + count + suffix)
+      } catch (e) {
+        errors.push('lotado ' + count + suffix + String(e))
+      }
+    }
     for (const type of ['caixas', 'caminho', 'historia']) {
       try {
         await openGame(type)
         const host = await page.locator('.szt-host').elementHandle(),
           bg = await page.locator('.jt-back svg').elementHandle()
         const key = type === 'caixas' ? 'Caixas' : type === 'historia' ? 'Nina' : 'Robo'
-        const take = (n: number) => shot('Jt' + key + (mobile ? 'C' : n))
+        const take = (n: number) => shot('Jt' + key + (mobile ? 'C' + (n === 1 ? '' : n) : n))
         if (type === 'caixas') {
           await take(1)
           const put = async (item: string, dest: string) => {
@@ -127,12 +192,12 @@ try {
           await put('mochila grande', 'B')
           await tap('Conferir')
           await expect(page.getByRole('status')).toContainText('Duas voltaram')
-          if (!mobile) await take(2)
+          await take(2)
           await put('mala pequena', 'B')
           await button('Item mochila grande').dragTo(button('Caixa A'))
           await tap('Conferir')
           await expect(page.getByRole('status')).toContainText('Grande de um lado')
-          if (!mobile) await take(3)
+          await take(3)
         } else if (type === 'caminho') {
           const right = () => tap('Andar para a direita'),
             down = () => tap('Andar para baixo')
@@ -142,7 +207,7 @@ try {
           await take(1)
           await tap('Andar')
           await expect(page.getByRole('status')).toContainText('pedra')
-          if (!mobile) await take(2)
+          await take(2)
           await tap('Recomeçar')
           await right()
           await right()
@@ -151,17 +216,23 @@ try {
           await right()
           await tap('Andar')
           await expect(page.getByRole('status')).toContainText('Cheguei')
-          if (!mobile) await take(3)
+          await take(3)
         } else {
           await take(1)
           await tap('Jogar o tênis longe')
           await expect(page.getByRole('status')).toContainText('voou longe')
-          if (!mobile) await take(2)
+          await take(2)
           await tap('Contar pra alguém')
           await expect(page.getByRole('status')).toContainText('E agora?')
           await expect(page.locator('.szt-pill').first()).toContainText('Rodada 2 de 2')
           await expect(button('Pensar no próximo treino')).toBeEnabled()
-          if (!mobile) await take(3)
+          await take(3)
+          const pose = await page.locator('.szt-host').getAttribute('data-pose')
+          await tap('Pensar no próximo treino')
+          await expect(page.getByRole('status')).toContainText('Boa escolha!')
+          await expect(page.getByRole('status')).toContainText('foi ficando menor')
+          expect(await page.locator('.szt-host').getAttribute('data-pose')).toBe(pose)
+          await take(4)
         }
         expect(await host?.evaluate((n) => n.isConnected)).toBe(true)
         expect(await bg?.evaluate((n) => n.isConnected)).toBe(true)

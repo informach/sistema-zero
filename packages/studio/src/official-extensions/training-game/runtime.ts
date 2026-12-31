@@ -299,6 +299,7 @@ const trainingEngineSource = `
   function nextRound() {
     clearTimers();
     if (S.round >= S.rules.total) return finish();
+    if(S.current&&S.current.storyEnded)S.storyAt=null;
     S.round += 1;
     S.tries = 0;
     S.current = { vars: Object.create(null), question: '', answer: undefined, piece: null, wrong: 'vizinhas', feedback: null, choices: [] };

@@ -55,7 +55,7 @@ MECH.historia=function(root,c,respond){
  c.successText=c.authored?c.question:'E agora?';
  c.transition=true;
  }
- S.storyAt=st.choices[ch.to]?ch.to:st.order[0];
+ if(c.transition)S.storyAt=ch.to;else c.storyEnded=true;c.successText=c.successText||'Boa escolha!';
  respond('boa');
  }else{
  c.rethink=ch;c.thrown=null;

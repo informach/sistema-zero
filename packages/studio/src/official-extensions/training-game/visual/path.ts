@@ -19,7 +19,7 @@ function drawPath(root,c,r,pos,isWall){
  var tiles=V.E(b.w/2,y0+pass*r.rows-4,b.w*.4,22,'#1D0F3A','opacity=".5"'),objects='',trailMap=c.trace||[];
  for(var row=1;row<=r.rows;row++)for(var col=1;col<=r.cols;col++){
  var X=cx(col),Y=cy(row),x=X-tw/2,y=Y-th/2,u=Y+th*.27,active=pos[0]===row&&pos[1]===col;
- var on=trailMap.indexOf(row+','+col)!==-1,target=row===r.goal[0]&&col===r.goal[1];
+ var on=crash&&active||trailMap.indexOf(row+','+col)!==-1,target=row===r.goal[0]&&col===r.goal[1];
  var radius=Math.min(m?14:20,th*.24);
  tiles+=V.traco(V.R(x,y+Math.min(th*.18,m?8:14),tw,th,radius,on||target?'#D98A1F':'#B0653F')+V.R(x,y,tw,th,radius,target?'#FFE27A':on?'#FFD88A':'#FBD9B0')+(target?'':V.P('M'+(x+tw*.11)+' '+(y+th*.15)+'h'+tw*.3,'none','stroke="#fff" stroke-width="4" opacity=".8"')),Math.min(4,tw*.045));
  if(on&&!active)tiles+=V.em(X,Y+8*s,s,V.E(-13,-9,9,5.5,'#8A4B26','opacity=".55"')+V.E(11,9,9,5.5,'#8A4B26','opacity=".55"'));
@@ -36,7 +36,8 @@ function drawPath(root,c,r,pos,isWall){
  }
  return proportion(ax,ay,art);
  });
- if(m)bubble(b,14,78,alone?270:276,40,true);
+ if(c.running)S.view.message.style.display="none";
+ else if(m)bubble(b,14,78,alone?270:276,40,true);
  else if(crash)bubble(b,66,74,340,270);
  else if(win)bubble(b,250,74,330,250);
  else bubble(b,296,74,330,26,true);
