@@ -3,7 +3,7 @@ import { gzipSync } from 'node:zlib'
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import { conciliar, equivalentes, vazio } from '../src/components/simulador/pessoal/conciliar'
 import { criar, type Disco } from '../src/components/simulador/pessoal/modelo'
-import { type Folha, gravarItem, item, listar } from '../src/components/simulador/realizador/modelo'
+import { type Folha, gravarItem, item, listar } from '../src/components/simulador/suite/modelo'
 import type { SessionUser } from '../src/lib/types'
 
 mock.module('server-only', () => ({}))

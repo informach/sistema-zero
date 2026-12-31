@@ -1,5 +1,5 @@
 import type { modosGeo, NoFluxo, Ponto } from '@sistemazero/core/activity-games/simulador'
-import type { Folha, Pasta, Quadro } from '../realizador/modelo'
+import type { Folha, Pasta, Quadro } from '../suite/modelo'
 import type { Editor } from './catalogo'
 
 export type Pagina = {

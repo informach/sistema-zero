@@ -30,7 +30,7 @@ import {
 import { desde } from '../kids'
 import { Figura } from './figura'
 import type { Programa } from './programas'
-import { aplicativos } from './realizador/modelo'
+import { aplicativos } from './suite/modelo'
 
 /** A prévia é inerte, inclusive para os atalhos ouvidos no documento. */
 export const EmDemonstracao = createContext(false)
@@ -70,7 +70,7 @@ export interface Tela {
   >
 }
 
-const FerramentaDaMissao = lazy(() => import('./realizador/atividade'))
+const FerramentaDaMissao = lazy(() => import('./suite/atividade'))
 
 /** A janela do programa, com os botões que o computador deu a ela. */
 export const Janela = ({
