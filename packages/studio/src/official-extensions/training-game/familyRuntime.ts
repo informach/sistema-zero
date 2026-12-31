@@ -42,7 +42,7 @@ export const familyruntime = String.raw`
   }
   function familyEnd(){
     var root=S.root;root.textContent='';var end=box(root,'screen');
-    art(end,K.host,100);box(end,'','Acabou! Devolve o aparelho pra quem te passou.','h2');
+    if(D.age<13)art(end,K.host,100);box(end,'','Acabou! Devolve o aparelho pra quem te passou.','h2');
     click(end,'Devolver',function(){emit('acabou');}).focus();
     say('Acabou! Devolve o aparelho pra quem te passou.');
   }
@@ -61,7 +61,7 @@ export const familyruntime = String.raw`
       var gate=box(root,'screen');var prompt='Agora é a vez de '+c.pass.name+'.';box(gate,'',prompt,'h2');
       click(gate,'Já tá comigo',function(){var go=c.pass.go;c.pass=null;go();}).focus();say(prompt);return;
     }
-    var top=box(root,'top');box(top,'pill','Rodada '+S.round+' de '+S.rules.total);
+    var top=box(root,'top');if(D.age<=4&&S.round===1)box(top,'pill','Joguem juntos!');box(top,'pill','Rodada '+S.round+' de '+S.rules.total);
     var dots=box(top,'pill dots');indices(S.rules.total).forEach(function(i){box(dots,i<S.round?'lit':'','', 'i');});
     var head=box(root,'question');
     if(D.age<13)art(head,K.host,46);

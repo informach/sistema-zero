@@ -164,15 +164,65 @@ export function checkTools(
     ],
   }
 }
-export const gameSchema = z.strictObject({
-  version: z.literal(1),
-  game: z.enum(games),
-  topic: topicSchema,
-  age: answersSchema.shape.idade,
-  answer: z.int().min(0).max(2),
-  seed: z.int().min(1).max(2147483647),
-  custom: z.array(z.int().min(0).max(99)).min(1).max(24).optional(),
-})
+export const gameSchema = z
+  .strictObject({
+    version: z.literal(1),
+    game: z.enum(games),
+    topic: topicSchema,
+    age: answersSchema.shape.idade,
+    answer: z.int().min(0).max(2),
+    seed: z.int().min(1).max(2147483647),
+    custom: z.array(z.int().min(0).max(99)).min(1).max(24).optional(),
+  })
+  .refine(({ custom: values, game, age, answer }) => {
+    if (!values) return true
+    const [x = 99, y = 99] = values
+    const pair = (a: number, b: number) => values.length === 2 && x < a && y < b
+    const level = (age <= 4 ? 1 : age <= 6 ? 2 : age <= 9 ? 3 : age <= 12 ? 5 : 6) + answer
+    switch (game) {
+      case 'lista':
+        return values.every((n) => n < 8) && unique(values)
+      case 'rota':
+        return values.length <= 8 && values.every((n) => n < 4)
+      case 'mudou': {
+        const positions = values.slice(0, -1)
+        return (
+          positions.length > 0 &&
+          unique(positions) &&
+          positions.every((n) => n < (level < 3 ? 6 : 8)) &&
+          [20, 21, 22].includes(values.at(-1)!)
+        )
+      }
+      case 'igual':
+        return (
+          values.length === (level <= 3 ? 4 : 9) &&
+          values.some((n) => n < 8) &&
+          values.every((n) => n < 8 || n === 16)
+        )
+      case 'todos':
+        return pair(4, 4) && x !== y
+      case 'pousa':
+        return pair(10, 3) && [2, 5, 8].includes(x)
+      case 'torre':
+        return pair(8, 6) && y >= 2
+      case 'secreta':
+      case 'fechou':
+        return pair(3, 8)
+      case 'contrario':
+      case 'caminho':
+        return pair(2, 8)
+      case 'regra':
+        return pair(3, 3)
+      case 'pista':
+        return pair(8, 5)
+      case 'ordem':
+      case 'agora':
+      case 'aviao':
+        return pair(8, 8) && x !== y
+      default:
+        return pair(8, 8)
+    }
+  })
 export type Game = z.infer<typeof gameSchema>
 const id = z.uuid()
 const data = answersSchema.partial()

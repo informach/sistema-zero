@@ -29,7 +29,7 @@ const file = new URL(
   '../../familia/src/components/familia/course-tools/engine.generated.json',
   import.meta.url,
 )
-const output = JSON.stringify({ code, css: cssGame.trim() }) + '\n'
+const output = JSON.stringify({ code, css: cssGame.trim() }, null, 2) + '\n'
 if (process.argv.includes('--check')) {
   if (readFileSync(file, 'utf8') !== output) throw Error('Rode gen:family-training')
 } else writeFileSync(file, output)

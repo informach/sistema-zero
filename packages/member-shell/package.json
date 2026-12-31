@@ -14,6 +14,7 @@
     "./components/ebook/*": "./src/components/ebook/*.tsx",
     "./components/simulador": "./src/components/simulador/index.tsx",
     "./components/simulador/programas": "./src/components/simulador/programas.ts",
+    "./components/use-scene-voice": "./src/components/use-scene-voice.ts",
     "./components/*": "./src/components/*.tsx",
     "./components/activity-library/games/formato-do-palco": "./src/components/activity-library/games/formato-do-palco.ts",
     "./components/activity-library/games/construtor-financeira/guardado": "./src/components/activity-library/games/construtor-financeira/guardado.ts",
