@@ -17,9 +17,11 @@ import {
   sobrePassarela,
   trecho,
 } from './aguas'
+import { efeitosLocais } from './apresentacao/audio'
 import { enquadrar } from './apresentacao/camera'
 import { instancias } from './apresentacao/instancias'
 import { poseDoAvatar } from './apresentacao/pose'
+import { criarRenderizador, observarContexto } from './apresentacao/renderizador'
 import { controleVisual, perfisGraficos as perfis } from './apresentacao/resolucao'
 import { vestirAvatar, vestirReserva } from './avatar'
 import { construirParque } from './brinquedos'
@@ -86,7 +88,7 @@ import { atracoes, pontoDeVisita } from './passeios'
 import { montarRecantos } from './recantos'
 import { carregarAcervo } from './recursos/acervo'
 import { pincel2D } from './recursos/canvas'
-import { efeitosLocais, liberarCena } from './recursosDaCena'
+import { liberarCena } from './recursosDaCena'
 import { abrirSegundoMapa } from './segundoMapa'
 import { controleAnalogico, passo, poseVisual, relogio } from './simulacao'
 import { abrirSinais, lugares } from './sinais'
@@ -422,20 +424,8 @@ export async function montarIlhas(el, perfil) {
     )
   const ambiente = new T.HemisphereLight(0xfffbf9, 0xffe7de, 1.54)
   const visibilidade = instancias({ batch, files, common, scene, lotX, lotZ, island, mix, perfis })
-  function criarRenderizador() {
-    const novo = new T.WebGLRenderer({
-      antialias: true,
-      canvas: $('#view'),
-      powerPreference: 'high-performance',
-    })
-    novo.setPixelRatio(limite())
-    novo.shadowMap.enabled = true
-    novo.shadowMap.type = T.PCFShadowMap
-    novo.shadowMap.autoUpdate = false
-    return novo
-  }
   function setup() {
-    renderer = criarRenderizador()
+    renderer = criarRenderizador($('#view'), limite())
     scene.background = fundoDaCena
     scene.fog = nevoa
     scene.add(ambiente)
@@ -2533,31 +2523,33 @@ export async function montarIlhas(el, perfil) {
       joypad.onlostpointercapture()
       camDirty = true
     }
-    ouvir(renderer.domElement, 'webglcontextlost', (e) => {
-      e.preventDefault()
-      perdido = true
-      // Retire os vínculos da geração anterior enquanto o contexto ainda
-      // está perdido. Geometrias e imagens na CPU permanecem para reenvio.
-      liberarCena(scene, files, 'contexto-perdido')
-      // Os mapas da água são uniforms de shader, fora dos materiais padrão.
-      aguas?.soltar()
-      sun.shadow.dispose()
-      sun.shadow.map = null
-      // A tabela de iluminação do Three pertence ao renderizador. Liberar
-      // também essa geração antes de o navegador restaurar o mesmo canvas.
-      renderer.dispose()
-      soltar()
-      sincronizar()
-      toast('A imagem foi pausada. Recuperando a cena…')
-    })
-    ouvir(renderer.domElement, 'webglcontextrestored', () => {
-      renderer = criarRenderizador()
-      painel?.restaurar(renderer)
-      perdido = false
-      sincronizar()
-      renderer.shadowMap.needsUpdate = true
-      resize()
-      toast('Cena recuperada.')
+    observarContexto(renderer.domElement, signal, {
+      perder() {
+        perdido = true
+        // Retire os vínculos da geração anterior enquanto o contexto ainda
+        // está perdido. Geometrias e imagens na CPU permanecem para reenvio.
+        liberarCena(scene, files, 'contexto-perdido')
+        // Os mapas da água são uniforms de shader, fora dos materiais padrão.
+        aguas?.soltar()
+        sun.shadow.dispose()
+        sun.shadow.map = null
+        // A tabela de iluminação do Three pertence ao renderizador. Liberar
+        // também essa geração antes de o navegador restaurar o mesmo canvas.
+        renderer.dispose()
+        soltar()
+        sincronizar()
+        toast('A imagem foi pausada. Recuperando a cena…')
+      },
+      restaurar() {
+        renderer = criarRenderizador($('#view'), limite())
+        perdido = false
+        painel?.restaurar(renderer)
+        sincronizar()
+        renderer.shadowMap.needsUpdate = true
+        resize()
+        toast('Cena recuperada.')
+      },
+      falhar: perfil.falhar,
     })
     ouvir(window, 'blur', soltar)
     ouvir(document, 'visibilitychange', () => {
@@ -3306,7 +3298,7 @@ export async function montarIlhas(el, perfil) {
   let frame = 0,
     ultimaPosicao = 0
   ouvir(window, 'resize', () => {
-    if (loaded) resize()
+    if (loaded && !perdido) resize()
   })
   signal.addEventListener(
     'abort',
@@ -3340,7 +3332,10 @@ export async function montarIlhas(el, perfil) {
       if (!signal.aborted) perfil.falhaAvatar(e)
     })
 
-  rapier ??= R.init()
+  rapier ??= R.init().catch((erro) => {
+    rapier = undefined
+    throw erro
+  })
   const [lumi, , carga] = await Promise.all([
     carregarLumis(signal),
     rapier,

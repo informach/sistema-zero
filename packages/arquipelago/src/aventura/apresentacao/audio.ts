@@ -1,9 +1,9 @@
 // Ruídos curtos por contato. A distância efetivamente percorrida determina os passos.
-export function efeitosLocais(signal) {
-  let som,
+export function efeitosLocais(signal: AbortSignal) {
+  let som: AudioContext | undefined,
     ativo = false,
     distancia = 0,
-    ruido,
+    ruido: AudioBuffer | undefined,
     ultimo = -1
   signal.addEventListener(
     'abort',
@@ -34,7 +34,7 @@ export function efeitosLocais(signal) {
       return ativo
     },
     alternar() {
-      if (!globalThis.AudioContext) return false
+      if (signal.aborted || !globalThis.AudioContext) return false
       som ??= new AudioContext()
       if (!ruido) {
         ruido = som.createBuffer(1, Math.ceil(som.sampleRate * 0.21), som.sampleRate)
@@ -47,8 +47,8 @@ export function efeitosLocais(signal) {
       else void som.suspend().catch(() => {})
       return true
     },
-    tocar(d, apoio, agua, transicao) {
-      if (!ativo || som.state !== 'running') return
+    tocar(d: number, apoio: boolean, agua: boolean, transicao: boolean) {
+      if (signal.aborted || !ativo || !som || !ruido || som.state !== 'running') return
       distancia += apoio || agua ? d : 0
       if (!transicao && distancia < (agua ? 1.7 : 0.94)) return
       distancia = 0
@@ -68,25 +68,4 @@ export function efeitosLocais(signal) {
       fonte.start()
     },
   }
-}
-// No encerramento, o dono do avatar libera as peças. Em uma perda de
-// contexto, elas continuam em cena e precisam descartar só os vínculos
-// da GPU anterior, inclusive texturas de ossos e malhas compartilhadas.
-export function liberarCena(scene, files, motivo = 'saida') {
-  const descartar = new Set()
-  scene.traverse((obj) => {
-    if (obj.isSkinnedMesh) {
-      if (motivo !== 'contexto-perdido') return
-      if (obj.skeleton) descartar.add(obj.skeleton)
-    }
-    if (obj.geometry) descartar.add(obj.geometry)
-    if (obj.material)
-      for (const m of Array.isArray(obj.material) ? obj.material : [obj.material]) {
-        descartar.add(m)
-        for (const valor of Object.values(m)) if (valor?.isTexture) descartar.add(valor)
-      }
-    if (obj.isInstancedMesh) obj.dispose()
-  })
-  for (const f of Object.values(files)) for (const geom of f.frames) descartar.add(geom)
-  for (const recurso of descartar) recurso.dispose()
 }

@@ -45,6 +45,5 @@ parque/paineis.js
 parque/visita.js
 percursoLivre.js
 recantos.js
-recursosDaCena.js
 segundoMapa.js
 vida.js
