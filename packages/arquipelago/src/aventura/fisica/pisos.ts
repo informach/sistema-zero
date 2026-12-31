@@ -35,9 +35,9 @@ function criarPista({ id, land, x, y, z, solid, world }: Origem) {
   return (d: Plano) => {
     const codigo = codigoDaPista(d)
     if (codigo === anterior) return
-    percurso(id, d).forEach(({ x, z, h }, i) =>
-      mover(apoios[i]!, { x, y: land(x, z) + h - 0.13, z }),
-    )
+    percurso(id, d).forEach(({ x, z, h }, i) => {
+      mover(apoios[i]!, { x, y: land(x, z) + h - 0.13, z })
+    })
     world.sincronizar()
     anterior = codigo
   }
