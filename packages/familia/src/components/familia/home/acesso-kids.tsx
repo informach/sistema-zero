@@ -20,21 +20,24 @@ type Inbox = { viewer: string; items: FamilyAccessMessage[] }
 type Origin = { familyId: string; profileId: string }
 const detail = (id: string) => '/minha-familia/crianca/' + id + '/acessos'
 async function available(signal: AbortSignal, only?: Origin, trial?: string) {
-  const families = only
-    ? [only]
-    : await collectCreationFamilies(
-        (cursor) =>
-          apiGet<unknown>(
-            '/api/familia/familias/criacao' +
-              (cursor ? '?cursor=' + encodeURIComponent(cursor) : ''),
-            undefined,
-            { signal },
-          ),
-        signal,
-      )
-  const children = only
-    ? [{ id: only.profileId, name: '' }]
-    : (await apiGet<{ profiles: Child[] }>(base + '?perfis=1', undefined, { signal })).profiles
+  // A lista de perfis e as famílias dependem só da conta. Um pedido já delimita os dois.
+  const [families, children] = only
+    ? ([[only], [{ id: only.profileId, name: '' }]] as const)
+    : await Promise.all([
+        collectCreationFamilies(
+          (cursor) =>
+            apiGet<unknown>(
+              '/api/familia/familias/criacao' +
+                (cursor ? '?cursor=' + encodeURIComponent(cursor) : ''),
+              undefined,
+              { signal },
+            ),
+          signal,
+        ),
+        apiGet<{ profiles: Child[] }>(base + '?perfis=1', undefined, { signal }).then(
+          (r) => r.profiles,
+        ),
+      ])
   const candidates = []
   for (const { familyId } of families) {
     const sources = await collectFamilyProfileSources(
@@ -310,6 +313,29 @@ export function PedidosKids({
   inbox?: boolean
 }) {
   const viewer = useContext(Viewer)
+  return viewer ? (
+    <PedidosDaConta
+      key={viewer}
+      viewer={viewer}
+      profile={profile}
+      compact={compact}
+      inbox={inbox}
+    />
+  ) : null
+}
+
+function PedidosDaConta({
+  viewer,
+  profile,
+  compact,
+  inbox,
+}: {
+  viewer: string
+  profile?: string
+  compact: boolean
+  inbox: boolean
+}) {
+  const writing = useRef(false)
   const [result, setResult] = useState<Inbox>()
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(false),
@@ -318,10 +344,12 @@ export function PedidosKids({
   const [deferred, setDeferred] = useState<string[]>([])
   const serial = useRef(0)
   useEffect(() => {
-    if (busy || !viewer) return
+    let reading = false
     const control = new AbortController()
     async function refresh() {
-      if (document.hidden) return
+      // Uma troca rápida de aba pode coincidir com o relógio. Não duplicar a consulta.
+      if (document.hidden || reading || writing.current) return
+      reading = true
       const n = ++serial.current
       try {
         const r = await fetch(base, { cache: 'no-store', signal: control.signal })
@@ -337,6 +365,8 @@ export function PedidosKids({
           setResult(undefined)
           setError(true)
         }
+      } finally {
+        reading = false
       }
     }
     void refresh()
@@ -347,9 +377,10 @@ export function PedidosKids({
       clearInterval(timer)
       document.removeEventListener('visibilitychange', refresh)
     }
-  }, [busy, retry, viewer])
+  }, [retry, viewer])
   async function decide(id: string, decision: 'checked' | 'later') {
-    if (!result || busy) return
+    if (!result || writing.current || result.viewer !== viewer) return
+    writing.current = true
     ++serial.current
     setBusy(true)
     setNotice('')
@@ -360,15 +391,21 @@ export function PedidosKids({
         body: JSON.stringify({ id, decision }),
       })
       if (!r.ok) throw Error()
-      setResult(await r.json())
+      // O POST já devolve a caixa atualizada. Só uma falha exige reconciliação imediata.
+      const next = await r.json()
+      if (next?.viewer !== viewer || !Array.isArray(next.items)) throw Error()
+      setResult(next)
+      setError(false)
       setNotice(
         decision === 'later'
           ? 'Pedido encerrado. Você pode rever os acessos em Minha família.'
           : 'Pedido conferido. O Kids vai atualizar a tela quando a criança voltar.',
       )
     } catch {
+      setRetry((n) => n + 1)
       setNotice('Não consegui confirmar. Confira o pedido em Recados.')
     } finally {
+      writing.current = false
       setBusy(false)
     }
   }
