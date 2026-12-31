@@ -141,7 +141,7 @@ Dentro de `packages/arquipelago`, use a versão do Bun da CI e instale o Chromiu
 
 ```sh
 bun run typecheck
-bun test tests/migracao-aventura.test.ts tests/arquitetura-aventura.test.ts tests/corpos-rapier.test.js tests/apoios-do-parque.test.js tests/laboratorio-ilhas.test.js tests/aguas.test.ts
+bun test tests/contexto-aventura.test.js tests/migracao-aventura.test.ts tests/arquitetura-aventura.test.ts tests/corpos-rapier.test.js tests/apoios-do-parque.test.js tests/laboratorio-ilhas.test.js tests/aguas.test.ts
 bun run build
 node node_modules/playwright-core/cli.js install chromium
 ROTA=parque bun run test:aventura
@@ -155,6 +155,10 @@ ROTA=viagens VIS=1 LIST=construtor bun run test:aventura
 Omitir LIST executa as sete faixas. VIS=1 mantém as chamadas de desenho e permite inspecionar capturas. Os ensaios sem VIS verificam ações e estado e não servem para medir fluidez. ANIMAR=1 permite movimento normal. SEM_WORKER=1 exercita o caminho local. DIST aponta para um cliente compilado alternativo. Sem AVATAR_QA_DIR, o ensaio usa o personagem substituto. Para o avatar sintético, a pasta deve conter esqueleto.glb, animacoes-do-jogo.glb, textura.webp e as peças pelo nome sem o sufixo de versão.
 
 A rota de viagens compara os contadores da mesma margem, alterna trinta vezes e força perda e recuperação WebGL. O painel ?depurarIlhas=1, em localhost ou staging, exporta dados locais. Valores ausentes de GPU ficam nulos. Separar as esperas de repouso de quadros lentos. Não transferir informações de contas para o ensaio. Para reverter no staging, restaurar o pacote completo pelo deploy anterior do serviço do jogo. O formato do salvamento não mudou.
+
+Ao perder o contexto WebGL, a aventura libera os recursos da geração anterior, inclusive as texturas de ossos, os mapas de água e os recursos internos do renderizador. A cena, o avatar e o estado da simulação permanecem na memória. O mesmo canvas recebe outro renderizador na restauração. O painel passa a medir essa nova instância. Na saída normal, cada adaptador continua responsável pelas suas peças.
+
+Para testar a saída após a restauração, rode `ROTA=viagens VIS=1 MEMORIA=1 bun run test:aventura` sem filtrar as faixas. Execute com e sem a pasta do avatar. A bateria força a perda do contexto, confere a retomada de movimento e desmonta inclusive a última sessão. Uma operação WebGL inválida reprova a execução. Use esperas de locators para evitar que o próprio teste retenha elementos de perfis anteriores.
 
 ### Conferência por versão
 

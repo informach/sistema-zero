@@ -201,7 +201,7 @@ const bandas = [
         const antiga = JSON.parse(fs.readFileSync(anterior + 'manifesto.json')).entrada
         async function iniciar(arquivo) {
           await p.evaluate(([faixa, arquivo]) => start(faixa, arquivo), [f, arquivo])
-          await p.waitForSelector('#dial button', { timeout: 180000 })
+          await p.locator('#dial button').first().waitFor({ timeout: 180000 })
           assert.equal(await p.locator('#view').count(), 1)
         }
         await iniciar(antiga)
@@ -255,7 +255,7 @@ const bandas = [
         await tentar.click()
         assert.equal(falhar, false)
       }
-      await p.waitForSelector('#dial button', { timeout: 180000 })
+      await p.locator('#dial button').first().waitFor({ timeout: 180000 })
       if (modo === 'recuperar') {
         assert.equal(await p.locator('#view').count(), 1)
         await seq('map place:2 parque estacao:roda embarcar exitride')
@@ -308,7 +308,7 @@ const bandas = [
         await seq(
           'map place:9 sala:patio castelo sala:real sentar exitride castelo sala:escada subir',
         )
-        await p.waitForSelector('[data-id=descer]', { timeout: 51000 })
+        await p.locator('[data-id=descer]').first().waitFor({ timeout: 51000 })
         await seq('descer castelo sala:biblioteca castelo sala:saida')
         await p.waitForFunction(() => dados()?.brinquedos?.length === 9, null, { timeout: 50000 })
         console.log('OK', f)
@@ -340,7 +340,7 @@ const bandas = [
           })
         })
         await p.evaluate((f) => start(f), f)
-        await p.waitForSelector('#dial button', { timeout: 180000 })
+        await p.locator('#dial button').first().waitFor({ timeout: 180000 })
         assert.equal(await p.locator('[data-id="speed"]').textContent(), 'Comer')
         await seq('cuidados lanche cuidados descansoLivre levantar cuidados dancaLivre levantar')
         await seq(
@@ -557,7 +557,7 @@ const bandas = [
           a.livro.ponte = true
         })
         await p.evaluate((f) => start(f), f)
-        await p.waitForSelector('#dial button', { timeout: 225000 })
+        await p.locator('#dial button').first().waitFor({ timeout: 225000 })
 
         await p.getByText('Formas', { exact: true }).evaluate((b) => b.click())
         await p.waitForTimeout(300)
@@ -963,6 +963,14 @@ const bandas = [
               ),
           )
           console.log('recuperou', f, JSON.stringify(rec.recursos))
+          // A saída após a restauração também deve passar sem chamadas
+          // WebGL inválidas, mesmo no último perfil da bateria.
+          await p.evaluate(() => {
+            window.running.desmontar()
+            window.running = null
+          })
+          await p.locator('#view').waitFor({ state: 'detached' })
+          await quadros()
         } else {
           let ultimoPasso = 0
           for (let nivel = 0; nivel < 3; nivel++) {
