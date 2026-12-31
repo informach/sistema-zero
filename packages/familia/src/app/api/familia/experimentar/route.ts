@@ -118,7 +118,7 @@ async function trial(request: Request) {
     if (action === 'activate') return state.prepare ? hidden() : reply(await read(action))
     // Conferir a aula exata no índice. Uma contagem não prova qual aula foi concluída.
     const milestones =
-      home && state.invite
+      home && state.state === 'available' && state.invite
         ? await Promise.all(
             direct
               .filter((c) => c.progress.completedLessons > 0)

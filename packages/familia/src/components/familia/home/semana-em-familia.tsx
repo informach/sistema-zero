@@ -133,7 +133,15 @@ function SemanaAtual({
   const kids = trial.publico === 'me_and_child_now' || perfis.length > 0
   const pessoal = trial.publico === 'just_me'
   const espontaneo = home && !ativo
-  if (espontaneo && (!convidar || !trial.invite || !trial.marco || recusou || trial.muted))
+  if (
+    espontaneo &&
+    (!convidar ||
+      trial.state !== 'available' ||
+      !trial.invite ||
+      !trial.marco ||
+      recusou ||
+      trial.muted)
+  )
     return null
   const criar = kids && !perfis.length && home
   const rotina = trial.ideia === 'rotina'
