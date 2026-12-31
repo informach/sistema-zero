@@ -115,6 +115,16 @@ export function prepararExecucao(
       parametrosDasIlhas.camera.longeM,
     )
   const fontes: T.Object3D[] = []
+  const { meta } = perfilDoAparelho({
+    toque: matchMedia('(pointer: coarse)').matches,
+    userAgent: navigator.userAgent,
+    nucleos: navigator.hardwareConcurrency,
+  })
+  const ciclo = new CicloDeQuadros(meta)
+  // O renderizador da geração ativa deve sobreviver aos descartes da cena.
+  registrarRecurso(() => {
+    if (!ciclo.perdido) visao.renderer?.dispose()
+  })
   registrarRecurso(() => {
     visao.hero?.removeFromParent()
     liberarCena(scene, files, 'saida', fontes)
@@ -156,12 +166,6 @@ export function prepararExecucao(
     lotZ,
     island,
   )
-  const { meta } = perfilDoAparelho({
-    toque: matchMedia('(pointer: coarse)').matches,
-    userAgent: navigator.userAgent,
-    nucleos: navigator.hardwareConcurrency,
-  })
-  const ciclo = new CicloDeQuadros(meta)
   const marcacao = marcadores($, land)
   const perfilGrafico = () => perfis[ciclo.qualidade] ?? perfis[1]
   const limite = () =>
@@ -389,7 +393,6 @@ export function prepararExecucao(
   const { resize } = prepararJanela({ visao, $, cam, container })
   const { setup } = prepararCena({
     registrarRecurso,
-    ciclo,
     colisao,
     trilha,
     visao,

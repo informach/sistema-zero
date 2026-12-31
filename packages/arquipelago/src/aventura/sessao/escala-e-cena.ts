@@ -15,8 +15,6 @@ import { cos, PI, sin, TAU } from './matematica'
 
 interface Dependencias {
   registrarRecurso: import('../recursos/escopo').Escopo['registrar']
-  ciclo: { perdido: boolean }
-
   colisao: ColisaoDasIlhas
   trilha: TrilhaDaMissao
   visao: VistaDasIlhas
@@ -34,7 +32,6 @@ interface Dependencias {
 }
 export function prepararCena({
   registrarRecurso,
-  ciclo,
   colisao,
   trilha,
   visao,
@@ -52,9 +49,6 @@ export function prepararCena({
 }: Dependencias) {
   function setup() {
     visao.renderer = criarRenderizador($('#view'), limite())
-    registrarRecurso(() => {
-      if (!ciclo.perdido) visao.renderer.dispose()
-    })
     scene.background = fundoDaCena
     scene.fog = nevoa
     scene.add(ambiente)

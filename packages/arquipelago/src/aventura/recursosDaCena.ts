@@ -19,9 +19,9 @@ export function liberarCena(
   fontes: readonly Object3D[] = [],
 ) {
   const descartar = new Set<Descartavel>()
-  function recolher(obj: Desenhavel) {
+  function recolher(obj: Desenhavel, incluirEsqueleto: boolean) {
     if (obj instanceof SkinnedMesh) {
-      if (motivo !== 'contexto-perdido' && !fontes.length) return
+      if (!incluirEsqueleto) return
       if (obj.skeleton) descartar.add(obj.skeleton)
     }
     if (obj.geometry) descartar.add(obj.geometry)
@@ -32,8 +32,8 @@ export function liberarCena(
       }
     if (obj instanceof InstancedMesh) obj.dispose()
   }
-  scene.traverse(recolher)
-  for (const fonte of fontes) fonte.traverse(recolher)
+  scene.traverse((obj) => recolher(obj, motivo === 'contexto-perdido'))
+  for (const fonte of fontes) fonte.traverse((obj) => recolher(obj, true))
   for (const f of Object.values(files)) for (const geom of f.frames) descartar.add(geom)
   for (const recurso of descartar) recurso.dispose()
 }
