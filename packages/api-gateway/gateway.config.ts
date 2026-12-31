@@ -1121,6 +1121,18 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30_000, windowMs: 60_000, by: 'principal' },
     },
+    ...(['kids', 'family'] as const).map((scope) => ({
+      id: `auth-${scope}-access-help`,
+      methods: ['GET', 'POST'] as ('GET' | 'POST')[],
+      pathPattern: `/auth/${scope}/access-help`,
+      service: 'auth',
+      auth: { required: true as const, mode: 'any' as const, strategies: ['jwt' as const] },
+      authorize: { statuses: ['active' as const] },
+      upstreamAuth: 'passthrough' as const,
+      transforms: authInternalTransforms,
+      maxBodyBytes: 1024,
+      rateLimit: { max: 30, windowMs: 60000, by: 'principal' as const },
+    })),
     // Autoedição do aluno: JWT na borda, Bearer original e sessão/escopo atuais no Auth.
     ...(['GET', 'PATCH'] as const).map((method) => ({
       id: `auth-kids-profile-${method.toLowerCase()}`,

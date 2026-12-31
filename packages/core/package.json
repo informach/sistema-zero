@@ -49,6 +49,7 @@
     "./hub-subject-report": "./src/hub-subject-report/index.ts",
     "./pensa-execution": "./src/pensa-execution/index.ts",
     "./family-identity/parent-games": "./src/family-identity/parent-games.ts",
+    "./family-identity/access-help": "./src/family-identity/access-help.ts",
     "./hub-moderation-delivery": "./src/hub-moderation-delivery/index.ts",
     "./commerce": "./src/commerce/index.ts",
     "./commerce/family-order": "./src/commerce/family-order.ts",
