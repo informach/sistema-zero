@@ -9,14 +9,18 @@ export const salas = {
 }
 export function paineisDoParque({ b, band, go, g, ico, visita, ler }) {
   function painelLocal() {
-    const { localAtual, sequencia } = ler()
+    const { localAtual, sequencia, acao } = ler()
     const atracao = atracoes.find((a) => a.id === localAtual)
     const mais = b('parque', 'Parque', 'ferris-wheel')
     if (atracao)
       return [
         atracao.nome,
-        band === 0 ? 'Toque em Brincar.' : '',
-        go('embarcar', 'Brincar', 'play') + mais,
+        acao
+          ? ''
+          : band === 0
+            ? 'Entre a pé ou toque em Brincar.'
+            : 'Explore a pé ou use o atalho.',
+        go('embarcar', acao || 'Brincar', 'play') + mais,
       ]
     const salasBtn = b('castelo', 'Salas', 'castle')
     switch (localAtual) {

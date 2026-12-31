@@ -1,5 +1,6 @@
 import { registrarPasseio } from '../interacoes'
 import { atracoes, retomarEnigma, simbolos, testarSequencia, visitas } from '../passeios'
+import { embarqueProximo } from './exploracao'
 import { paineisDoParque, salas } from './paineis'
 
 const PI = Math.PI
@@ -25,9 +26,9 @@ export function abrirVisita({
     g,
     ico,
     visita,
-    ler: () => ({ localAtual: ler().localAtual, sequencia, aviso }),
+    ler: () => ({ localAtual: ler().localAtual, acao: ler().acaoParque, sequencia, aviso }),
   })
-  function iniciar(tipo, titulo, atracao, indice = 0) {
+  function iniciar(tipo, titulo, atracao, indice = 0, fracao = 0) {
     remember()
     const { cuidados, time } = ler()
     const passeio = {
@@ -37,7 +38,7 @@ export function abrirVisita({
       titulo,
       atracao,
       indice,
-      fracao: 0,
+      fracao,
       lento: opts.reduce,
       t: time,
     }
@@ -89,8 +90,14 @@ export function abrirVisita({
         enquadrar(destino.id === 'roda' ? 17 : 11, 0.26)
       }
     } else if (id === 'embarcar' && a) {
-      if (a.id === 'carrossel') modal('cavalos')
-      else iniciar(a.id, a.nome, a)
+      const ponto = embarqueProximo(user.x, user.z, user.y)
+      if (ponto?.id === a.id) {
+        if (mov.molhado) levar(a.x, a.z)
+        iniciar(a.id, a.nome, a, ponto.indice, ponto.fracao)
+      } else if (Math.hypot(user.x - a.x, user.z - a.z) < 1.8) {
+        if (a.id === 'carrossel') modal('cavalos')
+        else iniciar(a.id, a.nome, a)
+      } else proximity(true)
     } else if (id === 'cavalo' && a?.id === 'carrossel') iniciar(a.id, a.nome, a, +v)
     else if (id === 'sala' && salas[v]) {
       if (v === 'passagem' && !g.castelo) return true

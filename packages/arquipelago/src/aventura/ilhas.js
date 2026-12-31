@@ -7,7 +7,9 @@ import {
   leito,
   MAR,
   margemDoLago,
+  NIVEL_PARQUE,
   nivel,
+  noLaguinho,
   nomes,
   passeio,
   praia,
@@ -77,6 +79,7 @@ import {
 import { carregarLumis } from './lumisDaPraca'
 import * as A from './motor'
 import { apresentarPasseio } from './parque/apresentar'
+import { embarqueProximo, noParque } from './parque/exploracao'
 import { salas } from './parque/paineis'
 import { abrirVisita } from './parque/visita'
 import { atracoes, pontoDeVisita } from './passeios'
@@ -531,7 +534,7 @@ export async function montarIlhas(el, perfil) {
     if (z < bz && z > ez && abs(x) < 2.61) return onDeck(x, z) && user.y > 1
     return dentroDaBoia(x, z, island()) || onDeck(x, z)
   }
-  function irNaAgua(x, z) {
+  function irDireto(x, z) {
     mov.goal = { path: [{ x, z }], best: Infinity, stall: 0 }
     marcarDestino(x, z)
     camDirty = true
@@ -566,6 +569,18 @@ export async function montarIlhas(el, perfil) {
       return
     }
     let a = caster.intersectObjects(ground, false).find((r) => r.point.y > 0.1)?.point
+    if (noParque(user.x, user.z)) {
+      const p = parque.apontar(caster)
+      if (
+        p &&
+        noParque(p.x, p.z) &&
+        hypot(p.x - user.x, p.z - user.z) < 14 &&
+        (!a || p.distanceTo(cam.position) < a.distanceTo(cam.position))
+      )
+        return irDireto(p.x, p.z)
+      if (a && noParque(a.x, a.z) && hypot(a.x - user.x, a.z - user.z) < 10 && dry(a.x, a.z))
+        return irDireto(a.x, a.z)
+    }
     if (ponteAberta(g)) {
       const slope = (bridge.origem.y - bridge.destino.y) / (bz - ez)
       const q = caster.ray.intersectPlane(
@@ -584,7 +599,7 @@ export async function montarIlhas(el, perfil) {
       )
         return routeTo(p.x, p.z)
     }
-    for (const altura of [LAGO, MAR]) {
+    for (const altura of [NIVEL_PARQUE, LAGO, MAR]) {
       const p = caster.ray.intersectPlane(new T.Plane(new V(0, 1, 0), -altura), new V())
       if (
         p &&
@@ -594,10 +609,10 @@ export async function montarIlhas(el, perfil) {
         (!a || p.distanceTo(cam.position) < a.distanceTo(cam.position)) &&
         hypot(p.x - user.x, p.z - user.z) < 65
       )
-        return irNaAgua(p.x, p.z)
+        return irDireto(p.x, p.z)
     }
     if (mov.molhado && a && permitido(a.x, a.z) && hypot(a.x - user.x, a.z - user.z) < 65)
-      return irNaAgua(a.x, a.z)
+      return irDireto(a.x, a.z)
     if (!a || !dry(a.x, a.z)) {
       mov.goal = null
       camDirty = true
@@ -1344,6 +1359,7 @@ export async function montarIlhas(el, perfil) {
   }
   let naTorre = false,
     localAtual = '',
+    acaoParque = '',
     visitaParque
   function desembarcar() {
     visitaParque.desembarcar()
@@ -1572,15 +1588,18 @@ export async function montarIlhas(el, perfil) {
     pals.forEach(({ x, z }, j) => {
       if (hypot(x - user.x, z - user.z) < 10) pet = j
     })
+    const embarque = embarqueProximo(user.x, user.z, user.y)
+    const acao = embarque?.acao ?? ''
     const local = naTorre
       ? user.x < 104
         ? 'mirante'
         : 'passarela'
-      : pontoDeVisita(user.x, user.z, !!g.castelo)
-    if (local) {
+      : (embarque?.id ?? pontoDeVisita(user.x, user.z, !!g.castelo))
+    if (local && !mov.molhado) {
       label = local === 'parque' || atracoes.some((a) => a.id === local) ? 'Parque' : 'Castelo'
     }
-    if (local !== localAtual) {
+    if (local !== localAtual || acao !== acaoParque) {
+      acaoParque = acao
       localAtual = local
       force = true
     }
@@ -2208,13 +2227,18 @@ export async function montarIlhas(el, perfil) {
         place(origem.x, origem.z, [PI, 0, PI / 2][tipo])
         mov.entradaGuiada = tipo
         user.angle = mov.yaw + PI
-        if (tipo === 1) irNaAgua(-89, -750)
-        else if (tipo === 2) irNaAgua(centroDoRio(149), 149)
-        else irNaAgua(23, 234)
+        if (tipo === 1) irDireto(-89, -750)
+        else if (tipo === 2) irDireto(centroDoRio(149), 149)
+        else irDireto(23, 234)
         proximity(true)
         return
       }
       if (id === 'margem' && mov.molhado) {
+        if (noLaguinho(user.x, user.z)) {
+          const cais = atracoes.find((a) => a.id === 'barco')
+          if (cais) levar(cais.x, cais.z)
+          return
+        }
         if (mov.margemSegura && island(mov.margemSegura.z) === island()) {
           place(mov.margemSegura.x, mov.margemSegura.z, mov.margemSegura.yaw)
           proximity(true)
@@ -2554,6 +2578,7 @@ export async function montarIlhas(el, perfil) {
       !naTorre &&
       !mov.molhado &&
       dry(user.x, user.z) &&
+      (!noParque(user.x, user.z) || Math.abs(user.y - land(user.x, user.z)) < 0.18) &&
       !sobrePassarela(user.x, user.z)
     ) {
       const arredondar = (n) => Math.round(n * 100) / 100
@@ -2643,7 +2668,7 @@ export async function montarIlhas(el, perfil) {
       g,
       faixa,
       opts,
-      ler: () => ({ cuidados, time, ride, mission, running, localAtual, naTorre }),
+      ler: () => ({ cuidados, time, ride, mission, running, localAtual, naTorre, acaoParque }),
       trocarPasseio: (r) => {
         ride = r
         joy = [0, 0]

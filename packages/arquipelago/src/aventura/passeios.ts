@@ -3,7 +3,7 @@ import type { Faixa } from './faixas'
 
 // O ponto de encontro fica no chão, fora do volume do brinquedo, inclusive ao sair antes do fim.
 export const atracoes = [
-  { id: 'roda', nome: 'Roda-gigante', icone: 'ferris-wheel', x: 57, z: 9, segundos: 24 },
+  { id: 'roda', nome: 'Roda-gigante', icone: 'ferris-wheel', x: 57, z: 12.4, segundos: 24 },
   { id: 'carrossel', nome: 'Carrossel', icone: 'star', x: 76, z: 25, segundos: 16 },
   { id: 'montanha', nome: 'Montanha-russa', icone: 'mountain', x: 89, z: 7, segundos: 17 },
   { id: 'trem', nome: 'Trenzinho', icone: 'route', x: 69, z: 52, segundos: 35 },
@@ -68,7 +68,7 @@ export function testarSequencia(faixa: Faixa, anterior: string, tecla: string) {
 
 export function pontoDeVisita(x: number, z: number, aberta: boolean) {
   const perto = (a: number, b: number, r: number) => Math.hypot(x - a, z - b) < r
-  for (const a of atracoes) if (perto(a.x, a.z, 4.1)) return a.id
+  for (const a of atracoes) if (perto(a.x, a.z, 1.8)) return a.id
   if (x >= 35 && x <= 110 && z >= -19 && z <= 58) return 'parque'
   // A parede da biblioteca separa as duas interações, mesmo junto à estante.
   if (z > -106 && perto(102, -103, 4.1)) return 'livros'
