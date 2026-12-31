@@ -268,6 +268,25 @@ class Contract(unittest.TestCase):
         self.assertTrue(json.loads(self.owner.poll_multiplayer())['ok'])
         self.assertEqual(self.owner._main.observed, [9])
 
+    def test_what_the_room_changes_asks_the_engine_for_a_frame(self):
+        # Pygame Zero's installer gives its redraw request; the room's change or event uses it.
+        self.install()
+        self.owner._multiplayer_redraw = lambda: self.log.append('redraw')
+        self.program('observed = []\n@sz.when_shared_changed("counter")\ndef changed():\n    observed.append(1)')
+        self.assertTrue(json.loads(self.owner.execute())['ok'])
+        self.log.clear()
+        self.owner._checkpoint()
+        self.assertNotIn('redraw', self.log)
+        self.backend.changed = True
+        self.owner._checkpoint()
+        self.assertEqual(self.log.count('redraw'), 1)
+        self.backend.events.append(1)
+        self.owner._checkpoint()
+        self.assertEqual(self.log.count('redraw'), 2)
+        self.assertEqual(self.owner._main.observed, [1])
+        self.owner._checkpoint()
+        self.assertEqual(self.log.count('redraw'), 2)
+
     def test_author_callback_error_keeps_its_filename_and_line_and_releases_once(self):
         sz = self.install()
         self.program('@sz.when_shared_changed("counter")\ndef changed():\n    1 / 0')

@@ -28,6 +28,7 @@ class Backend:
     def __init__(self):
         self.calls, self.events, self.failures = [], [], []
         self.started = False
+        self.changed = False
         self.next_reply = None
         self.during_wait = None
         self.values = {'my_player': 2, 'player_count': 4, 'is_connected': True,
@@ -63,7 +64,8 @@ class Backend:
         self.calls.append(('poll',))
         self.started = True
         events, self.events = self.events, []
-        return self.reply({'events': events, 'connected': True})
+        changed, self.changed = self.changed, False
+        return self.reply({'events': events, 'connected': True, 'changed': changed})
 
     def failed(self, code):
         self.failures.append(code)
@@ -168,6 +170,26 @@ class Contract(unittest.TestCase):
         self.assertEqual(observed, [0, 1, 2, 3, 4])
         self.runtime.checkpoint()
         self.assertEqual(observed, [0, 1, 2, 3, 4])
+
+    def test_checkpoint_says_when_the_room_changed_what_the_program_reads(self):
+        # Pygame Zero draws only on a change: a new confirmed value or a delivered room event.
+        self.assertIs(self.runtime.checkpoint(), False)
+        self.backend.changed = True
+        self.assertIs(self.runtime.checkpoint(), True)
+        self.assertIs(self.runtime.checkpoint(), False)
+        @self.sz.when_started()
+        def started():
+            pass
+        self.backend.events = [1]
+        self.assertIs(self.runtime.checkpoint(), True)
+        self.assertIs(self.runtime.checkpoint(), False)
+        for reply in ({'events': [], 'connected': True},
+                      {'events': [], 'connected': True, 'changed': 1},
+                      {'events': [], 'connected': True, 'changed': False, 'extra': 0}):
+            self.backend.next_reply = ok(reply)
+            with self.assertRaises(RuntimeError):
+                self.runtime.checkpoint()
+            self.setUp()
 
     def test_nested_drawing_and_late_registration_do_not_reenter_dispatch(self):
         observed = []

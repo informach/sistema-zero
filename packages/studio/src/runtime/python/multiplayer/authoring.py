@@ -196,16 +196,23 @@ class _State:
         return register
 
     def checkpoint(self):
+        """Deliver the room events; True when the room changed what the program can read.
+
+        `changed` says a value the queries read (shared values, scores, turn, players, result)
+        is new since the last poll; a delivered event may also have changed the game. An engine
+        that draws only on a change (Pygame Zero) asks for a frame with it.
+        """
         self.live()
         if self.dispatching:
-            return
+            return False
         try:
             raw = self.backend['poll']()
         except Exception:
             self.protocol()
         value = self.reply(raw)
-        if (type(value) is not dict or set(value) != {'events', 'connected'} or
-                type(value['connected']) is not bool or type(value['events']) is not list):
+        if (type(value) is not dict or set(value) != {'events', 'connected', 'changed'} or
+                type(value['connected']) is not bool or type(value['events']) is not list or
+                type(value['changed']) is not bool):
             self.protocol()
         if not value['connected']:
             self.fail('unavailable')
@@ -218,6 +225,8 @@ class _State:
         if any(type(item) is not int or item not in self.handlers for item in events):
             self.protocol()
         callbacks = [self.handlers[item] for item in events]
+        if not callbacks:
+            return value['changed']
         self.dispatching = True
         try:
             for callback in callbacks:
@@ -233,6 +242,7 @@ class _State:
             raise
         finally:
             self.dispatching = False
+        return True
 
 
 class _Rules:
@@ -402,7 +412,7 @@ class _Runtime:
         self.namespace = _Namespace(state)
 
     def checkpoint(self):
-        self._state.checkpoint()
+        return self._state.checkpoint()
 
     def revoke(self):
         self._state.revoke()

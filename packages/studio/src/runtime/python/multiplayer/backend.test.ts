@@ -91,6 +91,34 @@ test('forwarding over MessageChannel does not invent a result; only kernel confi
   }
 })
 
+test('poll says once when the confirmed state Python reads changed, never for a tick alone', async () => {
+  const data = await fixture()
+  try {
+    data.owner.start()
+    expect(value(data.backend.poll()).changed).toBe(false)
+    value(await data.backend.request('request_action', '["update",[7,0]]'))
+    await data.confirm()
+    // Pygame Zero draws only on a change: the shared value is one (SALA-PELA-TELA-20261231).
+    expect(value(data.backend.poll())).toEqual({ events: [], connected: true, changed: true })
+    expect(value(data.backend.poll()).changed).toBe(false)
+    // The same value again: only the tick and the revision move.
+    value(await data.backend.request('request_action', '["update",[7,0]]'))
+    await data.confirm()
+    expect(value(data.backend.poll()).changed).toBe(false)
+    // Paused (Investigate), the change waits with the events for the program to run again.
+    data.owner.setEventDispatchPaused(true)
+    value(await data.backend.request('request_action', '["update",[3,0]]'))
+    await data.confirm()
+    expect(value(data.backend.poll()).changed).toBe(false)
+    data.owner.setEventDispatchPaused(false)
+    expect(value(data.backend.poll()).changed).toBe(true)
+    expect(value(data.backend.poll()).changed).toBe(false)
+    expect(data.errors).toEqual([])
+  } finally {
+    await data.close()
+  }
+})
+
 test('start callbacks are queued once and late registration waits for Python collection', async () => {
   const data = await fixture()
   try {

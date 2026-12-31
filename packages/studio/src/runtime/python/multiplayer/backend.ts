@@ -1,5 +1,9 @@
 /** Trusted execution adapter. The Python program receives only the six JSON methods. */
-import { copyRuleWireJson, MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
+import {
+  type ConfirmedSnapshot,
+  copyRuleWireJson,
+  MULTIPLAYER_LIMITS_V1 as limits,
+} from '@sistemazero/core/multiplayer'
 import {
   AUTHORING_HANDLER_LIMIT,
   type PreparedAuthoringSessionOptions,
@@ -63,6 +67,25 @@ const invalid = stringify({ ok: false, error: 'invalid' })
 const unavailable = stringify({ ok: false, error: 'unavailable' })
 const tokenPattern = /^[A-Za-z0-9_-]{1,128}$/
 
+/**
+ * What the Python queries read from a confirmed snapshot (`sz.shared_value`, `team_score`,
+ * `current_player`, `is_my_turn`, `player_count`, `for_each_player`, `is_connected`,
+ * `round_result`). The tick, the revision and the bodies' poses are not here: the poses reach the
+ * engine through its own native owner, and a tick alone changes nothing the program reads.
+ */
+function readableState({ publicState: state }: ConfirmedSnapshot) {
+  return stringify([
+    state.players,
+    state.currentPlayer,
+    state.finished,
+    state.globals,
+    state.teams,
+    state.round,
+    state.winner,
+    state.winnerSeatEpoch,
+  ])
+}
+
 /** Owns the same SDK as JavaScript. There is no Python copy of the game's domain. */
 export function preparePythonAuthoringSession<Handle>(
   options: PythonAuthoringSessionOptions<Handle>,
@@ -76,6 +99,11 @@ export function preparePythonAuthoringSession<Handle>(
   let started = false
   let eventDispatchPaused = false
   let pending: number[] = []
+  // Python learns at its next poll that the confirmed state it reads changed: an engine that
+  // draws only on a change (Pygame Zero) draws that frame, as it would for an input event.
+  let readable: string | null = null
+  let changed = false
+  const forwardConfirmed = options.onConfirmed
   const subscriptions = new Map<number, Subscription>()
   function dispose() {
     if (closed) return
@@ -101,7 +129,17 @@ export function preparePythonAuthoringSession<Handle>(
   options.signal.addEventListener('abort', dispose, { once: true })
   if (options.signal.aborted) controller.abort()
   try {
-    session = prepareAuthoringSession({ ...options, signal: controller.signal, onError: fail })
+    session = prepareAuthoringSession({
+      ...options,
+      signal: controller.signal,
+      onError: fail,
+      onConfirmed(snapshot) {
+        const next = readableState(snapshot)
+        if (readable !== null && next !== readable) changed = true
+        readable = next
+        forwardConfirmed?.(snapshot)
+      },
+    })
   } catch (error) {
     dispose()
     throw error
@@ -311,10 +349,13 @@ export function preparePythonAuthoringSession<Handle>(
         if (closed) return unavailable
         // Investigate may hold Python while the room and its presentation stay current.
         // Retain bounded notifications until the owner resumes author callbacks.
-        if (eventDispatchPaused) return success({ events: [], connected: true })
+        // A change waits with them: the program reads it when it runs again.
+        if (eventDispatchPaused) return success({ events: [], connected: true, changed: false })
         const events = pending
         pending = []
-        return success({ events, connected: true })
+        const readableChanged = changed
+        changed = false
+        return success({ events, connected: true, changed: readableChanged })
       },
       failed(code: unknown) {
         // No author exception text is exported from Python to the execution host.

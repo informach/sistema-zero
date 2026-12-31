@@ -408,6 +408,9 @@ class _StudioExecution:
         self._multiplayer_native = None
         self._multiplayer_close = None
         self._multiplayer_checkpointing = False
+        # An engine that draws only on a change (Pygame Zero) learns that the room changed what
+        # the program reads or ran a room event. The poses are the engine's own native owner's.
+        self._multiplayer_redraw = None
 
     def prepare(self, root, entrypoint, request_line):
         if self._main is not None:
@@ -550,7 +553,11 @@ class _StudioExecution:
             if type(can_dispatch) is not bool:
                 raise RuntimeError('O motor não confirmou o ponto seguro desta partida.')
             if self._multiplayer_module_ready or can_dispatch:
-                runtime.checkpoint()
+                changed = runtime.checkpoint()
+                if type(changed) is not bool:
+                    raise RuntimeError('A partida não confirmou o estado desta execução.')
+                if changed and self._multiplayer_redraw is not None:
+                    self._multiplayer_redraw()
             self._pedagogical_checkpoint()
         except BaseException:
             try:
@@ -728,6 +735,9 @@ class _StudioExecution:
         _sz.configure(transport, decoder, str(Path.cwd()),
                       checkpoint=self._checkpoint if self._mission is not None or self._multiplayer_requested else None,
                       mission=self._mission is not None, native=owner)
+        if owner is not None:
+            # Pygame Zero calls draw() only on a change: what the room changes is one.
+            self._multiplayer_redraw = _sz.request_redraw
         runner.prepare_mod(self._main)
         self._after_main = lambda: runner.run_mod(self._main)
 
