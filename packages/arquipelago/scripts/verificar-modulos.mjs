@@ -1,8 +1,10 @@
 // O tsc verifica o pacote inteiro. Impedir o retorno de exceções por arquivo.
+
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
+import { verificarFontes } from './fronteiras.mjs'
 
 const pacote = fileURLToPath(new URL('../', import.meta.url))
 const raiz = join(pacote, 'src/aventura')
@@ -24,7 +26,7 @@ const config = ts.getParsedCommandLineOfConfigFile(
     },
   },
 )
-if (!config || !config.options.strict || !config.options.noUncheckedIndexedAccess)
+if (!config?.options.strict || !config.options.noUncheckedIndexedAccess)
   throw Error('Mantenha a verificação estrita do pacote.')
 if (config.options.noImplicitAny === false || config.errors.length)
   throw Error('Confira os tipos implícitos e o tsconfig do pacote')
@@ -39,3 +41,4 @@ for (const arquivo of fontes) {
     throw Error('Módulo fora da verificação estrita ' + arquivo)
 }
 console.log(fontes.length, 'módulos da Aventura sob verificação estrita')
+verificarFontes(pacote, verificados)

@@ -40,8 +40,8 @@ export function moverCapsula(
   return delta
 }
 export function noChao(
-  controller: R.KinematicCharacterController,
-  u: Personagem,
+  controller: Pick<R.KinematicCharacterController, 'computedGrounded'>,
+  u: Pick<Personagem, 'vy' | 'y'>,
   piso: number,
   antes: boolean,
 ) {
