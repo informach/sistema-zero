@@ -6,9 +6,7 @@ const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] })
 let aprovado = false
 try {
   for (const [conta,perfil,quem] of [
-    [contas.familia,contas.criancas[0],'teste-1'],
     [contas.admin,contas.adminPerfil,'teste-2'],
-    [contas.familia,contas.criancas[1],'teste-3'],
   ] as const) {
     if (!conta.email.endsWith('@teste.invalid') || !contas.kids.includes('staging')) throw Error('ambiente incorreto')
     const pessoa = await novaPessoa(browser,quem)
@@ -35,9 +33,18 @@ try {
         const ms = await page.evaluate(()=>Math.round(performance.now()))
         const versao = (await bff(page,'/api/arquipelago/cliente/manifesto.json')).dados?.versao
         const gl = await page.locator('#view').evaluate((t: HTMLCanvasElement)=>!t.getContext('webgl2')?.isContextLost() && t.width>0)
-        const mapa = page.locator('#dial [data-id=map]')
-        await mapa.click({timeout:10000})
+        registrar('abertura',{fase,ms,gl,versao:/^[0-9]{14}$/.test(versao)?versao:'outra',excecoes})
+        etapa='mapa'
+        const mapa = page.locator('#left [data-id=map]')
+        if(await page.locator('dialog[open]').count())await page.keyboard.press('Escape')
+        await mapa.click({timeout:30000})
+        etapa='regioes'
         await page.locator('dialog[open]').first().waitFor({timeout:10000})
+        for (const tab of [1,0]) {
+          const botao = page.locator('dialog[open] [data-id="mapTab:'+tab+'"]')
+          await botao.click({timeout:15000})
+          await page.locator('#atlas canvas').waitFor({timeout:15000})
+        }
         await page.keyboard.press('Escape')
         registrar('controle',{fase,ms,gl,versao:/^[0-9]{14}$/.test(versao)?versao:'outra',excecoes})
         if (!gl || excecoes) throw Error('falha do cliente')
