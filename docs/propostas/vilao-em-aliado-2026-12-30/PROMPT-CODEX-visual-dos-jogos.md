@@ -49,7 +49,8 @@ Você não tem acesso ao canvas e não precisa dele. Tudo está em `docs/propost
 | `gente-treino.mjs` e `feicao.mjs` | Bento, Tito, Bia, Lia, Luna, Léo e Beto de corpo inteiro, as sete caras com o braço de cada uma, e o retrato de 72 px |
 | `assuntos-treino.mjs` | Os nove desenhos que mudam, o nome falado de cada obstáculo e a tabela dos 85 assuntos |
 | `assuntos.json` | A mesma tabela já resolvida: quem conta, cenário, o que sai do começo, onde chega e o que atrapalha. É esta que você usa |
-| `t10-assuntos.mjs` | Quatro jogos do “Criar um jogo” montados, e os quadros de quem conta, das caras, dos assuntos e dos desenhos |
+| `desenhos-comuns.mjs` | Os 24 desenhos de fruta, bicho e comida (parte 9) |
+| `t10-assuntos.mjs` | Quatro jogos do “Criar um jogo” montados, os quadros de quem conta, das caras, dos assuntos e dos desenhos, e o jogo de separar com os desenhos novos |
 
 **Use esses desenhos.** São funções que devolvem SVG para qualquer largura e altura. Passe para o motor e adapte. Não redesenhe do zero e não
 troque por versão mais simples.
@@ -66,8 +67,9 @@ Se os arquivos ainda não estiverem na `origin/staging`, leia da branch `staging
 | Escolher na história | `JtNina1`, `JtNina2`, `JtNina3`, `JtNinaC` |
 | Os outros sete tipos | `JtTocar`, `JtSequencia`, `JtOrdem`, `JtReta`, `JtMontar`, `JtVf`, `JtDigitar` |
 | Outro assunto | `JtOvos` |
+| Fruta, bicho e comida | `JtSepara` e, no celular, `JtSeparaC` |
 | “Criar um jogo” com a cara nova | `JtMar`, `JtTrem`, `JtCozinha`, `JtSkate`, e no celular `JtMarC` e `JtTremC` |
-| Quadros da equipe | `JtRegra` (a regra geral), `JtCenarios` (os 30), `JtPecas` (as 16), `JtQuem` (quem conta), `JtCaras` (as sete caras), `JtAssuntos` (os 85), `JtDesenhos` (os que mudam) |
+| Quadros da equipe | `JtRegra` (a regra geral), `JtCenarios` (os 30), `JtPecas` (as 16), `JtQuem` (quem conta), `JtCaras` (as sete caras), `JtAssuntos` (os 85), `JtDesenhos` (os que mudam), `JtComuns` (os 24 de fruta, bicho e comida) |
 
 Os quadros da equipe são explicação. Não viram tela.
 
@@ -182,13 +184,28 @@ respostas escritas.
 3. Se a pessoa tem no projeto um desenho do Pinta com aquele nome, o dela ganha.
 4. Tamanho escrito muda o tamanho do desenho: mini ou pequeno 0,56; médio 0,78; grande 1; gigante ou enorme 1,15; sem tamanho, 0,82. Aceite
    feminino e diminutivo.
-5. Cor escrita pinta o desenho, quando ele aceita cor (mala, mochila, bola, carro, camiseta, flor, balão, bloco, formas). Quando não aceita,
+5. Cor escrita pinta o desenho, quando ele aceita cor (mala, mochila, bola, carro, camiseta, flor, balão, bloco, formas, maçã, uva, sorvete). Quando não aceita,
    aparece uma bolinha da cor na etiqueta. “Círculo vermelho” e “quadrado azul” desenham a forma.
 6. Não achou: uma **plaquinha** com o nome, bem desenhada. O jogo funciona igual. **Plaquinha é melhor que desenho errado**: na dúvida,
    plaquinha. Nome com dois sentidos (manga, bota, banco) só vira desenho se o resto do texto resolver.
 7. Número vira placa de número, nunca desenho.
 8. Os nove desenhos de `DESENHOS` entram no dicionário com o nome do quadro `JtDesenhos`. `tenis` troca o que existe, que tinha um gato dentro. Os outros oito são
    novos: avião de papel, cesta, caixa de correio, estante, lixeira de reciclar, cartola, mesa e barraca. “Avião” continua sendo o avião de verdade.
+
+**Fruta, bicho e comida.** Os 24 desenhos de `COMUNS`, em `desenhos-comuns.mjs`, entram no dicionário do Estúdio com o nome do quadro `JtComuns`:
+banana, maçã, laranja, uva, morango, melancia, abacaxi, pera; vaca, porco, galinha, pato, ovelha, coelho, sapo, macaco; pão, leite, queijo,
+bolo, pizza, sorvete, cenoura e milho. O “Criar um jogo” da Família não usa e não carrega.
+
+- **Galinha não é diminutivo.** Hoje todo nome que acaba em “inha” ou “inho” encolhe para 0,56. Galinha, passarinho e cozinha ficam no
+  tamanho normal. Malinha, carrinho e ratinho continuam pequenos.
+- **Diminutivo com “qu”:** vaquinha, porquinho e macaquinho acham a vaca, o porco e o macaco, em tamanho pequeno.
+- **Laranja é fruta e é cor.** “Laranja”, “laranja grande” e “laranjas” são a fruta. “Mala laranja” é a cor. Em “suco de laranja” e “bolo de
+  laranja” não é nenhuma das duas: vira plaquinha, sem bolinha de cor.
+- **Plural:** “pães” acha o pão.
+- **Cor escrita:** maçã (`#F0524A`, com a sombra `#C93B3F`), uva (`#9565EE`) e sorvete (`#FF9EC0`) trocam de cor. A sombra da maçã acompanha, um
+  pouco mais escura. A cereja do sorvete não muda. Os outros ganham a bolinha da cor na etiqueta.
+- **Também acham o desenho:** cacho de uva, cacho de banana, fatia de melancia, fatia de pizza, pedaço de bolo, pedaço de queijo, caixa de leite,
+  copo de leite, pão francês e espiga de milho.
 
 **O nome escrito aparece sempre**, numa etiqueta embaixo do desenho, exatamente como a pessoa digitou. A regra do jogo olha para o texto, e às
 vezes o jogo é sobre a palavra.
@@ -416,7 +433,7 @@ Um commit por passo que se sustenta sozinho.
    leem a mesma arte.
 3. **Os três jogos do vídeo**, em três momentos e no celular. *Pronto quando:* ficam iguais aos 12 prints. **Pare aqui e mostre as fotos antes de
    seguir.**
-4. **Os outros sete tipos e as 16 peças.**
+4. **Os outros sete tipos, as 16 peças e os 24 desenhos de fruta, bicho e comida.** *Pronto quando:* `JtSepara` e `JtSeparaC` ficam iguais aos prints.
 5. **Os 30 cenários**, com a lista do bloco e as miniaturas.
 6. **As setas do robô.**
 7. **Os dois campos da história**, com ida e volta entre blocos e código.
@@ -434,6 +451,7 @@ Sem `.env`, e com teste novo na parte certa do CI (`scripts/ci/ci-paralelo-passo
 
 - **Regra intacta:** com o mesmo sorteio, os dez tipos dão a mesma pergunta, a mesma resposta e os mesmos avisos de antes.
 - **Projetos antigos:** todos os exemplos da extensão e os três jogos do pacote essencial abrem, jogam até o fim e voltam iguais do código para os blocos.
+- **Nomes de fruta, bicho e comida:** os 24, mais galinha, vaquinha, porquinho, pães, laranja, mala laranja e suco de laranja.
 - **Nomes:** singular, plural, acento, tamanho, cor, nome que não existe, nome parecido (“malabarismo”), dois sentidos, desenho do Pinta com o mesmo
   nome.
 - **Setas:** batida no meio, na beira, não chegou, trocar, apagar, acrescentar, recomeçar andando, “repetir” e “se tiver parede”.

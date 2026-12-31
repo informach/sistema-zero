@@ -43,7 +43,8 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
   quem recolhe, o que falta e o que só chega depois de a ferramenta abrir. Ele avisa e não impede de publicar. Quando falta alguma coisa, a própria ferramenta pergunta à pessoa. As atividades
   continuam como “Exploração interativa”.
 - **O visual dos jogos**, desenhado em 31/12/2026 e aprovado no mesmo dia (página 10 do canvas, `gen/t8-visual.mjs`, `gen/t9-tipos.mjs`, `gen/t10-assuntos.mjs`,
-  `gen/arte-treino.mjs`, `gen/cenarios-treino.mjs`, `gen/lugares-treino.mjs`, `gen/gente-treino.mjs` e `gen/assuntos-treino.mjs`). O pedido ao Codex é [`PROMPT-CODEX-visual-dos-jogos.md`](PROMPT-CODEX-visual-dos-jogos.md) e vem depois do “Criar um jogo”. Tem os dez tipos de jogo, os 30 cenários, as
+  `gen/arte-treino.mjs`, `gen/cenarios-treino.mjs`, `gen/lugares-treino.mjs`, `gen/gente-treino.mjs`, `gen/assuntos-treino.mjs` e
+  `gen/desenhos-comuns.mjs`, com os 24 de fruta, bicho e comida). O pedido ao Codex é [`PROMPT-CODEX-visual-dos-jogos.md`](PROMPT-CODEX-visual-dos-jogos.md) e vem depois do “Criar um jogo”. Tem os dez tipos de jogo, os 30 cenários, as
   16 peças, os oito que contam os jogos em tamanho grande, com sete caras, e a tabela que dá um lugar para cada um dos 85 assuntos. As setas do robô ficam na tela quando ele bate, com a que bateu marcada. Os três jogos do vídeo 4 da aula 5, em três momentos: o
   começo, quando ele erra e quando ele acerta. São o exemplo de um capricho só, no motor do Jogo de Treino, para o Estúdio e para “Criar um jogo”: cenário na tela inteira, personagem grande que
   reage, peça desenhada pelo nome, movimento e festa, nos dez tipos de jogo. O quadro “Todo jogo sai com esse visual” diz de onde vem cada desenho. Depois de programado, as telas do vídeo 4
