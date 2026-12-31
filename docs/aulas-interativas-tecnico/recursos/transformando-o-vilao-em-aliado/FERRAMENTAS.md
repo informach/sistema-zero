@@ -120,7 +120,7 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 - **O filho exercita:** Flexibilidade, persistência e planejamento.
 - **Onde isso ajuda:** Quando a conta não bate e ele precisa achar onde errou.
 - **O caso:** Três rodadas de um jogo novo. O Dedé cai duas vezes e muda uma coisa em cada uma.
-- **Onde:** Aula 5, na última parte, depois do vídeo em que o Júlio monta um jogo pro Dedé. “Criar um jogo” vem logo depois, pra quem quiser.
+- **Onde:** Aula 5, na última parte, depois do vídeo em que o Júlio monta um jogo pro Dedé. No fim, um link leva pra “Criar um jogo”, na página do curso.
 - **Deixa no vídeo:** “Agora, faça a atividade ‘Uma rodada do seu lado’.”
 - **Quando:** Depois da cena da curva.
 - **Quando voltar:** Quando ele perder e quiser desistir, ou quando mudar de jogo.
@@ -228,7 +228,7 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 
 ## As quatro ferramentas para usar com o filho
 
-Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prática do curso de finanças. Quem comprou só o curso usa todas. “Aconteceu algo estranho” fica ao lado das aulas: é o texto de segurança que o curso já tem, não uma ferramenta.
+Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prática do curso de finanças. **Não entram em nenhuma aula:** a pessoa abre em qualquer dia, com o filho do lado. Quem comprou só o curso usa todas. “Aconteceu algo estranho” fica ao lado das aulas: é o texto de segurança que o curso já tem, não uma ferramenta.
 
 | Quando | Ferramenta |
 |---|---|
@@ -277,7 +277,7 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 - **A tela permite:** Ver na hora o que deu certo, mudar alguma coisa e tentar de novo.
 - **O filho exercita:** O que a pessoa escolher: memória, atenção, controle do impulso, persistência, planejamento, flexibilidade, explicar como pensou, raciocínio ou lidar com o que sente.
 - **Onde isso ajuda:** Depende da habilidade. A memória ajuda quando ele recebe dois pedidos de uma vez, e o planejamento, num trabalho com várias etapas.
-- **Onde:** Aula 5, depois da atividade. Fica também na página do curso.
+- **Onde:** Página do curso, acima das aulas. A aula 5 apresenta, e a atividade dela termina com um link pra cá.
 - **Quando:** Vocês têm cinco minutos, e ele topa um desafio.
 - **Quando não usar:** Pra completar a lição. Jogo não é prova escondida.
 - **Como:**
@@ -293,7 +293,7 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 - **A tela permite:** O recurso que o plano escolheu, como voltar o vídeo.
 - **O filho exercita:** A habilidade do plano.
 - **Onde isso ajuda:** O resultado diz onde ela aparece na escola.
-- **Onde:** Página do curso, acima das aulas, e no lembrete por e-mail.
+- **Onde:** Página do curso, acima das aulas, e no lembrete por e-mail. A pessoa monta o plano na atividade da aula 10.
 - **Quando:** No dia combinado, e logo depois de tentar.
 - **Quando não usar:** Na frente dele, como se fosse uma avaliação.
 - **Como:**
@@ -305,24 +305,55 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 
 ## Como entram no admin
 
-As ferramentas já vêm prontas na plataforma, com os desenhos, os jogos e as 425 ideias dentro. Quem cadastra o curso só diz onde cada uma aparece. As telas estão na página 9 do canvas.
+As ferramentas já vêm prontas na plataforma, com os desenhos, os jogos e as 425 ideias dentro. Servem para qualquer curso. Quem cadastra só liga as que o curso usa. As telas estão na página 9 do canvas.
 
-- **Na página do curso:** no admin, abra o curso e a aba “Ferramentas”. Ligue as que o curso usa, arraste para mudar a ordem e escreva o título. Embaixo fica a prévia. Vale assim que salvar.
-- **Dentro de uma aula:** abra a aula, escolha a parte, toque em “Adicionar conteúdo” e em “Ferramenta do curso”. Depois escolha qual. Neste curso são duas: “Criar um jogo” na aula 5, parte 4, depois da atividade, e “Plano Telas Aliadas” na aula 10, na parte “O dia em que você não pode parar”.
-- **É a mesma ferramenta nos dois lugares.** O jogo criado na aula 5 e o plano montado na aula 10 aparecem depois na página do curso.
-- **Usar é escolha da pessoa.** A ferramenta não entra em “Para avançar”.
-- **As atividades das aulas não mudam de cadastro:** continuam como “Exploração interativa”, dentro da aula.
+1. No admin, abra o curso e a aba “Ferramentas”.
+2. Ligue as que o curso usa, arraste para mudar a ordem e escreva o título. Embaixo fica a prévia.
+3. Olhe o verificador de cada uma. Ele mostra quem recolhe cada informação e a partir de qual aula a ferramenta tem tudo.
+4. Salve. Vale na página do curso na hora.
+
+### O que cada ferramenta precisa saber
+
+Cada ferramenta diz do que precisa, e cada atividade diz o que recolhe. O verificador cruza as duas coisas.
+
+| Informação | Quem recolhe neste curso | Quem usa |
+|---|---|---|
+| **Nome do filho, menino ou menina.** O texto fala do Theo ou da Lara, com “ele” ou “ela”. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, O que isso exercita?, Criar um jogo, Plano Telas Aliadas |
+| **Idade do filho.** O desafio sai do tamanho certo. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, O que isso exercita?, Criar um jogo, Plano Telas Aliadas |
+| **Assunto que ele adora.** A ideia, o jogo e o plano usam o interesse dele. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, Criar um jogo, a atividade da aula 10 |
+| **O que vale a pena ele exercitar.** A habilidade que a pessoa marcou aparece primeiro. | Aula 2, O que entrou em ação? | Criar um jogo, a atividade da aula 10 |
+| **Jeito de participar.** O plano cabe no tempo que a pessoa tem. | Aula 3, Três jeitos de ajudar | A atividade da aula 10 |
+| **O plano montado.** A ferramenta mostra a frase da semana e pergunta como foi. | Aula 10, Plano Telas Aliadas | Plano Telas Aliadas |
+
+- **Ideia pra agora** tem tudo a partir da aula 1.
+- **O que isso exercita?** tem tudo a partir da aula 1.
+- **Criar um jogo** tem tudo a partir da aula 2.
+- **Plano Telas Aliadas** tem tudo a partir da aula 10.
+
+As quatro trazem a frase “Feita para cursos de quem tem filho”. Quem monta outro curso lê essa frase e decide se a ferramenta combina com ele.
+
+### Quando falta uma informação
+
+- **No admin**, a ferramenta aparece com o aviso “Falta uma informação” e o nome dela. Se alguma atividade já pergunta isso, abra a atividade e marque em “O que esta atividade recolhe”. Se nenhuma pergunta, inclua uma ou deixe como está.
+- **O aviso não impede de salvar nem de publicar.**
+- **Para a pessoa**, a ferramenta pergunta só o que falta e continua. Acontece com quem pulou a aula 1, por exemplo. A resposta fica guardada, e a aula já abre preenchida.
+
+### As atividades
+
+- Continuam dentro da aula, no bloco “Exploração interativa”. O campo novo é “O que esta atividade recolhe”. Neste curso, ele já vem marcado quando a aula é importada.
+- **Montar o plano é a atividade da aula 10**, porque a última fala do curso manda abrir o plano. Depois de montado, ele aparece na página do curso, na ferramenta com o mesmo nome.
+- A atividade da aula 5 termina com um link para “Criar um jogo”. É a única ligação de uma aula com essa ferramenta.
 
 ## O que a gente já tem e reaproveita
 
 | O que já existe | Onde entra | O que falta fazer |
 |---|---|---|
-| Jogo de Treino, do Estúdio | “Criar um jogo”, na aula 5 e na página do curso | Rodar o motor dentro da atividade. Dos 18 jogos, seis já rodam, dois pedem um ajuste e dez pedem cinco peças novas: mostrar e esconder, procurar na cena, tocar na hora certa, ajustar e tentar de novo, e dois no mesmo aparelho. |
+| Jogo de Treino, do Estúdio | “Criar um jogo”, na página do curso | Rodar o motor dentro da ferramenta. Dos 18 jogos, seis já rodam, dois pedem um ajuste e dez pedem cinco peças novas: mostrar e esconder, procurar na cena, tocar na hora certa, ajustar e tentar de novo, e dois no mesmo aparelho. |
 | As 425 ideias por assunto | As frases do fim de cada atividade, “Ideia pra agora” e o plano | Levar o mapa, o nome e a idade pra todas as atividades. O texto tá pronto: cada ideia diz o que a tela permite e sai com “ele” ou com “ela”. |
 | Plano Telas Aliadas | Aula 10 e página do curso | Virar tela da plataforma, pra guardar a frase da pessoa e lembrar por e-mail. |
 | As cinco perguntas, os quatro sinais e os cuidados | “O que isso exercita?” | Juntar tudo num resultado só: o que desenvolve, onde a pessoa entra e, no fim, a segurança. |
 | O lugar da prática no curso de finanças | As quatro ferramentas na página do curso | Usar o mesmo espaço, entre o cabeçalho e as aulas. |
-| A tela do curso e o editor de aula, no admin | O cadastro das ferramentas | Uma aba “Ferramentas” no curso, com ligar, ordem e título, e o bloco “Ferramenta do curso” na aula. As telas estão na página 9. |
+| A tela do curso e o editor de aula, no admin | O cadastro das ferramentas | Uma aba “Ferramentas” no curso, com ligar, ordem, título e o verificador. Na atividade, o campo “O que esta atividade recolhe”. As telas estão na página 9. |
 | Filhos de “Minha família” | O primeiro passo do mapa | Trazer o nome e a idade de quem já tá cadastrado e perguntar só se é menino ou menina. Quem comprou só o curso preenche os três. |
 | Falar em vez de escrever | O começo, o fim e o plano | Usar nas telas da plataforma. O microfone não funciona dentro do bloco de aula. |
 | E-mails do curso | O lembrete da semana e a pergunta depois de sete dias | Mandar no dia que a pessoa escolheu, com o jeito de parar. |
@@ -334,9 +365,9 @@ As ferramentas já vêm prontas na plataforma, com os desenhos, os jogos e as 42
 - **Vídeo que para e pergunta.** A Helena já pergunta e espera. Parar o vídeo 18 vezes cansava e repetia a atividade.
 - **Mandar o jogo ou o plano por link.** O jogo é pra jogar junto, no mesmo aparelho. O plano sai em PDF pra quem quiser mostrar.
 
-## O Jogo de Treino: no vídeo, na atividade e num curso próprio
+## O Jogo de Treino: na ferramenta, no Estúdio e num curso próprio
 
-Neste curso, a pessoa **usa** um jogo: responde três perguntas, e o jogo sai pronto pra jogar com o filho em cinco minutos. O quarto vídeo da aula 5 **mostra** que dá pra montar um: o Júlio faz o jogo com o avião do Dedé, com a marca da Família num canto e sem nome, preço ou convite na fala. Quem não assina tem os jogos de “Criar um jogo”, que mudam com o assunto, a habilidade, como ele tá hoje e a idade. **Ensinar a criar do começo** fica para um curso próprio, que vem depois deste.
+São dois jeitos de fazer um jogo. **Na ferramenta “Criar um jogo”**, a pessoa responde três perguntas, e o jogo sai pronto pra jogar com o filho em cinco minutos. Ela não precisa aprender a montar nada: é o primeiro passo. **No Estúdio**, ela monta peça por peça e inventa o que quiser. Leva mais tempo e pede um pouco de prática. O quarto vídeo da aula 5 **mostra** que dá pra montar um: o Júlio faz o jogo com o avião do Dedé, com a marca da Família num canto e sem nome, preço ou convite na fala. Quem não assina tem os jogos de “Criar um jogo”, que mudam com o assunto, a habilidade, como ele tá hoje e a idade. **Ensinar a criar do começo** fica para um curso próprio, que vem depois deste.
 
 Desde 31/12/2026, todo adulto da Família começa no Estúdio com o pacote essencial do Jogo de Treino, com 16 blocos. Os três jogos do vídeo cabem nele: a regra secreta das caixas, o caminho do robô e a história da Nina. Quando mudar o pacote, conferir se os três continuam possíveis (o teste do pacote está em packages/studio).
 
@@ -381,7 +412,13 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 - As atividades rodam dentro da aula, sem internet e sem microfone. “Antes de começar”, “Antes de ir” e o plano ficam em telas da plataforma, por causa da voz, do texto guardado e do lembrete.
 - Texto escrito pela pessoa precisa de campo próprio, de botão para apagar e de entrar na exclusão da conta.
 - “Criar um jogo” usa o motor do Jogo de Treino, gerado por script com conferência, para não virar uma cópia que envelhece.
-- As ferramentas do curso ficam num campo do curso (quais, em que ordem e o título), com uma lista fechada das que a plataforma tem. Serve para qualquer curso. Na aula, é um tipo de bloco novo, que guarda só qual ferramenta é. O arquivo da aula leva o bloco, e a importação aceita.
+- As ferramentas do curso ficam num campo do curso (quais, em que ordem e o título), com uma lista fechada das que a plataforma tem. Serve para qualquer curso. Não há bloco de ferramenta dentro da aula.
+- **A lista de informações é uma só**, no código da plataforma: nome do filho, menino ou menina; idade do filho; assunto que ele adora; o que vale a pena ele exercitar; jeito de participar; o plano montado. A ferramenta declara as que precisa, e a atividade declara as que recolhe. Informação nova entra na lista antes de ser usada.
+- Na atividade, a declaração é um campo do bloco “Exploração interativa”. O arquivo da aula leva o campo, e a importação aceita. A atividade guarda a resposta com o nome da lista. Um teste abre cada atividade do curso e confere se ela guarda mesmo o que declara.
+- A resposta fica guardada por pessoa e por curso, e por filho quando há mais de um. Ferramenta e aula leem pelo nome da informação. Hoje o plano só reconhece o mapa deste curso, pelo endereço do curso e por uma marca dentro do HTML (`family-interest-map.ts`), e isso não serve para outro curso.
+- O verificador cruza as duas listas com a ordem das aulas. Ele roda na aba “Ferramentas” e em “Revisar e publicar”, junto dos avisos que a aula já tem. **Avisa e nunca impede de publicar.**
+- Antes de abrir, a ferramenta confere o que já foi respondido e pergunta só o que falta. A resposta vai para o mesmo lugar da atividade. O plano aberto antes da aula 10 mostra as cinco perguntas dele.
+- “Antes de começar”, o plano e “Antes de ir” são cadastrados como “Exploração interativa”, com o tipo novo “Atividade pronta da plataforma”.
 - O filho não recebe nota, e a tela não promete resultado na escola.
 
 ## Para quem atende

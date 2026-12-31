@@ -19,7 +19,7 @@ await Promise.all(Array.from({ length: ABAS }, async () => { const pg = await cx
     try { const html = t.html(t.w), arq = `${O}${t.arq}.dc.html`, limpo = html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
       if (/undefined|NaN|\[object/.test(html)) err.push('tem undefined/NaN: ' + (html.match(/.{50}(undefined|NaN|\[object).{20}/s)?.[0] ?? ''))
       if (!TEM_REGUA.test(html) && FECHA.has(t.arq)) err.push('fecha a atividade sem dizer o que a tela permitiu')
-      if (/^(?!Mapa$|Guia|Reuso|Treino|Protege)/.test(t.arq) && DE_TEMPO.test(limpo)) err.push('fala de tempo de tela: ' + limpo.match(DE_TEMPO)[0])
+      if (/^(?!Mapa$|Guia|Reuso|Treino|Protege|Adm)/.test(t.arq) && DE_TEMPO.test(limpo)) err.push('fala de tempo de tela: ' + limpo.match(DE_TEMPO)[0])
       if (/—|–|Vivi|\bpais\b/i.test(limpo)) err.push('palavra proibida ' + limpo.match(/.{20}(—|–|Vivi|\bpais\b)/i)?.[0])
       writeFileSync(arq, doc(t, html, 900)); await pg.setViewportSize({ width: t.w, height: 700 }); await pg.goto(`http://127.0.0.1:${s.address().port}/${t.arq}.dc.html`)
       await pg.waitForSelector('.tela', { timeout: 15000 }); await pg.evaluate(() => document.fonts.ready); await pg.waitForLoadState('load')
