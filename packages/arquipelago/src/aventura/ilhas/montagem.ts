@@ -44,7 +44,7 @@ interface Montagem {
 
 import * as T from 'three'
 import * as A from '../motor'
-import { pincel2D } from '../recursos/canvas'
+import { pincel2D, texturaDeCor } from '../recursos/canvas'
 
 const { sin, cos, PI, hypot, max, min, abs, atan2 } = Math
 const TAU = PI * 2
@@ -435,8 +435,7 @@ export function* montarIlha(
     dot(x, z, r * 1.4, r * 1.4, gr)
   }
   yield 'sombras'
-  const tex = new T.CanvasTexture(tx)
-  tex.colorSpace = T.SRGBColorSpace
+  const tex = texturaDeCor(tx)
   tex.anisotropy = 4
   mapImages.push(tx)
   const seg = 320,
