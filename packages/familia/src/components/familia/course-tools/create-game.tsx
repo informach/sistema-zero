@@ -115,7 +115,7 @@ function Workspace({
   }
   function reopen() {
     voice.parar()
-    history.pushState({ ...history.state, training: true }, '')
+    history.pushState({ training: true }, '', window.location.href)
     show(true)
   }
   const play: Start = (game, mode, id) => {

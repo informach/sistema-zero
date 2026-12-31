@@ -47,7 +47,7 @@ export function TrainingFrame({
 }) {
   const frame = useRef<HTMLIFrameElement>(null)
   const [attempt, retry] = useState(0)
-  const [source, show] = useState('')
+  const [source, show] = useState<{ instance: string; html: string }>()
   const [error, fail] = useState(false)
   const callback = useRef(onEvent)
   callback.current = onEvent
@@ -98,7 +98,7 @@ export function TrainingFrame({
       callback.current?.(m.event, m.data)
     }
     window.addEventListener('message', receive)
-    show(documentFor(instance))
+    show({ instance, html: documentFor(instance) })
     return () => {
       clearTimeout(timer)
       window.removeEventListener('message', receive)
@@ -116,15 +116,18 @@ export function TrainingFrame({
         </button>
       </div>
     )
+  // O primeiro documento já deve ser o jogo. Navegar de um srcDoc vazio cria uma entrada no histórico do aparelho.
+  if (!source) return null
   return (
     <iframe
+      key={source.instance}
       title={definition.title}
       ref={frame}
       sandbox="allow-scripts"
       referrerPolicy="no-referrer"
       className="block size-full border-none"
       tabIndex={definition.preview ? -1 : 0}
-      srcDoc={source}
+      srcDoc={source.html}
     />
   )
 }
