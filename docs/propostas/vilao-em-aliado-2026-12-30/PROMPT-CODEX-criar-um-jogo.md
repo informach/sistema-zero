@@ -793,3 +793,47 @@ Sem `.env` e com teste novo na parte certa do CI (`scripts/ci/ci-paralelo-passos
 - **Não ligue a ferramenta no curso de verdade, não publique curso ou aula e não mexa na produção.** Para testar na staging, use um curso de teste.
 - No fim, conte em português, sem termo técnico: o que ficou pronto, como ver cada parte no admin e na Família, onde está a página de revisão das
   histórias, o que foi testado com o resultado real e o que ficou de fora, se ficou.
+
+## 11. Complemento do pedido "Criar um jogo"
+
+### 1. JOGO JÁ CRIADO NÃO MUDA
+
+Quando a pessoa muda uma resposta na aula (assunto, habilidade, idade), os jogos que ela
+já criou continuam como estavam. A resposta nova só vale para os próximos jogos.
+Exemplo: ela criou um jogo de aviões e depois marcou Dinossauros e Futebol no mapa.
+O jogo de aviões continua em "Os jogos que vocês já têm". Na pergunta 1 aparecem
+Dinossauros e Futebol, e Aviões fica em "Outro assunto".
+
+### 2. CORRIGIR O NOME É DIFERENTE DE ACRESCENTAR OUTRO FILHO
+
+Quando já existe um filho, ele aparece pronto ("Theo, 8 anos"), com duas opções:
+- "Mudar": corrige nome, menino ou menina e idade do mesmo filho. As respostas e os jogos
+  continuam com ele.
+- "Acrescentar outro filho": cria um registro novo, com respostas e jogos separados.
+
+Nunca mostre só o campo do nome aberto para escrever por cima, porque os jogos do Theo
+poderiam virar da Lara. Use isso no botão do filho agora, e deixe pronto para as
+atividades usarem quando forem refeitas.
+
+### 3. O MAPA DE HOJE E A FERRAMENTA
+
+O mapa atual da aula 1 ainda não abre preenchido com o que a pessoa escolheu na
+ferramenta. Enquanto ele não for refeito:
+- se o mapa tiver assunto marcado, vale o mapa, mesmo que ela tenha escolhido outro
+  assunto na ferramenta antes;
+- se o mapa estiver vazio, vale a primeira escolha feita na ferramenta;
+- o mapa atual não diz de qual filho é. Use os assuntos dele para o primeiro filho
+  cadastrado. Para os outros, vale o que for escolhido na ferramenta.
+
+### 4. CONVITE PARA A AULA NA PERGUNTA 2
+
+Embaixo de "O que vale a pena ele exercitar?", mostre este convite para quem ainda não
+respondeu a atividade que recolhe essa informação:
+"Na dúvida sobre qual escolher? A aula 2 te ajuda a descobrir."
+"A aula 2" é um link para a aula. O número e o link vêm do curso, nunca fixos no código.
+O convite não trava nada: a pessoa escolhe e continua normalmente. Quando ela já respondeu
+na aula, o convite some e entra "Você marcou na aula 2".
+Se nenhuma atividade do curso recolhe essa informação, o convite não aparece. Hoje é o
+caso deste curso, então teste com um curso de teste.
+
+Faça um teste para cada uma das quatro regras.

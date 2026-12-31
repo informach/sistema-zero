@@ -96,6 +96,7 @@ import {
 import { creationCleanupRoutes } from './routes/creation-cleanup.routes'
 import { creationDropsRoutes } from './routes/creation-drops.routes'
 import { creationExportsRoutes } from './routes/creation-exports.routes'
+import { creationIdeasRoutes } from './routes/creation-ideas.routes'
 import {
   CREATION_CUT_ADMIN_APPLY_BODY_BYTES,
   creationSourceCutAdminRoutes,
@@ -227,6 +228,7 @@ export interface HttpDeps {
   supportRouting?: Parameters<typeof supportRoutingRoutes>[0]
   schoolWorkshopHelp?: Parameters<typeof schoolWorkshopHelpRoutes>[0]
   /** Publicação (melhoria do admin, Lote 8): esteira, qualificação e quem faz cada conteúdo. */
+  creationIdeas?: Parameters<typeof creationIdeasRoutes>[0]
   editorial?: Parameters<typeof editorialRoutes>[0]
   /** Trilhas por faixa (T5): faixas, áreas e marcações dos cursos. */
   bandAuthoring?: Parameters<typeof bandAuthoringRoutes>[0]
@@ -819,6 +821,7 @@ export function createServer(deps: HttpDeps) {
   app.use(
     deps.schoolWorkshopHelp ? schoolWorkshopHelpRoutes(deps.schoolWorkshopHelp) : new Elysia(),
   )
+  app.use(deps.creationIdeas ? creationIdeasRoutes(deps.creationIdeas) : new Elysia())
   app.use(deps.editorial ? editorialRoutes(deps.editorial) : new Elysia())
   app.use(deps.bandAuthoring ? bandAuthoringRoutes(deps.bandAuthoring) : new Elysia())
   app.use(

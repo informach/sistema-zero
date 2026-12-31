@@ -114,8 +114,9 @@ describe('Realizador e adulto: o começo do Jogo de Treino', () => {
   })
 })
 
-test('faixa desconhecida não inventa um pacote', () =>
-  expect(studioEssentialPackage(null)).toBeNull())
+test('faixa desconhecida não inventa um pacote', () => {
+  expect(studioEssentialPackage(null)).toBeNull()
+})
 
 test('essenciais e conquistas de extensões incompatíveis só oferecem os blocos da instalada', () => {
   const pack = STUDIO_ESSENTIAL_PACKAGES.construtor

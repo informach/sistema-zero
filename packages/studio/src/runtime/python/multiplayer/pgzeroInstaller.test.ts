@@ -11,6 +11,6 @@ test('real interpreter installs the Pygame Zero controller, keeps author imports
     timeout: 30000,
   })
   if (run.error || run.status !== 0) throw new Error(run.error?.message ?? run.stderr)
-  expect(run.stderr).toContain('Ran 8 tests')
+  expect(run.stderr).toContain('Ran 9 tests')
   expect(run.stderr).toContain('OK')
 })

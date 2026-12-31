@@ -8,6 +8,7 @@ import type { LearnerStorageScope } from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import type { AccessRightsRepository } from '../../domain/ports/access-rights-repository.port'
 import type { AccessDecisionService } from './access-decision.service'
+import { libraryPageLookup } from './library-page-lookup'
 
 /**
  * Decisão para a sessão de estudo que um serviço dono do recurso recebeu da borda. O ator vem só
@@ -36,21 +37,9 @@ export class LearnerAccessService {
    * Escopo do recurso, licença, controles e auditoria continuam por biblioteca.
    */
   forLibraryPage(): LearnerAccessService {
-    const pending = new Map<string, ReturnType<typeof this.deps.learner.resolve>>()
     return new LearnerAccessService({
       ...this.deps,
-      learner: {
-        resolve: (actor) => {
-          const key = JSON.stringify(actor)
-          const current = pending.get(key)
-          if (current) return current
-          const lookup = this.deps.learner.resolve(actor).finally(() => {
-            pending.delete(key)
-          })
-          pending.set(key, lookup)
-          return lookup
-        },
-      },
+      learner: { resolve: libraryPageLookup((actor) => this.deps.learner.resolve(actor)) },
     })
   }
 

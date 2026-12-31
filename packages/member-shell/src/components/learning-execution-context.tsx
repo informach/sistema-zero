@@ -29,6 +29,7 @@ export interface LearningExecutionAdapter {
   context: 'recorded' | 'live'
   viewerId: string | null
   /** Keeps the existing recorded draft namespace; live supplies its own session namespace. */
+  courseSlug?: string
   scopeId: string
   progress: LearningBlockProgress[]
   onProgress?(progress: LearningBlockProgress): void
@@ -59,6 +60,7 @@ export function useLearningExecution(): LearningExecutionAdapter | null {
     return {
       context: 'recorded',
       viewerId: player.viewerId,
+      courseSlug: player.courseSlug,
       scopeId: player.lessonId,
       progress: player.learningProgress?.blocks ?? [],
       onProgress: player.onLearningProgress,

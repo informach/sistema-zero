@@ -26,6 +26,7 @@
       "content": {
         "kind": "interactive",
         "title": "Mapa de interesses do meu filho",
+        "collects": ["assunto"],
         "instructions": "Marque os assuntos de que seu filho gosta e o que ele costuma fazer nas telas. Se ainda estiver em dúvida, vale observar e voltar ao mapa depois. Prática opcional, sem nota.",
         "hints": [],
         "required": false,

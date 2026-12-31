@@ -1,14 +1,14 @@
 import * as T from 'three'
 import { dentroDaBoia, LAGO, MAR, NIVEL_PARQUE, nivel, rio, sobrePassarela } from '../aguas'
 import type * as C from '../contratos'
-
 import type { teclado } from '../fisica/comandos'
 import type { criarMovimento } from '../fisica/locomocao'
 import type { navegacao } from '../fisica/navegacao'
+import { posicionar } from '../fisica/teleporte'
 import { destino } from '../ilhas/geografia'
 import type { objetosDaIlha } from '../ilhas/objetos'
 import { ponteAberta } from '../jornada'
-import * as A from '../motor'
+import type * as A from '../motor'
 import { noParque } from '../parque/exploracao'
 import type { abrirSinais } from '../sinais'
 import type { AtracoesDaSessao, VistaDasIlhas } from './estado-da-cena'
@@ -43,7 +43,6 @@ interface Dependencias {
   user: C.Jogador
   atualizarPomar: () => void
   proximity: (force?: boolean) => void
-  renderHUD: () => void
   sincronizar: () => void
 }
 export function prepararCaminhos({
@@ -73,7 +72,6 @@ export function prepararCaminhos({
   user,
   atualizarPomar,
   proximity,
-  renderHUD,
   sincronizar,
 }: Dependencias) {
   function permitido(x: number, z: number) {
@@ -196,30 +194,12 @@ export function prepararCaminhos({
     )
   }
   function place(x: number, z: number, view = 0) {
-    mov.margemSegura = null
-    mov.entradaGuiada = null
-    mov.molhado = mov.nadando = false
-    mov.trocaAgua = -1
-    mov.mudouAgua = true
-    mov.salto = null
-    mov.onGround = true
+    if (!posicionar(user, mov, x, z, terrain(x, z), view, sincronizar)) return
     atividade.naTorre = false
-    mov.jump = A.criarPulo()
-    sincronizar()
-    user.x = x
-    user.z = z
-    user.y = terrain(x, z) + 0.12
-    user.vy = 0
-    mov.goal = null
-    mov.velocity = { x: 0, z: 0 }
-    user.angle = view + 0.22
-    mov.yaw = view
     visao.zoom = 10.2
     visao.pitch = 0.23
     visao.camDirty = true
     entradas.limpar()
-    mov.onGround = true
-    mov.tapJump = false
   }
   function chegar(x: number, z: number, alcance = 20) {
     const i = island(z)
@@ -253,7 +233,6 @@ export function prepararCaminhos({
     proximity(true)
     g.pos = [user.x, user.z, mov.yaw]
     save()
-    renderHUD()
     return true
   }
 

@@ -249,6 +249,21 @@
     }
   }
 
+  .kz-ofi-vinheta {
+    flex: none;
+    width: clamp(3.75rem, 12cqi, 6rem);
+    height: auto;
+  }
+  .kz-ofi-titulo:has(> .kz-ofi-vinheta) {
+    align-items: center;
+    gap: 0.25rem var(--ofi-vao);
+    > :is(h3, div) {
+      min-width: 0;
+      flex: 1 1 9em;
+      overflow-wrap: anywhere;
+    }
+  }
+
   /* ── O combinado ── */
   .kz-ofi-combinado {
     ul {
@@ -982,6 +997,32 @@
   @container kz-ofi (width < 30rem) {
     .kz-ofi .kz-ofi-caixa dl > div:not(:last-child) {
       grid-template-columns: minmax(0, 6.75rem) minmax(0, 1fr);
+    }
+  }
+
+  /* Na ficha estreita, manter o protótipo e o gráfico dentro do cartão sem reduzir a letra. */
+  @container kz-ofi (width < 20rem) {
+    .kz-ofi-ideia {
+      --lado: min(32cqi, calc(6.5rem * var(--ofi-ideia, 1)));
+      column-gap: 12cqi;
+    }
+    .kz-ofi-grupo > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kz-ofi-opcao.kz-ofi-opcao {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.5rem;
+      min-height: 3rem;
+      overflow-wrap: anywhere;
+    }
+    .kz-ofi-opcao > .kz-ofi-figura {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+    .kz-ofi .kz-ofi-caixa dl > div:not(:last-child) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
     }
   }
 

@@ -30,7 +30,20 @@ const SECTION_NAMES: Readonly<
     ['Lógica', (m) => m === 'e' || m === 'ou' || m === 'nao'],
     ['Valores da rodada', () => true],
   ],
-  pieces: [['Mostrar a pergunta', () => true]],
+  pieces: [
+    ['Mostrar e esconder', (m) => ['lembrarLista', 'esconderDepois', 'ordemDaLista'].includes(m)],
+    ['Procurar na cena', (m) => ['espalhar', 'parecido', 'quantosAchar'].includes(m)],
+    ['Tocar na hora certa', (m) => ['valeTocar', 'deixarPassar', 'ritmoDoToque'].includes(m)],
+    [
+      'Ajustar e tentar de novo',
+      (m) => ['alvoDoSalto', 'forcaDoSalto', 'margemDoSalto'].includes(m),
+    ],
+    [
+      'Dois no mesmo aparelho',
+      (m) => ['segredoDaDupla', 'opcoesDaDupla', 'passarAparelho'].includes(m),
+    ],
+    ['Mostrar a pergunta', () => true],
+  ],
   rounds: [
     ['Quando acontecer', (m) => m.startsWith('quando')],
     ['Como responder', (m) => m === 'responder' || m === 'tempo'],

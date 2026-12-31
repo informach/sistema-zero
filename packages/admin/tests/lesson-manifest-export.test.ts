@@ -197,3 +197,28 @@ describe('buildLessonManifest', () => {
     expect(exported.sections.length).toBe(source.sections.length)
   })
 })
+
+test('exploração continua portátil com ou sem a declaração de coleta', () => {
+  for (const collects of [undefined, ['assunto'] as ['assunto']]) {
+    const manifest = buildLessonManifest(
+      document([
+        {
+          id: id(9),
+          content: {
+            kind: 'interactive',
+            activity: { type: 'html', html: '<main>Mapa</main>' },
+            title: 'Mapa',
+            instructions: 'Escolha um assunto.',
+            hints: [],
+            required: false,
+            ...(collects ? { collects } : {}),
+          },
+        },
+      ]),
+      'mapa',
+    ).manifest
+    const copy = JSON.parse(JSON.stringify(manifest))
+    expect(isLearningManifest(copy)).toBe(true)
+    expect(JSON.stringify(copy).includes('"collects":["assunto"]')).toBe(!!collects)
+  }
+})

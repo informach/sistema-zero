@@ -7,6 +7,7 @@ import { DomainError } from '@sistemazero/core/errors'
 import type { HelpValidationIssue } from '@sistemazero/core/help'
 import {
   CREATION_SOURCE_PLANNED_PAUSE,
+  CURRENT_COHORT_PLANNED_PAUSE,
   type ErrorEnvelope,
   envelope,
   ForbiddenError,
@@ -48,6 +49,7 @@ import {
 import { PintaCausalError } from '../../domain/creations/pinta-causal-graph'
 import { PintaPaletteWriteError } from '../../domain/creations/pinta-palette-write'
 import { StudioSealedWriteError } from '../../domain/creations/studio-sealed-write'
+import { CurrentCohortUnavailableError } from '../../domain/gamification/current-cohort'
 import { HelpTutorialConflictError, HelpTutorialInvalidError } from '../../domain/help/help.errors'
 import { LiveMediaError } from '../../infrastructure/live/media-registry'
 import { databaseErrorForTelemetry } from '../../infrastructure/observability/database-error'
@@ -373,6 +375,16 @@ export function buildErrorResponse(input: {
   // O tratador global pode receber a falha antes do tratador local da sala.
   if (error instanceof LiveMediaError) {
     return { status: error.status, body: envelope(error.code, error.message) }
+  }
+
+  // A conferência do placar recusou uma resposta incompleta. Manter o 503
+  // para a tela, sem repetir toda a conferência nem parar aulas e ferramentas.
+  if (error instanceof CurrentCohortUnavailableError) {
+    return {
+      status: 503,
+      body: envelope(error.code, error.message),
+      headers: { [PLANNED_PAUSE_HEADER]: CURRENT_COHORT_PLANNED_PAUSE },
+    }
   }
 
   // Virada, lote V1: a fonte antiga pausada. O cliente guarda na fila e espera o `retry-after`; o

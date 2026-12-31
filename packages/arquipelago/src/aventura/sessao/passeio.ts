@@ -5,6 +5,7 @@ import type { criarEditor } from '../construcao/editor'
 import type * as C from '../contratos'
 
 import type { criarMovimento } from '../fisica/locomocao'
+import { fimDaSubida, inicioDaSubida, patamarDaTorre, progressoTorre } from '../interacoes'
 import { apresentarPasseio } from '../parque/apresentar'
 import { lugares } from '../sinais'
 import type { AtracoesDaSessao, CicloDeQuadros, VistaDasIlhas } from './estado-da-cena'
@@ -77,7 +78,14 @@ export function prepararPasseios({
     remember()
   }
   function poseDoPasseio() {
+    const passeio = atividade.ride
+    if (passeio?.type === 'escada') {
+      const f = progressoTorre(ciclo.time - passeio.t, passeio.cansado, opts.reduce)
+      if ((passeio.inicioEscada && f < inicioDaSubida) || f >= fimDaSubida) return 'andar_frente'
+    }
+    if (!atividade.ride && mov.naEscada) return 'subir_escada'
     return poseDoAvatar({
+      alpha: ciclo.alpha,
       uso: rotina.uso,
       ride: atividade.ride,
       mission: atividade.mission,
@@ -95,14 +103,15 @@ export function prepararPasseios({
     else {
       // Um destino obstruído não concede progresso nem deixa o avatar no vão.
       place(0, bz + 1)
-      renderHUD()
+      proximity(true)
     }
   }
   function chegarNaTorre() {
     atividade.ride = null
-    place(122, -108, PI)
+    place(patamarDaTorre.x, patamarDaTorre.z)
+    user.angle = PI
     atividade.naTorre = true
-    user.y = lugaresDaIlha.parque.piso + 9.06
+    user.y = lugaresDaIlha.parque.piso + patamarDaTorre.altura
     visao.pitch = 0.33
     proximity(true)
   }
@@ -115,6 +124,7 @@ export function prepararPasseios({
       cam,
       opts,
       time: ciclo.time,
+      alpha: ciclo.alpha,
       stepAnim,
       personalizado: visao.personalizado,
     })

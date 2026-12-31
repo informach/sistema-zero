@@ -266,16 +266,26 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
     return GuardianActivityDemoSchema.parse(body)
   }
   return {
-    open: (revisionId: string, variantId: string | null) =>
-      request(
-        demos,
-        {
-          method: 'POST',
-          headers: viewer,
-          body: JSON.stringify({ operationId: operationId(), revisionId, variantId }),
-        },
-        parse,
-      ),
+    async open(revisionId: string, variantId: string | null, isCurrent?: () => boolean) {
+      // O Members pode ter criado a demonstração antes do 503. Repetir a mesma operação
+      // permite recuperar a resposta sem criar outro trabalho para o responsável.
+      const body = JSON.stringify({ operationId: operationId(), revisionId, variantId })
+      const send = () => request(demos, { method: 'POST', headers: viewer, body }, parse)
+      try {
+        return await send()
+      } catch (error) {
+        if (
+          !(error instanceof ActivityRequestError) ||
+          error.status !== 503 ||
+          error.code !== 'ACTIVITY_UNAVAILABLE' ||
+          !isCurrent?.()
+        )
+          throw error
+        await new Promise((resolve) => setTimeout(resolve, 450))
+        if (!isCurrent()) throw error
+        return send()
+      }
+    },
     get: (demoId: string) => request(demo(demoId), { method: 'GET', headers: viewer }, parse),
     loadProject: (demoId: string, stepId: string) =>
       loadProjectAt(`${demo(demoId)}/projetos/${stepId}`, viewer),

@@ -4,6 +4,7 @@ import type { LearningStorageContext } from '@sistemazero/core/learning-identity
 import { eq } from 'drizzle-orm'
 import { CourseNotFoundError, LessonNotFoundError } from '../../src/domain/course/course.errors'
 import { DrizzleAdultCourseNextStepRepository } from '../../src/infrastructure/persistence/drizzle/adult-course-next-step.repository'
+import { CourseToolsRepository } from '../../src/infrastructure/persistence/drizzle/course-tools.repository'
 import { DrizzleLearningSavedCourseRepository } from '../../src/infrastructure/persistence/drizzle/learning-saved-course.repository'
 import {
   adultCourseHomeIdeas,
@@ -70,6 +71,36 @@ describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujei
     await database?.close()
   })
 
+  test('ferramentas isolam conta, curso e ficha, inclusive na exclusão', async () => {
+    const repo = new CourseToolsRepository(database.connection.db, clock)
+    const add = {
+      action: 'add',
+      data: { nome: { first: 'Lara', pronoun: 'ela' }, idade: 8 },
+    } as const
+    const id = (await repo.access(adult, adultCourse, add)).active!
+    const second = (await repo.access(adult, adultCourse, add)).active!
+    expect(second).not.toBe(id)
+    const other = { kind: 'adult_account', accountId: creator } as const
+    expect((await repo.access(other, adultCourse)).children).toHaveLength(0)
+    expect((await repo.access(adult, otherCourse)).children).toHaveLength(0)
+    await expect(repo.access(learner, adultCourse)).rejects.toThrow()
+    await expect(repo.access(other, adultCourse, { action: 'remove', child: id })).rejects.toThrow()
+    const save = () =>
+      repo.access(adult, adultCourse, {
+        action: 'save',
+        child: id,
+        game: { game: 'lista', version: 1, seed: 1, topic: 0, age: 8, answer: 1 },
+      })
+    await expect(save()).rejects.toBeInstanceOf(CourseNotFoundError)
+    await database.connection.db
+      .update(courses)
+      .set({ courseTools: { title: 'Bônus', enabled: ['jogo'], release: { jogo: null } } })
+      .where(eq(courses.id, adultCourse))
+    const saved = await save()
+    expect(saved.children.find((c) => c.id === id)?.games).toHaveLength(1)
+    const end = await repo.access(adult, adultCourse, { action: 'remove', child: id })
+    expect(end.children.map((c) => [c.id, c.games.length])).toEqual([[second, 0]])
+  })
   test('idempotente com o primeiro saved_at; ordem mais novo primeiro; não cria matrícula', async () => {
     const db = database.connection.db,
       repo = new DrizzleLearningSavedCourseRepository(db, clock)

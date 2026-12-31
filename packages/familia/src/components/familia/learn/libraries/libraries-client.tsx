@@ -183,13 +183,27 @@ function ViewerLibrariesClient({
 
   const loadLibraries = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
-      const result = await libraryFetch(
-        `${base}?${cataloguePageQuery(cursor)}`,
-        GuardianCataloguePageSchema,
-        { signal, viewerId },
-      )
-      if (result.kind !== 'libraries') throw new Error('Não deu para ler as bibliotecas agora.')
-      return result.page
+      // O servidor pagina antes de conferir a licença. Cada página exige novas consultas
+      // de acesso. Na abertura, pedir só uma. A pedido da pessoa, pular as vazias em série.
+      const limit = cursor ? 10 : 1
+      const seen = new Set<string>()
+      let after = cursor
+      for (let page = 1; ; page++) {
+        signal.throwIfAborted()
+        if (after) seen.add(after.id)
+        const result = await libraryFetch(
+          `${base}?${cataloguePageQuery(after)}`,
+          GuardianCataloguePageSchema,
+          { signal, viewerId },
+        )
+        if (result.kind !== 'libraries') throw new Error('Não deu para ler as bibliotecas agora.')
+        const next = result.page.nextCursor
+        if (!next) return result.page
+        if (next.kind !== 'libraries' || seen.has(next.id))
+          throw new Error('Não deu para ler as bibliotecas agora.')
+        if (result.page.items.length || page >= limit) return result.page
+        after = next
+      }
     },
     [base, viewerId],
   )
@@ -416,7 +430,13 @@ function ViewerLibrariesClient({
             libraries.error ? null : (
               <p role="status">Conferindo as bibliotecas...</p>
             )
-          ) : libraries.page.items.length === 0 && !libraries.page.hasMore ? (
+          ) : !libraries.page.items.length && libraries.page.hasMore ? (
+            <p role="status">
+              {libraries.loading
+                ? 'Procurando bibliotecas...'
+                : `Ainda há bibliotecas a consultar. Veja quais estão liberadas para ${child.name}.`}
+            </p>
+          ) : !libraries.page.items.length ? (
             <div className="sz-card flex flex-col items-start gap-3 p-6">
               <p>Nenhuma biblioteca de atividades liberada para {child.name} agora.</p>
               <p className="text-[0.9rem] text-muted-foreground">
@@ -475,7 +495,9 @@ function ViewerLibrariesClient({
               disabled={libraries.loading}
               onClick={() => void libraries.more()}
             >
-              Ver mais bibliotecas
+              {libraries.page.items.length
+                ? 'Ver mais bibliotecas'
+                : 'Procurar bibliotecas liberadas'}
             </button>
           ) : null}
         </section>

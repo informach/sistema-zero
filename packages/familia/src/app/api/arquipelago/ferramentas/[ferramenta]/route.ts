@@ -35,7 +35,7 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
       ? {
           viewerId: state.session.id,
           tier: state.tier,
-          showExamples: state.tools.catalog === 'all',
+          showExamples: state.studioAdmin || state.tools.catalog === 'all',
           showPythonCreation: state.showPythonCreation,
           pintaOwned: state.access.pinta === true && state.tools.capabilities.includes('pinta'),
           moldaOwned: state.access.molda === true && state.tools.capabilities.includes('molda'),

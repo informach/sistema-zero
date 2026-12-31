@@ -137,6 +137,7 @@ test('toda figura pedida pelas missões tem desenho', () => {
 test('as telas usam só as peças do design system: nenhuma classe solta, nenhuma sem visual', () => {
   const css = [
     'computador/moldura.css',
+    'computador/suite.css',
     'computador/programas.css',
     'computador/pessoal.css',
     'computador/oficina.css',

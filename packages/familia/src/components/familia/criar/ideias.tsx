@@ -1,63 +1,61 @@
 'use client'
 
+import { type ActiveIdea, ideaArt, ideaGroups } from '@sistemazero/core/creation-ideas'
 import { ArrowRight, RotateCcw } from 'lucide-react'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { conviteHref } from '@/lib/convite-comunidade'
-import { type CriarDados, FERRAMENTA, type IdeiaDeCriar } from '@/lib/criar'
+import { type CriarDados, FERRAMENTA } from '@/lib/criar'
 import { titulosCurtos } from '@/lib/entrada-curso'
+import { idDoAcervo } from '@/lib/ideia-link'
 import { desenhos } from './desenhos'
 import { Janela } from './janela'
-import { propostas } from './propostas'
-
-const grupos: { nome: string; primeira: IdeiaDeCriar; outras: IdeiaDeCriar[] }[] = [
-  { nome: 'Para mim', primeira: 'projeto', outras: ['musica', 'casa'] },
-  { nome: 'Para a rotina', primeira: 'vivi', outras: ['rotina'] },
-  { nome: 'Para fazer juntos', primeira: 'juntos', outras: ['helena'] },
-]
 export function Ideias({
   acesso,
+  acervo,
   cursos,
   inicial,
   comCriancas,
   avulso,
 }: {
+  acervo: CriarDados['acervo']
   acesso: CriarDados['acesso']
   cursos: CriarDados['cursos']
   inicial: CriarDados['ideia']
   comCriancas: boolean
   avulso: boolean
 }) {
-  // Um link da aula ou da Comunidade sempre prevalece sobre a sugestão da conta.
-  const padrao: IdeiaDeCriar =
-    inicial ??
-    (avulso
-      ? cursos?.vivi
-        ? 'vivi'
-        : cursos?.helena
-          ? 'helena'
-          : 'musica'
-      : comCriancas
-        ? 'juntos'
-        : 'projeto')
-  const [escolha, escolher] = useState<IdeiaDeCriar>(padrao)
-  const ideia = propostas[escolha]
-  const grupo = grupos.find((g) => g.primeira === escolha || g.outras.includes(escolha))!
-  const lista = [grupo.primeira, ...grupo.outras]
-  const pos = lista.indexOf(escolha)
+  const formId = useId()
+  const [selected, escolher] = useState<string | null>(null)
+  if (!acervo)
+    return (
+      <p role="status" className="sz-card p-5">
+        Não conseguimos buscar as ideias agora. Tente atualizar a página daqui a pouco.
+      </p>
+    )
+  if (!acervo.length)
+    return inicial ? <p role="status">Essa ideia não está disponível agora.</p> : null
+  const grupos = Object.entries(ideaGroups).filter(([k]) => acervo.some((x) => x.grupo === k))
+  const linked = acervo.find((x) => x.id === inicial)
+  const fromCourse = avulso ? acervo.find((x) => x.curso && cursos?.[x.curso]) : undefined
+  const preferida = (g: string) => acervo.find((x) => x.grupo === g)
+  const padrao =
+    linked ??
+    fromCourse ??
+    (avulso ? acervo.find((x) => acesso[x.ferramenta].kind === 'aberta') : undefined) ??
+    preferida(comCriancas ? 'juntos' : 'pessoal') ??
+    acervo[0]!
+  const ideia: ActiveIdea = acervo.find((x) => x.id === selected) ?? padrao
+  const escolha = ideia.id
+  const lista = acervo.filter((x) => x.grupo === ideia.grupo)
+  const pos = lista.indexOf(ideia)
   const f = FERRAMENTA[ideia.ferramenta]
   const aberta = acesso[f.key].kind === 'aberta'
+  const hrefCurso = ideia.curso ? cursos?.[ideia.curso] : undefined
   const curso =
-    (escolha === 'helena' || escolha === 'vivi') && cursos?.[escolha]
-      ? { href: cursos[escolha], nome: titulosCurtos[escolha] }
-      : null
-  const material =
-    escolha === 'casa'
-      ? 'caixas de papelão'
-      : escolha === 'musica'
-        ? 'sons com as mãos'
-        : 'papel e lápis'
-  const alternativa = aberta ? f.nome + (escolha === 'musica' ? '' : ` ou ${material}`) : material
+    ideia.curso && hrefCurso ? { href: hrefCurso, nome: titulosCurtos[ideia.curso] } : null
+  const alternativa = aberta ? f.nome : ideia.material
+  const origem = idDoAcervo.test(escolha) ? `${ideia.grupo}-${escolha}` : escolha
   const passos = !aberta && ideia.papel ? ideia.papel : ideia.passos
   return (
     <section
@@ -70,31 +68,41 @@ export function Ideias({
         <h2 id="titulo-ideias" className="sz-h2">
           Ideias para experimentar
         </h2>
-        <div
+        {/* Antes da hidratação, cada botão abre a mesma ideia pelo link que a página já aceita. */}
+        <form
+          id={formId}
+          action="/criar#ideias"
+          method="get"
           role="group"
           aria-label="Escolha uma intenção"
           className="inline-flex max-w-full items-stretch rounded-3xl border border-border bg-card p-1 max-sm:w-full"
         >
-          {grupos.map((g) => (
+          {grupos.map(([grupo, nome]) => (
             <button
-              key={g.nome}
-              type="button"
+              key={nome}
+              type="submit"
+              name="ideia"
+              value={grupo === padrao.grupo ? padrao.id : preferida(grupo)!.id}
               className="min-h-11 min-w-0 flex-auto rounded-3xl px-1.5 font-extrabold text-[0.87rem] leading-tight hover:bg-muted aria-pressed:bg-foreground aria-pressed:text-background sm:px-4"
-              aria-pressed={g === grupo}
-              onClick={() => {
-                if (g !== grupo) escolher(g.outras.includes(padrao) ? padrao : g.primeira)
+              aria-pressed={grupo === ideia.grupo}
+              onClick={(event) => {
+                event.preventDefault()
+                if (grupo !== ideia.grupo) escolher(event.currentTarget.value)
               }}
             >
-              {g.nome}
+              {nome}
             </button>
           ))}
-        </div>
+        </form>
       </div>
+      {inicial && !linked ? (
+        <p role="status">Essa ideia não está mais disponível. Que tal experimentar outra?</p>
+      ) : null}
       <article
         className="sz-card grid items-center gap-3 overflow-hidden p-5 sm:p-7 @[42rem]/criar:grid-cols-[1.65fr_1fr]"
         style={{
           backgroundColor: ideia.imagem
-            ? escolha === 'helena'
+            ? ideia.imagem === 'chave'
               ? '#fbe5ee'
               : '#fff5e9'
             : f.tagFundo,
@@ -111,6 +119,7 @@ export function Ideias({
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
             <Janela
               key={escolha}
+              imediata
               titulo={ideia.titulo}
               classe="sz-btn min-h-11 max-sm:w-full"
               botao={
@@ -121,8 +130,8 @@ export function Ideias({
               }
             >
               <ol className="list-decimal space-y-3 pl-5 marker:font-black marker:text-(--link)">
-                {passos.map((p) => (
-                  <li key={p}>{p}</li>
+                {passos.map((p, n) => (
+                  <li key={['inicio', 'meio', 'fim'][n]}>{p}</li>
                 ))}
               </ol>
               <p className="my-4 rounded-xl bg-muted p-4">
@@ -142,7 +151,7 @@ export function Ideias({
                   </Link>
                 ) : null}
                 <Link
-                  href={conviteHref(`criar-${escolha}`)}
+                  href={conviteHref(`criar-${origem}`)}
                   prefetch={false}
                   className="sz-link inline-flex min-h-11 items-center text-[0.9rem]"
                 >
@@ -150,19 +159,27 @@ export function Ideias({
                 </Link>
               </div>
             </Janela>
-            <button
-              type="button"
-              onClick={() => escolher(lista[(pos + 1) % lista.length] ?? grupo.primeira)}
-              className="sz-link inline-flex min-h-11 items-center justify-center gap-2 text-[0.9rem] max-sm:w-full"
-            >
-              <RotateCcw aria-hidden size={17} />
-              Outra ideia
-            </button>
+            {lista.length > 1 ? (
+              <button
+                type="submit"
+                form={formId}
+                name="ideia"
+                value={lista[(pos + 1) % lista.length]!.id}
+                onClick={(event) => {
+                  event.preventDefault()
+                  escolher(event.currentTarget.value)
+                }}
+                className="sz-link inline-flex min-h-11 items-center justify-center gap-2 text-[0.9rem] max-sm:w-full"
+              >
+                <RotateCcw aria-hidden size={17} />
+                Outra ideia
+              </button>
+            ) : null}
           </div>
         </div>
         <img
           alt=""
-          src={ideia.imagem ?? desenhos[f.key]}
+          src={ideia.imagem ? ideaArt[ideia.imagem] : desenhos[f.key]}
           className="order-first mx-auto h-36 w-full max-w-sm object-contain @[42rem]/criar:order-last @[42rem]/criar:h-auto @[42rem]/criar:max-h-60"
         />
       </article>

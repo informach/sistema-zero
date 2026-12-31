@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { apiSend } from '@/lib/api'
 import type { AmbassadorEnrollmentView } from '@/lib/types'
+import { useInterativo } from '@/lib/use-interativo'
 
 /** Os termos do agradecimento: ficam no ponto em que a pessoa se compromete (como no Kids). */
 export const AMBASSADOR_TERMS =
@@ -17,6 +18,7 @@ const SUPPORT_HREF = '/ajuda#falar'
 // vêm do catálogo no painel, sem inferir disponibilidade pela conta.
 export function AmbassadorSection({ initial }: { initial: AmbassadorEnrollmentView }) {
   const [view, setView] = useState(initial)
+  const pronto = useInterativo()
   const [enrolling, setEnrolling] = useState(false)
 
   async function enroll() {
@@ -169,7 +171,8 @@ export function AmbassadorSection({ initial }: { initial: AmbassadorEnrollmentVi
             type="button"
             className="sz-btn min-h-11 h-auto whitespace-normal max-w-full self-start"
             onClick={() => void enroll()}
-            disabled={enrolling}
+            disabled={!pronto || enrolling}
+            aria-busy={!pronto || enrolling}
           >
             {enrolling ? <Spinner /> : null}
             {enrolling ? 'Cadastrando…' : 'Quero ser embaixador(a)'}

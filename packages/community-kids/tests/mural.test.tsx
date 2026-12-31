@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
-import type { AgeBand } from '@sistemazero/core/age-bands'
+import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import { cleanup, fireEvent, waitFor, within } from '@testing-library/react'
 import { criacoesDoIndice } from '../src/lib/mural-criacoes'
 import type { HubThreadView } from '../src/lib/types'
@@ -205,6 +205,24 @@ test('sem jogo guardado, o convite para abrir o Estúdio', async () => {
   expect(view.getByText('Você ainda não tem um jogo guardado')).toBeTruthy()
   expect(view.getByRole('link', { name: 'Abrir o Estúdio' }).getAttribute('href')).toBe('/estudio')
 })
+
+for (const faixa of AGE_BANDS) {
+  test(`Mural da faixa ${faixa} mantém Ver mais se a primeira página só tinha links desligados`, async () => {
+    const { view } = mural(
+      {
+        antes: ({ caminho }) =>
+          caminho.includes('/channels/parede/threads') && !caminho.includes('cursor=')
+            ? Response.json({ items: [], nextCursor: 'outra', hasMore: true, audienceBand: faixa })
+            : null,
+      },
+      {},
+      { faixa },
+    )
+    fireEvent.click(await view.findByRole('button', { name: 'Ver mais' }))
+    await view.findByRole('button', { name: 'Abrir O peixe que pula' })
+    expect(view.queryByRole('button', { name: 'Ver mais' })).toBeNull()
+  })
+}
 
 test('Mural vazio e Mural sem resposta: o convite de mostrar continua', async () => {
   const vazio = mural({ publicacoes: [] }).view

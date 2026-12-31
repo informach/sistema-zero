@@ -458,7 +458,7 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
     if (!d || d.pointer !== e.pointerId) return
     const dx = e.clientX - d.x,
       dy = e.clientY - d.y
-    if (!d.moved && Math.hypot(dx, dy) < 5) return
+    if (!d.moved && (d.resize ? Math.abs(dx) : Math.hypot(dx, dy)) < 5) return
     d.moved = true
     if (!d.n) return
     const { inicio, fim, grave, aguda } = d.bounds
@@ -1289,7 +1289,9 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
                               }}
                             >
                               <span>{title(n.pitch)}</span>
-                              {pitched && <i />}
+                              {pitched && (
+                                <i aria-hidden="true" title="Arraste para mudar a duração" />
+                              )}
                             </button>
                           ))}
                           <div className="head" style={{ left: left(cursor) }} />

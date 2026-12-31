@@ -3,6 +3,7 @@ import { gzipSync } from 'node:zlib'
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import { conciliar, equivalentes, vazio } from '../src/components/simulador/pessoal/conciliar'
 import { criar, type Disco } from '../src/components/simulador/pessoal/modelo'
+import { type Folha, gravarItem, item, listar } from '../src/components/simulador/suite/modelo'
 import type { SessionUser } from '../src/lib/types'
 
 mock.module('server-only', () => ({}))
@@ -187,4 +188,57 @@ test('Uma falha em origem antiga impede consolidar só parte do acervo', async (
   expect((await pedir()).status).toBe(503)
   expect((await pedir(disco)).status).toBe(503)
   expect(objetos.size).toBe(1)
+})
+
+test('Realizador preserva o conteúdo rico, as versões e os arquivos antigos ao sincronizar', async () => {
+  const { pedir } = montar()
+  const pasta = crypto.randomUUID()
+  const html = '<p><strong>Pesquisa</strong></p>'
+  const folhas: Folha[] = [
+    { name: 'Dados', rows: [['20'], ['15'], ['=SOMA(A1:A2)']], format: { A3: { bold: true } } },
+    { name: 'Notas', rows: [], format: {} },
+  ]
+  const quadros = [
+    { title: 'Pesquisa', body: 'Resultado', image: '', notes: 'Ler os dados', layout: 1, theme: 2 },
+  ]
+  let local: Disco = gravarItem(disco, {
+    id: pasta,
+    name: 'Projetos',
+    parent: '',
+    type: 3,
+    time: 1,
+    data: null,
+    versions: [],
+  })
+  for (const tipo of ['Texto', 'Planilha', 'Slides'] as const) {
+    const arquivo = item(criar(tipo, []))
+    const data = tipo === 'Texto' ? html : tipo === 'Planilha' ? folhas : quadros
+    local = gravarItem(local, {
+      ...arquivo,
+      parent: pasta,
+      star: true,
+      data,
+      plain: 'Pesquisa',
+      versions: [{ time: 2, data }],
+    })
+  }
+  expect((await pedir(local)).status).toBe(204)
+  const salvo: Disco = await (await pedir()).json()
+  expect(salvo).toEqual(JSON.parse(JSON.stringify(local)))
+  const lidos = listar(salvo)
+  expect(lidos.find((f) => f.id === pasta)?.name).toBe('Projetos')
+  expect(lidos.find((f) => f.type === 1)?.versions[0]?.data).toEqual(folhas)
+  expect(salvo.arquivos.find((f) => f.tipo === 'Slides')?.dados.paginas?.[0]?.notas).toBe(
+    'Ler os dados',
+  )
+  expect(salvo.arquivos.find((f) => f.tipo === 'Desenho')).toEqual(desenho)
+})
+
+test('Referências de planilhas antigas acompanham a numeração nova, sem mudar o original', () => {
+  const grade = [['Preço'], ['10'], ['20'], ['=MÉDIA(A1:A2)']]
+  const doc = item(criar('Planilha', [], { grade }))
+  expect(doc.data).toEqual([
+    { name: 'Página 1', rows: [['Preço'], ['10'], ['20'], ['=MÉDIA(A2:A3)']], format: {} },
+  ])
+  expect(grade[3]).toEqual(['=MÉDIA(A1:A2)'])
 })

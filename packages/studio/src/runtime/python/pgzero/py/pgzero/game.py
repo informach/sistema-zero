@@ -2,7 +2,8 @@
 
 Same order as Pygame Zero 1.2.1: events, clock.tick(dt), update(dt), draw() when something may
 have changed. Each frame is sent to the browser in one exchange that also brings back the
-input that happened meanwhile.
+input that happened meanwhile. In a multiplayer match, what the room confirms (a pose, a value,
+a room event) is such a change too, like an input event (``_sz.request_redraw``).
 """
 import operator
 import sys
@@ -229,6 +230,8 @@ class PGZeroGame:
             screen_change = self.reinit_screen()
             # Files still waiting to be sent arrive with the next frame: redraw so they appear.
             backlog = _sz.attachments_pending()
-            if screen_change or update or pgzclock.fired or self.need_redraw or backlog:
+            # The room changed what the game shows (asked while this frame was exchanged).
+            room = _sz.take_redraw()
+            if screen_change or update or pgzclock.fired or self.need_redraw or backlog or room:
                 draw()
                 self.need_redraw = False

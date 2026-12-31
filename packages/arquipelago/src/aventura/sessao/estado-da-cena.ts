@@ -26,6 +26,7 @@ export class VistaDasIlhas {
   pup!: T.Mesh
   shadow!: T.Mesh
   ground: T.Mesh[] = []
+  readonly mapasDoTerreno: T.CanvasTexture[] = []
   pals: Morador[] = []
   camDirty = true
   personalizado: C.Avatar | Awaited<ReturnType<typeof vestirReserva>> | null = null
@@ -38,6 +39,7 @@ export class VistaDasIlhas {
   lookDir = new T.Vector3()
   alturaDaCena = 1
   lastShadow = 0
+  readonly ultimaSombra = new T.Vector3(Infinity, Infinity, Infinity)
 }
 
 export class ColisaoDasIlhas {

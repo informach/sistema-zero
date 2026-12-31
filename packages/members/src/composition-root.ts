@@ -2404,6 +2404,10 @@ export async function createApplication(env: Env): Promise<Application> {
     ...commerceFulfillmentHttpDeps({ db, clock, env, live: liveService }),
     ...scholarships.httpDeps,
     ...supportRouting.httpDeps,
+    creationIdeas: {
+      store: new CreationIdeasRepository(db),
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
     editorial: {
       editorial,
       scope: new TeachingScope(new DrizzleTeachingCourses(db)),
@@ -3326,6 +3330,7 @@ import { DrizzleAdminBandScoreboardReader } from './infrastructure/persistence/d
 import { DrizzleBandAuthoringRepository } from './infrastructure/persistence/drizzle/band-authoring.repository'
 import { DrizzleBandTrackRepository } from './infrastructure/persistence/drizzle/band-track.repository'
 import { DrizzleCourseHealthRepository } from './infrastructure/persistence/drizzle/course-health.repository'
+import { CreationIdeasRepository } from './infrastructure/persistence/drizzle/creation-ideas.repository'
 import {
   DrizzleEditorialRepository,
   DrizzleEditorialTargetStatus,

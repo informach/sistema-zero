@@ -437,3 +437,7 @@ os testes de contrato, sem substituir a compilação Tailwind e a conferência n
   conta e o estado em cada frase.
 - `AbasDaTela`: no celular, sem largura, o desenho sobe e nenhuma parte sai da tela.
 - Testes: `tests/kids/para-seguir.test.tsx`.
+
+## Ferramentas de curso na Família
+
+ToolCards e ToolArt são compartilhados entre a prévia do Admin e a página do curso na Família. Inclua o desenho da chave art, preserve as cores do tema e confira a grade com uma e quatro ferramentas e a ausência do painel com zero. Os cartões de teste adicionais vivem na prova de navegador da Família.

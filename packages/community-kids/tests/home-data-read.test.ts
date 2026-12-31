@@ -78,7 +78,12 @@ test('consulta o acervo próprio mesmo sem licença para uma nova criação', as
   ).toBe(4321)
   expect(result.sources.availableTools.map((tool) => tool.title)).toEqual(['Molda'])
   expect(calls.filter((call) => call.path.startsWith('/members/creations/'))).toHaveLength(4)
-  expect(calls.every((call) => call.opts?.timeoutMs === 1500)).toBe(true)
+  expect(calls.filter((call) => call.path === '/members/courses')).toHaveLength(1)
+  expect(
+    calls.every(
+      (call) => call.opts?.timeoutMs === (call.path === '/members/courses' ? 5000 : 1500),
+    ),
+  ).toBe(true)
   expect(calls.some((call) => /blob|download|reserve|open/.test(call.path))).toBe(false)
 })
 test('falha parcial e índice incompleto não comprovam estreia', async () => {

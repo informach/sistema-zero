@@ -12,6 +12,7 @@ import type {
   CommunityAgreementCommand,
   CommunityAgreementState,
 } from '@sistemazero/core/community-agreements'
+import type { ToolCommand, ToolState } from '@sistemazero/core/course-tools'
 import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { FamilyShowcaseQuery, FamilyShowcaseView } from '@sistemazero/core/family-membership'
@@ -523,9 +524,9 @@ export function createMembersClient(
   // literal teria referência diferente por chamada → não deduparia). layout + home/
   // perfil pedem no mesmo render. Request-scoped (não cruza requests/usuários).
   const gamificationReadonlyCached = cache(
-    (withRanking: boolean): Promise<GatewayResponse<GamificationMeView>> =>
+    (withRanking: boolean, purpose?: 'required'): Promise<GatewayResponse<GamificationMeView>> =>
       gw.gatewayFetchReadonly('/members/gamification/me', {
-        ...homeReadOptions,
+        ...(purpose === 'required' && audience === 'kids' ? { timeoutMs: 5000 } : homeReadOptions),
         query: { audience, ...(withRanking ? { ranking: 'true' } : {}) },
       }),
   )
@@ -885,8 +886,10 @@ export function createMembersClient(
      */
     getGamificationReadonly(opts?: {
       withRanking?: boolean
+      /** O Meu Computador precisa da faixa para abrir e sincronizar o disco. */
+      purpose?: 'required'
     }): Promise<GatewayResponse<GamificationMeView>> {
-      return gamificationReadonlyCached(opts?.withRanking ?? false)
+      return gamificationReadonlyCached(opts?.withRanking ?? false, opts?.purpose)
     },
 
     /**
@@ -1615,6 +1618,12 @@ export function createMembersClient(
     },
     getCourseNextStep(slug: string): Promise<GatewayResponse<CourseNextStepResponse>> {
       return gw.gatewayFetch(`/members/courses/${enc(slug)}/next-step`)
+    },
+    getCourseTools(slug: string): Promise<GatewayResponse<ToolState>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/tools`)
+    },
+    putCourseTools(slug: string, body: ToolCommand): Promise<GatewayResponse<ToolState>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/tools`, { method: 'PUT', body })
     },
     putCourseNextStep(
       slug: string,

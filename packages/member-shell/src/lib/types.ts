@@ -466,6 +466,7 @@ export interface CourseRatingView {
 
 /** `GET /members/courses/:slug` — detalhe com módulos/aulas (outline). */
 export interface CourseDetailView {
+  courseTools?: import('@sistemazero/core/course-tools').CourseToolView | null
   ratingState?: 'known' | 'classification_pending'
   accessReason?:
     | 'journey'
@@ -526,6 +527,7 @@ export type StudyCourseDetailView = CourseDetailView & {
   familyCatalogEndsAt?: string
 }
 export interface CourseContentPreviewView {
+  courseTools?: import('@sistemazero/core/course-tools').CourseToolView
   viewMode: 'content_preview'
   id: string
   slug: string
@@ -1753,6 +1755,7 @@ export interface LessonCompleteShowcaseHint {
 
 /** `POST /members/lessons/:lessonId/complete` — progresso + delta de gamificação. */
 export interface LessonCompleteResult extends CourseProgressView {
+  releasedTools?: string[]
   gamification: GamificationDelta | null
   /** Aula é ponto de vitrine (bloco de estúdio com `showcase.enabled`); `null` se não. */
   showcase: LessonCompleteShowcaseHint | null

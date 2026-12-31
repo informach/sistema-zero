@@ -1,4 +1,5 @@
 import { sanitizeReferralCode } from '@sistemazero/core/referrals'
+import { conviteDoAcervo, idDoAcervo } from './ideia-link'
 
 /**
  * Depois de entrar, volte apenas a destinos conhecidos. Reconstruímos os filtros sem
@@ -24,6 +25,7 @@ const FAMILY_RETURNS: readonly string[] = [
   '/aprender/certificados',
   '/aprender/oficinas',
   '/aprender/percurso',
+  '/meu-computador',
   '/aprender/bibliotecas',
   '/aprender/bibliotecas/experimentar',
   '/comunidade/tema-do-mes',
@@ -87,7 +89,16 @@ export function safeLoginNext(raw: unknown): string | null {
   if (url.origin !== BASE) return null
   if (url.pathname === '/criar')
     return voltaComFiltros(url, {
-      ideia: ['projeto', 'casa', 'rotina', 'vivi', 'helena', 'juntos', 'musica'],
+      ideia: [
+        ...url.searchParams.getAll('ideia').filter((x) => idDoAcervo.test(x)),
+        'projeto',
+        'casa',
+        'rotina',
+        'vivi',
+        'helena',
+        'juntos',
+        'musica',
+      ],
     })
   if (url.pathname === '/aprender')
     return voltaComFiltros(url, {
@@ -104,6 +115,7 @@ export function safeLoginNext(raw: unknown): string | null {
       canal: ['dia-a-dia-em-casa', 'telas-e-aparelhos', 'criando-jogos', 'geral'],
       filtro: ['minhas', 'sem-resposta'],
       de: [
+        ...url.searchParams.getAll('de').filter((x) => conviteDoAcervo.test(x)),
         'vivi',
         'helena',
         'criar-projeto',

@@ -54,11 +54,10 @@ import { cameraDoLote, planta } from '../cameraDoLote'
 import { reordenar } from '../estufaCasa'
 import { atualizarTrecho } from '../interface/conteudo'
 import * as A from '../motor'
-import { catalogue, furniture } from './catalogo'
+import { avaliarAlteracao, projetarMovel } from './alteracao'
+import { catalogue } from './catalogo'
+import { aplicarNaGrade, criarComodo } from './comandos'
 import { confirmarCasa } from './confirmar'
-
-const { abs, min, max } = Math
-
 export function criarEditor({
   ilha: { island, user, bz, ez, place, lotX, lotZ, land, safeLanding, proximity, remember },
   obra: { lots, buildings, buildHouse, area, accessible, conflict, boxOf, overlapBox },
@@ -235,21 +234,12 @@ export function criarEditor({
     invalidar()
   }
   function mutate(next: Casa | Resultado) {
-    if ('ok' in next && !next.ok) {
-      toast(A.falaDaRecusa(next) || 'Escolha outro lugar.')
-      return
+    const alteracao = avaliarAlteracao(temp, next, lots[editI]!, buildings[editI]!.plan, conflict)
+    if (!alteracao.ok) {
+      toast(alteracao.mensagem)
+      return false
     }
-    const candidate = 'ok' in next ? { ...temp, obra: next.obra } : next
-    if (candidate.obra !== temp.obra) {
-      const plan = A.planta(candidate.obra, lots[editI]!)
-      for (const entry of candidate.decor) {
-        const msg = conflict(entry, candidate, plan, -1, true)
-        if (msg && msg !== conflict(entry, temp, buildings[editI]!.plan, -1, true)) {
-          toast('Mova primeiro o objeto ' + furniture[entry[0]][1] + '.')
-          return false
-        }
-      }
-    }
+    const candidate = alteracao.casa
     previa.ghost.visible = false
     historico.registrar(temp)
     temp = candidate
@@ -349,8 +339,7 @@ export function criarEditor({
         picked = -1
         mark = null
         tool = 'move'
-        mutate(structuredClone(antiga))
-        toast('Versão recuperada. Use Desfazer para voltar.')
+        if (mutate(structuredClone(antiga))) toast('Versão recuperada. Use Desfazer para voltar.')
       }
       return
     }
@@ -431,9 +420,8 @@ export function criarEditor({
       }
       if (tool === 'move') return toast('Toque no objeto que deseja mover.')
     }
-    let p = A.pontoMaisPerto(q.x, q.z),
-      c = A.celulaEm(q.x, q.z),
-      ar = A.arestaMaisPerto(q.x, q.z),
+
+    const p = A.pontoMaisPerto(q.x, q.z),
       l = lots[editI]!,
       o = temp.obra
     if (
@@ -458,90 +446,41 @@ export function criarEditor({
       mark = null
       previa.ghost.visible = false
       editDraw()
-      if (tool === 'room') {
-        if (abs(p.x - f.x) < 3 || abs(p.z - f.z) < 3)
-          return toast('Deixe pelo menos 3 quadrados de cada lado.')
-        const points = [f, { x: p.x, z: f.z }, p, { x: f.x, z: p.z }, f]
-        for (let j = 1; j < 5; j++) {
-          const a = points[j - 1]!,
-            d = points[j]!,
-            r = A.esticarParede(o, l, a, d)
-          if (!r.ok && r.motivo !== 'nada') return mutate(r)
-          if (r.ok) o = r.obra
-        }
-        if (o === temp.obra) return toast('Esse cômodo já existe.')
-        const x0 = min(f.x, p.x),
-          x1 = max(f.x, p.x),
-          z0 = min(f.z, p.z),
-          z1 = max(f.z, p.z),
-          x = Math.floor((x0 + x1 - 1) / 2),
-          z = Math.floor((z0 + z1 - 1) / 2)
-        for (const ar of [
-          { x, z: z1, eixo: 'x' },
-          { x: x1, z, eixo: 'z' },
-          { x: x0, z, eixo: 'z' },
-          { x, z: z0, eixo: 'x' },
-        ] as const) {
-          const r = A.porAbertura(o, l, 'porta', ar)
-          if (!r.ok || r.aviso) continue
-          const proposal = { ...temp, obra: r.obra },
-            plan = A.planta(r.obra, l)
-          if (
-            proposal.decor.some(
-              (d) =>
-                conflict(d, proposal, plan, -1, true) &&
-                !conflict(d, temp, buildings[editI]!.plan, -1, true),
-            )
-          )
-            continue
-          if (accessible(proposal, plan)) {
-            if (mutate(proposal)) toast('Cômodo criado com porta.')
-            return
-          }
-        }
-        if (mutate({ ...temp, obra: o })) toast('Adicione uma porta para entrar.')
-        return
-      }
+
+      if (tool === 'room')
+        return criarComodo(
+          temp,
+          l,
+          buildings[editI]!.plan,
+          f,
+          p,
+          { conflict, accessible },
+          mutate,
+          toast,
+        )
       return mutate((tool === 'wall' ? A.esticarParede : A.esticarCerca)(o, l, f, p))
     }
-    if (tool === 'porta' || tool === 'janela-grande') return mutate(A.porAbertura(o, l, tool, ar))
-    if (tool === 'tabua' || tool === 'ladrilho' || tool === 'azulejo') {
-      const plan = buildings[editI]!.plan,
-        j = plan.comodoDe.get(A.chaveDaCelula(c))
-      if (j !== undefined && plan.comodos[j]?.quarto) return mutate({ ...temp, baseFloor: tool })
-      return mutate(A.trocarPiso(o, l, c, tool))
-    }
-    if (tool === 'path') return mutate(A.pintarCaminho(o, l, [c], 'pedra'))
-    if (tool === 'erase') {
-      if (A.aberturaEm(o, ar) !== -1) return mutate(A.tirarAbertura(o, ar, l))
-      if (o.caminhos.some((a) => a.x === c.x && a.z === c.z))
-        return mutate(A.apagarNaCelula(o, c, []))
-      if (A.chavesDosTrechos(o.cercas).has(A.chaveDaAresta(ar)))
-        return mutate(A.apagarCerca(o, [ar]))
-      return mutate(A.apagarParede(o, l, [ar]))
-    }
-    if (ehMovel(tool)) return putDecor(c.x + 0.5, c.z + 0.5)
+
+    return aplicarNaGrade(temp, l, buildings[editI]!.plan, tool, q, mutate, putDecor)
   }
   function putDecor(x: number, z: number, rotate = false) {
     if (!ehMovel(tool)) return false
-    const item: Entrada = [tool, x, z, angle],
-      msg = conflict(item, temp, buildings[editI]!.plan, picked)
-    if (msg) {
-      toast(msg)
+
+    const item: Entrada = [tool, x, z, angle]
+    const proposta = projetarMovel(temp, item, picked, buildings[editI]!.plan, conflict)
+    if (!proposta.ok) {
+      toast(proposta.mensagem)
       return false
     }
-    if (picked < 0 && temp.decor.length >= 120) return toast('O lote atingiu o limite de objetos.')
-    const decor = temp.decor.slice()
-    if (picked < 0) decor.push(item)
-    else {
-      if (item[0] === 'pot') originais.set(item, originais.get(decor[picked]!) ?? decor[picked]!)
-      decor[picked] = item
+    if (picked >= 0) {
+      const anterior = temp.decor[picked]!
+      if (item[0] === 'pot') originais.set(item, originais.get(anterior) ?? anterior)
       if (!rotate) {
         picked = -1
         tool = 'move'
       }
     }
-    return mutate({ ...temp, decor })
+    return mutate(proposta.casa)
   }
   function preview(e: PointerEvent) {
     return previa.preview(e, mark, tool, angle, temp, picked)

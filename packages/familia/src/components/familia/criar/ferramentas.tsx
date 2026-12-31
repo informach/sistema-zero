@@ -78,6 +78,7 @@ export function Ferramentas({
         return (
           <li key={f.key} className="flex min-w-0">
             <Janela
+              imediata
               titulo={f.nome}
               rotulo={`${acao} · ${f.nome}`}
               ampla
@@ -90,6 +91,7 @@ export function Ferramentas({
                   >
                     <img
                       alt=""
+                      loading="lazy"
                       src={desenhos[f.key]}
                       className="h-[5rem] w-full object-contain p-1.5 sm:h-28"
                     />

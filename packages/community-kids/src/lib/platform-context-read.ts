@@ -2,8 +2,7 @@ import {
   type KidsPlatformContext,
   KidsPlatformContextSchema,
 } from '@sistemazero/core/kids-platform'
-
-export const PLATFORM_CONTEXT_TIMEOUT_MS = 1500
+import { KIDS_REQUIRED_READ_TIMEOUT_MS } from './required-read'
 
 export async function readKidsPlatformContext(
   fetchReadonly: (
@@ -13,7 +12,7 @@ export async function readKidsPlatformContext(
 ): Promise<KidsPlatformContext> {
   try {
     const result = await fetchReadonly('/members/kids/platform-context', {
-      timeoutMs: PLATFORM_CONTEXT_TIMEOUT_MS,
+      timeoutMs: KIDS_REQUIRED_READ_TIMEOUT_MS,
     })
     const parsed = KidsPlatformContextSchema.safeParse(result.status === 200 ? result.body : null)
     if (parsed.success) return parsed.data

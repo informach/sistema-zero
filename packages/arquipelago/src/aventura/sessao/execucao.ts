@@ -1,6 +1,5 @@
 import * as T from 'three'
 import { perfilDoAparelho } from '../../sistemas/qualidade'
-import { nivel } from '../aguas'
 import { efeitosLocais } from '../apresentacao/audio'
 import { instancias } from '../apresentacao/instancias'
 import { marcadores } from '../apresentacao/marcadores'
@@ -11,34 +10,31 @@ import celebrando from '../celebrating.webp'
 import type { Construcao } from '../construcao/casa'
 import { criarEditor } from '../construcao/editor'
 import { validacaoDoLote } from '../construcao/validar'
-import { apoioMovel, camada, grupo as grupos } from '../contato'
+import { apoioMovel } from '../contato'
 import type * as C from '../contratos'
 import { propostas } from '../faixas'
 import { teclado } from '../fisica/comandos'
 import { criarMovimento } from '../fisica/locomocao'
-import { navegacao } from '../fisica/navegacao'
 import feliz from '../happy.webp'
 import { historia } from '../historia'
 import glyphs from '../icones.json'
-import { sites } from '../ilhas/geografia'
-import type { Patamar } from '../ilhas/montagem'
 import { objetosDaIlha } from '../ilhas/objetos'
-import { relevoDasIlhas } from '../ilhas/relevo'
 import { sorteio } from '../ilhas/sementes'
 import { modoAventura, modos } from '../interacoes'
 import { receptorDoEditor } from '../interface/acaoEditor'
-import { acaoLocal, encaminhar } from '../interface/acoes'
 import { criarDespacho } from '../interface/despacho'
-import { acionarBotao, receptorDeEntrada } from '../interface/entrada'
 import type { montarTela } from '../interface/tela'
-import { abrirLivro, animais as animal, ponteAberta } from '../jornada'
+import { abrirLivro, ponteAberta } from '../jornada'
 import * as A from '../motor'
 import { parametrosDasIlhas } from '../parametros'
 import { liberarCena } from '../recursosDaCena'
 import type { PerfilAventura } from '../sessao'
 import { controleAnalogico, poseVisual, relogio } from '../simulacao'
-import { abrirSinais, lugares } from '../sinais'
+import { abrirSinais } from '../sinais'
+import { conectarAcoes } from './acoes-de-entrada'
+import { resolverToque } from './alvo'
 import { prepararAnimacao } from './animacao'
+import { protegerCanvas } from './canvas'
 import { prepararCasa } from './casa'
 import { comandosDeApoio } from './comandos-de-apoio'
 import { comandosDeJogo } from './comandos-de-jogo'
@@ -47,8 +43,10 @@ import { comporVista } from './compor-vista'
 import { prepararCorpo } from './corpo-e-passo'
 import { prepararCuidados } from './cuidados'
 import { prepararDescobertas } from './descobertas'
+import { conectarEditor } from './editor-da-ilha'
 import { prepararEntrada } from './entrada'
 import { prepararCena } from './escala-e-cena'
+import { definirEspaco } from './espaco'
 import {
   AtracoesDaSessao,
   CicloDeQuadros,
@@ -63,17 +61,28 @@ import {
   IndicadoresLocais,
   RotinaDoJogador,
 } from './estado-do-jogador'
+import {
+  prepararAnimacaoLocal,
+  prepararApresentacao,
+  prepararEfeitosDoQuadro,
+  prepararExibicao,
+  prepararRedesenho,
+  prepararResolucaoDoQuadro,
+} from './exibicao'
 import { prepararJanela } from './janela'
-import { abs, cos, min, mix, sin } from './matematica'
+import { min, mix } from './matematica'
 import { prepararMissao } from './missao'
-import { prepararMontagem } from './montar'
+import { montarParque } from './montagem-parque'
+import { montarProjetos } from './montagem-projetos'
+import { montarTerreno } from './montagem-terreno'
+import { iniciarQuadros, prepararMontagem } from './montar'
 import { prepararCaminhos } from './navegar'
 import { prepararPaineis } from './paineis'
 import { prepararPasseios } from './passeio'
 import { criarPasso } from './passo'
 import { gravacaoDaAventura, restaurarProgresso } from './progresso'
 import { prepararProximidade } from './proximidade'
-import { criarQuadro } from './quadro'
+import { criarQuadro, prepararLeitura, prepararPassoDoQuadro } from './quadro'
 import { prepararRetomada } from './retomada'
 import { prepararTrilha } from './trilha'
 
@@ -84,6 +93,7 @@ export function prepararExecucao(
   perfil: PerfilAventura,
   origemCarga: number,
   tela: ReturnType<typeof montarTela>,
+  registrarRecurso: import('../recursos/escopo').Escopo['registrar'],
 ) {
   const { raiz, container, ouvir, $ } = tela
   const { signal, faixa } = perfil
@@ -98,28 +108,36 @@ export function prepararExecucao(
   const comandos = new ComandosDaTela()
   const proposta = propostas[faixa],
     band = proposta.tamanho
-  const flats: Patamar[] = []
   const { between: brilho } = sorteio('luzes')
 
   const files: Record<
       string,
       ReturnType<typeof import('../recursos/acervo').montarGeometrias>
     > = {},
-    mapImages: HTMLCanvasElement[] = [],
     scene = new T.Scene(),
     cam = new T.PerspectiveCamera(
       parametrosDasIlhas.camera.campoVerticalGraus,
       1,
       parametrosDasIlhas.camera.pertoM,
       parametrosDasIlhas.camera.longeM,
-    ),
-    caster = new T.Raycaster()
+    )
+  const fontes: T.Object3D[] = []
+  const { meta } = perfilDoAparelho({
+    toque: matchMedia('(pointer: coarse)').matches,
+    userAgent: navigator.userAgent,
+    nucleos: navigator.hardwareConcurrency,
+  })
+  const ciclo = new CicloDeQuadros(meta)
+  // O renderizador da geração ativa deve sobreviver aos descartes da cena.
+  registrarRecurso(() => {
+    if (!ciclo.perdido) visao.renderer?.dispose()
+  })
+  registrarRecurso(() => {
+    visao.hero?.removeFromParent()
+    liberarCena(scene, files, 'saida', fontes)
+  })
   const fundoDaCena = new T.Color(0x91deff),
     nevoa = new T.FogExp2(0xbeeafa, 0.0103)
-  const bridge = A.conexaoDaIlha('bosque'),
-    bz = bridge.origem.z,
-    ez = bridge.destino.z,
-    geo = A.ARQUIPELAGO.slice(0, 2)
   const apoio = apoioMovel(),
     efeitos = efeitosLocais(signal)
   const sim = relogio(),
@@ -129,16 +147,23 @@ export function prepararExecucao(
     entradas = teclado(),
     io = entradas.consumir()
   const user: C.Jogador = { x: -5.65, y: 0, z: 47, angle: 0.27, vy: 0 }
-  const island = (z = user.z) => (z < -323 ? 1 : 0),
-    offset = (i: number) => (i ? -700 : 0),
-    lotX = -11,
-    lotZ = (i: number) => (i ? -650 : 40)
-  function terrain(x: number, z: number) {
-    if (z < bz && z > ez && abs(x) < 2.61 && ponteAberta(g))
-      return mix(bridge.origem.y, bridge.destino.y, (bz - z) / bridge.comprimento) + 0.09
-    return land(x, z)
-  }
-  const land = relevoDasIlhas(flats, geo, island, offset)
+  const {
+    flats,
+    bridge,
+    bz,
+    ez,
+    geo,
+    island,
+    offset,
+    lotX,
+    lotZ,
+    terrain,
+    land,
+    onDeck,
+    dry,
+    navegante,
+    solid,
+  } = definirEspaco(user, visao, colisao, () => ponteAberta(g))
   const { common, boxGeo, paint, mesh, cube, shape, actor, put, batch, shadows } = objetosDaIlha(
     scene,
     files,
@@ -148,47 +173,6 @@ export function prepararExecucao(
     lotZ,
     island,
   )
-  function solid(
-    x: number,
-    z: number,
-    w: number,
-    d: number,
-    ang = 0,
-    home = false,
-    base = land(x, z),
-    height = 6,
-    circular = false,
-  ) {
-    const hit: C.Colisor = colisao.world.criarObstaculo(
-      x,
-      z,
-      w,
-      d,
-      ang,
-      home,
-      base,
-      height,
-      circular,
-    )
-    const dados = { x, z, w, d, ang, c: cos(ang), s: sin(ang), hit, base, height, circular }
-    hit.funcao = home ? 'morada' : 'sólido'
-    hit.moverPara = (pos) => {
-      navegante.mover(dados, pos.x, pos.z)
-      dados.base = pos.y - height / 2 + A.RECUO_OBSTACULO
-      hit.funcao = 'apoio'
-      hit.setTranslation(pos)
-      hit.setCollisionGroups(grupos(camada.apoio))
-    }
-    ;(home ? colisao.homeSolids : colisao.solids).push(dados)
-    if (!home) navegante.inserir(dados)
-    return hit
-  }
-  const { meta } = perfilDoAparelho({
-    toque: matchMedia('(pointer: coarse)').matches,
-    userAgent: navigator.userAgent,
-    nucleos: navigator.hardwareConcurrency,
-  })
-  const ciclo = new CicloDeQuadros(meta)
   const marcacao = marcadores($, land)
   const perfilGrafico = () => perfis[ciclo.qualidade] ?? perfis[1]
   const limite = () =>
@@ -199,27 +183,12 @@ export function prepararExecucao(
   const ambiente = new T.HemisphereLight(0xfffbf9, 0xffe7de, 1.54)
   const visibilidade = instancias({ batch, files, common, scene, lotX, lotZ, island, mix, perfis })
 
-  function onDeck(x: number, z: number) {
-    return ponteAberta(g) && z < bz && z > ez && abs(x) <= 2.17
-  }
-  function dry(x: number, z: number) {
-    if (z < bz && z > ez && abs(x) < 2.61 && ponteAberta(g)) return onDeck(x, z)
-    return land(x, z) > nivel(x, z) + 0.16
-  }
-
   // Construção e colisões dos dois lotes
   const area = { x0: -16, x1: 16, z0: -16, z1: 12 },
     baseLot = { ...A.LOTE_DA_CASA_GRANDE, ocupadas: [], area },
     lots = [baseLot, { ...A.loteDaCabana('bosque', area), limites: baseLot.limites }]
 
   const buildings: Construcao[] = []
-  const inside = false
-  const navegante = navegacao({
-    agua: () => visao.aguas,
-    land,
-    dry,
-    mix,
-  })
   const { boxOf, overlapBox, conflict, accessible } = validacaoDoLote(files)
 
   const g = restaurarProgresso(perfil, baseLot)
@@ -251,7 +220,6 @@ export function prepararExecucao(
   const fotos: string[] = []
   const save = gravacaoDaAventura(perfil, g, opts, () => rotina.cuidados, toast)
 
-  const macas: T.Mesh[] = []
   const destinos = ['0:5', '1:2', '0:15']
 
   // Interface da plataforma e controles de entrada
@@ -271,7 +239,11 @@ export function prepararExecucao(
       '</button>',
     go = (id: string, t: string, ic = 'arrow-right') => b(id, t + ico(ic), '', 'primary')
   const dlg = $('dialog')
-
+  registrarRecurso(() => {
+    if (dlg.open) dlg.close()
+  })
+  registrarRecurso(() => clearTimeout(comandos.timer))
+  const { cena, ray, caster } = conectarEditor(scene, cube, cam, $, visao, comandos)
   const editor = criarEditor({
     ilha: {
       island,
@@ -296,22 +268,7 @@ export function prepararExecucao(
       boxOf,
       overlapBox,
     },
-    cena: {
-      scene,
-      cube,
-      ray,
-      caster,
-      visivel: (ativo) => {
-        visao.hero.visible = visao.shadow.visible = ativo
-      },
-      invalidar: () => {
-        visao.camDirty = true
-      },
-      soltar: () => {
-        comandos.cancelarPonteiro?.()
-      },
-      tamanho: () => visao.renderer.domElement,
-    },
+    cena,
     tela: {
       $,
       container,
@@ -339,18 +296,6 @@ export function prepararExecucao(
     comandos.timer = window.setTimeout(() => ($('#note').hidden = true), 3200)
   }
 
-  const cursor = new T.Vector2()
-  function ray(e: PointerEvent, c: T.Camera = cam) {
-    const r = $('#view').getBoundingClientRect()
-    caster.setFromCamera(
-      cursor.set(
-        (2 * (e.clientX - r.left)) / r.width - 1,
-        1 - (2 * (e.clientY - r.top)) / r.height,
-      ),
-      c,
-    )
-  }
-
   const roteiro = historia({
     g,
     livro,
@@ -364,47 +309,19 @@ export function prepararExecucao(
     renderHUD: () => renderHUD(),
     toast,
   })
-  function click(chave: string, valor?: string) {
-    const acao = acaoLocal(chave, valor, {
-      ilha: comandos.activeMap,
-      distritos: sites,
-      animais: animal.length,
-      pistas: lugares.length,
-    })
-    if (acao) return encaminhar(acao, executarAcao)
-  }
-  ouvir(raiz, 'click', (e) => {
-    if (perfil.pausa()) return
-    acionarBotao(e.target, click)
+  const { click, executarEntrada } = conectarAcoes({
+    raiz,
+    ouvir,
+    perfil,
+    comandos,
+    atividade,
+    visao,
+    mov,
+    entradas,
+    editor,
+    modoAtual,
+    despachar: () => executarAcao,
   })
-
-  const executarEntrada = receptorDeEntrada({
-    botao: click,
-    interagir: () => raiz.querySelector<HTMLElement>('#dial button:not(:disabled)')?.click(),
-    camera(tecla) {
-      if (!editor.vista.acao(tecla)) return false
-      visao.camDirty = true
-      editor.ghost.visible = false
-      return true
-    },
-    andar(tecla) {
-      mov.goal = null
-      entradas.receber(tecla, true)
-    },
-    pular() {
-      if (
-        atividade.naTorre ||
-        mov.salto ||
-        mov.molhado ||
-        atividade.ride ||
-        !modos[modoAtual()].andar
-      )
-        return false
-      mov.tapJump = true
-      return true
-    },
-  })
-
   // Simulação em passos fixos e desenho
   function sidePuzzle() {
     return innerHeight <= 520 && innerWidth >= 560
@@ -481,6 +398,7 @@ export function prepararExecucao(
   })
   const { resize } = prepararJanela({ visao, $, cam, container })
   const { setup } = prepararCena({
+    registrarRecurso,
     colisao,
     trilha,
     visao,
@@ -524,7 +442,6 @@ export function prepararExecucao(
       user,
       atualizarPomar: () => atualizarPomar(),
       proximity: (forcar) => proximity(forcar),
-      renderHUD: () => renderHUD(),
       sincronizar,
     })
   const { cultivarEmCasa, usarMovel, atualizarCuidados } = prepararCuidados({
@@ -557,6 +474,7 @@ export function prepararExecucao(
     renderHUD: () => renderHUD(),
   })
   const { atualizarPomar, initExtra, syncExtra, setRock, puzzleSigns } = prepararTrilha({
+    registrarRecurso,
     atividade,
     colisao,
     indicadores,
@@ -576,7 +494,6 @@ export function prepararExecucao(
     ico,
     land,
     livro,
-    macas,
     mesh,
     paint,
     scene,
@@ -662,7 +579,6 @@ export function prepararExecucao(
     faixa,
     g,
     livro,
-    macas,
     mov,
     perfil,
     save,
@@ -682,16 +598,11 @@ export function prepararExecucao(
     descobertas,
     indicadores,
     rotina,
-    trilha,
-    visao,
-    bz,
-    ez,
+    regiao: { tokens: trilha.tokens, moradores: visao.pals, inicio: bz, fim: ez, offset },
     g,
     island,
     livro,
-    macas,
     mov,
-    offset,
     roteiro,
     save,
     sinais,
@@ -730,7 +641,7 @@ export function prepararExecucao(
     island,
     livre,
     livro,
-    mapImages,
+    imagemDoMapa: (i) => visao.mapasDoTerreno[i]!.image,
     mov,
     offset,
     opts,
@@ -743,47 +654,49 @@ export function prepararExecucao(
     user,
     missionUI,
   })
-  const { input } = prepararEntrada({
+  const tocar = resolverToque({
     atividade,
-    ciclo,
     colisao,
-    comandos,
-    lugaresDaIlha,
     rotina,
-    visao,
     $,
     band,
     buildings,
     caster,
+    g,
+    island,
+    livre,
+    pertoDaCasa,
+    ray,
+    sidePuzzle,
+    toast,
+    user,
+    missionAction,
+    pointWalk,
+    usarMovel,
+  })
+  const { input, soltar } = prepararEntrada({
+    atividade,
+    ciclo,
+    comandos,
+    lugaresDaIlha,
+    visao,
+    $,
     click,
     dlg,
     editor,
     entradas,
     executarEntrada,
-    files,
     g,
     ico,
-    island,
-    limite,
-    livre,
     modoAtual,
     mov,
+    opts,
     ouvir,
     perfil,
-    pertoDaCasa,
     raiz,
-    ray,
-    scene,
-    sidePuzzle,
-    signal,
-    toast,
-    user,
-    missionAction,
-    pointWalk,
     remember: () => remember(),
-    resize,
     sincronizar,
-    usarMovel,
+    tocar,
   })
   const { loadProfile, remember } = prepararRetomada({
     atividade,
@@ -808,70 +721,117 @@ export function prepararExecucao(
     syncExtra,
   })
   const { iniciar } = prepararMontagem({
-    atividade,
-    ciclo,
-    colisao,
-    comandos,
-    indicadores,
-    lugaresDaIlha,
-    rotina,
-    trilha,
-    visao,
-    $,
-    b,
-    band,
-    batch,
-    container,
-    cube,
-    dlg,
-    entradas,
-    faixa,
-    files,
-    flats,
-    fotos,
-    g,
-    geo,
-    go,
-    ico,
-    land,
-    livro,
-    lotX,
-    mapImages,
-    mesh,
-    meta,
-    mov,
-    navegante,
-    offset,
-    opts,
-    origemCarga,
-    perfil,
-    put,
-    save,
-    scene,
-    shadows,
-    shape,
     signal,
-    sim,
-    sinais,
-    solid,
-    toast,
-    user,
-    visibilidade,
-    initExtra,
-    input,
-    levar,
-    loadProfile,
-    modal,
-    place,
-    proximity,
-    remember,
-    renderHUD,
-    resize,
-    safeLanding,
-    setup,
-    sincronizar,
-    tick: (agora) => tick(agora),
-    visit,
+    setup: () => {
+      setup()
+      return protegerCanvas({
+        visao,
+        ciclo,
+        signal,
+        scene,
+        files,
+        limite,
+        soltar,
+        sincronizar,
+        toast,
+        resize,
+        falhar: perfil.falhar,
+      })
+    },
+    terreno: (i) =>
+      montarTerreno(
+        i,
+        {
+          offset,
+          put,
+          flats,
+          land,
+          geo,
+          lotX,
+          shape,
+          pals: visao.pals,
+          solid,
+          solids: colisao.solids,
+          shadows,
+          prepararMapa(textura) {
+            visao.mapasDoTerreno.push(textura)
+            visao.renderer.initTexture(textura)
+          },
+          mesh,
+          ground: visao.ground,
+          world: colisao.world,
+        },
+        trilha,
+      ),
+    *parque() {
+      Object.assign(
+        lugaresDaIlha,
+        yield* montarParque(
+          {
+            cena: { scene, land, solid, baloes: files.baloes!.frames[0]! },
+            mundo: { user, mov, entradas, world: colisao.world, levar, proximity, visit, remember },
+            tela: { renderHUD, modal, dlg, toast, b, band, go, ico },
+            perfil,
+            g,
+            opts,
+            save,
+            sincronizar,
+          },
+          { atividade, ciclo, comandos, indicadores, rotina, visao },
+        ),
+      )
+      yield* initExtra()
+    },
+    projetos: (lumi) => {
+      lugaresDaIlha.projetos = montarProjetos(
+        { navegante, lumi, scene, land, shape, cube, solid, world: colisao.world },
+        { b, go, $, container, modal, toast },
+        { perfil, g, livro, sinais, save, place, safeLanding, opts },
+        {
+          atividade,
+          ciclo,
+          comandos,
+          lugaresDaIlha,
+          visao,
+          entradas,
+          fotos,
+          mov,
+          user,
+          levar,
+          proximity,
+          remember,
+        },
+      )
+    },
+    lotes: visibilidade.lotes,
+    finalizar(carga, etapasMs, montagem, diagnostico, fatias) {
+      input()
+      loadProfile()
+      resize()
+      ciclo.painel = diagnostico?.inspecao({
+        terreno: terrain,
+        meta,
+        origemCarga,
+        batch,
+        files,
+        solids: colisao.solids,
+        visibilidade,
+        scene,
+        world: colisao.world,
+        renderer: visao.renderer,
+        container,
+        signal,
+        controller: colisao.controller,
+        body: colisao.body,
+        sim,
+        faixa,
+        carga: { ...carga, fatias, etapasMs: etapasMs(), montagem: performance.now() - montagem },
+      })
+
+      signal.throwIfAborted()
+      $('#load').remove()
+      iniciarQuadros(ciclo, tick, registrarRecurso)
+    },
   })
   const {
     animarIlhas,
@@ -941,10 +901,20 @@ export function prepararExecucao(
       })
       ciclo.painel?.medirFisica(inicio)
     },
-    prepararPisos: () => lugaresDaIlha.projetos.prepararPisos(),
+    prepararPisos() {
+      const custos = ciclo.painel?.custosCena.quadro
+      const inicio = custos ? performance.now() : 0
+      lugaresDaIlha.projetos.prepararPisos()
+      if (custos) custos.pisos += performance.now() - inicio
+    },
     podeAndar: () => modos[modoAtual()].andar,
     integrar,
-    simularProjetos: (dt) => lugaresDaIlha.projetos.simular(user, dt, mov.onGround),
+    simularProjetos(dt) {
+      const custos = ciclo.painel?.custosCena.quadro
+      const inicio = custos ? performance.now() : 0
+      lugaresDaIlha.projetos.simular(user, dt, mov.onGround)
+      if (custos) custos.projetos += performance.now() - inicio
+    },
     simularMissao,
     jogador: user,
     inicio: bz,
@@ -955,51 +925,116 @@ export function prepararExecucao(
     chegarNaTorre,
     desembarcar,
   })
-  const { tick } = criarQuadro({
+  const { lerControle, interromper, consumirBotoes } = prepararLeitura({
     atividade,
     ciclo,
     comandos,
-    descobertas,
-    indicadores,
+    controle,
+    dlg,
+    entradas,
+    executarEntrada,
+    modoAtual,
+    mov,
+    perfil,
+    sim,
+    sincronizar,
+  })
+  const passo = prepararPassoDoQuadro({
+    ciclo,
+    comandos,
+    editor,
     lugaresDaIlha,
+    modoAtual,
+    passoDaAventura,
+    proximity,
+    remember,
+    interromper,
+  })
+  const precisaRedesenhar = prepararRedesenho({
+    atividade,
+    ciclo,
+    g,
+    lugaresDaIlha,
+    opts,
     rotina,
     trilha,
     visao,
-    apoio,
-    buildings,
-    controle,
-    desenhar,
-    destinos,
-    dlg,
+  })
+  const entregarEfeitos = prepararEfeitosDoQuadro({
+    atividade,
     editor,
-    entradas,
-    executarEntrada,
-    g,
+    indicadores,
+    lugaresDaIlha,
+    mov,
+    rotina,
+    sim,
+    user,
+    visao,
+  })
+  const ambienteAnimado = prepararAnimacaoLocal({
+    descobertas,
+    destinos,
+    editor,
+    indicadores,
     island,
-    limite,
-    lotX,
-    lotZ,
-    modoAtual,
+    lugaresDaIlha,
     mov,
     offset,
     opts,
-    passoDaAventura,
-    perfil,
-    pose,
-    sim,
     sinais,
     user,
+  })
+  const ajustarResolucao = prepararResolucaoDoQuadro({
+    atividade,
+    ciclo,
+    editor,
+    limite,
+    mov,
+    resize,
+    sim,
+    visao,
+  })
+  const exibir = prepararExibicao({
     ajustarVista,
     animarIlhas,
     apresentarCorpo,
+    buildings,
     iluminarVale,
+    island,
+    lotX,
+    lotZ,
     orientarBusca,
     posicionarCamera,
-    proximity,
-    remember,
     renderizar,
-    resize,
-    sincronizar,
+    visao,
+  })
+  const apresentar = prepararApresentacao({
+    apoio,
+    ciclo,
+    desenhar,
+    editor,
+    indicadores,
+    modoAtual,
+    opts,
+    pose,
+    visao,
+    ambienteAnimado,
+    ajustarResolucao,
+    exibir,
+  })
+  const { tick } = criarQuadro({
+    ciclo,
+    dlg,
+    perfil,
+    sim,
+    visao,
+    lerControle,
+    interromper,
+    consumirBotoes,
+    passo,
+    precisaRedesenhar,
+    entregarEfeitos,
+    apresentar,
   })
   const executarAcao = criarDespacho({
     edicao: receptorDoEditor(editor, mov, dlg, el, toast, () => {
@@ -1062,6 +1097,7 @@ export function prepararExecucao(
       toast,
       user,
       activity,
+      chegar,
       concluirTravessia,
       desembarcar,
       goQuest,
@@ -1113,24 +1149,10 @@ export function prepararExecucao(
   ouvir(window, 'resize', () => {
     if (ciclo.loaded && !ciclo.perdido) resize()
   })
-  signal.addEventListener(
-    'abort',
-    () => {
-      cancelAnimationFrame(ciclo.frame)
-      clearTimeout(comandos.timer)
-      if (dlg.open) dlg.close()
-      liberarCena(scene, files)
-      visao.sun?.shadow.dispose()
-      visao.aguas?.soltar()
-      if (!ciclo.perdido) visao.renderer?.dispose()
-      colisao.world?.free()
-      raiz.replaceChildren()
-    },
-    { once: true },
-  )
   $('#zappy').src = raw.happy
   return {
     files,
+    fontes,
     ilha: island(g.pos?.[1]),
     iniciar,
     temAvatar: () => visao.personalizado !== null,
@@ -1139,7 +1161,7 @@ export function prepararExecucao(
       else visao.personalizado = avatar
     },
     vestir(avatar: C.Avatar) {
-      if (signal.aborted) return
+      if (signal.aborted) return avatar.soltar()
       visao.personalizado?.soltar()
       visao.personalizado = avatar
       if (!visao.hero) return

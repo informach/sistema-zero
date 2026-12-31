@@ -199,3 +199,31 @@ describe('pausa planejada do Members e o disjuntor', () => {
     expect(h.health.isHealthy('multiplayer-1')).toBe(true)
   })
 })
+
+test('placar indisponível não duplica leituras nem derruba as aulas do Members', async () => {
+  let waiting = true
+  const h = harness(() =>
+    waiting
+      ? Response.json(
+          { error: { code: 'CURRENT_COHORT_UNAVAILABLE' } },
+          { status: 503, headers: { 'x-sz-planned-pause': 'current-cohort' } },
+        )
+      : Response.json({ ok: true }),
+  )
+  for (let i = 0; i < 25; i++) {
+    const result = await h.engine.proxy({
+      ...h.input('GET'),
+      path: i % 2 ? '/members/gamification/league/me' : '/members/gamification/ranking',
+    })
+    expect(result.response.status).toBe(503)
+    expect(result.attempts).toBe(1)
+    expect(await result.response.json()).toEqual({ error: { code: 'CURRENT_COHORT_UNAVAILABLE' } })
+  }
+  expect(h.calls()).toBe(25)
+  expect(h.health.isHealthy('members-1')).toBe(true)
+  expect((await h.breaker.beforeCall('members', 'members-1')).state).toBe('closed')
+  waiting = false
+  const lesson = await h.engine.proxy({ ...h.input('GET'), path: '/members/lessons/test' })
+  expect(lesson.response.status).toBe(200)
+  await lesson.response.body?.cancel()
+})

@@ -2,56 +2,36 @@ import type { Construcao } from '../construcao/casa'
 import type { criarEditor } from '../construcao/editor'
 import type * as C from '../contratos'
 
-import type { criarMovimento } from '../fisica/locomocao'
 import { ponteAberta } from '../jornada'
 import * as A from '../motor'
 import type { AtracoesDaSessao, CicloDeQuadros, TrilhaDaMissao } from './estado-da-cena'
-import type { AtividadeAtual, IndicadoresLocais, RotinaDoJogador } from './estado-do-jogador'
+import type { AtividadeAtual } from './estado-do-jogador'
 import { PI, sin } from './matematica'
 import type { restaurarProgresso } from './progresso'
 
 interface Dependencias {
   atividade: AtividadeAtual
   ciclo: CicloDeQuadros
-  indicadores: IndicadoresLocais
   lugaresDaIlha: AtracoesDaSessao
-  rotina: RotinaDoJogador
   trilha: TrilhaDaMissao
   buildings: Construcao[]
   editor: ReturnType<typeof criarEditor>
   g: ReturnType<typeof restaurarProgresso>
-  mov: ReturnType<typeof criarMovimento>
   opts: { reduce: boolean; fast: boolean }
   user: C.Jogador
 }
 export function prepararAnimacaoDasIlhas({
   atividade,
   ciclo,
-  indicadores,
   lugaresDaIlha,
-  rotina,
   trilha,
   buildings,
   editor,
   g,
-  mov,
   opts,
   user,
 }: Dependencias) {
   function animarIlhas() {
-    lugaresDaIlha.projetos.proximidade(
-      user,
-      !rotina.uso &&
-        !atividade.ride &&
-        !atividade.mission &&
-        !editor.editing &&
-        !editor.visitandoObra &&
-        !mov.molhado &&
-        !indicadores.challenge,
-      indicadores.atSite,
-      indicadores.localAtual,
-      atividade.naTorre,
-    )
     lugaresDaIlha.projetos.apresentar(user, ciclo.time)
     for (const casa of buildings)
       for (const [o, dir] of casa.giram)

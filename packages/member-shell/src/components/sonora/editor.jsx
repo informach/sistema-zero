@@ -22,7 +22,9 @@ import { useControleDeTempo, useSom, VOLUME } from './tempo'
 // As aulas usam a Mesa diretamente. Na galeria livre só precisamos dela ao abrir uma música.
 const Mesa = lazy(() => import('./mesa').then(({ Mesa }) => ({ default: Mesa })))
 
+const SEM_MUSICAS = { lista: [], versoes: {} }
 function inicial(conta, b) {
+  if (typeof window === 'undefined') return SEM_MUSICAS
   try {
     return lerGaleria(chaveDaConta(conta, b), b) ?? { lista: [], versoes: {} }
   } catch {
@@ -49,7 +51,16 @@ function naFaixa(musica, faixa) {
  * O Sonora livre por dentro: guarda as músicas (neste aparelho e na conta), mostra a galeria e abre
  * uma de cada vez na mesa. `Galeria` vem de fora para a aula não carregar "Minhas músicas".
  */
-export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Galeria }) {
+export function Editor({
+  faixa,
+  conta,
+  musica,
+  ajuda,
+  semVoltar,
+  aoAbrirMesa,
+  Galeria,
+  inicializando = false,
+}) {
   const som = useSom()
   const { audio, volume, ajustar } = som
   const [db, guardar] = useState(() => naFrente(inicial(conta, faixa), musica))
@@ -71,7 +82,7 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
   const [pronta, setPronta] = useState(false)
   const [falhou, setFalhou] = useState(false)
   const [conflito, informarCopia] = useState(null)
-  const [sumiu, setSumiu] = useState(false)
+  const [ausente, setAusente] = useState(null)
   const sincronizador = useRef(null)
   const editando = useRef(false)
   const falhaLocal = useRef(false)
@@ -125,7 +136,9 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
         if (sincronizador.current !== sync) return
         setPronta(true)
         setFalhou(!ok)
-        if (ok && pedida.current) setSumiu(true)
+        // A primeira lista pode chegar antes do envio de outro aparelho. Só a
+        // primeira leitura abre a mesa. Depois disso, quem decide é a criança.
+        if (ok && pedida.current) setAusente(pedida.current)
         pedida.current = undefined
       })
     }
@@ -196,6 +209,7 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
   })
 
   function entrar(base, nova = null, uid = null) {
+    setAusente(null)
     selecionarEfeito(uid)
     informarCopia(null)
     previa.parar()
@@ -223,12 +237,13 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
     return (
       <Galeria
         faixa={faixa}
-        db={db}
+        db={inicializando ? SEM_MUSICAS : db}
         pronta={pronta}
+        aguardandoMusica={Boolean(pedida.current)}
         falhou={falhou}
-        situacao={db.bloqueada ? 'aqui' : estado}
+        situacao={!inicializando && db.bloqueada ? 'aqui' : estado}
         conflito={!!conflito}
-        sumiu={sumiu ? { aoEsquecer: () => setSumiu(false) } : null}
+        sumiu={ausente ? { id: ausente, aoEsquecer: () => setAusente(null) } : null}
         semVoltar={semVoltar}
         marcas={marcas}
         ouvida={ouvindo}

@@ -258,10 +258,13 @@ let calls: Call[] = []
 function install(options: {
   suggestions?: GuardianActivitySuggestion[]
   libraries?: boolean
+  emptyPages?: number
+  repeatCursor?: boolean
   /** Os campos do lote 4 (Mesa da família): como a família tem a biblioteca e a ficha. */
   mesa?: boolean
 }) {
   calls = []
+  let pages = 0
   let list = options.suggestions ?? []
   globalThis.fetch = Object.assign(
     mock(async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -310,6 +313,18 @@ function install(options: {
         })
       }
       if (path.startsWith(`${base}?`)) {
+        if (pages++ < (options.emptyPages ?? 0)) {
+          const nextCursor = {
+            kind: 'libraries',
+            libraryId: null,
+            createdAt: '2026-12-01T12:00:00.123456Z',
+            id: options.repeatCursor ? LIBRARY : crypto.randomUUID(),
+          }
+          return Response.json({
+            kind: 'libraries',
+            page: { items: [], nextCursor, hasMore: true },
+          })
+        }
         return Response.json({
           kind: 'libraries',
           page: {
@@ -478,6 +493,41 @@ describe('a aba das bibliotecas de um filho', () => {
     )
     expect(withdraw?.body).toEqual({ operationId: expect.any(String) })
     expect(await screen.findByText('Nenhuma sugestão aberta.')).toBeTruthy()
+  })
+
+  test('um pedido do responsável atravessa páginas vazias até a primeira biblioteca liberada', async () => {
+    install({ emptyPages: 9 })
+    render(<LibrariesClient viewerId={VIEWER} kids={[THEO]} child={THEO} />)
+    const procurar = await screen.findByRole('button', { name: 'Procurar bibliotecas liberadas' })
+    expect(screen.queryByText(/Nenhuma biblioteca de atividades liberada/)).toBeNull()
+    expect(calls.filter((c) => c.path.includes('/bibliotecas?'))).toHaveLength(1)
+    fireEvent.click(procurar)
+    expect(await screen.findByRole('button', { name: 'Jogo de treino' })).toBeTruthy()
+    expect(
+      calls.filter((c) => c.path.includes('/bibliotecas?') && c.path.includes('after=')),
+    ).toHaveLength(9)
+  })
+
+  test('a busca é limitada, pode continuar e só mostra a ausência de acesso ao fim', async () => {
+    install({ emptyPages: 11, libraries: false })
+    render(<LibrariesClient viewerId={VIEWER} kids={[THEO]} child={THEO} />)
+    const procurar = await screen.findByRole('button', { name: 'Procurar bibliotecas liberadas' })
+    fireEvent.click(procurar)
+    await waitFor(() =>
+      expect(calls.filter((c) => c.path.includes('/bibliotecas?'))).toHaveLength(11),
+    )
+    expect(screen.queryByText(/Nenhuma biblioteca de atividades liberada/)).toBeNull()
+    fireEvent.click(await screen.findByRole('button', { name: 'Procurar bibliotecas liberadas' }))
+    expect(await screen.findByText(/Nenhuma biblioteca de atividades liberada/)).toBeTruthy()
+  })
+
+  test('um cursor repetido interrompe a busca sem declarar falta de acesso', async () => {
+    install({ emptyPages: 10, repeatCursor: true })
+    render(<LibrariesClient viewerId={VIEWER} kids={[THEO]} child={THEO} />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Procurar bibliotecas liberadas' }))
+    expect(await screen.findByText('Não deu para ler as bibliotecas agora.')).toBeTruthy()
+    expect(calls.filter((c) => c.path.includes('/bibliotecas?'))).toHaveLength(2)
+    expect(screen.queryByText(/Nenhuma biblioteca de atividades liberada/)).toBeNull()
   })
 
   test('sem biblioteca liberada, explica e leva ao pacote', async () => {

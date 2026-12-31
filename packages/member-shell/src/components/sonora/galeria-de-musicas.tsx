@@ -52,12 +52,13 @@ export interface PropsDaGaleriaDeMusicas {
   db: Guardadas & { bloqueada?: boolean }
   /** A conta já respondeu: antes disso, uma lista sem nada ainda não é a primeira vez. */
   pronta: boolean
+  aguardandoMusica?: boolean
   falhou: boolean
   situacao: EstadoSonora | 'falhou'
   /** A mesma música mudou em dois aparelhos. */
   conflito: boolean
-  /** O endereço pedia uma música que não está mais aqui. */
-  sumiu: { aoEsquecer: () => void } | null
+  /** A música pedida pelo endereço não veio na primeira leitura. */
+  sumiu: { id: string; aoEsquecer: () => void } | null
   /** O host já mostra a seta de voltar por cima. */
   semVoltar: boolean
   marcas: ReturnType<typeof useMarcasDasMusicas>
@@ -80,6 +81,7 @@ export function GaleriaDeMusicas({
   faixa,
   db,
   pronta,
+  aguardandoMusica,
   falhou,
   situacao,
   conflito,
@@ -122,6 +124,19 @@ export function GaleriaDeMusicas({
     .filter(({ id }) => !marcas.escondidas.has(id))
     .sort((a, b) => mudouEm(db, b.id) - mudouEm(db, a.id))
 
+  // Não destacar uma música que a família tirou da galeria.
+  const espera = faisca && sumiu && !marcas.escondidas.has(sumiu.id) ? sumiu : null
+  const recebida = espera ? aVista.find(({ id }) => id === espera.id) : undefined
+  const aviso = espera
+    ? {
+        aoEsquecer: espera.aoEsquecer,
+        recado: {
+          titulo: 'Ainda não encontrei esta música',
+          frase: 'Vou procurar de novo. Você pode ver suas músicas enquanto isso.',
+        },
+      }
+    : sumiu
+
   const comecar = () => {
     if (jovem) return setComecando('nome')
     const [nome = 'Minha música'] = sugestoesDeNome('musica', nomesEmUso)
@@ -162,6 +177,7 @@ export function GaleriaDeMusicas({
           account: { label: ESTADO.guardado.text },
         }}
         itens={aVista.length || pronta ? aVista.map(item) : null}
+        inicioDuranteLeitura={aguardandoMusica ? undefined : 'Buscando suas músicas…'}
         falhou={falhou}
         aoTentar={aoTentar}
         comecos={comecos}
@@ -197,7 +213,8 @@ export function GaleriaDeMusicas({
             : null
         }
         nomesEmUso={nomesEmUso}
-        sumiu={sumiu}
+        continuarCom={recebida?.id}
+        sumiu={recebida || (espera && falhou) ? null : aviso}
         avisos={
           <>
             {conflito ? (

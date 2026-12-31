@@ -13,7 +13,7 @@ export function desenharAtlas({
   $,
   activeMap,
   geo,
-  mapImages,
+  imagemDoMapa,
   atSite,
   mission,
   island,
@@ -25,7 +25,7 @@ export function desenharAtlas({
   $: (seletor: string) => HTMLElement
   activeMap: number
   geo: (typeof A.ARQUIPELAGO)[number][]
-  mapImages: CanvasImageSource[]
+  imagemDoMapa(i: number): CanvasImageSource
   atSite: string
   mission: boolean
   island: () => number
@@ -55,7 +55,7 @@ export function desenharAtlas({
   q.stroke()
   q.save()
   q.clip()
-  q.drawImage(mapImages[i]!, -320, -320, 640, 640)
+  q.drawImage(imagemDoMapa(i), -320, -320, 640, 640)
   if (!i) {
     q.beginPath()
     for (let z = 123; z < 239; z++) q.lineTo(centroDoRio(z), z)

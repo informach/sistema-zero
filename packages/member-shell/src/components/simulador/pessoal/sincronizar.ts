@@ -10,7 +10,11 @@ const rota = '/api/meu-computador'
 const offline = 'Sem conexão. Vamos sincronizar quando a internet voltar.'
 const pendente = 'Alterações neste aparelho. Sincronização pendente.'
 const salvo = 'Arquivos sincronizados com a sua conta.'
-const conteudo = ({ arquivos, pastas }: Disco): Disco => ({ arquivos, pastas })
+const conteudo = ({ arquivos, pastas, diretorios }: Disco): Disco => ({
+  arquivos,
+  pastas,
+  ...(diretorios ? { diretorios } : {}),
+})
 
 export function sincronizador(
   config: SimConfig,

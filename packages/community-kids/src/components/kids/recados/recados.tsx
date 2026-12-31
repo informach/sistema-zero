@@ -4,6 +4,7 @@ import {
   AvisoDeFalha,
   Botao,
   BotaoComFigura,
+  BotaoDeAbertura,
   Cartao,
   Grade,
   Linha,
@@ -96,19 +97,25 @@ export function Recados({
         {ACOES.map(({ id, icone, cor, nome, frase }) =>
           faixa === 'faisca' ? (
             <li key={id}>
-              <BotaoComFigura grande icone={icone} cor={cor} onClick={() => setAberta(id)}>
+              <BotaoComFigura
+                grande
+                icone={icone}
+                cor={cor}
+                como={BotaoDeAbertura}
+                onAbrir={() => setAberta(id)}
+              >
                 {nome}
               </BotaoComFigura>
             </li>
           ) : (
             <Linha
               key={id}
-              como="button"
+              como={BotaoDeAbertura}
               icone={icone}
               cor={cor}
               nome={nome}
               frase={crianca ? undefined : frase}
-              onClick={() => setAberta(id)}
+              onAbrir={() => setAberta(id)}
             />
           ),
         )}

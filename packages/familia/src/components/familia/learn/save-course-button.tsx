@@ -4,6 +4,7 @@ import { type ApiError, apiSend } from '@sistemazero/member-shell/lib/api'
 import { Bookmark, Check, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '@/lib/cn'
+import { useInterativo } from '@/lib/use-interativo'
 
 /**
  * "Minha lista" (proposta Família 1.8, 04/12/2026): guarda ou tira um curso da lista PRIVADA da
@@ -31,6 +32,7 @@ export function SaveCourseButton({
    */
   variant?: 'pilula' | 'marcador' | 'cabecalho' | 'capa'
 }) {
+  const pronto = useInterativo()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -65,9 +67,10 @@ export function SaveCourseButton({
         <button
           type="button"
           aria-pressed={saved}
-          aria-label={label}
+          aria-label={pronto ? label : 'Carregando sua lista…'}
+          aria-busy={!pronto || busy}
           title={error ?? undefined}
-          disabled={busy}
+          disabled={!pronto || busy}
           onClick={toggle}
           className={cn(
             'sz-btn-outline border-(--texto-claro-2) bg-transparent text-(--texto-claro) hover:bg-(--topo-vidro)',
@@ -88,12 +91,13 @@ export function SaveCourseButton({
         <button
           type="button"
           aria-pressed={saved}
-          aria-label={label}
+          aria-label={pronto ? label : 'Carregando sua lista…'}
+          aria-busy={!pronto || busy}
           title={error ?? label}
-          disabled={busy}
+          disabled={!pronto || busy}
           onClick={toggle}
           className={cn(
-            'inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(--ring) disabled:opacity-80',
+            'inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(--ring) disabled:opacity-50',
             variant === 'capa'
               ? 'bg-(--pen-cartao) text-(--topo) shadow-md hover:bg-(--chao-2)'
               : cn('hover:bg-muted', saved ? 'text-(--link)' : 'text-muted-foreground'),
@@ -112,12 +116,13 @@ export function SaveCourseButton({
       <button
         type="button"
         aria-pressed={saved}
-        aria-label={label}
+        aria-label={pronto ? label : 'Carregando sua lista…'}
+        aria-busy={!pronto || busy}
         title={error ?? label}
-        disabled={busy}
+        disabled={!pronto || busy}
         onClick={toggle}
         className={cn(
-          'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-3 text-[0.85rem] font-bold shadow-sm transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(--ring) disabled:opacity-80',
+          'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-3 text-[0.85rem] font-bold shadow-sm transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(--ring) disabled:opacity-50',
           saved
             ? 'bg-(--pen-acao) text-white hover:bg-(--pen-acao-hover)'
             : 'bg-card/95 text-foreground hover:bg-card',

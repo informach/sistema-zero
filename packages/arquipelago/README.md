@@ -27,3 +27,40 @@ A primeira passada do M3 compõe praça, início da Costa, Campos/ponte, Pátio 
 Fotografia de revisão: `/macro?vista=farol`, com oito vistas nomeadas em `playground/faisca-vistas.tsx`; `&noite=1` repete à noite. Essas câmeras ocultam ferramentas e não gravam sua posição no ensaio. `node playground/verificar-faisca-gate2-browser.mjs depois` captura os enquadramentos. O registro `antes` foi produzido antes da composição, com as mesmas câmeras. `node playground/verificar-faisca-m3-movimento.mjs` grava os três perfis, a ponte, o retorno da encosta e uma conversa; requer FFmpeg no PATH para os MP4. Também aceita `ritmos`, `ponte`, `cobre` ou `iris` como argumento para repetir só um caso. Os vídeos não aprovam automaticamente IK ou direção de arte.
 
 Curadoria 01: `/macro?curadoria=a` e `/macro?curadoria=b` abrem uma bancada de 26,5 m no campo, com a mesma seleção Adventure Land e comparação entre chão provisório e módulos reais do Reino. Não mudam as âncoras da praça/horta nem salvam a posição nessa chave. O manifesto reúne 31 GLBs; o padrão continua carregando só os 23 originais. Os oito adicionais são exclusivos desse ensaio aprovado. `&vista=curadoria` usa a mesma câmera nos dois casos. Verificação: `node playground/verificar-faisca-curadoria-browser.mjs`; vídeo: `node playground/verificar-faisca-m3-movimento.mjs curadoria`. O argumento `descida` registra separadamente a volta do Farol. A alternativa final do lago não foi selecionada.
+
+## Aventura das Ilhas · medição e recuperação
+
+A Aventura monta Faísca e Bosque na mesma sessão. Os dois terrenos, pisos, obstáculos, destinos e a ponte continuam disponíveis durante a travessia. O clássico mantém sua própria política de silhuetas e ilha completa. A divisão da montagem preserva a ordem da geração e dos colisores. Depois de 8 ms de trabalho, a próxima divisão devolve o controle ao navegador. Ao voltar, a montagem confere o cancelamento e o contexto WebGL. Uma operação indivisível ainda pode ultrapassar o orçamento.
+
+Para reproduzir no cliente compilado, defina `CHROME_PATH` com o executável local do Chromium. Os cenários usam perfis sintéticos. A ausência de `AVATAR_QA_DIR` aciona o avatar reserva.
+
+```sh
+bun run build
+ROTA=repetir LIST=construtor EVIDENCIAS=.cache/replay bun run test:aventura
+bun playground/medir-residencia.ts dist/cliente .cache/replay/construtor-0-0.json
+VIS=1 ANIMAR=1 FIXA=1 ROTA=medir LIST=explorador ILHA=0 EVIDENCIAS=.cache/medicao bun run test:aventura
+VIS=1 MEMORIA=1 ROTA=viagens LIST=construtor bun run test:aventura
+bun playground/medir-progresso.ts
+```
+
+- Use `GPU_NATIVA=1` em equipamento de referência e confira o adaptador informado. Repita por ilha e perfil. O padrão usa SwiftShader. Compare janelas ativas de 90 s após 15 s de aquecimento, com a mesma resolução, câmera, qualidade e opção de movimento. Faça uma execução separada com `ALOCACOES=1` para amostragem de heap via CDP.
+- Os tempos estão em ms. Pisos, atualização das consultas espaciais e projetos são recortes da lógica e podem se sobrepor à física. O culling inclui a preparação das matrizes. Desenho mede submissão pela CPU. O tempo de GPU depende da extensão de temporização. Uma série vazia não representa custo zero.
+- `cena` acumula itens examinados e visíveis por centro de setor e o motivo prioritário de cada pedido de sombra. A atualização é contabilizada quando o Three consome o pedido. `matrizesNaJanela` conta posições nos intervalos marcados para atualização, inclusive lacunas. O driver pode transferir outra quantidade. `carga.fatias` separa trabalho de espera e mostra os máximos por unidade.
+- `registrarCena` inclui um manifesto de uso por modelo. Editor, animações, colisões, atores avulsos e recursos sem uso comprovado ficam protegidos. O laboratório mede bytes dos atributos, compara blocos binários e JSON e testa reservas de decoração exclusiva com cancelamento. O avatar reserva é temporário. Nenhuma descarga regional ou mudança de formato ocorre no cliente.
+- `sistemas/salvar.ts` coordena o diário, a agenda, o transporte, a reconciliação de revisões e as operações econômicas. A saída interrompe a espera de rede e drena o diário. Só a reabertura do mesmo perfil espera o fechamento. Em uma confirmação incerta, o serviço decide o estado na retomada. A deduplicação da Aventura só avança após aceite. O ensaio de progresso mede a serialização isolada em Bun.
+
+## Manutenção do clássico, da Aventura e da interface
+
+No clássico, procure o passo em `personagem/personagem.tsx`, a integração em `integracao-cinematica.ts` e a pose em `pose-classica.ts`. A câmera normal coordena os gestos em `entrada-da-camera.ts` e as transições de chegada, farol e luneta em `camera-especial.ts`. O tutorial delega a leitura, o fluxo, os cartões e o menu a `interface/passos-*`. O editor da Morada isola a bandeja, os ajustes, a colocação e o ciclo de gestos e gravação em `interface/morada-*`.
+
+Execute `bun run typecheck`, `bun run check`, `bun test tests` e `bun run build`. Confira os limites de importação antes de mover uma dependência. Para reproduzir os roteiros de navegador e registrar o aceite individual, consulte o [guia das ilhas](src/aventura/README.md#registro-de-aceite). As decisões sobre autoridade física e ciclo da sessão ficam nos [padrões do jogo](PADROES.md).
+
+## Pátio do Sol · ensaio v4 das etapas 01 a 03
+
+Com `bun run dev`, abra `/patio-do-sol?sala=4` ou `/patio-do-sol?sala=8` no playground. O ensaio fica fora da distribuição das ilhas. A tentativa validada é local à aba e não concede progresso na conta. A escolha livre entre essas duas salas serve para QA.
+
+- WASD ou setas para andar, Shift para correr, espaço para pular, E para empurrar e Z para desfazer. Clique no chão para caminhar, arraste para olhar, use a roda para aproximar ou Q e R para girar. No toque, use o direcional e os botões. No controle padrão, os analógicos andam e giram, A pula, B empurra e X desfaz.
+- Na 4, só o sol memoriza a abertura. Dê a volta pelo sul e procure o apoio tracejado. Na 8, encaixe o losango azul, depois o triângulo roxo. Traga o sol pelo vão roxo. A dica usa a busca reversa, inclusive depois de uma solução alternativa.
+- `faixa=faisca|explorador|construtor|inventor|arquiteto|visionario|realizador`, `paleta=teal`, `ampliar` e `noite` permitem conferir a régua Kids. O padrão é Construtor. O parâmetro `ensaio` reserva o relógio para o teste automatizado.
+- Para a prova com arte, forneça `AVATAR_QA_DIR` do playground e `PATIO_QA_DIR` com os cinco GLB descritos em [patio-v4.md](playground/patio/patio-v4.md). Sem as pastas, use o avatar de reserva e volumes de referência. Não adicione os pacotes binários ao Git.
+- No servidor ativo rode `CHROME_PATH=/usr/bin/chromium bun run test:patio`. Ajuste a localização do Chromium, `PORTA` e `EVIDENCIAS` se preciso. Rode `bun test tests/patio` para as provas de regras e do controlador sem navegador.

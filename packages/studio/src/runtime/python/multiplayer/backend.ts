@@ -1,5 +1,9 @@
 /** Trusted execution adapter. The Python program receives only the six JSON methods. */
-import { copyRuleWireJson, MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
+import {
+  type ConfirmedSnapshot,
+  copyRuleWireJson,
+  MULTIPLAYER_LIMITS_V1 as limits,
+} from '@sistemazero/core/multiplayer'
 import {
   AUTHORING_HANDLER_LIMIT,
   type PreparedAuthoringSessionOptions,
@@ -63,6 +67,25 @@ const invalid = stringify({ ok: false, error: 'invalid' })
 const unavailable = stringify({ ok: false, error: 'unavailable' })
 const tokenPattern = /^[A-Za-z0-9_-]{1,128}$/
 
+/**
+ * What the Python queries read from a confirmed snapshot (`sz.shared_value`, `team_score`,
+ * `current_player`, `is_my_turn`, `player_count`, `for_each_player`, `is_connected`,
+ * `round_result`). The tick, the revision and the bodies' poses are not here: the poses reach the
+ * engine through its own native owner, and a tick alone changes nothing the program reads.
+ */
+function readableState({ publicState: state }: ConfirmedSnapshot) {
+  return stringify([
+    state.players,
+    state.currentPlayer,
+    state.finished,
+    state.globals,
+    state.teams,
+    state.round,
+    state.winner,
+    state.winnerSeatEpoch,
+  ])
+}
+
 /** Owns the same SDK as JavaScript. There is no Python copy of the game's domain. */
 export function preparePythonAuthoringSession<Handle>(
   options: PythonAuthoringSessionOptions<Handle>,
@@ -76,6 +99,11 @@ export function preparePythonAuthoringSession<Handle>(
   let started = false
   let eventDispatchPaused = false
   let pending: number[] = []
+  // The room changed what the program reads, or delivered events to its callbacks: an engine that
+  // draws only on a change (Pygame Zero) draws again, as it would for an input event. Owner only.
+  let readable: string | null = null
+  let changed = false
+  const forwardConfirmed = options.onConfirmed
   const subscriptions = new Map<number, Subscription>()
   function dispose() {
     if (closed) return
@@ -101,7 +129,17 @@ export function preparePythonAuthoringSession<Handle>(
   options.signal.addEventListener('abort', dispose, { once: true })
   if (options.signal.aborted) controller.abort()
   try {
-    session = prepareAuthoringSession({ ...options, signal: controller.signal, onError: fail })
+    session = prepareAuthoringSession({
+      ...options,
+      signal: controller.signal,
+      onError: fail,
+      onConfirmed(snapshot) {
+        const next = readableState(snapshot)
+        if (readable !== null && next !== readable) changed = true
+        readable = next
+        forwardConfirmed?.(snapshot)
+      },
+    })
   } catch (error) {
     dispose()
     throw error
@@ -314,6 +352,7 @@ export function preparePythonAuthoringSession<Handle>(
         if (eventDispatchPaused) return success({ events: [], connected: true })
         const events = pending
         pending = []
+        if (events.length > 0) changed = true
         return success({ events, connected: true })
       },
       failed(code: unknown) {
@@ -347,6 +386,15 @@ export function preparePythonAuthoringSession<Handle>(
       for (const [id, entry] of subscriptions) if (entry.operation === 'when_started') enqueue(id)
     },
     /** Execution owner only, never added to the six-method Python backend. */
+    /**
+     * Execution owner only: whether the room changed what the program reads or delivered events
+     * to it since the last call (the Pygame Zero loop then calls `draw()` once more).
+     */
+    takeChange() {
+      const result = changed && !closed
+      changed = false
+      return result
+    },
     setEventDispatchPaused(paused: boolean) {
       if (closed) throw new Error('A partida desta execução não está disponível.')
       if (typeof paused !== 'boolean') throw new TypeError('Estado de pausa da execução inválido.')

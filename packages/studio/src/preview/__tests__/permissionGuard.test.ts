@@ -46,7 +46,7 @@ describe('buildPermissionGuardRuntime', () => {
     expect(rt).toContain('var ALLOW = null;')
   })
 
-  it('NÃO libera blob:/data: cuja origem interna casa a allowlist (#LOW)', () => {
+  it('NÃO libera blob:/data: cuja origem interna casa a allowlist (#LOW)', async () => {
     // blob:https://api.exemplo.com/uuid tem protocol blob: mas origin
     // https://api.exemplo.com — sem a checagem de protocolo, allowed() passaria.
     const rt = buildPermissionGuardRuntime({
@@ -68,6 +68,6 @@ describe('buildPermissionGuardRuntime', () => {
     // blob: com a MESMA origem interna → bloqueado (retorna Promise rejeitada).
     const blobResult = wrappedFetch('blob:https://api.exemplo.com/uuid-1234')
     expect(blobResult).toBeInstanceOf(Promise)
-    return expect(blobResult).rejects.toThrow('não liberado')
+    await expect(blobResult).rejects.toThrow('não liberado')
   })
 })

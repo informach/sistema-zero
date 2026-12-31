@@ -152,6 +152,7 @@ function TodosOsJogos({
   const vazio =
     feed.state === 'ready' &&
     feed.threads.length === 0 &&
+    !feed.threadsHasMore &&
     feed.origin === 'all' &&
     feed.sort !== 'turma'
   // Na Faísca a falha ocupa a página: o convite sairia de cima dela.

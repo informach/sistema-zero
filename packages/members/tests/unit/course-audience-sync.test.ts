@@ -67,6 +67,11 @@ describe('promoção do Kids staging para produção', () => {
       },
     ]
     lesson.draft = { revision: 'rascunho-publicado', document: structuredClone(lesson.published) }
+    snapshot.source.course.courseTools = {
+      title: 'Teste',
+      enabled: ['jogo'],
+      release: { jogo: lesson.row.id },
+    }
     const before = structuredClone(snapshot)
     const media: MediaProof = {
       environment: 'production',
@@ -93,6 +98,8 @@ describe('promoção do Kids staging para produção', () => {
       },
     }
     const plan = planCourseSync(snapshot, media)
+    expect(plan.course.courseTools?.release.jogo).toBe(plan.lessons[0]!.row.id)
+    expect(plan.course.courseTools?.release.jogo).not.toBe(lesson.row.id)
     expect(plan.course.id).toBe(snapshot.target.course.id)
     expect(plan.course.audience).toBe('kids')
     expect('careerSlot' in plan.course).toBe(false)

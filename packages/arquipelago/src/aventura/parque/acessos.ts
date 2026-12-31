@@ -9,6 +9,7 @@ type Caixa = (
   base?: number,
   giro?: number,
   circular?: boolean,
+  inclinacao?: number,
 ) => void
 type Degrau = (
   x: number,
@@ -35,15 +36,34 @@ export function montarAcessos(caixa: Caixa, desenhar: Degrau) {
     n: number,
     h: number,
     inicio = 0,
+    continuo = false,
   ) {
     const w = dx ? Math.abs(dx) : largura,
       d = dz ? Math.abs(dz) : largura
+    // Na escada longa, uma face inclinada elimina as trinta quinas que
+    // prendiam a cápsula. A espessura ainda permite passar sob a parte alta.
+    if (continuo) {
+      const comprimento = d * n
+      const angulo = Math.atan2(h - inicio, comprimento)
+      const centro = (inicio + h) / 2
+      caixa(
+        x,
+        z + (dz * (n - 1)) / 2,
+        largura,
+        Math.hypot(comprimento, h - inicio),
+        centro + 0.06,
+        centro - 0.22,
+        0,
+        false,
+        angulo,
+      )
+    }
     for (let i = 0; i < n; i++) {
       const topo = inicio + ((h - inicio) * (i + 1)) / n,
         base = Math.max(0, topo - 0.28)
       const px = x + i * dx,
         pz = z + i * dz
-      caixa(px, pz, w, d, topo, base)
+      if (!continuo) caixa(px, pz, w, d, topo, base)
       desenhar(px, pz, w, d, topo, base, i % 2 === 0, false)
     }
   }
@@ -115,7 +135,7 @@ export function montarAcessos(caixa: Caixa, desenhar: Degrau) {
   caixa(78, 37, 1.55, 0.75, 1.175, 0.92)
   caixa(78, 36.6, 1.55, 0.14, 1.78, 0.92)
   // Escada livre ao lado da escada íngreme do percurso guiado.
-  escada(90.8, 33.25, 0, -0.35, 1.8, 30, 4.125)
+  escada(90.8, 33.25, 0, -0.35, 1.8, 30, 4.125, 0, true)
   caixa(90.8, 22, 1.8, 1.8, 4.125, 3.875)
   desenhar(90.8, 22, 1.8, 1.8, 4.125, 3.875, false, false)
   caixa(93, 22, 2.6, 2.7, 4.125, 3.875)

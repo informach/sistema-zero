@@ -129,3 +129,18 @@ describe('contrato da captura entre ambientes sem a Jornada (lote FC1)', () => {
     expect(() => parsePublicationSource(raw)).toThrow()
   })
 })
+
+test('A cópia entre ambientes leva o título e a ordem das ferramentas, sem fichas privadas', () => {
+  const raw = capture()
+  raw.course.courseTools = {
+    title: 'Pra usar com seu filho',
+    enabled: ['jogo'],
+    release: { jogo: null },
+  }
+  const parsed = parsePublicationSource(raw)
+  expect(withoutLegacyPosition(readPublicationSource(parsed).course)).toMatchObject({
+    courseTools: raw.course.courseTools,
+  })
+  raw.course.courseTools = { title: 'Teste', enabled: ['em-breve'] }
+  expect(() => parsePublicationSource(raw)).toThrow()
+})

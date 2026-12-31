@@ -106,6 +106,21 @@ export function enquadrar({
       const h = terrain(mix(u.x, cam.position.x, k), mix(u.z, cam.position.z, k))
       cam.position.y = max(cam.position.y, u.y + high + (h + 0.58 - u.y - high) / k)
     }
+  // O piso da passarela começa a 8,36 m. Sob ele a câmera fica abaixo
+  // das tábuas e continua usando o braço de colisão contra as paredes.
+  if (dentroCastelo && !naTorre && u.z < -97 && u.z > -115) {
+    cam.position.y = Math.min(cam.position.y, u.y + 7.7)
+  }
+  // O vão livre sob o arco não possui colisor. Ao passar pela porta,
+  // mantenha a lente abaixo da verga e, no salão, do lado de dentro.
+  if (dentroCastelo && !naTorre && cam.position.z > -90.6) {
+    const dentro = smooth((-u.z - 89) / 3)
+    cam.position.z = mix(cam.position.z, -90.6, dentro)
+    if (abs(u.x - 112) < 3) {
+      const afastamento = smooth((-u.z - 92) / 4)
+      cam.position.y = min(cam.position.y, u.y + mix(3.4, 7.7, afastamento))
+    }
+  }
   if (molhado) aguas.enquadrar(cam, u)
   cam.lookAt(u.x, u.y + high, u.z)
   if (!editing && !mission && !ride && localSinal >= 0) {

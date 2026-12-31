@@ -382,6 +382,61 @@ class Controller(Case):
                 self.engine, request=self.worker.request, status=self.worker.status,
                 wait=wait, limits={'models': 1})
 
+    def test_a_game_without_update_redraws_when_the_room_moves_the_bound_actor(self):
+        # The MP-51 reference shape: the child draws a mark at the Actor's pose and has no
+        # update(). Pygame Zero only calls draw() when something may have changed; a pose the
+        # room confirmed is such a change, like an input event (SALA-PELA-TELA-20261231).
+        owner = self.controller()
+        hero = self.Actor('nave', (10, 10))
+        token = owner.token_for(hero)
+        from pgzero import runner
+        module = types.ModuleType('__main__')
+        module.__file__ = os.path.join(self.root, 'main.py')
+        runner.prepare_mod(module)
+        module.WIDTH, module.HEIGHT = 320, 240
+        module.hero = hero
+        exec("def draw():\n    screen.fill((0, 0, 0))\n"
+             "    screen.draw.filled_circle(hero.pos, 22, (255, 0, 0))\n    hero.draw()\n",
+             module.__dict__)
+        # What the room confirms after each frame (None: the same status as before).
+        script = [None, (64, -32), None, None, (0, 0), None]
+        sent = []
+
+        def browser(header, payload):
+            if len(sent) == len(script):
+                raise SystemExit
+            change = script[len(sent)]
+            sent.append(json.loads(header)['keep'])
+            if change is not None:
+                self.worker.bind(token, x=change[0], y=change[1])
+            return self.browser(header, payload)
+
+        def checkpoint():
+            owner.checkpoint()
+
+        self.sz.configure(browser, None, self.root, checkpoint=checkpoint, mission=False,
+                          native=owner)
+        with self.assertRaises(SystemExit):
+            runner.run_mod(module)
+        # Frame 1 shows the first draw. The pose confirmed after frame 2 is drawn and sent with
+        # frame 3; the same pose again keeps the screen; the next move is sent with frame 6.
+        self.assertEqual(sent, [True, False, False, True, True, False])
+        self.assertEqual(hero.pos, (160, 120))
+
+    def test_a_repeated_pose_does_not_ask_for_a_new_frame(self):
+        owner = self.controller()
+        hero = self.Actor('nave', (10, 10))
+        token = owner.token_for(hero)
+        self.worker.bind(token)
+        owner.synchronize()
+        self.assertTrue(self.sz.take_redraw())
+        owner.synchronize()
+        self.assertFalse(self.sz.take_redraw())
+        self.worker.bind(token, x=0, y=0, qz=0.7071067811865476, qw=0.7071067811865476)
+        owner.synchronize()
+        self.assertTrue(self.sz.take_redraw())
+        self.assertFalse(self.sz.take_redraw())
+
     def test_multiplayer_checkpoint_does_not_observe_actors(self):
         self.controller()
         hero = self.Actor('nave', (10, 10))

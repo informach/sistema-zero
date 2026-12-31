@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import * as navigation from 'next/navigation'
+import { acervo } from './fixtures/ideias'
 
 // O "Tentar de novo" relê a página pelo roteador; o registro de módulos do Bun é um só, então
 // este arquivo também troca o `next/navigation`.
@@ -45,6 +46,7 @@ const item = (ferramenta: ItemCriado['ferramenta'], nome: string, mudouEm: strin
 
 function dados(parcial: Partial<CriarDados> = {}): CriarDados {
   return {
+    acervo,
     acesso: {
       pensa: { kind: 'aberta' },
       pinta: { kind: 'aberta' },
@@ -216,7 +218,11 @@ describe('Criar', () => {
         agora={AGORA}
       />,
     )
-    expect(screen.getByText('O uso livre faz parte da assinatura.')).toBeTruthy()
+    expect(
+      within(screen.getByRole('button', { name: /· Pensa$/ })).getByText(
+        'O uso livre faz parte da assinatura.',
+      ),
+    ).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Quero uma ideia' }).getAttribute('href')).toBe(
       '#ideias',
     )
@@ -417,4 +423,68 @@ describe('o Tema do mês', () => {
     expect(screen.getByText('Não deu para ler agora')).toBeTruthy()
     expect(screen.queryByRole('heading', { name: 'Como participar' }) === null).toBe(true)
   })
+})
+
+test('nova ideia do acervo, retorno da Comunidade e grupo com uma opção', async () => {
+  const { safeLoginNext } = await import('../src/lib/login-next')
+  const { lerConvite } = await import('../src/lib/convite-comunidade')
+  const id = crypto.randomUUID()
+  const nova = { ...acervo[0]!, id, titulo: 'O mapa das minhas ideias' }
+  render(<CriarView dados={dados({ acervo: [nova], ideia: id })} agora={AGORA} />)
+  expect(screen.getByRole('heading', { level: 3, name: nova.titulo })).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Outra ideia' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Para a rotina' })).toBeNull()
+  const link = abrir('Ver passo a passo')
+    .getByRole('link', { name: /Explorar o assunto/ })
+    .getAttribute('href')!
+  const url = new URL(link, 'https://example.com')
+  expect(safeLoginNext(link)).toBe(link)
+  const destino = `/criar?ideia=${id}`
+  expect(safeLoginNext(destino)).toBe(destino)
+  expect(lerConvite(url.searchParams.get('de'))?.href).toBe(destino)
+  fechar()
+})
+test('ideia retirada não reaparece nem deixa atalho sem destino', () => {
+  const view = render(<CriarView dados={dados({ acervo: [], ideia: 'juntos' })} agora={AGORA} />)
+  expect(screen.getByText(/Essa ideia não está disponível/)).toBeTruthy()
+  expect(screen.queryByText('Quero uma ideia')).toBeNull()
+  view.rerender(<CriarView dados={dados({ acervo: null })} agora={AGORA} />)
+  expect(screen.getByText(/Não conseguimos buscar as ideias/)).toBeTruthy()
+})
+
+test('a espera do acervo não impede abrir o Sonora nem exibe ideias antigas', async () => {
+  const espera = Promise.withResolvers<typeof acervo>()
+  await act(async () => {
+    render(<CriarView dados={dados()} agora={AGORA} leituraDoAcervo={espera.promise} />)
+  })
+  expect(screen.getByText('Buscando ideias…')).toBeTruthy()
+  expect(document.querySelector('a[href="/sonora"]')).toBeTruthy()
+  expect(screen.queryByText('Quero uma ideia')).toBeNull()
+  await act(async () => {
+    espera.resolve(acervo)
+  })
+  expect(screen.getByText('Quero uma ideia')).toBeTruthy()
+  expect(screen.queryByText('Buscando ideias…')).toBeNull()
+})
+
+test('o HTML inicial já permite abrir e fechar o roteiro e navegar pelas ideias sem JavaScript', async () => {
+  const { renderToStaticMarkup } = await import('react-dom/server')
+  const host = document.createElement('div')
+  host.innerHTML = renderToStaticMarkup(
+    <CriarView dados={dados({ ideia: 'rotina' })} agora={AGORA} />,
+  )
+  const ideas = host.querySelector('#ideias')!
+  const trigger = ideas.querySelector('button[popovertargetaction="show"]')!
+  const panel = ideas.querySelector('dialog[popover="auto"]')!
+  expect(trigger.getAttribute('popovertarget')).toBe(panel.id)
+  expect(panel.querySelectorAll('ol li')).toHaveLength(3)
+  expect(panel.querySelector('[popovertargetaction="hide"]')?.getAttribute('popovertarget')).toBe(
+    panel.id,
+  )
+  const form = ideas.querySelector('form')!
+  expect(form.getAttribute('action')).toBe('/criar#ideias')
+  const next = ideas.querySelector('button[form]')!
+  expect(next.getAttribute('form')).toBe(form.id)
+  expect(next.getAttribute('value')).toBe('vivi')
+  expect(form.querySelectorAll('button[name=ideia]')).toHaveLength(3)
 })

@@ -418,6 +418,10 @@ async function passosNoCelular() {
   await page.locator('.arq-guia .arq-guia-x').tap()
   await cartao(page, 'Ponha o dedo no canto de baixo').waitFor()
   await semSobreposicao(page, 'celular', PARTES)
+  for (const alvo of ['.arq-guia-x', '.arq-guia-link', '.arq-agora-ir']) {
+    const caixa = await page.locator(alvo).first().boundingBox()
+    assert.ok(caixa && caixa.width >= 44 && caixa.height >= 44, `Alvo de toque pequeno ${alvo}`)
+  }
   await print(page, 'celular-01-andar')
   await page.locator('.arq-guia').getByRole('button', { name: 'Pular o tutorial' }).tap()
   await cartao(page, 'Tudo bem pular').waitFor()

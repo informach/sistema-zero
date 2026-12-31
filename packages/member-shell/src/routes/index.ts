@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { EXIT_REASONS } from '@sistemazero/core/business-metrics'
 import { ConversationReceiptSchema } from '@sistemazero/core/conversations'
+import { toolCommandSchema } from '@sistemazero/core/course-tools'
 import {
   RequestBodyTooLargeError,
   readJsonBodyWithLimit,
@@ -1150,6 +1151,32 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
    * O próximo passo do adulto num curso (redesenho do Família, 12/12/2026): "Parar e anotar onde
    * parei" e "Leve uma ideia para casa". O members decide quem anota (só a conta adulta).
    */
+  const courseTools = {
+    GET: async (_req: Request, ctx: { params: Promise<{ slug: string }> }) => {
+      const { slug } = await ctx.params
+      const { status, body } = await members.getCourseTools(slug)
+      return NextResponse.json(body ?? { ok: status === 200 }, {
+        status,
+        headers: { 'cache-control': 'private, no-store' },
+      })
+    },
+    PUT: async (req: Request, ctx: { params: Promise<{ slug: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const { slug } = await ctx.params
+      const parsed = toolCommandSchema.safeParse(await req.json().catch(() => null))
+      if (!parsed.success)
+        return NextResponse.json(
+          { error: { code: 'VALIDATION_ERROR', message: 'Confira a ficha.' } },
+          { status: 400 },
+        )
+      const { status, body } = await members.putCourseTools(slug, parsed.data)
+      return NextResponse.json(body ?? { ok: status === 200 }, {
+        status,
+        headers: { 'cache-control': 'private, no-store' },
+      })
+    },
+  }
   const courseNextStep = {
     GET: async (_req: Request, ctx: { params: Promise<{ slug: string }> }) => {
       const { slug } = await ctx.params
@@ -2312,6 +2339,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     courseRating,
     savedCourses,
     savedCourse,
+    courseTools,
     courseNextStep,
     courseNextSteps,
     courseIdeaDone,

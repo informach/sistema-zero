@@ -913,7 +913,8 @@
         padding-inline: 0;
       }
       .kz-dig-tecla {
-        min-width: 1.5rem;
+        /* O mínimo de toque é o mesmo com a raiz de 16 px do Kids e a de 18 px do Família. */
+        min-width: 24px;
         flex-grow: 1;
         font-size: clamp(0.9375rem, 4.6cqi, 1.25rem);
         &::before {
@@ -960,6 +961,50 @@
     .kz-dig[data-no-programa] .kz-dig-folha .kz-dig-frase {
       --dig-letra: clamp(1.125rem, 6.5cqi, 1.6rem);
       padding-right: 3rem;
+    }
+  }
+
+  /* O ABNT2 do desafio tem até 12 teclas lado a lado. Em vez de separar o
+     Shift, recuperamos espaço das margens da atividade e da janela. */
+  @media (width < 24rem) {
+    .kz-pagina-do-pc:has(.kz-dig:not([data-faixa="faisca"])) {
+      padding-inline: 2px;
+      .kz-computador__moldura,
+      .kz-computador__area {
+        padding-inline: 2px;
+      }
+      .kz-programa__dentro {
+        padding-inline: 3px;
+      }
+      .kz-pe-no-programa {
+        margin-inline: -3px;
+      }
+    }
+    .kz-dig:not([data-faixa="faisca"], [data-no-programa]) {
+      --dig-minimo: min(302px, 100vw - 16px);
+      min-width: var(--dig-minimo);
+      margin-inline: min(0px, (100% - var(--dig-minimo)) / 2);
+    }
+  }
+  @media (width < 340px) {
+    :is(.sz-lesson-block, .sz-page .sz-card):has(.kz-dig:not([data-faixa="faisca"])) {
+      margin-inline: -12px;
+    }
+  }
+  @container kz-dig (width < 350px) {
+    .kz-dig:not([data-faixa="faisca"]) .kz-dig-teclado {
+      padding-inline: 1px;
+      .kz-dig-fileira {
+        column-gap: 1px;
+        padding-inline: 0;
+      }
+    }
+    .kz-dig-inicio .kz-dig-tecla {
+      min-width: 0;
+    }
+    .kz-dig-inicio .kz-dig-fileira {
+      width: 100%;
+      gap: clamp(2px, calc((100% - 220px) / 4), 0.5rem);
     }
   }
 

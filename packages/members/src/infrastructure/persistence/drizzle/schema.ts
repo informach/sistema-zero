@@ -1,4 +1,5 @@
 import type { LibraryLearnerPresentation } from '@sistemazero/core/activity-library'
+import type { ToolConfig, ToolState } from '@sistemazero/core/course-tools'
 import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { activityAttemptObjects } from './activity-attempt-objects.schema'
 import {
@@ -677,6 +678,7 @@ export const courses = members.table(
     // Vídeo antes da atividade (03/10/2026): nas seções com vídeo e atividade, a atividade
     // abre depois que o aluno assiste ao vídeo uma vez. Desligado por padrão: a autora liga
     // nos cursos de quem está começando. Guia de interface, sem checagem no servidor.
+    courseTools: jsonb('course_tools').$type<ToolConfig>(),
     videoBeforeActivity: boolean('video_before_activity').notNull().default(false),
     // Carga horária do certificado (30/11/2026, migration 0184): horas inteiras, 1 a 200, padrão 1.
     // Mesma régua de autoria do `videoBeforeActivity`: o UPDATE sem o campo PRESERVA o valor atual.
@@ -1940,6 +1942,20 @@ export const adultCourseNextSteps = members.table(
  * `adult_course_next_steps` (o "onde parei") fica como está, sem troca de chave nem índice novo
  * em tabela ativa. Só a conta adulta. Privada.
  */
+export const adultCourseTools = members.table(
+  'adult_course_tools',
+  {
+    accountId: uuid('account_id').notNull(),
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    state: jsonb('state').$type<ToolState>().notNull(),
+    unlocked: jsonb('unlocked').$type<string[]>().notNull().default([]),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.accountId, t.courseId] })],
+)
+
 export const adultCourseHomeIdeas = members.table(
   'adult_course_home_ideas',
   {
@@ -5289,7 +5305,13 @@ export const studioBuilderJobs = members.table(
     accountId: uuid('account_id').notNull(),
     userId: uuid('user_id').notNull(),
     projectId: varchar('project_id', { length: 128 }).notNull(),
-    execution: jsonb('execution').$type<{ parentOrigin: string; privileged: boolean }>().notNull(),
+    execution: jsonb('execution')
+      .$type<{
+        parentOrigin: string
+        privileged: boolean
+        studioGrant?: import('@sistemazero/core/studio/session-access').StudioGrant
+      }>()
+      .notNull(),
     objective: text('objective').notNull(),
     model: varchar('model', { length: 160 }).notNull(),
     binaries: jsonb('binaries')
@@ -7992,7 +8014,18 @@ export const journeyExecutions = members.table(
   ],
 )
 
+export const creationIdeas = members.table('creation_ideas', {
+  id: text('id').primaryKey(),
+  version: integer('version').notNull().default(1),
+  publication: jsonb('publication')
+    .$type<Omit<import('@sistemazero/core/creation-ideas').IdeaWrite, 'id' | 'versao'>>()
+    .notNull(),
+  updatedBy: uuid('updated_by'),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 export const schema = {
+  creationIdeas,
   activityAttemptObjects,
   creationSubjectErasures,
   learnerProfileErasureFences,

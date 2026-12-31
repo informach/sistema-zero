@@ -185,6 +185,35 @@ async function guardarNaoPerde({ novaPagina, origin }) {
   await botao(page, 'Pôr Dó').click()
   await botao(page, 'Voltar para Minhas músicas').click()
   assert.equal((await guardadas()).length, 1)
+  // Só um aviso para o leitor de tela. Os controles de cada faixa já funcionam.
+  for (const faixa of FAIXAS) {
+    await page.goto(`${origin}/?faixa=${faixa}&cena=vazia&segurarLista`)
+    await page.getByRole('status').filter({ hasText: 'Buscando suas músicas' }).waitFor()
+    const nome =
+      faixa === 'faisca'
+        ? 'Fazer música'
+        : faixa === 'explorador'
+          ? 'Começar do zero'
+          : faixa === 'construtor' || faixa === 'inventor'
+            ? 'Novo projeto'
+            : 'Nova música'
+    assert.ok(await cartao(page, nome).isEnabled(), faixa)
+    await page.evaluate(() => window.dispatchEvent(new Event('liberar-lista')))
+  }
+  // Sem cópia local, começar antes da resposta. A lista tardia não fecha a mesa.
+  await page.goto(`${origin}/?faixa=faisca&cena=vazia&segurarLista`)
+  await page.getByRole('status').filter({ hasText: 'Buscando suas músicas' }).waitFor()
+  await cartao(page, 'Fazer música').click()
+  await botao(page, 'Pôr Dó').click()
+  await page.evaluate(() => window.dispatchEvent(new Event('liberar-lista')))
+  await page.locator('html[data-buscando]').waitFor({ state: 'detached' })
+  await botao(page, 'Voltar para Minhas músicas').click()
+  assert.equal((await guardadas()).length, 1)
+  // Com destino explícito, não disputar a mesa com a música que precisa baixar.
+  await page.goto(`${origin}/?faixa=faisca&cena=vazia&segurarLista&musica=pendente`)
+  await page.locator('html[data-buscando]').waitFor()
+  assert.equal(await cartao(page, 'Fazer música').count(), 0)
+  await page.evaluate(() => window.dispatchEvent(new Event('liberar-lista')))
   await page.close()
 }
 
@@ -246,6 +275,35 @@ async function editarPistas({ novaPagina, origin }) {
       assert.ok((await largura()) > inicial)
       await botao(page, 'Desfazer').click()
       assert.equal(await largura(), inicial)
+      // A borda inteira muda a duração. Fora da alça, a nota ainda pode ser movida.
+      await nota.scrollIntoViewIfNeeded()
+      const arrastar = async (direita, altura, dx) => {
+        const r = await nota.boundingBox()
+        const x = r.x + (direita ? r.width - 6 : r.width / 2)
+        const y = r.y + altura * r.height
+        await page.mouse.move(x, y)
+        await page.mouse.down()
+        await page.mouse.move(x + dx, y, { steps: 5 })
+        await page.mouse.up()
+        return nota.boundingBox()
+      }
+      const antes = await nota.boundingBox()
+      const longa = await arrastar(true, 0.2, 120)
+      assert.equal(longa.x, antes.x, faixa)
+      assert.equal(longa.y, antes.y, faixa)
+      assert.ok(longa.width > antes.width, faixa)
+      const curta = await arrastar(true, 0.8, -120)
+      assert.equal(curta.x, antes.x, faixa)
+      assert.equal(curta.y, antes.y, faixa)
+      assert.ok(curta.width > 0 && curta.width < longa.width, faixa)
+      await botao(page, 'Desfazer').click()
+      assert.equal(await largura(), longa.width, faixa)
+      await botao(page, 'Desfazer').click()
+      assert.equal(await largura(), inicial, faixa)
+      const movida = await arrastar(false, 0.5, 120)
+      assert.ok(movida.x > antes.x, faixa)
+      assert.equal(movida.width, antes.width, faixa)
+      await botao(page, 'Desfazer').click()
       await botao(page, 'Copiar pista').click()
       await botao(page, 'Copiar para a parte B').click()
       assert.equal(await botao(page, 'B').getAttribute('aria-pressed'), 'true')

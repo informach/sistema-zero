@@ -2,7 +2,7 @@ import * as T from 'three'
 import type { Adicionar, Colisor, Cubo, Mesh, Objeto, Shape, Solido, Terreno } from './contratos'
 import type { Livro } from './jornada'
 import { esconderijos, percurso, percursos, plantas } from './jornada'
-import { pincel2D } from './recursos/canvas'
+import { pincel2D, texturaDeCor } from './recursos/canvas'
 
 // Posições locais na ilha. Reserve o corredor inteiro antes de semear a mata.
 export function prepararRecantos(i: number, put: Adicionar, safe: number[][]) {
@@ -86,8 +86,7 @@ function numero(j: number) {
   ctx.textAlign = 'center'
   ctx.fillStyle = '#fff'
   ctx.fillText(String(j || '↑'), 64, 94)
-  const map = new T.CanvasTexture(c)
-  map.colorSpace = T.SRGBColorSpace
+  const map = texturaDeCor(c)
   return new T.MeshBasicMaterial({ map, transparent: true })
 }
 

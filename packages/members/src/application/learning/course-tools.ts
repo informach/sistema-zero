@@ -1,0 +1,118 @@
+import {
+  applyToolCommand,
+  type Info,
+  readyActivities,
+  type ToolCommand,
+  type ToolState,
+  topicSchema,
+} from '@sistemazero/core/course-tools'
+import { ValidationError } from '@sistemazero/core/errors'
+import { ForbiddenError } from '@sistemazero/core/http'
+import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { CourseNotFoundError, LessonLockedError } from '../../domain/course/course.errors'
+import type { CourseRepository } from '../../domain/ports/course-repository.port'
+import type {
+  LearningCourseAuthorization,
+  LearningCourseRequest,
+} from './learning-course-authorization'
+
+function invalid(): never {
+  throw new ValidationError('Confira a ficha e tente de novo.')
+}
+export function initialState(topics: number[] = []): ToolState {
+  const legacy = topics.filter((x) => topicSchema.safeParse(x).success)
+  return legacy.length ? { children: [], legacy } : { children: [] }
+}
+// Projeção só para leitura. Preserva a primeira escolha na ficha se o mapa for esvaziado.
+export function withMap(state: ToolState, topics: number[] = []): ToolState {
+  const owner = state.mapOwner === undefined ? state.children[0]?.id : state.mapOwner
+  if (!owner) return state.mapOwner === null ? state : { ...state, ...initialState(topics) }
+  const map = initialState(topics).legacy
+  if (!map) return state
+  return {
+    ...state,
+    children: state.children.map((ch) =>
+      ch.id !== owner
+        ? ch
+        : {
+            ...ch,
+            answers: { ...ch.answers, assunto: map },
+            source: {
+              ...ch.source,
+              assunto: {
+                origin: 'activity',
+                at: ch.source.assunto?.at ?? ch.source.nome?.at ?? '',
+              },
+            },
+          },
+    ),
+  }
+}
+// A transação entrega um retrato privado e exclusivo. A operação nunca aceita um estado inteiro do cliente.
+export function changeState(state: ToolState, cmd: ToolCommand, at: string) {
+  return applyToolCommand(state, cmd, at, invalid)
+}
+export function requireGameGrant(grants: readonly string[]) {
+  if (!grants.includes('jogo'))
+    throw new LessonLockedError('Conclua a aula que libera “Criar um jogo”.')
+}
+export interface ToolStore {
+  unlocked(context: LearningStorageContext, courseId: string): Promise<string[]>
+  access(
+    context: LearningStorageContext,
+    courseId: string,
+    cmd?: ToolCommand,
+    staff?: boolean,
+  ): Promise<ToolState>
+}
+export class CourseToolService {
+  constructor(
+    private auth: Pick<LearningCourseAuthorization, 'course'>,
+    private courses: Pick<CourseRepository, 'findLessonWithContent'>,
+    private store: ToolStore,
+  ) {}
+  async access(request: LearningCourseRequest, slug: string, cmd?: ToolCommand) {
+    if (request.actor.contentPreview || request.actor.userId !== request.actor.accountId)
+      throw new ForbiddenError('Entre com a sua conta no Família.')
+    const access = await this.auth.course(request, { kind: 'slug', slug })
+    if (
+      access.mode !== 'study' ||
+      access.context.kind !== 'adult_account' ||
+      access.context.accountId !== request.actor.accountId
+    )
+      throw new ForbiddenError('Entre com a sua conta no Família.')
+    const { course, context } = access
+    if (cmd?.action === 'activity') {
+      const lesson = await this.courses.findLessonWithContent(cmd.lessonId)
+      const block = lesson?.blocks.find((b) => b.id === cmd.blockId && b.kind === 'interactive')
+      const content = block?.content as
+        | { collects?: Info[]; activity?: { type?: string; readyId?: string } }
+        | undefined
+      const keys =
+        content?.activity?.type === 'platform'
+          ? readyActivities.find((a) => a.id === content.activity?.readyId)?.collects
+          : content?.collects
+      if (
+        !lesson?.isPublished ||
+        lesson.courseId !== course.id ||
+        !keys?.length ||
+        Object.keys(cmd.data).some((x) => !keys.includes(x as Info))
+      )
+        invalid()
+    } else if (
+      !course.courseTools?.enabled.length ||
+      ((cmd?.action === 'save' || cmd?.action === 'drop') &&
+        !course.courseTools.enabled.includes('jogo'))
+    )
+      throw new CourseNotFoundError()
+    access.assertCurrent()
+    const staff = access.accessReason === 'staff'
+    if (!staff && (cmd?.action === 'save' || cmd?.action === 'drop')) {
+      requireGameGrant(await this.store.unlocked(context, course.id))
+      access.assertCurrent()
+    }
+    const state = await this.store.access(context, course.id, cmd, staff)
+    access.assertCurrent()
+    return state
+  }
+}

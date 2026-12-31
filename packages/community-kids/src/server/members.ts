@@ -1,4 +1,6 @@
 // Shim: client do members do @sistemazero/member-shell — a vitrine deste app é `kids` (configurada no shell.ts`; o kids usa `kids`).
+import { cache } from 'react'
+import { filaDaLiga } from './fila-da-liga'
 import { shell } from './shell-context'
 
 export const {
@@ -41,7 +43,6 @@ export const {
   getPublicProfile,
   getRoomReadonly,
   getMissionsReadonly,
-  getLeagueReadonly,
   getRanking,
   getRankingReadonly,
   listTeacherThreadsReadonly,
@@ -51,3 +52,7 @@ export const {
   listHelpTutorialsReadonly,
   getHelpTutorialReadonly,
 } = shell.members
+
+const consultarLiga = filaDaLiga()
+// O cache do React é por requisição. A fila antecede a consulta autenticada.
+export const getLeagueReadonly = cache(() => consultarLiga(() => shell.members.getLeagueReadonly()))
