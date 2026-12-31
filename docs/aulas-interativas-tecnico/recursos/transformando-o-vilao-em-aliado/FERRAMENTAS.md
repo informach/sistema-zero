@@ -120,7 +120,7 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 - **O filho exercita:** Flexibilidade, persistência e planejamento.
 - **Onde isso ajuda:** Quando a conta não bate e ele precisa achar onde errou.
 - **O caso:** Três rodadas de um jogo novo. O Dedé cai duas vezes e muda uma coisa em cada uma.
-- **Onde:** Aula 5, na última parte. “Criar um jogo” vem logo depois, pra quem quiser.
+- **Onde:** Aula 5, na última parte, depois do vídeo em que o Júlio monta um jogo pro Dedé. “Criar um jogo” vem logo depois, pra quem quiser.
 - **Deixa no vídeo:** “Agora, faça a atividade ‘Uma rodada do seu lado’.”
 - **Quando:** Depois da cena da curva.
 - **Quando voltar:** Quando ele perder e quiser desistir, ou quando mudar de jogo.
@@ -275,8 +275,8 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 
 - **Pra quê:** Usar o assunto que ele adora pra exercitar uma coisa que ele precisa.
 - **A tela permite:** Ver na hora o que sobrou ou faltou e tentar de novo.
-- **O filho exercita:** O que a pessoa escolher: conta, planejamento, padrão, dedução ou calma pra responder.
-- **Onde isso ajuda:** Na conta de cabeça, no caminho mais curto, numa sequência.
+- **O filho exercita:** O que a pessoa escolher: conta, planejamento, padrão, dedução, calma pra responder ou falar do que sente.
+- **Onde isso ajuda:** Na conta de cabeça, no caminho mais curto, numa sequência ou numa conversa sobre o que ele sentiu.
 - **Onde:** Aula 5, depois da atividade. Fica também na página do curso.
 - **Quando:** Vocês têm cinco minutos, e ele topa um desafio.
 - **Quando não usar:** Pra completar a lição. Jogo não é prova escondida.
@@ -323,9 +323,11 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 - **Vídeo que para e pergunta.** A Helena já pergunta e espera. Parar o vídeo 18 vezes cansava e repetia a atividade.
 - **Mandar o jogo ou o plano por link.** O jogo é pra jogar junto, no mesmo aparelho. O plano sai em PDF pra quem quiser mostrar.
 
-## O Jogo de Treino: aqui e num curso à parte
+## O Jogo de Treino: no vídeo, na atividade e num curso próprio
 
-Neste curso, a pessoa **usa** um jogo: escolhe por cartões e joga com o filho em cinco minutos. **Ensinar a criar** pede um curso à parte. Uma aula daqui sobre isso iria contra a promessa de ajudar sem dominar tecnologia, tiraria espaço do plano e travaria para quem comprou só este curso, que não tem o Estúdio aberto.
+Neste curso, a pessoa **usa** um jogo: escolhe por cartões e joga com o filho em cinco minutos. O quarto vídeo da aula 5 **mostra** que dá pra montar um: o Júlio faz o jogo com o avião do Dedé, com a marca da Família num canto e sem nome, preço ou convite na fala. Quem não assina monta um bem simples em “Criar um jogo”. **Ensinar a criar do começo** fica para um curso próprio, que vem depois deste.
+
+Desde 31/12/2026, todo adulto da Família começa no Estúdio com o pacote essencial do Jogo de Treino, com 16 blocos. Os três jogos do vídeo cabem nele: a regra secreta das caixas, o caminho do robô e a história da Nina. Quando mudar o pacote, conferir se os três continuam possíveis (o teste do pacote está em packages/studio).
 
 Esboço do curso “Crie jogos pro seu filho”:
 
@@ -336,7 +338,7 @@ Esboço do curso “Crie jogos pro seu filho”:
 5. **O caminho do robô.** Um caminho pra planejar. Montar o mapa e os obstáculos.
 6. **Agora ele cria.** Uma história com escolhas. Trocar de lugar: ele cria e você joga.
 
-Esse curso precisa de duas liberações: o Estúdio aberto na conta do adulto que comprou e o bloco do Estúdio aceito em curso para adulto.
+Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam duas liberações: o Estúdio aberto na conta do adulto que comprou e o bloco do Estúdio aceito em curso para adulto.
 
 ## Para quem grava
 

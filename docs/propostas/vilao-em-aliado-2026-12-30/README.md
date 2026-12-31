@@ -23,8 +23,8 @@ filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, m
 - **O filho.** Primeiro nome, menino ou menina e idade, no primeiro passo do mapa (aula 1). Os textos falam do Theo ou da Lara.
 - **Dez atividades, uma por aula.** Cada uma mostra o propósito no alto e usa um caso que não está no vídeo.
 - **Quatro ferramentas**, na página do curso: Ideia pra agora, O que isso exercita?, Criar um jogo e Plano Telas Aliadas.
-- **Criar um jogo** usa o motor do Jogo de Treino, com cartões no lugar dos blocos. O editor do Estúdio não entra neste curso.
-- **O Jogo de Treino como curso à parte:** esboço de seis aulas, “Crie jogos pro seu filho”.
+- **Criar um jogo** usa o motor do Jogo de Treino, com cartões no lugar dos blocos. São seis desafios. O sexto, de 31/12/2026, é uma história pra falar de um sentimento. O Estúdio aparece só no quarto vídeo da aula 5, na tela em que o Júlio monta o jogo.
+- **O Jogo de Treino como curso próprio:** esboço de seis aulas, “Crie jogos pro seu filho”. Vem depois deste curso.
 
 ## O que o sistema ainda não tem
 
@@ -35,7 +35,7 @@ filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, m
   `ideias.ts`.
 - “Criar um jogo” fora do Estúdio, com o avião que sobra quando a resposta passa de dez.
 - A frase da semana, o “Como foi?” e o lembrete por e-mail.
-- Para o curso à parte: o Estúdio aberto na conta do adulto que comprou e o bloco do Estúdio aceito em curso para adulto
+- Para vender o curso próprio a quem não assina: o Estúdio aberto na conta do adulto que comprou e o bloco do Estúdio aceito em curso para adulto
   (`packages/core/src/course/learner.ts` recusa hoje).
 
 ## O que vale na implementação
