@@ -2,7 +2,7 @@
 
 import { filaDeVoz, roteiroDoZappy, type SceneVozes } from '@sistemazero/core/learning/voice'
 import { Button } from '@sistemazero/ui/button'
-import { Ouvir, usePecasDoKids } from '@sistemazero/ui/kids'
+import { Ouvir, useInterativo, usePecasDoKids } from '@sistemazero/ui/kids'
 import { Loader2, Square, Volume2 } from 'lucide-react'
 import { type CSSProperties, useEffect, useRef } from 'react'
 import { cn } from '../lib/cn'
@@ -58,6 +58,7 @@ export function ZappyOuvirButton({
   style?: CSSProperties
 }) {
   const pecasDoKids = usePecasDoKids()
+  const interativo = useInterativo()
   const politica = usePoliticaDeVoz()
   const voz = useNarracaoZappy(
     textoLivre || saudacao === null,
@@ -95,8 +96,9 @@ export function ZappyOuvirButton({
   if (pecasDoKids)
     return (
       <Ouvir
+        disabled={!interativo}
         estado={
-          carregando
+          !interativo || carregando
             ? 'carregando'
             : voz.falando
               ? 'falando'

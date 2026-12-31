@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import { basename, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
+import { cameraNoCastelo } from './camera-castelo.mjs'
 import { poses } from './fotos-aventura.mjs'
 import { medir } from './medir-aventura.mjs'
 
@@ -939,12 +940,15 @@ const bandas = [
               const passo = [...raiz.querySelectorAll('button')].find(
                 (b) => b.textContent === '+1 passo',
               )
-              const pad = { axes: [0, 0, -1, 0], buttons: [] }
+              const pad = { axes: [0, 0, 0, 0], buttons: [] }
               Object.defineProperty(navigator, 'getGamepads', {
                 configurable: true,
                 value: () => [pad],
               })
               try {
+                passo.click()
+                await new Promise((ok) => requestAnimationFrame(ok))
+                pad.axes[2] = -1
                 for (let k = 0; k < 192; k++) {
                   if (k === 191) delete navigator.getGamepads
                   passo.click()
@@ -1246,6 +1250,7 @@ const bandas = [
             const replay = await coletar()
             console.log('OK', f, qualidade, replay.registros.length, JSON.stringify(replay.carga))
           }
+          await cameraNoCastelo(p, seq, coletar)
         }
         await c.detach()
       }

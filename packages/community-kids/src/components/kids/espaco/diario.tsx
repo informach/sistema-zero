@@ -1,7 +1,7 @@
 'use client'
-
 import {
   Botao,
+  BotaoDeAbertura,
   Cartao,
   EsperaCurta,
   Ladrilho,
@@ -224,7 +224,12 @@ export function MeuDiario({ viewerId }: { viewerId: string }) {
           {jovem ? <EmTabela testes={testes} /> : <Cartoes testes={testes} />}
           {diario.length > testes.length ? (
             <div className="kz-acoes">
-              <Botao papel="outro" icone={ChevronDown} onClick={() => setTodos(true)}>
+              <Botao
+                papel="outro"
+                icone={ChevronDown}
+                como={BotaoDeAbertura}
+                onAbrir={() => setTodos(true)}
+              >
                 Ver mais
               </Botao>
             </div>

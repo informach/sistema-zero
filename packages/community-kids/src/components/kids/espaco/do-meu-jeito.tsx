@@ -9,6 +9,7 @@ import {
   Ladrilho,
   Lista,
   TituloDaParte,
+  useInterativo,
 } from '@sistemazero/member-shell/components/kids'
 import { PalettePicker } from '@sistemazero/member-shell/components/palette-picker'
 import {
@@ -31,6 +32,7 @@ type Paleta = ComponentProps<typeof PalettePicker>['initial']
 /** Grava uma preferência na hora, no mesmo perfil do botão Apoios. */
 function useGuardar() {
   const { preferences, apoios, readOnly, save } = usePlatformSupports()
+  const pronto = useInterativo()
   const [ocupado, setOcupado] = useState(false)
   const [recado, setRecado] = useState<'guardou' | 'falhou' | null>(null)
   async function mudar(patch: Parameters<typeof save>[0]) {
@@ -50,7 +52,7 @@ function useGuardar() {
     preferencias: preferences,
     apoios,
     somenteLeitura: readOnly,
-    travado: readOnly || ocupado,
+    travado: !pronto || readOnly || ocupado,
     recado,
     mudar,
   }
@@ -201,7 +203,7 @@ export function DoMeuJeito({ viewerId, paleta }: { viewerId: string; paleta: Pal
               <PalettePicker
                 viewerId={viewerId}
                 initial={paleta}
-                readOnly={somenteLeitura}
+                readOnly={travado}
                 labelledBy={id}
                 aparencia="cartoes"
               />
@@ -244,7 +246,7 @@ export function DoMeuJeito({ viewerId, paleta }: { viewerId: string; paleta: Pal
 
 /** Na Faísca tudo cabe num cartão da página: dois apoios, o que abre primeiro e a cor. */
 export function DoMeuJeitoNaFaisca({ viewerId, paleta }: { viewerId: string; paleta: Paleta }) {
-  const { preferencias, apoios, somenteLeitura, travado, recado, mudar } = useGuardar()
+  const { preferencias, apoios, travado, recado, mudar } = useGuardar()
   return (
     <Cartao como="section" aria-labelledby="do-meu-jeito" className="kz-jeito__bloco">
       <TituloDaParte
@@ -284,7 +286,7 @@ export function DoMeuJeitoNaFaisca({ viewerId, paleta }: { viewerId: string; pal
       <PalettePicker
         viewerId={viewerId}
         initial={paleta}
-        readOnly={somenteLeitura}
+        readOnly={travado}
         labelledBy="minha-cor"
         aparencia="bolas"
       />
