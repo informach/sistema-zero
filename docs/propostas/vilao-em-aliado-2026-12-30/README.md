@@ -1,6 +1,12 @@
 # Transformando o vilão em aliado: atividades e tecnologia, proposta (30/12/2026)
 
-Aguarda aprovação. Nada desta pasta está no aplicativo ainda.
+A primeira ferramenta implementada é **Criar um jogo**, com 18 jogos e 85 assuntos. Ela fica desligada até a equipe escolher um curso no Admin, abrir **Ferramentas**, ligar e escolher **Libera ao concluir**. Faça a conferência em um curso de teste. A aula indicada para este curso é a 5. Essa configuração continua pendente no curso real.
+
+Na Família, o cartão fechado indica a aula que libera o bônus. A conclusão mostra **Abrir agora** na comemoração. A liberação vale para a conta no curso, mesmo ao corrigir fichas ou trocar a aula no Admin. Escolha **Desde o começo do curso** para acesso imediato. Uma aula arquivada ou fora do ar também dá acesso imediato, com aviso à equipe.
+
+O verificador distingue informações ausentes, opcionais e tardias. A participação conta nas atividades de coleta que forem marcadas como critério, inclusive se a pessoa responder “ainda não sei”. O mapa da aula 1 fornece os assuntos apenas para a primeira ficha. O convite da pergunta 2 só aparece se uma aula publicada recolher a habilidade. A aula atual ainda não a recolhe. As demais ferramentas e as telas de atividades prontas abaixo são propostas.
+
+Para revisar os desenhos e as histórias sem abrir o curso, rode na raiz `bun --no-env-file packages/familia/scripts/revisao-jogos.ts revisao.html` e abra o arquivo. O [pedido de implementação](PROMPT-CODEX-criar-um-jogo.md) inclui as quatro regras adicionais na seção 11. O [recado de liberação](RECADO-CODEX-liberar-ferramentas.md) prevalece sobre as orientações anteriores.
 
 O que foi pedido: refazer o curso para valer o preço pago, com aulas melhores, atividades em que a pessoa faz alguma coisa e a nossa
 tecnologia ajudando em casa. A segunda versão reviu cada atividade e cada ferramenta. Esta é a **terceira**, e ela corrige o foco.

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -38,12 +38,17 @@ export async function runConsoleBrowser({ entry, artifactName, handle, verify })
         'browser',
         '--define',
         'process.env={"NODE_ENV":"production"}',
-        '--outfile',
-        join(temp, 'fixture.js'),
+        '--outdir',
+        temp,
+        '--entry-naming',
+        'fixture.[ext]',
       ],
       { cwd: packageRoot, stdio: 'pipe' },
     )
     const script = readFileSync(join(temp, 'fixture.js'))
+    const localCss = existsSync(join(temp, 'fixture.css'))
+      ? readFileSync(join(temp, 'fixture.css'), 'utf8')
+      : ''
     server = createServer(async (req, res) => {
       const url = new URL(req.url, 'http://fixture.invalid')
       const send = (body, status = 200) => {
@@ -68,7 +73,7 @@ export async function runConsoleBrowser({ entry, artifactName, handle, verify })
         }
         if (url.pathname === '/style.css') {
           res.writeHead(200, { 'content-type': 'text/css' })
-          res.end(fonts.css + css)
+          res.end(fonts.css + css + localCss)
           return
         }
         if (fonts.assets.has(url.pathname)) {

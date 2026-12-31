@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { Aprender } from '@/components/kids/aprender/tela'
 import { KidsBand } from '@/components/kids/kids-band'
 import { NumerosDaPagina } from '@/components/kids/moldura/numeros-da-pagina'
+import { KIDS_REQUIRED_READ_TIMEOUT_MS } from '@/lib/required-read'
 import { ageBandsReadonly, bandTracksReadonly } from '@/server/members'
 import { readKidsParaFazer } from '@/server/para-fazer'
 import { getKidsPlatformContext } from '@/server/platform-context'
@@ -28,7 +29,7 @@ export default async function TrilhasPage() {
     ageBandsReadonly(),
     shell.gateway
       .gatewayFetchReadonly<NativeCourseCollectionView>('/members/courses', {
-        timeoutMs: 1500,
+        timeoutMs: KIDS_REQUIRED_READ_TIMEOUT_MS,
         query: { audience: 'kids' },
       })
       .catch(() => null),

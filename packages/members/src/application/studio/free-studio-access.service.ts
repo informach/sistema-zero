@@ -1,5 +1,6 @@
 import { creativeToolAccessRef } from '@sistemazero/core/creations'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
+import type { StudioGrant } from '@sistemazero/core/studio/session-access'
 import { hasStudioLanguageAchievement } from '@sistemazero/studio/course-language-access'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import type { AccessCheckService } from '../access-check/access-check.service'
@@ -11,6 +12,7 @@ export interface FreeStudioActor {
   userId: string
   accountId: string
   privileged: boolean
+  studioGrant?: StudioGrant
   readOnly: boolean
   learningActor?: LearningDeliveryActor
 }
@@ -73,6 +75,9 @@ export class FreeStudioAccessService {
       throw new AccessDeniedError('A sessão de suporte não pode executar projetos.')
     if (actor.audience === 'adult') {
       if (actor.userId !== actor.accountId) throw new AccessDeniedError('Use sua conta adulta.')
+      // O passe só existe nesta sessão. Não consulta nem grava conquistas para simular a paleta.
+      if (actor.privileged && actor.studioGrant === 'family-admin')
+        return { blocks: null, pro: true, modes: ['blocks' as const, 'bridge' as const] }
       const capabilities = await this.tools.capabilitiesOf({ kind: 'adult', userId: actor.userId })
       if (!capabilities.includes('studio'))
         throw new AccessDeniedError('A faixa Realizador não libera o Estúdio Completo.')
@@ -94,11 +99,13 @@ export class FreeStudioAccessService {
       return { pro, modes, blocks: await this.palette(actor, purpose, programmingLanguage) }
     }
     if (actor.audience !== 'kids') throw new AccessDeniedError('Público inválido.')
-    // Team preview admitted by `resolveStudioFreeActor` → `resolveKidsStaffPreviewActor`: the
-    // staff account or a profile of its OWN account. Support sessions were refused above
-    // (`readOnly`) and at the HTTP boundary, so they never reach the preview.
-    // A prévia da equipe tem todas as ferramentas.
-    if (actor.privileged && (actor.userId === actor.accountId || this.preview)) {
+    // A isenção comercial da conta não muda a progressão da criança. Só a prévia
+    // técnica de staff conserva a exceção de staging, com as provas atuais do Auth.
+    if (
+      actor.privileged &&
+      actor.studioGrant === 'staff-preview' &&
+      (actor.userId === actor.accountId || this.preview)
+    ) {
       const { accountId, userId: profileId } = actor
       if (profileId !== accountId && this.preview) {
         // O Multiplayer já reconfirma papel e situação antes de executeWithWindow.

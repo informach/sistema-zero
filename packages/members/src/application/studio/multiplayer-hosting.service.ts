@@ -108,7 +108,11 @@ export class MultiplayerHostingService {
     // Só a abertura pela equipe ou a reconferência de uma prévia já identificada no servidor.
     // Nunca deduzimos privilégio de um prazo ausente ou de uma conta adulta ligada à criança.
     const preview =
-      request.purpose === 'host' && activeTeam && (resumePreview || resolved.privileged)
+      request.purpose === 'host' &&
+      activeTeam &&
+      (resumePreview ||
+        (resolved.privileged &&
+          (subject.audience === 'adult' || resolved.studioGrant === 'staff-preview')))
     if (preview) {
       const check = async () => {
         const [role, valid] = await Promise.all([
@@ -121,9 +125,17 @@ export class MultiplayerHostingService {
       }
       if (!(await this.confirmed(check))) return deny('session')
     } else if (request.edge === null && !(await this.stillHolds(request))) return deny('session')
-    const actor = preview ? { ...resolved, privileged: true } : resolved
+    const actor = preview
+      ? {
+          ...resolved,
+          privileged: true,
+          ...(resumePreview && subject.audience === 'kids'
+            ? { studioGrant: 'staff-preview' as const }
+            : {}),
+        }
+      : resolved
     // A criança fala pela própria sessão de estudante; a prévia da equipe não tem chave dos pais.
-    const child = subject.audience === 'kids' && !actor.privileged
+    const child = subject.audience === 'kids' && subject.profileId !== subject.accountId && !preview
     // Abertura e entrada fora da sessão de estudo (5.5e): a borda confere só o token, que segue
     // válido até vencer depois de a conta ser suspensa ou entrar em remoção (a sessão de estudo a
     // borda confere no Auth a cada pedido). Sem esta pergunta, quem a reconferência tirou voltava

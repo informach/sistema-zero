@@ -13,6 +13,7 @@ import {
 import { isStudioDocumentTemplateId } from '@sistemazero/core/studio/project-format'
 import { verifyStudioPythonPreviewReference } from '@sistemazero/core/studio/python-preview'
 import { prepareStudioPythonProExecution } from '@sistemazero/core/studio/python-pro-execution'
+import { familyStudioAdmin } from '@sistemazero/core/studio/session-access'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
@@ -181,6 +182,11 @@ export function createStudioBuilderRoutes(deps: {
           ...(deps.audience === 'adult' ? { audience: 'adult' as const } : {}),
           userId: user.id,
           accountId: user.activeProfile?.accountId ?? user.id,
+          ...(deps.audience === 'adult' && familyStudioAdmin(user)
+            ? { studioGrant: 'family-admin' as const }
+            : deps.audience !== 'adult' && user.role === 'staff' && !user.act && user.activeProfile
+              ? { studioGrant: 'staff-preview' as const }
+              : {}),
           privileged: user.status === 'active' && isPrivilegedRole(user.role),
         }
         const env = getEnv()

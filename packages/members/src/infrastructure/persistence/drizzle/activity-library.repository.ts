@@ -1304,6 +1304,26 @@ export class DrizzleActivityLibraryRepository {
     return rows.map((row) => ({ ...row, publishedAt: iso(row.publishedAt) }))
   }
 
+  /** Antes do acesso e sob trava de medição, só interessa a retirada. O conteúdo
+   * da variante é lido e validado à parte, após a conferência da licença. */
+  async revisionExecution(
+    revisionId: string,
+    executor: Database | Transaction = this.db,
+    beforeSql: () => Promise<void> = async () => {},
+  ) {
+    await beforeSql()
+    const [row] = await executor
+      .select({ blocksExecution: activityRevisionWithdrawals.blocksExecution })
+      .from(activityRevisions)
+      .innerJoin(activities, eq(activities.id, activityRevisions.activityId))
+      .leftJoin(
+        activityRevisionWithdrawals,
+        eq(activityRevisionWithdrawals.revisionId, activityRevisions.id),
+      )
+      .where(eq(activityRevisions.id, revisionId))
+    return row ?? null
+  }
+
   async pinnedRevision(
     revisionId: string,
     executor: Database | Transaction = this.db,

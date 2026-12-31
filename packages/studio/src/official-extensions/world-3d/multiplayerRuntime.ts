@@ -60,14 +60,3 @@ export function world3DMultiplayerRuntimeFor(individual: string): string | null 
       return world3DMultiplayerRuntimeForVariant(variant)
   return null
 }
-
-/**
- * A mesma troca, só para a variante SEM o cenário do Molda: a que a tabela das cópias do Pro
- * qualifica no Mundo 3D (MP-44). O Pro do Mundo 3D com o cenário pede o carregador do cenário na
- * foto do mundo do Pro, que ainda não existe (como o Jogo 3D Avançado do Pro, MP-37).
- */
-export function world3DMultiplayerRuntimeWithoutSceneFor(individual: string): string | null {
-  return world3DRuntimeForVariant(WORLD_3D_WITHOUT_SCENE_VARIANT) === individual
-    ? world3DMultiplayerRuntimeForVariant(WORLD_3D_WITHOUT_SCENE_VARIANT)
-    : null
-}

@@ -13,6 +13,7 @@ import {
   REGULAR_SESSION_HEADER,
   SESSION_APP_HEADER,
 } from '@sistemazero/core/security'
+import { familyStudioAdmin } from '@sistemazero/core/studio/session-access'
 import type { CourseSession } from '../../domain/course/course-distribution'
 import { ownPersonaActor } from './own-persona-actor'
 
@@ -343,12 +344,31 @@ export function resolveStudioFreeActor(
     (headers['x-auth-kids-context'] !== 'student' || userId === accountId)
   )
     throw new ForbiddenError('Escolha um perfil de estudante para usar o Estúdio.')
+  const learningActor = studioAdultActor(headers, audience)
+  const admin =
+    audience === 'adult' &&
+    learningActor?.kind === 'adult_account' &&
+    !headers['x-auth-desktop-device-id'] &&
+    familyStudioAdmin({
+      app: headers[SESSION_APP_HEADER],
+      status: headers['x-auth-user-status'],
+      role: headers['x-auth-user-role'],
+      regularSessionId: headers[REGULAR_SESSION_HEADER],
+      activeProfile: headers['x-auth-account-id'],
+      kids: headers['x-auth-kids-context'],
+      act: headers['x-auth-impersonator-id'] || headers['x-auth-impersonation-mode'],
+    })
   return {
     userId,
     accountId,
     audience,
     privileged,
-    readOnly: Boolean(headers['x-auth-impersonator-id']),
-    learningActor: studioAdultActor(headers, audience),
+    ...(admin
+      ? { studioGrant: 'family-admin' as const }
+      : audience === 'kids' && privileged && headers['x-auth-user-role'] === 'staff'
+        ? { studioGrant: 'staff-preview' as const }
+        : {}),
+    readOnly: Boolean(headers['x-auth-impersonator-id'] || headers['x-auth-impersonation-mode']),
+    learningActor,
   }
 }

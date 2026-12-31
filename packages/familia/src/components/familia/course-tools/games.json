@@ -1,0 +1,834 @@
+{
+  "lista": {
+    "skill": "memoria",
+    "title": "A lista da mala",
+    "titles": {
+      "janelas": "A lista da mala",
+      "dino": "A mochila do explorador",
+      "gato": "A caixa da Nina",
+      "pecas": "A caixa de peças",
+      "bola": "A sacola do treino",
+      "espaco": "A bagagem do foguete"
+    },
+    "description": "A lista aparece e some. Ele lembra o que tinha.",
+    "rounds": 5,
+    "pair": false,
+    "levels": [
+      "São 2 coisas, e uma continua aparecendo.",
+      "São 2 coisas, e a lista some em 15 segundos.",
+      "São 3 coisas, e a lista some em 12 segundos.",
+      "São 5 coisas, e a lista some em 8 segundos.",
+      "São 6 coisas, e a lista some em 5 segundos.",
+      "São 6 coisas, de trás pra frente. (8 segundos)",
+      "São 8 coisas, de trás pra frente. (10 segundos)",
+      "São 8 coisas, de trás pra frente, e a lista some mais rápido. (7 segundos)"
+    ],
+    "ask": "Como o Theo fez pra lembrar?",
+    "options": [
+      {
+        "option": "Falou os nomes em voz alta",
+        "heading": "",
+        "text": "Falou os nomes em voz alta. É um jeito ótimo de guardar."
+      },
+      {
+        "option": "Juntou as coisas parecidas",
+        "heading": "",
+        "text": "Juntou o que combina, e ficou mais fácil de lembrar."
+      },
+      {
+        "option": "Foi no chute",
+        "heading": "",
+        "text": "Na próxima, convide ele pra falar os nomes em voz alta antes de a lista sumir."
+      }
+    ],
+    "allowed": "Ver a mala aberta, tentar lembrar e conferir na hora o que ficou de fora.",
+    "more": "Entra mais uma coisa na mala, e ele tenta do mesmo jeito.",
+    "make": "Ele escolhe o que vai na mala, fecha, e quem tenta lembrar é você.",
+    "help": "Quando você pede duas coisas de uma vez e ele precisa lembrar das duas."
+  },
+  "rota": {
+    "skill": "memoria",
+    "title": "Repete a rota",
+    "titles": {
+      "janelas": "Repete a rota",
+      "dino": "Repete a rota",
+      "gato": "Repete a rota",
+      "pecas": "Repete a rota",
+      "bola": "Repete a rota",
+      "espaco": "Repete a rota"
+    },
+    "description": "As luzes acendem numa ordem. Ele repete.",
+    "rounds": 6,
+    "pair": false,
+    "levels": [
+      "São 2 luzes, e a primeira já vem acesa.",
+      "São 2 luzes, bem devagar.",
+      "São 3 luzes, bem devagar.",
+      "São 4 luzes.",
+      "São 6 luzes, mais rápidas.",
+      "São 7 luzes, mais rápidas.",
+      "São 8 luzes, rápidas.",
+      "São 8 luzes, de trás pra frente."
+    ],
+    "ask": "Como o Theo fez pra repetir a rota?",
+    "options": [
+      {
+        "option": "Falou as cores enquanto acendiam",
+        "heading": "",
+        "text": "Falou as cores na ordem e guardou uma por uma."
+      },
+      {
+        "option": "Seguiu com o dedo",
+        "heading": "",
+        "text": "Fez o caminho com o dedo e usou o movimento pra lembrar."
+      },
+      {
+        "option": "Foi no chute",
+        "heading": "",
+        "text": "Na próxima, sugira que ele fale as cores enquanto elas acendem."
+      }
+    ],
+    "allowed": "Ver a rota acender, repetir e conferir na hora, quantas vezes quiser.",
+    "more": "Entra mais uma luz na rota.",
+    "make": "Ele inventa a rota tocando nas luzes, e quem repete é você.",
+    "help": "Quando você pede duas coisas de uma vez e ele precisa lembrar das duas."
+  },
+  "mudou": {
+    "skill": "atencao",
+    "title": "O que mudou?",
+    "titles": {
+      "janelas": "O que mudou?",
+      "dino": "O que mudou?",
+      "gato": "O que mudou?",
+      "pecas": "O que mudou?",
+      "bola": "O que mudou?",
+      "espaco": "O que mudou?"
+    },
+    "description": "Dois desenhos quase iguais. Ele acha as três diferenças.",
+    "rounds": 4,
+    "pair": false,
+    "levels": [
+      "É 1 diferença bem grande, e o jogo mostra perto de onde olhar.",
+      "É 1 diferença bem grande.",
+      "São 2 diferenças, bem grandes.",
+      "São 3 diferenças.",
+      "São 5 diferenças, algumas pequenas.",
+      "São 5 diferenças, algumas pequenas, com mais coisas na cena.",
+      "São 7 diferenças, com o tempo contado.",
+      "São 7 diferenças pequenas, com menos tempo."
+    ],
+    "ask": "Como o Theo procurou as diferenças?",
+    "options": [
+      {
+        "option": "Olhou um pedaço de cada vez",
+        "heading": "",
+        "text": "Olhou um pedaço de cada vez e não deixou nada pra trás."
+      },
+      {
+        "option": "Comparou os dois desenhos",
+        "heading": "",
+        "text": "Foi e voltou de um desenho pro outro até achar."
+      },
+      {
+        "option": "Tocou em vários lugares",
+        "heading": "",
+        "text": "Na próxima, sugira que ele comece por um canto e vá até o outro."
+      }
+    ],
+    "allowed": "Deixar os dois desenhos lado a lado e marcar cada diferença na hora.",
+    "more": "Entra mais uma diferença, menor que as outras.",
+    "make": "Ele escolhe o que some, o que muda de cor e o que troca de lugar. Quem procura é você.",
+    "help": "Quando ele procura, no meio de um texto, só a parte que responde a pergunta."
+  },
+  "todos": {
+    "skill": "atencao",
+    "title": "Acha todos",
+    "titles": {
+      "janelas": "Acha todos",
+      "dino": "Acha todos",
+      "gato": "Acha todos",
+      "pecas": "Acha todos",
+      "bola": "Acha todos",
+      "espaco": "Acha todos"
+    },
+    "description": "Tem muita coisa parecida. Ele procura só o que foi pedido.",
+    "rounds": 6,
+    "pair": false,
+    "levels": [
+      "São 4 coisas, e só 1 vale.",
+      "São 6 coisas, bem diferentes.",
+      "São poucas coisas, bem diferentes. (9)",
+      "São 16 coisas, algumas parecidas.",
+      "São 24 coisas, quase iguais.",
+      "São 24 coisas, e valem duas ao mesmo tempo.",
+      "São 30 coisas, com o tempo contado.",
+      "São 30 coisas, e a que vale muda no meio."
+    ],
+    "ask": "Como o Theo fez pra achar todos?",
+    "options": [
+      {
+        "option": "Seguiu uma fileira de cada vez",
+        "heading": "",
+        "text": "Seguiu uma fileira de cada vez até o fim."
+      },
+      {
+        "option": "Falou o que tava procurando",
+        "heading": "",
+        "text": "Repetiu em voz alta o que procurava e não se perdeu."
+      },
+      {
+        "option": "Foi tocando no que via primeiro",
+        "heading": "",
+        "text": "Na próxima, pergunte antes de começar: “O que você tá procurando?”"
+      }
+    ],
+    "allowed": "Juntar muita coisa parecida e mostrar na hora o que ele já achou.",
+    "more": "Entram mais coisas parecidas, e a que vale muda.",
+    "make": "Ele escolhe o que vale procurar, e quem procura é você.",
+    "help": "Quando ele procura, no meio de um texto, só a parte que responde a pergunta."
+  },
+  "aviao": {
+    "skill": "freio",
+    "title": "Só quando for avião",
+    "titles": {
+      "janelas": "Só quando for avião",
+      "dino": "Só quando for dino",
+      "gato": "Só quando for gato",
+      "pecas": "Só quando for blocos",
+      "bola": "Só quando for futebol",
+      "espaco": "Só quando for foguete"
+    },
+    "description": "Toca quando passar o certo e segura a mão quando for outro.",
+    "rounds": 12,
+    "pair": false,
+    "levels": [
+      "Passa um de cada vez, bem devagar, e no começo tudo vale.",
+      "Passa um de cada vez, bem devagar.",
+      "Passa devagar, e quase tudo vale.",
+      "Passa um pouco mais rápido.",
+      "Passa rápido, e muita coisa confunde.",
+      "Passa rápido, e a regra troca uma vez.",
+      "Passa rápido, e a regra troca várias vezes.",
+      "Passa bem rápido, e a regra troca sem aviso."
+    ],
+    "ask": "O que o Theo fez quando passou o que não valia?",
+    "options": [
+      {
+        "option": "Esperou com a mão parada",
+        "heading": "",
+        "text": "Segurou a mão e só tocou na hora certa."
+      },
+      {
+        "option": "Tocou e percebeu logo depois",
+        "heading": "",
+        "text": "Percebeu sozinho que tinha ido rápido demais. É assim que começa."
+      },
+      {
+        "option": "Tocou em quase tudo",
+        "heading": "",
+        "text": "Na próxima, combine de falar “espera” baixinho quando passar o que não vale."
+      }
+    ],
+    "allowed": "Fazer passar uma coisa de cada vez, num tempo que ninguém adivinha.",
+    "more": "Passa um pouco mais rápido, e entra mais uma coisa que confunde.",
+    "make": "Ele escolhe o que vale e o que confunde. Quem segura a mão é você.",
+    "help": "Quando ele espera a vez de falar ou lê a pergunta até o fim."
+  },
+  "contrario": {
+    "skill": "freio",
+    "title": "Faz o contrário",
+    "titles": {
+      "janelas": "Faz o contrário",
+      "dino": "Faz o contrário",
+      "gato": "Faz o contrário",
+      "pecas": "Faz o contrário",
+      "bola": "Faz o contrário",
+      "espaco": "Faz o contrário"
+    },
+    "description": "O goleiro pula pra um lado. Ele precisa chutar pro outro.",
+    "rounds": 10,
+    "pair": false,
+    "levels": [
+      "O goleiro fica parado, e na primeira vez o jogo mostra o lado.",
+      "O goleiro fica parado, mostrando pra onde vai.",
+      "O goleiro avisa com tempo.",
+      "O goleiro pula mais rápido.",
+      "Às vezes vale ir pro mesmo lado.",
+      "O goleiro pula rápido, e às vezes vale ir pro mesmo lado.",
+      "O goleiro pula rápido, e a regra troca várias vezes.",
+      "O goleiro finge que vai pra um lado."
+    ],
+    "ask": "O que o Theo fez antes de escolher o lado?",
+    "options": [
+      {
+        "option": "Olhou primeiro e foi depois",
+        "heading": "",
+        "text": "Olhou primeiro e só depois escolheu o lado."
+      },
+      {
+        "option": "Foi pro mesmo lado e corrigiu",
+        "heading": "",
+        "text": "Foi pro mesmo lado, reparou e mudou na rodada seguinte."
+      },
+      {
+        "option": "Foi sem olhar",
+        "heading": "",
+        "text": "Na próxima, sugira que ele fale o lado em voz alta antes de tocar."
+      }
+    ],
+    "allowed": "Mostrar pra que lado ir e ver na hora se deu certo.",
+    "more": "O aviso vem um pouco mais rápido.",
+    "make": "Ele escolhe pra que lado vai o goleiro, e quem faz o contrário é você.",
+    "help": "Quando ele espera a vez de falar ou lê a pergunta até o fim."
+  },
+  "pousa": {
+    "skill": "persistir",
+    "title": "Pousa na pista",
+    "titles": {
+      "janelas": "Pousa na pista",
+      "dino": "Pousa na pista",
+      "gato": "Pousa na pista",
+      "pecas": "Pousa na pista",
+      "bola": "Pousa na pista",
+      "espaco": "Pousa na pista"
+    },
+    "description": "Cada tentativa deixa uma marca. Ele muda a força e tenta de novo.",
+    "rounds": 5,
+    "pair": false,
+    "levels": [
+      "O alvo é bem largo, e a primeira marca já vem pronta.",
+      "O alvo é bem largo.",
+      "O alvo é largo, e o jogo diz se faltou ou passou.",
+      "O alvo é menor, e as marcas ficam na tela.",
+      "O alvo é curto, e o vento muda.",
+      "O alvo é curto, e o vento é mais forte.",
+      "Ele acerta a força e a altura.",
+      "Ele acerta a força e a altura, com vento."
+    ],
+    "ask": "O que o Theo fez quando não chegou no alvo?",
+    "options": [
+      {
+        "option": "Mudou a força e tentou de novo",
+        "heading": "",
+        "text": "Olhou a marca, mudou a força e tentou outra vez."
+      },
+      {
+        "option": "Repetiu igual e depois mudou",
+        "heading": "",
+        "text": "Viu que repetir dava no mesmo e resolveu mudar."
+      },
+      {
+        "option": "Quis parar",
+        "heading": "",
+        "text": "Na próxima, mostre a última marca e pergunte só: “Faltou ou passou?”"
+      }
+    ],
+    "allowed": "Deixar a marca de cada tentativa, pra ele ver o que mudou de uma pra outra.",
+    "more": "O alvo fica um pouco mais curto.",
+    "make": "Ele escolhe o tamanho e o lugar do alvo. Quem tenta acertar é você.",
+    "help": "Quando a conta não dá certo e ele precisa achar o que mudar."
+  },
+  "torre": {
+    "skill": "persistir",
+    "title": "A torre mais alta",
+    "titles": {
+      "janelas": "A torre mais alta",
+      "dino": "A torre mais alta",
+      "gato": "A torre mais alta",
+      "pecas": "A torre mais alta",
+      "bola": "A torre mais alta",
+      "espaco": "A torre mais alta"
+    },
+    "description": "A torre cai, e ele descobre o que mudar.",
+    "rounds": 4,
+    "pair": false,
+    "levels": [
+      "A torre tem 2 blocos bem largos.",
+      "A torre tem 2 blocos.",
+      "A torre é baixa, e o jogo mostra o que entortou.",
+      "A torre é mais alta.",
+      "A torre é alta, e os blocos são contados.",
+      "A torre é alta, e a base é estreita.",
+      "A torre é alta, e cada bloco tem um peso.",
+      "Cada bloco tem um peso, e eles são contados."
+    ],
+    "ask": "O que o Theo fez quando a torre caiu?",
+    "options": [
+      {
+        "option": "Mudou um bloco de lugar",
+        "heading": "",
+        "text": "Viu onde entortou e mudou só aquele bloco."
+      },
+      {
+        "option": "Começou por um bloco maior",
+        "heading": "",
+        "text": "Pensou na base e começou de outro jeito."
+      },
+      {
+        "option": "Quis parar",
+        "heading": "",
+        "text": "Na próxima, mostre onde entortou e pergunte: “Qual bloco você trocaria?”"
+      }
+    ],
+    "allowed": "Ver onde a torre entortou e montar de novo na mesma hora.",
+    "more": "A torre precisa ficar um bloco mais alta.",
+    "make": "Ele escolhe os blocos e a altura. Quem monta é você.",
+    "help": "Quando a conta não dá certo e ele precisa achar o que mudar."
+  },
+  "caminho": {
+    "skill": "planejar",
+    "title": "Até o hangar",
+    "titles": {
+      "janelas": "Até o hangar",
+      "dino": "De volta pro ninho",
+      "gato": "A cama da Nina",
+      "pecas": "O caminho",
+      "bola": "O caminho",
+      "espaco": "O caminho"
+    },
+    "description": "Ele monta o caminho inteiro antes de sair.",
+    "rounds": 5,
+    "pair": false,
+    "levels": [
+      "São 2 passos, e o primeiro já vem.",
+      "São 2 passos.",
+      "O caminho é curto, e o primeiro passo já vem. (4 passos)",
+      "Tem três coisas atrapalhando o caminho. (7 passos)",
+      "O caminho é longo, e os comandos são contados.",
+      "O caminho é longo, com mais coisas atrapalhando e comandos contados.",
+      "Pra caber, ele precisa repetir comandos.",
+      "Ele repete comandos e passa num lugar antes de chegar."
+    ],
+    "ask": "O que o Theo fez antes de sair?",
+    "options": [
+      {
+        "option": "Montou o caminho inteiro",
+        "heading": "",
+        "text": "Pensou no caminho todo antes de sair."
+      },
+      {
+        "option": "Foi testando e consertou",
+        "heading": "",
+        "text": "Testou, viu onde parou e mudou só aquele passo."
+      },
+      {
+        "option": "Saiu sem olhar o caminho",
+        "heading": "",
+        "text": "Na próxima, sugira que ele faça o caminho com o dedo antes de montar."
+      }
+    ],
+    "allowed": "Montar o plano inteiro, ver ele acontecer e mudar só o passo que não funcionou.",
+    "more": "O caminho fica mais longo, com mais uma coisa no meio.",
+    "make": "Ele escolhe aonde chegar e o que atrapalha. Quem monta o caminho é você.",
+    "help": "Num trabalho com várias etapas, pra saber por onde começar."
+  },
+  "ordem": {
+    "skill": "planejar",
+    "title": "O que vem primeiro?",
+    "titles": {
+      "janelas": "O que vem primeiro?",
+      "dino": "O que vem primeiro?",
+      "gato": "O que vem primeiro?",
+      "pecas": "O que vem primeiro?",
+      "bola": "O que vem primeiro?",
+      "espaco": "O que vem primeiro?"
+    },
+    "description": "Ele põe as partes da viagem na ordem.",
+    "rounds": 4,
+    "pair": false,
+    "levels": [
+      "São 2 passos, e o primeiro já vem.",
+      "São 2 passos.",
+      "São 3 passos, e o primeiro já vem.",
+      "São 4 passos.",
+      "São 6 passos, e um deles não faz parte.",
+      "São 6 passos, e dois não fazem parte.",
+      "São 7 passos, e dois não fazem parte.",
+      "São 8 passos, e dois não fazem parte."
+    ],
+    "ask": "Como o Theo descobriu o que vem primeiro?",
+    "options": [
+      {
+        "option": "Contou a história do começo",
+        "heading": "",
+        "text": "Imaginou a história inteira e pôs cada parte no lugar."
+      },
+      {
+        "option": "Começou pelo que tinha certeza",
+        "heading": "",
+        "text": "Começou pelo que já sabia e encaixou o resto."
+      },
+      {
+        "option": "Foi experimentando",
+        "heading": "",
+        "text": "Na próxima, pergunte: “O que precisa estar pronto antes disso?”"
+      }
+    ],
+    "allowed": "Trocar as partes de lugar e ver a história acontecer na ordem que ele montou.",
+    "more": "Entra mais uma parte na história.",
+    "make": "Ele escolhe as partes de outra história e embaralha. Quem põe na ordem é você.",
+    "help": "Num trabalho com várias etapas, pra saber por onde começar."
+  },
+  "regra": {
+    "skill": "mudar",
+    "title": "A regra mudou!",
+    "titles": {
+      "janelas": "A regra mudou!",
+      "dino": "A regra mudou!",
+      "gato": "A regra mudou!",
+      "pecas": "A regra mudou!",
+      "bola": "A regra mudou!",
+      "espaco": "A regra mudou!"
+    },
+    "description": "Ele separa por cor. No meio do jogo, passa a ser por tamanho.",
+    "rounds": 8,
+    "pair": false,
+    "levels": [
+      "Separa por cor, e a primeira peça já vem no lugar.",
+      "Só separa por cor.",
+      "O jogo avisa antes de mudar a regra.",
+      "A regra muda uma vez, sem aviso.",
+      "A regra muda três vezes.",
+      "A regra muda três vezes, e entram mais peças.",
+      "São duas regras que se misturam.",
+      "São duas regras que se misturam, e elas mudam no meio."
+    ],
+    "ask": "O que o Theo fez quando a regra mudou?",
+    "options": [
+      {
+        "option": "Parou e olhou de novo",
+        "heading": "",
+        "text": "Parou, olhou de novo e seguiu pela regra nova."
+      },
+      {
+        "option": "Usou a regra antiga e corrigiu",
+        "heading": "",
+        "text": "Percebeu que a regra antiga não servia mais e trocou."
+      },
+      {
+        "option": "Ficou bravo",
+        "heading": "",
+        "text": "Na próxima, avise um pouco antes: “Daqui a pouco a regra muda, hein?”"
+      }
+    ],
+    "allowed": "Mudar a regra no meio do jogo, com as mesmas peças.",
+    "more": "A regra muda mais uma vez.",
+    "make": "Ele escolhe a regra e a hora de mudar. Quem separa é você.",
+    "help": "Quando o combinado muda de repente, ou a primeira ideia não resolve."
+  },
+  "fechou": {
+    "skill": "mudar",
+    "title": "O caminho fechou",
+    "titles": {
+      "janelas": "O caminho fechou",
+      "dino": "O caminho fechou",
+      "gato": "O caminho fechou",
+      "pecas": "O caminho fechou",
+      "bola": "O caminho fechou",
+      "espaco": "O caminho fechou"
+    },
+    "description": "Ele tinha um plano. Cai uma pedra, e ele muda no meio.",
+    "rounds": 5,
+    "pair": false,
+    "levels": [
+      "O desvio é de um passo só.",
+      "O jogo mostra por onde dá pra desviar.",
+      "O jogo avisa antes de fechar o caminho.",
+      "O caminho fecha uma vez, sem aviso.",
+      "O caminho fecha três vezes.",
+      "O caminho fecha três vezes, e os comandos são contados.",
+      "O caminho fecha três vezes, e o lugar de chegar também muda.",
+      "O lugar de chegar muda, e os comandos são contados."
+    ],
+    "ask": "O que o Theo fez quando o caminho fechou?",
+    "options": [
+      {
+        "option": "Procurou outro caminho",
+        "heading": "",
+        "text": "Olhou de onde tava e achou outro jeito de chegar."
+      },
+      {
+        "option": "Insistiu e depois mudou",
+        "heading": "",
+        "text": "Viu que por ali não dava e mudou o plano."
+      },
+      {
+        "option": "Ficou bravo",
+        "heading": "",
+        "text": "Na próxima, espere um pouquinho e pergunte só: “Por onde ainda dá?”"
+      }
+    ],
+    "allowed": "Fechar o caminho no meio da viagem, sem perder o que ele já andou.",
+    "more": "O caminho fecha em outro lugar.",
+    "make": "Ele escolhe onde o caminho fecha, e quem procura outro é você.",
+    "help": "Quando o combinado muda de repente, ou a primeira ideia não resolve."
+  },
+  "pista": {
+    "skill": "explicar",
+    "title": "Dá a pista",
+    "titles": {
+      "janelas": "Dá a pista",
+      "dino": "Dá a pista",
+      "gato": "Dá a pista",
+      "pecas": "Dá a pista",
+      "bola": "Dá a pista",
+      "espaco": "Dá a pista"
+    },
+    "description": "Ele vê o desenho e dá pistas. Você adivinha.",
+    "rounds": 4,
+    "pair": true,
+    "levels": [
+      "Pode apontar e imitar, e são só 2 desenhos pra escolher.",
+      "Pode apontar e imitar.",
+      "O desenho é simples, e só o nome é proibido.",
+      "Três palavras não valem.",
+      "O desenho tem mais detalhes, e só valem três pistas.",
+      "Cinco palavras não valem.",
+      "Cinco palavras não valem, e só valem três pistas.",
+      "Cinco palavras não valem, e só valem duas pistas."
+    ],
+    "ask": "Como o Theo deu as pistas?",
+    "options": [
+      {
+        "option": "Contou pra que serve",
+        "heading": "",
+        "text": "Pensou no que você já conhece e contou pra que serve."
+      },
+      {
+        "option": "Contou como é por fora",
+        "heading": "",
+        "text": "Falou da cor, do tamanho e do formato até você imaginar."
+      },
+      {
+        "option": "Apontou ou fez o gesto",
+        "heading": "",
+        "text": "Já achou um jeito de contar. Na próxima, pergunte: “E pra que serve?”"
+      }
+    ],
+    "allowed": "Mostrar o desenho só pra quem conta e esconder de quem adivinha.",
+    "more": "Entra um desenho com mais detalhes.",
+    "make": "Ele escolhe o desenho e as palavras que não valem. Quem dá a pista é você.",
+    "help": "Quando a professora pergunta “como você pensou?” ou quando ele precisa contar onde dói."
+  },
+  "igual": {
+    "skill": "explicar",
+    "title": "Monta igual ao meu",
+    "titles": {
+      "janelas": "Monta igual ao meu",
+      "dino": "Monta igual ao meu",
+      "gato": "Monta igual ao meu",
+      "pecas": "Monta igual ao meu",
+      "bola": "Monta igual ao meu",
+      "espaco": "Monta igual ao meu"
+    },
+    "description": "Ele descreve o que vê. Você monta sem olhar.",
+    "rounds": 3,
+    "pair": true,
+    "levels": [
+      "São 2 desenhos, e pode apontar.",
+      "São 2 desenhos num quadro pequeno.",
+      "São 3 desenhos num quadro pequeno.",
+      "São 5 desenhos.",
+      "São 7 desenhos, e só valem cinco frases.",
+      "São 7 desenhos, e alguns ficam virados.",
+      "São 9 desenhos, e só valem cinco frases.",
+      "São 9 desenhos, alguns virados, e só valem cinco frases."
+    ],
+    "ask": "Como o Theo explicou onde fica cada coisa?",
+    "options": [
+      {
+        "option": "Falou o lugar certinho",
+        "heading": "",
+        "text": "Disse “em cima”, “do lado” e “no meio”, e você conseguiu montar."
+      },
+      {
+        "option": "Começou por um canto e seguiu",
+        "heading": "",
+        "text": "Explicou numa ordem, e ficou fácil de acompanhar."
+      },
+      {
+        "option": "Falou “aqui” e “ali”",
+        "heading": "",
+        "text": "Na próxima, pergunte: “Aqui onde? Perto de quê?”"
+      }
+    ],
+    "allowed": "Esconder um quadro do outro e mostrar os dois lado a lado no fim.",
+    "more": "Entra mais um desenho no quadro.",
+    "make": "Ele inventa um quadro novo, esconde de você e explica.",
+    "help": "Quando a professora pergunta “como você pensou?” ou quando ele precisa contar onde dói."
+  },
+  "secreta": {
+    "skill": "pensar",
+    "title": "A regra secreta",
+    "titles": {
+      "janelas": "A regra secreta",
+      "dino": "A regra secreta",
+      "gato": "A regra secreta",
+      "pecas": "A regra secreta",
+      "bola": "A regra secreta",
+      "espaco": "A regra secreta"
+    },
+    "description": "Tem uma regra escondida. Ele testa até descobrir.",
+    "rounds": 4,
+    "pair": false,
+    "levels": [
+      "A regra é a cor, e a primeira peça já vem no lugar.",
+      "A regra é a cor.",
+      "A regra é fácil de ver, como a cor.",
+      "A regra não aparece de cara.",
+      "São duas regras juntas.",
+      "São duas regras juntas, com mais peças que confundem.",
+      "Ele diz a regra antes de testar.",
+      "Ele diz a regra antes de testar, e são duas juntas."
+    ],
+    "ask": "Como o Theo descobriu a regra?",
+    "options": [
+      {
+        "option": "Testou uma ideia de cada vez",
+        "heading": "",
+        "text": "Testou uma ideia de cada vez e foi eliminando."
+      },
+      {
+        "option": "Comparou quem entrou com quem voltou",
+        "heading": "",
+        "text": "Olhou quem entrou e quem voltou até achar o que combinava."
+      },
+      {
+        "option": "Pediu a resposta",
+        "heading": "",
+        "text": "Na próxima, pergunte: “O que esses dois têm de igual?”"
+      }
+    ],
+    "allowed": "Testar um palpite, ver na hora se combina e tentar outro.",
+    "more": "A regra muda, e agora demora um pouco mais pra aparecer.",
+    "make": "Ele escolhe a regra secreta, e quem descobre é você.",
+    "help": "Num problema de matemática, quando ninguém disse qual conta fazer."
+  },
+  "agora": {
+    "skill": "pensar",
+    "title": "Qual vem agora?",
+    "titles": {
+      "janelas": "Qual vem agora?",
+      "dino": "Qual vem agora?",
+      "gato": "Qual vem agora?",
+      "pecas": "Qual vem agora?",
+      "bola": "Qual vem agora?",
+      "espaco": "Qual vem agora?"
+    },
+    "description": "Ele descobre o que se repete e continua.",
+    "rounds": 6,
+    "pair": false,
+    "levels": [
+      "Dois desenhos se revezam, numa fila curtinha.",
+      "Dois desenhos se revezam, e ele escolhe entre 2.",
+      "Dois desenhos se revezam.",
+      "Um desenho aparece duas vezes seguidas.",
+      "São três desenhos na mesma fila.",
+      "Falta um desenho no meio da fila.",
+      "A fila cresce a cada volta.",
+      "Duas filas se misturam."
+    ],
+    "ask": "Como o Theo descobriu o que vem agora?",
+    "options": [
+      {
+        "option": "Falou a fila em voz alta",
+        "heading": "",
+        "text": "Falou a fila em voz alta, ouviu a repetição e descobriu o próximo."
+      },
+      {
+        "option": "Achou o pedaço que se repete",
+        "heading": "",
+        "text": "Achou o pedaço que se repete e continuou dali."
+      },
+      {
+        "option": "Foi no chute",
+        "heading": "",
+        "text": "Na próxima, leiam a fila juntos, em voz alta, desde o começo."
+      }
+    ],
+    "allowed": "Ver a fila inteira e testar um palpite por vez.",
+    "more": "O pedaço que se repete fica maior.",
+    "make": "Ele monta a fila, e quem descobre o próximo é você.",
+    "help": "Num problema de matemática, quando ninguém disse qual conta fazer."
+  },
+  "historia": {
+    "skill": "sentir",
+    "title": "O voo atrasou",
+    "titles": {
+      "janelas": "O voo atrasou",
+      "dino": "O ninho do Tito",
+      "gato": "A corrida da Nina",
+      "pecas": "A história",
+      "bola": "A história",
+      "espaco": "A história"
+    },
+    "description": "Ele escolhe o que o personagem faz e vê no que dá.",
+    "rounds": 3,
+    "pair": false,
+    "levels": [
+      "A história diz o que o personagem sente e mostra duas saídas.",
+      "Ele escolhe entre três saídas e vê no que dá.",
+      "Ele diz o que o personagem sente e inventa a saída."
+    ],
+    "ask": "E o Theo, falou dele enquanto falava da Nina?",
+    "options": [
+      {
+        "option": "Contou uma coisa parecida",
+        "heading": "A história abriu a conversa",
+        "text": "Deu nome pro que sente e pensou antes de agir."
+      },
+      {
+        "option": "Ficou só na história",
+        "heading": "Ele treinou com a história",
+        "text": "Viu o que acontece depois de cada escolha. Falar dele pode vir outro dia."
+      },
+      {
+        "option": "Hoje não quis conversar",
+        "heading": "Tudo bem ficar por aqui",
+        "text": "Ele jogou e escolheu. A conversa pode esperar."
+      }
+    ],
+    "allowed": "Testar uma escolha, ver o que acontece e escolher de novo, sem ninguém se machucar.",
+    "more": "Pergunte só isso: “E o que te ajudou naquele dia?” Outra hora, tem mais uma história da Nina.",
+    "make": "Ele inventa o que a Nina faz e o que acontece depois. Quem joga é você.",
+    "help": "em “esperar”, “Quando ele precisar esperar e a paciência acabar.”; em “perder”, “Quando ele perder de verdade e chegar em casa com raiva.”; em “medo do novo”, “Quando ele for pra um lugar novo e der um frio na barriga.”"
+  },
+  "quanto": {
+    "skill": "sentir",
+    "title": "Eu e você",
+    "titles": {
+      "janelas": "Eu e você",
+      "dino": "Eu e você",
+      "gato": "Eu e você",
+      "pecas": "Eu e você",
+      "bola": "Eu e você",
+      "espaco": "Eu e você"
+    },
+    "description": "Cada um marca o quanto ficaria bravo. Depois vocês comparam.",
+    "rounds": 5,
+    "pair": true,
+    "levels": ["São 3 carinhas.", "São 5 carinhas.", "São 5 carinhas, e ele conta por quê."],
+    "ask": "E aí, vocês marcaram igual ou diferente?",
+    "options": [
+      {
+        "option": "Diferente, e a gente conversou",
+        "heading": "Vocês se ouviram",
+        "text": "Contou o quanto ficaria bravo e ouviu que você sente de outro jeito."
+      },
+      {
+        "option": "Igual, e a gente conversou",
+        "heading": "Vocês se ouviram",
+        "text": "Deu nome pro que sente e viu que você sente parecido."
+      },
+      {
+        "option": "Ele não quis contar por quê",
+        "heading": "Tudo bem ficar por aqui",
+        "text": "Ele marcou o que sente. Isso já é um jeito de contar."
+      }
+    ],
+    "allowed": "Cada um marcar sem ver a resposta do outro e depois olhar as duas juntas.",
+    "more": "Entra outra situação, do dia a dia de quem tem a idade dele.",
+    "make": "Ele fala uma situação em voz alta, e vocês dois marcam.",
+    "help": "Quando alguma coisa chatear ele, pra conseguir dizer “tô muito bravo”."
+  }
+}

@@ -5,6 +5,7 @@ import { bibliotecasFinanceiras } from '@sistemazero/member-shell/server/bibliot
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { CursoView } from '@/components/familia/aprender/cursos/curso-view'
+import { CourseTools } from '@/components/familia/course-tools/profiles'
 import { entradaCurso } from '@/lib/entrada-curso'
 import { cursoHref, FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { readCurso } from '@/server/aprender-curso'
@@ -53,7 +54,15 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
     )
   }
   if (read.kind === 'mudou') redirect(cursoHref(read.slug))
-  if (read.kind === 'previa') return <CourseContentPreview course={read.course} />
+  if (read.kind === 'previa')
+    return (
+      <>
+        {read.course.courseTools && (
+          <CourseTools config={read.course.courseTools} slug={read.course.slug} preview />
+        )}
+        <CourseContentPreview course={read.course} />
+      </>
+    )
   const bibliotecas = read.data.parents ? bibliotecasFinanceiras('familia', read.data.course) : null
   const viewer = bibliotecas ? (await getSession())?.id : null
   return (

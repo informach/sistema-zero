@@ -34,6 +34,7 @@ import {
   activityGuardianDemos,
   adultCourseHomeIdeas,
   adultCourseNextSteps,
+  adultCourseTools,
   adultJourneyGrants,
   adultJourneyReached,
   adultProfiles,
@@ -288,6 +289,11 @@ const DELETE_STEPS: Step[] = [
     where: (a) => eq(adultCourseNextSteps.accountId, a),
   },
   // A ideia para casa do adulto (Mesa da família, lote 4, 16/12/2026): só a conta adulta.
+  {
+    key: 'adult_course_tools',
+    table: adultCourseTools,
+    where: (a) => eq(adultCourseTools.accountId, a),
+  },
   {
     key: 'adult_course_home_ideas',
     table: adultCourseHomeIdeas,

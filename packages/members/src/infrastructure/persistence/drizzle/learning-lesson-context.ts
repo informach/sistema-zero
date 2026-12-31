@@ -35,6 +35,7 @@ async function readLessonCourse(
       origin: courses.origin,
       modality: courses.modality,
       status: courses.status,
+      courseTools: courses.courseTools,
     })
     .from(lessons)
     .innerJoin(courses, eq(courses.id, lessons.courseId))
@@ -59,6 +60,7 @@ export async function lockLessonCourse(
       origin: courses.origin,
       modality: courses.modality,
       status: courses.status,
+      courseTools: courses.courseTools,
     })
     .from(courses)
     .where(eq(courses.id, reference.id))

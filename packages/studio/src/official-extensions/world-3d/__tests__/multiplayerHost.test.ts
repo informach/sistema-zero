@@ -11,7 +11,6 @@ import {
   WORLD_3D_MULTIPLAYER_VARIANTS,
   world3DMultiplayerRuntimeFor,
   world3DMultiplayerRuntimeForVariant,
-  world3DMultiplayerRuntimeWithoutSceneFor,
 } from '../multiplayerRuntime'
 import { WORLD_3D_MULTIPLAYER_MARKERS, world3DRuntime, world3DRuntimeForVariant } from '../runtime'
 import type {
@@ -152,13 +151,7 @@ describe('Mundo 3D · bytes do motor individual', () => {
     expect(world3DMultiplayerRuntimeFor(world3DRuntime)).toBe(
       world3DMultiplayerRuntimeForVariant(''),
     )
-    // O Pro continua com a tabela de antes: só a variante sem o cenário (MP-44).
-    expect(world3DMultiplayerRuntimeWithoutSceneFor(world3DRuntime)).toBeNull()
-    expect(
-      world3DMultiplayerRuntimeWithoutSceneFor(
-        world3DRuntimeForVariant(WORLD_3D_WITHOUT_SCENE_VARIANT),
-      ),
-    ).toBe(world3DMultiplayerRuntimeForVariant(WORLD_3D_WITHOUT_SCENE_VARIANT))
+    // O Pro usa a mesma troca desde 31/12/2026 (MP-44: o cenário do Molda no Mundo 3D do Pro).
     expect(
       world3DMultiplayerRuntimeFor(
         world3DRuntimeForVariant(`${WORLD_3D_WITHOUT_SCENE_VARIANT}+investigar`),

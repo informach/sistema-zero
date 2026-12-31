@@ -152,7 +152,9 @@ test('team preview opens Pro in a profile of the staff account, matching the fre
         studioAccess: true,
         tools: staffTools,
       }),
-    ).toEqual({ allowed: true })
+    ).toEqual(
+      role === 'staff' ? { allowed: true } : { allowed: false, code: 'STUDIO_PRO_TIER_REQUIRED' },
+    )
 })
 
 test('the account session never opens Pro, not even for the team', () => {

@@ -66,16 +66,15 @@
     "world-3d": {
       "qualified": [
         {
+          "variant": "completo",
+          "sha256": "fa87aeba6f8daf5434789733dc15f36a74fc757b82911b16df2afb0a6a5f7521"
+        },
+        {
           "variant": "sem-cenario-molda",
           "sha256": "629ec4568b9b44896d59b7a3836daf0d16ad6195417e9dae78ae917422b54390"
         }
       ],
-      "scene": [
-        {
-          "variant": "completo",
-          "sha256": "fa87aeba6f8daf5434789733dc15f36a74fc757b82911b16df2afb0a6a5f7521"
-        }
-      ]
+      "scene": []
     }
   },
   "sdk": [

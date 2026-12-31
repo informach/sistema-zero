@@ -6,7 +6,7 @@ import type {
   SubjectFinancialFactsResult,
   SubjectFinancialFactsTarget,
 } from '@sistemazero/core/subject-financial-facts'
-import { eq } from 'drizzle-orm'
+import { eq, inArray } from 'drizzle-orm'
 import type { Database } from './db'
 import {
   readLearnerCreationIntent,
@@ -18,7 +18,7 @@ import {
   readLearnerProfileRegistrationFacts,
   readLearningAccountLifecycleFacts,
 } from './learning-event-lifecycle-facts'
-import { profiles } from './schema'
+import { familyAccounts, profileCreationIntents, profiles } from './schema'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 /** Falha interna neutra; cada finalidade publica seu próprio erro seguro. */
@@ -27,16 +27,72 @@ export class SubjectFinancialFactsUnavailableError extends Error {
     super('Fatos financeiros do sujeito indisponíveis.')
   }
 }
+
+/** Uma leitura por conjunto, sempre dentro da transação e do prazo da coorte. */
+export async function readCohortSources(
+  tx: Tx,
+  targets: readonly SubjectFinancialFactsTarget[],
+  beforeSql: () => Promise<void>,
+) {
+  const ids = [
+    ...new Set(
+      targets.flatMap(({ identity }) =>
+        identity.kind === 'learner_profile' ? [identity.profileId] : [],
+      ),
+    ),
+  ]
+  const adults = [
+    ...new Set(
+      targets.flatMap(({ identity }) =>
+        identity.kind === 'adult_account' ? [identity.accountId] : [],
+      ),
+    ),
+  ]
+  if (adults.length) await beforeSql()
+  const accounts = await readLearningAccountLifecycleFacts(tx, adults)
+  if (ids.length) await beforeSql()
+  const lives = await readLearnerProfileLifecycleFacts(tx, ids)
+  if (ids.length) await beforeSql()
+  const registrations = await readLearnerProfileRegistrationFacts(tx, ids)
+  if (ids.length) await beforeSql()
+  const origins = ids.length
+    ? await tx
+        .select({
+          profileId: profiles.id,
+          familyId: profiles.familyId,
+          creator: profileCreationIntents.userId,
+          family: {
+            familyId: familyAccounts.id,
+            state: familyAccounts.state,
+            legacyAccountId: familyAccounts.legacyOwnerUserId,
+          },
+        })
+        .from(profiles)
+        .leftJoin(profileCreationIntents, eq(profileCreationIntents.profileId, profiles.id))
+        .leftJoin(familyAccounts, eq(familyAccounts.id, profiles.familyId))
+        .where(inArray(profiles.id, ids))
+    : []
+  return {
+    accounts: new Map(accounts.map((row) => [row.accountId, row])),
+    lives: new Map(lives.map((row) => [row.profileId, row])),
+    registrations: new Map(registrations.map((row) => [row.profileId, row])),
+    origins: new Map(origins.map((row) => [row.profileId, row])),
+  }
+}
+
 /** Projeção literal extraída do Pensa; sem sessão, participação ou licença remota. */
 export async function readSubjectFinancialFactsOn(
   tx: Tx,
   target: SubjectFinancialFactsTarget,
   beforeSql: () => Promise<void>,
+  sources?: Awaited<ReturnType<typeof readCohortSources>>,
 ): Promise<SubjectFinancialFactsResult> {
   const { identity, generationCreatedAt } = target
-  await beforeSql()
+  if (!sources) await beforeSql()
   if (identity.kind === 'adult_account') {
-    const [account] = await readLearningAccountLifecycleFacts(tx, [identity.accountId])
+    const account = sources
+      ? sources.accounts.get(identity.accountId)
+      : (await readLearningAccountLifecycleFacts(tx, [identity.accountId]))[0]
     if (!account) return { state: 'not_current', reason: 'absent' }
     if (account.createdAt !== generationCreatedAt)
       return { state: 'not_current', reason: 'generation_changed' }
@@ -50,7 +106,9 @@ export async function readSubjectFinancialFactsOn(
       financialOrigin: { state: 'known', kind: 'adult_self', accountId: identity.accountId },
     }
   }
-  const [record] = await readLearnerProfileLifecycleFacts(tx, [identity.profileId]),
+  const record = sources
+      ? sources.lives.get(identity.profileId)
+      : (await readLearnerProfileLifecycleFacts(tx, [identity.profileId]))[0],
     profile = record?.profile
   if (!profile) return { state: 'not_current', reason: 'absent' }
   const actualIdentity = LearnerStorageIdentitySchema.parse({
@@ -63,11 +121,17 @@ export async function readSubjectFinancialFactsOn(
     return { state: 'not_current', reason: 'origin_changed' }
   if (profile.createdAt !== generationCreatedAt)
     return { state: 'not_current', reason: 'generation_changed' }
-  const intent = await readLearnerCreationIntent(tx, identity.profileId, beforeSql)
-  if (intent && intent.creator !== profile.creatorAccountSnapshotId)
+  const origin = sources?.origins.get(identity.profileId)
+  if (sources && !origin) throw new SubjectFinancialFactsUnavailableError()
+  const creator = sources
+    ? origin?.creator
+    : (await readLearnerCreationIntent(tx, identity.profileId, beforeSql))?.creator
+  if (creator != null && creator !== profile.creatorAccountSnapshotId)
     throw new SubjectFinancialFactsUnavailableError()
-  await beforeSql()
-  const [registration] = await readLearnerProfileRegistrationFacts(tx, [identity.profileId])
+  if (!sources) await beforeSql()
+  const registration = sources
+    ? sources.registrations.get(identity.profileId)
+    : (await readLearnerProfileRegistrationFacts(tx, [identity.profileId]))[0]
   if (!registration) throw new SubjectFinancialFactsUnavailableError()
   const lifecycle = {
     kind: 'learner_profile' as const,
@@ -88,14 +152,20 @@ export async function readSubjectFinancialFactsOn(
       lifecycle,
       financialOrigin: { state: 'unqualified', reason: 'registration_unproven' },
     }
-  await beforeSql()
-  const [metadata] = await tx
-    .select({ familyId: profiles.familyId })
-    .from(profiles)
-    .where(eq(profiles.id, identity.profileId))
-    .limit(1)
+  if (!sources) await beforeSql()
+  const metadata = sources
+    ? origin
+    : (
+        await tx
+          .select({ familyId: profiles.familyId })
+          .from(profiles)
+          .where(eq(profiles.id, identity.profileId))
+          .limit(1)
+      )[0]
   if (!metadata) throw new SubjectFinancialFactsUnavailableError()
-  const family = await readLearnerFamilyOrigin(tx, metadata.familyId, beforeSql)
+  const family = sources
+    ? origin?.family
+    : await readLearnerFamilyOrigin(tx, metadata.familyId, beforeSql)
   if (metadata.familyId && !family) throw new SubjectFinancialFactsUnavailableError()
   if (family)
     return {

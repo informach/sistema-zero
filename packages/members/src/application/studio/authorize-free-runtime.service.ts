@@ -4,6 +4,7 @@ import {
   StudioFreeRuntimeDecisionSchema,
   type StudioFreeRuntimeRequest,
 } from '@sistemazero/core/studio/runtime-authorization'
+import { STUDIO_UNRELEASED_EXTENSION_IDS } from '@sistemazero/core/studio/unreleased-extensions'
 import { hasStudioLanguageAchievement } from '@sistemazero/studio/course-language-access'
 import { pythonCourseUnlockIssue } from '@sistemazero/studio/python-course-unlocks'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
@@ -14,6 +15,14 @@ import {
 } from '../../domain/studio/free-python-curriculum'
 import type { StudioRuntimePolicy } from '../../domain/studio/runtime-policy'
 import type { FreeStudioAccessService, FreeStudioActor } from './free-studio-access.service'
+
+function availableExtensions(actor: FreeStudioActor, extensions: readonly { id: string }[]) {
+  return extensions
+    .map(({ id }) => id)
+    .filter(
+      (id) => actor.studioGrant !== 'family-admin' || !STUDIO_UNRELEASED_EXTENSION_IDS.includes(id),
+    )
+}
 
 export class AuthorizeFreeRuntimeService {
   constructor(
@@ -35,7 +44,7 @@ export class AuthorizeFreeRuntimeService {
       if (release?.manifest.programmingLanguage !== 'python') continue
       const curriculum = freePythonCurriculum(
         policy.blockIds,
-        release.manifest.extensions.map(({ id }) => id),
+        availableExtensions(actor, release.manifest.extensions),
         reward.blocks,
       )
       policy.blockIds = curriculum.blockIds
@@ -94,7 +103,7 @@ export class AuthorizeFreeRuntimeService {
       throw new AccessDeniedError('O ambiente Python não pertence ao catálogo aprovado.')
     const curriculum = freePythonCurriculum(
       approval.blockIds,
-      release.manifest.extensions.map(({ id }) => id),
+      availableExtensions(actor, release.manifest.extensions),
       reward.blocks,
     )
     if (!hasPythonCourseAccess(reward.blocks))

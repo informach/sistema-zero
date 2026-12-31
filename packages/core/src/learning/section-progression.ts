@@ -666,17 +666,18 @@ export function sectionCompletionIssues(
       const content = block.content
       if (content.kind === 'interactive') {
         // A cena traz a própria sessão; o jogo pronto traz os alvos encontrados
-        // (evidência de participação, não prova antitrapaça). HTML livre ainda
+        // (evidência de participação, não prova antitrapaça). HTML sem coleta ainda
         // exige uma pergunta corrigida pelo servidor. O jogo da Faísca é conferido no servidor
         // rodada a rodada (a solução fica na revisão).
         const atividadeObservavel =
           isInteractiveBlock(content) &&
-          (content.activity.type === 'experimentation' ||
+          ((content.activity.type === 'html' && Boolean(content.collects?.length)) ||
+            content.activity.type === 'experimentation' ||
             content.activity.type === 'project-play' ||
             content.activity.type === 'faisca-game')
         if (!isInteractiveBlock(content) || (!atividadeObservavel && !content.checkpoint))
           add(
-            'Use uma exploração nativa ou jogo pronto com objetivo observável, ou uma resposta corrigida no servidor.',
+            'Use uma exploração nativa ou jogo pronto com objetivo observável, uma atividade que recolhe informações ou uma resposta corrigida no servidor.',
           )
       } else if (content.kind === 'video') {
         // A porcentagem assistida é evidência própria do vídeo e pode ser combinada com arquivos.

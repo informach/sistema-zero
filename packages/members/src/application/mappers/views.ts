@@ -808,6 +808,7 @@ export interface ModuleOutlineView {
 }
 
 export interface CourseDetailView {
+  courseTools?: import('@sistemazero/core/course-tools').CourseToolView | null
   accessReason?: CourseAccessReason
   id: string
   milestones?: CourseMilestonesView
@@ -894,6 +895,7 @@ export function toCourseDetailViewWithAccess(
 ): CourseDetailView {
   return {
     id: course.id,
+
     deliverable: resolveDeliverable(course),
     situations: resolveSituations(course),
     slug: course.slug,

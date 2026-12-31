@@ -9099,3 +9099,7 @@ A rota de marcas aceita `restored` (a criança tira a criação da caixa "Tirei 
 `calculateSectionProgress` (`domain/learning/section-progress-calculation.ts`) monta `steps` junto com as pendências:
 o vídeo, as atividades e os objetivos na ordem dos blocos, e o envio por último, uma vez só. O passo feito
 continua na lista com `done: true`. Cobertura: `tests/integration/section-objectives.test.ts` ("o caminho da parte…").
+
+## Ferramentas de curso na Família
+
+A configuração courseTools viaja com o curso. A tabela adult_course_tools guarda só a ficha privada por conta e curso. CourseToolService confere o adulto, o acesso e as chaves declaradas no bloco publicado. Use o repositório com contexto de aprendizagem e trava da conta e curso. O mapa antigo só sobrepõe a leitura da primeira ficha. Nunca transfira fichas nem grave desempenho. Preserve jogos por versão e a cobertura de exclusão.

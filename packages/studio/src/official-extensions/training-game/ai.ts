@@ -1,3 +1,4 @@
+import { TRAINING_METHODS } from './catalog'
 /**
  * Contexto do Jogo de Treino para o painel de IA e o Zappy (vai cru no prompt quando a extensão
  * está instalada). Enxuto: a API é um método por bloco.
@@ -31,6 +32,10 @@ SZTreino.jogo({
 - Artes: 'pronta:<id>' são as prontas da extensão; outro nome é um desenho do projeto (Pinta).
 - Mecânicas: tocar, digitar, vf (verdadeiro ou falso), sequencia, ordenar, caixas, reta, montar,
   caminho, historia. Peças: grupos, quadroDez, reta, numero e as outras da paleta.
+- Peças com resposta própria na regra, uma família de cada vez. Não precisam do bloco certa.
+${TRAINING_METHODS.filter((entry) => entry.family === 'pieces' && entry.method !== 'mostrar')
+  .map((entry) => entry.method + ' · ' + entry.message + ' · ' + entry.tooltip)
+  .join('\n')}
 - Errar nunca tira pontos. Não use cronômetro, ranking ou competição se a criança não pedir.
 - Ao ajudar, faça perguntas que levem a criança a montar a regra; não monte a regra por ela.
 `

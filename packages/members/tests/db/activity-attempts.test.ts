@@ -1108,6 +1108,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
     const attempt = attemptOf(
       (await start(kid, otherLicense, otherHome.id, other.activity.revision.id)).body,
     )
+    const execution = () => h.libraryRepo.revisionExecution(other.activity.revision.id)
+    expect(await execution()).toEqual({ blocksExecution: null })
+    expect(await h.libraryRepo.revisionExecution(randomUUID())).toBeNull()
     await h.libraryRepo.withdraw(h.author, {
       requestId: randomUUID(),
       revisionId: other.activity.revision.id,
@@ -1116,6 +1119,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
       impact: 'Retirada sintética de segurança para a prova da P1-11.',
       replacementRevisionId: null,
     })
+    expect(await execution()).toEqual({ blocksExecution: true })
     const blocked = await get(kid, attempt.id)
     expect(blocked.status).toBe(410)
     const [row] = await h.db

@@ -1,6 +1,5 @@
 import type { LearnerToolsView } from '@sistemazero/core/creator-tools'
 import { hasTool } from '@sistemazero/member-shell/lib/learner-tools'
-import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { hasStudioLanguageAchievement } from '@sistemazero/studio/course-language-access'
 
 interface StudioProSession {
@@ -31,7 +30,7 @@ export type StudioProAccessDecision =
  * `parent` ler gamificação nem o Studio, seja qual for o papel. A prévia da equipe acontece num
  * perfil da PRÓPRIA conta, a mesma regra do Members (`resolveKidsStaffPreviewActor`), que já a
  * entrega ao `/estudio` livre. Recusá-la aqui fazia o `/estudio` oferecer um Pro que esta rota
- * devolvia para a lista. A prévia só vale com papel de equipe na sessão.
+ * devolvia para a lista. A prévia de staging é exclusiva do papel staff.
  */
 export function resolveStudioProAccess({
   session,
@@ -54,8 +53,7 @@ export function resolveStudioProAccess({
   // Defesa em profundidade: o catálogo da equipe vem do Members só para a equipe; nunca o aceite
   // de outro papel.
   const staff = tools.catalog === 'all'
-  if (staff && !isPrivilegedRole(session.role))
-    return { allowed: false, code: 'STUDIO_PRO_TIER_REQUIRED' }
+  if (staff && session.role !== 'staff') return { allowed: false, code: 'STUDIO_PRO_TIER_REQUIRED' }
   if (!hasTool(tools, 'studio') || !hasTool(tools, 'pro')) {
     return { allowed: false, code: 'STUDIO_PRO_TIER_REQUIRED' }
   }

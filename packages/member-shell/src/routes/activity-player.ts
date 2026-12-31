@@ -92,6 +92,7 @@ type Params<T> = { params: Promise<T> }
 const sheetSchema = z.object({
   activityId: IdentityUuidSchema,
   libraryId: IdentityUuidSchema,
+  libraryAccess: LearnerLibraryAccessSchema.nullable().optional(),
   revisionId: IdentityUuidSchema,
   number: z.number(),
   current: z.boolean(),
@@ -675,7 +676,7 @@ export function createActivityPlayerRoutes(deps: {
             for (let attempt = 0; attempt < 2; attempt++) {
               if (attempt) {
                 if (deadline - performance.now() < 1200) break
-                await delay(150, undefined, { signal: request.signal })
+                await delay(350, undefined, { signal: request.signal })
               }
               const remaining = () => Math.floor(deadline - performance.now())
               request.signal.throwIfAborted()
@@ -687,7 +688,7 @@ export function createActivityPlayerRoutes(deps: {
                   method: 'GET',
                   signal: request.signal,
                   timeoutMs: Math.min(5500, budget),
-                  ...(variantId ? { query: { variantId } } : {}),
+                  query: { withAccess: 'true', ...(variantId ? { variantId } : {}) },
                 },
               )
               if (result.status === 503 && !result.retryAfter && !attempt) continue
@@ -700,6 +701,12 @@ export function createActivityPlayerRoutes(deps: {
               )
                 return UNAVAILABLE()
               request.signal.throwIfAborted()
+              const { libraryAccess, libraryId } = parsed.data
+              if (libraryAccess !== undefined) {
+                if (libraryAccess && libraryAccess.libraryId !== libraryId) return UNAVAILABLE()
+                return reply(parsed.data)
+              }
+              // Compatibilidade com versões do Members que ainda devolvem só a revisão.
               const accessBudget = remaining()
               if (accessBudget <= 0) break
               const access = await deps.gateway(

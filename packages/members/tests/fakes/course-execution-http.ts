@@ -3,6 +3,7 @@
  * pelo buildApp; isto não qualifica origem financeira, concorrência SQL ou autoridade Auth.
  * Essas fronteiras usam os testes SQL próprios e o probe Auth/Members real da E6/E7.
  */
+import { releaseView } from '@sistemazero/core/course-tools'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { LearningOwnReadReceiptSchema } from '@sistemazero/core/learning-identity'
 import type { LearningCourseRequest } from '../../src/application/learning/learning-course-authorization'
@@ -160,9 +161,22 @@ export function createCourseExecutionHttpFixture(input: {
             (audience && course.audience !== audience)
           )
             throw new CourseNotFoundError()
+          const { courseTools, ...detail } = course
           return {
             viewMode: 'content_preview',
-            ...course,
+            ...detail,
+            ...(courseTools?.enabled.length
+              ? {
+                  courseTools: releaseView(
+                    courseTools,
+                    [],
+                    new Set(),
+                    courseTools.enabled,
+                    false,
+                    null,
+                  ),
+                }
+              : {}),
             access: { accessType: 'staff_preview', expiresAt: null },
             modules: await courses.findOutline(course.id, { publishedOnly: true }),
             progress: null,

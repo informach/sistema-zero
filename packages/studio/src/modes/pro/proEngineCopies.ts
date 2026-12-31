@@ -172,10 +172,11 @@ async function multiplayerRuntimeFor(
   if (engineId === 'game-3d-advanced')
     return (await import('../../official-extensions/game-3d-advanced/multiplayerRuntime'))
       .gameKit3DMultiplayerRuntimeWithoutSceneFor
-  // O Mundo 3D do Pro (MP-44) entra sem o cenário: a foto do mundo do Pro não leva o carregador do
-  // cenário (a tabela continua a de antes; o Clássico abre as duas variantes desde a MP-38).
+  // O Mundo 3D do Pro (MP-44) abre as duas variantes desde 31/12/2026, como o Clássico desde a
+  // MP-38: com o cenário do Molda, a foto do mundo e o jogo da partida vão ao compilador (a árvore do
+  // Pro com o carregador do cenário e os materiais do cenário), e o mapa leva o chão do cenário.
   return (await import('../../official-extensions/world-3d/multiplayerRuntime'))
-    .world3DMultiplayerRuntimeWithoutSceneFor
+    .world3DMultiplayerRuntimeFor
 }
 
 async function currentProMultiplayerEngineCopies(

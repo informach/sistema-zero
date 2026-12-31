@@ -438,8 +438,12 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   Segredo próprio `MP_WORLD_MAP_SECRET` (+ `MP_WORLD_MAP_RUNTIME_URL`); sem os dois, o Mundo 3D é
   recusado. Desenho: `docs/qa/multiplayer/mundo3d-online-studio-runtime.md`. Desde a MP-44
   (29/12/2026) o Mundo 3D do Pro também: o documento é a árvore do Pro montada pela execução leve
-  sem DOM (o mesmo `buildWorld3dCaptureDocument`); o que ela não monta (biblioteca além do `three`,
-  região do Pinta, cenário) volta com a dica `pro-host`, sem chamar o runtime.
+  sem DOM (o mesmo `buildWorld3dCaptureDocument`). Desde 31/12/2026, o que ela não monta (biblioteca
+  além do `three`) vai como a árvore do Pro da foto (`proBuild`, texto) e o runtime a compila com o
+  Vite antes da foto: a assinatura cobre o texto mandado, o pedido espera até
+  `WORLD3D_PRO_MAP_TIMEOUT_MS` (145 s) e a preparação até 160 s; o Vite que recusa o código da
+  criança volta como `WORLD_BUILD` (dica `world`). Só a região do Pinta volta com `pro-host`, sem
+  chamar o runtime.
 - **Regras na memória só com sala (revisão da 6.4).** O resolvedor só RESERVA o espaço
   (`RoomOriginHold`); o `RoomService.create` confirma depois da transação (também na repetição
   idempotente) e solta em qualquer outro desfecho. Nada sai para dar lugar a outra origem: sem

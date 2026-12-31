@@ -363,6 +363,10 @@ async function planProjection(
   // (`materializeProAssets` com `legacyRuntime`, o mesmo `buildAssetsRuntime` da prévia). Com
   // região do Pinta ou cenário do Molda, o projeto vai ao compilador.
   const assets = projection.project.assets ?? []
+  // MP-44 (31/12/2026): o cenário do Molda (o carregador, os arquivos do cenário e a colisão) só
+  // sai do compilador; a execução leve não o monta.
+  if (world && assets.some((asset) => asset.kind === 'scene3d'))
+    return { kind: 'hosted' as const, reason: 'o cenário do Molda vai ao compilador' }
   if (world && assets.length && projection.project.proMeta?.origin) {
     const { hasRegionalPintaReference } = await import('../../core/pintaRegionalReference')
     if (!assets.some(hasRegionalPintaReference) && !assets.some((a) => a.kind === 'scene3d')) {
@@ -396,7 +400,10 @@ async function planProjection(
   })
 }
 
-/** Monta a árvore projetada: no navegador quando dá, senão pelo compilador do servidor do editor. */
+/**
+ * Monta a árvore projetada: no navegador quando dá, senão pelo compilador do servidor do editor.
+ * Na página que não roda a execução leve (`hostedOnly`, a da sala), sempre pelo compilador.
+ */
 async function buildTree(
   projection: Pick<ProMultiplayerProjection, 'engineId' | 'project' | 'enginePath' | 'sdkPath'> & {
     readonly loader?: string
@@ -405,14 +412,26 @@ async function buildTree(
   runtime: StudioProRuntimeAdapter | null | undefined,
   signal?: AbortSignal,
 ): Promise<ProMultiplayerGame> {
-  const plan = await planProjection(projection, runtime?.limits)
-  signal?.throwIfAborted()
-  if (plan.kind === 'light') {
-    if (plan.html.length > STUDIO_PRO_BUILD_LIMITS.maxOutputChars)
-      throw new ProMultiplayerRefusal('pro-build', 'O documento da partida ficou grande demais.')
-    return { kind: 'document', html: plan.html, revision: projection.revision }
+  if (!runtime?.hostedOnly) {
+    const plan = await planProjection(projection, runtime?.limits)
+    signal?.throwIfAborted()
+    if (plan.kind === 'light') {
+      if (plan.html.length > STUDIO_PRO_BUILD_LIMITS.maxOutputChars)
+        throw new ProMultiplayerRefusal('pro-build', 'O documento da partida ficou grande demais.')
+      return { kind: 'document', html: plan.html, revision: projection.revision }
+    }
+    if (!runtime) throw new ProMultiplayerRefusal('pro-host', plan.reason)
+    return buildOnRuntime(projection, runtime, signal)
   }
-  if (!runtime) throw new ProMultiplayerRefusal('pro-host', plan.reason)
+  return buildOnRuntime(projection, runtime, signal)
+}
+
+/** A árvore projetada pelo compilador do servidor (artefato ou documento). */
+async function buildOnRuntime(
+  projection: Pick<ProMultiplayerProjection, 'project'> & { readonly revision: string },
+  runtime: StudioProRuntimeAdapter,
+  signal?: AbortSignal,
+): Promise<ProMultiplayerGame> {
   let result: Awaited<ReturnType<StudioProRuntimeAdapter['build']>>
   try {
     result = await runtime.build({ project: projection.project, signal })
@@ -469,17 +488,53 @@ export const PRO_WORLD_CAPTURE_SDK = `(function () {
 `
 
 /**
+ * O módulo dos scripts da foto na árvore do compilador (MP-44, 31/12/2026). Fica fora de `sz-ext`
+ * (as cópias da plataforma) e é do tamanho dos scripts da foto.
+ */
+export const PRO_WORLD_CAPTURE_PATH = 'src/converted/sz-world-photo.js'
+
+/**
+ * O index.html da foto para o compilador: o módulo dos scripts da foto logo DEPOIS do módulo da
+ * cópia do motor (os módulos rodam na ordem do documento; o Vite os junta na mesma ordem).
+ */
+function withCaptureModuleAfterEngine(index: string, enginePath: string): string {
+  const engineEnd = (node: HtmlNode): number | null => {
+    if (
+      'tagName' in node &&
+      node.tagName === 'script' &&
+      (attr(node, 'type') ?? '').trim().toLowerCase() === 'module'
+    ) {
+      const src = attr(node, 'src')
+      if (src !== null && localPath(src) === enginePath)
+        return node.sourceCodeLocation?.endOffset ?? null
+    }
+    if ('childNodes' in node)
+      for (const child of node.childNodes) {
+        const found = engineEnd(child)
+        if (found !== null) return found
+      }
+    return null
+  }
+  const end = engineEnd(parseHtml(index, { sourceCodeLocationInfo: true }))
+  if (end === null)
+    throw new ProMultiplayerRefusal('pro-page', 'O index.html não carrega a cópia do motor.')
+  return `${index.slice(0, end)}\n<script type="module" src="/${PRO_WORLD_CAPTURE_PATH}"></script>${index.slice(end)}`
+}
+
+/**
  * A árvore da FOTO do mundo do Mundo 3D do Pro (MP-44, 29/12/2026): a cópia do Multiplayer com o
- * `mp` local sem partida e, para o compilador do servidor (`inEngine`), os scripts confiáveis da
- * foto no FIM do módulo da cópia do motor (o `SZWorld3D` já existe e o código da criança ainda não
- * rodou: o script.js é adiado depois dos módulos). Na execução leve a cópia do motor fica intacta e
- * os scripts entram em texto logo depois do módulo dela (`afterEngine`). Nunca gravada; a árvore
- * da criança não muda.
+ * `mp` local sem partida. Na execução leve a cópia do motor fica intacta e os scripts entram em
+ * texto logo depois do módulo dela (`afterEngine`). Para o compilador do servidor (`hosted`), os
+ * scripts confiáveis vão num módulo próprio (`PRO_WORLD_CAPTURE_PATH`) logo depois do módulo da
+ * cópia do motor, que também fica intacta (31/12/2026: com os scripts no fim dela, a cópia deixava de
+ * ser a da plataforma e passava do teto de 256 mil caracteres do autor no compilador). O
+ * `SZWorld3D` já existe quando eles rodam e o código da criança ainda não rodou (o script.js é
+ * adiado depois dos módulos). Nunca gravada; a árvore da criança não muda.
  */
 export async function projectProWorldCaptureTree(
   project: Project,
   trustedScripts: readonly string[],
-  options: ProMultiplayerInspectionOptions & { readonly inEngine?: boolean } = {},
+  options: ProMultiplayerInspectionOptions & { readonly hosted?: boolean } = {},
 ): Promise<{
   readonly project: Project
   readonly enginePath: string
@@ -501,10 +556,25 @@ export async function projectProWorldCaptureTree(
   if (copy === null) throw new ProMultiplayerRefusal('pro', 'O projeto não tem a cópia do motor.')
   const page = await proMultiplayerPageProblem(project.tree, 'world-3d', enginePath, sdkPath)
   if (page !== null) throw new ProMultiplayerRefusal('pro-page', page)
+  const index = fileText(project.tree, 'index.html')
+  if (options.hosted && (index === null || project.tree[PRO_WORLD_CAPTURE_PATH]))
+    throw new ProMultiplayerRefusal(
+      'pro-page',
+      `O projeto já usa o caminho ${PRO_WORLD_CAPTURE_PATH}.`,
+    )
   const tree: ProjectTree = {
     ...project.tree,
-    ...(options.inEngine
-      ? { [enginePath]: { kind: 'file', content: `${copy}\n;${trustedScripts.join('\n;')}\n` } }
+    ...(options.hosted && index !== null
+      ? {
+          'index.html': {
+            kind: 'file',
+            content: withCaptureModuleAfterEngine(index, enginePath),
+          },
+          [PRO_WORLD_CAPTURE_PATH]: {
+            kind: 'file',
+            content: `${trustedScripts.join('\n;')}\n`,
+          },
+        }
       : {}),
     [sdkPath]: { kind: 'file', content: PRO_WORLD_CAPTURE_SDK },
   }
@@ -520,8 +590,8 @@ export async function projectProWorldCaptureTree(
 /**
  * O documento (ou o artefato) da foto do mundo do Pro, pelo mesmo caminho do jogo da partida:
  * a execução leve no navegador ou no servidor (o `three` oficial, os scripts da foto em texto
- * depois do módulo do motor), senão o compilador do editor (os scripts no fim da cópia do motor).
- * Um build por foto (os scripts confiáveis levam o token dela).
+ * depois do módulo do motor), senão o compilador do editor (os scripts num módulo logo depois do
+ * módulo da cópia do motor). Um build por foto (os scripts confiáveis levam o token dela).
  */
 export async function buildProWorldCapture(
   project: Project,
@@ -543,9 +613,9 @@ export async function buildProWorldCapture(
     return { kind: 'document', html: plan.html, revision: light.revision }
   }
   if (!runtime) throw new ProMultiplayerRefusal('pro-host', plan.reason)
-  const hosted = await projectProWorldCaptureTree(project, trustedScripts, { inEngine: true })
+  const hosted = await projectProWorldCaptureTree(project, trustedScripts, { hosted: true })
   signal?.throwIfAborted()
-  return buildTree({ ...hosted, engineId: 'world-3d' }, runtime, signal)
+  return buildOnRuntime(hosted, runtime, signal)
 }
 
 /** O nome do quadro de UMA participação: os dados validados do início da partida. */

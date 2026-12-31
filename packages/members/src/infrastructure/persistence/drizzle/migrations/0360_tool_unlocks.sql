@@ -1,0 +1,1 @@
+ALTER TABLE "members"."adult_course_tools" ADD COLUMN "unlocked" jsonb DEFAULT '[]'::jsonb NOT NULL;
