@@ -112,16 +112,127 @@ async function catalogo(token: string) {
     }
   return { cursos, libs }
 }
-test('conferir o catálogo e as contas fictícias', async () => {
+function diagnostico(r: any) {
+  const s = String(r.dados?.error?.message ?? r.dados?.message ?? '')
+  return {
+    status: r.status,
+    codigo: seg(codigoDoErro(r.dados, r.status)),
+    tipos: [
+      'sessão própria',
+      'regular',
+      'equipe autorizada',
+      'administração',
+      'token interno',
+      'permissão insuficiente',
+      'conta inativa',
+      'sem permissão',
+      'obrigatór',
+      'não autorizado',
+      'bloqueada',
+      'direitos',
+      'negado',
+      'próprio',
+      'perfil',
+      'acesso',
+      'suporte',
+    ].filter((x) => s.toLowerCase().includes(x)),
+  }
+}
+const base = '/members/admin/access-rights/'
+test('concessão individual com prazo para as contas de teste', async () => {
   try {
     const contas = await identidades()
-    const admin = contas[0]!.token
-    await catalogo(admin)
-    for (const { esperado } of contas) {
-      const st = await api(admin, '/members/admin/access-rights/profiles/' + esperado[0]!.profileId)
-      registrar('leitura', { status: st.status, grants: st.dados?.grants?.length })
+    const adm = contas[0]!
+    confere(adm.admin && contas.every((a) => a.ok && a.mesmo))
+    const admin = adm.token
+    const { cursos, libs } = await catalogo(admin)
+    const endsAt = new Date(Date.now() + 30 * 86400000).toISOString()
+    const fim = endsAt.slice(0, 10)
+    for (const a of contas) {
+      for (const area of areas) {
+        const slug = area + '-realizador'
+        const curso = cursos.find((i) => i.slug === slug && i.status === 'published')
+        confere(curso && uuid(curso.id))
+        const ficha = await api(admin, '/members/admin/courses/' + curso.id)
+        const detalhe = ficha.dados?.course ?? ficha.dados
+        registrar('ficha', {
+          status: ficha.status,
+          slug: detalhe?.slug === slug,
+          origem: seg(detalhe?.origin),
+          destino: seg(detalhe?.destination),
+          aud: seg(detalhe?.audience),
+        })
+        const r = await borda(
+          c,
+          'POST',
+          '/members/admin/entitlements',
+          { mode: 'course', userId: a.conta.userId, courseRef: slug, expiresAt: endsAt },
+          admin,
+        )
+        registrar('matrícula', {
+          equipe: a.equipe,
+          area,
+          ...diagnostico(r),
+          quantidade: r.dados?.granted?.length,
+          fim,
+        })
+        const v = await api(a.token, '/members/courses/' + slug + '?audience=adult')
+        registrar('sala', { equipe: a.equipe, area, ...diagnostico(v) })
+      }
+    }
+    for (const a of contas) {
+      for (const child of a.esperado) {
+        const st = await api(admin, base + 'profiles/' + child.profileId)
+        registrar('estado', {
+          equipe: a.equipe,
+          ...diagnostico(st),
+          correto: st.dados?.profileId === child.profileId,
+        })
+        if (st.status !== 200 || st.dados?.profileId !== child.profileId) continue
+        for (const area of areas)
+          for (const nivel of niveis) {
+            const lib = libs.find(
+              (l) =>
+                l.slug === area + '-realizador-' + nivel && (l.status ?? l.state) === 'published',
+            )
+            confere(lib && uuid(lib.id))
+            if (
+              st.dados.grants.some(
+                (g: any) => g.resource?.libraryId === lib.id && g.status === 'active',
+              )
+            )
+              continue
+            const r = await borda(
+              c,
+              'POST',
+              base + 'manual-grants',
+              {
+                operationId: crypto.randomUUID(),
+                profileId: child.profileId,
+                resource: {
+                  kind: 'activity_library',
+                  libraryId: lib.id,
+                  catalogAudience: 'family',
+                },
+                actions: ['read', 'start', 'continue', 'execute', 'edit', 'mediate'],
+                endsAt,
+                reason:
+                  'Staging — conferência do Family em conta fictícia, Digitação e Oficina de Ideias.',
+              },
+              admin,
+            )
+            registrar('biblioteca liberada', {
+              area,
+              nivel,
+              equipe: a.equipe,
+              ...diagnostico(r),
+              fim,
+            })
+            if (r.status !== 200 && r.status !== 201) throw Error()
+          }
+      }
     }
   } catch {
-    throw Error('A verificação de staging não terminou')
+    throw Error('Verificar o resultado da concessão de teste')
   }
 })
