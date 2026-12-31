@@ -7712,7 +7712,7 @@
       "clipe": "video-a5-montar",
       "aula": 5,
       "titulo": "Um jogo com a cara dele",
-      "duracaoEstimadaS": 267,
+      "duracaoEstimadaS": 293,
       "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
       "objetos": ["controle"],
@@ -8111,13 +8111,37 @@
           "detalhe": "Júlio e Dedé conversam no sofá. O tablet já está de lado."
         },
         {
-          "ancora": "Começa pelo mais simples.",
+          "ancora": "É por isso que é tão legal você mesmo criar um jogo pro seu filho.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "É por isso que é tão legal você mesmo criar um jogo pro seu filho.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os três jogos do Júlio, um por vez: o avião, o robô e a Nina."
+        },
+        {
+          "ancora": "Montando peça por peça, como o Júlio fez, dá pra inventar de tudo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Começa pelo mais simples.",
+          "ancora": "Montando peça por peça, como o Júlio fez, dá pra inventar de tudo.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio à noite, encaixando os blocos no tablet."
+        },
+        {
+          "ancora": "Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
           "detalhe": "Tela real da página do curso. Aproximar da ferramenta, que fica em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo."
@@ -8135,25 +8159,25 @@
           "detalhe": "Tela real da ferramenta. As três perguntas, uma por vez, e o jogo pronto no fim."
         },
         {
-          "ancora": "Aí você faz como o Júlio e monta peça por peça.",
+          "ancora": "Se você gostar dessa ideia de criar jogo, aí sim.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Aí você faz como o Júlio e monta peça por peça.",
+          "ancora": "Se você gostar dessa ideia de criar jogo, aí sim.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio à noite, encaixando os blocos no tablet. Depois, ele e o Dedé jogando um pronto no sofá."
+          "detalhe": "Júlio e o Dedé jogando um jogo pronto no sofá. Depois, Júlio na mesa, com os blocos no tablet."
         },
         {
-          "ancora": "E, se não quiser montar nenhum, tá tudo certo.",
+          "ancora": "E, se não quiser montar nenhum, tá tudo certo também.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E, se não quiser montar nenhum, tá tudo certo.",
+          "ancora": "E, se não quiser montar nenhum, tá tudo certo também.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
           "detalhe": "Helena fala com o responsável, com leveza."
@@ -8303,20 +8327,28 @@
           "linha": 24
         },
         {
+          "funcao": "Impasse",
+          "texto": "Dá pra inventar de tudo?",
+          "arte": "blocos",
+          "foco": "Helena",
+          "ancora": "Montando peça por peça, como o Júlio fez, dá pra inventar de tudo.",
+          "linha": 26
+        },
+        {
           "funcao": "Passo a passo",
           "texto": "Por onde eu começo?",
           "arte": "busca",
           "foco": "Helena",
-          "ancora": "Começa pelo mais simples.",
-          "linha": 25
+          "ancora": "Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas.",
+          "linha": 27
         },
         {
-          "funcao": "Impasse",
-          "texto": "E se eu quiser inventar o meu?",
-          "arte": "blocos",
+          "funcao": "Explicação",
+          "texto": "E depois, se eu gostar?",
+          "arte": "jogar",
           "foco": "Helena",
-          "ancora": "Aí você faz como o Júlio e monta peça por peça.",
-          "linha": 27
+          "ancora": "Se você gostar dessa ideia de criar jogo, aí sim.",
+          "linha": 29
         },
         {
           "funcao": "Aplicação",
@@ -8324,7 +8356,7 @@
           "arte": "jogar",
           "foco": "Dedé",
           "ancora": "Na primeira vez, vocês jogam juntos.",
-          "linha": 29
+          "linha": 31
         },
         {
           "funcao": "Fechamento",
@@ -8332,11 +8364,11 @@
           "arte": "estrela",
           "foco": "Helena",
           "ancora": "Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.",
-          "linha": 32
+          "linha": 34
         }
       ],
       "origem": "docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/transformando-o-vilao-em-aliado-aula-5.roteiro.md",
-      "hashFala": "ae2c321c9ec27a0495f42134ad03f0890fe9c17894bf1a47fb21bc9e6d77ea03",
+      "hashFala": "3bd69851840458fa103edb35a8557e77ef85f408da903096e3f3eb3e42074884",
       "locutor": "helena",
       "direcao": "Retomar o bolo e voltar a Helena. Encerrar no convite à prática."
     },

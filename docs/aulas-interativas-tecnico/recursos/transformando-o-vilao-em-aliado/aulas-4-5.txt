@@ -310,12 +310,15 @@ j@p E o que te ajudou naquele dia?|Júlio sentado ao lado do Dedé, olhando para
 d@p Contar pra você.|Dedé encosta no ombro do pai. Tela real da cena em que a Nina conta o que sentiu.
 >Explicação|O jogo resolve a raiva?|coracao|Helena
 w@m O jogo não resolve a raiva de ninguém, e nem é pra isso. Só que, às vezes, é mais fácil falar da Nina do que falar da gente. E, falando dela, o Dedé falou dele.|Júlio e Dedé conversam no sofá. O tablet já está de lado.
+p@m É por isso que é tão legal você mesmo criar um jogo pro seu filho. O jogo nasce do que ele adora, do que ele precisa exercitar e até do que aconteceu com ele naquela semana. Fica do jeitinho dele.|Os três jogos do Júlio, um por vez: o avião, o robô e a Nina.
+>Impasse|Dá pra inventar de tudo?|blocos|Helena
+i@m Montando peça por peça, como o Júlio fez, dá pra inventar de tudo. Só que, pra fazer desse jeito, você precisa aprender a mexer, e isso leva um tempinho.|Júlio à noite, encaixando os blocos no tablet.
 >Passo a passo|Por onde eu começo?|busca|Helena
-i@m Começa pelo mais simples. Na página do curso, em cima das aulas, tem o “Criar um jogo”.|Tela real da página do curso. Aproximar da ferramenta, que fica em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo.
+i@m Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas. É o “Criar um jogo”.|Tela real da página do curso. Aproximar da ferramenta, que fica em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo.
 i@m Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje. E o jogo sai pronto. Não precisa aprender a montar nada.|Tela real da ferramenta. As três perguntas, uma por vez, e o jogo pronto no fim.
->Impasse|E se eu quiser inventar o meu?|blocos|Helena
-i@m Aí você faz como o Júlio e monta peça por peça. Dá pra inventar tudo, só que você precisa aprender a mexer, e isso leva um tempinho. Deixa pra depois que vocês jogarem uns prontos.|Júlio à noite, encaixando os blocos no tablet. Depois, ele e o Dedé jogando um pronto no sofá.
-w@m E, se não quiser montar nenhum, tá tudo certo. Escolher um jogo que já existe ajuda do mesmo jeito.|Helena fala com o responsável, com leveza.
+>Explicação|E depois, se eu gostar?|jogar|Helena
+w@m Se você gostar dessa ideia de criar jogo, aí sim. Depois você se dedica um pouquinho mais e aprende a montar com os blocos, igual o Júlio.|Júlio e o Dedé jogando um jogo pronto no sofá. Depois, Júlio na mesa, com os blocos no tablet.
+w@m E, se não quiser montar nenhum, tá tudo certo também. Escolher um jogo que já existe ajuda do mesmo jeito.|Helena fala com o responsável, com leveza.
 >Aplicação|Agora é a vez dele|jogar|Dedé
 i@m Na primeira vez, vocês jogam juntos. Depois, ele joga sozinho e você acompanha de longe, como a gente viu com o trem.|Júlio e Dedé no sofá. Depois, Júlio de longe.
 d@p Pai, agora eu vou fazer um pra você! E vai ser bem difícil!|Dedé abraça o tablet, com cara de quem já teve uma ideia.

@@ -41,7 +41,7 @@ for n in range(1,11):
     assert edition['pausaEntrePartes']['alvoDeEdicaoSegundos']==3
     marks=[m for c in cs for m in c['marcos']]
     assert not any(c['transicoes'] for c in cs)
-    assert len(marks)==[13,14,27,30,42,29,32,29,30,27][n-1] and marks[-1]['funcao']=='Fechamento'
+    assert len(marks)==[13,14,27,30,43,29,32,29,30,27][n-1] and marks[-1]['funcao']=='Fechamento'
     assert all(mark['texto'] and 'segundos' not in mark and 'tipo' not in mark for mark in marks)
     assert not re.search('(?:Transição|Faixa) “',story+script)
     assert len(cs)==(2 if n<=2 else 4 if n==5 else 3)
@@ -184,7 +184,7 @@ for n in range(1,11):
         assert all(x in practice['activity']['html'] for x in ['Criar um jogo','Tentar de cabeça','Quero ver o quadro'])
         # O quarto vídeo completa o terceiro jeito. Montar um jogo é um convite, e escolher um pronto vale do mesmo jeito.
         montar=baixos[3]
-        assert all(x in montar for x in ['continua sendo o terceiro jeito','se você quiser','existem lugares em que você mesmo monta o jogo','começa pelo mais simples','na página do curso, em cima das aulas, tem o criar um jogo','três perguntas','monta peça por peça','isso leva um tempinho','escolher um jogo que já existe ajuda do mesmo jeito','o jogo não resolve a raiva','na primeira vez, vocês jogam juntos'])
+        assert all(x in montar for x in ['continua sendo o terceiro jeito','se você quiser','existem lugares em que você mesmo monta o jogo','fica do jeitinho dele','eu deixei uma ferramenta na página do curso, em cima das aulas. é o criar um jogo','três perguntas','montando peça por peça','isso leva um tempinho','aprende a montar com os blocos','escolher um jogo que já existe ajuda do mesmo jeito','o jogo não resolve a raiva','na primeira vez, vocês jogam juntos'])
         assert not re.search(r'\b(papel|estúdio|família|plataformas?|código|programar)\b',montar)
         # A marca do lugar em que o adulto monta o jogo só aparece aqui.
         assert [any(mark['arte']=='familia-logo' for mark in c['marcos']) for c in cs]==[False,False,False,True]

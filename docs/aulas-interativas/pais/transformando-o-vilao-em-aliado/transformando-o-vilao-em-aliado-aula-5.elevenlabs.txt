@@ -256,13 +256,17 @@
 
 [warmly] O jogo não resolve a raiva de ninguém, e nem é pra isso. Só que, às vezes, é mais fácil falar da Nina do que falar da gente. E, falando dela, o Dedé falou dele.
 
-[interested, animated voice] Começa pelo mais simples. Na página do curso, em cima das aulas, tem o Criar um jogo.
+[pleased, lively voice] É por isso que é tão legal você mesmo criar um jogo pro seu filho. O jogo nasce do que ele adora, do que ele precisa exercitar e até do que aconteceu com ele naquela semana. Fica do jeitinho dele.
+
+[interested, animated voice] Montando peça por peça, como o Júlio fez, dá pra inventar de tudo. Só que, pra fazer desse jeito, você precisa aprender a mexer, e isso leva um tempinho.
+
+[interested, animated voice] Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas. É o Criar um jogo.
 
 [interested, animated voice] Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje. E o jogo sai pronto. Não precisa aprender a montar nada.
 
-[interested, animated voice] Aí você faz como o Júlio e monta peça por peça. Dá pra inventar tudo, só que você precisa aprender a mexer, e isso leva um tempinho. Deixa pra depois que vocês jogarem uns prontos.
+[warmly] Se você gostar dessa ideia de criar jogo, aí sim. Depois você se dedica um pouquinho mais e aprende a montar com os blocos, igual o Júlio.
 
-[warmly] E, se não quiser montar nenhum, tá tudo certo. Escolher um jogo que já existe ajuda do mesmo jeito.
+[warmly] E, se não quiser montar nenhum, tá tudo certo também. Escolher um jogo que já existe ajuda do mesmo jeito.
 
 [interested, animated voice] Na primeira vez, vocês jogam juntos. Depois, ele joga sozinho e você acompanha de longe, como a gente viu com o trem.
 

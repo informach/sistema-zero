@@ -1228,7 +1228,7 @@ E dá pra ir um pouquinho além, se você quiser. Esse jogo que orienta pode ter
 
 ### Parte 4 de 4 · Vídeo 4 · Um jogo com a cara dele
 
-Cerca de 4 min
+Cerca de 5 min
 
 #### Esse avião é meu!
 
@@ -1292,17 +1292,23 @@ Dedé diz “Contar pra você.”
 
 O jogo não resolve a raiva de ninguém, e nem é pra isso. Só que, às vezes, é mais fácil falar da Nina do que falar da gente. E, falando dela, o Dedé falou dele.
 
+É por isso que é tão legal você mesmo criar um jogo pro seu filho. O jogo nasce do que ele adora, do que ele precisa exercitar e até do que aconteceu com ele naquela semana. Fica do jeitinho dele.
+
+#### Dá pra inventar de tudo?
+
+Montando peça por peça, como o Júlio fez, dá pra inventar de tudo. Só que, pra fazer desse jeito, você precisa aprender a mexer, e isso leva um tempinho.
+
 #### Por onde eu começo?
 
-Começa pelo mais simples. Na página do curso, em cima das aulas, tem o “Criar um jogo”.
+Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas. É o “Criar um jogo”.
 
 Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje. E o jogo sai pronto. Não precisa aprender a montar nada.
 
-#### E se eu quiser inventar o meu?
+#### E depois, se eu gostar?
 
-Aí você faz como o Júlio e monta peça por peça. Dá pra inventar tudo, só que você precisa aprender a mexer, e isso leva um tempinho. Deixa pra depois que vocês jogarem uns prontos.
+Se você gostar dessa ideia de criar jogo, aí sim. Depois você se dedica um pouquinho mais e aprende a montar com os blocos, igual o Júlio.
 
-E, se não quiser montar nenhum, tá tudo certo. Escolher um jogo que já existe ajuda do mesmo jeito.
+E, se não quiser montar nenhum, tá tudo certo também. Escolher um jogo que já existe ajuda do mesmo jeito.
 
 #### Agora é a vez dele
 

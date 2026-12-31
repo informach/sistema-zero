@@ -3448,7 +3448,7 @@
     "n": 5,
     "title": "Montar um jogo na sua casa",
     "curto": "Montar na sua casa",
-    "lead": "Comece pelo mais simples. Você responde três perguntas, e o jogo sai pronto.",
+    "lead": "Pra começar, você responde três perguntas, e o jogo sai pronto.",
     "blocos": [
       {
         "t": "dica",
@@ -3478,8 +3478,8 @@
       },
       {
         "t": "dica",
-        "titulo": "E se eu quiser inventar o meu?",
-        "texto": "Aí você monta peça por peça, como o Júlio. Dá pra inventar tudo, só que precisa aprender a mexer. Deixe pra depois que vocês jogarem uns prontos.",
+        "titulo": "E se eu gostar da ideia?",
+        "texto": "Aí você se dedica um pouquinho mais e aprende a montar peça por peça, como o Júlio. Assim dá pra inventar de tudo.",
         "icone": "blocos"
       },
       {
