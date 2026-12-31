@@ -9316,3 +9316,13 @@ export const familyTrials = members.table('family_trials', {
   startedAt: timestamp('started_at', { withTimezone: true }),
   endsAt: timestamp('ends_at', { withTimezone: true }),
 })
+
+// Limites por conta e por família. Não armazenar a aula, o tema ou dados dos alunos.
+export const familyTrialContacts = members.table('family_trial_contacts', {
+  subject: text('subject').primaryKey(),
+  invitedAt: timestamp('invited_at', { withTimezone: true }),
+  remindedAt: timestamp('reminded_at', { withTimezone: true }),
+  silenceUntil: timestamp('silence_until', { withTimezone: true }),
+  muted: boolean('muted').notNull().default(false),
+  activatedAt: timestamp('activated_at', { withTimezone: true }),
+})

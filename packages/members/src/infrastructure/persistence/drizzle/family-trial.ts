@@ -4,6 +4,7 @@ import {
   type FamilyTrialService,
   TRIAL_MS,
   trialLicense,
+  trialSourceId,
 } from '../../../domain/access-rights/family-trial'
 import { stableAccessId } from '../../../domain/access-rights/stable-id'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
@@ -15,6 +16,7 @@ import { lockAccessOperations, lockSource } from './access-source-ledger'
 import { paidFamilyPackageUntilOn } from './adult-family-package'
 import type { Database } from './db'
 import { readActiveEntitlements } from './entitlement.repository'
+import { trialContacts, usedTrialBenefit } from './family-trial-contacts'
 import { allocateProfileInSource, lockProfileAllocation } from './profile-allocation-state'
 import { familyTrials } from './schema'
 
@@ -39,7 +41,27 @@ export function createFamilyTrial(
       scope.accountId !== actor.userId
     )
       throw new AccessDeniedError()
-    if (!scope.family) return hidden
+    if (!scope.family) {
+      if (action === 'activate' || action === 'remind') return hidden
+      return db.transaction(async (tx) => {
+        const contact = await trialContacts(tx, actor.userId, actor.sessionId, null, action)
+        const now = clock()
+        if (
+          !isCurrentFamilyCommerceProof(scope, start, now) ||
+          now.getTime() >= Date.parse(proof.validUntil) ||
+          Date.parse(proof.checkedAt) > now.getTime()
+        )
+          throw new LearningIdentityUnavailableError()
+        if (contact.used) return hidden
+        await contact.preference(now)
+        return {
+          state: 'available' as const,
+          prepare: true,
+          invite: await contact.claim(now, 'invite'),
+          muted: action === 'resume' ? false : action === 'mute' || contact.muted,
+        }
+      })
+    }
     const { familyId, profileIds, legacyAccountIds } = scope.family
     const selection = await authority.selectionScope(actor.userId, familyId, profileIds)
     if (
@@ -68,6 +90,7 @@ export function createFamilyTrial(
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`trial:${familyId}`},0))`,
         )
+      const contact = await trialContacts(tx, actor.userId, actor.sessionId, familyId, action)
       const [prior] = await tx
         .select()
         .from(familyTrials)
@@ -82,17 +105,35 @@ export function createFamilyTrial(
           return hidden
       }
       const now = current()
-      if (prior?.endsAt)
-        return prior.startedAt && prior.endsAt > now
-          ? {
-              state: 'active' as const,
-              startedAt: prior.startedAt.toISOString(),
-              endsAt: prior.endsAt.toISOString(),
-            }
-          : { state: 'expired' as const }
-      if (action === 'read') return { state: 'available' as const, invite: !prior }
+      await contact.preference(now)
+      const muted = action === 'resume' ? false : action === 'mute' || contact.muted
+      if (prior?.endsAt) {
+        if (!prior.startedAt || prior.endsAt <= now) return { state: 'expired' as const }
+        const reminder =
+          action === 'remind' &&
+          prior.endsAt.getTime() - now.getTime() <= 48 * 3600000 &&
+          (await usedTrialBenefit(tx, actor.userId, prior.startedAt, prior.endsAt)) &&
+          (await contact.claim(now, 'remind', prior.shownAt))
+        current()
+        return {
+          state: 'active' as const,
+          startedAt: prior.startedAt.toISOString(),
+          endsAt: prior.endsAt.toISOString(),
+          sourceId: trialSourceId(familyId),
+          ...(muted ? { muted: true } : {}),
+          ...(reminder ? { reminder: true } : {}),
+        }
+      }
+      if (contact.used) return hidden
+      if (action !== 'activate') {
+        const invite = await contact.claim(now, 'invite', prior?.shownAt)
+        if (action === 'show' && invite)
+          await tx.insert(familyTrials).values({ familyId, shownAt: now })
+        current()
+        return { state: 'available' as const, invite, ...(muted ? { muted: true } : {}) }
+      }
       if (!prior) await tx.insert(familyTrials).values({ familyId, shownAt: now })
-      if (action === 'show') return { state: 'available' as const, invite: !prior }
+      await contact.activate(now)
       // A família nova precisa da primeira vaga antes de admitir a criança.
       const license = trialLicense(familyId, Math.max(1, profileIds.length), now)
       const allocations = [...profileIds].sort().map((profileId) => ({
@@ -118,6 +159,7 @@ export function createFamilyTrial(
       current()
       return {
         state: 'active' as const,
+        sourceId: trialSourceId(familyId),
         startedAt: now.toISOString(),
         endsAt: endsAt.toISOString(),
       }
