@@ -2,7 +2,13 @@ import type { ToolCommand, ToolState } from '@sistemazero/core/course-tools'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { and, eq, isNull, sql } from 'drizzle-orm'
-import { changeState, type ToolStore, withMap } from '../../../application/learning/course-tools'
+import {
+  changeState,
+  requireGameGrant,
+  type ToolStore,
+  withMap,
+} from '../../../application/learning/course-tools'
+import { resolveGrants } from './course-tool-grants'
 import type { Database } from './db'
 import { readFamilyInterests } from './learning-activity-store'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
@@ -12,7 +18,19 @@ export class CourseToolsRepository implements ToolStore {
     private db: Database,
     private clock: () => Date,
   ) {}
-  async access(context: LearningStorageContext, courseId: string, cmd?: ToolCommand) {
+  async unlocked(context: LearningStorageContext, courseId: string) {
+    if (context.kind !== 'adult_account') throw new ForbiddenError('A ficha é da conta adulta.')
+    return withLearningStorageWrite(this.db, context, this.clock, async (tx, _, at, budget) => {
+      await budget()
+      return resolveGrants(tx, context.accountId, courseId, at)
+    })
+  }
+  async access(
+    context: LearningStorageContext,
+    courseId: string,
+    cmd?: ToolCommand,
+    staff = false,
+  ) {
     if (context.kind !== 'adult_account') throw new ForbiddenError('A ficha é da conta adulta.')
     const { accountId } = context
     const read = async (tx: Pick<Database, 'select'>) => {
@@ -54,6 +72,8 @@ export class CourseToolsRepository implements ToolStore {
         sql`select pg_advisory_xact_lock(hashtextextended(${accountId + ':' + courseId},0))`,
       )
       await budget()
+      if (!staff && (cmd.action === 'save' || cmd.action === 'drop'))
+        requireGameGrant(await resolveGrants(tx, accountId, courseId, at, 'jogo'))
       const state = changeState(await read(tx), cmd, at.toISOString())
       await budget()
       await tx

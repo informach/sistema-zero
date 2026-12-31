@@ -1,4 +1,5 @@
 import {
+  applyToolCommand,
   type Info,
   readyActivities,
   type ToolCommand,
@@ -8,7 +9,7 @@ import {
 import { ValidationError } from '@sistemazero/core/errors'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
-import { CourseNotFoundError } from '../../domain/course/course.errors'
+import { CourseNotFoundError, LessonLockedError } from '../../domain/course/course.errors'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type {
   LearningCourseAuthorization,
@@ -48,69 +49,21 @@ export function withMap(state: ToolState, topics: number[] = []): ToolState {
   }
 }
 // A transação entrega um retrato privado e exclusivo. A operação nunca aceita um estado inteiro do cliente.
-export function changeState(state: ToolState, cmd: ToolCommand, at: string): ToolState {
-  if (cmd.action === 'add') {
-    if (state.children.length >= 30) invalid()
-    const id = crypto.randomUUID()
-    const source = { origin: 'tool' as const, at }
-    const child = {
-      id,
-      answers: { ...cmd.data, ...(state.legacy ? { assunto: state.legacy } : {}) },
-      source: {
-        nome: source,
-        idade: source,
-        ...(state.legacy ? { assunto: { at, origin: 'activity' as const } } : {}),
-      },
-      games: [],
-    }
-    return {
-      mapOwner: state.mapOwner === undefined ? (state.children[0]?.id ?? id) : state.mapOwner,
-      active: id,
-      children: [...state.children, child],
-    }
-  }
-  const child = state.children.find((x) => x.id === cmd.child)
-  if (!child) invalid()
-  if (cmd.action === 'remove') {
-    if ((state.mapOwner === undefined ? state.children[0]?.id : state.mapOwner) === child.id)
-      state.mapOwner = null
-    state.children = state.children.filter((x) => x !== child)
-    if (child.id === state.active) state.active = state.children[0]?.id
-  } else if (cmd.action === 'select') state.active = child.id
-  else if (cmd.action === 'save') {
-    // Uma nova tentativa após perder a conexão não deve duplicar o mesmo jogo.
-    const game = cmd.game
-    const existing =
-      !cmd.replace &&
-      child.games.find(
-        ({ game: g }) =>
-          g.seed === game.seed &&
-          g.version === game.version &&
-          g.game === game.game &&
-          g.topic === game.topic &&
-          g.age === game.age &&
-          g.answer === game.answer &&
-          g.custom?.join(',') === game.custom?.join(','),
-      )
-    const id = cmd.replace ?? (existing ? existing.id : crypto.randomUUID())
-    if (cmd.replace && !child.games.some((x) => x.id === id)) invalid()
-    if (!cmd.replace && !existing && child.games.length >= 300) invalid()
-    child.games = [{ id, at, game: cmd.game }, ...child.games.filter((x) => x.id !== id)]
-  } else if (cmd.action === 'drop') child.games = child.games.filter((x) => x.id !== cmd.id)
-  else {
-    for (const key of Object.keys(cmd.data) as Info[]) {
-      if (cmd.action === 'first' && child.answers[key] !== undefined) continue
-      Object.assign(child.answers, { [key]: Reflect.get(cmd.data, key) })
-      child.source[key] =
-        cmd.action === 'activity'
-          ? { origin: 'activity', at, lessonId: cmd.lessonId, blockId: cmd.blockId }
-          : { origin: 'tool', at }
-    }
-  }
-  return state
+export function changeState(state: ToolState, cmd: ToolCommand, at: string) {
+  return applyToolCommand(state, cmd, at, invalid)
+}
+export function requireGameGrant(grants: readonly string[]) {
+  if (!grants.includes('jogo'))
+    throw new LessonLockedError('Conclua a aula que libera “Criar um jogo”.')
 }
 export interface ToolStore {
-  access(context: LearningStorageContext, courseId: string, cmd?: ToolCommand): Promise<ToolState>
+  unlocked(context: LearningStorageContext, courseId: string): Promise<string[]>
+  access(
+    context: LearningStorageContext,
+    courseId: string,
+    cmd?: ToolCommand,
+    staff?: boolean,
+  ): Promise<ToolState>
 }
 export class CourseToolService {
   constructor(
@@ -119,11 +72,7 @@ export class CourseToolService {
     private store: ToolStore,
   ) {}
   async access(request: LearningCourseRequest, slug: string, cmd?: ToolCommand) {
-    if (
-      request.actor.contentPreview ||
-      request.actor.privileged ||
-      request.actor.userId !== request.actor.accountId
-    )
+    if (request.actor.contentPreview || request.actor.userId !== request.actor.accountId)
       throw new ForbiddenError('Entre com a sua conta no Família.')
     const access = await this.auth.course(request, { kind: 'slug', slug })
     if (
@@ -157,7 +106,12 @@ export class CourseToolService {
     )
       throw new CourseNotFoundError()
     access.assertCurrent()
-    const state = await this.store.access(context, course.id, cmd)
+    const staff = access.accessReason === 'staff'
+    if (!staff && (cmd?.action === 'save' || cmd?.action === 'drop')) {
+      requireGameGrant(await this.store.unlocked(context, course.id))
+      access.assertCurrent()
+    }
+    const state = await this.store.access(context, course.id, cmd, staff)
     access.assertCurrent()
     return state
   }

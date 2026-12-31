@@ -26,6 +26,7 @@ interface Props {
   title: string
   adult: string
   outline: string[]
+  preview?: boolean
   suggestions: Suggestion[]
 }
 type Profiles = ReturnType<typeof useProfiles>
@@ -35,7 +36,7 @@ interface Session {
   game: Game
 }
 export function CreateGame(props: Props) {
-  const profile = useProfiles(props.slug)
+  const profile = useProfiles(props.slug, props.preview)
   if (profile.error)
     return (
       <button type="button" className="sz-btn-outline" onClick={profile.load}>

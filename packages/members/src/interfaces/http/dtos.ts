@@ -1055,6 +1055,7 @@ const CourseBodyProperties = {
       t.Object({
         title: t.String({ minLength: 1, maxLength: 100 }),
         enabled: t.Array(t.String({ maxLength: 50 }), { maxItems: 30 }),
+        release: t.Record(t.String(), t.Union([t.String({ format: 'uuid' }), t.Null()])),
       }),
     ]),
   ),

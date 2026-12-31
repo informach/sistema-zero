@@ -4,6 +4,7 @@ import {
   LIVE_COHORT_ELIGIBLE_KEY,
   recordedCourseLiveCohortEligible,
 } from '@sistemazero/core/course/modality'
+import { remapTools } from '@sistemazero/core/course-tools'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
   isPdfAttachment,
@@ -441,7 +442,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         status: 'draft' as const,
         audience: overrides.audience,
         sequentialLock: src.sequentialLock,
-        courseTools: src.courseTools,
+        courseTools: null as typeof src.courseTools,
         videoBeforeActivity: src.videoBeforeActivity,
         workloadHours: src.workloadHours,
         level: src.level,
@@ -492,6 +493,10 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       const blockIdMap = new Map(srcBlocks.map((block) => [block.id, randomUUID()]))
       const moduleIdMap = new Map(srcModules.map((m) => [m.id, randomUUID()]))
       const lessonIdMap = new Map(srcLessons.map((l) => [l.id, randomUUID()]))
+      if (src.courseTools) {
+        row.courseTools = remapTools(src.courseTools, (id) => lessonIdMap.get(id))
+        await tx.update(courses).set({ courseTools: row.courseTools }).where(eq(courses.id, row.id))
+      }
       const structures =
         lessonIds.length > 0
           ? await tx

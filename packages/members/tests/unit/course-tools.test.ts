@@ -91,11 +91,12 @@ test('Sem curso, com perfil infantil ou em outra conta não se chega à ficha', 
     course: async () => ({
       mode,
       context: { kind: 'adult_account', accountId: owner },
-      course: { courseTools: { enabled: active ? ['jogo'] : [] } },
+      course: { courseTools: { enabled: active ? ['jogo'] : [], release: { jogo: null } } },
       assertCurrent() {},
     }),
   }
   const service = new CourseToolService(auth as never, {} as never, {
+    unlocked: async () => [],
     access: async () => {
       reads++
       return ficha()
@@ -127,4 +128,48 @@ test('Repetir a mesma gravação mantém o jogo. A criação do filho entra à p
   expect(state.children[0]!.games).toHaveLength(2)
   changeState(state, { action: 'drop', child: state.active!, id: saved.id }, '6')
   expect(state.children[0]!.games.map((g) => g.game.custom)).toEqual([[0, 2]])
+})
+
+test('Acesso direto recusa salvar e apagar enquanto fechado e continua guardando respostas', async () => {
+  const state = ficha()
+  let granted = false
+  const access = {
+    mode: 'study',
+    context: { kind: 'adult_account', accountId: 'a' },
+    course: { id: 'c', courseTools: { enabled: ['jogo'], release: { jogo: 'l' } } },
+    assertCurrent() {},
+  }
+  const service = new CourseToolService(
+    { course: async () => access } as never,
+    {
+      findLessonWithContent: async () => ({
+        courseId: 'c',
+        isPublished: true,
+        blocks: [{ id: 'b', kind: 'interactive', content: { collects: ['assunto'] } }],
+      }),
+    } as never,
+    {
+      unlocked: async () => (granted ? ['jogo'] : []),
+      access: async (_, __, cmd) => (cmd ? changeState(state, cmd, 'agora') : state),
+    },
+  )
+  const child = state.active!,
+    saved = state.children[0]!.games[0]!,
+    req = { actor: { accountId: 'a', userId: 'a' } } as never
+  const save = { action: 'save' as const, child, game: saved.game }
+  const drop = { action: 'drop' as const, child, id: saved.id }
+  for (const cmd of [save, drop])
+    await expect(service.access(req, 'curso', cmd)).rejects.toMatchObject({ code: 'LESSON_LOCKED' })
+  await service.access(req, 'curso', {
+    action: 'activity',
+    child,
+    lessonId: 'l',
+    blockId: 'b',
+    data: { assunto: [1] },
+  })
+  expect(state.children[0]!.answers.assunto).toEqual([1])
+  granted = true
+  await service.access(req, 'curso', drop)
+  await service.access(req, 'curso', save)
+  expect(state.children[0]!.games).toHaveLength(1)
 })

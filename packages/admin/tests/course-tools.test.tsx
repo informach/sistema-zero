@@ -50,7 +50,17 @@ test('Ferramentas respeita a leitura e salva na ordem da prévia', async () => {
       x.textContent?.includes('Salvar ferramentas'),
     )!
     await act(async () => save.click())
-    expect(saved).toMatchObject([{ courseTools: { enabled: ['teste', 'jogo'] } }])
+    expect(saved).toHaveLength(0)
+    expect(div.textContent).toContain('Escolha uma aula ou')
+    for (const field of div.querySelectorAll('select'))
+      await act(async () => {
+        field.value = 'start'
+        field.dispatchEvent(new Event('change', { bubbles: true }))
+      })
+    await act(async () => save.click())
+    expect(saved).toMatchObject([
+      { courseTools: { enabled: ['teste', 'jogo'], release: { teste: null, jogo: null } } },
+    ])
   } finally {
     globalThis.fetch = original
     await act(async () => root.unmount())

@@ -1950,6 +1950,7 @@ export const adultCourseTools = members.table(
       .notNull()
       .references(() => courses.id, { onDelete: 'cascade' }),
     state: jsonb('state').$type<ToolState>().notNull(),
+    unlocked: jsonb('unlocked').$type<string[]>().notNull().default([]),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [primaryKey({ columns: [t.accountId, t.courseId] })],

@@ -95,6 +95,7 @@ export function createLearningCourseExecution(input: {
       clock,
     }),
     courses: new LearnerCourseService({
+      toolStore: new CourseToolsRepository(db, clock),
       schoolAuthorization: input.schoolSeats
         ? new SchoolLessonAuthorization({ seats: input.schoolSeats, courses: input.courses, clock })
         : undefined,

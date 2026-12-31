@@ -15,8 +15,20 @@ await runConsoleBrowser({
     if (url.pathname.endsWith('/curso'))
       return send({
         id: 'curso',
-        courseTools: { enabled: ['jogo'] },
-        modules: [{ lessons: [{ id: 'mapa' }, { id: 'habilidade' }] }],
+        courseTools: { enabled: ['jogo'], release: { jogo: 'habilidade' } },
+        sequentialLock: true,
+        modules: [
+          {
+            lessons: [
+              { id: 'mapa', title: 'A tela é mesmo a vilã?', isPublished: true },
+              {
+                id: 'habilidade',
+                title: 'O que meu filho precisa desenvolver?',
+                isPublished: true,
+              },
+            ],
+          },
+        ],
       })
     const first = url.pathname.includes('/mapa/')
     send({
@@ -25,6 +37,7 @@ await runConsoleBrowser({
           {
             content: {
               kind: 'interactive',
+              required: true,
               activity: { type: 'html' },
               title: first ? 'Mapa de interesses do meu filho' : 'O que exercitar',
               collects: first ? ['assunto', 'nome', 'idade'] : missing ? [] : ['exercitar'],
@@ -54,9 +67,20 @@ await runConsoleBrowser({
       page.getByRole('button', { name: 'Salvar ferramentas' }).click(),
     ])
     assert.deepEqual(saved.courseTools.enabled, ['jogo'])
+    assert.equal(saved.courseTools.release.jogo, 'habilidade')
+    const select = page.getByRole('combobox', { name: /Libera ao concluir/ })
+    await select.selectOption('start')
+    await page.getByText('Confira 4 informações', { exact: true }).waitFor()
     missing = false
+    await page.goto(origin)
+    await select.selectOption('mapa')
+    await page.getByText('Uma informação chega depois', { exact: true }).waitFor()
+    await shot('AdmDepois')
+    await page.getByRole('switch').uncheck()
+    await page.getByRole('switch').check()
+    assert.equal(await select.inputValue(), 'mapa')
     await page.goto(origin + '/?leitura')
-    await page.getByText('Tem tudo o que precisa a partir da aula 2').waitFor()
+    await page.getByText('Quando abrir, já tem tudo o que precisa').waitFor()
     assert(await page.getByRole('switch').isDisabled())
     await shot('AdmFerramentas')
     await page.goto(origin + '/?atividade')

@@ -751,7 +751,12 @@ function interactiveBlockCheck(value: unknown, publico: boolean): boolean {
       // ⚠️ HTML é código de terceiro num iframe: ele pode dizer "participei" sozinho. Se o
       // bloco é ESSENCIAL para concluir a seção, a prova tem de vir de uma pergunta que o
       // servidor corrige — senão a criança avança sem que ninguém tenha conferido nada.
-      return text(a.html, 500_000) && (!value.required || value.checkpoint !== undefined)
+      return (
+        text(a.html, 500_000) &&
+        (!value.required ||
+          value.checkpoint !== undefined ||
+          (Array.isArray(value.collects) && value.collects.length > 0))
+      )
     case 'project-play': {
       if (value.checkpoint !== undefined || value.prediction !== undefined) return false
       if (

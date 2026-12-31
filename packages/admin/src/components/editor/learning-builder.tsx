@@ -910,9 +910,9 @@ export function LearningBuilder({
           a sua.
         </p>
       )}
-      {value.required && a.type === 'html' && !checkpoint && (
+      {value.required && a.type === 'html' && !checkpoint && !value.collects?.length && (
         <p role="status" className="text-sm text-destructive">
-          Adicione uma pergunta de verificação para tornar esta experiência essencial.
+          Adicione uma pergunta de verificação ou indique o que esta atividade recolhe.
         </p>
       )}
       {checkpoint && (

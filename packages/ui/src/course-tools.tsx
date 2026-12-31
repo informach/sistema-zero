@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, LockKeyhole } from 'lucide-react'
 import type { ReactNode } from 'react'
 import './course-tools.css'
 export function ToolArt({ art }: { art: string }) {
@@ -37,7 +37,51 @@ export function ToolArt({ art }: { art: string }) {
     </span>
   )
 }
+interface Gate {
+  open: boolean
+  number?: number
+  remaining?: number
+  lessonTitle?: string
+  nextId?: string
+  sequential?: boolean
+  started?: boolean
+}
+export function LockedArt({ art }: { art: string }) {
+  return (
+    <span className="sz-locked-art" aria-hidden="true">
+      <ToolArt art={art} />
+      <span>
+        <LockKeyhole size={15} />
+      </span>
+    </span>
+  )
+}
+export function continueText(g: Gate) {
+  return g.sequential
+    ? g.started
+      ? 'Continuar o curso'
+      : 'Começar a aula 1'
+    : 'Ir para a aula ' + g.number
+}
+function intro(total: number, count: number) {
+  const words = ['', 'Uma', 'Duas', 'Três', 'Quatro']
+  if (!count)
+    return total === 1
+      ? 'É um bônus do curso. Você libera conforme conclui as aulas.'
+      : 'São um bônus do curso. Você libera cada uma conforme conclui as aulas.'
+  if (count === total)
+    return total === 1
+      ? 'Pra abrir quando quiser. Ela já sabe o que você contou nas aulas.'
+      : (words[count] ?? count) +
+          ' ferramentas pra abrir quando quiser. Elas já sabem o que você contou nas aulas.'
+  return (
+    (count === 1 ? 'Uma já abriu. ' : (words[count] ?? count) + ' já abriram. ') +
+    (total - count === 1 ? 'A outra' : 'As outras') +
+    ' você libera conforme conclui as aulas.'
+  )
+}
 interface Card {
+  gate?: Gate
   title: string
   description: string
   art: string
@@ -58,6 +102,9 @@ export function ToolCards({
   base?: string
 }) {
   if (!items.length) return null
+  const closed = items
+    .filter((t) => t.gate?.open === false)
+    .sort((a, b) => (a.gate?.number ?? Infinity) - (b.gate?.number ?? Infinity))
   const girl = child?.pronoun === 'ela'
   const named = child
     ? title
@@ -69,45 +116,97 @@ export function ToolCards({
       <header>
         <div>
           <h2>{named}</h2>
-          <p>
-            {items.length === 1
-              ? 'Pra abrir quando quiser. Ela já sabe o que você contou nas aulas.'
-              : (['', '', 'Duas', 'Três', 'Quatro'][items.length] ?? items.length) +
-                ' ferramentas pra abrir quando quiser. Elas já sabem o que você contou nas aulas.'}
-          </p>
+          <p>{intro(items.length, items.length - closed.length)}</p>
         </div>
         {selector}
       </header>
       <div className="sz-tool-cards">
-        {items.map((t) => (
-          <article key={t.slug}>
-            <h3>
-              <ToolArt art={t.art} />
-              {t.title}
-            </h3>
-            <p>
-              {girl
-                ? t.description.replace('seu filho', 'sua filha').replace('que ele', 'que ela')
-                : t.description}
-            </p>
-            <footer>
-              {base ? (
-                <a
-                  className="sz-btn sz-btn-outline"
-                  href={base + '/' + t.slug}
-                  aria-label={'Abrir ' + t.title}
-                >
-                  Abrir <ArrowRight size={19} />
-                </a>
-              ) : (
-                <span>
-                  Abrir <ArrowRight size={19} />
-                </span>
-              )}
-              <small>{t.duration}</small>
-            </footer>
-          </article>
-        ))}
+        {items.map((t) =>
+          t.gate && !t.gate.open ? (
+            <article
+              key={t.slug}
+              className="sz-locked-card"
+              aria-label={
+                t.title +
+                ', fechada. Abre ao concluir a aula ' +
+                t.gate.number +
+                ' · ' +
+                t.gate.lessonTitle
+              }
+            >
+              <h3>
+                <LockedArt art={t.art} />
+                {t.title}
+              </h3>
+              <p>
+                {girl
+                  ? t.description.replace('seu filho', 'sua filha').replace('que ele', 'que ela')
+                  : t.description}
+              </p>
+              <div className="sz-tool-condition">
+                <p>
+                  <strong title={t.gate.lessonTitle}>
+                    Abre quando você concluir a aula {t.gate.number}.
+                  </strong>
+                  {closed[0] === t &&
+                    t.gate.remaining !== undefined &&
+                    ' ' +
+                      (t.gate.remaining === 1
+                        ? 'Falta 1 aula.'
+                        : 'Faltam ' + t.gate.remaining + ' aulas.')}
+                </p>
+                {closed[0] === t && (
+                  <footer>
+                    {base && t.gate.nextId ? (
+                      <a
+                        className="sz-btn sz-btn-outline"
+                        href={
+                          base.replace(/\/ferramentas$/, '') +
+                          '/aulas/' +
+                          encodeURIComponent(t.gate.nextId)
+                        }
+                      >
+                        {continueText(t.gate)} <ArrowRight size={18} />
+                      </a>
+                    ) : (
+                      <span>
+                        {continueText(t.gate)} <ArrowRight size={18} />
+                      </span>
+                    )}
+                  </footer>
+                )}
+              </div>
+            </article>
+          ) : (
+            <article key={t.slug}>
+              <h3>
+                <ToolArt art={t.art} />
+                {t.title}
+              </h3>
+              <p>
+                {girl
+                  ? t.description.replace('seu filho', 'sua filha').replace('que ele', 'que ela')
+                  : t.description}
+              </p>
+              <footer>
+                {base ? (
+                  <a
+                    className="sz-btn sz-btn-outline"
+                    href={base + '/' + t.slug}
+                    aria-label={'Abrir ' + t.title}
+                  >
+                    Abrir <ArrowRight size={19} />
+                  </a>
+                ) : (
+                  <span>
+                    Abrir <ArrowRight size={19} />
+                  </span>
+                )}
+                <small>{t.duration}</small>
+              </footer>
+            </article>
+          ),
+        )}
       </div>
     </section>
   )

@@ -12,8 +12,16 @@ const course = {
   slug: 'teste',
   title: 'Curso de teste',
   status: 'draft',
-  courseTools: { title: defaultTitle, enabled: ['jogo'] },
-  modules: [{ lessons: [{ id: 'mapa' }, { id: 'habilidade' }] }],
+  courseTools: { title: defaultTitle, enabled: ['jogo'], release: { jogo: 'habilidade' } },
+  sequentialLock: true,
+  modules: [
+    {
+      lessons: [
+        { id: 'mapa', title: 'A tela é mesmo a vilã?', isPublished: true },
+        { id: 'habilidade', title: 'O que meu filho precisa desenvolver?', isPublished: true },
+      ],
+    },
+  ],
 } as unknown as CourseTreeView
 function TestCourse() {
   const [value, set] = useState<InteractiveBlock>({

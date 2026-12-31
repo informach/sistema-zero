@@ -2521,6 +2521,13 @@
       "when": 1798733255984,
       "tag": "0359_course_tools",
       "breakpoints": true
+    },
+    {
+      "idx": 360,
+      "version": "7",
+      "when": 1798739321815,
+      "tag": "0360_tool_unlocks",
+      "breakpoints": true
     }
   ]
 }

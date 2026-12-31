@@ -1,8 +1,9 @@
 'use client'
 
 import { ProgressBar } from '@sistemazero/member-shell/components/progress-bar'
+import { ToolArt } from '@sistemazero/ui/course-tools'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
-import { Flame, Gift, Sparkles } from 'lucide-react'
+import { ArrowRight, Flame, Gift, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { badgeInfo, isStreakBadge } from '../../lib/badge-info'
@@ -14,6 +15,7 @@ import { ZappyAnimated } from './mascot-animated'
 import { ZappyCoin } from './zappy-coin'
 
 interface LessonCelebrationProps {
+  gifts?: readonly { title: string; description: string; art: string; slug: string }[]
   /** Snapshot do progresso ANTES do router.refresh() (as props mudam depois). */
   progressBefore: CourseProgressView
   /** Authoritative completion response; do not guess a new completion during retries. */
@@ -38,6 +40,7 @@ interface LessonCelebrationProps {
  * A navegação vira decisão do aluno (próxima aula / trilha / ficar).
  */
 export function LessonCelebration({
+  gifts = [],
   progressBefore,
   progressAfter,
   publicationPending,
@@ -48,6 +51,7 @@ export function LessonCelebration({
   onClose,
 }: LessonCelebrationProps) {
   const percentAfter = progressAfter.percent
+  const lastGift = gifts.length > 0 && !nextHref && !publicationPending && percentAfter === 100
 
   const [percent, setPercent] = useState(progressBefore.percent)
   const cardRef = useModalA11y<HTMLDivElement>({ open: true, onClose })
@@ -67,6 +71,11 @@ export function LessonCelebration({
       <LessonConfetti />
 
       <div
+        style={
+          gifts.length
+            ? { maxHeight: 'calc(100dvh - 2rem)', overflowY: 'auto', overscrollBehavior: 'contain' }
+            : undefined
+        }
         ref={cardRef}
         tabIndex={-1}
         role="dialog"
@@ -84,7 +93,9 @@ export function LessonCelebration({
         <p className="mt-1 text-muted-foreground text-sm">
           {publicationPending
             ? 'As aulas deste curso estão concluídas. Publique o projeto no Mural para a turma jogar.'
-            : 'Seu progresso está guardado. Você pode continuar ou fazer uma pausa.'}
+            : lastGift
+              ? 'Você terminou o curso. Seu progresso está guardado.'
+              : 'Seu progresso está guardado. Você pode continuar ou fazer uma pausa.'}
         </p>
 
         {gamification && gamification.xpAwarded > 0 ? (
@@ -96,10 +107,55 @@ export function LessonCelebration({
           <span className="sz-display text-sm">{percent}%</span>
         </div>
 
+        {gifts.map((t) => (
+          <div key={t.slug} className="mt-4">
+            <div
+              className="rounded-2xl border p-4 text-left"
+              style={{
+                background: 'var(--sz-tools-bg,#e6efff)',
+                borderColor: '#cbdfff',
+                color: '#101f42',
+              }}
+            >
+              <div className="flex items-start gap-3">
+                <ToolArt art={t.art} />
+                <div>
+                  <p className="text-sm font-bold" style={{ color: '#0458af' }}>
+                    Você liberou uma ferramenta
+                  </p>
+                  <h3 className="text-lg font-extrabold">{t.title}</h3>
+                  <p className="text-sm">{t.description}</p>
+                </div>
+              </div>
+              {!lastGift && (
+                <Link
+                  className="sz-btn sz-btn-outline mt-3 min-h-11 bg-white"
+                  aria-label={'Abrir agora · ' + t.title}
+                  href={courseHref + '/ferramentas/' + t.slug}
+                >
+                  Abrir agora <ArrowRight size={17} />
+                </Link>
+              )}
+            </div>
+            {lastGift && (
+              <Link
+                className="sz-btn-gradient mt-4 min-h-12 w-full"
+                aria-label={'Abrir agora · ' + t.title}
+                href={courseHref + '/ferramentas/' + t.slug}
+              >
+                Abrir agora <ArrowRight size={18} />
+              </Link>
+            )}
+          </div>
+        ))}
         <div className="mt-7 flex flex-col items-stretch gap-3">
           <Link
             href={publicationPending ? `${courseHref}#publicar` : (nextHref ?? courseHref)}
-            className="sz-btn-gradient min-h-12 text-base"
+            className={
+              lastGift
+                ? 'sz-link inline-flex min-h-11 items-center justify-center'
+                : 'sz-btn-gradient min-h-12 text-base'
+            }
           >
             {publicationPending
               ? 'Conferir publicação do projeto'

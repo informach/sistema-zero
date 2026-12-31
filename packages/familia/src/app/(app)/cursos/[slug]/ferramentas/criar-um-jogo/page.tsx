@@ -2,6 +2,7 @@ import { saoPauloDayKey } from '@sistemazero/core/time'
 import { notFound } from 'next/navigation'
 import { parentDirectoryGroups } from '@/app/(app)/minha-familia/parent-directory-presentation'
 import { CreateGame } from '@/components/familia/course-tools/create-game'
+import { LockedGame } from '@/components/familia/course-tools/locked-game'
 import { canViewParentArea } from '@/lib/parent-view-session'
 import { profileAgeOn } from '@/lib/profile-age'
 import { readCurso } from '@/server/aprender-curso'
@@ -29,9 +30,24 @@ async function suggestions() {
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const result = await readCurso(slug)
+  if (result.kind === 'previa' && result.course.courseTools?.gates.jogo?.open)
+    return (
+      <CreateGame
+        key={slug}
+        slug={slug}
+        preview
+        title={result.course.title}
+        adult="Equipe"
+        outline={result.course.modules.flatMap((m) => m.lessons.map((l) => l.id))}
+        suggestions={[]}
+      />
+    )
   if (result.kind !== 'curso' || !result.data.course.courseTools?.enabled.includes('jogo'))
     notFound()
   const { course, viewer } = result.data
+  const gate = course.courseTools?.gates.jogo
+  if (!gate) notFound()
+  if (!gate.open) return <LockedGame title={course.title} slug={slug} gate={gate} />
   return (
     <CreateGame
       key={slug}

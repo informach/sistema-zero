@@ -181,6 +181,62 @@ await runFamiliaComponentBrowser(
         assert.equal(await page.locator('.sz-tool-cards article').count(), n)
         await shoot('curso-' + n + '-' + width)
       }
+      for (const bonus of ['closed', 'direct', 'mixed', 'one', 'two', 'last', 'none', 'new']) {
+        if (bonus === 'new') {
+          state.children = []
+          state.active = undefined
+        }
+        const n = bonus === 'mixed' || bonus === 'new' ? 4 : 1
+        await page.goto(origin + '/cursos/curso-teste?cards=' + n + '&bonus=' + bonus)
+        if (['closed', 'new', 'mixed'].includes(bonus)) {
+          const locked = page.getByRole('article', { name: /fechada.*aula/ })
+          await locked.first().waitFor()
+          assert.equal(await locked.count(), bonus === 'mixed' ? 2 : n)
+          const link = locked.getByRole('link')
+          assert.equal(await link.count(), 1)
+          assert.equal(
+            await link.getAttribute('href'),
+            '/cursos/' +
+              (await page.evaluate(
+                () => document.querySelector('.sz-locked-card a').pathname.split('/')[2],
+              )) +
+              '/aulas/' +
+              (bonus === 'new' ? 'a' : 'd'),
+          )
+          if (bonus !== 'new') await page.getByText('Use a tela a favor do Theo').waitFor()
+        } else if (bonus === 'direct') {
+          await page.getByText(/ainda não abriu/).waitFor()
+          assert.equal(
+            await page.getByRole('link', { name: /Continuar o curso/ }).getAttribute('href'),
+            '/cursos/curso-teste/aulas/d',
+          )
+          assert.equal(await page.getByText('Pra quem é o jogo?').count(), 0)
+        } else {
+          const dialog = page.getByRole('dialog', { name: 'Aula concluída' })
+          await dialog.waitFor()
+          const gifts = dialog.getByRole('link', { name: /Abrir agora/ })
+          assert.equal(await gifts.count(), bonus === 'none' ? 0 : bonus === 'two' ? 2 : 1)
+          await dialog
+            .getByRole('link', { name: bonus === 'last' ? /Voltar ao curso/ : /Próxima aula/ })
+            .waitFor()
+          if (bonus === 'two' && width === 320)
+            await page.evaluate(() => {
+              document.documentElement.style.fontSize = '24px'
+            })
+          await page.waitForTimeout(500)
+          if (bonus === 'two') {
+            const stay = dialog.getByText('Ficar nesta aula')
+            await stay.scrollIntoViewIfNeeded()
+            assert(
+              await stay.evaluate((el) => el.getBoundingClientRect().bottom <= window.innerHeight),
+            )
+            await dialog.evaluate((el) => {
+              el.scrollTop = 0
+            })
+          }
+        }
+        await shoot('bonus-' + bonus + '-' + width)
+      }
       state.children = []
       state.active = undefined
       await open()

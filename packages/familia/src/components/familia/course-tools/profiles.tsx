@@ -1,10 +1,11 @@
 'use client'
 import {
   answersSchema,
+  applyToolCommand,
   type Child,
+  type CourseToolView,
   currentChild,
   type ToolCommand,
-  type ToolConfig,
   type ToolState,
   tools,
 } from '@sistemazero/core/course-tools'
@@ -20,22 +21,38 @@ export interface Suggestion {
   first: string
   age?: number
 }
-export function useProfiles(slug: string) {
+export function useProfiles(slug: string, preview = false) {
   const url = '/api/members/courses/' + encodeURIComponent(slug) + '/tools'
   const [state, update] = useState<ToolState>()
   const [error, setError] = useState(false)
   const queue = useRef(Promise.resolve())
+  const local = useRef<ToolState>({ children: [] })
   const load = useCallback(() => {
     setError(false)
+    if (preview) {
+      update(local.current)
+      return
+    }
     void apiGet<ToolState>(url)
       .then(update)
       .catch(() => setError(true))
-  }, [url])
+  }, [url, preview])
   useEffect(load, [load])
   const send = useCallback(
     (cmd: ToolCommand) => {
       const result = queue.current
-        .then(() => apiSend<ToolState>(url, 'PUT', cmd))
+        .then(() => {
+          if (!preview) return apiSend<ToolState>(url, 'PUT', cmd)
+          local.current = applyToolCommand(
+            structuredClone(local.current),
+            cmd,
+            new Date().toISOString(),
+            () => {
+              throw new Error('Confira os dados.')
+            },
+          )
+          return local.current
+        })
         .then((next) => {
           update(next)
           return next
@@ -46,7 +63,7 @@ export function useProfiles(slug: string) {
       )
       return result
     },
-    [url],
+    [url, preview],
   )
   return { state, child: state && currentChild(state), send, error, load }
 }
@@ -292,13 +309,23 @@ export function ChildSelector({
     </>
   )
 }
-export function CourseTools({ slug, config }: { slug: string; config: ToolConfig }) {
-  const profile = useProfiles(slug)
+export function CourseTools({
+  slug,
+  config,
+  preview,
+}: {
+  slug: string
+  config: CourseToolView
+  preview?: boolean
+}) {
+  const profile = useProfiles(slug, preview)
   return (
     <ToolCards
       title={config.title}
       child={profile.child?.answers.nome}
-      items={config.enabled.flatMap((id) => tools.filter((t) => t.id === id))}
+      items={config.enabled.flatMap((id) =>
+        tools.filter((t) => t.id === id).map((t) => ({ ...t, gate: config.gates[id] })),
+      )}
       selector={
         profile.error ? (
           <button type="button" className="sz-btn-outline" onClick={profile.load}>

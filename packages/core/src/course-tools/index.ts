@@ -88,14 +88,82 @@ export const gameTool: Tool = {
 export const tools: readonly Tool[] = [gameTool]
 export const defaultTitle = 'Use a tela a favor do seu filho'
 export const configSchema = (catalog: readonly Tool[] = tools) =>
-  z.strictObject({
-    title: z.string().trim().min(1).max(100),
-    enabled: z
-      .array(z.string().refine((id) => catalog.some((tool) => tool.id === id)))
-      .max(catalog.length)
-      .refine(unique),
-  })
+  z
+    .strictObject({
+      title: z.string().trim().min(1).max(100),
+      release: z.record(z.string(), z.uuid().nullable()),
+      enabled: z
+        .array(z.string().refine((id) => catalog.some((tool) => tool.id === id)))
+        .max(catalog.length)
+        .refine(unique),
+    })
+    .refine(
+      (x) =>
+        Object.keys(x.release).length === x.enabled.length &&
+        x.enabled.every((id) => Object.hasOwn(x.release, id)),
+      'Escolha uma aula para cada ferramenta.',
+    )
 export type ToolConfig = z.infer<ReturnType<typeof configSchema>>
+export function lessonTools(config: ToolConfig | null | undefined, lessonId: string) {
+  return config?.enabled.filter((id) => config.release[id] === lessonId) ?? []
+}
+export interface ToolGate {
+  open: boolean
+  lessonId: string | null
+  number?: number
+  lessonTitle?: string
+  remaining?: number
+  nextId?: string
+  started?: boolean
+  sequential?: boolean
+}
+export type CourseToolView = ToolConfig & { gates: Record<string, ToolGate> }
+export function remapTools(
+  config: ToolConfig,
+  lookup: (id: string) => string | undefined,
+): ToolConfig {
+  return {
+    ...config,
+    release: Object.fromEntries(
+      config.enabled.map((id) => {
+        const from = config.release[id]
+        return [id, from ? (lookup(from) ?? null) : null]
+      }),
+    ),
+  }
+}
+export function releaseView(
+  config: ToolConfig,
+  lessons: { id: string; title: string }[],
+  completed: ReadonlySet<string>,
+  unlocked: readonly string[],
+  sequential: boolean,
+  resume: string | null,
+): CourseToolView {
+  const gates: Record<string, ToolGate> = {}
+  for (const id of config.enabled) {
+    const lessonId = config.release[id] ?? null,
+      index = lessons.findIndex((l) => l.id === lessonId)
+    const lesson = lessons[index]
+    const open = !lesson || completed.has(lesson.id) || unlocked.includes(id)
+    const missing = lessons.slice(0, index + 1).filter((l) => !completed.has(l.id))
+    gates[id] = {
+      open,
+      lessonId,
+      ...(lesson
+        ? {
+            lessonTitle: lesson.title,
+            number: index + 1,
+            sequential,
+            started: completed.size > 0,
+            nextId: sequential ? (resume ?? missing[0]?.id) : lesson.id,
+            ...(sequential ? { remaining: missing.length } : {}),
+          }
+        : {}),
+    }
+  }
+  return { ...config, gates }
+}
 export interface ReadyActivity {
   id: string
   title: string
@@ -104,6 +172,7 @@ export interface ReadyActivity {
 }
 export const readyActivities: readonly ReadyActivity[] = []
 export interface Source {
+  optional?: boolean
   lesson: number
   title: string
   href?: string
@@ -115,6 +184,7 @@ export function checkTools(
   activities: Source[],
   catalog = tools,
   ready = readyActivities,
+  release: Record<string, number | undefined> = {},
 ) {
   const sorted = [...activities].sort((a, b) => a.lesson - b.lesson)
   const byInfo = new Map(
@@ -129,9 +199,30 @@ export function checkTools(
     const tool = catalog.find((t) => t.id === id)
     if (!tool) return []
     const missing = tool.requires.filter((k) => !byInfo.get(k)?.length)
+    const when = release[id] ?? Infinity
+    const late = tool.requires.filter((k) => (byInfo.get(k)?.[0]?.lesson ?? 0) > when)
+    const optional = tool.requires.filter(
+      (k) =>
+        byInfo.get(k)?.some((s) => s.lesson <= when) &&
+        !byInfo.get(k)?.some((s) => s.lesson <= when && !s.optional),
+    )
+    const n = missing.length + late.length
+    const summary =
+      n > 1
+        ? 'Confira ' + (n === 2 ? 'duas' : n) + ' informações'
+        : missing.length
+          ? 'Falta uma informação'
+          : late.length
+            ? 'Uma informação chega depois'
+            : optional.length
+              ? 'Quem fez as atividades já chega com tudo'
+              : 'Quando abrir, já tem tudo o que precisa'
     return [
       {
         tool,
+        late,
+        optional,
+        summary,
         missing,
         from: missing.length
           ? null
@@ -158,6 +249,16 @@ export function checkTools(
             '” está ligada neste curso, e nenhuma atividade recolhe “' +
             infoNames[k] +
             '”. A ferramenta vai perguntar.',
+        ),
+      ),
+      ...checks.flatMap(({ tool, late }) =>
+        late.map(
+          (k) =>
+            '“' +
+            infoNames[k] +
+            '” só chega depois de “' +
+            tool.title +
+            '” abrir. A ferramenta vai perguntar.',
         ),
       ),
       ...unpaired.map((a) => 'Falta a atividade que faz par com “' + a.title + '”.'),
@@ -275,4 +376,71 @@ export interface ToolState {
 }
 export function currentChild(state: ToolState) {
   return state.children.find((x) => x.id === state.active)
+}
+
+export function applyToolCommand(
+  state: ToolState,
+  cmd: ToolCommand,
+  at: string,
+  invalid: () => never,
+): ToolState {
+  if (cmd.action === 'add') {
+    if (state.children.length >= 30) invalid()
+    const id = crypto.randomUUID()
+    const source = { origin: 'tool' as const, at }
+    const child = {
+      id,
+      answers: { ...cmd.data, ...(state.legacy ? { assunto: state.legacy } : {}) },
+      source: {
+        nome: source,
+        idade: source,
+        ...(state.legacy ? { assunto: { at, origin: 'activity' as const } } : {}),
+      },
+      games: [],
+    }
+    return {
+      mapOwner: state.mapOwner === undefined ? (state.children[0]?.id ?? id) : state.mapOwner,
+      active: id,
+      children: [...state.children, child],
+    }
+  }
+  const child = state.children.find((x) => x.id === cmd.child)
+  if (!child) invalid()
+  if (cmd.action === 'remove') {
+    if ((state.mapOwner === undefined ? state.children[0]?.id : state.mapOwner) === child.id)
+      state.mapOwner = null
+    state.children = state.children.filter((x) => x !== child)
+    if (child.id === state.active) state.active = state.children[0]?.id
+  } else if (cmd.action === 'select') state.active = child.id
+  else if (cmd.action === 'save') {
+    // Uma nova tentativa após perder a conexão não deve duplicar o mesmo jogo.
+    const game = cmd.game
+    const existing =
+      !cmd.replace &&
+      child.games.find(
+        ({ game: g }) =>
+          g.seed === game.seed &&
+          g.version === game.version &&
+          g.game === game.game &&
+          g.topic === game.topic &&
+          g.age === game.age &&
+          g.answer === game.answer &&
+          g.custom?.join(',') === game.custom?.join(','),
+      )
+    const id = cmd.replace ?? (existing ? existing.id : crypto.randomUUID())
+    if (cmd.replace && !child.games.some((x) => x.id === id)) invalid()
+    if (!cmd.replace && !existing && child.games.length >= 300) invalid()
+    child.games = [{ id, at, game: cmd.game }, ...child.games.filter((x) => x.id !== id)]
+  } else if (cmd.action === 'drop') child.games = child.games.filter((x) => x.id !== cmd.id)
+  else {
+    for (const key of Object.keys(cmd.data) as Info[]) {
+      if (cmd.action === 'first' && child.answers[key] !== undefined) continue
+      Object.assign(child.answers, { [key]: Reflect.get(cmd.data, key) })
+      child.source[key] =
+        cmd.action === 'activity'
+          ? { origin: 'activity', at, lessonId: cmd.lessonId, blockId: cmd.blockId }
+          : { origin: 'tool', at }
+    }
+  }
+  return state
 }
