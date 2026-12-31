@@ -319,7 +319,7 @@ async function PortaDoPerfil({
   return (
     <PortaDoRanking
       frase={
-        comPercurso ? (
+        comPercurso && liga.state === 'ok' ? (
           <Suspense fallback={semMes}>
             <FraseDoMes naLiga={naLiga} comecando={comecando} />
           </Suspense>
