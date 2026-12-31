@@ -1,0 +1,192 @@
+# Release Python de staging 2026-12-31-multiplayer-pgzero-1 (31/12/2026)
+
+Leva para a staging o [redesenho do Pygame Zero na sala](PGZERO-REDESENHO-20261231.md) (MP-40), que
+mora na distribuição Python (`pgzero/py`, `interpreter.py`, `worker.mjs`). O Worker só serve uma
+distribuição nova pelo seletor `STUDIO_PYTHON_DISTRIBUTIONS_SHA256` e pelo catálogo do Members, por
+isso é uma release nova. A imagem também leva o MP-44 (`1bd100a22c`: `world3d-map.mjs`,
+`src/index.ts`, `src/world3d-map.ts` e o perfil de validação), para um deploy só do Worker levar as
+duas coisas. **A produção não muda.**
+
+- **Onde:** worktree `D:/sz-release-pgzero-20261231`, branch `release/python-pgzero-redesenho-20261231`,
+  a partir da origin/staging `fae07076ee` (que já traz o conserto), com a origin/staging juntada por
+  merge em `3f731d412e` (a `1bd100a22c`, com o MP-44) e de novo no fim.
+- **Roteiro:** os passos 2 a 6 de [`2026-12-22-python-multiplayer`](../../plans/evidencias/2026-12-22-python-multiplayer/README.md),
+  com o estado de hoje.
+- **Nada foi implantado.** Nenhum push na `staging`, nenhuma PR, nenhum deploy do Worker, nenhuma
+  variável do Railway, nenhum `deploy-qualified-runtime.yml`.
+
+## Estado de partida (o que está commitado na staging)
+
+| Peça | Valor |
+| --- | --- |
+| Release ativa | `python-browser / 2026-12-29-multiplayer-escola-1` (manifesto `083c08fe…`) |
+| Seletor do Worker de staging (`wrangler.jsonc`) | `35900195a6c0b7bc4e1733dde5b0436113b215add2752fd680a21f5bee4e71f0` |
+| Política do Members | `0b3c18bbeba54fb0d53ac0f3ee5750bfa68dd7532003e8cd01337a4c708fe572` |
+| Hosts do Members | os 12 de `configuration.hosts` do plano da Escola (run [52574922324](https://github.com/informach/sistema-zero/actions/runs/52574922324)) |
+| Versão ativa do Worker de staging (informada em 31/12) | `45c7eff7-1600-4e1c-8414-cd7f463e3ff2` |
+
+A baseline commitada (`scripts/release/objectives-python-baselines/staging.json`) ainda era a de
+antes da Escola (Worker `a070f74e…`, política `d03d8503…`). Ela passou a ser a configuração do plano
+da Escola (Worker `35900195…`, os 12 hosts e a política `0b3c18bb…`), formatada pelo Biome como a
+anterior. A preparação conferiu: `beforeSha256 = 35900195…`, `beforePolicySha256 = 0b3c18bb…`,
+`previousRuntimeSha256 = 083c08fe…`.
+
+## O que mudou
+
+- `scripts/release/objectives-python-releases.json`: staging `2026-12-31-multiplayer-pgzero-1`, as
+  mesmas marcas (`multiplayer`, `multiplayerPgzero`, `multiplayerPygame`, `multiplayerRaylib2d`,
+  `multiplayerRaylib3d`, `schoolOrigin`) e `beforePolicySha256 = 0b3c18bb…`. Produção igual.
+- `scripts/release/objectives-python-baselines/staging.json`: o estado ativo de hoje (acima).
+- `scripts/release/objectives-python-candidate.json` e `objectives-python-staging.json`: a imagem
+  e o descritor novos (abaixo), bytes iguais aos do artefato.
+- `packages/members/src/infrastructure/config/studio-authoring-catalogs/78711deb….json`: a política
+  nova, bytes do artefato (o nome é o hash).
+- `packages/studio-runtime/wrangler.jsonc`: `env.staging.vars.STUDIO_PYTHON_DISTRIBUTIONS_SHA256 =
+  2b3a6dd0…`. O seletor de produção não muda.
+- `docs/operations/studio-authoring-catalog.md`: o catálogo registrado.
+- `RELEASE-PGZERO-20261231.hosts.json` (13 hosts novos) e `.hosts-anteriores.json` (os 12 de hoje,
+  para a reversão), ao lado deste recibo.
+- Dois testes acompanham o estado novo (decisões 3 e 4).
+
+## Imagem, cenários e preparação
+
+| Passo | Run | SHA | Resultado |
+| --- | --- | --- | --- |
+| Imagem (`studio-runtime-image.yml`, ref `qa/release-pgzero-c`) | [53044958473](https://github.com/informach/sistema-zero/actions/runs/53044958473) | `3f731d412ee9a00ec5b5798cad2cc4aa0552f1ba` | job `image` verde; artefato `studio-runtime-image-3f731d41…` vence em **03/01/2027 22:30 UTC** |
+| Cenários (`objectives-gameplay-diagnostics.yml`, `native_image=true`, `qualification=true`) | [53048818013](https://github.com/informach/sistema-zero/actions/runs/53048818013) | `3f731d412e` | os cinco verdes: correto 20, renomeada 3, sem-memoria 3, sem-decisao 3, sem-movimento 3 |
+| Preparação (`objectives-python-promotion-prepare.yml`, push da candidata na `qa/release-pgzero-d`) | [53048865482](https://github.com/informach/sistema-zero/actions/runs/53048865482) | `53f28e3143` | descritor abaixo |
+
+A primeira imagem ([53041252377](https://github.com/informach/sistema-zero/actions/runs/53041252377),
+`ef5f46fdc9`, verde) ficou de fora porque não continha o MP-44; a jogabilidade dela foi cancelada.
+A distribuição Python saiu igual nas duas (`dec5ba6b…`), logo o descritor também.
+
+### Descritor de staging
+
+| Campo | Valor |
+| --- | --- |
+| `beforeSha256` | `35900195a6c0b7bc4e1733dde5b0436113b215add2752fd680a21f5bee4e71f0` |
+| `afterSha256` | `2b3a6dd0f2b993990ebef8aea0b23e8aec86deeb04954c8e8d8c262a062d528c` |
+| `beforePolicySha256` | `0b3c18bbeba54fb0d53ac0f3ee5750bfa68dd7532003e8cd01337a4c708fe572` |
+| `afterPolicySha256` | `78711debd458a921c8e3ccd8c4a34830cfbc3473f4786d409265dfc93ddc9d78` |
+| `previousRuntimeSha256` | `083c08fe76cc89875617b73c1e8f5945f25b8f29af8169454c01eb90cdba782a` |
+| `runtimeManifestSha256` | `3d9d41cc4794112f5a97b37e3efa940a61b984128d95489d4861e16ff9ed5c06` |
+| `distributionSha256` | `dec5ba6b87e1119fececad668f943d63f8697dfe2f23a625fca7358bc8788993` |
+
+A distribuição declara `python-multiplayer-turtle-v1`, `-pgzero-v1`, `-pygame-v1`, `-raylib2d-v1` e
+`-raylib3d-v1`; o manifesto declara as cinco extensões Python e `multiplayer 1.0.0`. O plano tem 13
+hosts: os 12 de hoje, na mesma ordem, e o da release nova.
+
+## Testes
+
+- `bun --no-env-file test scripts/ci/staging-sdk-publication.test.ts`: 8 de 8 (aqui). A versão
+  anterior do arquivo reprova 1 de 8 com o estado novo (`Expected: "53044958473"`, `Received:
+  "52366301479"`: exigia a mesma imagem nos dois ambientes).
+- `packages/members/tests/unit/studio-policy-configuration.test.ts` e
+  `packages/studio-runtime/tests/python-promotion.test.ts`: no CI completo (a worktree não tem
+  `node_modules`, e instalar não é leve).
+
+## CI
+
+CI completo na ref `qa/release-pgzero-e`, no SHA final (com a origin/staging juntada): o run e o
+resultado estão no relatório da entrega. Essa ref fica: o `deploy-qualified-runtime.yml` exige o CI
+na mesma ref e no mesmo SHA.
+
+## Passos que faltam (não feitos aqui)
+
+1. **Integrar** a branch na staging (merge). O push da staging não mexe no Worker. Esperar o deploy
+   do Members de staging com esse código: o arquivo `78711deb….json` precisa estar na imagem do
+   Members antes de ser selecionado. Não trocar as variáveis antes do Worker.
+2. **Ler a versão ativa do Worker de staging** e guardar para a reversão (em 31/12 era
+   `45c7eff7-1600-4e1c-8414-cd7f463e3ff2`).
+3. **Deploy qualificado do Worker** na ref do CI (vale antes ou depois do passo 1; o artefato da
+   imagem vence em 03/01/2027 22:30 UTC):
+
+   ```sh
+   gh workflow run deploy-qualified-runtime.yml --ref qa/release-pgzero-e \
+     -f target=staging \
+     -f expected_sha=<SHA final da qa/release-pgzero-e> \
+     -f qualification_run=53044958473 \
+     -f qualification_sha=3f731d412ee9a00ec5b5798cad2cc4aa0552f1ba \
+     -f gameplay_run=53048818013 \
+     -f expected_worker_version=<versão do passo 2>
+   ```
+
+   Sobe a distribuição, o `complete.json` e o catálogo ao R2 de staging e só então troca o seletor
+   (`35900195…` → `2b3a6dd0…`). O `validation-profile.json` do SHA tem de ser o da imagem; se a
+   staging mudar o perfil ou o studio-runtime antes do deploy, é preciso imagem nova.
+4. **Conferir o Worker** (público):
+
+   ```sh
+   curl -s https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev/healthz
+   curl -s -o /dev/null -w "%{http_code}\n" https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev/v1/runtime-deployments/3d9d41cc4794112f5a97b37e3efa940a61b984128d95489d4861e16ff9ed5c06
+   curl -s -o /dev/null -w "%{http_code}\n" https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev/v1/runtime-deployments/083c08fe76cc89875617b73c1e8f5945f25b8f29af8169454c01eb90cdba782a
+   ```
+
+   Esperado: `{"ok":true}`, `200` (release nova) e `200` (a da Escola, agora `retired`).
+5. **Members de staging**, os dois juntos e sem deploy no meio (da raiz do repositório):
+
+   ```sh
+   railway variable set STUDIO_AUTHORING_POLICY_SHA256=78711debd458a921c8e3ccd8c4a34830cfbc3473f4786d409265dfc93ddc9d78 --skip-deploys -s members -e staging
+   node -e "process.stdout.write(JSON.stringify(JSON.parse(require('fs').readFileSync('docs/qa/multiplayer/RELEASE-PGZERO-20261231.hosts.json','utf8'))))" | railway variable set STUDIO_RUNTIME_HOSTS_JSON --stdin --skip-deploys -s members -e staging
+   railway variable list -s members -e staging --kv | grep -E "^STUDIO_(AUTHORING_POLICY_SHA256|RUNTIME_HOSTS_JSON)="
+   railway variable list -s members -e staging --kv | grep -c "^STUDIO_AUTHORING_POLICY_JSON="
+   railway redeploy -s members -e staging -y
+   ```
+
+   Esperado na releitura: as duas linhas com os valores novos (13 hosts) e `0`. Esperar a saúde do
+   Members.
+6. **Aceite**: o da sala pela tela do Pygame Zero (`qa/aceite-staging-sala-tela-mp40-*`); projeto
+   Python novo abre na `2026-12-31-multiplayer-pgzero-1`; um projeto salvo na
+   `2026-12-29-multiplayer-escola-1` abre e roda; medir abrir o editor, rodar e entrar na sala antes
+   e depois.
+
+## Reversão
+
+Na ordem: Members primeiro, depois o Worker.
+
+1. **Members**:
+
+   ```sh
+   railway variable set STUDIO_AUTHORING_POLICY_SHA256=0b3c18bbeba54fb0d53ac0f3ee5750bfa68dd7532003e8cd01337a4c708fe572 --skip-deploys -s members -e staging
+   node -e "process.stdout.write(JSON.stringify(JSON.parse(require('fs').readFileSync('docs/qa/multiplayer/RELEASE-PGZERO-20261231.hosts-anteriores.json','utf8'))))" | railway variable set STUDIO_RUNTIME_HOSTS_JSON --stdin --skip-deploys -s members -e staging
+   railway redeploy -s members -e staging -y
+   ```
+
+2. **Worker**: voltar à versão do passo 2 (`wrangler rollback <versão> --env staging` no pacote, ou
+   o painel). O seletor volta a `35900195…`. Os objetos do bucket são imutáveis e ficam. Atenção: a
+   versão anterior do Worker também não tem o MP-44.
+3. Projetos criados na `2026-12-31-multiplayer-pgzero-1` durante a janela ficam sem abrir até a
+   release voltar (a política `0b3c18bb…` não a conhece). Não apague esses projetos.
+
+## O que a produção vai precisar
+
+Nada agora. Quando a staging for promovida, a `main` recebe estes arquivos, mas a produção continua
+fixada na imagem de 28/12 (`objectives-python-production.json` e o seletor de produção do
+`wrangler.jsonc` não mudaram). Levar o conserto à produção é outra release com o ambiente
+`production`, depois do aceite na staging.
+
+## Decisões tomadas pela recomendação
+
+1. **Tudo nas refs `qa/release-pgzero-*`, nada na staging.** A imagem e a jogabilidade aceitam
+   `workflow_dispatch` em qualquer ref, e a porta do deploy de staging
+   (`scripts/ci/staging-runtime-source.mjs`) aceita uma ref interna com CI completo no mesmo SHA,
+   desde que ela contenha a staging (ou, se a staging andou, a origem do último deploy do runtime,
+   hoje `e008e400fe`, que está dentro). A candidata contém a imagem (`3f731d412e`) e a jogabilidade
+   (mesmo SHA). Por isso a branch não precisa estar na staging para o deploy do Worker; precisa estar
+   antes de trocar as variáveis do Members (o arquivo da política vai na imagem do Members).
+2. **A baseline foi refeita do plano da Escola**, e não lida do Railway nem do Worker: o artefato da
+   preparação de 29/12 (run 52574922324) tem o catálogo do Worker `35900195…` com os bytes exatos e
+   os 12 hosts; a política `0b3c18bb…` já estava commitada. O hash de cada parte foi conferido antes
+   do commit e de novo pela preparação.
+3. **O teste das duas imagens fixadas mudou.** Ele exigia a mesma imagem e a mesma distribuição em
+   staging e produção (a decisão de 28/12). Com uma release só de staging, isso deixa de valer; o
+   teste agora fixa a produção na imagem de 28/12 e exige da staging uma candidata completa, com a
+   política anterior igual à da tabela.
+4. **O teste da baseline acrescenta a origem da Escola uma vez só**, como o preparador
+   (`new Set`): a baseline nova já traz a Escola nas origens.
+5. **`releaseId` `2026-12-31-multiplayer-pgzero-1`**: a data de hoje evita repetir a candidata
+   substituída de 23/12 (`2026-12-23-multiplayer-pgzero-1`).
+6. **A imagem foi refeita depois do MP-44**, a pedido, para um único deploy do Worker levar as
+   duas coisas. A primeira imagem e a preparação dela ficaram só como registro.
+7. **Os hosts ficam também no repositório** (como na release de 28/12), além do arquivo temporário:
+   são públicos (origem e manifestos), e o comando do Members os lê de lá.

@@ -96,7 +96,10 @@ const sha256 = (bytes: string | Buffer) => createHash('sha256').update(bytes).di
 const policyFile = (sha: string) =>
   readFileSync(`packages/members/src/infrastructure/config/studio-authoring-catalogs/${sha}.json`)
 
-test('the reviewed releases pin both environments to the same qualified image and SDK', () => {
+// Até 29/12/2026 os dois ambientes usavam a mesma imagem. Desde 31/12 a staging leva a release
+// 2026-12-31-multiplayer-pgzero-1 (o redesenho do Pygame Zero na sala) numa imagem própria, e a
+// produção continua fixada na imagem de 28/12 até a promoção dela.
+test('the reviewed releases pin production to its qualified image and staging to its own candidate', () => {
   const releases = JSON.parse(
     readFileSync('scripts/release/objectives-python-releases.json', 'utf8'),
   )
@@ -120,10 +123,12 @@ test('the reviewed releases pin both environments to the same qualified image an
   expect(production.beforePolicySha256).toBe(releases.production.beforePolicySha256)
   expect(production.qualificationRun).toBe('52366301479')
   expect(production.qualifiedSource).toBe('85b10e150b80401de9fcf0d11c1266f75ad3c54f')
-  expect(production.qualificationRun).toBe(staging.qualificationRun)
-  expect(production.qualifiedSource).toBe(staging.qualifiedSource)
   expect(production.distributionSha256).toMatch(/^[0-9a-f]{64}$/)
-  expect(production.distributionSha256).toBe(staging.distributionSha256)
+  expect(staging.environment).toBe('staging')
+  expect(staging.qualificationRun).toMatch(/^[0-9]+$/)
+  expect(staging.qualifiedSource).toMatch(/^[0-9a-f]{40}$/)
+  expect(staging.distributionSha256).toMatch(/^[0-9a-f]{64}$/)
+  expect(staging.beforePolicySha256).toBe(releases.staging.beforePolicySha256)
   expect(worker.vars.STUDIO_PYTHON_DISTRIBUTIONS_SHA256).toBe(production.afterSha256)
   expect(sha256(policyFile(production.afterPolicySha256))).toBe(production.afterPolicySha256)
   expect(releases.staging.schoolOrigin).toBe('https://escola-staging.up.railway.app')
