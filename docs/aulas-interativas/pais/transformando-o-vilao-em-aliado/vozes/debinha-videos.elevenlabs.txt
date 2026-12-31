@@ -162,10 +162,6 @@
 
 [long pause]
 
-[excited] Eu tiro ele da foto, ué. O tucano fica!
-
-[long pause]
-
 [excited] Pai, acharam um dinossauro vivo numa ilha!
 
 [long pause]
@@ -195,6 +191,10 @@
 [long pause]
 
 [excited] Não! Ela abre pra assustar os grandões!
+
+[long pause]
+
+[excited] Então eu vou deixar essa asa bem maior!
 
 [long pause]
 
@@ -258,11 +258,11 @@
 
 [long pause]
 
-[curious] Pai, eu não consigo fazer essa asa. Faz pra mim?
+[curious] Pai, eu não consigo fazer os dentes dele. Faz pra mim?
 
 [long pause]
 
-[excited] Segura aqui que eu vou tentar!
+[excited] Aumenta, que eu vou tentar!
 
 [long pause]
 

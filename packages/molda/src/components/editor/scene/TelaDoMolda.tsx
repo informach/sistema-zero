@@ -55,6 +55,7 @@ export function TelaDoMolda({
     <VozDaFerramenta daAula={listen}>
       <TelaDaFerramenta
         nome={nome}
+        medeAltura
         data-molda-theme={tema}
         data-mld-faixa={faixa}
         onKeyDown={onKeyDown}

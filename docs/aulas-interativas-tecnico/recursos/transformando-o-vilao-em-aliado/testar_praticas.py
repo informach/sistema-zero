@@ -11,6 +11,8 @@ root=here.parents[3]
 folder=root/'docs/aulas-interativas/pais'/here.name
 engine=sys.argv[1] if len(sys.argv)>1 else 'chrome'
 assert engine in ('chrome','webkit','firefox')
+# As larguras podem vir separadas (`chrome 320,390`), para rodar em partes ao mesmo tempo.
+larguras=[int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else [320,390,768,1280]
 qa=root/'tmp/vilao-qa'/engine
 qa.mkdir(exist_ok=True,parents=True)
 with sync_playwright() as pw:
@@ -140,7 +142,7 @@ with sync_playwright() as pw:
     print('Registro e retomada dos dez blocos e banco de ideias OK')
     preview=True
     page.goto((folder/'index.html').as_uri())
-    for w in (320,390,768,1280):
+    for w in larguras:
         page.set_viewport_size(dict(width=w,height=850))
         for n in range(1,11):
             page.evaluate('n=>location.hash=n',n)
@@ -276,7 +278,7 @@ with sync_playwright() as pw:
                 act(['aba1','resposta0'])
                 assert 'não tá vendo' in frame.locator('#area').inner_text()
             if n==7:
-                assert 'mesma linha' in frame.locator('#area').inner_text()
+                assert 'A página do museu mostra dois' in frame.locator('#area').inner_text()
                 act(['aba1','resposta1'])
                 assert 'repetir o erro' in frame.locator('#area').inner_text()
             if n==10:
@@ -293,7 +295,7 @@ with sync_playwright() as pw:
                 assert 'Sua previsão' not in frame.locator('#area').inner_text()
                 act(['palpite1','fase2'])
                 assert 'Deu diferente' in frame.locator('#area').inner_text()
-                for k,expected in [(1,'Nenhuma carta'),(4,'Duas cartas'),(2,'Uma carta')]:
+                for k,expected in [(1,'Nenhum lugar serve'),(4,'Dois lugares servem'),(2,'Um lugar serve')]:
                     act(['fase0',f'p2{k}','fase1','palpite0','fase2'])
                     assert expected in frame.locator('#area').inner_text()
             if engine=='chrome' and w in (320,1280):
@@ -330,5 +332,5 @@ with sync_playwright() as pw:
                 frame.locator('main').evaluate("el=>el.ownerDocument.documentElement.style.fontSize='200%'")
                 check()
                 frame.locator('main').evaluate("el=>el.ownerDocument.documentElement.style.fontSize=''")
-    print('Dez práticas em 320, 390, 768 e 1280 px, teclado, toque, texto ampliado e guia por idade OK')
+    print('Dez práticas em',', '.join(map(str,larguras)),'px, teclado, toque, texto ampliado e guia por idade OK')
     browser.close()

@@ -8,7 +8,7 @@ Para avaliar no seu computador, abra [COMECE-AQUI.html](COMECE-AQUI.html) nesta 
 
 ## Plano Telas Aliadas
 
-O plano é uma **ferramenta**, e não uma atividade da aula. A atividade é pra aprender e fica dentro da aula. A ferramenta é pra usar com o filho, fica na página do curso e continua depois dele. A Helena apresenta o plano no último vídeo, e a atividade da aula 10 é “Antes de ir”. As telas novas estão na [proposta](../../../propostas/vilao-em-aliado-2026-12-30/README.md) e no [guia das ferramentas](../../../aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/FERRAMENTAS.md), e ainda vão ser programadas. Até lá, vale o que está descrito aqui embaixo: os registros dentro das aulas e o plano que se abre pelo link.
+O plano é uma **ferramenta**, e não uma atividade da aula. A atividade é pra aprender e fica dentro da aula. A ferramenta é pra usar com o filho, fica na página do curso, abre quando a pessoa conclui a aula escolhida e continua depois do curso. A Helena apresenta o plano no último vídeo, e a atividade da aula 10 é “Antes de ir”. As telas novas estão na [proposta](../../../propostas/vilao-em-aliado-2026-12-30/README.md) e no [guia das ferramentas](../../../aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/FERRAMENTAS.md), e ainda vão ser programadas. Até lá, vale o que está descrito aqui embaixo: os registros dentro das aulas e o plano que se abre pelo link.
 
 [Abrir o plano](index.html#plano) · [Começar pelo mapa](index.html#1) · [Ler a análise e as fontes](pesquisa.md)
 
@@ -67,13 +67,13 @@ Quando a dúvida é como se aproximar, abra [Assiste comigo?](index.html#4) e es
 
 ## Materiais da família
 
-A [apostila para celular](apostila.html) permite baixar anotações e recuperá-las no próprio aparelho. A [versão em PDF](apostila.pdf) tem 120 páginas, índice clicável e 30 campos preenchíveis. São dez capítulos, um por aula. Cada um explica a aula inteira com quadrinhos, passos, exemplos por idade e um resumo no fim. O PDF fica nos materiais da parte 1 da aula 1, e nenhuma aula cita a apostila na fala. O caderno digital também lê anotações salvas nas edições anteriores. Salve uma cópia preenchida num leitor compatível. A [consulta rápida](guia.html) reúne 21 situações, também acessíveis no fim de cada prática. Não escreva nomes ou informações pessoais nas anotações. O texto livre do plano só aparece na tela da prática. Para guardá-lo, faça uma captura do cartão, copie o texto ou anote na página 114. Volte à prática depois de experimentar em casa. Entre os seis retornos possíveis estão “Pediu ajuda” e “Ficamos sem tela”. O próximo passo sugerido leva em conta o que você tentou.
+A [apostila para celular](apostila.html) permite baixar anotações e recuperá-las no próprio aparelho. A [versão em PDF](apostila.pdf) tem 121 páginas, índice clicável e 30 campos preenchíveis. São dez capítulos, um por aula. Cada um explica a aula inteira com quadrinhos, passos, exemplos por idade e um resumo no fim. O PDF fica nos materiais da parte 1 da aula 1, e nenhuma aula cita a apostila na fala. O caderno digital também lê anotações salvas nas edições anteriores. Salve uma cópia preenchida num leitor compatível. A [consulta rápida](guia.html) reúne 21 situações, também acessíveis no fim de cada prática. Não escreva nomes ou informações pessoais nas anotações. O texto livre do plano só aparece na tela da prática. Para guardá-lo, faça uma captura do cartão, copie o texto ou anote na página 114. Volte à prática depois de experimentar em casa. Entre os seis retornos possíveis estão “Pediu ajuda” e “Ficamos sem tela”. O próximo passo sugerido leva em conta o que você tentou.
 
 ## Certificado e duração
 
 A carga cadastrada de **duas horas** vem do [registro de 30/11](../../../qa/certificados-2026-11-30/vilao-producao.json). O manifesto conserva o fundo e as referências de assinatura de Júlio Felipe pela Informach e de Helena Oliveira, ministrante e engenheira de software. A prévia usa os nomes e o fundo local, sem imagens de assinatura, emissão ou código de validação. Conferir o [histórico da configuração](../../../plans/2026-11-30-certificados-producao.md) se o ambiente divergir.
 
-[Modelo de conferência](certificado-modelo.pdf). Os 29 vídeos somam cerca de 134 minutos previstos com as pausas para pensar. Só eles já cobrem as duas horas cadastradas, sem contar as atividades. Estimativa a conferir com a voz gravada. A participação nas práticas é opcional.
+[Modelo de conferência](certificado-modelo.pdf). Os 29 vídeos somam cerca de 134 minutos previstos com as pausas para pensar. Só eles já cobrem as duas horas cadastradas, sem contar as atividades. Estimativa a conferir com a voz gravada. A participação nas práticas é opcional. Quando as ferramentas entrarem no ar, o Mapa de Interesses passa a contar para concluir a aula 1.
 
 ## Para a equipe
 

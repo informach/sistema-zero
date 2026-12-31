@@ -9,10 +9,19 @@ export default defineConfig({
   workers: 1,
   reporter: 'list',
   use: { baseURL: `http://127.0.0.1:${port}`, trace: 'retain-on-failure' },
-  webServer: {
-    command: 'bun e2e-scenes/fixtures/serve.ts',
-    env: { SCENE_E2E_PORT: String(port) },
-    url: `http://127.0.0.1:${port}`,
-    timeout: 120_000,
-  },
+  webServer: [
+    {
+      command: 'bun e2e-scenes/fixtures/serve.ts',
+      env: { SCENE_E2E_PORT: String(port) },
+      url: `http://127.0.0.1:${port}`,
+      timeout: 120_000,
+    },
+    {
+      // A aula de verdade, com a ferramenta de desenho na coluna (`aula-folha-inteira.spec.ts`).
+      command: 'bun e2e-scenes/fixtures/aula-cena-viva/serve.ts',
+      env: { PORT: '5208' },
+      url: 'http://127.0.0.1:5208',
+      timeout: 120_000,
+    },
+  ],
 })

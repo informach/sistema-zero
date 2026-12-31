@@ -35,7 +35,7 @@ export function createGamificationLeagueRoutes(deps: {
         if (req.headers.get('x-sz-session') !== current.actor.actor.sessionId)
           return error('SESSION_CHANGED', 409)
         const result = await deps.gateway.gatewayFetchReadonly('/members/gamification/league/me', {
-          query: { audience: 'kids' },
+          query: { audience: 'kids', view: 'position' },
           signal: req.signal,
         })
         if (req.signal.aborted) return error('REQUEST_CANCELLED', 499)

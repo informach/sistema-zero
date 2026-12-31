@@ -178,23 +178,43 @@
 
 [long pause]
 
-[thoughtful] Pai, agora eu vou fazer um pra você! E vai ser bem difícil!
-
-[long pause]
-
 [curious] Pai, me ajuda a ensinar a vó?
 
 [long pause]
 
-[thoughtful] Vó, dobra no meio e abre. Agora dobra esse pedacinho aqui!
+[thoughtful] Vó, deixa a folha em pé. Dobra no meio, que nem um livro.
 
 [long pause]
 
-[thoughtful] Não, pai! É o de cima! Vó, leva o canto de cima até o meio!
+[thoughtful] Agora abre e dobra esse pedacinho aqui!
+
+[long pause]
+
+[thoughtful] Não! É o canto de cima! Vó, leva ele até o risco do meio!
 
 [long pause]
 
 [curious] Agora faz igual do outro lado, vó. Ficou um bico?
+
+[long pause]
+
+[thoughtful] Peraí, vó! Ainda não voa!
+
+[long pause]
+
+[thoughtful] Leva os dois lados do bico até o risco do meio, mais uma vez.
+
+[long pause]
+
+[thoughtful] Isso! Agora fecha o livro de novo.
+
+[long pause]
+
+[thoughtful] Deixa a dobra do meio embaixo. Agora abaixa um lado até encostar nela.
+
+[long pause]
+
+[thoughtful] Isso é a asa! Vira e faz a outra!
 
 [long pause]
 
@@ -222,55 +242,63 @@
 
 [long pause]
 
-[curious] Pai, qual desses dois é melhor?
+[curious] Pai, por que o avião faz aquele risco no céu?
 
 [long pause]
 
-[thoughtful] Pra ir mais longe! Eu acho que é o fininho.
+[thoughtful] Fumaça do motor! Igual à do caminhão.
 
 [long pause]
 
-[thoughtful] Vamos ver se tem na internet!
+[thoughtful] Lá em cima a gente não alcança. Vamos ver na internet!
 
 [long pause]
 
-[thoughtful] Avião de papel, longe.
+[thoughtful] Risco branco.
 
 [long pause]
 
-[thoughtful] Ih, pai. Faltou falar da asa e do bico!
+[thoughtful] Ih, pai. Faltou falar do avião e do céu!
 
 [long pause]
 
-[thoughtful] Então vamos testar os nossos!
+[curious] Gelo? No céu?
 
 [long pause]
 
-[thoughtful] O fininho ganhou a primeira! Eu falei!
+[thoughtful] Quem estuda nuvem, ué!
 
 [long pause]
 
-[thoughtful] O de asa larga... Ih, foi o seu, pai!
+[thoughtful] Então não é fumaça! É gelo, pai!
 
 [long pause]
 
-[thoughtful] Pai, compra esse molde? O homem falou que esse é o campeão!
+[thoughtful] Parece a fumacinha do congelador!
 
 [long pause]
 
-[thoughtful] Ué... Ele só jogou um! O outro ficou na mesa.
+[thoughtful] Pai, achei! Esse é o avião mais rápido do mundo!
 
 [long pause]
 
-[thoughtful] Aqui o fininho ganhou. Mas eles só jogaram uma vez!
+[thoughtful] Ué... Ele só mostrou um! Não falou de nenhum outro.
 
 [long pause]
 
-[thoughtful] Ninguém sabe, pai! O homem nem jogou o outro!
+[thoughtful] Olha! Esse aqui é mais rápido ainda!
 
 [long pause]
 
-[thoughtful] Não precisa. Eu já sei dobrar os dois!
+[thoughtful] Então depende! Sem foguete é um. Com foguete é outro!
+
+[long pause]
+
+[curious] Depende, pai! Vale foguete ou não vale?
+
+[long pause]
+
+[thoughtful] Senta aqui que eu te mostro!
 
 [long pause]
 
@@ -278,7 +306,7 @@
 
 [long pause]
 
-[thoughtful] Você filma, para, eu tiro o gato e você filma de novo!
+[thoughtful] Você grava, pausa, eu tiro o gato e você continua!
 
 [long pause]
 
@@ -286,7 +314,7 @@
 
 [long pause]
 
-[thoughtful] Você me avisa quando parar. Aí eu tiro!
+[thoughtful] Você me avisa quando pausar. Aí eu tiro!
 
 [long pause]
 
@@ -306,7 +334,7 @@
 
 [long pause]
 
-[curious] Vou puxar ela pra cá. E agora?
+[curious] Vou puxar ela pra cá, com o dedo. E agora?
 
 [long pause]
 
@@ -318,35 +346,51 @@
 
 [long pause]
 
-[thoughtful] Joga rapidinho, pai? O avião pousou numa ilha que tem coqueiro!
+[thoughtful] Pai, joga a fase que eu montei? É rapidinho!
 
 [long pause]
 
-[thoughtful] Duas? Ih, essa aqui também tem coqueiro!
+[thoughtful] Nem viu? Mas a montanha é enorme! E eu sempre passo aqui.
 
 [long pause]
 
-[thoughtful] Se eu falar que é a grande... Não, as duas são grandes.
+[thoughtful] Deixa eu ir por onde ele foi...
 
 [long pause]
 
-[thoughtful] Já sei! Só a do avião tem farol!
+[thoughtful] Ah! A nuvem tapou a montanha! Eu só passo porque sei que ela tá ali!
 
 [long pause]
 
-[thoughtful] Joga de novo, pai! Tem coqueiro e tem farol!
+[thoughtful] Vou puxar essa nuvem pra cá!
 
 [long pause]
 
-[thoughtful] Procurei uma coisa que só ela tem!
+[thoughtful] Joga de novo, pai! Vê se agora você bate!
 
 [long pause]
 
-[thoughtful] Senta aqui, pai! Começa olhando pra asa!
+[thoughtful] Só a nuvem! Continua difícil, mas agora dá pra ver!
 
 [long pause]
 
-[thoughtful] Fácil, pai! Eu paro o vídeo e te mostro!
+[thoughtful] Senta aqui, pai! Primeiro você puxa a pista!
+
+[long pause]
+
+[thoughtful] Sua pista ficou muito curta, pai! Ele precisa de espaço pra parar.
+
+[long pause]
+
+[thoughtful] Deixa comigo, pai! Vou ver de novo, só essa parte!
+
+[long pause]
+
+[thoughtful] Olha! Primeiro abre um pedaço da asa. Depois desce a roda. Aí ele pousa!
+
+[long pause]
+
+[thoughtful] Boa pergunta! Depois eu descubro e te conto!
 
 [long pause]
 

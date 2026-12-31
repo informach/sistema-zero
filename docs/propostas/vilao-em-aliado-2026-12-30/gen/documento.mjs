@@ -43,6 +43,20 @@ Cada item é **uma coisa só**. Nada é atividade e ferramenta ao mesmo tempo (d
 |---|---|---|
 ${NATUREZA.map(([a, b, c]) => `| **${a}** | ${b} | ${c} |`).join('\n')}
 
+## Quando cada ferramenta abre
+
+A pessoa compra o curso. **As ferramentas são um bônus de quem faz o curso** (decisão de 31/12/2026). Cada uma abre quando a pessoa conclui uma aula:
+
+| Ferramenta | Abre quando a pessoa conclui a |
+|---|---|
+${CASA.map((f) => `| ${f.nome} | aula ${f.abre} |`).join('\n')}
+
+- **Uma condição só:** concluir a aula escolhida no admin. As aulas deste curso abrem uma de cada vez, então quem concluiu a aula 5 passou pelas quatro anteriores.
+- **Antes de abrir**, a ferramenta já aparece na página do curso, com cadeado e “Abre quando você concluir a aula 5”. A próxima da fila mostra quantas aulas faltam.
+- **Na hora em que abre**, a comemoração de fim de aula mostra “Você liberou uma ferramenta”, com o botão “Abrir agora”. “Próxima aula” continua sendo o botão principal.
+- **Depois de aberta, não fecha mais**, nem quando o curso acaba, nem se a aula for trocada no admin.
+- **O que conta pra concluir a aula:** os vídeos, como hoje. O Mapa de Interesses também conta, na aula 1, e a pergunta “onde ele mais precisa da sua ajuda”, na aula 2, porque o “Criar um jogo” usa as duas respostas. As outras atividades continuam opcionais. Hoje a plataforma recusa uma atividade deste formato como condição da aula: isso muda junto com a liberação das ferramentas.
+
 O **Plano Telas Aliadas é ferramenta**. Ele não faz parte da aula 10, que só apresenta. A atividade da aula 10 é “Antes de ir”.
 
 ## O que o curso promete e o que a gente mede
@@ -62,7 +76,7 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 ${ATIV.map((f) => ficha(f, `Aula ${f.n}. ${f.nome}`)).join('\n')}
 ## As quatro ferramentas para usar com o filho
 
-Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prática do curso de finanças. **Não entram em nenhuma aula:** a pessoa abre em qualquer dia, com o filho do lado. Quem comprou só o curso usa todas. “Aconteceu algo estranho” fica ao lado das aulas: é o texto de segurança que o curso já tem, não uma ferramenta.
+Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prática do curso de finanças. **Não entram em nenhuma aula.** Depois de liberada, a pessoa abre em qualquer dia, com o filho do lado. Quem comprou só o curso libera todas. “Aconteceu algo estranho” fica ao lado das aulas: é o texto de segurança que o curso já tem, não uma ferramenta.
 
 | Quando | Ferramenta |
 |---|---|
@@ -77,8 +91,9 @@ As ferramentas já vêm prontas na plataforma, com os desenhos, os jogos e as 42
 
 1. No admin, abra o curso e a aba “Ferramentas”.
 2. Ligue as que o curso usa, arraste para mudar a ordem e escreva o título. Embaixo fica a prévia.
-3. Olhe o verificador de cada uma. Ele mostra quem recolhe cada informação e a partir de qual aula a ferramenta tem tudo.
-4. Salve. Vale na página do curso na hora.
+3. Em “Libera ao concluir”, escolha a aula que libera cada uma. Para não esperar nenhuma aula, escolha “Desde o começo do curso”.
+4. Olhe o verificador de cada uma. Ele mostra quem recolhe cada informação e avisa quando ela só chega depois de a ferramenta abrir.
+5. Salve. Vale na página do curso na hora. Quem já concluiu a aula escolhida encontra a ferramenta aberta.
 
 ### O que cada ferramenta precisa saber
 
@@ -88,22 +103,24 @@ Cada ferramenta diz do que precisa, e cada atividade diz o que recolhe. O verifi
 |---|---|---|
 ${Object.entries(INFO).map(([k, [t, n, s]]) => `| **${t}.** ${s} | Aula ${n}, ${ATIV[n - 1].nome} | ${CASA.filter((f) => PRECISA[f.id].includes(k)).map((f) => f.nome).join(', ')} |`).join('\n')}
 
-${CASA.map((f) => `- **${f.nome}** tem tudo a partir da aula ${DESDE(f.id)}.`).join('\n')}
+${CASA.map((f) => `- **${f.nome}** tem tudo a partir da aula ${DESDE(f.id)} e abre na aula ${f.abre}.`).join('\n')}
 
 As quatro trazem a frase “${FEITA}”. Quem monta outro curso lê essa frase e decide se a ferramenta combina com ele.
 
 ### Quando falta uma informação
 
 - **No admin**, a ferramenta aparece com o aviso “Falta uma informação” e o nome dela. Se alguma atividade já pergunta isso, abra a atividade e marque em “O que esta atividade recolhe”. Se nenhuma pergunta, inclua uma ou deixe como está.
+- **Quando a informação chega depois**, o aviso é “Uma informação chega depois”. Escolha uma aula mais adiante em “Libera ao concluir”.
+- **Quando a atividade é opcional**, o verificador escreve “opcional” ao lado. Quem pular responde na ferramenta.
 - **O aviso não impede de salvar nem de publicar.**
-- **Para a pessoa**, a ferramenta pergunta só o que falta e continua. Acontece com quem pulou a aula 1, por exemplo. A resposta fica guardada, e a aula já abre preenchida.
+- **Para a pessoa**, a ferramenta pergunta só o que falta e continua. Acontece com quem acrescenta outro filho ou pula uma atividade opcional. A resposta fica guardada no mesmo lugar das aulas.
 
 ### As atividades
 
 - Continuam dentro da aula, no bloco “Exploração interativa”. O campo novo é “O que esta atividade recolhe”. Neste curso, ele já vem marcado quando a aula é importada.
-- A atividade da aula 10 é “Antes de ir”. Ela repete as perguntas do começo e termina com um botão para o plano, que é ferramenta e fica na página do curso.
+- A atividade da aula 10 é “Antes de ir”. Ela repete as perguntas do começo e, no fim, lembra que concluir a aula libera o plano.
 - “Antes de começar” e “Antes de ir” trabalham em par. Se o curso tiver uma sem a outra, o verificador avisa.
-- A atividade da aula 5 termina com um link para “Criar um jogo”. É a única atividade que leva a essa ferramenta.
+- A atividade da aula 5 lembra que concluir a aula libera o “Criar um jogo”. Quem volta depois de concluir encontra ali o link “Abrir o Criar um jogo”.
 
 ## O que a gente já tem e reaproveita
 
@@ -138,7 +155,7 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 ${ATIV.map((f) => `| ${f.n}. ${f.nome} | ${aulas[f.n - 1].texto} | ${f.texto} |`).join('\n')}
 
 - Na aula 10, a atividade de hoje, “${aulas[9].nome}”, sai. O que ela pergunta já está no plano.
-- As falas que mostram a página do curso, “Criar um jogo” e o plano são gravadas **com a tela real, depois que as ferramentas estiverem no aplicativo**. Estão no quarto vídeo da aula 5 e no terceiro da aula 10. A última fala da aula 1 cita as ferramentas sem mostrar.
+- As falas que mostram a página do curso, “Criar um jogo” e o plano são gravadas **com a tela real, depois que as ferramentas estiverem no aplicativo**. Estão no quarto vídeo da aula 5 e no terceiro da aula 10. O quarto vídeo da aula 5 e o terceiro da aula 10 avisam que a ferramenta abre ao concluir a aula. Uma das falas da aula 1 cita as ferramentas sem mostrar.
 
 ## Para quem programa
 
@@ -155,14 +172,18 @@ ${ATIV.map((f) => `| ${f.n}. ${f.nome} | ${aulas[f.n - 1].texto} | ${f.texto} |`
 - Na atividade, a declaração é um campo do bloco “Exploração interativa”. O arquivo da aula leva o campo, e a importação aceita. A atividade guarda a resposta com o nome da lista. Um teste abre cada atividade do curso e confere se ela guarda mesmo o que declara.
 - A resposta fica guardada por pessoa e por curso, e por filho quando há mais de um. Ferramenta e aula leem pelo nome da informação. Hoje o plano só reconhece o mapa deste curso, pelo endereço do curso e por uma marca dentro do HTML (\`family-interest-map.ts\`), e isso não serve para outro curso.
 - O verificador cruza as duas listas com a ordem das aulas. Ele roda na aba “Ferramentas” e em “Revisar e publicar”, junto dos avisos que a aula já tem. **Avisa e nunca impede de publicar.**
-- Antes de abrir, a ferramenta confere o que já foi respondido e pergunta só o que falta. A resposta vai para o mesmo lugar da atividade. No plano, quem pulou as aulas responde as cinco perguntas ali mesmo.
+- Antes de começar, a ferramenta confere o que já foi respondido e pergunta só o que falta. A resposta vai para o mesmo lugar da atividade.
+- **Quem decide se a ferramenta está aberta é o servidor**, pela conclusão da aula que ele já guarda. A liberação fica registrada por pessoa e por curso, e não volta atrás. O endereço direto e a rota da ferramenta também respondem “ainda não abriu”.
+- A resposta dada nas aulas continua sendo guardada antes de a ferramenta abrir.
+- Se a aula escolhida sair do ar ou for apagada, ninguém fica preso: a ferramenta fica aberta e o admin avisa.
 - “Antes de começar” e “Antes de ir” são cadastrados como “Exploração interativa”, com o tipo novo “Atividade pronta da plataforma”.
 - O filho não recebe nota, e a tela não promete resultado na escola.
 
 ## Para quem atende
 
-- “Não sei por onde começar”: aula 1, até o mapa. Depois, “Ideia pra agora”.
+- “Não sei por onde começar”: aula 1, até o mapa. Depois de concluir a aula, “Ideia pra agora”.
 - “Tenho dois filhos”: toque no nome do filho, no alto da atividade, e em “Acrescentar outro filho”. Cada um tem o próprio mapa e o próprio plano.
+- “A ferramenta tá com cadeado”: ela abre quando a pessoa conclui a aula escrita no cartão. Confira se ela tocou em “Concluir aula”.
 - “Ele não quis”: “Plano Telas Aliadas”, na página do curso, opção “Não quis agora”. A resposta sugere outra hora ou outro assunto.
 - “Mudei de ideia sobre o que marquei”: “Fazer de novo” na atividade da aula. O plano acompanha.
 - Relato de perigo com a criança: mande abrir “Aconteceu algo estranho” na hora.

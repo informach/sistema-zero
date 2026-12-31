@@ -2331,3 +2331,7 @@ Não colocar parâmetros livres na URL da porta nem afrouxar a conferência do c
 ## Responsabilidades após a divisão do parque, do clássico e da interface
 
 Consulte `PADROES.md` e `src/aventura/README.md`. Mantenha a ordem dos selos e a identificação de versões publicadas. Uma recusa do editor preserva o lote e o histórico. A pose do clássico lê o movimento resolvido. Os gestos da câmera e da Morada precisam soltar seus ouvintes ao encerrar. Execute a verificação das fronteiras com `bun run typecheck` e registre separadamente os casos físicos, os visuais e os aparelhos usados. A divisão preserva os contratos do host e os dados salvos.
+
+## Pátio do Sol v4 · etapas 01 a 03
+
+`src/sistemas/patio` lê a planta das nove salas, busca soluções, protege a última saída viável e trata o progresso lógico. O formato isolado vem de `@sistemazero/arquipelago-contracts/patio`. A tentativa do playground não entra no salvamento da aventura. A integração com o controlador real, o cenário, a câmera e as peças Kids das salas 4 e 8 ficam em `playground/patio` até a implantação na ilha. Nenhum evento do avatar ativa uma placa. Veja [referência e rotas](playground/patio/patio-v4.md) e execute `bun test tests/patio` e `bun run test:patio` conforme o README.

@@ -27,6 +27,7 @@ export function TelaDaFerramenta({
   rodape,
   janelas,
   parada = false,
+  medeAltura = false,
   className,
   children,
   ...resto
@@ -40,12 +41,23 @@ export function TelaDaFerramenta({
   janelas?: ReactNode
   /** A criação está indo para outro lugar: nada muda na mesa. */
   parada?: boolean
+  /**
+   * Quem hospeda sempre dá a altura (a página, o bloco da aula), e a tela também se arruma por ela:
+   * baixa e estreita, a coluna fica ao lado do trabalho em vez de descer e cobri-lo. Onde a altura
+   * vem do conteúdo, não use: a ferramenta ficaria sem altura nenhuma.
+   */
+  medeAltura?: boolean
   /** Na ordem: `Instrumentos`, o trabalho e o `LadoDaFerramenta`. */
   children: ReactNode
 }) {
   return (
     <LugarDaFerramenta>
-      <section aria-label={nome} {...resto} className={clsx('kz-ferramenta', className)}>
+      <section
+        aria-label={nome}
+        data-mede-altura={medeAltura || undefined}
+        {...resto}
+        className={clsx('kz-ferramenta', className)}
+      >
         {/* Quem chega pelo leitor de tela começa por aqui: a barra mostra o nome, sem ser um título. */}
         <h1 tabIndex={-1} className="kz-so-leitor">
           {nome}

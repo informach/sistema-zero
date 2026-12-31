@@ -158,6 +158,28 @@ export type JourneyExecutionRecord = Readonly<{
   createdAt: Date
 }>
 
+// O título pertence à revisão da tentativa, mesmo que já exista outra publicada.
+// A coluna é gravada junto com o conteúdo na publicação. O cartão não usa o JSON da aula.
+const cardColumns = {
+  attemptId: activityAttempts.id,
+  activityId: activityAttempts.activityId,
+  libraryId: activityAttempts.libraryId,
+  activityTitle: activityRevisions.title,
+  state: activityAttempts.state,
+  sharedSessionId: activityAttempts.sharedSessionId,
+  updatedAt: activityAttempts.updatedAt,
+}
+
+function toCard(
+  row: Omit<ActivityAttemptCard, 'state' | 'updatedAt'> & { state: string; updatedAt: Date },
+): ActivityAttemptCard {
+  return {
+    ...row,
+    state: ActivityAttemptStateSchema.parse(row.state),
+    updatedAt: row.updatedAt.toISOString(),
+  }
+}
+
 function toAttempt(row: AttemptRow): AttemptRecord {
   return {
     id: row.id,
@@ -748,15 +770,7 @@ export class DrizzleActivityAttemptRepository {
   ): Promise<readonly ActivityAttemptCard[]> {
     const a = activityAttempts
     const rows = await this.db
-      .selectDistinctOn([a.activityId, a.state], {
-        attemptId: a.id,
-        activityId: a.activityId,
-        libraryId: a.libraryId,
-        activityTitle: sql<string>`${activityRevisions.content} ->> 'title'`,
-        state: a.state,
-        sharedSessionId: a.sharedSessionId,
-        updatedAt: a.updatedAt,
-      })
+      .selectDistinctOn([a.activityId, a.state], cardColumns)
       .from(a)
       .innerJoin(activityRevisions, eq(activityRevisions.id, a.revisionId))
       .where(
@@ -768,21 +782,19 @@ export class DrizzleActivityAttemptRepository {
         ),
       )
       .orderBy(a.activityId, a.state, desc(a.updatedAt), asc(a.id))
-    return rows.map((row) => ({
-      ...row,
-      state: ActivityAttemptStateSchema.parse(row.state),
-      updatedAt: row.updatedAt.toISOString(),
-    }))
+    return rows.map(toCard)
   }
 
-  async listAttempts(profileId: string): Promise<readonly AttemptRecord[]> {
+  async recentAttemptCards(profileId: string): Promise<readonly ActivityAttemptCard[]> {
+    const a = activityAttempts
     const rows = await this.db
-      .select()
-      .from(activityAttempts)
-      .where(eq(activityAttempts.profileId, profileId))
-      .orderBy(desc(activityAttempts.updatedAt), asc(activityAttempts.id))
+      .select(cardColumns)
+      .from(a)
+      .innerJoin(activityRevisions, eq(activityRevisions.id, a.revisionId))
+      .where(eq(a.profileId, profileId))
+      .orderBy(desc(a.updatedAt), asc(a.id))
       .limit(RECENT_ACTIVITY_ATTEMPTS_LIMIT)
-    return rows.map(toAttempt)
+    return rows.map(toCard)
   }
 
   /**

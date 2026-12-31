@@ -8,7 +8,7 @@ Ensinar alguma coisa junto numa chamada, dar uma pista antes de a mensagem sair 
 |---|---|
 | 1. Dobra esse pedacinho, vó! | Conversar do mesmo lado que o filho, emprestando as mãos e deixando as palavras com ele. |
 | 2. Lê como se fosse o Léo | Dar uma pista quando o filho mostra uma mensagem ou um áudio, voltar pro que estava fazendo e deixar ele achar o que falta. |
-| 3. Quem pode ver essa foto? | Escolher uma atividade em que o filho treina antes de mandar de verdade, acompanhar de longe e conversar depois com interesse. |
+| 3. Quem pode ver essa foto? | Escolher uma atividade que orienta, pro filho treinar antes de mandar de verdade, e conversar com ele depois. |
 
 ### Quem tá do outro lado?
 

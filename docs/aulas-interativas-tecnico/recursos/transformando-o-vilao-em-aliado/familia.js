@@ -314,31 +314,31 @@ const cenas = {
   7: [
     [
       'Duas fontes',
-      'dobras',
-      'Qual avião vai mais longe? O vendedor do molde mostra só o amarelo voando. Uma turma lançou cada modelo uma vez da mesma linha.',
+      'aviao',
+      'Qual é o avião mais rápido do mundo? O vídeo mostra só o avião preto. A página do museu mostra dois, com a velocidade de cada um.',
       [
-        'O vídeo do vendedor prova que o amarelo ganha.',
-        'Na tentativa da turma, o amarelo foi mais longe.',
-        'O amarelo sempre ganha.',
+        'O vídeo prova que o avião preto é o mais rápido.',
+        'Dos dois que o museu mostrou, o de foguete foi mais rápido.',
+        'O de foguete ganha de qualquer avião.',
       ],
       [
         [
-          'Faltou ver o outro avião.',
-          'Mesmo se o vendedor estiver certo, esse vídeo só mostrou um modelo. Procure a comparação.',
+          'Faltou ver os outros aviões.',
+          'O vídeo só mostrou um. Pra saber quem é o mais rápido, precisa comparar.',
         ],
         [
-          'Você delimitou o resultado.',
-          'A turma mostrou as condições e marcou as duas distâncias. Outra rodada pode mudar a resposta.',
+          'Você falou só do que dá pra ver.',
+          'O museu mostrou a velocidade dos dois. Se aparecer um terceiro, a resposta pode mudar.',
         ],
-        ['Uma vez é suficiente?', 'Naquela rodada, sim. Pra falar das outras, ainda falta testar.'],
+        ['De qualquer um?', 'O museu mostrou dois. Pra falar de todos, ainda falta procurar.'],
       ],
       [
-        'Mudar as dobras e a linha de partida de uma vez.',
-        'Repetir da mesma linha com a mesma pessoa lançando.',
+        'Ver outro vídeo do mesmo canal.',
+        'Procurar outro lugar que também tenha comparado os aviões.',
       ],
       [
-        'Se a distância mudar, vai ser difícil saber por quê. Tente mudar uma coisa por vez.',
-        'Comparem as marcas. Se o resultado mudar, o que pode ter variado? Até a força do lançamento conta.',
+        'É a mesma pessoa falando de novo. Falta alguém que tenha comparado.',
+        'Se os dois lugares dizem a mesma coisa, dá pra confiar mais. Se discordam, vocês têm uma pergunta nova.',
       ],
       'Como vocês poderiam conferir em casa?',
     ],
@@ -391,23 +391,23 @@ function conversar() {
   let h = (n === 5 ? abrirPainel() : '') + abas(lista.map((x) => x[0])) + quadro(q[1], q[0], q[2])
   if (n === 7 && !s.aba)
     h +=
-      '<figure style="margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff" aria-label="Registro da turma. Um lançamento de cada avião.">' +
-      '<figcaption>Registro da turma · uma tentativa</figcaption>' +
+      '<figure style="margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff" aria-label="Página do museu. A velocidade de cada avião.">' +
+      '<figcaption>Página do museu · a maior velocidade de cada um</figcaption>' +
       [
-        ['#ffcf49', 'Bico fino', 4],
-        ['#83d7fa', 'Asa larga', 3],
+        ['#c4d3ea', 'Avião preto, sem foguete', '3.529 km/h', 48.5],
+        ['#ffb258', 'Avião de foguete', '7.274 km/h', 100],
       ]
         .map(
-          ([cor, nome, m]) =>
+          ([cor, nome, km, largura]) =>
             '<div><b>' +
             nome +
-            '</b><span style="display:block;width:' +
-            m * 25 +
-            '%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;background:' +
+            '</b><span style="display:block;box-sizing:border-box;width:' +
+            largura +
+            '%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;white-space:nowrap;background:' +
             cor +
             '">' +
-            m +
-            ' m</span></div>',
+            km +
+            '</span></div>',
         )
         .join('') +
       '</figure>'
@@ -465,43 +465,44 @@ function conversar() {
   return h + ajuda('Experimente outra fala ou outra cena.')
 }
 const assuntos = ['Dinossauros', 'Aviões', 'Animais', 'Outro interesse']
+// Aula 8: tudo aqui se cria na tela. O convite diz em qual aparelho e o que a tela deixa fazer.
 const propostas = [
   [
-    '“Se esse dinossauro fosse se defender de outro bem maior, o que ele ia ter?” Deixe o desenho com ele.',
-    '“E se o seu avião tivesse uma asa diferente dessas?” Se ele topar, ofereça papel ou desenho na tela.',
-    '“Onde esse bicho ia dormir? Quer desenhar?” Deixe que escolha a entrada e teste se o bicho passa.',
-    '“Como seria a sua versão?” Ofereça papel ou tela pra ele mostrar do jeito dele.',
+    '“Se esse dinossauro fosse se defender de outro bem maior, o que ele ia ter?” Abra o programa de desenho e deixe a tela com ele.',
+    '“E se o seu avião tivesse uma asa que ninguém nunca viu?” Ele desenha na tela, com o dedo.',
+    '“Onde esse bicho ia dormir?” Ele desenha a toca na tela, escolhe a entrada e vê se o bicho passa.',
+    '“Como seria a sua versão?” Ele desenha na tela, do jeito dele.',
   ],
   [
-    '“Será que ele entra em pé nessa caixa?” Se quiserem, construam uma caverna que caiba nele.',
-    '“E se essa caixa fosse o hangar? Dá pra guardar o avião sem amassar as asas?”',
-    '“Onde ficaria a porta da toca?” Experimentem dobrar uma folha pra fazer a entrada.',
-    '“Dá pra montar isso com as caixas que a gente tem?” Olhem de cima e de lado.',
+    '“Onde esse dinossauro ia morar?” Ele monta a caverna num programa de blocos e vê se cabe um bicho grande.',
+    '“Como ia ser a garagem desse avião?” Num programa de blocos, ele testa se a asa passa na porta.',
+    '“Onde ficaria a porta da toca?” Ele monta na tela, gira e olha por dentro.',
+    '“Dá pra montar isso na tela?” Ele junta as peças e olha de cima e de lado.',
   ],
   [
-    '“Quer fazer o dinossauro sumir?” Experimente duas fotos. O que precisa ficar parado?',
-    '“Consegue mostrar esse avião de papel pousando em três fotos?” Deixe que ele escolha as posições.',
-    '“O que esse bichinho aprontou?” Convide a contar a história com duas fotos de um brinquedo.',
-    '“Qual é o truque que você queria tentar?” Duas fotos de um objeto podem bastar.',
+    '“Quer fazer o dinossauro sumir?” Gravem com o celular, pausem, tirem o boneco e continuem gravando.',
+    '“Consegue mostrar esse avião pousando em três fotos?” Ele escolhe as posições e passa as fotos no celular.',
+    '“O que esse bichinho aprontou?” Ele conta a história num vídeo curto, com um bicho de brinquedo.',
+    '“Qual é o truque que você queria tentar?” Gravem com o celular e vejam na hora como ficou.',
   ],
   [
-    '“Eu confundo esses dois. Me mostra a diferença?” Se ele quiser, pode gravar uma explicação pra família.',
-    '“Como você sabe qual é o grandão?” Ele pode apontar ou desenhar os motores pra explicar.',
-    '“Se eu fosse cuidar dele, o que precisava saber?” Deixe que escolha por onde começar.',
-    '“Me mostra uma coisa que eu ainda não reparei?” Espere a resposta. Pode ser só um gesto.',
+    '“Eu confundo esses dois. Me mostra a diferença?” Ele grava uma explicação no celular, só pra família.',
+    '“Como você sabe qual é o grandão?” Ele abre uma foto na tela e aponta os motores pra explicar.',
+    '“Se eu fosse cuidar dele, o que precisava saber?” Ele grava um vídeo curto com o que acha mais importante.',
+    '“Me mostra uma coisa que eu ainda não reparei?” Ele escolhe a imagem, aumenta e te explica.',
   ],
 ]
 function atelie() {
   let h = abas(['Uma ideia pra casa', 'O recado do mapa'])
   if (!s.aba) {
     h +=
-      ajuda('Comece por algo que ele já gosta de fazer, até fora da tela.') +
+      ajuda('Escolha uma coisa que ele já gosta. O convite é pra criar na tela.') +
       escolha('tema', 'Do que ele gosta?', assuntos, ['dino', 'aviao', 'gato', 'coracao']) +
       escolha(
         'fazer',
-        'E o que ele adora fazer?',
+        'O que ele quer fazer na tela?',
         ['Desenhar', 'Montar', 'Filmar', 'Explicar'],
-        ['desenho', 'modelo', 'filme', 'fala'],
+        ['desenhotela', 'modelo', 'videotela', 'fala'],
       )
     if (mostrar('tema') && mostrar('fazer'))
       h +=
@@ -509,10 +510,10 @@ function atelie() {
         nota(
           'O que deixar com ele',
           [
-            'Ele escolhe o traço. No papel ou na tela, dá pra testar duas versões e escolher uma.',
-            'Gire a peça ou o modelo digital. Ele decide se quer mudar o tamanho.',
-            'Ele planeja a sequência. Usem só objetos e guardem em privado. Dois desenhos também servem.',
-            'Ele escolhe o que mostrar. Escute e conte o que você entendeu.',
+            'O traço, a cor e a ideia são dele. Na tela, ele pode copiar o desenho, mudar a cópia e escolher um dos dois.',
+            'Ele decide o tamanho e o lugar de cada peça. Na tela, dá pra mudar e olhar de novo sem desmontar tudo.',
+            'Ele planeja a ordem. Filmem só objetos e deixem o vídeo guardado em casa. Não deu certo? É só gravar outra vez.',
+            'Ele escolhe o que mostrar. Assista e conte o que você entendeu.',
           ][s.fazer],
           'fala',
         ) +
@@ -524,7 +525,7 @@ function atelie() {
     quadro(
       'mapa',
       'Qual é a entrada?',
-      'A entrada é o portão azul, junto à árvore. Posicione a seta. Ao passar a vez, só o mapa e as opções de entrada aparecem.',
+      'Este mapa vai pro celular dos convidados. A entrada é o portão azul, junto à árvore. Posicione a seta. Ao passar a vez, só o mapa e as opções de entrada aparecem.',
     ) +
     testarMapa()
   )
@@ -561,9 +562,9 @@ function filhote() {
       combo('p1', 'Primeira pista') +
       combo('p2', 'Segunda pista') +
       (pronto
-        ? op('previsao', 'Quantas cartas vão sobrar? (Opcional)', ['Nenhuma', 'Uma', 'Duas']) +
+        ? op('previsao', 'Quantos lugares vão sobrar? (Opcional)', ['Nenhum', 'Um', 'Dois']) +
           acao('fase', 'Esconder a resposta e jogar', 1)
-        : ajuda('Escolha uma carta e duas pistas. Experimente inclusive repetir uma informação.'))
+        : ajuda('Escolha um lugar e duas pistas. Experimente inclusive repetir uma informação.'))
     )
   if (autoria === 1)
     return (
@@ -577,18 +578,18 @@ function filhote() {
   const certa = possiveis.includes(s.carta),
     achou = s.carta === s.palpite
   const feedback = !certa
-    ? 'O esconderijo escolhido ficou fora das pistas. Volte e confira qual delas excluiu a carta.'
+    ? 'O esconderijo escolhido ficou fora das pistas. Volte e confira qual delas excluiu esse lugar.'
     : possiveis.length === 1
-      ? 'Só uma carta atende às duas pistas. Quem seguiu as duas chegou ao esconderijo.'
+      ? 'Só um lugar atende às duas pistas. Quem seguiu as duas chegou ao esconderijo.'
       : 'Existem duas respostas possíveis. Até um acerto pode ter sido por sorte. Troque só uma pista e compare.'
   return (
     quadro(
       'dino',
       possiveis.length === 0
-        ? 'Nenhuma carta serve'
+        ? 'Nenhum lugar serve'
         : possiveis.length === 1
-          ? 'Uma carta serve'
-          : 'Duas cartas servem',
+          ? 'Um lugar serve'
+          : 'Dois lugares servem',
       pista,
     ) +
     '<div class="cartas">' +
@@ -613,7 +614,7 @@ function filhote() {
     (mostrar('previsao')
       ? ajuda(
           'Sua previsão foi ' +
-            ['nenhuma carta', 'uma carta', 'duas cartas'][s.previsao] +
+            ['nenhum lugar', 'um lugar', 'dois lugares'][s.previsao] +
             '. ' +
             (possiveis.length === s.previsao
               ? 'Deu o que você esperava. O esconderijo ficou entre as opções?'
@@ -622,12 +623,12 @@ function filhote() {
       : '') +
     nota(
       'Como o computador conferiu',
-      'A primeira pista deixou duas cartas. ' +
+      'A primeira pista deixou dois lugares. ' +
         (possiveis.length === 2
-          ? 'As duas passaram pela segunda também. Ela não eliminou nenhuma.'
+          ? 'Os dois passaram pela segunda também. Ela não eliminou nenhum.'
           : possiveis.length === 1
-            ? 'Só uma passou pela segunda. A outra saiu porque não atende a “' + nomes[s.p2] + '”.'
-            : 'A segunda eliminou as duas. Nenhuma atende às duas condições ao mesmo tempo.'),
+            ? 'Só um passou pela segunda. O outro saiu porque não atende a “' + nomes[s.p2] + '”.'
+            : 'A segunda eliminou os dois. Nenhum atende às duas condições ao mesmo tempo.'),
     ) +
     nota(
       'O filhote estava aqui',

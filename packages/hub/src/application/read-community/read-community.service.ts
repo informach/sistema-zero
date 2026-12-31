@@ -17,7 +17,12 @@ import type { ReadStateRepository } from '../../domain/ports/read-state-reposito
 import type { ThreadRepository } from '../../domain/ports/thread-repository.port'
 import { studentWallLink, studentWallSegment } from '../../domain/space/institution-wall'
 import type { Audience, Space } from '../../domain/space/space'
-import type { AccessResolutionService, Actor } from '../access/access-resolution.service'
+import type {
+  AccessResolutionService,
+  AccountCommunityAccess,
+  Actor,
+  SpaceAccessDecision,
+} from '../access/access-resolution.service'
 import { requireHubGeneralActor } from '../access/general-actor'
 import {
   type ChannelPublicView,
@@ -91,17 +96,28 @@ export class ReadCommunityService {
     const space = await this.read.findActiveSpaceBySlug(slug)
     if (!space) throw new SpaceNotFoundError()
     let allowed: boolean
+    let decision: SpaceAccessDecision | undefined
     try {
+      if (
+        slug === CREATORS_WALL_SLUG &&
+        space.wallKind === 'criadores' &&
+        !space.institution &&
+        space.audience === 'kids' &&
+        actor.currentIdentity?.kind === 'learner_profile' &&
+        !actor.privileged
+      ) {
+        const wall = await this.access.creatorsWallPermissions(actor, space)
+        decision = { accessible: wall.read, canInteract: wall.interact, unavailable: false }
+      }
       allowed = await this.access.cohortAllows(actor, space)
     } catch {
       throw new AccessUnavailableError()
     }
     if (!allowed) throw new SpaceNotFoundError()
-    return space
+    return { space, decision: decision ?? (await this.access.decideSpaceAccess(actor, space)) }
   }
   private async getSpaceOperation(actor: Actor, slug: string): Promise<SpacePublicView> {
-    const space = await this.spaceForViewer(actor, slug)
-    const decision = await this.access.decideSpaceAccess(actor, space)
+    const { space, decision } = await this.spaceForViewer(actor, slug)
     if (!decision.accessible) {
       // Mural de instituição sem acesso: 404, nunca 403 nem teaser (seção 3.3).
       if (space.institution) throw new SpaceNotFoundError()
@@ -126,8 +142,7 @@ export class ReadCommunityService {
     actor: Actor,
     slug: string,
   ): Promise<{ items: ChannelPublicView[] }> {
-    const space = await this.spaceForViewer(actor, slug)
-    const decision = await this.access.decideSpaceAccess(actor, space)
+    const { space, decision } = await this.spaceForViewer(actor, slug)
     if (!decision.accessible) {
       if (space.institution) throw new SpaceNotFoundError()
       if (decision.unavailable && space.teaserWhenLocked) throw new AccessUnavailableError()
@@ -213,10 +228,12 @@ export class ReadCommunityService {
     let creators: MyWallsView['creators'] = 'locked'
     const creatorsSpace = await this.read.findActiveSpaceBySlug(CREATORS_WALL_SLUG)
     if (creatorsSpace?.audience === 'kids') {
-      // Em sequência: a leitura e a guarda pedem as MESMAS refs (o pleno e a visita), e a segunda
-      // ida sai do micro-cache do acesso (o layout do Kids lê `my-walls` em toda página).
-      const reads = await this.access.canAccessSpace(actor, creatorsSpace)
-      const plan = await this.creatorsPlan(actor, creatorsSpace)
+      const {
+        read: reads,
+        interact,
+        account,
+      } = await this.access.creatorsWallPermissions(actor, creatorsSpace)
+      const plan = this.creatorsPlan(account, actor.privileged)
       if (reads) {
         creators = 'open'
         walls.push({
@@ -224,7 +241,7 @@ export class ReadCommunityService {
           kind: 'criadores',
           institution: null,
           segment: null,
-          canPublish: plan.canPublish && (await this.access.canInteractSpace(actor, creatorsSpace)),
+          canPublish: plan.canPublish && interact,
           paused: false,
         })
       } else if (plan.notInPlan) creators = 'not-in-plan'
@@ -255,39 +272,23 @@ export class ReadCommunityService {
     return { creators, walls, defaultWall: defaultWallSlug(walls) }
   }
 
-  /**
-   * A guarda do Mural dos Criadores (a mesma `assertNotVisitorOnly` da publicação) e o degrau da
-   * conta, pelo micro-cache do acesso. A equipe publica; sem a resposta do members, nada abre e nada
-   * vira `not-in-plan`.
-   */
-  private async creatorsPlan(
-    actor: Actor,
-    space: Space,
-  ): Promise<{ canPublish: boolean; notInPlan: boolean }> {
-    if (actor.privileged) return { canPublish: true, notInPlan: false }
-    try {
-      const access = await this.access.accountCommunityAccess(
-        actor,
-        [MURAL_FULL_REF, MURAL_VISITOR_REF],
-        space,
-      )
-      if (access.familyCommunity) return { canPublish: true, notInPlan: false }
-      if (access.allocationRequired)
-        return {
-          canPublish: access.profileSpaceAccess?.publishRefs.has(MURAL_FULL_REF) === true,
-          notInPlan: false,
-        }
-      const visitorOnly =
-        access.communities.has(MURAL_VISITOR_REF) &&
-        !access.communities.has(MURAL_FULL_REF) &&
-        !access.hasMasterKids
-      const notInPlan =
-        access.familyTier !== undefined
-          ? access.familyTier === 'instituicao' || access.familyTier === 'plano-pelo-codigo'
-          : access.fullPlan === false
-      return { canPublish: !visitorOnly && access.fullPlan !== false, notInPlan }
-    } catch {
-      return { canPublish: false, notInPlan: false }
-    }
+  /** A visita libera a leitura. A publicação também exige o plano e a permissão de escrita. */
+  private creatorsPlan(access: AccountCommunityAccess | null, privileged: boolean) {
+    if (!access) return { canPublish: privileged, notInPlan: false }
+    if (access.familyCommunity) return { canPublish: true, notInPlan: false }
+    if (access.allocationRequired)
+      return {
+        canPublish: access.profileSpaceAccess?.publishRefs.has(MURAL_FULL_REF) === true,
+        notInPlan: false,
+      }
+    const visitorOnly =
+      access.communities.has(MURAL_VISITOR_REF) &&
+      !access.communities.has(MURAL_FULL_REF) &&
+      !access.hasMasterKids
+    const notInPlan =
+      access.familyTier !== undefined
+        ? access.familyTier === 'instituicao' || access.familyTier === 'plano-pelo-codigo'
+        : access.fullPlan === false
+    return { canPublish: !visitorOnly && access.fullPlan !== false, notInPlan }
   }
 }
