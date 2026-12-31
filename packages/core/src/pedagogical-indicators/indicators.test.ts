@@ -26,7 +26,7 @@ const count: PedagogicalMeasureCounts = {
   complementPeople: 10,
 }
 describe('privacidade de indicadores pedagógicos', () => {
-  test('muitas linhas de uma pessoa não atingem o piso', () =>
+  test('muitas linhas de uma pessoa não atingem o piso', () => {
     expect(
       protectPedagogicalMeasures(
         [spec],
@@ -42,12 +42,14 @@ describe('privacidade de indicadores pedagógicos', () => {
           },
         ],
       )[0],
-    ).toMatchObject({ value: null, denominator: null, participants: null, status: 'small_group' }))
-  test('o complemento usa donos das unidades restantes, mesmo com sobreposição de pessoas', () =>
+    ).toMatchObject({ value: null, denominator: null, participants: null, status: 'small_group' })
+  })
+  test('o complemento usa donos das unidades restantes, mesmo com sobreposição de pessoas', () => {
     expect(
       protectPedagogicalMeasures([spec], [{ ...count, selectedPeople: 20, complementPeople: 1 }])[0]
         ?.value,
-    ).toBeNull())
+    ).toBeNull()
+  })
   test('uma célula pequena oculta toda a partição, evitando total menos outras células', () => {
     const specs = [
       { ...spec, partition: 'states' },
@@ -59,37 +61,42 @@ describe('privacidade de indicadores pedagógicos', () => {
     ])
     expect(rows.every((r) => r.value === null && r.denominator === null)).toBe(true)
   })
-  test('filtro não divulga um complemento pequeno', () =>
+  test('filtro não divulga um complemento pequeno', () => {
     expect(protectPedagogicalMeasures([spec], [{ ...count, outsidePeople: 1 }])[0]?.status).toBe(
       'small_group',
-    ))
-  test('zero factual pode aparecer em uma base segura', () =>
+    )
+  })
+  test('zero factual pode aparecer em uma base segura', () => {
     expect(
       protectPedagogicalMeasures(
         [spec],
         [{ ...count, value: 0, selectedPeople: 0, complementPeople: 30 }],
       )[0],
-    ).toMatchObject({ value: 0, status: 'available' }))
-  test('falta de fonte não é zero', () =>
+    ).toMatchObject({ value: 0, status: 'available' })
+  })
+  test('falta de fonte não é zero', () => {
     expect(protectPedagogicalMeasures([spec], [])[0]).toMatchObject({
       value: null,
       status: 'no_data',
-    }))
-  test('contagem segura conserva sua unidade e denominador', () =>
+    })
+  })
+  test('contagem segura conserva sua unidade e denominador', () => {
     expect(protectPedagogicalMeasures([spec], [count])[0]).toMatchObject({
       unit: 'observations',
       value: 20,
       denominator: 40,
       participants: 20,
       status: 'available',
-    }))
+    })
+  })
 })
 describe('recortes civis de indicadores', () => {
   const dates = { from: '2026-12-01', to: '2026-12-11' }
-  test('dia impossível é recusado', () =>
+  test('dia impossível é recusado', () => {
     expect(
       PedagogicalIndicatorFiltersSchema.safeParse({ ...dates, to: '2026-02-30' }).success,
-    ).toBe(false))
+    ).toBe(false)
+  })
   test('período invertido ou maior que 366 dias é recusado', () => {
     expect(
       PedagogicalIndicatorFiltersSchema.safeParse({ ...dates, to: '2026-11-30' }).success,
