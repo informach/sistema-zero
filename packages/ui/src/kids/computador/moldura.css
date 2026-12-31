@@ -221,7 +221,7 @@
   }
   /* No cartão estreito, o nome da rodada pode ocupar duas linhas sem empurrar o Rever. */
   @container pratica (max-width: 36rem) {
-    .kz-missao-na-aula:has(.kz-dig, .kz-ofi) .kz-missao-momentos li[aria-current] {
+    .kz-missao-na-aula .kz-missao-momentos[data-pratica] li[aria-current] {
       white-space: normal;
       overflow-wrap: anywhere;
       padding-block: 0.25rem;
@@ -232,7 +232,7 @@
     }
   }
   @container pratica (max-width: 20rem) {
-    .kz-missao-na-aula:has(.kz-dig, .kz-ofi) .kz-missao-momentos li[aria-current] {
+    .kz-missao-na-aula .kz-missao-momentos[data-pratica] li[aria-current] {
       > svg {
         display: none;
       }
@@ -1978,7 +1978,7 @@
 /* As estrelas das outras rodadas são indicativas. Preservar o espaço do título e do botão Rever. */
 @layer utilities {
   @container pratica (max-width: 22rem) {
-    .kz-missao-na-aula:has(.kz-dig, .kz-ofi) .kz-missao-momentos {
+    .kz-missao-na-aula .kz-missao-momentos[data-pratica] {
       gap: 0.25rem;
       ol {
         gap: 0.25rem;
