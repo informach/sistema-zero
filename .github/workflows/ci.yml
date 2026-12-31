@@ -351,6 +351,7 @@ jobs:
           # regional do Phaser e o runtime regional composto nos jogos 2D do Estúdio.
           (cd ../pinta && bun run check:phaser && bun run check:region-phaser && bun run check:homologacao)
           bun run check:pinta-region-runtime
+          bun run check:family-training
           bun --no-env-file test ./scripts/python/reference-game-audio.test.ts ./scripts/python/generate-visual-example-block-metadata.test.ts ./scripts/python/pgzero-art-png.test.ts
           bun run test:canvas-survival
           bun run test:grid-games

@@ -717,7 +717,7 @@ const trainingEngineSource = `
 })();
 `
 
-const trainingEngine = (): string =>
+export const trainingEngine = (): string =>
   trainingEngineSource
     .replace('var MECH = {};', `var MECH = {};\n${trainingMechanicsRuntime}`)
     .replace('var PIECE = {};', `var PIECE = {};\n${trainingPiecesRuntime}`)
