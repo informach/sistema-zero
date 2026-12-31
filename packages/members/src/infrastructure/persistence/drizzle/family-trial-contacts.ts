@@ -16,25 +16,24 @@ export async function trialContacts(
   familyId: string | null,
   action: TrialAction,
 ) {
-  const subjects = [
-    `session:${stableAccessId('trial-session', accountId, sessionId)}`,
-    `adult:${accountId}`,
-    ...(familyId ? [`family:${familyId}`] : []),
-  ]
-  if (action !== 'read') {
-    for (const subject of subjects)
-      await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`trial-contact:${subject}`},0))`,
-      )
-  }
+  const owners = [`adult:${accountId}`, ...(familyId ? [`family:${familyId}`] : [])]
+  const subjects = [`session:${stableAccessId('trial-session', accountId, sessionId)}`, ...owners]
+  // O chamador já serializa por família. O bloqueio da conta também cobre
+  // a sessão, cuja chave inclui a conta, inclusive antes de existir vínculo.
+  if (action !== 'read')
+    await tx.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${`trial-contact:adult:${accountId}`},0))`,
+    )
   const rows = await tx.select().from(contacts).where(inArray(contacts.subject, subjects))
-  const muted = rows.some((r) => r.muted)
+  const muted = action === 'mute' || (action !== 'resume' && rows.some((r) => r.muted))
+  const silenced = (now: Date) =>
+    muted || action === 'dismiss' || rows.some((r) => r.silenceUntil && r.silenceUntil > now)
   async function save(patch: Partial<Omit<typeof contacts.$inferInsert, 'subject'>>) {
-    for (const subject of subjects.filter((s) => !s.startsWith('session:') || patch.invitedAt))
-      await tx
-        .insert(contacts)
-        .values({ subject, ...patch })
-        .onConflictDoUpdate({ target: contacts.subject, set: patch })
+    const targets = patch.invitedAt ? subjects : owners
+    await tx
+      .insert(contacts)
+      .values(targets.map((subject) => ({ subject, ...patch })))
+      .onConflictDoUpdate({ target: contacts.subject, set: patch })
   }
   return {
     muted,
@@ -46,8 +45,13 @@ export async function trialContacts(
     async activate(now: Date) {
       await save({ activatedAt: now })
     },
-    async claim(now: Date, kind: 'invite' | 'remind', previous?: Date) {
-      if (muted || rows.some((r) => r.silenceUntil && r.silenceUntil > now)) return false
+    async claim(
+      now: Date,
+      kind: 'invite' | 'remind',
+      previous?: Date,
+      eligible?: () => Promise<boolean>,
+    ) {
+      if (silenced(now)) return false
       if (kind === 'invite' && (previous || rows.some((r) => r.invitedAt))) return false
       if (
         kind === 'remind' &&
@@ -57,6 +61,7 @@ export async function trialContacts(
           ))
       )
         return false
+      if (eligible && !(await eligible())) return false
       if (action === 'show' && kind === 'invite') await save({ invitedAt: now })
       if (action === 'remind' && kind === 'remind') await save({ remindedAt: now })
       return true

@@ -44,6 +44,7 @@ export function createFamilyTrial(
     if (!scope.family) {
       if (action === 'activate' || action === 'remind') return hidden
       return db.transaction(async (tx) => {
+        if (action !== 'read') await tx.execute(sql`set local lock_timeout='1500ms'`)
         const contact = await trialContacts(tx, actor.userId, actor.sessionId, null, action)
         const now = clock()
         if (
@@ -58,7 +59,7 @@ export function createFamilyTrial(
           state: 'available' as const,
           prepare: true,
           invite: await contact.claim(now, 'invite'),
-          muted: action === 'resume' ? false : action === 'mute' || contact.muted,
+          muted: contact.muted,
         }
       })
     }
@@ -106,14 +107,16 @@ export function createFamilyTrial(
       }
       const now = current()
       await contact.preference(now)
-      const muted = action === 'resume' ? false : action === 'mute' || contact.muted
+      const muted = contact.muted
       if (prior?.endsAt) {
         if (!prior.startedAt || prior.endsAt <= now) return { state: 'expired' as const }
+        const { startedAt, endsAt } = prior
         const reminder =
           action === 'remind' &&
-          prior.endsAt.getTime() - now.getTime() <= 48 * 3600000 &&
-          (await usedTrialBenefit(tx, actor.userId, prior.startedAt, prior.endsAt)) &&
-          (await contact.claim(now, 'remind', prior.shownAt))
+          endsAt.getTime() - now.getTime() <= 48 * 3600000 &&
+          (await contact.claim(now, 'remind', prior.shownAt, () =>
+            usedTrialBenefit(tx, actor.userId, startedAt, endsAt),
+          ))
         current()
         return {
           state: 'active' as const,

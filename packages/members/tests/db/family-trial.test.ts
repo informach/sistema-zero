@@ -65,6 +65,8 @@ test.skipIf(!accessRightsDatabaseUrl)(
       expect(await trial(actor, 'activate')).toEqual({ state: 'hidden' })
       selected = profileIds
       expect(await trial(actor, 'read')).toEqual({ state: 'available', invite: true })
+      expect(await trial(actor, 'mute')).toMatchObject({ muted: true, invite: false })
+      expect(await trial(actor, 'resume')).toMatchObject({ invite: true })
       const shown = await Promise.all([trial(actor, 'show'), trial(actor, 'show')])
       expect(shown.filter((s) => 'invite' in s && s.invite)).toHaveLength(1)
       expect(await trial(actor, 'read')).toEqual({ state: 'available', invite: false })
@@ -159,10 +161,10 @@ test.skipIf(!accessRightsDatabaseUrl)(
         prepare: true,
         invite: true,
       })
-      await trial(actor, 'mute')
+      expect(await trial(actor, 'mute')).toMatchObject({ muted: true, invite: false })
       expect(await trial(actor, 'read')).toMatchObject({ muted: true, invite: false })
-      await trial(actor, 'resume')
-      await trial(actor, 'dismiss')
+      expect(await trial(actor, 'resume')).toMatchObject({ muted: false, invite: true })
+      expect(await trial(actor, 'dismiss')).toMatchObject({ invite: false })
       linked = true
       expect(await trial(actor, 'read')).toMatchObject({ invite: false })
       now += 31 * 86400000
