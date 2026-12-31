@@ -117,7 +117,14 @@ for (const [i, faixa] of nomes.entries())
           }
         }
         etapa = 'entrar'
-        await entrarNoKids(contas, pessoa, codigo, '/sonora')
+        await entrarNoKids(contas, pessoa, codigo, '/criar')
+        etapa = 'abrir Sonora'
+        const link = p.locator('a[href="/sonora"]').first()
+        if (await link.isVisible()) {
+          await link.click({ timeout: 5000 }).catch(() => {})
+          await p.waitForURL((u) => u.pathname === '/sonora', { timeout: 6000 }).catch(() => {})
+        }
+        if (new URL(p.url()).pathname !== '/sonora') await p.goto(contas.kids + '/sonora')
       } else {
         const origem = 'https://community-staging-66f2.up.railway.app'
         const login = await p.request.post(origem + '/api/auth/login', {
@@ -129,6 +136,25 @@ for (const [i, faixa] of nomes.entries())
         await p.goto(origem + '/sonora')
       }
       etapa = 'galeria'
+      const acoes = p.getByRole('button', {
+        name: /^(Fazer música|Começar do zero|Nova música|Novo projeto)/,
+      })
+      await acoes
+        .first()
+        .waitFor({ timeout: 15000 })
+        .catch(() => {})
+      registro('galeria', {
+        opcoes: await acoes.count(),
+        dialogos: await p.getByRole('dialog').count(),
+        titulo: await p.getByText('Minhas músicas', { exact: false }).first().isVisible(),
+      })
+      const modal = p.getByRole('dialog').first()
+      if (await modal.isVisible()) {
+        const fechar = modal
+          .getByRole('button', { name: /^(Fechar|Agora não|Entendi|Pular|Mais tarde)$/ })
+          .first()
+        if (await fechar.isVisible()) await fechar.click()
+      }
       await p
         .getByRole('button', { name: /^(Fazer música|Começar do zero|Nova música|Novo projeto)/ })
         .first()
