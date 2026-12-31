@@ -183,12 +183,12 @@ describe('motor do Jogo de Treino', () => {
         rodadas: () => api.responder('sequencia', 3),
       }),
     )
-    expect(document.body.textContent).toContain('Qual é o próximo número?')
+    expect(document.body.textContent).toContain('Qual vagão falta no fim do trem?')
     expect(document.body.textContent).toContain('14')
     buttons()
       .find((b) => b.getAttribute('aria-label') === '17')
       ?.click()
-    expect(status()).toContain('Isso!')
+    expect(status()).toContain('Encaixou! Lá vai o trem!')
   })
 
   test('toda peça da paleta desenha a pergunta com rótulo para o leitor de tela', () => {

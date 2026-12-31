@@ -44,7 +44,7 @@ export const trainingMechanicsRuntime = `
     var box = S.root && S.root.querySelector('.szm-typed');
     if (box) {
       box.textContent = (round.typed || ' ').replace('.', ',');
-      box.setAttribute('aria-label', 'Sua resposta: ' + (round.typed || 'vazia'));
+      fitDigits(box);box.setAttribute('aria-label', 'Sua resposta: ' + (round.typed || 'vazia'));
     }
   }
   function submitTyped(round, respond) {
@@ -235,7 +235,7 @@ export const trainingMechanicsRuntime = `
       var b = el('button', 'szt-ans', '+' + v);
       b.type = 'button';
       b.setAttribute('aria-label', 'Pôr uma peça de ' + v);
-      b.onclick = function () { if (!round.done) { round.tray.push(v); render(); } };
+      b.onclick = function () { if (!round.done) { round.tray.push(v);soundCue(440,170,.1); render(); } };
       pal.appendChild(b);
     });
     root.appendChild(pal);
@@ -245,6 +245,7 @@ export const trainingMechanicsRuntime = `
         if (!same(sum, round.answer)) round.tray = [];
         respond(sum);
       }, function () { round.tray.pop(); render(); }));
+    if(!round.done)root.lastChild.firstChild.textContent='Tirar a última';
   };
 
   /** Programar o caminho: monta os comandos e roda o robô na malha. */

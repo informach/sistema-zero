@@ -1,7 +1,9 @@
 import { boxesCss, boxesRuntime } from './boxes'
+import { classicCss, classicRuntime } from './classic'
 import illustrations from './illustrations.generated.json'
 import { dictionarySource } from './names'
 import { pathCss, pathRuntime } from './path'
+import { questionCss, questionRuntime } from './question'
 import { stageCss, stageRuntime } from './stage'
 import { storyCss, storyRuntime } from './story'
 export function visualRuntime(family: boolean) {
@@ -11,6 +13,8 @@ export function visualRuntime(family: boolean) {
     ';' +
     dictionarySource(family) +
     stageRuntime +
+    classicRuntime +
+    questionRuntime +
     storyRuntime +
     boxesRuntime +
     pathRuntime +
@@ -34,7 +38,7 @@ function repaintScene(){
  view.w=w;view.h=h;view.art=S.look.scene;
  var f=Object.prototype.hasOwnProperty.call(V.CENARIO,id)&&V.CENARIO[id];
  if(f){
- var ratio=id==='pista'?(w<700?.41:.515):id==='planeta'?.36:.455;
+ var ratio=id==='pista'?(w<700?.41:.515):id==='planeta'?.36:id==='fazenda'&&w<700?.319:V.LUGAR[id]?V.LUGAR[id][5]/720:.455;
  view.back.innerHTML=svgBox(w,h,f(w,h,h*ratio),'none');
  }else ART.paintScene(view.back,S.look.scene);
 }
@@ -90,6 +94,8 @@ function afterSpeech(next){
 }
 export const frameCss =
   stageCss +
+  classicCss +
+  questionCss +
   storyCss +
   boxesCss +
   pathCss +

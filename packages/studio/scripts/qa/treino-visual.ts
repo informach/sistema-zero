@@ -14,13 +14,15 @@ const errors: string[] = []
 page.on('pageerror', (err) => errors.push(err.message))
 const times: Record<string, number> = {}
 const rules: Record<string, string> = {
-  tocar: 'g.certa(12);g.mostrar("grupos",3,4)',
+  tocar:
+    'g.perguntar("São 3 cardumes com 4 peixes em cada um. Quantos peixes tem?");g.certa(12);g.mostrar("grupos",3,4)',
   sequencia: 'g.sequencia(2,2)',
   ordenar: 'g.ordenarNumeros(4,1,25)',
   caixas:
     'g.separar(4,"mochila grande,mala pequena,mochila pequena,mala grande");g.caixa("A",g.itemTem("grande"));g.resto("B")',
   reta: 'g.certa(7)',
-  montar: 'g.certa(8);g.pecasParaMontar("1,2,5,10")',
+  montar:
+    'g.perguntar("A melancia custa 8. Põe as moedas na bandeja.");g.certa(8);g.pecasParaMontar("1,2,5,10")',
   caminho:
     'g.malha(3,5);g.roboInicio(1,1);g.tesouro(3,4);g.parede(1,4);g.parede(2,1);g.parede(2,2)',
   vf: 'g.certa(42);g.mostrar("numero","6 × 7","")',
@@ -28,15 +30,33 @@ const rules: Record<string, string> = {
   historia:
     'g.cena("1","Você é a Nina. Treinou muito e perdeu a corrida. Que raiva!");g.escolha("Jogar o tênis longe","2","repensar");g.escolha("Contar pra alguém","3","boa");g.cena("2","O tênis voou longe, e a raiva continuou.");g.cena("3","Você contou tudo. A raiva foi ficando menor.");g.escolha("Pensar no próximo treino","fim","boa")',
 }
-const scenes: Record<string, string> = { caixas: 'aeroporto', caminho: 'espaco', historia: 'pista' }
-async function openGame(type: string, rule = rules[type]) {
+const people: Record<string, string> = {
+  caixas: 'aviao',
+  historia: 'gata',
+  montar: 'coruja',
+  vf: 'gata',
+  sequencia: 'gata',
+  ordenar: 'coruja',
+}
+const scenes: Record<string, string> = {
+  tocar: 'mar',
+  sequencia: 'fazenda',
+  ordenar: 'floresta',
+  reta: 'colina',
+  vf: 'teatro',
+  digitar: 'oficina',
+  caixas: 'aeroporto',
+  caminho: 'espaco',
+  historia: 'pista',
+}
+async function openGame(type: string, rule = rules[type], full = false, farm = false) {
   await page.goto('about:blank')
   await page.setContent(
     `<!doctype html><html lang="pt-BR"><style>@font-face{font-family:"Baloo 2"; font-weight:400 800;src:url(data:font/woff2;base64,${FONTE.base64})}</style><body></body></html>`,
   )
   await page.addScriptTag({
-    content: `Math.random=()=>.999;window.SZGameUIFont={family:'Baloo 2'};performance.mark('engine');${trainingGameRuntime}
-SZTreino.runProject(function(){var g=SZTreino;g.jogo({visual:function(){g.cenario('pronta:${scenes[type] || 'feira'}');g.personagem('pronta:${type === 'caixas' ? 'aviao' : type === 'historia' ? 'gata' : 'robo'}')},regra:function(){${rule}},rodadas:function(){g.responder('${type}',4);g.rodadas(${type === 'historia' ? 2 : 3})}})})`,
+    content: `Math.random=()=>.999;window.SZGameUIFont={family:'"Baloo 2",sans-serif'};performance.mark('engine');${trainingGameRuntime}
+SZTreino.runProject(function(){var g=SZTreino;g.jogo({visual:function(){g.cenario('pronta:${farm ? 'fazenda' : scenes[type] || 'feira'}');g.objeto('pronta:${type === 'tocar' ? 'peixe' : 'maca'}');g.personagem('pronta:${farm ? 'gata' : people[type] || 'robo'}')},regra:function(){${rule}},rodadas:function(){g.responder('${type}',${full ? 8 : 4});g.rodadas(${type === 'historia' ? 2 : farm || ['caixas', 'caminho'].includes(type) ? 3 : 5})}})})`,
   })
   times[type] = await page.evaluate(async () => {
     await document.fonts.ready
@@ -63,17 +83,20 @@ try {
     dinheiro: [17, 0],
     relogio: [8, 30],
     fracao: [3, 8],
-    balanca: [12, 7],
+    balanca: [12, ''],
     malha: [4, 5],
     plano: [3, 2],
     formas: [5, 3],
-    grafico: ['3,5,2', 0],
-    roleta: [6, 0],
+    grafico: ['A:3,B:5,C:2,D:4', 0],
+    roleta: ['vermelho,amarelo,azul,verde,roxo,laranja', 0],
     binario: [13, 4],
-    numero: [42, 0],
+    numero: ['7 × 8', ''],
   }
   for (const [name, [a, b]] of Object.entries(pieces)) {
-    await openGame('tocar', `g.mostrar("${name}",${JSON.stringify(a)},${b});g.certa(12)`)
+    await openGame(
+      'tocar',
+      `g.mostrar("${name}",${JSON.stringify(a)},${JSON.stringify(b)});g.certa(12)`,
+    )
     await photo('peca-' + name)
   }
   const touch = await page.evaluate(async () => {
@@ -110,17 +133,53 @@ try {
     await page.setViewportSize(mobile ? { width: 390, height: 740 } : { width: 1013, height: 720 })
 
     const suffix = mobile ? 'C' : ''
+    const fruit = 'vaca,banana,pato,morango,porco' + (mobile ? ',uva' : '')
+    await openGame(
+      'caixas',
+      'g.perguntar("Bicho num cesto, fruta no outro. Me ajuda?");g.separar(6,"' +
+        fruit +
+        '");g.caixa("A",g.itemTem("p")||g.itemTem("vaca"));g.resto("B")',
+      false,
+      true,
+    )
+    await shot('JtSepara' + suffix)
+    expect(await page.locator('.jt-item svg').count()).toBe(mobile ? 6 : 5)
+    for (const type of ['tocar', 'sequencia', 'ordenar', 'reta', 'vf', 'digitar', 'montar']) {
+      try {
+        await openGame(type)
+        if (type === 'ordenar') await page.locator('.szt-answers button').first().click()
+        if (type === 'montar') {
+          await tap('Pôr uma peça de 5')
+          await tap('Pôr uma peça de 2')
+        }
+        if (type === 'reta') await tap('7')
+        if (type === 'digitar') await page.keyboard.type('42')
+        await shot('Jogo-' + type + suffix)
+        const maximum: Record<string, string> = {
+          sequencia: 'g.padrao("azul,verde,rosa,amarelo")',
+          ordenar: 'g.ordenarNumeros(8,1,40)',
+          reta: 'g.certa(-1.1)',
+          vf: 'g.perguntar("Quando a gente junta seis grupos com sete em cada um, encontramos o mesmo resultado que sete grupos com seis?");g.certa(true)',
+        }
+        await openGame(type, maximum[type] || rules[type], true)
+        if (type === 'montar') for (let n = 0; n < 12; n++) await tap('Pôr uma peça de 1')
+        if (type === 'digitar') await page.keyboard.type('12345678901234567890123456789012')
+        await shot('Cheio-' + type + suffix)
+      } catch (e) {
+        errors.push(type + suffix + String(e))
+      }
+    }
     for (const count of [1, 2, 3]) {
       try {
         const items = [
-          'peteca',
-          'biscoito',
-          'tecido',
-          'quadro',
-          'pipoca',
-          'tomate',
-          'boneca',
-          'chapéu',
+          'petecaX',
+          'biscoitoX',
+          'tecidoX',
+          'sacolaX',
+          'pipocaX',
+          'tomateX',
+          'perucaX',
+          'chapéuX',
         ]
         await openGame(
           'caixas',
@@ -233,6 +292,8 @@ try {
           await expect(page.getByRole('status')).toContainText('foi ficando menor')
           expect(await page.locator('.szt-host').getAttribute('data-pose')).toBe(pose)
           await take(4)
+          await expect(button('Jogar de novo')).toBeVisible({ timeout: 5500 })
+          await shot('Fim' + suffix)
         }
         expect(await host?.evaluate((n) => n.isConnected)).toBe(true)
         expect(await bg?.evaluate((n) => n.isConnected)).toBe(true)

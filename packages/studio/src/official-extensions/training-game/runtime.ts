@@ -204,6 +204,7 @@ const trainingEngineSource = `
     if(c.broken)board.appendChild(brokenNotice(c.broken));
     else if(c.exercise)MECH.exercise(board,c,answer,el);
     else (Object.prototype.hasOwnProperty.call(MECH,S.rules.mechanic)?MECH[S.rules.mechanic]:MECH.tocar)(board,c,answer,el);
+    if(!c.broken&&!c.exercise)composePlay(board,c,stage);
     freezeMotion();
     drawCaption();
     if (hadFocus) {
@@ -352,7 +353,7 @@ const trainingEngineSource = `
       if (S.rules.harder > 0 && S.streak > 0 && S.streak % S.rules.harder === 0) S.level += 1;
       c.picked = value;
       c.feedback = { kind: 'ok', text: c.successText || 'Isso! A resposta é ' + c.answer + '.' };
-      beep(true);
+      if(S.rules.mechanic==='sequencia')soundCue(270,720,.16);else beep(true);
       render();
       if(c.transition)S.storySpoken=S.storyAt;
       speak(c.narration||c.feedback.text);
@@ -391,7 +392,7 @@ const trainingEngineSource = `
     var again = el('button', 'szt-btn', 'Jogar de novo');
     again.type = 'button';
     again.onclick = function () { api.restart(); };
-    over.appendChild(again);
+    over.appendChild(again);celebrate(over);
     S.root.appendChild(over);
     drawCaption();
   }
@@ -567,7 +568,7 @@ const trainingEngineSource = `
     c.sequenceItems = shown;
     c.answer = unit[size % unit.length];
     c.textOptions = unit.slice();
-    setDefaultQuestion(c, 'Qual vem agora?');
+    setDefaultQuestion(c,'Qual vagão falta no fim do trem?');c.successText='Encaixou! Lá vai o trem!';c.missText='Esse não encaixou. Olhe de um vagão para o outro.';
   };
   api.sequencia = function (start, step) {
     var c = S.current;
@@ -577,7 +578,7 @@ const trainingEngineSource = `
     for (var i = 0; i < 5; i++) items.push(a + i * d);
     c.sequenceItems = items;
     c.answer = a + 5 * d;
-    setDefaultQuestion(c, 'Qual é o próximo número?');
+    setDefaultQuestion(c,'Qual vagão falta no fim do trem?');c.successText='Encaixou! Lá vai o trem!';c.missText='Esse não encaixou. Olhe de um vagão para o outro.';
   };
   api.ordenarNumeros = function (count, a, b) {
     var c = S.current;
@@ -603,7 +604,7 @@ const trainingEngineSource = `
     c.orderItems = pool;
     c.answer = pool.slice().sort(function (x, y) { return x - y; }).join(',');
     c.successText = 'Isso! Na ordem certa.';
-    setDefaultQuestion(c, 'Toque do menor para o maior.');
+    setDefaultQuestion(c, 'Do menor ao maior. Quem sobe agora?');c.missText='Ainda não está em ordem. Tente outra vez.';
   };
   api.separar = function (count, list) {
     var c = S.current;
