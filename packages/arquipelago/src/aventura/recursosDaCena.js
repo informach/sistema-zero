@@ -12,6 +12,23 @@ export function efeitosLocais(signal) {
     },
     { once: true },
   )
+  const retomar = () => {
+    if (ativo && som && som.state !== 'running' && som.state !== 'closed' && !signal.aborted)
+      void som.resume().catch(() => {
+        ativo = false
+      })
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener(
+      'visibilitychange',
+      () => {
+        if (!document.hidden) retomar()
+      },
+      { signal },
+    )
+    document.addEventListener('pointerdown', retomar, { signal })
+    document.addEventListener('keydown', retomar, { signal })
+  }
   return {
     get ativo() {
       return ativo
@@ -25,8 +42,9 @@ export function efeitosLocais(signal) {
         for (let i = 0; i < canal.length; i++) canal[i] = Math.random() * 2 - 1
       }
       ativo = !ativo
-      if (ativo) void som.resume()
-      else void som.suspend()
+      distancia = 0
+      if (ativo) retomar()
+      else void som.suspend().catch(() => {})
       return true
     },
     tocar(d, apoio, agua, transicao) {
@@ -51,10 +69,16 @@ export function efeitosLocais(signal) {
     },
   }
 }
-export function liberarCena(scene, files) {
+// No encerramento, o dono do avatar libera as peças. Em uma perda de
+// contexto, elas continuam em cena e precisam descartar só os vínculos
+// da GPU anterior, inclusive texturas de ossos e malhas compartilhadas.
+export function liberarCena(scene, files, motivo = 'saida') {
   const descartar = new Set()
   scene.traverse((obj) => {
-    if (obj.isSkinnedMesh) return
+    if (obj.isSkinnedMesh) {
+      if (motivo !== 'contexto-perdido') return
+      if (obj.skeleton) descartar.add(obj.skeleton)
+    }
     if (obj.geometry) descartar.add(obj.geometry)
     if (obj.material)
       for (const m of Array.isArray(obj.material) ? obj.material : [obj.material]) {

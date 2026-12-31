@@ -121,9 +121,8 @@ function SecaoDosCreditos({
           Crédito de curso
         </h2>
         <p className="text-[0.85rem] text-muted-foreground">
-          A compra de um curso avulso pode dar desconto na primeira cobrança da assinatura. O valor
-          depende do prazo e do limite do crédito e aparece antes da confirmação da compra. O
-          desconto não se aplica às renovações.
+          Ter um curso avulso não garante crédito. Só considere um desconto se ele aparecer no
+          resumo da primeira cobrança da assinatura. O desconto não se aplica às renovações.
         </p>
         {view.otherAdult ? (
           <p className="text-[0.9rem]">

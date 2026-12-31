@@ -322,6 +322,26 @@ test('replanning keeps mission identities, original intent and unchanged content
   expect(JSON.stringify(previousPlan)).not.toContain(previous.plan.missions[0]?.id ?? 'absent')
 })
 
+test('a Training Game plan is accepted as a complete 2D game', async () => {
+  const { context, definition } = scenario(
+    '2d',
+    'O robô que procura o tesouro',
+    ['Levar o robô ao tesouro sem bater nas paredes.'],
+    'jogo-de-treino',
+  )
+  const { result } = await run(
+    context,
+    rawDefinition(definition),
+    outline('jogo-de-treino', ['Prepare o jogo', 'Crie o caminho', 'Confira o jogo'], ['r1']),
+  )
+  if (result.type !== 'draft') throw new Error('Missing draft')
+  expect(result.technical.runtimeExtensionId).toBe('jogo-de-treino')
+  expect(
+    validatePensaPlan({ ...result, capabilities: context.capabilities, team: context.view.team })
+      .ok,
+  ).toBe(true)
+})
+
 test('an invented runtime is rejected before any mission cards are produced', async () => {
   const { context, definition } = scenario('2d', 'Percorrer um labirinto', ['Chegar à saída.'])
   await expect(

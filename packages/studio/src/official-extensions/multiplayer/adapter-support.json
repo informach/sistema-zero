@@ -4,9 +4,9 @@
     "game-2d": {
       "browser": {
         "competitive-action": {
-          "evidence": "930a70e8bbe79a99ed90554253cda2ef7d45109b117e95b3f4bee97fa823dff0",
+          "evidence": "6e1004ee2d20ecd9b2f60334052ce45fef7e83809e5be68766a6f02b31e3d030",
           "artifacts": {
-            "game-2d-adapter": "0199edfce66da67ecdb21feee802bad0fee2e46cceb9a41e99b8d5a9497b6979",
+            "game-2d-adapter": "225db2459bde11dd6d4eab6a79d6ec66e32daa7f728e5e0200849f3800b16dbf",
             "game-2d-runtime": "846fa2f96fb138c4e568018643eb1eb1572fff74f12ecbde6050cfd13c4e121f",
             "kernel": "0528cb4c04f3199a3085d040134624c54f982d8edfca6ced2f31a69451eadb18",
             "rules:competitive-action": "63111a6840832698ad77395beefe8141ece442a1726c9262ae3b0414103fa0f4",
@@ -16,9 +16,9 @@
           }
         },
         "cooperative": {
-          "evidence": "c1b87485aa826219215d58f39b3d8a6b790905ddcd4b46ebdd5b92eaecc1c7be",
+          "evidence": "14dbe22351deb843afdc6db676ebb6acaae202e508a4e21b637ed32a3c75a32e",
           "artifacts": {
-            "game-2d-adapter": "0199edfce66da67ecdb21feee802bad0fee2e46cceb9a41e99b8d5a9497b6979",
+            "game-2d-adapter": "225db2459bde11dd6d4eab6a79d6ec66e32daa7f728e5e0200849f3800b16dbf",
             "game-2d-runtime": "846fa2f96fb138c4e568018643eb1eb1572fff74f12ecbde6050cfd13c4e121f",
             "kernel": "0528cb4c04f3199a3085d040134624c54f982d8edfca6ced2f31a69451eadb18",
             "rules:competitive-action": "63111a6840832698ad77395beefe8141ece442a1726c9262ae3b0414103fa0f4",
@@ -28,9 +28,9 @@
           }
         },
         "turn-based": {
-          "evidence": "64d5b87cf55399b89a8cba67aebab61a4a5a5125f38dd22ce0e27b9317d8b756",
+          "evidence": "1ee0a75687ba60c74fd30c38254ac3e3eea2c3cec2cba795971691449a2fb154",
           "artifacts": {
-            "game-2d-adapter": "0199edfce66da67ecdb21feee802bad0fee2e46cceb9a41e99b8d5a9497b6979",
+            "game-2d-adapter": "225db2459bde11dd6d4eab6a79d6ec66e32daa7f728e5e0200849f3800b16dbf",
             "game-2d-runtime": "846fa2f96fb138c4e568018643eb1eb1572fff74f12ecbde6050cfd13c4e121f",
             "kernel": "0528cb4c04f3199a3085d040134624c54f982d8edfca6ced2f31a69451eadb18",
             "rules:competitive-action": "63111a6840832698ad77395beefe8141ece442a1726c9262ae3b0414103fa0f4",
@@ -44,9 +44,9 @@
     "game-2d-advanced": {
       "browser": {
         "competitive-action": {
-          "evidence": "de0be5380091204ae896f3ea4c6df7d6780864bacfd5fa9f915c17dc2bd4e177",
+          "evidence": "552495beb066a10fa5b37264d039597d5cf8b74afe33dc687085c1a30068d219",
           "artifacts": {
-            "game-2d-advanced-adapter": "31721c8c700e9449e192c3af9b78ffc37f2dce40325df14a5b83f1d85ef386c2",
+            "game-2d-advanced-adapter": "fcfeb9e17f199ffe06751f12ef3476fd90b3b1107058ed9ea80c8c74ff9302fd",
             "game-2d-advanced-runtime": "622576c9891d480779b0d8618c338df9775f83d395639a272975b44852a42f3d",
             "kernel": "0528cb4c04f3199a3085d040134624c54f982d8edfca6ced2f31a69451eadb18",
             "rules:competitive-action": "0840f21a1eefd60ece5a06d4f145e272a70fad7f76977eb75ab5e34b3a36d4c2",
@@ -56,9 +56,9 @@
           }
         },
         "cooperative": {
-          "evidence": "d768f47996a05b7c47aa8f74a989e97a25ea04056af6679c94c7661c7ffdec20",
+          "evidence": "9a4d6fe3d444accae118a4fe0c4af3e8d1dad8349553ab82bb4f9c69e938f3c6",
           "artifacts": {
-            "game-2d-advanced-adapter": "31721c8c700e9449e192c3af9b78ffc37f2dce40325df14a5b83f1d85ef386c2",
+            "game-2d-advanced-adapter": "fcfeb9e17f199ffe06751f12ef3476fd90b3b1107058ed9ea80c8c74ff9302fd",
             "game-2d-advanced-runtime": "622576c9891d480779b0d8618c338df9775f83d395639a272975b44852a42f3d",
             "kernel": "0528cb4c04f3199a3085d040134624c54f982d8edfca6ced2f31a69451eadb18",
             "rules:competitive-action": "0840f21a1eefd60ece5a06d4f145e272a70fad7f76977eb75ab5e34b3a36d4c2",
@@ -68,9 +68,9 @@
           }
         },
         "turn-based": {
-          "evidence": "8e6c1af9638d1dbabc60ff87baf049bc1eaf8fae8a7c0c523e4239aeb275d88b",
+          "evidence": "d78c0531ff1db2ba7c1ea352f9f0221f968f282d1e3e581abc4615cf1623b83f",
           "artifacts": {
-            "game-2d-advanced-adapter": "31721c8c700e9449e192c3af9b78ffc37f2dce40325df14a5b83f1d85ef386c2",
+            "game-2d-advanced-adapter": "fcfeb9e17f199ffe06751f12ef3476fd90b3b1107058ed9ea80c8c74ff9302fd",
             "game-2d-advanced-runtime": "622576c9891d480779b0d8618c338df9775f83d395639a272975b44852a42f3d",
             "kernel": "0528cb4c04f3199a3085d040134624c54f982d8edfca6ced2f31a69451eadb18",
             "rules:competitive-action": "0840f21a1eefd60ece5a06d4f145e272a70fad7f76977eb75ab5e34b3a36d4c2",

@@ -94,7 +94,36 @@ export class FamilyProfileAllocationsService {
       },
     }
     const result = await this.deps.repository.allocate(command, window)
-    window.assertCurrent()
+    try {
+      window.assertCurrent()
+    } catch (error) {
+      // A confirmação do banco pode chegar depois da validade da autorização.
+      // Uma nova leitura exige as duas permissões atuais e nunca repete a escrita.
+      const now = this.deps.clock().getTime()
+      if (
+        !(error instanceof ParentAuthorityUnavailableError) ||
+        !Number.isFinite(now) ||
+        now < Date.parse(validUntil) ||
+        result.state !== 'active' ||
+        result.operationId !== command.operationId ||
+        result.allocationId !== command.operationId
+      )
+        throw error
+      const page = await this.list(actor, familyId, { profileId: command.profileId, limit: 50 })
+      if (
+        page.familyId !== familyId ||
+        page.profileId !== command.profileId ||
+        !page.allocations.some(
+          (row) =>
+            row.id === command.operationId &&
+            row.version === result.version &&
+            row.source.kind === command.source.kind &&
+            row.source.id === command.source.id &&
+            row.source.version === command.source.version,
+        )
+      )
+        throw error
+    }
     return result
   }
   async release(actor: ParentProfileActor, familyId: string, input: unknown) {

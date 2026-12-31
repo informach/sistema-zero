@@ -165,8 +165,12 @@ export interface ProjectListSection {
   action?: { label: string; href: string; onNavigate?: () => void }
 }
 
-/** As extensões de jogo que viram ponto de partida no "Criar um jogo novo" (D5, 11/2026). */
-const JS_STARTING_EXTENSIONS = ['game-2d', 'game-3d'] as const
+/**
+ * As extensões de jogo que viram ponto de partida no "Criar um jogo novo" (D5, 11/2026). O Jogo de
+ * Treino abre a lista desde 31/12/2026: é o essencial do Realizador e do adulto do Família. Só
+ * aparece o que a pessoa conquistou (`allowedExtensions`).
+ */
+const JS_STARTING_EXTENSIONS = ['jogo-de-treino', 'game-2d', 'game-3d'] as const
 const PREVIEW_ENGINES = [...JS_STARTING_EXTENSIONS, 'world-3d'] as const
 
 export function ProjectList({

@@ -1,13 +1,15 @@
 import { descansar } from '../sistemas/descanso'
 import { comer, passarTempo } from '../sistemas/necessidades'
 
+// Altura da superfície de contato em metros e distância até a borda
+// dianteira útil. A origem do clipe do avatar não é o apoio do quadril.
 export const moveis = {
   pot: ['Cultivar', 'plantar', 0, 0],
-  bed: ['Dormir', 'deitar', 0.88, 0],
-  sofa: ['Sentar', 'sentar', 0.63, 0.38],
-  chair: ['Sentar', 'sentar', 0.59, 0.3],
+  bed: ['Dormir', 'deitar', 0.98, 0],
+  sofa: ['Sentar', 'sentar', 0.69, 0.55],
+  chair: ['Sentar', 'sentar', 0.91, 0.57],
   bench: ['Sentar', 'sentar', 0.55, 0.15],
-  stool: ['Sentar', 'sentar', 0.74, 0],
+  stool: ['Sentar', 'sentar', 0.74, 0.25],
   desk: ['Comer à mesa', 'comer', 0, 1.03],
   orchard: ['Colher e comer', 'comer', 0, 1.39],
   bear: ['Dançar com o ursinho', 'brincar', 0, 0.93],
@@ -24,6 +26,9 @@ export function cuidar(n, dt, jeito, correndo, brincando) {
 }
 export function lanche(n, mesa = false) {
   return comer(n, {
+    id: 'lanche',
+    nome: 'Lanche',
+    emoji: '🍎',
     comida: { fome: mesa ? 55 : 26, energia: mesa ? 12 : 4, diversao: mesa ? 5 : 1 },
   })
 }

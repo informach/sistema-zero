@@ -665,6 +665,7 @@ describe('repasse do Arquipélago', () => {
       ctx('entrada-abc.js'),
     )
     expect(await ok.text()).toBe('export const ok = 1')
+    expect(ok.headers.get('cross-origin-embedder-policy')).toBe('credentialless')
     expect(ok.headers.get('cache-control')).toContain('immutable')
     expect(ok.headers.get('set-cookie')).toBeNull()
     for (const ruim of ['..%2Fsegredo.js', 'a/b.js', 'pagina.html', 'x.js.exe']) {
@@ -697,6 +698,9 @@ describe('repasse do Arquipélago', () => {
       'arquivo-123.wasm',
     ]) {
       const r = await obter('br, GZip; q=0.9', arquivo)
+      expect(r.headers.get('cross-origin-embedder-policy')).toBe(
+        arquivo.endsWith('.js') ? 'credentialless' : null,
+      )
       expect(r.headers.get('content-encoding')).toBe('gzip')
       expect(r.headers.get('vary')).toContain('Accept-Encoding')
       expect(r.headers.get('etag')).toBeNull()

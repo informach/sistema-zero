@@ -30,6 +30,7 @@ import {
   validatePresentation,
 } from '../adapter-runtime-contract'
 import {
+  CAMPAIGN_NOTICES_GLOBAL,
   CAMPAIGN_STAGE_STRIDE,
   CAMPAIGN_TRIGGERS_GLOBAL,
   campaignStageIndex,
@@ -88,6 +89,11 @@ export interface Game2dAdvancedReplicaAppearance {
    * as cores da campanha); vazio ou sem o valor, a cor de sempre.
    */
   readonly colorByField?: Readonly<{ field: string; colors: readonly string[] }>
+  /**
+   * O campo numérico com o aviso da campanha que a réplica dá quando o kernel a tira do mundo na
+   * fase mostrada (o guardião derrotado, MP-35): a tela avisa o projeto com esse número.
+   */
+  readonly defeatNotice?: string
 }
 
 /**
@@ -108,6 +114,8 @@ export interface Game2dAdvancedCampaignView {
   setTile?(column: number, row: number, tile: string): boolean
   /** Avisa o projeto do gatilho de número `number` (de 1, na ordem das fases), como a campanha. */
   emit?(number: number): boolean
+  /** Avisa o projeto de um aviso da campanha que a partida decidiu (`campaignNotice`). */
+  notify?(number: number): boolean
 }
 
 /** Como as teclas viram as ações de entrada das regras. */
@@ -298,6 +306,12 @@ export function createGame2dAdvancedRuntimeBridge(
   )
   /** A fase da aventura que a tela mostra (-1: a partida não está numa fase da aventura). */
   let campaignIndex = -1
+  /**
+   * As réplicas com aviso de derrota que saíram neste estado (a reconciliação tira a réplica
+   * antes de a ponte receber o efeito `despawn` do mesmo tick): a entidade, a geração, a fase em
+   * que estava e o número do aviso.
+   */
+  const departed = new Map<number, { stage: number; notice: number }>()
   let followed: GameKitEntity | null = null
   const registerPresentation = options.presentation?.render.bind(options.presentation)
   let stopPresentation: Unsubscribe | null = null
@@ -568,6 +582,7 @@ export function createGame2dAdvancedRuntimeBridge(
   function dropAll(keepHud: boolean) {
     replicas.clear()
     byEntity.clear()
+    departed.clear()
     followed = null
     if (!keepHud) hudText = ''
     generation++
@@ -636,6 +651,13 @@ export function createGame2dAdvancedRuntimeBridge(
       replicas.delete(handle.localId)
       byEntity.delete(replica.entityId)
       showBlock(replica, false)
+      const field = options.appearance[replica.kind]?.defeatNotice
+      const notice = field ? replica.view.presentation[field] : undefined
+      if (typeof notice === 'number')
+        departed.set(replica.entityId, {
+          stage: campaignStageOfX(replica.view.position[0]),
+          notice,
+        })
     },
     presentEffect(effect: ConfirmedEffect) {
       alive()
@@ -658,10 +680,23 @@ export function createGame2dAdvancedRuntimeBridge(
           hudText = 'Fim da partida'
           return
         case 'shared-value':
-          // O gatilho da aventura que a partida disparou: esta tela avisa o projeto (MP-35).
-          if (effect.subjectId === CAMPAIGN_TRIGGERS_GLOBAL && typeof effect.value === 'number')
-            campaign?.emit?.(effect.value)
+          // O gatilho da aventura que a partida disparou e os outros avisos da campanha: esta tela
+          // avisa o projeto (MP-35).
+          if (effect.entityId === null && typeof effect.value === 'number') {
+            if (effect.subjectId === CAMPAIGN_TRIGGERS_GLOBAL) campaign?.emit?.(effect.value)
+            else if (effect.subjectId === CAMPAIGN_NOTICES_GLOBAL) campaign?.notify?.(effect.value)
+          }
           return
+        case 'despawn': {
+          // O kernel tirou do mundo uma réplica com aviso de derrota (o guardião, MP-35). Saindo da
+          // fase que a tela mostra, ele foi derrotado nela; de outra fase, foi a troca de fase
+          // (`proLoadStage` refaz os personagens), que não avisa.
+          const gone = effect.entityId === null ? undefined : departed.get(effect.entityId)
+          if (!gone || effect.entityId === null) return
+          departed.delete(effect.entityId)
+          if (gone.stage === campaignIndex) campaign?.notify?.(gone.notice)
+          return
+        }
         case 'teleport': {
           // Respawn do próprio herói: um tremor de câmera local, uma vez por efeito.
           const localId = effect.entityId === null ? undefined : byEntity.get(effect.entityId)

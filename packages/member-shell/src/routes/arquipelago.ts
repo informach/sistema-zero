@@ -698,6 +698,10 @@ export function createArquipelagoRoutes(deps: {
           const valor = resposta.headers.get(nome)
           if (valor) headers.set(nome, valor)
         }
+        // Kids e Família isolam /arquipelago. O navegador exige a mesma política
+        // no módulo do Worker que prepara as ilhas, inclusive na resposta gzip.
+        if (resposta.status === 200 && arquivo.endsWith('.js'))
+          headers.set('cross-origin-embedder-policy', 'credentialless')
         // O fetch entrega o corpo decodificado. Negociar de novo na última etapa,
         // sem acumular o pacote de vários MB nem comprimir imagens e áudio.
         if (

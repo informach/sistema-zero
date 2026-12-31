@@ -1,4 +1,5 @@
 import type {
+  FamilyInterestMap,
   LearningAttemptView,
   LearningBlockProgress,
   LearningTopicSummary,
@@ -86,6 +87,7 @@ export interface LearningRepository {
   getProgress(owner: LearningOwner, lessonId: string): Promise<LessonLearningProgress>
   /** Os temas do Conheça a aula que o dono já fez, em QUALQUER aula (não repetir entre aulas). */
   listConhecaTemasFeitos(owner: LearningOwner): Promise<string[]>
+  getFamilyInterests(owner: LearningOwner, courseId: string): Promise<FamilyInterestMap | undefined>
   saveNavigation(
     owner: LearningOwner,
     lessonId: string,

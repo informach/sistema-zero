@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import type { SectionPythonProjectCheck } from '@sistemazero/core/learning'
@@ -395,8 +395,11 @@ const fetchImpl = async (
   const reference = await verifyStudioPythonSdkReference(body)
   const job = jobs.get(reference.jobId)
   assert(job && !job.retired)
-  const captureDirectory = path.join(output, 'captures', `${iteration}-${captures.length}`)
-  await mkdir(captureDirectory, { recursive: true })
+  // Curadorias simultâneas podem começar antes que a primeira termine.
+  // Cada contêiner precisa de um diretório próprio, inclusive em uma repetição.
+  const parent = path.join(output, 'captures')
+  await mkdir(parent, { recursive: true })
+  const captureDirectory = await mkdtemp(path.join(parent, `${iteration}-`))
   await writeFile(
     path.join(captureDirectory, 'sdk-capture.json'),
     JSON.stringify({

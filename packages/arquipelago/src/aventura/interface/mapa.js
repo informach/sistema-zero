@@ -1,4 +1,5 @@
 import * as A from '../motor'
+import { pincel2D } from '../recursos/canvas'
 
 const { sin, cos, PI, hypot, max, min, abs, atan2 } = Math
 const TAU = PI * 2
@@ -21,7 +22,7 @@ export function desenharAtlas({
   click,
 }) {
   const c = $('#atlas canvas'),
-    q = c.getContext('2d'),
+    q = pincel2D(c),
     i = activeMap,
     k = 0.82
   q.fillStyle = '#44cce3'

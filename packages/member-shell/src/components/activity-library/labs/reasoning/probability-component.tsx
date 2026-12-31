@@ -12,7 +12,7 @@ import {
 } from '@sistemazero/core/activity-labs/client/reasoning/probability'
 import { casoDoVisionario } from '@sistemazero/core/activity-labs/client/visionario'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { CardsTool } from './cards-component'
 import {
   buttonClass,
@@ -182,7 +182,7 @@ export function ProbabilityTool({
         </Stat>
       )}
       <div className="flex flex-wrap gap-2">
-        <Button
+        <BotaoDaBancada
           variant="outline"
           className={buttonClass}
           type="button"
@@ -190,8 +190,8 @@ export function ProbabilityTool({
           onClick={() => onChange({ ...state, trials: Math.min(1000, state.trials + 10) })}
         >
           Simular mais 10 rodadas
-        </Button>
-        <Button
+        </BotaoDaBancada>
+        <BotaoDaBancada
           variant="outline"
           className={buttonClass}
           type="button"
@@ -199,15 +199,15 @@ export function ProbabilityTool({
           onClick={() => onChange({ ...state, trials: Math.min(1000, state.trials + 100) })}
         >
           Simular mais 100 rodadas
-        </Button>
-        <Button
+        </BotaoDaBancada>
+        <BotaoDaBancada
           variant="outline"
           className={buttonClass}
           type="button"
           onClick={() => onChange({ ...state, trials: 0, seed: (state.seed % 2147483645) + 1 })}
         >
           Começar outra amostra
-        </Button>
+        </BotaoDaBancada>
       </div>
       <Stat>
         Amostra: {state.trials} rodadas; {sample.eligible} respeitam a condição; {sample.favorable}{' '}

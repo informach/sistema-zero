@@ -155,6 +155,7 @@ export function atualizarPainel({
     h = nadando ? 'Nadando' : 'Água rasa'
     d = nomes[trecho(user.x, user.z)]
     a = go('margem', 'Voltar à margem', 'footprints')
+    if (localAtual === 'barco') a += b('embarcar', 'Entrar no barco', 'sailboat')
   } else if (emPista >= 0) {
     const feitos = livro.saltos[emPista]
     h = percursos[emPista].nome
@@ -326,14 +327,17 @@ export function atualizarPainel({
   if (uso?.id === 'pot') {
     const painel = $('#dial')
     painel.className = 'cultivo'
-    painel.innerHTML = painelEstufa(
-      uso,
-      g.mapa?.vasos?.[u] ?? [],
-      livro.colheitas,
-      buildings[u].vasos.locais.length,
-      faixa,
-      b,
-      go,
+    atualizarTrecho(
+      painel,
+      painelEstufa(
+        uso,
+        g.mapa?.vasos?.[u] ?? [],
+        livro.colheitas,
+        buildings[u].vasos.locais.length,
+        faixa,
+        b,
+        go,
+      ),
     )
     return
   }

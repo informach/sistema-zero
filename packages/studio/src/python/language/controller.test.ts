@@ -122,11 +122,14 @@ test('revoking the host context closes the parser and rejects pending and subseq
         return undefined
       },
     })
-    .catch((error) => error.name)
+    .catch((error) => `${error.name}: ${error.message}`)
   await tick()
   expect(f.requests).toHaveLength(1)
   context.abort()
-  expect(await result).toBe('AbortError')
+  // Nunca `AbortError`: quem pede ignora esse erro e a Ponte ficaria em "Atualizando os blocos…".
+  expect(await result).toBe(
+    'Error: O ambiente Python deste editor foi encerrado. Reabra o Estúdio para continuar.',
+  )
   f.requests[0]!.reply.resolve(parsed('pending'))
   await tick()
   expect(committed).toBe(0)

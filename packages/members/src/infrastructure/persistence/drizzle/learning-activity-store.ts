@@ -5,8 +5,14 @@ import {
   legacyLessonSections,
   mergeVideoWatchAnswers,
 } from '@sistemazero/core/learning'
-import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, inArray, isNull, or, sql } from 'drizzle-orm'
 import { LessonNotFoundError } from '../../../domain/course/course.errors'
+import {
+  confirmedFamilyInterests,
+  confirmedFamilyPlan,
+  familyMapCourse,
+  familyMapLesson,
+} from '../../../domain/learning/family-interest-map'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type {
   RecordLearningMaterialDownload,
@@ -17,10 +23,12 @@ import type { Database } from './db'
 import type { assertLearningLessonPublication } from './learning-lesson-context'
 import { readLessonStructure } from './lesson-structure'
 import {
+  courses,
   learningAttempts,
   lessonBlockProgress,
   activeLessonBlocks as lessonBlocks,
   lessonNavigation,
+  lessons,
 } from './schema'
 import { assertLearningBlockRevision } from './section-progress-store'
 
@@ -99,6 +107,57 @@ export async function readConhecaTemasFeitos(
     .where(and(owned(owner), sql`${lessonBlockProgress.answers}->>'conheca' is not null`))
   return rows.flatMap((row) => (isConhecaTema(row.tema) ? [row.tema] : []))
 }
+export async function readFamilyInterests(
+  db: Pick<Database, 'select'>,
+  owner: Coordinates,
+  courseId: string,
+) {
+  if (owner.subjectKind !== 'adult_account' || owner.accountId !== owner.userId) return
+  const title = sql<string>`${lessonBlocks.content}->>'title'`
+  const rows = await db
+    .select({ answers: lessonBlockProgress.answers, title })
+    .from(lessonBlockProgress)
+    .innerJoin(lessons, eq(lessons.id, lessonBlockProgress.lessonId))
+    .innerJoin(courses, eq(courses.id, lessons.courseId))
+    .innerJoin(
+      lessonBlocks,
+      and(
+        eq(lessonBlocks.id, lessonBlockProgress.blockId),
+        eq(lessonBlocks.lessonId, lessons.id),
+        eq(lessonBlocks.contentRevision, lessonBlockProgress.revision),
+      ),
+    )
+    .where(
+      and(
+        owned(owner),
+        eq(courses.id, courseId),
+        eq(courses.slug, familyMapCourse),
+        eq(lessons.isPublished, true),
+        isNull(lessons.archivedAt),
+        eq(lessonBlocks.kind, 'interactive'),
+        or(
+          and(eq(lessons.slug, familyMapLesson), sql`${title} = 'Mapa de interesses do meu filho'`),
+          and(
+            inArray(
+              lessons.slug,
+              Array.from({ length: 10 }, (_, index) => `${familyMapCourse}-aula-${index + 1}`),
+            ),
+            sql`${title} = 'Plano Telas Aliadas'`,
+            sql`${lessonBlocks.content}->'activity'->>'html' like '%<main data-plano-telas="1"%'`,
+          ),
+        ),
+      ),
+    )
+    .orderBy(desc(lessonBlockProgress.updatedAt), desc(lessonBlockProgress.blockId))
+    .limit(11)
+  const mapRow = rows.find((r) => r.title === 'Mapa de interesses do meu filho')
+  const map = mapRow && confirmedFamilyInterests(mapRow.answers)
+  const latest = rows.find((r) => r.title === 'Plano Telas Aliadas')
+  const plan = latest && confirmedFamilyPlan(latest.answers)
+  if (!plan) return map
+  return { ...(map ?? { topics: [], uses: 0 }), plan }
+}
+
 export async function writeLearningNavigation(
   tx: Transaction,
   owner: Coordinates,

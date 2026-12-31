@@ -469,7 +469,16 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         },
         {
           body: t.Object(
-            { action: t.Union([t.Literal('show'), t.Literal('activate')]) },
+            {
+              action: t.Union([
+                t.Literal('show'),
+                t.Literal('activate'),
+                t.Literal('remind'),
+                t.Literal('mute'),
+                t.Literal('resume'),
+                t.Literal('dismiss'),
+              ]),
+            },
             { additionalProperties: false },
           ),
         },

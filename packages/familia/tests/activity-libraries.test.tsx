@@ -449,7 +449,7 @@ describe('a aba das bibliotecas de um filho', () => {
     render(<LibrariesClient viewerId={VIEWER} kids={[THEO]} child={THEO} />)
     // A primeira biblioteca já vem aberta, como na prancha.
     expect(await screen.findByRole('button', { name: 'Jogo de treino' })).toBeTruthy()
-    expect(screen.getByText('Incluído na sua assinatura')).toBeTruthy()
+    expect(screen.getByText('Incluída no acesso atual')).toBeTruthy()
     expect(screen.getByRole('columnheader', { name: 'Para Theo' })).toBeTruthy()
     expect(screen.getByRole('columnheader', { name: 'Idade sugerida' })).toBeTruthy()
     expect(screen.getByText('Já fez')).toBeTruthy()
@@ -463,7 +463,7 @@ describe('a aba das bibliotecas de um filho', () => {
     await screen.findByRole('button', { name: 'Jogo de treino' })
     expect(screen.queryByRole('columnheader', { name: 'Para Theo' }) === null).toBe(true)
     expect(screen.queryByRole('columnheader', { name: 'Idade sugerida' }) === null).toBe(true)
-    expect(screen.queryByText('Incluído na sua assinatura') === null).toBe(true)
+    expect(screen.queryByText('Incluída no acesso atual') === null).toBe(true)
   })
 
   test('a sugestão aberta mostra o andamento e pode ser retirada', async () => {

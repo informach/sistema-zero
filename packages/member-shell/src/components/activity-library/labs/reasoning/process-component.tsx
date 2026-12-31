@@ -7,7 +7,7 @@ import {
 } from '@sistemazero/core/activity-labs/client/reasoning/processes'
 
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { buttonClass, panelClass, Stat } from './controls'
 
 export function ProcessTool({ launch, state: raw, onChange, hideResults = false }: LabToolProps) {
@@ -50,7 +50,7 @@ export function ProcessTool({ launch, state: raw, onChange, hideResults = false 
       </p>
       <div className="flex flex-wrap gap-3">
         {slots.map((slot) => (
-          <Button
+          <BotaoDaBancada
             variant="outline"
             type="button"
             key={slot.slot}
@@ -68,11 +68,11 @@ export function ProcessTool({ launch, state: raw, onChange, hideResults = false 
             }
           >
             {describe(slot.value, slot.position)}
-          </Button>
+          </BotaoDaBancada>
         ))}
       </div>
       <div className="flex flex-wrap gap-2">
-        <Button
+        <BotaoDaBancada
           variant="outline"
           type="button"
           className={buttonClass}
@@ -86,8 +86,8 @@ export function ProcessTool({ launch, state: raw, onChange, hideResults = false 
           }}
         >
           Aplicar uma operação
-        </Button>
-        <Button
+        </BotaoDaBancada>
+        <BotaoDaBancada
           variant="outline"
           type="button"
           className={buttonClass}
@@ -95,7 +95,7 @@ export function ProcessTool({ launch, state: raw, onChange, hideResults = false 
           onClick={() => onChange({ actions: state.actions.slice(0, -1), selected: [] })}
         >
           Desfazer última operação
-        </Button>
+        </BotaoDaBancada>
       </div>
       {!hideResults && (
         <>

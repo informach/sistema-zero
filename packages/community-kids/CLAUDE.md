@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## A prévia da equipe mora no member-shell (MP-52, 30/12/2026)
+
+`server/studio-preview.ts` só delega: `studioToolsForSession` e o `multiplayerLab` de
+`studioGalleryOptions` vêm de `@sistemazero/member-shell/server/studio-team-preview`, a mesma regra
+que o Zappy usa para aceitar o Multiplayer (seção MP-52 do CLAUDE.md do member-shell). Mudou a regra
+da prévia ou do laboratório: mude lá.
+
 ## O Multiplayer também na rota do Pro (MP-44, 30/12/2026)
 
 `/estudio/pro/[id]` passa ao `StudioProClient` o `multiplayerLab` de `studioGalleryOptions` (a prévia

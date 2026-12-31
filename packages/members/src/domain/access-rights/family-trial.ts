@@ -3,10 +3,20 @@ import type { FamilyTrialAction, FamilyTrialState } from '@sistemazero/core/fami
 import type { AccessSourceCommand } from './source-command'
 import { stableAccessId } from './stable-id'
 
+export type TrialAction = FamilyTrialAction | 'remind' | 'mute' | 'resume' | 'dismiss'
 export type FamilyTrialService = (
   actor: { userId: string; sessionId: string },
-  action: FamilyTrialAction,
-) => Promise<FamilyTrialState>
+  action: TrialAction,
+) => Promise<
+  FamilyTrialState & {
+    prepare?: boolean
+    sourceId?: string
+    convertedUntil?: string
+    needsSeat?: boolean
+    muted?: boolean
+    reminder?: boolean
+  }
+>
 
 export const TRIAL_POLICY = 'family-kids-trial-v1'
 export const TRIAL_MS = 7 * 86400000

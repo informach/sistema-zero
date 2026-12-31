@@ -22,7 +22,7 @@ import { passarTempo } from '../sistemas/necessidades'
 import { salvamentoPausado } from '../sistemas/pausa'
 import { useJogo } from './contexto'
 import { lojaDoFarol } from './farol'
-import { PAINEL_DA_MORADA } from './morada'
+import { PAINEL_DA_MORADA } from './painel-morada'
 
 /**
  * O que corre com o tempo, fora da cena: necessidades (e as do bicho adotado), o cochilo quando a

@@ -7,9 +7,19 @@ import {
   QuartoSchema,
   SalvamentoGuardadoSchema,
 } from '@sistemazero/arquipelago-contracts'
-import { Component, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  Component,
+  lazy,
+  type ReactNode,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { useStore } from 'zustand'
-import { Aventura } from './aventura'
+import { Aventura, carregarIlhas } from './aventura'
 import { criarControle, ligarTeclado } from './controles/controle'
 import { ligarGamepad } from './controles/gamepad'
 import { abrirAbertura, lerAberturaVista } from './estado/abertura'
@@ -17,15 +27,10 @@ import { Contexto, type ContextoDoJogo, criarMovimento } from './estado/contexto
 import { criarLoja } from './estado/loja'
 import { lojaDosPassos } from './estado/primeiros-passos'
 import { Relogios } from './estado/relogios'
-import { EfeitoDosFantasmas } from './interface/fantasmas'
-import { Hud } from './interface/hud'
-import { comecarPassosSozinho } from './interface/primeiros-passos'
 import { ListaDoResumo, useFotoDoDia } from './interface/resumo-do-dia'
 import { SalvamentoDoJogo } from './interface/salvamento'
 import { TelaBloqueado, TelaCarregando, TelaDescanso, TelaErro } from './interface/telas'
-import { EfeitoDasVisitasAdultas } from './interface/visitas-adultas'
 import { VOZ_KIDS, VozContexto, type VozDoJogo } from './interface/voz'
-import { Cena } from './mundo/cena'
 import { criarRegistro } from './mundo/interativos'
 import { CONTROLE_DA_CAMERA } from './mundo/medidas'
 import { boasVindas, deveMostrarAbertura, PAINEL_DA_ABERTURA } from './sistemas/abertura'
@@ -33,6 +38,7 @@ import { criarArmazemDeSalvamento, JogoAbertoEmOutraAbaError } from './sistemas/
 import { criarFilaDeTempo } from './sistemas/fila-tempo'
 import { criarGerenteTempo } from './sistemas/gerente-tempo'
 import { trocarItensAntigos } from './sistemas/itens'
+import { lerNaAbertura } from './sistemas/leitura-inicial'
 import { salvamentoPausado } from './sistemas/pausa'
 import { criarFilaDeSalvamento, type FilaDeSalvamento } from './sistemas/salvar'
 import { criarSessaoTempo } from './sistemas/sessao-tempo'
@@ -68,7 +74,7 @@ async function carregar(plataforma: Plataforma): Promise<Situacao> {
   const perfil = chaveDePerfil(plataforma)
   const fechamento = fechamentos.get(perfil)
   if (fechamento) await fechamento
-  const acessoResp = await plataforma.servico.buscar('/acesso')
+  const acessoResp = await lerNaAbertura(plataforma.servico, '/acesso')
   if (acessoResp.status !== 200) throw new Error(`acesso ${acessoResp.status}`)
   const acesso = AcessoSchema.parse(acessoResp.corpo)
   if (!acesso.liberado) return { tipo: 'bloqueado', motivo: acesso.motivo ?? 'desligado' }
@@ -80,9 +86,14 @@ async function carregar(plataforma: Plataforma): Promise<Situacao> {
     return { tipo: 'descanso' }
   }
 
+  // Sobrepor a transferência à consulta do progresso, só depois de conferir o acesso.
+  // A montagem continua responsável por exibir a falha e oferecer o mundo anterior.
+  const aventura = plataforma.publico === 'kids' && plataforma.perfil.faixa
+  if (aventura) void carregarIlhas().catch(() => undefined)
+
   // Avatar e quarto vêm da plataforma; se falharem, o jogo abre com o padrão (nunca trava).
-  const [salvo, jornada, avatar, quarto] = await Promise.all([
-    plataforma.servico.buscar('/salvamento'),
+  const [salvo, jornada, avatar, quarto, mundoClassico] = await Promise.all([
+    lerNaAbertura(plataforma.servico, '/salvamento'),
     plataforma.lerJornada(),
     plataforma.lerAvatar().catch((e) => {
       plataforma.relatarErro(e, 'avatar')
@@ -92,6 +103,7 @@ async function carregar(plataforma: Plataforma): Promise<Situacao> {
       plataforma.relatarErro(e, 'quarto')
       return QUARTO_VAZIO
     }),
+    aventura ? null : carregarClassico(),
   ])
   if (salvo.status !== 200) throw new Error(`salvamento ${salvo.status}`)
   const guardado = SalvamentoGuardadoSchema.parse(salvo.corpo)
@@ -207,8 +219,7 @@ async function carregar(plataforma: Plataforma): Promise<Situacao> {
     pedidos: { teleporte: null, chaoChegando: new Set(), olharPara: null, conversa: null },
     movimento: criarMovimento(),
   }
-  if (plataforma.publico === 'kids' && plataforma.perfil.faixa)
-    return { tipo: 'pronto', contexto, fila }
+  if (!mundoClassico) return { tipo: 'pronto', contexto, fila }
   // A abertura na primeira vez (uma vez por perfil no aparelho) já abre antes do primeiro quadro:
   // o HUD nem pisca por baixo dela.
   if (
@@ -220,7 +231,7 @@ async function carregar(plataforma: Plataforma): Promise<Situacao> {
   )
     abrirAbertura(loja, 'primeira')
   // Sem a abertura, os primeiros passos começam já (com ela, começam quando ela fecha).
-  else comecarPassosSozinho(contexto, guardado.revisao === 0)
+  else mundoClassico.comecarPassosSozinho(contexto, guardado.revisao === 0)
   return { tipo: 'pronto', contexto, fila }
 }
 
@@ -298,6 +309,11 @@ function TelaTempoPausado({ contexto }: { contexto: ContextoDoJogo }) {
   )
 }
 
+// A aventura do Kids abre sem baixar a interface, a cena e o catálogo da Morada
+// do mundo clássico. A entrada de adultos e a troca de modo usam a mesma tela.
+const carregarClassico = () => import('./classico')
+const Classico = lazy(carregarClassico)
+
 function JogoPronto({
   contexto,
   fila,
@@ -357,12 +373,9 @@ function JogoPronto({
         {faixa ? (
           <Aventura faixa={faixa} abrirClassico={abrirClassico} />
         ) : (
-          <>
-            <Cena aoFalhar={aoFalhar} />
-            <EfeitoDosFantasmas />
-            <EfeitoDasVisitasAdultas />
-            <Hud />
-          </>
+          <Suspense fallback={<TelaCarregando />}>
+            <Classico aoFalhar={aoFalhar} />
+          </Suspense>
         )}
       </Barreira>
       <Relogios aventura={!!faixa} />

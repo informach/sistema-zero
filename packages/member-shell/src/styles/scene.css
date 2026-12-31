@@ -1069,3 +1069,55 @@
 .sz-scene-console-conversa {
   margin: 0;
 }
+
+/* O placar tem o tamanho da letra, mesmo quando o palco encolhe. */
+.sz-placar-da-cena {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  border-radius: 999px;
+  background: var(--kz-noite, var(--color-scene-ink));
+  color: var(--kz-branco, var(--color-scene-card));
+  padding: 0.35em 0.8em;
+  font-size: var(--fx-apoio, 1rem);
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.sz-placar-da-cena svg {
+  width: 1.2em;
+  height: 1.2em;
+  color: var(--kz-estrela, var(--color-amber-400));
+  fill: currentColor;
+}
+.sz-cena-achados {
+  pointer-events: none;
+  position: absolute;
+  inset: 4% 0 auto;
+  text-align: center;
+}
+.sz-cena-procurar {
+  background: var(--kz-amarelo, var(--color-amber-100));
+  color: var(--sz-ink, var(--color-scene-ink));
+  border-color: var(--kz-amarelo-degrau, var(--color-scene-line));
+}
+
+/* Leitor de tela. A mesma transcrição permanece visível sem síntese de voz. */
+.sz-cena-voz {
+  background: var(--kz-noite, var(--color-scene-ink));
+  border-color: var(--kz-noite-contorno, var(--color-scene-line));
+  color: var(--kz-branco, var(--color-scene-card));
+  overflow-wrap: anywhere;
+}
+.sz-cena-voz-titulo,
+.sz-cena-voz-nota {
+  color: var(--sz-line, var(--color-scene-card));
+}
+.sz-cena-voz-selo {
+  border-style: dashed;
+}
+.sz-cena-voz-selo[data-aceso] {
+  border-style: solid;
+  background: var(--kz-guardado-suave, var(--color-card));
+  color: var(--kz-guardado-texto, var(--color-success-foreground));
+}

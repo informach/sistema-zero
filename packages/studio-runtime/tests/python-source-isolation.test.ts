@@ -129,3 +129,47 @@ test('report for a different revision is rejected after native command and clean
   await expect(runIsolatedPythonSourceAnalysis(f.options)).rejects.toThrow()
   expect(f.counts()).toEqual({ created: 1, destroyed: 1, executed: 1 })
 })
+
+test('private compiler overlaps only immutable runtime transfers, up to three at a time', async () => {
+  const f = await fixture()
+  const read = f.options.readRuntime
+  let active = 0,
+    peak = 0
+  f.options.readRuntime = async (path) => {
+    peak = Math.max(peak, ++active)
+    await new Promise<void>((resolve) => setImmediate(resolve))
+    active--
+    return read(path)
+  }
+  expect(await runIsolatedPythonSourceAnalysis(f.options)).toEqual(f.report)
+  expect(peak).toBe(3)
+  expect(f.reads).toEqual(['learner/main.py', 'initial/main.py', 'solution/main.py'])
+})
+
+test('a failed compiler transfer drains its batch without reading private sources', async () => {
+  const f = await fixture()
+  const read = f.options.readRuntime
+  const gate = Promise.withResolvers<void>()
+  const entered = Promise.withResolvers<void>()
+  let started = 0
+  f.options.readRuntime = async (path) => {
+    const ordinal = ++started
+    if (ordinal === 1) throw new Error('failed download')
+    entered.resolve()
+    await gate.promise
+    return read(path)
+  }
+  const done = runIsolatedPythonSourceAnalysis(f.options)
+  void done.catch(() => {})
+  await entered.promise
+  try {
+    await new Promise<void>((resolve) => setImmediate(resolve))
+    expect(f.counts().destroyed).toBe(0)
+  } finally {
+    gate.resolve()
+  }
+  await expect(done).rejects.toThrow('failed download')
+  expect(started).toBe(3)
+  expect(f.reads).toHaveLength(0)
+  expect(f.counts()).toEqual({ created: 1, destroyed: 1, executed: 0 })
+})

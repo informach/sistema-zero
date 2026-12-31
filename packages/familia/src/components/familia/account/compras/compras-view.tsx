@@ -8,6 +8,7 @@ import { PurchasesClient, SubscriptionsSection } from '@/app/(app)/conta/compras
 import { CourseCreditsSection } from '@/components/familia/account/course-credits-section'
 import { FamilyExtrasSection } from '@/components/familia/account/family-extras-section'
 import { FamilyScholarships } from '@/components/familia/account/family-scholarships'
+import { SemanaEmFamilia } from '@/components/familia/home/semana-em-familia'
 import {
   type AssinaturaNaTela,
   type CriancaDaFamilia,
@@ -93,6 +94,7 @@ export function ComprasView({
           ) : null}
         </nav>
       </header>
+      {contaPropria ? <SemanaEmFamilia local="compras" viewerId={contaPropria} /> : null}
       <Suspense fallback={<p role="status">Conferindo sua assinatura…</p>}>
         <SubscriptionsSection
           plano={plano}

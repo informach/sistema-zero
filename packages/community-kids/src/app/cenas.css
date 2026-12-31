@@ -1,0 +1,456 @@
+/* Só o Kids veste as cenas compartilhadas com a régua da faixa. A largura disponível
+   na coluna da aula, inclusive com vídeo aberto, decide onde ficam os controles. */
+[data-cena-kids] {
+  --cena-vao: calc(var(--fx-vao) * 0.48);
+  --cena-alvo: max(2.75rem, var(--fx-toque));
+  color: var(--sz-ink);
+  overflow-wrap: anywhere;
+}
+[data-cena-kids] .sz-scene-console {
+  --sz-scene-deck: transparent;
+  --sz-scene-bezel: var(--sz-line);
+  --sz-scene-apoio: var(--kz-acao-suave);
+  --sz-scene-momento-fundo: var(--kz-acao-suave);
+  --sz-scene-momento-tinta: var(--sz-action);
+  --sz-scene-situacao-fundo: var(--kz-acao-suave);
+  --sz-scene-situacao-tinta: var(--sz-ink);
+  --sz-scene-situacao-icone: var(--sz-action);
+  --sz-scene-feita-fundo: var(--kz-guardado-suave);
+  --sz-scene-feita-tinta: var(--kz-guardado-texto);
+  --sz-scene-pendente-tinta: var(--sz-ink-muted);
+  --sz-scene-pendente-fundo: var(--kz-conquista-pendente);
+  border: 0;
+  padding: var(--fx-contorno) var(--fx-contorno) calc(var(--fx-contorno) + var(--fx-relevo));
+  gap: var(--cena-vao);
+}
+[data-cena-kids] :is(.sz-scene-console-visual, .sz-scene-console-actions) {
+  border-radius: var(--fx-raio-carta);
+  background: var(--sz-card);
+  box-shadow:
+    0 0 0 var(--fx-contorno) var(--sz-line),
+    0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  padding: var(--cena-vao);
+  gap: var(--cena-vao);
+  font-size: var(--fx-apoio);
+}
+[data-cena-kids]
+  :is(
+    .sz-scene-prancha,
+    .sz-scene-pecas,
+    .sz-scene-gestos,
+    .sz-scene-descobertas-acoes,
+    .sz-scene-mundo-ferramentas
+  ) {
+  gap: var(--cena-vao);
+  min-width: 0;
+}
+[data-cena-kids] .sz-scene-prancha {
+  padding: 0;
+  background: transparent;
+}
+[data-cena-kids]
+  :is(
+    .sz-scene-prancha-titulo,
+    .sz-scene-descobertas-titulo,
+    .sz-scene-placa,
+    .sz-scene-hud-tile dt,
+    .sz-scene-medidor,
+    .sz-discovery-small,
+    .sz-discovery-rotulo
+  ) {
+  font-size: var(--fx-apoio);
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: 1.25;
+}
+[data-cena-kids]
+  :is(
+    .sz-scene-hud-tile,
+    .sz-scene-placa,
+    .sz-scene-situacao,
+    .sz-scene-descoberta,
+    .sz-scene-pista
+  ) {
+  border-radius: var(--fx-raio);
+}
+[data-cena-kids] .sz-scene-hud-tile dd {
+  font-size: var(--fx-letra);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+[data-cena-kids]
+  :is(
+    .sz-scene-situacao,
+    .sz-scene-descoberta,
+    .sz-scene-pista p,
+    .sz-scene-explicacao p,
+    .sz-discovery-note,
+    footer
+  ) {
+  font-size: var(--fx-apoio);
+  line-height: 1.4;
+}
+[data-cena-kids] .sz-scene-pista {
+  background: var(--kz-quase-suave);
+  color: var(--kz-quase-texto);
+  border: 0;
+}
+:where([data-cena-kids] .sz-scene-pista) svg {
+  color: inherit;
+}
+[data-cena-kids] .sz-scene-medidor-bolinha[data-feita] {
+  border-color: var(--kz-verde);
+  background: var(--kz-verde);
+}
+
+/* Uma única ação principal. As ferramentas auxiliares continuam discretas. */
+.kz-botao.kz-cena-controle {
+  min-width: var(--cena-alvo, var(--fx-toque));
+  min-height: var(--cena-alvo, var(--fx-toque));
+  height: auto;
+  max-width: 100%;
+  padding: 0.45em 0.72em;
+  border-radius: var(--fx-raio);
+  font-size: var(--fx-apoio);
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.kz-cena-controle > span {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  min-width: 0;
+}
+.kz-cena-controle > span > svg {
+  flex-shrink: 0;
+}
+.kz-botao.kz-cena-controle[data-tom="gesto"] {
+  font-size: var(--fx-letra);
+  background: var(--kz-amarelo);
+  color: var(--sz-ink);
+  box-shadow: 0 var(--fx-relevo) 0 var(--kz-amarelo-degrau);
+  border: 0;
+}
+.kz-botao.kz-cena-controle[data-tom="discreta"] {
+  box-shadow: none;
+  background: transparent;
+  border: 0;
+  color: var(--sz-ink-muted);
+  padding-inline: 0.45em;
+}
+.kz-botao.kz-cena-controle:is([data-tom="ligado"], [aria-pressed="true"]):not(
+  [aria-disabled="true"]
+) {
+  background: var(--kz-acao-suave);
+  color: var(--sz-action);
+  box-shadow: inset 0 0 0 var(--fx-contorno) var(--sz-action);
+}
+.kz-botao.kz-cena-controle[aria-disabled="true"] {
+  border: var(--fx-contorno) dashed var(--sz-ink-muted);
+  color: var(--sz-ink-muted);
+  background: var(--sz-card);
+  box-shadow: none;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.kz-cena-opcao {
+  width: 100%;
+  display: flex;
+  gap: 0.65em;
+  align-items: center;
+  text-align: start;
+  padding: 0.75em;
+  min-height: var(--fx-toque);
+  font-size: var(--fx-letra);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.kz-cena-opcao + .kz-cena-opcao {
+  margin-top: var(--cena-vao);
+}
+.kz-cena-opcao[aria-current] {
+  background: var(--kz-acao-suave);
+  box-shadow: 0 0 0 var(--fx-contorno) var(--sz-action);
+}
+.kz-cena-marca {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.5em;
+  aspect-ratio: 1;
+  border: var(--fx-contorno) solid var(--sz-ink-muted);
+  border-radius: 50%;
+}
+.kz-cena-opcao .kz-cena-marca svg {
+  width: 1em;
+  height: 1em;
+}
+.kz-cena-opcao[aria-current] .kz-cena-marca {
+  border-color: var(--sz-action);
+  background: var(--sz-action);
+  color: var(--kz-branco);
+}
+[data-cena-kids] :is(button, textarea, input, summary):focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 3px;
+}
+
+/* Rótulo e valor juntos. Os botões não podem esmagar a régua numa coluna curta. */
+[data-cena-kids] :is(.sz-medida-da-cena, .sz-escolha-da-cena) {
+  min-inline-size: 0;
+  padding: 0.65em;
+  font-size: var(--fx-apoio);
+  font-weight: 800;
+  border: var(--fx-contorno) solid var(--sz-line);
+  border-radius: var(--fx-raio);
+  background: var(--kz-conquista-pendente);
+}
+[data-cena-kids] .sz-medida-da-cena {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.45em;
+}
+[data-cena-kids] .sz-medida-da-cena > div:first-child {
+  display: contents;
+}
+[data-cena-kids] :is(.sz-medida-trilho, .sz-medida-da-cena > p) {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+[data-cena-kids] .sz-medida-da-cena output {
+  order: 0;
+  font-size: var(--fx-letra);
+  color: var(--sz-action);
+}
+[data-cena-kids] .sz-medida-trilho .kz-cena-controle {
+  flex: none;
+  padding: 0;
+  font-size: var(--fx-letra);
+}
+[data-cena-kids] .sz-medida-trilho input {
+  width: 100%;
+  height: var(--cena-alvo);
+  accent-color: var(--sz-action);
+}
+[data-cena-kids] :is(.sz-medida-da-cena input[type="text"], .sz-cena-leitura textarea) {
+  font-size: max(1rem, var(--fx-apoio));
+  min-height: var(--cena-alvo);
+  border-width: var(--fx-contorno);
+  border-radius: var(--fx-raio);
+}
+[data-cena-kids] .sz-escolha-da-cena > div {
+  gap: var(--cena-vao);
+}
+[data-cena-kids] .sz-cena-leitura :is(p, label, [role="status"], ul) {
+  font-size: var(--fx-apoio);
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+}
+[data-cena-kids] .sz-cena-voz {
+  border-radius: var(--fx-raio);
+  padding: 0.8em;
+}
+[data-cena-kids] .sz-cena-voz [data-escuta] {
+  display: grid;
+  gap: 0.25em;
+  border-top: var(--fx-contorno) solid var(--kz-noite-contorno);
+  padding-top: 0.55em;
+}
+[data-cena-kids] .sz-cena-voz-selo {
+  padding-block: 0.25em;
+}
+[data-cena-kids] .sz-cena-voz .kz-cena-controle:focus-visible {
+  outline-color: var(--kz-branco);
+}
+[data-cena-kids] .sz-cena-procurar {
+  font-size: var(--fx-apoio);
+  border-radius: var(--fx-raio);
+}
+
+/* As peças manipuláveis conservam áreas, posições e eventos de ponteiro próprios. */
+[data-cena-kids] .sz-discovery-moldura {
+  --szd-acao: var(--sz-action);
+  --szd-tinta: var(--sz-ink);
+  --szd-apagado: var(--sz-ink-muted);
+  --szd-borda: var(--sz-line);
+  --szd-carta: var(--sz-card);
+  --szd-chao: var(--kz-conquista-pendente);
+  --szd-degrau: var(--sz-card-step);
+  --szd-verde: var(--kz-verde);
+  --szd-verde-claro: var(--kz-guardado-suave);
+  --szd-sol: var(--kz-amarelo);
+  --szd-sol-claro: var(--kz-quase-suave);
+  --szd-navy: var(--kz-noite);
+}
+[data-cena-kids]
+  :is(
+    .sz-discovery-redondo,
+    .sz-discovery-tecla:not([data-pequena="true"]),
+    .sz-discovery-confirma button,
+    .sz-discovery-axis button,
+    .sz-discovery-palpite-grande button
+  ) {
+  min-height: var(--cena-alvo);
+  min-width: var(--cena-alvo);
+  font-size: var(--fx-apoio);
+  border-radius: var(--fx-raio);
+}
+[data-cena-kids] .sz-discovery-controls {
+  gap: var(--cena-vao);
+}
+[data-cena-kids] :is(.sz-discovery-modulo, .sz-discovery-note, .sz-discovery-cartao) {
+  border-radius: var(--fx-raio);
+  min-width: 0;
+}
+
+@container scene-workspace (width < 32rem) {
+  [data-cena-kids] .sz-scene-console {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-cena-kids] :is(.sz-scene-console-visual, .sz-scene-console-actions) {
+    padding: 0.55rem;
+  }
+  [data-cena-kids] .sz-scene-gestos > .kz-cena-controle {
+    width: 100%;
+  }
+  [data-cena-kids] .sz-scene-hud {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  }
+  [data-cena-kids] .sz-scene-hud-tile {
+    padding: 0.5em;
+  }
+  [data-cena-kids] .sz-scene-mundo-ferramentas {
+    flex-wrap: wrap;
+  }
+}
+/* Nas setas o próprio módulo escolhe a grade de 44, 48 ou 58px segundo o painel.
+   A chave de controles maiores nunca deve fazer a tecla cobrir a vizinha. */
+[data-cena-kids] .sz-discovery-cruzeta .sz-discovery-tecla[data-pequena="true"] {
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  background: var(--sz-card);
+  color: var(--sz-ink);
+  box-shadow: 0 var(--fx-relevo) 0 var(--sz-card-step);
+  border: var(--fx-contorno) solid var(--sz-line);
+}
+[data-cena-kids] .sz-discovery-cruzeta .sz-discovery-tecla[aria-pressed="true"] {
+  background: var(--kz-amarelo);
+  box-shadow: none;
+}
+[data-cena-kids] .sz-discovery-simple-hud :is(dt, dd),
+[data-cena-kids] .sz-discovery-cartao-texto strong,
+[data-cena-kids] .sz-discovery-modulo-titulo,
+[data-cena-kids] .sz-discovery-modulo-dica:not(.sr-only),
+[data-cena-kids] .sz-discovery-fala-bloco p {
+  font-size: var(--fx-apoio);
+  line-height: 1.3;
+}
+[data-cena-kids] .sz-discovery-cartao-texto small {
+  font-size: max(0.875rem, calc(var(--fx-apoio) * 0.9));
+}
+
+[data-cena-kids] .sz-discovery-mao {
+  right: 0;
+  bottom: -0.5em;
+  color: var(--sz-ink);
+}
+[data-cena-kids] .sz-discovery-lapis {
+  right: 0.3em;
+  top: -0.3em;
+  color: var(--sz-ink);
+}
+[data-cena-kids] .sz-discovery-painel .kz-botao.kz-cena-repetir {
+  background: var(--sz-action);
+  color: var(--kz-branco);
+  box-shadow: 0 var(--fx-relevo) 0 var(--sz-action-step);
+  border-radius: var(--fx-raio);
+  min-height: var(--cena-alvo);
+  height: auto;
+  max-width: 100%;
+  padding: 0.4em;
+  font-size: var(--fx-apoio);
+  line-height: 1.2;
+  flex-wrap: wrap;
+}
+[data-cena-kids] .sz-discovery-painel .kz-cena-repetir > svg {
+  height: 1.15em;
+  width: 1.15em;
+}
+[data-cena-kids] .sz-discovery-hud {
+  gap: 0.4em;
+}
+[data-cena-kids] .sz-discovery-hud .sz-discovery-ferramentas {
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+[data-cena-kids] .sz-discovery-hud .sz-discovery-redondo {
+  background: var(--sz-card);
+  color: var(--sz-action);
+  border: var(--fx-contorno) solid var(--sz-line);
+  box-shadow: 0 var(--fx-relevo) 0 var(--sz-card-step);
+}
+[data-cena-kids] .sz-discovery-redondo[aria-pressed="true"] {
+  background: var(--kz-acao-suave);
+  border-color: var(--sz-action);
+}
+
+/* O texto das descobertas acompanha a faixa, mesmo no cartão compacto da primeira trilha. */
+[data-cena-kids] .sz-discovery-moldura[data-arranjo] .sz-discovery-cartoes {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--cena-vao);
+}
+[data-cena-kids] .sz-discovery-moldura[data-arranjo] .sz-discovery-cartao-texto strong,
+[data-cena-kids] .sz-discovery-simple-hud .position-hud > span,
+[data-cena-kids] .sz-discovery-evidence .memory-actions [data-lit] > span {
+  font-size: var(--fx-apoio);
+  line-height: 1.25;
+}
+[data-cena-kids] .sz-discovery-simple-hud .position-hud > span {
+  gap: 0.4em;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+[data-cena-kids] .sz-discovery-evidence .memory-actions [data-lit] small,
+[data-cena-kids] .sz-discovery-free-hint {
+  font-size: max(0.875rem, calc(var(--fx-apoio) * 0.9));
+  line-height: 1.35;
+}
+
+/* No Farol, as estrelas e os comandos podem ocupar linhas distintas.
+   Reserve espaço para quatro ferramentas sem comprimir o seletor de velocidade. */
+@container scene-workspace (width < 32rem) {
+  [data-cena-kids] .sz-discovery-moldura[data-arranjo="faisca"] .sz-discovery-hud {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  [data-cena-kids]
+    .sz-discovery-moldura[data-arranjo="faisca"]
+    .sz-discovery-hud:not(:has(.sz-discovery-confirma))
+    .sz-discovery-ferramentas {
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  [data-cena-kids]
+    .sz-discovery-moldura[data-arranjo="faisca"]
+    .sz-discovery-hud
+    .sz-discovery-redondo {
+    --alvo-ferramenta: clamp(2.75rem, calc(25cqi - 1.4rem), var(--cena-alvo));
+    min-width: var(--alvo-ferramenta);
+    min-height: var(--alvo-ferramenta);
+  }
+  [data-cena-kids]
+    .sz-discovery-moldura[data-arranjo="faisca"]
+    .sz-discovery-painel:has(.sz-discovery-velocidade:not(.sz-discovery-livre-camera)) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+}

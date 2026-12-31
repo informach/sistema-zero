@@ -24,7 +24,7 @@ export function prepararPracas(i, flats, land) {
   }
 }
 export function matizesDaIlha(i, q) {
-  const areas = i
+  /** @type {[number,number,number,string][]} */ const areas = i
     ? [
         [-186, -48, 79, '#177c58'],
         [-29, -129, 88, '#3e923c'],
@@ -159,7 +159,19 @@ export function decorarPracas(i, safe, put, solid, land) {
 }
 
 // As construções têm coordenadas do mundo, inclusive quando o visitante se aproxima a pé.
-export function montarPracas({ scene, land, shape, cube, solid, world, g, parque, livro, lumi }) {
+export function montarPracas({
+  navegante,
+  scene,
+  land,
+  shape,
+  cube,
+  solid,
+  world,
+  g,
+  parque,
+  livro,
+  lumi,
+}) {
   const vistas = [],
     painel = new T.Group()
   scene.add(painel)
@@ -321,6 +333,7 @@ export function montarPracas({ scene, land, shape, cube, solid, world, g, parque
         world,
       })
     const rotina = criarRotina(id, grupo, obj)
+    const proteger = navegante?.habitat(grupo)
     let pg, versao
     function ver(t, a, reduzir) {
       const atual = porId[id]
@@ -333,6 +346,7 @@ export function montarPracas({ scene, land, shape, cube, solid, world, g, parque
       rotina?.restaurar()
       andar(a?.d ?? versao, t, a)
       rotina?.(a?.d ?? versao, t, a, !!pg?.atual, reduzir)
+      proteger?.()
     }
     if (trilha.includes(id) || id === 5 || id === 13) ver(0, null, false)
     vistas.push({ grupo, ver })

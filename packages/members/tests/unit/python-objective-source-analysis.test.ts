@@ -2898,3 +2898,46 @@ test('the semantic grader reports learner syntax diagnostics without relabeling 
   expect(f.sdkRequests).toHaveLength(0)
   expect(f.calls.filter((path) => path === '/v1/python/source-inputs/remove')).toHaveLength(1)
 })
+
+test('member grading overlaps the two independent SDK captures and reattests each distinct lease once per fence', async () => {
+  const { f, input } = await renamedFilesFixture()
+  const lease = await f.namespaceService.analyze(input)
+  let peak = 0,
+    active = 0
+  const both = Promise.withResolvers<void>()
+  f.setBeforeSdkCurate(async () => {
+    peak = Math.max(peak, ++active)
+    if (active === 2) both.resolve()
+    await Promise.race([both.promise, Bun.sleep(200)])
+    active--
+  })
+  try {
+    const result = await lease.resolveMemberPaths([{ file: 'helper.py', path: ['somar'] }])
+    expect(peak).toBe(2)
+    expect(f.sdkRequests).toHaveLength(2)
+    for (let i = 0; i < 2; i++) {
+      const start = f.calls.length
+      await lease.attest([result])
+      const calls = f.calls.slice(start)
+      expect(calls.filter((c) => c.endsWith('sdk-curations/receipt'))).toHaveLength(2)
+      expect(calls.filter((c) => c.endsWith('source-inputs/receipt'))).toHaveLength(1)
+    }
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('a failed concurrent SDK admission retires the sibling producer and private compiler', async () => {
+  const { f, input } = await renamedFilesFixture()
+  const lease = await f.namespaceService.analyze(input)
+  let started = 0
+  f.setBeforeSdkCurate(async () => {
+    if (++started === 1) throw new Error('failed curation')
+    await Bun.sleep(5)
+  })
+  await expect(lease.resolveMemberPaths([{ file: 'helper.py', path: ['somar'] }])).rejects.toThrow()
+  expect(started).toBe(2)
+  expect(f.liveSdkJobs()).toBe(0)
+  expect(f.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(3)
+})

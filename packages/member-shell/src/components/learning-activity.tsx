@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  confirmedFamilyInterests,
   evaluateLearning,
   type InteractiveBlock,
   isLearningAnswers,
@@ -11,7 +12,7 @@ import {
 } from '@sistemazero/core/learning'
 import { Button } from '@sistemazero/ui/button'
 import { usePecasDoKids } from '@sistemazero/ui/kids'
-import { CheckCircle2, Gamepad2, Hand, Lightbulb } from 'lucide-react'
+import { CheckCircle2, Gamepad2, Hand, Lightbulb, NotebookPen } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { ehFacaVoce } from '../lib/passos-da-parte'
 import type { LessonBlockView } from '../lib/types'
@@ -335,6 +336,11 @@ function Activity({
       (m) =>
         m.interaction.config.mechanic === 'simulador' || m.interaction.config.mechanic === 'sonora',
     )
+  const etapaFamilia =
+    a.type === 'html' && content.title === 'Plano Telas Aliadas'
+      ? /<main data-plano-telas="1" data-etapa="([1-9]|10)">/.exec(a.html)?.[1]
+      : undefined
+  const Icone = etapaFamilia ? NotebookPen : facaVoce ? Hand : Gamepad2
   const rotulo = (
     <p
       className={`sz-lesson-chip inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary${naBarra ? ' kids-unit-verde' : ''}`}
@@ -342,8 +348,8 @@ function Activity({
         facaVoce ? 'faisca-game' : a.type === 'project-play' || faisca ? 'project-play' : 'html'
       }
     >
-      {facaVoce ? <Hand size={14} aria-hidden /> : <Gamepad2 size={14} aria-hidden />}
-      {facaVoce ? 'Faça você' : 'Jogue'}
+      <Icone size={14} aria-hidden />
+      {etapaFamilia ? `Aula ${etapaFamilia}` : facaVoce ? 'Faça você' : 'Jogue'}
     </p>
   )
   const header = (
@@ -359,7 +365,11 @@ function Activity({
           faisca && content.title === 'Faça você' ? 'sr-only' : 'sz-display font-semibold text-xl'
         }
       >
-        {content.title}
+        {etapaFamilia === '1'
+          ? 'Guardar meu mapa'
+          : etapaFamilia && etapaFamilia !== '10'
+            ? 'Respostas da família'
+            : content.title}
       </h3>
       {a.type !== 'project-play' &&
         !faisca &&
@@ -388,10 +398,24 @@ function Activity({
     if (requestId.current || (jogo && gameComplete && !result?.passed)) void check()
     else persistRef.current()
   }
+  // O responsável pode terminar o mapa com o registro da mesma aula já aberto.
+  // Só o bloco do plano recebe os índices confirmados, nunca a resposta de outro exercício.
+  const liveMap =
+    etapaFamilia === '1'
+      ? execution?.progress.map((p) => confirmedFamilyInterests(p.answers)).find(Boolean)
+      : undefined
   const body = (
     <fieldset disabled={busy && !jogo && !faisca} className="min-w-0 space-y-5">
       {a.type === 'html' && (
-        <LearningHtml html={a.html} title={content.title} answers={answers} onChange={set} />
+        <LearningHtml
+          html={a.html}
+          title={content.title}
+          answers={answers}
+          familyInterests={
+            liveMap ? { ...block.familyInterests, ...liveMap } : block.familyInterests
+          }
+          onChange={set}
+        />
       )}
       {a.type === 'faisca-game' && (
         <FaiscaGameMomentos

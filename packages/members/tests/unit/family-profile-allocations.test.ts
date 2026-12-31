@@ -9,7 +9,7 @@ import type { FamilyAuthority } from '../../src/domain/ports/family-authority.po
 import type { FamilyProfileAllocationsRepository } from '../../src/domain/ports/family-profile-allocations.port'
 import type { GuardianAuthorizationAuthority } from '../../src/domain/ports/guardian-authorization.port'
 
-function setup() {
+function setup(afterCommit?: 'confirmed' | 'different' | 'denied') {
   const base = Date.parse('2026-12-05T12:00:00Z'),
     familyId = randomUUID(),
     profileId = randomUUID()
@@ -43,7 +43,7 @@ function setup() {
         ...request,
         allowed: guarded,
         authorizationVersion: guarded ? 1 : null,
-        validUntil: new Date(base + 1000).toISOString(),
+        validUntil: new Date((afterCommit ? now : base) + 1000).toISOString(),
       }
     },
   }
@@ -52,6 +52,7 @@ function setup() {
       calls++
       window.assertCurrent()
       if (expiredDuringWrite) now = base + 1000
+      if (afterCommit === 'denied') guarded = false
       return {
         operationId: input.operationId,
         allocationId: input.operationId,
@@ -75,7 +76,18 @@ function setup() {
       return {
         familyId,
         profileId: input.profileId,
-        allocations: [],
+        allocations: afterCommit
+          ? [
+              {
+                id: command.operationId,
+                version: 1,
+                source: {
+                  ...command.source,
+                  id: afterCommit === 'different' ? randomUUID() : command.source.id,
+                },
+              },
+            ]
+          : [],
         page: { limit: input.limit, nextCursor: null },
       }
     },
@@ -154,4 +166,24 @@ test('listar vagas exige organizar; o gestor pode parar de financiar sem alterar
   })
   expect(result.state).toBe('ended')
   expect(h.permissions).toEqual(['organize_activities'])
+})
+
+test('confere uma vaga já gravada quando a confirmação demora, sem gravar outra vez', async () => {
+  const h = setup('confirmed')
+  h.expireDuringWrite()
+  expect((await h.service.allocate(h.actor, h.familyId, h.command)).allocationId).toBe(
+    h.command.operationId,
+  )
+  expect(h.permissions).toEqual(['organize_activities', 'organize_activities'])
+  expect(h.calls()).toBe(2)
+})
+test('uma vaga de outra compra ou a perda da guarda não confirmam o pedido', async () => {
+  for (const status of ['different', 'denied'] as const) {
+    const h = setup(status)
+    h.expireDuringWrite()
+    await expect(h.service.allocate(h.actor, h.familyId, h.command)).rejects.toBeInstanceOf(
+      status === 'denied' ? ContentNotFoundError : ParentAuthorityUnavailableError,
+    )
+    expect(h.calls()).toBe(status === 'denied' ? 1 : 2)
+  }
 })

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { pincel2D } from './recursos/canvas'
 import { lugares, modelo } from './sinais'
 
 export const tintas = [0x165bff, 0x794cdb, 0xd14363, 0x00895e]
@@ -78,7 +79,7 @@ function tecido() {
   const canvas = document.createElement('canvas')
   canvas.width = 256
   canvas.height = 176
-  const ctx = canvas.getContext('2d')
+  const ctx = pincel2D(canvas)
   const map = new T.CanvasTexture(canvas)
   map.colorSpace = T.SRGBColorSpace
   const material = new T.MeshBasicMaterial({ map, side: T.DoubleSide })
@@ -123,7 +124,7 @@ export function montarSinais({ scene, land, solid, shape, mesh, cube, paint, sin
   const luz = new T.MeshBasicMaterial({ color: 0xffed86 })
   const halo = document.createElement('canvas')
   halo.width = halo.height = 64
-  const pincel = halo.getContext('2d')
+  const pincel = pincel2D(halo)
   const brilho = pincel.createRadialGradient(32, 32, 0, 32, 32, 32)
   brilho.addColorStop(0, '#fff5cfaa')
   brilho.addColorStop(0.35, '#ffda8544')

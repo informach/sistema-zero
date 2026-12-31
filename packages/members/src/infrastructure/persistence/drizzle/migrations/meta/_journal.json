@@ -2500,6 +2500,13 @@
       "when": 1798621084598,
       "tag": "0356_pinta_rename_claim",
       "breakpoints": true
+    },
+    {
+      "idx": 357,
+      "version": "7",
+      "when": 1798711347186,
+      "tag": "0357_family_trial_contacts",
+      "breakpoints": true
     }
   ]
 }

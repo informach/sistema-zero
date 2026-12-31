@@ -16,6 +16,7 @@ import {
   conferirOficina,
   dicaDaOficina,
   falaDaOficina,
+  praticaDaOficina,
   prontaParaConferir,
 } from '@sistemazero/core/activity-games/oficina'
 import type { Command } from '@sistemazero/core/activity-games/simulador'
@@ -397,7 +398,12 @@ function GameStage({
   const segundoPedido = fixa ? pedidoDaVez(config, state) : null
   const aDica = useMemo(
     () =>
-      naOficina && config.mechanic === 'simulador' ? [dicaDaOficina[config.band].join(' ')] : null,
+      naOficina && config.mechanic === 'simulador'
+        ? [
+            praticaDaOficina(config.band, diaDe(config) ?? 0)?.dica ??
+              dicaDaOficina[config.band].join(' '),
+          ]
+        : null,
     [naOficina, config],
   )
   const dicas = aDica

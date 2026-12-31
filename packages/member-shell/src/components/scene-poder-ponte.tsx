@@ -16,6 +16,7 @@ import {
   type Foto,
   type FotoDe,
   Frame,
+  JogarDeNovo,
   Modulo,
   semNoSeuJogo,
   useDiscovery,
@@ -241,9 +242,7 @@ export function PonteLivre() {
             />
           </Modulo>
           <Modulo compacto titulo="Partida" icone="🔄" dica="A ponte sobe e o relógio para.">
-            <BotaoGrande pulsar={atravessou} onClick={jogarDeNovo}>
-              <span aria-hidden>🔄</span> Jogar de novo
-            </BotaoGrande>
+            <JogarDeNovo pulsar={atravessou} onClick={jogarDeNovo} />
           </Modulo>
         </>
       }

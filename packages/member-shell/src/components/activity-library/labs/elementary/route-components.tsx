@@ -10,8 +10,8 @@ import {
   traceRoute,
 } from '@sistemazero/core/activity-labs/client/elementary/routes'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
 import { useState } from 'react'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { buttonClass, NumberControl, Options, Output, Plane, panelClass } from './ui'
 
 export function RoutesTool({ launch, state: raw, onChange, hideResults }: LabToolProps) {
@@ -180,7 +180,7 @@ export function RoutesTool({ launch, state: raw, onChange, hideResults }: LabToo
         <>
           <div className="flex flex-wrap gap-2">
             {controls.map(({ command, label, symbol }) => (
-              <Button
+              <BotaoDaBancada
                 variant="outline"
                 type="button"
                 key={command}
@@ -190,9 +190,9 @@ export function RoutesTool({ launch, state: raw, onChange, hideResults }: LabToo
                 aria-label={label}
               >
                 {symbol} {label}
-              </Button>
+              </BotaoDaBancada>
             ))}
-            <Button
+            <BotaoDaBancada
               variant="outline"
               type="button"
               className={buttonClass}
@@ -200,8 +200,8 @@ export function RoutesTool({ launch, state: raw, onChange, hideResults }: LabToo
               onClick={() => update({ commands: state.commands.slice(0, -1) })}
             >
               Desfazer passo
-            </Button>
-            <Button
+            </BotaoDaBancada>
+            <BotaoDaBancada
               variant="outline"
               type="button"
               className={buttonClass}
@@ -209,7 +209,7 @@ export function RoutesTool({ launch, state: raw, onChange, hideResults }: LabToo
               onClick={() => update({ commands: [] })}
             >
               Voltar ao começo
-            </Button>
+            </BotaoDaBancada>
           </div>
           <div className={panelClass}>
             <p className="text-sm">
@@ -234,7 +234,7 @@ export function RoutesTool({ launch, state: raw, onChange, hideResults }: LabToo
       )}
       {kind === 'enumerate' && (
         <div className={panelClass}>
-          <Button
+          <BotaoDaBancada
             variant="outline"
             type="button"
             className={buttonClass}
@@ -246,7 +246,7 @@ export function RoutesTool({ launch, state: raw, onChange, hideResults }: LabToo
             onClick={() => update({ recorded: [...state.recorded, state.commands], commands: [] })}
           >
             Guardar este caminho e tentar outro
-          </Button>
+          </BotaoDaBancada>
           <p className="mt-3 text-sm">Caminhos distintos encontrados: {state.recorded.length}</p>
           <ol className="mt-2 list-inside list-decimal text-sm">
             {state.recorded.map((commands) => (

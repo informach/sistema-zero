@@ -824,6 +824,11 @@ export function PythonBlocklyEditor(props: PythonBlocklyEditorProps) {
         }
         report('ready')
       } catch (error) {
+        // `AbortError` aqui é sempre "este pedido não vale mais" (uma atualização mais nova, o
+        // código mudou, o editor saiu ou o dono mudou e o editor é remontado): quem o substituiu
+        // tira a Ponte do "loading". O controlador refaz o pedido cancelado por fora e recusa com
+        // o motivo quando o ambiente acaba (`python/language/controller.ts`; recibo
+        // FALHAS-STAGING-20261230, item 1b).
         if (token === generation && !(error instanceof Error && error.name === 'AbortError'))
           report('error', failure(error))
       }

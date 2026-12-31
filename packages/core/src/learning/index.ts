@@ -484,6 +484,39 @@ export function isPublicInteractiveBlock(value: unknown): value is PublicInterac
 }
 export type LearningValue = string | number | boolean | null | string[] | Record<string, number>
 export type LearningAnswers = Record<string, LearningValue>
+/** Contexto de leitura. Não faz parte da resposta da atividade que o recebe. */
+export interface FamilyInterestMap {
+  topics: number[]
+  uses: number
+  /** Apenas o caderno privado do adulto recebe estas escolhas, sempre sem texto livre. */
+  plan?: LearningAnswers
+}
+// Edição 7: 84 temas ilustrados, “Outro assunto” (7) e “Ainda vou descobrir” (8).
+// Não transportar texto, o rascunho ou outras respostas do bloco para a aula de destino.
+export function confirmedFamilyInterests(answers: LearningAnswers): FamilyInterestMap | undefined {
+  if (answers.ed !== 7) return
+  const data = answers.passo === 2 ? answers : answers.mapa
+  if (!data || typeof data !== 'object' || Array.isArray(data) || data.passo !== 2) return
+  const uses = data.usos
+  if (typeof uses !== 'number' || !Number.isInteger(uses) || uses < 1 || uses > 256) return
+  if (data.tema === undefined || (data.terceiro !== undefined && data.segundo === undefined)) return
+  const topics: number[] = []
+  for (const id of [data.tema, data.segundo, data.terceiro]) {
+    if (id === undefined) break
+    if (
+      typeof id !== 'number' ||
+      !Number.isInteger(id) ||
+      id < 0 ||
+      id >= 86 ||
+      topics.includes(id)
+    )
+      return
+    topics.push(id)
+  }
+  if (topics.includes(8) && topics.length > 1) return
+  return { topics, uses }
+}
+
 export interface LearningResult {
   participated: boolean
   passed: boolean

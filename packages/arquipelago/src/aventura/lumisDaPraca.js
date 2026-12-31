@@ -32,7 +32,8 @@ export async function carregarLumis(signal) {
       raiz.rotation.y = angulo
       if (ultimo !== gesto) {
         mixer.stopAllAction()
-        mixer.clipAction(T.AnimationClip.findByName(modelo.animations, gesto)).play()
+        const clipe = T.AnimationClip.findByName(modelo.animations, gesto)
+        if (clipe) mixer.clipAction(clipe).play()
         ultimo = gesto
       }
       mixer.setTime(tempo)

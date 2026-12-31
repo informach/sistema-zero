@@ -2,6 +2,7 @@ import * as T from 'three'
 import { projetarAnexo } from '../anexos'
 import { cameraDoLote, planta } from '../cameraDoLote'
 import { reordenar } from '../estufaCasa'
+import { atualizarTrecho } from '../interface/conteudo'
 import * as A from '../motor'
 import { catalogue, furniture } from './catalogo'
 import { confirmarCasa } from './confirmar'
@@ -227,53 +228,61 @@ export function criarEditor({
         )
     }
     const scroll = $('#edit .tools>div:nth-child(2)')?.scrollLeft || 0
-    $('#edit').innerHTML =
+    atualizarTrecho(
+      $('#edit'),
       '<div class="row"><div>' +
-      b('cancel', '', 'x', '', 'aria-label="Sair sem salvar"') +
-      b('undo', '', 'undo-2', '', 'aria-label="Desfazer" ' + (!history.length ? 'disabled' : '')) +
-      b('redo', '', 'redo-2', '', 'aria-label="Refazer" ' + (!redo.length ? 'disabled' : '')) +
-      '</div><div>' +
-      b('minus', '', 'zoom-out', '', 'aria-label="Afastar"') +
-      b('plus', '', 'zoom-in', '', 'aria-label="Aproximar"') +
-      b(
-        'roof',
-        '<span>Telhado</span>',
-        'house',
-        showRoof ? 'selected' : '',
-        'aria-label="Telhado"',
-      ) +
-      b('save', 'Salvar', 'check', 'finish') +
-      '</div></div>' +
-      '<div class="tools"><div class="tabs">' +
-      b(
-        'cameraLote',
-        '<span>Câmera</span>',
-        'camera',
-        cameraAberta ? 'selected' : '',
-        'aria-label="Câmera"',
-      ) +
-      ['Construir', 'Cores', 'Móveis', 'Jardim']
-        .map((n, j) => b('tab:' + j, n, '', !cameraAberta && tab === j ? 'selected' : ''))
-        .join('') +
-      '</div><div>' +
-      tools +
-      (!cameraAberta && tab > 1
-        ? b('pick:erase', 'Apagar', 'trash-2', tool === 'erase' ? 'selected' : '')
-        : '') +
-      '</div><p>' +
-      (cameraAberta
-        ? 'Arraste para ajustar a vista. Use dois dedos para o zoom. Toque em Câmera para voltar.'
-        : showRoof
-          ? 'Prévia da casa. Toque no telhado para continuar.'
-          : mark
-            ? 'Toque no segundo ponto.'
-            : picked >= 0
-              ? furniture[tool][1] + ' · Toque no novo lugar ou em Girar.'
-              : hints[tool] ||
-                (furniture[tool]
-                  ? 'Toque para colocar. Arraste para mover a câmera.'
-                  : 'Toque dentro de um cômodo para mudar o piso.')) +
-      '</p></div>'
+        b('cancel', '', 'x', '', 'aria-label="Sair sem salvar"') +
+        b(
+          'undo',
+          '',
+          'undo-2',
+          '',
+          'aria-label="Desfazer" ' + (!history.length ? 'disabled' : ''),
+        ) +
+        b('redo', '', 'redo-2', '', 'aria-label="Refazer" ' + (!redo.length ? 'disabled' : '')) +
+        '</div><div>' +
+        b('minus', '', 'zoom-out', '', 'aria-label="Afastar"') +
+        b('plus', '', 'zoom-in', '', 'aria-label="Aproximar"') +
+        b(
+          'roof',
+          '<span>Telhado</span>',
+          'house',
+          showRoof ? 'selected' : '',
+          'aria-label="Telhado"',
+        ) +
+        b('save', 'Salvar', 'check', 'finish') +
+        '</div></div>' +
+        '<div class="tools"><div class="tabs">' +
+        b(
+          'cameraLote',
+          '<span>Câmera</span>',
+          'camera',
+          cameraAberta ? 'selected' : '',
+          'aria-label="Câmera"',
+        ) +
+        ['Construir', 'Cores', 'Móveis', 'Jardim']
+          .map((n, j) => b('tab:' + j, n, '', !cameraAberta && tab === j ? 'selected' : ''))
+          .join('') +
+        '</div><div>' +
+        tools +
+        (!cameraAberta && tab > 1
+          ? b('pick:erase', 'Apagar', 'trash-2', tool === 'erase' ? 'selected' : '')
+          : '') +
+        '</div><p>' +
+        (cameraAberta
+          ? 'Arraste para ajustar a vista. Use dois dedos para o zoom. Toque em Câmera para voltar.'
+          : showRoof
+            ? 'Prévia da casa. Toque no telhado para continuar.'
+            : mark
+              ? 'Toque no segundo ponto.'
+              : picked >= 0
+                ? furniture[tool][1] + ' · Toque no novo lugar ou em Girar.'
+                : hints[tool] ||
+                  (furniture[tool]
+                    ? 'Toque para colocar. Arraste para mover a câmera.'
+                    : 'Toque dentro de um cômodo para mudar o piso.')) +
+        '</p></div>',
+    )
     const list = $('#edit .tools>div:nth-child(2)')
     list.scrollLeft = scroll
     const select = picked >= 0 ? null : list.querySelector('.selected')
@@ -329,8 +338,8 @@ export function criarEditor({
     buildHouse(editI, temp)
     if (andar) {
       place(lotX + 2.5, lotZ(editI) + 12.8)
-      $('#dial').innerHTML = go('voltarObra', 'Voltar a construir', 'hammer')
-      $('#motion').innerHTML = b('jump', 'Pular', 'arrow-up')
+      atualizarTrecho($('#dial'), go('voltarObra', 'Voltar a construir', 'hammer'))
+      atualizarTrecho($('#motion'), b('jump', 'Pular', 'arrow-up'))
     } else {
       place(lotX, lotZ(editI))
       editDraw()
@@ -554,12 +563,12 @@ export function criarEditor({
           z1 = max(f.z, p.z),
           x = Math.floor((x0 + x1 - 1) / 2),
           z = Math.floor((z0 + z1 - 1) / 2)
-        for (const ar of [
+        for (const ar of /** @type {const} */ ([
           { x, z: z1, eixo: 'x' },
           { x: x1, z, eixo: 'z' },
           { x: x0, z, eixo: 'z' },
           { x, z: z0, eixo: 'x' },
-        ]) {
+        ])) {
           const r = A.porAbertura(o, l, 'porta', ar)
           if (!r.ok || r.aviso) continue
           const proposal = { ...temp, obra: r.obra },
@@ -583,7 +592,7 @@ export function criarEditor({
       return mutate((tool === 'wall' ? A.esticarParede : A.esticarCerca)(o, l, f, p))
     }
     if (tool === 'porta' || tool === 'janela-grande') return mutate(A.porAbertura(o, l, tool, ar))
-    if (['tabua', 'ladrilho', 'azulejo'].includes(tool)) {
+    if (tool === 'tabua' || tool === 'ladrilho' || tool === 'azulejo') {
       const plan = buildings[editI].plan,
         j = plan.comodoDe.get(A.chaveDaCelula(c))
       if (plan.comodos[j]?.quarto) return mutate({ ...temp, baseFloor: tool })

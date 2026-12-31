@@ -32,7 +32,15 @@ export function linksDoMapa(build: string, pagina: string, edicao: string, entra
   if (!Array.isArray(rootMainFiles) || !entryJSFiles) return
   const arquivos = new Set<string>(rootMainFiles)
   for (const [modulo, lista] of Object.entries(entryJSFiles)) {
-    if (!modulo.endsWith('/app' + entradas[entrada]) && !modulo.endsWith('/layout')) continue
+    // O HTML também inclui a espera da área Kids e o erro global. Sem prioridade
+    // eles aguardavam uma segunda rodada de rede, mesmo nas aberturas sem erro.
+    if (
+      !modulo.endsWith('/app' + entradas[entrada]) &&
+      !modulo.endsWith('/layout') &&
+      !modulo.endsWith('/app/(app)/loading') &&
+      !modulo.endsWith('/app/global-error')
+    )
+      continue
     if (!Array.isArray(lista)) return
     for (const arquivo of lista) arquivos.add(arquivo)
   }

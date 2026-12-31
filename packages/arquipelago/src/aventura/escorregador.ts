@@ -12,7 +12,7 @@ const suave = (t: number) => t * t * (3 - 2 * t)
 export function poseEscorregador(f: number) {
   return f < FIM_ESCADA ? 'subir_escada' : f < 0.58 ? 'andar_frente' : 'escorregar'
 }
-export function percorrerEscorregador(f: number) {
+export function percorrerEscorregador(f: number): [number, number, number, number, number?] {
   if (f < FIM_ESCADA) {
     const passo = passosEscada(f)
     const altura = ((Math.floor(passo) + suave(passo % 1)) * 4.125) / 12

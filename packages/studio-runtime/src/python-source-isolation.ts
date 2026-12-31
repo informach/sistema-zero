@@ -15,7 +15,7 @@ import {
 } from '@sistemazero/core/studio/python-source-analysis'
 import { PYTHON_SOURCE_SERVICE_LIMITS } from '@sistemazero/core/studio/python-source-service'
 import { verifiedPythonFileStream } from './python-file-stream'
-import type { PythonInspectionSandbox } from './python-inspection'
+import { type PythonInspectionSandbox, pythonCopyBatches } from './python-inspection'
 
 /** Private compile-only preparation. Neither model bytes nor the new SDK are
  * relabelled as a learner execution snapshot. Every exit destroys this owned SDK.
@@ -101,8 +101,15 @@ export async function runIsolatedPythonSourceAnalysis(options: {
   }
   try {
     await step(() => sandbox.mkdir(`${cwd}/runtime`, { recursive: true }))
-    for (const file of studioPythonLogicalFiles(deployment.distribution))
-      await write('runtime', file, () => options.readRuntime(file.path, signal))
+    const runtimeFiles = studioPythonLogicalFiles(deployment.distribution)
+    for (const batch of pythonCopyBatches(runtimeFiles, 'runtime')) {
+      check()
+      // Drain all owned writes on a failed batch before tearing down the sandbox.
+      const transfers = await Promise.allSettled(
+        batch.map((file) => write('runtime', file, () => options.readRuntime(file.path, signal))),
+      )
+      for (const transfer of transfers) if (transfer.status === 'rejected') throw transfer.reason
+    }
     for (const input of request.inputs) {
       await step(() => sandbox.mkdir(`${cwd}/sources/${input.id}`, { recursive: true }))
       for (const file of studioPythonAnalysisSources(input.snapshot))
@@ -119,7 +126,7 @@ export async function runIsolatedPythonSourceAnalysis(options: {
       runtimeContentSecurityPolicy: pythonFrameContentSecurityPolicy(
         `https://studio-python-runtime.invalid${studioPythonRuntimeRoute(deployment.release.manifestSha256)}`,
       ),
-      runtimeFiles: studioPythonLogicalFiles(deployment.distribution),
+      runtimeFiles,
       runtimeDeployment: { release: deployment.release, distribution: deployment.distribution },
     })
     if (

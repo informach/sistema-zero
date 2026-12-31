@@ -34,6 +34,7 @@ import {
   termsDocuments,
   toPayer,
 } from '@/lib/family-subscribe'
+import { nomeDaCompra } from '@/lib/nome-da-compra'
 import {
   OrderProgress,
   PayerSection,
@@ -288,7 +289,7 @@ export function IncluirCriancaExtra({
                 {quote.components.map((component) => (
                   <li key={component.componentId} className="flex flex-wrap justify-between gap-2">
                     <span className="min-w-0">
-                      {component.description}
+                      {nomeDaCompra(component.description)}
                       <span className="block text-[0.85rem] text-muted-foreground">
                         {component.remainingDays === component.referenceDays
                           ? `Até ${dia.format(new Date(component.endsAt))}`

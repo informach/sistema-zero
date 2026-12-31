@@ -34,7 +34,7 @@ test('só a navegação de documento para as duas entradas recebe prioridade', (
   h.set('rsc', '1')
   expect(entradaDoMapa(url, h)).toBeUndefined()
 })
-test('a edição do HTML só antecipa o carregador, layouts e página, sem repetição', () => {
+test('a edição do HTML antecipa os scripts do documento sem repetição', () => {
   expect(linksDoMapa(build, manifesto(), edicao, 'direta')).toBe(
     [carregador, 'static/chunks/app_1.js']
       .map((f) => `</_next/${f}?dpl=${edicao}>; rel=preload; as=script; fetchpriority=high`)
@@ -49,4 +49,24 @@ test('a edição do HTML só antecipa o carregador, layouts e página, sem repet
     'static/chunks/a.js\r\n',
   ])
     expect(linksDoMapa(build, manifesto(f), edicao, 'direta')).toBeUndefined()
+})
+
+test('a abertura e o erro global não ficam na segunda fila de scripts do documento', () => {
+  const rota = '/(app)/trilhas/[id]/biblioteca/[libraryId]/page'
+  for (const entrada of ['direta', 'trilha'] as const) {
+    const alvo = entrada === 'direta' ? pagina : rota
+    const dados = {
+      entryJSFiles: {
+        '[project]/src/app/(app)/loading': ['static/chunks/espera.js'],
+        '[project]/src/app/global-error': ['static/chunks/erro.js'],
+        '[project]/src/app/(app)/perfil/loading': ['static/chunks/perfil.js'],
+        ['[project]/src/app' + alvo]: ['static/chunks/mapa.js', carregador],
+      },
+    }
+    const manifest = `globalThis.__RSC_MANIFEST["${alvo}"] = ${JSON.stringify(dados)};`
+    const links = linksDoMapa(build, manifest, edicao, entrada)
+    expect(links?.match(/espera\.js/g)).toHaveLength(1)
+    expect(links).toContain('erro.js')
+    expect(links).not.toContain('perfil.js')
+  }
 })

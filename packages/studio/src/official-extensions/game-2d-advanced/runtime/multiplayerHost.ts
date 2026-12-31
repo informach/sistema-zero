@@ -302,6 +302,64 @@ export const gameKitMultiplayerHostRuntime = `  (function () {
           }
           return false;
         },
+        // Os outros avisos que a partida decidiu (MP-35): número = tipo + 8 × detalhe
+        // (\`campaignNotice\` do compilador). Os ouvintes do projeto recebem o que a campanha manda.
+        notify: function (number) {
+          if (disposed || typeof number !== 'number' || number !== (number | 0) || number < 0) return false;
+          var kind = number % 8, detail = (number - kind) / 8;
+          function stageAt(index) {
+            var id = proCampaign.stageOrder[index];
+            return typeof id === 'string' && proCampaign.stages[id] ? proCampaign.stages[id] : null;
+          }
+          if (kind === 1 || kind === 3 || kind === 6) {
+            var owner = stageAt((detail - detail % 128) / 128);
+            var spec = owner ? owner.entities[detail % 128] : null;
+            if (!spec) return false;
+            if (kind === 1) proEmitCampaign('coleta', { kind: spec.kind, id: spec.id });
+            else if (kind === 3) proEmitCampaign('checkpoint', { id: spec.id });
+            else proEmitCampaign('guardiao', { id: spec.id });
+            return true;
+          }
+          if (kind === 2) {
+            // Os blocos que a cabeçada tira, fase a fase, linha a linha: o de prêmio e, com poder na
+            // aventura, o tijolo (a mesma conta do compilador).
+            var forms = false, seen = 0, s, r, c;
+            for (s = 0; s < proCampaign.stageOrder.length; s++) {
+              var withPower = stageAt(s);
+              if (withPower) for (var e = 0; e < withPower.entities.length; e++) if (withPower.entities[e].kind === 'powerup') forms = true;
+            }
+            for (s = 0; s < proCampaign.stageOrder.length; s++) {
+              var blocks = stageAt(s);
+              if (!blocks) continue;
+              for (r = 0; r < blocks.tiles.length; r++)
+                for (c = 0; c < blocks.width; c++) {
+                  var tile = blocks.tiles[r].charAt(c);
+                  if (tile !== '?' && !(forms && tile === 'B')) continue;
+                  if (seen++ === detail) {
+                    proEmitCampaign('bloco', { kind: tile === '?' ? 'surpresa' : 'quebrado', column: c, row: r });
+                    return true;
+                  }
+                }
+            }
+            return false;
+          }
+          if (kind === 4) {
+            var reason = ['start', 'next', 'go', 'warp'][detail % 4];
+            var entered = stageAt((detail - detail % 4) / 4);
+            if (!entered) return false;
+            proEmitCampaign('fase', { stageId: entered.id, reason: reason });
+            return true;
+          }
+          if (kind === 5 && detail <= 1) {
+            proEmitCampaign('fim', { complete: detail === 1, journey: detail === 1 ? 2 : 1 });
+            return true;
+          }
+          if (kind === 7 && detail === 0) {
+            proEmitCampaign('saida-bloqueada', { boss: true });
+            return true;
+          }
+          return false;
+        },
         hide: function () {
           campaignStage = null;
           if (_multiplayerCampaignView === campaignView) _multiplayerCampaignView = undefined;

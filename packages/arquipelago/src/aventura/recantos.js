@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { esconderijos, percurso, percursos, plantas } from './jornada'
+import { pincel2D } from './recursos/canvas'
 
 // Posições locais na ilha. Reserve o corredor inteiro antes de semear a mata.
 export function prepararRecantos(i, put, safe) {
@@ -71,7 +72,7 @@ export function prepararRecantos(i, put, safe) {
 function numero(j) {
   const c = document.createElement('canvas')
   c.width = c.height = 128
-  const ctx = c.getContext('2d')
+  const ctx = pincel2D(c)
   ctx.beginPath()
   ctx.arc(64, 64, 59, 0, Math.PI * 2)
   ctx.fillStyle = '#002b71'
@@ -163,7 +164,7 @@ export function montarRecantos({ scene, land, solid, shape, mesh, cube, paint, l
     shape('folhas', 71.2, mesa, -566, 0.58, 0, festa),
   ]
   // A ovelha já vive junto à mesa. Deixe livres a entrada e a posição da foto.
-  for (const [id, x, z, h] of [
+  for (const [id, x, z, h] of /** @type {const} */ ([
     ['capi', 66.7, -566, 2],
     ['dog', 67.9, -568, 1.25],
     ['bunny', 69.5, -568.5, 1.3],
@@ -171,7 +172,7 @@ export function montarRecantos({ scene, land, solid, shape, mesh, cube, paint, l
     ['deer', 65.3, -568.5, 2.5],
     ['panda', 74.6, -568, 1.85],
     ['duck', 73, -567.5, 1.12],
-  ]) {
+  ])) {
     shape(id, x, land(x, z), z, h, Math.atan2((70 - x) * 0.68, -563 - z), festa)
     const barreira = solid(x, z, h * 0.55, h * 0.49, 0, false, land(x, z), h)
     barreira.setEnabled(livro.piquenique)
