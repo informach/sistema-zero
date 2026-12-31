@@ -1,20 +1,20 @@
-# Aula 5. Como acompanhar sem pegar o controle?
+# Aula 5. Quando ele quer jogar
 
-Descobrir o que um jogo exercita, reconhecer o que seu filho muda de uma tentativa pra outra e decidir quando ajudar.
+Jogar junto ou observar de perto, dar uma pista mesmo sem entender do jogo e escolher um jogo que já orienta seu filho.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#5)
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. O que esse jogo pede dele? | Entender como um jogo pode exercitar o pensamento e usar três perguntas para olhar qualquer jogo, mesmo sem saber jogar. |
-| 2. O que mudou de uma tentativa pra outra? | Reconhecer uma mudança de estratégia, saber a hora de falar e regular a ajuda quando a criança se frustra. |
-| 3. Quando o jogo vira assunto | Saber agir diante de um contato estranho, fazer do jogo um assunto dos dois e, se quiser, montar um jogo pro filho. |
+| 1. Você pilota e eu leio o mapa | Entrar no jogo como parceiro do filho, ou sentar do lado e perguntar sobre as decisões dele. |
+| 2. Repara na placa azul | Dar uma pista entre uma rodada e outra, mesmo sem entender do jogo, e depois ouvir como o filho resolveu. |
+| 3. Um jogo que já ajuda | Escolher um jogo que orienta, fazer a primeira vez junto, acompanhar de longe e conversar depois com interesse. |
 
 ### Uma rodada do seu lado
 
 Compare as duas tentativas na curva. Depois teste a sua. Se quiser montar uma partida para seu filho, escolha Criar um jogo.
 
-Espere a rodada acabar e conte o que você viu mudar. Depois, pergunte “Quer companhia ou quer uma dica?” No dia seguinte, volte num detalhe que ele contou.
+Com tempo, jogue junto ou sente do lado e pergunte por que ele escolheu aquilo. Só tem um minuto? Espere a rodada acabar e mostre onde olhar. Não pode parar? Deixe um jogo que orienta e, no fim do dia, pergunte qual foi a parte mais difícil.
 
 [Experimentar a prática](index.html#5) · [Roteiro](transformando-o-vilao-em-aliado-aula-5.roteiro.md)
 

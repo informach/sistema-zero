@@ -942,181 +942,263 @@ Agora é a sua vez. Faça a atividade “Assiste comigo?”
 
 [Registrar minha resposta da aula 4](index.html#plano-4)
 
-## 5. Como acompanhar sem pegar o controle?
+## 5. Quando ele quer jogar
 
-Descobrir o que um jogo exercita, reconhecer o que seu filho muda de uma tentativa pra outra e decidir quando ajudar.
+Jogar junto ou observar de perto, dar uma pista mesmo sem entender do jogo e escolher um jogo que já orienta seu filho.
 
 Esta aula tem três vídeos, um para cada parte.
 
-### Parte 1 de 3 · Vídeo 1 · O que esse jogo pede dele?
-
-Cerca de 4 min
-
-#### O que tem dentro de um jogo?
-
-De longe, um jogo pode parecer só barulho e dedo correndo na tela. Hoje a gente vai chegar mais perto. E você não precisa saber jogar.
-
-Um bom jogo é um problema pra resolver. Ele dá um desafio, deixa seu filho tentar, mostra o que aconteceu e deixa tentar de novo. Desafio, tentativa, resultado. E começa outra vez.
-
-E olha que coisa boa. Se ele errar dez vezes seguidas, ninguém dá bronca e nada se estraga. É só começar de novo. Na tela, errar custa pouco. Por isso ela é um lugar tão bom pra praticar.
-
-#### Qual pneu?
-
-O Dedé vai correr numa pista nova. Antes da largada, o jogo deixa escolher o pneu.
-
-Dedé diz “Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.”
-
-Júlio pergunta “Não faço ideia, filho. Como é que é essa pista?”
-
-Dedé diz “Tem muita curva, ó.”
-
-Antes mesmo de largar, o que o Dedé já tá precisando pensar?
-
-#### Se não der, eu troco
-
-Dedé diz “Vou com esse que segura. Se não der, eu troco.”
-
-Ele olhou a pista, comparou os dois pneus e escolheu pensando no que vinha pela frente. Isso é planejamento. E a pergunta que ajudou, “Como é que é essa pista?”, veio do pai, que nem sabe jogar.
-
-Agora repara no que o jogo oferece. Se a ideia não funcionar, o Dedé volta, troca o pneu e corre na mesma pista de novo. Num instante ele descobre se pensou direito.
-
-#### Cada jogo pede uma coisa
-
-E essa é a parte que quase ninguém conta pra gente. O que o seu filho exercita enquanto joga? Depende muito do jogo.
-
-Num quebra-cabeça, ele testa um caminho e volta quando não dá certo. Num jogo de construção, imagina o que quer e planeja o que fazer primeiro. Numa corrida, precisa decidir rápido e segurar o dedo na hora certa. Num jogo em equipe, tem que combinar com os outros e esperar a vez.
-
-#### Três perguntas pra olhar um jogo
-
-E como é que você descobre o que o jogo do seu filho pede? Senta do lado, olha uma rodada e pensa em três perguntas. O que ele decide? Dá pra ver o que aconteceu por causa dessa decisão? E dá pra tentar de outro jeito?
-
-Se o carro faz a curva sozinho, o Dedé pode se divertir do mesmo jeito. E tudo bem, ele também joga pra se divertir. Mas, se a ideia é exercitar a decisão, tem que sobrar alguma coisa pra ele decidir.
-
-#### As três perguntas num jogo de verdade
-
-Vamos usar as três perguntas num jogo de verdade? Esse aqui.
-
-O trem precisa sair com dois carimbos no vagão. Primeiro a estrela, depois a lua. A Debinha monta a ordem e aperta em Testar.
-
-Debinha diz “Lua, estrela... Pronto, pode ir!”
-
-Debinha diz “Ué! Ficou trocado!”
-
-Então, vamos às perguntas. O que ela decide? Por enquanto, pouca coisa, porque o jogo já disse a ordem. Dá pra ver o que aconteceu? Dá. O jogo põe os carimbos dela no vagão e diz que o par começou pela lua. E dá pra tentar de outro jeito? É só trocar.
-
-Debinha diz “Agora sim! Estrela e lua!”
-
-E na rodada seguinte já sobra mais pra ela decidir. São três vagões. Em vez de carimbar um por um, ela monta um grupo e escolhe quantas vezes ele vai se repetir. O jogo vai crescendo junto com ela.
-
-#### E o jogo que ele já adora?
-
-Isso não quer dizer que você precisa trocar o jogo do seu filho. Começa pelo que ele já adora. Senta do lado uma vez e tenta responder àquelas três perguntas. Você vai olhar pra essa partida com outros olhos.
-
-Com um filho adolescente, que joga em equipe, deixa ele te explicar. “Como é que vocês resolvem quem vai pra onde?” Pra te responder, ele vai precisar pensar em quem fez o quê, no que deu certo e no que dá pra combinar melhor na próxima.
-
-#### Olhar um jogo, em poucas palavras
-
-Então, guarda assim. Olhar um jogo é descobrir o que ele pede do seu filho.
-
-A sua parte é chegar perto e fazer as três perguntas. A parte dele é decidir, ver no que deu e tentar de novo.
-
-E sabe como você percebe que o jogo é bom pra isso? Quando ele para um segundo antes de jogar, pensando no que vai fazer.
-
-### Parte 2 de 3 · Vídeo 2 · O que mudou de uma tentativa pra outra?
+### Parte 1 de 3 · Vídeo 1 · Você pilota e eu leio o mapa
 
 Cerca de 5 min
 
-#### O que é acompanhar um jogo?
+#### O que um jogo tem de bom?
 
-Acompanhar um jogo não é jogar no lugar dele. É prestar atenção no que ele muda de uma tentativa pra outra. Porque é na mudança que aparece o pensamento.
+Na aula passada, a gente usou os três jeitos de ajudar com um vídeo. Hoje é a vez dos jogos. E você não precisa saber jogar.
 
-Se ele faz tudo igual e espera um resultado diferente, tá só insistindo. Se ele muda uma coisa e vai ver o que acontece, tá pensando. Vamos ver isso numa curva bem chata.
+De longe, um jogo parece só barulho e dedo correndo na tela. De perto, ele é um problema pra resolver. Dá um desafio, deixa seu filho tentar, mostra o que aconteceu e deixa tentar de novo.
+
+E olha que coisa boa. Se ele errar dez vezes seguidas, ninguém dá bronca e nada se estraga. É só começar outra vez. Por isso o jogo é um lugar tão bom pra treinar.
+
+#### Quanto cada jeito pede de você?
+
+Cada jeito de ajudar pede uma coisa diferente de você. O primeiro é o que pede mais, porque você fica ali com ele. O segundo pede um minutinho. E o terceiro quase não pede nada na hora, porque a sua parte vem antes.
+
+Vamos começar pelo primeiro, que é fazer junto. Num jogo, isso quer dizer entrar na partida. Você cuida de uma parte, seu filho cuida de outra, e quem decide é ele.
+
+E, se der, escolham um jogo com um assunto de que ele gosta. O Dedé, você já sabe, adora avião.
+
+#### Quem vai ser o copiloto?
+
+Depois do jantar, o Júlio sentou no sofá com o Dedé. No jogo, eles precisam levar uma encomenda até a ilha antes que o combustível acabe.
+
+Dedé diz “Pai, eu piloto e você é meu copiloto!”
+
+Júlio pergunta “Fechado! E o que é que o copiloto faz?”
+
+Dedé diz “Olha o mapa! Eu não consigo pilotar e olhar tudo.”
+
+Olha o mapa que o Júlio tá vendo. Dá pra ir reto, só que tem uma chuva forte no meio do caminho. Ou dá pra dar a volta. É mais longe, e tem um posto de combustível numa ilhazinha.
+
+Se você fosse o copiloto, o que falaria pro Dedé?
+
+#### Um conta, o outro decide
+
+Júlio diz “Filho, tem uma chuva forte bem no caminho. E tem um posto naquela ilhazinha.”
+
+Dedé pergunta “Quanto a gente tem de combustível?”
+
+Júlio diz “Só metade.”
+
+Dedé diz “Então vamos dar a volta e parar no posto!”
+
+Dedé diz “Chegamos! Olha a ilha, pai!”
+
+#### A parte de cada um
+
+Repara na parte de cada um. O Júlio contou o que tava no mapa. O Dedé juntou a chuva, o posto e o combustível, e escolheu o caminho.
+
+Juntar as informações, pensar no que vem pela frente e decidir. Isso é planejamento. É o que ele vai precisar quando tiver prova na sexta e treino na quinta, e tiver que resolver em que dia estuda.
+
+E o jogo fez a parte dele. Se o plano não desse certo, eles voltavam pro começo e testavam o outro caminho na mesma hora.
+
+#### E se o Júlio mandasse?
+
+Agora imagina o Júlio falando “Vira pra lá! Sobe! Agora desce!” Eles também iam chegar na ilha. Só que aí quem pilotava era o pai. O Dedé só apertava os botões.
+
+O bom copiloto conta o que tá vendo. Quem escolhe o caminho é o piloto.
+
+#### Como jogar junto na sua casa?
+
+Na sua casa, dá pra fazer assim. Primeiro, deixa ele te ensinar. “Como é que joga isso?” Só de explicar as regras, ele já organiza as ideias.
+
+Depois, escolhe uma parte pequena pra você. Pode ser olhar o mapa, contar os pontos ou procurar uma peça. O resto fica com ele.
+
+E, quando vocês travarem, devolve a decisão. “E agora, piloto, o que a gente faz?” Uma partida já tá ótimo.
+
+#### E se eu não gosto de jogar?
+
+E se você não gosta de jogar? Tudo bem, muita gente não gosta. Então senta do lado, observa e vai perguntando sobre as decisões que ele toma. Imagina aquela mesma partida, só que com o Júlio olhando.
+
+Júlio pergunta “Por que você não foi reto?”
+
+Dedé diz “Porque tem chuva ali, pai. Ela empurra o avião.”
+
+Júlio pergunta “Ah, eu nem tinha visto! E o combustível dá pra essa volta toda?”
+
+Dedé diz “Dá, porque eu vou parar no posto!”
+
+Percebeu? O Júlio não encostou no jogo. Mesmo assim, ele fez junto, porque ficou ali e quis entender. E, pra responder, o Dedé precisou pensar no motivo de cada escolha.
+
+Três perguntas servem pra qualquer jogo. “Por que você foi por ali?” “O que você acha que vai acontecer agora?” “O que você faria diferente?” Só escolhe uma hora calma. No meio da parte difícil, ele não consegue jogar e responder.
+
+#### E com um filho adolescente?
+
+Com um filho adolescente, pede pra ele te ensinar o jogo preferido dele. Você vai perder feio, e ele vai adorar. Pra te ensinar, ele precisa escolher por onde começar, explicar e ter paciência com quem ainda não sabe.
+
+#### Fazer junto num jogo, em poucas palavras
+
+Então, guarda assim. Fazer junto num jogo é ficar ali com seu filho, como parceiro dele.
+
+A sua parte é cuidar de um pedaço do jogo ou, se preferir só olhar, perguntar sobre as escolhas. A parte dele é decidir e ver no que deu.
+
+E sabe como você percebe que deu certo? Quando ele guarda o seu lugar no sofá e fala “Vem, copiloto!”
+
+### Parte 2 de 3 · Vídeo 2 · Repara na placa azul
+
+Cerca de 5 min
+
+#### A pista cabe num minutinho
+
+O segundo jeito é dar uma pista e esperar. No jogo, ele serve quando seu filho travou numa parte e você não pode sentar com ele. Você tá guardando a roupa, lavando a louça, atendendo alguém.
+
+Você para, olha uma rodada, deixa uma pista e volta pro que tava fazendo. Depois, ele te conta como resolveu.
+
+E nem precisa ter avião nem dinossauro. Às vezes, o que seu filho adora é o próprio jogo. Olha o Dedé com a corrida dele.
 
 #### De novo nessa curva
 
-Em outra tarde, o Dedé abriu uma pista diferente. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
+Dedé diz “Ah, não! De novo nessa curva!”
 
-Dedé diz “Ah, não! Pai, agora não fala!”
+É a terceira vez que o Dedé sai da pista no mesmo lugar. O Júlio vem passando com o cesto de roupa e para um pouquinho atrás do sofá.
 
-O Júlio espera o carro parar. Só depois é que ele pergunta.
+Ele olha uma rodada inteira, sem falar nada. E repara numa coisa. Tem uma placa azul antes da curva, e o Dedé só solta o botão depois dela.
 
-Júlio pergunta “Quer que eu fique aqui quietinho ou quer uma dica?”
+Que pista você daria, sem contar como se passa a curva?
 
-Dedé diz “Fica aí. Quero te mostrar uma coisa.”
+#### Olha onde você solta
 
-Vamos rever a primeira tentativa e comparar com a segunda, que ele vai fazer agora. Repara na placa azul, antes da curva.
+O Júlio espera o carro parar. Só aí ele fala.
 
-O que você vai olhar pra descobrir se ele tentou de outro jeito?
+Júlio pergunta “Filho, repara na placa azul. Onde você tá quando solta o botão?”
 
-#### Dessa vez foi antes
+E lá se foi o Júlio, guardar a roupa.
 
-Na primeira vez, ele soltou o acelerador depois da placa. Agora, soltou um pouquinho antes dela. O carro ainda saiu da pista, só que bem mais adiante.
+Dedé pergunta “Placa azul... Ih, eu solto depois dela! E se eu soltar antes?”
 
-Júlio diz “Ó, dessa vez você passou daquele pedaço!”
+Na primeira vez, ele soltou depois da placa. Agora, soltou um pouquinho antes. O carro ainda saiu da pista, só que bem mais adiante.
 
-Dedé diz “É! Se eu soltar um pouquinho antes ainda, acho que dá.”
+Dedé diz “Opa! Passei daquele pedaço! Vou tentar de novo!”
 
-#### Ele perdeu, mas mudou
+#### Ele foi contar
 
-Pra quem olha de longe, o Dedé perdeu duas vezes. O Júlio viu outra coisa. O filho mudou de estratégia. Percebeu que daquele jeito não dava, mexeu numa coisa só e foi conferir.
+Dedé diz “Pai, passei da curva! Era a placa mesmo!”
 
-Lembra da flexibilidade cognitiva? É ela que tá aí. Junto com a persistência de tentar de novo. É o que ele vai precisar quando a conta não bater. Voltar, achar onde foi e tentar de outro jeito, em vez de largar o lápis.
+Júlio pergunta “Boa, filho! E como é que você descobriu?”
 
-E o Júlio nem sabe jogar esse jogo. Ele só contou o que viu. “Você passou daquele pedaço.” Pro Dedé, isso quer dizer que alguém percebeu o esforço dele, mesmo sem vitória.
+Dedé diz “Fui mudando uma coisa de cada vez, até dar!”
+
+#### O que aconteceu nesse minuto?
+
+Olha o que o Júlio fez. Ele mostrou onde olhar e foi embora. Se tivesse falado “Solta antes da placa”, aí já era a resposta.
+
+O resto foi com o Dedé. Ele percebeu o que tava fazendo, mudou uma coisa só e foi conferir. Lembra da flexibilidade? É ela de novo. É o que ele vai precisar quando a conta não bater. Voltar, achar onde foi e tentar de outro jeito, em vez de largar o lápis.
+
+E a tela fez a parte dela. Deixou o Dedé fazer a mesma curva outra vez, igualzinha, quantas vezes ele quisesse.
 
 #### Me dá aqui que eu passo
 
 Agora, tem uma hora em que a mão da gente coça. “Me dá aqui que eu passo essa parte pra você.” É carinho, eu sei. Só que aí a curva fica pra trás e ele continua sem saber como passa.
 
-E falar no meio da corrida também atrapalha. Ele precisa ouvir você, olhar a pista e decidir, tudo ao mesmo tempo. Uma dica boa na hora errada vira bronca.
+E falar no meio da corrida também atrapalha. Ele precisa ouvir você, olhar a pista e decidir, tudo ao mesmo tempo. Por isso o Júlio esperou o carro parar.
 
-#### Como ajudar entre uma rodada e outra?
+#### E se eu não entendo nada de jogo?
 
-Então, faz assim. Primeiro, espera a rodada acabar. Depois, conta uma coisa que você viu mudar. “Dessa vez você foi mais longe.” E pergunta do que ele precisa. “Quer companhia ou quer uma dica?”
+“Mas, Helena, eu não entendo nada de jogo. Como é que eu vou dar uma pista?” Você não precisa entender. A sua pista pode ser uma pergunta. Olha o Júlio com um jogo que ele nunca viu na vida.
 
-Se ele quiser a dica, mostra onde olhar, sem dizer o que fazer. “Filho, repara na placa azul. Onde você tava quando soltou o botão?” E espera. Ele usa a placa pra decidir se solta antes ou depois.
+Debinha diz “Ai, caí de novo! Meu dinossauro não passa daqui!”
 
-E tem jogo que guarda a volta anterior e mostra as duas juntas. Aí quem dá a dica é o próprio jogo. Percebe? Nessa mesma curva cabem os três jeitos. Fazer junto, com você de olho na placa e ele no controle. Dar uma pista. Ou deixar o jogo mostrar.
+Júlio pergunta “Filha, eu não entendo nada desse jogo. O que acontece bem antes de você cair?”
+
+Debinha diz “Eu pulo... Ih! Eu tô pulando muito cedo!”
+
+O Júlio continuou sem saber jogar. E a pista funcionou, porque a pergunta fez a Debinha olhar pro próprio pulo.
+
+#### Como criar uma pista em qualquer jogo?
+
+Dá pra fazer isso com o jogo do seu filho. Primeiro, olha uma rodada inteira e repara só numa coisa. Onde é que ele perde? Isso qualquer pessoa consegue ver.
+
+Depois, espera a rodada acabar e faz uma pergunta. “O que acontece bem antes de você perder?” “O que você ainda não testou aí?” “O que você fez de diferente dessa vez?” Uma só já basta.
+
+E aí volta pro que você tava fazendo. Mais tarde, você pergunta “E aí, como é que você passou?” Se ele ainda não passou, tudo bem. Ele te conta o que já tentou, e isso também ajuda a pensar.
+
+E, se você é bom de jogo, o seu desafio é outro. Segurar a resposta e mostrar só onde olhar.
 
 #### E quando ele tá com raiva?
 
-E se ele já estiver chorando de raiva? Aí eu guardaria a dica pra depois. “Poxa, filho. Você queria muito conseguir, né? Vem cá.” Ele não vai conseguir ouvir sobre placa nenhuma agora. Primeiro se acalma, com você ali.
+E se ele já estiver chorando de raiva? Aí guarda a pista pra depois. “Poxa, filho. Você queria muito conseguir, né? Vem cá.” Ele não vai ouvir pergunta nenhuma agora. Primeiro se acalma, com você ali.
 
-E tem dia em que ele já tava chateado antes de jogar. Imagina que o Dedé chega da escola, larga a mochila e pede o celular.
+#### E com um filho mais velho?
 
-Dedé diz “Pai, posso jogar? Hoje nem me escolheram pro time.”
+Com um filho adolescente, que travou numa fase difícil, a pergunta pode ser “Qual foi a sua ideia dessa vez?” Enquanto ele explica o que tentou, muitas vezes já enxerga o que falta.
 
-Júlio diz “Poxa, filho. Quer me contar como foi? Posso ficar aqui com você.”
+#### Dar uma pista no jogo, em poucas palavras
 
-Pode ser que ele prefira ficar quieto. Dá pra ficar do lado dele assim mesmo. Viu como mudou a nossa ajuda? Na pista, a dica podia esperar. Aqui, antes de decidir sobre o jogo, eu queria que ele soubesse que pode contar comigo.
+Então, guarda assim. Dar uma pista no jogo é esperar a rodada acabar, mostrar onde olhar e deixar com ele.
 
-Com um filho mais velho, que travou numa fase difícil, a pergunta pode ser “Qual foi a sua ideia dessa vez?” Ele te conta o que tentou e, enquanto conta, muitas vezes já enxerga o que falta.
-
-#### Acompanhar o jogo, em poucas palavras
-
-Então, guarda assim. Acompanhar um jogo é reparar no que seu filho mudou e contar isso pra ele.
-
-A sua parte é esperar a rodada acabar e falar do que você viu. A parte dele é decidir o que muda na próxima.
+A sua parte é olhar uma rodada, fazer uma pergunta e depois querer saber. A parte dele é descobrir o que mudar.
 
 E sabe como você percebe que deu certo? Quando ele erra e, em vez de largar tudo, fala “Já sei o que eu vou fazer!”
 
-### Parte 3 de 3 · Vídeo 3 · Quando o jogo vira assunto
+### Parte 3 de 3 · Vídeo 3 · Um jogo que já ajuda
 
 Cerca de 5 min
 
-#### O jogo também é um lugar
+#### E quando não dá nem um minuto?
 
-Um jogo é mais do que uma tela com fases. Pra muita criança e muito adolescente, é um lugar. Ali ele encontra os amigos, ganha, perde, fica bravo e fica orgulhoso. E, às vezes, topa com gente que a gente não conhece.
+Agora, o terceiro jeito. Ele é pra aquele dia em que você não pode sentar nem passar ali pra olhar. Aí, quem ajuda é o próprio jogo.
 
-Você quer ficar sabendo do que acontece nesse lugar. Das coisas boas e das ruins. E tem um jeito de isso acontecer. É ele querer te contar. Vamos começar pelo dia mais difícil.
+Só que não é qualquer jogo. Tem jogo que é só pra se divertir, e tá tudo certo. Pra essa hora, você procura um que orienta. Ele dá o desafio, mostra o que aconteceu e deixa a criança descobrir o que mudar. É como se a pista já viesse dentro dele.
+
+#### O trem dos carimbos
+
+Existem plataformas com jogos assim. Olha esse aqui.
+
+A Debinha adora carimbo. Nesse jogo, cada vagão do trem leva uma estrela e duas luas. Em vez de carimbar um por um, ela monta o grupo e escolhe quantas vezes ele vai se repetir.
+
+Debinha diz “Estrela, lua, lua. Duas vezes! Vai, trenzinho!”
+
+Debinha diz “Ué! Sobrou um vagão vazio!”
+
+Repara no que o jogo fez. Ele carimbou o que ela pediu e deixou o vagão vazio ali, na frente dela. E perguntou “Quantas voltas enchem todos?” Não falou o número.
+
+Debinha diz “Vou ver a dica. Cada bolinha enche um vagão...”
+
+Debinha diz “São três vagões! Então são três vezes!”
+
+O trem sai completinho. E a rodada seguinte já pede mais. São quatro vagões, e o último é diferente. O jogo vai crescendo junto com ela.
+
+#### Quem ajudou a Debinha?
+
+Você viu o Júlio nessa história? Pois é. A Debinha planejou, testou, achou o que faltava e corrigiu, e ninguém precisou ficar do lado. Quem orientou foi o jogo.
+
+#### Como escolher um jogo assim?
+
+E como é que você escolhe? Começa pelo que ele gosta e pelo que ele precisa treinar. Num jogo de construir, ele planeja. Num quebra-cabeça, testa um caminho e volta quando não dá. Num jogo da memória, presta atenção e lembra.
+
+Depois, joga uma rodada você mesmo. Lembra das três coisas que a gente olha? O que ele precisa descobrir, o que acontece quando ele erra e o que aparece quando ele pede ajuda.
+
+E confere três cuidados de segurança. A idade indicada, com quem ele pode conversar ali e se as compras pedem a sua senha.
+
+#### A primeira vez e as outras
+
+Escolheu? Na primeira vez, joga junto, pra ele entender como funciona. Se ele é pequeno ou ainda não dá conta, continua por perto. Se já consegue, pode deixar seguir sozinho.
+
+Com um filho adolescente, escolhe com ele. Pode ser um jogo de estratégia ou de construir máquinas, daqueles que começam com umas fases de treino.
+
+#### Como acompanhar de longe?
+
+Daí em diante, a sua parte é acompanhar de longe. É saber que jogo é aquele e o que ele tá aprendendo ali.
+
+E, no fim do dia ou no fim de semana, você puxa o assunto. “Qual foi a parte mais difícil?” “Como é que você passou?” Não é pra cobrar, é pra ele ver que você se interessa.
+
+Tem uma coisa que eu vivi com o meu filho, o André, que é o nosso Dedé. Ele falava pouco. Quando o assunto era jogo, a conversa rendia. No dia seguinte eu queria saber “e aí, você conseguiu passar daquela parte?” Hoje a gente conversa sobre um monte de coisa. Lá em casa, foram os jogos que abriram essa porta.
 
 #### Uma mensagem no jogo
 
-É outro jogo, desses em que dá pra conversar com gente que ele não conhece. O Dedé vem procurar o pai.
+E essa conversa também protege. Imagina que um dia o Dedé tá num jogo em que dá pra falar com gente que ele não conhece. E ele vem procurar o pai.
 
 Dedé diz “Pai, um cara lá pediu meu número. Falou que vai me dar uma coisa.”
-
-Imagina que o seu filho teve coragem de te contar isso. Ele tá olhando pra você pra ver como é que você vai reagir.
 
 Qual seria a primeira coisa que você diria?
 
@@ -1124,47 +1206,23 @@ Qual seria a primeira coisa que você diria?
 
 Júlio diz “Ainda bem que você me contou. Não manda nada. Vamos olhar isso juntos.”
 
-Primeiro, o Júlio agradeceu. Se a primeira reação é bronca, da próxima vez ele pode esconder. Depois, a conversa para ali. Nada de mandar foto, telefone ou abrir link. Tira uma foto da tela, pra guardar o que foi dito. E aí, junto com ele, denuncia e bloqueia essa pessoa no próprio jogo.
+Primeiro, o Júlio agradeceu. Se a primeira reação é bronca, da próxima vez ele pode esconder. Depois, nada de mandar foto, telefone ou abrir link. Tira uma foto da tela, pra guardar o que foi dito. E, junto com ele, denuncia e bloqueia essa pessoa no próprio jogo.
 
-E se ele já respondeu, já mandou alguma coisa ou tá sendo ameaçado? Fica do lado dele, não apaga a conversa e procura ajuda. Se o perigo é agora, liga cento e noventa. Pra denunciar, tem o Disque Cem e o Conselho Tutelar. A responsabilidade de proteger é nossa, nunca dele.
+E se ele já mandou alguma coisa ou tá sendo ameaçado? Fica do lado dele, não apaga a conversa e procura ajuda. Se o perigo é agora, liga cento e noventa. Pra denunciar, tem o Disque Cem e o Conselho Tutelar. A responsabilidade de proteger é nossa, nunca dele.
 
-E essa proteção começa antes. Quando ele aparecer com um jogo que você não conhece, confira três coisas. A idade indicada, com quem ele pode conversar ali e se as compras pedem a sua senha.
+#### Escolher um jogo que orienta, em poucas palavras
 
-#### Por que ele contou pro pai?
+Então, guarda assim. Escolher um jogo que orienta é deixar a ajuda pronta dentro dele.
 
-Agora, por que será que o Dedé contou? Porque o pai já é a pessoa com quem ele conversa sobre jogo. Isso se constrói nos dias comuns, quando ele só quer contar como foi a partida.
+A sua parte é escolher bem, acompanhar de longe e depois querer saber. A parte dele é jogar, errar, descobrir e te contar.
 
-Tem uma coisa que eu vivi com o meu filho, o André, que é o nosso Dedé. Ele falava pouco. Quando o assunto era jogo, a conversa rendia. No dia seguinte eu queria saber “e aí, você conseguiu passar daquela parte?” Hoje a gente conversa sobre um monte de coisa. Lá em casa, foram os jogos que abriram essa porta.
+E sabe como você percebe que deu certo? Quando ele te procura pra contar uma coisa do jogo antes de você perguntar.
 
-#### Como fazer do jogo um assunto?
+#### Os três jeitos num jogo
 
-Dá pra começar hoje, em três passos. Pede pra ele te mostrar uma coisa só. “Qual foi a parte mais difícil?” Guarda um detalhe do que ele contou. E, no dia seguinte, pergunta por aquele detalhe. “E aí, passou daquela parte?”
+Agora olha os três jeitos juntos. No jogo do avião, o Júlio ficou ali, de copiloto. Na corrida, ele deixou uma pista e foi guardar a roupa. No trem, quem orientou foi o próprio jogo, e a conversa ficou pra depois.
 
-Pra te responder, ele precisa lembrar do que aconteceu, pôr em ordem e explicar pra quem não tava jogando. É treino de contar história. E, pra ele, é você se interessando por uma coisa que ele adora.
-
-#### Um jogo feito por você
-
-E dá até pra colocar o assunto que ele adora dentro de um jogo que você monta, sem precisar saber programar.
-
-Imagina uma criança que adora o céu e tá aprendendo a completar dez. Na tela tem dez lugares, sete com estrelas. Quantas faltam? Ela pode contar os lugares vazios ou pensar “Sete e mais quanto dá dez?”
-
-Se ela disser quatro, olha o que acontece. Opa, sobrou uma estrela! Ninguém precisou dizer que tava errado. Ela viu. Aí é só tentar de novo.
-
-E um jogo assim cresce junto com ela. Hoje ela conta lugar por lugar. Daqui a um tempo, já responde de cabeça. E o assunto continua sendo o que ela adora.
-
-#### O jogo como assunto, em poucas palavras
-
-Então, guarda assim. Fazer do jogo um assunto é mostrar pro seu filho que ele pode te contar o que acontece ali.
-
-A sua parte é se interessar nos dias comuns e proteger nos dias difíceis. A parte dele é contar.
-
-E sabe como você percebe que deu certo? Quando ele te procura pra contar uma coisa, mesmo achando que pode levar bronca.
-
-#### O que você passa a enxergar
-
-Da próxima vez que ele estiver jogando, repara. O que ele tá decidindo? O que ele mudou depois que não deu certo? Do que ele precisa agora? De companhia, de uma dica ou só de espaço?
-
-Você não precisa virar especialista em jogo nenhum. Precisa saber o que olhar. E isso você já sabe.
+O primeiro pede mais de você. O segundo, um minutinho. O terceiro, quase nada na hora. Nos três, quem decide é o seu filho.
 
 E quando a própria conversa acontece pela tela? Na próxima aula, a gente vai voltar ao aniversário da avó do Dedé. Agora, faça a atividade “Uma rodada do seu lado”.
 

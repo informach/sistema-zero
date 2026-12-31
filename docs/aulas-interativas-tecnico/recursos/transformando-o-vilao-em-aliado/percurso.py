@@ -39,7 +39,7 @@ footer{margin:25px 0;padding:20px;border-radius:22px;background:#fff3d4}footer a
      ('mochila','O que o seu filho precisa lembrar enquanto resolve outro problema? E como o celular ajudou a Debinha a descobrir por que a cabana caiu?','Guarde dois itens na cabeça. Descubra o que acontece quando um imprevisto pede sua atenção.'),
      ('jogar','Seu filho quer levar o carro até a bandeira. Como ajudar sem tomar o controle?','Experimente fazer junto, dar uma pista ou escolher um jogo que ajude seu filho a testar o caminho.'),
      ('aviao','Pra Júlio, os dois aviões parecem iguais. O Dedé mostra onde olhar. Em outra hora, a Debinha tenta adivinhar quem pegou a meia.','Experimente entrar na conversa a partir do que seu filho já assiste.'),
-     ('jogar','O Dedé perde na curva e tenta de novo. O que ele mudou de uma volta pra outra?','Descubra o que um jogo pede do seu filho e quando ajudar.'),
+     ('jogar','No jogo do avião, o Dedé pilota e o Júlio lê o mapa. E quando o carro sai da pista bem na curva?','Veja quando jogar junto, quando dar uma pista e como escolher um jogo que já orienta.'),
      ('chamada','A avó não sabe quem é o Pedro. Quem conta a parte que faltou?','Ajude seu filho a contar, a ouvir e a pensar em quem vai receber o recado.'),
      ('dobras','Qual avião de papel vai mais longe? Um vídeo mostra só um deles.','Confira uma resposta e descubra o que ainda falta saber.'),
      ('desenho','O dinossauro ganhou asas. Uma seta ficou entre dois portões. Um gato de pelúcia precisa sumir.','Ajude uma ideia do seu filho a sair da cabeça.'),

@@ -2458,17 +2458,17 @@
   {
     "id": "cap5",
     "n": 5,
-    "title": "Como acompanhar sem pegar o controle?",
+    "title": "Quando ele quer jogar",
     "abertura": {
       "cena": {
         "fundo": "sala",
-        "bonecos": [["dede-preocupado", 1, 36], ["julio-espera", 56, 42]],
-        "objeto": ["curva1", 46, 24]
+        "bonecos": [["dede-mostra", -3, 46], ["julio-feliz", 57, 40]],
+        "objeto": ["mapavoo", 46, 24]
       },
       "vai": [
-        "O que um jogo pede do seu filho",
-        "Como ajudar entre uma rodada e outra",
-        "Como fazer do jogo um assunto e cuidar da segurança"
+        "Como jogar junto, mesmo se você não gosta de jogar",
+        "Como dar uma pista sem entender do jogo",
+        "Como escolher um jogo que já orienta e acompanhar de longe"
       ]
     },
     "fields": []
@@ -2476,8 +2476,8 @@
   {
     "id": "c5-visao",
     "n": 5,
-    "title": "O que tem dentro de um jogo?",
-    "lead": "Um bom jogo é um problema pra resolver. E, na tela, errar custa pouco. É só começar de novo.",
+    "title": "O que um jogo tem de bom?",
+    "lead": "Um jogo é um problema pra resolver. E, na tela, errar custa pouco. É só começar outra vez.",
     "blocos": [
       {
         "t": "ciclo",
@@ -2490,224 +2490,123 @@
       },
       {
         "t": "titulo",
-        "texto": "Cada jogo pede uma coisa"
+        "texto": "Os três jeitos de ajudar, num jogo"
       },
       {
         "t": "tabela",
-        "cab": ["O jogo", "O que ele pede"],
+        "cab": ["O jeito", "O que pede de você", "Como fica"],
         "linhas": [
-          ["#modelo Quebra-cabeça", "Testar um caminho e voltar quando não dá certo."],
-          ["#blocos Construção", "Imaginar o que quer e planejar o que fazer primeiro."],
-          ["#volta Corrida", "Decidir rápido e segurar o dedo na hora certa."],
-          ["#fala Jogo em equipe", "Combinar com os outros e esperar a vez."]
-        ]
-      },
-      {
-        "t": "titulo",
-        "texto": "Antes mesmo da largada"
-      },
-      {
-        "t": "quadrinhos",
-        "colunas": "dois",
-        "quadros": [
-          {
-            "fundo": "casa",
-            "bonecos": [["dede-mostra", 4, 44]],
-            "falas": [
-              [
-                "Dedé",
-                "Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.",
-                "e"
-              ]
-            ],
-            "objeto": ["pneus", 70, 36]
-          },
-          {
-            "fundo": "casa",
-            "bonecos": [["dede-pensa", 1, 34], ["julio-ouve", 57, 44]],
-            "falas": [["Júlio", "Não faço ideia, filho. Como é que é essa pista?", "d"]],
-            "objeto": ["volta", 45, 30]
-          }
-        ]
-      },
-      {
-        "t": "texto",
-        "p": [
-          "O Dedé olhou a pista, viu que ela era cheia de curva e escolheu o pneu que segura melhor. Isso é **planejamento**. E a pergunta que ajudou veio do pai, que nem sabe jogar."
-        ]
-      }
-    ],
-    "fields": [],
-    "letra": 15.4
-  },
-  {
-    "id": "c5-olhar",
-    "n": 5,
-    "title": "Três perguntas pra olhar um jogo",
-    "lead": "Sente do lado, veja uma rodada e tente responder. Você não precisa saber jogar.",
-    "blocos": [
-      {
-        "t": "pergunta",
-        "rotulos": ["Faz pensar", "É mais pra passar o tempo"],
-        "itens": [
           [
-            "1. O que ele decide?",
-            "O caminho, a peça, a ordem ou a hora certa.",
-            "O jogo anda quase sozinho."
+            "#mapavoo **1.** Fazer junto",
+            "Um tempo do seu dia",
+            "Você entra na partida ou fica do lado, perguntando."
           ],
           [
-            "2. Dá pra ver o que aconteceu por causa dessa decisão?",
-            "Ele entende por que deu certo ou por que não deu.",
-            "Só aparece “você perdeu”."
+            "#curva2 **2.** Dar uma pista",
+            "Um minutinho",
+            "Você olha uma rodada, mostra onde olhar e sai."
           ],
           [
-            "3. Dá pra tentar de outro jeito?",
-            "Ele volta, muda uma coisa e testa.",
-            "Só dá pra repetir igual."
+            "#estrela **3.** Escolher um jogo que orienta",
+            "Quase nada na hora",
+            "A sua parte vem antes, na escolha. Depois, é acompanhar de longe."
           ]
-        ]
-      },
-      {
-        "t": "dica",
-        "titulo": "Comece pelo jogo que ele já adora",
-        "texto": "Não precisa trocar nada. Jogo também é pra se divertir. A ideia é você descobrir o que aquele ali pede.",
-        "icone": "coracao"
-      },
-      {
-        "t": "titulo",
-        "texto": "Uma pergunta pra cada idade"
-      },
-      {
-        "t": "tabela",
-        "cab": ["Idade", "O que perguntar"],
-        "linhas": [
-          ["Até 6 anos", "“Qual peça você vai pôr primeiro?”"],
-          ["7 a 10 anos", "“Como é que você escolhe o que fazer nessa parte?”"],
-          ["11 anos ou mais", "“Como é que vocês resolvem quem vai pra onde?”"]
-        ]
-      },
-      {
-        "t": "guarda",
-        "texto": "Olhar um jogo é descobrir o que ele pede do seu filho.",
-        "sua": "Chegar perto e fazer as três perguntas.",
-        "dele": "Decidir, ver no que deu e tentar de novo.",
-        "sinal": "É um bom jogo pra isso quando ele para um segundo antes de jogar, pensando no que vai fazer."
-      }
-    ],
-    "fields": [],
-    "letra": 16.2
-  },
-  {
-    "id": "c5-exemplo",
-    "n": 5,
-    "title": "As três perguntas num jogo de verdade",
-    "lead": "A criança precisa pôr dois carimbos no vagão. Primeiro a estrela, depois a lua.",
-    "blocos": [
-      {
-        "t": "marca"
-      },
-      {
-        "t": "telas",
-        "itens": [
-          [
-            "trem-comeco",
-            "Ela vê o pedido",
-            "O modelo mostra a ordem. Os dois espaços estão vazios."
-          ],
-          [
-            "trem-trocado",
-            "Ela testa e sai trocado",
-            "O jogo põe os carimbos dela no vagão e avisa que o par começou pela lua."
-          ],
-          ["trem-certo", "Ela troca e consegue", "O vagão sai igual ao modelo."],
-          [
-            "trem-tres",
-            "E ela decide mais",
-            "São três vagões. Ela monta um grupo e escolhe quantas vezes ele se repete."
-          ]
-        ]
-      },
-      {
-        "t": "onde",
-        "itens": [
-          "A ordem dos carimbos.",
-          "Dá. O vagão mostra o que ela montou.",
-          "Dá. É só trocar e testar."
-        ],
-        "rotulos": [
-          "O que ela decide?",
-          "Dá pra ver o que aconteceu?",
-          "Dá pra tentar de outro jeito?"
         ]
       },
       {
         "t": "helena",
-        "texto": "O jogo vai crescendo junto com ela. Quando uma rodada fica fácil, a próxima pede um pouco mais.",
-        "pose": "helena-feliz"
+        "texto": "Nos três, quem decide é o seu filho. Escolha pelo dia que você tá tendo.",
+        "pose": "helena-fala"
+      },
+      {
+        "t": "dica",
+        "titulo": "Aproveite o que ele adora",
+        "texto": "Avião, dinossauro, futebol. Se o jogo tem o assunto dele, melhor ainda. E, às vezes, o que ele adora é o próprio jogo.",
+        "icone": "coracao"
       }
     ],
     "fields": [],
-    "letra": 14.6
+    "letra": 18
   },
   {
-    "id": "c5-acompanhar",
+    "id": "c5-junto",
     "n": 5,
-    "title": "O que mudou de uma tentativa pra outra?",
-    "lead": "Acompanhar um jogo não é jogar no lugar dele. É reparar no que ele muda.",
+    "title": "Você pilota e eu leio o mapa",
+    "lead": "O **primeiro jeito** é fazer junto. Num jogo, é ficar ali com seu filho, como parceiro dele.",
     "blocos": [
+      {
+        "t": "titulo",
+        "texto": "Olha como funciona"
+      },
       {
         "t": "quadrinhos",
         "colunas": "dois",
         "quadros": [
           {
             "fundo": "casa",
-            "bonecos": [["dede-preocupado", 1, 34], ["julio-espera", 57, 44]],
-            "falas": [["Dedé", "Ah, não! Pai, agora não fala!", "e"]],
-            "objeto": ["curva1", 45, 30]
+            "bonecos": [["dede-chama", 1, 34], ["julio-feliz", 57, 44]],
+            "falas": [["Dedé", "Pai, eu piloto e você é meu copiloto!", "e"]],
+            "objeto": ["aviao", 45, 30],
+            "legenda": "A missão é chegar na ilha antes que o combustível acabe."
           },
           {
             "fundo": "casa",
             "bonecos": [["dede-pensa", 1, 34], ["julio-fala", 48, 54]],
-            "falas": [["Júlio", "Quer que eu fique aqui quietinho ou quer uma dica?", "d"]]
+            "falas": [
+              [
+                "Júlio",
+                "Tem uma chuva forte bem no caminho. E tem um posto naquela ilhazinha.",
+                "d"
+              ]
+            ],
+            "objeto": ["mapavoo", 45, 30]
           },
           {
             "fundo": "casa",
             "bonecos": [["dede-chama", 8, 38]],
-            "falas": [["Dedé", "Fica aí. Quero te mostrar uma coisa.", "e"]],
-            "objeto": ["jogar", 70, 36]
+            "falas": [["Dedé", "Então vamos dar a volta e parar no posto!", "e"]],
+            "objeto": ["mapavolta", 70, 36]
           },
           {
             "fundo": "casa",
             "bonecos": [["dede-festa", -2, 43], ["julio-feliz", 57, 44]],
-            "falas": [["Júlio", "Ó, dessa vez você passou daquele pedaço!", "d"]],
-            "objeto": ["curva2", 45, 30]
+            "falas": [["Dedé", "Chegamos! Olha a ilha, pai!", "e"]]
           }
         ]
       },
       {
         "t": "titulo",
-        "texto": "O ponto amarelo mostra onde ele soltou o acelerador"
+        "texto": "O que cada um fez"
+      },
+      {
+        "t": "cartoes",
+        "colunas": "tres",
+        "itens": [
+          [null, "O Júlio", "Contou o que tava no mapa. Não disse pra onde ir."],
+          [
+            null,
+            "O Dedé",
+            "Juntou a chuva, o posto e o combustível e escolheu. Isso é **planejamento**."
+          ],
+          [
+            null,
+            "O jogo",
+            "Deixou testar. Se não desse certo, era só voltar e tentar o outro caminho."
+          ]
+        ]
       },
       {
         "t": "comparar",
         "lados": [
           {
-            "selo": "Primeira tentativa",
-            "texto": "Soltou depois da placa azul e saiu logo na curva.",
-            "desenho": "curva1"
+            "selo": "Mandar",
+            "texto": "“Vira pra lá! Sobe! Agora desce!” Quem pilota é você. Ele só aperta os botões."
           },
           {
-            "selo": "Segunda tentativa",
-            "texto": "Soltou um pouquinho antes. Ainda saiu da pista, só que bem mais adiante.",
-            "desenho": "curva2",
+            "selo": "Ser o copiloto",
+            "texto": "“Tem uma chuva ali na frente.” Você conta o que vê. Quem escolhe é ele.",
             "bom": true
           }
-        ]
-      },
-      {
-        "t": "texto",
-        "p": [
-          "Pra quem olha de longe, ele perdeu duas vezes. O Júlio viu outra coisa. O filho mexeu numa coisa só e foi conferir. Isso é **flexibilidade**. É o que ele vai precisar quando a conta não bater."
         ]
       }
     ],
@@ -2715,23 +2614,238 @@
     "letra": 14.8
   },
   {
-    "id": "a5",
+    "id": "c5-junto-casa",
     "n": 5,
-    "title": "Uma rodada do lado dele",
-    "lead": "A melhor hora de ajudar é entre uma rodada e outra.",
+    "title": "Jogar junto na sua casa",
+    "lead": "Pra quem gosta de jogar e pra quem não gosta.",
     "blocos": [
+      {
+        "t": "titulo",
+        "texto": "Se você topa jogar"
+      },
       {
         "t": "passos",
         "itens": [
-          ["relogio", "Espere a rodada acabar", "No meio da corrida, até uma dica boa atrapalha."],
-          ["fala", "Conte uma coisa que você viu mudar", "“Dessa vez você foi mais longe.”"],
+          [
+            "fala",
+            "Deixe ele te ensinar",
+            "“Como é que joga isso?” Só de explicar as regras, ele já organiza as ideias."
+          ],
+          [
+            "mapa",
+            "Escolha uma parte pequena",
+            "Olhar o mapa, contar os pontos ou procurar uma peça."
+          ],
+          ["jogar", "Devolva a decisão", "“E agora, piloto, o que a gente faz?”"]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Se você não gosta de jogar"
+      },
+      {
+        "t": "texto",
+        "p": [
+          "Tudo bem, muita gente não gosta. Sente do lado, observe e vá perguntando sobre as decisões dele. Três perguntas servem pra qualquer jogo."
+        ]
+      },
+      {
+        "t": "tabela",
+        "cab": ["Pergunte", "O que ele exercita pra responder"],
+        "linhas": [
+          ["“Por que você foi por ali?”", "Explicar o motivo de uma escolha."],
+          ["“O que você acha que vai acontecer agora?”", "Pensar no que vem pela frente."],
+          ["“O que você faria diferente?”", "Olhar pra trás e achar outro jeito."]
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "Escolha uma hora calma",
+        "texto": "No meio da parte difícil, ele não consegue jogar e responder.",
+        "icone": "relogio"
+      },
+      {
+        "t": "dica",
+        "titulo": "Com um filho adolescente",
+        "texto": "Peça pra ele te ensinar o jogo preferido dele. Você vai perder feio, e ele vai adorar.",
+        "icone": "fala"
+      },
+      {
+        "t": "guarda",
+        "texto": "Fazer junto num jogo é ficar ali com seu filho, como parceiro dele.",
+        "sua": "Cuidar de um pedaço do jogo ou, se preferir só olhar, perguntar sobre as escolhas.",
+        "dele": "Decidir e ver no que deu.",
+        "sinal": "Deu certo quando ele guarda o seu lugar no sofá e fala “Vem, copiloto!”"
+      }
+    ],
+    "fields": [],
+    "letra": 14.8
+  },
+  {
+    "id": "c5-pista",
+    "n": 5,
+    "title": "Repara na placa azul",
+    "lead": "O **segundo jeito** é dar uma pista e esperar. Cabe num minutinho, quando ele travou e você não pode sentar.",
+    "blocos": [
+      {
+        "t": "titulo",
+        "texto": "Olha como funciona"
+      },
+      {
+        "t": "quadrinhos",
+        "colunas": "tres",
+        "quadros": [
+          {
+            "fundo": "sala",
+            "bonecos": [["dede-preocupado", 8, 38]],
+            "falas": [["Dedé", "Ah, não! De novo nessa curva!", "e"]],
+            "legenda": "O Júlio passa com a roupa e olha uma rodada inteira."
+          },
+          {
+            "fundo": "sala",
+            "bonecos": [["dede-pensa", 1, 34], ["julio-aponta", 48, 54]],
+            "falas": [
+              ["Júlio", "Filho, repara na placa azul. Onde você tá quando solta o botão?", "d"]
+            ],
+            "legenda": "Ele esperou o carro parar."
+          },
+          {
+            "fundo": "sala",
+            "bonecos": [["dede-surpreso", 8, 38]],
+            "falas": [["Dedé", "Ih, eu solto depois dela! E se eu soltar antes?", "e"]],
+            "legenda": "O Júlio já foi guardar a roupa."
+          }
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "O ponto amarelo mostra onde ele soltou o botão"
+      },
+      {
+        "t": "comparar",
+        "lados": [
+          {
+            "selo": "Primeira vez",
+            "texto": "Soltou depois da placa e saiu logo na curva.",
+            "desenho": "curva1"
+          },
+          {
+            "selo": "Depois da pista",
+            "texto": "Soltou um pouquinho antes. Ainda saiu, só que bem mais adiante.",
+            "desenho": "curva2",
+            "bom": true
+          }
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "O que cada um fez"
+      },
+      {
+        "t": "cartoes",
+        "colunas": "tres",
+        "itens": [
+          [
+            null,
+            "O Júlio",
+            "Mostrou onde olhar e saiu. Se falasse “Solta antes da placa”, aí já era a resposta."
+          ],
+          [
+            null,
+            "O Dedé",
+            "Mudou uma coisa só e foi conferir. Isso é **flexibilidade**. É o que ele usa quando a conta não bate."
+          ],
+          [null, "O jogo", "Deixou fazer a mesma curva outra vez, quantas vezes ele quisesse."]
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "Depois, ele foi contar",
+        "texto": "“Pai, passei da curva! Era a placa mesmo!” E o Júlio quis saber como ele descobriu.",
+        "icone": "fala"
+      }
+    ],
+    "fields": [],
+    "letra": 14.8
+  },
+  {
+    "id": "c5-sem-entender",
+    "n": 5,
+    "title": "E se eu não entendo nada de jogo?",
+    "lead": "Você não precisa entender. A sua pista pode ser uma pergunta.",
+    "blocos": [
+      {
+        "t": "quadrinhos",
+        "colunas": "tres",
+        "quadros": [
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-segura", 8, 38]],
+            "falas": [["Debinha", "Ai, caí de novo! Meu dinossauro não passa daqui!", "e"]],
+            "objeto": ["pulocedo", 70, 36]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-pensa", 1, 34], ["julio-ouve", 57, 44]],
+            "falas": [
+              [
+                "Júlio",
+                "Eu não entendo nada desse jogo. O que acontece bem antes de você cair?",
+                "d"
+              ]
+            ]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-surpresa", 8, 38]],
+            "falas": [["Debinha", "Eu pulo... Ih! Eu tô pulando muito cedo!", "e"]],
+            "objeto": ["pulocerto", 70, 36]
+          }
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Como criar uma pista em qualquer jogo"
+      },
+      {
+        "t": "passos",
+        "itens": [
           [
             "busca",
-            "Pergunte do que ele precisa",
-            "“Quer companhia ou quer uma dica?” Se quiser a dica, mostre onde olhar. “Repara na placa azul.”"
+            "Olhe uma rodada inteira",
+            "Repare só numa coisa. Onde é que ele perde? Isso qualquer pessoa consegue ver."
+          ],
+          ["fala", "Espere a rodada acabar e faça uma pergunta", "Uma só já basta."],
+          [
+            "relogio",
+            "Volte pro que tava fazendo",
+            "Mais tarde, pergunte “E aí, como é que você passou?”"
           ]
         ]
       },
+      {
+        "t": "dica",
+        "titulo": "Você é bom de jogo?",
+        "texto": "Então o seu desafio é outro. Segurar a resposta e mostrar só onde olhar.",
+        "icone": "jogar"
+      },
+      {
+        "t": "guarda",
+        "texto": "Dar uma pista no jogo é esperar a rodada acabar, mostrar onde olhar e deixar com ele.",
+        "sua": "Olhar uma rodada, fazer uma pergunta e depois querer saber.",
+        "dele": "Descobrir o que mudar.",
+        "sinal": "Deu certo quando ele erra e, em vez de largar tudo, fala “Já sei o que eu vou fazer!”"
+      }
+    ],
+    "fields": [],
+    "letra": 16.4
+  },
+  {
+    "id": "a5",
+    "n": 5,
+    "title": "A hora de falar é entre uma rodada e outra",
+    "lead": "No meio da corrida, até uma dica boa atrapalha. Ele precisa ouvir você, olhar a pista e decidir, tudo ao mesmo tempo.",
+    "blocos": [
       {
         "t": "comparar",
         "lados": [
@@ -2740,27 +2854,42 @@
             "texto": "“Me dá aqui que eu passo essa parte.” A curva fica pra trás e ele continua sem saber como passa."
           },
           {
-            "selo": "Acompanhar",
-            "texto": "“Você passou daquele pedaço!” Ele percebe que mudar adiantou e quer tentar de novo.",
+            "selo": "Dar uma pista",
+            "texto": "“Repara na placa azul.” Ele olha de novo, muda uma coisa e descobre.",
             "bom": true
           }
         ]
       },
       {
+        "t": "titulo",
+        "texto": "Perguntas que viram pista"
+      },
+      {
+        "t": "tabela",
+        "cab": ["O que você viu", "A pergunta"],
+        "linhas": [
+          ["Ele perde sempre no mesmo lugar", "“O que acontece bem antes de você perder?”"],
+          ["Ele repete tudo igual", "“O que você ainda não testou aí?”"],
+          ["Ele foi um pouco mais longe", "“O que você fez de diferente dessa vez?”"],
+          ["Ele tá perdido", "“O que o jogo tá pedindo nessa parte?”"]
+        ]
+      },
+      {
         "t": "dica",
-        "titulo": "Tem jogo que ajuda a comparar",
-        "texto": "Alguns guardam a volta anterior e mostram as duas juntas. Aí a pista vem do próprio jogo.",
-        "icone": "volta"
+        "titulo": "Na sua próxima vez",
+        "texto": "Olhe uma rodada do seu filho e anote aqui embaixo.",
+        "icone": "folha"
       }
     ],
     "fields": ["O que ele decidiu e o que aconteceu?", "Qual seria um bom momento pra participar?"],
+    "curto": "A hora certa de falar",
     "letra": 18
   },
   {
     "id": "c5-raiva",
     "n": 5,
     "title": "E quando ele tá triste ou com raiva?",
-    "lead": "Primeiro ele se acalma, com você ali. A dica pode esperar.",
+    "lead": "Primeiro ele se acalma, com você ali. A pista pode esperar.",
     "blocos": [
       {
         "t": "quadrinhos",
@@ -2805,53 +2934,156 @@
         "icone": "fala"
       },
       {
-        "t": "guarda",
-        "texto": "Acompanhar um jogo é reparar no que seu filho mudou e contar isso pra ele.",
-        "sua": "Esperar a rodada acabar e falar do que você viu.",
-        "dele": "Decidir o que muda na próxima.",
-        "sinal": "Deu certo quando ele erra e, em vez de largar tudo, fala “Já sei o que eu vou fazer!”"
+        "t": "tabela",
+        "cab": ["Troque", "Por"],
+        "linhas": [
+          ["“É só um jogo!”", "“Você queria muito conseguir, né?”"],
+          ["“Então para de jogar.”", "“Quer ficar um pouquinho aqui comigo?”"]
+        ],
+        "trocar": true
       }
     ],
     "fields": [],
-    "letra": 15
+    "letra": 18
   },
   {
-    "id": "c5-assunto",
+    "id": "c5-olhar",
     "n": 5,
-    "title": "Quando o jogo vira assunto",
-    "lead": "Pra muita criança, o jogo é um lugar. Ali ela encontra os amigos, ganha, perde e fica orgulhosa.",
+    "title": "Um jogo que já ajuda",
+    "lead": "O **terceiro jeito** é escolher um jogo que orienta. É como se a pista já viesse dentro dele.",
     "blocos": [
       {
-        "t": "passos",
-        "itens": [
-          ["jogar", "Peça pra ele mostrar uma coisa só", "“Qual foi a parte mais difícil?”"],
-          [
-            "coracao",
-            "Guarde um detalhe",
-            "O nome da fase, o amigo que ajudou, o monstro que apareceu."
-          ],
-          ["calendario", "No dia seguinte, volte nele", "“E aí, passou daquela parte?”"]
+        "t": "titulo",
+        "texto": "O que cada jogo treina"
+      },
+      {
+        "t": "tabela",
+        "cab": ["O jogo", "O que ele pede do seu filho"],
+        "linhas": [
+          ["#blocos Construção", "Imaginar o que quer e planejar o que fazer primeiro."],
+          ["#modelo Quebra-cabeça", "Testar um caminho e voltar quando não dá certo."],
+          ["#cartas Jogo da memória", "Prestar atenção e lembrar."],
+          ["#volta Corrida", "Decidir rápido e segurar o dedo na hora certa."],
+          ["#fala Jogo em equipe", "Combinar com os outros e esperar a vez."]
         ]
       },
       {
         "t": "titulo",
-        "texto": "Troque a pergunta que fecha"
+        "texto": "Jogue uma rodada e faça três perguntas"
+      },
+      {
+        "t": "pergunta",
+        "rotulos": ["Orienta", "É mais pra se divertir"],
+        "itens": [
+          [
+            "1. O que ele precisa descobrir?",
+            "O caminho, a peça, a ordem ou a hora certa.",
+            "O jogo anda quase sozinho."
+          ],
+          [
+            "2. O que acontece quando ele erra?",
+            "Ele vê o que aconteceu e tenta de outro jeito.",
+            "Só aparece “você perdeu”."
+          ],
+          [
+            "3. O que aparece quando ele pede ajuda?",
+            "Uma pista, e ele ainda precisa pensar.",
+            "A resposta, ou nada."
+          ]
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "Jogo só pra se divertir também vale",
+        "texto": "Não precisa trocar o que ele adora. Pro dia em que você não pode parar, deixe pronto um que orienta.",
+        "icone": "coracao"
+      }
+    ],
+    "fields": [],
+    "letra": 17.4
+  },
+  {
+    "id": "c5-exemplo",
+    "n": 5,
+    "title": "O trem dos carimbos",
+    "lead": "Existem plataformas com jogos assim. Neste, cada vagão leva uma estrela e duas luas.",
+    "blocos": [
+      {
+        "t": "marca"
+      },
+      {
+        "t": "telas",
+        "itens": [
+          ["trem-plano", "Ela faz um plano", "Monta o grupo e escolhe repetir duas vezes."],
+          [
+            "trem-vazio",
+            "O jogo mostra o que aconteceu",
+            "Sobrou um vagão vazio. Ele pergunta “Quantas voltas enchem todos?”"
+          ],
+          [
+            "trem-dica",
+            "A dica mostra onde olhar",
+            "Cada bolinha enche um vagão. O número, quem descobre é ela."
+          ],
+          ["trem-cheio", "Ela muda uma coisa e consegue", "São três vagões. Então são três voltas."]
+        ]
+      },
+      {
+        "t": "onde",
+        "itens": ["A Debinha.", "A Debinha.", "O próprio jogo. Ninguém precisou ficar do lado."],
+        "rotulos": ["Quem planejou?", "Quem achou o que faltava?", "Quem deu a pista?"]
+      },
+      {
+        "t": "helena",
+        "texto": "A rodada seguinte já pede mais. São quatro vagões, e o último é diferente. O jogo vai crescendo junto com ela.",
+        "pose": "helena-feliz"
+      }
+    ],
+    "fields": [],
+    "letra": 14.8
+  },
+  {
+    "id": "c5-assunto",
+    "n": 5,
+    "title": "Acompanhar de longe",
+    "lead": "Enquanto ele joga, você só precisa saber que jogo é aquele e o que ele tá aprendendo ali.",
+    "blocos": [
+      {
+        "t": "onde",
+        "itens": [
+          "Jogue junto, pra ele entender como funciona.",
+          "É pequeno ou não dá conta? Continue por perto.",
+          "Deixe seguir sozinho e acompanhe de longe."
+        ],
+        "rotulos": ["Na primeira vez", "Se ele ainda precisa", "Quando já consegue"]
+      },
+      {
+        "t": "titulo",
+        "texto": "No fim do dia ou no fim de semana, puxe o assunto"
+      },
+      {
+        "t": "cartoes",
+        "colunas": "tres",
+        "itens": [
+          ["jogar", "“Qual foi a parte mais difícil?”", "Ele lembra do que aconteceu."],
+          ["volta", "“Como é que você passou?”", "Ele põe em ordem e explica."],
+          ["estrela", "“O que você aprendeu ali?”", "Ele percebe o próprio avanço."]
+        ]
       },
       {
         "t": "tabela",
         "cab": ["Em vez de", "Experimente"],
         "linhas": [
           ["“Já tá nesse jogo de novo?”", "“Em que parte você tá agora?”"],
-          ["“Ganhou?”", "“Qual foi a parte mais difícil?”"],
-          ["“Desliga isso.”", "“Quanto falta pra acabar essa rodada? Quero ver o final.”"]
+          ["“Ganhou?”", "“Como é que você conseguiu?”"]
         ],
         "trocar": true
       },
       {
-        "t": "texto",
-        "p": [
-          "Pra responder, ele precisa lembrar do que aconteceu, pôr em ordem e explicar pra quem não tava jogando. É treino de contar história."
-        ]
+        "t": "dica",
+        "titulo": "Guarde um detalhe",
+        "texto": "O nome da fase, o amigo que ajudou. No dia seguinte, volte nele. “E aí, passou daquela parte?”",
+        "icone": "calendario"
       },
       {
         "t": "helena",
@@ -2860,14 +3092,14 @@
       },
       {
         "t": "guarda",
-        "texto": "Fazer do jogo um assunto é mostrar pro seu filho que ele pode te contar o que acontece ali.",
-        "sua": "Se interessar nos dias comuns e proteger nos dias difíceis.",
-        "dele": "Contar.",
-        "sinal": "Deu certo quando ele te procura pra contar uma coisa, mesmo achando que pode levar bronca."
+        "texto": "Escolher um jogo que orienta é deixar a ajuda pronta dentro dele.",
+        "sua": "Escolher bem, acompanhar de longe e depois querer saber.",
+        "dele": "Jogar, errar, descobrir e te contar.",
+        "sinal": "Deu certo quando ele te procura pra contar uma coisa do jogo antes de você perguntar."
       }
     ],
     "fields": [],
-    "letra": 15
+    "letra": 15.6
   },
   {
     "id": "c5-montar",

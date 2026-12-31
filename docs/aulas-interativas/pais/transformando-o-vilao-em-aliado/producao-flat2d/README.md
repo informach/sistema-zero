@@ -37,7 +37,7 @@ Para chamar uma prática, gravar apenas um convite direto. As instruções sobre
 
 ## Referências e exemplo da plataforma
 
-Na aula 5, a cena das sete estrelas mostra um jogo de completar dez que o adulto pode montar. A referência é Dá dez, da extensão Jogo de Treino. Mostrar as sete estrelas antes de acrescentar quatro. Uma sobra, e o desafio continua. A fala não cita a ferramenta nem ensina a usar.
+Na aula 5, o trem dos carimbos entra só no vídeo 3, na rodada com três vagões. Mostrar o plano com duas voltas, o vagão que ficou vazio, a dica aberta e o trem completo. O jogo que o adulto pode montar, com as sete estrelas e os dez espaços, saiu das falas. Ele fica na apostila e na atividade Criar um jogo.
 
 As aulas não citam estudos, pesquisas nem instituições. O que a gente sabe entra na fala traduzido para o pai, de forma geral, sem fazer ninguém se sentir culpado por não conseguir sentar junto. As fontes ficam na [pesquisa](../pesquisa.md), para a equipe.
 

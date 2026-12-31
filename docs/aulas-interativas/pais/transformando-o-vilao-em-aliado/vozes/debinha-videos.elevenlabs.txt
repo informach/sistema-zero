@@ -122,15 +122,27 @@
 
 [long pause]
 
-[excited] Lua, estrela... Pronto, pode ir!
+[excited] Ai, caí de novo! Meu dinossauro não passa daqui!
 
 [long pause]
 
-[excited] Ué! Ficou trocado!
+[excited] Eu pulo... Ih! Eu tô pulando muito cedo!
 
 [long pause]
 
-[excited] Agora sim! Estrela e lua!
+[excited] Estrela, lua, lua. Duas vezes! Vai, trenzinho!
+
+[long pause]
+
+[excited] Ué! Sobrou um vagão vazio!
+
+[long pause]
+
+[excited] Vou ver a dica. Cada bolinha enche um vagão...
+
+[long pause]
+
+[excited] São três vagões! Então são três vezes!
 
 [long pause]
 

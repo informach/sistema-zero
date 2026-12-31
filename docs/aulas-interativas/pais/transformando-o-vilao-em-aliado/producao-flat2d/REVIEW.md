@@ -28,7 +28,7 @@ As falas das aulas 1 e 2 ficaram como foram aprovadas. A aula 3 foi aprovada com
 * A atividade recebe só o convite, com o nome dela. Como funciona fica na tela da atividade, que pode mudar sem regravar o vídeo.
 * Os exemplos do aplicativo aparecem pela marca e pelas telas reais. A fala não diz de quem é o aplicativo.
 * Aula 4. Assistir junto, deixar uma pista rápida e ouvir depois, escolher um vídeo que ensina e pedir a explicação.
-* Aula 5. Três perguntas pra olhar um jogo, ajudar entre as rodadas e fazer do jogo um assunto. Entrou a conversa com um estranho.
+* Aula 5. Um jeito em cada vídeo. Jogar junto, dar uma pista entre as rodadas e escolher um jogo que orienta. Tem saída pra quem não gosta de jogar e pra quem não entende de jogo. A conversa com um estranho ficou no fim.
 * Aula 6. Contar pra quem não viu, ouvir e ler o recado no lugar do outro.
 * Aula 7. Começar pela pergunta, conferir quem mostrou e usar a inteligência artificial sem entregar a parte de pensar.
 * Aula 8. Separar o que é criar, dar um destino pra ideia e melhorar uma coisa por vez.
@@ -65,7 +65,7 @@ Uma pessoa sozinha consegue testar o mapa pela leitura simulada. No modo com con
 
 ## Conferência local
 
-As verificações desta edição cobrem dez roteiros, 28 partes, dez práticas, a ordem de falas e âncoras, a separação de vozes, as pausas, a retomada no player e o certificado no fim da aula 10. O ensaio e as práticas têm verificações nas larguras de 320, 390, 768 e 1280 px. O PDF tem 103 páginas, 30 campos e 100 links no índice. O caderno digital reconhece a edição anterior das anotações e mantém as fichas novas vazias ao importar.
+As verificações desta edição cobrem dez roteiros, 28 partes, dez práticas, a ordem de falas e âncoras, a separação de vozes, as pausas, a retomada no player e o certificado no fim da aula 10. O ensaio e as práticas têm verificações nas larguras de 320, 390, 768 e 1280 px. O PDF tem 106 páginas, 30 campos e 103 links no índice. O caderno digital reconhece a edição anterior das anotações e mantém as fichas novas vazias ao importar.
 
 ## Dois resultados a verificar com as famílias
 

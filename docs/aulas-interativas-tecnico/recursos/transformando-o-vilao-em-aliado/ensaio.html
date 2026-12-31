@@ -163,8 +163,9 @@ function draw(){
  if(!quadro(c,f)){
    showImage('ambiente','room')
    const solo=f.foco==='Helena'
-   showImage(solo||f.foco==='Zappy'?'Helena':'Júlio','host')
-   if(!solo) showImage(f.foco==='Júlio'?(['Helena','Júlio'].includes(c.foco)?'Dedé':c.foco):f.foco,'friend')
+   // `sozinho`: a outra pessoa já saiu de cena.
+   if(!f.sozinho||f.sozinho==='Júlio') showImage(solo||f.foco==='Zappy'?'Helena':'Júlio','host')
+   if(f.sozinho?f.sozinho!=='Júlio':!solo) showImage(f.sozinho||(f.foco==='Júlio'?(['Helena','Júlio'].includes(c.foco)?'Dedé':c.foco):f.foco),'friend')
    if(opening){
      const info=lessons[n].identificacao
      showImage('identificacao','identificacao')

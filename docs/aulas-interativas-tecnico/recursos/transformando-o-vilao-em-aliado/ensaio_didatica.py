@@ -125,9 +125,6 @@ def publicar(ensaios, prod, fontes, put):
     objetos('E qual é a minha parte?',f1='tablet',f3='relogio')
     mostrar('Atividade que orienta, em poucas palavras',f1='carta-parou carta-dica')
     mostrar('Como isso cabe na minha casa?',f1='dedos dedo dica',f3='chegada carta-chegou')
-    jogo=next(c['falas'] for c in ensaios[4]['cenas'] if c['texto']=='Um jogo feito por você')
-    jogo[1]['painel']=['quadrodez']
-    jogo[2]['painel']=['sobrou']
     aplicar(ensaios,artes)
     artes['ambiente']=imagem('art/aulas/estudio/jantar-casa.svg')
     for n, aula in enumerate(ensaios,1):

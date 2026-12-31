@@ -4,189 +4,233 @@
 
 Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com Dedé e Debinha em flat 2D. Helena conduz a observação e explica o que mudou. Cada personagem fala com a própria voz. O texto integral guia a montagem. Grave por personagem, seguindo os turnos, as pausas e a câmera no [storyboard](producao-flat2d/aula-5.storyboard.md).
 
-## Parte 1. O que esse jogo pede dele?
+## Parte 1. Você pilota e eu leio o mapa
 
 **Clipe:** `video-a5-antes`
 
-**Na tela:** No "De longe, um jogo pode parecer só barulho e dedo correndo na tela.", [na edição: Dedé no sofá, visto de costas, com o celular. A câmera se aproxima da tela.] No "Um bom jogo é um problema pra resolver.", [na edição: Uma volta em quatro momentos, sem texto. O carro parte, corre, sai da pista e volta à largada.] No "E olha que coisa boa.", [na edição: O carro volta à largada várias vezes, cada uma por um caminho.] No "O Dedé vai correr numa pista nova.", [na edição: Menu fictício com o mapa da pista e dois pneus. Nenhum escolhido.] No "Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.", [na edição: Dedé mostra um pneu de cada vez.] No "Não faço ideia, filho. Como é que é essa pista?", [na edição: Júlio senta ao lado e olha o mapa na tela, sem tocar.] No "Tem muita curva, ó.", [na edição: Dedé passa o dedo pelo caminho da pista.] No "Antes mesmo de largar, o que o Dedé já tá precisando pensar?", [na edição: Manter o mapa e os dois pneus. Não indicar a escolha. Pausa de 4 s após a fala.] No "Vou com esse que segura. Se não der, eu troco.", [na edição: Dedé escolhe e larga. O carro chega à primeira curva.] No "Ele olhou a pista, comparou os dois pneus e escolheu pensando no que vinha pela frente.", [na edição: Mapa, pneus e escolha, nessa ordem.] No "Agora repara no que o jogo oferece.", [na edição: A mesma pista duas vezes, uma com cada pneu. Sem vencedor.] No "E essa é a parte que quase ninguém conta pra gente.", [na edição: Helena volta ao quadro. Quatro jogos fictícios ainda fechados.] No "Num quebra-cabeça, ele testa um caminho e volta quando não dá certo.", [na edição: Um jogo fictício por vez, na ordem da fala. Mostrar a ação da criança, sem pontuação.] No "E como é que você descobre o que o jogo do seu filho pede?", [na edição: Destacar a escolha do pneu, depois o resultado e a nova largada.] No "Se o carro faz a curva sozinho, o Dedé pode se divertir do mesmo jeito.", [na edição: Mesmo trajeto automático e manual. Sem classificar jogos.] No "Vamos usar as três perguntas num jogo de verdade?", [na edição: Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela do jogo. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.] No "O trem precisa sair com dois carimbos no vagão.", [na edição: Tela real do trem dos carimbos, com os dois espaços e as figuras.] No "Lua, estrela... Pronto, pode ir!", [na edição: Debinha monta a lua antes da estrela e testa.] No "Ué! Ficou trocado!", [na edição: Tela real. O vagão sai com a lua primeiro. O jogo mostra o modelo logo acima.] No "Então, vamos às perguntas.", [na edição: Tela real. Aproximar do vagão, depois do recado do jogo.] No "Agora sim! Estrela e lua!", [na edição: Debinha refaz a ordem. O vagão sai com a estrela e a lua.] No "E na rodada seguinte já sobra mais pra ela decidir.", [na edição: Tela real da rodada com três vagões vazios e a escolha de quantas vezes repetir.] No "Isso não quer dizer que você precisa trocar o jogo do seu filho.", [na edição: Júlio se senta ao lado de Dedé, sem pegar o controle.] No "Com um filho adolescente, que joga em equipe, deixa ele te explicar.", [na edição: Um jogo em equipe fictício, sem nome nem conversa visível. Manter Helena como narradora.] No "Então, guarda assim. Olhar um jogo é descobrir o que ele pede do seu filho.", [na edição: Rever a escolha do pneu e a ordem dos carimbos.] No "A sua parte é chegar perto e fazer as três perguntas.", [na edição: Júlio ao lado, com as mãos livres. Dedé joga.] No "E sabe como você percebe que o jogo é bom pra isso?", [na edição: Helena sorri. O dedo do filho espera sobre a tela.]
+**Na tela:** No "Na aula passada, a gente usou os três jeitos de ajudar com um vídeo.", [na edição: Dedé no sofá, visto de costas, com o tablet. A câmera se aproxima da tela.] No "De longe, um jogo parece só barulho e dedo correndo na tela.", [na edição: Uma volta em quatro momentos, sem texto. O carro parte, corre, sai da pista e volta à largada.] No "E olha que coisa boa.", [na edição: O carro volta à largada várias vezes, cada uma por um caminho.] No "Cada jeito de ajudar pede uma coisa diferente de você.", [na edição: Três cenas pequenas, uma por vez. Júlio no sofá com Dedé. Júlio de passagem. Júlio na mesa, escolhendo um jogo.] No "Vamos começar pelo primeiro, que é fazer junto.", [na edição: Ficar só na primeira cena. Júlio e Dedé dividem a mesma tela.] No "E, se der, escolham um jogo com um assunto de que ele gosta.", [na edição: O tablet mostra a tela inicial de um jogo de avião fictício.] No "Depois do jantar, o Júlio sentou no sofá com o Dedé.", [na edição: Júlio e Dedé lado a lado. O tablet na mão do Dedé. Mostrar o avião parado, a ilha ao longe e a barra de combustível.] No "Pai, eu piloto e você é meu copiloto!", [na edição: Dedé segura o tablet com as duas mãos.] No "Fechado! E o que é que o copiloto faz?", [na edição: Júlio se ajeita no sofá, animado, com as mãos livres.] No "Olha o mapa! Eu não consigo pilotar e olhar tudo.", [na edição: Dedé aponta com o queixo para o canto da tela, onde fica o mapa.] No "Olha o mapa que o Júlio tá vendo.", [na edição: O mapa em tela cheia, com os dois caminhos pontilhados. A chuva no caminho reto e o posto no caminho mais longo. Nenhum caminho destacado.] No "Se você fosse o copiloto, o que falaria pro Dedé?", [na edição: Manter o mapa com os dois caminhos. Não indicar a escolha. Pausa de 5 s após a fala.] No "Filho, tem uma chuva forte bem no caminho. E tem um posto naquela ilhazinha.", [na edição: Júlio aponta para o mapa, sem tocar na tela.] No "Quanto a gente tem de combustível?", [na edição: Dedé mantém os olhos no avião.] No "Só metade.", [na edição: Júlio olha a barra no canto da tela.] No "Então vamos dar a volta e parar no posto!", [na edição: O avião vira para o caminho mais longo. O caminho escolhido ganha cor no mapa.] No "Chegamos! Olha a ilha, pai!", [na edição: O avião pousa na ilha. Os dois comemoram.] No "Repara na parte de cada um.", [na edição: As três informações aparecem uma por vez ao lado do caminho escolhido.] No "Juntar as informações, pensar no que vem pela frente e decidir.", [na edição: O mapa do jogo dá lugar a uma semana com a prova e o treino marcados. Sem números legíveis.] No "E o jogo fez a parte dele.", [na edição: O avião volta ao ponto de partida. Os dois caminhos aparecem outra vez.] No "Agora imagina o Júlio falando Vira pra lá!", [na edição: O mesmo voo, agora com o adulto apontando cada movimento. O filho olha para o adulto, e não para o mapa.] No "O bom copiloto conta o que tá vendo.", [na edição: Voltar ao mapa com os dois caminhos. A mão que decide é a do filho.] No "Na sua casa, dá pra fazer assim.", [na edição: O filho mostra o jogo. O adulto escuta, sem pegar o aparelho.] No "Depois, escolhe uma parte pequena pra você.", [na edição: Três exemplos rápidos, um por vez. O mapa, os pontos e uma peça de montar.] No "E, quando vocês travarem, devolve a decisão.", [na edição: O adulto tira a mão da tela e olha para o filho.] No "E se você não gosta de jogar?", [na edição: O mesmo sofá e a mesma partida. Júlio com uma caneca na mão, virado para a tela.] No "Por que você não foi reto?", [na edição: Júlio aponta o caminho mais curto no mapa.] No "Porque tem chuva ali, pai. Ela empurra o avião.", [na edição: Dedé mostra a chuva sem parar de pilotar.] No "Ah, eu nem tinha visto! E o combustível dá pra essa volta toda?", [na edição: Júlio se aproxima para ver melhor.] No "Dá, porque eu vou parar no posto!", [na edição: O avião segue para a ilhazinha do posto.] No "Percebeu? O Júlio não encostou no jogo.", [na edição: Rever as duas perguntas e as duas respostas sobre o mapa.] No "Três perguntas servem pra qualquer jogo.", [na edição: Uma pergunta por vez, cada uma sobre um momento parado do jogo.] No "Com um filho adolescente, pede pra ele te ensinar o jogo preferido dele.", [na edição: Um filho mais velho mostra um controle ao adulto. Jogo fictício, sem nome. Manter Helena como narradora.] No "Então, guarda assim. Fazer junto num jogo é ficar ali com seu filho, como parceiro dele.", [na edição: Rever Júlio e Dedé no sofá, com o mapa entre os dois.] No "A sua parte é cuidar de um pedaço do jogo ou, se preferir só olhar, perguntar sobre as escolhas.", [na edição: Júlio lê o mapa. Dedé pilota.] No "E sabe como você percebe que deu certo?", [na edição: Helena sorri. O lugar vazio ao lado do Dedé.]
 
 **Fala para ElevenLabs:**
 ```text
-[warmly] De longe, um jogo pode parecer só barulho e dedo correndo na tela. Hoje a gente vai chegar mais perto. E você não precisa saber jogar.
+[warmly] Na aula passada, a gente usou os três jeitos de ajudar com um vídeo. Hoje é a vez dos jogos. E você não precisa saber jogar.
 
-[confident, clear, unhurried voice] Um bom jogo é um problema pra resolver. Ele dá um desafio, deixa seu filho tentar, mostra o que aconteceu e deixa tentar de novo. Desafio, tentativa, resultado. E começa outra vez.
+[confident, clear, unhurried voice] De longe, um jogo parece só barulho e dedo correndo na tela. De perto, ele é um problema pra resolver. Dá um desafio, deixa seu filho tentar, mostra o que aconteceu e deixa tentar de novo.
 
-[pleased, lively voice] E olha que coisa boa. Se ele errar dez vezes seguidas, ninguém dá bronca e nada se estraga. É só começar de novo. Na tela, errar custa pouco. Por isso ela é um lugar tão bom pra praticar.
+[pleased, lively voice] E olha que coisa boa. Se ele errar dez vezes seguidas, ninguém dá bronca e nada se estraga. É só começar outra vez. Por isso o jogo é um lugar tão bom pra treinar.
 
-[interested, animated voice] O Dedé vai correr numa pista nova. Antes da largada, o jogo deixa escolher o pneu.
+[interested, animated voice] Cada jeito de ajudar pede uma coisa diferente de você. O primeiro é o que pede mais, porque você fica ali com ele. O segundo pede um minutinho. E o terceiro quase não pede nada na hora, porque a sua parte vem antes.
 
-[thoughtful] Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.
+[confident, clear, unhurried voice] Vamos começar pelo primeiro, que é fazer junto. Num jogo, isso quer dizer entrar na partida. Você cuida de uma parte, seu filho cuida de outra, e quem decide é ele.
 
-[curious] Não faço ideia, filho. Como é que é essa pista?
+[warmly] E, se der, escolham um jogo com um assunto de que ele gosta. O Dedé, você já sabe, adora avião.
 
-[thoughtful] Tem muita curva, ó.
+[interested, animated voice] Depois do jantar, o Júlio sentou no sofá com o Dedé. No jogo, eles precisam levar uma encomenda até a ilha antes que o combustível acabe.
 
-[curious] Antes mesmo de largar, o que o Dedé já tá precisando pensar? [short pause]
+[thoughtful] Pai, eu piloto e você é meu copiloto!
 
-[thoughtful] Vou com esse que segura. Se não der, eu troco.
+[curious] Fechado! E o que é que o copiloto faz?
 
-[warmly] Ele olhou a pista, comparou os dois pneus e escolheu pensando no que vinha pela frente. Isso é planejamento. E a pergunta que ajudou, Como é que é essa pista?, veio do pai, que nem sabe jogar.
+[thoughtful] Olha o mapa! Eu não consigo pilotar e olhar tudo.
 
-[pleased, lively voice] Agora repara no que o jogo oferece. Se a ideia não funcionar, o Dedé volta, troca o pneu e corre na mesma pista de novo. Num instante ele descobre se pensou direito.
+[interested, animated voice] Olha o mapa que o Júlio tá vendo. Dá pra ir reto, só que tem uma chuva forte no meio do caminho. Ou dá pra dar a volta. É mais longe, e tem um posto de combustível numa ilhazinha.
 
-[interested, animated voice] E essa é a parte que quase ninguém conta pra gente. O que o seu filho exercita enquanto joga? Depende muito do jogo.
+[curious] Se você fosse o copiloto, o que falaria pro Dedé? [short pause]
 
-[warmly] Num quebra-cabeça, ele testa um caminho e volta quando não dá certo. Num jogo de construção, imagina o que quer e planeja o que fazer primeiro. Numa corrida, precisa decidir rápido e segurar o dedo na hora certa. Num jogo em equipe, tem que combinar com os outros e esperar a vez.
+[warmly] Filho, tem uma chuva forte bem no caminho. E tem um posto naquela ilhazinha.
 
-[confident, clear, unhurried voice] E como é que você descobre o que o jogo do seu filho pede? Senta do lado, olha uma rodada e pensa em três perguntas. O que ele decide? Dá pra ver o que aconteceu por causa dessa decisão? E dá pra tentar de outro jeito?
+[curious] Quanto a gente tem de combustível?
 
-[interested, animated voice] Se o carro faz a curva sozinho, o Dedé pode se divertir do mesmo jeito. E tudo bem, ele também joga pra se divertir. Mas, se a ideia é exercitar a decisão, tem que sobrar alguma coisa pra ele decidir.
+[warmly] Só metade.
 
-[engaging, energetic, conversational voice] Vamos usar as três perguntas num jogo de verdade? Esse aqui.
+[thoughtful] Então vamos dar a volta e parar no posto!
 
-[interested, animated voice] O trem precisa sair com dois carimbos no vagão. Primeiro a estrela, depois a lua. A Debinha monta a ordem e aperta em Testar.
+[thoughtful] Chegamos! Olha a ilha, pai!
 
-[excited] Lua, estrela... Pronto, pode ir!
+[confident, clear, unhurried voice] Repara na parte de cada um. O Júlio contou o que tava no mapa. O Dedé juntou a chuva, o posto e o combustível, e escolheu o caminho.
 
-[excited] Ué! Ficou trocado!
+[warmly] Juntar as informações, pensar no que vem pela frente e decidir. Isso é planejamento. É o que ele vai precisar quando tiver prova na sexta e treino na quinta, e tiver que resolver em que dia estuda.
 
-[confident, clear, unhurried voice] Então, vamos às perguntas. O que ela decide? Por enquanto, pouca coisa, porque o jogo já disse a ordem. Dá pra ver o que aconteceu? Dá. O jogo põe os carimbos dela no vagão e diz que o par começou pela lua. E dá pra tentar de outro jeito? É só trocar.
+[interested, animated voice] E o jogo fez a parte dele. Se o plano não desse certo, eles voltavam pro começo e testavam o outro caminho na mesma hora.
 
-[excited] Agora sim! Estrela e lua!
+[thoughtful] Agora imagina o Júlio falando Vira pra lá! Sobe! Agora desce! Eles também iam chegar na ilha. Só que aí quem pilotava era o pai. O Dedé só apertava os botões.
 
-[pleased, lively voice] E na rodada seguinte já sobra mais pra ela decidir. São três vagões. Em vez de carimbar um por um, ela monta um grupo e escolhe quantas vezes ele vai se repetir. O jogo vai crescendo junto com ela.
+[confident, clear, unhurried voice] O bom copiloto conta o que tá vendo. Quem escolhe o caminho é o piloto.
 
-[warmly] Isso não quer dizer que você precisa trocar o jogo do seu filho. Começa pelo que ele já adora. Senta do lado uma vez e tenta responder àquelas três perguntas. Você vai olhar pra essa partida com outros olhos.
+[interested, animated voice] Na sua casa, dá pra fazer assim. Primeiro, deixa ele te ensinar. Como é que joga isso? Só de explicar as regras, ele já organiza as ideias.
 
-[interested, animated voice] Com um filho adolescente, que joga em equipe, deixa ele te explicar. Como é que vocês resolvem quem vai pra onde? Pra te responder, ele vai precisar pensar em quem fez o quê, no que deu certo e no que dá pra combinar melhor na próxima.
+[interested, animated voice] Depois, escolhe uma parte pequena pra você. Pode ser olhar o mapa, contar os pontos ou procurar uma peça. O resto fica com ele.
 
-[pleased, lively voice] Então, guarda assim. Olhar um jogo é descobrir o que ele pede do seu filho.
+[interested, animated voice] E, quando vocês travarem, devolve a decisão. E agora, piloto, o que a gente faz? Uma partida já tá ótimo.
 
-[confident, clear, unhurried voice] A sua parte é chegar perto e fazer as três perguntas. A parte dele é decidir, ver no que deu e tentar de novo.
+[warmly] E se você não gosta de jogar? Tudo bem, muita gente não gosta. Então senta do lado, observa e vai perguntando sobre as decisões que ele toma. Imagina aquela mesma partida, só que com o Júlio olhando.
 
-[warmly] E sabe como você percebe que o jogo é bom pra isso? Quando ele para um segundo antes de jogar, pensando no que vai fazer.
+[curious] Por que você não foi reto?
+
+[thoughtful] Porque tem chuva ali, pai. Ela empurra o avião.
+
+[curious] Ah, eu nem tinha visto! E o combustível dá pra essa volta toda?
+
+[thoughtful] Dá, porque eu vou parar no posto!
+
+[confident, clear, unhurried voice] Percebeu? O Júlio não encostou no jogo. Mesmo assim, ele fez junto, porque ficou ali e quis entender. E, pra responder, o Dedé precisou pensar no motivo de cada escolha.
+
+[interested, animated voice] Três perguntas servem pra qualquer jogo. Por que você foi por ali? O que você acha que vai acontecer agora? O que você faria diferente? Só escolhe uma hora calma. No meio da parte difícil, ele não consegue jogar e responder.
+
+[warmly] Com um filho adolescente, pede pra ele te ensinar o jogo preferido dele. Você vai perder feio, e ele vai adorar. Pra te ensinar, ele precisa escolher por onde começar, explicar e ter paciência com quem ainda não sabe.
+
+[pleased, lively voice] Então, guarda assim. Fazer junto num jogo é ficar ali com seu filho, como parceiro dele.
+
+[confident, clear, unhurried voice] A sua parte é cuidar de um pedaço do jogo ou, se preferir só olhar, perguntar sobre as escolhas. A parte dele é decidir e ver no que deu.
+
+[warmly] E sabe como você percebe que deu certo? Quando ele guarda o seu lugar no sofá e fala Vem, copiloto!
 ```
 
-## Parte 2. O que mudou de uma tentativa pra outra?
+## Parte 2. Repara na placa azul
 
 **Clipe:** `video-a5-rodada`
 
-**Na tela:** No "Acompanhar um jogo não é jogar no lugar dele.", [na edição: Duas tentativas lado a lado. Uma igual à anterior, outra com uma mudança pequena.] No "Se ele faz tudo igual e espera um resultado diferente, tá só insistindo.", [na edição: Helena passa a vez para a sala.] No "Em outra tarde, o Dedé abriu uma pista diferente.", [na edição: Mesma geometria da prática, diferente da aula 3. Júlio segura a vontade de interromper, sem mover a boca.] No "Ah, não! Pai, agora não fala!", [na edição: Dedé tenta outra vez. O pai respeita e espera o carro parar.] No "O Júlio espera o carro parar.", [na edição: Aguardar a tela de fim da tentativa. Nenhum conselho durante a corrida.] No "Quer que eu fique aqui quietinho ou quer uma dica?", [na edição: Júlio se senta ao lado. As mãos dele estão livres.] No "Fica aí. Quero te mostrar uma coisa.", [na edição: Dedé espera a bandeira.] No "Vamos rever a primeira tentativa e comparar com a segunda, que ele vai fazer agora.", [na edição: Retomar a primeira saída e mostrar a segunda. Usar a mesma placa azul. Não realçar o dedo ainda.] No "O que você vai olhar pra descobrir se ele tentou de outro jeito?", [na edição: Congelar na largada. Não apontar os dedos. Pausa de 4 s após a fala.] No "Na primeira vez, ele soltou o acelerador depois da placa.", [na edição: Mesma pista e mesmo carro em dois quadros. Dedo solta em pontos diferentes. Marcar os dois locais de saída.] No "Ó, dessa vez você passou daquele pedaço!", [na edição: Pai comenta o que percebeu.] No "É! Se eu soltar um pouquinho antes ainda, acho que dá.", [na edição: Dedé volta à largada.] No "Pra quem olha de longe, o Dedé perdeu duas vezes.", [na edição: Rever as duas tentativas, sem terceira vitória. Destacar só a mudança no instante de soltar.] No "Lembra da flexibilidade cognitiva?", [na edição: Alternar a curva e uma linha de conta sem números legíveis. Não prometer transferência automática.] No "E o Júlio nem sabe jogar esse jogo.", [na edição: Pai e filho lado a lado. O controle continua com Dedé.] No "Agora, tem uma hora em que a mão da gente coça.", [na edição: Mão do adulto se aproxima do controle e para no ar.] No "E falar no meio da corrida também atrapalha.", [na edição: Dedé tenta a curva enquanto o pai segura a fala.] No "Então, faz assim. Primeiro, espera a rodada acabar.", [na edição: A sequência acontece entre duas largadas. O controle continua com o filho.] No "Se ele quiser a dica, mostra onde olhar, sem dizer o que fazer.", [na edição: Alternativa no intervalo entre rodadas. Placa azul fixa. A mão que decide é a do filho.] No "E tem jogo que guarda a volta anterior e mostra as duas juntas.", [na edição: Rever as duas chegadas em linhas separadas como exemplo de recurso. Não sugerir vitória ou classificação.] No "E se ele já estiver chorando de raiva?", [na edição: Helena fala com o responsável, em hipótese. A corrida está pausada. Evitar atribuir choro à tentativa anterior.] No "E tem dia em que ele já tava chateado antes de jogar.", [na edição: Mochila da escola de Dedé junto à porta. Tela desligada. Mostrar uma tarde diferente antes da fala do filho.] No "Pai, posso jogar? Hoje nem me escolheram pro time.", [na edição: Dedé encosta a mochila no sofá e senta sem o controle.] No "Poxa, filho. Quer me contar como foi? Posso ficar aqui com você.", [na edição: Júlio se senta ao lado. Aceitar o silêncio. Sem aparelho na mão.] No "Pode ser que ele prefira ficar quieto.", [na edição: Manter a mesma mochila. Pai e filho juntos sem tela. Deixar a expressão do menino natural.] No "Com um filho mais velho, que travou numa fase difícil, a pergunta pode ser Qual foi a sua ideia dessa vez?", [na edição: Fase fictícia parada. Um filho mais velho gesticula. Manter Helena como narradora.] No "Então, guarda assim. Acompanhar um jogo é reparar no que seu filho mudou e contar isso pra ele.", [na edição: Rever as duas tentativas com a placa azul.] No "A sua parte é esperar a rodada acabar e falar do que você viu.", [na edição: Júlio espera. Dedé volta à largada.] No "E sabe como você percebe que deu certo?", [na edição: Helena sorri. O carro de volta à largada.]
+**Na tela:** No "O segundo jeito é dar uma pista e esperar.", [na edição: Júlio passa pela sala com um cesto de roupa. Dedé joga no sofá.] No "Você para, olha uma rodada, deixa uma pista e volta pro que tava fazendo.", [na edição: Quatro momentos na ordem da fala. O adulto sai de cena antes de o filho resolver.] No "E nem precisa ter avião nem dinossauro.", [na edição: A tela de um jogo de corrida fictício. O carro na largada.] No "Ah, não! De novo nessa curva!", [na edição: Só o Dedé em cena. O carro sai da pista logo no começo da curva. Mesma geometria da prática.] No "É a terceira vez que o Dedé sai da pista no mesmo lugar.", [na edição: Júlio em pé, com o cesto, atrás do sofá. Boca fechada.] No "Ele olha uma rodada inteira, sem falar nada.", [na edição: Aproximar da pista. A placa azul e, depois dela, o ponto em que o dedo solta.] No "Que pista você daria, sem contar como se passa a curva?", [na edição: Congelar com o carro fora da pista. Não mostrar outro ponto de soltar. Pausa de 4 s após a fala.] No "O Júlio espera o carro parar.", [na edição: O carro parado fora da pista. Nenhum conselho durante a corrida.] No "Filho, repara na placa azul. Onde você tá quando solta o botão?", [na edição: Júlio aponta de longe para a placa, sem tocar no aparelho.] No "E lá se foi o Júlio, guardar a roupa.", [na edição: Júlio sai de cena com o cesto. Dedé continua na sala.] No "Placa azul... Ih, eu solto depois dela! E se eu soltar antes?", [na edição: Só o Dedé em cena. Ele olha a placa e volta à largada.] No "Na primeira vez, ele soltou depois da placa.", [na edição: Só o Dedé em cena. Mesma pista e mesmo carro em dois quadros. O dedo solta em pontos diferentes. Marcar os dois locais de saída.] No "Opa! Passei daquele pedaço! Vou tentar de novo!", [na edição: Só o Dedé em cena. Ele volta à largada, animado.] No "Pai, passei da curva! Era a placa mesmo!", [na edição: Dedé aparece na porta do quarto. O carro completou a curva na tela. Não destacar o ponto em que ele soltou.] No "Boa, filho! E como é que você descobriu?", [na edição: Júlio para de dobrar a roupa e olha para o filho.] No "Fui mudando uma coisa de cada vez, até dar!", [na edição: Dedé mostra com o dedo o lugar da placa.] No "Olha o que o Júlio fez.", [na edição: Rever a placa azul e a saída do Júlio.] No "O resto foi com o Dedé.", [na edição: Alternar a curva e uma linha de conta sem números legíveis. Não prometer transferência automática.] No "E a tela fez a parte dela.", [na edição: A mesma pista três vezes, com o carro indo cada vez mais longe.] No "Agora, tem uma hora em que a mão da gente coça.", [na edição: Mão do adulto se aproxima do aparelho e para no ar.] No "E falar no meio da corrida também atrapalha.", [na edição: Dedé tenta a curva enquanto o pai segura a fala.] No "Mas, Helena, eu não entendo nada de jogo.", [na edição: Júlio olha para a tela da Debinha com cara de quem não entende nada.] No "Ai, caí de novo! Meu dinossauro não passa daqui!", [na edição: Jogo fictício. O dinossauro pula longe da beirada e cai no buraco.] No "Filha, eu não entendo nada desse jogo. O que acontece bem antes de você cair?", [na edição: Júlio aponta o buraco, curioso. Não mostra a hora de pular.] No "Eu pulo... Ih! Eu tô pulando muito cedo!", [na edição: Debinha volta e olha o lugar em que o dinossauro sai do chão.] No "O Júlio continuou sem saber jogar.", [na edição: O dinossauro pula da beirada e chega ao outro lado.] No "Dá pra fazer isso com o jogo do seu filho.", [na edição: A curva e o buraco, um por vez. Marcar só o lugar em que cada um perdeu.] No "Depois, espera a rodada acabar e faz uma pergunta.", [na edição: Três perguntas, uma por vez, com o jogo parado.] No "E aí volta pro que você tava fazendo.", [na edição: O adulto sai. Em outro momento, o filho conta com gestos.] No "E, se você é bom de jogo, o seu desafio é outro.", [na edição: O adulto segura a mão e aponta só a placa.] No "E se ele já estiver chorando de raiva?", [na edição: Helena fala com o responsável, em hipótese. A corrida está pausada.] No "Com um filho adolescente, que travou numa fase difícil, a pergunta pode ser Qual foi a sua ideia dessa vez?", [na edição: Fase fictícia parada. Um filho mais velho gesticula. Manter Helena como narradora.] No "Então, guarda assim. Dar uma pista no jogo é esperar a rodada acabar, mostrar onde olhar e deixar com ele.", [na edição: Rever a placa azul e o pulo do dinossauro.] No "A sua parte é olhar uma rodada, fazer uma pergunta e depois querer saber.", [na edição: Júlio sai com o cesto. Dedé volta à largada.] No "E sabe como você percebe que deu certo?", [na edição: Helena sorri. O carro de volta à largada.]
 
 **Fala para ElevenLabs:**
 ```text
-[confident, clear, unhurried voice] Acompanhar um jogo não é jogar no lugar dele. É prestar atenção no que ele muda de uma tentativa pra outra. Porque é na mudança que aparece o pensamento.
+[warmly] O segundo jeito é dar uma pista e esperar. No jogo, ele serve quando seu filho travou numa parte e você não pode sentar com ele. Você tá guardando a roupa, lavando a louça, atendendo alguém.
 
-[interested, animated voice] Se ele faz tudo igual e espera um resultado diferente, tá só insistindo. Se ele muda uma coisa e vai ver o que acontece, tá pensando. Vamos ver isso numa curva bem chata.
+[interested, animated voice] Você para, olha uma rodada, deixa uma pista e volta pro que tava fazendo. Depois, ele te conta como resolveu.
 
-[engaging, energetic, conversational voice] Em outra tarde, o Dedé abriu uma pista diferente. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
+[confident, clear, unhurried voice] E nem precisa ter avião nem dinossauro. Às vezes, o que seu filho adora é o próprio jogo. Olha o Dedé com a corrida dele.
 
-[thoughtful] Ah, não! Pai, agora não fala!
+[thoughtful] Ah, não! De novo nessa curva!
 
-[interested, animated voice] O Júlio espera o carro parar. Só depois é que ele pergunta.
+[interested, animated voice] É a terceira vez que o Dedé sai da pista no mesmo lugar. O Júlio vem passando com o cesto de roupa e para um pouquinho atrás do sofá.
 
-[curious] Quer que eu fique aqui quietinho ou quer uma dica?
+[interested, animated voice] Ele olha uma rodada inteira, sem falar nada. E repara numa coisa. Tem uma placa azul antes da curva, e o Dedé só solta o botão depois dela.
 
-[thoughtful] Fica aí. Quero te mostrar uma coisa.
+[curious] Que pista você daria, sem contar como se passa a curva? [short pause]
 
-[interested, animated voice] Vamos rever a primeira tentativa e comparar com a segunda, que ele vai fazer agora. Repara na placa azul, antes da curva.
+[interested, animated voice] O Júlio espera o carro parar. Só aí ele fala.
 
-[curious] O que você vai olhar pra descobrir se ele tentou de outro jeito? [short pause]
+[curious] Filho, repara na placa azul. Onde você tá quando solta o botão?
 
-[pleased, lively voice] Na primeira vez, ele soltou o acelerador depois da placa. Agora, soltou um pouquinho antes dela. O carro ainda saiu da pista, só que bem mais adiante.
+[engaging, energetic, conversational voice] E lá se foi o Júlio, guardar a roupa.
 
-[warmly] Ó, dessa vez você passou daquele pedaço!
+[curious] Placa azul... Ih, eu solto depois dela! E se eu soltar antes?
 
-[thoughtful] É! Se eu soltar um pouquinho antes ainda, acho que dá.
+[pleased, lively voice] Na primeira vez, ele soltou depois da placa. Agora, soltou um pouquinho antes. O carro ainda saiu da pista, só que bem mais adiante.
 
-[warmly] Pra quem olha de longe, o Dedé perdeu duas vezes. O Júlio viu outra coisa. O filho mudou de estratégia. Percebeu que daquele jeito não dava, mexeu numa coisa só e foi conferir.
+[thoughtful] Opa! Passei daquele pedaço! Vou tentar de novo!
 
-[confident, clear, unhurried voice] Lembra da flexibilidade cognitiva? É ela que tá aí. Junto com a persistência de tentar de novo. É o que ele vai precisar quando a conta não bater. Voltar, achar onde foi e tentar de outro jeito, em vez de largar o lápis.
+[thoughtful] Pai, passei da curva! Era a placa mesmo!
 
-[pleased, lively voice] E o Júlio nem sabe jogar esse jogo. Ele só contou o que viu. Você passou daquele pedaço. Pro Dedé, isso quer dizer que alguém percebeu o esforço dele, mesmo sem vitória.
+[curious] Boa, filho! E como é que você descobriu?
+
+[thoughtful] Fui mudando uma coisa de cada vez, até dar!
+
+[confident, clear, unhurried voice] Olha o que o Júlio fez. Ele mostrou onde olhar e foi embora. Se tivesse falado Solta antes da placa, aí já era a resposta.
+
+[warmly] O resto foi com o Dedé. Ele percebeu o que tava fazendo, mudou uma coisa só e foi conferir. Lembra da flexibilidade? É ela de novo. É o que ele vai precisar quando a conta não bater. Voltar, achar onde foi e tentar de outro jeito, em vez de largar o lápis.
+
+[interested, animated voice] E a tela fez a parte dela. Deixou o Dedé fazer a mesma curva outra vez, igualzinha, quantas vezes ele quisesse.
 
 [thoughtful] Agora, tem uma hora em que a mão da gente coça. Me dá aqui que eu passo essa parte pra você. É carinho, eu sei. Só que aí a curva fica pra trás e ele continua sem saber como passa.
 
-[confident, clear, unhurried voice] E falar no meio da corrida também atrapalha. Ele precisa ouvir você, olhar a pista e decidir, tudo ao mesmo tempo. Uma dica boa na hora errada vira bronca.
+[confident, clear, unhurried voice] E falar no meio da corrida também atrapalha. Ele precisa ouvir você, olhar a pista e decidir, tudo ao mesmo tempo. Por isso o Júlio esperou o carro parar.
 
-[interested, animated voice] Então, faz assim. Primeiro, espera a rodada acabar. Depois, conta uma coisa que você viu mudar. Dessa vez você foi mais longe. E pergunta do que ele precisa. Quer companhia ou quer uma dica?
+[warmly] Mas, Helena, eu não entendo nada de jogo. Como é que eu vou dar uma pista? Você não precisa entender. A sua pista pode ser uma pergunta. Olha o Júlio com um jogo que ele nunca viu na vida.
 
-[interested, animated voice] Se ele quiser a dica, mostra onde olhar, sem dizer o que fazer. Filho, repara na placa azul. Onde você tava quando soltou o botão? E espera. Ele usa a placa pra decidir se solta antes ou depois.
+[excited] Ai, caí de novo! Meu dinossauro não passa daqui!
 
-[warmly] E tem jogo que guarda a volta anterior e mostra as duas juntas. Aí quem dá a dica é o próprio jogo. Percebe? Nessa mesma curva cabem os três jeitos. Fazer junto, com você de olho na placa e ele no controle. Dar uma pista. Ou deixar o jogo mostrar.
+[curious] Filha, eu não entendo nada desse jogo. O que acontece bem antes de você cair?
 
-[thoughtful] E se ele já estiver chorando de raiva? Aí eu guardaria a dica pra depois. Poxa, filho. Você queria muito conseguir, né? Vem cá. Ele não vai conseguir ouvir sobre placa nenhuma agora. Primeiro se acalma, com você ali.
+[excited] Eu pulo... Ih! Eu tô pulando muito cedo!
 
-[warmly] E tem dia em que ele já tava chateado antes de jogar. Imagina que o Dedé chega da escola, larga a mochila e pede o celular.
+[warmly] O Júlio continuou sem saber jogar. E a pista funcionou, porque a pergunta fez a Debinha olhar pro próprio pulo.
 
-[thoughtful] Pai, posso jogar? Hoje nem me escolheram pro time.
+[interested, animated voice] Dá pra fazer isso com o jogo do seu filho. Primeiro, olha uma rodada inteira e repara só numa coisa. Onde é que ele perde? Isso qualquer pessoa consegue ver.
 
-[warmly] Poxa, filho. Quer me contar como foi? Posso ficar aqui com você.
+[interested, animated voice] Depois, espera a rodada acabar e faz uma pergunta. O que acontece bem antes de você perder? O que você ainda não testou aí? O que você fez de diferente dessa vez? Uma só já basta.
 
-[confident, clear, unhurried voice] Pode ser que ele prefira ficar quieto. Dá pra ficar do lado dele assim mesmo. Viu como mudou a nossa ajuda? Na pista, a dica podia esperar. Aqui, antes de decidir sobre o jogo, eu queria que ele soubesse que pode contar comigo.
+[interested, animated voice] E aí volta pro que você tava fazendo. Mais tarde, você pergunta E aí, como é que você passou? Se ele ainda não passou, tudo bem. Ele te conta o que já tentou, e isso também ajuda a pensar.
 
-[interested, animated voice] Com um filho mais velho, que travou numa fase difícil, a pergunta pode ser Qual foi a sua ideia dessa vez? Ele te conta o que tentou e, enquanto conta, muitas vezes já enxerga o que falta.
+[confident, clear, unhurried voice] E, se você é bom de jogo, o seu desafio é outro. Segurar a resposta e mostrar só onde olhar.
 
-[pleased, lively voice] Então, guarda assim. Acompanhar um jogo é reparar no que seu filho mudou e contar isso pra ele.
+[thoughtful] E se ele já estiver chorando de raiva? Aí guarda a pista pra depois. Poxa, filho. Você queria muito conseguir, né? Vem cá. Ele não vai ouvir pergunta nenhuma agora. Primeiro se acalma, com você ali.
 
-[confident, clear, unhurried voice] A sua parte é esperar a rodada acabar e falar do que você viu. A parte dele é decidir o que muda na próxima.
+[warmly] Com um filho adolescente, que travou numa fase difícil, a pergunta pode ser Qual foi a sua ideia dessa vez? Enquanto ele explica o que tentou, muitas vezes já enxerga o que falta.
+
+[pleased, lively voice] Então, guarda assim. Dar uma pista no jogo é esperar a rodada acabar, mostrar onde olhar e deixar com ele.
+
+[confident, clear, unhurried voice] A sua parte é olhar uma rodada, fazer uma pergunta e depois querer saber. A parte dele é descobrir o que mudar.
 
 [warmly] E sabe como você percebe que deu certo? Quando ele erra e, em vez de largar tudo, fala Já sei o que eu vou fazer!
 ```
 
-## Parte 3. Quando o jogo vira assunto
+## Parte 3. Um jogo que já ajuda
 
 **Clipe:** `video-a5-vinculo`
 
-**Na tela:** No "Um jogo é mais do que uma tela com fases.", [na edição: Um jogo com amigos, sem nomes nem conversa visível.] No "Você quer ficar sabendo do que acontece nesse lugar.", [na edição: Helena em quadro, em tom calmo.] No "É outro jogo, desses em que dá pra conversar com gente que ele não conhece.", [na edição: Transição explícita. Não associar a mensagem à partida individual. Mostrar um balão fictício sem identificação.] No "Pai, um cara lá pediu meu número. Falou que vai me dar uma coisa.", [na edição: Dedé chama Júlio fora da partida. Nenhum contato real.] No "Imagina que o seu filho teve coragem de te contar isso.", [na edição: Júlio abaixa o celular que estava usando e olha o filho.] No "Qual seria a primeira coisa que você diria?", [na edição: Sem resposta na imagem. Pausa de 5 s após a fala.] No "Ainda bem que você me contou. Não manda nada. Vamos olhar isso juntos.", [na edição: Pai se aproxima, sem repreender. Nenhuma resposta ao estranho.] No "Primeiro, o Júlio agradeceu.", [na edição: Apontar sequência segura, um passo por vez. O adulto conduz o encaminhamento.] No "E se ele já respondeu, já mandou alguma coisa ou tá sendo ameaçado?", [na edição: Mostrar os números 190 e 100, um de cada vez.] No "E essa proteção começa antes.", [na edição: Mostrar um cuidado por vez no aparelho do adulto. Não simular menus de marcas.] No "Agora, por que será que o Dedé contou?", [na edição: Helena volta ao quadro, sem mostrar o contato suspeito outra vez.] No "Tem uma coisa que eu vivi com o meu filho, o André, que é o nosso Dedé.", [na edição: Relato pessoal da Helena em quadro. Não sugerir resultado universal.] No "Dá pra começar hoje, em três passos.", [na edição: Três momentos em dois dias. O adulto lembra do detalhe.] No "Pra te responder, ele precisa lembrar do que aconteceu, pôr em ordem e explicar pra quem não tava jogando.", [na edição: O filho conta com gestos. O adulto escuta.] No "E dá até pra colocar o assunto que ele adora dentro de um jogo que você monta, sem precisar saber programar.", [na edição: Apresentar a caixa de jogo como uma possibilidade, sem obrigação.] No "Imagina uma criança que adora o céu e tá aprendendo a completar dez.", [na edição: Duas fileiras de cinco espaços. Preencher sete com estrelas.] No "Se ela disser quatro, olha o que acontece.", [na edição: Quarta estrela fora do quadro. A mesma rodada continua sem perda de pontos.] No "E um jogo assim cresce junto com ela.", [na edição: As duas fileiras com o quadro à vista e depois só o número. Sem mostrar controles.] No "Então, guarda assim. Fazer do jogo um assunto é mostrar pro seu filho que ele pode te contar o que acontece ali.", [na edição: Rever o filho contando a partida e o filho contando da mensagem.] No "A sua parte é se interessar nos dias comuns e proteger nos dias difíceis.", [na edição: O pai escuta nas duas cenas.] No "E sabe como você percebe que deu certo?", [na edição: Helena em quadro, com calma.] No "Da próxima vez que ele estiver jogando, repara.", [na edição: Rever a curva, a placa e a dupla no sofá, uma cena por vez.] No "Você não precisa virar especialista em jogo nenhum.", [na edição: Helena fecha em plano limpo.] No "E quando a própria conversa acontece pela tela?", [na edição: Retomar o bolo e voltar a Helena. Encerrar no convite à prática.]
+**Na tela:** No "Agora, o terceiro jeito.", [na edição: Júlio trabalha na mesa. Dedé joga na sala, à vista dele.] No "Só que não é qualquer jogo.", [na edição: A placa azul do vídeo anterior se acende sozinha dentro do jogo.] No "Existem plataformas com jogos assim.", [na edição: Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela do jogo. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.] No "A Debinha adora carimbo.", [na edição: Tela real do trem dos carimbos, na rodada com três vagões vazios.] No "Estrela, lua, lua. Duas vezes! Vai, trenzinho!", [na edição: Tela real. O grupo montado, repetindo duas vezes. Debinha testa.] No "Ué! Sobrou um vagão vazio!", [na edição: Tela real. Dois vagões carimbados e o terceiro vazio.] No "Repara no que o jogo fez.", [na edição: Tela real. Aproximar do vagão vazio, depois do recado do jogo.] No "Vou ver a dica. Cada bolinha enche um vagão...", [na edição: Tela real com a dica aberta. As bolinhas são as que aparecem embaixo do número de voltas.] No "São três vagões! Então são três vezes!", [na edição: Tela real. Os três vagões carimbados.] No "O trem sai completinho.", [na edição: Tela real da rodada com quatro vagões.] No "Você viu o Júlio nessa história?", [na edição: Rever o vagão vazio e o trem completo. Ao fundo, Júlio trabalha na mesa.] No "E como é que você escolhe?", [na edição: Um jogo fictício por vez, na ordem da fala. Mostrar a ação da criança, sem pontuação.] No "Depois, joga uma rodada você mesmo.", [na edição: O adulto joga sozinho, à noite. Três destaques, um por vez.] No "E confere três cuidados de segurança.", [na edição: Mostrar um cuidado por vez no aparelho do adulto. Não simular menus de marcas.] No "Escolheu? Na primeira vez, joga junto, pra ele entender como funciona.", [na edição: Três momentos. Os dois juntos, o adulto por perto e o filho jogando sozinho.] No "Com um filho adolescente, escolhe com ele.", [na edição: Adulto e filho mais velho olham uma lista de jogos fictícios.] No "Daí em diante, a sua parte é acompanhar de longe.", [na edição: O filho joga na sala. O adulto passa, olha e segue.] No "E, no fim do dia ou no fim de semana, você puxa o assunto.", [na edição: Adulto e filho conversam no carro ou na mesa, sem aparelho.] No "Tem uma coisa que eu vivi com o meu filho, o André, que é o nosso Dedé.", [na edição: Relato pessoal da Helena em quadro. Não sugerir resultado universal.] No "E essa conversa também protege.", [na edição: Outro jogo, diferente dos anteriores. Um balão fictício, sem identificação.] No "Pai, um cara lá pediu meu número. Falou que vai me dar uma coisa.", [na edição: Dedé chama Júlio fora da partida. Nenhum contato real.] No "Qual seria a primeira coisa que você diria?", [na edição: Dedé olha para o pai. Sem resposta na imagem. Pausa de 5 s após a fala.] No "Ainda bem que você me contou. Não manda nada. Vamos olhar isso juntos.", [na edição: Pai se aproxima, sem repreender. Nenhuma resposta ao estranho.] No "Primeiro, o Júlio agradeceu.", [na edição: Apontar sequência segura, um passo por vez. O adulto conduz o encaminhamento.] No "E se ele já mandou alguma coisa ou tá sendo ameaçado?", [na edição: Mostrar os números 190 e 100, um de cada vez.] No "Então, guarda assim. Escolher um jogo que orienta é deixar a ajuda pronta dentro dele.", [na edição: Rever o vagão com o recado do jogo.] No "A sua parte é escolher bem, acompanhar de longe e depois querer saber.", [na edição: O adulto escolhe. O filho joga. Os dois conversam.] No "E sabe como você percebe que deu certo?", [na edição: Helena em quadro, com calma.] No "Agora olha os três jeitos juntos.", [na edição: O mapa do voo, a placa azul e o vagão, uma cena por vez.] No "O primeiro pede mais de você.", [na edição: As três cenas lado a lado, da que pede mais tempo à que pede menos.] No "E quando a própria conversa acontece pela tela?", [na edição: Retomar o bolo e voltar a Helena. Encerrar no convite à prática.]
 
 **Fala para ElevenLabs:**
 ```text
-[confident, clear, unhurried voice] Um jogo é mais do que uma tela com fases. Pra muita criança e muito adolescente, é um lugar. Ali ele encontra os amigos, ganha, perde, fica bravo e fica orgulhoso. E, às vezes, topa com gente que a gente não conhece.
+[warmly] Agora, o terceiro jeito. Ele é pra aquele dia em que você não pode sentar nem passar ali pra olhar. Aí, quem ajuda é o próprio jogo.
 
-[warmly] Você quer ficar sabendo do que acontece nesse lugar. Das coisas boas e das ruins. E tem um jeito de isso acontecer. É ele querer te contar. Vamos começar pelo dia mais difícil.
+[confident, clear, unhurried voice] Só que não é qualquer jogo. Tem jogo que é só pra se divertir, e tá tudo certo. Pra essa hora, você procura um que orienta. Ele dá o desafio, mostra o que aconteceu e deixa a criança descobrir o que mudar. É como se a pista já viesse dentro dele.
 
-[interested, animated voice] É outro jogo, desses em que dá pra conversar com gente que ele não conhece. O Dedé vem procurar o pai.
+[engaging, energetic, conversational voice] Existem plataformas com jogos assim. Olha esse aqui.
+
+[interested, animated voice] A Debinha adora carimbo. Nesse jogo, cada vagão do trem leva uma estrela e duas luas. Em vez de carimbar um por um, ela monta o grupo e escolhe quantas vezes ele vai se repetir.
+
+[excited] Estrela, lua, lua. Duas vezes! Vai, trenzinho!
+
+[excited] Ué! Sobrou um vagão vazio!
+
+[confident, clear, unhurried voice] Repara no que o jogo fez. Ele carimbou o que ela pediu e deixou o vagão vazio ali, na frente dela. E perguntou Quantas voltas enchem todos? Não falou o número.
+
+[excited] Vou ver a dica. Cada bolinha enche um vagão...
+
+[excited] São três vagões! Então são três vezes!
+
+[pleased, lively voice] O trem sai completinho. E a rodada seguinte já pede mais. São quatro vagões, e o último é diferente. O jogo vai crescendo junto com ela.
+
+[warmly] Você viu o Júlio nessa história? Pois é. A Debinha planejou, testou, achou o que faltava e corrigiu, e ninguém precisou ficar do lado. Quem orientou foi o jogo.
+
+[interested, animated voice] E como é que você escolhe? Começa pelo que ele gosta e pelo que ele precisa treinar. Num jogo de construir, ele planeja. Num quebra-cabeça, testa um caminho e volta quando não dá. Num jogo da memória, presta atenção e lembra.
+
+[interested, animated voice] Depois, joga uma rodada você mesmo. Lembra das três coisas que a gente olha? O que ele precisa descobrir, o que acontece quando ele erra e o que aparece quando ele pede ajuda.
+
+[confident, clear, unhurried voice] E confere três cuidados de segurança. A idade indicada, com quem ele pode conversar ali e se as compras pedem a sua senha.
+
+[warmly] Escolheu? Na primeira vez, joga junto, pra ele entender como funciona. Se ele é pequeno ou ainda não dá conta, continua por perto. Se já consegue, pode deixar seguir sozinho.
+
+[interested, animated voice] Com um filho adolescente, escolhe com ele. Pode ser um jogo de estratégia ou de construir máquinas, daqueles que começam com umas fases de treino.
+
+[confident, clear, unhurried voice] Daí em diante, a sua parte é acompanhar de longe. É saber que jogo é aquele e o que ele tá aprendendo ali.
+
+[interested, animated voice] E, no fim do dia ou no fim de semana, você puxa o assunto. Qual foi a parte mais difícil? Como é que você passou? Não é pra cobrar, é pra ele ver que você se interessa.
+
+[warmly] Tem uma coisa que eu vivi com o meu filho, o André, que é o nosso Dedé. Ele falava pouco. Quando o assunto era jogo, a conversa rendia. No dia seguinte eu queria saber e aí, você conseguiu passar daquela parte? Hoje a gente conversa sobre um monte de coisa. Lá em casa, foram os jogos que abriram essa porta.
+
+[thoughtful] E essa conversa também protege. Imagina que um dia o Dedé tá num jogo em que dá pra falar com gente que ele não conhece. E ele vem procurar o pai.
 
 [thoughtful] Pai, um cara lá pediu meu número. Falou que vai me dar uma coisa.
-
-[thoughtful] Imagina que o seu filho teve coragem de te contar isso. Ele tá olhando pra você pra ver como é que você vai reagir.
 
 [curious] Qual seria a primeira coisa que você diria? [short pause]
 
 [warmly] Ainda bem que você me contou. Não manda nada. Vamos olhar isso juntos.
 
-[confident, clear, unhurried voice] Primeiro, o Júlio agradeceu. Se a primeira reação é bronca, da próxima vez ele pode esconder. Depois, a conversa para ali. Nada de mandar foto, telefone ou abrir link. Tira uma foto da tela, pra guardar o que foi dito. E aí, junto com ele, denuncia e bloqueia essa pessoa no próprio jogo.
+[confident, clear, unhurried voice] Primeiro, o Júlio agradeceu. Se a primeira reação é bronca, da próxima vez ele pode esconder. Depois, nada de mandar foto, telefone ou abrir link. Tira uma foto da tela, pra guardar o que foi dito. E, junto com ele, denuncia e bloqueia essa pessoa no próprio jogo.
 
-[thoughtful] E se ele já respondeu, já mandou alguma coisa ou tá sendo ameaçado? Fica do lado dele, não apaga a conversa e procura ajuda. Se o perigo é agora, liga cento e noventa. Pra denunciar, tem o Disque Cem e o Conselho Tutelar. A responsabilidade de proteger é nossa, nunca dele.
+[thoughtful] E se ele já mandou alguma coisa ou tá sendo ameaçado? Fica do lado dele, não apaga a conversa e procura ajuda. Se o perigo é agora, liga cento e noventa. Pra denunciar, tem o Disque Cem e o Conselho Tutelar. A responsabilidade de proteger é nossa, nunca dele.
 
-[confident, clear, unhurried voice] E essa proteção começa antes. Quando ele aparecer com um jogo que você não conhece, confira três coisas. A idade indicada, com quem ele pode conversar ali e se as compras pedem a sua senha.
+[pleased, lively voice] Então, guarda assim. Escolher um jogo que orienta é deixar a ajuda pronta dentro dele.
 
-[interested, animated voice] Agora, por que será que o Dedé contou? Porque o pai já é a pessoa com quem ele conversa sobre jogo. Isso se constrói nos dias comuns, quando ele só quer contar como foi a partida.
+[confident, clear, unhurried voice] A sua parte é escolher bem, acompanhar de longe e depois querer saber. A parte dele é jogar, errar, descobrir e te contar.
 
-[warmly] Tem uma coisa que eu vivi com o meu filho, o André, que é o nosso Dedé. Ele falava pouco. Quando o assunto era jogo, a conversa rendia. No dia seguinte eu queria saber e aí, você conseguiu passar daquela parte? Hoje a gente conversa sobre um monte de coisa. Lá em casa, foram os jogos que abriram essa porta.
+[warmly] E sabe como você percebe que deu certo? Quando ele te procura pra contar uma coisa do jogo antes de você perguntar.
 
-[interested, animated voice] Dá pra começar hoje, em três passos. Pede pra ele te mostrar uma coisa só. Qual foi a parte mais difícil? Guarda um detalhe do que ele contou. E, no dia seguinte, pergunta por aquele detalhe. E aí, passou daquela parte?
+[warmly] Agora olha os três jeitos juntos. No jogo do avião, o Júlio ficou ali, de copiloto. Na corrida, ele deixou uma pista e foi guardar a roupa. No trem, quem orientou foi o próprio jogo, e a conversa ficou pra depois.
 
-[confident, clear, unhurried voice] Pra te responder, ele precisa lembrar do que aconteceu, pôr em ordem e explicar pra quem não tava jogando. É treino de contar história. E, pra ele, é você se interessando por uma coisa que ele adora.
-
-[pleased, lively voice] E dá até pra colocar o assunto que ele adora dentro de um jogo que você monta, sem precisar saber programar.
-
-[warmly] Imagina uma criança que adora o céu e tá aprendendo a completar dez. Na tela tem dez lugares, sete com estrelas. Quantas faltam? Ela pode contar os lugares vazios ou pensar Sete e mais quanto dá dez?
-
-[interested, animated voice] Se ela disser quatro, olha o que acontece. Opa, sobrou uma estrela! Ninguém precisou dizer que tava errado. Ela viu. Aí é só tentar de novo.
-
-[pleased, lively voice] E um jogo assim cresce junto com ela. Hoje ela conta lugar por lugar. Daqui a um tempo, já responde de cabeça. E o assunto continua sendo o que ela adora.
-
-[pleased, lively voice] Então, guarda assim. Fazer do jogo um assunto é mostrar pro seu filho que ele pode te contar o que acontece ali.
-
-[confident, clear, unhurried voice] A sua parte é se interessar nos dias comuns e proteger nos dias difíceis. A parte dele é contar.
-
-[warmly] E sabe como você percebe que deu certo? Quando ele te procura pra contar uma coisa, mesmo achando que pode levar bronca.
-
-[warmly] Da próxima vez que ele estiver jogando, repara. O que ele tá decidindo? O que ele mudou depois que não deu certo? Do que ele precisa agora? De companhia, de uma dica ou só de espaço?
-
-[confident, clear, unhurried voice] Você não precisa virar especialista em jogo nenhum. Precisa saber o que olhar. E isso você já sabe.
+[confident, clear, unhurried voice] O primeiro pede mais de você. O segundo, um minutinho. O terceiro, quase nada na hora. Nos três, quem decide é o seu filho.
 
 [engaging, energetic, conversational voice] E quando a própria conversa acontece pela tela? Na próxima aula, a gente vai voltar ao aniversário da avó do Dedé. Agora, faça a atividade Uma rodada do seu lado.
 ```

@@ -70,7 +70,7 @@ REMIND = [
     'Planejar, decidir e resolver problemas são habilidades que seu filho usa na escola e na vida. Ele precisa de oportunidades pra praticar. Ao rever o vídeo, a Debinha percebeu por que a cabana caiu e pôde testar uma ideia dela.',
     'Se ele quer companhia ou não sabe por onde começar, façam juntos. Se travou num detalhe, dê uma pista e espere. Se a atividade já orienta, deixe ele experimentar e depois peça pra ele mostrar como fez. Nos três jeitos, quem pensa, escolhe e testa é o seu filho.',
     'Quando ele te mostrar um vídeo, conte o que você viu e pergunte onde ele tá olhando. Não dá pra sentar agora? Deixe uma pista, volte pro que tava fazendo e depois peça pra ele contar o que descobriu.',
-    'Espere a rodada acabar e conte o que você viu mudar. Depois, pergunte “Quer companhia ou quer uma dica?” No dia seguinte, volte num detalhe que ele contou.',
+    'Com tempo, jogue junto ou sente do lado e pergunte por que ele escolheu aquilo. Só tem um minuto? Espere a rodada acabar e mostre onde olhar. Não pode parar? Deixe um jogo que orienta e, no fim do dia, pergunte qual foi a parte mais difícil.',
     'Se a outra pessoa não entender, segure a resposta e pergunte “Será que ela sabe quem é o Pedro?” Antes de mandar uma mensagem, ele lê como se fosse quem vai receber.',
     'Quando ele trouxer uma resposta, façam três perguntas. Quem tá dizendo isso? O que essa pessoa mostrou? O que ainda falta saber? No fim, peça “Me explica do seu jeito?”',
     'Faça um convite que abra a ideia, como “Que bicho você inventaria?” Quando ele mostrar, use de verdade e conte o que você entendeu. Quem decide o que muda é ele.',
@@ -157,7 +157,7 @@ def scene(n, j, cid, part):
             mech='comparar-lado-a-lado' if plan=='comparacao' else 'trajeto' if ' de 0 a ' in img else 'troca-de-estado' if ix else 'aparecer'
             events.append(dict(ancora=anchor,alvo=obj,mecanismo=mech,detalhe=img))
         stop='Tudo, sem pista ou som' if pause else 'Cenário e objetos fora do gesto' if not actor else 'Boca dos ouvintes'
-        action={'julio':'Júlio','dede-inventor':'Dedé','debinha-crianca':'Debinha','zappy':'Zappy'}[actor]+' fala. Só a boca de quem fala se move.' if actor else ('Helena em '+pose+', '+expr if direto else 'Helena narra fora de quadro. Júlio e '+cards[-1]['foco']+' em cena')
+        action={'julio':'Júlio','dede-inventor':'Dedé','debinha-crianca':'Debinha','zappy':'Zappy'}[actor]+' fala. Só a boca de quem fala se move.' if actor else ('Helena em '+pose+', '+expr if direto else 'Helena narra fora de quadro. '+('Só o Dedé em cena' if 'Só o Dedé em cena' in img else 'Júlio e '+cards[-1]['foco']+' em cena'))
         if pause: img+=' Pausa de '+str(pause)+' s após a fala.'
         rows.append(f'| {ix+1} | “{anchor}” | {plan} | {img} | {action} | {stop} | {role} |')
         cues.append(f'No "{anchor}", [na edição: {img}]')

@@ -99,7 +99,7 @@ Regras da fala, pedidas em 30/12/2026:
 | Aula | Vídeo 1 | Vídeo 2 | Vídeo 3 |
 | --- | --- | --- | --- |
 | 4 | Assistir junto. O filho para, volta e mostra o que viu | Deixar uma pista em dez segundos, sair e depois ouvir o que ele descobriu | Escolher um vídeo que ensina e pedir pro filho explicar o que entendeu |
-| 5 | O que o jogo pede. Três perguntas para qualquer jogo | O que ele mudou de uma tentativa pra outra | O jogo vira assunto, e ele sabe que pode contar |
+| 5 | Jogar junto, de copiloto, ou sentar do lado e perguntar | Dar uma pista num minutinho, mesmo sem entender do jogo | Escolher um jogo que orienta, acompanhar de longe e perguntar depois |
 | 6 | Contar uma história pra quem não tava lá | Ouvir e se interessar pelo que o outro disse | Ler o recado com os olhos de quem vai receber |
 | 7 | A pesquisa começa na pergunta | Quem disse, o que mostrou e o que falta | Testar a resposta e contar com as próprias palavras |
 | 8 | Criar uma ideia que é dele | Criar pra outra pessoa e testar | Olhar pro que fez e tentar mais uma vez |
@@ -112,9 +112,9 @@ Os três jeitos da aula 3 voltam com o mesmo nome. Quando a atividade orienta, v
 
 Júlio realmente não distinguiu os aviões. Dedé volta o vídeo e aponta os motores. Se o filho quase nunca chama, o adulto entra contando uma coisa que viu, sem cobrar resposta. Na história da meia, o pai não se senta. Ele para na porta, diz “Fica de olho nele e depois me conta” e volta pra panela. A Debinha descobre sozinha e vai à cozinha explicar como descobriu. Não encenar o Júlio assistindo ao desenho nessa parte: assistir junto é o primeiro jeito, e fica todo no vídeo 1. Na terceira parte, o pai escolhe um vídeo que ensina e o filho assiste sozinho. À noite, o Júlio pede a explicação do polvo. O Dedé descobre que falta um pedaço, volta o vídeo e explica tudo. A explicação dá mais certo quando o pai quer mesmo saber. A propaganda saiu das falas desta aula: quem ensina a desconfiar de quem vende é a aula 7, e a apostila guarda a página “Foi mostrado ou foi prometido?”.
 
-### Aula 5. O que o jogo pede
+### Aula 5. Os três jeitos num jogo
 
-Três perguntas servem para qualquer jogo: o que ele decide, o que aconteceu por causa disso e se dá para tentar de outro jeito. Na curva, as duas tentativas do Dedé terminam fora da pista. Na segunda ele foi mais longe, e é isso que o pai conta pra ele. Quando o filho já chega triste, acolher vem antes de falar do jogo. Diante de um contato estranho, a primeira reação do pai decide se o filho vai contar de novo. O relato do André é experiência da família da Helena.
+Cada vídeo fica com um jeito só, do que mais pede do pai ao que menos pede. No vídeo 1, o Júlio entra na partida. O Dedé pilota, o pai lê o mapa e conta o que vê. Não encenar o pai dizendo o caminho. Pra quem não gosta de jogar, a mesma partida volta com o Júlio sentado do lado, sem encostar no jogo, perguntando sobre as escolhas. No vídeo 2, o pai não se senta. Ele passa com o cesto de roupa, olha uma rodada, espera o carro parar, diz “Repara na placa azul” e sai de cena. O Dedé descobre sozinho e vai contar. Mostrar o ponto em que ele soltou o botão, nas três tentativas. O jogo do dinossauro é de quem não entende nada de jogo: a pista é uma pergunta. No vídeo 3, o pai não aparece durante o jogo. As telas do trem dos carimbos são de verdade, e quem orienta é o jogo. O pai volta no fim do dia, com interesse. O relato do André é experiência da família da Helena. Diante de um contato estranho, a primeira reação do pai decide se o filho vai contar de novo.
 
 ### Aula 6. Quem tá do outro lado
 

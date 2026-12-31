@@ -142,19 +142,35 @@
 
 [long pause]
 
-[curious] Não faço ideia, filho. Como é que é essa pista?
+[curious] Fechado! E o que é que o copiloto faz?
 
 [long pause]
 
-[curious] Quer que eu fique aqui quietinho ou quer uma dica?
+[warmly] Filho, tem uma chuva forte bem no caminho. E tem um posto naquela ilhazinha.
 
 [long pause]
 
-[warmly] Ó, dessa vez você passou daquele pedaço!
+[warmly] Só metade.
 
 [long pause]
 
-[warmly] Poxa, filho. Quer me contar como foi? Posso ficar aqui com você.
+[curious] Por que você não foi reto?
+
+[long pause]
+
+[curious] Ah, eu nem tinha visto! E o combustível dá pra essa volta toda?
+
+[long pause]
+
+[curious] Filho, repara na placa azul. Onde você tá quando solta o botão?
+
+[long pause]
+
+[curious] Boa, filho! E como é que você descobriu?
+
+[long pause]
+
+[curious] Filha, eu não entendo nada desse jogo. O que acontece bem antes de você cair?
 
 [long pause]
 

@@ -102,31 +102,51 @@
 
 [long pause]
 
-[thoughtful] Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.
+[thoughtful] Pai, eu piloto e você é meu copiloto!
 
 [long pause]
 
-[thoughtful] Tem muita curva, ó.
+[thoughtful] Olha o mapa! Eu não consigo pilotar e olhar tudo.
 
 [long pause]
 
-[thoughtful] Vou com esse que segura. Se não der, eu troco.
+[curious] Quanto a gente tem de combustível?
 
 [long pause]
 
-[thoughtful] Ah, não! Pai, agora não fala!
+[thoughtful] Então vamos dar a volta e parar no posto!
 
 [long pause]
 
-[thoughtful] Fica aí. Quero te mostrar uma coisa.
+[thoughtful] Chegamos! Olha a ilha, pai!
 
 [long pause]
 
-[thoughtful] É! Se eu soltar um pouquinho antes ainda, acho que dá.
+[thoughtful] Porque tem chuva ali, pai. Ela empurra o avião.
 
 [long pause]
 
-[thoughtful] Pai, posso jogar? Hoje nem me escolheram pro time.
+[thoughtful] Dá, porque eu vou parar no posto!
+
+[long pause]
+
+[thoughtful] Ah, não! De novo nessa curva!
+
+[long pause]
+
+[curious] Placa azul... Ih, eu solto depois dela! E se eu soltar antes?
+
+[long pause]
+
+[thoughtful] Opa! Passei daquele pedaço! Vou tentar de novo!
+
+[long pause]
+
+[thoughtful] Pai, passei da curva! Era a placa mesmo!
+
+[long pause]
+
+[thoughtful] Fui mudando uma coisa de cada vez, até dar!
 
 [long pause]
 

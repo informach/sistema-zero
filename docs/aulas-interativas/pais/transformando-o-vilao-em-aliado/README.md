@@ -31,13 +31,13 @@ A primeira aula parte do que desperta a curiosidade do filho. Na segunda, o adul
 | [1. A tela é mesmo a vilã?](leitura.html#a1) | [Registrar os interesses e os usos da tela no mapa](index.html#1) | [Páginas 4 a 10](apostila.html#cap1) |
 | [2. O que meu filho precisa desenvolver?](leitura.html#a2) | [Guardar um pedido e reconhecer o que cada cena exige](index.html#2) | [Páginas 11 a 19](apostila.html#cap2) |
 | [3. Como ajudar meu filho a desenvolver essas habilidades?](leitura.html#a3) | [Experimentar três jeitos de ajudar](index.html#3) | [Páginas 20 a 31](apostila.html#cap3) |
-| [4. Quando ele diz “vem ver esse vídeo”](leitura.html#a4) | [Se aproximar mesmo sem convite e respeitar quando a criança quer silêncio](index.html#4) | [Páginas 32 a 42](apostila.html#cap4) |
-| [5. Como acompanhar sem pegar o controle?](leitura.html#a5) | [Observar uma partida e perceber o que mudou de uma tentativa pra outra](index.html#5) | [Páginas 43 a 53](apostila.html#cap5) |
-| [6. Quando a conversa acontece pela tela](leitura.html#a6) | [Ajudar o filho a se fazer entender e ouvir quem está do outro lado](index.html#6) | [Páginas 54 a 63](apostila.html#cap6) |
-| [7. Como descobrir se a resposta faz sentido?](leitura.html#a7) | [Comparar duas fontes e descobrir o que ainda falta conferir](index.html#7) | [Páginas 64 a 72](apostila.html#cap7) |
-| [8. Uma ideia que é dele](leitura.html#a8) | [Testar uma ideia no mapa, com ou sem convidado](index.html#8) | [Páginas 73 a 83](apostila.html#cap8) |
-| [9. O que a criança descobre quando alguém joga?](leitura.html#a9) | [Prever, testar as pistas e rever uma regra](index.html#9) | [Páginas 84 a 91](apostila.html#cap9) |
-| [10. E na minha casa, por onde eu começo?](leitura.html#a10) | [Montar um plano que caiba no tempo da família](index.html#plano) | [Páginas 92 a 101](apostila.html#cap10) |
+| [4. Quando ele diz “vem ver esse vídeo”](leitura.html#a4) | [Se aproximar mesmo sem convite e respeitar quando a criança quer silêncio](index.html#4) | [Páginas 32 a 43](apostila.html#cap4) |
+| [5. Quando ele quer jogar](leitura.html#a5) | [Observar uma partida e perceber o que mudou de uma tentativa pra outra](index.html#5) | [Páginas 44 a 57](apostila.html#cap5) |
+| [6. Quando a conversa acontece pela tela](leitura.html#a6) | [Ajudar o filho a se fazer entender e ouvir quem está do outro lado](index.html#6) | [Páginas 58 a 67](apostila.html#cap6) |
+| [7. Como descobrir se a resposta faz sentido?](leitura.html#a7) | [Comparar duas fontes e descobrir o que ainda falta conferir](index.html#7) | [Páginas 68 a 76](apostila.html#cap7) |
+| [8. Uma ideia que é dele](leitura.html#a8) | [Testar uma ideia no mapa, com ou sem convidado](index.html#8) | [Páginas 77 a 87](apostila.html#cap8) |
+| [9. O que a criança descobre quando alguém joga?](leitura.html#a9) | [Prever, testar as pistas e rever uma regra](index.html#9) | [Páginas 88 a 95](apostila.html#cap9) |
+| [10. E na minha casa, por onde eu começo?](leitura.html#a10) | [Montar um plano que caiba no tempo da família](index.html#plano) | [Páginas 96 a 105](apostila.html#cap10) |
 
 ## Como usar o curso quando há pouco tempo
 
@@ -65,7 +65,7 @@ Quando a dúvida é como se aproximar, abra [Assiste comigo?](index.html#4) e es
 
 ## Materiais da família
 
-A [apostila para celular](apostila.html) permite baixar anotações e recuperá-las no próprio aparelho. A [versão em PDF](apostila.pdf) tem 103 páginas, índice clicável e 30 campos preenchíveis. São dez capítulos, um por aula. Cada um explica a aula inteira com quadrinhos, passos, exemplos por idade e um resumo no fim. O PDF fica nos materiais da parte 1 da aula 1, e nenhuma aula cita a apostila na fala. O caderno digital também lê anotações salvas nas edições anteriores. Salve uma cópia preenchida num leitor compatível. A [consulta rápida](guia.html) reúne 21 situações, também acessíveis no fim de cada prática. Não escreva nomes ou informações pessoais nas anotações. O texto livre do plano só aparece na tela da prática. Para guardá-lo, faça uma captura do cartão, copie o texto ou anote na página 99. Volte à prática depois de experimentar em casa. Entre os seis retornos possíveis estão “Pediu ajuda” e “Ficamos sem tela”. O próximo passo sugerido leva em conta o que você tentou.
+A [apostila para celular](apostila.html) permite baixar anotações e recuperá-las no próprio aparelho. A [versão em PDF](apostila.pdf) tem 106 páginas, índice clicável e 30 campos preenchíveis. São dez capítulos, um por aula. Cada um explica a aula inteira com quadrinhos, passos, exemplos por idade e um resumo no fim. O PDF fica nos materiais da parte 1 da aula 1, e nenhuma aula cita a apostila na fala. O caderno digital também lê anotações salvas nas edições anteriores. Salve uma cópia preenchida num leitor compatível. A [consulta rápida](guia.html) reúne 21 situações, também acessíveis no fim de cada prática. Não escreva nomes ou informações pessoais nas anotações. O texto livre do plano só aparece na tela da prática. Para guardá-lo, faça uma captura do cartão, copie o texto ou anote na página 103. Volte à prática depois de experimentar em casa. Entre os seis retornos possíveis estão “Pediu ajuda” e “Ficamos sem tela”. O próximo passo sugerido leva em conta o que você tentou.
 
 ## Certificado e duração
 

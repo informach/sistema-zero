@@ -77,7 +77,34 @@ def _pele(x,raios):
     pontos=zip([(-9,-12),(8,-13),(-14,4),(3,2),(13,8),(-4,15)],raios)
     return f'<circle cx="{x}" cy="44" r="24.500" fill="#f8e3c4"/>'+''.join(f'<circle cx="{x+a}" cy="{44+b}" r="{q}" fill="#ff7b52" stroke-width="1.800"/>' for (a,b),q in pontos)
 
+def _voo(escolhido=False):
+    """O mapa do copiloto: reto passa pela chuva, a volta é mais longa e passa pelo posto."""
+    reto,volta='M20 68L82 24','M20 68Q44 86 63 70Q86 58 88 34'
+    rota=lambda d,cor,l,extra='': f'<path d="{d}" stroke="{cor}" stroke-width="{l}" {extra}/>'
+    linhas=rota(reto,'#fff',3,'stroke-dasharray="5 6"')+(rota(volta,'#142d53',8)+rota(volta,'#ffd45c',4.5) if escolhido else rota(volta,'#fff',3,'stroke-dasharray="5 6"'))
+    aviao='<g transform="translate({}) rotate({}) scale(.92)"><path d="M14 0Q14 -4 8 -4H-9L-14 -9H-16L-13 0L-16 9H-14L-9 4H8Q14 4 14 0Z" fill="#ff7b52" stroke-width="2.600"/><path d="M4 -4L-4 -15H-8L-5 -4M4 4L-4 15H-8L-5 4" fill="#ffb199" stroke-width="2.600"/></g>'
+    return f'''<rect x="1" y="1" width="106" height="86" rx="9" fill="#7cc8f2"/>{linhas}
+<path d="M70 21Q72 10 87 11Q102 11 103 22Q100 30 86 30T70 21Z" fill="#ffe0a0"/><path d="M88 20V9" stroke="#8a5a32" stroke-width="3.500"/><path d="M88 9Q80 2 75 8M88 9Q96 2 101 8M88 9Q88 3 92 2" stroke="#2fa06a" stroke-width="4"/>
+<path d="M50 72Q52 63 65 63T80 72Q78 79 65 79T50 72Z" fill="#ffe0a0"/><rect x="58" y="54" width="13" height="18" rx="2.500" fill="#ff5e5e" stroke-width="2.600"/><path d="M61 59H68" stroke="#fff" stroke-width="3"/><path d="M71 60Q77 60 76 68" stroke-width="2.600"/>
+<path d="M38 42Q31 42 32 35Q33 29 40 30Q43 22 51 24Q59 24 60 31Q67 31 66 38Q65 42 60 42Z" fill="#8fa0bd"/><path d="M40 47L37 54M49 47L46 54M58 47L55 54" stroke="#1f5fb8" stroke-width="3"/>
+{aviao.format('86 38',-82) if escolhido else aviao.format('17 68',-20)}'''
+
+def _pulo(sai,cai,passou=False):
+    """O mesmo buraco. O ponto amarelo mostra onde o dinossauro saiu do chão."""
+    dino='<g transform="translate({}) rotate({}) scale(.3)"><path fill="#5fc6a1" d="M18 51Q36 65 47 29Q53 7 72 8Q88 7 89 23Q104 24 100 36Q98 43 74 42L69 67V80H58V69L40 70V80H29L28 68Q16 64 9 43Z" stroke-width="8"/><circle fill="#193357" cx="76" cy="21" r="4" stroke="none"/></g>'
+    x,y=cai; meio=(sai+x)/2
+    return f'''<rect x="1" y="1" width="106" height="86" rx="9" fill="#cdeeff"/><path d="M3 60H52V85H11Q3 85 3 77ZM76 60H105V77Q105 85 97 85H76Z" fill="#7fd08c"/><path d="M52 60V85H76V60" fill="#5b4a6e"/>
+<path d="M{sai} 57Q{meio} {8 if passou else 14} {x} {y}" stroke="#ff7b52" stroke-width="3" stroke-dasharray="4 5"/>
+<circle cx="{sai}" cy="60" r="5.500" fill="#ffd45c"/>
+{dino.format('72 33',0) if passou else dino.format('51 57',14)}'''
+
 CAPITULOS={
+ # O voo do copiloto (os dois caminhos e o escolhido), a curva completa e o pulo do dinossauro.
+ 'mapavoo':_voo(),
+ 'mapavolta':_voo(True),
+ 'curva3':_curva(16,'82 13',-90),
+ 'pulocedo':_pulo(20,(62,56)),
+ 'pulocerto':_pulo(46,(86,36),True),
  # O polvo antes e depois de esticar os saquinhos de cor. A pele de perto mostra o mesmo saquinho encolhido e esticado.
  'polvo':_polvo('#f3dcb8'),
  'polvocor':_polvo('#ff8f63','<g fill="#d9482b" stroke="none"><circle cx="43" cy="21" r="4"/><circle cx="58" cy="16" r="3.200"/><circle cx="66" cy="26" r="3.800"/><circle cx="54" cy="27" r="2.600"/></g>'),

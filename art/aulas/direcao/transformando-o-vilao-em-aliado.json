@@ -5938,112 +5938,125 @@
     {
       "clipe": "video-a5-antes",
       "aula": 5,
-      "titulo": "O que esse jogo pede dele?",
-      "duracaoEstimadaS": 262,
-      "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
+      "titulo": "Você pilota e eu leio o mapa",
+      "duracaoEstimadaS": 302,
+      "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
       "objetos": ["controle"],
       "planos": [
         {
-          "ancora": "De longe, um jogo pode parecer só barulho e dedo correndo na tela.",
+          "ancora": "Na aula passada, a gente usou os três jeitos de ajudar com um vídeo.",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
         {
-          "ancora": "O Dedé vai correr numa pista nova.",
+          "ancora": "Depois do jantar, o Júlio sentou no sofá com o Dedé.",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.",
+          "ancora": "Pai, eu piloto e você é meu copiloto!",
           "plano": "proximo",
           "alvo": "dede-inventor",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Não faço ideia, filho. Como é que é essa pista?",
+          "ancora": "Fechado! E o que é que o copiloto faz?",
           "plano": "proximo",
           "alvo": "julio",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Tem muita curva, ó.",
+          "ancora": "Olha o mapa! Eu não consigo pilotar e olhar tudo.",
           "plano": "proximo",
           "alvo": "dede-inventor",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ele olhou a pista, comparou os dois pneus e escolheu pensando no que vinha pela frente.",
+          "ancora": "Olha o mapa que o Júlio tá vendo.",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Filho, tem uma chuva forte bem no caminho. E tem um posto naquela ilhazinha.",
+          "plano": "proximo",
+          "alvo": "julio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Quanto a gente tem de combustível?",
+          "plano": "proximo",
+          "alvo": "dede-inventor",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Só metade.",
+          "plano": "proximo",
+          "alvo": "julio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Então vamos dar a volta e parar no posto!",
+          "plano": "proximo",
+          "alvo": "dede-inventor",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Repara na parte de cada um.",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Num quebra-cabeça, ele testa um caminho e volta quando não dá certo.",
-          "plano": "comparacao",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "E como é que você descobre o que o jogo do seu filho pede?",
-          "plano": "medio-da-professora",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "O trem precisa sair com dois carimbos no vagão.",
-          "plano": "detalhe",
-          "alvo": "controle",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Lua, estrela... Pronto, pode ir!",
+          "ancora": "Por que você não foi reto?",
           "plano": "proximo",
-          "alvo": "debinha-crianca",
+          "alvo": "julio",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Então, vamos às perguntas.",
-          "plano": "detalhe",
-          "alvo": "controle",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Agora sim! Estrela e lua!",
+          "ancora": "Porque tem chuva ali, pai. Ela empurra o avião.",
           "plano": "proximo",
-          "alvo": "debinha-crianca",
+          "alvo": "dede-inventor",
           "transicao": "continuidade"
         },
         {
-          "ancora": "E na rodada seguinte já sobra mais pra ela decidir.",
-          "plano": "detalhe",
-          "alvo": "controle",
+          "ancora": "Ah, eu nem tinha visto! E o combustível dá pra essa volta toda?",
+          "plano": "proximo",
+          "alvo": "julio",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Isso não quer dizer que você precisa trocar o jogo do seu filho.",
+          "ancora": "Dá, porque eu vou parar no posto!",
+          "plano": "proximo",
+          "alvo": "dede-inventor",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Percebeu? O Júlio não encostou no jogo.",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "De longe, um jogo pode parecer só barulho e dedo correndo na tela.",
+          "ancora": "Na aula passada, a gente usou os três jeitos de ajudar com um vídeo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "De longe, um jogo pode parecer só barulho e dedo correndo na tela.",
+          "ancora": "Na aula passada, a gente usou os três jeitos de ajudar com um vídeo.",
           "alvo": "controle",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé no sofá, visto de costas, com o celular. A câmera se aproxima da tela."
+          "detalhe": "Dedé no sofá, visto de costas, com o tablet. A câmera se aproxima da tela."
         },
         {
-          "ancora": "Um bom jogo é um problema pra resolver.",
+          "ancora": "De longe, um jogo parece só barulho e dedo correndo na tela.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Um bom jogo é um problema pra resolver.",
+          "ancora": "De longe, um jogo parece só barulho e dedo correndo na tela.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
           "detalhe": "Uma volta em quatro momentos, sem texto. O carro parte, corre, sai da pista e volta à largada."
@@ -6061,59 +6074,107 @@
           "detalhe": "O carro volta à largada várias vezes, cada uma por um caminho."
         },
         {
-          "ancora": "O Dedé vai correr numa pista nova.",
+          "ancora": "Cada jeito de ajudar pede uma coisa diferente de você.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "O Dedé vai correr numa pista nova.",
+          "ancora": "Cada jeito de ajudar pede uma coisa diferente de você.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Menu fictício com o mapa da pista e dois pneus. Nenhum escolhido."
+          "detalhe": "Três cenas pequenas, uma por vez. Júlio no sofá com Dedé. Júlio de passagem. Júlio na mesa, escolhendo um jogo."
         },
         {
-          "ancora": "Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.",
+          "ancora": "Vamos começar pelo primeiro, que é fazer junto.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Vamos começar pelo primeiro, que é fazer junto.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Ficar só na primeira cena. Júlio e Dedé dividem a mesma tela."
+        },
+        {
+          "ancora": "E, se der, escolham um jogo com um assunto de que ele gosta.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E, se der, escolham um jogo com um assunto de que ele gosta.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O tablet mostra a tela inicial de um jogo de avião fictício."
+        },
+        {
+          "ancora": "Depois do jantar, o Júlio sentou no sofá com o Dedé.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Depois do jantar, o Júlio sentou no sofá com o Dedé.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio e Dedé lado a lado. O tablet na mão do Dedé. Mostrar o avião parado, a ilha ao longe e a barra de combustível."
+        },
+        {
+          "ancora": "Pai, eu piloto e você é meu copiloto!",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.",
+          "ancora": "Pai, eu piloto e você é meu copiloto!",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé mostra um pneu de cada vez."
+          "detalhe": "Dedé segura o tablet com as duas mãos."
         },
         {
-          "ancora": "Não faço ideia, filho. Como é que é essa pista?",
+          "ancora": "Fechado! E o que é que o copiloto faz?",
           "alvo": "julio",
           "pose": "falando",
           "tom": "[curious]"
         },
         {
-          "ancora": "Não faço ideia, filho. Como é que é essa pista?",
+          "ancora": "Fechado! E o que é que o copiloto faz?",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio senta ao lado e olha o mapa na tela, sem tocar."
+          "detalhe": "Júlio se ajeita no sofá, animado, com as mãos livres."
         },
         {
-          "ancora": "Tem muita curva, ó.",
+          "ancora": "Olha o mapa! Eu não consigo pilotar e olhar tudo.",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "Tem muita curva, ó.",
+          "ancora": "Olha o mapa! Eu não consigo pilotar e olhar tudo.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé passa o dedo pelo caminho da pista."
+          "detalhe": "Dedé aponta com o queixo para o canto da tela, onde fica o mapa."
         },
         {
-          "ancora": "Antes mesmo de largar, o que o Dedé já tá precisando pensar?",
+          "ancora": "Olha o mapa que o Júlio tá vendo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Olha o mapa que o Júlio tá vendo.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O mapa em tela cheia, com os dois caminhos pontilhados. A chuva no caminho reto e o posto no caminho mais longo. Nenhum caminho destacado."
+        },
+        {
+          "ancora": "Se você fosse o copiloto, o que falaria pro Dedé?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 4,
+          "pausaS": 5,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -6123,493 +6184,552 @@
           }
         },
         {
-          "ancora": "Vou com esse que segura. Se não der, eu troco.",
+          "ancora": "Filho, tem uma chuva forte bem no caminho. E tem um posto naquela ilhazinha.",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[warmly]"
+        },
+        {
+          "ancora": "Filho, tem uma chuva forte bem no caminho. E tem um posto naquela ilhazinha.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio aponta para o mapa, sem tocar na tela."
+        },
+        {
+          "ancora": "Quanto a gente tem de combustível?",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "Quanto a gente tem de combustível?",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé mantém os olhos no avião."
+        },
+        {
+          "ancora": "Só metade.",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[warmly]"
+        },
+        {
+          "ancora": "Só metade.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio olha a barra no canto da tela."
+        },
+        {
+          "ancora": "Então vamos dar a volta e parar no posto!",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "Vou com esse que segura. Se não der, eu troco.",
+          "ancora": "Então vamos dar a volta e parar no posto!",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé escolhe e larga. O carro chega à primeira curva."
+          "detalhe": "O avião vira para o caminho mais longo. O caminho escolhido ganha cor no mapa."
         },
         {
-          "ancora": "Ele olhou a pista, comparou os dois pneus e escolheu pensando no que vinha pela frente.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
+          "ancora": "Chegamos! Olha a ilha, pai!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
         },
         {
-          "ancora": "Ele olhou a pista, comparou os dois pneus e escolheu pensando no que vinha pela frente.",
+          "ancora": "Chegamos! Olha a ilha, pai!",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Mapa, pneus e escolha, nessa ordem."
+          "detalhe": "O avião pousa na ilha. Os dois comemoram."
         },
         {
-          "ancora": "Agora repara no que o jogo oferece.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Agora repara no que o jogo oferece.",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "A mesma pista duas vezes, uma com cada pneu. Sem vencedor."
-        },
-        {
-          "ancora": "E essa é a parte que quase ninguém conta pra gente.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "E essa é a parte que quase ninguém conta pra gente.",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Helena volta ao quadro. Quatro jogos fictícios ainda fechados."
-        },
-        {
-          "ancora": "Num quebra-cabeça, ele testa um caminho e volta quando não dá certo.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Num quebra-cabeça, ele testa um caminho e volta quando não dá certo.",
-          "alvo": "controle",
-          "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "Um jogo fictício por vez, na ordem da fala. Mostrar a ação da criança, sem pontuação."
-        },
-        {
-          "ancora": "E como é que você descobre o que o jogo do seu filho pede?",
+          "ancora": "Repara na parte de cada um.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "E como é que você descobre o que o jogo do seu filho pede?",
+          "ancora": "Repara na parte de cada um.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Destacar a escolha do pneu, depois o resultado e a nova largada."
+          "detalhe": "As três informações aparecem uma por vez ao lado do caminho escolhido."
         },
         {
-          "ancora": "Se o carro faz a curva sozinho, o Dedé pode se divertir do mesmo jeito.",
+          "ancora": "Juntar as informações, pensar no que vem pela frente e decidir.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Se o carro faz a curva sozinho, o Dedé pode se divertir do mesmo jeito.",
+          "ancora": "Juntar as informações, pensar no que vem pela frente e decidir.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Mesmo trajeto automático e manual. Sem classificar jogos."
+          "detalhe": "O mapa do jogo dá lugar a uma semana com a prova e o treino marcados. Sem números legíveis."
         },
         {
-          "ancora": "Vamos usar as três perguntas num jogo de verdade?",
+          "ancora": "E o jogo fez a parte dele.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Vamos usar as três perguntas num jogo de verdade?",
+          "ancora": "E o jogo fez a parte dele.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela do jogo. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração."
+          "detalhe": "O avião volta ao ponto de partida. Os dois caminhos aparecem outra vez."
         },
         {
-          "ancora": "O trem precisa sair com dois carimbos no vagão.",
+          "ancora": "Agora imagina o Júlio falando Vira pra lá!",
           "alvo": "helena",
-          "pose": "apresentar",
+          "pose": "pensar",
           "expressao": "neutra"
         },
         {
-          "ancora": "O trem precisa sair com dois carimbos no vagão.",
+          "ancora": "Agora imagina o Júlio falando Vira pra lá!",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real do trem dos carimbos, com os dois espaços e as figuras."
+          "detalhe": "O mesmo voo, agora com o adulto apontando cada movimento. O filho olha para o adulto, e não para o mapa."
         },
         {
-          "ancora": "Lua, estrela... Pronto, pode ir!",
-          "alvo": "debinha-crianca",
-          "pose": "falando",
-          "tom": "[excited]"
-        },
-        {
-          "ancora": "Lua, estrela... Pronto, pode ir!",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Debinha monta a lua antes da estrela e testa."
-        },
-        {
-          "ancora": "Ué! Ficou trocado!",
-          "alvo": "debinha-crianca",
-          "pose": "falando",
-          "tom": "[excited]"
-        },
-        {
-          "ancora": "Ué! Ficou trocado!",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real. O vagão sai com a lua primeiro. O jogo mostra o modelo logo acima."
-        },
-        {
-          "ancora": "Então, vamos às perguntas.",
+          "ancora": "O bom copiloto conta o que tá vendo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Então, vamos às perguntas.",
+          "ancora": "O bom copiloto conta o que tá vendo.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real. Aproximar do vagão, depois do recado do jogo."
+          "detalhe": "Voltar ao mapa com os dois caminhos. A mão que decide é a do filho."
         },
         {
-          "ancora": "Agora sim! Estrela e lua!",
-          "alvo": "debinha-crianca",
+          "ancora": "Na sua casa, dá pra fazer assim.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na sua casa, dá pra fazer assim.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O filho mostra o jogo. O adulto escuta, sem pegar o aparelho."
+        },
+        {
+          "ancora": "Depois, escolhe uma parte pequena pra você.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Depois, escolhe uma parte pequena pra você.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Três exemplos rápidos, um por vez. O mapa, os pontos e uma peça de montar."
+        },
+        {
+          "ancora": "E, quando vocês travarem, devolve a decisão.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E, quando vocês travarem, devolve a decisão.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O adulto tira a mão da tela e olha para o filho."
+        },
+        {
+          "ancora": "E se você não gosta de jogar?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E se você não gosta de jogar?",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O mesmo sofá e a mesma partida. Júlio com uma caneca na mão, virado para a tela."
+        },
+        {
+          "ancora": "Por que você não foi reto?",
+          "alvo": "julio",
           "pose": "falando",
-          "tom": "[excited]"
+          "tom": "[curious]"
         },
         {
-          "ancora": "Agora sim! Estrela e lua!",
+          "ancora": "Por que você não foi reto?",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Debinha refaz a ordem. O vagão sai com a estrela e a lua."
+          "detalhe": "Júlio aponta o caminho mais curto no mapa."
         },
         {
-          "ancora": "E na rodada seguinte já sobra mais pra ela decidir.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
+          "ancora": "Porque tem chuva ali, pai. Ela empurra o avião.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
         },
         {
-          "ancora": "E na rodada seguinte já sobra mais pra ela decidir.",
+          "ancora": "Porque tem chuva ali, pai. Ela empurra o avião.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da rodada com três vagões vazios e a escolha de quantas vezes repetir."
+          "detalhe": "Dedé mostra a chuva sem parar de pilotar."
         },
         {
-          "ancora": "Isso não quer dizer que você precisa trocar o jogo do seu filho.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
+          "ancora": "Ah, eu nem tinha visto! E o combustível dá pra essa volta toda?",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[curious]"
         },
         {
-          "ancora": "Isso não quer dizer que você precisa trocar o jogo do seu filho.",
+          "ancora": "Ah, eu nem tinha visto! E o combustível dá pra essa volta toda?",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio se senta ao lado de Dedé, sem pegar o controle."
+          "detalhe": "Júlio se aproxima para ver melhor."
         },
         {
-          "ancora": "Com um filho adolescente, que joga em equipe, deixa ele te explicar.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
+          "ancora": "Dá, porque eu vou parar no posto!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
         },
         {
-          "ancora": "Com um filho adolescente, que joga em equipe, deixa ele te explicar.",
+          "ancora": "Dá, porque eu vou parar no posto!",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Um jogo em equipe fictício, sem nome nem conversa visível. Manter Helena como narradora."
+          "detalhe": "O avião segue para a ilhazinha do posto."
         },
         {
-          "ancora": "Então, guarda assim. Olhar um jogo é descobrir o que ele pede do seu filho.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Então, guarda assim. Olhar um jogo é descobrir o que ele pede do seu filho.",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Rever a escolha do pneu e a ordem dos carimbos."
-        },
-        {
-          "ancora": "A sua parte é chegar perto e fazer as três perguntas.",
+          "ancora": "Percebeu? O Júlio não encostou no jogo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "A sua parte é chegar perto e fazer as três perguntas.",
+          "ancora": "Percebeu? O Júlio não encostou no jogo.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio ao lado, com as mãos livres. Dedé joga."
+          "detalhe": "Rever as duas perguntas e as duas respostas sobre o mapa."
         },
         {
-          "ancora": "E sabe como você percebe que o jogo é bom pra isso?",
+          "ancora": "Três perguntas servem pra qualquer jogo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E sabe como você percebe que o jogo é bom pra isso?",
+          "ancora": "Três perguntas servem pra qualquer jogo.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Helena sorri. O dedo do filho espera sobre a tela."
+          "detalhe": "Uma pergunta por vez, cada uma sobre um momento parado do jogo."
+        },
+        {
+          "ancora": "Com um filho adolescente, pede pra ele te ensinar o jogo preferido dele.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Com um filho adolescente, pede pra ele te ensinar o jogo preferido dele.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um filho mais velho mostra um controle ao adulto. Jogo fictício, sem nome. Manter Helena como narradora."
+        },
+        {
+          "ancora": "Então, guarda assim. Fazer junto num jogo é ficar ali com seu filho, como parceiro dele.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Então, guarda assim. Fazer junto num jogo é ficar ali com seu filho, como parceiro dele.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Rever Júlio e Dedé no sofá, com o mapa entre os dois."
+        },
+        {
+          "ancora": "A sua parte é cuidar de um pedaço do jogo ou, se preferir só olhar, perguntar sobre as escolhas.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "A sua parte é cuidar de um pedaço do jogo ou, se preferir só olhar, perguntar sobre as escolhas.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio lê o mapa. Dedé pilota."
+        },
+        {
+          "ancora": "E sabe como você percebe que deu certo?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E sabe como você percebe que deu certo?",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Helena sorri. O lugar vazio ao lado do Dedé."
         }
       ],
-      "terminaEm": "Helena sorri. O dedo do filho espera sobre a tela.",
+      "terminaEm": "Helena sorri. O lugar vazio ao lado do Dedé.",
       "transicoes": [],
       "marcos": [
         {
           "funcao": "Pergunta",
-          "texto": "O que tem dentro de um jogo?",
+          "texto": "O que um jogo tem de bom?",
           "arte": "jogar",
           "foco": "Helena",
-          "ancora": "De longe, um jogo pode parecer só barulho e dedo correndo na tela.",
+          "ancora": "Na aula passada, a gente usou os três jeitos de ajudar com um vídeo.",
           "linha": 1
         },
         {
-          "funcao": "Situação",
-          "texto": "Qual pneu?",
-          "arte": "jogar",
-          "foco": "Dedé",
-          "ancora": "O Dedé vai correr numa pista nova.",
+          "funcao": "Explicação",
+          "texto": "Quanto cada jeito pede de você?",
+          "arte": "relogio",
+          "foco": "Helena",
+          "ancora": "Cada jeito de ajudar pede uma coisa diferente de você.",
           "linha": 4
         },
         {
-          "funcao": "Resposta",
-          "texto": "Se não der, eu troco",
-          "arte": "volta",
+          "funcao": "Situação",
+          "texto": "Quem vai ser o copiloto?",
+          "arte": "aviao",
           "foco": "Dedé",
-          "ancora": "Vou com esse que segura. Se não der, eu troco.",
-          "linha": 9
+          "ancora": "Depois do jantar, o Júlio sentou no sofá com o Dedé.",
+          "linha": 7
+        },
+        {
+          "funcao": "Resposta",
+          "texto": "Um conta, o outro decide",
+          "arte": "aviao",
+          "foco": "Dedé",
+          "ancora": "Filho, tem uma chuva forte bem no caminho. E tem um posto naquela ilhazinha.",
+          "linha": 13
         },
         {
           "funcao": "Explicação",
-          "texto": "Cada jogo pede uma coisa",
-          "arte": "jogar",
+          "texto": "A parte de cada um",
+          "arte": "coracao",
           "foco": "Helena",
-          "ancora": "E essa é a parte que quase ninguém conta pra gente.",
-          "linha": 12
+          "ancora": "Repara na parte de cada um.",
+          "linha": 18
+        },
+        {
+          "funcao": "Comparação",
+          "texto": "E se o Júlio mandasse?",
+          "arte": "aviao",
+          "foco": "Helena",
+          "ancora": "Agora imagina o Júlio falando Vira pra lá!",
+          "linha": 21
         },
         {
           "funcao": "Passo a passo",
-          "texto": "Três perguntas pra olhar um jogo",
-          "arte": "busca",
-          "foco": "Helena",
-          "ancora": "E como é que você descobre o que o jogo do seu filho pede?",
-          "linha": 14
-        },
-        {
-          "funcao": "Exemplo",
-          "texto": "As três perguntas num jogo de verdade",
-          "arte": "kids-logo",
-          "foco": "Debinha",
-          "ancora": "Vamos usar as três perguntas num jogo de verdade?",
-          "linha": 16
-        },
-        {
-          "funcao": "Aplicação",
-          "texto": "E o jogo que ele já adora?",
+          "texto": "Como jogar junto na sua casa?",
           "arte": "jogar",
           "foco": "Helena",
-          "ancora": "Isso não quer dizer que você precisa trocar o jogo do seu filho.",
+          "ancora": "Na sua casa, dá pra fazer assim.",
           "linha": 23
         },
         {
-          "funcao": "Fechamento",
-          "texto": "Olhar um jogo, em poucas palavras",
-          "arte": "jogar",
+          "funcao": "Aplicação",
+          "texto": "E se eu não gosto de jogar?",
+          "arte": "fala",
+          "foco": "Dedé",
+          "ancora": "E se você não gosta de jogar?",
+          "linha": 26
+        },
+        {
+          "funcao": "Aplicação",
+          "texto": "E com um filho adolescente?",
+          "arte": "fala",
           "foco": "Helena",
-          "ancora": "Então, guarda assim. Olhar um jogo é descobrir o que ele pede do seu filho.",
-          "linha": 25
+          "ancora": "Com um filho adolescente, pede pra ele te ensinar o jogo preferido dele.",
+          "linha": 33
+        },
+        {
+          "funcao": "Fechamento",
+          "texto": "Fazer junto num jogo, em poucas palavras",
+          "arte": "coracao",
+          "foco": "Helena",
+          "ancora": "Então, guarda assim. Fazer junto num jogo é ficar ali com seu filho, como parceiro dele.",
+          "linha": 34
         }
       ],
       "origem": "docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/transformando-o-vilao-em-aliado-aula-5.roteiro.md",
-      "hashFala": "b8b526aaaca104697e02c6261870a4e26f018b65a2e9ff94766c75cf3c261a08",
+      "hashFala": "c7cb1b88f1dfa6f956528f32abbae5c0c5634eafa8656c48c8767a3c7571b467",
       "locutor": "helena",
-      "direcao": "Helena sorri. O dedo do filho espera sobre a tela."
+      "direcao": "Helena sorri. O lugar vazio ao lado do Dedé."
     },
     {
       "clipe": "video-a5-rodada",
       "aula": 5,
-      "titulo": "O que mudou de uma tentativa pra outra?",
-      "duracaoEstimadaS": 286,
-      "elenco": ["helena", "julio", "dede-inventor"],
+      "titulo": "Repara na placa azul",
+      "duracaoEstimadaS": 295,
+      "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["controle"],
       "planos": [
         {
-          "ancora": "Acompanhar um jogo não é jogar no lugar dele.",
+          "ancora": "O segundo jeito é dar uma pista e esperar.",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Em outra tarde, o Dedé abriu uma pista diferente.",
-          "plano": "conjunto",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Ah, não! Pai, agora não fala!",
+          "ancora": "Ah, não! De novo nessa curva!",
           "plano": "proximo",
           "alvo": "dede-inventor",
           "transicao": "continuidade"
         },
         {
-          "ancora": "O Júlio espera o carro parar.",
+          "ancora": "É a terceira vez que o Dedé sai da pista no mesmo lugar.",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Quer que eu fique aqui quietinho ou quer uma dica?",
+          "ancora": "Filho, repara na placa azul. Onde você tá quando solta o botão?",
           "plano": "proximo",
           "alvo": "julio",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Fica aí. Quero te mostrar uma coisa.",
+          "ancora": "E lá se foi o Júlio, guardar a roupa.",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Placa azul... Ih, eu solto depois dela! E se eu soltar antes?",
           "plano": "proximo",
           "alvo": "dede-inventor",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Vamos rever a primeira tentativa e comparar com a segunda, que ele vai fazer agora.",
-          "plano": "conjunto",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Na primeira vez, ele soltou o acelerador depois da placa.",
+          "ancora": "Na primeira vez, ele soltou depois da placa.",
           "plano": "comparacao",
           "transicao": "corte"
         },
         {
-          "ancora": "Ó, dessa vez você passou daquele pedaço!",
-          "plano": "proximo",
-          "alvo": "julio",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "É! Se eu soltar um pouquinho antes ainda, acho que dá.",
+          "ancora": "Opa! Passei daquele pedaço! Vou tentar de novo!",
           "plano": "proximo",
           "alvo": "dede-inventor",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Pra quem olha de longe, o Dedé perdeu duas vezes.",
+          "ancora": "Boa, filho! E como é que você descobriu?",
+          "plano": "proximo",
+          "alvo": "julio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Fui mudando uma coisa de cada vez, até dar!",
+          "plano": "proximo",
+          "alvo": "dede-inventor",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Olha o que o Júlio fez.",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Pai, posso jogar? Hoje nem me escolheram pro time.",
+          "ancora": "Ai, caí de novo! Meu dinossauro não passa daqui!",
           "plano": "proximo",
-          "alvo": "dede-inventor",
+          "alvo": "debinha-crianca",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Poxa, filho. Quer me contar como foi? Posso ficar aqui com você.",
+          "ancora": "Filha, eu não entendo nada desse jogo. O que acontece bem antes de você cair?",
           "plano": "proximo",
           "alvo": "julio",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Pode ser que ele prefira ficar quieto.",
+          "ancora": "Eu pulo... Ih! Eu tô pulando muito cedo!",
+          "plano": "proximo",
+          "alvo": "debinha-crianca",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O Júlio continuou sem saber jogar.",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Acompanhar um jogo não é jogar no lugar dele.",
+          "ancora": "O segundo jeito é dar uma pista e esperar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O segundo jeito é dar uma pista e esperar.",
+          "alvo": "controle",
+          "mecanismo": "aparecer",
+          "detalhe": "Júlio passa pela sala com um cesto de roupa. Dedé joga no sofá."
+        },
+        {
+          "ancora": "Você para, olha uma rodada, deixa uma pista e volta pro que tava fazendo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Você para, olha uma rodada, deixa uma pista e volta pro que tava fazendo.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Quatro momentos na ordem da fala. O adulto sai de cena antes de o filho resolver."
+        },
+        {
+          "ancora": "E nem precisa ter avião nem dinossauro.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Acompanhar um jogo não é jogar no lugar dele.",
-          "alvo": "controle",
-          "mecanismo": "aparecer",
-          "detalhe": "Duas tentativas lado a lado. Uma igual à anterior, outra com uma mudança pequena."
-        },
-        {
-          "ancora": "Se ele faz tudo igual e espera um resultado diferente, tá só insistindo.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Se ele faz tudo igual e espera um resultado diferente, tá só insistindo.",
+          "ancora": "E nem precisa ter avião nem dinossauro.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Helena passa a vez para a sala."
+          "detalhe": "A tela de um jogo de corrida fictício. O carro na largada."
         },
         {
-          "ancora": "Em outra tarde, o Dedé abriu uma pista diferente.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Em outra tarde, o Dedé abriu uma pista diferente.",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Mesma geometria da prática, diferente da aula 3. Júlio segura a vontade de interromper, sem mover a boca."
-        },
-        {
-          "ancora": "Ah, não! Pai, agora não fala!",
+          "ancora": "Ah, não! De novo nessa curva!",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "Ah, não! Pai, agora não fala!",
+          "ancora": "Ah, não! De novo nessa curva!",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé tenta outra vez. O pai respeita e espera o carro parar."
+          "detalhe": "Só o Dedé em cena. O carro sai da pista logo no começo da curva. Mesma geometria da prática."
         },
         {
-          "ancora": "O Júlio espera o carro parar.",
+          "ancora": "É a terceira vez que o Dedé sai da pista no mesmo lugar.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "O Júlio espera o carro parar.",
+          "ancora": "É a terceira vez que o Dedé sai da pista no mesmo lugar.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Aguardar a tela de fim da tentativa. Nenhum conselho durante a corrida."
+          "detalhe": "Júlio em pé, com o cesto, atrás do sofá. Boca fechada."
         },
         {
-          "ancora": "Quer que eu fique aqui quietinho ou quer uma dica?",
-          "alvo": "julio",
-          "pose": "falando",
-          "tom": "[curious]"
-        },
-        {
-          "ancora": "Quer que eu fique aqui quietinho ou quer uma dica?",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio se senta ao lado. As mãos dele estão livres."
-        },
-        {
-          "ancora": "Fica aí. Quero te mostrar uma coisa.",
-          "alvo": "dede-inventor",
-          "pose": "falando",
-          "tom": "[thoughtful]"
-        },
-        {
-          "ancora": "Fica aí. Quero te mostrar uma coisa.",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé espera a bandeira."
-        },
-        {
-          "ancora": "Vamos rever a primeira tentativa e comparar com a segunda, que ele vai fazer agora.",
+          "ancora": "Ele olha uma rodada inteira, sem falar nada.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Vamos rever a primeira tentativa e comparar com a segunda, que ele vai fazer agora.",
+          "ancora": "Ele olha uma rodada inteira, sem falar nada.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Retomar a primeira saída e mostrar a segunda. Usar a mesma placa azul. Não realçar o dedo ainda."
+          "detalhe": "Aproximar da pista. A placa azul e, depois dela, o ponto em que o dedo solta."
         },
         {
-          "ancora": "O que você vai olhar pra descobrir se ele tentou de outro jeito?",
+          "ancora": "Que pista você daria, sem contar como se passa a curva?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -6623,76 +6743,148 @@
           }
         },
         {
-          "ancora": "Na primeira vez, ele soltou o acelerador depois da placa.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Na primeira vez, ele soltou o acelerador depois da placa.",
-          "alvo": "controle",
-          "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "Mesma pista e mesmo carro em dois quadros. Dedo solta em pontos diferentes. Marcar os dois locais de saída."
-        },
-        {
-          "ancora": "Ó, dessa vez você passou daquele pedaço!",
-          "alvo": "julio",
-          "pose": "falando",
-          "tom": "[warmly]"
-        },
-        {
-          "ancora": "Ó, dessa vez você passou daquele pedaço!",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Pai comenta o que percebeu."
-        },
-        {
-          "ancora": "É! Se eu soltar um pouquinho antes ainda, acho que dá.",
-          "alvo": "dede-inventor",
-          "pose": "falando",
-          "tom": "[thoughtful]"
-        },
-        {
-          "ancora": "É! Se eu soltar um pouquinho antes ainda, acho que dá.",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé volta à largada."
-        },
-        {
-          "ancora": "Pra quem olha de longe, o Dedé perdeu duas vezes.",
+          "ancora": "O Júlio espera o carro parar.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Pra quem olha de longe, o Dedé perdeu duas vezes.",
+          "ancora": "O Júlio espera o carro parar.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Rever as duas tentativas, sem terceira vitória. Destacar só a mudança no instante de soltar."
+          "detalhe": "O carro parado fora da pista. Nenhum conselho durante a corrida."
         },
         {
-          "ancora": "Lembra da flexibilidade cognitiva?",
+          "ancora": "Filho, repara na placa azul. Onde você tá quando solta o botão?",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "Filho, repara na placa azul. Onde você tá quando solta o botão?",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio aponta de longe para a placa, sem tocar no aparelho."
+        },
+        {
+          "ancora": "E lá se foi o Júlio, guardar a roupa.",
           "alvo": "helena",
           "pose": "apresentar",
-          "expressao": "atencao"
+          "expressao": "neutra"
         },
         {
-          "ancora": "Lembra da flexibilidade cognitiva?",
+          "ancora": "E lá se foi o Júlio, guardar a roupa.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Alternar a curva e uma linha de conta sem números legíveis. Não prometer transferência automática."
+          "detalhe": "Júlio sai de cena com o cesto. Dedé continua na sala."
         },
         {
-          "ancora": "E o Júlio nem sabe jogar esse jogo.",
+          "ancora": "Placa azul... Ih, eu solto depois dela! E se eu soltar antes?",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "Placa azul... Ih, eu solto depois dela! E se eu soltar antes?",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Só o Dedé em cena. Ele olha a placa e volta à largada."
+        },
+        {
+          "ancora": "Na primeira vez, ele soltou depois da placa.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "E o Júlio nem sabe jogar esse jogo.",
+          "ancora": "Na primeira vez, ele soltou depois da placa.",
+          "alvo": "controle",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Só o Dedé em cena. Mesma pista e mesmo carro em dois quadros. O dedo solta em pontos diferentes. Marcar os dois locais de saída."
+        },
+        {
+          "ancora": "Opa! Passei daquele pedaço! Vou tentar de novo!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Opa! Passei daquele pedaço! Vou tentar de novo!",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Pai e filho lado a lado. O controle continua com Dedé."
+          "detalhe": "Só o Dedé em cena. Ele volta à largada, animado."
+        },
+        {
+          "ancora": "Pai, passei da curva! Era a placa mesmo!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Pai, passei da curva! Era a placa mesmo!",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé aparece na porta do quarto. O carro completou a curva na tela. Não destacar o ponto em que ele soltou."
+        },
+        {
+          "ancora": "Boa, filho! E como é que você descobriu?",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "Boa, filho! E como é que você descobriu?",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio para de dobrar a roupa e olha para o filho."
+        },
+        {
+          "ancora": "Fui mudando uma coisa de cada vez, até dar!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Fui mudando uma coisa de cada vez, até dar!",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé mostra com o dedo o lugar da placa."
+        },
+        {
+          "ancora": "Olha o que o Júlio fez.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Olha o que o Júlio fez.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Rever a placa azul e a saída do Júlio."
+        },
+        {
+          "ancora": "O resto foi com o Dedé.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O resto foi com o Dedé.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Alternar a curva e uma linha de conta sem números legíveis. Não prometer transferência automática."
+        },
+        {
+          "ancora": "E a tela fez a parte dela.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E a tela fez a parte dela.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A mesma pista três vezes, com o carro indo cada vez mais longe."
         },
         {
           "ancora": "Agora, tem uma hora em que a mão da gente coça.",
@@ -6704,7 +6896,7 @@
           "ancora": "Agora, tem uma hora em que a mão da gente coça.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Mão do adulto se aproxima do controle e para no ar."
+          "detalhe": "Mão do adulto se aproxima do aparelho e para no ar."
         },
         {
           "ancora": "E falar no meio da corrida também atrapalha.",
@@ -6719,40 +6911,112 @@
           "detalhe": "Dedé tenta a curva enquanto o pai segura a fala."
         },
         {
-          "ancora": "Então, faz assim. Primeiro, espera a rodada acabar.",
+          "ancora": "Mas, Helena, eu não entendo nada de jogo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Então, faz assim. Primeiro, espera a rodada acabar.",
+          "ancora": "Mas, Helena, eu não entendo nada de jogo.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A sequência acontece entre duas largadas. O controle continua com o filho."
+          "detalhe": "Júlio olha para a tela da Debinha com cara de quem não entende nada."
         },
         {
-          "ancora": "Se ele quiser a dica, mostra onde olhar, sem dizer o que fazer.",
+          "ancora": "Ai, caí de novo! Meu dinossauro não passa daqui!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "Ai, caí de novo! Meu dinossauro não passa daqui!",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Jogo fictício. O dinossauro pula longe da beirada e cai no buraco."
+        },
+        {
+          "ancora": "Filha, eu não entendo nada desse jogo. O que acontece bem antes de você cair?",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "Filha, eu não entendo nada desse jogo. O que acontece bem antes de você cair?",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio aponta o buraco, curioso. Não mostra a hora de pular."
+        },
+        {
+          "ancora": "Eu pulo... Ih! Eu tô pulando muito cedo!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "Eu pulo... Ih! Eu tô pulando muito cedo!",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Debinha volta e olha o lugar em que o dinossauro sai do chão."
+        },
+        {
+          "ancora": "O Júlio continuou sem saber jogar.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Se ele quiser a dica, mostra onde olhar, sem dizer o que fazer.",
+          "ancora": "O Júlio continuou sem saber jogar.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Alternativa no intervalo entre rodadas. Placa azul fixa. A mão que decide é a do filho."
+          "detalhe": "O dinossauro pula da beirada e chega ao outro lado."
         },
         {
-          "ancora": "E tem jogo que guarda a volta anterior e mostra as duas juntas.",
+          "ancora": "Dá pra fazer isso com o jogo do seu filho.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E tem jogo que guarda a volta anterior e mostra as duas juntas.",
+          "ancora": "Dá pra fazer isso com o jogo do seu filho.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Rever as duas chegadas em linhas separadas como exemplo de recurso. Não sugerir vitória ou classificação."
+          "detalhe": "A curva e o buraco, um por vez. Marcar só o lugar em que cada um perdeu."
+        },
+        {
+          "ancora": "Depois, espera a rodada acabar e faz uma pergunta.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Depois, espera a rodada acabar e faz uma pergunta.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Três perguntas, uma por vez, com o jogo parado."
+        },
+        {
+          "ancora": "E aí volta pro que você tava fazendo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E aí volta pro que você tava fazendo.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O adulto sai. Em outro momento, o filho conta com gestos."
+        },
+        {
+          "ancora": "E, se você é bom de jogo, o seu desafio é outro.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "E, se você é bom de jogo, o seu desafio é outro.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O adulto segura a mão e aponta só a placa."
         },
         {
           "ancora": "E se ele já estiver chorando de raiva?",
@@ -6764,91 +7028,43 @@
           "ancora": "E se ele já estiver chorando de raiva?",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Helena fala com o responsável, em hipótese. A corrida está pausada. Evitar atribuir choro à tentativa anterior."
+          "detalhe": "Helena fala com o responsável, em hipótese. A corrida está pausada."
         },
         {
-          "ancora": "E tem dia em que ele já tava chateado antes de jogar.",
+          "ancora": "Com um filho adolescente, que travou numa fase difícil, a pergunta pode ser Qual foi a sua ideia dessa vez?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E tem dia em que ele já tava chateado antes de jogar.",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Mochila da escola de Dedé junto à porta. Tela desligada. Mostrar uma tarde diferente antes da fala do filho."
-        },
-        {
-          "ancora": "Pai, posso jogar? Hoje nem me escolheram pro time.",
-          "alvo": "dede-inventor",
-          "pose": "falando",
-          "tom": "[thoughtful]"
-        },
-        {
-          "ancora": "Pai, posso jogar? Hoje nem me escolheram pro time.",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé encosta a mochila no sofá e senta sem o controle."
-        },
-        {
-          "ancora": "Poxa, filho. Quer me contar como foi? Posso ficar aqui com você.",
-          "alvo": "julio",
-          "pose": "falando",
-          "tom": "[warmly]"
-        },
-        {
-          "ancora": "Poxa, filho. Quer me contar como foi? Posso ficar aqui com você.",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio se senta ao lado. Aceitar o silêncio. Sem aparelho na mão."
-        },
-        {
-          "ancora": "Pode ser que ele prefira ficar quieto.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Pode ser que ele prefira ficar quieto.",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Manter a mesma mochila. Pai e filho juntos sem tela. Deixar a expressão do menino natural."
-        },
-        {
-          "ancora": "Com um filho mais velho, que travou numa fase difícil, a pergunta pode ser Qual foi a sua ideia dessa vez?",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Com um filho mais velho, que travou numa fase difícil, a pergunta pode ser Qual foi a sua ideia dessa vez?",
+          "ancora": "Com um filho adolescente, que travou numa fase difícil, a pergunta pode ser Qual foi a sua ideia dessa vez?",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
           "detalhe": "Fase fictícia parada. Um filho mais velho gesticula. Manter Helena como narradora."
         },
         {
-          "ancora": "Então, guarda assim. Acompanhar um jogo é reparar no que seu filho mudou e contar isso pra ele.",
+          "ancora": "Então, guarda assim. Dar uma pista no jogo é esperar a rodada acabar, mostrar onde olhar e deixar com ele.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Então, guarda assim. Acompanhar um jogo é reparar no que seu filho mudou e contar isso pra ele.",
+          "ancora": "Então, guarda assim. Dar uma pista no jogo é esperar a rodada acabar, mostrar onde olhar e deixar com ele.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Rever as duas tentativas com a placa azul."
+          "detalhe": "Rever a placa azul e o pulo do dinossauro."
         },
         {
-          "ancora": "A sua parte é esperar a rodada acabar e falar do que você viu.",
+          "ancora": "A sua parte é olhar uma rodada, fazer uma pergunta e depois querer saber.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "A sua parte é esperar a rodada acabar e falar do que você viu.",
+          "ancora": "A sua parte é olhar uma rodada, fazer uma pergunta e depois querer saber.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio espera. Dedé volta à largada."
+          "detalhe": "Júlio sai com o cesto. Dedé volta à largada."
         },
         {
           "ancora": "E sabe como você percebe que deu certo?",
@@ -6868,10 +7084,10 @@
       "marcos": [
         {
           "funcao": "Explicação",
-          "texto": "O que é acompanhar um jogo?",
-          "arte": "fala",
+          "texto": "A pista cabe num minutinho",
+          "arte": "relogio",
           "foco": "Helena",
-          "ancora": "Acompanhar um jogo não é jogar no lugar dele.",
+          "ancora": "O segundo jeito é dar uma pista e esperar.",
           "linha": 1
         },
         {
@@ -6879,24 +7095,32 @@
           "texto": "De novo nessa curva",
           "arte": "volta",
           "foco": "Dedé",
-          "ancora": "Em outra tarde, o Dedé abriu uma pista diferente.",
-          "linha": 3
+          "ancora": "Ah, não! De novo nessa curva!",
+          "linha": 4
         },
         {
           "funcao": "Resposta",
-          "texto": "Dessa vez foi antes",
+          "texto": "Olha onde você solta",
           "arte": "volta",
           "foco": "Dedé",
-          "ancora": "Na primeira vez, ele soltou o acelerador depois da placa.",
-          "linha": 10
+          "ancora": "O Júlio espera o carro parar.",
+          "linha": 8
+        },
+        {
+          "funcao": "Situação",
+          "texto": "Ele foi contar",
+          "arte": "fala",
+          "foco": "Dedé",
+          "ancora": "Pai, passei da curva! Era a placa mesmo!",
+          "linha": 14
         },
         {
           "funcao": "Explicação",
-          "texto": "Ele perdeu, mas mudou",
+          "texto": "O que aconteceu nesse minuto?",
           "arte": "volta",
           "foco": "Helena",
-          "ancora": "Pra quem olha de longe, o Dedé perdeu duas vezes.",
-          "linha": 13
+          "ancora": "Olha o que o Júlio fez.",
+          "linha": 17
         },
         {
           "funcao": "Comparação",
@@ -6904,15 +7128,23 @@
           "arte": "volta",
           "foco": "Helena",
           "ancora": "Agora, tem uma hora em que a mão da gente coça.",
-          "linha": 16
+          "linha": 20
+        },
+        {
+          "funcao": "Impasse",
+          "texto": "E se eu não entendo nada de jogo?",
+          "arte": "dino",
+          "foco": "Debinha",
+          "ancora": "Mas, Helena, eu não entendo nada de jogo.",
+          "linha": 22
         },
         {
           "funcao": "Passo a passo",
-          "texto": "Como ajudar entre uma rodada e outra?",
-          "arte": "fala",
+          "texto": "Como criar uma pista em qualquer jogo?",
+          "arte": "busca",
           "foco": "Helena",
-          "ancora": "Então, faz assim. Primeiro, espera a rodada acabar.",
-          "linha": 18
+          "ancora": "Dá pra fazer isso com o jogo do seu filho.",
+          "linha": 27
         },
         {
           "funcao": "Aplicação",
@@ -6920,50 +7152,83 @@
           "arte": "coracao",
           "foco": "Helena",
           "ancora": "E se ele já estiver chorando de raiva?",
-          "linha": 21
+          "linha": 31
+        },
+        {
+          "funcao": "Aplicação",
+          "texto": "E com um filho mais velho?",
+          "arte": "fala",
+          "foco": "Helena",
+          "ancora": "Com um filho adolescente, que travou numa fase difícil, a pergunta pode ser Qual foi a sua ideia dessa vez?",
+          "linha": 32
         },
         {
           "funcao": "Fechamento",
-          "texto": "Acompanhar o jogo, em poucas palavras",
+          "texto": "Dar uma pista no jogo, em poucas palavras",
           "arte": "volta",
           "foco": "Helena",
-          "ancora": "Então, guarda assim. Acompanhar um jogo é reparar no que seu filho mudou e contar isso pra ele.",
-          "linha": 27
+          "ancora": "Então, guarda assim. Dar uma pista no jogo é esperar a rodada acabar, mostrar onde olhar e deixar com ele.",
+          "linha": 33
         }
       ],
       "origem": "docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/transformando-o-vilao-em-aliado-aula-5.roteiro.md",
-      "hashFala": "c662885c328e62f5272b7791e6e3625a6195791fcdc895a03b76c361e51e3d8c",
+      "hashFala": "14be28be8052a36cdf09b412c839a06c942d622d668863ef00e978890f95ffcd",
       "locutor": "helena",
       "direcao": "Helena sorri. O carro de volta à largada."
     },
     {
       "clipe": "video-a5-vinculo",
       "aula": 5,
-      "titulo": "Quando o jogo vira assunto",
-      "duracaoEstimadaS": 289,
-      "elenco": ["helena", "julio", "dede-inventor"],
+      "titulo": "Um jogo que já ajuda",
+      "duracaoEstimadaS": 326,
+      "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["fone"],
       "planos": [
         {
-          "ancora": "Um jogo é mais do que uma tela com fases.",
+          "ancora": "Agora, o terceiro jeito.",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
         {
-          "ancora": "É outro jogo, desses em que dá pra conversar com gente que ele não conhece.",
-          "plano": "conjunto",
+          "ancora": "A Debinha adora carimbo.",
+          "plano": "detalhe",
+          "alvo": "fone",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Estrela, lua, lua. Duas vezes! Vai, trenzinho!",
+          "plano": "proximo",
+          "alvo": "debinha-crianca",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Repara no que o jogo fez.",
+          "plano": "detalhe",
+          "alvo": "fone",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Vou ver a dica. Cada bolinha enche um vagão...",
+          "plano": "proximo",
+          "alvo": "debinha-crianca",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O trem sai completinho.",
+          "plano": "detalhe",
+          "alvo": "fone",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Você viu o Júlio nessa história?",
+          "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
         {
           "ancora": "Pai, um cara lá pediu meu número. Falou que vai me dar uma coisa.",
           "plano": "proximo",
           "alvo": "dede-inventor",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Imagina que o seu filho teve coragem de te contar isso.",
-          "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
         {
@@ -6980,40 +7245,244 @@
       ],
       "eventos": [
         {
-          "ancora": "Um jogo é mais do que uma tela com fases.",
+          "ancora": "Agora, o terceiro jeito.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Agora, o terceiro jeito.",
+          "alvo": "fone",
+          "mecanismo": "aparecer",
+          "detalhe": "Júlio trabalha na mesa. Dedé joga na sala, à vista dele."
+        },
+        {
+          "ancora": "Só que não é qualquer jogo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Um jogo é mais do que uma tela com fases.",
+          "ancora": "Só que não é qualquer jogo.",
           "alvo": "fone",
-          "mecanismo": "aparecer",
-          "detalhe": "Um jogo com amigos, sem nomes nem conversa visível."
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A placa azul do vídeo anterior se acende sozinha dentro do jogo."
         },
         {
-          "ancora": "Você quer ficar sabendo do que acontece nesse lugar.",
+          "ancora": "Existem plataformas com jogos assim.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Você quer ficar sabendo do que acontece nesse lugar.",
+          "ancora": "Existem plataformas com jogos assim.",
           "alvo": "fone",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Helena em quadro, em tom calmo."
+          "detalhe": "Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela do jogo. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração."
         },
         {
-          "ancora": "É outro jogo, desses em que dá pra conversar com gente que ele não conhece.",
+          "ancora": "A Debinha adora carimbo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "É outro jogo, desses em que dá pra conversar com gente que ele não conhece.",
+          "ancora": "A Debinha adora carimbo.",
           "alvo": "fone",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Transição explícita. Não associar a mensagem à partida individual. Mostrar um balão fictício sem identificação."
+          "detalhe": "Tela real do trem dos carimbos, na rodada com três vagões vazios."
+        },
+        {
+          "ancora": "Estrela, lua, lua. Duas vezes! Vai, trenzinho!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "Estrela, lua, lua. Duas vezes! Vai, trenzinho!",
+          "alvo": "fone",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Tela real. O grupo montado, repetindo duas vezes. Debinha testa."
+        },
+        {
+          "ancora": "Ué! Sobrou um vagão vazio!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "Ué! Sobrou um vagão vazio!",
+          "alvo": "fone",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Tela real. Dois vagões carimbados e o terceiro vazio."
+        },
+        {
+          "ancora": "Repara no que o jogo fez.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Repara no que o jogo fez.",
+          "alvo": "fone",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Tela real. Aproximar do vagão vazio, depois do recado do jogo."
+        },
+        {
+          "ancora": "Vou ver a dica. Cada bolinha enche um vagão...",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "Vou ver a dica. Cada bolinha enche um vagão...",
+          "alvo": "fone",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Tela real com a dica aberta. As bolinhas são as que aparecem embaixo do número de voltas."
+        },
+        {
+          "ancora": "São três vagões! Então são três vezes!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "São três vagões! Então são três vezes!",
+          "alvo": "fone",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Tela real. Os três vagões carimbados."
+        },
+        {
+          "ancora": "O trem sai completinho.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "O trem sai completinho.",
+          "alvo": "fone",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Tela real da rodada com quatro vagões."
+        },
+        {
+          "ancora": "Você viu o Júlio nessa história?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Você viu o Júlio nessa história?",
+          "alvo": "fone",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Rever o vagão vazio e o trem completo. Ao fundo, Júlio trabalha na mesa."
+        },
+        {
+          "ancora": "E como é que você escolhe?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E como é que você escolhe?",
+          "alvo": "fone",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um jogo fictício por vez, na ordem da fala. Mostrar a ação da criança, sem pontuação."
+        },
+        {
+          "ancora": "Depois, joga uma rodada você mesmo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Depois, joga uma rodada você mesmo.",
+          "alvo": "fone",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O adulto joga sozinho, à noite. Três destaques, um por vez."
+        },
+        {
+          "ancora": "E confere três cuidados de segurança.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "E confere três cuidados de segurança.",
+          "alvo": "fone",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Mostrar um cuidado por vez no aparelho do adulto. Não simular menus de marcas."
+        },
+        {
+          "ancora": "Escolheu? Na primeira vez, joga junto, pra ele entender como funciona.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Escolheu? Na primeira vez, joga junto, pra ele entender como funciona.",
+          "alvo": "fone",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Três momentos. Os dois juntos, o adulto por perto e o filho jogando sozinho."
+        },
+        {
+          "ancora": "Com um filho adolescente, escolhe com ele.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Com um filho adolescente, escolhe com ele.",
+          "alvo": "fone",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Adulto e filho mais velho olham uma lista de jogos fictícios."
+        },
+        {
+          "ancora": "Daí em diante, a sua parte é acompanhar de longe.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Daí em diante, a sua parte é acompanhar de longe.",
+          "alvo": "fone",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O filho joga na sala. O adulto passa, olha e segue."
+        },
+        {
+          "ancora": "E, no fim do dia ou no fim de semana, você puxa o assunto.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E, no fim do dia ou no fim de semana, você puxa o assunto.",
+          "alvo": "fone",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Adulto e filho conversam no carro ou na mesa, sem aparelho."
+        },
+        {
+          "ancora": "Tem uma coisa que eu vivi com o meu filho, o André, que é o nosso Dedé.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Tem uma coisa que eu vivi com o meu filho, o André, que é o nosso Dedé.",
+          "alvo": "fone",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Relato pessoal da Helena em quadro. Não sugerir resultado universal."
+        },
+        {
+          "ancora": "E essa conversa também protege.",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E essa conversa também protege.",
+          "alvo": "fone",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Outro jogo, diferente dos anteriores. Um balão fictício, sem identificação."
         },
         {
           "ancora": "Pai, um cara lá pediu meu número. Falou que vai me dar uma coisa.",
@@ -7026,18 +7495,6 @@
           "alvo": "fone",
           "mecanismo": "troca-de-estado",
           "detalhe": "Dedé chama Júlio fora da partida. Nenhum contato real."
-        },
-        {
-          "ancora": "Imagina que o seu filho teve coragem de te contar isso.",
-          "alvo": "helena",
-          "pose": "pensar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Imagina que o seu filho teve coragem de te contar isso.",
-          "alvo": "fone",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio abaixa o celular que estava usando e olha o filho."
         },
         {
           "ancora": "Qual seria a primeira coisa que você diria?",
@@ -7078,148 +7535,40 @@
           "detalhe": "Apontar sequência segura, um passo por vez. O adulto conduz o encaminhamento."
         },
         {
-          "ancora": "E se ele já respondeu, já mandou alguma coisa ou tá sendo ameaçado?",
+          "ancora": "E se ele já mandou alguma coisa ou tá sendo ameaçado?",
           "alvo": "helena",
           "pose": "pensar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E se ele já respondeu, já mandou alguma coisa ou tá sendo ameaçado?",
+          "ancora": "E se ele já mandou alguma coisa ou tá sendo ameaçado?",
           "alvo": "fone",
           "mecanismo": "troca-de-estado",
           "detalhe": "Mostrar os números 190 e 100, um de cada vez."
         },
         {
-          "ancora": "E essa proteção começa antes.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "E essa proteção começa antes.",
-          "alvo": "fone",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Mostrar um cuidado por vez no aparelho do adulto. Não simular menus de marcas."
-        },
-        {
-          "ancora": "Agora, por que será que o Dedé contou?",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Agora, por que será que o Dedé contou?",
-          "alvo": "fone",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Helena volta ao quadro, sem mostrar o contato suspeito outra vez."
-        },
-        {
-          "ancora": "Tem uma coisa que eu vivi com o meu filho, o André, que é o nosso Dedé.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Tem uma coisa que eu vivi com o meu filho, o André, que é o nosso Dedé.",
-          "alvo": "fone",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Relato pessoal da Helena em quadro. Não sugerir resultado universal."
-        },
-        {
-          "ancora": "Dá pra começar hoje, em três passos.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Dá pra começar hoje, em três passos.",
-          "alvo": "fone",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Três momentos em dois dias. O adulto lembra do detalhe."
-        },
-        {
-          "ancora": "Pra te responder, ele precisa lembrar do que aconteceu, pôr em ordem e explicar pra quem não tava jogando.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Pra te responder, ele precisa lembrar do que aconteceu, pôr em ordem e explicar pra quem não tava jogando.",
-          "alvo": "fone",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "O filho conta com gestos. O adulto escuta."
-        },
-        {
-          "ancora": "E dá até pra colocar o assunto que ele adora dentro de um jogo que você monta, sem precisar saber programar.",
+          "ancora": "Então, guarda assim. Escolher um jogo que orienta é deixar a ajuda pronta dentro dele.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "E dá até pra colocar o assunto que ele adora dentro de um jogo que você monta, sem precisar saber programar.",
+          "ancora": "Então, guarda assim. Escolher um jogo que orienta é deixar a ajuda pronta dentro dele.",
           "alvo": "fone",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Apresentar a caixa de jogo como uma possibilidade, sem obrigação."
+          "detalhe": "Rever o vagão com o recado do jogo."
         },
         {
-          "ancora": "Imagina uma criança que adora o céu e tá aprendendo a completar dez.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Imagina uma criança que adora o céu e tá aprendendo a completar dez.",
-          "alvo": "fone",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Duas fileiras de cinco espaços. Preencher sete com estrelas."
-        },
-        {
-          "ancora": "Se ela disser quatro, olha o que acontece.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Se ela disser quatro, olha o que acontece.",
-          "alvo": "fone",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Quarta estrela fora do quadro. A mesma rodada continua sem perda de pontos."
-        },
-        {
-          "ancora": "E um jogo assim cresce junto com ela.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "E um jogo assim cresce junto com ela.",
-          "alvo": "fone",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "As duas fileiras com o quadro à vista e depois só o número. Sem mostrar controles."
-        },
-        {
-          "ancora": "Então, guarda assim. Fazer do jogo um assunto é mostrar pro seu filho que ele pode te contar o que acontece ali.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Então, guarda assim. Fazer do jogo um assunto é mostrar pro seu filho que ele pode te contar o que acontece ali.",
-          "alvo": "fone",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Rever o filho contando a partida e o filho contando da mensagem."
-        },
-        {
-          "ancora": "A sua parte é se interessar nos dias comuns e proteger nos dias difíceis.",
+          "ancora": "A sua parte é escolher bem, acompanhar de longe e depois querer saber.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "A sua parte é se interessar nos dias comuns e proteger nos dias difíceis.",
+          "ancora": "A sua parte é escolher bem, acompanhar de longe e depois querer saber.",
           "alvo": "fone",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O pai escuta nas duas cenas."
+          "detalhe": "O adulto escolhe. O filho joga. Os dois conversam."
         },
         {
           "ancora": "E sabe como você percebe que deu certo?",
@@ -7234,28 +7583,28 @@
           "detalhe": "Helena em quadro, com calma."
         },
         {
-          "ancora": "Da próxima vez que ele estiver jogando, repara.",
+          "ancora": "Agora olha os três jeitos juntos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Da próxima vez que ele estiver jogando, repara.",
+          "ancora": "Agora olha os três jeitos juntos.",
           "alvo": "fone",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Rever a curva, a placa e a dupla no sofá, uma cena por vez."
+          "detalhe": "O mapa do voo, a placa azul e o vagão, uma cena por vez."
         },
         {
-          "ancora": "Você não precisa virar especialista em jogo nenhum.",
+          "ancora": "O primeiro pede mais de você.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Você não precisa virar especialista em jogo nenhum.",
+          "ancora": "O primeiro pede mais de você.",
           "alvo": "fone",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Helena fecha em plano limpo."
+          "detalhe": "As três cenas lado a lado, da que pede mais tempo à que pede menos."
         },
         {
           "ancora": "E quando a própria conversa acontece pela tela?",
@@ -7275,19 +7624,59 @@
       "marcos": [
         {
           "funcao": "Explicação",
-          "texto": "O jogo também é um lugar",
-          "arte": "fala",
+          "texto": "E quando não dá nem um minuto?",
+          "arte": "relogio",
           "foco": "Helena",
-          "ancora": "Um jogo é mais do que uma tela com fases.",
+          "ancora": "Agora, o terceiro jeito.",
           "linha": 1
+        },
+        {
+          "funcao": "Exemplo",
+          "texto": "O trem dos carimbos",
+          "arte": "kids-logo",
+          "foco": "Debinha",
+          "ancora": "Existem plataformas com jogos assim.",
+          "linha": 3
+        },
+        {
+          "funcao": "Explicação",
+          "texto": "Quem ajudou a Debinha?",
+          "arte": "estrela",
+          "foco": "Helena",
+          "ancora": "Você viu o Júlio nessa história?",
+          "linha": 11
+        },
+        {
+          "funcao": "Passo a passo",
+          "texto": "Como escolher um jogo assim?",
+          "arte": "busca",
+          "foco": "Helena",
+          "ancora": "E como é que você escolhe?",
+          "linha": 12
+        },
+        {
+          "funcao": "Aplicação",
+          "texto": "A primeira vez e as outras",
+          "arte": "coracao",
+          "foco": "Helena",
+          "ancora": "Escolheu? Na primeira vez, joga junto, pra ele entender como funciona.",
+          "linha": 15
+        },
+        {
+          "funcao": "Passo a passo",
+          "texto": "Como acompanhar de longe?",
+          "arte": "calendario",
+          "foco": "Helena",
+          "ancora": "Daí em diante, a sua parte é acompanhar de longe.",
+          "linha": 17
         },
         {
           "funcao": "Impasse",
           "texto": "Uma mensagem no jogo",
-          "arte": "fala",
+          "arte": "escudo",
           "foco": "Dedé",
-          "ancora": "É outro jogo, desses em que dá pra conversar com gente que ele não conhece.",
-          "linha": 3
+          "ancora": "E essa conversa também protege.",
+          "linha": 20
         },
         {
           "funcao": "Resposta",
@@ -7295,51 +7684,27 @@
           "arte": "coracao",
           "foco": "Dedé",
           "ancora": "Ainda bem que você me contou. Não manda nada. Vamos olhar isso juntos.",
-          "linha": 7
-        },
-        {
-          "funcao": "Explicação",
-          "texto": "Por que ele contou pro pai?",
-          "arte": "fala",
-          "foco": "Helena",
-          "ancora": "Agora, por que será que o Dedé contou?",
-          "linha": 11
-        },
-        {
-          "funcao": "Passo a passo",
-          "texto": "Como fazer do jogo um assunto?",
-          "arte": "relogio",
-          "foco": "Helena",
-          "ancora": "Dá pra começar hoje, em três passos.",
-          "linha": 13
-        },
-        {
-          "funcao": "Aplicação",
-          "texto": "Um jogo feito por você",
-          "arte": "caixa",
-          "foco": "Helena",
-          "ancora": "E dá até pra colocar o assunto que ele adora dentro de um jogo que você monta, sem precisar saber programar.",
-          "linha": 15
+          "linha": 23
         },
         {
           "funcao": "Fechamento",
-          "texto": "O jogo como assunto, em poucas palavras",
-          "arte": "fala",
+          "texto": "Escolher um jogo que orienta, em poucas palavras",
+          "arte": "estrela",
           "foco": "Helena",
-          "ancora": "Então, guarda assim. Fazer do jogo um assunto é mostrar pro seu filho que ele pode te contar o que acontece ali.",
-          "linha": 19
+          "ancora": "Então, guarda assim. Escolher um jogo que orienta é deixar a ajuda pronta dentro dele.",
+          "linha": 26
         },
         {
           "funcao": "Fechamento",
-          "texto": "O que você passa a enxergar",
+          "texto": "Os três jeitos num jogo",
           "arte": "coracao",
           "foco": "Helena",
-          "ancora": "Da próxima vez que ele estiver jogando, repara.",
-          "linha": 22
+          "ancora": "Agora olha os três jeitos juntos.",
+          "linha": 29
         }
       ],
       "origem": "docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/transformando-o-vilao-em-aliado-aula-5.roteiro.md",
-      "hashFala": "d2c97f1ff3c41b5d1615b50e8fc43b1c773245ba393a56c7ae3d1be9071626bf",
+      "hashFala": "3bd7bc64bc95dd14eebfca61540bec4a1cf802c74d280aae85d968dea256ddc2",
       "locutor": "helena",
       "direcao": "Retomar o bolo e voltar a Helena. Encerrar no convite à prática."
     },

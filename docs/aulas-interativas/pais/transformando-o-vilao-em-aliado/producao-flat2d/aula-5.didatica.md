@@ -1,232 +1,296 @@
-# Aula 5 · Como acompanhar sem pegar o controle?
+# Aula 5 · Quando ele quer jogar
 
-Descobrir o que um jogo exercita, reconhecer o que seu filho muda de uma tentativa pra outra e decidir quando ajudar.
+Jogar junto ou observar de perto, dar uma pista mesmo sem entender do jogo e escolher um jogo que já orienta seu filho.
 
 [Ensaiar a aula](ensaio.html#5)
 
-## 1. O que tem dentro de um jogo?
+## 1. O que um jogo tem de bom?
 
 Parte 1 · Pergunta · [Ensaiar](ensaio.html#5-1)
 
 **Helena**
 
-De longe, um jogo pode parecer só barulho e dedo correndo na tela. Hoje a gente vai chegar mais perto. E você não precisa saber jogar.
+Na aula passada, a gente usou os três jeitos de ajudar com um vídeo. Hoje é a vez dos jogos. E você não precisa saber jogar.
 
 **Helena**
 
-Um bom jogo é um problema pra resolver. Ele dá um desafio, deixa seu filho tentar, mostra o que aconteceu e deixa tentar de novo. Desafio, tentativa, resultado. E começa outra vez.
+De longe, um jogo parece só barulho e dedo correndo na tela. De perto, ele é um problema pra resolver. Dá um desafio, deixa seu filho tentar, mostra o que aconteceu e deixa tentar de novo.
 
 **Helena**
 
-E olha que coisa boa. Se ele errar dez vezes seguidas, ninguém dá bronca e nada se estraga. É só começar de novo. Na tela, errar custa pouco. Por isso ela é um lugar tão bom pra praticar.
+E olha que coisa boa. Se ele errar dez vezes seguidas, ninguém dá bronca e nada se estraga. É só começar outra vez. Por isso o jogo é um lugar tão bom pra treinar.
 
-## 2. Qual pneu?
+## 2. Quanto cada jeito pede de você?
 
-Parte 1 · Situação · [Ensaiar](ensaio.html#5-2)
+Parte 1 · Explicação · [Ensaiar](ensaio.html#5-2)
+
+**Helena**
+
+Cada jeito de ajudar pede uma coisa diferente de você. O primeiro é o que pede mais, porque você fica ali com ele. O segundo pede um minutinho. E o terceiro quase não pede nada na hora, porque a sua parte vem antes.
+
+**Helena**
+
+Vamos começar pelo primeiro, que é fazer junto. Num jogo, isso quer dizer entrar na partida. Você cuida de uma parte, seu filho cuida de outra, e quem decide é ele.
+
+**Helena**
+
+E, se der, escolham um jogo com um assunto de que ele gosta. O Dedé, você já sabe, adora avião.
+
+## 3. Quem vai ser o copiloto?
+
+Parte 1 · Situação · [Ensaiar](ensaio.html#5-3)
 
 **Helena narra**
 
-O Dedé vai correr numa pista nova. Antes da largada, o jogo deixa escolher o pneu.
+Depois do jantar, o Júlio sentou no sofá com o Dedé. No jogo, eles precisam levar uma encomenda até a ilha antes que o combustível acabe.
 
 **Dedé**
 
-Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.
+Pai, eu piloto e você é meu copiloto!
 
 **Júlio**
 
-Não faço ideia, filho. Como é que é essa pista?
+Fechado! E o que é que o copiloto faz?
 
 **Dedé**
 
-Tem muita curva, ó.
+Olha o mapa! Eu não consigo pilotar e olhar tudo.
 
 **Helena narra**
 
-Antes mesmo de largar, o que o Dedé já tá precisando pensar?
+Olha o mapa que o Júlio tá vendo. Dá pra ir reto, só que tem uma chuva forte no meio do caminho. Ou dá pra dar a volta. É mais longe, e tem um posto de combustível numa ilhazinha.
+
+**Helena narra**
+
+Se você fosse o copiloto, o que falaria pro Dedé?
+
+Esperar 5 segundos em silêncio.
+
+## 4. Um conta, o outro decide
+
+Parte 1 · Resposta · [Ensaiar](ensaio.html#5-4)
+
+**Júlio**
+
+Filho, tem uma chuva forte bem no caminho. E tem um posto naquela ilhazinha.
+
+**Dedé**
+
+Quanto a gente tem de combustível?
+
+**Júlio**
+
+Só metade.
+
+**Dedé**
+
+Então vamos dar a volta e parar no posto!
+
+**Dedé**
+
+Chegamos! Olha a ilha, pai!
+
+## 5. A parte de cada um
+
+Parte 1 · Explicação · [Ensaiar](ensaio.html#5-5)
+
+**Helena**
+
+Repara na parte de cada um. O Júlio contou o que tava no mapa. O Dedé juntou a chuva, o posto e o combustível, e escolheu o caminho.
+
+**Helena**
+
+Juntar as informações, pensar no que vem pela frente e decidir. Isso é planejamento. É o que ele vai precisar quando tiver prova na sexta e treino na quinta, e tiver que resolver em que dia estuda.
+
+**Helena**
+
+E o jogo fez a parte dele. Se o plano não desse certo, eles voltavam pro começo e testavam o outro caminho na mesma hora.
+
+## 6. E se o Júlio mandasse?
+
+Parte 1 · Comparação · [Ensaiar](ensaio.html#5-6)
+
+**Helena**
+
+Agora imagina o Júlio falando “Vira pra lá! Sobe! Agora desce!” Eles também iam chegar na ilha. Só que aí quem pilotava era o pai. O Dedé só apertava os botões.
+
+**Helena**
+
+O bom copiloto conta o que tá vendo. Quem escolhe o caminho é o piloto.
+
+## 7. Como jogar junto na sua casa?
+
+Parte 1 · Passo a passo · [Ensaiar](ensaio.html#5-7)
+
+**Helena**
+
+Na sua casa, dá pra fazer assim. Primeiro, deixa ele te ensinar. “Como é que joga isso?” Só de explicar as regras, ele já organiza as ideias.
+
+**Helena**
+
+Depois, escolhe uma parte pequena pra você. Pode ser olhar o mapa, contar os pontos ou procurar uma peça. O resto fica com ele.
+
+**Helena**
+
+E, quando vocês travarem, devolve a decisão. “E agora, piloto, o que a gente faz?” Uma partida já tá ótimo.
+
+## 8. E se eu não gosto de jogar?
+
+Parte 1 · Aplicação · [Ensaiar](ensaio.html#5-8)
+
+**Helena**
+
+E se você não gosta de jogar? Tudo bem, muita gente não gosta. Então senta do lado, observa e vai perguntando sobre as decisões que ele toma. Imagina aquela mesma partida, só que com o Júlio olhando.
+
+**Júlio**
+
+Por que você não foi reto?
+
+**Dedé**
+
+Porque tem chuva ali, pai. Ela empurra o avião.
+
+**Júlio**
+
+Ah, eu nem tinha visto! E o combustível dá pra essa volta toda?
+
+**Dedé**
+
+Dá, porque eu vou parar no posto!
+
+**Helena**
+
+Percebeu? O Júlio não encostou no jogo. Mesmo assim, ele fez junto, porque ficou ali e quis entender. E, pra responder, o Dedé precisou pensar no motivo de cada escolha.
+
+**Helena**
+
+Três perguntas servem pra qualquer jogo. “Por que você foi por ali?” “O que você acha que vai acontecer agora?” “O que você faria diferente?” Só escolhe uma hora calma. No meio da parte difícil, ele não consegue jogar e responder.
+
+## 9. E com um filho adolescente?
+
+Parte 1 · Aplicação · [Ensaiar](ensaio.html#5-9)
+
+**Helena**
+
+Com um filho adolescente, pede pra ele te ensinar o jogo preferido dele. Você vai perder feio, e ele vai adorar. Pra te ensinar, ele precisa escolher por onde começar, explicar e ter paciência com quem ainda não sabe.
+
+## 10. Fazer junto num jogo, em poucas palavras
+
+Parte 1 · Fechamento · [Ensaiar](ensaio.html#5-10)
+
+**Helena**
+
+Então, guarda assim. Fazer junto num jogo é ficar ali com seu filho, como parceiro dele.
+
+**Helena**
+
+A sua parte é cuidar de um pedaço do jogo ou, se preferir só olhar, perguntar sobre as escolhas. A parte dele é decidir e ver no que deu.
+
+**Helena**
+
+E sabe como você percebe que deu certo? Quando ele guarda o seu lugar no sofá e fala “Vem, copiloto!”
+
+## 11. A pista cabe num minutinho
+
+Parte 2 · Explicação · [Ensaiar](ensaio.html#5-11)
+
+**Helena**
+
+O segundo jeito é dar uma pista e esperar. No jogo, ele serve quando seu filho travou numa parte e você não pode sentar com ele. Você tá guardando a roupa, lavando a louça, atendendo alguém.
+
+**Helena**
+
+Você para, olha uma rodada, deixa uma pista e volta pro que tava fazendo. Depois, ele te conta como resolveu.
+
+**Helena**
+
+E nem precisa ter avião nem dinossauro. Às vezes, o que seu filho adora é o próprio jogo. Olha o Dedé com a corrida dele.
+
+## 12. De novo nessa curva
+
+Parte 2 · Situação · [Ensaiar](ensaio.html#5-12)
+
+**Dedé**
+
+Ah, não! De novo nessa curva!
+
+**Helena narra**
+
+É a terceira vez que o Dedé sai da pista no mesmo lugar. O Júlio vem passando com o cesto de roupa e para um pouquinho atrás do sofá.
+
+**Helena narra**
+
+Ele olha uma rodada inteira, sem falar nada. E repara numa coisa. Tem uma placa azul antes da curva, e o Dedé só solta o botão depois dela.
+
+**Helena narra**
+
+Que pista você daria, sem contar como se passa a curva?
 
 Esperar 4 segundos em silêncio.
 
-## 3. Se não der, eu troco
+## 13. Olha onde você solta
 
-Parte 1 · Resposta · [Ensaiar](ensaio.html#5-3)
-
-**Dedé**
-
-Vou com esse que segura. Se não der, eu troco.
-
-**Helena**
-
-Ele olhou a pista, comparou os dois pneus e escolheu pensando no que vinha pela frente. Isso é planejamento. E a pergunta que ajudou, “Como é que é essa pista?”, veio do pai, que nem sabe jogar.
-
-**Helena**
-
-Agora repara no que o jogo oferece. Se a ideia não funcionar, o Dedé volta, troca o pneu e corre na mesma pista de novo. Num instante ele descobre se pensou direito.
-
-## 4. Cada jogo pede uma coisa
-
-Parte 1 · Explicação · [Ensaiar](ensaio.html#5-4)
-
-**Helena**
-
-E essa é a parte que quase ninguém conta pra gente. O que o seu filho exercita enquanto joga? Depende muito do jogo.
-
-**Helena**
-
-Num quebra-cabeça, ele testa um caminho e volta quando não dá certo. Num jogo de construção, imagina o que quer e planeja o que fazer primeiro. Numa corrida, precisa decidir rápido e segurar o dedo na hora certa. Num jogo em equipe, tem que combinar com os outros e esperar a vez.
-
-## 5. Três perguntas pra olhar um jogo
-
-Parte 1 · Passo a passo · [Ensaiar](ensaio.html#5-5)
-
-**Helena**
-
-E como é que você descobre o que o jogo do seu filho pede? Senta do lado, olha uma rodada e pensa em três perguntas. O que ele decide? Dá pra ver o que aconteceu por causa dessa decisão? E dá pra tentar de outro jeito?
-
-**Helena**
-
-Se o carro faz a curva sozinho, o Dedé pode se divertir do mesmo jeito. E tudo bem, ele também joga pra se divertir. Mas, se a ideia é exercitar a decisão, tem que sobrar alguma coisa pra ele decidir.
-
-## 6. As três perguntas num jogo de verdade
-
-Parte 1 · Exemplo · [Ensaiar](ensaio.html#5-6)
-
-**Helena**
-
-Vamos usar as três perguntas num jogo de verdade? Esse aqui.
+Parte 2 · Resposta · [Ensaiar](ensaio.html#5-13)
 
 **Helena narra**
 
-O trem precisa sair com dois carimbos no vagão. Primeiro a estrela, depois a lua. A Debinha monta a ordem e aperta em Testar.
-
-**Debinha**
-
-Lua, estrela... Pronto, pode ir!
-
-**Debinha**
-
-Ué! Ficou trocado!
-
-**Helena narra**
-
-Então, vamos às perguntas. O que ela decide? Por enquanto, pouca coisa, porque o jogo já disse a ordem. Dá pra ver o que aconteceu? Dá. O jogo põe os carimbos dela no vagão e diz que o par começou pela lua. E dá pra tentar de outro jeito? É só trocar.
-
-**Debinha**
-
-Agora sim! Estrela e lua!
-
-**Helena narra**
-
-E na rodada seguinte já sobra mais pra ela decidir. São três vagões. Em vez de carimbar um por um, ela monta um grupo e escolhe quantas vezes ele vai se repetir. O jogo vai crescendo junto com ela.
-
-## 7. E o jogo que ele já adora?
-
-Parte 1 · Aplicação · [Ensaiar](ensaio.html#5-7)
-
-**Helena**
-
-Isso não quer dizer que você precisa trocar o jogo do seu filho. Começa pelo que ele já adora. Senta do lado uma vez e tenta responder àquelas três perguntas. Você vai olhar pra essa partida com outros olhos.
-
-**Helena**
-
-Com um filho adolescente, que joga em equipe, deixa ele te explicar. “Como é que vocês resolvem quem vai pra onde?” Pra te responder, ele vai precisar pensar em quem fez o quê, no que deu certo e no que dá pra combinar melhor na próxima.
-
-## 8. Olhar um jogo, em poucas palavras
-
-Parte 1 · Fechamento · [Ensaiar](ensaio.html#5-8)
-
-**Helena**
-
-Então, guarda assim. Olhar um jogo é descobrir o que ele pede do seu filho.
-
-**Helena**
-
-A sua parte é chegar perto e fazer as três perguntas. A parte dele é decidir, ver no que deu e tentar de novo.
-
-**Helena**
-
-E sabe como você percebe que o jogo é bom pra isso? Quando ele para um segundo antes de jogar, pensando no que vai fazer.
-
-## 9. O que é acompanhar um jogo?
-
-Parte 2 · Explicação · [Ensaiar](ensaio.html#5-9)
-
-**Helena**
-
-Acompanhar um jogo não é jogar no lugar dele. É prestar atenção no que ele muda de uma tentativa pra outra. Porque é na mudança que aparece o pensamento.
-
-**Helena**
-
-Se ele faz tudo igual e espera um resultado diferente, tá só insistindo. Se ele muda uma coisa e vai ver o que acontece, tá pensando. Vamos ver isso numa curva bem chata.
-
-## 10. De novo nessa curva
-
-Parte 2 · Situação · [Ensaiar](ensaio.html#5-10)
-
-**Helena narra**
-
-Em outra tarde, o Dedé abriu uma pista diferente. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
-
-**Dedé**
-
-Ah, não! Pai, agora não fala!
-
-**Helena narra**
-
-O Júlio espera o carro parar. Só depois é que ele pergunta.
+O Júlio espera o carro parar. Só aí ele fala.
 
 **Júlio**
 
-Quer que eu fique aqui quietinho ou quer uma dica?
+Filho, repara na placa azul. Onde você tá quando solta o botão?
+
+**Helena narra**
+
+E lá se foi o Júlio, guardar a roupa.
 
 **Dedé**
 
-Fica aí. Quero te mostrar uma coisa.
+Placa azul... Ih, eu solto depois dela! E se eu soltar antes?
 
 **Helena narra**
 
-Vamos rever a primeira tentativa e comparar com a segunda, que ele vai fazer agora. Repara na placa azul, antes da curva.
+Na primeira vez, ele soltou depois da placa. Agora, soltou um pouquinho antes. O carro ainda saiu da pista, só que bem mais adiante.
 
-**Helena narra**
+**Dedé**
 
-O que você vai olhar pra descobrir se ele tentou de outro jeito?
+Opa! Passei daquele pedaço! Vou tentar de novo!
 
-Esperar 4 segundos em silêncio.
+## 14. Ele foi contar
 
-## 11. Dessa vez foi antes
+Parte 2 · Situação · [Ensaiar](ensaio.html#5-14)
 
-Parte 2 · Resposta · [Ensaiar](ensaio.html#5-11)
+**Dedé**
 
-**Helena narra**
-
-Na primeira vez, ele soltou o acelerador depois da placa. Agora, soltou um pouquinho antes dela. O carro ainda saiu da pista, só que bem mais adiante.
+Pai, passei da curva! Era a placa mesmo!
 
 **Júlio**
 
-Ó, dessa vez você passou daquele pedaço!
+Boa, filho! E como é que você descobriu?
 
 **Dedé**
 
-É! Se eu soltar um pouquinho antes ainda, acho que dá.
+Fui mudando uma coisa de cada vez, até dar!
 
-## 12. Ele perdeu, mas mudou
+## 15. O que aconteceu nesse minuto?
 
-Parte 2 · Explicação · [Ensaiar](ensaio.html#5-12)
-
-**Helena**
-
-Pra quem olha de longe, o Dedé perdeu duas vezes. O Júlio viu outra coisa. O filho mudou de estratégia. Percebeu que daquele jeito não dava, mexeu numa coisa só e foi conferir.
+Parte 2 · Explicação · [Ensaiar](ensaio.html#5-15)
 
 **Helena**
 
-Lembra da flexibilidade cognitiva? É ela que tá aí. Junto com a persistência de tentar de novo. É o que ele vai precisar quando a conta não bater. Voltar, achar onde foi e tentar de outro jeito, em vez de largar o lápis.
+Olha o que o Júlio fez. Ele mostrou onde olhar e foi embora. Se tivesse falado “Solta antes da placa”, aí já era a resposta.
 
 **Helena**
 
-E o Júlio nem sabe jogar esse jogo. Ele só contou o que viu. “Você passou daquele pedaço.” Pro Dedé, isso quer dizer que alguém percebeu o esforço dele, mesmo sem vitória.
+O resto foi com o Dedé. Ele percebeu o que tava fazendo, mudou uma coisa só e foi conferir. Lembra da flexibilidade? É ela de novo. É o que ele vai precisar quando a conta não bater. Voltar, achar onde foi e tentar de outro jeito, em vez de largar o lápis.
 
-## 13. Me dá aqui que eu passo
+**Helena**
 
-Parte 2 · Comparação · [Ensaiar](ensaio.html#5-13)
+E a tela fez a parte dela. Deixou o Dedé fazer a mesma curva outra vez, igualzinha, quantas vezes ele quisesse.
+
+## 16. Me dá aqui que eu passo
+
+Parte 2 · Comparação · [Ensaiar](ensaio.html#5-16)
 
 **Helena**
 
@@ -234,105 +298,205 @@ Agora, tem uma hora em que a mão da gente coça. “Me dá aqui que eu passo es
 
 **Helena**
 
-E falar no meio da corrida também atrapalha. Ele precisa ouvir você, olhar a pista e decidir, tudo ao mesmo tempo. Uma dica boa na hora errada vira bronca.
+E falar no meio da corrida também atrapalha. Ele precisa ouvir você, olhar a pista e decidir, tudo ao mesmo tempo. Por isso o Júlio esperou o carro parar.
 
-## 14. Como ajudar entre uma rodada e outra?
+## 17. E se eu não entendo nada de jogo?
 
-Parte 2 · Passo a passo · [Ensaiar](ensaio.html#5-14)
-
-**Helena**
-
-Então, faz assim. Primeiro, espera a rodada acabar. Depois, conta uma coisa que você viu mudar. “Dessa vez você foi mais longe.” E pergunta do que ele precisa. “Quer companhia ou quer uma dica?”
+Parte 2 · Impasse · [Ensaiar](ensaio.html#5-17)
 
 **Helena**
 
-Se ele quiser a dica, mostra onde olhar, sem dizer o que fazer. “Filho, repara na placa azul. Onde você tava quando soltou o botão?” E espera. Ele usa a placa pra decidir se solta antes ou depois.
+“Mas, Helena, eu não entendo nada de jogo. Como é que eu vou dar uma pista?” Você não precisa entender. A sua pista pode ser uma pergunta. Olha o Júlio com um jogo que ele nunca viu na vida.
 
-**Helena**
+**Debinha**
 
-E tem jogo que guarda a volta anterior e mostra as duas juntas. Aí quem dá a dica é o próprio jogo. Percebe? Nessa mesma curva cabem os três jeitos. Fazer junto, com você de olho na placa e ele no controle. Dar uma pista. Ou deixar o jogo mostrar.
-
-## 15. E quando ele tá com raiva?
-
-Parte 2 · Aplicação · [Ensaiar](ensaio.html#5-15)
-
-**Helena**
-
-E se ele já estiver chorando de raiva? Aí eu guardaria a dica pra depois. “Poxa, filho. Você queria muito conseguir, né? Vem cá.” Ele não vai conseguir ouvir sobre placa nenhuma agora. Primeiro se acalma, com você ali.
-
-**Helena**
-
-E tem dia em que ele já tava chateado antes de jogar. Imagina que o Dedé chega da escola, larga a mochila e pede o celular.
-
-**Dedé**
-
-Pai, posso jogar? Hoje nem me escolheram pro time.
+Ai, caí de novo! Meu dinossauro não passa daqui!
 
 **Júlio**
 
-Poxa, filho. Quer me contar como foi? Posso ficar aqui com você.
+Filha, eu não entendo nada desse jogo. O que acontece bem antes de você cair?
+
+**Debinha**
+
+Eu pulo... Ih! Eu tô pulando muito cedo!
 
 **Helena**
 
-Pode ser que ele prefira ficar quieto. Dá pra ficar do lado dele assim mesmo. Viu como mudou a nossa ajuda? Na pista, a dica podia esperar. Aqui, antes de decidir sobre o jogo, eu queria que ele soubesse que pode contar comigo.
+O Júlio continuou sem saber jogar. E a pista funcionou, porque a pergunta fez a Debinha olhar pro próprio pulo.
+
+## 18. Como criar uma pista em qualquer jogo?
+
+Parte 2 · Passo a passo · [Ensaiar](ensaio.html#5-18)
 
 **Helena**
 
-Com um filho mais velho, que travou numa fase difícil, a pergunta pode ser “Qual foi a sua ideia dessa vez?” Ele te conta o que tentou e, enquanto conta, muitas vezes já enxerga o que falta.
-
-## 16. Acompanhar o jogo, em poucas palavras
-
-Parte 2 · Fechamento · [Ensaiar](ensaio.html#5-16)
+Dá pra fazer isso com o jogo do seu filho. Primeiro, olha uma rodada inteira e repara só numa coisa. Onde é que ele perde? Isso qualquer pessoa consegue ver.
 
 **Helena**
 
-Então, guarda assim. Acompanhar um jogo é reparar no que seu filho mudou e contar isso pra ele.
+Depois, espera a rodada acabar e faz uma pergunta. “O que acontece bem antes de você perder?” “O que você ainda não testou aí?” “O que você fez de diferente dessa vez?” Uma só já basta.
 
 **Helena**
 
-A sua parte é esperar a rodada acabar e falar do que você viu. A parte dele é decidir o que muda na próxima.
+E aí volta pro que você tava fazendo. Mais tarde, você pergunta “E aí, como é que você passou?” Se ele ainda não passou, tudo bem. Ele te conta o que já tentou, e isso também ajuda a pensar.
+
+**Helena**
+
+E, se você é bom de jogo, o seu desafio é outro. Segurar a resposta e mostrar só onde olhar.
+
+## 19. E quando ele tá com raiva?
+
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#5-19)
+
+**Helena**
+
+E se ele já estiver chorando de raiva? Aí guarda a pista pra depois. “Poxa, filho. Você queria muito conseguir, né? Vem cá.” Ele não vai ouvir pergunta nenhuma agora. Primeiro se acalma, com você ali.
+
+## 20. E com um filho mais velho?
+
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#5-20)
+
+**Helena**
+
+Com um filho adolescente, que travou numa fase difícil, a pergunta pode ser “Qual foi a sua ideia dessa vez?” Enquanto ele explica o que tentou, muitas vezes já enxerga o que falta.
+
+## 21. Dar uma pista no jogo, em poucas palavras
+
+Parte 2 · Fechamento · [Ensaiar](ensaio.html#5-21)
+
+**Helena**
+
+Então, guarda assim. Dar uma pista no jogo é esperar a rodada acabar, mostrar onde olhar e deixar com ele.
+
+**Helena**
+
+A sua parte é olhar uma rodada, fazer uma pergunta e depois querer saber. A parte dele é descobrir o que mudar.
 
 **Helena**
 
 E sabe como você percebe que deu certo? Quando ele erra e, em vez de largar tudo, fala “Já sei o que eu vou fazer!”
 
-## 17. O jogo também é um lugar
+## 22. E quando não dá nem um minuto?
 
-Parte 3 · Explicação · [Ensaiar](ensaio.html#5-17)
-
-**Helena**
-
-Um jogo é mais do que uma tela com fases. Pra muita criança e muito adolescente, é um lugar. Ali ele encontra os amigos, ganha, perde, fica bravo e fica orgulhoso. E, às vezes, topa com gente que a gente não conhece.
+Parte 3 · Explicação · [Ensaiar](ensaio.html#5-22)
 
 **Helena**
 
-Você quer ficar sabendo do que acontece nesse lugar. Das coisas boas e das ruins. E tem um jeito de isso acontecer. É ele querer te contar. Vamos começar pelo dia mais difícil.
+Agora, o terceiro jeito. Ele é pra aquele dia em que você não pode sentar nem passar ali pra olhar. Aí, quem ajuda é o próprio jogo.
 
-## 18. Uma mensagem no jogo
+**Helena**
 
-Parte 3 · Impasse · [Ensaiar](ensaio.html#5-18)
+Só que não é qualquer jogo. Tem jogo que é só pra se divertir, e tá tudo certo. Pra essa hora, você procura um que orienta. Ele dá o desafio, mostra o que aconteceu e deixa a criança descobrir o que mudar. É como se a pista já viesse dentro dele.
+
+## 23. O trem dos carimbos
+
+Parte 3 · Exemplo · [Ensaiar](ensaio.html#5-23)
+
+**Helena**
+
+Existem plataformas com jogos assim. Olha esse aqui.
 
 **Helena narra**
 
-É outro jogo, desses em que dá pra conversar com gente que ele não conhece. O Dedé vem procurar o pai.
+A Debinha adora carimbo. Nesse jogo, cada vagão do trem leva uma estrela e duas luas. Em vez de carimbar um por um, ela monta o grupo e escolhe quantas vezes ele vai se repetir.
+
+**Debinha**
+
+Estrela, lua, lua. Duas vezes! Vai, trenzinho!
+
+**Debinha**
+
+Ué! Sobrou um vagão vazio!
+
+**Helena narra**
+
+Repara no que o jogo fez. Ele carimbou o que ela pediu e deixou o vagão vazio ali, na frente dela. E perguntou “Quantas voltas enchem todos?” Não falou o número.
+
+**Debinha**
+
+Vou ver a dica. Cada bolinha enche um vagão...
+
+**Debinha**
+
+São três vagões! Então são três vezes!
+
+**Helena narra**
+
+O trem sai completinho. E a rodada seguinte já pede mais. São quatro vagões, e o último é diferente. O jogo vai crescendo junto com ela.
+
+## 24. Quem ajudou a Debinha?
+
+Parte 3 · Explicação · [Ensaiar](ensaio.html#5-24)
+
+**Helena**
+
+Você viu o Júlio nessa história? Pois é. A Debinha planejou, testou, achou o que faltava e corrigiu, e ninguém precisou ficar do lado. Quem orientou foi o jogo.
+
+## 25. Como escolher um jogo assim?
+
+Parte 3 · Passo a passo · [Ensaiar](ensaio.html#5-25)
+
+**Helena**
+
+E como é que você escolhe? Começa pelo que ele gosta e pelo que ele precisa treinar. Num jogo de construir, ele planeja. Num quebra-cabeça, testa um caminho e volta quando não dá. Num jogo da memória, presta atenção e lembra.
+
+**Helena**
+
+Depois, joga uma rodada você mesmo. Lembra das três coisas que a gente olha? O que ele precisa descobrir, o que acontece quando ele erra e o que aparece quando ele pede ajuda.
+
+**Helena**
+
+E confere três cuidados de segurança. A idade indicada, com quem ele pode conversar ali e se as compras pedem a sua senha.
+
+## 26. A primeira vez e as outras
+
+Parte 3 · Aplicação · [Ensaiar](ensaio.html#5-26)
+
+**Helena**
+
+Escolheu? Na primeira vez, joga junto, pra ele entender como funciona. Se ele é pequeno ou ainda não dá conta, continua por perto. Se já consegue, pode deixar seguir sozinho.
+
+**Helena**
+
+Com um filho adolescente, escolhe com ele. Pode ser um jogo de estratégia ou de construir máquinas, daqueles que começam com umas fases de treino.
+
+## 27. Como acompanhar de longe?
+
+Parte 3 · Passo a passo · [Ensaiar](ensaio.html#5-27)
+
+**Helena**
+
+Daí em diante, a sua parte é acompanhar de longe. É saber que jogo é aquele e o que ele tá aprendendo ali.
+
+**Helena**
+
+E, no fim do dia ou no fim de semana, você puxa o assunto. “Qual foi a parte mais difícil?” “Como é que você passou?” Não é pra cobrar, é pra ele ver que você se interessa.
+
+**Helena**
+
+Tem uma coisa que eu vivi com o meu filho, o André, que é o nosso Dedé. Ele falava pouco. Quando o assunto era jogo, a conversa rendia. No dia seguinte eu queria saber “e aí, você conseguiu passar daquela parte?” Hoje a gente conversa sobre um monte de coisa. Lá em casa, foram os jogos que abriram essa porta.
+
+## 28. Uma mensagem no jogo
+
+Parte 3 · Impasse · [Ensaiar](ensaio.html#5-28)
+
+**Helena**
+
+E essa conversa também protege. Imagina que um dia o Dedé tá num jogo em que dá pra falar com gente que ele não conhece. E ele vem procurar o pai.
 
 **Dedé**
 
 Pai, um cara lá pediu meu número. Falou que vai me dar uma coisa.
 
-**Helena**
-
-Imagina que o seu filho teve coragem de te contar isso. Ele tá olhando pra você pra ver como é que você vai reagir.
-
-**Helena**
+**Helena narra**
 
 Qual seria a primeira coisa que você diria?
 
 Esperar 5 segundos em silêncio.
 
-## 19. Obrigado por me contar
+## 29. Obrigado por me contar
 
-Parte 3 · Resposta · [Ensaiar](ensaio.html#5-19)
+Parte 3 · Resposta · [Ensaiar](ensaio.html#5-29)
 
 **Júlio**
 
@@ -340,87 +504,39 @@ Ainda bem que você me contou. Não manda nada. Vamos olhar isso juntos.
 
 **Helena**
 
-Primeiro, o Júlio agradeceu. Se a primeira reação é bronca, da próxima vez ele pode esconder. Depois, a conversa para ali. Nada de mandar foto, telefone ou abrir link. Tira uma foto da tela, pra guardar o que foi dito. E aí, junto com ele, denuncia e bloqueia essa pessoa no próprio jogo.
+Primeiro, o Júlio agradeceu. Se a primeira reação é bronca, da próxima vez ele pode esconder. Depois, nada de mandar foto, telefone ou abrir link. Tira uma foto da tela, pra guardar o que foi dito. E, junto com ele, denuncia e bloqueia essa pessoa no próprio jogo.
 
 **Helena**
 
-E se ele já respondeu, já mandou alguma coisa ou tá sendo ameaçado? Fica do lado dele, não apaga a conversa e procura ajuda. Se o perigo é agora, liga cento e noventa. Pra denunciar, tem o Disque Cem e o Conselho Tutelar. A responsabilidade de proteger é nossa, nunca dele.
+E se ele já mandou alguma coisa ou tá sendo ameaçado? Fica do lado dele, não apaga a conversa e procura ajuda. Se o perigo é agora, liga cento e noventa. Pra denunciar, tem o Disque Cem e o Conselho Tutelar. A responsabilidade de proteger é nossa, nunca dele.
+
+## 30. Escolher um jogo que orienta, em poucas palavras
+
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#5-30)
 
 **Helena**
 
-E essa proteção começa antes. Quando ele aparecer com um jogo que você não conhece, confira três coisas. A idade indicada, com quem ele pode conversar ali e se as compras pedem a sua senha.
-
-## 20. Por que ele contou pro pai?
-
-Parte 3 · Explicação · [Ensaiar](ensaio.html#5-20)
+Então, guarda assim. Escolher um jogo que orienta é deixar a ajuda pronta dentro dele.
 
 **Helena**
 
-Agora, por que será que o Dedé contou? Porque o pai já é a pessoa com quem ele conversa sobre jogo. Isso se constrói nos dias comuns, quando ele só quer contar como foi a partida.
+A sua parte é escolher bem, acompanhar de longe e depois querer saber. A parte dele é jogar, errar, descobrir e te contar.
 
 **Helena**
 
-Tem uma coisa que eu vivi com o meu filho, o André, que é o nosso Dedé. Ele falava pouco. Quando o assunto era jogo, a conversa rendia. No dia seguinte eu queria saber “e aí, você conseguiu passar daquela parte?” Hoje a gente conversa sobre um monte de coisa. Lá em casa, foram os jogos que abriram essa porta.
+E sabe como você percebe que deu certo? Quando ele te procura pra contar uma coisa do jogo antes de você perguntar.
 
-## 21. Como fazer do jogo um assunto?
+## 31. Os três jeitos num jogo
 
-Parte 3 · Passo a passo · [Ensaiar](ensaio.html#5-21)
-
-**Helena**
-
-Dá pra começar hoje, em três passos. Pede pra ele te mostrar uma coisa só. “Qual foi a parte mais difícil?” Guarda um detalhe do que ele contou. E, no dia seguinte, pergunta por aquele detalhe. “E aí, passou daquela parte?”
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#5-31)
 
 **Helena**
 
-Pra te responder, ele precisa lembrar do que aconteceu, pôr em ordem e explicar pra quem não tava jogando. É treino de contar história. E, pra ele, é você se interessando por uma coisa que ele adora.
-
-## 22. Um jogo feito por você
-
-Parte 3 · Aplicação · [Ensaiar](ensaio.html#5-22)
+Agora olha os três jeitos juntos. No jogo do avião, o Júlio ficou ali, de copiloto. Na corrida, ele deixou uma pista e foi guardar a roupa. No trem, quem orientou foi o próprio jogo, e a conversa ficou pra depois.
 
 **Helena**
 
-E dá até pra colocar o assunto que ele adora dentro de um jogo que você monta, sem precisar saber programar.
-
-**Helena**
-
-Imagina uma criança que adora o céu e tá aprendendo a completar dez. Na tela tem dez lugares, sete com estrelas. Quantas faltam? Ela pode contar os lugares vazios ou pensar “Sete e mais quanto dá dez?”
-
-**Helena**
-
-Se ela disser quatro, olha o que acontece. Opa, sobrou uma estrela! Ninguém precisou dizer que tava errado. Ela viu. Aí é só tentar de novo.
-
-**Helena**
-
-E um jogo assim cresce junto com ela. Hoje ela conta lugar por lugar. Daqui a um tempo, já responde de cabeça. E o assunto continua sendo o que ela adora.
-
-## 23. O jogo como assunto, em poucas palavras
-
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#5-23)
-
-**Helena**
-
-Então, guarda assim. Fazer do jogo um assunto é mostrar pro seu filho que ele pode te contar o que acontece ali.
-
-**Helena**
-
-A sua parte é se interessar nos dias comuns e proteger nos dias difíceis. A parte dele é contar.
-
-**Helena**
-
-E sabe como você percebe que deu certo? Quando ele te procura pra contar uma coisa, mesmo achando que pode levar bronca.
-
-## 24. O que você passa a enxergar
-
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#5-24)
-
-**Helena**
-
-Da próxima vez que ele estiver jogando, repara. O que ele tá decidindo? O que ele mudou depois que não deu certo? Do que ele precisa agora? De companhia, de uma dica ou só de espaço?
-
-**Helena**
-
-Você não precisa virar especialista em jogo nenhum. Precisa saber o que olhar. E isso você já sabe.
+O primeiro pede mais de você. O segundo, um minutinho. O terceiro, quase nada na hora. Nos três, quem decide é o seu filho.
 
 **Helena**
 

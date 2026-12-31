@@ -2,10 +2,12 @@
 
 A chave é o título da cena. O número é a posição da fala na cena.
 `ver('a b')` ocupa o quadro inteiro com os desenhos. `perto('x')` põe o desenho ao lado de quem fala.
+`so('Dedé','x')` faz o mesmo, com uma pessoa só em cena, pra quando a outra já saiu.
 `telas(...)` são fotos do aplicativo, na ordem das falas: a primeira é a marca, que depois fica no canto.
 """
 def ver(x): return ('ver',x)
 def perto(x): return ('perto',x)
+def so(quem,x): return ('so '+quem,x)
 def telas(*x): return {n:('tela',t) for n,t in enumerate(x,1)}
 
 IMAGENS={
@@ -42,29 +44,37 @@ IMAGENS={
  'Os três jeitos num vídeo':{1:ver('aviao caopano polvocor'),2:perto('aviao')},
 },
 5:{
- 'O que tem dentro de um jogo?':{1:perto('jogar'),2:ver('volta curva1 curva2'),3:ver('volta')},
- 'Qual pneu?':{1:ver('pneus'),2:perto('pneus'),3:perto('volta'),4:perto('volta'),5:ver('volta pneus')},
- 'Se não der, eu troco':{1:perto('pneus'),2:ver('volta pneus'),3:ver('volta')},
- 'Cada jogo pede uma coisa':{2:ver('modelo blocos volta fala')},
- 'Três perguntas pra olhar um jogo':{1:ver('pneus curva1 volta'),2:perto('volta')},
- 'As três perguntas num jogo de verdade':telas('kids-logo','trem-comeco','trem-trocado','trem-trocado','trem-trocado','trem-certo','trem-tres'),
- 'E o jogo que ele já adora?':{1:perto('jogar'),2:perto('fala')},
- 'Olhar um jogo, em poucas palavras':{1:ver('pneus trem-certo'),3:perto('jogar')},
- 'O que é acompanhar um jogo?':{1:ver('curva1 curva2'),2:perto('volta')},
- 'De novo nessa curva':{1:ver('curva1'),6:ver('curva1'),7:ver('volta')},
- 'Dessa vez foi antes':{1:ver('curva1 curva2'),2:perto('curva2'),3:perto('curva2')},
- 'Ele perdeu, mas mudou':{1:ver('curva1 curva2'),2:ver('livro curva2'),3:perto('coracao')},
+ 'O que um jogo tem de bom?':{1:perto('jogar'),2:ver('volta curva1 curva3'),3:ver('volta')},
+ 'Quanto cada jeito pede de você?':{1:ver('mapavoo curva2 estrela'),2:perto('mapavoo'),3:perto('aviao')},
+ 'Quem vai ser o copiloto?':{1:perto('mapavoo'),2:perto('aviao'),3:perto('aviao'),4:perto('mapavoo'),5:ver('mapavoo'),6:ver('mapavoo')},
+ 'Um conta, o outro decide':{1:perto('mapavoo'),2:perto('mapavoo'),3:perto('mapavoo'),4:perto('mapavolta'),5:perto('mapavolta')},
+ 'A parte de cada um':{1:ver('mapavolta'),2:ver('calendario livro bola'),3:ver('mapavoo mapavolta')},
+ 'E se o Júlio mandasse?':{1:perto('mapavolta'),2:ver('mapavoo')},
+ 'Como jogar junto na sua casa?':{1:perto('fala'),2:ver('mapa estrela blocos'),3:perto('jogar')},
+ 'E se eu não gosto de jogar?':{1:perto('busca'),2:perto('mapavoo'),3:perto('mapavoo'),4:perto('mapavolta'),5:perto('mapavolta'),6:ver('mapavolta fala'),7:ver('busca fala volta')},
+ 'E com um filho adolescente?':{1:perto('jogar')},
+ 'Fazer junto num jogo, em poucas palavras':{1:ver('mapavolta coracao'),3:perto('aviao')},
+ 'A pista cabe num minutinho':{1:perto('relogio'),2:ver('relogio curva1 fala'),3:perto('volta')},
+ 'De novo nessa curva':{1:so('Dedé','curva1'),2:perto('curva1'),3:ver('curva1'),4:ver('curva1')},
+ 'Olha onde você solta':{1:perto('curva1'),2:perto('curva1'),3:so('Júlio','meias'),4:so('Dedé','curva1'),5:ver('curva1 curva2'),6:so('Dedé','curva2')},
+ 'Ele foi contar':{1:perto('curva3'),2:perto('curva3'),3:perto('curva3')},
+ 'O que aconteceu nesse minuto?':{1:perto('curva1'),2:ver('livro curva2'),3:ver('curva1 curva2')},
  'Me dá aqui que eu passo':{1:perto('jogar'),2:perto('curva1')},
- 'Como ajudar entre uma rodada e outra?':{1:ver('fala'),2:ver('curva2'),3:ver('curva1 curva2')},
- 'E quando ele tá com raiva?':{1:perto('coracao'),2:perto('mochila'),3:perto('mochila'),4:perto('mochila'),5:perto('mochila'),6:perto('jogar')},
- 'Acompanhar o jogo, em poucas palavras':{1:ver('curva1 curva2'),3:perto('volta')},
- 'O jogo também é um lugar':{1:perto('jogar'),2:perto('coracao')},
+ 'E se eu não entendo nada de jogo?':{1:perto('jogar'),2:perto('pulocedo'),3:perto('pulocedo'),4:perto('pulocedo'),5:ver('pulocedo pulocerto')},
+ 'Como criar uma pista em qualquer jogo?':{1:ver('curva1 pulocedo'),2:perto('fala'),3:perto('relogio'),4:perto('busca')},
+ 'E quando ele tá com raiva?':{1:perto('coracao')},
+ 'E com um filho mais velho?':{1:perto('fala')},
+ 'Dar uma pista no jogo, em poucas palavras':{1:ver('curva2 pulocerto'),3:perto('volta')},
+ 'E quando não dá nem um minuto?':{1:perto('relogio'),2:ver('volta busca')},
+ 'O trem dos carimbos':telas('kids-logo','trem-tres','trem-plano','trem-vazio','trem-vazio','trem-dica','trem-cheio','trem-quatro'),
+ 'Quem ajudou a Debinha?':{1:perto('estrela')},
+ 'Como escolher um jogo assim?':{1:ver('blocos modelo cartas'),2:ver('busca volta fala'),3:ver('escudo fala moedas')},
+ 'A primeira vez e as outras':{1:ver('coracao relogio jogar'),2:perto('robo')},
+ 'Como acompanhar de longe?':{1:perto('busca'),2:ver('calendario fala'),3:perto('coracao')},
  'Uma mensagem no jogo':{1:perto('fala')},
- 'Obrigado por me contar':{2:ver('coracao fala escudo'),3:perto('escudo'),4:ver('escudo fala moedas')},
- 'Por que ele contou pro pai?':{1:perto('jogar'),2:perto('coracao')},
- 'Como fazer do jogo um assunto?':{1:ver('jogar coracao fala'),2:perto('fala')},
- 'O jogo como assunto, em poucas palavras':{1:ver('jogar fala')},
- 'O que você passa a enxergar':{1:ver('pneus curva1 curva2'),3:perto('chamada')},
+ 'Obrigado por me contar':{2:ver('coracao fala escudo'),3:perto('escudo')},
+ 'Escolher um jogo que orienta, em poucas palavras':{1:ver('busca estrela'),3:perto('fala')},
+ 'Os três jeitos num jogo':{1:ver('mapavolta curva2 estrela'),2:ver('relogio'),3:perto('chamada')},
 },
 6:{
  'O que muda quando a pessoa tá longe?':{1:ver('avo audio recado'),2:ver('avoduvida')},
@@ -203,6 +213,7 @@ def aplicar(ensaios,artes):
                 for nome in x.split(): assert nome in artes,(aula,titulo,nome)
                 fala=falas[n-1]
                 if tipo=='perto': fala['objeto']=x
+                elif tipo.startswith('so '): fala['objeto'],fala['sozinho']=x,tipo[3:]
                 elif tipo=='ver': fala['painel']=x.split()
                 else:
                     fala['painel']=x

@@ -2,19 +2,19 @@
   "version": 5,
   "courseSlug": "transformando-o-vilao-em-aliado",
   "lessonSlug": "transformando-o-vilao-em-aliado-aula-5",
-  "title": "Como acompanhar sem pegar o controle?",
+  "title": "Quando ele quer jogar",
   "blocks": [
     {
       "key": "video-a5-antes",
-      "plannedVideo": "Título: O que esse jogo pede dele?\n\nEntender como um jogo pode exercitar o pensamento e usar três perguntas para olhar qualquer jogo, mesmo sem saber jogar. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-5.roteiro.md, parte 1."
+      "plannedVideo": "Título: Você pilota e eu leio o mapa\n\nEntrar no jogo como parceiro do filho, ou sentar do lado e perguntar sobre as decisões dele. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-5.roteiro.md, parte 1."
     },
     {
       "key": "video-a5-rodada",
-      "plannedVideo": "Título: O que mudou de uma tentativa pra outra?\n\nReconhecer uma mudança de estratégia, saber a hora de falar e regular a ajuda quando a criança se frustra. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-5.roteiro.md, parte 2."
+      "plannedVideo": "Título: Repara na placa azul\n\nDar uma pista entre uma rodada e outra, mesmo sem entender do jogo, e depois ouvir como o filho resolveu. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-5.roteiro.md, parte 2."
     },
     {
       "key": "video-a5-vinculo",
-      "plannedVideo": "Título: Quando o jogo vira assunto\n\nSaber agir diante de um contato estranho, fazer do jogo um assunto dos dois e, se quiser, montar um jogo pro filho. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-5.roteiro.md, parte 3."
+      "plannedVideo": "Título: Um jogo que já ajuda\n\nEscolher um jogo que orienta, fazer a primeira vez junto, acompanhar de longe e conversar depois com interesse. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-5.roteiro.md, parte 3."
     },
     {
       "key": "pratica-a5",
@@ -48,15 +48,15 @@
       "key": "resumo-a5",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para experimentar em casa\n\nEspere a rodada acabar e conte o que você viu mudar. Depois, pergunte “Quer companhia ou quer uma dica?” No dia seguinte, volte num detalhe que ele contou."
+        "markdown": "## Para experimentar em casa\n\nCom tempo, jogue junto ou sente do lado e pergunte por que ele escolheu aquilo. Só tem um minuto? Espere a rodada acabar e mostre onde olhar. Não pode parar? Deixe um jogo que orienta e, no fim do dia, pergunte qual foi a parte mais difícil."
       }
     }
   ],
   "sections": [
     {
       "key": "antes",
-      "title": "O que esse jogo pede dele?",
-      "objective": "Entender como um jogo pode exercitar o pensamento e usar três perguntas para olhar qualquer jogo, mesmo sem saber jogar.",
+      "title": "Você pilota e eu leio o mapa",
+      "objective": "Entrar no jogo como parceiro do filho, ou sentar do lado e perguntar sobre as decisões dele.",
       "intent": "explanation",
       "blockKeys": ["video-a5-antes"],
       "workspaceKey": null,
@@ -69,8 +69,8 @@
     },
     {
       "key": "rodada",
-      "title": "O que mudou de uma tentativa pra outra?",
-      "objective": "Reconhecer uma mudança de estratégia, saber a hora de falar e regular a ajuda quando a criança se frustra.",
+      "title": "Repara na placa azul",
+      "objective": "Dar uma pista entre uma rodada e outra, mesmo sem entender do jogo, e depois ouvir como o filho resolveu.",
       "intent": "explanation",
       "blockKeys": ["video-a5-rodada"],
       "workspaceKey": null,
@@ -83,8 +83,8 @@
     },
     {
       "key": "vinculo",
-      "title": "Quando o jogo vira assunto",
-      "objective": "Saber agir diante de um contato estranho, fazer do jogo um assunto dos dois e, se quiser, montar um jogo pro filho.",
+      "title": "Um jogo que já ajuda",
+      "objective": "Escolher um jogo que orienta, fazer a primeira vez junto, acompanhar de longe e conversar depois com interesse.",
       "intent": "explanation",
       "blockKeys": ["video-a5-vinculo", "pratica-a5", "plano-a5", "resumo-a5"],
       "workspaceKey": null,
