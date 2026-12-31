@@ -29,8 +29,12 @@ import { DoMeuJeito, DoMeuJeitoNaFaisca } from '../../src/components/kids/espaco
 import { MinhasFaixas } from '../../src/components/kids/espaco/faixas'
 import { MeusBlocos } from '../../src/components/kids/espaco/ferramentas'
 import { Percurso } from '../../src/components/kids/espaco/percurso'
-import { Portas } from '../../src/components/kids/espaco/portas'
-import { QuemEuSou, QuemEuSouNaFaisca } from '../../src/components/kids/espaco/quem-eu-sou'
+import { PortaDoRanking, Portas } from '../../src/components/kids/espaco/portas'
+import {
+  QuemEuSou,
+  QuemEuSouNaFaisca,
+  SeloDaLiga,
+} from '../../src/components/kids/espaco/quem-eu-sou'
 import { type Placar, RankingELiga } from '../../src/components/kids/espaco/ranking'
 import { KidsBand } from '../../src/components/kids/kids-band'
 import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
@@ -396,7 +400,12 @@ const TELAS: Record<string, () => ReactNode> = {
           frase="Seu personagem, suas criações e o que você já ganhou."
           fala={['Meu espaço']}
         />
-        <QuemEuSou {...eu} faixa={faixa} comecando={vazia} liga="Liga Prata" />
+        <QuemEuSou
+          {...eu}
+          faixa={faixa}
+          comecando={vazia}
+          seloDaLiga={<SeloDaLiga nome="Liga Prata" />}
+        />
         {vazia ? <PrimeiraConquista acao="Vamos!" /> : null}
         {comPercurso && !vazia ? (
           <Percurso
@@ -411,7 +420,7 @@ const TELAS: Record<string, () => ReactNode> = {
           criacoes="24 criações"
           conquistas={{ ganhas: vazia ? 0 : 6, total: 37 }}
           certificados="2 cursos"
-          ranking="4º na liga, 18º no mês"
+          portaDoRanking={<PortaDoRanking frase="4º na liga, 18º no mês" />}
           recorde={9}
         />
         <AcabouDeGanhar medalhas={medalhas} comDias />

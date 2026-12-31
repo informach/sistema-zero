@@ -22,7 +22,7 @@ export default async function ConquistasPage() {
   const { faixa } = await exigirMeuEspaco()
   const leitura = lerBlocosDoPerfil()
   const [gam, trilhas, catalogo] = await Promise.all([
-    getGamificationReadonly({ withRanking: true }).catch(() => null),
+    getGamificationReadonly({ purpose: 'required' }).catch(() => null),
     bandTracksReadonly().catch(() => null),
     ageBandsReadonly().catch(() => null),
   ])

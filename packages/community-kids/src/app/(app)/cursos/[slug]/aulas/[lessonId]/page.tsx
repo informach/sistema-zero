@@ -70,7 +70,7 @@ export default async function LessonPage({
   const [avatar, profileRes, gam, preferences] = await Promise.all([
     getAvatarReadonly(),
     shell.auth.getMyProfileReadonly(),
-    getGamificationReadonly({ withRanking: true }).catch(() => null),
+    getGamificationReadonly({ purpose: 'required' }).catch(() => null),
     getPlatformPreferences(),
   ])
   const band = learnerToolsForSession(gam?.status === 200 ? gam.body : null, session)?.band ?? null
@@ -97,7 +97,7 @@ export default async function LessonPage({
       lesson={lesson}
       nextLessonHref={nextLessonHref}
       streakHidden={gam?.status === 200 && !parentShowsStreak(gam.body)}
-      rankingShown={rankingShownFor(gam?.status === 200 ? (gam.body ?? null) : null)}
+      rankingShown={gam?.status === 200 && !!gam.body && rankingShownFor(gam.body)}
       viewerWatermark={session?.id ? `Perfil ${session.id.slice(0, 8)}` : null}
       viewerId={session?.id ?? null}
       // O rascunho da aula guardado na conta: desligado pelo interruptor de emergência e na

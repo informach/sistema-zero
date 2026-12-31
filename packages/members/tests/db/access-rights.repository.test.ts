@@ -16,7 +16,10 @@ import postgres from 'postgres'
 import { AccessDecisionService } from '../../src/application/access-rights/access-decision.service'
 import { ProfileCapacityService } from '../../src/application/kids-journey/profile-capacity.service'
 import type { AccessSourceCommand } from '../../src/domain/access-rights/source-command'
-import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
+import {
+  DrizzleAccessRightsRepository,
+  readProfileGrantEvidenceBatchOn,
+} from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import {
   createDbConnection,
   type DbConnection,
@@ -1220,6 +1223,42 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
       .where(eq(profileAllocations.id, cmd.allocationId))
     if (cancelled.length) expect(allocations).toHaveLength(0)
     else expect(allocations[0]).toMatchObject({ sourceId: other.source.id, state: 'active' })
+  })
+
+  test('lote de perfis separa direitos diretos e vagas ativas da mesma fonte sem duplicar', async () => {
+    const a = randomUUID(),
+      b = randomUUID(),
+      c = randomUUID()
+    const family = command({ kind: 'family', familyId })
+    family.profileCapacity = 4
+    const direct = command({ kind: 'profile', profileId: a })
+    await repository.applySource(family, now)
+    await repository.applySource(direct, now)
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => now)
+    for (const id of [a, b, randomUUID()]) await sut.reserve(reservation(family.source, id))
+    const ended = reservation(family.source, c)
+    await sut.reserve(ended)
+    await sut.cancel({ operationId: randomUUID(), reservation: ended })
+    let queries = 0
+    const result = await readProfileGrantEvidenceBatchOn(current().db, [a, b, c, a], async () => {
+      queries++
+    })
+    expect(queries).toBe(1)
+    expect([...result.keys()]).toEqual([a, b, c])
+    expect(result.get(a)).toHaveLength(2)
+    expect(result.get(a)).toContainEqual(
+      expect.objectContaining({
+        allocation: null,
+        grant: expect.objectContaining({ id: direct.grants[0]!.id }),
+      }),
+    )
+    for (const id of [a, b]) {
+      const shared = result.get(id)?.filter((row) => row.grant.id === family.grants[0]!.id)
+      expect(shared).toHaveLength(1)
+      expect(shared?.[0]?.allocation?.profileId).toBe(id)
+    }
+    expect(result.get(b)).toHaveLength(1)
+    expect(result.get(c)).toEqual([])
   })
 
   test('cancelamento libera só sua alocação e mantém concessões e outro perfil da mesma fonte', async () => {

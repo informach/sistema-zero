@@ -40,9 +40,9 @@ export function BotaoDeAbertura({ aviso, onAbrir, children, ...props }: Props) {
         ref={espera}
         id={id}
         popover="auto"
-        className="m-auto max-w-[90vw] rounded-2xl bg-card p-5 text-center text-foreground shadow-xl backdrop:bg-black/30"
+        className="m-auto hidden max-w-[90vw] rounded-2xl bg-card p-5 text-center text-foreground shadow-xl backdrop:bg-black/30 [&:popover-open]:block"
       >
-        <span role="status" className="block font-bold">
+        <span aria-live="polite" aria-atomic="true" className="block font-bold">
           {aviso}
         </span>
         <button

@@ -51,7 +51,7 @@ export default async function EstudioProPage({
   const [res, session, gam, unlocks] = await Promise.all([
     checkCreativeToolsAccessReadonly(),
     getSession(),
-    getGamificationReadonly({ withRanking: true }).catch(() => null),
+    getGamificationReadonly({ purpose: 'required' }).catch(() => null),
     getStudioUnlocksReadonly().catch(() => null),
   ])
   // Os recados rolam na própria caixa: a rota trava a altura na janela (ver `ToolRouteRecado`).
