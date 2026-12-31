@@ -1,5 +1,11 @@
+import type { APIResponse, Route } from '@playwright/test'
 import type {} from './fixtures/free'
 import { expect, test } from './fixtures/pythonLanguageSessions'
+
+interface FreeRuntimeRequest {
+  operation?: string
+  subject?: { installedExtensions?: { id?: string }[] }
+}
 
 test.beforeEach(async ({ page, pythonLanguageSessions }) => {
   pythonLanguageSessions.releaseWith(async () => {
@@ -12,6 +18,29 @@ for (const kind of ['classic', 'pro'] as const)
     page,
   }, testInfo) => {
     test.setTimeout(90_000)
+    // A corrida vista na staging (FALHAS-STAGING-20261230, item 1b), sem depender da ordem da rede:
+    // instalado o motor, o assunto da autorização muda e a Ponte pede a análise. A resposta real
+    // dela fica segura no navegador até uma execução mais nova ser instalada; o ambiente então
+    // descarta a análise mais velha (`AbortError`) e a Ponte precisa pedir de novo, sozinha.
+    const heldAnalyses: { route: Route; response: APIResponse }[] = []
+    let holdTurtleAnalysis = kind === 'classic'
+    let turtleAnalyses = 0
+    await page.route('**/api/studio/free-runtime', async (route) => {
+      const request = route.request()
+      const input = (
+        request.method() === 'POST' ? request.postDataJSON() : null
+      ) as FreeRuntimeRequest | null
+      const turtle =
+        input?.operation === 'analyze' &&
+        input.subject?.installedExtensions?.some(({ id }) => id === 'python-turtle') === true
+      if (turtle) turtleAnalyses++
+      if (!turtle || !holdTurtleAnalysis) {
+        await route.continue()
+        return
+      }
+      // A decisão é do servidor de verdade, emitida agora; só a entrega fica para depois.
+      heldAnalyses.push({ route, response: await route.fetch() })
+    })
     await page.goto('/')
     await page.waitForFunction(() => !!globalThis.studioFreeProbe)
     await page.evaluate(() => studioFreeProbe.create())
@@ -55,6 +84,35 @@ for (const kind of ['classic', 'pro'] as const)
     await expect(extensions.getByText('Instalada', { exact: true })).toBeVisible()
     await extensions.getByRole('button', { name: 'Fechar', exact: true }).click()
     if (kind === 'classic') {
+      // A análise da Ponte com o Turtle está segura; a prévia pede a execução do projeto mudado
+      // e a resposta dela chega antes. O quadro da prévia só monta depois que a autorização da
+      // execução foi aceita pelo ambiente.
+      await expect.poll(() => heldAnalyses.length, { timeout: 30_000 }).toBeGreaterThan(0)
+      const previousFrames = await page
+        .locator('iframe[title="Pré-visualização Python"]')
+        .elementHandles()
+      try {
+        await page.getByRole('button', { name: /^(Rodar|Rodar de novo)$/ }).click()
+        for (const previous of previousFrames)
+          await expect
+            .poll(() => previous.evaluate((frame) => frame.isConnected).catch(() => false))
+            .toBe(false)
+      } finally {
+        await Promise.all(previousFrames.map((frame) => frame.dispose()))
+      }
+      await expect(page.locator('iframe[title="Pré-visualização Python"]')).toHaveCount(1, {
+        timeout: 30_000,
+      })
+      const discarded = turtleAnalyses
+      holdTurtleAnalysis = false
+      for (const { route, response } of heldAnalyses.splice(0)) {
+        try {
+          await route.fulfill({ response })
+        } catch (error) {
+          // Um pedido que a própria Ponte já trocou por outro some do navegador.
+          if (!route.request().failure()) throw error
+        }
+      }
       // Depois de instalar o motor, a Ponte refaz os blocos e LIBERA a caixa: ela não pode ficar
       // em "Atualizando os blocos a partir do código…" (FALHAS-STAGING-20261230, item 1b; recibo
       // docs/qa/multiplayer/PONTE-E-PUBLICACOES-20261230.md).
@@ -62,6 +120,9 @@ for (const kind of ['classic', 'pro'] as const)
       await expect(blocks).toHaveCount(1, { timeout: 30_000 })
       await expect(blocks).not.toHaveAttribute('inert', /.*/, { timeout: 30_000 })
       await expect(page.getByText('Atualizando os blocos a partir do código…')).toHaveCount(0)
+      // E foi pelo caminho certo: o ambiente descartou a análise mais velha e a Ponte pediu de
+      // novo por conta própria (sem o pedido novo, a caixa livre não provaria a corrida).
+      expect(turtleAnalyses).toBeGreaterThan(discarded)
     }
     const inUse =
       '# R20: import is inspected, not executed\nfrom turtle import Turtle as Pen\nprint("preserved")\n'
