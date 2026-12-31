@@ -142,6 +142,7 @@ export const TRAINING_METHODS: readonly TrainingMethod[] = [
       {
         name: 'ORDER',
         kind: 'select',
+        value: 'normal',
         options: [
           ['na mesma ordem', 'normal'],
           ['de trás pra frente', 'inversa'],
