@@ -213,6 +213,13 @@ async function quadro(p: Page, app: App, onde: string) {
     const band = e.closest('[data-band]')?.getAttribute('data-band') === f
     return {
       faixa: f && /^[a-z]{5,14}$/.test(f) ? f : '?',
+      vinhetas: Array.from(e.querySelectorAll<SVGElement>('.kz-ofi-vinheta'))
+        .filter((t) => t.getBoundingClientRect().width > 1)
+        .map((t) => t.getAttribute('data-tema'))
+        .filter(
+          (t) =>
+            t && ['catalogo', 'cadernos', 'copos', 'identidade', 'campanha', 'fotos'].includes(t),
+        ),
       estilos,
       regua,
       texto,
@@ -236,35 +243,63 @@ async function quadro(p: Page, app: App, onde: string) {
   registrar(onde, { app, ...dados })
   const tela = p.viewportSize()
   if (tela) {
-    await p.setViewportSize({ width: 390, height: 844 })
-    await p.waitForTimeout(350)
-    const compacto = await el
-      .evaluate((e) => {
-        const menu = document.querySelector('.kz-missao-momentos')
-        const teclas = [...e.querySelectorAll('.kz-dig-fileira')].map(
-          (f) =>
-            new Set(
-              [...f.children]
-                .map((x) => x as HTMLElement)
-                .filter((x) => x.offsetHeight)
-                .map((x) => x.offsetTop),
-            ).size,
-        )
-        return {
-          excesso: Math.max(
-            0,
-            document.documentElement.scrollWidth - innerWidth,
-            e.scrollWidth - e.clientWidth,
-          ),
-          menu: menu ? menu.scrollWidth - menu.clientWidth : 0,
-          teclas,
-        }
-      })
-      .catch(() => null)
-    registrar('celular', { onde, app, compacto })
+    for (const largura of [390, 320]) {
+      await p.setViewportSize({ width: largura, height: 844 })
+      await p.waitForTimeout(350)
+      const compacto = await el
+        .evaluate((e) => {
+          const menu = document.querySelector('.kz-missao-momentos')
+          const teclas = [...e.querySelectorAll('.kz-dig-fileira')].map(
+            (f) =>
+              new Set(
+                [...f.children]
+                  .map((x) => x as HTMLElement)
+                  .filter((x) => x.offsetHeight)
+                  .map((x) => x.offsetTop),
+              ).size,
+          )
+          const min = Math.min(
+            1000,
+            ...[...e.querySelectorAll<HTMLElement>('.kz-dig-tecla')]
+              .filter((t) => t.offsetWidth)
+              .map((t) => t.getBoundingClientRect().width),
+          )
+          const pv = e.closest('.kz-programa__dentro')
+          return {
+            min,
+            corte: pv ? Math.max(0, pv.scrollWidth - pv.clientWidth) : 0,
+            excesso: Math.max(
+              0,
+              document.documentElement.scrollWidth - innerWidth,
+              e.scrollWidth - e.clientWidth,
+            ),
+            menu: menu ? menu.scrollWidth - menu.clientWidth : 0,
+            teclas,
+          }
+        })
+        .catch(() => null)
+      registrar('celular', { onde, app, largura, compacto })
+      if (
+        !compacto ||
+        compacto.excesso ||
+        compacto.corte ||
+        compacto.min < 24 ||
+        compacto.menu > 0 ||
+        compacto.teclas.some((n) => n > 1)
+      ) {
+        await p.setViewportSize(tela)
+        throw Error()
+      }
+    }
     await p.setViewportSize(tela)
-    if (!compacto || compacto.excesso || compacto.menu > 0 || compacto.teclas.some((n) => n > 1))
+    if (
+      app === 'empreendedorismo' &&
+      onde === 'computador' &&
+      ['arquiteto', 'realizador'].includes(dados.faixa) &&
+      !dados.vinhetas.length
+    )
       throw Error()
+    if (!dados.band || !dados.estilos.every((v) => v.startsWith('Nunito/'))) throw Error()
     if (
       dados.fora ||
       dados.lateral ||
