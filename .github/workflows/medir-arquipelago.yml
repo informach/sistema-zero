@@ -1,0 +1,56 @@
+name: Comparação do Arquipélago com WebGL por software
+on:
+  push:
+    branches: ['qa/arquipelago-medidas-23']
+permissions:
+  contents: read
+jobs:
+  medir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        ilha: [0, 1]
+        qualidade: [fixa, automatica]
+    env:
+      ILHA: ${{ matrix.ilha }}
+      QUALIDADE: ${{ matrix.qualidade }}
+      BASE: 36526d3697fa9bcd45d663f05e14a3d5a199bc3d
+      NOVO: 462187e8a4f1e485ddde68a756aff4f9fc198047
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 4
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Medir cinco pares em ordem alternada
+        working-directory: packages/arquipelago
+        env:
+          LIST: construtor
+          W: '800'
+          H: '500'
+          AQUECER: '15'
+          MEDIR: '90'
+          PARES: '5'
+        run: |
+          set -eu
+          export CHROME_PATH="$(command -v google-chrome)"
+          "$CHROME_PATH" --version
+          if [ "$QUALIDADE" = fixa ]; then export FIXA=1; fi
+          for SHA in "$BASE" "$NOVO"; do
+            git restore --source="$SHA" --worktree -- src
+            git diff --quiet "$SHA" -- src
+            bun run build
+            mv dist/cliente "$RUNNER_TEMP/$SHA"
+          done
+          node playground/comparar-desempenho.mjs "$RUNNER_TEMP/$BASE" "$RUNNER_TEMP/$NOVO" "$RUNNER_TEMP/medidas"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 'medidas-${{ matrix.ilha }}-${{ matrix.qualidade }}'
+          path: '${{ runner.temp }}/medidas/**/*.json'
+          retention-days: 7
