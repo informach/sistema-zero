@@ -8,7 +8,7 @@ tecnologia ajudando em casa. A segunda versão reviu cada atividade e cada ferra
 **O foco do curso:** a pessoa passa a enxergar a tela como uma ferramenta poderosa e sabe usar essa ferramenta no desenvolvimento do
 filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, mede ou aconselha sobre horário, limite ou hora de parar.
 
-**Canvas:** https://claude.ai/artifact/W3R2zqkmFd3pb4evUkTRHg (65 pranchas em 8 páginas; as artes enviadas estão em `gen/blobs.json`).
+**Canvas:** https://claude.ai/artifact/W3R2zqkmFd3pb4evUkTRHg (100 pranchas em 10 páginas; as artes enviadas estão em `gen/blobs.json`).
 
 **Guia de onde, quando e como usar:** [`FERRAMENTAS.md`](../../aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/FERRAMENTAS.md), na pasta do curso.
 
@@ -27,6 +27,8 @@ filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, m
   as três respostas e com a idade do filho. São nove habilidades, dois jogos em cada uma: as oito da aula 2, com a que a pessoa marcou lá em primeiro, e “Lidar com o que sente”.
   O botão “Outro jogo” troca pelo segundo jogo da mesma habilidade. As telas dos 18 jogos estão na página 6 do canvas. O código fica em `gen/criar-jogo.mjs` (as três perguntas),
   `gen/jogos.mjs` (os jogos) e `gen/arte-jogos.mjs` (desenhos, cenários e o conjunto de cada assunto). O Estúdio aparece só no quarto vídeo da aula 5, na tela em que o Júlio monta o jogo.
+- **O cadastro no admin**, desenhado em 31/12/2026 (página 9 do canvas, `gen/t7-admin.mjs`): as ferramentas são programadas na plataforma, e a equipe só diz onde aparecem. No curso, a aba nova
+  “Ferramentas” liga, ordena e dá o título. Na aula, o bloco novo “Ferramenta do curso” põe uma delas numa parte. As atividades continuam como “Exploração interativa”.
 - **O Jogo de Treino como curso próprio:** esboço de seis aulas, “Crie jogos pro seu filho”. Vem depois deste curso.
 
 ## O que o sistema ainda não tem
@@ -39,6 +41,7 @@ filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, m
 - “Criar um jogo” fora do Estúdio. Dos 18 jogos, seis já rodam no motor do Jogo de Treino, dois pedem um ajuste pequeno e dez pedem cinco peças novas (quadro
   “O que já roda e o que falta”). Cada um dos 85 assuntos precisa do seu conjunto: personagem, oito objetos, cenário, destino, obstáculo e três histórias. As artes nascem no Pinta.
 - A frase da semana, o “Como foi?” e o lembrete por e-mail.
+- O campo das ferramentas no curso, com a aba do admin, e o bloco “Ferramenta do curso”, também no arquivo da aula. Hoje a prática do curso de finanças é fixa no código, pelo endereço do curso.
 - Para vender o curso próprio a quem não assina: o Estúdio aberto na conta do adulto que comprou e o bloco do Estúdio aceito em curso para adulto
   (`packages/core/src/course/learner.ts` recusa hoje).
 

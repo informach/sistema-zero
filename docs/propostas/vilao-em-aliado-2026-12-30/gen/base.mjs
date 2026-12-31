@@ -73,8 +73,8 @@ export const app = (w, x, o = {}) => cel(w) ? `<div class="tela cel" style="widt
 export const migalha = (...l) => `<nav aria-label="Caminho" class="crumbs">${l.map((t, i) => i < l.length - 1 ? `<a href="#">${t}</a>${ix('chevron-right', 15, 2.4)}` : `<span>${t}</span>`).join('')}</nav>`
 /* ── as telas ── */
 export const TELAS = []
-/** html(w). nota = post-it embaixo da prancha. novo = o que ainda não existe no sistema. */
-export const tela = (arq, titulo, w, html, nota = '', novo = '') => TELAS.push({ arq, titulo, w, html, nota, novo })
+/** html(w). nota = post-it embaixo da prancha. novo = o que ainda não existe no sistema. o = { css, letras } troca o estilo da prancha (o admin). */
+export const tela = (arq, titulo, w, html, nota = '', novo = '', o = {}) => TELAS.push({ arq, titulo, w, html, nota, novo, ...o })
 export const CSS = `${readFileSync(new URL('../../familia-mesa-2026-12-15/familia.css', import.meta.url), 'utf8').replace(/\/\* celular \*\/[\s\S]*$/, '').replace(/\/\*[\s\S]*?\*\//g, '')}
 ${readFileSync(new URL('mais.css', import.meta.url), 'utf8')}`
 export const doc = (t, html, h) => `<!doctype html>
@@ -88,9 +88,9 @@ export const doc = (t, html, h) => `<!doctype html>
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900${t.letras ?? ''}&amp;display=swap" rel="stylesheet">
 <style>
-${CSS}
+${t.css ?? CSS}
 </style>
 </helmet>
 ${html}

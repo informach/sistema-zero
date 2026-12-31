@@ -38,6 +38,7 @@ export const REUSO = [
   ['Plano Telas Aliadas', 'folha', 'Aula 10 e página do curso', 'Virar tela da plataforma, pra guardar a frase da pessoa e lembrar por e-mail.'],
   ['As cinco perguntas, os quatro sinais e os cuidados', 'busca', '“O que isso exercita?”', 'Juntar tudo num resultado só: o que desenvolve, onde a pessoa entra e, no fim, a segurança.'],
   ['O lugar da prática no curso de finanças', 'lar', 'As quatro ferramentas na página do curso', 'Usar o mesmo espaço, entre o cabeçalho e as aulas.'],
+  ['A tela do curso e o editor de aula, no admin', 'folha', 'O cadastro das ferramentas', 'Uma aba “Ferramentas” no curso, com ligar, ordem e título, e o bloco “Ferramenta do curso” na aula. As telas estão na página 9.'],
   ['Filhos de “Minha família”', 'amizade', 'O primeiro passo do mapa', 'Trazer o nome e a idade de quem já tá cadastrado e perguntar só se é menino ou menina. Quem comprou só o curso preenche os três.'],
   ['Falar em vez de escrever', 'fala', 'O começo, o fim e o plano', 'Usar nas telas da plataforma. O microfone não funciona dentro do bloco de aula.'],
   ['E-mails do curso', 'relogio', 'O lembrete da semana e a pergunta depois de sete dias', 'Mandar no dia que a pessoa escolheu, com o jeito de parar.'],
