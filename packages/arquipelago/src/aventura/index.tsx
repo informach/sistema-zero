@@ -73,12 +73,28 @@ export function Aventura({
       s.mudar(() => proximo)
       return loja.getState().salvamento.aventura === ultima
     }
+    let patio: import('./sessao').PerfilAventura['patio']
+    async function preparar() {
+      if (!fila || plataforma.publico !== 'kids') return
+      try {
+        const r = await plataforma.servico.buscar('/patio', {
+          metodo: 'GET',
+          sinal: AbortSignal.any([signal, AbortSignal.timeout(3000)]),
+        })
+        if (r.status !== 200 || !r.corpo || signal.aborted) return
+        const m = await import('./patio/montagem')
+        patio = await m.prepararPatio(plataforma, r.corpo, signal)
+      } catch (e) {
+        if (!signal.aborted) plataforma.relatarErro(e, 'aventura')
+      }
+    }
     async function confirmar() {
       if (!fila) return false
       await fila.salvarAgora()
       return !signal.aborted && !fila.temPendente() && loja.getState().salvamentoSituacao === 'ok'
     }
     async function sair(classico: boolean) {
+      await patio?.confirmar()
       if (fila) await fila.salvarAgora()
       if (signal.aborted || salvamentoPausado(loja.getState().salvamentoSituacao)) return
       if (classico) abrirClassico(true)
@@ -90,10 +106,11 @@ export function Aventura({
       plataforma.relatarErro(erro, 'aventura')
       falhou(true)
     }
-    void carregarIlhas()
-      .then(async ({ montarIlhas }) => {
+    void Promise.all([carregarIlhas(), preparar()])
+      .then(async ([{ montarIlhas }]) => {
         if (signal.aborted) return
         await montarIlhas(el, {
+          patio,
           necessidades: loja.getState().salvamento.necessidades,
           faixa,
           signal,

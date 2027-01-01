@@ -61,7 +61,7 @@ export function mostrarDialogo({
   qualidade: number
   temp: Casa
   plantasGuardadas: ReadonlySet<number>
-  perfil: { somenteLeitura: boolean }
+  perfil: { somenteLeitura: boolean; patio?: import('../sessao').PerfilAventura['patio'] }
   dlg: HTMLDialogElement
   foco?: string | null
 }) {
@@ -120,8 +120,9 @@ export function mostrarDialogo({
         : 'Escolha um lugar para ir direto até ele. O ponto azul é você.') +
       '</p>'
   } else if (id === 'book') {
-    title = 'Meu diário'
+    title = perfil.patio?.capa ? '☀ Meu diário' : 'Meu diário'
     html =
+      (!ride && !mission ? (perfil.patio?.pagina(row) ?? '') : '') +
       (!ride && !mission
         ? row(
             'segundoMapa',

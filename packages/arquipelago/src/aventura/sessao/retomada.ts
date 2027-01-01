@@ -9,6 +9,7 @@ import type { AtividadeAtual, IndicadoresLocais } from './estado-do-jogador'
 import type { restaurarProgresso } from './progresso'
 
 interface Dependencias {
+  patio?: import('../sessao').PerfilAventura['patio']
   atividade: AtividadeAtual
   ciclo: CicloDeQuadros
   indicadores: IndicadoresLocais
@@ -31,6 +32,7 @@ interface Dependencias {
   syncExtra: () => void
 }
 export function prepararRetomada({
+  patio,
   atividade,
   ciclo,
   indicadores,
@@ -70,7 +72,7 @@ export function prepararRetomada({
     syncExtra()
     atualizarPomar()
     if (atividade.mission) place(10, -671)
-    else if (g.pos) place(...g.pos)
+    else if (g.pos) place(...(patio?.retomar(g.pos) ?? g.pos))
     else place(-4.8, 46.4, -0.62)
     if (!atividade.mission) safeLanding()
     proximity(true)
