@@ -185,7 +185,13 @@ export class DrizzleActivityDemoRepository implements ActivityDemoStore<Tx> {
   capabilities: ActivityDemoStore<Tx>['capabilities'] = readActivityDemoCapabilitiesOn
   async open(tx: Tx, demo: ActivityDemoRecord, beforeSql: () => Promise<void>) {
     await beforeSql()
-    await tx.insert(activityGuardianDemos).values(demo).onConflictDoNothing()
+    const [created] = await tx
+      .insert(activityGuardianDemos)
+      .values(demo)
+      .onConflictDoNothing()
+      .returning()
+    if (created) return created
+    // Outra operação abriu o mesmo alvo. Ler a vencedora após o conflito.
     await beforeSql()
     const [row] = await tx
       .select()

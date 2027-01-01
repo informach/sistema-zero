@@ -256,10 +256,10 @@ export class ActivityDemoService {
       // os direitos em uma transação nova, depois de carregar o material.
       return this.view(current, context.profileId, owned)
     }
-    const { pinned, home } = await this.access.currentHomeRevision(
-      current,
-      context.profileId,
-      command.revisionId,
+    // A consulta inicial já leu a revisão. A transação de escrita volta a
+    // conferir a vigência sob as travas da biblioteca e da atividade.
+    const { pinned, home } = this.access.requireCurrentHomeRevision(
+      target.revision,
       command.variantId,
     )
     await this.access.assertCovered(current, context.profileId, pinned.revision.libraryId)
@@ -308,10 +308,7 @@ export class ActivityDemoService {
         actorId: actor.userId,
         operationId: command.operationId,
         kind: 'demo.open',
-        requestHash: requestHashOf('demo.open', actor.userId, {
-          profileId: context.profileId,
-          ...command,
-        }),
+        requestHash: openingHash,
       },
       now,
       async (tx, beforeSql) => {
@@ -323,8 +320,7 @@ export class ActivityDemoService {
         return { demoId: opened.id }
       },
     )
-    const owned = await this.mustOwn(current, context.profileId, String(response.demoId))
-    return this.view(current, context.profileId, owned)
+    return this.view(current, context.profileId, String(response.demoId))
   }
 
   private existingStart(
@@ -398,7 +394,7 @@ export class ActivityDemoService {
         variantId,
         beforeSql,
       )
-      if (!owned) return { kind: 'new' } as const
+      if (!owned) return { kind: 'new', revision } as const
       if (owned.accountId !== accountId) throw demoNotFound()
       await beforeSql()
       await assertAdultNamespaceOpen(tx, accountId)
@@ -656,13 +652,17 @@ export class ActivityDemoService {
   }
 
   private mustOwn(current: CurrentActivityGuardian, profileId: string, demoId: string) {
-    return this.deps.repository.inGuardianRead(current, profileId, async (tx, beforeSql) => {
-      await beforeSql()
-      await assertAdultNamespaceOpen(tx, current.actor.userId)
-      const demo = await this.deps.demos.find(tx, demoId, beforeSql)
-      if (!demo || demo.accountId !== current.actor.userId) throw demoNotFound()
-      return demo
-    })
+    return this.deps.repository.inGuardianRead(current, profileId, (tx, beforeSql) =>
+      this.ownedIn(tx, beforeSql, current.actor.userId, demoId),
+    )
+  }
+
+  private async ownedIn(tx: Tx, beforeSql: () => Promise<void>, accountId: string, demoId: string) {
+    await beforeSql()
+    await assertAdultNamespaceOpen(tx, accountId)
+    const demo = await this.deps.demos.find(tx, demoId, beforeSql)
+    if (!demo || demo.accountId !== accountId) throw demoNotFound()
+    return demo
   }
 
   private revisions(current: CurrentActivityGuardian, profileId: string, demoId: string) {
@@ -694,17 +694,22 @@ export class ActivityDemoService {
   private async view(
     current: CurrentActivityGuardian,
     profileId: string,
-    demo: ActivityDemoRecord,
+    target: ActivityDemoRecord | string,
   ): Promise<GuardianActivityDemo> {
-    const { pinned, revisions } = await this.deps.repository.inGuardianRead(
+    const { demo, pinned, revisions } = await this.deps.repository.inGuardianRead(
       current,
       profileId,
       async (tx, beforeSql) => {
+        // Após o commit, conferir a posse e montar a visão na mesma fotografia.
+        const demo =
+          typeof target === 'string'
+            ? await this.ownedIn(tx, beforeSql, current.actor.userId, target)
+            : target
         const pinned = this.requireExecutable(
           await this.deps.library.pinnedRevision(demo.revisionId, tx, beforeSql),
         )
         const revisions = await this.deps.demos.latest(tx, demo.id, beforeSql)
-        return { pinned, revisions }
+        return { demo, pinned, revisions }
       },
     )
     const content = toLearnerActivityContent(pinned.content, demo.variantId)

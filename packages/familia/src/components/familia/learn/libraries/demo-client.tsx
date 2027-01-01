@@ -151,14 +151,15 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
     opening.current = controller
     setChecking(true)
     try {
-      const opened = await api.open(
-        revisionId,
-        variantId,
-        () =>
-          !controller.signal.aborted && currentRequest() && sequence === refreshSequence.current,
-        controller.signal,
-      )
-      if (!currentRequest() || sequence !== refreshSequence.current) return
+      const active = () =>
+        !controller.signal.aborted && currentRequest() && sequence === refreshSequence.current
+      const { demo: existing } = await api.resume(revisionId, variantId, controller.signal)
+      if (!active()) return
+      const opened =
+        existing === null
+          ? await api.open(revisionId, variantId, active, controller.signal)
+          : existing
+      if (!active()) return
       setFailure(null)
       setSaved({})
       setInteractiveWork({})

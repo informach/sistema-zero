@@ -271,30 +271,25 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
     return GuardianActivityDemoSchema.parse(body)
   }
   return {
+    // A consulta só informa se há uma demonstração. É a tela ainda ativa que
+    // decide iniciar uma operação quando recebe explicitamente { demo: null }.
+    async resume(revisionId: string, variantId: string | null, signal: AbortSignal) {
+      const query = new URLSearchParams({ resume: revisionId })
+      if (variantId) query.set('variantId', variantId)
+      const [raw, { ResumeGuardianDemoResultSchema }] = await Promise.all([
+        request(`${demos}?${query}`, { method: 'GET', headers: viewer, signal }, (value) => value),
+        import('@sistemazero/core/activity-guidance'),
+      ])
+      return ResumeGuardianDemoResultSchema.parse(raw)
+    },
     async open(
       revisionId: string,
       variantId: string | null,
-      isCurrent?: () => boolean,
-      signal?: AbortSignal,
+      isCurrent: () => boolean,
+      signal: AbortSignal,
     ) {
-      // Ler pela revisão antes de gerar um comando. Um erro ou uma troca de sessão
-      // nunca deve transformar uma consulta em gravação.
-      const query = new URLSearchParams({ resume: revisionId })
-      if (variantId) query.set('variantId', variantId)
-      const existing = await request(
-        `${demos}?${query}`,
-        { method: 'GET', headers: viewer, signal },
-        async (raw) => {
-          const { ResumeGuardianDemoResultSchema } = await import(
-            '@sistemazero/core/activity-guidance'
-          )
-          return ResumeGuardianDemoResultSchema.parse(raw).demo
-        },
-      )
-      signal?.throwIfAborted()
-      if (isCurrent && !isCurrent())
-        throw new ActivityRequestError(409, 'SESSION_CHANGED', FALLBACK)
-      if (existing) return existing
+      signal.throwIfAborted()
+      if (!isCurrent()) throw new ActivityRequestError(409, 'SESSION_CHANGED', FALLBACK)
       // Compatibilidade com o BFF anterior. Repetir a mesma operação
       // permite recuperar a resposta sem criar outro trabalho para o responsável.
       const body = JSON.stringify({ operationId: operationId(), revisionId, variantId })
@@ -306,7 +301,7 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
           !(error instanceof ActivityRequestError) ||
           error.status !== 503 ||
           error.code !== 'ACTIVITY_UNAVAILABLE' ||
-          !isCurrent?.()
+          !isCurrent()
         )
           throw error
         await new Promise((resolve) => setTimeout(resolve, 450))
