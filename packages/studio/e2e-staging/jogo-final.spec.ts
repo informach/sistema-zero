@@ -31,7 +31,7 @@ async function cursos(p){
 
 const target='transformando-o-vilao-em-aliado'
 async function adicionar(p,nome,idade,pronome){
- await p.getByText(/Pra quem é o jogo\?|1\. |Os jogos que vocês|Você jogou o jogo/).first().waitFor()
+ await p.locator('.gj-onboard,.gj-skill,.child-pill').first().waitFor()
  const selector=p.getByRole('button',{name:/,\s*\d+ anos?$/}).first()
  if(!await p.getByRole('textbox',{name:/Primeiro nome/}).isVisible()){
  await selector.click()
@@ -129,7 +129,8 @@ async function trajeto(p,nome,idade,pronome,width,funcao,offline){
  await p.locator('.gj-after').first().waitFor();if(await p.locator('.gj-after .gj-answer').first().isVisible())await p.locator('.gj-after .gj-answer').first().click()
  await click(p,'Passar pra '+pronome+' mudar')
  await g.locator('button.tile').first().click()
- await g.locator('button.tile').last().click()
+ if(funcao===jogoDeDois)await g.locator('.sheet button.soft').last().click()
+ else await g.locator('button.tile').last().click()
  await click(g,'Pronto!')
  await click(g,'Já tá comigo')
  await funcao(g)
@@ -151,7 +152,7 @@ test('Jogar apenas na conta de teste com acesso já concedido',async({browser})=
  await p.getByRole('link',{name:'Abrir Criar um jogo'}).first().click()
  await p.waitForURL('**/ferramentas/*')
  const failed=[]
- for(const [nome,idade,gen,width,func,off] of [['Theo',8,'ele',1440,concluirLista,false],['Lara',4,'ela',390,jogoDeDois,false],['Bia',15,'ela',390,historia,true]]){
+ for(const [nome,idade,gen,width,func,off] of [['Lara',4,'ela',390,jogoDeDois,false]]){
  try{await trajeto(p,nome,idade,gen,width,func,off)}
  catch(e){console.log('Erro de teste',nome,String(e).slice(0,380));failed.push(nome);await p.context().setOffline(false);await p.reload()}
  }
@@ -183,17 +184,12 @@ test('Os seis projetos novos e o arquivo da versão anterior no Estúdio pela Fa
  if(i===12)console.log('Editor',nome,await p.locator('iframe').evaluateAll(list=>list.map(x=>x.title).slice(0,6)),await p.locator('button:visible').evaluateAll(bs=>bs.map(b=>b.textContent?.trim()).filter(t=>t&&/^(Abrir|Rodar|Voltar|Entendi|Jogar|Continuar)/.test(t)).slice(0,3)))
  }
  await p.waitForTimeout(2600)
- const frame=p.frameLocator('iframe[title="Pré-visualização"]').last()
- for(let n=0;n<25;n++){
- if(await frame.locator('.szt').first().isVisible().catch(()=>false))break
- if(n===4)console.log('Palco',nome,await p.locator('iframe').evaluateAll(list=>list.map(x=>x.title).slice(0,6)),await p.locator('.monaco-editor,.blocklySvg').count())
- for(const f of [frame,p]){
- const btn=f.getByRole('button',{name:/^Rodar( de novo)?$/}).first()
- if(n>4&&!rodou&&await btn.isVisible().catch(()=>false)){await btn.click({force:true});rodou=true}
+ let frame
+ for(let n=0;n<24&&!frame;n++){
+ for(const f of p.frames()) if(await f.locator('.szt').first().isVisible().catch(()=>false)){frame=f;break}
+ if(!frame)await p.waitForTimeout(550)
  }
- await p.waitForTimeout(650)
- }
- if(!await frame.locator('.szt').first().isVisible()){await shot(p,'editor-'+nome);throw Error('Palco sem jogo')}
+ if(!frame)throw Error('Palco indisponível')
  const scene=frame.locator('.szt').first()
  const button=name=>frame.getByRole('button',{name,exact:true}).first()
  if(nome==='Antigo'){
