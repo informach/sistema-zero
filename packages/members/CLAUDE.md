@@ -9103,3 +9103,7 @@ continua na lista com `done: true`. Cobertura: `tests/integration/section-object
 ## Ferramentas de curso na Família
 
 A configuração courseTools viaja com o curso. A tabela adult_course_tools guarda só a ficha privada por conta e curso. CourseToolService confere o adulto, o acesso e as chaves declaradas no bloco publicado. Use o repositório com contexto de aprendizagem e trava da conta e curso. O mapa antigo só sobrepõe a leitura da primeira ficha. Nunca transfira fichas nem grave desempenho. Preserve jogos por versão e a cobertura de exclusão.
+
+### O que eu digo agora?
+
+A leitura da ficha devolve activityLessons com identificadores de atividades da plataforma e das aulas publicadas. O cliente cruza essa lista com a ordem e a conclusão das aulas. Não grave a lista na ficha nem receba a situação escolhida.

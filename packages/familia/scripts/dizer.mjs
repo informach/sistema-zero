@@ -25,7 +25,7 @@ function svg(name, xml) {
   save(folder + name + '.svg', xml.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))
 }
 // Cada pedido de imagem é do uso inteiro, com os dois pronomes.
-// O fragmento de <use> é resolvido no navegador.
+// O navegador lê os símbolos do grupo em memória e decodifica as imagens localmente.
 for (const use of new Set(items.map((item) => item.uso))) {
   const symbols = items
     .filter((item) => item.uso === use)

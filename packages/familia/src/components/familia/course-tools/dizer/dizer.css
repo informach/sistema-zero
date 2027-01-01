@@ -455,3 +455,30 @@
     min-height: 76px;
   }
 }
+@container dizer (width < 14rem) {
+  .dizer .dz-uses button:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+  .dizer .dz-time > div {
+    grid-template-columns: 1fr;
+  }
+  .dizer .dz-card header,
+  .dz-options button,
+  .dz-skills > div,
+  .dz-help li,
+  .dz-shield {
+    flex-wrap: wrap;
+  }
+  .dizer .dz-card header div,
+  .dz-options button span,
+  .dz-skills p,
+  .dz-help li div {
+    flex-basis: 100%;
+  }
+  .dizer .tool-name {
+    flex-basis: 70%;
+  }
+  .dizer .tool-child {
+    max-width: 100%;
+  }
+}

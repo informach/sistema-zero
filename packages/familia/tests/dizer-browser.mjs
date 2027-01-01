@@ -50,7 +50,13 @@ await runFamiliaComponentBrowser(
           assert.equal(cmd.action, 'select')
           state.active = cmd.child
         }
-        return send(state)
+        return send({
+          ...state,
+          activityLessons: [
+            { id: 'e', readyId: 'uma-rodada-do-seu-lado' },
+            { id: 'f', readyId: 'quem-ta-do-outro-lado' },
+          ],
+        })
       }
       return send({ count: 0, items: [] })
     },
@@ -145,7 +151,7 @@ await runFamiliaComponentBrowser(
       state = { children, active: 'Theo' }
       await open()
       await page.locator('.dz-uses').waitFor()
-      await photo('inicio', false)
+      await photo('inicio', width === 320)
       if (width === 360)
         console.log(
           'Base dos usos',

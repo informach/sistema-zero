@@ -183,6 +183,15 @@ ${ATIV.map((f) => `| ${f.n}. ${f.nome} | ${aulas[f.n - 1].texto} | ${f.texto} |`
 
 ## Para quem programa
 
+### O que eu digo agora?
+
+- A chave é \`dizer\`. Só o curso que a habilitar exibe a ferramenta. O servidor libera as frases depois de conferir a matrícula e a aula escolhida no Admin. A página “Aconteceu algo estranho” fica acessível desde o primeiro dia.
+- Rode \`bun packages/familia/scripts/dizer.mjs\` ao editar \`situacoes.txt\`, os assuntos ou a arte. Confira com \`--check\`. Os interesses 7 e 8 usam “uma coisa que você adora”.
+- Os cinco grupos de desenhos chegam em segundo plano. A situação e o tempo vivem só na memória da tela. O histórico registra o passo. Não envie a escolha para logs, métricas, voz remota ou servidor.
+- A linha da aula usa o identificador da atividade e a ordem do curso. Confira as telas e a navegação sem internet no fluxo \`familia-larguras\`, em Chromium e WebKit.
+
+### Dados das atividades
+
 - O mapa, o nome, menino ou menina e a idade passam a chegar em todas as atividades. Hoje só o plano e o banco de ideias recebem o mapa.
 - Todo texto que fala do filho tem a versão com “ele” e a versão com “ela”.
 - As 425 ideias já estão revisadas em \`interesses.txt\`: o último campo diz o que a tela permite. \`ideias.ts\` lê o arquivo e faz a versão com “ela”; o sinal ~ marca o “ele” que não é o filho. “Onde isso ajuda” vem do texto por habilidade que já existe em \`mapa-interesses.js\`.

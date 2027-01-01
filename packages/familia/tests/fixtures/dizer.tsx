@@ -44,10 +44,7 @@ function Fixture() {
                 course="Transformando o vilão em aliado"
                 slug="curso-teste"
                 material={material}
-                lessons={{
-                  Jogar: { number: 5, id: 'e', completed: true },
-                  Comunicar: { number: 6, id: 'f', completed: true },
-                }}
+                outline={['a', 'b', 'c', 'd', 'e', 'f'].map((id) => ({ id, completed: true }))}
               />
             </PageBody>
           </CommunityFrame>

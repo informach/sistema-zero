@@ -59,7 +59,11 @@ jobs:
         run: bun --no-env-file ../edisvg/scripts/sync-assets.ts public
       - name: Conferir os textos e desenhos de Dizer
         if: matrix.provas == 'dizer'
-        run: bun packages/familia/scripts/dizer.mjs --check
+        run: |
+          bun packages/familia/scripts/dizer.mjs --check
+          bun test packages/familia/src/components/familia/course-tools/dizer/
+          bun test packages/admin/tests/course-tools.test.tsx
+          node packages/admin/tests/curso-ferramentas-browser.mjs
       - name: Abrir as telas em todas as larguras
         env:
           FAMILIA_LARGURAS: '1'

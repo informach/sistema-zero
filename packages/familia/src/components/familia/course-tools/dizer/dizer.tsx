@@ -39,7 +39,6 @@ type Props = {
   preview?: boolean
   suggestions?: Suggestion[]
   outline?: { id: string; completed: boolean }[]
-  lessons?: Record<string, { number: number; id: string; completed: boolean }>
 }
 const title = 'O que eu digo agora?'
 const second = 'O que aconteceu?'
@@ -54,7 +53,7 @@ export function Dizer({
   material,
   preview,
   suggestions,
-  lessons,
+
   outline = [],
 }: Props) {
   const profile = useProfiles(slug, preview)
@@ -74,13 +73,11 @@ export function Dizer({
   const question = 'O que ' + (girl ? 'a ' : 'o ') + first + ' tá fazendo na tela?'
   const options = material.items.filter((s) => s.uso === useChoice?.[0])
   const answer =
-    item && age
+    item && age !== undefined
       ? resposta(item, age, girl, short, topic === undefined ? null : material.topics[topic])
       : undefined
   const images = useScenes(uses)
-  const lesson =
-    useChoice &&
-    (lessons?.[useChoice[0]] ?? linkedLesson(useChoice[0], outline, state?.activityLessons))
+  const lesson = useChoice && linkedLesson(useChoice[0], outline, state?.activityLessons)
   const step = help ? 3 : item ? 2 : useChoice ? 1 : 0
   const focus = useRef(false)
   useEffect(() => {
@@ -137,7 +134,7 @@ export function Dizer({
     const src = images[s.uso + (girl ? 'ela' : 'ele') + options.indexOf(s)]
     return <img className="dz-scene" src={src} alt="" width="122" height="88" />
   }
-  const ready = !!first && !!age
+  const ready = !!first && age !== undefined
   return (
     <div ref={frame} className="sentry-block" data-sentry-block="">
       {help ? (
