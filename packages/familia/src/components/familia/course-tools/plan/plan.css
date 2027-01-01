@@ -871,7 +871,7 @@
     padding: 12px;
   }
   .plan-main .tool-purpose,
-  .plan-main .tool-actions {
+  .plan-main:not([data-intro="true"]) .tool-actions {
     display: none;
   }
 }
@@ -1487,6 +1487,7 @@
 }
 .plan .pl-content .pl-feedback .pl-explain {
   background: white;
+  color: #0b2c5e;
   border-radius: 16px;
   border: 2px solid var(--edge);
   padding: 13px;
@@ -1504,6 +1505,17 @@
 }
 .plan .pl-content .pl-story > div button span {
   max-width: 100%;
+  text-align: center;
+}
+@container body-plan (min-width: 298px) and (max-width: 599px) {
+  .plan .pl-content .pl-story > div button:first-child span {
+    white-space: normal;
+  }
+}
+@container body-plan (min-width: 600px) {
+  .plan .pl-content .pl-story > div button span {
+    text-align: left;
+  }
 }
 .plan .pl-content .pl-story > div button[aria-pressed="true"] {
   border-color: #0054bd;
@@ -1561,12 +1573,12 @@
   background: #e6f2ff;
 }
 @container plan (max-width: 620px) {
-  .plan:has(.pl-first) .tool-actions {
+  .plan .plan-main[data-intro="true"] .tool-actions {
     display: flex;
     flex-basis: 100%;
     margin: 6px 0 0;
   }
-  .plan:has(.pl-first) .tool-actions button {
+  .plan .plan-main[data-intro="true"] .tool-actions button {
     min-height: 44px;
     font-size: 16px;
   }

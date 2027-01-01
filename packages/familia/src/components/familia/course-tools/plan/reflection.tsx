@@ -7,7 +7,7 @@ import {
 } from '@sistemazero/core/course-tools/plan-commands'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { Check } from 'lucide-react'
-import { useContext, useEffect, useId, useState } from 'react'
+import { useContext, useEffect, useId, useRef, useState } from 'react'
 import { apiSend } from '@/lib/api'
 import { image } from '../definition'
 import { dayName, TopicButton } from './first-days'
@@ -185,7 +185,10 @@ function usePhrases(
   const [failed, fail] = useState(false)
   const [attempt, retry] = useState(0)
   useEffect(() => {
-    if (!active) return
+    if (!active) {
+      receive(undefined)
+      return
+    }
     let current = true
     receive(undefined)
     fail(false)
@@ -241,6 +244,7 @@ export function Reflection(
   )
   const [nextUse, setUse] = useState(old?.answer === 'yes' ? (old.use ?? day.use) : day.use)
   const [option, setOption] = useState(0)
+  const seen = useRef(new Set<string>())
 
   const [changing, changeNext] = useState(false)
   const { ideas, failed, again } = usePhrases(
@@ -251,6 +255,15 @@ export function Reflection(
     answer === 'yes',
     view.revision,
   )
+  const visible = ideas?.phrases[option]
+  useEffect(() => {
+    if (answer === 'yes' && visible) seen.current.add(visible)
+  }, [visible, answer])
+  function anotherPhrase() {
+    if (!ideas) return
+    const unseen = ideas.phrases.findIndex((p) => p !== visible && !seen.current.has(p))
+    setOption(unseen >= 0 ? unseen : (option + 1) % ideas.phrases.length)
+  }
   const [use, select] = useState(
     old?.answer === 'no' && old.use ? old.use : (uses.find((u) => u !== day.use) ?? day.use),
   )
@@ -460,10 +473,7 @@ export function Reflection(
                   <>
                     <div className="pl-actions">
                       {ideas.phrases.length > 1 && (
-                        <button
-                          type="button"
-                          onClick={() => setOption((option + 1) % ideas.phrases.length)}
-                        >
+                        <button type="button" onClick={anotherPhrase}>
                           Outra frase
                         </button>
                       )}

@@ -44,6 +44,10 @@ test('a frase que aparece na escolha é a que fica na semana seguinte', () => {
   if (!first || !second) throw new Error('Falta a frase')
   expect(first.phrases[0]).not.toBe(second.phrases[0])
   expect(second.phrases.length).toBeGreaterThan(1)
+ expect(new Set(second.phrases).size).toBe(second.phrases.length)
+ const original=choices(day.topic)
+ expect(original?.phrases[0]).not.toBe(second.phrases[0])
+ expect(second.phrases.some(p=>!original?.phrases.slice(0,1).includes(p) && p!==second.phrases[0])).toBe(true)
   expect(saved.days.some((d) => d.date === second.date)).toBe(false)
   for (const [option, phrase] of second.phrases.entries()) {
     const result = runPlan(

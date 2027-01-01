@@ -176,18 +176,23 @@ export function runPlan(
   // A escolha da tela é apenas o índice. Refaça a mesma sequência na confirmação.
   const candidates = (base: PlanDay, topic: number, use: Use) => {
     if (!settings.topics.includes(topic) && base.topic !== topic) invalid()
-    let history = [...(prefs.used ?? [])]
+    let history = topic === base.topic ? [...(prefs.used ?? [])] : []
     const options: Day[] = []
-    for (let attempt = 0; attempt < 3; attempt++) {
+    const seen = new Set<string>()
+    const limit = base.kind === 'parar' ? 3 : 1 + catalog.alternatives[use][base.kind].length
+    for (let attempt = 0; attempt < limit && options.length < 3; attempt++) {
       const choice = { topic, use, kind: base.kind, when: base.when }
       let item = suggest(catalog, prefs, choice, history)
-      if (options.some((o) => o.key === item.key)) {
+      if (history.includes(item.key)) {
         history = options.map((o) => o.key)
         item = suggest(catalog, prefs, choice, history)
       }
-      if (options.some((o) => o.key === item.key)) break
-      options.push(item)
+      if (history.includes(item.key)) break
       history.push(item.key)
+      const phrase = item.pergunta ?? item.frase
+      if (seen.has(phrase)) continue
+      seen.add(phrase)
+      options.push(item)
     }
     return options
   }

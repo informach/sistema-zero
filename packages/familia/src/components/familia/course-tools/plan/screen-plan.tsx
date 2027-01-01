@@ -61,7 +61,7 @@ export function ScreenPlan(props: Props) {
   return (
     <div className="sz-page plan">
       <ToolPath slug={slug} course={title} name={planTool.title} />
-      <div className="sz-card plan-main">
+      <div className="sz-card plan-main" data-intro={first}>
         <ToolHeader
           art={planTool.art}
           name={planTool.title}
