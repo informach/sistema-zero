@@ -13,8 +13,7 @@ fast-forward, sem push.
 
 ## Decisões
 
-- Os cursos publicados da Jornada do Criador viram uma trilha livre (todas as faixas) na transição. A
-  faixa de cada curso é revista depois pela equipe.
+- A edição arquivada da Jornada do Criador fica em **Família → Conta → Minhas compras** durante a vigência da compra. As primeiras etapas abaixo descrevem a transição. A regra atual fica em [Cursos por aplicativo](../../../packages/members/CLAUDE.md#cursos-por-aplicativo-e-acervo-de-2026).
 - Sem chave de liga e desliga: o sistema novo substitui a Jornada no código. A virada para as famílias
   é a promoção à produção, decisão da direção.
 - As tabelas da Jornada ficam como histórico (expandir e contrair); só o código que as lia sai.

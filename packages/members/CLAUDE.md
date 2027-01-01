@@ -1595,6 +1595,16 @@ os pais não escolheram.
   idades"; CHECK: Realizador ⇔ público adulto), `next_track_id` (de onde saem os desafios desta
   faixa), `goals` e `status` (`draft`/`published`). Itens em `editorial_track_items` (curso OU
   atividade, posição, `challenge` = vale como desafio para a faixa anterior), por referência.
+### Cursos por aplicativo e acervo de 2026
+
+- Para definir o público de um rascunho, use o destino Kids, Família ou Escola. O vínculo com uma trilha organiza o conteúdo no aplicativo. A migração 0361 preserva a distribuição das publicações anteriores. A condição de conta adulta identifica a pessoa que estuda.
+- Para exibir um curso, verifique a sessão e a distribuição. No catálogo de gestão o filtro é editorial. No estudo a autorização vem da conta ou do perfil validado. A abertura de um curso da Família resolve o endereço uma vez. A aula consulta o curso e a lição em paralelo.
+- Para reconhecer um curso da antiga Jornada use `archivedCreatorJourney` em `domain/course/course.ts`. A marca de arquivo mais a situação arquivada retiram o item das trilhas, vitrines, retomada e favoritos. A regra de outros cursos arquivados depende de sua própria oferta.
+- A única entrada para a edição anterior fica na linha do pagamento em **Família → Conta → Minhas compras**. `LearnerCoursesService.previousPurchases` lê as matrículas do próprio pagador e busca os títulos em lote. Um pagamento pode incluir vários títulos. A validade, a origem paga e a titularidade são conferidas por `activeCoursePurchase`. As chamadas ao curso e às aulas conferem o direito em cada leitura.
+- A Família abre o curso do titular. O Kids recebe a escolha do perfil pela entrega de aparelho. A janela de navegação no `member-shell` vale até quatro horas, limitada pelo vencimento do acesso. A referência da compra serve para o trajeto, a permissão de estudo depende da matrícula e das regras do perfil. A expiração encerra a abertura e preserva histórico e certificados.
+
+#### Histórico da transição
+
 - **Migração 0293:** copia `editorial_track_courses` (a tabela antiga sai no lote final), põe as
   trilhas de adulto no Realizador (as do Kids ficam livres) e cria a trilha livre "Cursos da Jornada
   do Criador" nos dois públicos (área Criação de Jogos, em destaque, no topo) com os cursos
