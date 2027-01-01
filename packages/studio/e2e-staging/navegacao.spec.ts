@@ -1,4 +1,4 @@
-import { test, type Page } from '@playwright/test'
+import { test, type Page, type Request as Pedido } from '@playwright/test'
 import {
   lerContas,
   entrarNaBorda,
@@ -182,6 +182,88 @@ async function estado(p: Page) {
       'em breve',
     ].filter((k) => t.toLowerCase().includes(k)),
   }
+}
+// Só observar o tráfego. Não registrar endereços, cabeçalhos ou identificadores.
+function observarLeituras(p: Page, faixa: string) {
+  const pendentes = new Map<Pedido, { tipo: string; desde: number; origem: string }>()
+  const contagem: Record<string, number> = {}
+  const contar = (tipo: string) => {
+    contagem[tipo] = (contagem[tipo] ?? 0) + 1
+  }
+  let navegacao = 0
+  let saida = 0
+  const tela = () => {
+    const rota = new URL(p.url()).pathname
+    if (rota.startsWith('/bibliotecas/atividade/')) return 'abertura'
+    if (rota.startsWith('/bibliotecas/tentativa/')) return 'jogo'
+    return local(p)
+  }
+  p.on('request', (r) => {
+    const u = new URL(r.url())
+    if (u.origin !== kids) return
+    const path = u.pathname
+    if (path === '/api/study/leave') saida = Date.now()
+    if (r.isNavigationRequest()) navegacao = Date.now()
+    if (r.method() !== 'GET') return
+    const tipo =
+      path.startsWith('/api/bibliotecas/tentativas/') && path.split('/').length === 5
+        ? r.headers()['content-type']
+          ? 'partida'
+          : 'andamento'
+        : path.startsWith('/api/bibliotecas/vizinhas/')
+          ? 'atalhos'
+          : path.startsWith('/bibliotecas/atividade/')
+            ? r.isNavigationRequest()
+              ? 'ficha'
+              : r.headers().rsc
+                ? 'segmento'
+                : 'outro'
+            : path === '/api/meu-computador'
+              ? 'computador'
+              : path === '/api/members/gamification/ranking'
+                ? 'ranking'
+                : null
+    if (!tipo) return
+    const origem = tela()
+    const anterior = [...pendentes.keys()].find((k) => k.url() === r.url())
+    if (anterior) {
+      const antes = pendentes.get(anterior)!
+      contar('simultaneas-' + antes.tipo + '-' + tipo)
+      if (tipo === 'partida')
+        registrar('sobreposicao', {
+          faixa,
+          origem,
+          tipo,
+          anterior: antes.tipo,
+          intervalo: Date.now() - antes.desde,
+        })
+    }
+    pendentes.set(r, { tipo, desde: Date.now(), origem })
+    contar('iniciada-' + tipo)
+  })
+  p.on('requestfinished', (r) => {
+    const dados = pendentes.get(r)
+    if (dados) contar('concluida-' + dados.tipo)
+    pendentes.delete(r)
+  })
+  p.on('requestfailed', (r) => {
+    const dados = pendentes.get(r)
+    if (!dados) return
+    pendentes.delete(r)
+    const { tipo, origem, desde } = dados
+    contar('cancelada-' + tipo)
+    registrar('interrupcao', {
+      faixa,
+      origem,
+      tipo,
+      atual: tela(),
+      duracao: Date.now() - desde,
+      troca: navegacao >= desde,
+      saida: saida >= desde,
+      abortada: r.failure()?.errorText === 'net::ERR_ABORTED',
+    })
+  })
+  return () => registrar('leituras', { faixa, ...contagem })
 }
 async function go(p: Page, path: string) {
   const u = new URL(path, p.url())
@@ -460,6 +542,11 @@ async function trilha(p: Page, app: App, faixa: string) {
         await go(p, avulsa ? '/bibliotecas/' + id : lib)
         const ficha = new URL(p.url()).pathname.startsWith('/bibliotecas/atividade/')
         if (!ficha) await p.locator(jogos).first().waitFor({ state: 'attached', timeout: 9000 })
+        // Conferir também os mapas em repouso, mantendo a navegação rápida nos demais.
+        if (!ficha && avulsa && nivel === 0) {
+          await p.waitForTimeout(3000)
+          registrar('repouso', { faixa, app })
+        }
         const itens = ficha ? [p.url()] : await links(p, jogos)
         registrar('mapa', { faixa, app, nivel, onde, itens: itens.length, ficha })
         for (const [j, item] of itens.entries()) {
@@ -635,6 +722,7 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
     p.setDefaultTimeout(13500)
     p.setDefaultNavigationTimeout(50000)
     let erros = 0
+    const leituras = observarLeituras(p, faixa)
     p.on('pageerror', () => erros++)
     let etapa = 'entrada'
     let ultimos: number[] = []
@@ -801,6 +889,7 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
         // Usar o menu oficial da conta fictícia. A página da primeira aba fica aberta.
         await go(p, '/meu-computador')
         const segunda = await p.context().newPage()
+        const leiturasSaida = observarLeituras(segunda, faixa + '-saida')
         segunda.setDefaultTimeout(15000)
         const ativo = segunda.waitForResponse((r) => r.url() === rotaTempo && r.ok())
         await segunda.goto(kids + '/meu-computador', { waitUntil: 'domcontentloaded' })
@@ -837,6 +926,7 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
           depoisDaSaida: depois - anterior,
         })
         if (!visivel || anterior !== depois) throw Error('Emissão em página encerrada')
+        leiturasSaida()
         await segunda.close()
       }
     } catch (e) {
@@ -866,6 +956,7 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
         while (janela.length && janela[0] <= agora - 60_000) janela.shift()
         relogio.picoMinuto = Math.max(relogio.picoMinuto, janela.length)
       }
+      leituras()
       registrar('relogio', { faixa, ...relogio })
       if (
         !relogio.beat ||
