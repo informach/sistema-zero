@@ -1,0 +1,21 @@
+name: Conferir leitura da Digitação no Família de staging
+on:
+  push:
+    branches: [verify/digitacao-staging-855]
+permissions:
+  contents: read
+jobs:
+  leitura:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Conferir a API de leitura com a conta fictícia
+        env:
+          SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
+        run: |
+          node scripts/qa/aceite-staging-contas.mjs "$RUNNER_TEMP/contas-digitacao.json"
+          ACEITE_CONTAS="$RUNNER_TEMP/contas-digitacao.json" node scripts/qa/digitacao-staging-855.mjs
+      - name: Remover credenciais do runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/contas-digitacao.json"
