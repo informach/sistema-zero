@@ -12,8 +12,28 @@ const a = process.argv.slice(2), i = a.indexOf('--abas'), ABAS = i < 0 ? 2 : +a.
 const fila = TELAS.filter((t) => !a.length || a.some((x) => t.arq === x || (x.endsWith('*') && t.arq.startsWith(x.slice(0, -1))))).flatMap((t) => LARG ? LARG.map((w) => ({ ...t, w, arq: `${t.arq}-${w}`, nome: t.arq })) : t), tot = fila.length
 const O = RAIZ + 'out/project/'; mkdirSync(O, { recursive: true }); mkdirSync(RAIZ + 'shots/larguras', { recursive: true }); if (SUP) copyFileSync(SUP, O + 'support.js')
 const TP = { html: 'text/html; charset=utf-8', js: 'text/javascript', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png' }
-const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), p = u.includes('/_blob/') ? ARQ[u.split('/_blob/')[1]] : O + u.slice(1); if (!p || !existsSync(p)) return r.writeHead(404).end(); let c = readFileSync(p); if (!SUP && p.endsWith('.dc.html')) c = c.toString().replace(/<script[^>]*support\.js[^>]*><\/script>/, '').replace(/<\/?helmet>/g, ''); r.writeHead(200, { 'content-type': TP[p.split('.').pop()] || 'text/plain', 'cache-control': 'max-age=600' }).end(c) }).listen(0)
-const { chromium } = createRequire(REPO + 'packages/funnel/package.json')('playwright'), b = await chromium.launch(), cx = await b.newContext(), H = existsSync(RAIZ + 'out/alturas.json') ? JSON.parse(readFileSync(RAIZ + 'out/alturas.json', 'utf8')) : {}, ruins = []
+const arquivos = new Map(fila.map(({ arq }) => [`/${arq}.dc.html`, `${O}${arq}.dc.html`]))
+for (const [nome, caminho] of Object.entries(ARQ)) arquivos.set('/_blob/' + nome, caminho)
+if (SUP) arquivos.set('/support.js', O + 'support.js')
+const s = http.createServer((q, r) => {
+  let rota
+  try {
+    rota = decodeURIComponent(q.url.split('?')[0])
+  } catch {
+    return r.writeHead(400).end()
+  }
+  if (rota === '/favicon.ico') return r.writeHead(204).end()
+  const p = arquivos.get(rota)
+  if (!p || !existsSync(p)) return r.writeHead(404).end()
+  let c = readFileSync(p)
+  if (!SUP && p.endsWith('.dc.html')) c = c.toString().replace(/<script[^>]*support\.js[^>]*><\/script>/, '').replace(/<\/?helmet>/g, '')
+  r.writeHead(200, { 'content-type': TP[p.split('.').pop()] || 'text/plain', 'cache-control': 'max-age=600' }).end(c)
+})
+await new Promise((resolve, reject) => {
+  s.once('error', reject)
+  s.listen(0, '127.0.0.1', resolve)
+})
+const { chromium } = createRequire(REPO + 'packages/funnel/package.json')('playwright'), b = await chromium.launch({ executablePath: process.env.CHROME_PATH }), cx = await b.newContext(), H = existsSync(RAIZ + 'out/alturas.json') ? JSON.parse(readFileSync(RAIZ + 'out/alturas.json', 'utf8')) : {}, ruins = []
 await Promise.all(Array.from({ length: ABAS }, async () => { const pg = await cx.newPage(), err = []
   pg.on('console', (m) => m.type() === 'error' && err.push(m.text())); pg.on('requestfailed', (r) => err.push('falhou ' + r.url().slice(-60)))
   for (let t; (t = fila.shift());) { err.length = 0
