@@ -89,6 +89,7 @@ function codeBox(code: string): string {
 }
 
 interface EmailLayoutInput {
+  familia?: boolean
   /** Texto de pré-visualização (aparece ao lado do assunto na inbox; fica oculto no corpo). */
   preheader: string
   title: string
@@ -150,10 +151,14 @@ function emailLayout(input: EmailLayoutInput): string {
         <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width:100%;max-width:600px;table-layout:fixed;overflow-wrap:anywhere;">
           <!-- Logo: chip (default/Gmail) + texto claro (só no dark desenhado) -->
           <tr>
-            <td align="center" style="padding:0 0 24px;">
+            ${
+              input.familia
+                ? `<td bgcolor="#062c70" style="background:#062c70;color:#fff;padding:16px 20px;border-radius:16px 16px 0 0;font:800 19px Arial,sans-serif">SISTEMA <span style="color:#7cc2ff">ZERO</span> <span style="background:#0065df;color:#fff;border-radius:12px;padding:2px 7px;font-size:13px">família</span></td>`
+                : `<td align="center" style="padding:0 0 24px;">
               <img src="${LOGO_URL}" width="232" alt="Sistema Zero" class="logo-light" style="display:block;width:232px;max-width:70%;height:auto;border:0;">
               <img src="${LOGO_DARK_URL}" width="232" alt="Sistema Zero" class="logo-dark" style="display:none;width:232px;max-width:70%;height:auto;border:0;mso-hide:all;">
-            </td>
+            </td>`
+            }
           </tr>
           <!-- Card -->
           <tr>
@@ -213,15 +218,19 @@ export const seeds = [
     channel: 'email' as const,
     name: 'Plano Telas Aliadas, lembrete do dia',
     subject: 'A frase de hoje do seu plano',
-    variables: ['frase', 'sinal', 'link', 'parar'],
+    variables: ['saudacao', 'convite', 'frase', 'noite', 'sinal', 'link', 'parar'],
     body: emailLayout({
+      familia: true,
       preheader: 'Você pediu este lembrete no seu plano.',
       title: 'Plano Telas Aliadas',
       content: [
-        p('A frase de hoje'),
+        p('{{saudacao}}'),
+        p('{{convite}}'),
         `<p style="margin:0 0 20px;padding:16px;border-radius:12px;background:#fff1cc;color:#09264d;font:700 19px/26px ${FONT};overflow-wrap:anywhere;">{{frase}}</p>`,
+        p('{{noite}}'),
         p('<strong>Repare se</strong> {{sinal}}'),
         `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0"><tr><td align="center" bgcolor="#005fcf" style="border-radius:12px"><a href="{{link}}" style="display:block;padding:14px 10px;color:#ffffff;text-decoration:none;font:700 16px/22px ${FONT};">Abrir o plano de hoje →</a></td></tr></table>`,
+        p('Seu dia mudou? No plano, você troca a frase com um toque.'),
         divider,
         p(
           'Você pediu este lembrete no seu plano. <a class="lnk" style="color:#005fcf" href="{{parar}}">Parar de receber</a>',

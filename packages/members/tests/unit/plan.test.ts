@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import type { Child } from '@sistemazero/core/course-tools'
+import { planSkills } from '@sistemazero/core/course-tools/plan'
 import { planCommandSchema } from '@sistemazero/core/course-tools/plan-commands'
 import { requiredTool, requireToolGrant } from '../../src/application/learning/course-tools'
 import {
@@ -21,6 +22,13 @@ const child: Child = {
   source: {},
   games: [],
 }
+test('uma habilidade contida na outra aparece só uma vez', () => {
+  expect(planSkills('Raciocínio lógico', 'raciocínio', 'Atenção')).toEqual([
+    'raciocínio lógico',
+    'atenção',
+  ])
+  expect(planSkills('raciocínio', 'Raciocínio lógico')).toEqual(['raciocínio lógico'])
+})
 const today = '2027-01-01'
 const base = { action: 'plan' as const, child: child.id }
 const edit = { ...base, revision: null }
@@ -31,6 +39,52 @@ const preview = planCommandSchema.parse({
   topics: [0, 1, 2, 3],
   skills: ['memoria'],
   days: [{ weekday: 5 }, { weekday: 6, kind: 'tempo' }],
+})
+test('Nesta semana cumpre cada resposta no dia prometido', () => {
+  const draft = runPlan(
+    initialPlan(child),
+    planCommandSchema.parse({ ...preview, days: [{ weekday: 5, kind: 'corrido' }] }),
+    child,
+    today,
+    2,
+  )
+  const saved = runPlan(draft, { ...edit, operation: 'saveWeek' }, child, today, 2)
+  const day = saved.days.find((d) => d.date === today)!
+  const target = plusDays(today, 7)
+  const topic = day.topic === 0 ? 1 : 0
+  const use = day.use === 'Jogar' ? 'Assistir' : 'Jogar'
+  const hour = day.when === 'no carro' ? 'no jantar' : 'no carro'
+  for (const result of [
+    { answer: 'yes', observed: [0], next: topic, use },
+    { answer: 'no', change: 'uso', use },
+    { answer: 'no', change: 'assunto', topic },
+    { answer: 'no', change: 'hora', when: hour },
+    { answer: 'no', change: 'nada' },
+    { answer: 'later', target },
+  ] as const) {
+    const answered = runPlan(
+      saved,
+      planCommandSchema.parse({ ...edit, operation: 'result', date: today, result }),
+      child,
+      today,
+      2,
+    )
+    const promised = answered.days.find((d) => d.date === target)!
+    const review = runPlan(answered, read, child, target, 2)
+    const recap = review.review?.find((d) => d.date === today)
+    expect(recap?.planned).toBe(target)
+    expect(recap?.changeText).toBeTruthy()
+    const week = runPlan(review, { ...edit, operation: 'closeReview' }, child, target, 2)
+    const next = week.days.find((d) => d.date === target)!
+    expect(next.use).toBe('use' in result ? use : day.use)
+    expect(next.topic).toBe('topic' in result || 'next' in result ? topic : day.topic)
+    expect(next.kind).toBe(day.kind)
+    expect(next.when).toBe('when' in result ? hour : day.when)
+    expect(next.frase).toBe(promised.frase)
+    if (result.answer === 'later' || (result.answer === 'no' && result.change === 'nada'))
+      expect(next.frase).toBe(day.frase)
+    if ('when' in result) expect(next.frase).toBe(day.frase.replace(day.when ?? '', hour))
+  }
 })
 test('a frase que aparece na escolha é a que fica na semana seguinte', () => {
   const draft = runPlan(initialPlan(child), preview, child, today, 2)
@@ -44,10 +98,14 @@ test('a frase que aparece na escolha é a que fica na semana seguinte', () => {
   if (!first || !second) throw new Error('Falta a frase')
   expect(first.phrases[0]).not.toBe(second.phrases[0])
   expect(second.phrases.length).toBeGreaterThan(1)
- expect(new Set(second.phrases).size).toBe(second.phrases.length)
- const original=choices(day.topic)
- expect(original?.phrases[0]).not.toBe(second.phrases[0])
- expect(second.phrases.some(p=>!original?.phrases.slice(0,1).includes(p) && p!==second.phrases[0])).toBe(true)
+  expect(new Set(second.phrases).size).toBe(second.phrases.length)
+  const original = choices(day.topic)
+  expect(original?.phrases[0]).not.toBe(second.phrases[0])
+  expect(
+    second.phrases.some(
+      (p) => !original?.phrases.slice(0, 1).includes(p) && p !== second.phrases[0],
+    ),
+  ).toBe(true)
   expect(saved.days.some((d) => d.date === second.date)).toBe(false)
   for (const [option, phrase] of second.phrases.entries()) {
     const result = runPlan(

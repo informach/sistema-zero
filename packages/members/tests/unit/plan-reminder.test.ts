@@ -6,6 +6,7 @@ import {
   nextReminder,
   planReminders,
   type ReminderQueue,
+  reminderText,
   SkipReminder,
   shouldSend,
   signStop,
@@ -13,6 +14,28 @@ import {
 import { CourseNotFoundError } from '../../src/domain/course/course.errors'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 
+test('o lembrete acompanha o uso e a idade da ficha', () => {
+  const day = { kind: 'corrido', use: 'Assistir', frase: 'Frase', sinal: 'Pista' } as PlanDay
+  expect(
+    reminderText(day, { nome: { first: 'Theo', pronoun: 'ele' }, idade: 8 }, 'Mariana Silva'),
+  ).toMatchObject({
+    saudacao: 'Oi, Mariana!',
+    convite: 'Quando o Theo for ver um vídeo, fala assim:',
+  })
+  expect(
+    reminderText({ ...day, use: 'Criar' }, { nome: { first: 'Sofia', pronoun: 'ela' }, idade: 13 }),
+  ).toMatchObject({ saudacao: 'Oi!', convite: 'Quando a Sofia for criar, manda assim:' })
+  expect(
+    reminderText(
+      { ...day, kind: 'parar', pergunta: 'Gostou?' },
+      { nome: { first: 'Theo', pronoun: 'ele' } },
+    ),
+  ).toMatchObject({
+    convite: 'Hoje, deixe isto pronto pro Theo:',
+    frase: 'Frase',
+    noite: 'No fim do dia, pergunte: “Gostou?”',
+  })
+})
 const grant = {
   accountId: crypto.randomUUID(),
   childId: crypto.randomUUID(),
@@ -79,7 +102,11 @@ test('a fila confere conta de teste, acesso e ferramenta antes de enviar, e repe
     due: async () => [due],
     attempt: async (_candidate, _clock, submit) => {
       try {
-        await submit({ date, frase: 'Teste', sinal: 'Uma pista' } as PlanDay, grant.consent)
+        await submit(
+          { date, use: 'Assistir', kind: 'tempo', frase: 'Teste', sinal: 'Uma pista' } as PlanDay,
+          grant.consent,
+          { nome: { first: 'Theo', pronoun: 'ele' }, idade: 8 },
+        )
       } catch (e) {
         if (!(e instanceof SkipReminder)) throw e
       }

@@ -1,4 +1,5 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
+import type { Child } from '@sistemazero/core/course-tools'
 import type { PlanDay, PlanSettings } from '@sistemazero/core/course-tools/plan-commands'
 import { CourseNotFoundError } from '../../domain/course/course.errors'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
@@ -126,7 +127,7 @@ export interface ReminderQueue {
   attempt: (
     row: Pending,
     now: () => Date,
-    deliver: (day: PlanDay, consent: string) => Promise<void>,
+    deliver: (day: PlanDay, consent: string, profile: Child['answers']) => Promise<void>,
   ) => Promise<void>
   unsubscribe: (token: Grant) => Promise<void>
 }
@@ -141,6 +142,34 @@ type Messages = Pick<
 >
 type Access = Pick<import('../access/check-access.service').CheckAccessService, 'requireById'>
 export class SkipReminder extends Error {}
+export function reminderText(day: PlanDay, profile: Child['answers'], recipient?: string | null) {
+  const first = recipient?.trim().split(/\s+/)[0]
+  const { nome, idade } = profile
+  const article = nome?.pronoun === 'ela' ? 'a ' : nome?.pronoun === 'ele' ? 'o ' : ''
+  const name = nome?.first || 'seu filho'
+  const action = {
+    Assistir: 'ver um vídeo',
+    Jogar: 'jogar',
+    Comunicar: 'conversar com alguém pela tela',
+    Pesquisar: 'pesquisar',
+    Criar: 'criar',
+  }[day.use]
+  const verb = day.kind === 'corrido' && (idade ?? 0) >= 12 ? 'manda' : 'fala'
+  return {
+    saudacao: first ? 'Oi, ' + first + '!' : 'Oi!',
+    convite:
+      day.kind === 'parar'
+        ? 'Hoje, deixe isto pronto ' +
+          (article === 'o ' ? 'pro ' : article === 'a ' ? 'pra ' : 'para ') +
+          name +
+          ':'
+        : 'Quando ' + article + name + ' for ' + action + ', ' + verb + ' assim:',
+    frase: day.kind === 'parar' ? day.frase : '“' + day.frase + '”',
+    noite:
+      day.kind === 'parar' && day.pergunta ? 'No fim do dia, pergunte: “' + day.pergunta + '”' : '',
+    sinal: day.sinal,
+  }
+}
 export function planReminders(
   queue: ReminderQueue,
   auth: Recipients,
@@ -183,7 +212,7 @@ export function planReminders(
             }
           }
           const selected = owner
-          await queue.attempt(selected, clock, async (day, consent) => {
+          await queue.attempt(selected, clock, async (day, consent, profile) => {
             if (!allowed || !identity || !slug) throw new SkipReminder()
             const link = new URL(
               '/cursos/' + encodeURIComponent(slug) + '/ferramentas/plano-telas-aliadas',
@@ -196,8 +225,7 @@ export function planReminders(
               templateKey: 'plano-telas-aliadas',
               recipient: { name: identity.firstName || 'Família', email: identity.email },
               variables: {
-                frase: day.kind === 'parar' ? day.frase + ' · ' + (day.pergunta ?? '') : day.frase,
-                sinal: day.sinal,
+                ...reminderText(day, profile, identity.firstName),
                 link: link.href,
                 parar: stop.href,
               },

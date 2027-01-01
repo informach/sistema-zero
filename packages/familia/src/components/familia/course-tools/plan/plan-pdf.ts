@@ -53,7 +53,7 @@ export async function buildSheet(input: Sheet) {
   function layout(scale: number, includeHint: boolean) {
     return input.rows.map((row) => {
       const header = lines(bold, row.heading, scale)
-      const body = lines(regular, row.text, scale)
+      const body = row.text.split('\n').flatMap((text) => lines(regular, text, scale))
       const hint = includeHint && row.hint ? lines(regular, row.hint, scale - 1) : []
       return {
         header,

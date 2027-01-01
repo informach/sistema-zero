@@ -46,7 +46,7 @@ function Speak({
 }
 const dateLabel = (date: string) => dayName(date) + ', ' + date.slice(8) + '/' + date.slice(5, 7)
 const textOf = (d: PlanDay) => d.pergunta ?? d.frase
-export function EditPhrase({ day, act, child, back }: RecordProps & { back: () => void }) {
+export function EditPhrase({ day, act, child, back, view }: RecordProps & { back: () => void }) {
   const field = useId()
   const [dictating, record] = useState(false)
   const [value, write] = useState(textOf(day))
@@ -107,6 +107,19 @@ export function EditPhrase({ day, act, child, back }: RecordProps & { back: () =
       {presets.length > 0 && (
         <div className="pl-stack">
           <h3>Ou use uma destas</h3>
+          <p>
+            Servem pra qualquer{' '}
+            {
+              {
+                Assistir: 'vídeo',
+                Jogar: 'jogo',
+                Comunicar: 'conversa',
+                Pesquisar: 'pesquisa',
+                Criar: 'criação',
+              }[day.use]
+            }
+            , mesmo que não seja de {view.names[day.topic]?.toLocaleLowerCase('pt-BR')}.
+          </p>
           {presets.map((p) => {
             const text = day.when ? p.replace(day.when, time) : p
             return (
@@ -170,7 +183,7 @@ export function storyText(day: PlanDay, girl: boolean) {
   const r = day.result
   if (!r || r.answer !== 'yes') return summary(day, girl)
   const options = observations(day.use, girl)
-  return [r.note, ...r.observed.map((i) => options[i])].filter(Boolean).join(' · ') || 'Deu certo'
+  return [r.note, ...r.observed.map((i) => options[i])].filter(Boolean).join('\n') || 'Deu certo'
 }
 function usePhrases(
   day: PlanDay,
@@ -531,43 +544,55 @@ export function Reflection(
           <h3>O que você quer mudar na próxima?</h3>
           <div className="pl-stack pl-explanations">
             {(['hora', 'uso', 'assunto', 'nada'] as const).map((key) => (
-              <button
-                key={key}
-                className="pl-explain"
-                type="button"
-                disabled={key === 'assunto' && topics.length < 2}
-                aria-pressed={change === key}
-                onClick={() => choose(key)}
-              >
-                {change === key && <Check />}
-                <span>
-                  <b>{changeLabels[key]}</b>
-                  <small>{descriptions[key]}</small>
-                </span>
-              </button>
+              <div key={key} className="pl-stack">
+                {' '}
+                <button
+                  className="pl-explain"
+                  type="button"
+                  disabled={key === 'assunto' && topics.length < 2}
+                  aria-pressed={change === key}
+                  onClick={() => choose(key)}
+                >
+                  {change === key && <Check />}
+                  <span>
+                    <b>{changeLabels[key]}</b>
+                    <small>{descriptions[key]}</small>
+                  </span>
+                </button>
+                {change === key && key === 'hora' && (
+                  <div className="pl-actions">
+                    {hours.map((h) => (
+                      <button
+                        type="button"
+                        key={h}
+                        aria-pressed={h === hour}
+                        onClick={() => when(h)}
+                      >
+                        {h}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {change === key && key === 'uso' && (
+                  <div className="pl-actions">
+                    {uses
+                      .filter((u) => u !== day.use)
+                      .map((u) => (
+                        <button
+                          type="button"
+                          key={u}
+                          aria-pressed={u === use}
+                          onClick={() => select(u)}
+                        >
+                          {useLabels[u]}
+                        </button>
+                      ))}
+                  </div>
+                )}
+                {change === key && key === 'assunto' && nextSubjects}
+              </div>
             ))}
           </div>
-          {change === 'hora' && (
-            <div className="pl-actions">
-              {hours.map((h) => (
-                <button type="button" key={h} aria-pressed={h === hour} onClick={() => when(h)}>
-                  {h}
-                </button>
-              ))}
-            </div>
-          )}
-          {change === 'uso' && (
-            <div className="pl-actions">
-              {uses
-                .filter((u) => u !== day.use)
-                .map((u) => (
-                  <button type="button" key={u} aria-pressed={u === use} onClick={() => select(u)}>
-                    {useLabels[u]}
-                  </button>
-                ))}
-            </div>
-          )}
-          {change === 'assunto' && nextSubjects}
         </>
       )}
       {answer === 'later' && (

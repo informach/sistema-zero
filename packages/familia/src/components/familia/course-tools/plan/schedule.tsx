@@ -1,4 +1,4 @@
-import { kinds, type Use, useLabels, uses } from '@sistemazero/core/course-tools/plan'
+import { kinds, planSkills, type Use, useLabels, uses } from '@sistemazero/core/course-tools/plan'
 import type { PlanDay, PlanResult } from '@sistemazero/core/course-tools/plan-commands'
 import { useSceneVoice } from '@sistemazero/member-shell/components/use-scene-voice'
 import {
@@ -117,15 +117,11 @@ function Ready(props: Props) {
 }
 function Training({ day, view, capital }: Props & { capital?: boolean }) {
   const marked = day.skill && view.choices[day.skill]
-  const ability = day.gameId && marked ? marked : day.habilidade
-  return (
-    <>
-      {capital && ability
-        ? ability.charAt(0).toUpperCase() + ability.slice(1)
-        : lower(ability ?? '')}
-      {marked && marked !== ability && day.kind !== 'parar' ? ` e ${lower(marked)}` : ''}
-    </>
-  )
+  const ability = planSkills(
+    day.gameId && marked ? marked : day.habilidade,
+    day.kind !== 'parar' ? marked : undefined,
+  ).join(' e ')
+  return capital ? ability.charAt(0).toUpperCase() + ability.slice(1) : ability
 }
 function Swaps(props: Props) {
   const { day, act } = props
@@ -261,7 +257,7 @@ function Phrase(props: Props) {
   const msg = (child.answers.idade ?? 0) >= 12 && day.kind === 'corrido'
   const text = day.pergunta ?? day.frase
   return (
-    <section className="pl-box pl-sun pl-stack pl-phrase">
+    <section className="pl-box pl-sun pl-stack pl-phrase" data-message={msg || undefined}>
       {day.kind === 'parar' ? (
         <>
           <b>O que fica pronto pra {he}</b>
@@ -306,6 +302,11 @@ function Phrase(props: Props) {
       <p data-first={day.kind === 'parar' ? undefined : true} className="pl-quote">
         “{text}”
       </p>
+      {msg && (
+        <div className="pl-actions pl-message">
+          <SendMessage text={text} />
+        </div>
+      )}
       {day.fazer && day.kind === 'tempo' && <p>{day.fazer}</p>}
       {day.kind !== 'parar' && (
         <p className="pl-line">
@@ -316,7 +317,6 @@ function Phrase(props: Props) {
         </p>
       )}
       <div className="pl-actions">
-        {msg && <SendMessage text={text} />}
         {voice.temVoz && (
           <button
             type="button"
@@ -335,7 +335,9 @@ function Phrase(props: Props) {
 
 function Guide({ day, child, slug, outline, view }: Props & { slug: string; outline: string[] }) {
   const { guide } = day
-  const practiceName = day.skill ? view.choices[day.skill] : undefined
+  const practiceName = day.skill
+    ? planSkills(view.choices[day.skill], day.gameId ? undefined : day.habilidade)[0]
+    : undefined
   const name = child.answers.nome
   const [opened, expand] = useState(false)
   const lesson = outline[guide.aula - 1]

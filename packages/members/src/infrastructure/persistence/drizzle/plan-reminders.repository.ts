@@ -53,6 +53,7 @@ export function reminderQueue(db: Database): ReminderQueue {
             .where(scope)
           return
         }
+        let profile: import('@sistemazero/core/course-tools').Child['answers'] | undefined
         const view = await executePlan(
           tx,
           accountId,
@@ -60,12 +61,16 @@ export function reminderQueue(db: Database): ReminderQueue {
           { action: 'plan', child: childId, operation: 'read' },
           at,
           async () => {},
+          (answers) => {
+            profile = answers
+          },
         )
         const item = view.days.find((d) => d.date === day)
         let last = plan.lastSentAt
         if (item && shouldSend(due, last, settings, item, clock())) {
           try {
-            await deliver(item, plan.settings.consent)
+            if (!profile) throw new Error('Ficha ausente')
+            await deliver(item, plan.settings.consent, profile)
             last = clock()
           } catch (error) {
             if (!(error instanceof SkipReminder)) throw error

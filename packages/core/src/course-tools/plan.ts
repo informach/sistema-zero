@@ -73,6 +73,20 @@ export interface Preferences {
   usual?: Kind
 }
 
+export function planSkills(...values: (string | undefined)[]) {
+  const names = [
+    ...new Set(
+      values
+        .map((s) => s?.trim().replace(/\.$/, '').toLocaleLowerCase('pt-BR'))
+        .filter((s): s is string => !!s),
+    ),
+  ]
+  return names.filter(
+    (name) =>
+      !names.some((other) => other !== name && (' ' + other + ' ').includes(' ' + name + ' ')),
+  )
+}
+
 export function fill(text: string, topic: string, when = '') {
   return text
     .replaceAll('{quando}', when)

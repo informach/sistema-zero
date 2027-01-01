@@ -1,4 +1,5 @@
 // O processo Node do navegador usa o mesmo gerador de dias do Members, com dados fictícios.
+
 import type { Child } from '@sistemazero/core/course-tools'
 import { type Kind, kinds, uses } from '@sistemazero/core/course-tools/plan'
 import { planCommandSchema } from '@sistemazero/core/course-tools/plan-commands'
@@ -8,6 +9,7 @@ import {
   runPlan,
   weekday,
 } from '../../../members/src/application/learning/plan'
+import { reminderText } from '../../../members/src/application/learning/plan-reminder'
 
 const child: Child = {
   id: '44444444-aaaa-4444-8444-444444444444',
@@ -167,8 +169,28 @@ for (const day of past.days.filter((d) => d.date <= today)) {
     0,
   )
 }
+let previous = runPlan(current, { ...base, operation: 'saveWeek' }, child, today, 0)
+for (const day of previous.days.filter((d) => d.date <= '2027-01-07')) {
+  const result =
+    day.date === oldDate
+      ? { answer: 'yes' as const, observed: [0], next: 0 }
+      : day.date === today
+        ? {
+            answer: 'no' as const,
+            change: 'uso' as const,
+            use: day.use === 'Jogar' ? ('Assistir' as const) : ('Jogar' as const),
+          }
+        : { answer: 'later' as const, target: plusDays(day.date, 7) }
+  previous = runPlan(
+    previous,
+    { ...base, operation: 'result', date: day.date, result },
+    child,
+    day.date,
+    0,
+  )
+}
 const next = runPlan(
-  past,
+  previous,
   { action: 'plan', operation: 'read', child: child.id },
   child,
   '2027-01-11',
@@ -218,21 +240,7 @@ const archive = Array.from({ length: 8 }, (_, index) => {
 fixtures.historico = { ...past, archive, revision: crypto.randomUUID() }
 fixtures.resumo = {
   ...next,
-  review: next.review?.map((d, index) => {
-    if (index === 1)
-      return {
-        ...d,
-        result: { answer: 'no', change: 'uso', use: uses[1] },
-        changeText: 'Nesta semana ele prefere jogar. O interesse continua avião.',
-      }
-    if (index === 2)
-      return {
-        ...d,
-        result: { answer: 'later', target: next.today },
-        changeText: 'A frase volta na segunda.',
-      }
-    return d
-  }),
+
   revision: crypto.randomUUID(),
 }
 if (process.argv.includes('--operation')) {
@@ -247,5 +255,16 @@ if (process.argv.includes('--operation')) {
       revision: command.operation === 'read' ? view.revision : crypto.randomUUID(),
     }),
   )
-} else
-  console.log(JSON.stringify({ girls, state: { active: child.id, children: [child] }, fixtures }))
+} else {
+  const emails = Object.fromEntries(
+    ['tempo', 'menina13', 'parar'].map((key) => {
+      const view = fixtures[key] as ReturnType<typeof runPlan>
+      const day = view.days.find((d) => d.date === today)
+      if (!day) throw new Error('Falta dia no lembrete')
+      return [day.kind, reminderText(day, (girls[key] ?? child).answers, 'Mariana')]
+    }),
+  )
+  console.log(
+    JSON.stringify({ girls, state: { active: child.id, children: [child] }, fixtures, emails }),
+  )
+}

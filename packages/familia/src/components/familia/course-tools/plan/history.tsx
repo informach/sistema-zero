@@ -1,5 +1,5 @@
 import { topicIds } from '@sistemazero/core/course-tools'
-import { useLabels, uses } from '@sistemazero/core/course-tools/plan'
+import { planSkills, useLabels, uses } from '@sistemazero/core/course-tools/plan'
 import type { PlanDay } from '@sistemazero/core/course-tools/plan-commands'
 import { ArrowRight, Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
@@ -72,7 +72,7 @@ function RecordedDay(props: Content & { day: PlanDay; review?: boolean }) {
       <div>
         <b>{summary(day, girl)}</b>
         {day.result?.answer === 'yes' && storyText(day, girl) !== summary(day, girl) && (
-          <p>{storyText(day, girl)}</p>
+          <p className="pl-observations">{storyText(day, girl)}</p>
         )}
         <p>{day.changeText}</p>
       </div>
@@ -142,23 +142,24 @@ function cardText(day: PlanDay, girl: boolean) {
   return r.note || observations(day.use, girl)[r.observed[0] ?? -1] || summary(day, girl)
 }
 function monthText(days: PlanDay[], view: Content['view'], girl: boolean) {
+  if (!days.length) return 'Quando você contar como foi, aparece aqui.'
   const start = new Date(view.today + 'T12:00:00Z')
   start.setUTCDate(start.getUTCDate() - 29)
   const since = start.toISOString().slice(0, 10)
   const counts = new Map<string, number>()
   for (const d of days) {
     if (d.date < since || d.result?.answer !== 'yes') continue
-    const skills = new Set([d.habilidade, d.skill ? view.choices[d.skill] : undefined])
+    const skills = planSkills(d.habilidade, d.skill ? view.choices[d.skill] : undefined)
     for (const item of skills) {
       if (!item) continue
       const key = item.toLocaleLowerCase('pt-BR').replace(/\.$/, '').trim()
       counts.set(key, (counts.get(key) ?? 0) + 1)
     }
   }
-  const top = [...counts]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3)
-    .map(([name]) => name)
+  const top = planSkills(...[...counts].sort((a, b) => b[1] - a[1]).map(([name]) => name)).slice(
+    0,
+    3,
+  )
   return top.length
     ? 'Em um mês, ' +
         (girl ? 'ela' : 'ele') +

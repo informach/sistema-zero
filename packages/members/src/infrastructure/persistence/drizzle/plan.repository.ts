@@ -41,6 +41,7 @@ export async function executePlan(
   cmd: PlanCommand,
   at: Date,
   budget: () => Promise<void>,
+  onProfile?: (answers: ToolState['children'][number]['answers']) => void,
 ): Promise<PlanView> {
   const childId = cmd.child
   const owner = { accountId, courseId, childId }
@@ -56,6 +57,7 @@ export async function executePlan(
   )
   const child = withMap(state, map?.topics).children.find((c) => c.id === childId)
   if (!child) throw new ValidationError('Escolha uma ficha.')
+  onProfile?.(child.answers)
   const uses =
     (state.mapOwner === undefined ? state.children[0]?.id : state.mapOwner) === child.id
       ? (map?.uses ?? 0)

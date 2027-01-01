@@ -94,7 +94,7 @@ function checkButtons() {
   return { errors, count: seen.length, min: seen.length ? Math.min(...seen) : null }
 }
 
-const { state, fixtures, girls } = JSON.parse(
+const { state, fixtures, girls, emails } = JSON.parse(
   execFileSync('bun', ['--no-env-file', 'packages/familia/tests/fixtures/plano-server.ts'], {
     encoding: 'utf8',
   }),
@@ -230,6 +230,34 @@ await runFamiliaComponentBrowser(
       minimum = Infinity
     const inspect = async () => {
       const errors = await page.evaluate(medirLargura)
+      errors.push(
+        ...(await page.evaluate(() => {
+          const issues = []
+          for (const group of document.querySelectorAll('.pl-week-day .pl-kinds')) {
+            if (!group.clientWidth) continue
+            const buttons = [...group.querySelectorAll('button')].sort(
+              (a, b) => a.offsetTop - b.offsetTop || a.offsetLeft - b.offsetLeft,
+            )
+            if (
+              buttons.map((b) => b.innerText.trim().replace(/\s+/g, ' ')).join('|') !==
+              'Com tempo|Corrido|Sem poder parar'
+            )
+              issues.push('Ordem dos tipos de dia')
+          }
+          for (const label of document.querySelectorAll('.pl-story button span')) {
+            if (!label.clientWidth) continue
+            const range = document.createRange()
+            range.selectNodeContents(label)
+            const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top)))
+            if (
+              lines.size > (innerWidth >= 360 ? 1 : 2) ||
+              parseFloat(getComputedStyle(label).fontSize) < 13.5
+            )
+              issues.push('Resposta: ' + label.textContent + ' em ' + lines.size + ' linhas')
+          }
+          return issues
+        })),
+      )
       const result = await page.evaluate(checkButtons)
       samples += result.count
       if (result.min !== null) minimum = Math.min(minimum, result.min)
@@ -264,6 +292,10 @@ await runFamiliaComponentBrowser(
       await paint()
       await page.screenshot({ path: join(artifacts, label + '-' + width + '.png'), fullPage: true })
     }
+    const voice = page
+      .locator('[data-screen=frase]')
+      .getByRole('button', { name: /Falar em vez de escrever/i })
+      .first()
     for (const width of sizes) {
       const height = width === 360 ? 640 : width < 600 ? 800 : 1000
       await viewport({ width, height })
@@ -330,6 +362,19 @@ await runFamiliaComponentBrowser(
             window.scrollTo(0, 0)
           })
           const issues = await inspect()
+          if (screen === 'menina13' && width === 360) {
+            const visible = await page.locator('.pl-message button').evaluate((el) => {
+              const rect = el.getBoundingClientRect()
+              return (
+                rect.top >= 0 &&
+                rect.bottom <= innerHeight &&
+                [rect.top + 2, rect.bottom - 2].every((y) =>
+                  el.contains(document.elementFromPoint(rect.left + rect.width / 2, y)),
+                )
+              )
+            })
+            assert.ok(visible, 'Mandar a mensagem está encoberto')
+          }
           issues.push(
             ...(await page.evaluate(() => {
               const errors = []
@@ -391,6 +436,34 @@ await runFamiliaComponentBrowser(
 
     for (const width of sizes) {
       await viewport({ width, height: width === 360 ? 640 : width < 600 ? 800 : 1000 })
+      if (width === 360)
+        await prove('mensagem-longa', width, async () => {
+          const original = fixtures.menina13
+          const draft = structuredClone(original)
+          const day = draft.days.find((d) => d.date === draft.today)
+          day.frase =
+            'Me conta no jantar o que mais chamou sua atenção nesse vídeo e como você descobriu isso. '
+              .repeat(3)
+              .slice(0, 240)
+          fixtures.menina13 = draft
+          try {
+            await open('menina13')
+            await capture('mensagem-longa', width)
+            const button = page.locator('.pl-message button')
+            assert.ok(
+              await button.evaluate((el) => {
+                const r = el.getBoundingClientRect()
+                return (
+                  r.top >= 0 &&
+                  r.bottom <= innerHeight &&
+                  el.contains(document.elementFromPoint(r.left + r.width / 2, r.bottom - 2))
+                )
+              }),
+            )
+          } finally {
+            fixtures.menina13 = original
+          }
+        })
       await prove('acesso', width, async () => {
         await page.goto(origin + '/cursos/curso-teste/ferramentas/plano-telas-aliadas?fechado')
         await page.locator('.plan, h1').filter({ hasText: /ainda/ }).waitFor({ timeout: 7000 })
@@ -418,11 +491,6 @@ await runFamiliaComponentBrowser(
           .first()
           .click()
         await page.locator('[data-screen=frase]').waitFor()
-        const voice = page
-          .locator(
-            '.pl-form [data-sz-voice-input],.pl-form [data-sz-voice-input-button],.pl-form button:has-text("Falar")',
-          )
-          .first()
         await voice.waitFor({ timeout: 7800 })
         assert.equal(await page.locator('.pl-today,.pl-week,.pl-tabs').count(), 0)
         await capture('editar', width)
@@ -546,9 +614,15 @@ await runFamiliaComponentBrowser(
           .filter({ hasText: /Mudar do meu jeito/ })
           .first()
         await weekEdit.click({ timeout: 8500 })
+        await page.locator('[data-screen=frase]').waitFor()
         await voice.waitFor({ timeout: 6000 })
+        assert.equal(await page.locator('.pl-today,.pl-week,.pl-tabs').count(), 0)
         await capture('editar-semana', width)
-        await page.locator('.pl-form header button').first().click()
+        await page
+          .locator('[data-screen=frase]')
+          .getByRole('button', { name: 'Voltar', exact: true })
+          .click()
+        await page.locator('[data-screen=frase]').waitFor({ state: 'detached' })
         await weekEdit.waitFor({ timeout: 6000 })
         assert.equal(await page.locator('.pl-week').isVisible(), true)
       })
@@ -654,44 +728,6 @@ await runFamiliaComponentBrowser(
         await capture('vencido', width)
       })
     }
-    if (browser === 'chromium') {
-      await viewport({ width: 360, height: 640 })
-      const cdp = await page.context().newCDPSession(page)
-      await cdp.send('Network.enable')
-      await cdp.send('Network.emulateNetworkConditions', {
-        offline: false,
-        latency: 150,
-        downloadThroughput: 200000,
-        uploadThroughput: 93750,
-        connectionType: 'cellular4g',
-      })
-      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 })
-      const times = []
-      for (let n = 0; n < 4; n++) {
-        await open('corrido')
-        const measure = await page
-          .locator('.pl-today [data-first]')
-          .first()
-          .evaluate(async (el) => {
-            await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
-            const box = el.getBoundingClientRect()
-            return {
-              ms: Math.round(performance.now()),
-              visible: box.top >= 0 && box.bottom <= innerHeight,
-              bytes: performance
-                .getEntriesByType('resource')
-                .reduce((sum, r) => sum + r.transferSize, 0),
-            }
-          })
-        assert.equal(measure.visible, true)
-        times.push(measure)
-      }
-      console.log(
-        'Frase em curso fictício, servidor de componentes, 4G, CPU 4x',
-        JSON.stringify(times),
-      )
-      await cdp.detach()
-    }
     const email = execFileSync(
       'bun',
       [
@@ -701,31 +737,84 @@ await runFamiliaComponentBrowser(
       ],
       { encoding: 'utf8' },
     )
-    const { readFile } = await import('node:fs/promises')
-    let rendered = email
-    for (const scheme of ['light', 'dark']) {
-      const bytes = await readFile('packages/messaging/assets/logo-sistema-zero-' + scheme + '.png')
-      rendered = rendered.replaceAll(
-        'cid:logo-sz-' + scheme,
-        'data:image/png;base64,' + bytes.toString('base64'),
-      )
-    }
     const letter = await page.context().newPage()
     await letter.route('**/*', (route) => route.abort())
-    await letter.setContent(
-      rendered
-        .replaceAll('{{frase}}', 'Theo, me mostra como você descobriu de quem era o avião?')
-        .replaceAll('{{sinal}}', 'ele volta ao vídeo pra conferir uma pista.')
-        .replaceAll('{{link}}', 'https://example.invalid/hoje')
-        .replaceAll('{{parar}}', 'https://example.invalid/parar'),
-    )
-    await letter.evaluate(() => Promise.all([...document.images].map((i) => i.decode())))
-    for (const width of sizes) {
-      await letter.setViewportSize({ width, height: 800 })
-      assert.ok(await letter.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
-      await letter.screenshot({ path: join(artifacts, 'email-' + width + '.png'), fullPage: true })
+    try {
+      for (const [kind, fields] of Object.entries(emails)) {
+        const values = {
+          ...fields,
+          link: 'https://example.invalid/hoje',
+          parar: 'https://example.invalid/parar',
+        }
+        const html = email.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+          assert.ok(Object.hasOwn(values, key), key)
+          return values[key]
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+        })
+        await letter.setContent(html)
+        await letter.evaluate(() => document.fonts.ready.then(() => true))
+        for (const width of sizes) {
+          await letter.setViewportSize({ width, height: 800 })
+          assert.ok(
+            await letter.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+          )
+          await letter.screenshot({
+            path: join(artifacts, 'email-' + kind + '-' + width + '.png'),
+            fullPage: true,
+            timeout: 30000,
+          })
+        }
+      }
+    } finally {
+      await letter.close()
     }
-    await letter.close()
+    if (browser === 'chromium') {
+      await viewport({ width: 360, height: 640 })
+      const cdp = await page.context().newCDPSession(page)
+      try {
+        await cdp.send('Network.enable')
+        await cdp.send('Network.emulateNetworkConditions', {
+          offline: false,
+          latency: 150,
+          downloadThroughput: 200000,
+          uploadThroughput: 93750,
+          connectionType: 'cellular4g',
+        })
+        await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 })
+        const times = []
+        for (let n = 0; n < 4; n++) {
+          await open('corrido')
+          const measure = await page
+            .locator('.pl-today [data-first]')
+            .first()
+            .evaluate(async (el) => {
+              await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+              const box = el.getBoundingClientRect()
+              return {
+                ms: Math.round(performance.now()),
+                visible: box.top >= 0 && box.bottom <= innerHeight,
+                bytes: performance
+                  .getEntriesByType('resource')
+                  .reduce((sum, r) => sum + r.transferSize, 0),
+              }
+            })
+          assert.equal(measure.visible, true)
+          times.push(measure)
+        }
+        console.log(
+          'Frase em curso fictício, servidor de componentes, 4G, CPU 4x',
+          JSON.stringify(times),
+        )
+      } catch (error) {
+        console.error('Medição da frase', error)
+        throw error
+      } finally {
+        await cdp.detach()
+      }
+    }
+
     console.log('Medições de contraste', samples, 'mínimo', minimum)
     assert.ok(samples > 0)
     console.log(JSON.stringify(defects))
