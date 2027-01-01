@@ -59,7 +59,7 @@ describe('gravação das decisões', () => {
       lengths.push(rows.length)
     })
     await Promise.all(Array.from({ length: 43 }, () => writer.append(row())))
-    expect(lengths).toEqual([4, 4, 16, 16, 3])
+    expect(lengths).toEqual([4, 4, 16, 19])
   })
 })
 
@@ -396,6 +396,29 @@ test('sob pressão, os pares de biblioteca não abrem um commit por atividade', 
   const pending = records.map((r) => writer.append(r).then(() => confirmed++))
   try {
     expect(writes.map((w) => w.length)).toEqual([2, 2, 16])
+    expect(writes.flat()).toEqual(records.map((r) => r.id))
+    expect(confirmed).toBe(0)
+  } finally {
+    wait.resolve()
+    await Promise.all(pending)
+  }
+  expect(confirmed).toBe(records.length)
+})
+
+test('rajada com três escritas em curso aproveita o mesmo turno sem antecipar a confirmação', async () => {
+  const wait = Promise.withResolvers<void>()
+  const writes: string[][] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    writes.push(rows.map((r) => r.id))
+    await wait.promise
+  })
+  const records = Array.from({ length: 21 + 48 + 24 }, () => mapRead())
+  let confirmed = 0
+  const pending = records.map((r) => writer.append(r, 'map_read').then(() => confirmed++))
+  try {
+    expect(writes.map((w) => w.length)).toEqual([1, 4, 16, 48])
+    await Promise.resolve()
+    expect(writes.map((w) => w.length)).toEqual([1, 4, 16, 48, 24])
     expect(writes.flat()).toEqual(records.map((r) => r.id))
     expect(confirmed).toBe(0)
   } finally {

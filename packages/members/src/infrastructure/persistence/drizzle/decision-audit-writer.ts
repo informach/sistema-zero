@@ -21,6 +21,9 @@ const WINDOW_MS = 2
 // linhas na mesma rajada. Manter cada perfil em uma fila independente.
 const BUSY_MS = 25
 const BUSY_LIMIT = 16
+// Três INSERTs simultâneos do mesmo perfil: reunir também as decisões
+// que já estão prontas no mesmo turno, sem aumentar a espera do lote.
+const BURST_LIMIT = 48
 // Só aumentar a janela se três commits do perfil estiverem concorrendo e
 // nenhum tiver terminado no último intervalo. Uma confirmação antecipa o envio.
 const BACKLOG_MS = 55
@@ -114,7 +117,7 @@ export class DecisionAuditWriter {
           : WINDOW_MS
       batch = {
         busy,
-        limit: busy ? BUSY_LIMIT : LIMIT,
+        limit: writing && writing.count >= 3 ? BURST_LIMIT : busy ? BUSY_LIMIT : LIMIT,
         rows: [],
         done: Promise.withResolvers<void>(),
         timer: setTimeout(() => this.flush(key, map), wait),
@@ -122,6 +125,12 @@ export class DecisionAuditWriter {
       this.pending.set(key, batch)
     }
     batch.rows.push(row)
+    if (batch.limit === BURST_LIMIT && batch.rows.length === BUSY_LIMIT) {
+      // Manter o prazo do lote de 16 e não descarregar o lote seguinte por engano.
+      queueMicrotask(() => {
+        if (this.pending.get(key) === batch) this.flush(key, map)
+      })
+    }
     if (
       batch.rows.length === batch.limit ||
       // Sob pressão, os pares também aproveitam a janela até o próximo commit.
