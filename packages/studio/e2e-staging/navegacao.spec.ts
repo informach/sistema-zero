@@ -137,7 +137,7 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
     const [adm, a] = await identidades()
     confere(adm.admin && adm.ok && adm.mesmo && a.ok && a.mesmo && !a.admin)
     const child = a.esperado[0].profileId
-    await preparar(adm.token, child)
+
     const seen = await list(a.token, child, 'activity-demos')
     const feitos = new Set(seen.map((x) => x.revisionId + ':' + x.variantId))
     const libs = (await list(a.token, child, 'activity-libraries')).filter(
@@ -181,9 +181,10 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
       const medir = async (m: string) => {
         const r = await p.waitForResponse(
           (r) => new URL(r.url()).pathname.endsWith('/demonstracoes') && r.request().method() === m,
-          { timeout: 18000 },
+          { timeout: 11000 },
         )
         const b = await r.json()
+        if (i < 2) registrar('leitura', { m, status: r.status, vazio: b.demo === null })
         const t = r.request().timing()
         return { ms: Math.round(t.responseEnd), status: r.status, b: b.data ?? b }
       }
@@ -224,7 +225,24 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
         confere(ok)
         ids.add(w.b.demoId)
       } catch (err) {
+        const txt = await p.locator('body').innerText()
         registrar('falhou', {
+          msgs: pessoa.erros
+            .slice(-5)
+            .map((s) =>
+              s.slice(0, 135).replace(/https?:[^ ]+|[\w-]{16,}|[^ ]*@[^ ]*|[0-9]{5,}/g, '*'),
+            ),
+          tela: [
+            'Tentar',
+            'Carregando',
+            'novamente',
+            'conexão',
+            'disponível',
+            'sessão',
+            'experimento',
+            'Não foi',
+            'erro',
+          ].filter((x) => txt.includes(x)),
           i,
           linha: String((err as Error).stack).match(/navegacao.spec.ts:(\d+)/)?.[1],
         })
