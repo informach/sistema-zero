@@ -19,6 +19,7 @@ import type { LessonBlockView } from '../lib/types'
 import { FaiscaGameMomentos } from './faisca-game-lesson'
 import { useLearningExecution } from './learning-execution-context'
 import { LearningHtml } from './learning-html'
+import { useLessonContentLocation } from './lesson-content-location'
 import { useLessonCopy } from './lesson-copy-context'
 import { useLessonPlayer } from './lesson-player-context'
 import { useLessonPreview } from './lesson-preview-context'
@@ -71,6 +72,7 @@ function Activity({
 }) {
   const kids = usePecasDoKids()
   const player = useLessonPlayer()
+  const location = useLessonContentLocation()
   const execution = useLearningExecution()
   const rehearsal = useLessonPreview()
   const { erroDoServidor } = useLessonCopy()
@@ -426,8 +428,8 @@ function Activity({
       <fieldset className="min-w-0" disabled={busy}>
         <PlatformActivityView
           id={a.readyId}
-          courseSlug={player?.courseSlug ?? ''}
-          lessonId={player?.lessonId ?? execution?.scopeId ?? ''}
+          courseSlug={player?.courseSlug ?? location?.courseSlug ?? ''}
+          lessonId={player?.lessonId ?? location?.lessonId ?? execution?.scopeId ?? ''}
           blockId={block.id}
           preview={!execution || Boolean(rehearsal)}
           instructions={content.instructions}

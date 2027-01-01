@@ -27,7 +27,9 @@ function Home({ activity, profile }: { activity: Props; profile: Profile }) {
   const { child, send } = profile
   const [pending, setPending] = useState<number>()
   const [failed, fail] = useState(false)
-  const [offset, rotate] = useState(0)
+  const savedIdea =
+    activity.answers.ideaChild === (child?.id ?? null) ? activity.answers.idea : undefined
+  const [offset, rotate] = useState(typeof savedIdea === 'number' ? savedIdea : 0)
   const name = child?.answers.nome
   const female = name?.pronoun === 'ela'
   const who = name ? (female ? 'a ' : 'o ') + name.first : 'seu filho'
@@ -41,14 +43,17 @@ function Home({ activity, profile }: { activity: Props; profile: Profile }) {
         : -1)
   const day = days[((selected < 0 ? 1 : selected) + offset) % days.length] ?? days[1]
   const personalize = (s: string) => (female ? s.replace(/\bele\b/g, 'ela') : s)
-  const [trying, agree] = useState(false)
+  const [trying, agree] = useState(typeof savedIdea === 'number')
   async function pick(i: number) {
+    if (pending !== undefined && !failed && child) return
+    const { idea, ideaChild, ...remaining } = activity.answers
+    if (idea !== undefined) activity.onChange(remaining)
     rotate(0)
     agree(false)
     fail(false)
     setPending(i)
     if (!child) {
-      activity.onChange({ ...activity.answers, day: i })
+      activity.onChange({ ...remaining, day: i })
       return
     }
     try {
@@ -116,7 +121,11 @@ function Home({ activity, profile }: { activity: Props; profile: Profile }) {
             disabled={trying}
             onClick={() => {
               agree(true)
-              activity.onChange({ ...activity.answers, idea: days.indexOf(day) })
+              activity.onChange({
+                ...activity.answers,
+                idea: offset % days.length,
+                ideaChild: child?.id ?? null,
+              })
             }}
           >
             <Check size={18} />
@@ -128,7 +137,7 @@ function Home({ activity, profile }: { activity: Props; profile: Profile }) {
             onClick={() => {
               rotate(offset + 1)
               agree(false)
-              const { idea, ...rest } = activity.answers
+              const { idea, ideaChild, ...rest } = activity.answers
               activity.onChange(rest)
             }}
           >

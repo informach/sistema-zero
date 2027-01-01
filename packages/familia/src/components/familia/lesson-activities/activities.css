@@ -1,7 +1,7 @@
 .fa-lesson {
   container: fa / inline-size;
-  --blue: var(--sz-familia-action, #0061da);
-  --light: var(--sz-familia-action-light, #e5efff);
+  --blue: var(--sz-familia-part-aprender, #0061da);
+  --light: var(--sz-familia-part-aprender-surface, #e5efff);
   --paper: #eef3fa;
   --ink: var(--sz-familia-ink, #0e1b3d);
   --line: var(--sz-familia-line-strong, #c0cee5);
@@ -202,6 +202,7 @@
   font-size: 0.95rem;
 }
 .fa-week b {
+  line-height: 1.4;
   display: block;
 }
 .fa-week svg {
@@ -388,6 +389,8 @@
   }
   .fa-child .child-pill-name {
     white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
   }
 }
 @container fa (width < 345px) {
