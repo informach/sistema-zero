@@ -32,7 +32,7 @@ function checkButtons() {
   const notice = document.querySelector('.pl-notice')?.getBoundingClientRect()
   const seen = []
   for (const btn of document.querySelectorAll(
-    'button,[role="button"],input[type="submit"],input[type="button"]',
+    'button,[role="button"],input[type="submit"],input[type="button"],input[type="reset"]',
   )) {
     const rect = btn.getBoundingClientRect()
     if (!rect.width || !rect.height || getComputedStyle(btn).visibility !== 'visible') continue
@@ -164,6 +164,21 @@ await runFamiliaComponentBrowser(
   async ({ page, origin, artifacts }) => {
     // A imagem do Linux pode vir sem vozes. Exercite a mesma detecção do aparelho com uma voz pt-BR de teste.
     await page.addInitScript(() => {
+      // Os dois motores recebem a mesma voz de teste, inclusive no Linux sem pacote de fala.
+      const synthesis = Object.assign(new EventTarget(), {
+        getVoices: () => [
+          { lang: 'pt-BR', name: 'Voz de prova', localService: true, default: true },
+        ],
+        speak: () => {},
+        cancel: () => {},
+        resume: () => {},
+        pause: () => {},
+      })
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: synthesis })
+      Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+        configurable: true,
+        value: class extends EventTarget {},
+      })
       if (!navigator.mediaDevices) Object.defineProperty(navigator, 'mediaDevices', { value: {} })
       if (!navigator.mediaDevices.getUserMedia)
         Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
@@ -172,13 +187,6 @@ await runFamiliaComponentBrowser(
           },
         })
       if (!window.MediaRecorder) Object.defineProperty(window, 'MediaRecorder', { value: class {} })
-      if (!('speechSynthesis' in window))
-        Object.defineProperty(window, 'speechSynthesis', { value: new EventTarget() })
-      if (!window.SpeechSynthesisUtterance)
-        Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: class {} })
-      Object.defineProperty(window.speechSynthesis, 'getVoices', {
-        value: () => [{ lang: 'pt-BR' }],
-      })
     })
     await page.route(/\/ferramentas\/plano-telas-aliadas\/parte\?/, (route) => {
       const values = new URL(route.request().url()).searchParams
@@ -188,7 +196,7 @@ await runFamiliaComponentBrowser(
     })
     page.on('pageerror', (error) => console.error(error.stack))
     const wide = [360, 768, 1440]
-    const sizes = process.env.PLAN_MATRIX ? [320, 360, 390, 768, 1024, 1440] : wide
+    const sizes = process.env.PLAN_MATRIX ? [...wide, 320, 390, 1024] : wide
     const open = async (screen) => {
       state.children[0] = girls[screen] ?? demo
       current = fixtures[screen === 'historico' ? 'corrido' : screen]
@@ -227,6 +235,25 @@ await runFamiliaComponentBrowser(
       if (result.min !== null) minimum = Math.min(minimum, result.min)
       return errors.concat(result.errors)
     }
+    // Uma falha em um caminho não deve apagar a prova dos demais. Todas reprovam no final.
+    page.setDefaultTimeout(9000)
+    async function prove(step, width, work) {
+      try {
+        await work()
+      } catch (error) {
+        const photo = step + '-' + width
+        const message = String(error?.stack ?? error).slice(0, 1000)
+        console.error(photo, message)
+        defects.push({ photo, issues: [message] })
+        await page.screenshot({
+          path: join(artifacts, 'falha-' + photo + '.png'),
+          fullPage: true,
+          timeout: 8000,
+        })
+      } finally {
+        emptyHistory = false
+      }
+    }
     const capture = async (label, width) => {
       await page.evaluate(async () => {
         await Promise.all([...document.images].map((img) => img.decode().catch(() => null)))
@@ -252,286 +279,322 @@ await runFamiliaComponentBrowser(
         'menina5',
         'menina13',
       ]) {
-        await open(screen)
-        const photo = `${screen}-${width}`
-        if (width >= 768 && browser === 'chromium')
-          await page.locator('.tool-actions button').first().waitFor({ timeout: 4500 })
-        if (screen === 'dias')
-          await page.locator('.tool-actions button').first().waitFor({ timeout: 6000 })
-        if (screen === 'menina13') {
-          await page.evaluate((desktop) => {
-            if (desktop)
-              Object.defineProperty(navigator, 'share', { configurable: true, value: undefined })
-            else
-              Object.defineProperty(navigator, 'share', {
+        await prove(screen, width, async () => {
+          await open(screen)
+          const photo = `${screen}-${width}`
+          if (width >= 768 && browser === 'chromium')
+            await page.locator('.tool-actions button').first().waitFor({ timeout: 4500 })
+          if (screen === 'dias') {
+            const listen = page
+              .locator('.plan-main .tool-actions button')
+              .filter({ hasText: /ouvir/i })
+              .first()
+            await listen.waitFor({ timeout: 8000 })
+            const label = await listen.innerText()
+            assert.match(label.trim(), /ouvir/i)
+          }
+          if (screen === 'menina13') {
+            await page.evaluate((desktop) => {
+              if (desktop)
+                Object.defineProperty(navigator, 'share', { configurable: true, value: undefined })
+              else
+                Object.defineProperty(navigator, 'share', {
+                  configurable: true,
+                  value: () => Promise.reject(new DOMException('Cancelado', 'AbortError')),
+                })
+              Object.defineProperty(navigator, 'clipboard', {
                 configurable: true,
-                value: () => Promise.reject(new DOMException('Cancelado', 'AbortError')),
-              })
-            Object.defineProperty(navigator, 'clipboard', {
-              configurable: true,
-              value: {
-                writeText: async (text) => {
-                  window.copiedMessage = text
+                value: {
+                  writeText: async (text) => {
+                    window.copiedMessage = text
+                  },
                 },
-              },
-            })
-            document.execCommand = (command) => {
-              if (command !== 'copy') return false
-              window.copiedMessage = document.querySelector('textarea[readonly]')?.value
-              return !!window.copiedMessage
-            }
-          }, width >= 1024)
-          await page
-            .getByRole('button', { name: /a mensagem$/ })
-            .first()
-            .click()
-          if (width >= 1024)
-            await page.getByText('Copiado', { exact: true }).waitFor({ timeout: 5000 })
-          else assert.equal(await page.evaluate(() => window.copiedMessage), undefined)
-        }
-        if (screen.startsWith('menina')) await page.locator('.pl-guide button').first().click()
-        await page.evaluate(async () => {
-          await Promise.all([...document.images].map((img) => img.decode().catch(() => null)))
-          window.scrollTo(0, 0)
-        })
-        const issues = await inspect()
-        issues.push(
-          ...(await page.evaluate(() => {
-            const errors = []
-            for (const el of document.querySelectorAll('.pl-uses button')) {
-              if (!el.clientWidth) continue
-              const range = new Range()
-              const text = [...el.childNodes].find(
-                (n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim(),
-              )
-              if (!text) throw new Error('Falta o nome do uso')
-              range.selectNodeContents(text)
-              const label = range.getBoundingClientRect(),
-                box = el.getBoundingClientRect()
-              if (
-                label.left < box.left + 4 ||
-                label.right > box.right - 4 ||
-                range.getClientRects().length > 1
-              )
-                errors.push(
-                  el.textContent + ' não cabe com folga: ' + label.width + ' / ' + box.width,
-                )
-            }
-            const heading = document.querySelector('.pl-today-top h2')?.getBoundingClientRect()
-            const picker = document.querySelector('.pl-shift .pl-kinds')?.getBoundingClientRect()
-            if (heading && picker && heading.bottom > picker.top) errors.push('Título coberto')
-            return errors
-          })),
-        )
-        await page.evaluate(() => window.scrollTo(0, 0))
-        if (screen === 'jogos') {
-          assert.equal(await page.locator('.pl-games button').count(), 3)
-          assert.equal(await page.locator('.pl-alone [aria-pressed="true"]').count(), 1)
-        }
-        if (width === 360 && ['tempo', 'corrido', 'parar'].includes(screen)) {
-          const box = await page.locator('[data-first]').first().boundingBox()
-          const usable = await page.evaluate(() => {
-            const nav = [...document.querySelectorAll('nav')]
-              .map((el) => el.getBoundingClientRect())
-              .find((r) => r.width > 0 && r.bottom >= innerHeight - 1 && r.top > 0)
-            return nav?.top ?? innerHeight
+              })
+              document.execCommand = (command) => {
+                if (command !== 'copy') return false
+                window.copiedMessage = document.querySelector('textarea[readonly]')?.value
+                return !!window.copiedMessage
+              }
+            }, width >= 1024)
+            await page
+              .getByRole('button', { name: /a mensagem$/ })
+              .first()
+              .click()
+            if (width >= 1024)
+              await page.getByText('Copiado', { exact: true }).waitFor({ timeout: 5000 })
+            else assert.equal(await page.evaluate(() => window.copiedMessage), undefined)
+          }
+          if (screen.startsWith('menina')) await page.locator('.pl-guide button').first().click()
+          await page.evaluate(async () => {
+            await Promise.all([...document.images].map((img) => img.decode().catch(() => null)))
+            window.scrollTo(0, 0)
           })
-          if (!box || box.y + box.height > usable)
-            issues.push(`Frase abaixo da primeira tela: ${JSON.stringify(box)}`)
-        }
-        if (width === 360)
-          await page.screenshot({ path: join(artifacts, `primeira-${screen}.png`) })
-        if (issues.length) defects.push({ photo, issues })
-        await paint()
-        await page.screenshot({ path: join(artifacts, photo + '.png'), fullPage: true })
-        if (screen === 'corrido') {
-          await page.getByRole('button', { name: /Como fazer/ }).click()
-          await page.getByText('Treino de hoje').first().waitFor()
-          await page.locator('.pl-steps a').first().waitFor({ timeout: 5000 })
-          await page.screenshot({ path: join(artifacts, `como-${width}.png`), fullPage: true })
-        }
+          const issues = await inspect()
+          issues.push(
+            ...(await page.evaluate(() => {
+              const errors = []
+              for (const el of document.querySelectorAll('.pl-uses button')) {
+                if (!el.clientWidth) continue
+                const range = new Range()
+                const text = [...el.childNodes].find(
+                  (n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim(),
+                )
+                if (!text) throw new Error('Falta o nome do uso')
+                range.selectNodeContents(text)
+                const label = range.getBoundingClientRect(),
+                  box = el.getBoundingClientRect()
+                if (
+                  label.left < box.left + 4 ||
+                  label.right > box.right - 4 ||
+                  range.getClientRects().length > 1
+                )
+                  errors.push(
+                    el.textContent + ' não cabe com folga: ' + label.width + ' / ' + box.width,
+                  )
+              }
+              const heading = document.querySelector('.pl-today-top h2')?.getBoundingClientRect()
+              const picker = document.querySelector('.pl-shift .pl-kinds')?.getBoundingClientRect()
+              if (heading && picker && heading.bottom > picker.top) errors.push('Título coberto')
+              return errors
+            })),
+          )
+          await page.evaluate(() => window.scrollTo(0, 0))
+          if (screen === 'jogos') {
+            assert.equal(await page.locator('.pl-games button').count(), 3)
+            assert.equal(await page.locator('.pl-alone [aria-pressed="true"]').count(), 1)
+          }
+          if (width === 360 && ['tempo', 'corrido', 'parar'].includes(screen)) {
+            const box = await page.locator('[data-first]').first().boundingBox()
+            const usable = await page.evaluate(() => {
+              const nav = [...document.querySelectorAll('nav')]
+                .map((el) => el.getBoundingClientRect())
+                .find((r) => r.width > 0 && r.bottom >= innerHeight - 1 && r.top > 0)
+              return nav?.top ?? innerHeight
+            })
+            if (!box || box.y + box.height > usable)
+              issues.push(`Frase abaixo da primeira tela: ${JSON.stringify(box)}`)
+          }
+          if (width === 360)
+            await page.screenshot({ path: join(artifacts, `primeira-${screen}.png`) })
+          if (issues.length) defects.push({ photo, issues })
+          await paint()
+          await page.screenshot({ path: join(artifacts, photo + '.png'), fullPage: true })
+          if (screen === 'corrido') {
+            await page.getByRole('button', { name: /Como fazer/ }).click()
+            await page.getByText('Treino de hoje').first().waitFor()
+            await page.locator('.pl-steps a').first().waitFor({ timeout: 5000 })
+            await page.screenshot({ path: join(artifacts, `como-${width}.png`), fullPage: true })
+          }
+        })
       }
     }
 
     for (const width of sizes) {
       await viewport({ width, height: width === 360 ? 640 : width < 600 ? 800 : 1000 })
-      await page.goto(origin + '/cursos/curso-teste/ferramentas/plano-telas-aliadas?fechado')
-      await page.locator('.plan, h1').filter({ hasText: /ainda/ }).waitFor({ timeout: 7000 })
-      await capture('fechado', width)
-      state.children[0] = { ...demo, answers: {} }
-      await page.goto(origin + '/cursos/curso-teste/ferramentas/plano-telas-aliadas')
-      await page
-        .getByLabel(/Primeiro nome/)
-        .first()
-        .waitFor({ timeout: 7000 })
-      await capture('ficha', width)
-      await open('corrido')
-      await page.evaluate(() => window.dispatchEvent(new Event('offline')))
-      await page
-        .getByText(/Sem internet/)
-        .first()
-        .waitFor({ timeout: 5000 })
-      await capture('offline', width)
-      await page.evaluate(() => window.dispatchEvent(new Event('online')))
-      await page
-        .locator('.pl-phrase')
-        .getByRole('button', { name: /Mudar do meu jeito/ })
-        .first()
-        .click()
-      await page.locator('[data-screen=frase]').waitFor()
-      const voice = page
-        .locator(
-          '.pl-form [data-sz-voice-input],.pl-form [data-sz-voice-input-button],.pl-form button:has-text("Falar")',
-        )
-        .first()
-      await voice.waitFor({ timeout: 6500 })
-      assert.equal(await page.locator('.pl-today,.pl-week,.pl-tabs').count(), 0)
-      await capture('editar', width)
-      await page.locator('.pl-form header button').first().click()
-      await page.locator('.pl-today').waitFor({ timeout: 6500 })
-      await page
-        .locator('.pl-phrase')
-        .getByRole('button', { name: /Mudar do meu jeito/ })
-        .first()
-        .click()
-      await voice.waitFor({ timeout: 6500 })
-      const sentence = 'Me conta no jantar de quem era o avião e como você descobriu.'
-      await page.locator('.pl-form textarea').fill(sentence)
-      await page.locator('.pl-form button').last().click()
-      await page
-        .locator('.pl-phrase [data-first]')
-        .filter({ hasText: sentence })
-        .waitFor({ timeout: 7500 })
-      await page
-        .locator('.pl-notice')
-        .filter({ hasText: /Guardad/ })
-        .waitFor({ state: 'hidden', timeout: 4600 })
-      for (const [i, code] of ['yes', 'no', 'later'].entries()) {
-        await page.locator('.pl-invite .pl-story button').nth(i).click()
-        assert.ok(!(await page.locator('.pl-notice').textContent({ timeout: 2000 })))
-        const panel = page.locator(`[data-screen="${code}"]`)
-        await panel.waitFor({ timeout: 6000 })
-        if (i === 0) {
-          await panel.locator('.pl-actions button').first().click()
-          await panel.locator('textarea').fill('Ele me explicou como reconheceu o avião pela asa.')
-        }
-        if (i === 0) {
-          await panel.locator('[data-preview]').waitFor({ timeout: 12000 })
-          const quote = panel.locator('[data-preview]')
-          const old = await quote.textContent()
-          await panel.locator('[data-topics] button[aria-pressed="false"]').first().click()
-          await page.waitForFunction(
-            (before) => {
-              const el = document.querySelector('[data-preview]')
-              return el && el.textContent !== before
-            },
-            old,
-            { timeout: 12000 },
+      await prove('acesso', width, async () => {
+        await page.goto(origin + '/cursos/curso-teste/ferramentas/plano-telas-aliadas?fechado')
+        await page.locator('.plan, h1').filter({ hasText: /ainda/ }).waitFor({ timeout: 7000 })
+        await capture('fechado', width)
+        state.children[0] = { ...demo, answers: {} }
+        await page.goto(origin + '/cursos/curso-teste/ferramentas/plano-telas-aliadas')
+        await page
+          .getByLabel(/Primeiro nome/)
+          .first()
+          .waitFor({ timeout: 7000 })
+        await capture('ficha', width)
+      })
+      await prove('frase', width, async () => {
+        await open('corrido')
+        await page.evaluate(() => window.dispatchEvent(new Event('offline')))
+        await page
+          .getByText(/Sem internet/)
+          .first()
+          .waitFor({ timeout: 5000 })
+        await capture('offline', width)
+        await page.evaluate(() => window.dispatchEvent(new Event('online')))
+        await page
+          .locator('.pl-phrase')
+          .getByRole('button', { name: /Mudar do meu jeito/ })
+          .first()
+          .click()
+        await page.locator('[data-screen=frase]').waitFor()
+        const voice = page
+          .locator(
+            '.pl-form [data-sz-voice-input],.pl-form [data-sz-voice-input-button],.pl-form button:has-text("Falar")',
           )
-          const other = panel.getByRole('button', { name: 'Outra frase', exact: true })
-          await other.click({ timeout: 6000 })
-          assert.notEqual(await quote.textContent(), old)
-        }
-        await capture(code, width)
-        const shown =
-          i === 0 ? (await panel.locator('[data-preview]').textContent()).slice(1, -1) : undefined
-        const chosenDate =
-          i === 0 ? await panel.locator('[data-preview]').getAttribute('data-preview') : undefined
-        await panel.locator('button').last().click()
-        await page.locator('.pl-invite').waitFor({ timeout: 9000 })
-        if (i === 0) {
-          const planned = current.days.find((d) => d.date === chosenDate)
-          assert.equal(planned?.pergunta ?? planned?.frase, shown)
-        }
-      }
-      await open('corrido')
-      emptyHistory = true
-      await page.locator('.pl-tabs button').last().click()
-      await page.locator('[data-screen=historico]').waitFor({ timeout: 8000 })
-      await capture('sem-historico', width)
-      emptyHistory = false
-      await open('corrido')
-      await page.locator('.pl-tabs button').last().click()
-      await page.locator('[data-screen=historico]').waitFor({ timeout: 7000 })
-      await capture('historico-fechado', width)
-      await page.locator('.pl-cards button').first().click()
-      await page.locator('.pl-all').waitFor({ timeout: 7500 })
-      await capture('historico', width)
-      await page.locator('.pl-cards button').first().click()
-      await page.locator('.pl-all').waitFor({ state: 'detached', timeout: 3000 })
-      await capture('usos', width)
-      assert.equal(await page.locator('.pl-cards button:enabled').count(), 5)
-      const suggested = page.locator('[data-screen=historico] button.pl-topic')
-      assert.equal(await suggested.count(), 4)
-      const topicsBefore = current.settings.topics.length
-      const firstTopic = await suggested.first().innerText()
-      await suggested.first().click()
-      await page.waitForFunction(
-        (before) =>
-          document.querySelector('[data-screen=historico] button.pl-topic')?.innerText !== before &&
-          !!document.querySelector('[data-screen=historico] button.pl-topic:enabled'),
-        firstTopic,
-        { timeout: 10000 },
-      )
-      assert.equal(current.settings.topics.length, topicsBefore + 1)
-      await page.getByRole('button', { name: 'Apagar o plano', exact: true }).click()
-      await capture('apagar', width)
-      if (width === 360) {
+          .first()
+        await voice.waitFor({ timeout: 7800 })
+        assert.equal(await page.locator('.pl-today,.pl-week,.pl-tabs').count(), 0)
+        await capture('editar', width)
+        await page.locator('.pl-form header button').first().click()
+        await page.locator('.pl-today').waitFor({ timeout: 6500 })
         await page
-          .getByRole('button', { name: /Baixar em PDF/ })
+          .locator('.pl-phrase')
+          .getByRole('button', { name: /Mudar do meu jeito/ })
           .first()
           .click()
-        const file = page.getByRole('link', { name: 'Abrir PDF' }).first()
-        await file.waitFor({ timeout: 12000 })
-        const bytes = await file.evaluate(async (a) =>
-          Array.from(new Uint8Array(await (await fetch(a.href)).arrayBuffer())),
-        )
-        const { writeFile } = await import('node:fs/promises')
-        await writeFile(join(artifacts, 'usos.pdf'), Buffer.from(bytes))
-      }
-      await open('semana')
-      await page.locator('.pl-week').waitFor({ timeout: 7000 })
-      const weekEdit = page
-        .locator('.pl-week-day .pl-edit button:visible')
-        .filter({ hasText: /Mudar do meu jeito/ })
-        .first()
-      await weekEdit.click({ timeout: 6000 })
-      await voice.waitFor({ timeout: 6000 })
-      await capture('editar-semana', width)
-      await page.locator('.pl-form header button').first().click()
-      await weekEdit.waitFor({ timeout: 6000 })
-      await open('resumo')
-      await page.locator('[data-screen=resumo] button').last().click()
-      await page.locator('[data-screen=semana] .pl-week').waitFor({ timeout: 7000 })
-      await capture('nova', width)
-      if (width === 360) {
+        await voice.waitFor({ timeout: 7800 })
+        const sentence = 'Me conta no jantar de quem era o avião e como você descobriu.'
+        await page.locator('.pl-form textarea').fill(sentence)
+        await page.locator('.pl-form button:visible').last().click()
         await page
-          .getByRole('button', { name: /Baixar em PDF/ })
-          .first()
-          .click()
-        const href = await page.getByRole('link', { name: 'Abrir PDF' }).first()
-        await href.waitFor({ timeout: 12000 })
-        assert.equal(
-          await href.evaluate(async (a) => (await (await fetch(a.href)).blob()).type),
-          'application/pdf',
-        )
-        const pdf = await href.evaluate(async (a) =>
-          Array.from(new Uint8Array(await (await fetch(a.href)).arrayBuffer())),
-        )
-        const { writeFile } = await import('node:fs/promises')
-        await writeFile(join(artifacts, 'semana.pdf'), Buffer.from(pdf))
+          .locator('.pl-phrase [data-first]')
+          .filter({ hasText: sentence })
+          .waitFor({ timeout: 7500 })
+        await page
+          .locator('.pl-notice')
+          .filter({ hasText: /Guardad/ })
+          .waitFor({ state: 'hidden', timeout: 4600 })
+      })
+      for (const [i, code] of ['yes', 'no', 'later'].entries()) {
+        await prove(code, width, async () => {
+          if (i > 0 || !(await page.locator('.pl-invite').count())) await open('corrido')
+          await page.locator('.pl-invite .pl-story button').nth(i).click()
+          assert.ok(!(await page.locator('.pl-notice').textContent({ timeout: 2000 })))
+          const panel = page.locator(`[data-screen="${code}"]`)
+          await panel.waitFor({ timeout: 6000 })
+          if (i === 0) {
+            await panel.locator('.pl-actions button').first().click()
+            await panel
+              .locator('textarea')
+              .fill('Ele me explicou como reconheceu o avião pela asa.')
+          }
+          if (i === 0) {
+            await panel.locator('[data-preview]').waitFor({ timeout: 12000 })
+            const quote = panel.locator('[data-preview]')
+            const old = await quote.textContent()
+            await panel.locator('[data-topics] button[aria-pressed="false"]').first().click()
+            await page.waitForFunction(
+              (before) => {
+                const el = document.querySelector('[data-preview]')
+                return el && el.textContent !== before
+              },
+              old,
+              { timeout: 12000 },
+            )
+            const changed = await quote.textContent()
+            const other = panel.getByRole('button', { name: 'Outra frase', exact: true })
+            await other.click({ timeout: 6000 })
+            assert.notEqual(await quote.textContent(), old)
+            assert.notEqual(await quote.textContent(), changed)
+          }
+          await capture(code, width)
+          const shown =
+            i === 0 ? (await panel.locator('[data-preview]').textContent()).slice(1, -1) : undefined
+          const chosenDate =
+            i === 0 ? await panel.locator('[data-preview]').getAttribute('data-preview') : undefined
+          await panel.locator(':scope > button').last().click()
+          await page.locator('.pl-invite').waitFor({ timeout: 9000 })
+          if (i === 0) {
+            const planned = current.days.find((d) => d.date === chosenDate)
+            assert.equal(planned?.pergunta ?? planned?.frase, shown)
+          }
+        })
       }
-      await page.getByRole('button', { name: 'Mudar a hora' }).click()
-      await page.getByRole('button', { name: 'Outra hora' }).click()
-      const picker = page.locator('[data-screen=lembrete]')
-      await picker.locator('select').first().selectOption('18', { timeout: 6000 })
-      await picker.locator('select').last().selectOption('35', { timeout: 6000 })
-      await capture('lembrete', width)
-      await page.getByRole('button', { name: 'Ligar o lembrete' }).click()
-      await page.locator('.pl-reminder [aria-checked=true]').waitFor({ timeout: 7000 })
-      await capture('ligado', width)
-      await page.locator('.pl-reminder [role=switch]').click()
-      await page.locator('.pl-reminder [aria-checked=false]').waitFor({ timeout: 7000 })
+      await prove('cartoes', width, async () => {
+        await open('corrido')
+        emptyHistory = true
+        await page.locator('.pl-tabs button').last().click()
+        await page.locator('[data-screen=historico]').waitFor({ timeout: 8000 })
+        await capture('sem-historico', width)
+        emptyHistory = false
+        await open('corrido')
+        await page.locator('.pl-tabs button').last().click()
+        await page.locator('[data-screen=historico]').waitFor({ timeout: 7000 })
+        await capture('historico-fechado', width)
+        await page.locator('.pl-cards button:enabled').first().click()
+        await page.locator('.pl-all').waitFor({ timeout: 7500 })
+        await capture('historico', width)
+        await page.locator('.pl-cards button[aria-expanded=true]').first().click()
+        await page.locator('.pl-all').waitFor({ state: 'detached', timeout: 3000 })
+        await capture('usos', width)
+        assert.equal(await page.locator('.pl-cards button:enabled').count(), 5)
+        const suggested = page.locator('[data-screen=historico] button.pl-topic')
+        assert.equal(await suggested.count(), 4)
+        const topicsBefore = current.settings.topics.length
+        const firstTopic = await suggested.first().textContent()
+        await suggested.first().click()
+        await page.waitForFunction(
+          (before) =>
+            document.querySelector('[data-screen=historico] button.pl-topic')?.textContent !==
+              before && !!document.querySelector('[data-screen=historico] button.pl-topic:enabled'),
+          firstTopic,
+          { timeout: 10000 },
+        )
+        assert.equal(current.settings.topics.length, topicsBefore + 1)
+        await page.getByRole('button', { name: 'Apagar o plano', exact: true }).click()
+        await capture('apagar', width)
+        if (width === 360) {
+          await page
+            .getByRole('button', { name: /Baixar em PDF/ })
+            .first()
+            .click()
+          const file = page.getByRole('link', { name: 'Abrir PDF' }).first()
+          await file.waitFor({ timeout: 12000 })
+          const bytes = await file.evaluate(async (a) =>
+            Array.from(new Uint8Array(await (await fetch(a.href)).arrayBuffer())),
+          )
+          const { writeFile } = await import('node:fs/promises')
+          await writeFile(join(artifacts, 'usos.pdf'), Buffer.from(bytes))
+        }
+      })
+      await prove('editar-semana', width, async () => {
+        await open('semana')
+        await page.locator('.pl-week').waitFor({ timeout: 7000 })
+        const weekEdit = page
+          .locator('.pl-week-day .pl-edit button:visible')
+          .filter({ hasText: /Mudar do meu jeito/ })
+          .first()
+        await weekEdit.click({ timeout: 8500 })
+        await voice.waitFor({ timeout: 6000 })
+        await capture('editar-semana', width)
+        await page.locator('.pl-form header button').first().click()
+        await weekEdit.waitFor({ timeout: 6000 })
+        assert.equal(await page.locator('.pl-week').isVisible(), true)
+      })
+      await prove('nova', width, async () => {
+        await open('resumo')
+        await page
+          .locator('[data-screen=resumo] .pl-actions button')
+          .filter({ hasText: /Ver a semana/ })
+          .click()
+        await page.locator('[data-screen=semana] .pl-week').waitFor({ timeout: 7000 })
+        await capture('nova', width)
+        if (width === 360) {
+          await page
+            .getByRole('button', { name: /Baixar em PDF/ })
+            .first()
+            .click()
+          const href = await page.getByRole('link', { name: 'Abrir PDF' }).first()
+          await href.waitFor({ timeout: 12000 })
+          assert.equal(
+            await href.evaluate(async (a) => (await (await fetch(a.href)).blob()).type),
+            'application/pdf',
+          )
+          const pdf = await href.evaluate(async (a) =>
+            Array.from(new Uint8Array(await (await fetch(a.href)).arrayBuffer())),
+          )
+          const { writeFile } = await import('node:fs/promises')
+          await writeFile(join(artifacts, 'semana.pdf'), Buffer.from(pdf))
+        }
+      })
+      await prove('lembrete', width, async () => {
+        await open('corrido')
+        await page.locator('.pl-tabs button').nth(1).click()
+        await page.locator('.pl-week').waitFor({ timeout: 7000 })
+        await page.locator('.pl-reminder button[aria-expanded]').first().click()
+        await page.getByRole('button', { name: 'Outra hora' }).click()
+        const picker = page.locator('[data-screen=lembrete]')
+        await picker.locator('select').first().selectOption('18', { timeout: 6000 })
+        await picker.locator('select').last().selectOption('35', { timeout: 6000 })
+        await capture('lembrete', width)
+        await page.getByRole('button', { name: 'Ligar o lembrete' }).click()
+        await page.locator('.pl-reminder [aria-checked=true]').waitFor({ timeout: 7000 })
+        await page.locator('fieldset:enabled').first().waitFor({ timeout: 7500 })
+        await capture('ligado', width)
+        await page.locator('.pl-reminder [role=switch]').click()
+        await page.locator('.pl-reminder [aria-checked=false]').waitFor({ timeout: 7000 })
+      })
     }
     await viewport({ width: 360, height: 640 })
     await open('dias')
@@ -569,25 +632,27 @@ await runFamiliaComponentBrowser(
     })
     for (const width of sizes) {
       await viewport({ width, height: width === 360 ? 640 : 800 })
-      await page.goto(origin + '/lembrete-do-plano#' + token)
-      const action = page.getByRole('button', { name: 'Parar de receber' })
-      await action.waitFor()
-      await capture('confirmar', width)
-      const previous = cancellations
-      await action.click()
-      await page
-        .getByRole('status')
-        .filter({ hasText: /Pronto/ })
-        .waitFor({ timeout: 6000 })
-      assert.equal(cancellations, previous + 1)
-      assert.equal(new URL(page.url()).hash, '')
-      await capture('cancelado', width)
-      await page.goto('about:blank')
-      await page.goto(origin + '/lembrete-do-plano#incompleto')
-      await page.getByRole('button', { name: 'Parar de receber' }).click()
-      await page.getByRole('alert').waitFor({ timeout: 6000 })
-      assert.equal(cancellations, previous + 1)
-      await capture('vencido', width)
+      await prove('confirmar', width, async () => {
+        await page.goto(origin + '/lembrete-do-plano#' + token)
+        const action = page.getByRole('button', { name: 'Parar de receber' })
+        await action.waitFor()
+        await capture('confirmar', width)
+        const previous = cancellations
+        await action.click()
+        await page
+          .getByRole('status')
+          .filter({ hasText: /Pronto/ })
+          .waitFor({ timeout: 6000 })
+        assert.equal(cancellations, previous + 1)
+        assert.equal(new URL(page.url()).hash, '')
+        await capture('cancelado', width)
+        await page.goto('about:blank')
+        await page.goto(origin + '/lembrete-do-plano#incompleto')
+        await page.getByRole('button', { name: 'Parar de receber' }).click()
+        await page.getByRole('alert').waitFor({ timeout: 6000 })
+        assert.equal(cancellations, previous + 1)
+        await capture('vencido', width)
+      })
     }
     if (browser === 'chromium') {
       await viewport({ width: 360, height: 640 })
