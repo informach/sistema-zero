@@ -1,6 +1,6 @@
 # Primeira aventura do Arquipélago
 
-O host Kids informa a faixa efetiva do perfil ao montar o cliente. O jogo usa o mundo anterior quando a página não fornece essa informação. Quem já jogava também pode entrar nesse mundo pelo menu da aventura.
+O host Kids informa a faixa efetiva do perfil ao montar o cliente. Na versão 2 do contrato, a página sem faixa (como a Família) abre a aventura com a proposta Realizador. Na versão 1, a ausência de faixa mantém o mundo anterior. Quem já jogava também pode entrar nesse mundo pelo menu da aventura.
 
 - `index.tsx` integra a tela ao contexto do jogo. Usa as mesmas permissões, revisão de salvamento, recuperação de conflitos, pausa e limite de tempo. O campo opcional `aventura` mantém os lotes da aventura independentes da Morada anterior. O diário grava os animais descobertos. As capturas de tela ficam na sessão.
 - `fisica/corpo.ts` seleciona a escala macro e os parâmetros da cápsula. `motor.ts` mantém os atalhos de geografia, pontes, grade e construção para o restante da cena. `ilhas.ts` compõe a tela, a sessão e a carga. O AbortSignal encerra ouvintes, animação e recursos gráficos. A inicialização do WASM pode ser compartilhada. O mundo, a câmera, os comandos e os recursos do avatar pertencem a cada sessão.

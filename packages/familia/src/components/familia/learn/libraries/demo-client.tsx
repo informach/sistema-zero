@@ -1,12 +1,8 @@
 'use client'
 
 import type { GuardianActivityDemo } from '@sistemazero/core/activity-guidance'
-import {
-  type ActivityInteractionState,
-  createActivityInteractionState,
-} from '@sistemazero/core/activity-interactions'
+import type { ActivityInteractionState } from '@sistemazero/core/activity-interactions'
 import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
-import { ActivityInteractionFields } from '@sistemazero/member-shell/components/activity-library/activity-interaction-fields'
 import {
   ActivityRequestError,
   createGuardianDemoApi,
@@ -19,9 +15,13 @@ import {
 } from '@sistemazero/member-shell/components/activity-library/activity-studio-workspace'
 import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
 import { triggerDownload } from '@sistemazero/studio/project-download'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { LibraryChild } from '@/lib/activity-libraries'
 import { cn } from '@/lib/cn'
+
+const loadFields = () =>
+  import('@sistemazero/member-shell/components/activity-library/demo-interaction-fields')
+type Fields = Awaited<ReturnType<typeof loadFields>>
 
 const demoDate = (instant: string | null) =>
   instant
@@ -103,6 +103,7 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
     [child.id, viewerId],
   )
   const [demo, setDemo] = useState<GuardianActivityDemo | null>(null)
+  const [fields, setFields] = useState<Fields | null>(null)
   const currentDemoId = useRef<string | null>(null)
   currentDemoId.current = demo?.demoId ?? null
   const [failure, setFailure] = useState<string | null>(null)
@@ -155,11 +156,20 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
         !controller.signal.aborted && currentRequest() && sequence === refreshSequence.current
       const { demo: existing } = await api.resume(revisionId, variantId, controller.signal)
       if (!active()) return
-      const opened =
-        existing === null
-          ? await api.open(revisionId, variantId, active, controller.signal)
-          : existing
+      // Na primeira visita, enviar a gravação antes de disputar a thread do
+      // navegador com o código dos controles. A resposta continua obrigatória.
+      const openingWork =
+        existing === null ? api.open(revisionId, variantId, active, controller.signal) : existing
+      const controls = existing === null ? loadFields().catch(() => null) : null
+      const opened = await openingWork
       if (!active()) return
+      // Na retomada já sabemos se a atividade precisa de controles.
+      if (opened.content.steps.some((item) => item.workspace?.kind === 'interactive')) {
+        const loaded = await (controls ?? loadFields())
+        if (!active()) return
+        if (!loaded) throw new Error(FAILURE)
+        setFields(loaded)
+      }
       setFailure(null)
       setSaved({})
       setInteractiveWork({})
@@ -168,13 +178,14 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
       setDemo(opened)
       setCurrent((value) => value ?? opened.content.steps[0]?.id ?? null)
     } catch (error) {
+      controller.abort()
       if (currentRequest() && sequence === refreshSequence.current) setFailure(errorText(error))
     } finally {
       if (opening.current === controller) opening.current = null
       if (currentRequest() && sequence === refreshSequence.current) setChecking(false)
     }
   }, [api, revisionId, variantId, closed, captureRequest])
-  useEffect(() => {
+  useLayoutEffect(() => {
     void open()
     return () => opening.current?.abort()
   }, [open])
@@ -485,47 +496,47 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
             </button>
           ) : null}
 
-          {workspace?.kind === 'interactive' ? (
-            <div className="flex flex-col gap-3">
-              <p className="text-base leading-relaxed">
-                {instrucaoDaDemonstracao(workspace.interaction.prompt)}
-              </p>
-              {workspace.interaction.hints.length ? (
-                <details className="sz-card-sm p-3 text-sm">
-                  <summary className="cursor-pointer font-semibold">
-                    Uma ajuda para explorar
-                  </summary>
-                  <ul className="mt-3 list-disc space-y-2 pl-5">
-                    {workspace.interaction.hints.map((hint, index) => (
-                      // biome-ignore lint/suspicious/noArrayIndexKey: dicas editoriais são texto estático e podem repetir.
-                      <li key={index}>{hint}</li>
-                    ))}
-                  </ul>
-                </details>
-              ) : null}
-              <ActivityInteractionFields
-                id={`demo-${demo.demoId}-${step.id}`}
-                interaction={workspace.interaction}
-                state={
-                  interactiveWork[step.id] ?? createActivityInteractionState(workspace.interaction)
-                }
-                disabled={!demo.capabilities.canEdit || !demo.capabilities.canExecute}
-                onChange={(state) => {
-                  if (
-                    closedSession.current ||
-                    !captureRequest()() ||
-                    !demo.capabilities.canEdit ||
-                    !demo.capabilities.canExecute
-                  )
-                    return
-                  setInteractiveWork((all) => ({ ...all, [step.id]: state }))
-                }}
-              />
-              <p className="text-sm text-muted-foreground">
-                Esta demonstração permite explorar as opções. As respostas não são conferidas nem
-                salvas; suas escolhas ficam apenas nesta tela.
-              </p>
-            </div>
+          {workspace?.kind === 'interactive' && fields ? (
+            <Suspense fallback={<p role="status">Abrindo a atividade...</p>}>
+              <div className="flex flex-col gap-3">
+                <p className="text-base leading-relaxed">
+                  {instrucaoDaDemonstracao(workspace.interaction.prompt)}
+                </p>
+                {workspace.interaction.hints.length ? (
+                  <details className="sz-card-sm p-3 text-sm">
+                    <summary className="cursor-pointer font-semibold">
+                      Uma ajuda para explorar
+                    </summary>
+                    <ul className="mt-3 list-disc space-y-2 pl-5">
+                      {workspace.interaction.hints.map((hint, index) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: dicas editoriais são texto estático e podem repetir.
+                        <li key={index}>{hint}</li>
+                      ))}
+                    </ul>
+                  </details>
+                ) : null}
+                <fields.DemoInteractionFields
+                  id={`demo-${demo.demoId}-${step.id}`}
+                  interaction={workspace.interaction}
+                  state={interactiveWork[step.id]}
+                  disabled={!demo.capabilities.canEdit || !demo.capabilities.canExecute}
+                  onChange={(state) => {
+                    if (
+                      closedSession.current ||
+                      !captureRequest()() ||
+                      !demo.capabilities.canEdit ||
+                      !demo.capabilities.canExecute
+                    )
+                      return
+                    setInteractiveWork((all) => ({ ...all, [step.id]: state }))
+                  }}
+                />
+                <p className="text-sm text-muted-foreground">
+                  Esta demonstração permite explorar as opções. As respostas não são conferidas nem
+                  salvas; suas escolhas ficam apenas nesta tela.
+                </p>
+              </div>
+            </Suspense>
           ) : null}
 
           {workspace?.kind === 'project' ? (

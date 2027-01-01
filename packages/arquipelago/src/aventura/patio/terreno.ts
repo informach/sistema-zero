@@ -23,13 +23,13 @@ export function reservado(x: number, z: number, r: number) {
       dx = c - a,
       dz = d - b
     const t = Math.min(1, Math.max(0, ((x - a) * dx + (z - b) * dz) / (dx * dx + dz * dz)))
-    if (Math.hypot(x - a - t * dx, z - b - t * dz) <= 1.3 + r) return true
+    if (Math.hypot(x - a - t * dx, z - b - t * dz) <= 3.2 + r) return true
   }
   return false
 }
 // Só depois do sorteio da ilha inteira. Não modificar a sequência de candidatos.
 export function reservar(
-  { batch, shadows }: Pick<ReturnType<typeof objetosDaIlha>, 'batch' | 'shadows'>,
+  { batch, shadows, put }: Pick<ReturnType<typeof objetosDaIlha>, 'batch' | 'shadows' | 'put'>,
   { world, solids }: Pick<Colisao, 'world' | 'solids'>,
   navegante: Espaco['navegante'],
 ) {
@@ -57,5 +57,28 @@ export function reservar(
   for (let i = shadows.length - 1; i >= 0; i--) {
     const [x, z] = shadows[i]!
     if (removidos.has(x + ',' + z)) shadows.splice(i, 1)
+  }
+
+  // Bordas do ramal e da bifurcação. As mesmas espécies da Faísca, em
+  // lotes já existentes e sem novos obstáculos ou sorteios da ilha.
+  for (const [x, z, lado] of [
+    [-96, -99, -1],
+    [-87.7, -101, 1],
+    [-84, -110, 1],
+    [-91.5, -112, -1],
+    [-80.3, -119, 1],
+    [-87.8, -122, -1],
+    [-81.6, -128, 1],
+    [-90, -131, -1],
+    [-91, -137, -1],
+    [-82, -137, 1],
+    [-77, -131, 1],
+    [-70, -136, -1],
+    [-62, -132, 1],
+  ] as const) {
+    put('bush', x + lado * 0.7, z, 1.05, x)
+    put('daisy', x, z + 0.54, 0.6, z)
+    put('tulip', x + lado * 0.5, z + 1.1, 0.65, x)
+    put('grass', x, z - 0.74, 0.43, z)
   }
 }

@@ -984,16 +984,12 @@ describe('cartões dos Lumis na comunidade adulta', () => {
     })
   })
 })
-test('Pátio • chave individual, leitura, pedidos forjados e convivência com V22', async () => {
+test('Pátio • leitura, pedidos forjados e convivência com V22', async () => {
   const rota = '/arquipelago/patio'
   const acao = { revisao: 0, id: randomUUID(), operacao: { acao: 'descobrir' } }
   expect((await chamar('PUT', rota, crianca(), acao)).status).toBe(403)
-  montar(
-    true,
-    new ServicoPatio({ ler: async () => null, substituir: async () => true }, new Set([PERFIL])),
-  )
+  montar(true, new ServicoPatio({ ler: async () => null, substituir: async () => true }))
   expect((await chamar('GET', rota, crianca())).json).toMatchObject({ revisao: 0 })
-  expect((await chamar('GET', rota, crianca(IRMAO))).json).toBeNull()
   expect((await chamar('PUT', rota, crianca(), { ...acao, concluidos: 9 })).status).toBe(400)
   expect(
     (await chamar('PUT', rota, crianca(), { ...acao, operacao: { acao: 'resgatar' } })).status,
@@ -1009,4 +1005,25 @@ test('Pátio • chave individual, leitura, pedidos forjados e convivência com 
     revisao: 0,
     salvamento: null,
   })
+})
+
+test('Pátio • segue o acesso ao jogo para Kids e adultos', async () => {
+  const rota = '/arquipelago/patio'
+  const pedido = { revisao: 0, id: randomUUID(), operacao: { acao: 'descobrir' } }
+  const patio = new ServicoPatio({ ler: async () => null, substituir: async () => true })
+  const adulto = { ...responsavel, 'x-auth-user-id': ADULTO }
+  montar(true, patio)
+  expect((await chamar('GET', rota, adulto)).status).toBe(403)
+  politica = { ...politica, publicos: new Set(['kids', 'adulto']) }
+  montar(true, patio)
+  for (const jogador of [crianca(), crianca(IRMAO), adulto]) {
+    expect((await chamar('GET', rota, jogador)).json).toMatchObject({ revisao: 0 })
+    expect((await chamar('PUT', rota, jogador, pedido)).json).toMatchObject({ revisao: 1 })
+  }
+  politica = { ...politica, modo: 'lista', lista: new Set([PERFIL]) }
+  montar(true, patio)
+  expect((await chamar('GET', rota, crianca())).status).toBe(200)
+  expect((await chamar('GET', rota, crianca(IRMAO))).status).toBe(403)
+  expect((await chamar('PUT', rota, crianca(IRMAO), pedido)).status).toBe(403)
+  expect((await chamar('GET', rota, { ...adulto, 'x-auth-user-role': 'admin' })).status).toBe(200)
 })

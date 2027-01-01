@@ -416,6 +416,7 @@ export function prepararExecucao(
   })
   const { permitido, irDireto, safeLanding, pointWalk, routeTo, place, chegar, visit } =
     prepararCaminhos({
+      patio,
       atividade,
       indicadores,
       lugaresDaIlha,
@@ -598,7 +599,16 @@ export function prepararExecucao(
     descobertas,
     indicadores,
     rotina,
-    regiao: { tokens: trilha.tokens, moradores: visao.pals, inicio: bz, fim: ez, offset },
+    regiao: {
+      get locais() {
+        return patio?.atlas?.locais
+      },
+      tokens: trilha.tokens,
+      moradores: visao.pals,
+      inicio: bz,
+      fim: ez,
+      offset,
+    },
     g,
     island,
     livro,
@@ -743,6 +753,7 @@ export function prepararExecucao(
       for (const etapa of montarTerreno(
         i,
         {
+          ramais: i === 0 ? patio?.ramais : undefined,
           offset,
           put,
           flats,
@@ -764,7 +775,8 @@ export function prepararExecucao(
         },
         trilha,
       )) {
-        if (i === 0 && etapa === 'volumes') patio?.reservar({ batch, shadows }, colisao, navegante)
+        if (i === 0 && etapa === 'volumes')
+          patio?.reservar({ batch, shadows, put }, colisao, navegante)
         yield etapa
       }
     },

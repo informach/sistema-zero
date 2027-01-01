@@ -3,7 +3,7 @@ import * as T from 'three'
 import { montarGeometrias } from '../recursos/acervo'
 import { type Malha, preparar } from '../recursos/decodificar'
 import dados from './arte.json'
-import { x as mx, z as mz, pe, pouso, topo } from './mirante'
+import { x as mx, z as mz, pe, topo } from './mirante'
 import { altura, centro, type Recintos, u } from './recintos'
 import { alto, fundo, largura, piso, trilha } from './terreno'
 import { visibilidade } from './visibilidade'
@@ -54,7 +54,6 @@ export function* desenharPatio(
   type Item = { m: T.Matrix4; cor?: string; limite?: T.Box3 }
   const lotes = new Map<T.BufferGeometry, Map<number, Item[]>>()
   const cubo = new T.BoxGeometry()
-  const areia = '#f9e6bf'
   const ouro = cor('amarelo-degrau')
   const cilindro = new T.CylinderGeometry(0.5, 0.5, 1, 24)
   function fixar(
@@ -93,31 +92,9 @@ export function* desenharPatio(
     setores.set(setor, lote)
     lotes.set(geo, setores)
   }
-  for (let i = 1; i < trilha.length; i++) {
-    const [a, b] = trilha[i - 1]!,
-      [c, d] = trilha[i]!
-    for (let j = 0; j < 13; j++) {
-      const t = j / 13,
-        x = a + (c - a) * t,
-        z = b + (d - b) * t
-      fixar(
-        cilindro,
-        x,
-        land(x, z) - 0.079,
-        z,
-        1.35,
-        0.2,
-        1.12,
-        false,
-        j % 3 === 0 ? tintas.s : '#f9e6bf',
-      )
-    }
-    if (i < 3)
-      for (const lado of [-1, 1]) {
-        const x = c + lado * 2.1
-        fixar('pilar_glifo_curto', x, land(x, d) + 0.65, d, 0.72, 1.3, 0.72)
-      }
-  }
+  for (const [x, z] of trilha.slice(1, -1))
+    for (const lado of [-1, 1])
+      fixar('pilar_glifo_curto', x + lado * 2.1, land(x, z) + 0.65, z, 0.72, 1.3, 0.72)
   fixar(
     'entrada_arco',
     rec.entrada.x,
@@ -220,31 +197,6 @@ export function* desenharPatio(
         lado ? ouro : tintas.s,
         false,
         giro,
-      )
-    }
-  }
-  const retorno = [
-    [mx, pe + 1],
-    [pouso.x, pe + 1],
-    [pouso.x, mz],
-    [pouso.x, -135.5],
-    [rec.entrada.x, -135.5],
-  ] as const
-  for (const i of [1, 3, 4]) {
-    const [a, b] = retorno[i - 1]!,
-      [x, z] = retorno[i]!
-    const n = Math.ceil(Math.hypot(x - a, z - b) / 1.28)
-    for (let j = 0; j < n; j++) {
-      fixar(
-        cilindro,
-        a + ((x - a) * j) / n,
-        piso - 0.03,
-        b + ((z - b) * j) / n,
-        1.65,
-        0.1,
-        1.65,
-        false,
-        j % 5 ? areia : tintas.s,
       )
     }
   }

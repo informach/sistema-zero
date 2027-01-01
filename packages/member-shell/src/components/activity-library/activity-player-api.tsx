@@ -256,6 +256,11 @@ export function createActivityPlayerApi(base: string) {
 }
 export type ActivityPlayerApi = ReturnType<typeof createActivityPlayerApi>
 
+// A única resposta que permite criar sem carregar o contrato do conteúdo.
+// O objeto é estrito: campo extra, ausência de demo e qualquer valor não nulo
+// passam obrigatoriamente pelo validador completo da retomada.
+const EmptyDemoSchema = z.strictObject({ demo: z.null() })
+
 /**
  * "Experimentar como adulto" no Família (`base`, ex.: `/api/familia/children/<id>/bibliotecas`):
  * a demonstração do responsável, que nunca vira tentativa nem conclusão da criança. Mesmo
@@ -276,10 +281,14 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
     async resume(revisionId: string, variantId: string | null, signal: AbortSignal) {
       const query = new URLSearchParams({ resume: revisionId })
       if (variantId) query.set('variantId', variantId)
-      const [raw, { ResumeGuardianDemoResultSchema }] = await Promise.all([
-        request(`${demos}?${query}`, { method: 'GET', headers: viewer, signal }, (value) => value),
-        import('@sistemazero/core/activity-guidance'),
-      ])
+      const raw = await request(
+        `${demos}?${query}`,
+        { method: 'GET', headers: viewer, signal },
+        (value) => value,
+      )
+      const empty = EmptyDemoSchema.safeParse(raw)
+      if (empty.success) return empty.data
+      const { ResumeGuardianDemoResultSchema } = await import('@sistemazero/core/activity-guidance')
       return ResumeGuardianDemoResultSchema.parse(raw)
     },
     async open(
@@ -293,7 +302,14 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
       // Compatibilidade com o BFF anterior. Repetir a mesma operação
       // permite recuperar a resposta sem criar outro trabalho para o responsável.
       const body = JSON.stringify({ operationId: operationId(), revisionId, variantId })
-      const send = () => request(demos, { method: 'POST', headers: viewer, body, signal }, parse)
+      // O contrato completo só será necessário na resposta. Carregá-lo durante a gravação.
+      const send = async () => {
+        const [raw, { GuardianActivityDemoSchema }] = await Promise.all([
+          request(demos, { method: 'POST', headers: viewer, body, signal }, (value) => value),
+          import('@sistemazero/core/activity-guidance'),
+        ])
+        return GuardianActivityDemoSchema.parse(raw)
+      }
       try {
         return await send()
       } catch (error) {
