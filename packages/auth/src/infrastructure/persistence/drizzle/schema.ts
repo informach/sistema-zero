@@ -3023,3 +3023,21 @@ export const schema = {
   sponsoredPlayGuestCodes,
   sponsoredPlayGuestSessions,
 }
+
+// Uma conversa de acesso por perfil. Sem mensagens livres, dados de compra ou URL.
+export const kidsAccessRequests = auth.table(
+  'kids_access_requests',
+  {
+    profileId: uuid('profile_id')
+      .primaryKey()
+      .references(() => profiles.id, { onDelete: 'cascade' }),
+    requestId: uuid('request_id').notNull().unique(),
+    recipient: uuid('recipient').notNull(),
+    binding: text('binding').notNull(),
+    resource: text('resource').notNull(),
+    state: text('state').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [index('kids_access_requests_inbox').on(t.recipient, t.state, t.expiresAt)],
+)

@@ -4,13 +4,16 @@ import { familyProject } from '../../../studio/tests/multiplayer/fixtures'
 // O assinador REAL do studio-runtime: o contrato entre os dois pacotes (o formato assinado mora
 // duplicado nos dois, e este teste trava a diferença).
 import {
+  readWorld3dMapRequest,
   world3dMapRequestToken as runtimeRequestToken,
   signWorld3dMap,
+  WORLD3D_MAP_LIMITS,
   WORLD3D_MAP_ROUTE,
 } from '../../../studio-runtime/src/world3d-map'
 import {
   StudioRuntimeWorldMapClient,
   WORLD3D_MAP_TIMEOUT_MS,
+  WORLD3D_PRO_MAP_TIMEOUT_MS,
 } from '../../src/infrastructure/world3d/studio-runtime-world-map.client'
 import {
   World3dMapPreparation,
@@ -107,7 +110,12 @@ describe('assinatura do mapa do Mundo 3D (contrato com o studio-runtime)', () =>
 
 /** O studio-runtime de mentira: responde como a rota real, com o assinador real. */
 function fakeRuntime(
-  answer: (body: { nonce: string; projectHash: string; document: string }) => Promise<Response>,
+  answer: (body: {
+    nonce: string
+    projectHash: string
+    document: string
+    proBuild?: string
+  }) => Promise<Response>,
 ) {
   const calls: { url: string; authorization: string | null; body: Record<string, string> }[] = []
   const request = (async (url: string | URL | Request, init?: RequestInit) => {
@@ -126,13 +134,14 @@ const sha256 = async (text: string) =>
   Buffer.from(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))).toString('hex')
 
 async function signedFor(
-  body: { nonce: string; projectHash: string; document: string },
+  body: { nonce: string; projectHash: string; document: string; proBuild?: string },
   now = new Date(),
 ) {
   return Response.json(
     await signWorld3dMap(SECRET, {
       projectHash: body.projectHash,
-      documentSha256: await sha256(body.document),
+      // MP-44: com a árvore do Pro, o runtime assina o texto `proBuild` que recebeu.
+      documentSha256: await sha256(body.proBuild ?? body.document),
       nonce: body.nonce,
       map: JSON.stringify(MAP),
       now,
@@ -256,7 +265,7 @@ describe('cliente do studio-runtime no serviço de salas', () => {
     expect(runtime.calls).toHaveLength(0)
   })
 
-  test('MP-44: o Mundo 3D do Pro manda a árvore do Pro (o nonce em texto); com biblioteca a mais, a dica pro-host', async () => {
+  test('MP-44: o Mundo 3D do Pro manda a árvore do Pro (o nonce em texto); com biblioteca a mais, a árvore do Pro da foto para o Vite do runtime', async () => {
     const classic = worldProject()
     const { convertClassicToProTree } = await import('../../../studio/src/state/convertToPro')
     const tree = await convertClassicToProTree({ ...classic, extraFiles: [] } as never)
@@ -295,21 +304,46 @@ describe('cliente do studio-runtime no serviço de salas', () => {
         },
       },
     }
-    const refused = fakeRuntime((body) => signedFor(body))
+    // Antes (29/12): a dica `pro-host`, sem chamar o runtime. Agora a árvore do Pro da foto vai
+    // ao runtime, que a compila com o Vite: a cópia do motor intacta (a da plataforma, fora do
+    // orçamento do autor), o script da foto (com o nonce) num módulo depois dela e o `mp` local.
+    const compiled = fakeRuntime((body) => signedFor(body))
     const second = new StudioRuntimeWorldMapClient({
       baseUrl: new URL('https://runtime.test/'),
       secret: SECRET,
-      request: refused.request,
+      request: compiled.request,
     })
-    expect(await second.capture(withLibrary, AbortSignal.timeout(30_000))).toEqual({
-      kind: 'world',
-      hint: 'pro-host',
+    expect(await second.capture(withLibrary, AbortSignal.timeout(30_000))).toMatchObject({
+      kind: 'map',
+      map: MAP,
     })
-    expect(refused.calls).toHaveLength(0)
+    expect(compiled.calls).toHaveLength(1)
+    const sent = compiled.calls[0]?.body ?? {}
+    expect(sent.document).toBeUndefined()
+    const build = JSON.parse(sent.proBuild ?? 'null') as {
+      templateId: string
+      files: Record<string, string>
+    }
+    expect(build.templateId).toBe('vanilla-vite')
+    expect(build.files['package.json']).toContain('"phaser": "3.90.0"')
+    expect(build.files['src/converted/sz-ext/world-3d.js']).toBe(
+      (tree['src/converted/sz-ext/world-3d.js'] as { content: string }).content,
+    )
+    expect(build.files['src/converted/sz-world-photo.js']).toContain(JSON.stringify(sent.nonce))
+    expect(build.files['src/converted/sz-ext/multiplayer.js']).toContain(
+      "Object.defineProperty(window, 'mp'",
+    )
+    // O contrato com o runtime: o parser REAL da rota aceita o pedido (as cópias da plataforma
+    // conferidas pelos bytes, o orçamento do autor, as dependências do catálogo e o nonce).
+    const parsed = await readWorld3dMapRequest(sent)
+    expect(parsed.kind).toBe('pro')
+    if (parsed.kind !== 'pro') throw new Error('O pedido deveria ser do Pro.')
+    expect(parsed.build.dependencies.dependencies.phaser).toBe('3.90.0')
   }, 60_000)
 
   test('o prazo de cada pedido ao runtime cabe na preparação', () => {
-    expect(WORLD3D_MAP_TIMEOUT_MS).toBeGreaterThanOrEqual(90_000)
+    expect(WORLD3D_MAP_TIMEOUT_MS).toBeGreaterThanOrEqual(WORLD3D_MAP_LIMITS.totalBudgetMs)
+    expect(WORLD3D_PRO_MAP_TIMEOUT_MS).toBeGreaterThanOrEqual(WORLD3D_MAP_LIMITS.proTotalBudgetMs)
   })
 })
 

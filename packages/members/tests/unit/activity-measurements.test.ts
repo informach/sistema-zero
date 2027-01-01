@@ -5,9 +5,15 @@ import { AccountSessionLearningStorageContextSchema } from '@sistemazero/core/le
 import { ActivityMeasurementService } from '../../src/application/activity-attempts/activity-measurement.service'
 import { CurrentActivityLearner } from '../../src/domain/activity-attempts/activity-operation-context'
 import {
+  ActivityAccessDeniedError,
+  ActivityAccessUnavailableError,
+} from '../../src/domain/activity-library/errors'
+import { MeasurementConfirmationExpiredError } from '../../src/domain/activity-measurements/confirmation'
+import {
   type ActivityMeasurementCounter,
   measurementCounters,
 } from '../../src/domain/activity-measurements/measurements'
+import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import type { ActivityMeasurementRepository } from '../../src/domain/ports/activity-measurement-repository.port'
 
 const build = randomUUID()
@@ -152,35 +158,41 @@ describe('ActivityMeasurementService', () => {
     // Synthetic Auth frame + real nominal capture. This unit does not qualify real Auth/SQL.
     const profileId = randomUUID(),
       accountId = randomUUID(),
-      sessionId = randomUUID()
-    const learner = await CurrentActivityLearner.capture(
-      {
-        resolve: async () =>
-          AccountSessionLearningStorageContextSchema.parse({
-            kind: 'learner_profile',
-            scope: {
-              state: 'resolved',
-              actor: { userId: accountId, profileId, sessionId },
-              verifiedActor: {
-                kind: 'learner',
-                actorId: accountId,
-                sessionId,
-                familyId: randomUUID(),
-                effectiveProfileId: profileId,
-                supportCaseId: null,
+      sessionId = randomUUID(),
+      familyId = randomUUID()
+    const capture = () =>
+      CurrentActivityLearner.capture(
+        {
+          resolve: async () =>
+            AccountSessionLearningStorageContextSchema.parse({
+              kind: 'learner_profile',
+              scope: {
+                state: 'resolved',
+                actor: { userId: accountId, profileId, sessionId },
+                verifiedActor: {
+                  kind: 'learner',
+                  actorId: accountId,
+                  sessionId,
+                  familyId,
+                  effectiveProfileId: profileId,
+                  supportCaseId: null,
+                  authorizationVersion: 1,
+                },
+                identity: {
+                  kind: 'learner_profile',
+                  profileId,
+                  creatorAccountSnapshotId: accountId,
+                },
                 authorizationVersion: 1,
+                checkedAt: NOW.toISOString(),
+                validUntil: new Date(NOW.getTime() + 2000).toISOString(),
               },
-              identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: accountId },
-              authorizationVersion: 1,
-              checkedAt: NOW.toISOString(),
-              validUntil: new Date(NOW.getTime() + 2000).toISOString(),
-            },
-          }),
-      },
-      profileId,
-      new Date(NOW.getTime() + 60000).toISOString(),
-      () => NOW,
-    )
+            }),
+        },
+        profileId,
+        new Date(NOW.getTime() + 60000).toISOString(),
+        () => NOW,
+      )
     const added: ActivityMeasurementCounter[][] = []
     const repository: ActivityMeasurementRepository = {
       add: async (_current, counters) => {
@@ -189,12 +201,15 @@ describe('ActivityMeasurementService', () => {
       report: async () => [],
     }
     const input = { subject: {}, actor: { userId: randomUUID() } } as never
+    const attempts = {
+      readForMeasurement: async () => ({ learner: await capture(), view: current }),
+    }
     const svc = new ActivityMeasurementService({
-      attempts: { readForMeasurement: async () => ({ learner, view: current }) },
+      attempts,
       repository,
       clock: () => NOW,
     })
-    return { svc, added, input }
+    return { svc, added, input, attempts, repository }
   }
 
   test('grava pela tentativa autorizada e devolve quantos itens entraram', async () => {
@@ -204,6 +219,114 @@ describe('ActivityMeasurementService', () => {
     })
     expect(receipt).toEqual({ recorded: 1 })
     expect(added.length).toBe(1)
+  })
+
+  const batch = { items: [{ kind: 'time', afterCompletion: false, stepId: build, seconds: 10 }] }
+
+  test('janela vencida na leitura: confere de novo e soma uma vez', async () => {
+    const { svc, added, input, attempts } = await service()
+    const read = attempts.readForMeasurement
+    let reads = 0
+    attempts.readForMeasurement = async () => {
+      if (++reads === 1) throw new LearningIdentityUnavailableError()
+      return read()
+    }
+    expect(await svc.record(input, randomUUID(), batch)).toEqual({ recorded: 1 })
+    expect(reads).toBe(2)
+    expect(added).toHaveLength(1)
+  })
+
+  test('fila de auditoria lenta em duas leituras: terceira autorização, uma única soma', async () => {
+    const { svc, added, input, attempts } = await service()
+    const read = attempts.readForMeasurement
+    let reads = 0
+    attempts.readForMeasurement = async () => {
+      if (++reads === 1) {
+        await Bun.sleep(2000)
+        throw new ActivityAccessUnavailableError()
+      }
+      if (reads === 2) throw new LearningIdentityUnavailableError()
+      return read()
+    }
+    expect(await svc.record(input, randomUUID(), batch)).toEqual({ recorded: 1 })
+    expect(reads).toBe(3)
+    expect(added).toHaveLength(1)
+  }, 8000)
+
+  test('indisponibilidade persistente, recusa e cancelamento não gravam', async () => {
+    const { svc, added, input, attempts } = await service()
+    let reads = 0
+    attempts.readForMeasurement = async () => {
+      reads++
+      throw new ActivityAccessUnavailableError()
+    }
+    await expect(svc.record(input, randomUUID(), batch)).rejects.toThrow(
+      ActivityAccessUnavailableError,
+    )
+    expect(reads).toBe(2)
+    const controller = new AbortController()
+    controller.abort()
+    await expect(svc.record(input, randomUUID(), batch, controller.signal)).rejects.toThrow()
+    expect(reads).toBe(2)
+    attempts.readForMeasurement = async () => {
+      reads++
+      throw new ActivityAccessDeniedError()
+    }
+    await expect(svc.record(input, randomUUID(), batch)).rejects.toThrow(ActivityAccessDeniedError)
+    expect(reads).toBe(3)
+    expect(added).toHaveLength(0)
+  })
+
+  test('COMMIT tardio: reautoriza a mesma tentativa sem repetir a soma', async () => {
+    const { svc, added, input, repository, attempts } = await service()
+    const add = repository.add
+    repository.add = async (ctx, counters) => {
+      await add(ctx, counters)
+      throw new MeasurementConfirmationExpiredError()
+    }
+    const read = attempts.readForMeasurement
+    let reads = 0
+    attempts.readForMeasurement = async () => {
+      reads++
+      return read()
+    }
+    expect(await svc.record(input, randomUUID(), batch)).toEqual({ recorded: 1 })
+    expect(reads).toBe(2)
+    expect(added).toHaveLength(1)
+  })
+
+  test('COMMIT tardio: troca de identidade ou recusa não produz recibo', async () => {
+    for (const changed of [true, false]) {
+      const { svc, added, input, repository, attempts } = await service()
+      const other = await service()
+      const add = repository.add
+      repository.add = async (ctx, counters) => {
+        await add(ctx, counters)
+        attempts.readForMeasurement = async () => {
+          if (!changed) throw new ActivityAccessDeniedError()
+          const next = await other.attempts.readForMeasurement()
+          return { learner: next.learner, view: ctx.view as ActivityPlayerView }
+        }
+        throw new MeasurementConfirmationExpiredError()
+      }
+      await expect(svc.record(input, randomUUID(), batch)).rejects.toThrow(
+        changed ? MeasurementConfirmationExpiredError : ActivityAccessDeniedError,
+      )
+      expect(added).toHaveLength(1)
+    }
+  })
+
+  test('confirmação incerta após a soma nunca repete a escrita', async () => {
+    const { svc, added, input, repository } = await service()
+    const add = repository.add
+    repository.add = async (ctx, counters) => {
+      await add(ctx, counters)
+      throw new LearningIdentityUnavailableError()
+    }
+    await expect(svc.record(input, randomUUID(), batch)).rejects.toThrow(
+      LearningIdentityUnavailableError,
+    )
+    expect(added).toHaveLength(1)
   })
 
   test('pedido fora do contrato não chega à tentativa', async () => {

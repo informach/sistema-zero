@@ -21,6 +21,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 import { OptionsMenu } from '@/app/(app)/minha-familia/_components/parent-ui'
 import { childHref } from '@/app/(app)/minha-familia/parent-routes'
+import { BotaoDeAbertura } from '@/components/familia/botao-de-abertura'
 import { ChildAvatar, useChildTone } from '@/components/familia/child-tone'
 import {
   ConfirmarLink,
@@ -329,15 +330,15 @@ export function StudyDeviceManager({
           <h2 id="device-title" tabIndex={-1} className="sz-h2 outline-none">
             Aparelhos
           </h2>
-          <button
-            type="button"
+          <BotaoDeAbertura
+            aviso="Abrindo a configuração do aparelho…"
             className="sz-btn sz-btn-sm min-h-11 text-[0.85rem] gap-2"
             disabled={!prepared || busy}
-            onClick={() => open()}
+            onAbrir={() => open()}
           >
             <Plus aria-hidden="true" />
             Autorizar aparelho
-          </button>
+          </BotaoDeAbertura>
         </div>
         {grants === null && !readFailed ? (
           <p role="status" className="text-[0.85rem] text-muted-foreground">
@@ -411,14 +412,14 @@ export function StudyDeviceManager({
                     <td className={cn(CELULA, '@max-2xl:col-span-2')}>
                       {live ? (
                         <div className="flex items-center justify-end gap-1 @max-2xl:justify-start">
-                          <button
-                            type="button"
+                          <BotaoDeAbertura
+                            aviso="Abrindo as opções de prazo…"
                             disabled={busy}
-                            onClick={() => setRenewing(grant)}
+                            onAbrir={() => setRenewing(grant)}
                             className="sz-btn-outline sz-btn-sm min-h-11 text-[0.85rem]"
                           >
                             Renovar prazo
-                          </button>
+                          </BotaoDeAbertura>
                           <OptionsMenu
                             label={`Mais opções de ${grant.label}`}
                             items={[
@@ -439,15 +440,15 @@ export function StudyDeviceManager({
                           />
                         </div>
                       ) : (
-                        <button
-                          type="button"
+                        <BotaoDeAbertura
+                          aviso="Abrindo a configuração do aparelho…"
                           className="sz-btn-outline sz-btn-sm min-h-11 text-[0.85rem]"
                           disabled={!prepared || busy}
                           aria-label={`Autorizar de novo: ${grant.label}`}
-                          onClick={() => open(grant.label)}
+                          onAbrir={() => open(grant.label)}
                         >
                           Autorizar de novo
-                        </button>
+                        </BotaoDeAbertura>
                       )}
                     </td>
                   </tr>

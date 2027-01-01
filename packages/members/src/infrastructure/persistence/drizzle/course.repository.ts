@@ -46,6 +46,7 @@ function toCourse(row: typeof courses.$inferSelect): Course {
     status: row.status,
     audience: row.audience,
     sequentialLock: row.sequentialLock,
+    courseTools: row.courseTools,
     videoBeforeActivity: row.videoBeforeActivity,
     workloadHours: row.workloadHours,
     modality: row.modality,

@@ -8,6 +8,7 @@ import {
   describedBy,
   errorCodeOf,
   Field,
+  FormularioDeAcesso,
   LiveMessage,
   MIN_PASSWORD,
   NETWORK_ERROR,
@@ -99,7 +100,7 @@ export function ResetForm({ token }: { token: string }) {
         title="Criar a sua senha"
         lead="Com ela, você entra na sua área de aluno usando o e-mail da compra."
       />
-      <form noValidate onSubmit={onSubmit} className="flex flex-col gap-5">
+      <FormularioDeAcesso noValidate onSubmit={onSubmit} className="flex flex-col gap-5">
         <Field id="password" label="Senha nova">
           <PasswordField
             id="password"
@@ -128,7 +129,7 @@ export function ResetForm({ token }: { token: string }) {
         </Field>
         {serverError ? <AuthAlert tone="error">{serverError}</AuthAlert> : null}
         <SubmitButton loading={loading}>Salvar senha</SubmitButton>
-      </form>
+      </FormularioDeAcesso>
       <p className="m-0 text-muted-foreground text-xs">
         Este link funciona uma vez. Depois de salvar, entre com o e-mail e a senha nova.
       </p>

@@ -2,9 +2,11 @@
 
 import { useState } from 'react'
 import { cn } from '@/lib/cn'
+import { useInterativo } from '@/lib/use-interativo'
 
 /** "Sair" fora do menu do perfil (a página Você do celular). Mesma navegação de documento. */
 export function LogoutButton({ className }: { className?: string }) {
+  const pronto = useInterativo()
   const [busy, setBusy] = useState(false)
   async function logout() {
     setBusy(true)
@@ -19,10 +21,10 @@ export function LogoutButton({ className }: { className?: string }) {
     <button
       type="button"
       onClick={logout}
-      disabled={busy}
+      disabled={!pronto || busy}
       className={cn('sz-btn-outline', className)}
     >
-      Sair
+      {pronto ? 'Sair' : 'Preparando a saída…'}
     </button>
   )
 }

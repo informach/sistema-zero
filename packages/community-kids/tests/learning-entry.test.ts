@@ -288,6 +288,16 @@ test('o documento do React entrega os dados mesmo quando then não retorna outra
   expect(calls).toHaveLength(0)
 })
 
+test('a recusa no documento abre o aviso de acesso sem novo pedido de mapa ou progresso', async () => {
+  setup()
+  const documento = Promise.resolve({ status: 403 as const })
+  const mapa = lerMapa(libraryId, new AbortController().signal, documento, true)
+  expect((await mapa.data).status).toBe(403)
+  expect((await mapa.history).status).toBe(403)
+  expect(await mapa.simulados()).toBe(false)
+  expect(calls).toHaveLength(0)
+})
+
 test('se o documento esgotar o catálogo, a aba recupera acervo e progresso em um único GET', async () => {
   setup()
   const documento = Promise.resolve({

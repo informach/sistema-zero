@@ -41,6 +41,16 @@ pedidos dele não passam pela rota do Playwright e sairiam para a rede. Desenho 
 `docs/qa/multiplayer/mundo3d-online-studio-runtime.md`. Mudou o runtime: `bun run
 gen:validation-profile` e deploy do Worker.
 
+O Mundo 3D do Pro que a execução leve do Estúdio não monta (bibliotecas além do `three`) chega como
+`proBuild` (31/12/2026): a árvore do Pro da foto em TEXTO, no contrato do `/v1/build` (`templateId`,
+`files`, `binaries`). O Worker confere as cópias da plataforma pelos bytes, o orçamento do autor, as
+dependências do catálogo, os materiais pelo sha256 e o `nonce` num arquivo da árvore; recusa os
+caminhos da rota (`world.html`, `world3d-options.json`, `world3d-result.json`, `dist/`); compila com
+o Vite da imagem no mesmo contêiner 3D (até 45 s, pedido inteiro em até 135 s) e o driver serve o
+`dist/` nesta origem, com o quadro abrindo o `index.html` compilado pelo endereço (modo `pro`). A
+assinatura cobre o texto `proBuild` recebido. O Vite que recusa o código da criança responde 422
+`WORLD_BUILD`.
+
 ## A ida 3D termina encostando (26/11/2026)
 
 Caso real do Jardim Secreto em produção: com o regador num lugar do chão diferente do gabarito, o

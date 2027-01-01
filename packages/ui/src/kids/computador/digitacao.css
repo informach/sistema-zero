@@ -79,11 +79,6 @@
     gap: 0.375rem;
     justify-content: center;
     padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.8) calc(var(--fx-vao) * 0.35);
-    border-radius: var(--fx-raio-carta);
-    background: var(--sz-card);
-    box-shadow:
-      0 0 0 var(--fx-contorno) var(--sz-line),
-      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
   }
   /* Sem lugar desenhado, a folha ocupa o que sobra em cima do teclado. */
   .kz-dig-mesa > .kz-dig-folha {
@@ -112,6 +107,11 @@
     min-width: 0;
     color: var(--sz-ink-muted);
     font: 800 var(--dig-letra) / 1 var(--font-display);
+  }
+  .kz-pc-projeto .kz-dig-folha .kz-dig-frase {
+    max-height: 5.5em;
+    overflow-y: auto;
+    padding-block: 0.2em;
   }
   .kz-dig-palavra {
     display: flex;
@@ -244,7 +244,7 @@
   }
   .kz-dig-fileira {
     display: flex;
-    /* Uma fileira pode ocupar duas linhas sem encolher a área de toque. */
+    /* Só quebra se nem o tamanho mínimo de toque couber. */
     flex-wrap: wrap;
     gap: 0.4375rem;
     justify-content: center;
@@ -904,6 +904,110 @@
     }
   }
 
+  /* Preserve as posições do ABNT2 no celular. A fileira de dez letras cabe
+     na janela estreita, com área de toque de pelo menos 24 × 44 px. */
+  @container kz-dig (width < 47rem) {
+    .kz-dig:not([data-faixa="faisca"]) {
+      .kz-dig-fileira {
+        gap: clamp(2px, 0.9cqi, 6px);
+        padding-inline: 0;
+      }
+      .kz-dig-tecla {
+        /* O mínimo de toque é o mesmo com a raiz de 16 px do Kids e a de 18 px do Família. */
+        min-width: 24px;
+        flex-grow: 1;
+        font-size: clamp(0.9375rem, 4.6cqi, 1.25rem);
+        &::before {
+          inset-inline: 0.25rem;
+          height: 3px;
+        }
+        > svg {
+          width: 1em;
+        }
+      }
+      .kz-dig-tecla__relevo {
+        bottom: 0.53rem;
+        width: 0.68em;
+        height: 2px;
+      }
+      .kz-dig-tecla--espaco {
+        flex: none;
+        width: min(23rem, 65%);
+      }
+    }
+  }
+  @container kz-dig (width < 38rem) {
+    .kz-dig:not([data-faixa="faisca"]) {
+      .kz-dig-folha {
+        --dig-mao: clamp(2.4rem, 12cqi, 3.5rem);
+        padding-inline: 0.375rem;
+        gap: 0.2rem;
+        flex: none;
+      }
+      .kz-dig-guia__meio {
+        font-size: clamp(0.875rem, 4.5cqi, 1rem);
+      }
+      .kz-dig-teclado {
+        padding-inline: 0.25rem;
+        padding-bottom: 0.625rem;
+        row-gap: 0.375rem;
+      }
+      .kz-dig-tecla[data-da-vez] {
+        box-shadow:
+          0 0 0 2px var(--kz-ajuda-degrau),
+          0 3px 0 2px var(--kz-ajuda-degrau);
+      }
+    }
+    .kz-dig[data-no-programa] .kz-dig-folha .kz-dig-frase {
+      --dig-letra: clamp(1.125rem, 6.5cqi, 1.6rem);
+      padding-right: 3rem;
+    }
+  }
+
+  /* O ABNT2 do desafio tem até 12 teclas lado a lado. Em vez de separar o
+     Shift, recuperamos espaço das margens da atividade e da janela. */
+  @media (width < 24rem) {
+    .kz-pagina-do-pc:has(.kz-dig:not([data-faixa="faisca"])) {
+      padding-inline: 2px;
+      .kz-computador__moldura,
+      .kz-computador__area {
+        padding-inline: 2px;
+      }
+      .kz-programa__dentro {
+        padding-inline: 3px;
+      }
+      .kz-pe-no-programa {
+        margin-inline: -3px;
+      }
+    }
+    .kz-dig:not([data-faixa="faisca"], [data-no-programa]) {
+      --dig-minimo: min(302px, 100vw - 16px);
+      min-width: var(--dig-minimo);
+      margin-inline: min(0px, (100% - var(--dig-minimo)) / 2);
+    }
+  }
+  @media (width < 340px) {
+    :is(.sz-lesson-block, .sz-page .sz-card):has(.kz-dig:not([data-faixa="faisca"])) {
+      margin-inline: -12px;
+    }
+  }
+  @container kz-dig (width < 350px) {
+    .kz-dig:not([data-faixa="faisca"]) .kz-dig-teclado {
+      padding-inline: 1px;
+      .kz-dig-fileira {
+        column-gap: 1px;
+        padding-inline: 0;
+      }
+    }
+    .kz-dig-inicio .kz-dig-tecla {
+      min-width: 0;
+    }
+    .kz-dig-inicio .kz-dig-fileira {
+      width: 100%;
+      gap: clamp(2px, calc((100% - 220px) / 4), 0.5rem);
+    }
+  }
+
   /* O atalho acompanha o foco real, inclusive se a criança voltar com Tab. */
   .kz-botao[data-avanco-digitacao]:focus {
     flex-wrap: wrap;
@@ -938,8 +1042,27 @@
       font-size: 0.9375rem;
     }
   }
+  .kz-programa__comandos:has(.kz-abas-do-programa) {
+    padding: 0 0.5rem;
+  }
   .kz-abas-do-programa {
     flex: 1;
+  }
+  .kz-programa__dentro:has(.kz-dig, .kz-ofi) {
+    gap: 0.625rem;
+    .kz-balao__caixa {
+      padding-block: 0.5rem;
+    }
+  }
+  .kz-dig[data-no-programa] .kz-dig-mesa {
+    gap: 0.625rem;
+    .kz-dig-folha {
+      padding-block: 0.5rem;
+      gap: 0.25rem;
+    }
+    .kz-dig-teclado {
+      padding-block: 0.5rem 0.75rem;
+    }
   }
   .kz-programa .kz-balao > .kz-figura {
     --kz-vezes: 0.8;

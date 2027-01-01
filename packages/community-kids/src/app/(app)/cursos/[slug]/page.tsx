@@ -3,6 +3,7 @@ import { CourseContentPreview } from '@sistemazero/member-shell/components/cours
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { notFound } from 'next/navigation'
 import { EsperandoOMural } from '@/components/kids/curso/esperando-o-mural'
+import { CursoNaoAbre } from '@/components/kids/curso/nao-abre'
 import { FaltaMostrar } from '@/components/kids/curso/no-mural'
 import { Curso, type LugarNaTrilha } from '@/components/kids/curso/tela'
 import { KidsBand } from '@/components/kids/kids-band'
@@ -39,7 +40,13 @@ export default async function CoursePage({
     getPlatformPreferences(),
     getSession(),
   ])
-  if (status === 404 || status === 403) notFound()
+  if (status === 403)
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
+        <CursoNaoAbre semAcesso voltar={resolveCourseBack(de)} />
+      </KidsBand>
+    )
+  if (status === 404) notFound()
   if (status !== 200 || !course) throw new Error('Falha ao carregar o curso')
   if (course.viewMode === 'content_preview')
     return (

@@ -8,7 +8,12 @@ export function iguais(a: unknown, b: unknown) {
 }
 
 export function equivalentes(a: Disco, b: Disco) {
-  if (!iguais(a.pastas, b.pastas) || a.arquivos.length !== b.arquivos.length) return false
+  if (
+    !iguais(a.diretorios, b.diretorios) ||
+    !iguais(a.pastas, b.pastas) ||
+    a.arquivos.length !== b.arquivos.length
+  )
+    return false
   const atuais = new Map(a.arquivos.map((f) => [f.id, f]))
   return b.arquivos.every((f) => iguais(atuais.get(f.id), f))
 }
@@ -33,24 +38,42 @@ export function conciliar(base: Disco, local: Disco, conta: Disco) {
     else {
       const id = crypto.randomUUID()
       conflitos.set(f.id, id)
-      arquivos.push({ ...f, id, nome: (f.nome || f.tipo) + ' • cópia em conflito' }, remoto)
+      arquivos.push({ ...f, id, nome: `${f.nome || f.tipo} • cópia em conflito` }, remoto)
     }
     remotos.delete(f.id)
   }
   arquivos.unshift(...remotos.values())
   const pastas = [...new Set([...conta.pastas, ...local.pastas])]
-  return { disco: { arquivos, pastas }, conflitos }
+  const pastasAntes = new Map(base.diretorios?.map((p) => [p.id, p]))
+  const metadados = new Map(conta.diretorios?.map((p) => [p.id, p]))
+  for (const p of local.diretorios ?? []) {
+    const remota = metadados.get(p.id)
+    if (
+      !remota ||
+      iguais(remota, pastasAntes.get(p.id)) ||
+      (!iguais(p, pastasAntes.get(p.id)) && p.time > remota.time)
+    )
+      metadados.set(p.id, p)
+  }
+  const diretorios = Array.from(metadados.values())
+  return { disco: { arquivos, pastas, ...(diretorios.length ? { diretorios } : {}) }, conflitos }
 }
 
 /** O perfil tem um só disco. Um ajuste de idade pode retirar temporariamente um
  * editor da mesa, mas nunca deve retirar seus documentos do armazenamento. */
 export function disponivel(disco: Disco, faixa: AgeBand): Disco {
   const apps = catalogo(faixa)
-  return { pastas: disco.pastas, arquivos: disco.arquivos.filter((f) => apps.includes(f.tipo)) }
+  return {
+    ...(disco.diretorios ? { diretorios: disco.diretorios } : {}),
+    pastas: disco.pastas,
+    arquivos: disco.arquivos.filter((f) => apps.includes(f.tipo)),
+  }
 }
 
 export function preservarOcultos(anterior: Disco, visivel: Disco, faixa: AgeBand): Disco {
   const apps = catalogo(faixa)
+  if (anterior.diretorios && !visivel.diretorios)
+    visivel = { ...visivel, diretorios: anterior.diretorios }
   const ocultos = anterior.arquivos.filter((f) => !apps.includes(f.tipo))
   return ocultos.length ? { ...visivel, arquivos: [...visivel.arquivos, ...ocultos] } : visivel
 }

@@ -36,7 +36,7 @@ interface Montagem {
   solid: Solido
   solids: Volume[]
   shadows: [number, number, number][]
-  mapImages: HTMLCanvasElement[]
+  prepararMapa(textura: T.CanvasTexture): void
   mesh: Mesh
   ground: T.Mesh[]
   world: MundoDasIlhas
@@ -44,7 +44,7 @@ interface Montagem {
 
 import * as T from 'three'
 import * as A from '../motor'
-import { pincel2D } from '../recursos/canvas'
+import { pincel2D, texturaDeCor } from '../recursos/canvas'
 
 const { sin, cos, PI, hypot, max, min, abs, atan2 } = Math
 const TAU = PI * 2
@@ -64,7 +64,7 @@ import { gems, patamares, sites, tracks } from './geografia'
 import { sorteio } from './sementes'
 
 const V = T.Vector3
-export function montarIlha(
+export function* montarIlha(
   i: number,
   {
     offset,
@@ -78,7 +78,7 @@ export function montarIlha(
     solid,
     solids,
     shadows,
-    mapImages,
+    prepararMapa,
     mesh,
     ground,
     world,
@@ -182,6 +182,7 @@ export function montarIlha(
     paths.push(pts)
     road.push(...pts)
   }
+  yield 'caminhos'
   const tx = document.createElement('canvas')
   tx.width = tx.height = 3072
   const q = pincel2D(tx),
@@ -207,6 +208,7 @@ export function montarIlha(
   q.strokeStyle = '#fcdf8c'
   q.stroke()
   for (let j = 0; j < 4500; j++) {
+    if (j % 1024 === 0) yield 'mapa'
     const x = between(-300, 300),
       z = between(-300, 300)
     dot(
@@ -217,7 +219,8 @@ export function montarIlha(
       pick(['#ffe45715', '#0fa25612', '#ffdd4010', '#3388350f']),
     )
   }
-  for (let j = 0; j < 52000; j++)
+  for (let j = 0; j < 52000; j++) {
+    if (j % 2048 === 0) yield 'mapa'
     dot(
       between(-290, 290),
       between(-290, 290),
@@ -225,6 +228,8 @@ export function montarIlha(
       between(0.06, 0.21),
       pick(['#fff99066', '#2e8d3535']),
     )
+  }
+  yield 'mapa'
   matizesDaIlha(i, q)
   q.lineCap = q.lineJoin = 'round'
   for (let j = 0; j < 3; j++)
@@ -308,10 +313,12 @@ export function montarIlha(
     [-5, floor - 18, 8],
   ] as const)
     grove(x, z, h, i ? 1 : 0)
+  yield 'pracas'
   const recursos = { main, grove, safe, putL, between, pick, rnd, land, portoes }
   for (const [j, compor] of i ? bosque : faisca) {
     if (!sites[i]![j]) throw Error('Distrito inexistente ' + i + ':' + j)
     compor(recursos)
+    yield 'distrito-' + j
   }
   if (i)
     for (const [k, [id, x, z, h]] of moradores.entries()) {
@@ -322,7 +329,9 @@ export function montarIlha(
     }
   prepararRecantos(i, putL, safe)
   decorarPracas(i, safe, putL, solid, land)
+  yield 'moradores'
   for (let j = 0; j < (i ? 3350 : 1900); j++) {
+    if (j && j % 80 === 0) yield 'vegetacao'
     const x = between(-288, 288),
       z = between(-288, 288),
       margin = A.raioDoContorno(geo[i]!, atan2(z, x)) - hypot(x, z)
@@ -348,7 +357,9 @@ export function montarIlha(
         margin < 20 && !i ? 2 : z < -95 && x > 61 && i ? 3 : z < 0 ? 1 : 0,
       )
   }
+  yield 'vegetacao'
   for (let j = 0; j < road.length; j += 2) {
+    if (j && j % 128 === 0) yield 'estradas'
     const a = road[j]!,
       b = road[j + 1] || road[j - 1]!,
       ang = atan2(b.z - a.z, b.x - a.x),
@@ -413,6 +424,7 @@ export function montarIlha(
         )
     }
   }
+  yield 'volumes'
   for (let [x, z, r] of shadows) {
     z -= Z
     if (abs(z) > 325) continue
@@ -422,25 +434,33 @@ export function montarIlha(
     gr.addColorStop(1, '#3c531600')
     dot(x, z, r * 1.4, r * 1.4, gr)
   }
-  const tex = new T.CanvasTexture(tx)
-  tex.colorSpace = T.SRGBColorSpace
+  yield 'sombras'
+  const tex = texturaDeCor(tx)
   tex.anisotropy = 4
-  mapImages.push(tx)
   const seg = 320,
     geom = new T.PlaneGeometry(640, 640, seg, seg)
   geom.rotateX(-PI / 2)
+  // A partir da primeira espera, o encerramento já alcança geometria e textura.
+  const groundM = mesh(geom, new T.MeshLambertMaterial({ map: tex }), 0, 0, Z)
+  groundM.castShadow = false
+  groundM.visible = false
+  ground.push(groundM)
+  yield 'plano'
+  // O material já pertence à cena. A montagem pode ceder ou ser cancelada
+  // entre o envio do mapa e o cálculo do relevo.
+  prepararMapa(tex)
+  yield 'textura-terreno'
   const pos = geom.getAttribute('position')
   for (let j = 0; j < pos.count; j++) {
+    if (j && j % 2048 === 0) yield 'relevo'
     const x = pos.getX(j),
       v = pos.getZ(j),
       h = land(x, v + Z)
     pos.setY(j, h)
   }
+  yield 'relevo'
   geom.computeVertexNormals()
-  const groundM = mesh(geom, new T.MeshLambertMaterial({ map: tex }), 0, 0, Z)
-  groundM.castShadow = false
-  groundM.visible = false
-  ground.push(groundM)
+  yield 'normais'
   let corners = [],
     tri = [],
     uv = []
@@ -466,6 +486,7 @@ export function montarIlha(
       piece.computeVertexNormals()
       const groundPart = mesh(piece, groundM.material, 0, 0, Z)
       groundPart.castShadow = false
+      yield 'malhas'
     }
   if (!(pos.array instanceof Float32Array) || !geom.index)
     throw Error('Geometria do terreno inválida')
@@ -475,5 +496,6 @@ export function montarIlha(
     indices instanceof Uint32Array ? indices : new Uint32Array(indices),
   ).setTranslation(0, 0, Z)
   world.createCollider(col.setCollisionGroups(grupo(camada.mundo)))
+  yield 'colisor-terreno'
   return portoes
 }

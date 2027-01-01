@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import * as navigation from 'next/navigation'
+import { acervo } from './fixtures/ideias'
 
 // O "Tentar de novo" relê a página pelo roteador; o registro de módulos do Bun é um só, então
 // este arquivo também troca o `next/navigation`.
@@ -45,6 +46,7 @@ const item = (ferramenta: ItemCriado['ferramenta'], nome: string, mudouEm: strin
 
 function dados(parcial: Partial<CriarDados> = {}): CriarDados {
   return {
+    acervo,
     acesso: {
       pensa: { kind: 'aberta' },
       pinta: { kind: 'aberta' },
@@ -117,79 +119,77 @@ function dados(parcial: Partial<CriarDados> = {}): CriarDados {
   }
 }
 
-const cartao = (nome: string) => {
-  const titulo = screen.getByRole('heading', { level: 3, name: nome })
-  const article = titulo.closest('article')
-  if (!article) throw new Error(`sem o cartão de ${nome}`)
-  return within(article as HTMLElement)
+function abrir(nome: string | RegExp) {
+  fireEvent.click(screen.getByRole('button', { name: nome }))
+  return within(screen.getAllByRole('dialog').at(-1)!)
+}
+function fechar() {
+  const d = screen.getAllByRole('dialog').at(-1)!
+  fireEvent.click(within(d).getByRole('button', { name: 'Fechar' }))
 }
 
 describe('Criar', () => {
   test('autoria em conferência direciona à ajuda sem mostrar publicações', () => {
     render(<CriarView dados={dados({ mural: { state: 'classificacao' } })} agora={AGORA} />)
-    expect(screen.getByText(/confirmar a autoria/)).toBeTruthy()
-    expect(screen.getByRole('link', { name: 'Pedir ajuda' }).getAttribute('href')).toBe('/ajuda')
-    expect(screen.queryByText('Adulto · Mariana')).toBeNull()
+    const mural = abrir(/Mural da família/)
+    expect(mural.getByText(/confirmar a autoria/)).toBeTruthy()
+    expect(mural.getByRole('link', { name: 'Pedir ajuda' }).getAttribute('href')).toBe('/ajuda')
+    expect(mural.queryByText('Adulto · Mariana')).toBeNull()
   })
-  test('cabeçalho, as seis ferramentas com a contagem e o último, Recentes e o Mural', () => {
+  test('a ferramenta apresenta o exemplo, o último item e a coleção correspondente', () => {
     render(<CriarView dados={dados()} agora={AGORA} />)
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Criar')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
+      'O que você quer criar hoje?',
+    )
     expect(screen.getByRole('link', { name: 'Trilha Criação de Jogos' }).getAttribute('href')).toBe(
       '/aprender/trilhas/criacao-de-jogos',
     )
-    expect(screen.getByRole('link', { name: 'Continuar no Estúdio' }).getAttribute('href')).toBe(
-      '/estudio',
-    )
-
-    expect(cartao('Pensa').getByText('3 planos')).toBeTruthy()
-    expect(cartao('Pensa').getByText('Último: “Jogo da hora de dormir”, ontem')).toBeTruthy()
-    expect(cartao('Pinta').getByText('mais de 24 desenhos')).toBeTruthy()
-    expect(cartao('Estúdio').getByText('2 jogos, 1 publicado')).toBeTruthy()
-    expect(cartao('Molda').getByRole('link', { name: 'Abrir o Molda' }).getAttribute('href')).toBe(
-      '/molda',
-    )
-    expect(cartao('Sonora').getByText('8 músicas')).toBeTruthy()
-    expect(cartao('Meu Computador').getByText('Arquivos neste aparelho')).toBeTruthy()
-    expect(
-      cartao('Meu Computador')
-        .getByRole('link', { name: 'Abrir o Meu Computador' })
-        .getAttribute('href'),
-    ).toBe('/meu-computador')
-    expect(
-      screen.getByText(/Para desenhar, modelar e montar jogos, use o computador\./),
-    ).toBeTruthy()
-
-    const tabela = screen.getByRole('table')
-    const cabecalhos = within(tabela)
-      .getAllByRole('columnheader')
-      .map((th) => th.textContent)
-    expect(cabecalhos).toEqual(['Nome', 'Ferramenta', 'Mudou em', 'Abrir'])
-    expect(cabecalhos.includes('Situação')).toBe(false)
-    expect(within(tabela).getByText('Hoje, 14:20')).toBeTruthy()
-
-    expect(screen.getByRole('link', { name: 'Bibliotecas' })).toBeTruthy()
-    expect(screen.getByText('Biblioteca de lógica · sexta-feira')).toBeTruthy()
-    expect(screen.getByRole('link', { name: 'Abrir o Mural' }).getAttribute('href')).toBe(
+    expect(screen.getByText(/Use o computador para desenhar, modelar e criar jogos/)).toBeTruthy()
+    for (const [nome, href, texto] of [
+      ['Pensa', '/pensa', '3 planos'],
+      ['Pinta', '/pinta', 'mais de 24 desenhos'],
+      ['Estúdio', '/estudio', '2 jogos, 1 publicado'],
+      ['Molda', '/molda', '1 modelo'],
+      ['Sonora', '/sonora', '8 músicas'],
+      ['Meu Computador', '/meu-computador', 'Os arquivos ficam neste aparelho.'],
+    ] as const) {
+      const cartao = abrir(new RegExp(`· ${nome}$`))
+      expect(cartao.getByText(texto)).toBeTruthy()
+      if (nome === 'Pensa')
+        expect(cartao.getByText('Último: “Jogo da hora de dormir”, ontem')).toBeTruthy()
+      expect(cartao.getByRole('link', { name: `Abrir o ${nome}` }).getAttribute('href')).toBe(href)
+      fechar()
+    }
+    const exp = abrir(/Meus experimentos/)
+    expect(exp.getByRole('link', { name: 'Bibliotecas' })).toBeTruthy()
+    expect(exp.getByText('Biblioteca de lógica · sexta-feira')).toBeTruthy()
+    fechar()
+    const mural = abrir(/Mural da família/)
+    expect(mural.getByRole('link', { name: 'Abrir o Mural' }).getAttribute('href')).toBe(
       '/comunidade/mural?aba=familia',
     )
-    expect(screen.getByText('Adulto · Mariana')).toBeTruthy()
-    expect(screen.getByText('Criança · Sofia')).toBeTruthy()
+    expect(mural.getByText('Adulto · Mariana')).toBeTruthy()
+    expect(mural.getByText('Criança · Sofia')).toBeTruthy()
   })
-
-  test('o filtro escolhe as linhas da ferramenta', () => {
+  test('três atalhos recentes e o filtro combinado por nome e ferramenta', () => {
     render(<CriarView dados={dados()} agora={AGORA} />)
-    expect(screen.queryByRole('button', { name: 'Meu Computador' }) === null).toBe(true)
-    fireEvent.click(screen.getByRole('button', { name: 'Sonora' }))
-    expect(within(screen.getByRole('table')).getByText('Festa na lua')).toBeTruthy()
-    const filtro = screen.getByRole('button', { name: 'Molda' })
-    fireEvent.click(filtro)
-    expect(filtro.getAttribute('aria-pressed')).toBe('true')
-    const linhas = within(screen.getByRole('table')).getAllByRole('row').slice(1)
-    expect(linhas).toHaveLength(1)
-    expect(linhas[0]?.textContent).toContain('Farol')
+    const recentes = within(screen.getByRole('region', { name: 'Minhas criações' })).getAllByRole(
+      'link',
+    )
+    expect(recentes).toHaveLength(3)
+    expect(recentes[0]?.getAttribute('href')).toBe('/estudio')
+    expect(recentes[0]?.textContent).toContain('Hoje, 14:20')
+    const lista = abrir('Ver todas')
+    expect(lista.getAllByRole('link')).toHaveLength(5)
+    fireEvent.change(lista.getByRole('combobox'), { target: { value: 'molda' } })
+    expect(lista.getAllByRole('link')).toHaveLength(1)
+    expect(lista.getByText('Farol')).toBeTruthy()
+    fireEvent.change(lista.getByRole('searchbox'), { target: { value: 'lua' } })
+    expect(lista.getByText('Nenhuma criação encontrada.')).toBeTruthy()
+    fireEvent.click(lista.getByRole('button', { name: 'Limpar filtros' }))
+    expect(lista.getByText('Festa na lua')).toBeTruthy()
   })
-
-  test('a leitura que falha diz que falhou, nunca vira zero nem "nada criado"', () => {
+  test('uma falha na leitura não vira zero nem apaga os outros projetos', () => {
     const base = dados()
     render(
       <CriarView
@@ -197,15 +197,15 @@ describe('Criar', () => {
         agora={AGORA}
       />,
     )
-    expect(cartao('Pinta').getByText('Não deu para ler agora')).toBeTruthy()
-    expect(cartao('Pinta').queryByText(/desenho/) === null).toBe(true)
     expect(screen.getByText(/Falta o que você criou no/)).toBeTruthy()
-    expect(screen.queryByText(/Nada criado ainda/) === null).toBe(true)
-    fireEvent.click(screen.getByRole('button', { name: 'Pinta' }))
-    expect(screen.getAllByText('Não deu para ler agora').length).toBeGreaterThan(1)
+    expect(screen.queryByText(/Nada criado ainda/)).toBeNull()
+    const lista = abrir('Ver todas')
+    expect(lista.getByText(/Faltam os projetos do Pinta/)).toBeTruthy()
+    expect(lista.getByText('Festa na lua')).toBeTruthy()
+    fechar()
+    expect(abrir(/· Pinta/).getByText('Não deu para ler agora')).toBeTruthy()
   })
-
-  test('ferramenta fechada mostra o cadeado com o motivo; sem trilha e sem criança, as partes somem', () => {
+  test('a pessoa sem criança pode criar sem passar por um cadastro ou tela vazia', () => {
     const base = dados()
     render(
       <CriarView
@@ -213,31 +213,39 @@ describe('Criar', () => {
           acesso: { ...base.acesso, pensa: { kind: 'fechada', motivo: 'plan' } },
           trilha: null,
           experimentos: null,
+          mural: null,
         })}
         agora={AGORA}
       />,
     )
-    expect(cartao('Pensa').getByText('O uso livre faz parte da assinatura.')).toBeTruthy()
-    expect(screen.getByRole('link', { name: 'Ver ferramentas' }).getAttribute('href')).toBe(
-      '#ferramentas',
+    expect(
+      within(screen.getByRole('button', { name: /· Pensa$/ })).getByText(
+        'O uso livre faz parte da assinatura.',
+      ),
+    ).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Quero uma ideia' }).getAttribute('href')).toBe(
+      '#ideias',
     )
-    expect(screen.queryByRole('link', { name: 'Trilha Criação de Jogos' }) === null).toBe(true)
-    expect(screen.queryByRole('heading', { name: 'Meus experimentos' }) === null).toBe(true)
-    expect(screen.getByRole('link', { name: 'Ver minhas anotações' })).toBeTruthy()
+    expect(screen.queryByRole('link', { name: 'Trilha Criação de Jogos' })).toBeNull()
+    expect(screen.queryByRole('button', { name: /Meus experimentos|Mural da família/ })).toBeNull()
+    expect(screen.getByRole('link', { name: /Minhas anotações/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Para mim' }).getAttribute('aria-pressed')).toBe(
+      'true',
+    )
   })
-
-  test('sem a assinatura, o Sonora e o Meu Computador continuam abertos', () => {
+  test('o avulso tem exemplo no papel, sem criar fora do plano, e ferramentas locais', () => {
     const fechada = { kind: 'fechada', motivo: 'plan' } as const
     const base = dados()
     render(
       <CriarView
         dados={dados({
+          cursos: { vivi: '/cursos/frustracoes' },
           acesso: {
             ...base.acesso,
             pensa: fechada,
             pinta: fechada,
-            molda: fechada,
             estudio: fechada,
+            molda: fechada,
           },
           resumos: {
             ...base.resumos,
@@ -247,18 +255,48 @@ describe('Criar', () => {
         agora={AGORA}
       />,
     )
-    expect(
-      screen.queryByRole('link', {
-        name: /^(Abrir o |Começar no |Continuar no )(Pinta|Molda|Estúdio|Pensa)/,
-      }),
-    ).toBeNull()
-    expect(screen.getByRole('link', { name: 'Conhecer a assinatura' }).getAttribute('href')).toBe(
-      '/pacote',
+    expect(screen.getByText(/ficam só neste aparelho/)).toBeTruthy()
+    expect(screen.queryByRole('link', { name: /Noite de estrelas/ })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Para a rotina' }).getAttribute('aria-pressed')).toBe(
+      'true',
     )
-    expect(cartao('Sonora').getByText('Músicas neste aparelho')).toBeTruthy()
-    for (const nome of ['Sonora', 'Meu Computador'])
-      expect(cartao(nome).getByRole('link', { name: `Abrir o ${nome}` })).toBeTruthy()
-    expect(screen.getByText(/Você também pode fazer/)).toBeTruthy()
+    const guia = abrir('Ver passo a passo')
+    expect(guia.queryByRole('link', { name: /Começar no/ })).toBeNull()
+    expect(guia.getByRole('link', { name: 'Voltar ao curso' }).getAttribute('href')).toBe(
+      '/cursos/frustracoes',
+    )
+    fechar()
+    for (const nome of ['Sonora', 'Meu Computador']) {
+      expect(
+        abrir(new RegExp(`· ${nome}$`)).getByRole('link', { name: `Abrir o ${nome}` }),
+      ).toBeTruthy()
+      fechar()
+    }
+    expect(
+      abrir('Conhecer as ferramentas')
+        .getByRole('link', { name: 'Conhecer a assinatura' })
+        .getAttribute('href'),
+    ).toBe('/pacote')
+    expect(abrir(/· Pinta/).queryByRole('link', { name: 'Abrir o Pinta' })).toBeNull()
+  })
+  test('os sete roteiros têm três passos, sem repetição até fechar o ciclo', () => {
+    render(<CriarView dados={dados()} agora={AGORA} />)
+    const vistos = new Set()
+    for (const [nome, n] of [
+      ['Para mim', 3],
+      ['Para a rotina', 2],
+      ['Para fazer juntos', 2],
+    ] as const) {
+      fireEvent.click(screen.getByRole('button', { name: nome }))
+      for (let i = 0; i < n; i++) {
+        const guia = abrir('Ver passo a passo')
+        vistos.add(guia.getByRole('heading').textContent)
+        expect(guia.getAllByRole('listitem')).toHaveLength(3)
+        fechar()
+        fireEvent.click(screen.getByRole('button', { name: 'Outra ideia' }))
+      }
+    }
+    expect(vistos.size).toBe(7)
   })
 })
 
@@ -385,4 +423,68 @@ describe('o Tema do mês', () => {
     expect(screen.getByText('Não deu para ler agora')).toBeTruthy()
     expect(screen.queryByRole('heading', { name: 'Como participar' }) === null).toBe(true)
   })
+})
+
+test('nova ideia do acervo, retorno da Comunidade e grupo com uma opção', async () => {
+  const { safeLoginNext } = await import('../src/lib/login-next')
+  const { lerConvite } = await import('../src/lib/convite-comunidade')
+  const id = crypto.randomUUID()
+  const nova = { ...acervo[0]!, id, titulo: 'O mapa das minhas ideias' }
+  render(<CriarView dados={dados({ acervo: [nova], ideia: id })} agora={AGORA} />)
+  expect(screen.getByRole('heading', { level: 3, name: nova.titulo })).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Outra ideia' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Para a rotina' })).toBeNull()
+  const link = abrir('Ver passo a passo')
+    .getByRole('link', { name: /Explorar o assunto/ })
+    .getAttribute('href')!
+  const url = new URL(link, 'https://example.com')
+  expect(safeLoginNext(link)).toBe(link)
+  const destino = `/criar?ideia=${id}`
+  expect(safeLoginNext(destino)).toBe(destino)
+  expect(lerConvite(url.searchParams.get('de'))?.href).toBe(destino)
+  fechar()
+})
+test('ideia retirada não reaparece nem deixa atalho sem destino', () => {
+  const view = render(<CriarView dados={dados({ acervo: [], ideia: 'juntos' })} agora={AGORA} />)
+  expect(screen.getByText(/Essa ideia não está disponível/)).toBeTruthy()
+  expect(screen.queryByText('Quero uma ideia')).toBeNull()
+  view.rerender(<CriarView dados={dados({ acervo: null })} agora={AGORA} />)
+  expect(screen.getByText(/Não conseguimos buscar as ideias/)).toBeTruthy()
+})
+
+test('a espera do acervo não impede abrir o Sonora nem exibe ideias antigas', async () => {
+  const espera = Promise.withResolvers<typeof acervo>()
+  await act(async () => {
+    render(<CriarView dados={dados()} agora={AGORA} leituraDoAcervo={espera.promise} />)
+  })
+  expect(screen.getByText('Buscando ideias…')).toBeTruthy()
+  expect(document.querySelector('a[href="/sonora"]')).toBeTruthy()
+  expect(screen.queryByText('Quero uma ideia')).toBeNull()
+  await act(async () => {
+    espera.resolve(acervo)
+  })
+  expect(screen.getByText('Quero uma ideia')).toBeTruthy()
+  expect(screen.queryByText('Buscando ideias…')).toBeNull()
+})
+
+test('o HTML inicial já permite abrir e fechar o roteiro e navegar pelas ideias sem JavaScript', async () => {
+  const { renderToStaticMarkup } = await import('react-dom/server')
+  const host = document.createElement('div')
+  host.innerHTML = renderToStaticMarkup(
+    <CriarView dados={dados({ ideia: 'rotina' })} agora={AGORA} />,
+  )
+  const ideas = host.querySelector('#ideias')!
+  const trigger = ideas.querySelector('button[popovertargetaction="show"]')!
+  const panel = ideas.querySelector('dialog[popover="auto"]')!
+  expect(trigger.getAttribute('popovertarget')).toBe(panel.id)
+  expect(panel.querySelectorAll('ol li')).toHaveLength(3)
+  expect(panel.querySelector('[popovertargetaction="hide"]')?.getAttribute('popovertarget')).toBe(
+    panel.id,
+  )
+  const form = ideas.querySelector('form')!
+  expect(form.getAttribute('action')).toBe('/criar#ideias')
+  const next = ideas.querySelector('button[form]')!
+  expect(next.getAttribute('form')).toBe(form.id)
+  expect(next.getAttribute('value')).toBe('vivi')
+  expect(form.querySelectorAll('button[name=ideia]')).toHaveLength(3)
 })

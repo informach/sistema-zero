@@ -57,6 +57,8 @@ export interface PropsDaGaleria extends DadosDaGaleria {
   alto: AltoDaPlataforma | null
   apoios?: ReactNode
   falhou: boolean
+  /** Somente para ferramentas que podem começar sem substituir o acervo ainda em trânsito. */
+  inicioDuranteLeitura?: string
   aoTentar: () => void
   /** Os blocos de começar, até o Explorador. */
   comecos: readonly ComecoDaGaleria[]
@@ -98,8 +100,10 @@ export interface PropsDaGaleria extends DadosDaGaleria {
   pagina?: ReactNode
   /** Presa no pé da tela enquanto trabalha: o pacote que está sendo preparado. */
   pe?: ReactNode
-  /** O endereço pedia uma criação que não está mais aqui. */
-  sumiu?: { aoEsquecer: () => void } | null
+  /** A criação pedida pelo endereço não apareceu na galeria. */
+  sumiu?: { aoEsquecer: () => void; recado?: { titulo: string; frase: string } } | null
+  /** Destaca no cartão Continuar a criação pedida, sem mudar a ordem da lista. */
+  continuarCom?: string
 }
 
 /** Um clique comum troca de página por dentro; com Ctrl ou o botão do meio, abre como link. */
@@ -282,15 +286,22 @@ export function Galeria(props: PropsDaGaleria) {
     />
   )
 
-  if (sumiu && !jovem)
+  if (sumiu && !jovem) {
+    const titulo = sumiu.recado?.titulo ?? frases.sumiu
+    const frase = sumiu.recado?.frase ?? (caixa.existe ? frases.naCaixa : frases.escolhaOutro)
     return moldura(
       <>
-        {cabecalho([frases.sumiu])}
+        {cabecalho([titulo])}
         <Recado
           daPagina
-          titulo={frases.sumiu}
+          titulo={titulo}
           figura={<ZappyDaCasa jeito="thinking" />}
-          ouvir={<Dizer frases={[frases.sumiu, frases.naCaixa]} rotulo="Ouvir o recado" />}
+          ouvir={
+            <Dizer
+              frases={[titulo, sumiu.recado?.frase ?? frases.naCaixa]}
+              rotulo="Ouvir o recado"
+            />
+          }
           acoes={
             <>
               <Botao papel="seguir" grande icone={Layers} onClick={sumiu.aoEsquecer}>
@@ -312,10 +323,11 @@ export function Galeria(props: PropsDaGaleria) {
             </>
           }
         >
-          {caixa.existe ? frases.naCaixa : frases.escolhaOutro}
+          {frase}
         </Recado>
       </>,
     )
+  }
 
   // Do Construtor em diante a galeria já está ali: basta o aviso em cima dela.
   const avisosDoAlto = (
@@ -346,6 +358,66 @@ export function Galeria(props: PropsDaGaleria) {
       {naoAbriram}
     </>
   )
+
+  const osComecos = (
+    <ul className="kz-comecos" data-quantos={comecos.length}>
+      {comecos.map(({ id, aoEscolher, arte, ...comeco }) => (
+        <li key={id}>
+          <Comeco
+            {...comeco}
+            cor={assunto.cor}
+            // Na Faísca, começar do zero é o desenho da própria ferramenta.
+            arte={
+              faixa === 'faisca' && !comeco.claro ? (
+                <FiguraDaFerramenta ferramenta={ferramenta} />
+              ) : (
+                arte
+              )
+            }
+            onClick={aoEscolher}
+          />
+        </li>
+      ))}
+    </ul>
+  )
+  const abertura = regras.emTabela ? (
+    <Destaque
+      id={`${continuarId}-abertura`}
+      className="kz-galeria__capa"
+      cor={assunto.cor}
+      placas={
+        <Selo icone={Flag}>
+          Na sua faixa: {assunto.nivel[faixa === 'inventor' ? 'inventor' : 'construtor']}
+        </Selo>
+      }
+      titulo={assunto.frase}
+      arte={arte}
+      acoes={comecar('seguir', true)}
+    />
+  ) : null
+
+  // O aviso some ao chegar a lista. Não anunciar galeria vazia durante a consulta.
+  if (!visiveis && !falhou && props.inicioDuranteLeitura) {
+    const aviso = props.inicioDuranteLeitura
+    return moldura(
+      <>
+        {cabecalho([aviso, ...comecos.map((c) => c.nome)], true)}
+        {abertura}
+        {jovem ? (
+          <Lembrete icone={CircleHelp} ouvir={<Dizer frases={[aviso]} />}>
+            {aviso}
+          </Lembrete>
+        ) : (
+          <>
+            <Balao quem={<ZappyDaCasa jeito="thinking" />} ouvir={<Dizer frases={[aviso]} />}>
+              <span role="status">{aviso}</span>
+            </Balao>
+            {osComecos}
+          </>
+        )}
+      </>,
+    )
+  }
 
   // A leitura que falhou sem nada para mostrar não é "a primeira vez".
   if (!visiveis || (falhou && !itens?.length)) {
@@ -394,43 +466,10 @@ export function Galeria(props: PropsDaGaleria) {
     )
 
   const vazia = visiveis.length === 0
-  const ultimo = jovem ? null : (visiveis.find((item) => !item.antiga) ?? null)
-  const osComecos = (
-    <ul className="kz-comecos" data-quantos={comecos.length}>
-      {comecos.map(({ id, aoEscolher, arte, ...comeco }) => (
-        <li key={id}>
-          <Comeco
-            {...comeco}
-            cor={assunto.cor}
-            // Na Faísca, começar do zero é o desenho da própria ferramenta.
-            arte={
-              faixa === 'faisca' && !comeco.claro ? (
-                <FiguraDaFerramenta ferramenta={ferramenta} />
-              ) : (
-                arte
-              )
-            }
-            onClick={aoEscolher}
-          />
-        </li>
-      ))}
-    </ul>
-  )
-  const abertura = regras.emTabela ? (
-    <Destaque
-      id={`${continuarId}-abertura`}
-      className="kz-galeria__capa"
-      cor={assunto.cor}
-      placas={
-        <Selo icone={Flag}>
-          Na sua faixa: {assunto.nivel[faixa === 'inventor' ? 'inventor' : 'construtor']}
-        </Selo>
-      }
-      titulo={assunto.frase}
-      arte={arte}
-      acoes={comecar('seguir', true)}
-    />
-  ) : null
+  const destaque = props.continuarCom
+    ? visiveis.find((item) => item.id === props.continuarCom && !item.antiga)
+    : undefined
+  const ultimo = jovem ? null : (destaque ?? visiveis.find((item) => !item.antiga) ?? null)
   // No Pensa vazio o próprio cartão já explica como criar e abrir uma cópia.
   // A caixa e os comandos de arquivo continuam acessíveis quando existem.
   const semRodape = ferramenta === 'pensa' && vazia && !g.caixa.guardadas.length && !arquivos

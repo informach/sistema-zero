@@ -69,6 +69,7 @@ import {
 } from '@/components/editor/art-slot-fields'
 import { CommerceBlockFields } from '@/components/editor/commerce-block-fields'
 import { ConhecaTemaPicker } from '@/components/editor/conheca-tema-picker'
+import { ReviewTools } from '@/components/editor/course-tools'
 import { HtmlCodeEditor } from '@/components/editor/html-code-editor'
 import { LearningBuilder } from '@/components/editor/learning-builder'
 import { LessonBlockKindBadge } from '@/components/editor/lesson-block-kind'
@@ -3346,6 +3347,9 @@ function LessonEditorSession({
                 </Button>
               </div>
             ))}
+            {reviewOpen && draft && (
+              <ReviewTools courseId={courseId} id={lessonId} doc={draft.document} />
+            )}
             {draft && lessonEditorialWarnings(draft.document, { live }).length > 0 && (
               <details>
                 <summary className="cursor-pointer text-sm font-medium">

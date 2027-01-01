@@ -2,6 +2,7 @@
 
 import {
   Botao,
+  BotaoDeAbertura,
   Cartao,
   Comeco,
   desde,
@@ -17,8 +18,9 @@ import { BookOpen, ChevronRight, Cloud, Flag, Lock, Route } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import type { FerramentaDoCriar } from '@/lib/ferramentas-do-criar'
-import { ChamarAdulto } from '../moldura/chamar-adulto'
+import { CenaDaFerramenta } from '../cena-da-ferramenta'
 import { useFaixa } from '../moldura/faixa'
+import { PedirAjuda } from '../moldura/pedir-ajuda'
 import { ToolArt } from '../tool-art'
 import { type Escolha, FERRAMENTA, motivo, sobreAFerramenta } from './ferramentas'
 
@@ -58,7 +60,7 @@ function EscolhaPequena({ escolha, faisca }: { escolha: Escolha; faisca: boolean
         faisca ? (
           <ToolArt tool={escolha.id} />
         ) : (
-          <img src={`/ilustra/explorador/${explorador.arte}.svg`} alt="" />
+          <CenaDaFerramenta ferramenta={escolha.id} noBotao />
         )
       }
     />
@@ -152,11 +154,8 @@ function EscolhaFechada({ escolha }: { escolha: Escolha }) {
         ) : null}
       </div>
       {escolha.estado === 'acesso' ? (
-        crianca ? (
-          <ChamarAdulto
-            rotulo={faixa === 'faisca' ? 'Chamar um adulto' : 'Mostrar para um adulto'}
-            cheio
-          />
+        escolha.id !== 'meu-computador' && escolha.id !== 'sonora' ? (
+          <PedirAjuda topic={escolha.id === 'estudio-completo' ? 'studio' : escolha.id} />
         ) : null
       ) : escolha.estado === 'cursos' ? (
         <Botao
@@ -170,7 +169,12 @@ function EscolhaFechada({ escolha }: { escolha: Escolha }) {
           {crianca ? 'Ver os cursos' : 'Ir para as trilhas'}
         </Botao>
       ) : escolha.estado === 'falhou' ? (
-        <Botao papel="denovo" cheio={crianca} onClick={() => router.refresh()}>
+        <Botao
+          papel="denovo"
+          cheio={crianca}
+          como={BotaoDeAbertura}
+          onAbrir={() => router.refresh()}
+        >
           Tentar de novo
         </Botao>
       ) : null}

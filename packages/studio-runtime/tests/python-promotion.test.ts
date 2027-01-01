@@ -863,12 +863,14 @@ test('the pinned staging baseline promotes to the reviewed Multiplayer release, 
     await readFile(join(root, 'scripts/release/objectives-python-staging.json'), 'utf8'),
   )
   expect(beforePolicySha256).toBe(descriptor.beforePolicySha256)
+  // Como o preparador: a origem da Escola entra uma vez só (a baseline já pode trazê-la).
+  const parentOrigins = [...new Set([...baseline.worker.parentOrigins, schoolOrigin])]
   const plan = await preparePythonPromotion({
     ...f.input,
     target: {
       ...f.input.target,
       runtimeOrigin: baseline.previewOrigin,
-      parentOrigins: [...baseline.worker.parentOrigins, schoolOrigin],
+      parentOrigins,
     },
     release: {
       profileId: 'python-browser',
@@ -878,7 +880,8 @@ test('the pinned staging baseline promotes to the reviewed Multiplayer release, 
     baseline,
   })
   const { worker, members, hosts } = plan.configuration
-  expect(worker.parentOrigins).toEqual([...baseline.worker.parentOrigins, schoolOrigin])
+  expect(worker.parentOrigins).toEqual(parentOrigins)
+  expect(worker.parentOrigins).toContain(schoolOrigin)
   expect(worker.deployments).toHaveLength(baseline.worker.deployments.length + 1)
   expect(worker.deployments.filter(({ status }) => status === 'active')).toEqual([
     { status: 'active', deployment: plan.deployment },

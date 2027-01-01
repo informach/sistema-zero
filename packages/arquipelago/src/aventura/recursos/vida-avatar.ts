@@ -14,5 +14,11 @@ export function recursosDoAvatar(signal: AbortSignal) {
     if (encerrado) limpar()
     else pendentes.push(limpar)
   }
-  return { registrar, soltar }
+  const exclusivos = new WeakSet<{ dispose(): void }>()
+  function registrarExclusivo(recurso: { dispose(): void }) {
+    if (exclusivos.has(recurso)) return
+    exclusivos.add(recurso)
+    registrar(() => recurso.dispose())
+  }
+  return { registrar, registrarExclusivo, soltar }
 }

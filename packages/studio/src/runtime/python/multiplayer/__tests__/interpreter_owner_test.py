@@ -268,6 +268,27 @@ class Contract(unittest.TestCase):
         self.assertTrue(json.loads(self.owner.poll_multiplayer())['ok'])
         self.assertEqual(self.owner._main.observed, [9])
 
+    def test_what_the_room_changes_asks_the_engine_for_a_frame(self):
+        # Pygame Zero's installer gives its redraw request and the native owner's change flag.
+        self.install()
+        changes = []
+        self.owner._multiplayer_room_changed = lambda: changes.pop(0) if changes else False
+        self.owner._multiplayer_redraw = lambda: self.log.append('redraw')
+        self.assertTrue(json.loads(self.owner.execute())['ok'])
+        self.log.clear()
+        self.owner._checkpoint()
+        self.assertNotIn('redraw', self.log)
+        changes.append(True)
+        self.owner._checkpoint()
+        self.assertEqual(self.log.count('redraw'), 1)
+        self.owner._checkpoint()
+        self.assertEqual(self.log.count('redraw'), 1)
+        # A flag that is not a bool is a broken owner: the match ends, like other owner faults.
+        changes.append('sim')
+        with self.assertRaises(RuntimeError):
+            self.owner._checkpoint()
+        self.assertEqual(self.closes, 1)
+
     def test_author_callback_error_keeps_its_filename_and_line_and_releases_once(self):
         sz = self.install()
         self.program('@sz.when_shared_changed("counter")\ndef changed():\n    1 / 0')

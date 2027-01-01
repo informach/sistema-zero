@@ -204,6 +204,21 @@ describe('regras puras do BFF Kids', () => {
       expect(safeStudyDestination(path)).toBe('/')
   })
 
+  test('o login do Kids volta ao Meu Computador sem trocar a faixa do perfil', () => {
+    expect(safeStudyDestination('/meu-computador')).toBe('/meu-computador')
+    expect(safeStudyDestination('/meu-computador?faixa=realizador#teste')).toBe('/meu-computador')
+    expect(safeStudyDestination('/meu-computador/extra')).toBe('/')
+  })
+
+  test('o login do Kids volta ao Sonora e conserva apenas a música escolhida', () => {
+    expect(safeStudyDestination('/sonora')).toBe('/sonora')
+    expect(safeStudyDestination('/sonora?musica=teste-123&faixa=realizador')).toBe(
+      '/sonora?musica=teste-123',
+    )
+    expect(safeStudyDestination('/sonora?musica=')).toBe('/sonora')
+    expect(safeStudyDestination('/sonora/outro')).toBe('/')
+  })
+
   test('destino do aluno é resolvido antes de conferir', () => {
     expect(safeStudyDestination('/cursos/aventura/aulas/1?parte=2#x')).toBe(
       '/cursos/aventura/aulas/1?parte=2#x',

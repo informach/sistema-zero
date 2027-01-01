@@ -1,0 +1,87 @@
+[
+  {
+    "id": "memoria",
+    "name": "Memória",
+    "description": "Guardar uma coisa na cabeça e usar logo depois",
+    "icon": "mochila",
+    "games": ["lista", "rota"],
+    "answers": ["Esquece logo", "Lembra de algumas coisas", "Lembra de quase tudo"],
+    "notice": "ele inventa um jeito de lembrar, como falar os nomes em voz alta."
+  },
+  {
+    "id": "atencao",
+    "name": "Atenção",
+    "description": "Achar o que importa no meio de muita coisa",
+    "icon": "busca",
+    "games": ["mudou", "todos"],
+    "answers": ["Se distrai rápido", "Acha, mas demora", "Acha rapidinho"],
+    "notice": "ele olha a tela toda antes de tocar."
+  },
+  {
+    "id": "freio",
+    "name": "Controle do impulso",
+    "description": "Esperar um instante antes de agir",
+    "icon": "vento",
+    "games": ["aviao", "contrario"],
+    "answers": ["Age sem esperar", "Às vezes espera", "Quase sempre espera"],
+    "notice": "ele segura a mão quando ainda não é a hora."
+  },
+  {
+    "id": "persistir",
+    "name": "Persistência",
+    "description": "Tentar de novo mudando alguma coisa",
+    "icon": "volta",
+    "games": ["pousa", "torre"],
+    "answers": ["Desiste na primeira", "Tenta mais uma vez", "Tenta até conseguir"],
+    "notice": "ele muda alguma coisa antes de tentar de novo."
+  },
+  {
+    "id": "planejar",
+    "name": "Planejamento",
+    "description": "Pensar no que vem primeiro",
+    "icon": "blocos",
+    "games": ["caminho", "ordem"],
+    "answers": [
+      "Precisa de ajuda pra começar",
+      "Começa e se perde no meio",
+      "Organiza quase tudo sozinho"
+    ],
+    "notice": "ele olha o caminho inteiro antes de começar."
+  },
+  {
+    "id": "mudar",
+    "name": "Flexibilidade",
+    "description": "Mudar de ideia quando a situação muda",
+    "icon": "mapa",
+    "games": ["regra", "fechou"],
+    "answers": ["Fica muito bravo", "Reclama, mas aceita", "Muda numa boa"],
+    "notice": "ele procura outro jeito quando a regra muda."
+  },
+  {
+    "id": "explicar",
+    "name": "Explicar como pensou",
+    "description": "Contar de um jeito que o outro entenda",
+    "icon": "fala",
+    "games": ["pista", "igual"],
+    "answers": ["Fala uma palavra ou outra", "Conta, mas se enrola", "Conta com começo e fim"],
+    "notice": "ele conta de um jeito que dá pra você imaginar."
+  },
+  {
+    "id": "pensar",
+    "name": "Raciocínio",
+    "description": "Testar uma ideia e descobrir a resposta",
+    "icon": "chave",
+    "games": ["secreta", "agora"],
+    "answers": ["Pede ajuda logo", "Tenta um pouco sozinho", "Gosta de descobrir"],
+    "notice": "ele testa uma ideia antes de pedir ajuda."
+  },
+  {
+    "id": "sentir",
+    "name": "Lidar com o que sente",
+    "description": "Dar nome pro que sente e escolher o que fazer",
+    "icon": "coracao",
+    "games": ["historia", "quanto"],
+    "answers": ["Ainda não sabe dizer", "Diz se alguém pergunta", "Conta sozinho"],
+    "notice": "ele conta uma coisa que já aconteceu com ele."
+  }
+]

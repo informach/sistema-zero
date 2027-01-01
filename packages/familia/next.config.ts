@@ -109,6 +109,7 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_EDICAO_SONORA: isDev ? '' : process.env.RAILWAY_GIT_COMMIT_SHA || '' },
   // The same release identity in HTML, RSC and static assets prevents mixed versions.
   deploymentId: process.env.RAILWAY_GIT_COMMIT_SHA || undefined,
   reactStrictMode: true,

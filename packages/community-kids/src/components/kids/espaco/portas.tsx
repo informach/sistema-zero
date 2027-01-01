@@ -9,7 +9,7 @@ export function Portas({
   criacoes,
   conquistas,
   certificados,
-  ranking,
+  portaDoRanking,
   recorde,
 }: {
   hrefDasCriacoes: string
@@ -18,7 +18,7 @@ export function Portas({
   conquistas: { ganhas: number; total: number } | null
   certificados: ReactNode
   /** `null` quando a conta não tem o ranking: a porta não existe. */
-  ranking: ReactNode
+  portaDoRanking: ReactNode
   /** O recorde de dias; `null` com os dias seguidos escondidos pela família. */
   recorde: number | null
 }) {
@@ -60,19 +60,7 @@ export function Portas({
             frase={certificados}
           />
         </li>
-        {ranking === null ? null : (
-          <li>
-            <Porta
-              como={Link}
-              href="/ranking"
-              prefetch={false}
-              nome="Ranking e liga"
-              icone={Trophy}
-              cor="azul"
-              frase={ranking}
-            />
-          </li>
-        )}
+        {portaDoRanking}
         {recorde === null ? null : (
           <li>
             <Porta
@@ -103,5 +91,21 @@ export function Portas({
         </li>
       </Grade>
     </nav>
+  )
+}
+
+export function PortaDoRanking({ frase }: { frase: ReactNode }) {
+  return (
+    <li>
+      <Porta
+        como={Link}
+        href="/ranking"
+        prefetch={false}
+        nome="Ranking e liga"
+        icone={Trophy}
+        cor="azul"
+        frase={frase}
+      />
+    </li>
   )
 }

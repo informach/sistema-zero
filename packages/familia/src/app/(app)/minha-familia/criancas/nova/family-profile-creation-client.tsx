@@ -29,7 +29,7 @@ import { apiGet } from '@/lib/api'
 import { confirmarHref } from '@/lib/confirmar'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { PRECO_DA_CRIANCA_EXTRA } from '@/lib/minha-familia'
-import { pacoteLotado, resumirVagas } from '@/lib/vagas-do-pacote'
+import { assinaturaDaFamilia, pacoteLotado, resumirVagas } from '@/lib/vagas-do-pacote'
 import { PRIMARY_ACTION, SECONDARY_ACTION } from '../../_components/parent-actions'
 import { childHref, FAMILY_PLANS_HREF, PARENT_SUPPORT_HREF } from '../../parent-routes'
 import { GuardianFeedback, guardianErrorCode } from '../../responsaveis/guardian-ui'
@@ -82,7 +82,9 @@ function sourceSummary(item: Source) {
   const ends = item.endsAt
     ? ` · até ${new Date(item.endsAt).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}`
     : ''
-  return `${free} de ${item.profileCapacity} vagas livres${ends}`
+  return (
+    (free === 1 ? 'Há espaço para mais uma criança' : `Há espaço para mais ${free} crianças`) + ends
+  )
 }
 
 /** Hoje no fuso da família (a faixa pela idade muda no aniversário, no dia civil de São Paulo). */
@@ -105,7 +107,7 @@ function nascimentoPorExtenso(dia: string) {
  * pedido anterior usa a mesma.
  */
 export function MolduraDaNovaCrianca({
-  lead = 'Preencha os dados, escolha a vaga e confirme sua responsabilidade. A criança terá um perfil próprio no Kids.',
+  lead = 'Crie um perfil para a criança, confira como ela vai entrar no Kids e confirme sua responsabilidade.',
   children,
 }: {
   lead?: string
@@ -173,7 +175,7 @@ export function CartaoDaNovaCrianca({
 type Passo = 1 | 2 | 3
 const NOMES_DOS_PASSOS: Record<Passo, string> = {
   1: 'A criança',
-  2: 'A vaga',
+  2: 'O acesso',
   3: 'Responsabilidade',
 }
 
@@ -413,6 +415,11 @@ export function FamilyProfileWorkspace({
       const available = await readAvailableSources(familyId, controller.signal)
       if (!controller.signal.aborted) {
         setSources(available)
+        const open = available.filter(
+          (s) =>
+            s.allocated < s.profileCapacity && (!s.endsAt || Date.parse(s.endsAt) > Date.now()),
+        )
+        if (open.length === 1 && open[0]) setSource(sourceKey(open[0].source))
         setLoadedFamilyId(familyId)
       }
     } catch (cause) {
@@ -531,7 +538,9 @@ export function FamilyProfileWorkspace({
   const resumoDaVaga = escolhida
     ? escolhida.source.kind === 'manual' && escolhida.source.id === trialId
       ? '7 dias gratuitos'
-      : SOURCE_LABELS[escolhida.source.kind]
+      : assinaturaDaFamilia(escolhida)
+        ? 'Assinatura da família'
+        : SOURCE_LABELS[escolhida.source.kind]
     : undefined
 
   return (
@@ -636,7 +645,9 @@ export function FamilyProfileWorkspace({
                           : 'Usar '}
                         {item.source.kind === 'manual' && item.source.id === trialId
                           ? '7 dias gratuitos'
-                          : SOURCE_LABELS[item.source.kind]}{' '}
+                          : assinaturaDaFamilia(item)
+                            ? 'Assinatura da família'
+                            : SOURCE_LABELS[item.source.kind]}{' '}
                         ({sourceSummary(item)})
                       </button>
                     </li>
@@ -703,8 +714,8 @@ export function FamilyProfileWorkspace({
           <SemanaEmFamilia viewerId={parentId} local="kids" />
           <CartaoDaNovaCrianca titulo="Outras formas de acesso">
             <p>
-              Para cadastrar uma criança, você precisa de uma vaga disponível. Se recebeu um código
-              da escola, use o bilhete.
+              Para cadastrar uma criança, sua família precisa ter um acesso disponível no Kids. Se
+              recebeu um código da escola, use o bilhete.
             </p>
             <Link className="sz-link" href="/bilhete">
               Usar bilhete
@@ -951,11 +962,11 @@ export function FamilyProfileWorkspace({
                     tabIndex={-1}
                     className="sz-h3 outline-none"
                   >
-                    De onde vem a vaga {deQuem}
+                    O acesso {deQuem} ao Kids
                   </h2>
                   <p className="text-muted-foreground">
-                    Cada criança usa uma vaga. Escolha uma das opções que estão abertas para a sua
-                    família.
+                    O perfil guarda as atividades e criações. O acesso define o que a criança pode
+                    usar e por quanto tempo.
                   </p>
                 </div>
                 <GuardianFeedback
@@ -991,10 +1002,12 @@ export function FamilyProfileWorkspace({
                             <span className="block font-bold">
                               {item.source.kind === 'manual' && item.source.id === trialId
                                 ? '7 dias gratuitos'
-                                : SOURCE_LABELS[item.source.kind]}
+                                : assinaturaDaFamilia(item)
+                                  ? 'Assinatura da família'
+                                  : SOURCE_LABELS[item.source.kind]}
                             </span>
                             <span className="text-[0.9rem] text-muted-foreground">
-                              {full ? 'Sem vagas livres agora' : sourceSummary(item)}
+                              {full ? 'Todos os lugares estão em uso' : sourceSummary(item)}
                             </span>
                           </span>
                         </label>
@@ -1071,15 +1084,15 @@ export function FamilyProfileWorkspace({
             ) : passo === 3 ? (
               <CartaoDaNovaCrianca
                 resumo
-                sobretitulo="Passo 2 · A vaga"
-                titulo={resumoDaVaga ?? 'A vaga'}
+                sobretitulo="Passo 2 · O acesso"
+                titulo={resumoDaVaga ?? 'O acesso'}
                 acao={
                   <button
                     type="button"
                     className="sz-btn-quiet min-h-11 px-4 text-[0.85rem]"
                     onClick={() => irPara(2)}
                   >
-                    Mudar<span className="sr-only"> a vaga</span>
+                    Mudar<span className="sr-only"> o acesso</span>
                   </button>
                 }
               >

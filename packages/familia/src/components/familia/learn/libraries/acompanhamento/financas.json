@@ -1,0 +1,897 @@
+{
+  "A base do segundo período distingue simples e composto.": [
+    "Comparar bases de juros",
+    "Juros simples usam a base inicial. Juros compostos usam o saldo atualizado.",
+    "Simulem dois meses com 100 fichas a 10% ao mês. Sobre quanto calculamos o segundo mês?"
+  ],
+  "Achar o começo da escala, o período mostrado e a letra pequena antes de acreditar num gráfico.": [
+    "Ler a escala de um gráfico",
+    "O eixo e o período podem mudar a impressão de crescimento.",
+    "Desenhem a mesma alta de 98 para 100 com o eixo começando em 0 e em 97. O que parece mudar?"
+  ],
+  "Acompanhar crescimento composto por períodos e explicar a mudança da base.": [
+    "Acompanhar juros compostos",
+    "Os juros acumulados entram no cálculo do período seguinte.",
+    "Comecem com 20 fichas e acrescentem metade do saldo a cada rodada. Quanto entra na terceira?"
+  ],
+  "Acompanhar, numa imagem, que o pagamento movimenta um saldo e não cria dinheiro.": [
+    "Entender o saldo depois de pagar",
+    "Um pagamento usa dinheiro que já estava disponível.",
+    "Desenhem uma carteira com oito fichas e paguem três. Quantas sobraram?"
+  ],
+  "Ajudar a distinguir função, regra e risco sem recomendar aplicações.": [
+    "Investigar regras e riscos",
+    "Entender uma aplicação envolve saber para que serve e o que pode dar errado.",
+    "Inventem uma aplicação com prazo. Que perguntas fariam antes de confiar na proposta?"
+  ],
+  "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.": [
+    "Entender limites de garantia",
+    "Uma garantia pode ter um teto por grupo financeiro e outro por período.",
+    "Inventem duas marcas de um mesmo grupo. Como verificar se elas dividem o mesmo limite?"
+  ],
+  "Calcular a multa do aluguel pela parte do contrato que falta.": [
+    "Calcular multa proporcional do aluguel",
+    "O tempo que falta no contrato pode alterar a multa prevista.",
+    "Simulem uma multa proporcional de 600 em 12 meses. Quanto corresponderia a três meses restantes?"
+  ],
+  "Calcular a multa e os juros simples de um pagamento feito depois do vencimento.": [
+    "Conferir encargos por atraso",
+    "Multa e juros simples podem seguir regras diferentes sobre uma dívida.",
+    "Inventem uma conta com multa fixa e juros por dia. O que muda entre dois e cinco dias?"
+  ],
+  "Calcular a parte da renda que pode virar parcela de consignado e o custo total do empréstimo.": [
+    "Estimar o peso de uma parcela",
+    "A parte da renda comprometida e o custo total respondem a perguntas diferentes.",
+    "Simulem um desconto mensal de 100 sobre 1.000 por um ano. Quanto sobra por mês e quanto se paga ao todo?"
+  ],
+  "Calcular a perda de uma carteira dividida e reconhecer quando dividir não ajuda.": [
+    "Estimar perdas de uma carteira",
+    "Cada parcela contribui para o resultado conforme seu tamanho.",
+    "Dividam cem fichas em dois grupos. Se um perder metade, quanto resta no total?"
+  ],
+  "Calcular a perda de valor de um bem que cai a mesma porcentagem todo ano.": [
+    "Acompanhar a desvalorização de um bem",
+    "A perda percentual pode incidir sobre o valor já reduzido.",
+    "Imaginem uma bicicleta de 500 que perde 10% ao ano. A perda em reais se repete?"
+  ],
+  "Calcular a produção por morador, comparar lugares de tamanhos diferentes e reconhecer o que a média esconde.": [
+    "Comparar produção por habitante",
+    "Dividir a produção pela população facilita comparações, mas a média esconde diferenças.",
+    "Inventem duas cidades com a mesma média. Como a renda poderia estar distribuída em cada uma?"
+  ],
+  "Calcular a receita de uma venda e encontrar o preço que traz a maior receita.": [
+    "Relacionar preço e receita",
+    "A receita depende do preço e da quantidade vendida.",
+    "Comparem vender dez sucos a três reais ou oito a quatro. Qual venda arrecada mais?"
+  ],
+  "Calcular o custo total de um empréstimo a partir do dinheiro que entra e do dinheiro que sai.": [
+    "Conferir o custo de um empréstimo",
+    "O total pago inclui parcelas e custos adicionais do contrato.",
+    "Comparem receber 500 e pagar seis vezes 95, com e sem taxa inicial. Quanto custa cada opção?"
+  ],
+  "Calcular o lucro em reais, sobre o custo e sobre o preço e prever o efeito de um desconto ou de uma comissão.": [
+    "Calcular lucro e margem",
+    "A mesma diferença em reais produz percentuais distintos sobre custo e venda.",
+    "Simulem comprar por 60 e vender por 100. Que parte do preço é lucro?"
+  ],
+  "Calcular o preço de um título antes do fim e explicar por que ele cai quando a taxa sobe.": [
+    "Avaliar um título antes do vencimento",
+    "O valor de venda pode mudar quando muda a taxa usada para trazer o pagamento ao presente.",
+    "Desenhem um pagamento futuro fixo. O que muda hoje se a taxa aumentar?"
+  ],
+  "Calcular o rendimento de um título que paga a inflação mais uma taxa fixa.": [
+    "Combinar inflação e taxa fixa",
+    "Em um título híbrido, os fatores de inflação e de juro real se combinam.",
+    "Apliquem dois aumentos sucessivos de 5% e 2% a cem fichas. O resultado é igual a somar as taxas?"
+  ],
+  "Calcular o resultado de variações sucessivas sobre bases diferentes.": [
+    "Calcular mudanças sucessivas",
+    "Cada variação percentual parte do resultado da anterior.",
+    "Aumentem um preço de 100 em 20% e depois reduzam 20%. Por que ele não volta ao início?"
+  ],
+  "Calcular o valor de um BDR a partir da ação estrangeira, do dólar e da quantidade de partes.": [
+    "Relacionar recibos de ações e câmbio",
+    "O valor de um recibo depende do ativo representado, da proporção e da moeda.",
+    "Simulem um recibo de meia ação estrangeira. O que muda se só o câmbio variar?"
+  ],
+  "Calcular por quantos meses uma reserva paga os gastos e escolher onde deixar esse dinheiro.": [
+    "Estimar a duração de uma reserva",
+    "Comparar o saldo disponível com os gastos mensais ajuda a estimar sua duração.",
+    "Um personagem tem 900 e gasta 150 por mês. E se passar a gastar 180?"
+  ],
+  "Calcular quanto cada ano a mais de INSS aumenta a aposentadoria.": [
+    "Entender o tempo de contribuição",
+    "O efeito de um ano a mais depende da regra de aposentadoria considerada.",
+    "Usem uma tabela fictícia de benefícios por ano contribuído. Em que ponto o valor muda?"
+  ],
+  "Calcular quanto custa o troco de um consignado refinanciado.": [
+    "Calcular o custo do valor extra no consignado",
+    "Um refinanciamento pode liberar dinheiro agora e ampliar o total a pagar.",
+    "Comparem duas propostas inventadas. Quanto aumentam as parcelas somadas para receber o valor extra?"
+  ],
+  "Calcular quanto rendem depósitos iguais feitos todo mês e separar os depósitos dos juros.": [
+    "Acompanhar depósitos regulares",
+    "Cada depósito fica aplicado por um tempo diferente.",
+    "Marquem três depósitos iguais no calendário. Qual fica rendendo por mais tempo?"
+  ],
+  "Calcular quanto retirar por mês de uma reserva para ela durar o tempo certo.": [
+    "Planejar retiradas de uma reserva",
+    "Prazo, rendimento e retiradas alteram a duração do saldo.",
+    "Dividam uma reserva fictícia de 1.200 em seis meses sem rendimentos. E se ela tiver de durar oito?"
+  ],
+  "Calcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.": [
+    "Separar resultado bruto, líquido e real",
+    "Custos reduzem o ganho bruto. A inflação muda o que se consegue comprar.",
+    "Inventem um ganho de dez fichas e uma taxa de duas. O que acontece se os preços também subirem?"
+  ],
+  "Calcular uma conta que muda de preço por faixa de consumo.": [
+    "Ler uma tarifa por faixas",
+    "Cada trecho do consumo pode ter preço próprio.",
+    "Criem uma conta em que os primeiros dez litros custam menos. Como cobrar doze litros?"
+  ],
+  "Calcular variações percentuais e verificar a base em mudanças sucessivas.": [
+    "Identificar a base de uma porcentagem",
+    "Para explicar uma variação é preciso dizer qual foi o ponto de partida.",
+    "Comparem passar de 40 para 50 e voltar de 50 para 40. As porcentagens são iguais?"
+  ],
+  "Comparar a ordem de pagar duas dívidas pelo total de juros e pelo tempo.": [
+    "Comparar ordens de pagamento",
+    "O custo acumulado depende das taxas e do tempo que cada dívida permanece aberta.",
+    "Simulem duas dívidas de mesmo valor com taxas diferentes. Comparem os juros de cada ordem."
+  ],
+  "Comparar aplicações com e sem imposto pelo ganho que sobra para a pessoa.": [
+    "Comparar rendimentos líquidos",
+    "Um desconto de imposto pode mudar a ordem entre duas propostas.",
+    "Usem ganhos fictícios de 10 e 9 com desconto de 2 só no primeiro. Qual saldo fica maior?"
+  ],
+  "Comparar as formas de pagar o INSS sem carteira assinada e o que cada uma garante.": [
+    "Distinguir formas de contribuição previdenciária",
+    "Modalidades de contribuição têm condições e coberturas próprias.",
+    "Comparem duas tabelas de exemplo. Que informação além do valor pago é importante?"
+  ],
+  "Comparar as garantias do aluguel pelo custo e pelo que volta no fim.": [
+    "Comparar garantias de aluguel",
+    "O custo de uma garantia e a possibilidade de recuperar o valor variam.",
+    "Com dinheiro fictício, comparem uma caução reembolsável e uma cobrança mensal. Quando cada valor volta?"
+  ],
+  "Comparar consórcio e financiamento pelo custo total e pelo prazo para receber o bem.": [
+    "Comparar consórcio e financiamento",
+    "O acesso ao bem, os encargos e os prazos seguem regras diferentes.",
+    "Desenhem os pagamentos de dois contratos inventados. Em qual data o bem estaria disponível?"
+  ],
+  "Comparar crescimento linear e composto com capital, taxa e prazo iguais.": [
+    "Distinguir crescimento linear e composto",
+    "Somar o mesmo valor em cada período é diferente de aplicar uma taxa ao saldo.",
+    "Comecem com 50 e comparem somar 5 ou crescer 10% em cada rodada."
+  ],
+  "Comparar dois preços representados por fichas para a mesma quantidade.": [
+    "Comparar preços com fichas",
+    "Para a mesma quantidade, mais fichas podem representar um preço maior.",
+    "Montem duas bancas com a mesma fruta por três ou cinco fichas. Onde sobra mais?"
+  ],
+  "Comparar duas tabelas prontas e reconhecer que o saldo atualizado pode virar a nova base.": [
+    "Encontrar a nova base de cálculo",
+    "Uma tabela permite acompanhar se o cálculo usa o saldo inicial ou o atualizado.",
+    "Façam duas colunas começando em 100. Onde aparece a primeira diferença entre juros simples e compostos?"
+  ],
+  "Comparar dívidas pela taxa de juros, escolher qual pagar primeiro e avaliar uma troca.": [
+    "Comparar taxas de dívidas",
+    "Uma troca de dívida depende da taxa, do prazo e dos custos adicionais.",
+    "Inventem uma troca com taxa menor e mais meses. Que conta revela o total pago?"
+  ],
+  "Comparar investimentos pela média e pela variação dos resultados.": [
+    "Comparar retorno e oscilação",
+    "Dois conjuntos de resultados podem ter a mesma média e variar de formas diferentes.",
+    "Comparem os pares 4 e 6 com 0 e 10. Qual variou mais?"
+  ],
+  "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.": [
+    "Distinguir desejos e necessidades",
+    "Uma escolha depende do contexto e pode sofrer influência de anúncios.",
+    "Escolham um produto anunciado. Em que situação ele seria necessário e em qual poderia esperar?"
+  ],
+  "Comparar o desconto dos dois modelos da declaração do imposto de renda.": [
+    "Comparar modelos de declaração",
+    "Deduções distintas mudam a base usada no cálculo do imposto.",
+    "Criem um modelo com desconto fixo e outro com despesas fictícias. Quando os dois se igualam?"
+  ],
+  "Comparar o faturamento do MEI com o limite e ver o que muda em cada faixa.": [
+    "Acompanhar o limite de faturamento",
+    "O total acumulado das vendas pode ser comparado ao limite do período.",
+    "Inventem um limite anual e somem as vendas de cada mês. Quanto ainda cabe?"
+  ],
+  "Comparar o imposto de dois planos de previdência privada.": [
+    "Comparar tributação de planos de previdência",
+    "Prazo e regra tributária podem alterar o valor disponível no resgate.",
+    "Comparem dois planos de exemplo no mesmo prazo. Sobre qual valor incide o imposto em cada um?"
+  ],
+  "Comparar o pagamento do mês com os juros e escolher um valor que acaba com a dívida no prazo.": [
+    "Verificar se a dívida diminui",
+    "Um pagamento que não cobre os juros pode deixar o saldo maior.",
+    "Simulem juros de 20 e pagamento de 15. Quanto falta antes de reduzir a dívida?"
+  ],
+  "Comparar o preço à vista com o parcelado e achar os juros escondidos na parcela.": [
+    "Comparar preço à vista e parcelado",
+    "Multiplicar as parcelas permite comparar o total com o preço imediato.",
+    "Comparem 90 à vista e três vezes 32. Quanto custa esperar?"
+  ],
+  "Comparar o que entra: o mesmo grupo no azul e o grupo atualizado no verde.": [
+    "Descobrir qual grupo entra na conta",
+    "O aumento muda quando usamos sempre a coleção inicial ou atualizamos a quantidade.",
+    "Façam duas pilhas coloridas de dez peças. Em qual delas a segunda rodada usa as peças novas?"
+  ],
+  "Comparar o rendimento de uma cota com o preço dela e somar rendimento e variação do preço.": [
+    "Somar rendimentos e mudança de preço",
+    "O resultado de uma cota reúne o valor distribuído e a variação do preço.",
+    "Uma cota de 100 pagou 4 e passou a valer 95. Qual foi o resultado conjunto?"
+  ],
+  "Comparar planos de aposentadoria pela idade de começo, pelo depósito e pelos juros compostos.": [
+    "Comparar planos para a aposentadoria",
+    "A idade de início e o tempo disponível mudam o esforço para uma meta.",
+    "Comparem duas pessoas fictícias com a mesma meta e prazos diferentes. Quanto cada uma reservaria sem juros?"
+  ],
+  "Comparar propostas de acordo com o dinheiro que sobra e guardar a prova de que a dívida acabou.": [
+    "Verificar se um acordo cabe no orçamento",
+    "Uma proposta precisa caber no valor que fica livre após os gastos essenciais.",
+    "Para um personagem com 80 livres por mês, comparem parcelas de 65 e 95."
+  ],
+  "Comparar quantidades equivalentes, preço por unidade e custo completo.": [
+    "Comparar preço por unidade",
+    "O preço por unidade facilita comparar tamanhos diferentes e calcular o gasto necessário.",
+    "Comparem embalagens de seis e dez unidades. Qual custa menos por unidade e qual atende à quantidade desejada?"
+  ],
+  "Comparar total, prazo e condições de crédito e distinguir juros de amortização.": [
+    "Ler condições de crédito",
+    "Cada parcela pode reunir juros e uma parte que reduz a dívida.",
+    "Desenhem duas parcelas com partes coloridas. Quanto de cada uma reduz o saldo?"
+  ],
+  "Comparar um custo que tem parte fixa com outro que só cobra pelo uso e achar o ponto em que empatam.": [
+    "Comparar custo fixo e variável",
+    "Uma cobrança pode juntar uma parte constante e outra que cresce com o uso.",
+    "Comparem pagar 10 mais 2 por viagem ou 4 por viagem. Quando os valores empatam?"
+  ],
+  "Conferir quem recebe o dinheiro de um boleto e reconhecer sinais de boleto falso.": [
+    "Conferir o destinatário do pagamento",
+    "O nome de quem recebe precisa combinar com o combinado antes de confirmar.",
+    "Inventem um boleto de uma loja e um destinatário diferente. Como conferir por outro canal?"
+  ],
+  "Construir a passagem entre objetos, desenhos, tabelas e expressões.": [
+    "Passar de objetos para contas",
+    "A mesma quantidade pode aparecer em peças, desenhos, tabelas e expressões.",
+    "Representem duas coleções de quatro moedas com um desenho e uma conta. Onde aparecem os dois grupos?"
+  ],
+  "Construir um plano de estudo ajustável, sem sessões rígidas por idade.": [
+    "Organizar um plano de estudo",
+    "Uma rotina pode ser ajustada ao interesse, à disponibilidade e ao cansaço.",
+    "Escolham um tema e uma pausa. Como vocês perceberiam que vale encurtar a próxima sessão?"
+  ],
+  "Contar os meses das férias e do décimo terceiro e somar os valores da rescisão.": [
+    "Contar meses de férias e décimo terceiro",
+    "Os períodos considerados em cada cálculo podem começar em datas diferentes.",
+    "Marquem num calendário fictício o início do trabalho e a virada do ano. Que meses entram em cada período?"
+  ],
+  "Contar os meses que valem para o décimo terceiro e calcular o valor proporcional.": [
+    "Conferir o período do décimo terceiro",
+    "Uma regra de contagem define quais meses entram na proporção anual.",
+    "Usem datas inventadas de admissão e uma regra de dias mínimos. O que muda ao começar uma semana depois?"
+  ],
+  "Crescimento nominal precisa ser comparado à mudança de preços.": [
+    "Comparar rendimento e aumento dos preços",
+    "Um saldo maior pode comprar menos se os preços subirem mais depressa.",
+    "Comparem ganhar 5% com um produto que sobe 10%. Quantas unidades dá para levar?"
+  ],
+  "Definir papéis e preservar privacidade e tratamento adulto.": [
+    "Preservar a privacidade ao aprender",
+    "É possível estudar decisões financeiras com valores inventados e responsabilidades adequadas à idade.",
+    "Criem um orçamento de personagem. Que informações reais da família podem ficar de fora?"
+  ],
+  "Descobrir quanto sobra por hora de trabalho e medir o preço de uma compra em horas.": [
+    "Calcular ganho líquido por hora",
+    "Despesas e tempo total alteram o valor que sobra de um trabalho.",
+    "Simulem uma encomenda com material e deslocamento. Quanto sobra por hora incluindo a preparação?"
+  ],
+  "Devolver um Pix pelo caminho seguro e reconhecer quando vale contestar um golpe.": [
+    "Reconhecer pedidos suspeitos de devolução",
+    "Uma devolução de Pix precisa ser conferida no canal oficial e vinculada à transação original.",
+    "Inventem um pedido de devolução para outra chave. Como um adulto pode verificar sem transferir nada?"
+  ],
+  "Diferenciar estágio, contrato de aprendiz e emprego com carteira e comparar o que cada um paga.": [
+    "Distinguir formas de trabalho",
+    "Estágio, aprendizagem e emprego têm finalidades e condições distintas.",
+    "Comparem três vagas fictícias. Qual prevê formação e qual é a jornada de cada uma?"
+  ],
+  "Diferenciar o que recebe quem foi demitido sem justa causa e quem pediu para sair.": [
+    "Entender o fim de um contrato de trabalho",
+    "A forma de encerramento influencia as verbas previstas.",
+    "Comparem dois exemplos de desligamento em uma tabela. Quais itens aparecem só em um deles?"
+  ],
+  "Distinguir LCI e LCA e comparar uma aplicação isenta com outra que paga imposto.": [
+    "Comparar letras de crédito pelo valor líquido",
+    "O setor financiado e os descontos previstos ajudam a interpretar letras de crédito.",
+    "Montem fichas de um título imobiliário e de um agrícola. Quanto sobra de cada ganho após os descontos do exemplo?"
+  ],
+  "Distinguir LCI e LCA e saber como o imposto do CDB cai com o prazo.": [
+    "Identificar efeitos de impostos sobre o retorno",
+    "Tributação e prazo precisam ser comparados nas mesmas condições.",
+    "Comparem dois ganhos brutos iguais com descontos hipotéticos diferentes. Que valor chega ao final?"
+  ],
+  "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.": [
+    "Relacionar juros e inflação",
+    "A taxa básica, os juros entre instituições e a variação de preços medem fenômenos diferentes.",
+    "Separem notícias sobre preço e sobre juros. Que indicador cada uma usa?"
+  ],
+  "Distinguir ambiente e indicador e reconhecer os exemplos com apoio de imagens.": [
+    "Distinguir a bolsa de um índice",
+    "Uma bolsa organiza negociações. Um índice resume o desempenho de um conjunto.",
+    "Inventem uma feira e acompanhem o preço de três frutas. O que seria a feira e o que seria o indicador?"
+  ],
+  "Distinguir apoio de acesso e resposta financeira.": [
+    "Reconhecer diferentes tipos de apoio",
+    "Ouvir uma pergunta ou ampliar a letra permite acessar o problema sem antecipar a escolha.",
+    "Leiam em voz alta duas opções de compra inventadas. Que parte da decisão ainda cabe a quem escolhe?"
+  ],
+  "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.": [
+    "Separar depósitos e rendimentos",
+    "O saldo pode crescer por dinheiro acrescentado e por retorno da aplicação.",
+    "Marquem depósitos e ganhos com cores diferentes. Quanto veio de cada origem?"
+  ],
+  "Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.": [
+    "Identificar fundos, índices e recibos",
+    "Os instrumentos negociados podem representar carteiras, setores ou ativos diferentes.",
+    "Comparem um fundo de imóveis e um recibo de ação. O que há por trás de cada um?"
+  ],
+  "Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.": [
+    "Calcular juros simples",
+    "Os acréscimos usam o capital inicial e períodos compatíveis com a taxa.",
+    "Simulem três meses a 2% ao mês sobre 100. Quanto se soma em cada mês?"
+  ],
+  "Distinguir desconto e preço final por duas quantidades visíveis.": [
+    "Distinguir desconto e preço final",
+    "O desconto é a parte retirada do preço original.",
+    "Separem dez fichas e retirem três de desconto. Quantas ainda precisam ser pagas?"
+  ],
+  "Distinguir dívida e participação e dividir o dinheiro para reduzir a perda quando uma empresa vai mal.": [
+    "Distinguir credores e sócios",
+    "Emprestar dinheiro e adquirir uma parte do negócio dão direitos diferentes.",
+    "Imaginem uma loja que precisa de capital. Como se diferenciam um empréstimo e a entrada de um sócio?"
+  ],
+  "Distinguir funções e condições: A referência de uma regra": [
+    "Identificar a referência de uma regra",
+    "Uma taxa pode acompanhar um índice ou ser combinada antecipadamente.",
+    "Sublinhem em dois anúncios fictícios o que determina o ganho."
+  ],
+  "Distinguir funções e condições: Acesso e crédito do rendimento": [
+    "Conferir datas de acesso e rendimento",
+    "A data de crédito pode ser diferente do dia em que o dinheiro fica disponível.",
+    "Marquem no calendário o crédito e o saque. Qual data importa para pagar uma conta?"
+  ],
+  "Distinguir funções e condições: Cobertura por produto e instituição": [
+    "Conferir a cobertura de uma garantia",
+    "A proteção depende do produto e da instituição responsável.",
+    "Façam uma tabela com emissor, produto e cobertura de dois exemplos."
+  ],
+  "Distinguir funções e condições: ETF, BDR e ativo representado": [
+    "Distinguir fundos de índice e recibos",
+    "Um fundo pode acompanhar um índice. Um recibo representa outro ativo.",
+    "Desenhem uma cesta de ações e um recibo. O que cada desenho representa?"
+  ],
+  "Distinguir funções e condições: Educa+ e RendA+": [
+    "Comparar renda para estudo e aposentadoria",
+    "Títulos com pagamentos futuros podem ter datas e durações diferentes.",
+    "Criem duas linhas do tempo para estudar e se aposentar. Quando começariam os pagamentos?"
+  ],
+  "Distinguir funções e condições: FII e Fiagro": [
+    "Distinguir fundos imobiliários e do agronegócio",
+    "A carteira revela a que atividades um fundo está ligado.",
+    "Comparem exemplos com imóveis e produção rural. De onde podem vir as receitas?"
+  ],
+  "Distinguir funções e condições: Instituições e supervisão": [
+    "Identificar quem presta e quem fiscaliza serviços",
+    "Instituições oferecem serviços e órgãos supervisores acompanham regras.",
+    "Escolham um serviço bancário e pesquisem no site oficial quem o supervisiona."
+  ],
+  "Distinguir funções e condições: LCI e LCA": [
+    "Distinguir crédito imobiliário e agrícola",
+    "O destino do crédito diferencia as letras imobiliárias das agrícolas.",
+    "Associem dois cartões, moradia e lavoura, às respectivas letras de crédito."
+  ],
+  "Distinguir funções e condições: Preço, distribuição e resultado": [
+    "Calcular o retorno de uma cota",
+    "Uma distribuição recebida pode coincidir com queda no valor da cota.",
+    "Simulem receber 5 e perder 7 no preço. Qual é a diferença?"
+  ],
+  "Distinguir funções e condições: RDC, RDB e mecanismos de proteção": [
+    "Comparar depósitos e proteções",
+    "O tipo de emissor e o contrato ajudam a identificar o mecanismo de proteção.",
+    "Comparem um depósito em cooperativa e outro em banco. Onde conferir as garantias?"
+  ],
+  "Distinguir funções e condições: Selic, Prefixado e IPCA+": [
+    "Reconhecer regras de títulos públicos",
+    "O rendimento pode ser fixado antes ou acompanhar juros ou inflação.",
+    "Inventem três fichas de títulos. Qual delas varia com os preços?"
+  ],
+  "Distinguir funções e condições: Tesouro Reserva e condições próprias": [
+    "Conferir condições de um título de reserva",
+    "Prazos e regras de resgate variam conforme as condições de cada título.",
+    "Escolham uma data de necessidade e confiram numa ficha de exemplo se o prazo atende."
+  ],
+  "Distinguir instituição, indicador, contrato e ativo.": [
+    "Distinguir instituição, índice, contrato e ativo",
+    "Cada elemento cumpre uma função diferente numa operação financeira.",
+    "Classifiquem banco, índice de preços, contrato e título em quatro cartões."
+  ],
+  "Distinguir leitura, operação, matemática e conceito financeiro.": [
+    "Descobrir onde surgiu uma dúvida",
+    "Uma resposta pode depender da leitura, do cálculo ou da interpretação financeira.",
+    "Leiam uma questão de troco e expliquem o pedido antes de escolher a conta."
+  ],
+  "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.": [
+    "Distinguir poupar e aplicar na poupança",
+    "Guardar parte da renda é um hábito. A poupança é uma modalidade com regras próprias.",
+    "Comparem guardar fichas em um pote e simular uma aplicação. O que pode mudar o saldo?"
+  ],
+  "Distinguir o que é negociado do ambiente organizado de negociação.": [
+    "Separar produto e local de negociação",
+    "O ambiente de negociação reúne diferentes ativos e participantes.",
+    "Façam uma comparação com uma feira. O que representa a banca e o que está à venda?"
+  ],
+  "Distinguir o valor inicial e os acréscimos constantes numa sequência preparada.": [
+    "Identificar acréscimos constantes",
+    "Uma sequência pode começar com um valor e crescer por parcelas iguais.",
+    "Alinhem grupos de 3, 5 e 7 fichas. Qual é o início e quanto entra por vez?"
+  ],
+  "Distinguir reconhecer, aplicar e combinar uma ideia.": [
+    "Reconhecer e aplicar uma ideia",
+    "Usar uma regra numa situação nova exige entender quando ela funciona.",
+    "Depois de calcular um desconto, inventem uma compra diferente com a mesma regra."
+  ],
+  "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.": [
+    "Comparar tipos de risco",
+    "A falta de pagamento, a variação de preço e a dificuldade de resgatar são riscos diferentes.",
+    "Criem um exemplo de cada risco. Qual impediria o uso do dinheiro amanhã?"
+  ],
+  "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.": [
+    "Distinguir saldo e meio de pagamento",
+    "Cartão e aplicativo são meios de movimentar recursos conforme o serviço contratado.",
+    "Brinquem de loja usando um cartão de papel. O que muda no saldo de fichas?"
+  ],
+  "Distinguir treino com ajuda e simulado com condições combinadas.": [
+    "Separar treino e simulado",
+    "Uma tentativa com orientação e uma feita sob condições combinadas têm objetivos diferentes.",
+    "Resolvam juntos um exemplo e proponham outro parecido. Que ajuda ficou combinada?"
+  ],
+  "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.": [
+    "Distinguir títulos e ações",
+    "Um título representa uma dívida do emissor. Uma ação representa parte de uma empresa.",
+    "Imaginem financiar uma padaria. Qual acordo transforma a pessoa em sócia?"
+  ],
+  "Dividir um gasto em partes iguais, pela renda ou pelo uso e calcular a parte de cada um.": [
+    "Dividir despesas com critérios diferentes",
+    "Divisões iguais, proporcionais à renda ou ao uso produzem valores distintos.",
+    "Dividam uma conta fictícia de 60 igualmente e depois por horas de uso."
+  ],
+  "Encontrar dívidas no próprio nome e contestar um empréstimo que não foi pedido.": [
+    "Reconhecer uma cobrança indevida",
+    "Conferir o registro e procurar canais oficiais ajuda a contestar dívidas desconhecidas.",
+    "Imaginem uma cobrança sem contrato reconhecido. Que documentos um adulto reuniria?"
+  ],
+  "Ensinar verificação de ofertas e proteção de informações.": [
+    "Conferir ofertas sem expor dados",
+    "Uma promoção pode esconder pedidos de dados ou condições suspeitas.",
+    "Criem um anúncio de prêmio e apontem quais pedidos exigiriam cautela."
+  ],
+  "Escolher a oferta pelo gasto total necessário após perdas e frete.": [
+    "Calcular o gasto necessário",
+    "O menor preço anunciado pode exigir mais unidades ou incluir entrega.",
+    "Comparem dois pacotes para uma festa de dez pessoas. Quanto custaria atender a todos?"
+  ],
+  "Escolher apoios pelo perfil e pela resposta observada.": [
+    "Escolher formas de apoio",
+    "Mudar a apresentação de um problema pode facilitar a compreensão.",
+    "Contem uma situação de compra com fala e depois com fichas. O que ficou mais claro?"
+  ],
+  "Escolher entre duas opções por uma necessidade visível na história.": [
+    "Escolher conforme uma necessidade",
+    "O que uma pessoa precisa naquele momento orienta a escolha.",
+    "Um personagem tem sede e pode escolher água ou um brinquedo. Qual atende à necessidade?"
+  ],
+  "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.": [
+    "Entender o dinheiro nas trocas",
+    "Uma unidade comum facilita comparar valores quando os recursos são limitados.",
+    "Criem uma loja com cinco fichas disponíveis. Quais pares de produtos cabem nesse valor?"
+  ],
+  "Explicar o crédito consignado e a portabilidade e comparar dívidas pelo custo total.": [
+    "Entender crédito consignado e portabilidade",
+    "Desconto em folha e transferência do contrato podem alterar parcelas e prazos.",
+    "Comparem duas propostas simuladas com o mesmo saldo. Qual tem menor custo total?"
+  ],
+  "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.": [
+    "Entender a produção de uma economia",
+    "O produto interno bruto mede produção, sem revelar sozinho como a renda é distribuída.",
+    "Imaginem cidades com produção igual e populações diferentes. O que o total deixa de mostrar?"
+  ],
+  "Expor dados, unidade, base, período e conferência.": [
+    "Explicar um cálculo financeiro",
+    "Unidade, período e base tornam uma conta compreensível e verificável.",
+    "Escrevam uma conta de juros e peçam que outra pessoa identifique a taxa e o prazo."
+  ],
+  "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.": [
+    "Comparar taxas de períodos diferentes",
+    "Para interpretar juros é preciso alinhar o período da taxa com o do cálculo.",
+    "Destaquem em dois anúncios fictícios as palavras mês e ano. As taxas já podem ser comparadas?"
+  ],
+  "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.": [
+    "Planejar a resolução de uma questão",
+    "Ler o pedido antes de calcular ajuda a separar dados úteis e distrações.",
+    "Inventem um problema de troco com um número desnecessário. Qual pode sair?"
+  ],
+  "Identificar quem recebeu um empréstimo no desenho de um título público.": [
+    "Identificar o emissor de um título público",
+    "Na compra de um título público, o governo recebe um empréstimo.",
+    "Desenhem uma seta mostrando quem entrega o recurso e outra indicando quem deve pagar depois."
+  ],
+  "Indicar o que saiu e o que ficou numa pequena coleção.": [
+    "Contar o que ficou após uma troca",
+    "Tirar peças de uma coleção reduz a quantidade disponível.",
+    "Separem seis peças, entreguem duas e contem o que ficou sem olhar as retiradas."
+  ],
+  "Integrar matriz, vídeos, prática, avaliação e atualização das fontes.": [
+    "Conferir fontes de estudo",
+    "Regras financeiras podem mudar depois que um vídeo ou material foi publicado.",
+    "Escolham uma regra e procurem a data da fonte. O que precisaria ser atualizado?"
+  ],
+  "Integrar vídeos, atividades, registros e revisão final.": [
+    "Organizar a revisão de uma atividade",
+    "Reunir exemplos e registros ajuda a lembrar o caminho usado para resolver.",
+    "Depois de um vídeo, inventem uma pergunta sobre o tema e anotem como a resolveram."
+  ],
+  "Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.": [
+    "Interpretar percentuais de um indicador",
+    "Uma parte de uma taxa de referência é diferente de uma taxa já expressa em reais ou porcentagem final.",
+    "Se uma referência fictícia for 10%, quanto representa 80% dela?"
+  ],
+  "Justificar a adequação de um plano pela data, pelo valor líquido e pelos riscos.": [
+    "Verificar se um plano atende à meta",
+    "Data, valor líquido e risco precisam ser considerados em conjunto.",
+    "Comparem duas opções para um gasto fictício em março. Uma delas só permite resgate em abril. O que muda?"
+  ],
+  "Ler no contrato de aluguel o índice do reajuste e usar a vistoria como prova.": [
+    "Entender o reajuste do aluguel",
+    "A data e o índice definidos no contrato orientam o cálculo do reajuste.",
+    "Criem um aluguel fictício de 500 com reajuste de 4%. A partir de quando muda a cobrança?"
+  ],
+  "Ler o preço, a franquia e o pagamento de um seguro e calcular a perda com e sem ele.": [
+    "Comparar custos com e sem seguro",
+    "O preço do seguro e a franquia são custos diferentes em caso de prejuízo.",
+    "Simulem um conserto e uma franquia. Que parte ficaria com quem contratou o seguro?"
+  ],
+  "Ler um contracheque, separar o que sai do salário e o que a empresa paga por fora e calcular o INSS por faixa.": [
+    "Ler um contracheque",
+    "O valor líquido resulta dos pagamentos e descontos do período.",
+    "Façam um recibo fictício com salário, adicional e desconto. Quanto seria depositado?"
+  ],
+  "Ligar conteúdo, representação, prática e avaliação.": [
+    "Ligar o conceito à prática",
+    "Representar uma ideia de outra forma ajuda a verificar o raciocínio.",
+    "Mostrem um desconto em moedas e depois em uma conta. Onde aparece a parte economizada?"
+  ],
+  "Montar a conta de cada coluna de uma planilha, achar uma fórmula errada e estimar o tempo para dobrar.": [
+    "Montar uma planilha de gastos",
+    "Fórmulas relacionam colunas e atualizam valores quando os dados mudam.",
+    "Criem colunas de quantidade, preço e total. O que muda ao dobrar a quantidade?"
+  ],
+  "Mostrar base, movimento e resultado antes de pedir rapidez.": [
+    "Mostrar o que mudou no saldo",
+    "Separar o início, a movimentação e o final ajuda a explicar uma conta.",
+    "Usem três cartões para mostrar uma carteira antes e depois de uma compra."
+  ],
+  "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.": [
+    "Explicar uma escolha com objetos",
+    "As peças permitem mostrar uma mudança de quantidade sem depender da escrita.",
+    "Contem uma história de compra e convidem a criança a mostrar o final com brinquedos."
+  ],
+  "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.": [
+    "Representar uma decisão de compra",
+    "Fala, imagens ou fichas ajudam a comparar alternativas.",
+    "Desenhem duas opções e usem fichas para mostrar qual cabe no combinado."
+  ],
+  "Organizar fluxos em linha do tempo e aplicar uma regra consistente para comparar datas.": [
+    "Comparar pagamentos em datas diferentes",
+    "Uma regra comum permite trazer valores de datas diferentes para o mesmo momento.",
+    "Marquem dois pagamentos em uma linha do tempo. Que taxa fictícia usariam para comparar?"
+  ],
+  "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.": [
+    "Calcular o saldo do período",
+    "Somar entradas e descontar saídas do mesmo período mostra quanto resta.",
+    "Façam um mês fictício com três receitas e quatro gastos. Quais valores entram na conta?"
+  ],
+  "Passar um preço em dólar para reais, somar o imposto e comparar com o preço no Brasil.": [
+    "Converter moedas e somar custos",
+    "A cotação e as taxas influenciam o preço em reais.",
+    "Simulem uma compra de dez dólares com duas cotações. O que muda ao incluir uma taxa?"
+  ],
+  "Perceber que o valor de uma participação pode aumentar ou diminuir.": [
+    "Acompanhar a variação de uma participação",
+    "O preço de uma parte de um negócio pode subir ou cair.",
+    "Dividam uma loja imaginária em dez partes iguais. Quanto vale cada parte se o preço da loja cair?"
+  ],
+  "Planejar progressão com transferência e condições alteradas.": [
+    "Usar uma estratégia em outro cenário",
+    "Alterar um dado mostra quando uma solução precisa ser repensada.",
+    "Refaçam uma lista de compras com menos fichas. Qual escolha mudaria primeiro?"
+  ],
+  "Planejar uma compra, reservar a volta e verificar o prazo de acesso às fichas.": [
+    "Reservar dinheiro para a volta",
+    "O planejamento precisa considerar o que deve ficar disponível depois da compra.",
+    "Simulem um passeio com dez fichas e reservem três para voltar. Quanto fica livre?"
+  ],
+  "Preservar tentativas reservadas e interpretar limites do resultado.": [
+    "Interpretar resultados de uma tentativa",
+    "Refazer uma atividade conhecida pode ajudar a treinar uma estratégia já vista.",
+    "Guardem um problema novo para outro dia. Como ele difere do exemplo treinado?"
+  ],
+  "Prever o que acontece quando a fatura do cartão não é paga inteira e comparar os juros das saídas.": [
+    "Entender o pagamento parcial da fatura",
+    "Pagar parte da fatura pode deixar saldo sujeito a encargos.",
+    "Usem uma fatura inventada de 200 com pagamento de 120. Sobre quanto podem incidir juros?"
+  ],
+  "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.": [
+    "Separar preço unitário e gasto final",
+    "O pacote mais barato por unidade pode exigir uma compra maior do que a necessária.",
+    "Comparem levar quatro unidades avulsas ou comprar uma caixa com dez."
+  ],
+  "Reconhecer a Selic como referência de juros e distinguir de preços e produção.": [
+    "Identificar a taxa básica de juros",
+    "A Selic é uma referência de juros da economia e tem função diferente de um índice de preços.",
+    "Comparem uma notícia sobre juros e outra sobre inflação. Qual menciona a Selic?"
+  ],
+  "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.": [
+    "Reconhecer pressão para comprar",
+    "Urgência e cobranças adicionais podem esconder o custo real de uma oferta.",
+    "Criem um anúncio com frete e prazo curto. O que vale conferir antes de decidir?"
+  ],
+  "Reconhecer metade de um todo por grupos iguais e conhecer a correspondência com 50%.": [
+    "Reconhecer metade e cinquenta por cento",
+    "Dividir o todo em duas partes iguais ajuda a entender 50%.",
+    "Façam duas pilhas iguais com doze fichas. Quantas representam metade?"
+  ],
+  "Reconhecer no gráfico quando o dinheiro cresce somando sempre o mesmo valor e quando cresce multiplicando.": [
+    "Interpretar gráficos de crescimento",
+    "Acréscimos iguais e multiplicações sucessivas formam trajetórias diferentes.",
+    "Desenhem os saldos 2, 4, 6, 8 e 2, 4, 8, 16. Qual regra explica cada linha?"
+  ],
+  "Reconhecer o empréstimo ao governo e a existência de objetivos e prazos diferentes.": [
+    "Relacionar títulos públicos e prazo",
+    "Ao financiar o governo, cada título segue uma regra e uma data de pagamento.",
+    "Comparem dois vencimentos com a data de um curso fictício. Qual vem antes?"
+  ],
+  "Reconhecer o papel e os limites de garantias sem concluir risco zero.": [
+    "Entender limites de proteção",
+    "Uma garantia cobre situações específicas e pode ter limites.",
+    "Imaginem uma proteção de até 50 fichas para um saldo de 70. Qual parte fica de fora?"
+  ],
+  "Reconhecer o que o boleto mensal do MEI paga e comparar o faturamento com o limite do ano.": [
+    "Entender o pagamento mensal do microempreendedor",
+    "A guia mensal reúne obrigações que variam conforme a atividade exercida.",
+    "Leiam uma guia fictícia e separem contribuição previdenciária e tributos."
+  ],
+  "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.": [
+    "Somar dividendos e variação da ação",
+    "Receber parte dos lucros não garante que o valor total tenha crescido.",
+    "Simulem uma ação que cai cinco e distribui dois. Como ficou o resultado?"
+  ],
+  "Reconhecer promessas de dinheiro fácil e calcular a perda média de quem aposta.": [
+    "Desconfiar de promessas de ganho fácil",
+    "Prêmios isolados podem esconder uma perda média.",
+    "Numa tabela fictícia com nove perdas de dois e um ganho de dez, qual é o saldo conjunto?"
+  ],
+  "Reconhecer que a proteção depende de produto e condições, sem memorizar limites.": [
+    "Verificar o que está protegido",
+    "Produto, emissor e condições da garantia determinam a proteção prevista.",
+    "Inventem dois produtos da mesma instituição. Como verificar se ambos têm cobertura?"
+  ],
+  "Reconhecer que um empréstimo tem um combinado a conhecer.": [
+    "Entender o combinado de um empréstimo",
+    "Quem toma algo emprestado assume condições de devolução.",
+    "Emprestem um brinquedo na brincadeira. Quem vai devolver e quando?"
+  ],
+  "Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.": [
+    "Distinguir um novo depósito de um ganho",
+    "O saldo aumenta quando alguém acrescenta recursos à coleção.",
+    "Usem uma ficha de outra cor para cada depósito. Quais fichas vieram de fora?"
+  ],
+  "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.": [
+    "Comparar regras de rendimento",
+    "O retorno pode seguir uma taxa definida, um indicador ou uma combinação.",
+    "Imaginem um indicador que muda. Qual contrato manteria a taxa combinada desde o início?"
+  ],
+  "Reconhecer sinais de golpe em ofertas de emprego e saber o que fazer depois de cair num deles.": [
+    "Reconhecer golpes em vagas de trabalho",
+    "Cobranças antecipadas e pedidos incomuns de dados merecem verificação.",
+    "Avaliem uma vaga fictícia que pede pagamento. Como procurar o canal oficial e pedir ajuda?"
+  ],
+  "Reconhecer um fundo pelo que ele tem na carteira e perceber quando um gráfico exagera uma alta.": [
+    "Interpretar a carteira e o gráfico de um fundo",
+    "A composição do fundo e a escala do gráfico ajudam a interpretar seu desempenho.",
+    "Mostrem a mesma variação em duas escalas. Qual parece exagerar a alta?"
+  ],
+  "Reconhecer uma pirâmide financeira e mostrar com potências por que ela sempre para.": [
+    "Reconhecer uma pirâmide financeira",
+    "Quando os pagamentos dependem de novos participantes, a necessidade de adesões cresce rapidamente.",
+    "Desenhem uma árvore em que cada pessoa precisa trazer três outras. Quantas seriam necessárias após quatro rodadas?"
+  ],
+  "Reconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.": [
+    "Perceber o que muda numa troca",
+    "Ao usar um recurso, muda o que ainda está disponível.",
+    "Troquem duas fichas por uma fruta de brinquedo. O que saiu e o que entrou?"
+  ],
+  "Relacionar CDI e Selic a juros, e IPCA e IGP-M a inflação, com quadro de consulta.": [
+    "Separar indicadores de juros e preços",
+    "Indicadores diferentes acompanham custos do dinheiro e mudanças de preços.",
+    "Agrupem Selic, CDI, IPCA e IGP-M por aquilo que acompanham. Que fonte explica cada um?"
+  ],
+  "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.": [
+    "Relacionar inflação e poder de compra",
+    "Uma alta geral de preços reduz o que se compra com o mesmo dinheiro.",
+    "Inventem dois preços para a mesma cesta em meses diferentes. Com dez fichas, o que ficou de fora?"
+  ],
+  "Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.": [
+    "Organizar pagamentos de títulos públicos",
+    "Regras de remuneração e datas determinam quando os valores são pagos.",
+    "Desenhem um título com pagamento único e outro com parcelas. Quais datas mudam?"
+  ],
+  "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.": [
+    "Relacionar frações, decimais e porcentagens",
+    "A mesma parte de um todo pode ser escrita de jeitos diferentes.",
+    "Pintem um quarto de uma folha. Como escrever essa parte com vírgula e em porcentagem?"
+  ],
+  "Relacionar o momento da necessidade à possibilidade de acesso.": [
+    "Comparar necessidade e disponibilidade",
+    "O dinheiro precisa estar acessível quando chega a data do gasto.",
+    "Uma viagem começa na sexta e o resgate só chega na segunda. O que faltou considerar?"
+  ],
+  "Relacionar o que já foi guardado ao que falta numa meta visual.": [
+    "Ver quanto falta para uma meta",
+    "Comparar o que já foi guardado com o objetivo revela o restante.",
+    "Desenhem dez espaços e preencham seis. Quantos ainda faltam?"
+  ],
+  "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.": [
+    "Relacionar meta, depósitos e prazo",
+    "O valor inicial e os depósitos ajudam a estimar quando uma meta será atingida.",
+    "Comecem com quatro fichas e acrescentem duas por semana. Quando chegarão a doze?"
+  ],
+  "Relacionar, com consulta, um título à instituição que recebeu o empréstimo.": [
+    "Descobrir quem recebe o empréstimo",
+    "O emissor assume a obrigação de pagamento de um título de dívida.",
+    "Façam cartões de banco, empresa e governo. Com qual emissor cada exemplo combina?"
+  ],
+  "Replanejar uma meta, comparar a contribuição com o saldo e reconhecer o custo de mudar uma decisão.": [
+    "Replanejar uma meta",
+    "Mudanças no prazo ou no valor reservado podem exigir novos combinados.",
+    "Simulem uma meta para quatro semanas. E se uma semana passar sem depósito?"
+  ],
+  "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.": [
+    "Combinar estratégias financeiras",
+    "Algumas decisões exigem considerar ao mesmo tempo preços, orçamento e prazo.",
+    "Planejem um passeio fictício com três opções de transporte. Qual cabe no valor e no horário?"
+  ],
+  "Rever o orçamento do passeio quando o preço muda.": [
+    "Rever o custo de um passeio",
+    "Um preço novo muda a parte do orçamento que sobra para outras escolhas.",
+    "Aumentem em duas fichas o ingresso de um passeio inventado. O que precisaria ser revisto?"
+  ],
+  "Separar convite, explicação e evidência de aprendizagem.": [
+    "Explicar o próprio raciocínio",
+    "Contar como se chegou à resposta mostra quais decisões foram tomadas.",
+    "Depois de uma escolha na lojinha, perguntem o que foi comparado primeiro."
+  ],
+  "Separar juros e amortização e comparar o plano de amortização fixa com o de parcela fixa.": [
+    "Separar juros e amortização",
+    "Uma parte da parcela paga juros e outra pode reduzir o saldo devedor.",
+    "Dividam uma parcela de 100 em 30 de juros e o restante de amortização. Quanto a dívida diminui?"
+  ],
+  "Somar depósitos que crescem sempre o mesmo valor, como numa progressão aritmética.": [
+    "Somar depósitos que crescem regularmente",
+    "Quando cada depósito aumenta pelo mesmo valor, a sequência ajuda a prever o total.",
+    "Somem depósitos de duas, quatro e seis fichas. Como prever o quarto?"
+  ],
+  "Transformar o erro em informação sobre o próximo estudo.": [
+    "Usar o erro para planejar a revisão",
+    "Localizar a primeira etapa que mudou o resultado ajuda a escolher o que rever.",
+    "Inventem um troco errado. Em que passo a conta deixou de bater?"
+  ],
+  "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.": [
+    "Comparar emprestar e participar de um negócio",
+    "Receber uma dívida e dividir os resultados de uma empresa envolvem direitos distintos.",
+    "Imaginem um mês sem lucro. O que muda para um sócio e para um credor?"
+  ],
+  "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.": [
+    "Escolher entre dois usos do dinheiro",
+    "Uma ficha já usada deixa de estar disponível para outro objetivo.",
+    "Distribuam cinco fichas entre dois potes. Como aumentar um sem criar fichas?"
+  ],
+  "Uma taxa maior não resolve uma data de acesso incompatível.": [
+    "Verificar o prazo antes da taxa",
+    "Uma taxa maior pode estar associada a uma data de acesso mais distante.",
+    "Comparem dois resgates para uma compra amanhã. Algum fica disponível tarde demais?"
+  ],
+  "Usar a tabela do imposto de renda por prazo e comparar o que sobra do ganho em cada data de resgate.": [
+    "Ler uma tabela de imposto por prazo",
+    "A faixa do prazo pode mudar a taxa aplicada ao rendimento.",
+    "Usem uma tabela inventada com dois prazos e o mesmo ganho. Quanto sobra em cada caso?"
+  ],
+  "Usar categorias de erro e rubricas para decidir retomadas.": [
+    "Identificar o tipo de erro",
+    "Distinguir leitura, escolha da operação e cálculo ajuda a orientar a próxima prática.",
+    "Comparem uma conta certa para a pergunta errada e uma soma incorreta. O que rever em cada uma?"
+  ],
+  "Usar domínio como meta de treino sem prometer medalha.": [
+    "Definir uma meta de treino",
+    "Explicar uma estratégia em problemas novos é uma meta que se pode acompanhar.",
+    "Escolham uma ideia para explicar de dois jeitos. Que exemplo novo ajudaria a conferir?"
+  ],
+  "Usar o logaritmo para descobrir em quantos meses um valor chega à meta.": [
+    "Estimar tempo de crescimento com logaritmos",
+    "O logaritmo permite descobrir quantos períodos de crescimento composto levam a uma meta.",
+    "Usem uma calculadora para estimar quando um saldo que cresce 5% por período dobra. Confiram por multiplicações."
+  ],
+  "Usar o peso de cada grupo para interpretar a alta de preços de uma cesta.": [
+    "Entender o peso de cada preço na cesta",
+    "Itens que ocupam uma parcela maior do orçamento têm mais influência no custo total.",
+    "Criem uma cesta com quatro pães e uma fruta. Qual aumento de um real pesa mais no total?"
+  ],
+  "Usar situações fictícias sem transferir responsabilidades adultas.": [
+    "Aprender com histórias fictícias",
+    "Personagens permitem discutir escolhas sem colocar decisões financeiras reais nas mãos da criança.",
+    "Inventem um passeio de bonecos. Como eles poderiam planejar o lanche?"
+  ],
+  "Variar linguagem e apoio preservando a relação financeira.": [
+    "Explicar valores de mais de uma maneira",
+    "Mudar a forma de apresentar a conta pode revelar a mesma relação.",
+    "Mostrem uma troca de cinco por duas e três fichas. Como contar essa história sem números escritos?"
+  ],
+  "educacao-financeira-ma01": [
+    "Organizar o dinheiro no dia a dia",
+    "Preços, gastos e prazos ajudam a entender o que cabe no valor disponível.",
+    "Simulem um dia de passeio com 20 fichas para lanche e transporte. Quanto sobra depois da volta?"
+  ],
+  "educacao-financeira-ma02": [
+    "Relacionar metas, poupança e investimentos",
+    "O prazo de uma meta, o acesso ao dinheiro e os riscos fazem parte da comparação entre opções.",
+    "Inventem uma meta para daqui a dois meses. O que acontece se o dinheiro só puder ser retirado em seis meses?"
+  ],
+  "educacao-financeira-ma03": [
+    "Entender ações, fundos e a bolsa",
+    "Uma ação representa uma parte de uma empresa. Um fundo reúne recursos para investir numa carteira de ativos.",
+    "Desenhem uma empresa e uma cesta de empresas. Se o valor de uma delas cair, como isso pode afetar a cesta?"
+  ],
+  "ef-desafio": [
+    "Rever escolhas financeiras",
+    "Se uma condição muda, a decisão anterior pode precisar de ajustes.",
+    "Troquem o preço de um item da lojinha. A escolha ainda cabe no combinado?"
+  ],
+  "ef-escolher": [
+    "Comparar opções antes de escolher",
+    "A criança considera o que pode gastar e o que importa naquele momento.",
+    "Com dez reais de brincadeira, ofereça duas opções de lanche. Quanto sobraria em cada escolha?"
+  ],
+  "ef-guardar": [
+    "Guardar para uma meta",
+    "Pequenas quantidades guardadas em momentos diferentes se somam.",
+    "Desenhem um cofrinho com oito espaços. Quantas rodadas de duas fichas vão preenchê-lo?"
+  ],
+  "ef-pagar": [
+    "Pagar e conferir valores",
+    "Conferir o preço, o pagamento e o troco ajuda a entender a troca.",
+    "Paguem uma compra de quatro com dez fichas. Quanto deve voltar?"
+  ],
+  "ef-planejar": [
+    "Planejar o uso do dinheiro",
+    "Separar valores antes da compra ajuda a lembrar de cada objetivo.",
+    "Reservem fichas para transporte e lanche. O que ainda dá para escolher?"
+  ],
+  "ma-tempo-dinheiro": [
+    "Relacionar tempo e dinheiro",
+    "O momento de receber e o de gastar influenciam o saldo disponível.",
+    "Marquem uma entrada e uma despesa no calendário. E se a despesa vier primeiro?"
+  ]
+}

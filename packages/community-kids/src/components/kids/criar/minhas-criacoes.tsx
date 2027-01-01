@@ -2,6 +2,7 @@
 
 import {
   Botao,
+  BotaoDeAbertura,
   Filtro,
   Grade,
   Ladrilho,
@@ -71,7 +72,11 @@ export function FaltouUmaParte({
       <Nota icone={Cloud} cor="amarelo" tingida ouvir={[children]}>
         <span className="flex flex-wrap items-center justify-between gap-3">
           {children}
-          <Botao papel="denovo" onClick={tentarDeNovo ?? (() => router.refresh())}>
+          <Botao
+            papel="denovo"
+            como={BotaoDeAbertura}
+            onAbrir={tentarDeNovo ?? (() => router.refresh())}
+          >
             Tentar de novo
           </Botao>
         </span>
@@ -117,7 +122,13 @@ export function VerMais({
 }) {
   return (
     <div className="flex justify-center">
-      <Botao papel="outro" icone={ChevronDown} ocupado={ocupado} onClick={onClick}>
+      <Botao
+        papel="outro"
+        icone={ChevronDown}
+        ocupado={ocupado}
+        como={BotaoDeAbertura}
+        onAbrir={onClick}
+      >
         {children}
       </Botao>
     </div>

@@ -31,7 +31,7 @@ async function api(req, url, send) {
   disco = JSON.parse(
     (req.headers['content-type'] === 'application/gzip' ? gunzipSync(corpo) : corpo).toString(),
   )
-  revisao = '"' + crypto.randomUUID() + '"'
+  revisao = `"${crypto.randomUUID()}"`
   if (perderResposta) {
     perderResposta = false
     return send({}, 503)
@@ -61,12 +61,21 @@ await runKidsComponentBrowser(
       celular = await novaPagina()
     async function entrar(p, width, height) {
       await p.setViewportSize({ width, height })
-      await p.goto(origin + '/?faixa=realizador', { timeout: 45000 })
+      await p.goto(`${origin}/?faixa=realizador`, { timeout: 45000 })
       await abrir(p, 'Arquivos')
       await sincronizado(p)
     }
     await entrar(desktop, 1440, 900)
     await abrir(desktop, 'Texto')
+    // A seta recolhe a seleção antes que o navegador informe selectionchange.
+    await campo(desktop).fill('Meu título')
+    for (const tecla of ['Control+a', 'Control+b', 'ArrowRight', 'Enter'])
+      await desktop.keyboard.press(tecla)
+    await desktop.keyboard.type('Segundo parágrafo')
+    assert.deepEqual(await campo(desktop).locator('p').allTextContents(), [
+      'Meu título',
+      'Segundo parágrafo',
+    ])
     await campo(desktop).fill('Primeira edição')
     await botao(desktop, 'Salvar').click()
     await janela(desktop)
@@ -82,8 +91,8 @@ await runKidsComponentBrowser(
     await entrar(tablet, 834, 1112)
     await entrar(celular, 390, 844)
     for (const p of [tablet, celular]) {
-      await botao(p, 'Abrir').click()
-      assert.equal(await campo(p).inputValue(), 'Primeira edição')
+      await p.locator('article .kz-suite-fileOpen').first().click()
+      assert.equal(await campo(p).innerText(), 'Primeira edição')
     }
     await tablet.context().setOffline(true)
     await campo(tablet).fill('Texto do tablet')
@@ -118,7 +127,11 @@ await runKidsComponentBrowser(
       .getByText(/cópia em conflito/)
       .first()
       .waitFor()
-    await botao(celular.locator('article').filter({ hasText: 'Texto do celular' }), 'Abrir').click()
+    await celular
+      .locator('article')
+      .filter({ hasText: 'Texto do celular' })
+      .locator('.kz-suite-fileOpen')
+      .click()
     await campo(celular).fill('Fechei a página')
     await celular.goto('about:blank')
     for (let i = 0; i < 60 && !disco.arquivos.some((f) => f.dados.texto === 'Fechei a página'); i++)
@@ -182,7 +195,7 @@ await runKidsComponentBrowser(
       'realizador',
     ]) {
       faixaAtiva = faixa
-      await migracao.goto(origin + '/?faixa=' + faixa)
+      await migracao.goto(`${origin}/?faixa=${faixa}`)
       await abrir(migracao, 'Arquivos')
       await sincronizado(migracao)
       assert.equal(await migracao.locator('article').count(), esperados.length)

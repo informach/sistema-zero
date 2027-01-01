@@ -73,3 +73,51 @@ for (const id of [4, 21]) {
     }
   })
 }
+
+import { corridaDaOficina } from '../src/aventura/oficinas/corrida'
+import { ponto } from '../src/aventura/oficinas/pista'
+
+for (const id of [4, 21]) {
+  test('queda, retomada e seis pousos completam a pista ' + id + ' uma única vez', () => {
+    const a = criar(id)
+    if (a.id !== 4 && a.id !== 21) throw Error('pista')
+    const land = () => 0
+    let voltas = 0,
+      reposicoes = 0
+    const pista = corridaDaOficina({
+      atual: () => a,
+      land,
+      pagina: (id) => ({ id }),
+      prepararPisos() {},
+      place() {
+        reposicoes++
+      },
+      guiar() {},
+      exibirCircuito() {},
+      parar() {
+        voltas++
+      },
+      desenhar() {},
+    })
+    pista.iniciar('andar')
+    expect(a.passo).toBe(0)
+    pista.simular({ x: 0, y: 0, z: -2000 }, 1 / 60, true)
+    expect(reposicoes).toBe(2)
+    expect(a.passo).toBe(0)
+    for (let j = 1; j <= 6; j++) {
+      const alvo = ponto(land, a, j)
+      pista.simular(alvo, 1 / 60, false)
+      expect(a.passo).toBe(j - 1)
+      pista.simular(alvo, 1 / 60, true)
+    }
+    expect(a.passo).toBe(-1)
+    pista.simular(ponto(land, a, 6), 1 / 60, true)
+    expect(voltas).toBe(1)
+    expect(a.visitas).toBe(1)
+    expect(a.recorde).toBeUndefined()
+    pista.iniciar('andar')
+    expect(pista.acao('fimPista')).toBeTrue()
+    expect(a.passo).toBe(-1)
+    expect(a.visitas).toBe(1)
+  })
+}

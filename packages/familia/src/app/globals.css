@@ -1137,6 +1137,16 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
   --snes-y: var(--pen-alerta);
 }
 
+.sz-modal .sz-celebration-return {
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: none;
+}
+.sz-modal .sz-celebration-return:hover {
+  color: var(--link-hover);
+  text-decoration: none;
+}
+
 /* ============================================================================
    A PELE DA COMUNIDADE ADULTA (direção de arte de 18/10/2026)
 

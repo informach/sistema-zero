@@ -337,8 +337,11 @@ function CascaDoPixel({
     const altura = desenho?.height ?? 0
     function caber(): void {
       if (!folha || !largura || !altura) return
-      const w = folha.clientWidth - 32
-      const h = folha.clientHeight - 32
+      // A folga em volta da folha é a do CSS: na aula, com pouco espaço, ela é menor.
+      const palco = folha.querySelector('.pin-stage > div')
+      const folga = 2 * ((palco && Number.parseFloat(getComputedStyle(palco).paddingLeft)) || 16)
+      const w = folha.clientWidth - folga
+      const h = folha.clientHeight - folga
       if (w <= 0 || h <= 0) return
       const cabem = ZOOM_LEVELS.filter((nivel) => largura * nivel <= w && altura * nivel <= h)
       session.getState().setZoom(cabem.length ? Math.max(...cabem) : Math.min(...ZOOM_LEVELS))

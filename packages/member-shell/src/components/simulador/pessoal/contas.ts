@@ -41,6 +41,8 @@ export function calcular(texto: string, ler?: (celula: string) => number) {
     if (!aceita(')')) falha()
     if (t === 'SE' && valores.length === 3) return valores[0] ? valores[1]! : valores[2]!
     const soma = valores.reduce((s, x) => s + x, 0)
+    if (t === 'MÍNIMO' || t === 'MINIMO') return Math.min(...valores)
+    if (t === 'MÁXIMO' || t === 'MAXIMO') return Math.max(...valores)
     if (t === 'SOMA') return soma
     if (t === 'MEDIA' || t === 'MÉDIA') return soma / valores.length
     return falha()
@@ -95,13 +97,13 @@ export function avaliar(grade: string[][]): Resultado[][] {
     if (caminho.has(id)) throw Error('Referência circular')
     if (caminho.size > 50) throw Error('Muitas referências')
     const valor = grade[Number(id.slice(1))]?.[id.charCodeAt(0) - 65]?.trim()
-    if (!valor || Number(id.slice(1)) === 0) throw Error('Confira ' + id)
+    if (!valor || Number(id.slice(1)) === 0) throw Error(`Confira ${id}`)
     caminho.add(id)
     try {
       const x = valor.startsWith('=')
         ? calcular(valor.slice(1), ler)
         : Number(valor.replace(',', '.'))
-      if (!Number.isFinite(x)) throw Error('Valor inválido em ' + id)
+      if (!Number.isFinite(x)) throw Error(`Valor inválido em ${id}`)
       cache.set(id, x)
       return x
     } finally {
@@ -169,8 +171,8 @@ export function csv(grade: string[][]) {
       .map((l) =>
         l
           .map(({ texto, valor }) => {
-            const seguro = valor === undefined && /^\s*[=+@-]/.test(texto) ? "'" + texto : texto
-            return '"' + seguro.replaceAll('"', '""') + '"'
+            const seguro = valor === undefined && /^\s*[=+@-]/.test(texto) ? `'${texto}` : texto
+            return `"${seguro.replaceAll('"', '""')}"`
           })
           .join(';'),
       )

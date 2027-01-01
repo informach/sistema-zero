@@ -20,6 +20,7 @@ import type { ActivityCatalogueReader } from '../../domain/ports/activity-catalo
 import { qualifyCataloguePage } from './catalogue-page'
 
 export type GuardianCoverageSource = {
+  forLibraryPage?(): Pick<GuardianCoverageSource, 'coverage'>
   /**
    * `detail.viaDigitalCatalog` pede, no coberto, se a assinatura (catálogo digital) cobre. Fonte
    * que não sabe (fakes, versão anterior) só não manda: a biblioteca sai sem `access`.
@@ -129,9 +130,10 @@ export async function guardianCataloguePage(
     return { kind: 'activities', libraryId, ...(access ? { access } : {}), page: activities }
   }
   const libraries = await deps.catalogue.libraries(current, page)
+  const coverage = deps.coverage.forLibraryPage?.() ?? deps.coverage
   const allowed = await qualifyCataloguePage(libraries.items, async (library) => {
     const { covered, access } = await guardianLibraryAccess(
-      deps.coverage,
+      coverage,
       current.actor,
       profileIds,
       library.libraryId,

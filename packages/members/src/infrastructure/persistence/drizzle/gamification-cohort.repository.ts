@@ -26,17 +26,28 @@ export class DrizzleGamificationCohortRepository implements GamificationCohortRe
     window: CurrentCohortWindow,
     work: (tx: CohortReadTransaction, beforeSql: () => Promise<void>) => Promise<T>,
     write = false,
+    scope?: CohortScope,
   ) {
     window.assertCurrent()
     try {
       const result = await this.db.transaction(
         async (tx) => {
+          // O SET LOCAL vale até o fim desta transação. Na leitura da liga
+          // podemos usar um prazo menor e reaproveitá-lo nas consultas curtas.
+          // remainingMs revalida a identidade e o prazo antes de CADA consulta.
+          const ligaKids = !write && scope?.kind === 'league' && scope.audience === 'kids'
+          let configurado = Infinity
           const beforeSql = async () => {
             const remaining = window.remainingMs
+            if (ligaKids && configurado <= remaining) return
+            const timeout = ligaKids
+              ? Math.min(remaining, Math.max(500, Math.floor(remaining * 0.65)))
+              : remaining
             await tx.execute(
-              sql`select set_config('statement_timeout',${`${remaining}ms`},true),set_config('lock_timeout',${`${remaining}ms`},true)`,
+              sql`select set_config('statement_timeout',${`${timeout}ms`},true),set_config('lock_timeout',${`${timeout}ms`},true)`,
             )
             window.assertCurrent()
+            configurado = timeout
           }
           const value = await work(tx, beforeSql)
           window.assertCurrent()
@@ -59,8 +70,11 @@ export class DrizzleGamificationCohortRepository implements GamificationCohortRe
     const scope = CohortScopeSchema.parse(input)
     if (scope.audience !== (window.viewer.identity.kind === 'adult_account' ? 'adult' : 'kids'))
       return window.fail()
-    return this.run(window, (tx, beforeSql) =>
-      captureGamificationCohortOn(tx, scope, window, this.origins, beforeSql),
+    return this.run(
+      window,
+      (tx, beforeSql) => captureGamificationCohortOn(tx, scope, window, this.origins, beforeSql),
+      false,
+      scope,
     )
   }
   readQualified(evidence: CurrentCohortEvidence) {

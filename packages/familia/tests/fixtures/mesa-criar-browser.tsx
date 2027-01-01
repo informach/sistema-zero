@@ -18,6 +18,7 @@ import type {
 import { hrefCriacao } from '../../src/lib/criar'
 import { FALHOU, lido, type Read } from '../../src/lib/home-data'
 import type { TemaDoMesRead } from '../../src/lib/tema-do-mes'
+import { acervo } from './ideias'
 
 /**
  * Criar e o Tema do mês da Mesa da família (lote 5) com os componentes reais e a moldura, como o
@@ -174,6 +175,7 @@ function criar(): CriarDados {
   const fechado = variacao === 'fechado'
   const pinta: Read<ResumoDaFerramenta> = lido({
     total: 24,
+    proxima: { cursor: 'dois', epoch: null },
     mais: true,
     itens: [
       item('pinta', 1, 'Coruja da floresta', atras(4, 10, 12)),
@@ -184,6 +186,7 @@ function criar(): CriarDados {
     ],
   })
   return {
+    viewerId: MARIANA,
     acesso: fechado
       ? {
           ...ABERTAS,
@@ -331,7 +334,7 @@ function tema(): TemaDoMesRead {
 function Tela() {
   if (pathname === '/comunidade/tema-do-mes')
     return <TemaDoMesView tema={tema()} viewerId={MARIANA} />
-  return <CriarView dados={criar()} agora={AGORA.toISOString()} />
+  return <CriarView dados={{ ...criar(), acervo }} agora={AGORA.toISOString()} />
 }
 
 function Fixture() {

@@ -1,3 +1,5 @@
+import { agendaDeEnvio } from '../src/sistemas/salvamento/agenda'
+import { fechamentosPorPerfil } from '../src/sistemas/salvamento/fechamentos'
 import 'fake-indexeddb/auto'
 import { expect, test } from 'bun:test'
 import {
@@ -321,4 +323,162 @@ test('resposta perdida e alteração posterior são recuperadas sem exigir reabr
   expect(f.situacoes).not.toContain('conflito')
   expect(p.guardado().salvamento?.inventario).toEqual({ milho: 1 })
   await f.f.parar()
+})
+
+test('PUT tardio não limpa o diário nem publica estado após a saída, mesmo sem suporte a abortar', async () => {
+  const perfil = 'kids:' + crypto.randomUUID()
+  const entrou = sinal(),
+    retornar = sinal()
+  const plataforma = criarPlataformaFalsa({ persistir: false })
+  const primeira = await fila(await abrir(perfil), {
+    async buscar(path, opts) {
+      const resposta = await plataforma.servico.buscar(path, opts)
+      entrou.liberar()
+      await retornar.promessa
+      return resposta
+    },
+  })
+  const s = inicial()
+  primeira.f.guardar(s)
+  const voo = primeira.f.salvarAgora()
+  await entrou.promessa
+  const fim = primeira.f.parar()
+  await Promise.all([fim, voo])
+  expect(primeira.situacoes).toEqual([])
+  const banco = await abrir(perfil)
+  expect((await banco.ler())?.enviado).toEqual(s)
+  const nova = await fila(banco, plataforma.servico, plataforma.guardado())
+  try {
+    retornar.liberar()
+    await nova.f.salvarAgora()
+    expect(plataforma.guardado().revisao).toBe(1)
+    expect(await banco.ler()).toBeNull()
+    expect(primeira.situacoes).toEqual([])
+  } finally {
+    await nova.f.parar()
+  }
+})
+
+test('a conferência de operações aguarda o PUT ativo antes de consultar a revisão', async () => {
+  const plataforma = criarPlataformaFalsa({ persistir: false })
+  const entrou = sinal(),
+    retornar = sinal()
+  const chamadas: string[] = []
+  const sessao = await fila(await abrir('kids:' + crypto.randomUUID()), {
+    async buscar(path, opts) {
+      chamadas.push((opts?.metodo ?? 'GET') + ' ' + path)
+      if (opts?.metodo === 'PUT') {
+        entrou.liberar()
+        await retornar.promessa
+      }
+      return plataforma.servico.buscar(path, opts)
+    },
+  })
+  sessao.f.guardar(inicial())
+  const voo = sessao.f.salvarAgora()
+  await entrou.promessa
+  const conferir = sessao.f.retomarOperacoes()
+  await Promise.resolve()
+  const durante = chamadas.slice()
+  retornar.liberar()
+  await Promise.all([voo, conferir])
+  await sessao.f.parar()
+  expect(durante).toEqual(['PUT /salvamento'])
+  expect(chamadas[1]).toBe('GET /insumos/pendente')
+})
+
+test('reabrir durante a escrita final espera o diário e a trava apenas desse perfil', async () => {
+  const pendentes = fechamentosPorPerfil()
+  const perfil = 'kids:' + crypto.randomUUID()
+  const pausa = sinal(),
+    iniciou = sinal()
+  const banco = await abrir(perfil)
+  const plataforma = criarPlataformaFalsa({ persistir: false })
+  let liberou = false
+  const primeira = await fila(
+    {
+      ...banco,
+      async gravar(dado) {
+        iniciou.liberar()
+        await pausa.promessa
+        await banco.gravar(dado)
+      },
+      fechar() {
+        banco.fechar()
+        liberou = true
+      },
+    },
+    plataforma.servico,
+  )
+  primeira.f.guardar(inicial())
+  await iniciou.promessa
+  pendentes.registrar(perfil, primeira.f.parar(), (erro) => {
+    throw erro
+  })
+  let entrou = false
+  const nova = pendentes.aguardar(perfil).then(async () => {
+    entrou = true
+    expect(liberou).toBeTrue()
+    return fila(await abrir(perfil), plataforma.servico)
+  })
+  await pendentes.aguardar('adulto:' + perfil.slice(5))
+  expect(entrou).toBeFalse()
+  pausa.liberar()
+  const segunda = await nova
+  expect(segunda.adotados.at(-1)?.salvamento).toEqual(inicial())
+  await segunda.f.parar()
+})
+
+test('a confirmação antiga não substitui a base de uma revisão mais recente', async () => {
+  const estado = inicial()
+  const atual = { revisao: 3, atualizadoEm: estado.criadoEm, salvamento: estado }
+  const antiga = { ...atual, revisao: 2 }
+  const sessao = await fila(
+    await abrir(crypto.randomUUID()),
+    {
+      buscar: async (caminho) => ({
+        status: 200,
+        corpo: caminho === '/salvamento' ? antiga : { versao: 1, pedido: null },
+      }),
+    },
+    atual,
+  )
+  await expect(sessao.f.retomarOperacoes()).rejects.toThrow('anterior')
+  expect(sessao.adotados).toHaveLength(0)
+  expect(JSON.parse(sessao.f.copiaLocal()).base.revisao).toBe(3)
+  await sessao.f.parar()
+})
+
+test('um disparo cancelado já na fila do navegador não antecipa o próximo envio', () => {
+  const timers: (() => void)[] = []
+  let envios = 0
+  const agenda = agendaDeEnvio(
+    () => {
+      envios++
+    },
+    50,
+    (fn) => timers.push(fn),
+    () => {},
+  )
+  agenda.armar()
+  agenda.cancelar()
+  agenda.armar()
+  agenda.armar()
+  expect(timers).toHaveLength(2)
+  timers[0]!()
+  expect(envios).toBe(0)
+  timers[1]!()
+  expect(envios).toBe(1)
+})
+
+test('a reabertura não fica bloqueada se a plataforma falhar ao registrar um erro de fechamento', async () => {
+  const pendentes = fechamentosPorPerfil()
+  const falha = Error('falha de escrita')
+  const erros: unknown[] = []
+  pendentes.registrar('kids:1', Promise.reject(falha), (e) => {
+    erros.push(e)
+    throw Error('telemetria indisponível')
+  })
+  await pendentes.aguardar('kids:1')
+  expect(erros).toEqual([falha])
 })

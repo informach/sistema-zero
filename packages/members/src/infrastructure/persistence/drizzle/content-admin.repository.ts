@@ -4,6 +4,7 @@ import {
   LIVE_COHORT_ELIGIBLE_KEY,
   recordedCourseLiveCohortEligible,
 } from '@sistemazero/core/course/modality'
+import { remapTools } from '@sistemazero/core/course-tools'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
   isPdfAttachment,
@@ -62,6 +63,7 @@ import type {
 import type { StudioAuthoringPolicy } from '../../../domain/studio/authoring-policy'
 import type { StudioChainCandidate } from '../../../domain/studio/chain-environment'
 import { listArtSlotBlocks } from './art-slots.repository'
+import { grantPastCompletions } from './course-tool-grants'
 import type { Database } from './db'
 import { withEditorialPublicationInTransaction } from './editorial-publication-transaction'
 import { lessonContentAvailable } from './lesson-availability'
@@ -109,6 +111,7 @@ const toCourse = (r: CourseRow): Course => ({
   status: r.status,
   audience: r.audience,
   sequentialLock: r.sequentialLock,
+  courseTools: r.courseTools,
   videoBeforeActivity: r.videoBeforeActivity,
   workloadHours: r.workloadHours,
   modality: r.modality,
@@ -358,6 +361,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       // Idem: o service normaliza; `?? true` cobre chamada direta (padrão LIGADO).
       sequentialLock: fields.sequentialLock ?? true,
       // Idem: `?? false` cobre chamada direta (padrão DESLIGADO).
+      courseTools: fields.courseTools,
       videoBeforeActivity: fields.videoBeforeActivity ?? false,
       workloadHours: fields.workloadHours ?? DEFAULT_WORKLOAD_HOURS,
       // Idem: o service normaliza; `?? 'iniciante'` cobre chamada direta.
@@ -439,6 +443,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         status: 'draft' as const,
         audience: overrides.audience,
         sequentialLock: src.sequentialLock,
+        courseTools: null as typeof src.courseTools,
         videoBeforeActivity: src.videoBeforeActivity,
         workloadHours: src.workloadHours,
         level: src.level,
@@ -489,6 +494,10 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       const blockIdMap = new Map(srcBlocks.map((block) => [block.id, randomUUID()]))
       const moduleIdMap = new Map(srcModules.map((m) => [m.id, randomUUID()]))
       const lessonIdMap = new Map(srcLessons.map((l) => [l.id, randomUUID()]))
+      if (src.courseTools) {
+        row.courseTools = remapTools(src.courseTools, (id) => lessonIdMap.get(id))
+        await tx.update(courses).set({ courseTools: row.courseTools }).where(eq(courses.id, row.id))
+      }
       const structures =
         lessonIds.length > 0
           ? await tx
@@ -662,6 +671,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
             modality: courses.modality,
             slug: courses.slug,
             origin: courses.origin,
+            courseTools: courses.courseTools,
             metadata: courses.metadata,
           })
           .from(courses)
@@ -726,6 +736,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
                 status: course.status,
                 audience: course.audience,
                 sequentialLock: course.sequentialLock,
+                courseTools: course.courseTools,
                 videoBeforeActivity: course.videoBeforeActivity,
                 workloadHours: course.workloadHours,
                 level: course.level,
@@ -755,6 +766,14 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
               })
               .where(and(eq(courses.id, course.id), eq(courses.version, expectedVersion)))
               .returning({ id: courses.id })
+            if (updated.length && course.courseTools?.enabled.length)
+              await grantPastCompletions(
+                tx,
+                course.id,
+                previous?.courseTools,
+                course.courseTools,
+                course.updatedAt,
+              )
             if (updated.length && previous?.slug !== course.slug) {
               const courseLessons = await tx
                 .select({ id: lessons.id })

@@ -5,6 +5,7 @@ import {
   Balao,
   Bolinhas,
   Botao,
+  BotaoDeAbertura,
   Cartao,
   Grade,
   Ladrilho,
@@ -250,7 +251,12 @@ function UmPassoPorVez({
         acoes={
           <>
             <AbrirAFerramenta ferramenta={ferramenta} />
-            <Botao papel="outro" icone={RotateCcw} onClick={() => setIndice(0)}>
+            <Botao
+              papel="outro"
+              icone={RotateCcw}
+              como={BotaoDeAbertura}
+              onAbrir={() => setIndice(0)}
+            >
               Ver de novo
             </Botao>
             {ferramenta?.abre ? null : (
@@ -286,11 +292,23 @@ function UmPassoPorVez({
       ) : null}
       <div className="kz-acoes">
         {indice > 0 ? (
-          <Botao papel="outro" icone={ArrowLeft} grande onClick={() => setIndice(indice - 1)}>
+          <Botao
+            papel="outro"
+            icone={ArrowLeft}
+            grande
+            como={BotaoDeAbertura}
+            onAbrir={() => setIndice(indice - 1)}
+          >
             Voltar
           </Botao>
         ) : null}
-        <Botao papel="seguir" icone={Play} grande onClick={() => setIndice(indice + 1)}>
+        <Botao
+          papel="seguir"
+          icone={Play}
+          grande
+          como={BotaoDeAbertura}
+          onAbrir={() => setIndice(indice + 1)}
+        >
           Próximo
         </Botao>
       </div>

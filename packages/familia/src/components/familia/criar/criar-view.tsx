@@ -1,199 +1,276 @@
-import { Laptop, Lock, Sparkles } from 'lucide-react'
-import Link from 'next/link'
-import type { ReactNode } from 'react'
-import { PageBand, PageBody } from '@/components/community/page'
-import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import {
-  COM_CRIACOES,
-  type CriarDados,
-  FERRAMENTA,
-  ferramentasQueFalharam,
-  juntarRecentes,
-  novaCriacao,
-  soComAssinatura,
-} from '@/lib/criar'
+  ChevronRight,
+  Info,
+  Laptop,
+  LibraryBig,
+  Lightbulb,
+  NotebookPen,
+  Sparkles,
+  Users,
+} from 'lucide-react'
+import Link from 'next/link'
+import { type ReactNode, Suspense, use } from 'react'
+import { PageBody } from '@/components/community/page'
+import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
+import { COM_CRIACOES, type CriarDados, ferramentasQueFalharam, soComAssinatura } from '@/lib/criar'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { Ferramentas } from './ferramentas'
 import { Ideias } from './ideias'
+import { Janela } from './janela'
 import { MeusExperimentos } from './meus-experimentos'
 import { MuralDaFamilia } from './mural-da-familia'
 import { Recentes } from './recentes'
 
+const classe =
+  'sz-card flex min-h-20 min-w-0 items-center gap-3 p-4 text-left hover:border-(--link)'
+function Atalho({ titulo, texto, icone }: { titulo: string; texto: string; icone: ReactNode }) {
+  return (
+    <>
+      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-(--parte-suave) text-(--parte)">
+        {icone}
+      </span>
+      <span className="flex-1">
+        <span className="block font-black">{titulo}</span>
+        <span className="block text-[0.86rem] text-muted-foreground">{texto}</span>
+      </span>
+      <ChevronRight aria-hidden className="shrink-0 text-muted-foreground" size={18} />
+    </>
+  )
+}
+type Acervo = CriarDados['acervo']
+function ComAcervo({
+  leitura,
+  inicial,
+  children,
+}: {
+  leitura?: Promise<Acervo>
+  inicial: Acervo
+  children: (itens: Acervo) => ReactNode
+}) {
+  return children(leitura ? use(leitura) : inicial)
+}
+
+function Cabecalho({ avulso, disponivel }: { avulso: boolean; disponivel: boolean }) {
+  return (
+    <header className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1">
+      <div className="sz-kicker flex items-center gap-2 text-(--parte-criar)">
+        <Sparkles size={18} aria-hidden /> Criar
+      </div>
+      {disponivel ? (
+        <a
+          className="sz-btn-outline inline-flex min-h-11 items-center gap-2 text-[0.87rem] sm:row-span-2 sm:self-end"
+          href="#ideias"
+        >
+          <Lightbulb size={18} aria-hidden />
+          Quero uma ideia
+        </a>
+      ) : null}
+      <h1 className="text-[1.55rem] font-black leading-tight tracking-tight max-sm:col-span-2 sm:text-[2rem]">
+        {avulso && disponivel ? 'Que tal experimentar uma ideia?' : 'O que você quer criar hoje?'}
+      </h1>
+    </header>
+  )
+}
 export function CriarView({
   dados,
   agora,
+  leituraDoAcervo,
   children,
 }: {
   dados: CriarDados
+  leituraDoAcervo?: Promise<Acervo>
   agora: string
   children?: ReactNode
 }) {
   const now = new Date(agora)
-  const itens = juntarRecentes(dados.resumos)
-  const ultimo = itens.find((item) => dados.acesso[item.ferramenta].kind === 'aberta')
-  const abertas = novaCriacao(dados.acesso) !== null
-  const porPlano = soComAssinatura(dados.acesso)
-  const falharam = ferramentasQueFalharam(dados.resumos).map((ferramenta) => ferramenta.key)
-  const falhaGeral = dados.acessoFalhou && falharam.length === COM_CRIACOES.length
+  const avulso = soComAssinatura(dados.acesso)
+  const falhaGeral =
+    dados.acessoFalhou && ferramentasQueFalharam(dados.resumos).length === COM_CRIACOES.length
   const comCriancas = dados.experimentos?.state === 'ok'
-  const ideiasPrimeiro =
-    falhaGeral || Boolean(dados.ideia) || (!ultimo && !dados.acessoFalhou && !dados.somenteLeitura)
-  const ideias = (
-    <Ideias
-      key={dados.ideia ?? 'inicial'}
-      acesso={dados.acesso}
-      cursos={dados.cursos}
-      inicial={dados.ideia}
-      comCriancas={comCriancas}
-    />
-  )
-  const recentes =
-    !falhaGeral && (itens.length || falharam.length) ? (
-      <Recentes itens={itens} acesso={dados.acesso} falharam={falharam} agora={agora} />
-    ) : null
   const mural =
     dados.mural &&
     (!falhaGeral || dados.mural.state === 'ok') &&
     (dados.mural.state !== 'ok' || dados.mural.value.length > 0 || comCriancas)
-  const lead = dados.somenteLeitura
-    ? 'Você está em modo de consulta. A edição fica disponível na conta da pessoa.'
-    : falhaGeral
-      ? 'Escolha uma ideia para experimentar com papel e lápis.'
-      : dados.acessoFalhou
-        ? 'Confira seus projetos e tente consultar o acesso novamente.'
-        : porPlano
-          ? 'Faça uma música no Sonora, treine no Meu Computador ou experimente uma ideia com papel e lápis.'
-          : dados.ideia
-            ? 'Escolha como colocar a ideia em prática. Você pode trocar de proposta quando quiser.'
-            : ultimo
-              ? `Seu último projeto no ${FERRAMENTA[ultimo.ferramenta].nome} foi “${ultimo.nome}”.`
-              : comCriancas
-                ? 'Crie algo seu ou convide a família para inventar e testar uma ideia com você.'
-                : 'Tire uma ideia do papel, ilustre uma rotina ou invente um jogo. Escolha por onde começar.'
-  return (
-    <>
-      <PageBand
-        tone="criar"
-        icon={Sparkles}
-        kicker="Suas ferramentas de criação"
-        title="Criar"
-        lead={<span className="[overflow-wrap:anywhere]">{lead}</span>}
-        compact
-        actions={
-          <>
-            {ultimo && !dados.ideia ? (
-              <Link href={ultimo.href} prefetch={false} className="sz-btn min-h-11">
-                Continuar no {FERRAMENTA[ultimo.ferramenta].nome}
-              </Link>
-            ) : null}
-            {abertas ? (
-              <a
-                href="#ferramentas"
-                className={ultimo || dados.ideia ? 'sz-btn-outline min-h-11' : 'sz-btn min-h-11'}
-              >
-                Ver ferramentas
-              </a>
-            ) : null}
-            {porPlano ? (
-              <Link href={FAMILIA_ROUTES.aprender} prefetch={false} className="sz-btn min-h-11">
-                Voltar a Aprender
-              </Link>
-            ) : null}
-            {ultimo && !dados.ideia ? (
-              <a href="#ideias" className="sz-btn-quiet min-h-11">
-                Explorar ideias
-              </a>
-            ) : null}
-          </>
-        }
-      />
-      <PageBody className="gap-6 pt-6">
-        {falhaGeral ? (
-          <FalhaParcial texto="Não foi possível carregar seus projetos e confirmar o acesso às ferramentas.">
-            Você ainda pode explorar as ideias e ampliar os exemplos.
-          </FalhaParcial>
-        ) : dados.acessoFalhou ? (
-          <FalhaParcial parte="o acesso às ferramentas" />
-        ) : null}
-        {ideiasPrimeiro ? ideias : recentes}
-        <section aria-labelledby="ferramentas" className="flex flex-col gap-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 id="ferramentas" className="sz-h2 scroll-mt-5">
-              Ferramentas
-            </h2>
-            <span className="flex items-center gap-2 text-[0.85rem] text-muted-foreground">
-              <Laptop aria-hidden className="size-5 shrink-0" />
-              Para desenhar, modelar e montar jogos, use o computador.
-            </span>
-          </div>
-          <Ferramentas
+  const ideias = (
+    <Suspense
+      fallback={
+        <p role="status" className="sz-card p-5">
+          Buscando ideias…
+        </p>
+      }
+    >
+      <ComAcervo leitura={leituraDoAcervo} inicial={dados.acervo}>
+        {(itens) => (
+          <Ideias
+            key={dados.ideia ?? 'inicial'}
             acesso={dados.acesso}
-            resumos={dados.resumos}
-            now={now}
-            somenteLeitura={dados.somenteLeitura}
-            porPlano={porPlano}
-            falhaGeral={falhaGeral}
+            cursos={dados.cursos}
+            inicial={dados.ideia}
+            acervo={itens}
+            comCriancas={comCriancas}
+            avulso={avulso}
           />
-        </section>
-        {porPlano ? (
-          <section className="sz-cartao-parte sz-parte-criar flex flex-col items-start gap-3 p-5 md:flex-row md:items-center md:gap-5">
-            <Lock aria-hidden className="size-6 shrink-0 text-(--parte)" />
-            <div className="flex-1">
-              <h2 className="sz-h3">Quer criar com essas ferramentas?</h2>
-              <p className="mt-1 text-[0.9rem]">
-                A assinatura abre o Pensa, o Pinta, o Molda e o Estúdio, todos os cursos do Família
-                e a comunidade. Você pode começar sem cadastrar uma criança.
-              </p>
-            </div>
-            <Link href={FAMILIA_ROUTES.pacote} className="sz-btn-outline min-h-11" prefetch={false}>
+        )}
+      </ComAcervo>
+    </Suspense>
+  )
+  const local = dados.resumos.sonora.state === 'ok' && dados.resumos.sonora.value.soNoAparelho
+  return (
+    <PageBody className="@container/criar gap-5 pt-4 sm:gap-6 sm:pt-6 [overflow-wrap:anywhere]">
+      <Suspense fallback={<Cabecalho avulso={avulso} disponivel={false} />}>
+        <ComAcervo leitura={leituraDoAcervo} inicial={dados.acervo}>
+          {(itens) => <Cabecalho avulso={avulso} disponivel={Boolean(itens?.length)} />}
+        </ComAcervo>
+      </Suspense>
+      {dados.somenteLeitura ? (
+        <p>Você está em modo de consulta. A edição fica disponível na conta da pessoa.</p>
+      ) : falhaGeral ? (
+        <FalhaParcial texto="Não foi possível carregar seus projetos e confirmar o acesso às ferramentas.">
+          Você ainda pode explorar os exemplos.
+        </FalhaParcial>
+      ) : dados.acessoFalhou ? (
+        <FalhaParcial parte="o acesso às ferramentas" />
+      ) : null}
+      {dados.ideia ? ideias : null}
+      <section
+        id="ferramentas"
+        aria-label="Ferramentas"
+        className="flex scroll-mt-24 flex-col gap-3"
+      >
+        {avulso ? <p>Você já pode usar estas ferramentas com sua conta.</p> : null}
+        <Ferramentas dados={dados} now={now} grupo={avulso ? 'livres' : 'todas'} />
+        <p className="flex items-center gap-2 text-[0.85rem] text-muted-foreground">
+          {avulso ? (
+            <>
+              <Info size={18} aria-hidden className="shrink-0" />
+              {local
+                ? 'Neste acesso, as músicas novas e os arquivos ficam só neste aparelho.'
+                : 'Os arquivos do Meu Computador ficam neste aparelho.'}
+            </>
+          ) : (
+            <>
+              <Laptop size={18} aria-hidden className="shrink-0" />
+              Use o computador para desenhar, modelar e criar jogos.
+            </>
+          )}
+        </p>
+      </section>
+      {!falhaGeral && !dados.somenteLeitura ? (
+        <Recentes
+          key={dados.viewerId}
+          dados={{ acesso: dados.acesso, resumos: dados.resumos, viewerId: dados.viewerId }}
+          agora={agora}
+        />
+      ) : null}
+      {!dados.ideia ? ideias : null}
+      {avulso ? (
+        <section className="sz-cartao-parte sz-parte-criar flex flex-wrap items-center gap-4 p-5">
+          <div className="min-w-0 flex-1 basis-80">
+            <h2 className="sz-h3">Quer transformar a ideia em um desenho ou jogo?</h2>
+            <p className="mt-2 text-[0.94rem]">
+              A assinatura inclui Pensa, Pinta, Molda e Estúdio. Você pode criar por conta própria,
+              mesmo sem cadastrar uma criança.
+            </p>
+          </div>
+          <Janela
+            imediata
+            titulo="Ferramentas da assinatura"
+            ampla
+            classe="sz-btn-outline min-h-11"
+            botao="Conhecer as ferramentas"
+          >
+            <p className="mb-4">Escolha uma ferramenta para ver como ela funciona.</p>
+            <Ferramentas dados={dados} now={now} grupo="assinatura" />
+            <Link prefetch={false} href={FAMILIA_ROUTES.pacote} className="sz-btn mt-4 min-h-11">
               Conhecer a assinatura
             </Link>
-          </section>
-        ) : null}
-        {dados.muralDoCurso ? (
-          <p className="sz-card p-4">
-            Seu curso inclui acesso ao Mural.{' '}
+          </Janela>
+        </section>
+      ) : null}
+      <section aria-labelledby="pratica" className="flex flex-col gap-3">
+        <h2 id="pratica" className="sz-h2">
+          Da aula para a prática
+        </h2>
+        <div className="grid gap-3 @[36rem]/criar:grid-cols-[repeat(auto-fit,minmax(min(18rem,100%),1fr))]">
+          <Link
+            href={`${FAMILIA_ROUTES.percurso}#percurso-onde-parei`}
+            prefetch={false}
+            className={`${classe} sz-parte-aprender`}
+          >
+            <Atalho
+              titulo="Minhas anotações"
+              texto="Retome uma ideia que você guardou nas aulas."
+              icone={<NotebookPen aria-hidden />}
+            />
+          </Link>
+          {dados.experimentos && (!falhaGeral || comCriancas) ? (
+            <Janela
+              imediata
+              titulo="Atividades das bibliotecas"
+              classe={`${classe} sz-parte-familia`}
+              botao={
+                <Atalho
+                  titulo="Meus experimentos"
+                  texto={
+                    dados.experimentos.state !== 'ok'
+                      ? 'Não deu para ler agora.'
+                      : dados.experimentos.value.length
+                        ? 'Volte às atividades que você testou como adulto.'
+                        : 'Teste uma atividade antes de sugerir à criança.'
+                  }
+                  icone={<LibraryBig aria-hidden />}
+                />
+              }
+            >
+              <MeusExperimentos experimentos={dados.experimentos} now={now} />
+            </Janela>
+          ) : null}
+          {mural && dados.mural ? (
+            <Janela
+              imediata
+              ampla
+              titulo="Jogos publicados"
+              classe={`${classe} sz-parte-comunidade`}
+              botao={
+                <Atalho
+                  titulo="Mural da família"
+                  texto={
+                    dados.mural.state === 'classificacao'
+                      ? 'Precisamos confirmar a autoria.'
+                      : dados.mural.state === 'ok'
+                        ? 'Jogue o que sua família compartilhou.'
+                        : 'Não deu para ler agora.'
+                  }
+                  icone={<Users aria-hidden />}
+                />
+              }
+            >
+              <MuralDaFamilia jogos={dados.mural} comCriancas={comCriancas} />
+            </Janela>
+          ) : null}
+        </div>
+        <div className="flex flex-wrap gap-x-5">
+          {dados.muralDoCurso ? (
             <Link
               href={FAMILIA_ROUTES.mural}
               prefetch={false}
-              className="sz-link inline-block py-3"
+              className="sz-link inline-flex min-h-11 items-center"
             >
               Abrir o Mural do meu curso
             </Link>
-          </p>
-        ) : null}
-        {ideiasPrimeiro ? recentes : ideias}
-        <div className="grid items-start gap-5 md:grid-cols-[repeat(auto-fit,minmax(min(20rem,100%),1fr))]">
-          {dados.experimentos && (!falhaGeral || dados.experimentos.state === 'ok') ? (
-            <MeusExperimentos experimentos={dados.experimentos} now={now} />
           ) : null}
-          <section className="sz-cartao-parte sz-parte-aprender flex flex-col items-start gap-2 p-5">
-            <h2 className="sz-h3 text-(--parte)">Guarde uma ideia para depois</h2>
-            <p className="text-[0.9rem]">
-              Na aula, use “Leve uma ideia para casa”. Em Seu percurso, você pode reler o que anotou
-              e marcar o que já experimentou.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Link
-                href={`${FAMILIA_ROUTES.percurso}#percurso-onde-parei`}
-                className="sz-btn-outline min-h-11"
-                prefetch={false}
-              >
-                Ver minhas anotações
-              </Link>
-              {dados.trilha ? (
-                <Link href={dados.trilha.href} prefetch={false} className="sz-btn-quiet min-h-11">
-                  Trilha Criação de Jogos
-                </Link>
-              ) : null}
-            </div>
-          </section>
+          {dados.trilha ? (
+            <Link
+              href={dados.trilha.href}
+              prefetch={false}
+              className="sz-link inline-flex min-h-11 items-center"
+            >
+              Trilha Criação de Jogos
+            </Link>
+          ) : null}
         </div>
-        {mural && dados.mural ? (
-          <MuralDaFamilia jogos={dados.mural} comCriancas={comCriancas} />
-        ) : null}
-        {children}
-      </PageBody>
-    </>
+      </section>
+      {children}
+    </PageBody>
   )
 }

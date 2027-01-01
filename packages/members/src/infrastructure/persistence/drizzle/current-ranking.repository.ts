@@ -128,6 +128,7 @@ export class DrizzleCurrentRankingRepository
           action(tx, await this.roster(tx, evidence, ages, facts, beforeSql), beforeSql),
         ),
       write,
+      evidence.capture.scope,
     )
   }
   private async scores(

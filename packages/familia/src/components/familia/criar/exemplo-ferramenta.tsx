@@ -1,7 +1,4 @@
-'use client'
-import { Maximize2, X } from 'lucide-react'
-import { useRef } from 'react'
-import { FERRAMENTA, type FerramentaDeCriar } from '@/lib/criar'
+import type { FerramentaDeCriar } from '@/lib/criar'
 
 const exemplos: Record<FerramentaDeCriar, readonly [arquivo: string, descricao: string]> = {
   pensa: ['825a73660197a65d', 'Um plano para organizar personagens, desafios e regras.'],
@@ -15,43 +12,15 @@ const exemplos: Record<FerramentaDeCriar, readonly [arquivo: string, descricao: 
   ],
 }
 export function ExemploFerramenta({ tipo }: { tipo: FerramentaDeCriar }) {
-  const dialog = useRef<HTMLDialogElement>(null)
   const [arquivo, descricao] = exemplos[tipo]
-  const src = `/criar/${arquivo}.webp`
-  const nome = FERRAMENTA[tipo].nome
   return (
-    <>
-      <button
-        type="button"
-        aria-label={`Ampliar exemplo do ${nome}`}
-        aria-haspopup="dialog"
-        className="relative w-full cursor-zoom-in overflow-hidden rounded-xl border border-border"
-        onClick={() => dialog.current?.showModal()}
-      >
-        <img src={src} className="aspect-video w-full object-contain" alt="" />
-        <span className="absolute right-1 bottom-1 grid size-8 place-items-center rounded-lg bg-card shadow">
-          <Maximize2 className="size-4" aria-hidden />
-        </span>
-      </button>
-      <dialog
-        ref={dialog}
-        aria-label={`Exemplo do ${nome}`}
-        className="m-auto max-h-[96dvh] w-[min(94vw,75rem)] rounded-2xl bg-card p-4 text-foreground backdrop:bg-black/60"
-      >
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <b>{nome}</b>
-          <button
-            className="sz-btn-outline min-h-11"
-            type="button"
-            onClick={() => dialog.current?.close()}
-          >
-            <X aria-hidden />
-            Fechar
-          </button>
-        </div>
-        <img src={src} className="max-h-[70dvh] w-full object-contain" alt={descricao} />
-        <p className="mt-2 text-[0.9rem]">{descricao}</p>
-      </dialog>
-    </>
+    <img
+      loading="lazy"
+      src={`/criar/${arquivo}.webp`}
+      width={1440}
+      height={820}
+      className="max-h-[55dvh] w-full rounded-xl border border-border object-contain"
+      alt={descricao}
+    />
   )
 }

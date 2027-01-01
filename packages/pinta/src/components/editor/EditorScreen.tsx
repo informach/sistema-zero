@@ -1249,7 +1249,12 @@ export function EditorScreen({
       ) : (
         // O editor original no Kids: a moldura e a barra das outras telas em volta dos painéis dele.
         <LinhaDoTrabalho.Provider value={setLinha}>
-          <TelaDaFerramenta nome={faixaAsset.name} className="pin-original" barra={barraOriginal}>
+          <TelaDaFerramenta
+            nome={faixaAsset.name}
+            className="pin-original"
+            medeAltura
+            barra={barraOriginal}
+          >
             {corpoOriginal}
           </TelaDaFerramenta>
         </LinhaDoTrabalho.Provider>

@@ -49,6 +49,7 @@ export function RodadaDaOficina({
   imagens: ZappyDaBarraca
   onEscolher: (valor: string) => void
 }) {
+  const imagem = resultado === 'certa' ? imagens.celebrating : imagens.happy
   const tarefa = praticaDaOficina(faixa, dia)
   if (tarefa)
     return (
@@ -56,7 +57,8 @@ export function RodadaDaOficina({
         <Pratica
           key={dia}
           t={tarefa}
-          pequeno={faixa === 'faisca'}
+          faixa={faixa}
+          imagem={imagem}
           valor={valor}
           ajuda={ajuda}
           parada={parada}
@@ -69,7 +71,6 @@ export function RodadaDaOficina({
   const usadas = lidas ? valor : inicioDaOficina(faixa, dia)
   const escolhas = lidas ?? lerEscolhas(faixa, dia, usadas)
   const rever = resultado === 'quase' ? conferirOficina(faixa, dia, usadas).rever : null
-  const imagem = resultado === 'certa' ? imagens.celebrating : imagens.happy
   const quadro: PropsDoQuadro = {
     dia,
     onEscolher,

@@ -359,11 +359,12 @@ describe('player da atividade', () => {
       await waitFor(() => expect(screen.queryByText(/jogo Regra/) !== null).toBe(true))
       monotonic.at += 10_500
       tick()
+      expect(items()).toEqual([])
+      Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' })
+      fireEvent(document, new Event('visibilitychange'))
       expect(items()).toEqual([
         { kind: 'time', stepId: PLAYER_IDS.play, seconds: 10, afterCompletion: false },
       ])
-      Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' })
-      fireEvent(document, new Event('visibilitychange'))
       const hiddenCount = items().length
       monotonic.at += 30_000
       tick()
@@ -384,11 +385,19 @@ describe('player da atividade', () => {
             .reduce((sum, item) => sum + (item.kind === 'time' ? item.seconds : 0), 0),
         ).toBe(12),
       )
-      monotonic.at += 10_000
-      tick()
-      expect(items().filter((item) => item.afterCompletion)).toEqual([
-        { kind: 'time', stepId: PLAYER_IDS.play, seconds: 10, afterCompletion: true },
-      ])
+      for (let i = 1; i <= 3; i++) {
+        monotonic.at += 10_000
+        tick()
+        expect(items().filter((item) => item.afterCompletion)).toHaveLength(i === 3 ? 3 : 0)
+      }
+      expect(items().filter((item) => item.afterCompletion)).toEqual(
+        Array(3).fill({
+          kind: 'time',
+          stepId: PLAYER_IDS.play,
+          seconds: 10,
+          afterCompletion: true,
+        }),
+      )
     } finally {
       view.unmount()
       if (visibility) Object.defineProperty(document, 'visibilityState', visibility)
@@ -495,6 +504,107 @@ describe('BFFs do player', () => {
       },
     }
   }
+
+  const inicio = {
+    operationId: ID,
+    revisionId: PLAYER_IDS.revision,
+    variantId: PLAYER_IDS.variant,
+    origin: { kind: 'family_library', libraryLicenseId: PLAYER_IDS.license },
+  }
+  const abrir = (body: unknown, signal?: AbortSignal) =>
+    new Request('http://kids.test/api/bibliotecas/tentativas', {
+      method: 'POST',
+      body: JSON.stringify(body),
+      signal,
+    })
+
+  test('na retomada, consulta a mesma partida uma vez após 503 e respeita a nova decisão', async () => {
+    for (const final of [200, 403, 503]) {
+      const calls: string[] = []
+      const view = playerView()
+      const routes = createActivityPlayerRoutes({
+        session: sessionOf(student),
+        storage: memoryStorage().storage,
+        gateway: async (path, options) => {
+          calls.push(`${options.method} ${path}`)
+          const status = calls.length === 1 ? 503 : final
+          return {
+            status,
+            body: status === 200 ? view : { error: { code: 'ERROR', message: 'Falhou' } },
+          }
+        },
+      })
+      const url = `http://kids.test/api/bibliotecas/tentativas/${ID}`
+      const res = await routes.attempt.GET(new Request(url), params({ attemptId: ID }))
+      expect(res.status).toBe(final)
+      expect(calls).toEqual(Array(2).fill(`GET /members/activity-attempts/${ID}`))
+      if (final === 200) expect(await res.json()).toEqual(view)
+    }
+  })
+
+  test('recupera o início da biblioteca após um 503 com a mesma operação e o tempo restante', async () => {
+    const calls: unknown[] = []
+    const budgets: number[] = []
+    const view = playerView()
+    const routes = createActivityPlayerRoutes({
+      storage: memoryStorage().storage,
+      session: sessionOf(student),
+      gateway: async (path, options) => {
+        calls.push([path, options.method, options.body])
+        budgets.push(options.timeoutMs)
+        return calls.length === 1 ? { status: 503, body: null } : { status: 200, body: view }
+      },
+    })
+    const response = await routes.attempts.POST(abrir(inicio))
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual(view)
+    const req = ['/members/activity-attempts', 'POST', inicio]
+    expect(calls).toEqual([req, req])
+    expect(budgets[1]!).toBeLessThan(budgets[0]!)
+    expect(budgets[1]!).toBeGreaterThan(0)
+  })
+
+  test('respeita recusa, espera do servidor, corpo inválido, origem e limite de uma repetição', async () => {
+    for (const [body, status, retryAfter, max, final] of [
+      [inicio, 403, undefined, 1, 403],
+      [inicio, 429, undefined, 1, 429],
+      [inicio, 503, '5', 1, 503],
+      [{ ...inicio, operationId: undefined }, 503, undefined, 1, 503],
+      [{ ...inicio, origin: { kind: 'assignment', recipientId: ID } }, 503, undefined, 1, 503],
+      [inicio, 503, undefined, 2, 503],
+      [inicio, 503, undefined, 2, 403],
+    ] as const) {
+      let calls = 0
+      const routes = createActivityPlayerRoutes({
+        session: sessionOf(student),
+        storage: memoryStorage().storage,
+        gateway: async () => ({
+          status: ++calls === 1 ? status : final,
+          retryAfter,
+          body: { error: { code: 'ERROR', message: 'Falhou' } },
+        }),
+      })
+      const res = await routes.attempts.POST(abrir(body))
+      expect(res.status).toBe(final)
+      expect(calls).toBe(max)
+    }
+  })
+
+  test('interrompe o início se a criança sair da atividade', async () => {
+    const ac = new AbortController()
+    let calls = 0
+    const routes = createActivityPlayerRoutes({
+      session: sessionOf(student),
+      storage: memoryStorage().storage,
+      gateway: async () => {
+        calls++
+        ac.abort()
+        return { status: 503, body: null }
+      },
+    })
+    await expect(routes.attempts.POST(abrir(inicio, ac.signal))).rejects.toThrow()
+    expect(calls).toBe(1)
+  })
 
   test('só a sessão de estudo; suporte só lê; o responsável não pede pela criança', async () => {
     const { storage } = memoryStorage()

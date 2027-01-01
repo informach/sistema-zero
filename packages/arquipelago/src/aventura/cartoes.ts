@@ -2,7 +2,7 @@ import * as T from 'three'
 import { desenho, emblemas, type Plano, percurso, rotaRio, sequencia, tem, valor } from './autoria'
 import type { Pagina } from './contratos'
 import { locais } from './expedicoes'
-import { pincel2D } from './recursos/canvas'
+import { pincel2D, texturaDeCor } from './recursos/canvas'
 import retratos from './retratos.json'
 
 // Apenas o projeto viaja com o perfil. A mesma ilustração é refeita no álbum e nas paredes.
@@ -243,8 +243,7 @@ export function moldura(grupo: T.Object3D, x: number, y: number, z: number, w: n
   const tela = document.createElement('canvas')
   tela.width = 400
   tela.height = 220
-  const mapa = new T.CanvasTexture(tela)
-  mapa.colorSpace = T.SRGBColorSpace
+  const mapa = texturaDeCor(tela)
   const quadro = new T.Mesh(
     new T.PlaneGeometry(w, w * 0.55),
     new T.MeshBasicMaterial({ map: mapa }),

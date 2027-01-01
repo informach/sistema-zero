@@ -1,0 +1,707 @@
+{
+  "EF01CO01": [
+    "Separar objetos por características",
+    "Um mesmo objeto pode fazer parte de grupos diferentes conforme a regra.",
+    "Separem meias por cor e depois por tamanho. Quais mudaram de grupo?"
+  ],
+  "EF01CO02": [
+    "Seguir instruções em ordem",
+    "Cada etapa de uma tarefa prepara a próxima.",
+    "Combinem três movimentos e troquem os papéis. Qual movimento vem depois de bater palmas?"
+  ],
+  "EF01CO03": [
+    "Criar e reorganizar uma sequência de passos",
+    "Organizar instruções para chegar a um resultado é criar um algoritmo. Trocar a ordem pode mudar o resultado.",
+    "Peça que a criança explique como arrumar a mochila e siga os passos que ela escolher. E se a gente fechar a mochila antes de guardar o caderno?"
+  ],
+  "EF01CO04": [
+    "Guardar e transmitir uma informação",
+    "Um recado pode ser falado, desenhado ou escrito para ser lembrado depois.",
+    "Desenhem um lembrete de regar uma planta. Como outra pessoa entenderia o recado?"
+  ],
+  "EF01CO05": [
+    "Representar mensagens com sinais",
+    "Um desenho, um som ou um gesto pode representar uma ideia quando todos conhecem o combinado.",
+    "Inventem dois sinais para começar e parar uma brincadeira. Como mostrar isso no papel?"
+  ],
+  "EF01CO06": [
+    "Escolher uma ferramenta digital",
+    "Cada aparelho ajuda a realizar algumas tarefas melhor que outras.",
+    "Para lembrar de um compromisso, vocês usariam uma câmera ou um alarme? Por quê?"
+  ],
+  "EF01CO07": [
+    "Proteger informações pessoais",
+    "Algumas informações devem ficar entre a criança e pessoas de confiança.",
+    "Imaginem que um desconhecido pediu o endereço num jogo. A quem vocês pediriam ajuda?"
+  ],
+  "EF02CO01": [
+    "Criar modelos de objetos",
+    "Um modelo mostra as características que importam para reconhecer ou usar um objeto.",
+    "Desenhem a mesma cadeira de dois jeitos. O que precisa aparecer nos dois desenhos?"
+  ],
+  "EF02CO02": [
+    "Repetir instruções um número de vezes",
+    "Um bloco de ações pode ser repetido sem escrever cada passo de novo.",
+    "Batam uma palma e deem dois passos. Como pedir três rodadas com uma só frase?"
+  ],
+  "EF02CO03": [
+    "Reconhecer funções das máquinas",
+    "Cada máquina entende um conjunto próprio de comandos.",
+    "Comparem os botões da TV e do ventilador. Qual comando serve para os dois?"
+  ],
+  "EF02CO04": [
+    "Distinguir peças e programas",
+    "As peças são a parte física do aparelho. Os programas dão instruções a essas peças.",
+    "Ao desenhar na tela, o que é parte do aparelho e o que é parte do aplicativo?"
+  ],
+  "EF02CO05": [
+    "Relacionar tecnologias e usos",
+    "Uma tarefa pode ser realizada com diferentes recursos digitais.",
+    "Para ensinar uma dança, vocês escolheriam áudio, foto ou vídeo? O que cada um mostra?"
+  ],
+  "EF02CO06": [
+    "Cuidar dos aparelhos e das contas",
+    "Pequenos cuidados evitam danos e ajudam a proteger a privacidade.",
+    "Finjam que terminaram de usar um tablet compartilhado. O que é preciso fechar antes de devolver?"
+  ],
+  "EF03CO01": [
+    "Verificar se uma frase é verdadeira",
+    "É possível testar uma afirmação e observar como a palavra “não” muda seu sentido.",
+    "Escolham um objeto na mesa e descrevam sua cor. O que acontece quando vocês negam a frase?"
+  ],
+  "EF03CO02": [
+    "Repetir até uma condição acontecer",
+    "Uma repetição pode terminar quando um objetivo é atingido, mesmo sem saber o número de passos.",
+    "Guardem uma peça por vez até a caixa ficar cheia. Qual é o sinal para parar?"
+  ],
+  "EF03CO03": [
+    "Dividir uma tarefa em partes",
+    "Resolver partes menores ajuda a organizar um problema maior.",
+    "Planejem juntos um piquenique. O que pode ser preparado separadamente?"
+  ],
+  "EF03CO04": [
+    "Dar sentido aos dados",
+    "Um valor ganha significado quando sabemos o que representa.",
+    "Escrevam 12 em um papel. Que informação falta para saber se é uma hora, uma idade ou um preço?"
+  ],
+  "EF03CO05": [
+    "Organizar dados por formato",
+    "Datas, textos e quantidades precisam de formatos adequados para que possam ser lidos.",
+    "Façam uma ficha de um livro com título, data e páginas. Qual campo aceita palavras?"
+  ],
+  "EF03CO06": [
+    "Identificar entradas e saídas",
+    "O computador recebe comandos e devolve resultados por diferentes dispositivos.",
+    "Digitem uma letra e observem a tela. Por onde entrou o comando e onde apareceu a resposta?"
+  ],
+  "EF03CO07": [
+    "Pesquisar com palavras-chave",
+    "As palavras escolhidas ajudam a encontrar informações relevantes em uma busca.",
+    "Planejem duas buscas sobre aves da região. Qual delas traria resultados mais específicos?"
+  ],
+  "EF03CO08": [
+    "Escolher recursos para resolver tarefas",
+    "Uma ferramenta é útil quando combina com o que queremos investigar ou criar.",
+    "Para registrar o crescimento de uma planta, como vocês usariam uma câmera e uma tabela?"
+  ],
+  "EF03CO09": [
+    "Pensar antes de compartilhar",
+    "Depois que uma mensagem é enviada, outras pessoas podem copiá-la ou repassá-la.",
+    "Inventem uma foto de passeio em família. Quem precisaria concordar antes da publicação?"
+  ],
+  "EF04CO01": [
+    "Localizar dados em linhas e colunas",
+    "Uma matriz organiza posições com duas referências, como linha e coluna.",
+    "Desenhem uma grade e escondam uma estrela. Quais duas pistas localizam a estrela?"
+  ],
+  "EF04CO02": [
+    "Organizar informações em fichas",
+    "Campos com nomes fixos permitem comparar características de vários objetos.",
+    "Criem fichas para dois brinquedos. Quais campos ajudam a encontrar cada um?"
+  ],
+  "EF04CO03": [
+    "Combinar repetições",
+    "Uma tarefa pode repetir uma ação dentro de outra repetição.",
+    "Montem três fileiras com quatro peças cada. O que se repete em cada fileira e no conjunto?"
+  ],
+  "EF04CO04": [
+    "Representar dados para guardar e enviar",
+    "Quem guarda e quem lê uma mensagem precisa conhecer a regra usada para representá-la.",
+    "Inventem símbolos para três frutas e escrevam uma lista. O que a outra pessoa precisa para ler?"
+  ],
+  "EF04CO05": [
+    "Codificar imagens e mensagens",
+    "Símbolos simples podem representar cores, letras e outros tipos de informação.",
+    "Pintem uma grade usando 0 para branco e 1 para azul. Alguém consegue refazer o desenho pelos números?"
+  ],
+  "EF04CO06": [
+    "Criar conteúdo digital",
+    "Texto, imagem e som podem se complementar para explicar a mesma ideia.",
+    "Planejem um convite com desenho e áudio. O que cada parte acrescenta?"
+  ],
+  "EF04CO07": [
+    "Respeitar as pessoas ao coletar dados",
+    "Coletar e usar informações envolve pedir autorização e explicar a finalidade.",
+    "Imaginem uma enquete sobre brincadeiras. Como contar o resultado sem revelar nomes?"
+  ],
+  "EF04CO08": [
+    "Conferir a origem de uma informação",
+    "Autoria, data e evidências ajudam a decidir se uma fonte é confiável.",
+    "Comparem duas notícias sobre o mesmo assunto. Quem publicou cada uma e quando?"
+  ],
+  "EF05CO01": [
+    "Organizar e atualizar listas",
+    "Uma lista mantém itens em sequência e pode crescer, diminuir ou mudar de ordem.",
+    "Numerem uma lista de compras e insiram uma fruta no começo. Quais posições mudaram?"
+  ],
+  "EF05CO011": [
+    "Escolher a tecnologia adequada",
+    "A melhor escolha depende da tarefa, das pessoas e dos recursos disponíveis.",
+    "Como vocês explicariam um trajeto a alguém sem internet? Comparem duas opções."
+  ],
+  "EF05CO02": [
+    "Representar conexões em uma rede",
+    "Pontos e ligações formam um grafo que ajuda a visualizar as relações entre lugares ou objetos.",
+    "Desenhem os cômodos como pontos e as portas como linhas. Quais caminhos chegam à cozinha?"
+  ],
+  "EF05CO03": [
+    "Combinar regras com “e”, “ou” e “não”",
+    "Combinar condições muda o conjunto de objetos que atende a uma regra.",
+    "Escolham peças azuis e redondas. O que muda se a regra passar a ser azul ou redonda?"
+  ],
+  "EF05CO04": [
+    "Tomar decisões em uma sequência",
+    "Uma condição permite escolher o próximo passo conforme o que acontece.",
+    "Criem instruções para sair de casa. Que etapa muda se estiver chovendo?"
+  ],
+  "EF05CO05": [
+    "Entender as partes do computador",
+    "Receber, processar, guardar e mostrar informações são funções de componentes diferentes.",
+    "Ao tirar uma foto, o que capta a imagem, onde ela fica e onde vocês a veem?"
+  ],
+  "EF05CO06": [
+    "Escolher onde guardar arquivos",
+    "Arquivos podem ficar no aparelho, em mídias externas ou em serviços remotos.",
+    "Imaginem um álbum de fotos. Qual cópia continuaria disponível se o aparelho quebrasse?"
+  ],
+  "EF05CO07": [
+    "Entender o sistema operacional",
+    "O sistema operacional organiza o uso da memória, dos arquivos e dos aparelhos pelos programas.",
+    "Pensem em dois aplicativos que usam o microfone. Quem controla as permissões?"
+  ],
+  "EF05CO08": [
+    "Distinguir fatos de opiniões",
+    "Uma opinião expressa um ponto de vista. Um fato pode ser conferido com evidências.",
+    "Escrevam uma frase sobre a duração de um filme e outra sobre sua qualidade. Qual pode ser medida?"
+  ],
+  "EF05CO09": [
+    "Respeitar autoria e licenças",
+    "Dar crédito e verificar a permissão de uso fazem parte da criação digital.",
+    "Escolham uma imagem para um cartaz imaginário. Onde vocês procurariam o nome do autor e a licença?"
+  ],
+  "EF05CO10": [
+    "Avaliar mudanças trazidas pela tecnologia",
+    "Novas ferramentas mudam hábitos e podem facilitar algumas tarefas e dificultar outras.",
+    "Comparem mandar uma carta e um áudio. O que muda para quem recebe?"
+  ],
+  "EF06CO01": [
+    "Classificar dados para resolver problemas",
+    "Agrupar informações por tipo permite escolher quais operações fazem sentido.",
+    "Montem uma lista de livros com nome, páginas e disponibilidade. Em qual coluna faz sentido calcular a média?"
+  ],
+  "EF06CO02": [
+    "Programar sequências, decisões e repetições",
+    "Um programa combina comandos em ordem, testes e ações que se repetem.",
+    "Escrevam os passos de uma contagem regressiva. Como avisar quando chegar a zero?"
+  ],
+  "EF06CO03": [
+    "Descrever uma solução com precisão",
+    "Instruções claras podem ser transformadas em comandos que outra pessoa ou máquina consegue executar.",
+    "Descrevam um desenho sem mostrá-lo e comparem as cópias. Qual comando precisa de mais precisão?"
+  ],
+  "EF06CO04": [
+    "Separar e reunir soluções",
+    "A solução de um problema maior pode ser construída por partes que trabalham juntas.",
+    "Dividam a criação de um jogo entre cenário, controles e pontos. Como as partes se comunicam?"
+  ],
+  "EF06CO05": [
+    "Definir entradas e resultados",
+    "Para resolver um problema é preciso saber quais dados estão disponíveis e qual resultado se procura.",
+    "Planejem uma calculadora de tempo de viagem. Que informações ela precisa receber?"
+  ],
+  "EF06CO06": [
+    "Descobrir uma regra que sirva a vários casos",
+    "Comparar exemplos ajuda a separar o que varia do que permanece igual.",
+    "Calculem o preço de três quantidades de um mesmo produto. Qual regra funciona para qualquer quantidade?"
+  ],
+  "EF06CO07": [
+    "Entender o envio de dados",
+    "Uma mensagem pode ser dividida em pacotes que percorrem a rede e são reunidos no destino.",
+    "Cortem um bilhete em trechos numerados e misturem. Como perceber se algum trecho se perdeu?"
+  ],
+  "EF06CO08": [
+    "Guardar e recuperar arquivos",
+    "Pastas, nomes e cópias ajudam a organizar informações e recuperá-las depois.",
+    "Criem no papel uma pasta de receitas. Como achar uma receita antiga sem abrir todas?"
+  ],
+  "EF06CO09": [
+    "Conversar com respeito na internet",
+    "Tom e contexto afetam como uma mensagem escrita é entendida.",
+    "Reescrevam uma discordância de duas maneiras. Qual convida a continuar a conversa?"
+  ],
+  "EF06CO10": [
+    "Analisar o consumo de tecnologia",
+    "A produção e a troca de aparelhos têm efeitos sociais e ambientais.",
+    "Comparem consertar um celular e trocá-lo. Que custos e resíduos entram nessa escolha?"
+  ],
+  "EF07CO01": [
+    "Programar com fichas e sequências",
+    "Um programa pode combinar campos de um registro e percorrer uma coleção em ordem.",
+    "Criem um catálogo de filmes com título e duração. Como listar só os curtos?"
+  ],
+  "EF07CO02": [
+    "Encontrar e corrigir erros",
+    "Comparar o resultado esperado com o obtido ajuda a localizar o primeiro passo incorreto.",
+    "Escrevam uma receita com um passo fora de ordem. Em que momento a falha aparece?"
+  ],
+  "EF07CO03": [
+    "Escolher estruturas para um programa",
+    "A forma de guardar os dados influencia o que é fácil consultar ou modificar.",
+    "Para organizar um campeonato, quando usar uma lista de times e quando usar uma tabela de jogos?"
+  ],
+  "EF07CO04": [
+    "Analisar caminhos em grafos",
+    "Os pontos e as ligações de uma rede mostram quais trajetos são possíveis.",
+    "Desenhem uma rede de seis paradas. Se uma ligação fechar, ainda dá para chegar ao destino?"
+  ],
+  "EF07CO05": [
+    "Reaproveitar partes de uma solução",
+    "Uma sequência que se repete pode virar uma função usada em vários momentos.",
+    "Inventem um jogo com três fases. Qual regra poderia ser escrita uma vez e usada nas três?"
+  ],
+  "EF07CO06": [
+    "Combinar regras de comunicação",
+    "Protocolos definem como enviar, reconhecer e confirmar mensagens.",
+    "Troquem bilhetes numerados e combinem um sinal de recebimento. Como saber se faltou algum?"
+  ],
+  "EF07CO07": [
+    "Reconhecer riscos digitais",
+    "Desconfiar de pedidos inesperados e buscar um canal oficial ajuda a proteger contas.",
+    "Inventem um aviso de prêmio urgente. Como conferir a mensagem sem clicar em nada?"
+  ],
+  "EF07CO08": [
+    "Acolher opiniões diferentes",
+    "Entender o ponto de vista de outra pessoa ajuda a responder com respeito.",
+    "Escolham filmes diferentes e expliquem a preferência um do outro antes de defender a própria."
+  ],
+  "EF07CO09": [
+    "Reconhecer agressões nas redes",
+    "Humilhações repetidas em espaços digitais pedem proteção e apoio de pessoas de confiança.",
+    "Imaginem que um colega foi ridicularizado num grupo. Como apoiá-lo sem espalhar a mensagem?"
+  ],
+  "EF07CO10": [
+    "Descartar eletrônicos com cuidado",
+    "Componentes eletrônicos precisam de destinação adequada para reduzir danos ao ambiente.",
+    "Pesquisem juntos um ponto de coleta local. Que materiais ele recebe?"
+  ],
+  "EF07CO11": [
+    "Documentar um projeto digital",
+    "Registrar decisões e instruções permite que outras pessoas entendam e usem uma criação.",
+    "Escrevam um guia de três passos para um jogo inventado e peçam para alguém testá-lo."
+  ],
+  "EF08CO01": [
+    "Resolver por recursão",
+    "Uma solução recursiva resolve uma versão menor do problema até chegar a um caso simples.",
+    "Imaginem caixas uma dentro da outra. Que instrução se repete e quando ela termina?"
+  ],
+  "EF08CO02": [
+    "Programar com listas que mudam",
+    "Uma lista permite inserir, remover e localizar elementos enquanto o programa funciona.",
+    "Simulem uma fila de músicas. Como mover a última para o começo sem perder as demais?"
+  ],
+  "EF08CO03": [
+    "Buscar e ordenar numa lista",
+    "Há diferentes estratégias para encontrar ou organizar itens, com quantidades diferentes de comparações.",
+    "Procurem uma palavra em cartões misturados e depois em ordem alfabética. O que ficou mais rápido?"
+  ],
+  "EF08CO04": [
+    "Modelar um problema em equipe",
+    "Uma solução compartilhada exige combinar o formato dos dados e o papel de cada parte.",
+    "Planejem um placar em dupla. Como quem registra os pontos passa os dados para quem mostra o total?"
+  ],
+  "EF08CO05": [
+    "Coordenar tarefas simultâneas",
+    "Algumas operações podem ocorrer juntas. Outras precisam aguardar um recurso ou um resultado.",
+    "Planejem preparar dois pratos com um só forno. Quais tarefas podem acontecer ao mesmo tempo?"
+  ],
+  "EF08CO06": [
+    "Entender como a internet conecta redes",
+    "Os dados passam por diferentes equipamentos e redes até chegar ao destino.",
+    "Desenhem um possível trajeto entre o celular e um site. Onde entra o roteador?"
+  ],
+  "EF08CO07": [
+    "Escolher quem pode ver uma publicação",
+    "O alcance de uma postagem depende de permissões e também de quem repassa o conteúdo.",
+    "Planejem um convite privado. Que informações ficariam de fora de uma versão pública?"
+  ],
+  "EF08CO08": [
+    "Reconhecer dados pessoais em cadastros",
+    "Diferenciar dados necessários de pedidos excessivos ajuda a proteger a privacidade.",
+    "Inventem um cadastro para um jogo de palavras. Por que ele precisaria saber a localização?"
+  ],
+  "EF08CO09": [
+    "Interpretar termos de uso",
+    "As regras de um serviço indicam como o conteúdo e os dados podem ser utilizados.",
+    "Leiam um trecho público de uma política. O que ela diz sobre apagar os dados?"
+  ],
+  "EF08CO10": [
+    "Cuidar da privacidade digital",
+    "Permissões e escolhas de compartilhamento influenciam quem pode acessar informações.",
+    "Comparem as permissões necessárias para uma câmera e uma calculadora. O que parece excessivo?"
+  ],
+  "EF08CO11": [
+    "Avaliar qualidade e viés de fontes",
+    "Uma informação pode estar correta e ainda mostrar só uma parte do assunto.",
+    "Comparem duas matérias sobre o mesmo evento. Quem foi ouvido em cada uma?"
+  ],
+  "EF09CO01": [
+    "Organizar dados em árvores e redes",
+    "Árvores mostram hierarquias e grafos representam conexões mais livres.",
+    "Desenhem uma árvore de pastas e uma rede de caminhos. O que cada desenho consegue representar?"
+  ],
+  "EF09CO02": [
+    "Planejar soluções com diferentes estruturas",
+    "Comparar representações ajuda a escolher como programar uma solução para um problema real.",
+    "Para uma biblioteca, comparem organizar por ordem de chegada e por assunto. Como localizar um livro?"
+  ],
+  "EF09CO03": [
+    "Representar mudanças de estado",
+    "Um modelo de estados mostra como cada evento altera o comportamento de um sistema.",
+    "Desenhem os estados de uma porta automática. O que acontece quando alguém se aproxima?"
+  ],
+  "EF09CO04": [
+    "Identificar programas maliciosos",
+    "Entender sinais de risco ajuda a evitar instalações indevidas e a pedir suporte.",
+    "Conversem sobre um alerta inesperado de instalação. Como procurar orientação por um canal confiável?"
+  ],
+  "EF09CO05": [
+    "Entender a proteção de mensagens",
+    "A criptografia ajuda a manter informações privadas durante o envio ou armazenamento.",
+    "Comparem uma carta aberta e um envelope fechado. Que informações ainda aparecem do lado de fora?"
+  ],
+  "EF09CO06": [
+    "Investigar problemas locais com dados",
+    "Dados públicos podem mostrar padrões e orientar perguntas sobre o bairro.",
+    "Usem uma tabela pública de transporte. Que horários poderiam precisar de mais ônibus?"
+  ],
+  "EF09CO07": [
+    "Avaliar impactos de soluções digitais",
+    "Uma tecnologia pode trazer benefícios e também criar novos problemas para a comunidade.",
+    "Debatam um serviço público que só atende por aplicativo. Que alternativa melhoraria o acesso?"
+  ],
+  "EF09CO08": [
+    "Reconhecer desigualdades de acesso",
+    "Conexão, equipamento e acessibilidade mudam as oportunidades de participação.",
+    "Planejem uma atividade em grupo que também funcione com internet limitada."
+  ],
+  "EF09CO09": [
+    "Respeitar direitos sobre imagens e criações",
+    "Usar uma obra e divulgar a imagem de alguém envolvem permissões diferentes.",
+    "Façam uma lista de autorizações para um vídeo com fotos, desenhos e vozes."
+  ],
+  "EF09CO10": [
+    "Checar a credibilidade de uma notícia",
+    "Comparar fonte, evidência e data ajuda a decidir se uma informação merece ser repassada.",
+    "Escolham uma manchete e tentem localizar a publicação original. O contexto mudou?"
+  ],
+  "EF15CO01": [
+    "Escolher como organizar informações",
+    "Listas, tabelas e redes mostram relações diferentes entre os mesmos elementos.",
+    "Desenhem os convidados de uma festa em lista e por mesa. Qual formato ajuda a encontrar um lugar?"
+  ],
+  "EF15CO02": [
+    "Montar e testar instruções",
+    "Simular cada passo permite descobrir o que ficou faltando num plano.",
+    "Criem uma trilha de setas no papel e testem o caminho com uma tampinha."
+  ],
+  "EF15CO03": [
+    "Combinar condições para escolher",
+    "Uma regra pode exigir duas condições, aceitar uma delas ou excluir uma característica.",
+    "Separem roupas com botões ou bolsos. Quais ficariam se a regra pedisse as duas coisas?"
+  ],
+  "EF15CO04": [
+    "Desmontar um problema em tarefas",
+    "Uma tarefa grande fica mais clara quando cada parte tem um objetivo.",
+    "Dividam a preparação de um lanche. O que precisa ficar pronto antes da montagem?"
+  ],
+  "EF15CO05": [
+    "Representar ideias com códigos",
+    "Uma regra de representação permite transformar sinais em mensagens compreensíveis.",
+    "Criem um calendário com símbolos para sol, chuva e vento. Como outra pessoa entenderia as marcas?"
+  ],
+  "EF15CO06": [
+    "Reconhecer componentes digitais",
+    "Algumas peças recebem informações, outras guardam, processam ou mostram resultados.",
+    "Sigam o caminho da voz ao gravar e ouvir um áudio. Quais partes do aparelho entram em ação?"
+  ],
+  "EF15CO07": [
+    "Entender quem organiza o aparelho",
+    "O sistema operacional permite abrir programas e controlar recursos compartilhados.",
+    "Ao trocar de aplicativo, o que continua funcionando em segundo plano?"
+  ],
+  "EF15CO08": [
+    "Pesquisar e criar com tecnologia",
+    "Ferramentas digitais permitem localizar informações e apresentá-las de outras formas.",
+    "Pesquisem um animal e façam uma ficha com as próprias palavras. Como indicar a fonte?"
+  ],
+  "EF15CO09": [
+    "Usar tecnologia com responsabilidade",
+    "Proteger dados e respeitar outras pessoas faz parte de participar de espaços digitais.",
+    "Combinem três cuidados antes de publicar um desenho feito em grupo."
+  ],
+  "EI03CO01": [
+    "Descobrir o que se repete",
+    "Reconhecer um bloco de sons ou gestos ajuda a imaginar o que vem depois.",
+    "Alternem palma e pé. Parem no meio da sequência. Qual é o próximo movimento?"
+  ],
+  "EI03CO02": [
+    "Contar os passos de uma tarefa",
+    "Falar ou desenhar as etapas ajuda a lembrar a ordem de uma rotina.",
+    "Desenhem como lavar as mãos. Em que momento entra o sabonete?"
+  ],
+  "EI03CO03": [
+    "Brincar de seguir comandos",
+    "Cada instrução provoca uma ação que podemos observar.",
+    "Um de vocês faz o papel de robô. Quantos passos faltam para chegar à almofada?"
+  ],
+  "EI03CO04": [
+    "Desenhar um plano de ações",
+    "Um desenho pode guardar a ordem dos passos de uma brincadeira.",
+    "Façam uma pista de setas para levar um brinquedo até sua casinha."
+  ],
+  "EI03CO05": [
+    "Comparar dois jeitos de resolver",
+    "Caminhos diferentes podem levar ao mesmo resultado.",
+    "Inventem dois caminhos até a porta. Qual tem menos curvas?"
+  ],
+  "EI03CO06": [
+    "Decidir entre sim e não",
+    "Uma pergunta com duas respostas possíveis ajuda a escolher a próxima ação.",
+    "Se a peça for amarela, levantem a mão. O que fazer quando for azul?"
+  ],
+  "EI03CO07": [
+    "Reconhecer objetos eletrônicos",
+    "Alguns objetos funcionam com energia elétrica e outros funcionam sem ela.",
+    "Comparem uma escova comum e uma elétrica. O que muda quando a elétrica está desligada?"
+  ],
+  "EI03CO08": [
+    "Descobrir como dar comandos",
+    "Tocar, apertar e falar são formas diferentes de interagir com aparelhos.",
+    "Façam de conta que uma caixa é um rádio. Como indicar onde aumentar o som?"
+  ],
+  "EI03CO09": [
+    "Explorar aparelhos e seus usos",
+    "Um dispositivo pode servir para ouvir, desenhar, conversar ou registrar algo.",
+    "Escolham um aparelho conhecido. De quantas maneiras vocês conseguem usá-lo para contar uma história?"
+  ],
+  "EI03CO10": [
+    "Pedir ajuda ao usar a tela",
+    "Quando algo causa dúvida ou desconforto, a criança pode parar e chamar alguém de confiança.",
+    "Ensaiem o que dizer se aparecer um aviso estranho durante uma brincadeira."
+  ],
+  "EI03CO11": [
+    "Fazer pausas e cuidar do corpo",
+    "Alternar o uso de telas e o movimento ajuda a perceber sinais de cansaço.",
+    "Combinem uma pausa para alongar ou brincar. Como o corpo avisa que precisa descansar?"
+  ],
+  "EM13CO01": [
+    "Reutilizar partes de programas",
+    "Uma função bem definida pode resolver a mesma tarefa em várias partes de um projeto.",
+    "Escolham dois aplicativos com busca. Que parte do funcionamento poderia ser compartilhada?"
+  ],
+  "EM13CO02": [
+    "Refinar um plano de solução",
+    "Uma ideia ampla ganha detalhes até que suas etapas possam ser executadas.",
+    "Comecem com “organizar uma viagem” e detalhem apenas o transporte. O que ainda depende de decisão?"
+  ],
+  "EM13CO03": [
+    "Comparar custos de algoritmos",
+    "Tempo e memória podem crescer de modos diferentes conforme aumenta a quantidade de dados.",
+    "Comparem buscar um contato percorrendo a lista e usando a ordem alfabética. E com dez mil nomes?"
+  ],
+  "EM13CO04": [
+    "Criar programas que geram instruções",
+    "Na metaprogramação, um programa produz ou modifica instruções para outros programas.",
+    "Esbocem uma ferramenta que gera formulários a partir de uma lista de campos. Que instruções ela precisaria criar?"
+  ],
+  "EM13CO05": [
+    "Avaliar limites da automação",
+    "Uma tarefa pode envolver regras automáticas e decisões que dependem de contexto humano.",
+    "Escolham uma tarefa escolar. Que parte um programa consegue conferir e qual exige interpretação?"
+  ],
+  "EM13CO06": [
+    "Comparar a qualidade de aplicativos",
+    "Critérios observáveis ajudam a avaliar desempenho, facilidade de uso e acessibilidade.",
+    "Comparem dois aplicativos de notas. Quantos passos são necessários para encontrar uma anotação?"
+  ],
+  "EM13CO07": [
+    "Entender os serviços de uma rede",
+    "Equipamentos e regras de comunicação cooperam para que uma solicitação chegue ao destino.",
+    "Mapeiem o caminho de uma videochamada. Quais serviços dependem da conexão?"
+  ],
+  "EM13CO08": [
+    "Reavaliar a segurança de novas tecnologias",
+    "Novos recursos podem mudar os dados coletados e os cuidados necessários.",
+    "Debatam um assistente por voz. Como conferir quando escuta e quais registros mantém?"
+  ],
+  "EM13CO09": [
+    "Reconhecer tecnologia no trabalho",
+    "Ferramentas digitais mudam as tarefas e as competências de cada profissão.",
+    "Escolham uma profissão da família. O que mudou com o uso de programas e aplicativos?"
+  ],
+  "EM13CO10": [
+    "Investigar possibilidades e limites da inteligência artificial",
+    "Uma resposta gerada a partir de padrões pode parecer convincente e ainda conter erros.",
+    "Comparem um resumo automático de um texto público com o original. Que informação ficou de fora?"
+  ],
+  "EM13CO11": [
+    "Simular situações com modelos",
+    "Mudar uma hipótese num modelo permite comparar cenários sem confundir previsão com certeza.",
+    "Estimem o tempo de uma fila e depois dobrem o número de atendentes. Que hipótese pode falhar?"
+  ],
+  "EM13CO12": [
+    "Transformar dados em conclusões",
+    "Organizar, conferir e resumir os dados ajuda a responder perguntas com evidências.",
+    "Anotem a duração de alguns trajetos. Que conclusão a pequena amostra permite tirar?"
+  ],
+  "EM13CO13": [
+    "Consultar dados para uma pesquisa",
+    "A maneira de representar e filtrar registros influencia o que conseguimos investigar.",
+    "Usem dados públicos de chuva. Que filtro permitiria comparar o mesmo mês em anos diferentes?"
+  ],
+  "EM13CO14": [
+    "Avaliar evidências digitais",
+    "Conferir método, autoria e possíveis interesses ajuda a avaliar uma afirmação.",
+    "Rastreiem uma estatística de uma notícia até a pesquisa original. Quem participou do estudo?"
+  ],
+  "EM13CO15": [
+    "Melhorar a experiência de quem usa um sistema",
+    "Observar onde uma pessoa hesita ajuda a tornar uma interface mais clara e acessível.",
+    "Desenhem uma tela de agendamento e peçam a alguém que encontre o próximo horário sem explicações."
+  ],
+  "EM13CO16": [
+    "Planejar um robô",
+    "Sensores recebem sinais, regras escolhem ações e componentes executam movimentos.",
+    "Desenhem um robô que evita obstáculos. Como ele percebe que precisa mudar de direção?"
+  ],
+  "EM13CO17": [
+    "Colaborar em ambientes virtuais",
+    "Papéis, permissões e acordos ajudam um grupo a produzir conteúdo com segurança.",
+    "Planejem um mural coletivo. Quem pode ler, editar e moderar as publicações?"
+  ],
+  "EM13CO18": [
+    "Gerenciar um projeto em equipe",
+    "Relacionar etapas, prazos e responsáveis permite acompanhar a execução de um projeto.",
+    "Montem um quadro de tarefas para um evento. Que atraso afetaria outras etapas?"
+  ],
+  "EM13CO19": [
+    "Defender e negociar propostas",
+    "Comparar evidências e ouvir objeções ajuda a ajustar uma proposta ao público.",
+    "Apresentem duas opções para melhorar uma praça. Que argumento poderia aproximar as propostas?"
+  ],
+  "EM13CO20": [
+    "Escolher onde publicar conteúdo",
+    "O público, a confiabilidade do serviço e as opções de acesso influenciam a escolha do canal.",
+    "Comparem publicar um guia num site aberto ou numa pasta privada. Quem precisa chegar ao material?"
+  ],
+  "EM13CO21": [
+    "Comunicar ideias complexas",
+    "Mapas, gráficos e relações visuais ajudam a explicar ideias com muitas partes.",
+    "Transformem uma explicação longa em um mapa de cinco conceitos. Qual ligação é indispensável?"
+  ],
+  "EM13CO22": [
+    "Produzir conteúdo em diferentes formatos",
+    "Combinar som, imagem, texto e interação muda como uma mensagem é compreendida.",
+    "Planejem uma dica em vídeo e em texto. Como ela funcionaria para quem está sem áudio?"
+  ],
+  "EM13CO23": [
+    "Analisar a convivência em comunidades digitais",
+    "Regras e escolhas de moderação influenciam quem participa de uma conversa.",
+    "Criem um acordo para um grupo de estudos. Como garantir espaço para quem fala menos?"
+  ],
+  "EM13CO24": [
+    "Observar efeitos das redes no bem-estar",
+    "Hábitos digitais podem afetar sono, atenção e disposição de maneiras diferentes.",
+    "Conversem sobre um momento em que as notificações interrompem o descanso. Que ajuste valeria testar?"
+  ],
+  "EM13CO25": [
+    "Dialogar e buscar ajuda em espaços digitais",
+    "Respeitar diferenças inclui reconhecer situações de violência e conhecer canais de apoio.",
+    "Imaginem um comentário discriminatório. Como apoiar a pessoa atingida e denunciar com segurança?"
+  ],
+  "EM13CO26": [
+    "Aplicar direitos e deveres digitais",
+    "Privacidade, autoria e consentimento orientam o uso responsável de conteúdos e dados.",
+    "Planejem uma publicação coletiva. Que permissões seriam necessárias e como registrar os créditos?"
+  ],
+  "EF69CO01": [
+    "Classificar dados para resolver problemas",
+    "Agrupar informações por tipo permite escolher quais operações fazem sentido.",
+    "Montem uma lista de livros com nome, páginas e disponibilidade. Em qual coluna faz sentido calcular a média?"
+  ],
+  "EF69CO02": [
+    "Programar sequências, decisões e repetições",
+    "Um programa combina comandos em ordem, testes e ações que se repetem.",
+    "Escrevam os passos de uma contagem regressiva. Como avisar quando chegar a zero?"
+  ],
+  "EF69CO03": [
+    "Descrever uma solução com precisão",
+    "Instruções claras podem ser transformadas em comandos que outra pessoa ou máquina consegue executar.",
+    "Descrevam um desenho sem mostrá-lo e comparem as cópias. Qual comando precisa de mais precisão?"
+  ],
+  "EF69CO04": [
+    "Separar e reunir soluções",
+    "A solução de um problema maior pode ser construída por partes que trabalham juntas.",
+    "Dividam a criação de um jogo entre cenário, controles e pontos. Como as partes se comunicam?"
+  ],
+  "EF69CO05": [
+    "Definir entradas e resultados",
+    "Para resolver um problema é preciso saber quais dados estão disponíveis e qual resultado se procura.",
+    "Planejem uma calculadora de tempo de viagem. Que informações ela precisa receber?"
+  ],
+  "EF69CO06": [
+    "Descobrir uma regra que sirva a vários casos",
+    "Comparar exemplos ajuda a separar o que varia do que permanece igual.",
+    "Calculem o preço de três quantidades de um mesmo produto. Qual regra funciona para qualquer quantidade?"
+  ],
+  "EF69CO07": [
+    "Entender o envio de dados",
+    "Uma mensagem pode ser dividida em pacotes que percorrem a rede e são reunidos no destino.",
+    "Cortem um bilhete em trechos numerados e misturem. Como perceber se algum trecho se perdeu?"
+  ],
+  "EF69CO08": [
+    "Guardar e recuperar arquivos",
+    "Pastas, nomes e cópias ajudam a organizar informações e recuperá-las depois.",
+    "Criem no papel uma pasta de receitas. Como achar uma receita antiga sem abrir todas?"
+  ],
+  "EF69CO09": [
+    "Coordenar tarefas simultâneas",
+    "Algumas operações podem ocorrer juntas. Outras precisam aguardar um recurso ou um resultado.",
+    "Planejem preparar dois pratos com um só forno. Quais tarefas podem acontecer ao mesmo tempo?"
+  ],
+  "EF69CO10": [
+    "Entender como a internet conecta redes",
+    "Os dados passam por diferentes equipamentos e redes até chegar ao destino.",
+    "Desenhem um possível trajeto entre o celular e um site. Onde entra o roteador?"
+  ],
+  "EF69CO11": [
+    "Conversar com respeito na internet",
+    "Tom e contexto afetam como uma mensagem escrita é entendida.",
+    "Reescrevam uma discordância de duas maneiras. Qual convida a continuar a conversa?"
+  ],
+  "EF69CO12": [
+    "Analisar o consumo de tecnologia",
+    "A produção e a troca de aparelhos têm efeitos sociais e ambientais.",
+    "Comparem consertar um celular e trocá-lo. Que custos e resíduos entram nessa escolha?"
+  ]
+}

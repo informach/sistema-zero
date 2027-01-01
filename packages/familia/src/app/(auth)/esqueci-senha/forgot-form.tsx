@@ -12,6 +12,7 @@ import {
   EMAIL_HINT_ERROR,
   errorCodeOf,
   Field,
+  FormularioDeAcesso,
   inputClass,
   LiveMessage,
   looksLikeEmail,
@@ -173,7 +174,7 @@ export function ForgotForm() {
       </ol>
 
       {step === 'email' ? (
-        <form
+        <FormularioDeAcesso
           noValidate
           onSubmit={async (e) => {
             e.preventDefault()
@@ -202,11 +203,11 @@ export function ForgotForm() {
           </Field>
           {serverError ? <AuthAlert tone="error">{serverError}</AuthAlert> : null}
           <SubmitButton loading={loading}>Enviar código</SubmitButton>
-        </form>
+        </FormularioDeAcesso>
       ) : null}
 
       {step === 'nova' ? (
-        <form
+        <FormularioDeAcesso
           noValidate
           onSubmit={async (e) => {
             e.preventDefault()
@@ -271,7 +272,7 @@ export function ForgotForm() {
               Usar outro e-mail
             </TextButton>
           </div>
-        </form>
+        </FormularioDeAcesso>
       ) : null}
 
       {step === 'feito' ? (

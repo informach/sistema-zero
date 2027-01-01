@@ -268,8 +268,9 @@ class Servidor:
                 return self._recusar(escritor, 'cheia' if not self._fechada.is_set() else 'fechada',
                                      versao)
             if lugar.escritor is not None:
-                # A mesma chave numa conexão nova: a antiga sai (troca de conexão, não de pessoa).
-                lugar.escritor.close()
+                # A volta pode chegar antes de o TCP antigo fechar. Registre a queda e
+                # solte o movimento antes de passar a mesma vaga à conexão nova.
+                self._cair(lugar)
             lugar.escritor = escritor
             lugar.caiu_em = None
             # A conexão nova fala a versão do `oi` dela; com deltas, a próxima entrega é o retrato

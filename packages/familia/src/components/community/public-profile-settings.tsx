@@ -12,6 +12,7 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { ContaGaveta } from '@/components/familia/account/conta-gaveta'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import { useInterativo } from '@/lib/use-interativo'
 import { AiCreditsPanel } from './profile/ai-credits-panel'
 
 /** A Política de Privacidade do adulto (publicada pelo funil em `/privacidade`). */
@@ -43,6 +44,7 @@ export function PublicProfileSettings({
    */
   ai: { credits: AiCreditsView | null; voiceConfigured: boolean; pensaUnlocked: boolean } | null
 }) {
+  const pronto = useInterativo()
   const [saved, setSaved] = useState(initial)
   const [identity, setIdentity] = useState(
     initial ? { publicEnabled: initial.publicEnabled } : null,
@@ -125,7 +127,7 @@ export function PublicProfileSettings({
               <input
                 type="checkbox"
                 className={CHECKBOX}
-                disabled={busy !== null || readOnly}
+                disabled={!pronto || busy !== null || readOnly}
                 checked={identity.publicEnabled}
                 onChange={(event) =>
                   setIdentity({ ...identity, publicEnabled: event.target.checked })
@@ -144,7 +146,10 @@ export function PublicProfileSettings({
                 type="button"
                 className="sz-btn"
                 disabled={
-                  busy !== null || readOnly || saved.publicEnabled === identity.publicEnabled
+                  !pronto ||
+                  busy !== null ||
+                  readOnly ||
+                  saved.publicEnabled === identity.publicEnabled
                 }
                 onClick={() => void save('identity')}
               >
@@ -209,7 +214,7 @@ export function PublicProfileSettings({
                     <input
                       type="checkbox"
                       className={CHECKBOX}
-                      disabled={busy !== null || readOnly}
+                      disabled={!pronto || busy !== null || readOnly}
                       checked={voiceEnabled}
                       onChange={(event) => setVoiceEnabled(event.target.checked)}
                     />
@@ -244,7 +249,9 @@ export function PublicProfileSettings({
                   <button
                     type="button"
                     className="sz-btn self-start"
-                    disabled={busy !== null || readOnly || saved.voiceEnabled === voiceEnabled}
+                    disabled={
+                      !pronto || busy !== null || readOnly || saved.voiceEnabled === voiceEnabled
+                    }
                     onClick={() => void save('voice')}
                   >
                     {busy === 'voice' ? 'Salvando...' : 'Salvar preferência'}

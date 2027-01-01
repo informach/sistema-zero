@@ -406,7 +406,7 @@ describe('a aba Perfil', () => {
     expect(
       screen.getByRole('link', { name: 'Tenho um bilhete: usar o código' }).getAttribute('href'),
     ).toBe('/bilhete')
-    expect(screen.getByRole('link', { name: /Ver as vagas/ }).getAttribute('href')).toBe(
+    expect(screen.getByRole('link', { name: /Consultar acessos/ }).getAttribute('href')).toBe(
       `/minha-familia/crianca/${THEO}/acessos`,
     )
   })
@@ -422,7 +422,7 @@ describe('a aba Perfil', () => {
       />,
     )
     expect(screen.getByRole('heading', { name: 'Seu acompanhamento' })).toBeTruthy()
-    expect(screen.queryByRole('link', { name: /Ver as vagas/ }) === null).toBe(true)
+    expect(screen.queryByRole('link', { name: /Consultar acessos/ }) === null).toBe(true)
     expect(screen.queryByText(/Quer só parar por um tempo/) === null).toBe(true)
   })
 })

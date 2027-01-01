@@ -22,6 +22,12 @@ describe('pausa planejada (virada, lote V1)', () => {
     expect(isPlannedPauseResponse(response(502, CREATION_SOURCE_PLANNED_PAUSE))).toBe(false)
   })
 
+  test('a pausa da coorte vale apenas para o 503 sinalizado pelo servidor', () => {
+    expect(isPlannedPauseResponse(response(503, 'current-cohort'))).toBe(true)
+    expect(isPlannedPauseResponse(response(500, 'current-cohort'))).toBe(false)
+    expect(isPlannedPauseResponse(response(503, 'current-cohort-other'))).toBe(false)
+  })
+
   test('o histórico protegido do Hub é uma pausa conhecida, sem liberar o relato', () => {
     expect(isPlannedPauseResponse(response(503, 'hub-report-history'))).toBe(true)
     expect(isPlannedPauseResponse(response(500, 'hub-report-history'))).toBe(false)

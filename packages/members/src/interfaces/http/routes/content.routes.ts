@@ -2,6 +2,8 @@ import {
   normalizeCoursePresenterName,
   normalizeCoursePresenterPhotoUrl,
 } from '@sistemazero/core/course/presenter'
+import { configSchema } from '@sistemazero/core/course-tools'
+import { ValidationError as InvalidTools } from '@sistemazero/core/errors'
 import { ZAPPY_SOURCE_CONTENT_MAX_BYTES } from '@sistemazero/core/zappy'
 import { Elysia, t } from 'elysia'
 import type {
@@ -59,6 +61,12 @@ type CourseUpdateInput = typeof CourseUpdateBody.static
 type ModuleInput = typeof ModuleBody.static
 type LessonInput = typeof LessonBody.static
 
+function toolsField(value: CourseInput['courseTools']) {
+  if (value == null) return {}
+  const result = configSchema().safeParse(value)
+  if (!result.success) throw new InvalidTools('Revise as ferramentas deste curso.')
+  return { courseTools: result.data }
+}
 const courseFields = (b: CourseInput | CourseUpdateInput): CourseFields => ({
   version: 'version' in b ? b.version : undefined,
   slug: b.slug,
@@ -85,6 +93,7 @@ const courseFields = (b: CourseInput | CourseUpdateInput): CourseFields => ({
   // `null` = não informado (create → true; update → preserva). `false` é mantido.
   sequentialLock: b.sequentialLock ?? null,
   // `null` = não informado (create → false; update → preserva). `true`/`false` são mantidos.
+  ...toolsField(b.courseTools),
   videoBeforeActivity: b.videoBeforeActivity ?? null,
   // `null` = não informado (create → 1; update → preserva).
   workloadHours: b.workloadHours ?? null,

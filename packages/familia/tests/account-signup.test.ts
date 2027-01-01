@@ -9,6 +9,12 @@ import { createAccountSignupRoute } from '../src/server/account-signup'
  * sem deixar no navegador a sessão do cadastro.
  */
 describe('o retorno depois de entrar', () => {
+  test('a entrada no Família mantém só o caminho do Meu Computador', () => {
+    expect(safeLoginNext('/meu-computador')).toBe('/meu-computador')
+    expect(safeLoginNext('/meu-computador?perfil=teste#x')).toBe('/meu-computador')
+    expect(safeLoginNext('/meu-computador/extra')).toBeNull()
+  })
+
   test('só a assinatura, remontada, com plano e porta conhecidos', () => {
     expect(safeLoginNext('/conta/assinar?plano=anual&porta=kids')).toBe(
       '/conta/assinar?plano=anual&porta=kids',

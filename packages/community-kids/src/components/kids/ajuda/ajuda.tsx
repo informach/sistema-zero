@@ -69,6 +69,11 @@ export function Ajuda({
   const faixa = useFaixa()
   const crianca = useCrianca()
   const [busca, setBusca] = useState('')
+  const caixa = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    // A criança pode ter começado a escrever enquanto a ajuda carregava.
+    if (caixa.current?.value) setBusca(caixa.current.value)
+  }, [])
   const resultados = useRef<HTMLDivElement>(null)
   const [telaAmpla, setTelaAmpla] = useState(false)
   useEffect(() => {
@@ -91,6 +96,7 @@ export function Ajuda({
     faixa !== 'faisca' && (tutorials.length || dicas.length) ? (
       <Procurar
         key="procurar"
+        caixa={caixa}
         className="kz-ajuda__busca"
         rotulo="O que você quer fazer?"
         dica={

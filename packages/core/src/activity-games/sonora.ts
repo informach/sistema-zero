@@ -19,7 +19,77 @@ const casas = (linhas: number) =>
     .array(xint(0, 127).refine((n) => n % 8 < linhas))
     .max(16 * linhas)
     .refine(xunique)
+// As posições são inteiras, em 960 pulsos por tempo e quatro tempos por compasso.
+export const pulsosPorTempo = 960
+const compasso = pulsosPorTempo * 4
+export const limitesPiano = { sons: 256, notasPorParte: 8192 } as const
+const iniciais = 7
+export const ondas = ['Seno', 'Quadrada', 'Serra', 'Triângulo', 'Ruído'] as const
+export const modos = ['Linear', 'Suave', 'Degraus'] as const
+const numero = (min: number, max: number) => z.number().min(min).max(max)
+const curva = (min: number, max: number) =>
+  z
+    .array(z.tuple([numero(0, 1), numero(min, max)]))
+    .min(2)
+    .max(16)
+    .refine(
+      (points) =>
+        points[0]?.[0] === 0 &&
+        points.at(-1)?.[0] === 1 &&
+        points.every(([x], i) => !i || x > (points[i - 1]?.[0] ?? 0)),
+    )
+const camada = z.strictObject({
+  onda: z.enum(ondas),
+  duracao: numero(30, 4000),
+  volume: numero(0, 100),
+  muda: z.boolean(),
+  frequencia: curva(20, 8000),
+  amplitude: curva(0, 100),
+  modo: z.enum(modos),
+  forma: z.enum(modos),
+  filtro: numero(0, 100),
+  eco: numero(0, 100),
+  distorcao: numero(0, 100),
+})
+const efeito = z.strictObject({ altura: xint(-12, 12), dur: xint(40, 200), eco: xint(0, 100) })
+const banco = z
+  .array(
+    z
+      .strictObject({
+        nome: z.string().max(24),
+        uid: z.string().max(128).optional(),
+        legado: efeito.optional(),
+        fonteUid: z.string().min(1).max(128).optional(),
+        dono: z.string().max(128).optional(),
+        local: z.boolean().optional(),
+        origem: z
+          .number()
+          .int()
+          .min(-1)
+          .max(iniciais - 1)
+          .optional(),
+        camadas: z.array(camada).min(1).max(6),
+      })
+      .nullable(),
+  )
+  .min(iniciais)
+  .max(limitesPiano.sons)
+
+const nota = z.strictObject({
+  id: z.string().min(1).max(128),
+  track: xint(0, 3),
+  pitch: xint(0, limitesPiano.sons - 1),
+  start: xint(0, 8 * compasso - 1),
+  duration: xint(1, 8 * compasso),
+  velocity: xint(1, 127),
+  original: z.boolean().optional(),
+})
+const piano = z.strictObject({
+  bars: xint(1, 8),
+  notes: z.array(nota).max(limitesPiano.notasPorParte),
+})
 const parte = z.strictObject({
+  piano: piano.optional(),
   mel: casas(8),
   bat: casas(6),
   fx: casas(6),
@@ -33,8 +103,9 @@ const parte = z.strictObject({
     .optional(),
 })
 const toque = z.tuple([xint(0, 2), xint(0, 7)]).refine(([p, n]) => p === 0 || n < 6)
-const efeito = z.strictObject({ altura: xint(-12, 12), dur: xint(40, 200), eco: xint(0, 100) })
 export const arranjoSchema = z.strictObject({
+  laboratorio: banco.optional(),
+  bibliotecaEm: z.number().int().nonnegative().optional(),
   bpm: xint(48, 200),
   som: xint(0, 3),
   seq: z.array(toque).max(12),
@@ -84,8 +155,54 @@ function parteValida(p: Arranjo['partes'][number], limite: number) {
   }
   return true
 }
+function pianoValido(band: AgeBand, a: Arranjo) {
+  const sons = a.laboratorio
+  if (!a.partes.some((p) => p.piano)) return !sons && a.bibliotecaEm === undefined
+  if (SONORA[band].partes === 1 || a.seq.length) return false
+  const inventor = band === 'inventor'
+  const ids = new Set<string>()
+  const uids = new Set<string>()
+  for (const [i, som] of (sons ?? []).entries()) {
+    if (
+      som?.legado &&
+      (i < iniciais ||
+        som.origem === undefined ||
+        som.origem < 0 ||
+        som.origem >= a.fx.length ||
+        som.camadas.length !== 1)
+    )
+      return false
+    if (i >= iniciais) {
+      if (!som?.uid || uids.has(som.uid) || som.origem === undefined || !som.nome.trim())
+        return false
+      if (inventor && som.origem === -1) return false
+      uids.add(som.uid)
+    }
+    if (
+      som &&
+      som.camadas.length >
+        (inventor && som.origem !== 6 && i !== 6 ? 1 : SONORA[band].mixagem ? 6 : 2)
+    )
+      return false
+  }
+  for (const p of a.partes) {
+    if (!p.piano || p.camadas || p.duracoes || pistas.some((k) => p[k].length)) return false
+    if (band !== 'realizador' && p.piano.bars !== 1) return false
+    for (const n of p.piano.notes) {
+      if (ids.has(n.id) || n.start + n.duration > p.piano.bars * compasso) return false
+      ids.add(n.id)
+      if (n.track === 0 && (n.pitch < (inventor ? 60 : 48) || n.pitch > (inventor ? 72 : 84)))
+        return false
+      if (n.track === 1 && n.pitch > 5) return false
+      if (n.track === 2 && n.pitch >= (sons?.length ?? iniciais)) return false
+      if (n.track === 3 && (!SONORA[band].baixo || n.pitch < 24 || n.pitch > 60)) return false
+    }
+  }
+  return true
+}
 export function cabeNaFaixa(band: AgeBand, a: Arranjo) {
   const f = SONORA[band]
+  if (!pianoValido(band, a)) return false
   if (a.seq.length > f.sequencia || a.partes.length > f.partes) return false
   if (a.partes.some((p) => !parteValida(p, f.sequencia) || (p.camadas && a.seq.length)))
     return false
@@ -161,6 +278,21 @@ function contar(band: AgeBand, a: Arranjo) {
     })
   else
     a.partes.forEach((p, j) => {
+      if (p.piano) {
+        for (const n of p.piano.notes) {
+          const i = n.track
+          if (a.mudo[i] || !a.vol[i] || (a.solo !== -1 && a.solo !== i)) continue
+          if (
+            i === 2 &&
+            a.laboratorio?.[n.pitch]?.camadas.every(
+              (c) => c.muda || !c.volume || c.amplitude.every(([, v]) => !v),
+            )
+          )
+            continue
+          marcar(i, 8 * compasso * j + n.start)
+        }
+        return
+      }
       for (const [i, k] of pistas.entries()) {
         if (a.mudo[i] || !a.vol[i] || (a.solo !== -1 && a.solo !== i)) continue
         for (const x of p[k]) marcar(i, 16 * j + Math.floor(x / 8))

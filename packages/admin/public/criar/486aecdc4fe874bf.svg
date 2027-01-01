@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 116" aria-hidden="true">
+<ellipse cx="91" cy="104" rx="55" ry="5.7" fill="#ad1c5d" opacity=".13"/>
+<g transform="rotate(-8,90,63)">
+<rect x="30" y="36" width="121" height="60" rx="10" fill="#912558"/>
+<rect x="30" y="32" width="121" height="59" rx="10" fill="#e3377f"/>
+<circle cx="43" cy="43" r="4" fill="#ffe354"/>
+<circle cx="55" cy="43" r="4" fill="#fff"/>
+<rect x="67" y="40" width="32" height="6" rx="3" fill="#8b155a"/>
+<rect x="37" y="53" width="9.6" height="31" rx="2" fill="#fff"/>
+<rect x="47.8" y="53" width="9.6" height="31" rx="2" fill="#fff"/>
+<rect x="58.6" y="53" width="9.6" height="31" rx="2" fill="#fff"/>
+<rect x="69.4" y="53" width="9.6" height="31" rx="2" fill="#fff"/>
+<rect x="80.2" y="53" width="9.6" height="31" rx="2" fill="#fff"/>
+<rect x="91" y="53" width="9.6" height="31" rx="2" fill="#fff"/>
+<rect x="101.80000000000001" y="53" width="9.6" height="31" rx="2" fill="#fff"/>
+<rect x="112.60000000000001" y="53" width="9.6" height="31" rx="2" fill="#fff"/>
+<rect x="123.4" y="53" width="9.6" height="31" rx="2" fill="#fff"/>
+<rect x="134.2" y="53" width="9.6" height="31" rx="2" fill="#fff"/>
+<rect x="43.8" y="53" width="7" height="18" rx="1" fill="#302652"/>
+<rect x="54.6" y="53" width="7" height="18" rx="1" fill="#302652"/>
+<rect x="76.2" y="53" width="7" height="18" rx="1" fill="#302652"/>
+<rect x="87" y="53" width="7" height="18" rx="1" fill="#302652"/>
+<rect x="97.80000000000001" y="53" width="7" height="18" rx="1" fill="#302652"/>
+<rect x="119.4" y="53" width="7" height="18" rx="1" fill="#302652"/>
+<rect x="130.2" y="53" width="7" height="18" rx="1" fill="#302652"/>
+</g>
+<g transform="rotate(9 125 32)">
+<path d="M103 51V12L142 1V42H135V20L110 27V51Z" fill="#6b35c2"/>
+<ellipse cx="100" cy="52" rx="10" ry="8" fill="#6b35c2"/>
+<ellipse cx="132" cy="43" rx="10" ry="8" fill="#6b35c2"/>
+</g>
+<path transform="translate(51 22) scale(1.1)" fill="#fcaa13" d="M0 -12Q1 -2 9 0Q1 2 0 12Q-1 2 -9 0Q-1 -2 0 -12"/>
+<path transform="translate(161 62) scale(0.65)" fill="#df336f" d="M0 -12Q1 -2 9 0Q1 2 0 12Q-1 2 -9 0Q-1 -2 0 -12"/>
+</svg>

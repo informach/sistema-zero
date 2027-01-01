@@ -11,7 +11,7 @@ export function hasPythonCourseAccess(earned: readonly string[] | null) {
   return earned === null || earned.some(opensPythonCreation)
 }
 
-/** The host approval is a ceiling; only an explicit staff preview has no earned-ID ceiling. */
+/** The host approval is a ceiling; staff preview and the administrative Family session use its full curriculum. */
 export function freePythonCurriculum(
   approvedBlockIds: readonly string[],
   releaseExtensionIds: readonly string[],

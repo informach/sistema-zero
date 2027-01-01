@@ -12,6 +12,6 @@ test('real Pygame Zero Actors: native references, confirmed poses, motion lock a
   })
   if (run.error || run.status !== 0)
     throw new Error(`Contrato Pygame Zero/CPython falhou: ${run.error?.message ?? run.stderr}`)
-  expect(run.stderr).toContain('Ran 16 tests')
+  expect(run.stderr).toContain('Ran 18 tests')
   expect(run.stderr).toContain('OK')
 })

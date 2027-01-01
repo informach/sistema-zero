@@ -93,3 +93,24 @@ test('A passarela acompanha o ângulo do tablado e reserva espaço junto ao corr
   expect(sobrePassarela(-52, 188, -0.4)).toBe(false)
   expect(sobrePassarela(-29, 191)).toBe(false)
 })
+
+import { trajetoLivre } from '../src/aventura/fisica/casco'
+import { caminhoDeVolta, iniciar, passoManual } from '../src/aventura/fisica/remar'
+
+test('o passo manual e a volta não alteram o estado nem consomem a trilha de origem', () => {
+  const origem = Object.freeze(passeio(0, 0))
+  const volta = Object.freeze(
+    [
+      { x: origem.x - 2, z: origem.z },
+      { x: origem.x - 1, z: origem.z },
+    ].map(Object.freeze),
+  )
+  const barco = Object.freeze({ ...iniciar(0, true), volta })
+  const proximo = passoManual(barco, origem, 1 / 60, 1, 0, true, land)
+  expect(proximo.vel).toBeGreaterThan(0)
+  expect(proximo).toEqual(passoManual(barco, origem, 1 / 60, 1, 0, true, land))
+  const retorno = caminhoDeVolta(barco, origem, 0.3)
+  expect(retorno.restantes).toBe(1)
+  expect(retorno.x).toBeCloseTo(origem.x - 1.5)
+  expect(trajetoLivre(origem, Infinity, origem.z, 0, land)).toBeFalse()
+})

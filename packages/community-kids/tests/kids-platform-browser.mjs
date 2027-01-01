@@ -95,13 +95,18 @@ await runKidsComponentBrowser(
           .filter({ visible: true })
         assert.equal(await navigation.count(), 1)
         if (width === 375) {
-          const targets = await navigation.locator('a,button').evaluateAll((nodes) =>
-            nodes.map((n) => ({
-              name: n.textContent,
-              width: n.getBoundingClientRect().width,
-              height: n.getBoundingClientRect().height,
-            })),
-          )
+          // Os botões Cancelar dos popovers fechados não são destinos da barra.
+          // Medir cada destino mesmo que o CSS o tenha escondido por engano.
+          const targets = await navigation
+            .locator(':scope > a, :scope > button')
+            .evaluateAll((nodes) =>
+              nodes.map((n) => ({
+                name: n.textContent,
+                width: n.getBoundingClientRect().width,
+                height: n.getBoundingClientRect().height,
+              })),
+            )
+          assert.equal(targets.length, 5, JSON.stringify(targets))
           assert(
             targets.every((t) => t.width >= 44 && t.height >= 44),
             JSON.stringify(targets),

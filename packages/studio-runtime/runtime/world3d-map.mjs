@@ -9,6 +9,9 @@
 // - Toda rede é bloqueada; só os módulos oficiais do `three` saem da imagem, como no `/v1/check`.
 // - O relatório (`world3d-result.json`) é `{ ok: true, map }` ou `{ ok: false, code }` com
 //   `webgl`, `engine` ou `pending` (o mundo não ficou pronto no prazo). Quem assina é o Worker.
+// - MP-44 (31/12/2026), `mode: 'pro'`: o Mundo 3D do Pro que o Vite compilou no contêiner. Os
+//   arquivos de `dist/` são servidos nesta origem e o quadro (o mesmo `sandbox="allow-scripts"`,
+//   origem opaca) abre o `index.html` deles pelo endereço, como o jogo compilado abre no editor.
 
 import fs from 'node:fs/promises'
 import path from 'node:path'
@@ -19,15 +22,69 @@ import { createImageThreeModuleResolver } from './check-javascript-modules.mjs'
 export const WORLD_CAPTURE_MESSAGE = 'sz-multiplayer-lab-world-photo'
 const ORIGIN = 'https://studio-world.invalid'
 
-/** A página de cima: só ela recebe a porta e guarda a resposta num nome que o quadro não alcança. */
-export function worldHostPage(nonce) {
+/** Os tipos dos arquivos que o Vite gera (o mesmo mapa do `/v1/check` do Pro). */
+const TYPES = {
+  html: 'text/html',
+  js: 'text/javascript',
+  mjs: 'text/javascript',
+  css: 'text/css',
+  json: 'application/json',
+  svg: 'image/svg+xml',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  webp: 'image/webp',
+  gif: 'image/gif',
+  glb: 'model/gltf-binary',
+  gltf: 'model/gltf+json',
+  bin: 'application/octet-stream',
+  woff2: 'font/woff2',
+  mp3: 'audio/mpeg',
+  wav: 'audio/wav',
+  ogg: 'audio/ogg',
+  wasm: 'application/wasm',
+}
+
+/** O que o Vite gerou, com o mesmo teto do `/v1/check` do Pro. */
+export async function compiledResources(dist) {
+  const resources = new Map()
+  let total = 0
+  const walk = async (dir) => {
+    for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name)
+      if (entry.isDirectory()) await walk(full)
+      else if (entry.isFile()) {
+        const bytes = await fs.readFile(full)
+        total += bytes.length
+        if (total > 40_000_000 || resources.size >= 400)
+          throw new Error('O jogo compilado ficou grande demais para a foto.')
+        const rel = `/${path.relative(dist, full).split(path.sep).join('/')}`
+        resources.set(rel, {
+          bytes,
+          type: TYPES[rel.split('.').at(-1)?.toLowerCase() ?? ''] ?? 'application/octet-stream',
+        })
+      }
+    }
+  }
+  await walk(dist)
+  if (!resources.has('/index.html')) throw new Error('O Vite não gerou o index.html.')
+  return resources
+}
+
+/**
+ * A página de cima: só ela recebe a porta e guarda a resposta num nome que o quadro não alcança.
+ * `compiled`: o quadro abre o `index.html` compilado pelo endereço (os módulos dele vêm desta
+ * origem); senão, o documento da foto em `srcdoc`.
+ */
+export function worldHostPage(nonce, compiled = false) {
   return `<!doctype html><html><head><meta charset="utf-8"><title>Foto do mundo</title></head><body style="margin:0"><script>
 (function () {
   var token = ${JSON.stringify(nonce)};
   var type = ${JSON.stringify(WORLD_CAPTURE_MESSAGE)};
   var done = false;
   function report(value) { if (done) return; done = true; window.__szWorldPhoto = value; }
-  fetch('/world.html').then(function (response) { return response.text(); }).then(function (doc) {
+  var compiled = ${JSON.stringify(compiled)};
+  (compiled ? Promise.resolve('') : fetch('/world.html').then(function (response) { return response.text(); })).then(function (doc) {
     var frame = document.createElement('iframe');
     frame.setAttribute('sandbox', 'allow-scripts');
     frame.setAttribute('aria-hidden', 'true');
@@ -48,7 +105,8 @@ export function worldHostPage(nonce) {
         else report({ ok: false, code: 'engine' });
       };
     });
-    frame.srcdoc = doc;
+    if (compiled) frame.src = '/index.html';
+    else frame.srcdoc = doc;
     document.body.appendChild(frame);
   }, function () { report({ ok: false, code: 'engine' }); });
 })();
@@ -65,10 +123,18 @@ async function main() {
     console.error('WORLD3D_MAP_TIMEOUT')
     process.exit(1)
   }, Number(options.deadlineMs) || 70_000)
-  const resources = new Map([
-    ['/', { bytes: Buffer.from(worldHostPage(nonce)), type: 'text/html' }],
-    ['/world.html', { bytes: await fs.readFile(path.join(root, 'world.html')), type: 'text/html' }],
-  ])
+  const compiled = options.mode === 'pro'
+  const resources = compiled
+    ? await compiledResources(path.join(root, 'dist'))
+    : new Map([
+        [
+          '/world.html',
+          { bytes: await fs.readFile(path.join(root, 'world.html')), type: 'text/html' },
+        ],
+      ])
+  // A página de cima fica num endereço que o Vite não gera (o `index.html` compilado é o do quadro).
+  const HOST = '/__sz-world-host.html'
+  resources.set(HOST, { bytes: Buffer.from(worldHostPage(nonce, compiled)), type: 'text/html' })
   let officialModules
   const browser = await chromium.launch({
     headless: true,
@@ -121,7 +187,7 @@ async function main() {
     const page = await context.newPage()
     page.on('dialog', (dialog) => void dialog.dismiss())
     context.on('page', (popup) => void popup.close())
-    await page.goto(`${ORIGIN}/`, { waitUntil: 'domcontentloaded', timeout: 15_000 })
+    await page.goto(`${ORIGIN}${HOST}`, { waitUntil: 'domcontentloaded', timeout: 15_000 })
     try {
       await page.waitForFunction(() => window.__szWorldPhoto, undefined, {
         timeout: worldReadyMs,

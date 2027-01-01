@@ -13,6 +13,7 @@ import type { AccessRightsOperations } from '../../domain/ports/access-rights-op
 import type { AccessRightsRepository } from '../../domain/ports/access-rights-repository.port'
 import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
 import { authorizeGuardianAction } from '../guardians/authorize-guardian-action'
+import { libraryPageLookup } from './library-page-lookup'
 
 /**
  * Cobertura de licença por perfil, lida pelo responsável com `read_progress` atual (Auth). Não
@@ -29,6 +30,17 @@ export class GuardianCoverageService {
       logger: Logger
     },
   ) {}
+
+  /** Só o read_progress simultâneo do mesmo perfil e sessão. Cada biblioteca
+   * ainda valida a resposta, a licença e os dois vencimentos por conta própria. */
+  forLibraryPage(): Pick<GuardianCoverageService, 'coverage'> {
+    const { guardian } = this.deps
+    if (!guardian) return this
+    return new GuardianCoverageService({
+      ...this.deps,
+      guardian: { authorize: libraryPageLookup((request) => guardian.authorize(request)) },
+    })
+  }
 
   /**
    * `detail.viaDigitalCatalog` (só em processo, Mesa da família, lote 4): o coberto diz se alguma

@@ -1,4 +1,5 @@
 import { ModuleAnimationSchema } from '@sistemazero/core/course/module-animation'
+import { configSchema } from '@sistemazero/core/course-tools'
 import type { DraftBlockContent, LessonSection } from '@sistemazero/core/learning'
 import { getSchemaValidator } from 'elysia'
 import { z } from 'zod'
@@ -86,6 +87,7 @@ export const PublicationSourceSchema = z
       careerSlot: z.number().int().positive().nullable().optional(),
       journeyRole: z.enum(['positioned', 'reward', 'extra']).optional(),
       sequentialLock: z.boolean(),
+      courseTools: configSchema().nullish(),
       videoBeforeActivity: z.boolean(),
       // Capturas de um ambiente anterior à carga horária (30/11/2026) chegam sem o campo.
       workloadHours: z.number().int().min(1).max(200).default(1),

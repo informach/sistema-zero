@@ -219,6 +219,29 @@
       gap: 0.375rem;
     }
   }
+  /* No cartão estreito, o nome da rodada pode ocupar duas linhas sem empurrar o Rever. */
+  @container pratica (max-width: 36rem) {
+    .kz-missao-na-aula .kz-missao-momentos[data-pratica] li[aria-current] {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      padding-block: 0.25rem;
+      > span {
+        line-height: 1.12;
+        text-wrap: balance;
+      }
+    }
+  }
+  @container pratica (max-width: 20rem) {
+    .kz-missao-na-aula .kz-missao-momentos[data-pratica] li[aria-current] {
+      > svg {
+        display: none;
+      }
+      > span {
+        margin-inline: -0.375rem;
+        font-size: var(--fx-apoio);
+      }
+    }
+  }
   /* O cartão já é branco: a fala fica no cinza do fundo da plataforma. */
   .kz-missao-na-aula:not([data-cheia]) .kz-balao__caixa:not([data-resposta]) {
     background: var(--sz-ground);
@@ -1947,6 +1970,30 @@
     @container kz-pc (max-width: 36rem) {
       .kz-computador__pedido:has(span:not(:empty)) strong {
         display: none;
+      }
+    }
+  }
+}
+
+/* As estrelas das outras rodadas são indicativas. Preservar o espaço do título e do botão Rever. */
+@layer utilities {
+  @container pratica (max-width: 22rem) {
+    .kz-missao-na-aula .kz-missao-momentos[data-pratica] {
+      gap: 0.25rem;
+      ol {
+        gap: 0.25rem;
+      }
+      li:not([aria-current]) {
+        min-width: 0;
+        padding-inline: 0;
+        border: 0;
+        background: transparent;
+        flex: none;
+      }
+      .fg-rever {
+        padding-inline: 0.5rem;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
       }
     }
   }

@@ -2,7 +2,7 @@ import type { Arranjo } from '@sistemazero/core/activity-games/sonora'
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 
 /** Contrato do motor local, inclusive para os consumidores que só compilam TypeScript. */
-type Projeto = Arranjo & { band: AgeBand }
+export type Projeto = Arranjo & { band: AgeBand }
 type Toque = readonly [canal: number, nota: number]
 
 export const SR: number
@@ -33,6 +33,12 @@ export function tocarNota(
   n: number,
 ): { data: Float32Array; vol: number; pan: number }
 export function onda(p: Projeto, unico?: Toque | null): [Float32Array, Float32Array]
+export function gains(volume: number, pan: number): [number, number]
+export function codificarWav(
+  tracks: [Float32Array, Float32Array],
+  mix?: [Float32Array, Float32Array],
+  paraJogo?: boolean,
+): ArrayBuffer
 export function wav(
   p: Projeto,
   solo?: Toque | null,

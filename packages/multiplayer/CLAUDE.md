@@ -21,7 +21,12 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   anfitrião do escopo, em ordem de id, e trava as linhas de sala em ordem de id (`lockRoom`). Nunca
   tome os locks de dois autores na mesma transação: a sala vencida de outro autor sai na transação
   própria (`closeIfAbandoned`), antes. Uma sala fora do escopo (autor ou anfitrião) volta `null`.
-- **Quem espera a trava desiste em 1,5 s (`lock_timeout`); quem segura pode levar até 5 s por
+- **O escopo lido sem trava envelhece.** A vez de anfitrião pode passar (`transferHost`) entre a
+  leitura do escopo e as travas: a sala sai do escopo lido e `lockRoom` volta `null` sem ela ter
+  sumido. Transação de uma sala que já existe usa `withCurrentRoomScope` (relê e repete com o
+  anfitrião novo). Antes, a posse renovada no meio da troca voltava "perdida" e a sala acabava
+  (`lease-lost`) com quem ficou: `docs/qa/multiplayer/TURTLE-WEBKIT-20261231.md`.
+- **Por padrão, quem espera a trava desiste em 1,5 s (`lock_timeout`); quem segura pode levar até 5 s por
   comando (`statement_timeout`).** Toda escrita da sala viva (diário a cada tick com efeito,
   checkpoint, posse a cada 3 s, lugares) toma as MESMAS travas do autor e do anfitrião que o
   `close` e a criação. Uma escrita que demora no banco (na staging de 30/12, escritas de 1 a 5 s no
@@ -30,6 +35,15 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   sessão, `wait_event`, idade da transação, comando sem valores; `watchRoomLockTimeouts`) e todo
   registro de erro leva `sqlstate`/`dbMessage` (`errorLogFields`, sem valores entre aspas). Recibo:
   `docs/qa/multiplayer/MP-23-LOCK-TIMEOUT-20261230.md`.
+- **Experimento de 31/12 somente com `APP_ENV=staging`.** A primeira espera pela trava do autor em
+  `RoomRuntimeStore.renew` admite até 3,5 s. O banco aguardava `WalSync` ou `WALWrite` no commit
+  da transação anterior. A trava do anfitrião, a releitura após troca de anfitrião, o diário,
+  os pedidos da tela e produção continuam com 1,5 s. A posse de 10 s e a geração não mudam.
+  O diário e o ponteiro de checkpoint da mesma sala esperam as gravações internas anteriores
+  fora do pool. A renovação entra de imediato. Cada transação relê a sala sob as travas e só
+  confirma o lote depois do commit. A fila local não coordena processos diferentes nem cobre R2.
+  Conferir `tests/db/room-owner.test.ts`, `tests/db/room-recovery.test.ts`,
+  `room.lease_renew_failed`, `room.journal_failed`, `room.checkpoint_failed` e `room.lock_holder`.
 - **Gatilhos de guarda (migration 0002, `--custom`).** O vínculo da publicação na sala é imutável,
   sala fechada não muda, troca de processo exige geração nova, só transições válidas de estado
   (`reserved` → `lobby`/`draining`/`closed`, …), posições duráveis e versões de direito não voltam.
@@ -424,8 +438,12 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   Segredo próprio `MP_WORLD_MAP_SECRET` (+ `MP_WORLD_MAP_RUNTIME_URL`); sem os dois, o Mundo 3D é
   recusado. Desenho: `docs/qa/multiplayer/mundo3d-online-studio-runtime.md`. Desde a MP-44
   (29/12/2026) o Mundo 3D do Pro também: o documento é a árvore do Pro montada pela execução leve
-  sem DOM (o mesmo `buildWorld3dCaptureDocument`); o que ela não monta (biblioteca além do `three`,
-  região do Pinta, cenário) volta com a dica `pro-host`, sem chamar o runtime.
+  sem DOM (o mesmo `buildWorld3dCaptureDocument`). Desde 31/12/2026, o que ela não monta (biblioteca
+  além do `three`) vai como a árvore do Pro da foto (`proBuild`, texto) e o runtime a compila com o
+  Vite antes da foto: a assinatura cobre o texto mandado, o pedido espera até
+  `WORLD3D_PRO_MAP_TIMEOUT_MS` (145 s) e a preparação até 160 s; o Vite que recusa o código da
+  criança volta como `WORLD_BUILD` (dica `world`). Só a região do Pinta volta com `pro-host`, sem
+  chamar o runtime.
 - **Regras na memória só com sala (revisão da 6.4).** O resolvedor só RESERVA o espaço
   (`RoomOriginHold`); o `RoomService.create` confirma depois da transação (também na repetição
   idempotente) e solta em qualquer outro desfecho. Nada sai para dar lugar a outra origem: sem
@@ -575,6 +593,18 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   conhecia e recebe a reserva com `generation` nova (o BFF segue com ela no `connect`); sem lugar,
   geração velha continua `STALE_GENERATION`. No cliente, `fenced` não é fim de sessão: o host pede
   admissão nova (se a sala acabou, a admissão diz).
+- ⚠️ **Enquanto a sala passa de processo, toda recusa é passageira (31/12/2026).** O cliente
+  (`multiplayer-client/src/host.ts`) tenta de novo por ~57 s com `SERVICE_UNAVAILABLE` e encerra a
+  sessão com `STALE_GENERATION`. Na staging, a posse da sala não renovou (55P03 seguidos, commit
+  lento) e a sala se cercou no processo que continuava VIVO; a volta das duas pessoas chegou a esse
+  mesmo processo 1 s depois, o `connect` caiu no `RoomGateway.#ensure` → `store.open`, e o "sala
+  aberta não reabre" saía `STALE_GENERATION`: as telas pararam e a sala retomada na geração 2 fechou
+  vazia (`docs/qa/multiplayer/SALA-REDEPLOY-20261231.md`). Agora `open` de sala `lobby`, `running`
+  ou `recovering` responde `SERVICE_UNAVAILABLE` (só a retomada a reabre, com geração nova), e o
+  socket que chega na sala que está saindo sem acabar (cercada ou drenando, `#passing`) também.
+  Fechada, só reservada, ou a sala que acaba de verdade seguem `STALE_GENERATION`. A MP-24 provava
+  a drenagem (o nó que sai não aceita: 503) e o nó morto; o dono vivo sem posse ficava de fora.
+  Prova: `tests/integration/fenced-owner-readmission.test.ts`; o oráculo da MP-56 espelha a regra.
 
 - **Carga, soak e caos (MP-58, `load/`).** `scripts/multiplayer/test-load.ts` (só Linux, workflow
   manual `multiplayer-carga.yml`): Postgres e Redis em contêineres, um S3 local (`load/fake-r2.ts`), nós

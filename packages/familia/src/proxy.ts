@@ -1,4 +1,9 @@
+import {
+  entradaDoDocumento,
+  scriptsDoDocumento,
+} from '@sistemazero/member-shell/server/document-scripts'
 import { createMemberProxy } from '@sistemazero/member-shell/server/proxy'
+import type { NextRequest } from 'next/server'
 import { ACCESS_COOKIE, PALETTE_COOKIE, REFRESH_COOKIE } from '@/lib/cookies'
 import { safeLoginNext } from '@/lib/login-next'
 
@@ -10,7 +15,7 @@ import { safeLoginNext } from '@/lib/login-next'
  * estaticamente analisável pelo Next). A HOME é a própria raiz `/` (sem rota
  * `/home`); o gate real é o layout do grupo `(app)`.
  */
-export const proxy = createMemberProxy({
+const proteger = createMemberProxy({
   cookies: { accessCookie: ACCESS_COOKIE, refreshCookie: REFRESH_COOKIE },
   paletteCookie: PALETTE_COOKIE,
   // `/oficinas`: as oficinas ao vivo (cursos ao vivo, 14/10/2026) e a sala de cada encontro.
@@ -38,6 +43,8 @@ export const proxy = createMemberProxy({
     '/pinta',
     '/sonora',
     '/meu-computador',
+    // A sincronização continua com a página aberta, mesmo após vencer o acesso.
+    '/api/meu-computador',
     '/molda',
     '/pensa',
     '/como-fazer',
@@ -49,6 +56,23 @@ export const proxy = createMemberProxy({
   // A mesma lista fechada na borda e no login, inclusive nos links antigos do Kids.
   loginNext: safeLoginNext,
 })
+
+export async function proxy(req: NextRequest) {
+  const response = await proteger(req)
+  if (
+    req.method === 'GET' &&
+    response.headers.get('x-middleware-next') === '1' &&
+    entradaDoDocumento(req.nextUrl.pathname, req.headers) === 'sonora'
+  ) {
+    const links = await scriptsDoDocumento(
+      'familia',
+      'sonora',
+      process.env.NEXT_PUBLIC_EDICAO_SONORA,
+    )
+    if (links) response.headers.append('Link', links)
+  }
+  return response
+}
 
 export const config = {
   // `api/me/avatar` e o upload de imagem do hub (`api/hub/uploads/image`) ficam

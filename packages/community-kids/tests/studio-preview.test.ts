@@ -25,6 +25,8 @@ test('a prévia só muda o Estúdio em staging, com prova do Members e sem supor
     for (const other of [
       null,
       { ...staff, role: 'user' },
+      { ...staff, role: 'admin' },
+      { ...staff, role: 'superadmin' },
       { ...staff, act: {} },
       { ...staff, status: 'inactive' },
       { ...staff, kids: { kind: 'school' } },

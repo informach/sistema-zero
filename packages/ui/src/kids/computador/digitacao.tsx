@@ -84,7 +84,7 @@ export function DigitacaoDoPc({
   som,
   balao: Fala,
 }: {
-  pessoal?: (voltar: () => void) => ReactNode
+  pessoal?: (voltar: () => void, som: (frequencia: number) => void) => ReactNode
   janela: Omit<ComponentProps<typeof Programa>, 'children'>
   faixa: AgeBand
   missoes: readonly Missao[]
@@ -258,7 +258,7 @@ export function DigitacaoDoPc({
     >
       {/* Ao consultar as outras abas, conserva a frase e desliga os ouvintes do treino. */}
       <Activity mode={aba === 'treino' ? 'visible' : 'hidden'}>{treino}</Activity>
-      {aba === 'pessoal' && pessoal?.(() => abrir('treino'))}
+      {aba === 'pessoal' && pessoal?.(() => abrir('treino'), som)}
       {aba === 'missoes' ? (
         <Missoes
           faixa={faixa}

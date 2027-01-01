@@ -2,7 +2,7 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import { Botao, Cartao, desde, Estrelas, Selo } from '@sistemazero/member-shell/components/kids'
 import { BedDouble, Coins, Compass, Shirt, Sparkles, Trophy, User } from 'lucide-react'
 import Link from 'next/link'
-import { Suspense } from 'react'
+import { type ReactNode, Suspense } from 'react'
 import { OuvirTexto } from '../convivio/quem-fez'
 import { KidsAvatar } from '../kids-avatar'
 import { MudarNome } from './mudar-nome'
@@ -23,7 +23,7 @@ interface Pessoa {
  */
 export function QuemEuSou({
   faixa,
-  liga,
+  seloDaLiga,
   comecando = false,
   profileId,
   nome,
@@ -33,7 +33,7 @@ export function QuemEuSou({
 }: Pessoa & {
   faixa: AgeBand
   /** "Liga Prata", quando a liga está ligada e respondeu. */
-  liga: string | null
+  seloDaLiga: ReactNode
   /** No primeiro dia, o botão amarelo é o do recado que convida para a primeira aula. */
   comecando?: boolean
 }) {
@@ -66,7 +66,7 @@ export function QuemEuSou({
           <Selo tipo="lembrete" icone={Compass}>
             {nomeDaFaixa}
           </Selo>
-          {liga ? <Selo icone={Trophy}>{liga}</Selo> : null}
+          {seloDaLiga}
         </p>
         <div className="kz-acoes">
           <Botao
@@ -171,4 +171,8 @@ function Contagem({ estrelas }: { estrelas: number }) {
       </span>
     </>
   )
+}
+
+export function SeloDaLiga({ nome }: { nome: string }) {
+  return <Selo icone={Trophy}>{nome}</Selo>
 }

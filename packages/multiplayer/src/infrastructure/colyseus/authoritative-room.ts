@@ -269,6 +269,11 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     /** A rodada está começando: nenhum tick confirma nem avança antes do checkpoint dela. */
     #roundStarting = false
     #ending = false
+    /**
+     * A sala sai deste processo sem acabar (posse perdida ou drenagem): quem chega no meio ouve
+     * "passageiro" e pede admissão nova, que descobre a geração nova ou que a sala acabou.
+     */
+    #passing = false
     #emptySince: number | null = null
     #lobbySince: number | null = null
     #stopLost: (() => void) | null = null
@@ -395,6 +400,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       context: AuthContext,
     ): Promise<ConsumedConnection> {
       const runtime = this.#runtime
+      if (this.#ending && this.#passing) throw new RoomRefusal('SERVICE_UNAVAILABLE')
       if (!runtime || this.#ending) throw new RoomRefusal('STALE_GENERATION')
       const profileId = options?.profileId
       // Sem anfitrião, a sala não recebe gente nova: só volta quem já tem lugar no jogo (quem
@@ -1528,6 +1534,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     async #end(reason: RoomCloseReason, closeCode: number, owned: boolean) {
       if (this.#ending) return
       this.#ending = true
+      // Cercada (posse perdida), a sala continua no banco e volta pela retomada em outro processo.
+      this.#passing = !owned
       const runtime = this.#runtime
       this.#stopTimers()
       this.#stopLost?.()
@@ -1564,6 +1572,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       const runtime = this.#runtime
       if (!runtime || this.#ending || !runtime.durability.durable) return false
       this.#ending = true
+      this.#passing = true
       this.#stopTimers()
       this.#stopLost?.()
       let released = false

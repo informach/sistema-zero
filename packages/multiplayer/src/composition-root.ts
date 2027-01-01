@@ -501,6 +501,7 @@ export function createApplication(
     },
   })
   const baseRuntime = new RoomRuntimeStore({
+    stagingRenewal: env.APP_ENV === 'staging',
     db,
     clock: overrides.clock ?? (() => new Date()),
     processId,

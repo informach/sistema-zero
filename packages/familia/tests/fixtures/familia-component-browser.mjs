@@ -30,7 +30,7 @@ export async function runFamiliaComponentBrowser(options, verify) {
     root = resolve(appRoot, '../..'),
     requireApp = createRequire(join(appRoot, 'package.json')),
     requireStudio = createRequire(join(root, 'packages/studio/package.json')),
-    { chromium } = requireStudio('playwright-core'),
+    engine = requireStudio('playwright-core')[options.browser ?? 'chromium'],
     postcss = createRequire(requireApp.resolve('@tailwindcss/postcss'))('postcss'),
     // `css: 'generated'`: o CSS de produção (`globals.generated.css`, com o tema da aula do Kids,
     // que o `layout.tsx` importa). Por padrão, o `globals.css` (sem o tema da aula).
@@ -150,13 +150,19 @@ export async function runFamiliaComponentBrowser(options, verify) {
     })
     await new Promise((done) => server.listen(0, '127.0.0.1', done))
     const origin = `http://127.0.0.1:${server.address().port}`
-    browser = await chromium.launch({
+    browser = await engine.launch({
       headless: true,
-      executablePath: process.env.QA_CHROMIUM_PATH,
+      executablePath:
+        !options.browser || options.browser === 'chromium'
+          ? process.env.QA_CHROMIUM_PATH
+          : undefined,
     })
     const context = await browser.newContext({
       viewport: { width: 1024, height: 1000 },
-      permissions: ['clipboard-read', 'clipboard-write'],
+      permissions:
+        !options.browser || options.browser === 'chromium'
+          ? ['clipboard-read', 'clipboard-write']
+          : [],
       reducedMotion: 'reduce',
     })
     page = await context.newPage()

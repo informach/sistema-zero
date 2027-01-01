@@ -65,13 +65,14 @@ const guardiao = {
   ),
   entities: [
     { kind: 'hero', id: 'inicio', x: 10, y: 8 },
-    { kind: 'exit', id: 'portao', x: 3, y: 8, props: { requiresBoss: true } },
+    { kind: 'exit', id: 'portao', x: 6, y: 8, props: { requiresBoss: true } },
     { kind: 'coin', id: 'moeda', x: 13, y: 8 },
     { kind: 'powerup', id: 'estrela', x: 16, y: 8, variant: 'invencivel' },
     { kind: 'checkpoint', id: 'bandeira', x: 20, y: 8 },
     { kind: 'boss', id: 'chefe', x: 24, y: 7.6, props: { speed: 2 } },
   ],
-  triggers: [],
+  // A tecla só é solta quando a pessoa chega à parede, fora do alcance da saída.
+  triggers: [{ kind: 'recuo', x: 1, y: 8, w: 1, h: 1 }],
   nextStage: 'pisada',
   timeLimit: 0,
 }
@@ -82,20 +83,22 @@ const pisada = {
   world: 1,
   order: 2,
   theme: 'campo',
-  width: 30,
+  // Deixar espaço para frear depois da troca de fase mesmo com entrada atrasada.
+  // A distância entre o começo e o terrestre continua em seis tiles.
+  width: 40,
   height: 10,
-  // O patamar (linhas 7 e 8) com o buraco na coluna 14; o chão na linha 9.
+  // O patamar (linhas 7 e 8) com o buraco na coluna 32; o chão na linha 9.
   tiles: tiles(
-    30,
+    40,
     10,
-    (column, row) => row === 9 || column === 0 || column === 29 || (row >= 7 && column !== 14),
+    (column, row) => row === 9 || column === 0 || column === 39 || (row >= 7 && column !== 32),
   ),
   entities: [
-    { kind: 'hero', id: 'inicio', x: 8, y: 6 },
-    { kind: 'walker', id: 'bicho', x: 14, y: 8 },
+    { kind: 'hero', id: 'inicio', x: 26, y: 6 },
+    { kind: 'walker', id: 'bicho', x: 32, y: 8 },
     { kind: 'exit', id: 'fim', x: 2, y: 6 },
   ],
-  triggers: [{ kind: 'fundo', x: 14, y: 8.6, w: 1, h: 0.4 }],
+  triggers: [{ kind: 'fundo', x: 32, y: 8.6, w: 1, h: 0.4 }],
   timeLimit: 0,
 }
 
@@ -103,7 +106,7 @@ const script = [
   `mp.rules.configure(${JSON.stringify(configuration)});`,
   'SZGameKit.setup({ width: 640, height: 270 });',
   'window.__avisos = [];',
-  "['coleta', 'bloco', 'checkpoint', 'fase', 'fim', 'guardiao', 'saida-bloqueada', 'fundo'].forEach(function (nome) {",
+  "['coleta', 'bloco', 'checkpoint', 'fase', 'fim', 'guardiao', 'saida-bloqueada', 'recuo', 'fundo'].forEach(function (nome) {",
   '  SZGameKit.onCampaignEvent(nome, function (dados) { window.__avisos.push([nome, JSON.parse(JSON.stringify(dados || {}))]); });',
   '});',
   'SZGameKit.defineCampaign({ id: "inimigos", version: 1, firstStage: "guardiao", players: 1, seed: 7, requiredGems: 0 });',

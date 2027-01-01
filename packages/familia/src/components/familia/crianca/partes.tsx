@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { cn } from '@/lib/cn'
 import type { TomDaEtiqueta } from '@/lib/crianca-autorizacoes'
+import { useInterativo } from '@/lib/use-interativo'
 
 /**
  * Peças pequenas da página da criança (Mesa da família, lote 3), repetidas pelas abas.
@@ -129,6 +130,7 @@ export function LinhaDaChave({
   label?: string
   first?: boolean
 }) {
+  const pronto = useInterativo()
   return (
     <div
       className={cn(
@@ -145,7 +147,7 @@ export function LinhaDaChave({
         role="switch"
         aria-checked={on}
         aria-label={label ?? titulo}
-        disabled={disabled}
+        disabled={!pronto || disabled}
         onClick={() => onChange(!on)}
         // O alvo do toque passa de 44 px pela borda invisível (o desenho segue o da peça).
         className="sz-switch before:absolute before:-inset-x-1 before:-inset-y-2.5 before:content-[''] disabled:cursor-wait disabled:opacity-60"

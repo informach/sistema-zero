@@ -1,8 +1,10 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { type ActiveIdea, originalIdeaIds } from '@sistemazero/core/creation-ideas'
 import type { EditorFrameInfo } from '@sistemazero/ui/editor-frame'
 import { diaPorExtenso, diasEntre, FUSO_PADRAO, quandoFoi } from '@/lib/aprender-datas'
 import type { Read } from '@/lib/home-data'
 import type { ToolLockReason } from '@/lib/tool-lock'
+import { idDoAcervo } from './ideia-link'
 
 /**
  * Criar (Mesa da família, lote 5, prancha Criar): os tipos e as regras puras da bancada. A leitura
@@ -151,9 +153,10 @@ export const MOTIVO_DO_CADEADO: Record<ToolLockReason, string> = {
   'no-blocks': 'Você ainda precisa liberar blocos de programação para criar jogos.',
 }
 
-export const IDEIAS = ['projeto', 'rotina', 'vivi', 'helena', 'juntos', 'casa'] as const
+export const IDEIAS = originalIdeaIds
 export type IdeiaDeCriar = (typeof IDEIAS)[number]
 export function ideiaValida(valor?: string | string[]) {
+  if (typeof valor === 'string' && idDoAcervo.test(valor)) return valor
   return IDEIAS.find((key) => key === valor) ?? null
 }
 
@@ -174,7 +177,9 @@ export interface ItemCriado {
 }
 
 /** O que a pessoa já criou numa ferramenta (a primeira página lida). */
+export type ProximaPagina = { cursor: string; epoch: string | null }
 export interface ResumoDaFerramenta {
+  proxima?: ProximaPagina
   /** Quantas criações há na página lida (sem as lápides). */
   total: number
   /** Há mais do que a página lida: a contagem vira "mais de N". */
@@ -219,6 +224,7 @@ export interface JogoDaFamilia {
 export type ResumosDeCriar = Record<FerramentaComCriacoes, Read<ResumoDaFerramenta>>
 
 export interface CriarDados {
+  viewerId?: string
   acesso: Record<FerramentaDeCriar, AcessoDaFerramenta>
   /** O que já foi criado em cada ferramenta; a leitura que falha nunca vira zero. */
   resumos: ResumosDeCriar
@@ -234,7 +240,8 @@ export interface CriarDados {
   muralDoCurso: boolean
   somenteLeitura?: boolean
   cursos?: Partial<Record<'vivi' | 'helena', string>>
-  ideia?: IdeiaDeCriar | null
+  ideia?: string | null
+  acervo?: ActiveIdea[] | null
 }
 
 const contagem = (n: number, [singular, plural]: FerramentaDaConta['unidade']) =>

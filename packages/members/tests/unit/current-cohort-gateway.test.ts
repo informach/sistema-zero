@@ -1,6 +1,7 @@
 /** Protocolo/facade com portas sintéticas explícitas; não é classificação produtiva do histórico. */
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { createLogger } from '@sistemazero/core/logging'
 import {
   canonicalRankingCohortFacts,
   type RankingCohortFactsRequest,
@@ -24,6 +25,7 @@ import {
 } from '../../src/domain/gamification/current-cohort'
 import type { GamificationCohortRepository } from '../../src/domain/ports/gamification-cohort.port'
 import { createRankingCohortFactsHttpGateway } from '../../src/infrastructure/gateways/ranking-cohort-facts-http.gateway'
+import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
 
 const base = Date.parse('2026-12-03T12:00:00.000Z'),
@@ -508,4 +510,15 @@ test('perfil terminal comprovado mantém motivo factual sem exigir C; ativo não
         financialOrigin: { state: 'unqualified' },
       })
   }
+})
+
+test('falha da coorte mantém o erro para a tela e sinaliza ao gateway que não repita a conferência', () => {
+  const result = buildErrorResponse({
+    code: 'UNKNOWN',
+    error: new CurrentCohortUnavailableError(),
+    logger: createLogger({ level: 'error' }),
+  })
+  expect(result.status).toBe(503)
+  expect(result.body.error.code).toBe('CURRENT_COHORT_UNAVAILABLE')
+  expect(result.headers?.['x-sz-planned-pause']).toBe('current-cohort')
 })

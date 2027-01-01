@@ -17,6 +17,7 @@ import {
   TrilhasParaVoce,
 } from '@/components/familia/aprender/cursos/aprender-blocos'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import { Expansor } from '@/components/familia/expansor'
 import { TrilhaDasCriancas } from '@/components/familia/learn/children-band-cards'
 import { LearnTabs } from '@/components/familia/learn/learn-tabs'
 import {
@@ -231,7 +232,6 @@ function TodosOsCursos({
   /** O curso de "Continue assistindo": o "Continuar" dele é o botão cheio da tabela. */
   primeiro: string | null
 }) {
-  const [filtrosAbertos, mostrarFiltros] = useState(false)
   const algumApresentador = linhas.some((course) => course.presenterName)
   return (
     <section
@@ -257,28 +257,30 @@ function TodosOsCursos({
                     : 'Cursos para você'}
         </h2>
         {cartoes ? (
-          <button
-            type="button"
-            className="sz-btn-outline min-h-11 px-3 text-[0.85rem] md:hidden"
-            aria-expanded={filtrosAbertos}
-            aria-controls="filtros-dos-cursos"
-            onClick={() => mostrarFiltros(!filtrosAbertos)}
+          <Expansor
+            painel="filtros-dos-cursos"
+            visibilidade="md:hidden"
+            classe="sz-btn-outline min-h-11 px-3 text-[0.85rem]"
           >
             <SlidersHorizontal className="size-4" aria-hidden />
-            {filtrosAbertos
-              ? 'Fechar filtros'
-              : acesso !== 'todos' || ordem === 'az'
-                ? 'Filtros ativos'
-                : 'Filtros'}
-          </button>
+            <span className="group-open:hidden">
+              {acesso !== 'todos' || ordem === 'az' ? 'Filtros ativos' : 'Filtros'}
+            </span>
+            <span className="hidden group-open:inline">Fechar filtros</span>
+          </Expansor>
         ) : null}
         <div
           id="filtros-dos-cursos"
           className={cn(
-            'flex flex-wrap items-center gap-2',
-            cartoes && !filtrosAbertos && 'max-md:hidden',
+            'flex-wrap items-center gap-2',
+            cartoes ? 'hidden peer-open:flex md:flex' : 'flex',
           )}
         >
+          {!pronto && (
+            <span role="status" className="text-sm">
+              Preparando os filtros…
+            </span>
+          )}
           <span
             id="filtro-acesso"
             className={cartoes ? 'sr-only' : 'font-extrabold text-[0.85rem] text-muted-foreground'}

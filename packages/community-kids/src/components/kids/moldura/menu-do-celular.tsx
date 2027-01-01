@@ -2,7 +2,12 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { ArquipelagoNavLink } from '@sistemazero/member-shell/components/arquipelago-nav-link'
-import { ItemDoMenu, Ladrilho, MenuAberto } from '@sistemazero/member-shell/components/kids'
+import {
+  BotaoDeAbertura,
+  ItemDoMenu,
+  Ladrilho,
+  MenuAberto,
+} from '@sistemazero/member-shell/components/kids'
 import { useLessonTabsHeight } from '@sistemazero/member-shell/lib/use-lesson-tabs-height'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -78,8 +83,12 @@ export function BarraDoCelular({
   const barra = useRef<HTMLElement>(null)
   useLessonTabsHeight(barra)
   useFechaAoSumir(barra, gaveta !== null, fechar)
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a página nova fecha a gaveta
-  useEffect(fechar, [pathname])
+  // Na montagem a criança já pode ter pedido para abrir uma gaveta.
+  const paginaAnterior = useRef(pathname)
+  useEffect(() => {
+    if (paginaAnterior.current !== pathname) fechar()
+    paginaAnterior.current = pathname
+  }, [pathname, fechar])
 
   const atual = menuPath(pathname, faixa)
   const itens = barraNavItems(platformNavItems(faixa, walls))
@@ -105,10 +114,10 @@ export function BarraDoCelular({
             <ItemDoMenu
               key={item.href}
               {...parte}
-              como="button"
+              como={BotaoDeAbertura}
               aria-haspopup="dialog"
               aria-expanded={gaveta === item.href}
-              onClick={() => setGaveta(item.href)}
+              onAbrir={() => setGaveta(item.href)}
             >
               {nome}
             </ItemDoMenu>

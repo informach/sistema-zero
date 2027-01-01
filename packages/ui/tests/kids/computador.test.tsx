@@ -4,7 +4,9 @@ import { join } from 'node:path'
 import {
   cestaPedida,
   combinadoDaOficina,
+  diaDaOficina,
   inicioDaOficina,
+  praticaDaOficina,
   prototipo,
   resolveuNoDia,
 } from '@sistemazero/core/activity-games/oficina'
@@ -208,4 +210,59 @@ test('a Oficina do Meu Computador retoma as três rodadas e ignora o que não é
   expect(partida.certas).toEqual([true, false, false])
   for (const ruim of [null, '', '{', 'null', '[]', '{"rodada":9}'])
     expect(retomarPartida('faisca', ruim).rodada).toBe(0)
+})
+
+for (const faixa of AGE_BANDS) {
+  test(`${faixa}: cada prática guiada tem cenário e conserva os controles e a resposta após a conferência`, () => {
+    const tipos = new Set<string>()
+    for (let dia = 60; dia < 117; dia++) {
+      const t = praticaDaOficina(faixa, dia)
+      if (!t) continue
+      tipos.add(t.tipo)
+      const aberta = daOficina(faixa, dia, inicioDaOficina(faixa, dia))
+      expect(aberta).toMatch(/kz-ofi-(feira|ilustracao|grafico)/)
+      expect(aberta).not.toContain('undefined')
+      expect(aberta).not.toContain('data-certo')
+      if (t.tipo === 'medir') {
+        expect(aberta).toContain('kz-ofi-medida')
+        expect(aberta).not.toContain('kz-ofi-destinos')
+      } else {
+        expect(aberta).toContain('kz-ofi-opcoes')
+      }
+      if (t.previsao)
+        for (const { preco, usos } of t.previsao) {
+          expect(aberta).toContain(`<b>${usos}</b>`)
+          expect(aberta).toContain(`<strong>R$ ${preco}</strong>`)
+        }
+      const certa = daOficina(faixa, dia, t.meta.join(','), 'certa')
+      expect(certa).not.toContain('data-rever')
+      if (t.tipo !== 'medir' && t.tipo !== 'escolher')
+        expect(certa.match(/data-certo=/g)).toHaveLength(t.meta.length)
+    }
+    expect(tipos.size).toBeGreaterThan(0)
+  })
+}
+
+test('as ilustrações das encomendas, dos serviços e da previsão já aparecem antes de escolher', () => {
+  for (const [faixa, scenario, round, pratica, tema] of [
+    ['arquiteto', 15, 3, undefined, 'cadernos'],
+    ['arquiteto', 16, 3, undefined, 'cadernos'],
+    ['arquiteto', 17, 3, undefined, 'cadernos'],
+    ['arquiteto', 18, 3, undefined, 'cadernos'],
+    ['realizador', 16, 3, undefined, 'catalogo'],
+    ['realizador', 17, 3, undefined, 'identidade'],
+    ['realizador', 18, 3, undefined, 'campanha'],
+    ['realizador', 0, 2, undefined, 'fotos'],
+    ['visionario', 10, 1, true, 'copos'],
+    ['visionario', 10, 2, true, 'copos'],
+    ['visionario', 2, 1, true, 'copos'],
+    ['visionario', 10, 3, true, 'copos'],
+    ['visionario', 1, 1, true, 'copos'],
+    ['visionario', 2, 2, true, 'copos'],
+    ['visionario', 2, 3, true, 'copos'],
+  ] as const) {
+    const dia = diaDaOficina({ scenario, round, pratica })
+    const tela = daOficina(faixa, dia, inicioDaOficina(faixa, dia))
+    expect(tela, faixa + ' ' + scenario + ' ' + round).toContain(`data-tema="${tema}"`)
+  }
 })

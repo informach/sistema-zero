@@ -24,6 +24,13 @@ import {
 
 const comTravessao = (texto: string) => texto.includes('—')
 
+// Só construir a árvore de sintaxe se houver um sinal possível. O parser também
+// interpreta escapes Unicode nas strings. Manter entidades JSX na varredura.
+function travessoesVisiveis(texto: string, fonte: string) {
+  if (!comTravessao(texto) && !texto.includes('\\u') && !/&(?:#|mdash;)/.test(texto)) return []
+  return literaisVisiveis(texto, fonte).filter((l) => !naoETextoDeTela(l) && comTravessao(l.texto))
+}
+
 describe('copy do aluno: sem travessão', () => {
   test('nenhum travessão fora de comentário em src/', () => {
     // ⚠️ Sem isto o teste passaria VAZIO se o caminho quebrasse (pasta renomeada, `src/`
@@ -50,11 +57,19 @@ describe('copy do aluno: sem travessão', () => {
     ].filter((f) => !/\.test\.tsx?$/.test(f))
     expect(fontes.length).toBeGreaterThan(60)
     const achados = fontes.flatMap((fonte) =>
-      literaisVisiveis(readFileSync(fonte, 'utf8'), fonte)
-        .filter((l) => !naoETextoDeTela(l) && comTravessao(l.texto))
-        .map((l) => `${relative(pacotes, fonte).replaceAll('\\', '/')}:${l.linha}`),
+      travessoesVisiveis(readFileSync(fonte, 'utf8'), fonte).map(
+        (l) => `${relative(pacotes, fonte).replaceAll('\\', '/')}:${l.linha}`,
+      ),
     )
     expect(achados).toEqual([])
+  })
+
+  test('a leitura rápida preserva travessões escritos e escapados na frase', () => {
+    for (const sinal of ['—', '\\u2014', '\\u{2014}']) {
+      const fonte = `const aviso = "Muito bem ${sinal} vamos continuar!"`
+      expect(travessoesVisiveis(fonte, 'aviso.ts')).toHaveLength(1)
+    }
+    expect(travessoesVisiveis('// dica — comentário', 'aviso.ts')).toEqual([])
   })
 
   test('o detector realmente pega copy e realmente ignora comentário', () => {

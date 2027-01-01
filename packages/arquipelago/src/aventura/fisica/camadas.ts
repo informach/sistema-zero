@@ -14,7 +14,7 @@ export const camada = {
 // A matriz é simétrica. Sensores só recebem consultas de proximidade,
 // a esfera da câmera não colide com a cápsula, a água ou animais.
 const { mundo, corpo, casa, apoio, veiculo, camera, sensor, agua, animal } = camada
-const solidos = mundo | casa | apoio | veiculo
+export const solidos = mundo | casa | apoio | veiculo
 const pares: Readonly<Record<number, number>> = {
   [mundo]: corpo | camera | veiculo | animal,
   [casa]: corpo | camera | veiculo | animal,

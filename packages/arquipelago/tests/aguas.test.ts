@@ -56,3 +56,61 @@ test('A ondulação do lago é menor e a animação pode ser congelada', () => {
   expect(onda(10, 20, 2)).not.toBe(onda(10, 20, 0))
   for (let i = 0; i < 500; i++) expect(Math.abs(onda(20, 70, i))).toBeLessThan(0.114)
 })
+
+import {
+  alturaLocalDoParque,
+  amostraDaAgua,
+  estadoDeNado,
+  LAGUINHO,
+  perfilDaAgua,
+  superficieDeNado,
+} from '../src/aventura/aguas'
+import { criarMovimento } from '../src/aventura/fisica/estado'
+import { aplicarSalto } from '../src/aventura/fisica/intencao'
+import { resolverNado } from '../src/aventura/fisica/nado'
+
+test('as quatro superfícies usam a mesma altura no mundo e não arrastam quem parou', () => {
+  for (const [tipo, x, z] of [
+    ['rio', centroDoRio(149), 149],
+    ['mar', 23, 234],
+    ['lago', -92, -762],
+    ['parque', LAGUINHO.x + 1, LAGUINHO.z - 2],
+  ] as const) {
+    const mov = criarMovimento()
+    const user = { x, z, angle: 0, y: -5, vy: 0 }
+    expect(perfilDaAgua(x, z)).toBe(tipo)
+    for (let passo = 0; passo < 120; passo++) {
+      const time = passo / 60
+      const amostra = amostraDaAgua(tipo, x, z, time, -6)
+      const { flutuar } = superficieDeNado(x, z, time, false)
+      expect(flutuar).toBeCloseTo(amostra.altura - 0.82, 8)
+      if (tipo === 'parque')
+        expect(amostra.altura).toBeCloseTo(LAGUINHO.piso + alturaLocalDoParque(1, -2, time), 8)
+      if (tipo === 'rio') expect(amostra.corrente.z).toBeGreaterThan(0)
+      user.vy = -0.1
+      resolverNado(mov, { user, time, opts: { reduce: false }, onDeck: () => false }, -6)
+      expect(mov.nadando).toBeTrue()
+      expect(user.y).toBeCloseTo(flutuar, 8)
+    }
+    expect([user.x, user.z]).toEqual([x, z])
+  }
+})
+test('entrar e sair da água rasa e profunda têm limiares distintos', () => {
+  for (const anterior of [true, false]) {
+    expect(estadoDeNado(-0.05, 0, anterior, false).dentro).toBe(anterior)
+    expect(estadoDeNado(-0.6, 0, true, anterior).fundo).toBe(anterior)
+  }
+})
+test('o vento da oficina age pelo tempo do salto e não reaparece no próximo', () => {
+  const mov = criarMovimento()
+  const user = { x: 0, y: 1, z: 0, vy: 0, angle: 0 }
+  mov.salto = { vx: 3, vz: 1, tempo: 0, aceleracao: -2 }
+  for (let i = 0; i < 60; i++) {
+    aplicarSalto(mov, 1 / 60, { user })
+    expect(mov.velocity.x).toBeCloseTo(3 - (2 * i) / 60, 8)
+    expect(mov.velocity.z).toBe(1)
+  }
+  mov.salto = { vx: 3, vz: 1, tempo: 0 }
+  aplicarSalto(mov, 1 / 60, { user })
+  expect(mov.velocity.x).toBe(3)
+})

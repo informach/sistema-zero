@@ -8,7 +8,13 @@
  * (`../world3dCapture.ts`). Só muda quem recebe a porta: a página própria do runtime, não o editor.
  * Os módulos oficiais do `three` saem da imagem do runtime (como no `/v1/check`). Seguro no
  * servidor: sem DOM.
+ *
+ * MP-44 (31/12/2026): o Mundo 3D do Pro que a execução leve não monta (bibliotecas além do `three`)
+ * vai como a ÁRVORE do Pro da foto (`proBuild`): a cópia do motor intacta, os scripts da foto num
+ * módulo logo depois dela, o `mp` local e os materiais do projeto, no contrato do `/v1/build`. O
+ * studio-runtime a compila com o Vite no contêiner da foto.
  */
+import { isStudioProTemplateId } from '@sistemazero/core/studio/pro-templates'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import type { Project } from '../../../core/project'
 import { renderProjectToPreviewDocAsync } from '../../../preview/renderProject'
@@ -30,9 +36,9 @@ export class World3dCapturePageRefused extends Error {
 }
 
 /**
- * O Mundo 3D do Pro que a foto do servidor não monta (MP-44): bibliotecas além do `three`, região
- * do Pinta ou cenário do Molda (a execução leve não os leva; o compilador do servidor ainda não
- * monta a foto). O motivo vai no detalhe.
+ * O Mundo 3D do Pro que a foto do servidor não monta (MP-44): a região do Pinta (os materiais
+ * regionais só passam pela admissão do BFF) ou um modelo do Pro desconhecido. O motivo vai no
+ * detalhe.
  */
 export class World3dCaptureProHosted extends Error {
   constructor(readonly reason: string) {
@@ -41,10 +47,80 @@ export class World3dCaptureProHosted extends Error {
   }
 }
 
-export interface World3dCaptureDocument {
-  /** O hash do compilador do projeto fotografado (o mesmo que as regras usam). */
-  readonly projectHash: string
-  readonly document: string
+export type World3dCaptureDocument =
+  | {
+      /** O hash do compilador do projeto fotografado (o mesmo que as regras usam). */
+      readonly projectHash: string
+      readonly document: string
+      readonly proBuild?: never
+    }
+  | {
+      readonly projectHash: string
+      /**
+       * MP-44: a árvore do Pro da foto para o Vite do studio-runtime, em TEXTO (o JSON com
+       * `templateId`, `files` e `binaries`); o `documentSha256` assinado é o deste texto.
+       */
+      readonly proBuild: string
+      readonly document?: never
+    }
+
+function base64(bytes: Uint8Array): string {
+  let text = ''
+  for (let at = 0; at < bytes.length; at += 0x8000)
+    text += String.fromCharCode(...bytes.subarray(at, at + 0x8000))
+  return btoa(text)
+}
+
+async function sha256(bytes: Uint8Array): Promise<string> {
+  const digest = new Uint8Array(
+    await crypto.subtle.digest('SHA-256', bytes as Uint8Array<ArrayBuffer>),
+  )
+  return Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('')
+}
+
+/**
+ * A árvore do Pro da foto para o compilador do studio-runtime (MP-44, 31/12/2026): a mesma árvore
+ * que o laboratório manda ao compilador do editor (`projectProWorldCaptureTree` com `hosted`) e os
+ * materiais do projeto como o BFF os manda ao `/v1/build` (`buildProAssetBundle`, com o
+ * `sz-assets.js` do projeto convertido).
+ */
+async function world3dCaptureProBuild(
+  project: Project,
+  nonce: string,
+  signal?: AbortSignal,
+): Promise<string> {
+  const { projectProWorldCaptureTree } = await import('../../../modes/pro/multiplayerBuild')
+  const hosted = (
+    await projectProWorldCaptureTree(project, [worldCaptureScript(nonce)], { hosted: true })
+  ).project
+  signal?.throwIfAborted()
+  const templateId = hosted.proMeta?.templateId
+  if (!isStudioProTemplateId(templateId))
+    throw new World3dCaptureProHosted('o modelo do projeto Pro é desconhecido')
+  const files = Object.fromEntries(
+    Object.entries(hosted.tree ?? {}).flatMap(([path, node]) =>
+      node.kind === 'file' ? [[path, node.content] as const] : [],
+    ),
+  )
+  const binaries: Record<string, { base64: string; sha256: string }> = {}
+  if (hosted.assets?.length || hosted.proMeta?.origin) {
+    const assets = hosted.assets ?? []
+    const { hasRegionalPintaReference } = await import('../../../core/pintaRegionalReference')
+    if (assets.some(hasRegionalPintaReference))
+      throw new World3dCaptureProHosted('a região do Pinta só passa pela admissão do app')
+    const { buildProAssetBundle } = await import('../../../core/proAssets')
+    const bundle = await buildProAssetBundle(assets, hosted.tree, {
+      legacyRuntime: Boolean(hosted.proMeta?.origin),
+    })
+    for (const [path, bytes] of bundle.files)
+      binaries[path] = { base64: base64(bytes), sha256: await sha256(bytes) }
+  }
+  signal?.throwIfAborted()
+  return JSON.stringify({
+    templateId,
+    files,
+    ...(Object.keys(binaries).length ? { binaries } : {}),
+  })
 }
 
 /** O hash que o runtime assina para este projeto (o do compilador, sobre a cópia JSON). */
@@ -75,7 +151,12 @@ export async function buildWorld3dCaptureDocument(
     } catch (error) {
       if (error instanceof ProMultiplayerRefusal) {
         if (error.code === 'pro-page') throw new World3dCapturePageRefused()
-        if (error.code === 'pro-host') throw new World3dCaptureProHosted(error.detail ?? '')
+        // A execução leve não monta este projeto: a árvore vai ao Vite do studio-runtime.
+        if (error.code === 'pro-host')
+          return {
+            projectHash: world3dCaptureProjectHash(captured),
+            proBuild: await world3dCaptureProBuild(captured, nonce, signal),
+          }
       }
       throw error
     }

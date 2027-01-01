@@ -15,6 +15,7 @@ import {
   Joystick,
   Library,
   LifeBuoy,
+  Lightbulb,
   type LucideIcon,
   MessageSquareText,
   Package,
@@ -192,6 +193,12 @@ export const NAV_GROUPS: NavGroup[] = [
         match: '/admin/conteudo/multiplayer',
         badgeKey: 'multiplayer',
       },
+      {
+        label: 'Ideias para experimentar',
+        href: '/admin/ideias',
+        icon: Lightbulb,
+        roles: ADMINISTRACAO,
+      },
       { label: 'Como fazer', href: '/admin/como-fazer', icon: LifeBuoy },
       { label: 'Jogo', href: '/admin/jogo', icon: Gamepad2 },
     ],
@@ -267,6 +274,7 @@ export const NAV_GROUPS: NavGroup[] = [
  * `roles` do grupo e do item.
  */
 export const RESTRICTED_PATHS: readonly { prefix: string; roles: readonly string[] }[] = [
+  { prefix: '/admin/ideias', roles: ADMINISTRACAO },
   { prefix: '/admin/origem-das-vendas', roles: ADMINISTRACAO },
   { prefix: '/admin/historico-aprendizagem', roles: ADMINISTRACAO },
   { prefix: '/admin/virada-das-criacoes', roles: ADMINISTRACAO },
