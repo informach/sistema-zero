@@ -848,3 +848,21 @@ test('an editing deadline crossed during JSON parsing requalifies before exposin
     view.unmount()
   }
 })
+
+test('uma rajada de foco compartilha a leitura pendente da demonstração', async () => {
+  const gate = Promise.withResolvers<Response>()
+  install((call) => (call.method === 'GET' ? gate.promise : Response.json(demo())))
+  const view = render(<DemoClient {...props} />)
+  try {
+    await screen.findByRole('button', { name: '2. Jogar' })
+    act(() => {
+      for (let i = 0; i < 5; i++) window.dispatchEvent(new Event('focus'))
+    })
+    expect(calls.filter((call) => call.method === 'GET' && call.path.endsWith(DEMO))).toHaveLength(
+      1,
+    )
+  } finally {
+    view.unmount()
+    await act(async () => gate.resolve(Response.json(demo())))
+  }
+})

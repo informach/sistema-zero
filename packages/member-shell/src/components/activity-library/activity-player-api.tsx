@@ -340,7 +340,8 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
         return send()
       }
     },
-    get: (demoId: string) => request(demo(demoId), { method: 'GET', headers: viewer }, parse),
+    get: (demoId: string, signal?: AbortSignal) =>
+      request(demo(demoId), { method: 'GET', headers: viewer, signal }, parse),
     loadProject: (demoId: string, stepId: string) =>
       loadProjectAt(`${demo(demoId)}/projetos/${stepId}`, viewer),
     saveProject: (

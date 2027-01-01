@@ -315,34 +315,41 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
   // Requalify at the original commercial deadline and when this document regains focus.
   useEffect(() => {
     if (!demo || closed) return
-    let alive = true
-    const refresh = async () => {
+    let pending: AbortController | undefined
+    const refresh = async (deadlineReached = false) => {
+      if (pending && !deadlineReached) return
+      pending?.abort()
+      const controller = new AbortController()
+      pending = controller
       const currentRequest = captureRequest()
       const sequence = ++refreshSequence.current
       setChecking(true)
       try {
-        const next = await api.get(demo.demoId)
+        const next = await api.get(demo.demoId, controller.signal)
         if (staleDemoCapabilities(next.capabilities))
           throw new Error('Não deu para conferir o prazo do trabalho. Tente de novo.')
-        if (alive && currentRequest() && sequence === refreshSequence.current) setDemo(next)
+        if (!controller.signal.aborted && currentRequest() && sequence === refreshSequence.current)
+          setDemo(next)
       } catch (error) {
-        if (alive && currentRequest() && sequence === refreshSequence.current)
+        if (!controller.signal.aborted && currentRequest() && sequence === refreshSequence.current)
           setFailure(errorText(error))
       } finally {
-        if (alive && currentRequest() && sequence === refreshSequence.current) setChecking(false)
+        if (pending === controller) pending = undefined
+        if (!controller.signal.aborted && currentRequest() && sequence === refreshSequence.current)
+          setChecking(false)
       }
     }
     const deadlines = liveDemoDeadlines(demo.capabilities)
     const timer = deadlines.length
       ? setTimeout(
-          () => void refresh(),
+          () => void refresh(true),
           Math.max(0, Math.min(Math.min(...deadlines) - Date.now() + 1, 2_147_000_000)),
         )
       : null
     const onFocus = () => void refresh()
     window.addEventListener('focus', onFocus)
     return () => {
-      alive = false
+      pending?.abort()
       if (timer !== null) clearTimeout(timer)
       window.removeEventListener('focus', onFocus)
     }
