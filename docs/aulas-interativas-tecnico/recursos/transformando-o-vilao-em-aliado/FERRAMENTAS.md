@@ -2,11 +2,15 @@
 
 Guia de **Transformando o vilão em aliado**. Serve para quem grava, para quem programa e para quem atende a família. As telas estão na [proposta](../../../propostas/vilao-em-aliado-2026-12-30/README.md).
 
-A primeira ferramenta implementada é **Criar um jogo**, com 18 jogos e 85 assuntos. Ela fica desligada até a equipe escolher um curso no Admin, abrir **Ferramentas**, ligar e escolher **Libera ao concluir**. Faça a conferência em um curso de teste. A aula indicada para este curso é a 5. Essa configuração continua pendente no curso real.
+**Criar um jogo** oferece 18 jogos e 85 assuntos. Ela fica desligada até a equipe escolher um curso no Admin, abrir **Ferramentas**, ligar e escolher **Libera ao concluir**. Faça a conferência em um curso de teste. A aula indicada para este curso é a 5. Essa configuração continua pendente no curso real.
 
-Na Família, o cartão fechado indica a aula que libera o bônus. A conclusão mostra **Abrir agora** na comemoração. A liberação vale para a conta no curso, mesmo ao corrigir fichas ou trocar a aula no Admin. Escolha **Desde o começo do curso** para acesso imediato. Uma aula arquivada ou fora do ar também dá acesso imediato, com aviso à equipe.
+**Plano Telas Aliadas** também aparece em **Ferramentas**. Para conferir, escolha um curso de teste na staging e marque a aula 10 em **Libera ao concluir**. Quem já concluiu abre o plano na página do curso. Quem ainda precisa concluir vê qual aula abre o plano. A equipe decide quando configurar o curso real.
 
-O verificador distingue informações ausentes, opcionais e tardias. A participação conta nas atividades de coleta que forem marcadas como critério, inclusive se a pessoa responder “ainda não sei”. O mapa da aula 1 fornece os assuntos apenas para a primeira ficha. O convite da pergunta 2 só aparece se uma aula publicada recolher a habilidade. A aula atual ainda não a recolhe. As demais ferramentas e as telas de atividades prontas abaixo são propostas.
+O plano começa com os interesses do mapa da aula 1. O verificador avisa sobre as duas respostas que faltam no curso, as habilidades a exercitar e o jeito de participar. A pessoa pode escolher as habilidades e mudar o tipo de cada dia na própria ferramenta. O aviso permite guardar a configuração.
+
+Na Família, o cartão fechado indica a aula que libera o bônus. Na aula 10, a comemoração oferece **Abrir o meu plano**. Para o jogo, a conclusão mostra **Abrir agora** na comemoração. A liberação vale para a conta no curso, mesmo ao corrigir fichas ou trocar a aula no Admin. Escolha **Desde o começo do curso** para acesso imediato. Uma aula arquivada ou fora do ar também dá acesso imediato, com aviso à equipe.
+
+O verificador distingue informações ausentes, opcionais e tardias. A participação conta nas atividades de coleta que forem marcadas como critério, inclusive se a pessoa responder “ainda não sei”. O mapa da aula 1 fornece os assuntos apenas para a primeira ficha. O convite da pergunta 2 só aparece se uma aula publicada recolher a habilidade. A aula atual ainda não a recolhe. Ideia pra agora e O que isso exercita? continuam na proposta.
 
 Para ampliar o catálogo, cadastre a ferramenta em tools no core e crie sua tela na Família. Uma informação precisa de nome em infoNames e validação em answersSchema. Uma atividade pronta entra em readyActivities com as chaves que recolhe e ganha uma tela em platform-activity.tsx do member-shell.
 

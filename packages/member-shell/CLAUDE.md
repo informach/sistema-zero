@@ -7332,3 +7332,8 @@ cor feita à mão. O pedido, a dica, a devolutiva e o Ouvir moram só no balão 
 ## Ferramentas de curso na Família
 
 O BFF courseTools usa sessão adulta, resposta privada e comandos validados. Em HTML, declare collects para receber learning:course-answers e use window.learning.answer com as chaves declaradas. Preserve learning:family-interests. Para uma atividade pronta, adicione o componente ao registro fechado de platform-activity.tsx com a mesma chave de readyActivities no core.
+
+
+## Liberação de ferramentas na comemoração
+
+A conclusão lê os cartões liberados pela aula. Se a última aula abre o Plano Telas Aliadas, a ação principal leva ao plano. A conta conserva cada liberação no curso. O cadastro e os jogos de uma criança continuam na ficha compartilhada.

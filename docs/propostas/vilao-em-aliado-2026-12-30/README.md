@@ -1,10 +1,20 @@
 # Transformando o vilão em aliado: atividades e tecnologia, proposta (30/12/2026)
 
-A primeira ferramenta implementada é **Criar um jogo**, com 18 jogos e 85 assuntos. Ela fica desligada até a equipe escolher um curso no Admin, abrir **Ferramentas**, ligar e escolher **Libera ao concluir**. Faça a conferência em um curso de teste. A aula indicada para este curso é a 5. Essa configuração continua pendente no curso real.
+**Criar um jogo** oferece 18 jogos e 85 assuntos. Ela fica desligada até a equipe escolher um curso no Admin, abrir **Ferramentas**, ligar e escolher **Libera ao concluir**. Faça a conferência em um curso de teste. A aula indicada para este curso é a 5. Essa configuração continua pendente no curso real.
 
-Na Família, o cartão fechado indica a aula que libera o bônus. A conclusão mostra **Abrir agora** na comemoração. A liberação vale para a conta no curso, mesmo ao corrigir fichas ou trocar a aula no Admin. Escolha **Desde o começo do curso** para acesso imediato. Uma aula arquivada ou fora do ar também dá acesso imediato, com aviso à equipe.
+## Plano Telas Aliadas na Família
 
-O verificador distingue informações ausentes, opcionais e tardias. A participação conta nas atividades de coleta que forem marcadas como critério, inclusive se a pessoa responder “ainda não sei”. O mapa da aula 1 fornece os assuntos apenas para a primeira ficha. O convite da pergunta 2 só aparece se uma aula publicada recolher a habilidade. A aula atual ainda não a recolhe. As demais ferramentas e as telas de atividades prontas abaixo são propostas.
+A pessoa monta a semana com os interesses e as respostas da ficha de cada filho. No dia, abre **Hoje**, lê ou escuta a frase e conta como foi. A semana seguinte leva essas escolhas em conta. Em **Já fizeram**, dá pra rever ou apagar um relato e baixar os cinco usos em PDF. **A semana** tem o outro PDF e o lembrete opcional por e-mail.
+
+Para conferir a liberação, use um curso de teste na staging. No Admin, abra **Ferramentas**, escolha **Plano Telas Aliadas** e marque a aula 10 em **Libera ao concluir**. O aviso sobre as duas respostas que faltam permite salvar. A pessoa pode informar as habilidades no plano e cada dia começa como corrido até ela escolher outro tipo. O curso real depende de configuração pela equipe.
+
+O mapa da aula 1 serve para a primeira ficha. O histórico antigo das aulas continua nas aulas. A pergunta sobre os últimos sete dias e as atividades de entrada e de saída ficam para a próxima etapa.
+
+Os textos das três idades saem dos arquivos do curso. Depois de editar uma fonte, rode `bun --no-env-file scripts/cursos/gerar-plano.ts` na raiz. Acrescente `--check` para conferir as 425 ideias. O GitHub verifica os arquivos e guarda as imagens em seis larguras nos dois navegadores.
+
+Na Família, o cartão fechado indica a aula que libera o bônus. Na aula 10, a comemoração oferece **Abrir o meu plano**. Para o jogo, a conclusão mostra **Abrir agora** na comemoração. A liberação vale para a conta no curso, mesmo ao corrigir fichas ou trocar a aula no Admin. Escolha **Desde o começo do curso** para acesso imediato. Uma aula arquivada ou fora do ar também dá acesso imediato, com aviso à equipe.
+
+O verificador distingue informações ausentes, opcionais e tardias. A participação conta nas atividades de coleta que forem marcadas como critério, inclusive se a pessoa responder “ainda não sei”. O mapa da aula 1 fornece os assuntos apenas para a primeira ficha. O convite da pergunta 2 só aparece se uma aula publicada recolher a habilidade. A aula atual ainda não a recolhe. Ideia pra agora e O que isso exercita? continuam na proposta.
 
 Para revisar os desenhos e as histórias sem abrir o curso, rode na raiz `bun --no-env-file packages/familia/scripts/revisao-jogos.ts revisao.html` e abra o arquivo. O [pedido de implementação](PROMPT-CODEX-criar-um-jogo.md) inclui as quatro regras adicionais na seção 11. O [recado de liberação](RECADO-CODEX-liberar-ferramentas.md) prevalece sobre as orientações anteriores.
 

@@ -1479,3 +1479,8 @@ os tombstones privados activity-demo-private, que precisam impedir PUT tardio.
 ## Ferramentas de curso na Família
 
 A rota de ferramentas em /members/courses/:slug/tools aceita leitura e atualização só pelo fluxo de adulto. Mantenha a política de recusa infantil e o teste kids-access-policy. Não ponha nome nem respostas no endereço ou em métricas.
+
+
+## Lembrete do Plano Telas Aliadas
+
+`POST /members/public/plan-reminders/stop` recebe a confirmação da Família sem sessão. O limite é de 12 pedidos por minuto por IP, com corpo de até 1 KiB. Members confere a assinatura, o prazo e o consentimento atual. Abrir o link só mostra o botão de confirmação.
