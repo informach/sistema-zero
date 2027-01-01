@@ -239,7 +239,19 @@ export class CenarioDesatualizado extends Error {
 
 export interface CenariosHost {
   /** Publicação autorizada da equipe; o host de ensaio mantém estado separado. */
-  referencia?(espacoId: string): Promise<{ digest: string; conteudo: string }>
+  referencia?(espacoId: string): Promise<{
+    digest: string
+    conteudo: string
+    staging?: boolean
+    ensaio?: import('./ilhas').Ensaio
+  }>
+  aventura?: {
+    painel(espaco: string): Promise<import('@sistemazero/molda-cenarios-core/composicao').Painel>
+    publicar(
+      espaco: string,
+      pedido: import('@sistemazero/molda-cenarios-core/composicao').Publicar,
+    ): Promise<import('@sistemazero/molda-cenarios-core/composicao').Ativa>
+  }
   jogos?: Jogos
   publicacoes?: import('./publicacoes').PublicacoesDeCenariosHost
   espacos(): Promise<Espaco[]>

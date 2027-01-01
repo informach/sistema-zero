@@ -22,6 +22,7 @@ const anterior = process.env.DIST_ANTERIOR && resolve(process.env.DIST_ANTERIOR)
 if (modo === 'reversao') assert.ok(anterior, 'Informe o pacote anterior em DIST_ANTERIOR')
 assert.ok(
   [
+    'composicao',
     'hud',
     'hud-cenas',
     'missoes',
@@ -227,6 +228,14 @@ const bandas = [
             relatarErro: (e, s) => console.error(s, e?.message, e?.stack),
             voltarParaPlataforma: () => {},
             servico,
+            cenarios: window.composicao
+              ? {
+                  aventura: async () => ({
+                    status: 200,
+                    corpo: structuredClone(window.composicao),
+                  }),
+                }
+              : undefined,
           })
         }
       },
@@ -257,6 +266,43 @@ const bandas = [
         await p.setViewportSize(
           bandas.indexOf(f) % 2 ? { width: 844, height: 390 } : { width: 390, height: 844 },
         )
+      if (modo === 'composicao') {
+        const { digest: base } = JSON.parse(
+          fs.readFileSync('../molda-cenarios-core/src/base-aventura.generated.json'),
+        )
+        const publicar = async (revisao, pecas) => {
+          const conteudo = { versao: 1, base, pecas }
+          const digest = createHash('sha256').update(JSON.stringify(conteudo)).digest('hex')
+          await p.evaluate(
+            (v) => {
+              window.composicao = v
+            },
+            { revisao, conteudo, digest },
+          )
+        }
+        const abrir = async (revisao) => {
+          await p.evaluate((f) => start(f), f)
+          await p.locator('#dial button').first().waitFor({ timeout: 120000 })
+          assert.equal(
+            await p.locator('[data-composicao]').getAttribute('data-composicao'),
+            String(revisao),
+          )
+          assert.equal(await p.locator('#view').count(), 1)
+        }
+        await publicar(0, [])
+        await abrir(0)
+        await publicar(1, [{ id: 'f03/1', x: 0.25, z: 0 }])
+        assert.equal(await p.locator('[data-composicao]').getAttribute('data-composicao'), '0')
+        await abrir(1)
+        await seq('map place:2 parque estacao:roda embarcar exitride')
+        await p.waitForFunction(() => dados()?.brinquedos?.length === 1, null, { timeout: 50000 })
+        await publicar(2, [])
+        assert.equal(await p.locator('[data-composicao]').getAttribute('data-composicao'), '1')
+        await abrir(2)
+        assert.equal(await p.evaluate(() => dados().brinquedos.length), 1)
+        console.log('OK composição, reversão e progresso', f)
+        continue
+      }
       if (modo === 'reversao') {
         const antiga = JSON.parse(fs.readFileSync(anterior + 'manifesto.json')).entrada
         async function iniciar(arquivo) {

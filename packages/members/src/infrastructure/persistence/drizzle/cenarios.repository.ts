@@ -52,6 +52,7 @@ import type {
   LoteGravado,
 } from '../../../domain/ports/cenarios-repository.port'
 import { ValidationError } from '../../../domain/shared/errors'
+import { RevisoesDaAventura } from './aventura.repository'
 import {
   arrayDeDigestsSql,
   digestsDoDocumentoJson,
@@ -190,9 +191,11 @@ const paraTextura = (t: typeof cenarioTexturas.$inferSelect): Textura => ({
 })
 
 export class DrizzleCenariosRepository implements CenariosRepository {
+  readonly aventura: RevisoesDaAventura
   private readonly catalogoConjuntos: ConjuntosNoPostgres
   private readonly imagensDoHistorico: RetratosNoPostgres
   constructor(private readonly db: Database) {
+    this.aventura = new RevisoesDaAventura(db)
     this.imagensDoHistorico = new RetratosNoPostgres(db, {
       comTrava: (espacoId, tarefa) => this.comTrava(espacoId, tarefa),
       confirmarBlobs: (tx, espacoId, conferidos, agora) =>

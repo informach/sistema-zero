@@ -62,6 +62,13 @@ export function cenariosRoutes(transforms: Route['transforms']): Route[] {
   return [
     ler('acesso', '/acesso'),
     ler('espacos', '/espacos'),
+    ler('referencia-ilhas', '/espacos/:espacoId/referencia'),
+    ler('painel-aventura', '/espacos/:espacoId/aventura'),
+    escrever('ativar-aventura', 'POST', '/espacos/:espacoId/aventura', {
+      corpo: 4096,
+      porMinuto: 12,
+    }),
+    interna('aventura', '/aventura', 4096),
     ler('publicacao-perfil', '/publicacoes/perfis/:ilha'),
     // As versões guardadas da ilha (a atual primeiro): o members só responde à equipe.
     ler('publicacao-versoes', '/publicacoes/perfis/:ilha/versoes'),

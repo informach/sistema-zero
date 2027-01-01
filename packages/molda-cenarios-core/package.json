@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./atlas": "./src/atlas.ts",
+    "./validar-aventura": "./src/validar-aventura.ts",
+    "./base-aventura": "./src/base-aventura.generated.json",
+    "./composicao": "./src/composicao.ts",
     ".": "./src/index.ts",
     "./v2": "./src/v2/index.ts",
     "./geometria": "./src/geometria.ts",

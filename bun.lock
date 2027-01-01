@@ -1076,6 +1076,7 @@
       "name": "@sistemazero/molda-cenarios-motor",
       "version": "0.1.0",
       "dependencies": {
+        "@dimforge/rapier3d-compat": "0.19.2",
         "@sistemazero/molda": "workspace:*",
         "@sistemazero/molda-cenarios-core": "workspace:*",
         "three": "^0.184.0",

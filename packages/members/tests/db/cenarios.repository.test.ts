@@ -10,6 +10,8 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import baseAventura from '@sistemazero/molda-cenarios-core/base-aventura'
+import { assinar, composicao } from '@sistemazero/molda-cenarios-core/composicao'
 import {
   AguaSchema,
   apoioNaAgua,
@@ -218,6 +220,16 @@ describe.skipIf(!url)('repositório dos cenários (Postgres)', () => {
     )
     for (const comando of saindoDdl.split('--> statement-breakpoint'))
       if (comando.trim()) await conn.sql.unsafe(comando)
+    for (const nome of ['0361_cenarios_oficial', '0362_cenarios_aventura']) {
+      const ddl = readFileSync(
+        new URL(
+          `../../src/infrastructure/persistence/drizzle/migrations/${nome}.sql`,
+          import.meta.url,
+        ),
+        'utf8',
+      )
+      for (const q of ddl.split('--> statement-breakpoint')) if (q.trim()) await conn.sql.unsafe(q)
+    }
     repo = new DrizzleCenariosRepository(conn.db)
   })
   afterAll(async () => {
@@ -227,6 +239,80 @@ describe.skipIf(!url)('repositório dos cenários (Postgres)', () => {
     await conn.sql.unsafe('truncate members.cenario_espacos cascade')
   })
 
+  test('publicação atômica · administrador, repetição, corrida e restauração', async () => {
+    const ator = {
+      usuarioId: CONTA,
+      contaId: CONTA,
+      equipe: true,
+      suporte: false,
+      administrador: true,
+    }
+    const s = new CenariosService(repo, () => AGORA, {
+      modo: 'equipe',
+      lista: new Set(),
+      staging: true,
+    })
+    const espaco = (await s.espacos(ator)).find((e) => e.tipo === 'oficial')!
+    const id = espaco.id
+    await expect(s.painelDaAventura({ ...ator, administrador: false }, id)).rejects.toThrow()
+    await expect(
+      new CenariosService(repo, () => AGORA, { modo: 'equipe', lista: new Set() }).painelDaAventura(
+        ator,
+        id,
+      ),
+    ).rejects.toThrow()
+    const m = await s.criarMundo(ator, id, 'Arquipélago')
+    const c = await s.criarCenario(ator, m.id, baseAventura.digest)
+    const p = baseAventura.pecas.find((p) => p.id === 'f03/1')!
+    const salvar = () =>
+      s.editarCenario(ator, c.id, {
+        revisaoEsperada: 0,
+        operacaoId: randomUUID(),
+        comandos: [
+          {
+            tipo: 'marcador.definir',
+            marcador: {
+              id: 'peca-f03-1',
+              nome: p.modelo,
+              grupo: null,
+              oculto: false,
+              bloqueado: false,
+              noChao: false,
+              giro: 0,
+              objeto: null,
+              posicao: { x: p.x + 0.25, y: p.y, z: p.z },
+              propriedades: { 'arquipelago.base': baseAventura.digest, 'arquipelago.peca': p.id },
+            },
+          },
+        ],
+      })
+    await salvar()
+    const pedido = {
+      esperada: 0,
+      cenario: c.id,
+      revisao: 1,
+      operacao: randomUUID(),
+      digest: await assinar(composicao(baseAventura.digest, { [p.id]: { x: 0.25, z: 0 } })),
+    }
+    await expect(
+      s.publicarAventura(ator, id, { ...pedido, digest: '0'.repeat(64) }),
+    ).rejects.toThrow()
+    await expect(s.publicarAventura(ator, id, { ...pedido, revisao: 0 })).rejects.toThrow()
+    const primeira = await s.publicarAventura(ator, id, pedido)
+    expect(await s.publicarAventura(ator, id, pedido)).toEqual(primeira)
+    expect(await s.aventuraDoJogo()).toEqual(primeira)
+    const voltar = {
+      esperada: 1,
+      restaurar: 0,
+      digest: (await s.painelDaAventura(ator, id)).anteriores[0]!.digest,
+    }
+    const corrida = await Promise.allSettled(
+      [1, 2].map(() => s.publicarAventura(ator, id, { ...voltar, operacao: randomUUID() })),
+    )
+    expect(corrida.filter((r) => r.status === 'fulfilled')).toHaveLength(1)
+    expect((await s.aventuraDoJogo())?.conteudo.pecas).toHaveLength(0)
+    expect(primeira.conteudo.pecas).toHaveLength(1)
+  })
   async function conjuntoComDuasCopias() {
     const { espaco, biblioteca } = await comBiblioteca()
     const ator = { usuarioId: CONTA, contaId: CONTA, equipe: true, suporte: false }
