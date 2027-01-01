@@ -28,27 +28,6 @@ async function cursos(p){
  return candidatos
 }
 
-test('Encontrar um curso de teste sem modificar o catálogo', async({browser})=>{
- const p=await browser.newPage()
- await login(p,admin,contas.admin)
- const list=await cursos(p)
- const pub=[]
- for(let i=0;i<10;i++){
- const r=await p.request.get(admin+'/api/members/courses?audience=adult&status=published&limit=50&offset='+i*50)
- if(!r.ok())break
- const rows=(await r.json()).items
- pub.push(...rows.map(r=>r.slug))
- if(rows.length<50)break
- }
- console.log("Slugs públicos em staging",pub.length,pub.join(' '))
- for(const item of list.filter(x=>!x.status||/published|ativo|publicado/i.test(x.status)).slice(0,10)){
- const response=await p.request.get(admin+'/api/members/courses/'+item.id)
- if(response.status()!==200)continue
- const course=await response.json()
- console.log('Condições',item.slug,course.modules?.flatMap(x=>x.lessons).map(x=>[x.isPublished,!!x.videoId]),course.courseTools?.enabled?.length)
- }
- await p.close()
-})
 test('Os seis projetos novos e o arquivo da versão anterior no Estúdio pela Família',async({browser})=>{
  const pessoa=await novaPessoa(browser,'familia')
  const p=pessoa.page
@@ -57,7 +36,9 @@ test('Os seis projetos novos e o arquivo da versão anterior no Estúdio pela Fa
  await p.goto(familia+'/estudio',{waitUntil:'domcontentloaded'})
  await p.locator('input[name="project-import-file"]').waitFor({state:'attached',timeout:65000})
  console.log('Projetos antigos de treino identificáveis na primeira tela:',await p.getByText(/Grupos iguais|Dá dez|Jogo de Treino/i).count())
+ const falhas=[]
  for(const nome of ['Lista','Busca','Barco','Salto','Dupla','Relogio','Antigo']){
+ try{
  const projeto=JSON.parse(readFileSync(join(process.env.RUNNER_TEMP,nome+'.json'),'utf8'))
  console.log('Importar',nome)
  await p.goto(familia+'/estudio',{waitUntil:'domcontentloaded'})
@@ -77,6 +58,10 @@ test('Os seis projetos novos e o arquivo da versão anterior no Estúdio pela Fa
  if(!frame)await p.waitForTimeout(750)
  }
  expect(!!frame,'Prévia de '+nome+' no Estúdio').toBe(true)
+ await p.waitForTimeout(3200)
+ const host=p.frameLocator('iframe[title="Pré-visualização"]').first()
+ if(await host.locator('.szt').first().isVisible().catch(()=>false))frame=host
+ else for(const f of p.frames())if(await f.locator('.szt').first().isVisible().catch(()=>false))frame=f
  const scene=frame.locator('.szt').first()
  const button=name=>frame.getByRole('button',{name,exact:true}).first()
  if(nome==='Antigo'){
@@ -114,6 +99,8 @@ test('Os seis projetos novos e o arquivo da versão anterior no Estúdio pela Fa
  await frame.getByText('Você jogou 1 rodada',{exact:true}).waitFor()
  }
  console.log('Conferido no Estúdio:',nome)
+ }catch(e){console.log('Falha ao jogar',nome,String(e).slice(0,350));falhas.push(nome)}
  }
+ expect(falhas).toEqual([])
  }finally{await pessoa.contexto.close()}
 })
