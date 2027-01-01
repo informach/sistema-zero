@@ -25,10 +25,12 @@ import { sorteio } from '../ilhas/sementes'
 import { modoAventura, modos } from '../interacoes'
 import { receptorDoEditor } from '../interface/acaoEditor'
 import { criarControles } from '../interface/aparelho'
-import { criarDespacho } from '../interface/despacho'
+import { continuar, criarDespacho } from '../interface/despacho'
 import { criarMedidores } from '../interface/medidores'
 import type { montarTela } from '../interface/tela'
 import { abrirLivro, ponteAberta } from '../jornada'
+import { montarCorrespondencia } from '../missoes/correspondencia/cena'
+import { correspondencia } from '../missoes/correspondencia/sessao'
 import * as A from '../motor'
 import { parametrosDasIlhas } from '../parametros'
 import { liberarCena } from '../recursosDaCena'
@@ -639,7 +641,27 @@ export function prepararExecucao(
     detectarSalto,
     renderHUD: () => renderHUD(),
   })
+  const nico = correspondencia({
+    estado: g,
+    faixa,
+    pessoa: user,
+    leitura: perfil.somenteLeitura,
+    dlg,
+    signal,
+    podeJogar: () =>
+      livre() && !rotina.uso && !indicadores.challenge && !atividade.running && !perfil.pausa(),
+    modal: (...args) => modal(...args),
+    salvar: () => {
+      remember()
+      return save()
+    },
+    toast,
+    tempo: () => ciclo.time,
+    reduzir: () => opts.reduce,
+    redesenhar: () => renderHUD(),
+  })
   const { renderHUD, modal, guia } = prepararPaineis({
+    nico,
     orientar: (p) => {
       indicadores.seguindo = !!p
       caminho.definir(p)
@@ -688,6 +710,7 @@ export function prepararExecucao(
     missionUI,
   })
   const tocar = resolverToque({
+    tocarEstacao: () => nico.toque(caster),
     atividade,
     colisao,
     rotina,
@@ -804,6 +827,8 @@ export function prepararExecucao(
       }
     },
     *parque() {
+      nico.montar(montarCorrespondencia(scene, land, solid, { boxGeo, paint, shape, cube }))
+      yield 'correspondencia'
       if (patio)
         yield* patio.montar({
           prepararArte: (grupo) => {
@@ -1104,9 +1129,12 @@ export function prepararExecucao(
     opts,
     pose,
     visao,
-    ambienteAnimado,
+    ambienteAnimado: () => nico.animando() || ambienteAnimado(),
     ajustarResolucao,
-    exibir,
+    exibir: (t, dt, moving) => {
+      nico.desenhar(ciclo.time)
+      exibir(t, dt, moving)
+    },
   })
   const { tick } = criarQuadro({
     ciclo,
@@ -1234,7 +1262,10 @@ export function prepararExecucao(
       visit,
     }),
   }
-  const executarAcao = criarDespacho(receptores, guia.comando)
+  const executarAcao = criarDespacho(receptores, (id, v) => {
+    const resultado = nico.comando(id, v)
+    return resultado === continuar ? guia.comando(id, v) : resultado
+  })
   ouvir(window, 'resize', () => {
     if (ciclo.loaded && !ciclo.perdido) resize()
   })

@@ -1,3 +1,4 @@
+import { verificarCorrespondencia } from './verificar-correspondencia.mjs'
 import { verificarMissoes } from './verificar-missoes.mjs'
 // Ensaios no cliente compilado. Conta, acesso e progresso sintéticos, sem chamadas para a plataforma.
 // VIS=1 preserva WebGL. O modo funcional sem desenho não serve para medir FPS ou aprovar imagens.
@@ -23,6 +24,7 @@ assert.ok(
     'hud',
     'hud-cenas',
     'missoes',
+    'correspondencia',
     'parque',
     'projetos',
     'controles',
@@ -106,7 +108,12 @@ const bandas = [
         falhar = false
         return r.fulfill({ status: 404 })
       }
-      if (modo === 'reversao' && !fs.existsSync(dist + f) && fs.existsSync(anterior + f))
+      if (
+        (modo === 'reversao' || modo === 'correspondencia') &&
+        anterior &&
+        !fs.existsSync(dist + f) &&
+        fs.existsSync(anterior + f)
+      )
         return r.fulfill({ path: anterior + f })
       if (modo === 'livre' && f.endsWith('.js')) scripts.add(f)
       if (!fs.existsSync(dist + f)) {
@@ -362,6 +369,16 @@ const bandas = [
         })
       }
 
+      if (modo === 'correspondencia') {
+        await verificarCorrespondencia(
+          p,
+          seq,
+          shot,
+          f,
+          anterior ? JSON.parse(fs.readFileSync(anterior + 'manifesto.json')).entrada : undefined,
+        )
+        continue
+      }
       if (modo === 'missoes') {
         await verificarMissoes(p, seq, shot, f)
         continue
