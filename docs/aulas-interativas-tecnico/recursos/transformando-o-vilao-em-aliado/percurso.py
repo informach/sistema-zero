@@ -44,7 +44,7 @@ footer{margin:25px 0;padding:20px;border-radius:22px;background:#fff3d4}footer a
      ('busca','Por que o avião deixa um risco branco no céu? O Dedé e o Júlio não sabem. E o vídeo do avião mais rápido do mundo mostra um só.','Pesquise junto, faça a pergunta certa e saiba onde ele pode treinar sozinho.'),
      ('desenho','Um gato de pelúcia precisa sumir do vídeo. A seta do mapa, no tablet, ficou entre dois portões. E um bichinho verde vai parar num jogo.','Ajude uma ideia do seu filho a existir, sem que ela vire sua.'),
      ('dino','A Debinha quer fazer um jogo de achar o coelho. E se a pessoa tocar na toca errada, o que acontece? Nessa parte, ela não tinha pensado.','Crie uma rodada de um jogo, teste e sinta na pele o que seu filho exercita quando inventa o dele.'),
-     ('coracao','Um sábado com tempo, uma terça-feira corrida e um dia em que não dá pra parar. O Júlio tem um plano pra cada um.','Responda cinco perguntas e escolha a primeira ideia pra experimentar em casa.')]
+     ('coracao','Um sábado com tempo, uma terça-feira corrida e um dia em que não dá pra parar. O mesmo pedido do Dedé, e um jeito de ajudar pra cada um.','Responda cinco perguntas e escolha a primeira ideia pra experimentar em casa.')]
     for n,(a,(fig,hist,acao)) in enumerate(zip(aulas,casos,strict=True),1):
         s=sum(x['duracaoEstimadaS'] for x in clips if x['aula']==n)
         h.append(f'''<article id="a{n}"><div class="k">{icone(fig)} Aula {n} · cerca de {round(s/60)} min</div>

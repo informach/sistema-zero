@@ -271,7 +271,7 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 | Ele tá assistindo, jogando ou criando, e você tem um minutinho. | Ideia pra agora |
 | Vocês têm cinco minutos, e ele topa um desafio. | Criar um jogo |
 | Ele adora um jogo que você não conhece, ou apareceu um novo. | O que isso exercita? |
-| Quando quiser escolher a frase da semana, e logo depois de tentar. | Plano Telas Aliadas |
+| Num dia calmo, pra deixar a semana pensada. E logo depois de tentar, pra contar como foi. | Plano Telas Aliadas |
 | Um desconhecido pediu foto, contato, dinheiro ou segredo | Aconteceu algo estranho |
 | Tenho uma dúvida que o curso não respondeu | Travou em algum ponto? |
 
@@ -325,20 +325,20 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 
 ### Plano Telas Aliadas
 
-- **Pra quê:** Usar a tela a favor dele uma vez por semana e ajustar com o que aconteceu.
-- **A tela permite:** O recurso que o plano escolheu, como voltar o vídeo.
-- **O filho exercita:** A habilidade que a pessoa marcou na aula 2.
+- **Pra quê:** Usar a tela a favor dele no dia que você tem, e ajustar com o que aconteceu.
+- **A tela permite:** O que aquele uso tem de bom, como voltar o vídeo ou mudar o desenho sem começar do zero.
+- **O filho exercita:** A habilidade que a pessoa marcou na aula 2. Ela pode trocar.
 - **Onde isso ajuda:** O resultado diz onde ela aparece na escola.
 - **Onde:** Página do curso, acima das aulas, e no lembrete por e-mail. Abre quando a pessoa conclui a aula 10, que apresenta a ferramenta no último vídeo.
-- **Quando:** Quando quiser escolher a frase da semana, e logo depois de tentar.
+- **Quando:** Num dia calmo, pra deixar a semana pensada. E logo depois de tentar, pra contar como foi.
 - **Quando não usar:** Na frente dele, como se fosse uma avaliação.
 - **Como:**
-  1. Responda às cinco perguntas. O que você já disse nas aulas vem pronto.
-  2. Mude a frase até ela ficar com a sua cara e escolha o dia do lembrete.
-  3. Depois de tentar, conte como foi. “Não quis agora” também vale.
-  4. Mude uma coisa só e tente de novo na outra semana.
-- **O que fica guardado:** O plano, a frase da pessoa e como foi cada tentativa.
-- **Do que é feita:** O Plano Telas Aliadas e as respostas de “como foi”, que o curso já tem.
+  1. Escolha o dia: com tempo, corrido ou o que não para. O assunto e a habilidade já vêm das aulas.
+  2. Escolha o que ele vai fazer na tela: assistir, jogar, conversar, pesquisar ou criar. Cada uso já mostra uma ideia.
+  3. Mude a frase até ela ficar com a sua cara e guarde. Comece por um dia só.
+  4. Depois de tentar, conte o que ele fez e mude uma coisa só. “Não quis agora” também vale.
+- **O que fica guardado:** Um plano pra cada dia, a frase da pessoa e o que o filho já fez em cada um dos cinco usos.
+- **Do que é feita:** As 425 ideias por assunto e uso, e as respostas de “como foi”, que o curso já tem.
 
 ## Como entram no admin
 
@@ -360,7 +360,7 @@ Cada ferramenta diz do que precisa, e cada atividade diz o que recolhe. O verifi
 | **Idade do filho.** O desafio sai do tamanho certo. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, Criar um jogo, O que isso exercita?, Plano Telas Aliadas |
 | **Assunto que ele adora.** A ideia, o jogo e o plano usam o interesse dele. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, Criar um jogo, Plano Telas Aliadas |
 | **O que vale a pena ele exercitar.** A habilidade que a pessoa marcou aparece primeiro. | Aula 2, O que entrou em ação? | Criar um jogo, Plano Telas Aliadas |
-| **Jeito de participar.** O plano cabe no tempo que a pessoa tem. | Aula 3, Três jeitos de ajudar | Plano Telas Aliadas |
+| **Jeito de participar.** O plano já abre no dia que combina com o tempo da pessoa. | Aula 3, Três jeitos de ajudar | Plano Telas Aliadas |
 
 - **Ideia pra agora** tem tudo a partir da aula 1 e abre na aula 1.
 - **Criar um jogo** tem tudo a partir da aula 2 e abre na aula 5.
@@ -390,7 +390,7 @@ As quatro trazem a frase “Feita para cursos de quem tem filho”. Quem monta o
 |---|---|---|
 | Jogo de Treino, do Estúdio | “Criar um jogo”, na página do curso | Rodar o motor dentro da ferramenta. Dos 18 jogos, seis já rodam, dois pedem um ajuste e dez pedem cinco peças novas: mostrar e esconder, procurar na cena, tocar na hora certa, ajustar e tentar de novo, e dois no mesmo aparelho. |
 | As 425 ideias por assunto | As frases do fim de cada atividade, “Ideia pra agora” e o plano | Levar o mapa, o nome e a idade pra todas as atividades. O texto tá pronto: cada ideia diz o que a tela permite e sai com “ele” ou com “ela”. |
-| Plano Telas Aliadas | A ferramenta de mesmo nome, na página do curso | Juntar num lugar só as cinco perguntas, a frase e o “como foi”. Guardar o que a pessoa escreve e lembrar por e-mail. As partes do plano que hoje aparecem em cada aula saem. |
+| Plano Telas Aliadas | A ferramenta de mesmo nome, na página do curso | Montar o plano pelos três dias e pelos cinco usos da tela. Guardar o que a pessoa escreve, mostrar o que o filho já fez e lembrar por e-mail. Falta escrever uma pista curta pra cada uma das 425 ideias, pro dia corrido. As partes do plano que hoje aparecem em cada aula saem. |
 | As cinco perguntas, os quatro sinais e os cuidados | “O que isso exercita?” | Juntar tudo num resultado só: o que desenvolve, onde a pessoa entra e, no fim, a segurança. |
 | O lugar da prática no curso de finanças | As quatro ferramentas na página do curso | Usar o mesmo espaço, entre o cabeçalho e as aulas. |
 | A tela do curso e o editor de aula, no admin | O cadastro das ferramentas | Uma aba “Ferramentas” no curso, com ligar, ordem, título, a aula que libera e o verificador. Na atividade, o campo “O que esta atividade recolhe”. As telas estão na página 9. |

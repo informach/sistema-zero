@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-a10-rotina",
-      "plannedVideo": "Título: O dia com tempo\n\nMontar um plano com cinco perguntas e deixar o filho te ensinar alguma coisa na tela, num dia em que dá pra sentar com ele. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 1."
+      "plannedVideo": "Título: O dia com tempo\n\nEntender por que cada tipo de dia pede um jeito de ajudar e montar um plano com cinco perguntas pro dia em que dá pra sentar com o filho. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 1."
     },
     {
       "key": "video-a10-convite",
-      "plannedVideo": "Título: O dia corrido\n\nMontar uma frase que dá uma pista e pede pra ouvir depois, e saber o que fazer quando a resposta é não. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 2."
+      "plannedVideo": "Título: O dia corrido\n\nMontar uma frase que dá uma pista e pede pra ouvir depois, pra qualquer um dos cinco usos, e saber o que fazer quando a resposta é não. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 2."
     },
     {
       "key": "video-a10-semana",
@@ -95,7 +95,7 @@
     {
       "key": "rotina",
       "title": "O dia com tempo",
-      "objective": "Montar um plano com cinco perguntas e deixar o filho te ensinar alguma coisa na tela, num dia em que dá pra sentar com ele.",
+      "objective": "Entender por que cada tipo de dia pede um jeito de ajudar e montar um plano com cinco perguntas pro dia em que dá pra sentar com o filho.",
       "intent": "explanation",
       "blockKeys": ["video-a10-rotina"],
       "workspaceKey": null,
@@ -109,7 +109,7 @@
     {
       "key": "convite",
       "title": "O dia corrido",
-      "objective": "Montar uma frase que dá uma pista e pede pra ouvir depois, e saber o que fazer quando a resposta é não.",
+      "objective": "Montar uma frase que dá uma pista e pede pra ouvir depois, pra qualquer um dos cinco usos, e saber o que fazer quando a resposta é não.",
       "intent": "explanation",
       "blockKeys": ["video-a10-convite"],
       "workspaceKey": null,
