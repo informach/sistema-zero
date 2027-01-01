@@ -2,6 +2,7 @@ import { expect, mock, test } from 'bun:test'
 import {
   concluir,
   type Medida,
+  medidaSchema,
   teclasParaRever,
   vazio,
 } from '../src/components/simulador/pessoal/digitacao/historico'
@@ -62,6 +63,17 @@ test('os erros de cada bloco contam para revisão em dias distintos', () => {
     medida: { ...medicao, erros: { ã: 1 } },
   })
   expect(teclasParaRever(hoje)).toEqual(['ã'])
+})
+
+test('a soma dos blocos continua válida nos limites do histórico', () => {
+  const bloco = { ...medicao, erros: { ç: 400 }, tempoMs: 50_000_000, toques: 6000 }
+  const resumo = resumirReferencia([bloco, { ...bloco, interrompida: true }], 'abnt2')
+  expect(medidaSchema.parse(resumo)).toMatchObject({
+    tempoMs: 86_400_000,
+    toques: 10_000,
+    erros: { ç: 500 },
+  })
+  expect(toquesPorMinuto(resumo)).toBeNull()
 })
 
 function mediu(dia: string, id: string, ritmo = 36) {

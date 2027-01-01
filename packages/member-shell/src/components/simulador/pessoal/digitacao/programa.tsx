@@ -8,7 +8,7 @@ import {
   Programa,
 } from '@sistemazero/ui/kids/computador'
 import { ArrowRight, BookOpen, Keyboard, Play, RotateCcw, Star, TrendingUp } from 'lucide-react'
-import { Activity, type ComponentProps, useEffect, useId, useRef, useState } from 'react'
+import { Activity, type ComponentProps, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { tocarNotas } from '../../../../lib/scene-sons'
 import { Abas, Balao, Botao, Cartao, Estrelas, Ladrilho, Progresso } from '../../../kids'
 import { Treinar } from '../treinar'
@@ -67,7 +67,7 @@ export function DigitacaoPessoal({
     situacao,
     invalida,
   } = usePercurso(perfil, faixa, chaveDoTreino)
-  const historico = abrirFaixa(percurso, faixa, local)
+  const historico = useMemo(() => abrirFaixa(percurso, faixa, local), [percurso, faixa, local])
   const partesDaReferencia = useRef<Medida[]>([])
   const [resultadoDaReferencia, mostrarResultadoDaReferencia] = useState<string | null>(null)
   const [classicasAntigas, antigas] = useState<string[]>([])
@@ -82,7 +82,7 @@ export function DigitacaoPessoal({
   const [guardado, confirmar] = useState(true)
   const id = useId()
   const antigasDaFaixa = treinos[faixa]
-  const paraRever = teclasParaRever(historico)
+  const paraRever = useMemo(() => teclasParaRever(historico), [historico])
   const feitas = Object.keys(historico.visitas).length
   const campeas = new Set([...classicasAntigas, ...historico.classicas])
   const pequena = n < 2
@@ -166,27 +166,28 @@ export function DigitacaoPessoal({
 
   function registrar(medida: Medida) {
     if (!rodada || invalida) return
+    if (rodada.tipo === 'referencia') {
+      partesDaReferencia.current[rodada.etapa] = medida
+      if (rodada.etapa !== blocosDeReferencia(faixa, rodada.forma).length - 1) return
+    }
     const atual = abrirFaixa(percurso, faixa, (guardado ? ler(chaveDoTreino) : null) ?? local)
     const data = hoje()
     marcarDia(data)
     if (rodada.tipo === 'referencia') {
-      partesDaReferencia.current[rodada.etapa] = medida
-      if (rodada.etapa === blocosDeReferencia(faixa, rodada.forma).length - 1) {
-        const resumo = resumirReferencia(partesDaReferencia.current, rodada.modo)
-        guardar(
-          concluir(atual, {
-            id: rodada.id,
-            medida: resumo,
-            dia: data,
-            instante: new Date().toISOString(),
-          }),
-        )
-        mostrarResultadoDaReferencia(
-          toquesPorMinuto(resumo) === null
-            ? 'Tempo registrado. Para comparar o ritmo, use o teclado escolhido e faça a amostra completa sem pausa.'
-            : 'Medição guardada. Você pode comparar as amostras em Evolução.',
-        )
-      }
+      const resumo = resumirReferencia(partesDaReferencia.current, rodada.modo)
+      guardar(
+        concluir(atual, {
+          id: rodada.id,
+          medida: resumo,
+          dia: data,
+          instante: new Date().toISOString(),
+        }),
+      )
+      mostrarResultadoDaReferencia(
+        toquesPorMinuto(resumo) === null
+          ? 'Tempo registrado. Para comparar o ritmo, use o teclado escolhido e faça a amostra completa sem pausa.'
+          : 'Medição guardada. Você pode comparar as amostras em Evolução.',
+      )
       return
     }
     const registro = concluir(atual, {
@@ -473,6 +474,7 @@ export function DigitacaoPessoal({
                 faixa={faixa}
                 percurso={percurso}
                 historico={historico}
+                paraRever={paraRever}
                 estrelas={campeas.size}
                 situacao={situacao}
                 medir={(modo) => {
