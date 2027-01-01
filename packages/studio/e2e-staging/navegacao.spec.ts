@@ -123,9 +123,9 @@ async function versaoDoSite(p: Page, site: string) {
   registrar('versão', {
     sistema: site === kids ? 'Kids' : 'Family',
     versao: dpl?.slice(0, 10),
-    certa: !!dpl,
+    certa: dpl === 'd45d9e5070fe597242d765b55594f9bf2895926a',
   })
-  confere(!!dpl, 'versão da implantação')
+  confere(dpl === 'd45d9e5070fe597242d765b55594f9bf2895926a', 'versão da implantação')
 }
 
 async function abrirApp(p: Page, faixa: Faixa) {
@@ -207,7 +207,7 @@ function falhou(e: unknown, sistema: string, faixa: Faixa) {
   })
   throw Error(`Falhou ${sistema} ${faixa}`)
 }
-for (const faixa of ['faisca', 'arquiteto'] as const)
+for (const faixa of faixas)
   test('Meu Computador no Kids ' + faixa, async ({ browser }) => {
     seguranca()
     const pessoa = await entraKids(browser, faixa).catch((e) => falhou(e, 'Kids', faixa))
@@ -219,7 +219,7 @@ for (const faixa of ['faisca', 'arquiteto'] as const)
       await pessoa.contexto.close()
     }
   })
-test.skip('Meu Computador no Family', async ({ browser }) => {
+test('Meu Computador no Family', async ({ browser }) => {
   seguranca()
   const pessoa = await entraFamily(browser).catch((e) => falhou(e, 'Family', 'realizador'))
   try {
@@ -257,6 +257,7 @@ async function verificar(p: Page, site: string, faixa: Faixa) {
       const f = JSON.parse(localStorage.getItem(chave!)!).faixas[faixa]
       return {
         ultimo: f.registros.at(-1),
+        recentes: f.registros.slice(-3),
         total: f.referencias.abnt2?.length ?? 0,
         tela: f.referencias.tela?.length ?? 0,
       }
@@ -271,7 +272,7 @@ async function verificar(p: Page, site: string, faixa: Faixa) {
     .locator('details')
     .filter({ hasText: 'Todas as medições comparáveis' })
     .locator('dd')
-  for (const tipo of ['pausa', 'erros']) {
+  for (const tipo of ['pausa', 'erros', 'limpa']) {
     const pausa = tipo === 'pausa'
     const problema = tipo === 'erros'
     const blocos = faixa === 'faisca' ? 4 : 3
@@ -373,17 +374,25 @@ async function verificar(p: Page, site: string, faixa: Faixa) {
         Math.round((100 * primeira) / alvos),
       ])
     expect(total).toBe(Math.min(20, inicial.total + previstos.length))
-
+    expect(r.erros).toEqual(erros)
     if (pausa) {
       expect(r.tempoMs).toBeGreaterThanOrEqual(15000)
       await expect(p.getByText(/Tempo registrado. Para comparar o ritmo/)).toBeVisible()
     }
     if (problema && !pequena) confere(trocouAcento, 'erro de acentuação')
   }
-  return
   const dados = await linhas.allTextContents()
+  const recentes = (await historico()).recentes
+  confere(recentes?.length === 3, 'três medições locais')
+  await p.evaluate(() => {
+    for (const chave of Object.keys(localStorage)) {
+      if (chave.startsWith('sz:digitacao:3:') || chave.endsWith(':digitacao:2'))
+        localStorage.removeItem(chave)
+    }
+  })
   await p.reload()
   await abrir()
+  expect((await historico()).recentes).toEqual(recentes)
   expect(await linhas.allTextContents()).toEqual(dados)
   await p.setViewportSize({ width: 320, height: 760 })
   const valores = []
