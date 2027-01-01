@@ -920,32 +920,49 @@ try {
         )
         const key = ['Desenho', type, name, width].join('-')
         await photo(key)
-        matrix[key] = await page.locator('.szt-stage').evaluate((el) => {
-          const r = el.getBoundingClientRect(),
-            bad = []
-          for (const child of el.querySelectorAll('*')) {
-            const b = child.getBoundingClientRect()
-            if (
-              b.width <= 1 ||
-              b.height <= 1 ||
-              (child.closest('svg') !== null && child.nodeName !== 'svg')
-            )
-              continue
-            if (
-              b.left < r.left - 1 ||
-              b.right > r.right + 1 ||
-              b.top < r.top - 1 ||
-              b.bottom > r.bottom + 1
-            )
-              bad.push([
-                child.nodeName,
-                child.getAttribute('class'),
-                Math.round(b.width),
-                Math.round(b.height),
-              ])
-          }
-          return [el.clientWidth, el.clientHeight, el.scrollWidth, el.scrollHeight, bad.slice(0, 3)]
-        })
+        matrix[key] = await page
+          .locator('.szt-stage')
+          .evaluate((el): [number, number, number, number, unknown[]] => {
+            const r = el.getBoundingClientRect(),
+              bad: unknown[] = []
+            for (const child of el.querySelectorAll('*')) {
+              const b = child.getBoundingClientRect()
+              if (
+                child.matches(
+                  '.szp-num,.szp-card b,.szp-clock b,.szp-plane b,.szp-pan b,.szp-coin,.szp-note,.szp-number,.szp-bars+div span',
+                )
+              ) {
+                const zoom = Number.parseFloat(getComputedStyle(el.firstElementChild!).zoom) || 1
+                const printed = zoom * Number.parseFloat(getComputedStyle(child).fontSize)
+                if (printed < 14.99) bad.push(['número pequeno', printed])
+              }
+              if (
+                b.width <= 1 ||
+                b.height <= 1 ||
+                (child.closest('svg') !== null && child.nodeName !== 'svg')
+              )
+                continue
+              if (
+                b.left < r.left - 1 ||
+                b.right > r.right + 1 ||
+                b.top < r.top - 1 ||
+                b.bottom > r.bottom + 1
+              )
+                bad.push([
+                  child.nodeName,
+                  child.getAttribute('class'),
+                  Math.round(b.width),
+                  Math.round(b.height),
+                ])
+            }
+            return [
+              el.clientWidth,
+              el.clientHeight,
+              el.scrollWidth,
+              el.scrollHeight,
+              bad.slice(0, 3),
+            ]
+          })
       }
     }
   }

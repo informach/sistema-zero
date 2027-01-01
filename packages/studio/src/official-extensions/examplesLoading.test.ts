@@ -163,7 +163,7 @@ const goldenCatalogs = {
     // 04/12/2026: Grupos iguais, Dá dez, Trem dos padrões, Caixas que decidem, Caminho do robô e
     // Conto ou não conto? (um por jeito de montar: conta, padrão, decisão, caminho e história).
     // 01/01/2027: a assinatura inclui os onze exemplos com as capas WebP, a estação e as novas cenas da Gata.
-    sha256: '5859877f336cc855cdbaec85a28d7667a3ba4afcfa8fe23311b549f412129b5c',
+    sha256: '3548efe3475155660b462f1bbfe0fa0b85f319912e2899ecfbf20c66fc898677',
   },
   'cena-viva': {
     count: 8,

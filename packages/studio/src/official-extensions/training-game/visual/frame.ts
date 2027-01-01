@@ -135,9 +135,9 @@ export const frameCss =
 .jt-practice .jt-cards>*{height:100%;max-height:245px;min-height:0}
 .jt-practice .jt-picked{grid-template-rows:54px}
 .jt-practice .jt-picked>:first-child{grid-column:1/-1;justify-self:center;padding-inline:20px}
-.jt-practice .jt-memo{height:32%!important}
+.jt-practice .jt-memo{height:32%!important;z-index:1}
 .jt-practice .jt-memo>*{animation:jt-stow .45s var(--delay) ease-in both}
-@keyframes jt-stow{to{transform:translate(calc(((var(--cols) - 1)/2 - var(--col))*100%),32cqh) scale(.08);opacity:0}}
+@keyframes jt-stow{to{transform:translate(var(--drop-x),var(--drop-y)) scale(.08);opacity:0}}
 .jt-practice [data-task=tap] .szm-row,.jt-practice [data-task=pair] .szm-row:not(.jt-cards){flex-direction:column;gap:7%}
 .jt-practice :is([data-task=tap],[data-task=pair]) .szm-row:not(.jt-cards)>*{width:72%;min-height:17%}
 .jt-practice :is([data-task=tap],[data-task=pair]) .szm-row:not(.jt-cards) .szt-pill{height:62%;padding:18px}
@@ -147,7 +147,7 @@ export const frameCss =
 .jt-run div{flex:1;text-align:center;position:relative;font-size:clamp(17px,4cqw,34px);padding-block:9px;font-weight:800}
 .jt-run .jt-goal{background:#ffce47;outline:4px solid #142d53;border-radius:10px}
 .jt-goal:before{content:'';position:absolute;width:90%;aspect-ratio:1;bottom:107%;left:5%;border-radius:100%;background:radial-gradient(#ed4d53 22%,white 23% 46%,#ed4d53 47%);border:3px solid #142d53}
-.jt-run i{display:inline-block;width:8px;height:8px;background:#5046e4;border-radius:50%}
+.jt-run i{position:absolute;bottom:2px;transform:translateX(-50%);width:7px;height:7px;background:#5046e4;border-radius:50%}
 .jt-practice input{width:50%;height:55px;accent-color:#5145e6}
 .jt-practice .jt-jumper{overflow:visible;animation:none}.jt-practice .jt-jumper>*{animation:jt-bound .7s ease-in-out both}
 @keyframes jt-bound{25%{transform:translateX(calc(.18 * var(--land)))}58%{transform:translate(calc(.6 * var(--land)),-12cqh)}to{transform:translateX(var(--land))}}

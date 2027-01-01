@@ -159,7 +159,9 @@ export const cssGame = String.raw`
 @container(min-width:1013px){
  .home:is(.family-contrario,.family-aviao) .track{height:clamp(185px,34cqh,300px)}
  .home:is(.family-contrario,.family-aviao) .track img,.home.family-quanto .stage>.art,.home .sorting .art{width:clamp(160px,22cqh,212px);height:clamp(150px,21cqh,210px)}
- .home.family-contrario .stage>.art{width:150px;height:150px}
+ .home.family-contrario .stage>.art{width:200px;height:160px}
+ .home.family-quanto .stage>.art,.home:is(.family-aviao,.family-contrario) .track img{width:226px;height:203px}
+ .home.family-contrario .track{overflow:visible}
  .home .sorting.large .art{width:clamp(230px,33cqh,316px);height:clamp(210px,30cqh,286px)}
  .home.family-quanto .row{gap:clamp(12px,1.6cqw,25px)}
  .home.family-quanto .row .tile{width:88px!important;height:88px!important}

@@ -71,9 +71,15 @@ export const exerciseRuntime = String.raw`
       if(!e.hidden){
         row.classList.add('jt-memo');
         row.style.setProperty('--delay',Math.max(.1,(e.seconds||5)-.45)+'s');
-        e.list.forEach(function(x,i){show(x);var item=row.lastChild;figure(item,x);item.style.setProperty('--col',i%Number(row.style.getPropertyValue('--cols')));});
+        e.list.forEach(function(x){show(x);figure(row.lastChild,x);});
         var bin=layer(root,'jt-store'),type=(V.LUGAR[readyId(S.look.scene)]||[])[1]||'papelao';
         place(bin,r,m?75:453,m?511:443,m?240:350,m?169:224);
+        var target=bin.getBoundingClientRect();
+        eachIn(row,function(item){
+          var source=item.getBoundingClientRect();
+          item.style.setProperty('--drop-x',(target.left+target.width/2-source.left-source.width/2)+'px');
+          item.style.setProperty('--drop-y',(target.top+target.height*.56-source.top-source.height/2)+'px');
+        });
         bin.innerHTML=svgBox(358,190,V.em(29,4,1,V.CAIXA[type](300,150,'','',{})));
         return;
       }
@@ -114,7 +120,7 @@ export const exerciseRuntime = String.raw`
       road.setAttribute('role','img');
       for(var n=1;n<=10;n++){
         var slot=layer(road,n===goal?'jt-goal':'');slot.textContent=n;
-        e.marks.forEach(function(mark){if(mark===Number(slot.textContent))slot.appendChild(el('i'));});
+        var hits=e.marks.filter(function(mark){return mark===n;});hits.forEach(function(_,i){var dot=el('i');dot.style.left=(i+1)*100/(hits.length+1)+'%';slot.appendChild(dot);});
       }
       if(e.marks.length){
         var to=e.marks[e.marks.length-1];
