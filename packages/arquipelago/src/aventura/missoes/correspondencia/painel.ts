@@ -74,7 +74,9 @@ export function painelOficina({
         '. Use pelo menos duas formas em posições diferentes.'
       : 'Pedido de Nico · ' + mostrar(sinalDeNico)
   const instrucoes = vento
-    ? 'Gire cada guia e teste. Se a dobra parar na rede, ajuste a guia indicada.'
+    ? n === 1
+      ? 'Gire a guia para escolher a direção do envelope. Depois, teste a entrega.'
+      : 'Gire cada guia e teste a entrega. Se o envelope ficar preso, ajuste a guia indicada.'
     : livre
       ? 'O barco só se aproxima se reconhecer o píer com parte dos sinais ocultos.'
       : 'Gire as placas para enviar a mensagem. Nico espera se a leitura não combinar.'
@@ -132,7 +134,7 @@ export function painelOficina({
       ? rolar('guardar', 'Guardar no Diário', 'book-open', 'primary')
       : rolar(
           'testar',
-          vento ? 'Testar a entrega' : 'Testar da água',
+          vento ? 'Testar a entrega' : 'Testar com o barco',
           vento ? 'wind' : 'sailboat',
           'primary',
         )) +
