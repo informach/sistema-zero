@@ -78,6 +78,9 @@ export function Steps({
           <b>{label}</b>
         </button>
       ))}
+      <b className="fa-step-label" aria-hidden="true">
+        {labels[at]}
+      </b>
     </nav>
   )
 }

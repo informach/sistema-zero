@@ -167,3 +167,22 @@
     align-content: start;
   }
 }
+
+.fa-step-label {
+  display: none;
+}
+@container fa (width < 355px) {
+  .fa-lesson .fa-steps button {
+    padding: 0;
+    justify-content: center;
+    max-width: 100%;
+  }
+  .fa-lesson .fa-steps button b {
+    display: none;
+  }
+  .fa-step-label {
+    display: block;
+    flex: 1 0 100%;
+    font-size: 1rem;
+  }
+}

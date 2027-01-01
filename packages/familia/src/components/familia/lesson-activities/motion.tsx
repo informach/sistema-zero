@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
 export function useReduced() {
-  const [reduced, set] = useState(false)
+  const [reduced, set] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
   useEffect(() => {
     const query = matchMedia('(prefers-reduced-motion: reduce)')
     const sync = () => set(query.matches)
@@ -10,14 +14,14 @@ export function useReduced() {
   }, [])
   return reduced
 }
-export function useFilm(start: number, end: number, resumeOnReturn=false) {
+export function useFilm(start: number, end: number, resumeOnReturn = false) {
   const [time, seek] = useState(start)
   const reduced = useReduced()
   const [play, run] = useState(true)
   useEffect(() => {
     function pause() {
       if (document.hidden) run(false)
-else if(resumeOnReturn) run(true)
+      else if (resumeOnReturn) run(true)
     }
     document.addEventListener('visibilitychange', pause)
     return () => document.removeEventListener('visibilitychange', pause)

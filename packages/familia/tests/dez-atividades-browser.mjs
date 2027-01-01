@@ -80,15 +80,17 @@ await runFamiliaComponentBrowser(
           await document.fonts.ready
           await Promise.all([...document.images].map((img) => img.decode()))
         })
-        if ([360, 768, 1440].includes(width))
+        if ([360, 768, 1440].includes(width)) {
+          await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
           await page.screenshot({
             path: join(artifacts, name + '-' + width + '.png'),
             // Só na foto longa: ancorar as barras ao início e ao fim do documento.
             // O primeiro quadro e a medição de largura mantêm o comportamento real de rolagem.
             style:
-              '#root{position:relative}.kids-menu.sticky{position:relative!important}nav[aria-label="Principal"].fixed,#kids-lesson-outline{position:absolute!important}',
+              '#root{position:relative}.kids-menu.sticky{position:relative!important}.sz-lesson-nav-immersive{position:static!important}nav[aria-label="Principal"].fixed,#kids-lesson-outline{position:absolute!important}',
             fullPage: true,
           })
+        }
         const clipped = await page.evaluate(() =>
           [
             ...document.querySelectorAll(
@@ -140,7 +142,11 @@ await runFamiliaComponentBrowser(
         }
         if (n === 5 || n === 7) {
           for (const [i, opt] of (n === 5 ? [1, 2, 1] : [1, 1, 2]).entries()) {
-            if (n === 5) await click('.fa-media button')
+            if (n === 5)
+              await page
+                .locator('.fa-media button')
+                .filter({ hasText: /quadro/ })
+                .click()
             await click('.fa-options button', opt)
             await photo('passo-' + n + '-' + i)
             await click('.fa-next')

@@ -536,3 +536,31 @@
 .fa-tablet > img {
   display: block;
 }
+
+/* O player já emoldura a atividade. Em telas curtas, o rodapé da parte vem
+   logo após a prática para os controles não cobrirem a leitura. */
+.sz-lesson-sections .sz-lesson-block:has(.fa-lesson) {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+@media (max-width: 767px), (max-height: 660px) {
+  .sz-lesson-sections:has(.fa-lesson) .sz-lesson-nav-immersive {
+    position: static;
+    max-height: none;
+    padding-inline: 0;
+    background: transparent;
+  }
+  .fa-lesson {
+    gap: 12px;
+  }
+  .fa-lesson .fa-header {
+    gap: 6px;
+  }
+  .fa-lesson .fa-title h2 {
+    font-size: 1.1rem;
+  }
+  .fa-lesson .fa-week {
+    gap: 6px;
+  }
+}
