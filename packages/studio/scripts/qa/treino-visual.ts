@@ -67,7 +67,7 @@ async function openGame(
   )
   await page.addScriptTag({
     content: `window.speechSynthesis.speak=u=>{document.documentElement.dataset.spoken=u.text};Math.random=()=>${type === 'vf' ? 0.25 : 0.999};window.SZGameUIFont={family:'"Baloo 2",sans-serif'};performance.mark('engine');${trainingGameRuntime}
-SZTreino.runProject(function(){var g=SZTreino;g.jogo({visual:function(){g.cenario('pronta:${farm ? 'fazenda' : scenes[type] || 'feira'}');g.objeto('pronta:${scenes[type] === 'dinos' ? 'ovo' : type === 'tocar' ? 'peixe' : 'maca'}');g.personagem('pronta:${narrator || (zappy ? 'zappy' : farm ? 'gata' : people[type] || 'robo')}')},regra:function(){${rule}},rodadas:function(){g.responder('${type}',${full ? 8 : 4});g.rodadas(${zappy ? 1 : type === 'historia' ? 2 : farm || ['caixas', 'caminho'].includes(type) ? 3 : 5})}})})`,
+SZTreino.runProject(function(){var g=SZTreino;g.jogo({visual:function(){g.cenario('pronta:${farm ? 'fazenda' : scenes[type] || 'feira'}');g.objeto('pronta:${narrator === 'dino' ? 'ovo' : type === 'tocar' ? 'peixe' : 'maca'}');g.personagem('pronta:${narrator || (zappy ? 'zappy' : farm ? 'gata' : people[type] || 'robo')}')},regra:function(){${rule}},rodadas:function(){g.responder('${type}',${full ? 8 : 4});g.rodadas(${zappy ? 1 : type === 'historia' ? 2 : farm || ['caixas', 'caminho'].includes(type) ? 3 : 5})}})})`,
   })
   times[type] = await page.evaluate(async () => {
     await document.fonts.ready
@@ -876,26 +876,23 @@ try {
   if (Object.keys(inkChecks).length !== 5) errors.push('Comparação do bico incompleta')
   await session.send('Emulation.setCPUThrottlingRate', { rate: 1 })
   await page.setViewportSize({ width: 1013, height: 720 })
-  const originalScene = scenes.tocar
-  scenes.tocar = 'dinos'
-  await openGame(
-    'tocar',
-    'g.perguntar("São 2 ninhos com 3 ovos em cada um. Quantos ovos tem?");g.certa(6);g.mostrar("grupos",2,3)',
-    false,
-    false,
-    false,
-    'dino',
-  )
-  await photo('JtOvos')
-  if (originalScene) scenes.tocar = originalScene
-  else delete scenes.tocar
   const allScenes = Object.keys(illustrations.LUGAR)
   expect(allScenes).toHaveLength(30)
   for (const type of Object.keys(rules)) {
     const saved = scenes[type]
     for (const scene of allScenes) {
       scenes[type] = scene
-      await openGame(type)
+      if (scene === 'dinos' && type === 'tocar') {
+        await openGame(
+          type,
+          'g.perguntar("São 2 ninhos com 3 ovos em cada um. Quantos ovos tem?");g.certa(6);g.mostrar("grupos",2,3)',
+          false,
+          false,
+          false,
+          'dino',
+        )
+        await photo('JtOvos')
+      } else await openGame(type)
       await photo('cenario-' + scene + '-' + type)
     }
     if (saved) scenes[type] = saved
