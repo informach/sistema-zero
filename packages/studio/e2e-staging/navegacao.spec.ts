@@ -670,14 +670,14 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
       presente: !!u,
       conta: !!u && u.id === c.admin.userId,
       emailCorreto: !!u && u.email === c.admin.email,
-      equipe: !!u && ['admin', 'superadmin'].includes(u.role),
-      responsavel: !!u && ['parent', 'user', 'guardian', 'member'].includes(u.role),
+      equipe: !!u && ['admin', 'superadmin', 'staff'].includes(u.role),
+      responsavel: !!u && u.role === 'customer',
     })
     if (
       !u ||
       u.id !== c.admin.userId ||
       u.email !== c.admin.email ||
-      !['admin', 'superadmin'].includes(u.role)
+      !['admin', 'superadmin', 'staff'].includes(u.role)
     )
       throw Error('Conta')
     return t
