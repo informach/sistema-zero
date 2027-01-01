@@ -63,6 +63,12 @@ function fecharFila(plataforma: Plataforma, fila: FilaDeSalvamento) {
   fechamentos.registrar(perfil, fila.parar(), (erro) => plataforma.relatarErro(erro, 'salvamento'))
 }
 
+// Sem faixa no cadastro (por exemplo, na Família), usar a proposta mais
+// avançada da aventura. A versão antiga do host conserva o mundo anterior.
+function faixaDaAventura(p: Plataforma) {
+  return p.perfil.faixa ?? (p.versaoContrato >= 2 ? 'realizador' : undefined)
+}
+
 async function carregar(plataforma: Plataforma): Promise<Situacao> {
   const perfil = chaveDePerfil(plataforma)
   await fechamentos.aguardar(perfil)
@@ -80,7 +86,7 @@ async function carregar(plataforma: Plataforma): Promise<Situacao> {
 
   // Sobrepor a transferência à consulta do progresso, só depois de conferir o acesso.
   // A montagem continua responsável por exibir a falha e oferecer o mundo anterior.
-  const aventura = plataforma.publico === 'kids' && plataforma.perfil.faixa
+  const aventura = faixaDaAventura(plataforma)
   if (aventura) void carregarIlhas().catch(() => undefined)
 
   // Avatar e quarto vêm da plataforma; se falharem, o jogo abre com o padrão (nunca trava).
@@ -296,7 +302,7 @@ function TelaTempoPausado({ contexto }: { contexto: ContextoDoJogo }) {
   )
 }
 
-// A aventura do Kids abre sem baixar a interface, a cena e o catálogo da Morada
+// A aventura abre sem baixar a interface, a cena e o catálogo da Morada
 // do mundo clássico. A entrada de adultos e a troca de modo usam a mesma tela.
 const carregarClassico = () => import('./classico')
 const Classico = lazy(carregarClassico)
@@ -315,10 +321,7 @@ function JogoPronto({
   const tempoSincronizando = useStore(contexto.loja, (s) => s.tempoSincronizando)
   const naAbertura = useStore(contexto.loja, (s) => s.painelAberto === PAINEL_DA_ABERTURA)
   const [classico, abrirClassico] = useState(false)
-  const faixa =
-    contexto.plataforma.publico === 'kids' && !classico
-      ? contexto.plataforma.perfil.faixa
-      : undefined
+  const faixa = classico ? undefined : faixaDaAventura(contexto.plataforma)
   useEffect(() => (faixa ? undefined : ligarTeclado(contexto.controle)), [contexto, faixa])
   // O Start do controle faz o que o Esc faz: fecha o painel aberto, senão abre ou fecha o menu.
   useEffect(

@@ -24,7 +24,9 @@ export interface Patamar {
   r: number
   h: number
 }
+
 interface Montagem {
+  ramais?: readonly Ramal[]
   offset(i: number): number
   put: Adicionar
   flats: Patamar[]
@@ -59,11 +61,11 @@ import { atracoes } from '../passeios'
 import { prepararRecantos } from '../recantos'
 import { lugares } from '../sinais'
 import { bosque, moradores } from './bosque'
+import { amostrar, pintarCaminhos, type Ramal } from './caminhos'
 import { faisca } from './faisca'
 import { gems, patamares, sites, tracks } from './geografia'
 import { sorteio } from './sementes'
 
-const V = T.Vector3
 export function* montarIlha(
   i: number,
   {
@@ -79,15 +81,16 @@ export function* montarIlha(
     solids,
     shadows,
     prepararMapa,
+    ramais,
     mesh,
     ground,
     world,
   }: Montagem,
 ) {
-  const { between, pick, rnd } = sorteio(i ? 'bosque' : 'faisca')
+  const ilha = sorteio(i ? 'bosque' : 'faisca')
+  const { between, pick, rnd } = ilha
   const portoes: Distrito['portoes'] = {}
   const Z = offset(i),
-    paths: T.Vector3[][] = [],
     safe: [number, number, number][] = [],
     road: T.Vector3[] = [],
     putL: Adicionar = (id, x, z, h, a = 0, b = 0, v = 0, d = 0) => put(id, x, z + Z, h, a, b, v, d)
@@ -169,18 +172,15 @@ export function* montarIlha(
           [-124, -98],
         ],
       ]
-  for (const p of [...tracks[i]!, acesso, ...atalhos]) {
-    const pts = new T.CatmullRomCurve3(p.map(([x, z]) => new V(x, 0, z))).getSpacedPoints(
-      max(
-        8,
-        Math.round(
-          p.reduce((v, b, j) => v + (j ? hypot(b[0] - p[j - 1]![0], b[1] - p[j - 1]![1]) : 0), 0) /
-            1.6,
-        ),
-      ),
-    )
-    paths.push(pts)
+  const largura = i ? 4.2 : 5.4
+  const vias = [...tracks[i]!, acesso, ...atalhos].map((pontos, j) => {
+    const pts = amostrar({ pontos })
     road.push(...pts)
+    return { pontos: pts, largura: j === 0 ? largura + 1 : largura }
+  })
+  const originais = vias.length
+  for (const ramal of ramais ?? []) {
+    vias.push({ pontos: amostrar(ramal), largura: ramal.largura ?? largura })
   }
   yield 'caminhos'
   const tx = document.createElement('canvas')
@@ -231,24 +231,7 @@ export function* montarIlha(
   }
   yield 'mapa'
   matizesDaIlha(i, q)
-  q.lineCap = q.lineJoin = 'round'
-  for (let j = 0; j < 3; j++)
-    for (const [p, pts] of paths.entries()) {
-      q.beginPath()
-      for (const a of pts) q.lineTo(a.x, a.z)
-      q.strokeStyle = ['#d2d759', '#e9b75e', '#ffd98d'][j]!
-      q.lineWidth = (i ? 4.2 : 5.4) + (p === 0 ? 1 : 0) - j * 0.52
-      q.stroke()
-    }
-  for (const a of road)
-    for (let j = 0; j < 5; j++)
-      dot(
-        a.x + between(-1.9, 1.9),
-        a.z + between(-1.9, 1.9),
-        between(0.06, 0.19),
-        between(0.04, 0.14),
-        pick(['#fff1b2', '#edbd72']),
-      )
+  pintarCaminhos(q, vias, originais, ilha)
   for (const [label, x, z] of sites[i]!) {
     if (label === 'Morada' || label === 'Cabana') continue
     const w = label === 'Parque' ? 23 : label.startsWith('Praça') ? 13 : 5.2

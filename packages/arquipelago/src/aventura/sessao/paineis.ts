@@ -185,6 +185,7 @@ export function prepararPaineis({
   }
   function drawMap() {
     return desenharAtlas({
+      atlas: perfil.patio?.atlas,
       $,
       activeMap: comandos.activeMap,
       geo,

@@ -30,6 +30,56 @@ export async function verificarPatio(p, seq, f, registros, shot) {
   const planta = JSON.parse(fs.readFileSync('../arquipelago-contracts/src/patio/planta-v4.json'))
   await p.locator('#patio').waitFor({ state: 'attached', timeout: 6000 })
   await p.getByText('Formas', { exact: true }).evaluate((b) => b.click())
+  if (process.env.ROTA === 'patio-mapa') {
+    const alvo = p.locator('.places [data-id="place:16"]')
+    const entrada = p.locator('#patio strong')
+    if (process.env.VIS)
+      await p.locator('.mundo pre').evaluate((el) => {
+        el.parentElement.style.display = 'none'
+      })
+    await seq('map place:7')
+    await shot('pomar')
+    await seq('map mapTab:1')
+    assert.equal(await alvo.count(), 0)
+    await seq('mapTab:0')
+    assert.equal(await p.locator('.places button').count(), 17)
+    assert.match(await alvo.innerText(), /Pátio do Sol/)
+    assert.equal(registros.get(f).progresso.descoberto, false)
+    await shot('mapa')
+    await alvo.click()
+    await entrada.waitFor({ timeout: 30000 })
+    assert.equal(await entrada.innerText(), 'Pátio do Sol')
+    assert.match(await p.locator('#patio p').innerText(), /0 de 9/)
+    await shot('entrada', 1500)
+    assert.equal(registros.get(f).progresso.descoberto, true)
+    await seq('map')
+    assert.match(await alvo.getAttribute('class'), /selected/)
+    await seq('place:7 map')
+    const mapa = p.locator('#atlas canvas')
+    const { width, height } = await mapa.boundingBox()
+    const [x, z] = planta.origemGlobalXZMetros
+    const [a, b] = planta.entrada
+    const pos = (base, n) => (255 + (base + n * planta.unidadeMetros) * 0.82) / 510
+    await mapa.click({ position: { x: width * pos(x, a), y: height * pos(z, b) } })
+    await entrada.waitFor({ timeout: 30000 })
+    assert.equal(await entrada.innerText(), 'Pátio do Sol')
+    assert.equal(registros.get(f).progresso.concluidos, 0)
+    if (process.env.VIS) {
+      await p.waitForFunction(() => !!dados())
+      await p.evaluate((f) => {
+        dados().pos = [-84, -125, 0]
+        return start(f)
+      }, f)
+      await p.locator('#dial button').first().waitFor({ timeout: 180000 })
+      await p.getByText('Formas', { exact: true }).evaluate((b) => b.click())
+      await p.locator('.mundo pre').evaluate((el) => {
+        el.parentElement.style.display = 'none'
+      })
+      await shot('trilha', 1500)
+    }
+    console.log('OK mapa do Pátio • lista, marcador, descoberta e retorno', f)
+    return
+  }
   await seq('map place:7')
   const mirante = process.env.ROTA === 'patio-mirante'
   if (mirante) {

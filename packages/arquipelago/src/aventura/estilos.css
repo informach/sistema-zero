@@ -925,6 +925,10 @@ dialog.map {
     display: block;
     margin: 0 auto 9px;
   }
+  .places .ramal {
+    order: -1;
+    grid-column: 1 / -1;
+  }
   .places {
     gap: 7px;
   }
