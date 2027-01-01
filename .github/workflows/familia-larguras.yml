@@ -1,0 +1,66 @@
+name: Família no celular, no tablet e no computador
+# Regra de 01/01/2027: toda tela da Família é aberta em 320, 360, 390, 768, 1024 e 1280 px. As provas
+# são as mesmas da Mesa da família (ci.yml), com a medida de `tests/fixtures/larguras.mjs` ligada.
+on:
+  push:
+    branches: [staging, 'qa/**']
+    paths:
+      - 'packages/familia/**'
+      - 'packages/member-shell/src/components/**'
+      - 'packages/ui/src/**'
+      - '.github/workflows/familia-larguras.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'packages/familia/**'
+      - 'packages/member-shell/src/components/**'
+      - 'packages/ui/src/**'
+      - '.github/workflows/familia-larguras.yml'
+permissions:
+  contents: read
+concurrency:
+  group: familia-larguras-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  larguras:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        provas:
+          - moldura inicio estados
+          - familia crianca
+          - cursos aprender
+          - criar recados ajuda
+          - comunidade
+          - conta entrada
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Preparar o Chromium
+        working-directory: packages/studio
+        run: bun node_modules/@playwright/test/cli.js install --with-deps chromium
+      - name: Abrir as telas em todas as larguras
+        env:
+          FAMILIA_LARGURAS: '1'
+        run: |
+          falhou=0
+          for prova in ${{ matrix.provas }}; do
+            echo "== $prova"
+            node "packages/familia/tests/mesa-${prova}-browser.mjs" || falhou=1
+          done
+          exit $falhou
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: larguras-${{ strategy.job-index }}
+          path: .cache/familia-mesa/**/largura-*.png
+          include-hidden-files: true
+          retention-days: 5
