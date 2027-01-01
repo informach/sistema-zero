@@ -21,6 +21,8 @@ describe('exemplos do Jogo de Treino', () => {
     const loaded = await trainingGameExtension.examples.load()
     expect(loaded).toHaveLength(trainingGameExtension.examples.count)
     expect(loaded.length).toBeGreaterThanOrEqual(6)
+    expect(new Set(loaded.map((x) => x.cover)).size).toBe(loaded.length)
+    for (const item of loaded) expect(item.cover).toMatch(/^data:image\/webp;base64,UklGR/)
   })
 
   for (const example of trainingGameExamples) {

@@ -1,6 +1,7 @@
 import type { ExtensionExample } from '#extensions'
 import { normalizeSZIR, SZIRV2Schema } from '../../ir'
 import { parseJS } from '../../parsers/js'
+import covers from './covers.generated.json'
 
 /**
  * Exemplos da vitrine do Jogo de Treino: um por jeito de montar (conta, padrão, decisão, caminho
@@ -210,6 +211,7 @@ export const TRAINING_EXAMPLE_SOURCES = EXAMPLE_SOURCES
 export const trainingGameExamples: readonly ExtensionExample[] = EXAMPLE_SOURCES.map(
   (example, index) => ({
     name: example.name,
+    cover: covers[index]!,
     experience: 'game',
     description: example.description,
     difficulty: example.difficulty,
