@@ -134,15 +134,13 @@ export function ConviteDaSalaDoAdulto({
       return
     }
     if (impedimento) return
-    let vivo = true
-    void consultarConvite(base, lido, buscar).then((resposta) => {
-      if (!vivo) return
+    const consulta = new AbortController()
+    void consultarConvite(base, lido, buscar, consulta.signal).then((resposta) => {
+      if (consulta.signal.aborted) return
       if (resposta.ok) setFase({ tipo: 'convite', expiresAt: resposta.expiresAt })
       else setFase({ tipo: 'recusa', motivo: resposta.motivo })
     })
-    return () => {
-      vivo = false
-    }
+    return () => consulta.abort()
   }, [buscar, impedimento])
 
   // O pedido esperando quem abriu a sala: lido a cada 3 s até a situação final.

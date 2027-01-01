@@ -182,6 +182,50 @@ describe.skipIf(!accessRightsDatabaseUrl)('medição agregada do Jogo de Treino'
     expect(refused.status).toBe(403)
   })
 
+  test('janela fechada durante as travas: nova conferência, uma única soma', async () => {
+    h.setNow(new Date())
+    const kid = h.child()
+    const id = await attemptFor(kid)
+    const sql = h.database.connection.sql
+    const total = async () =>
+      Number(
+        (
+          await sql`select coalesce(sum(seconds),0)::text as n from members.activity_measurements`
+        )[0]?.n,
+      )
+    const before = await total()
+    const proto = DrizzleActivityLibraryRepository.prototype
+    const original = proto.revisionExecution
+    let delayed = false
+    const observer = spyOn(proto, 'revisionExecution').mockImplementation(async function (
+      this: DrizzleActivityLibraryRepository,
+      ...args: Parameters<typeof original>
+    ) {
+      const result = await original.apply(this, args)
+      if (!delayed && args[2]) {
+        delayed = true
+        h.setNow(new Date(h.now().getTime() + 2100))
+      }
+      return result
+    })
+    try {
+      const response = await h.call(
+        h.studentHeaders(kid),
+        'POST',
+        `/members/activity-attempts/${id}/measurements`,
+        {
+          items: [{ kind: 'time', afterCompletion: false, stepId: projectStep, seconds: 9 }],
+        },
+      )
+      expect(delayed).toBe(true)
+      expect(response.status).toBe(200)
+      expect(await total()).toBe(before + 9)
+    } finally {
+      observer.mockRestore()
+      h.setNow(new Date())
+    }
+  })
+
   test('COMMIT confirmado depois da janela: valida de novo e soma uma única vez', async () => {
     h.setNow(new Date())
     const kid = h.child()
