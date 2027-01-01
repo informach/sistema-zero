@@ -58,10 +58,10 @@ MECH.caixas=function(root,c,respond){
  var r=layout(c,'boxes'),m=r.m,win=goalReached(c),returned=c.returned||[],items=c.sortItems||[],names=c.boxes&&c.boxes.length?c.boxes:['A','B'];
  c.placed=c.placed||{};c.delivery=c.delivery||[];
  var pending=items.map(function(t,i){return i;}).filter(function(i){return !c.placed[i];});
- var scene=readyId(S.look.scene),kind=(V.LUGAR[scene]||[])[1]||'carga',basket=kind==='cesto';
+ var scene=readyId(S.look.scene),kind=(V.LUGAR[scene]||[])[1]||'papelao',basket=kind==='cesto';
  if(basket&&!c.feedback&&!c.authored)c.narration=S.view.message.textContent='Me ajuda a separar? Cada coisa tem o seu cesto.';
  else c.narration=S.view.message.textContent;
- var farm=basket&&readyId(S.look.host)==='gata';
+ var farm=readyId(S.look.host)!=='aviao';
  var air=readyId(S.look.host)==='aviao',many=items.length>4;
  if(air&&!m&&win)bubble(r,397,72,490,280);
  else if(air&&!m)bubble(r,many?654:621,72,many?325:362,42,true);
@@ -75,8 +75,7 @@ MECH.caixas=function(root,c,respond){
  if(many){s=m?.31:.52;a=m?r.w/2-310*s:246;y=m?166:98;}
  return V.E(a+310*s,many?m?248:242:Math.max(m?368:361,y+272*s),300*s,17*s,'#000','opacity=".2"')+V.em(a,y,s,character(V.aviao({id:'cargo'})),{gira:returned.length?-4:0,an:returned.length?'jv-roda':'jv-boia'})+(returned.length?V.em(m?97:many?164:271,m?179:108,m?.42:.9,V.MARCA.duvida()):'');
  });
- }else if(farm)actor(r,'farm-'+win,function(){return V.em(m?262:8,m?70:240,m?.37:1.06,character(V.gato({cara:win?'festa':'alegre',num:''})),{an:win?'jv-voa':'jv-respira'});});
- else personalHost(r,m?84:310,m?165:80,m?222:370,m?187:235);
+ }else personalHost(r,m?266:14,m?70:239,m?112:285,m?149:423,win?'festa':returned.length?'duvida':'normal');
  function put(i,name){
  if(c.done||S.paused||c.placed[i])return;c.delivery.push(i);c.placed[i]=name;c.selected=null;c.returned=[];c.feedback=null;
  soundCue(280,140,.11);render();
@@ -124,10 +123,11 @@ MECH.caixas=function(root,c,respond){
  });
  }
  var gap=m?16:48,cy=m?566:556,side=m?14:85;
+ if(!m&&farm){side=330;gap=24;}
  if(basket&&names.length===2){side=m?24:farm?336:150;gap=m?42:60;cy=m?584:536;}
  if(fly&&names.length===2){side=m?32:280;gap=m?24:32;}
  var cw=(r.w-side*2-gap*(names.length-1))/names.length;
- if(farm&&!m&&names.length===2)cw=272;
+ if(farm&&!m)cw=(r.w-side-36-gap*(names.length-1))/names.length;
  if(fly&&!m&&names.length===2)cw=248;
  var available=cw*names.length,cursor=side;
  var weights=names.map(function(box){return Math.max(2,c.delivery.filter(function(k){return c.placed[k]===box;}).length);});

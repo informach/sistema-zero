@@ -77,9 +77,10 @@ function trail(path){
  return V.P(path,'none','stroke="#142d53" stroke-width="13" opacity=".55" stroke-linecap="round" stroke-dasharray="1 25"')+V.P(path,'none','stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 25"');
 }
 function goalReached(c){return c.done&&!c.timedOut;}
-function personalHost(r,x,y,w,h){
+function personalHost(r,x,y,w,h,pose){
+ pose=pose||'normal';
  var host=place(S.view.host,r,x,y,w,h);
- if(host.dataset.pose!=='personal'){host.dataset.pose='personal';host.textContent='';ART.paintHost(host,S.look.host);}
+ if(host.dataset.pose!==pose){host.dataset.pose=pose;host.textContent='';mascot(host,pose);}
  host.classList.add('jt-personal');
 }
 `
@@ -92,7 +93,7 @@ export const stageCss = String.raw`
 .jt-scene .jt-extra{position:absolute;right:1%;top:14%;background:white;border:3px solid #142d53;border-radius:18px;max-width:32%;max-height:23%;overflow:auto;pointer-events:auto}
 .jt-scene .szt-msg{z-index:2;text-align:left;text-wrap:balance}.jt-scene .szt-msg,.jt-scene .szm-choice{background:#fff;color:#142d53;box-shadow:0 6px #142d5340,inset 0 -6px #edf3fc;border:clamp(3px,calc(4 * var(--u)),6px) solid #142d53;border-radius:calc(26 * var(--u));font-family:inherit;font-weight:800;line-height:1.14;font-size:max(15px,calc(24 * var(--u)));padding:calc(13 * var(--u)) calc(20 * var(--u)) calc(15 * var(--u));display:block}
 .jt-scene .jt-talk{font-size:max(15px,calc(23 * var(--u)))}.jt-talk{isolation:isolate}.jt-tail{position:absolute;z-index:-1;width:calc(44 * var(--u));height:calc(34 * var(--u));bottom:calc(-31 * var(--u));left:var(--tip)}.jt-tail svg{overflow:visible}
-.jt-scene:not(.jt-path) .szt-host:not(.jt-personal){width:calc(1013 * var(--u));left:50%;transform:translateX(-50%)}@container(max-width:699px){.jt-scene:not(.jt-path) .szt-host:not(.jt-personal){width:calc(390 * var(--u))}}.jt-personal{animation:jt-breathe 2.4s ease-in-out infinite}
+.jt-scene:not(.jt-path) .szt-host:not(.jt-personal){width:calc(1013 * var(--u));left:50%;transform:translateX(-50%)}@container(max-width:699px){.jt-scene:not(.jt-path) .szt-host:not(.jt-personal){width:calc(390 * var(--u))}}.jt-personal>svg,.jt-portrait>svg{display:block;width:100%;height:100%}.jt-personal{animation:jt-breathe 2.4s ease-in-out infinite}
 .jt-scene button:active{transform:translateY(3px)}
 @container(max-width:699px){.jt-scene .szt-msg{font-size:max(15px,calc(20 * var(--u)));padding:calc(11 * var(--u)) calc(16 * var(--u)) calc(12 * var(--u))}}
 @keyframes jt-breathe{50%{transform:translateY(-4px) scale(1.008)}}

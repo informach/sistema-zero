@@ -1,4 +1,5 @@
 import { READY_ART } from './art'
+import poses from './visual/celebration.generated.json' with { type: 'json' }
 
 /**
  * As artes prontas no motor do Jogo de Treino (a fonte é `art.ts`, a mesma do seletor de imagem).
@@ -15,7 +16,14 @@ const darkScenes = Object.fromEntries(
   READY_ART.filter((art) => art.kind === 'scene' && art.dark).map((art) => [art.id, true]),
 )
 const drawings = Object.fromEntries(
-  READY_ART.filter((art) => art.kind !== 'scene').map((art) => [art.id, art.svg]),
+  READY_ART.filter(
+    (art) => art.kind !== 'scene' && (art.kind !== 'character' || art.id === 'zappy'),
+  ).map((art) => [
+    art.id,
+    art.id === 'zappy'
+      ? art.svg.replace(/data:image\/webp;base64,[^"]+/, poses.speaking.dataUrl)
+      : art.svg,
+  ]),
 )
 
 export const trainingArtRuntime = `
@@ -53,6 +61,7 @@ export const trainingArtRuntime = `
     var id = readyId(art);
     target.setAttribute('role', 'img');
     target.setAttribute('aria-label', label || (id || String(art)));
+    if (id==='robo'||id==='gata'||id==='coruja') {mascot(target,'normal',art);return;}
     if (id && Object.prototype.hasOwnProperty.call(SVG, id)) {
       target.innerHTML = SVG[id];
       var drawing = target.firstChild;

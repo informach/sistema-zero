@@ -1,0 +1,207 @@
+[
+  {
+    "kind": "scene",
+    "label": "Feira",
+    "value": "pronta:feira"
+  },
+  {
+    "kind": "scene",
+    "label": "Fazenda",
+    "value": "pronta:fazenda"
+  },
+  {
+    "kind": "scene",
+    "label": "Espaço",
+    "value": "pronta:espaco"
+  },
+  {
+    "kind": "scene",
+    "label": "Fundo do mar",
+    "value": "pronta:mar"
+  },
+  {
+    "kind": "scene",
+    "label": "Sala de aula",
+    "value": "pronta:sala"
+  },
+  {
+    "kind": "scene",
+    "label": "Floresta",
+    "value": "pronta:floresta"
+  },
+  {
+    "kind": "scene",
+    "label": "Aeroporto",
+    "value": "pronta:aeroporto"
+  },
+  {
+    "kind": "scene",
+    "label": "Pista de corrida",
+    "value": "pronta:pista"
+  },
+  {
+    "kind": "scene",
+    "label": "Vale dos dinossauros",
+    "value": "pronta:dinos"
+  },
+  {
+    "kind": "scene",
+    "label": "Quintal",
+    "value": "pronta:quintal"
+  },
+  {
+    "kind": "scene",
+    "label": "Quarto",
+    "value": "pronta:quarto"
+  },
+  {
+    "kind": "scene",
+    "label": "Campo de futebol",
+    "value": "pronta:campo"
+  },
+  {
+    "kind": "scene",
+    "label": "Colina",
+    "value": "pronta:colina"
+  },
+  {
+    "kind": "scene",
+    "label": "Teatro",
+    "value": "pronta:teatro"
+  },
+  {
+    "kind": "scene",
+    "label": "Ateliê",
+    "value": "pronta:atelier"
+  },
+  {
+    "kind": "scene",
+    "label": "Oficina",
+    "value": "pronta:oficina"
+  },
+  {
+    "kind": "scene",
+    "label": "Cinema",
+    "value": "pronta:cinema"
+  },
+  {
+    "kind": "scene",
+    "label": "Biblioteca",
+    "value": "pronta:biblioteca"
+  },
+  {
+    "kind": "scene",
+    "label": "Cozinha",
+    "value": "pronta:cozinha"
+  },
+  {
+    "kind": "scene",
+    "label": "Piscina",
+    "value": "pronta:piscina"
+  },
+  {
+    "kind": "scene",
+    "label": "Quadra",
+    "value": "pronta:quadra"
+  },
+  {
+    "kind": "scene",
+    "label": "Cidade",
+    "value": "pronta:cidade"
+  },
+  {
+    "kind": "scene",
+    "label": "Estação de trem",
+    "value": "pronta:estacao"
+  },
+  {
+    "kind": "scene",
+    "label": "Praça",
+    "value": "pronta:praca"
+  },
+  {
+    "kind": "scene",
+    "label": "Montanha",
+    "value": "pronta:montanha"
+  },
+  {
+    "kind": "scene",
+    "label": "Praia",
+    "value": "pronta:praia"
+  },
+  {
+    "kind": "scene",
+    "label": "Laboratório",
+    "value": "pronta:laboratorio"
+  },
+  {
+    "kind": "scene",
+    "label": "Estúdio de gravação",
+    "value": "pronta:estudio"
+  },
+  {
+    "kind": "scene",
+    "label": "Museu",
+    "value": "pronta:museu"
+  },
+  {
+    "kind": "scene",
+    "label": "Castelo",
+    "value": "pronta:castelo"
+  },
+  {
+    "kind": "character",
+    "label": "Zappy",
+    "value": "pronta:zappy"
+  },
+  {
+    "kind": "character",
+    "label": "Robô",
+    "value": "pronta:robo"
+  },
+  {
+    "kind": "character",
+    "label": "Gata",
+    "value": "pronta:gata"
+  },
+  {
+    "kind": "character",
+    "label": "Coruja",
+    "value": "pronta:coruja"
+  },
+  {
+    "kind": "object",
+    "label": "Maçã",
+    "value": "pronta:maca"
+  },
+  {
+    "kind": "object",
+    "label": "Estrela",
+    "value": "pronta:estrela"
+  },
+  {
+    "kind": "object",
+    "label": "Bola",
+    "value": "pronta:bola"
+  },
+  {
+    "kind": "object",
+    "label": "Flor",
+    "value": "pronta:flor"
+  },
+  {
+    "kind": "object",
+    "label": "Peixe",
+    "value": "pronta:peixe"
+  },
+  {
+    "kind": "object",
+    "label": "Moeda",
+    "value": "pronta:moeda"
+  },
+  {
+    "kind": "object",
+    "label": "Bloco",
+    "value": "pronta:bloco"
+  }
+]
