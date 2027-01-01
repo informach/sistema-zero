@@ -7,7 +7,7 @@ export const infoNames = {
   idade: 'Idade do filho',
   assunto: 'Assunto que ele adora',
   exercitar: 'O que vale a pena ele exercitar',
-  participar: 'Jeito de participar',
+  participar: 'Como costuma ser um dia comum',
 }
 export type Info = keyof typeof infoNames
 export const infos = Object.keys(infoNames) as Info[]
@@ -62,7 +62,7 @@ export const answersSchema = z.strictObject({
   idade: z.int().min(0).max(17),
   assunto: z.array(topicSchema).min(1).max(3).refine(unique),
   exercitar: z.array(z.enum(skills)).min(1).max(9).refine(unique),
-  participar: z.never().optional(),
+  participar: z.enum(['tempo', 'corrido', 'parar']).optional(),
 })
 export type Answers = Partial<z.infer<typeof answersSchema>>
 export interface Tool {
@@ -84,6 +84,16 @@ export const gameTool: Tool = {
   duration: '5 minutos',
   audience: 'Feita para cursos de quem tem filho',
   requires: ['nome', 'idade', 'assunto', 'exercitar'],
+}
+export const planTool: Tool = {
+  id: 'plano',
+  slug: 'plano-telas-aliadas',
+  title: 'Plano Telas Aliadas',
+  description: 'A semana pronta, com a frase de cada dia e os cinco usos da tela.',
+  art: 'plano',
+  duration: '3 minutos',
+  audience: 'Feita para cursos de quem tem filho',
+  requires: ['nome', 'idade', 'assunto', 'exercitar', 'participar'],
 }
 export const tools: readonly Tool[] = [gameTool]
 export const defaultTitle = 'Use a tela a favor do seu filho'
