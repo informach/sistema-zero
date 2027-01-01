@@ -77,6 +77,7 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
 - A lista única de informações, o campo “O que esta atividade recolhe” (no admin e no arquivo da aula), o verificador e a ferramenta que pergunta o que falta. Hoje as respostas ficam guardadas por
   pessoa e por curso, só que o plano reconhece o mapa deste curso pelo endereço e por uma marca no HTML (`packages/members/src/domain/learning/family-interest-map.ts`).
 - O tipo “Atividade pronta da plataforma”, para as doze telas de atividade. O pedido está em `PROMPT-CODEX-dez-atividades.md` (01/01/2027).
+- “O que eu digo agora?” e a tela “Aconteceu algo estranho”. O pedido está em `PROMPT-CODEX-o-que-eu-digo-agora.md` (01/01/2027), com 24 prints em Downloads.
 - Para vender o curso próprio a quem não assina: o Estúdio aberto na conta do adulto que comprou e o bloco do Estúdio aceito em curso para adulto
   (`packages/core/src/course/learner.ts` recusa hoje).
 
