@@ -395,3 +395,16 @@ MOBILE=1 VIS=1 W=390 H=844 LIST=faisca ROTA=correspondencia bun run test:aventur
 ```
 
 Para reverter a interface, preserve a revisão que adiciona o leitor do registro versionado antes da ativação das estações. Compile essa revisão, aponte `DIST_ANTERIOR` para o pacote compatível e rode `ROTA=correspondencia`. O ensaio grava as duas entregas, abre o leitor da revisão anterior, visita o Pomar e confirma que os registros permanecem. Uma versão publicada antes do leitor rejeita o campo novo no contrato estrito.
+
+### Medição e layout no Porto
+
+As placas da margem compartilham geometria e material instanciados. Os alvos de interação e os colisores permanecem nos postes. O mar usa setores com os mesmos vértices, profundidades e triângulos da malha original. A visibilidade usa limites que incluem o deslocamento das ondas. O shader avalia a espuma nos fragmentos em que os efeitos de costa, esteira, queda ou ondulação podem aparecer.
+
+Para comparar dois pacotes compilados, alterne a ordem dos ensaios e registre o tempo de quadro, a resolução efetiva e os triângulos enviados. Este comando repete o roteiro do Porto com a mesma faixa, câmera de chegada e comandos.
+
+```sh
+ROTA=medir LIST=construtor VIS=1 ANIMAR=1 W=780 H=560 DISTRITO=5 AQUECER=2 MEDIR=9 DIST=<cliente> EVIDENCIAS=<pasta> bun run test:aventura
+ROTA=porto LIST=faisca,realizador MOBILE=1 VIS=1 PICS=<pasta>/ bun run test:aventura
+```
+
+O teste de layout percorre seis combinações de tela e tamanho de toque. Verifica texto e ícones dentro dos botões e a margem entre o grupo de placas e o botão de teste.

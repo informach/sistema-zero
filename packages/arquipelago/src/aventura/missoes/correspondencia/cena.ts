@@ -20,6 +20,7 @@ export function montarCorrespondencia(scene: T.Scene, land: Terreno, solid: Soli
     creme = '#fff3c9',
     ouro = '#ffc52e'
   const hit: T.Object3D[] = []
+  const pecasDoCais: T.Mesh<T.BufferGeometry, T.MeshLambertMaterial>[] = []
   const estaticos: Record<OficinaDoNico, Map<T.Material, T.Mesh[]>> = {
     vento: new Map(),
     cais: new Map(),
@@ -103,11 +104,22 @@ export function montarCorrespondencia(scene: T.Scene, land: Terreno, solid: Soli
       poste.rotation.y = id === 'vento' ? 0.24 : 2.8
       grupo.add(poste)
       const h = 1.38 + i * 0.27
-      cubo(poste, 0, h / 2, 0, 0.16, h, 0.16, madeira, id)
+      const suporte = cubo(
+        poste,
+        0,
+        h / 2,
+        0,
+        0.16,
+        h,
+        0.16,
+        madeira,
+        id === 'vento' ? id : undefined,
+      )
       solid(p.x, p.z, 0.16, 0.16, 0, false, y, h)
       const placa = cubo(poste, 0, h, 0, 1.15, 1.03, 0.17, azul)
       placa.userData.estacao = { oficina: id, indice: i } satisfies Alvo
       hit.push(placa)
+      if (id === 'cais') pecasDoCais.push(suporte, placa)
       const glifos = new T.Group()
       glifos.position.y = h
       poste.add(glifos)
@@ -136,7 +148,7 @@ export function montarCorrespondencia(scene: T.Scene, land: Terreno, solid: Soli
   const caixa = new T.Group()
   caixa.position.set(29, land(29, 211) + 0.06, 211)
   grupos.cais.add(caixa)
-  cubo(caixa, 0, 0.25, 0, 0.86, 0.5, 0.66, madeira)
+  pecasDoCais.push(cubo(caixa, 0, 0.25, 0, 0.86, 0.5, 0.66, madeira))
   const copia = cubo(caixa, 0, 0.58, 0, 0.68, 0.13, 0.55, creme)
   copia.visible = false
   for (const [i, p] of piers.entries()) {
@@ -166,6 +178,18 @@ export function montarCorrespondencia(scene: T.Scene, land: Terreno, solid: Soli
     }
     estaticos[id].clear()
   }
+  // O lote da praia é separado dos píeres. As placas originais ficam na
+  // hierarquia para a seleção por raio, mas somente as instâncias são desenhadas.
+  const placasDoCais = new T.InstancedMesh(arte.boxGeo, arte.paint(0xffffff), pecasDoCais.length)
+  for (const [i, p] of pecasDoCais.entries()) {
+    placasDoCais.setMatrixAt(i, p.matrixWorld)
+    placasDoCais.setColorAt(i, p.material.color)
+    p.visible = false
+  }
+  placasDoCais.castShadow = true
+  placasDoCais.receiveShadow = true
+  placasDoCais.computeBoundingSphere()
+  grupos.cais.add(placasDoCais)
   const barco = arte.shape('boat', espera.x, MAR, espera.z, 3.3, Math.PI, grupos.cais)
   let animacao: { id: OficinaDoNico; pontos: Trecho[]; inicio: number; duracao: number } | undefined
   function iniciar(
