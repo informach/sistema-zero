@@ -1,0 +1,98 @@
+[
+  {
+    "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+    "runtime": {
+      "manifestSha256": "bc5710a137facb82e4f1a24df6e370406217f5fc4707c64861adf381d10d3e80",
+      "profileId": "python-browser",
+      "releaseId": "2026-10-22-visual-games-3"
+    }
+  },
+  {
+    "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+    "runtime": {
+      "manifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1",
+      "profileId": "python-browser",
+      "releaseId": "2026-10-25-integrated-games-2"
+    }
+  },
+  {
+    "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+    "runtime": {
+      "manifestSha256": "cf021c32b386662fac7477b06e917bb88c0ff33cbb7c88bb1f6058f8b670e4a0",
+      "profileId": "python-browser",
+      "releaseId": "2026-11-20-pinta-cenarios-6"
+    }
+  },
+  {
+    "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+    "runtime": {
+      "manifestSha256": "c74c1500a32ee8fa58999937bceb685daf6c54f556a331ff95b9fc0ef9b2ec47",
+      "profileId": "python-browser",
+      "releaseId": "2026-11-22-areas-1"
+    }
+  },
+  {
+    "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+    "runtime": {
+      "manifestSha256": "efc1ad5e9a62442321853e023db793b7bc59329ddbe5a92c89f4330fb6636b1e",
+      "profileId": "python-browser",
+      "releaseId": "2026-11-23-pinta-regioes-1"
+    }
+  },
+  {
+    "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+    "runtime": {
+      "manifestSha256": "cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e",
+      "profileId": "python-browser",
+      "releaseId": "2026-11-28-cenarios-1"
+    }
+  },
+  {
+    "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+    "runtime": {
+      "manifestSha256": "b874614b18aa03e1b0b6de520395440b6c3549982810cc20e7cc8285ab2c10c8",
+      "profileId": "python-browser",
+      "releaseId": "2026-12-12-objectives-1"
+    }
+  },
+  {
+    "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+    "runtime": {
+      "manifestSha256": "6ad9fa66238cca6d6a0b6900703aa680d3a435cea716902a83d03d090458316e",
+      "profileId": "python-browser",
+      "releaseId": "2026-12-22-multiplayer-1"
+    }
+  },
+  {
+    "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+    "runtime": {
+      "manifestSha256": "bc3526f7a08f86fabc6fee4b4df4c23db1b5a15224afe95c21a0984e195575e6",
+      "profileId": "python-browser",
+      "releaseId": "2026-12-23-multiplayer-pygame-1"
+    }
+  },
+  {
+    "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+    "runtime": {
+      "manifestSha256": "5b2c99712c42dc4d89c3e8d1d082250dd80437d6c21075f63bfa5f4e6d79ce38",
+      "profileId": "python-browser",
+      "releaseId": "2026-12-24-multiplayer-raylib-1"
+    }
+  },
+  {
+    "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+    "runtime": {
+      "manifestSha256": "036f7caa6e34e135d8709436efe6472bd3d6a65c74c0307f3b4fc767a05045db",
+      "profileId": "python-browser",
+      "releaseId": "2026-12-28-multiplayer-sdk-1"
+    }
+  },
+  {
+    "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+    "runtime": {
+      "manifestSha256": "083c08fe76cc89875617b73c1e8f5945f25b8f29af8169454c01eb90cdba782a",
+      "profileId": "python-browser",
+      "releaseId": "2026-12-29-multiplayer-escola-1"
+    }
+  }
+]

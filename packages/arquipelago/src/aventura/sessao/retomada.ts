@@ -78,7 +78,7 @@ export function prepararRetomada({
     proximity(true)
   }
   function remember() {
-    if (editor.visitandoObra || lugaresDaIlha.projetos?.ocupado) return
+    if (patio?.naEstrutura || editor.visitandoObra || lugaresDaIlha.projetos?.ocupado) return
     if (
       ciclo.loaded &&
       !editor.editing &&

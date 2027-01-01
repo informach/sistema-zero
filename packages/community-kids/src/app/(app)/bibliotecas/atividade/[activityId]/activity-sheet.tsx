@@ -25,6 +25,7 @@ import {
   voltaDaAtividade,
 } from '@/components/kids/explorador/volta-ao-mapa'
 import { AberturaDoJogoDaTrilha, type AcaoDaAbertura } from '@/components/kids/jogos/abertura'
+import { lerPartida, type RetomarPartida } from '@/components/kids/jogos/leitura-da-partida'
 import { mecanicaDoJogo } from '@/components/kids/jogos/na-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
@@ -224,13 +225,8 @@ export function ActivitySheet(props: {
   const content = sheet.content
   const variantPending = variantId !== null && content.variantId !== variantId
 
-  function openAttempt(id: string, level?: number) {
-    entry?.startAttempt(id, async (signal) => {
-      const { createActivityPlayerApi } = await import(
-        '@sistemazero/member-shell/components/activity-library/activity-player-api'
-      )
-      return createActivityPlayerApi('/api/bibliotecas').get(id, signal)
-    })
+  function openAttempt(id: string, level?: number, retomar?: RetomarPartida) {
+    entry?.startAttempt(id, (signal) => retomar?.(id, signal) ?? lerPartida(id, signal))
     router.push(enderecoDaTentativa(id, origin, level))
   }
 
@@ -391,7 +387,7 @@ export function ActivitySheet(props: {
           tipo: 'continuar',
           tentativa: open.attemptId,
           aoRecomecar: (id) => router.replace(enderecoDaTentativa(id, origin)),
-          onClick: () => openAttempt(open.attemptId),
+          onClick: (retomar) => openAttempt(open.attemptId, undefined, retomar),
         }
       : sheet.withdrawn
         ? { tipo: 'mudou' }

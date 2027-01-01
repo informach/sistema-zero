@@ -22,6 +22,7 @@ export interface Contas {
   readonly kids: string
   readonly gateway: string
   readonly familia: Conta
+  readonly staff?: Conta & { readonly perfil: Perfil }
   readonly admin: Conta
   readonly criancas: readonly Perfil[]
   readonly adminPerfil: Perfil

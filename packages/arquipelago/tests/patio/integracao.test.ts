@@ -126,7 +126,7 @@ test('todas as casas ficam no patamar sem lacunas entre os vértices de 2 m', ()
   expect(nivelar(-92, -76, 6.76)).toBe(6.76)
 })
 test('malhas do acervo são completas e a paleta acompanha a régua Kids', async () => {
-  expect(Object.keys(dados)).toHaveLength(8)
+  expect(Object.keys(dados)).toHaveLength(9)
   for (const [id, b] of Object.entries(dados)) {
     const { d, rgb, quadros } = await decodificar(id, b)
     expect(d.every((x) => x > 0)).toBeTrue()

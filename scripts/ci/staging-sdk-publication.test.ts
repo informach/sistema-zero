@@ -120,8 +120,8 @@ test('Pygame Zero uses the qualified staging SDK and production stays pinned to 
   expect(production.beforePolicySha256).toBe(releases.production.beforePolicySha256)
   expect(production.qualificationRun).toBe('52366301479')
   expect(production.qualifiedSource).toBe('85b10e150b80401de9fcf0d11c1266f75ad3c54f')
-  expect(staging.qualificationRun).toBe('53039523687')
-  expect(staging.qualifiedSource).toBe('5db653acf6c39f64a546ef0c32bae6ac9467d135')
+  expect(staging.qualificationRun).toBe('53044958473')
+  expect(staging.qualifiedSource).toBe('3f731d412ee9a00ec5b5798cad2cc4aa0552f1ba')
   expect(production.distributionSha256).toMatch(/^[0-9a-f]{64}$/)
   expect(production.distributionSha256).toBe(
     'a2885bf484bf86e03b22d97f4d3d71198904ec152d98cc48c7b4245ccf236a08',

@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { type Browser, expect, type Frame, type Locator, type Page } from '@playwright/test'
 import {
+  bff,
   type Contas,
   codigoDeAcesso,
   controles,
@@ -10,6 +11,7 @@ import {
   entrarNoKids,
   lerContas,
   novaPessoa,
+  type Perfil,
   type Pessoa,
   RAIZ,
   registrar,
@@ -24,7 +26,11 @@ import {
  */
 
 export const WORKER = 'https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev'
-/** A release ativa no catálogo do Kids desde 29/12 (política `0b3c18bb`). */
+export const ATIVA = {
+  releaseId: '2026-12-31-multiplayer-pgzero-1',
+  manifestSha256: '3d9d41cc4794112f5a97b37e3efa940a61b984128d95489d4861e16ff9ed5c06',
+}
+/** A release anterior segue disponível para os projetos salvos. */
 export const ESCOLA = {
   releaseId: '2026-12-29-multiplayer-escola-1',
   manifestSha256: '083c08fe76cc89875617b73c1e8f5945f25b8f29af8169454c01eb90cdba782a',
@@ -75,22 +81,34 @@ export async function caso(item: string, evidencia: Json, corpo: () => Promise<v
 
 // ── Sessões.
 
-let acesso: { contas: Contas; familia: string; admin: string } | null = null
+function contasDaEquipe() {
+  const contas = lerContas()
+  if (!contas.staff)
+    throw new Error('Falta a conta staff de QA. Prepare o aceite com --multiplayer.')
+  return { ...contas, staff: contas.staff }
+}
+
+let acesso: { contas: ReturnType<typeof contasDaEquipe>; familia: string; staff: string } | null =
+  null
 // A rodada dura mais que os 15 minutos da sessão na borda. Renovar antes de
 // iniciar outro fluxo, inclusive a aprovação da família na prova de sala.
 let renovarEm = 0
 export async function entrar() {
   const agora = performance.now()
   if (acesso && agora < renovarEm) return acesso
-  const contas = acesso?.contas ?? lerContas()
+  const contas = acesso?.contas ?? contasDaEquipe()
   if (!acesso) {
-    for (const nome of [contas.adminPerfil.name, ...contas.criancas.map((c) => c.name)])
+    for (const nome of [
+      contas.staff.perfil.name,
+      contas.adminPerfil.name,
+      ...contas.criancas.map((c) => c.name),
+    ])
       nomesDosPerfis.push(nome)
   }
   acesso = {
     contas,
     familia: await entrarNaBorda(contas, contas.familia, 'familia'),
-    admin: await entrarNaBorda(contas, contas.admin, 'admin'),
+    staff: await entrarNaBorda(contas, contas.staff, 'staff'),
   }
   renovarEm = agora + 8 * 60_000
   return acesso
@@ -119,7 +137,7 @@ export function limpar(texto: string) {
 export async function codigoComNovaTentativa(
   contas: Contas,
   token: string,
-  perfil: Contas['adminPerfil'],
+  perfil: Perfil,
   quem: string,
 ) {
   try {
@@ -134,21 +152,31 @@ export async function codigoComNovaTentativa(
 
 /** O perfil Kids da equipe (a prévia da equipe na staging), entrando pelo código de acesso. */
 export async function equipeNoKids(browser: Browser, quem = 'equipe') {
-  const { contas, admin } = await entrar()
+  const { contas } = await entrar()
   const pessoa = await novaPessoa(browser, quem)
   await pessoa.contexto.grantPermissions(['clipboard-read', 'clipboard-write'], {
     origin: contas.kids,
   })
   vigiarRede(pessoa)
-  const entrarDeNovo = async () =>
-    entrarNoKids(
+  const entrarDeNovo = async () => {
+    const { staff } = await entrar()
+    await entrarNoKids(
       contas,
       pessoa,
-      await codigoComNovaTentativa(contas, admin, contas.adminPerfil, quem),
+      await codigoComNovaTentativa(contas, staff, contas.staff.perfil, quem),
     )
+    const opcoes = await bff(pessoa.page, '/api/studio/free-options')
+    if (opcoes.status !== 200 || opcoes.dados?.teamPreview !== true)
+      throw new Error('O Members não confirmou a prévia do perfil próprio de staff em staging.')
+  }
   relogar.set(pessoa.page, entrarDeNovo)
-  await entrarDeNovo()
-  return pessoa
+  try {
+    await entrarDeNovo()
+    return pessoa
+  } catch (erro) {
+    await pessoa.contexto.close()
+    throw erro
+  }
 }
 
 /** "Teste Convidada": a criança comum de outra família (faixa Inventor). */
@@ -482,7 +510,7 @@ export async function abrirExtensoes(page: Page) {
 
 /** O Worker de staging naquele instante: status, CORS e tempo de cada arquivo que o editor pede. */
 export async function sondarWorker(kids: string) {
-  const sha = ESCOLA.manifestSha256
+  const sha = ATIVA.manifestSha256
   const saida: Json = {}
   for (const [nome, caminho, origem] of [
     ['implantacao', `/v1/runtime-deployments/${sha}`, kids],
