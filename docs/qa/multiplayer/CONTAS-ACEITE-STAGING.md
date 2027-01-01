@@ -9,6 +9,10 @@ infantil da conta administrativa. Esse perfil hoje segue a progressão normal.
 Mantenha `SZ_STAGE_TEST_ACCOUNTS` para a família convidada e o Admin.
 No segredo separado `SZ_STAGE_TEST_STAFF`, use uma conta fictícia ativa de staging com papel
 `staff` e um perfil Kids da própria conta. O perfil precisa poder entrar pelo código do aparelho.
+O aceite compara o identificador e o e-mail do login com a configuração e exige que o Auth
+confirme o papel `staff` e o estado ativo antes do código. A lista de equipe também inclui
+`admin` e `superadmin`, mas só `staff` recebe a permissão técnica de prévia no Estúdio do Kids.
+Se a conta faltar, registrar o aceite como pendente. Não promover uma conta existente.
 O formato esperado é
 
 ```json

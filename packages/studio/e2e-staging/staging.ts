@@ -98,6 +98,17 @@ export async function entrarNaBorda(contas: Contas, conta: Conta, quem: string) 
   if (r.status !== 200 || typeof token !== 'string')
     throw new Error(`login ${quem}: ${codigoDoErro(r.dados, r.status)}`)
   mascarar(token)
+  // O diretório inclui a administração. O Estúdio só concede staff-preview ao papel staff.
+  const user = r.dados?.user
+  if (
+    quem === 'staff' &&
+    (user?.role !== 'staff' ||
+      user.status !== 'active' ||
+      user.id !== conta.userId ||
+      typeof user.email !== 'string' ||
+      user.email.toLowerCase() !== conta.email.toLowerCase())
+  )
+    throw new Error('O Auth não confirmou a conta de staff ativa configurada para o aceite.')
   registrar('login-na-borda', { quem, status: r.status })
   return token
 }
