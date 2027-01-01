@@ -5,6 +5,7 @@ import {
   SearchParamsContext,
 } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
+import StopPlan from '../../src/app/lembrete-do-plano/page'
 import { CommunityFrame } from '../../src/components/community/community-frame'
 import { LockedGame } from '../../src/components/familia/course-tools/locked-game'
 import { ScreenPlan } from '../../src/components/familia/course-tools/plan/screen-plan'
@@ -71,4 +72,4 @@ function Fixture() {
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz da prova ausente.')
-createRoot(root).render(<Fixture />)
+createRoot(root).render(pathname === '/lembrete-do-plano' ? <StopPlan /> : <Fixture />)

@@ -68,7 +68,15 @@ export function ScreenPlan(props: Props) {
               ? 'Usar a tela a favor dela no dia que você tem, e ajustar com o que aconteceu.'
               : 'Usar a tela a favor dele no dia que você tem, e ajustar com o que aconteceu.'
           }
-          child={ready ? <ChildSelector profile={profile} suggestions={suggestions} /> : null}
+          child={
+            ready ? (
+              <ChildSelector
+                profile={profile}
+                suggestions={suggestions}
+                title="Pra quem é o plano?"
+              />
+            ) : null
+          }
           actions={
             voice.temVoz && (
               <button
@@ -139,6 +147,7 @@ function Workspace({
   const [tab, select] = useState<'today' | 'week' | 'start' | 'past'>()
   const [busy, wait] = useState(false)
   const [retry, setRetry] = useState<PlanCommand>()
+  const [problem, explain] = useState<'access' | 'newer' | 'retry'>('retry')
   const [notice, announce] = useState('')
   const current = useRef(0)
   const archiveTab = useRef(false)
@@ -211,8 +220,26 @@ function Workspace({
               : 'Guardado',
           )
         if (['saveWeek', 'preview'].includes(cmd.operation)) window.scrollTo(0, 0)
-      } catch {
-        if (seq === current.current) setRetry(cmd)
+      } catch (error) {
+        if (seq !== current.current) return
+        const status =
+          error && typeof error === 'object' && 'status' in error ? error.status : undefined
+        if (status === 403 || status === 404) {
+          setView(undefined)
+          explain('access')
+        } else if (
+          status === 409 ||
+          ((status === 400 || status === 422) &&
+            error &&
+            typeof error === 'object' &&
+            'message' in error &&
+            typeof error.message === 'string' &&
+            error.message.includes('plano de novo'))
+        )
+          explain('newer')
+        else explain('retry')
+        setRetry(cmd)
+        window.scrollTo(0, 0)
       } finally {
         if (seq === current.current) wait(false)
       }
@@ -244,14 +271,28 @@ function Workspace({
     <>
       {retry && (
         <div role="alert" className="plan-error">
-          {retry.operation === 'read' ? 'Não deu pra abrir.' : 'Não deu pra guardar.'}
-          <button type="button" onClick={() => send(retry)}>
-            Tentar de novo
-          </button>
-          {view && (
-            <button type="button" onClick={read}>
-              Recarregar
+          {problem === 'access'
+            ? 'Confira se o curso e a ferramenta estão abertos pra sua conta.'
+            : problem === 'newer'
+              ? 'O plano mudou em outra tela. Recarregue pra ver o que ficou guardado.'
+              : retry.operation === 'read'
+                ? 'Não deu pra abrir.'
+                : 'Não deu pra guardar.'}
+          {problem === 'retry' && (
+            <button type="button" onClick={() => send(retry)}>
+              Tentar de novo
             </button>
+          )}
+          {problem === 'access' ? (
+            <a href={'/cursos/' + encodeURIComponent(slug)} className="sz-btn-outline">
+              Ver o curso
+            </a>
+          ) : (
+            view && (
+              <button type="button" onClick={read}>
+                Recarregar
+              </button>
+            )
           )}
         </div>
       )}

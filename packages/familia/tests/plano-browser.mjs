@@ -325,7 +325,9 @@ await runFamiliaComponentBrowser(
       }
       await page.getByRole('button', { name: 'Mudar a hora' }).click()
       await page.getByRole('button', { name: 'Outra hora' }).click()
-      await page.locator('[data-screen=lembrete] input').fill('18:35')
+      const picker = page.locator('[data-screen=lembrete]')
+      await picker.getByLabel('Hora', { exact: true }).selectOption('18')
+      await picker.getByLabel('Minutos', { exact: true }).selectOption('35')
       await capture('lembrete', width)
       await page.getByRole('button', { name: 'Ligar o lembrete' }).click()
       await page.locator('.pl-reminder [aria-checked=true]').waitFor({ timeout: 7000 })
@@ -356,6 +358,37 @@ await runFamiliaComponentBrowser(
           fullPage: true,
         })
       }
+    }
+    let cancellations = 0
+    const token = 'teste.' + 'a'.repeat(43)
+    await page.route('**/lembrete-do-plano/parar', (route) => {
+      assert.equal(route.request().method(), 'POST')
+      assert.deepEqual(route.request().postDataJSON(), { token })
+      assert.equal(route.request().headers().cookie, undefined)
+      cancellations++
+      return route.fulfill({ json: { ok: true } })
+    })
+    for (const width of sizes) {
+      await viewport({ width, height: width === 360 ? 640 : 800 })
+      await page.goto(origin + '/lembrete-do-plano#' + token)
+      const action = page.getByRole('button', { name: 'Parar de receber' })
+      await action.waitFor()
+      await capture('confirmar', width)
+      const previous = cancellations
+      await action.click()
+      await page
+        .getByRole('status')
+        .filter({ hasText: /Pronto/ })
+        .waitFor({ timeout: 6000 })
+      assert.equal(cancellations, previous + 1)
+      assert.equal(new URL(page.url()).hash, '')
+      await capture('cancelado', width)
+      await page.goto('about:blank')
+      await page.goto(origin + '/lembrete-do-plano#incompleto')
+      await page.getByRole('button', { name: 'Parar de receber' }).click()
+      await page.getByRole('alert').waitFor({ timeout: 6000 })
+      assert.equal(cancellations, previous + 1)
+      await capture('vencido', width)
     }
     if (browser === 'chromium') {
       await viewport({ width: 360, height: 640 })

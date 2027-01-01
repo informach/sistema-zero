@@ -1560,12 +1560,12 @@
   }
 }
 
-/* Na barra compacta, o celular deitado também precisa de 44 px para o toque. */
+/* Mantenha a área de toque na barra compacta em modo paisagem. */
 body:has(.plan) :is(a, button)[class~="size-[2.45rem]"] {
   min-inline-size: 44px;
   min-block-size: 44px;
 }
-.pl-form input[type="time"] {
+.pl-form select {
   min-height: 48px;
   max-width: 100%;
   padding-inline: 12px;
