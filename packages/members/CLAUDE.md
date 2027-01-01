@@ -9107,6 +9107,6 @@ A configuração courseTools viaja com o curso. A tabela adult_course_tools guar
 
 ## Plano Telas Aliadas
 
-A migração 0361 separa as preferências e o consentimento em `adult_course_plans` das frases e relatos em `adult_plan_days`. A chave reúne conta, curso e ficha. A data distingue cada uso. A remoção da ficha, da conta e do plano inclui as datas. O servidor confere acesso e liberação, serializa por conta e curso e rejeita revisões antigas. As datas seguem America/Sao_Paulo. A leitura normal pega a semana anterior e a atual. As datas mais antigas entram por páginas.
+A migração 0362 separa as preferências e o consentimento em `adult_course_plans` das frases e relatos em `adult_plan_days`. A chave reúne conta, curso e ficha. A data distingue cada uso. A remoção da ficha, da conta e do plano inclui as datas. O servidor confere acesso e liberação, serializa por conta e curso e rejeita revisões antigas. As datas seguem America/Sao_Paulo. A leitura normal pega a semana anterior e a atual. As datas mais antigas entram por páginas.
 
 O ciclo do lembrete verifica a fila a cada minuto. A hora é opcional. O envio confere acesso, consentimento, dia marcado e ausência de resposta dentro da transação. Usa uma chave por ficha e dia e registra o envio após a confirmação da mensageria. Na staging só entrega ao endereço de teste indicado por `PLAN_REMINDER_TEST_EMAIL`. O link de saída dura 90 dias e vale para um consentimento. O botão pede a confirmação pela rota pública de cancelamento.
