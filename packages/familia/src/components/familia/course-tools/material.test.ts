@@ -116,6 +116,9 @@ test('O assunto com o nome procurado vem primeiro, e o adereço de outro assunto
   const planes = matchingThemes('avião').map((t) => t.key)
   expect(planes).not.toContain('dino')
   expect(planes).not.toContain('quadra')
+  expect(matchingThemes('inteligência artificial').map((t) => t.key)).toEqual(
+    expect.arrayContaining(['robo', 'programar']),
+  )
 })
 test('O que a criança chama pelo nome leva a um assunto que existe', () => {
   for (const [query, key] of Object.entries({
