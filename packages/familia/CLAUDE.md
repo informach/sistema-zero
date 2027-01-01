@@ -334,7 +334,7 @@ Pranchas `Recados` e `Ajuda`. ⚠️ O que as seções antigas dizem de "Recados
   conversa é o `children`). `router.refresh()` relê o layout; filtros e itens já carregados ficam.
 - **Conversa aberta em `/recados`:** no computador, a direita já mostra a conversa do adulto mais
   recente (a primeira dele na lista, pelo filtro de agora; sem nenhuma, o vazio de `page.tsx`), com
-  a linha em destaque (`lg:`). É o `RecadoThreadClient` (`components/familia/recados/`) com `previa`:
+  a linha em destaque (`xl:`; em 1024 px, com o menu do lado, a conversa abre inteira). É o `RecadoThreadClient` (`components/familia/recados/`) com `previa`:
   aparecer NÃO marca como lida (o "1 novo" fica); qualquer gesto dentro dela (clique, foco, resposta)
   marca e avisa a lista (`onLida`). Em `/recados/<id>` marca ao abrir, como sempre. No celular,
   `/recados` é só a lista. O botão de voz diz "Falar em vez de escrever" (`label` do
