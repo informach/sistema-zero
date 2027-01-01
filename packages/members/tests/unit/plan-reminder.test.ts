@@ -95,7 +95,12 @@ test('a fila confere conta de teste, acesso e ferramenta antes de enviar, e repe
   const auth = { getAccountIdentities: async () => [identity] }
   const access = {
     requireById: async () => ({
-      course: { slug: 'qa-plano', audience: 'adult', courseTools: { enabled: ['plano'] } },
+      course: {
+        slug: 'qa-plano',
+        audience: 'kids',
+        learner: 'parents',
+        courseTools: { enabled: ['plano'] },
+      },
     }),
   } as unknown as Parameters<typeof planReminders>[3]
   const options = {

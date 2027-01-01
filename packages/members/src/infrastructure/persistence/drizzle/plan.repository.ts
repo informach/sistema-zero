@@ -178,8 +178,12 @@ export async function executePlan(
         })
     view.revision = revision
   }
+  // A chave que revoga o consentimento é interna à fila de envio.
+  const settings = { ...view.settings }
+  delete settings.consent
   return {
     ...view,
+    settings,
     days: view.days.filter((d) => keep(d.date)),
     archive: archive ? records.slice(0, 35).map((r) => r.entry) : undefined,
     more: records.length > 35,

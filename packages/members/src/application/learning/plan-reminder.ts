@@ -171,10 +171,11 @@ export function planReminders(
                 false,
                 undefined,
                 'course',
+                { app: 'familia', subjectKind: 'adult_account', schoolStaff: false },
               )
               if (
                 check.course.courseTools?.enabled.includes('plano') &&
-                check.course.audience === 'adult'
+                (check.course.audience === 'adult' || check.course.learner === 'parents')
               )
                 slug = check.course.slug
             } catch (e) {

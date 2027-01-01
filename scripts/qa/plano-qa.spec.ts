@@ -14,12 +14,14 @@ try {
     const token = await entrarNaBorda(accounts, account, role)
     const path =
       role === 'admin'
-        ? '/members/admin/courses?q=qa-&limit=100'
-        : '/members/catalog?audience=adult&learner=parents'
+        ? '/members/admin/courses?q=qa&limit=100'
+        : '/members/catalog?audience=kids&learner=parents'
     const { status, dados } = await borda(accounts, 'GET', path, undefined, token)
     const rows = [dados?.items, dados?.courses, dados?.data, dados].find(Array.isArray) ?? []
     const candidates = rows.filter(
-      (row) => /^(?:qa-|teste-|sandbox-)[a-z\d-]+$/.test(row.slug) && row.audience !== 'kids',
+      (row) =>
+        /^(?:qa-|teste-|sandbox-)[a-z\d-]+$/.test(row.slug) &&
+        (row.learner === 'parents' || row.audience === 'adult' || role === 'familia'),
     )
     console.log(
       'Cursos de teste',
@@ -27,6 +29,10 @@ try {
       status,
       rows.length,
       candidates.map((row) => [row.slug, row.status, row.learner, row.hasAccess]),
+      rows.filter((row) => !row.slug).length,
+      'sem slug',
+      rows.filter((row) => row.learner === 'parents').length,
+      'para pais',
     )
     if (role !== 'familia') continue
     const course = candidates.find((row) => row.hasAccess)
