@@ -1,0 +1,173 @@
+import type { Child } from '@sistemazero/core/course-tools'
+import { type Day, makeWeek, type Preferences, suggest } from '@sistemazero/core/course-tools/plan'
+import type {
+  PlanCommand,
+  PlanDay,
+  PlanSettings,
+  PlanView,
+} from '@sistemazero/core/course-tools/plan-commands'
+import { ValidationError } from '@sistemazero/core/errors'
+import { planCatalog } from '../../domain/learning/plan-catalog'
+
+const calendar = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'America/Sao_Paulo',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+})
+export const localDay = (at: Date) => calendar.format(at)
+// Só a entrada do relógio usa o fuso. Os cálculos seguintes são de datas, sem hora.
+export function plusDays(date: string, offset: number) {
+  const value = new Date(date + 'T12:00:00Z')
+  value.setUTCDate(value.getUTCDate() + offset)
+  return value.toISOString().slice(0, 10)
+}
+export const weekday = (date: string) => new Date(date + 'T12:00:00Z').getUTCDay()
+export const monday = (date: string) => plusDays(date, -((weekday(date) + 6) % 7))
+function invalid(): never {
+  throw new ValidationError('Abra o plano de novo pra ver a última mudança.')
+}
+
+export interface Snapshot {
+  used?: readonly string[]
+  revision: string | null
+  settings: PlanSettings
+  days: PlanDay[]
+}
+
+export function initialPlan(child: Child): Snapshot {
+  return {
+    revision: null,
+    days: [],
+    settings: {
+      topics: child.answers.assunto ?? [],
+      skills: child.answers.exercitar ?? [],
+      days: [],
+      saved: false,
+    },
+  }
+}
+
+export function runPlan(
+  current: Snapshot,
+  cmd: PlanCommand,
+  child: Child,
+  today: string,
+  mask: number,
+): PlanView {
+  if (child.id !== cmd.child) invalid()
+  if (cmd.operation !== 'read' && cmd.revision !== current.revision) invalid()
+  const { nome, idade, participar = 'corrido' } = child.answers
+  if (!nome || idade === undefined) invalid()
+  const settings = { ...current.settings }
+  const days = new Map(current.days.map((d) => [d.date, d]))
+  const first = monday(today)
+  const next = plusDays(first, 7)
+  if (cmd.operation === 'preview' || cmd.operation === 'settings') {
+    settings.topics = cmd.topics
+    settings.skills = cmd.skills
+  }
+  if (cmd.operation === 'preview') {
+    settings.days = cmd.days.map((d) => ({ weekday: d.weekday, kind: d.kind ?? participar }))
+    for (const date of days.keys()) if (!settings.saved || date >= today) days.delete(date)
+  }
+  if (cmd.operation === 'saveWeek') {
+    if (!settings.days.length) invalid()
+    settings.saved = true
+  }
+  const catalog = planCatalog(settings.topics, idade, nome.pronoun)
+  const prefs: Preferences = {
+    topics: settings.topics,
+    skills: settings.skills,
+    uses: mask,
+    usual: participar,
+    games: child.games
+      .slice(0, 2)
+      .map(({ id, game }) => ({ id, topic: game.topic, title: 'Você fez em “Criar um jogo”' })),
+    used: [...(current.used ?? []), ...[...days.values()].map((day) => day.key)],
+  }
+  const freeze = (date: string, item: Day): PlanDay => {
+    const guide = catalog.guides[item.use][item.kind]
+    const practice = item.skill ? catalog.practice[item.skill] : undefined
+    return {
+      ...item,
+      date,
+      guide,
+      tip: catalog.tips[item.kind],
+      daily: item.habilidade ? catalog.help[item.habilidade] : undefined,
+      exercise: item.kind === 'tempo' ? practice?.tempo : practice?.depois,
+    }
+  }
+  // Congele o que foi combinado. Uma leitura só cria datas da semana que ainda não começou no banco.
+  if (
+    cmd.operation === 'preview' ||
+    (settings.saved && !current.days.some((d) => d.date >= first && d.date < next))
+  ) {
+    const schedule = settings.days.map((d) => ({
+      date: plusDays(first, (d.weekday + 6) % 7),
+      kind: d.kind,
+    }))
+    if (schedule.length) {
+      for (const item of makeWeek(catalog, prefs, schedule)) {
+        if (days.has(item.date) || (settings.saved && item.date < today)) continue
+        days.set(item.date, freeze(item.date, item))
+      }
+    }
+  }
+  if (cmd.operation === 'today') {
+    if (!settings.topics.length || !settings.saved || days.has(today)) invalid()
+    const [item] = makeWeek(catalog, prefs, [{ date: today, kind: cmd.kind }])
+    if (!item) invalid()
+    days.set(today, { ...freeze(today, item), extra: true })
+  }
+  if ('date' in cmd) {
+    const old = days.get(cmd.date)
+    if (!old) invalid()
+    if (cmd.operation === 'deleteDay') days.delete(cmd.date)
+    else if (cmd.operation === 'result') {
+      if (cmd.date > today) invalid()
+      days.set(cmd.date, { ...old, result: cmd.result })
+    } else {
+      if (cmd.date < today && settings.saved) invalid()
+      if (cmd.operation === 'phrase' && cmd.phrase !== undefined) {
+        days.set(cmd.date, {
+          ...old,
+          custom: cmd.phrase,
+          frase: cmd.phrase,
+          when: cmd.when ?? old.when,
+        })
+      } else {
+        const { topic, use, kind, when } = old
+        const change = cmd.operation === 'change' ? cmd.change : {}
+        const choice = {
+          topic,
+          use,
+          kind,
+          when: cmd.operation === 'phrase' ? cmd.when : when,
+          ...change,
+        }
+        if (!settings.topics.includes(choice.topic)) invalid()
+        const history = [...(prefs.used ?? [])]
+        if (cmd.operation === 'phrase') history.splice(history.indexOf(old.key), 1)
+        const item = suggest(catalog, prefs, choice, history)
+        const updated = freeze(cmd.date, item)
+        days.set(cmd.date, {
+          ...updated,
+          extra: old.extra,
+          result: old.result,
+          ...(old.custom && cmd.operation !== 'phrase'
+            ? { custom: old.custom, frase: old.custom }
+            : {}),
+        })
+      }
+    }
+  }
+  return {
+    revision: current.revision,
+    today,
+    settings,
+    days: [...days.values()].sort((a, b) => a.date.localeCompare(b.date)),
+    names: Object.fromEntries(Object.entries(catalog.topics).map(([n, t]) => [n, t.name])),
+    choices: Object.fromEntries(Object.entries(catalog.practice).map(([id, p]) => [id, p.name])),
+  }
+}

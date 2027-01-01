@@ -8,6 +8,8 @@ import { CourseToolsRepository } from '../../src/infrastructure/persistence/driz
 import { DrizzleLearningSavedCourseRepository } from '../../src/infrastructure/persistence/drizzle/learning-saved-course.repository'
 import {
   adultCourseHomeIdeas,
+  adultCoursePlans,
+  adultPlanDays,
   courses,
   entitlements,
   learningSavedCourses,
@@ -98,7 +100,58 @@ describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujei
       .where(eq(courses.id, adultCourse))
     const saved = await save()
     expect(saved.children.find((c) => c.id === id)?.games).toHaveLength(1)
+    const read = { action: 'plan', operation: 'read', child: id } as const
+    await expect(repo.plan(adult, adultCourse, read, false)).rejects.toBeInstanceOf(
+      CourseNotFoundError,
+    )
+    // Catálogo temporário no banco descartável, antes da inclusão no registro público.
+    const db = database.connection.db
+    await db
+      .update(courses)
+      .set({
+        courseTools: {
+          title: 'Bônus',
+          enabled: ['jogo', 'plano'],
+          release: { jogo: null, plano: null },
+        },
+      })
+      .where(eq(courses.id, adultCourse))
+    await expect(repo.plan(other, adultCourse, read, false)).rejects.toThrow()
+    await expect(repo.plan(adult, otherCourse, read, false)).rejects.toThrow()
+    await expect(repo.plan(learner, adultCourse, read, false)).rejects.toThrow()
+    const preview = await repo.plan(
+      adult,
+      adultCourse,
+      {
+        ...read,
+        operation: 'preview',
+        revision: null,
+        topics: [1, 2, 3, 4],
+        skills: [],
+        days: [{ weekday: 1 }],
+      },
+      false,
+    )
+    expect(preview.days).toHaveLength(1)
+    const confirm = () =>
+      repo.plan(
+        adult,
+        adultCourse,
+        { ...read, operation: 'saveWeek', revision: preview.revision },
+        false,
+      )
+    const writes = await Promise.allSettled([confirm(), confirm()])
+    expect(writes.filter((r) => r.status === 'fulfilled')).toHaveLength(1)
+    const restored = await repo.plan(adult, adultCourse, read, false)
+    expect(restored.days).toEqual(preview.days)
+    expect(restored.settings.saved).toBe(true)
     const end = await repo.access(adult, adultCourse, { action: 'remove', child: id })
+    expect(
+      await db.select().from(adultCoursePlans).where(eq(adultCoursePlans.childId, id)),
+    ).toHaveLength(0)
+    expect(await db.select().from(adultPlanDays).where(eq(adultPlanDays.childId, id))).toHaveLength(
+      0,
+    )
     expect(end.children.map((c) => [c.id, c.games.length])).toEqual([[second, 0]])
   })
   test('idempotente com o primeiro saved_at; ordem mais novo primeiro; não cria matrícula', async () => {

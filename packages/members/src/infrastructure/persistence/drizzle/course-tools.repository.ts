@@ -1,10 +1,12 @@
 import type { ToolCommand, ToolState } from '@sistemazero/core/course-tools'
+import type { PlanCommand } from '@sistemazero/core/course-tools/plan-commands'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { and, eq, isNull, sql } from 'drizzle-orm'
 import {
   changeState,
-  requireGameGrant,
+  requiredTool,
+  requireToolGrant,
   type ToolStore,
   withMap,
 } from '../../../application/learning/course-tools'
@@ -12,12 +14,33 @@ import { resolveGrants } from './course-tool-grants'
 import type { Database } from './db'
 import { readFamilyInterests } from './learning-activity-store'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
-import { activeLessonBlocks as blocks, lessons, adultCourseTools as tools } from './schema'
+import { executePlan, lockTools, planScope } from './plan.repository'
+import {
+  adultCoursePlans,
+  activeLessonBlocks as blocks,
+  lessons,
+  adultCourseTools as tools,
+} from './schema'
 export class CourseToolsRepository implements ToolStore {
   constructor(
     private db: Database,
     private clock: () => Date,
   ) {}
+  async plan(context: LearningStorageContext, courseId: string, cmd: PlanCommand, staff: boolean) {
+    if (context.kind !== 'adult_account') throw new ForbiddenError('A ficha é da conta adulta.')
+    const { accountId } = context
+    const tool = requiredTool(cmd)
+    if (!tool) throw new ForbiddenError('Confira a ferramenta.')
+    return withLearningStorageWrite(this.db, context, this.clock, async (tx, _, at, budget) => {
+      await budget()
+      await lockTools(tx, accountId, courseId)
+      await budget()
+      const grants = await resolveGrants(tx, accountId, courseId, at, tool.id)
+      if (!staff) requireToolGrant(tool, grants)
+      await budget()
+      return executePlan(tx, accountId, courseId, cmd, at, budget)
+    })
+  }
   async unlocked(context: LearningStorageContext, courseId: string) {
     if (context.kind !== 'adult_account') throw new ForbiddenError('A ficha é da conta adulta.')
     return withLearningStorageWrite(this.db, context, this.clock, async (tx, _, at, budget) => {
@@ -68,12 +91,13 @@ export class CourseToolsRepository implements ToolStore {
       })
     return withLearningStorageWrite(this.db, context, this.clock, async (tx, _, at, budget) => {
       await budget()
-      await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${accountId + ':' + courseId},0))`,
-      )
+      await lockTools(tx, accountId, courseId)
       await budget()
-      if (!staff && (cmd.action === 'save' || cmd.action === 'drop'))
-        requireGameGrant(await resolveGrants(tx, accountId, courseId, at, 'jogo'))
+      const tool = requiredTool(cmd)
+      if (tool && !staff)
+        requireToolGrant(tool, await resolveGrants(tx, accountId, courseId, at, tool.id))
+      if (cmd.action === 'remove')
+        await tx.delete(adultCoursePlans).where(planScope(accountId, courseId, cmd.child))
       const state = changeState(await read(tx), cmd, at.toISOString())
       await budget()
       await tx

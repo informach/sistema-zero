@@ -1,5 +1,6 @@
 import type { LibraryLearnerPresentation } from '@sistemazero/core/activity-library'
 import type { ToolConfig, ToolState } from '@sistemazero/core/course-tools'
+import type { PlanDay, PlanSettings } from '@sistemazero/core/course-tools/plan-commands'
 import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { activityAttemptObjects } from './activity-attempt-objects.schema'
 import {
@@ -1954,6 +1955,52 @@ export const adultCourseTools = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [primaryKey({ columns: [t.accountId, t.courseId] })],
+)
+
+// O histórico fica fora da ficha compartilhada. A exclusão da ficha remove todas as datas.
+export const adultCoursePlans = members.table(
+  'adult_course_plans',
+  {
+    accountId: uuid('account_id').notNull(),
+    courseId: uuid('course_id').notNull(),
+    childId: uuid('child_id').notNull(),
+    revision: uuid('revision').notNull(),
+    settings: jsonb('settings').$type<PlanSettings>().notNull(),
+    reminderMinute: smallint('reminder_minute'),
+    nextReminderAt: timestamp('next_reminder_at', { withTimezone: true }),
+    lastSentAt: timestamp('last_sent_at', { withTimezone: true }),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.accountId, t.courseId, t.childId] }),
+    foreignKey({
+      columns: [t.accountId, t.courseId],
+      foreignColumns: [adultCourseTools.accountId, adultCourseTools.courseId],
+    }).onDelete('cascade'),
+    index('adult_course_plan_reminders').on(t.nextReminderAt).where(isNotNull(t.nextReminderAt)),
+  ],
+)
+
+export const adultPlanDays = members.table(
+  'adult_plan_days',
+  {
+    accountId: uuid('account_id').notNull(),
+    courseId: uuid('course_id').notNull(),
+    childId: uuid('child_id').notNull(),
+    day: date('day').notNull(),
+    entry: jsonb('entry').$type<PlanDay>().notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.accountId, t.courseId, t.childId, t.day] }),
+    foreignKey({
+      columns: [t.accountId, t.courseId, t.childId],
+      foreignColumns: [
+        adultCoursePlans.accountId,
+        adultCoursePlans.courseId,
+        adultCoursePlans.childId,
+      ],
+    }).onDelete('cascade'),
+  ],
 )
 
 export const adultCourseHomeIdeas = members.table(
