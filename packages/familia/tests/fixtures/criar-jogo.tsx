@@ -155,12 +155,12 @@ function Fixture() {
         age: Number(params.get('age')),
         answer: params.has('hard') ? 2 : 1,
         version: 1,
-        seed: 15,
+        seed: Number(params.get('seed') ?? 15),
         topic,
       },
       'Mariana',
       'Theo',
-      'preview',
+      params.has('play') ? 'play' : 'preview',
     )
     return (
       <div style={{ width: '100vw', height: '100dvh' }}>

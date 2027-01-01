@@ -23,7 +23,7 @@ export function SchoolBadge({
   return (
     <span className={cn('sz-chip sz-chip-acao max-w-full', className)}>
       <School aria-hidden="true" />
-      <span className="line-clamp-1 whitespace-normal wrap-anywhere">
+      <span className="line-clamp-2 whitespace-normal break-words">
         {schoolBadgeText(enrollment)}
       </span>
     </span>

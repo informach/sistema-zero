@@ -73,7 +73,7 @@ export function LimitesAba({
     return (
       <>
         {permite ? <AutorizacoesAba onPendentes={onPendentes} pagina={pagina} /> : null}
-        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+        <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
           <div className="flex min-w-0 flex-col gap-5">
             {aparelhos}
             {arquipelago}

@@ -112,7 +112,7 @@ export function AccessCodeResult({
             aria-label="Endereço da plataforma"
             readOnly
             value={address}
-            className="min-h-11 w-full min-w-0 max-w-xs flex-1 rounded-[12px] border-[1.5px] border-(--linha-forte) bg-card px-3 text-center text-[0.9rem]"
+            className="min-h-11 min-w-0 max-w-xs grow basis-48 rounded-[12px] border-[1.5px] border-(--linha-forte) bg-card px-3 text-center text-[0.9rem]"
             onFocus={(event) => event.target.select()}
           />
           <button

@@ -380,3 +380,31 @@ VIS=1 ROTA=missoes LIST=construtor bun run test:aventura
 ```
 
 O roteiro aceita o pedido, procura um baú, muda para o Pátio e retoma a história, resolve a trilha da faixa, verifica a confirmação no Farol e repete a missão com a ponte aberta. A verificação de voz compara o texto entregue ao sintetizador em português com a legenda. A qualidade das vozes depende do aparelho.
+
+## Correio do Vento e Sinais do Cais · etapas 07 a 09
+
+As entradas ficam no Moinho e no Porto da Faísca. Passe pela bancada ou use o botão da estação nas ações locais. As placas 3D podem ser tocadas de perto e têm os mesmos comandos no painel. Os testes animam o envelope e o barco no cenário. Em movimento reduzido, cada objeto aparece na posição final. A embarcação de demonstração usa a marina fora da área navegável da canoa.
+
+`arquipelago-contracts/src/correspondencia.ts` valida os resultados, o rascunho e a versão da regra. O serviço e o cliente usam o mesmo contrato. A primeira tentativa e a entrega ficam no Diário. O rascunho da faixa ativa retoma na mesma condição de teste. Mudar de faixa começa um novo exercício e preserva a conquista anterior. Em visitas de leitura, a experiência vale só na sessão.
+
+```sh
+bun run build
+ROTA=correspondencia bun run test:aventura
+VIS=1 ANIMAR=1 LIST=construtor ROTA=correspondencia bun run test:aventura
+MOBILE=1 VIS=1 W=390 H=844 LIST=faisca ROTA=correspondencia bun run test:aventura
+```
+
+Para reverter a interface, preserve a revisão que adiciona o leitor do registro versionado antes da ativação das estações. Compile essa revisão, aponte `DIST_ANTERIOR` para o pacote compatível e rode `ROTA=correspondencia`. O ensaio grava as duas entregas, abre o leitor da revisão anterior, visita o Pomar e confirma que os registros permanecem. Uma versão publicada antes do leitor rejeita o campo novo no contrato estrito.
+
+### Medição e layout no Porto
+
+As placas da margem compartilham geometria e material instanciados. Os alvos de interação e os colisores permanecem nos postes. O mar usa setores com os mesmos vértices, profundidades e triângulos da malha original. A visibilidade usa limites que incluem o deslocamento das ondas. O shader avalia a espuma nos fragmentos em que os efeitos de costa, esteira, queda ou ondulação podem aparecer.
+
+Para comparar dois pacotes compilados, alterne a ordem dos ensaios e registre o tempo de quadro, a resolução efetiva e os triângulos enviados. Este comando repete o roteiro do Porto com a mesma faixa, câmera de chegada e comandos.
+
+```sh
+ROTA=medir LIST=construtor VIS=1 ANIMAR=1 W=780 H=560 DISTRITO=5 AQUECER=2 MEDIR=9 DIST=<cliente> EVIDENCIAS=<pasta> bun run test:aventura
+ROTA=porto LIST=faisca,realizador MOBILE=1 VIS=1 PICS=<pasta>/ bun run test:aventura
+```
+
+O teste de layout percorre seis combinações de tela e tamanho de toque. Verifica texto e ícones dentro dos botões e a margem entre o grupo de placas e o botão de teste.

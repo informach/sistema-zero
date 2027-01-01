@@ -95,7 +95,7 @@ export function AjudaView({
                   >
                     <span
                       aria-hidden
-                      className="size-2.5 rounded-full"
+                      className="size-2.5 shrink-0 rounded-full"
                       style={{ background: corDaColecao(colecao) }}
                     />
                     <b className="[overflow-wrap:anywhere]">{colecao.title}</b>

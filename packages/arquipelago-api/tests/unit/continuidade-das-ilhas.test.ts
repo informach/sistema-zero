@@ -72,3 +72,41 @@ for (const publico of ['kids', 'adulto'] as const) {
     },
   )
 }
+
+test('as entregas permanecem no salvamento validado da API e respeitam a revisão', async () => {
+  const repo = new RepositorioEmMemoria()
+  const api = new ServicoDoJogo(repo, politica, () => depois)
+  const perfil = {
+    publico: 'kids' as const,
+    id: '11111111-1111-4111-8111-111111111111',
+    contaId: '22222222-2222-4222-8222-222222222222',
+    equipe: false,
+    somenteLeitura: false,
+  }
+  const inicial = { ...criarSalvamentoInicial(antes), aventura }
+  await api.gravarSalvamento(perfil, { revisaoBase: 0, salvamento: inicial })
+  const tentativa = {
+    faixa: 'faisca' as const,
+    placas: [
+      [0, 1, 1],
+      [1, 1, 1],
+    ] as [[number, number, number], [number, number, number]],
+  }
+  const dados = {
+    ...inicial,
+    aventura: {
+      ...aventura,
+      correspondencia: {
+        versao: 1 as const,
+        vento: { primeira: tentativa, entrega: tentativa },
+      },
+    },
+  }
+  expect((await api.gravarSalvamento(perfil, { revisaoBase: 1, salvamento: dados })).ok).toBeTrue()
+  expect(
+    (await api.gravarSalvamento(perfil, { revisaoBase: 1, salvamento: inicial })).ok,
+  ).toBeFalse()
+  const guardado = await api.lerSalvamento(perfil)
+  expect(guardado.salvamento?.aventura?.correspondencia).toEqual(dados.aventura.correspondencia)
+  expect(guardado.revisao).toBe(2)
+})

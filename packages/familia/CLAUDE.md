@@ -334,7 +334,7 @@ Pranchas `Recados` e `Ajuda`. ⚠️ O que as seções antigas dizem de "Recados
   conversa é o `children`). `router.refresh()` relê o layout; filtros e itens já carregados ficam.
 - **Conversa aberta em `/recados`:** no computador, a direita já mostra a conversa do adulto mais
   recente (a primeira dele na lista, pelo filtro de agora; sem nenhuma, o vazio de `page.tsx`), com
-  a linha em destaque (`lg:`). É o `RecadoThreadClient` (`components/familia/recados/`) com `previa`:
+  a linha em destaque (`xl:`; em 1024 px, com o menu do lado, a conversa abre inteira). É o `RecadoThreadClient` (`components/familia/recados/`) com `previa`:
   aparecer NÃO marca como lida (o "1 novo" fica); qualquer gesto dentro dela (clique, foco, resposta)
   marca e avisa a lista (`onLida`). Em `/recados/<id>` marca ao abrir, como sempre. No celular,
   `/recados` é só a lista. O botão de voz diz "Falar em vez de escrever" (`label` do
@@ -2807,10 +2807,19 @@ filho usa quase sempre o celular. Antes de entregar uma tela, abra em 320, 360, 
 
 - nada passa da largura, e nenhuma palavra parte no meio. `[overflow-wrap:anywhere]` em título esconde
   coluna estreita demais: a grade encolhe e a palavra quebra. Use `break-words` e dê espaço à coluna;
+- na aula, em celular, o vídeo aparece ao abrir, sem rolar: a barra marinho tem duas linhas (voltar e
+  título; "Texto maior", "Ouvir" e "Aulas") e "Parte 2 de 4" divide a linha com "Ler a transcrição".
+  `mesa-cursos-browser.mjs` reprova quando menos de 70% do vídeo aparece em 360 × 640.
 - de 1024 a 1279 px o menu do lado já aparece, e o meio tem só uns 660 px, menos que no tablet em pé.
   Coluna fixa de 20rem ao lado do conteúdo começa em `xl:`, e não em `lg:`;
+- tabela ou linha com colunas fixas dentro de um cartão mede o cartão, e não a tela (`@container` com
+  `@min-[600px]:`), porque no notebook ele divide o espaço com a lateral;
 - alvo de toque com 44 px, campo com letra de 16 px e nada que dependa de passar o mouse;
 - em 360 × 640, o principal da tela aparece sem rolar.
+
+O fluxo `familia-larguras` abre no GitHub cada tela que uma prova de navegador fotografa inteira e mede
+tudo isso em seis larguras (`tests/fixtures/larguras.mjs`). Prova nova entra na lista dele. Para uma só:
+`FAMILIA_LARGURAS=1 node packages/familia/tests/<prova>-browser.mjs`.
 
 O alto das ferramentas de curso é uma peça só: `ToolPath` e `ToolHeader`, em
 `components/familia/course-tools/tool-header.tsx`. Ferramenta nova usa as duas.
@@ -2824,3 +2833,7 @@ A área abaixo do cabeçalho usa CourseTools somente quando há chaves habilitad
 A página da Família usa o motor gerado pelo Estúdio no documento isolado da ferramenta. Mantenha as regras dos jogos da Família em `familyRuntime.ts` e `familyBoards.ts` da extensão. A camada de cenário é independente da fala, do personagem e dos controles. O bico fica atrás do texto e os espaços de preços mudam apenas na tela.
 
 Para acrescentar cenário, desenho ou nome, parta de `packages/studio/src/official-extensions/training-game`. Use as funções de `visual/illustrations.mjs` para o cenário, a mesma chave em `drawings.json` e `lexicon.json` para a figura, e `visual/names.ts` para sinônimos. Veja o passo a passo no CLAUDE.md do Estúdio. Regere a arte e a cópia de Família com `gen:training-visual` e `gen:family-training` no pacote studio. Confira `check:family-training` e jogue também uma partida salva. As cópias em `src/components/familia/course-tools` são geradas.
+
+A arte anterior é substituída ao abrir uma partida existente. Preserve a ficha, a versão, as escolhas e o sorteio. O cenário e a pessoa ficam em elementos persistentes. Só o tabuleiro e os controles mudam a cada ação. Até 12 anos, o elenco de `familyPeople.mjs` acompanha a pergunta. A partir de 13, use apenas o cartão. O arquivo gerado do motor é carregado quando a ferramenta abre. Os oito personagens grandes e a tabela dos 85 assuntos não pertencem à carga normal do Estúdio.
+
+Para alterar um assunto, edite `themes.json` da ferramenta. Confira lugar, personagem, destino e obstáculo com a tabela editorial de `docs/propostas/vilao-em-aliado-2026-12-30/gen`. Cada caminho usa um obstáculo de cenário ou um desenho do dicionário, com a frase correspondente em `NO_CAMINHO`. Mantenha destino e bagagem distintos. O gerador escreve as miniaturas em `public/treino`. Confira os testes de material, as rotas nos oito níveis e as imagens de caminho e lista dos 85 assuntos no artefato criar-um-jogo-chromium. As prévias dos cartões são inertes. Para conferir a interação no teste, use a partida jogável.

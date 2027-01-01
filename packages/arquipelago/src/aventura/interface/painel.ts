@@ -43,6 +43,7 @@ export function atualizarPainel({
   faixa,
   nearToken,
   localAtual,
+  oficinaNico,
   painelLocal,
   destinos,
   quiet,
@@ -71,6 +72,7 @@ export function atualizarPainel({
   frutaPerto: boolean
   nearToken: number
   localAtual: string
+  oficinaNico: string
   painelLocal: () => Painel
   destinos: readonly string[]
   quiet: boolean
@@ -337,6 +339,7 @@ export function atualizarPainel({
     if (!a.includes('data-id="activity"')) a += b('activity', 'Canoa', 'sailboat')
     a += b('nadar', 'Nadar', 'waves')
   }
+  a += oficinaNico
   container.classList.toggle('usando', !!uso)
   if (uso?.id === 'pot') {
     const painel = $('#dial')

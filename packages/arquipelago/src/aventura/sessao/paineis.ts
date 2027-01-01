@@ -30,6 +30,7 @@ import { modeloDoPainel } from './modelo-painel'
 import type { restaurarProgresso } from './progresso'
 
 interface Dependencias {
+  nico: ReturnType<typeof import('../missoes/correspondencia/sessao').correspondencia>
   orientar(p?: C.Ponto): void
   medir: ReturnType<typeof import('../interface/medidores').criarMedidores>
   controles: ReturnType<typeof import('../interface/aparelho').criarControles>
@@ -75,6 +76,7 @@ interface Dependencias {
   missionUI: () => [string, string, string]
 }
 export function prepararPaineis({
+  nico,
   orientar,
   controles,
   medir,
@@ -168,6 +170,7 @@ export function prepararPaineis({
       sinais,
       roteiro,
       faixa,
+      oficinaNico: nico.local(b),
       painelLocal: lugaresDaIlha.visitaParque.painelLocal,
       destinos,
       buildings,
@@ -176,6 +179,7 @@ export function prepararPaineis({
   }
   function modal(id: string, foco?: string | null, indice?: number) {
     mostrarDialogo({
+      oficinaNico: id === 'correspondencia' ? nico.menu(b) : undefined,
       guia: guia.modelo(),
       preferencia: controles.preferencia,
       livre: livre() && !rotina.uso,

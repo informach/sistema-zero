@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 2e6647937f676a8677613f725cb9e58986d09d9e3047817f5ec91859e8aef33d
+ * Fontes SHA-256: 7bf4918dca9b2c32e682f227dc000b2489abd4e59d134a051966b274c27a5981
  */
 @import "tailwindcss";
 @import "./lesson-navigation.css";
@@ -1384,10 +1384,22 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
     color: var(--erro);
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-sm {
+    position: relative;
     min-height: calc(2 * var(--sz-community-rem, 1rem));
     padding: 0 calc(0.7 * var(--sz-community-rem, 1rem));
     border-radius: 10px;
     font-size: calc(0.8 * var(--sz-community-rem, 1rem));
+  }
+  /* O dedo precisa de 44 px: a borda invisível completa o botão pequeno e o filtro. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-filtro {
+    position: relative;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-btn-sm, .sz-filtro)::before {
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 44px;
+    transform: translateY(-50%);
+    content: "";
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-btn, .sz-btn-outline, .sz-btn-quiet, .sz-btn-white, .sz-btn-danger):disabled,
 :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(
@@ -1893,6 +1905,15 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
       inset 0 0 0 calc(0.4 * var(--sz-community-rem, 1rem)) var(--escuro),
       inset 0 0 0 calc(0.5 * var(--sz-community-rem, 1rem)) color-mix(in oklab, var(--dourado) 35%, transparent);
   }
+}
+
+/* Campo com letra menor que 16 px faz o iPhone aproximar a tela quando a pessoa toca nele. Fora das
+   camadas, para valer sobre o tamanho que vem da peça de `ui`. */
+:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(input, textarea).text-sm {
+  font-size: max(16px, calc(0.9 * var(--sz-community-rem, 1rem)));
+}
+:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) input.h-9 {
+  height: 44px;
 }
 
 /* Foco sempre visível e largo nas peças da pele adulta, na cor de ação (3:1 sobre o claro). Sobre

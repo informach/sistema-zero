@@ -102,7 +102,11 @@ export function ToolNotice({
               </div>
             </>
           )}
-          <Link href="/aprender" prefetch={false} className="sz-link">
+          <Link
+            href="/aprender"
+            prefetch={false}
+            className="sz-link inline-flex min-h-11 items-center"
+          >
             Ver os cursos
           </Link>
         </div>

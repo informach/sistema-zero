@@ -17,6 +17,55 @@ export function themeOf(n: number) {
 export function topicOf(t: Theme) {
   return (topicIds as readonly (string | null)[]).indexOf(t.key)
 }
+const aliases: Record<string, string> = {
+  gato: 'gato cachorro cão cadela',
+  oceano: 'peixe tubarão',
+  boneca: 'boneca casinha',
+  espaco: 'foguete astronauta',
+  bola: 'bola gol futebol',
+  jogar: 'videogame minecraft roblox',
+  blocos: 'minecraft roblox',
+  criador: 'youtube vídeo',
+  edicao: 'vídeo',
+  serie: 'novela',
+  pipa: 'pipa',
+  argila: 'massinha',
+  cozinha: 'bolo',
+  maquiagem: 'maquiagem',
+}
+function searchWords(text: string) {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
+    .map((word) => {
+      if (word === 'caes') return 'cao'
+      if (word === 'gols') return 'gol'
+      return word
+        .replace(/oes$/, 'ao')
+        .replace(/ais$/, 'al')
+        .replace(/zes$/, 'z')
+        .replace(/([^s])s$/, '$1')
+    })
+}
+const searchIndex = themes.map((t) => {
+  const ids = new Set([...t.items, t.hero, t.goal, t.wall, t.find, t.confuse, ...t.stepArt])
+  const title = searchWords(t.name + ' ' + t.group)
+  const tags = searchWords([aliases[t.key], ...Array.from(ids, article)].join(' '))
+  return { title, tags }
+})
+export function matchingThemes(query: string) {
+  const words = searchWords(query)
+  if (!words.length) return themes
+  return themes.filter((_, i) => {
+    const { title, tags } = searchIndex[i]!
+    return words.every(
+      (word) => title.some((x) => x.includes(word)) || tags.some((x) => x.startsWith(word)),
+    )
+  })
+}
 export function titleFor(game: Game['game'], t: Theme) {
   const base = games[game]
   const saved = (base.titles as Record<string, string>)[t.key]

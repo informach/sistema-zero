@@ -266,7 +266,7 @@ export function menuGuia(
         d.patio.insigniaRecolhida ? 'Desça pelo escorregador.' : 'Pegue sua insígnia no pedestal.',
         'sun',
       )
-    if (o.acao)
+    if (o.acao && (!o.acao.startsWith('oficinaNico:') || local === chave(o)))
       h += row(
         'executarObjetivo:' + o.id,
         o.acao.startsWith('abrirProjeto')

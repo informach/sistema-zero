@@ -1266,6 +1266,8 @@ const props = (() => {
 })()
 export const illustrations = {
   ...props,
+  feicao,
+  tenis,
   CENARIO,
   MARCA,
   traco,

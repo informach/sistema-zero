@@ -15,7 +15,7 @@ export default function CourseLoading() {
         Carregando…
       </span>
       <Bloco className="h-6 w-40" />
-      <div className="sz-card grid overflow-hidden p-0 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="sz-card grid overflow-hidden p-0 md:grid-cols-[minmax(0,1fr)_13rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex flex-col gap-4 bg-(--escuro) p-8 max-md:p-5">
           <Bloco className="h-6 w-48" />
           <Bloco className="h-11 w-3/4" />
@@ -25,7 +25,7 @@ export default function CourseLoading() {
         </div>
         <Bloco className="min-h-56 rounded-none lg:min-h-80" />
       </div>
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="sz-card flex flex-col gap-3 p-6">
           <Bloco className="h-8 w-32" />
           {LESSON_KEYS.map((key) => (

@@ -55,7 +55,7 @@ export function ChildSchoolPanel({
         <h2 className="sz-h2">{name} na escola</h2>
         <p className="text-muted-foreground">{enrollmentLine(enrollment)}</p>
       </div>
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="flex min-w-0 flex-col gap-5">
           {school.enrollments.map((item) => (
             <SchoolActivities

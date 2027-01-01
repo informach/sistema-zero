@@ -35,7 +35,7 @@ import { PedidosDoMural } from './pedido-mural'
  * A aba Semana (prancha CriancaSemana; no celular, a parte da criança de FamiliaCelular): o que a
  * criança contou e praticou, os jogos publicados e os testes do diário à esquerda; para conversar,
  * a trilha, o tempo dos 7 dias, o total e o resumo por e-mail à direita. No celular a mesma árvore
- * reordena (`max-lg:order-*` com as colunas em `contents`): o que contou e praticou vem antes do
+ * reordena (`max-xl:order-*` com as colunas em `contents`): o que contou e praticou vem antes do
  * tempo. Com escola, o filtro "Em casa | Na escola" troca o corpo pela parte da escola.
  */
 export function SemanaAba({ pagina }: { pagina: CriancaPagina }) {
@@ -98,11 +98,11 @@ function Semana({ pagina, semana }: { pagina: CriancaPagina; semana: SemanaDaCri
   const { crianca, permissoes } = pagina
   const painel = semana.painel.state === 'ok' ? semana.painel.value : null
   return (
-    <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)] lg:items-start">
-      <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-5">
+    <div className="flex flex-col gap-5 xl:grid xl:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)] xl:items-start">
+      <div className="contents xl:flex xl:min-w-0 xl:flex-col xl:gap-5">
         {semana.pedidos ? (
           <PedidosDoMural
-            className="max-lg:order-0"
+            className="max-xl:order-0"
             crianca={crianca}
             pedidos={semana.pedidos}
             abrir={pagina.pedido}
@@ -110,32 +110,32 @@ function Semana({ pagina, semana }: { pagina: CriancaPagina; semana: SemanaDaCri
         ) : null}
         {semana.painel.state !== 'ok' ? (
           <SemanaSemResumo
-            className="max-lg:order-0"
+            className="max-xl:order-0"
             name={crianca.name}
             pendente={semana.painel.state === 'pendente'}
           />
         ) : null}
-        <Contou className="max-lg:order-1" name={crianca.name} notas={semana.notas} />
+        <Contou className="max-xl:order-1" name={crianca.name} notas={semana.notas} />
         {painel ? (
-          <Praticou className="max-lg:order-2" name={crianca.name} painel={painel} />
+          <Praticou className="max-xl:order-2" name={crianca.name} painel={painel} />
         ) : null}
-        <Jogos className="max-lg:order-5" jogos={semana.jogos} />
-        <Testes className="max-lg:order-6" name={crianca.name} testes={semana.testes} />
+        <Jogos className="max-xl:order-5" jogos={semana.jogos} />
+        <Testes className="max-xl:order-6" name={crianca.name} testes={semana.testes} />
       </div>
-      <aside className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-5">
-        <ParaConversar className="max-lg:order-3" pagina={pagina} semana={semana} />
+      <aside className="contents xl:flex xl:min-w-0 xl:flex-col xl:gap-5">
+        <ParaConversar className="max-xl:order-3" pagina={pagina} semana={semana} />
         {painel ? (
           <Trilha
-            className="max-lg:order-7"
+            className="max-xl:order-7"
             name={crianca.name}
             painel={painel}
             canEditDetails={permissoes.organiza}
           />
         ) : null}
-        <Tempo className="max-lg:order-4" pagina={pagina} semana={semana} />
-        {painel ? <NoTotal className="max-lg:order-8" painel={painel} /> : null}
+        <Tempo className="max-xl:order-4" pagina={pagina} semana={semana} />
+        {painel ? <NoTotal className="max-xl:order-8" painel={painel} /> : null}
         {semana.resumo ? (
-          <ResumoPorEmail className="max-lg:order-9" inicial={semana.resumo} />
+          <ResumoPorEmail className="max-xl:order-9" inicial={semana.resumo} />
         ) : null}
       </aside>
     </div>

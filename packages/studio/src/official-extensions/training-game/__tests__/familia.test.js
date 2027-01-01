@@ -20,7 +20,7 @@ const labels = Object.fromEntries(Object.entries(lexicon).map(([id, row]) => [id
 const clues = Object.fromEntries(Object.entries(lexicon).map(([id, row]) => [id, row.clues]))
 const code = engine.code.replace(
   'window.SZTreino=api',
-  'window.readState=function(){return {S:S,plan:plan}};window.SZTreino=api',
+  'window.readState=function(){return {S:S,plan:plan}};   window.prova=function(theme,level,index,game){     D={};G=game;K=theme;L=level;seed=15;     var c={pick:[],index:index};gridSetup(c);     return {route:plan(c),words:V.NO_CAMINHO[K.hazard||K.obstacle],scene:V.LUGAR[K.scene],image:K.hazard||V.OBSTACULO[K.obstacle]};   };window.SZTreino=api',
 )
 const run = new Function('window', 'document', 'setTimeout', 'clearTimeout', code)
 function play(game, level, age, answer, topic, rounds = 1, edit = false, custom) {
@@ -41,7 +41,7 @@ function play(game, level, age, answer, topic, rounds = 1, edit = false, custom)
   const kit = {
     ...topic,
     images: { [topic.hero]: svg },
-    scene: svg,
+    scene: topic.scene,
     names: labels,
     clues,
     find: topic.hero,
@@ -187,9 +187,16 @@ function play(game, level, age, answer, topic, rounds = 1, edit = false, custom)
           }
           const path = plan(c)
           const n = c.pick.length
-          if (n === path.length) tap(kit.planes ? 'Decolar' : 'Ir')
+          if (n === path.length) tap('Andar')
           else if (game === 'caminho' && level >= 7 && n && path[n - 1] === path[n]) tap('×2')
-          else tap(S.root.querySelectorAll('.action')[path[n]])
+          else
+            tap(
+              S.root.querySelector(
+                '.directions [aria-label="' +
+                  ['cima', 'direita', 'baixo', 'esquerda'][path[n]] +
+                  '"]',
+              ),
+            )
           break
         }
         case 'ordem':
@@ -267,3 +274,19 @@ for (const game of Object.keys(games)) {
     )
   })
 }
+
+test('Cada assunto tem lugar, fala, obstáculo e uma rota possível nos oito degraus', () => {
+  const shell = {}
+  run(shell, document, setTimeout, clearTimeout)
+  for (const topic of themes) {
+    for (const board of ['caminho', 'fechou'])
+      for (let level = 1; level <= 8; level++)
+        for (const i of [0, 1]) {
+          const info = shell.prova(topic, level, i, board)
+          expect(info.route.length).toBeGreaterThan(0)
+          expect(info.words).toHaveLength(2)
+          expect(info.scene).toBeDefined()
+          expect(info.image).toBeTruthy()
+        }
+  }
+})

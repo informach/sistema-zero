@@ -368,7 +368,8 @@ function ResumedLessonPlayer({
           }
         />
       </div>
-      <div className="sz-community-chrome mx-auto flex w-full max-w-[860px] flex-col gap-5 pt-7 pb-5">
+      {/* No celular "Parte 2 de 4" e "Ler a transcrição" dividem a linha, para o vídeo aparecer sem rolar. */}
+      <div className="sz-community-chrome mx-auto w-full max-w-[860px] max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:gap-y-1.5 max-md:pt-2 max-md:pb-3 md:flex md:flex-col md:gap-5 md:pt-7 md:pb-5">
         <GomosDaAula gomos={gomos} aberta={parte} />
         {temLegenda(lesson, parte) ? (
           <TranscricaoDaParte

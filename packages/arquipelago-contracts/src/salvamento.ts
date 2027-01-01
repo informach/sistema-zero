@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { CorrespondenciaSchema } from './correspondencia'
 import {
   BIT_DA_SEGREDO_MAXIMO,
   BIT_DO_COMODO,
@@ -615,6 +616,7 @@ const segundoMapa = z.strictObject({
   anteriores: z.tuple([casaDaIlha.nullable(), casaDaIlha.nullable()]).optional(),
 })
 export const AventuraDasIlhasSchema = z.strictObject({
+  correspondencia: CorrespondenciaSchema.optional(),
   phase: marcaDaIlha(6),
   houses: z.tuple([casaDaIlha, casaDaIlha]),
   mapa: segundoMapa.optional(),

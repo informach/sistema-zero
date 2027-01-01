@@ -173,6 +173,126 @@ await runFamiliaComponentBrowser(
               await page.screenshot({ path: join(artifacts, key + width + '.png') })
             }
           }
+
+      for (const [topic, id] of [
+        ['oceano', 'regra'],
+        ['oceano', 'secreta'],
+        ['espaco', 'caminho'],
+        ['gato', 'aviao'],
+        ['gato', 'contrario'],
+        ['gato', 'quanto'],
+        ['gato', 'regra'],
+        ['gato', 'secreta'],
+        ['bola', 'lista'],
+      ]) {
+        for (const [width, height] of [
+          [390, 700],
+          [1013, 720],
+          [1440, 860],
+        ]) {
+          await page.setViewportSize({ width, height })
+          await page.goto(
+            origin +
+              '/?board=' +
+              id +
+              '&topic=' +
+              topic +
+              (id === 'caminho' ? '&age=15&hard' : '&age=8'),
+          )
+          const root = page.frameLocator('iframe').locator('.home')
+          await root.waitFor()
+          await root.evaluate(async (el) => {
+            await document.fonts.ready
+            await Promise.all([...el.querySelectorAll('img')].map((img) => img.decode()))
+          })
+          await page.screenshot({
+            path: join(artifacts, ['Final', topic, id, width].join('-') + '.png'),
+          })
+        }
+      }
+      for (const [topic, id, print] of [
+        ['oceano', 'caminho', 'Mar'],
+        ['trem', 'ordem', 'Trem'],
+        ['cozinha', 'lista', 'Cozinha'],
+        ['skate', 'historia', 'Skate'],
+      ]) {
+        for (const [width, height] of [
+          [1013, 720],
+          [390, 740],
+        ]) {
+          await page.setViewportSize({ width, height })
+          await page.goto(
+            origin +
+              '/?board=' +
+              id +
+              '&age=8&topic=' +
+              topic +
+              (['caminho', 'ordem'].includes(id) ? '&play' : '') +
+              (id === 'historia' ? '&seed=17' : ''),
+          )
+          const root = page.frameLocator('iframe').locator('.home')
+          await root.waitFor()
+          if (id === 'caminho')
+            for (const dir of ['baixo', 'baixo', 'direita'])
+              await root.getByRole('button', { name: dir, exact: true }).click()
+          if (id === 'ordem')
+            for (const title of JSON.parse(
+              readFileSync(
+                new URL('../src/components/familia/course-tools/themes.json', import.meta.url),
+                'utf8',
+              ),
+            )
+              .find((t) => t.key === topic)
+              .steps.slice(0, 2))
+              await root.locator('.steps button').filter({ hasText: title }).first().click()
+          await root.evaluate(async (el) => {
+            await document.fonts.ready
+            await Promise.all([...el.querySelectorAll('img')].map((img) => img.decode()))
+          })
+          await page.screenshot({
+            path: join(artifacts, 'Jt' + print + (width === 390 ? 'C' : '') + '.png'),
+          })
+        }
+      }
+      const themes = JSON.parse(
+        readFileSync(
+          new URL('../src/components/familia/course-tools/themes.json', import.meta.url),
+          'utf8',
+        ),
+      )
+      assert.equal(themes.length, 85)
+      await page.setViewportSize({ width: 390, height: 740 })
+      for (const theme of themes)
+        for (const id of ['lista', 'caminho']) {
+          await page.goto(origin + '/?board=' + id + '&age=8&topic=' + theme.key)
+          const root = page.frameLocator('iframe').locator('.home')
+          await root.waitFor()
+          const problems = await root.evaluate(async (el) => {
+            await document.fonts.ready
+            await Promise.all([...el.querySelectorAll('img')].map((img) => img.decode()))
+            return [
+              ...el.querySelectorAll(
+                '.family-host,.jt-back,.question,.item-label,.path-stone,button',
+              ),
+            ]
+              .filter((node) => {
+                const r = node.getBoundingClientRect()
+                return (
+                  !r.width ||
+                  !r.height ||
+                  r.left < -1 ||
+                  r.right > innerWidth + 1 ||
+                  r.bottom > innerHeight + 1 ||
+                  r.top < -1
+                )
+              })
+              .map((n) => n.className)
+          })
+          if (problems.length) cuts.push([id, theme.key, ...problems])
+          await page.screenshot({
+            path: join(artifacts, 'assunto-' + theme.key + '-' + id + '.png'),
+          })
+        }
       assert.deepEqual(cuts, [], 'Há tabuleiros cortados ou alvos pequenos')
     }
     for (const width of [1440, 1024, 390, 320]) {
@@ -289,6 +409,14 @@ await runFamiliaComponentBrowser(
       state.active = 'Theo'
       await open()
       await page.getByText('Você marcou na aula 2').waitFor()
+      await click('Outro assunto')
+      const search = page.getByRole('searchbox', { name: 'Buscar assunto' })
+      await search.fill('zzzimpossivel')
+      await page.getByText('Não achei esse.', { exact: false }).waitFor()
+      await page.getByRole('dialog').getByRole('button', { name: 'Outro assunto' }).waitFor()
+      await search.fill('tubarões')
+      await page.getByRole('dialog').getByRole('button', { name: 'Fundo do mar' }).waitFor()
+      await page.keyboard.press('Escape')
       await click(/^Aviões/)
       await click(/^Memória/)
       await click(/^Lembra de algumas/)
@@ -362,7 +490,13 @@ await runFamiliaComponentBrowser(
       await game.locator('button.tile').last().click()
       await game.getByText('Pronto!', { exact: true }).click()
       await game.getByText('Agora é a vez de Mariana.').waitFor()
-      await leave()
+      await game.getByText('Já tá comigo', { exact: true }).click()
+      await game.getByText('Já contei', { exact: true }).click()
+      await game.getByText('Devolver', { exact: true }).click()
+      await page.getByText('Você jogou o jogo que a Bia fez', { exact: true }).waitFor()
+      assert.equal(await page.locator('.gj-after .gj-answer').count(), 0)
+      await page.getByText('Ela exercitou', { exact: true }).waitFor()
+      await shoot('autoria-' + width)
     }
   },
 )

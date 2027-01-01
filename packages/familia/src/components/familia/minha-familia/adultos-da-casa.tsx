@@ -242,7 +242,7 @@ export function AdultosDaCasa({
           onConfirmar={() => pedirConfirmacao(erro)}
         />
       ) : null}
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
         <div className="flex min-w-0 flex-col gap-5">
           {geridas.length ? (
             <section className="sz-card flex flex-wrap items-center gap-3.5 p-5">

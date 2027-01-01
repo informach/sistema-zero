@@ -28,7 +28,7 @@ export function SchoolFamilySection({
   if (!items.length) return null
   const only = items.length === 1 ? items[0] : null
   return (
-    <div className="grid items-start gap-5 max-md:gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+    <div className="grid items-start gap-5 max-md:gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
       <div className="flex min-w-0 flex-col gap-5 max-md:gap-4">
         {items.map((item) => (
           <SchoolWeekCard key={item.id} item={item} now={now} />

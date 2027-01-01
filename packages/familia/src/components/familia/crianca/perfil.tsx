@@ -56,7 +56,7 @@ export function PerfilAba({ pagina }: { pagina: CriancaPagina }) {
         // O espaço vai no próprio cartão: sem par para juntar, nenhum vão vazio.
         <ProfileMergeCard profileId={crianca.id} confirmNext={childHref(crianca.id, 'perfil')} />
       ) : null}
-      <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="grid items-start gap-6 xl:grid-cols-2">
         <section
           aria-labelledby="perfil-dados"
           className="sz-card flex min-w-0 flex-col gap-4 p-5 max-md:p-4"
@@ -116,7 +116,7 @@ export function PerfilAba({ pagina }: { pagina: CriancaPagina }) {
       {exclusao ? (
         <section
           aria-label="Excluir o perfil definitivamente"
-          className="grid gap-6 rounded-[20px] border border-[color-mix(in_oklab,var(--erro)_25%,var(--card))] bg-card p-5 max-md:p-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"
+          className="grid gap-6 rounded-[20px] border border-[color-mix(in_oklab,var(--erro)_25%,var(--card))] bg-card p-5 max-md:p-4 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"
         >
           <LearnerRemovalCard profileId={crianca.id} name={crianca.name} />
           <p className="sz-flat self-start text-[0.9rem] text-muted-foreground">

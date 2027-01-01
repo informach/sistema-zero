@@ -52,7 +52,7 @@ function Grupo({
         {dados.map(([rotulo, n]) => (
           <div key={rotulo} className="flex justify-between gap-4 border-border border-b py-2">
             <dt>{rotulo}</dt>
-            <dd className="font-black tabular-nums">{n}</dd>
+            <dd className="shrink-0 font-black tabular-nums">{n}</dd>
           </div>
         ))}
       </dl>

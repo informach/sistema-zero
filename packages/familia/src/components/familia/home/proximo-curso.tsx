@@ -33,7 +33,7 @@ export function ProximoCurso({
         {titulo}
       </h2>
       {destaque ? (
-        <div className={capas.length === 1 ? 'grid min-w-0' : 'grid gap-4 lg:grid-cols-2'}>
+        <div className={capas.length === 1 ? 'grid min-w-0' : 'grid gap-4 xl:grid-cols-2'}>
           {capas.map((capa) => (
             <CursoFamilia
               key={capa.courseId}

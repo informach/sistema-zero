@@ -12,6 +12,7 @@ import {
   rio,
 } from './aguas'
 import type * as C from './contratos'
+import { setoresDoMar } from './malha-do-mar'
 
 const vertice = `
 uniform float tempo, forca;
@@ -57,24 +58,39 @@ void main(){
  agua=mix(agua,ceu,.07+.57*reflexo);
  float brilho=max(0.,dot(n,normalize(olho+normalize(vec3(.48,.76,.41)))));
  agua+=vec3(.95,.94,.63)*pow(brilho,110.);
- float ruido=texture2D(borda,giro*.84+vec2(.02,-.017)*tempo).r;
- float linha=d+ruido*.43+.065*sin(tempo*1.8+p.x);
- float espuma=1.-smoothstep(.28,.46,linha);
- espuma+=.76*(1.-smoothstep(.022,.13,abs(linha-.68-.115*sin(tempo*1.7+p.y*.27))))*smoothstep(.25,.48,ruido);
+ // Fora destes limites, os smoothsteps de espuma já retornam zero.
+ // As folgas incluem a faixa do ruído e o deslocamento das ondas.
  vec2 q=p-rastro.xy;
- float tras=dot(-q,rastro.zw);
- float lateral=abs(dot(q,vec2(rastro.w,-rastro.z)));
- float esteira=1.-smoothstep(.035,.32,abs(lateral-(.46+.24*tras)+.25*(ruido-.5)));
- espuma+=esteira*impulso*smoothstep(-.4,1.4,tras)*(1.-smoothstep(1.8,7.,tras))*(.4+ruido);
- float popa=length(vec2(lateral,tras-1.55));
- espuma+=.47*impulso*(1.-smoothstep(.017,.164,abs(popa-.75-mod(tempo*1.52,1.65))))*smoothstep(1.,2.2,tras);
- float raio=length(p-anel.xy);
- espuma+=(1.-smoothstep(.016,.094,abs(raio-.32-anel.z*1.85)))*(1.-smoothstep(.2,1.,anel.z));
- // Água em movimento na base das duas quedas.
  vec2 delta=forca<.8?(p-vec2(-93.5,-779.4))*vec2(.31,1.):p-vec2(-48.25,119.);
- float queda=length(delta)+.72*ruido;
- espuma+=1.-smoothstep(.65,2.25,queda);
- espuma+=.36*(1.-smoothstep(0.,.26,abs(queda-1.-mod(tempo*1.36,2.))));
+ bool costa=d<1.;
+ bool rastroPerto=impulso>0. && dot(q,q)<64.;
+ bool quedaPerto=dot(delta,delta)<10.89;
+ float espuma=0.;
+ if(costa || rastroPerto || quedaPerto){
+  float ruido=texture2D(borda,giro*.84+vec2(.02,-.017)*tempo).r;
+  if(costa){
+   float linha=d+ruido*.43+.065*sin(tempo*1.8+p.x);
+   espuma=1.-smoothstep(.28,.46,linha);
+   espuma+=.76*(1.-smoothstep(.022,.13,abs(linha-.68-.115*sin(tempo*1.7+p.y*.27))))*smoothstep(.25,.48,ruido);
+  }
+  if(rastroPerto){
+   float tras=dot(-q,rastro.zw);
+   float lateral=abs(dot(q,vec2(rastro.w,-rastro.z)));
+   float esteira=1.-smoothstep(.035,.32,abs(lateral-(.46+.24*tras)+.25*(ruido-.5)));
+   espuma+=esteira*impulso*smoothstep(-.4,1.4,tras)*(1.-smoothstep(1.8,7.,tras))*(.4+ruido);
+   float popa=length(vec2(lateral,tras-1.55));
+   espuma+=.47*impulso*(1.-smoothstep(.017,.164,abs(popa-.75-mod(tempo*1.52,1.65))))*smoothstep(1.,2.2,tras);
+  }
+  if(quedaPerto){
+   float queda=length(delta)+.72*ruido;
+   espuma+=1.-smoothstep(.65,2.25,queda);
+   espuma+=.36*(1.-smoothstep(0.,.26,abs(queda-1.-mod(tempo*1.36,2.))));
+  }
+ }
+ if(anel.z<1.){
+  float raio=length(p-anel.xy);
+  espuma+=(1.-smoothstep(.016,.094,abs(raio-.32-anel.z*1.85)))*(1.-smoothstep(.2,1.,anel.z));
+ }
  agua=mix(agua,vec3(.87,.985,1.),min(1.,espuma));
  agua=mix(agua,vec3(.48,.81,.94),smoothstep(34.,170.,distancia)*(1.-float(isOrthographic)));
  agua*=mix(vec3(1.),vec3(.22,.38,.57),noite);
@@ -84,12 +100,13 @@ void main(){
 
 // Recorta a malha do mar em torno das ilhas. Os vértices da borda se
 // prolongam até o horizonte sem aumentar a tesselação em mar aberto.
-type Superficie = { lago: boolean; g: T.PlaneGeometry }
+type Superficie = { lago: boolean; g: T.BufferGeometry }
 // Somente dados de CPU até todas as profundidades estarem prontas.
 // O material e seus mapas passam a pertencer à cena ao instalar o conjunto.
 export function* prepararFundos(land: C.Terreno) {
   const geometrias: Superficie[] = []
   let pronto = false
+  let temporaria: T.PlaneGeometry | undefined
   try {
     for (const lago of [false, true]) {
       const g = lago
@@ -98,7 +115,7 @@ export function* prepararFundos(land: C.Terreno) {
       g.rotateX(-Math.PI / 2)
       g.translate(lago ? -92 : 0, lago ? LAGO : MAR, lago ? -762 : -350)
       const p = g.getAttribute('position')
-      geometrias.push({ lago, g })
+      temporaria = g
       yield 'plano-agua'
       const fundos = new Float32Array(p.count)
       for (let j = 0; j < p.count; j++) {
@@ -114,6 +131,15 @@ export function* prepararFundos(land: C.Terreno) {
         fundos[j] = Math.max(-3, Math.min(9, p.getY(j) - land(x, z)))
       }
       yield 'profundidade'
+      if (!lago) {
+        for (const setor of setoresDoMar(g, fundos)) {
+          if (setor) geometrias.push({ lago, g: setor })
+          yield 'setor-mar'
+        }
+        g.dispose()
+        temporaria = undefined
+        continue
+      }
       // Descarta os triângulos totalmente enterrados no interior da ilha.
       if (!g.index) throw Error('Malha de água sem índices')
       const indices = g.index.array
@@ -130,11 +156,14 @@ export function* prepararFundos(land: C.Terreno) {
       g.setDrawRange(0, n)
       g.setAttribute('fundo', new T.BufferAttribute(fundos, 1))
 
+      geometrias.push({ lago, g })
+      temporaria = undefined
       yield 'indices-agua'
     }
     pronto = true
     return geometrias
   } finally {
+    temporaria?.dispose()
     if (!pronto) for (const { g } of geometrias) g.dispose()
   }
 }
@@ -172,24 +201,23 @@ export function montarAgua({
     borda: { value: mapas[1] },
     fundoLuz: { value: mapas[2] },
   }
-  const superficies = geometrias.map(({ lago, g }) => {
-    const o = mesh(
-      g,
-      new T.ShaderMaterial({
-        uniforms: { ...uni, forca: { value: lago ? 0.48 : 1 } },
-        vertexShader: vertice,
-        fragmentShader: fragmento,
-        transparent: true,
-        depthWrite: false,
-      }),
-      0,
-      0,
-      0,
-    )
+  const materialDaAgua = (forca: number) =>
+    new T.ShaderMaterial({
+      uniforms: { ...uni, forca: { value: forca } },
+      vertexShader: vertice,
+      fragmentShader: fragmento,
+      transparent: true,
+      depthWrite: false,
+    })
+  const mar = materialDaAgua(1)
+  const aguaDoLago = materialDaAgua(0.48)
+  let superficieDoLago: T.Mesh | undefined
+  for (const { lago, g } of geometrias) {
+    const o = mesh(g, lago ? aguaDoLago : mar, 0, 0, 0)
     o.renderOrder = 1
     o.castShadow = false
-    return o
-  })
+    if (lago) superficieDoLago = o
+  }
   const queda = new T.ShaderMaterial({
     uniforms: uni,
     transparent: true,
@@ -292,7 +320,8 @@ export function montarAgua({
     gotas?: number
   }) {
     const agora = reduzir ? 0 : t
-    superficies[1]!.visible = aerea === 1 || Math.hypot(u.x + 92, u.z + 762) < 148
+    if (superficieDoLago)
+      superficieDoLago.visible = aerea === 1 || Math.hypot(u.x + 92, u.z + 762) < 148
 
     uni.tempo.value = agora
     uni.noite.value = +noite

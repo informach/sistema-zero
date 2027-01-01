@@ -277,7 +277,7 @@ function toEntry(
   assets?: readonly ProjectAsset[],
   metadata?: Pick<
     ExtensionExample,
-    'difficulty' | 'concepts' | 'genre' | 'recommendedOrder' | 'featured'
+    'difficulty' | 'concepts' | 'genre' | 'recommendedOrder' | 'featured' | 'cover'
   >,
 ): KitEntry {
   return {
@@ -293,6 +293,7 @@ function toEntry(
     genre: metadata?.genre,
     recommendedOrder: metadata?.recommendedOrder,
     featured: metadata?.featured,
+    ...(metadata?.cover ? { cover: metadata.cover } : {}),
   }
 }
 
@@ -450,7 +451,11 @@ function KitCard({
           loading="lazy"
           decoding="async"
           data-sz-kit-cover=""
-          className="mb-1 aspect-video w-full rounded-md object-cover [image-rendering:pixelated]"
+          className={
+            entry.key.startsWith('jogo-de-treino:')
+              ? 'mb-1 aspect-[1013/720] w-full rounded-md object-contain'
+              : 'mb-1 aspect-video w-full rounded-md object-cover [image-rendering:pixelated]'
+          }
         />
       ) : null}
       <span className="flex w-full items-start justify-between gap-2">

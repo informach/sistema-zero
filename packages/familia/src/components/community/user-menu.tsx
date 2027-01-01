@@ -181,7 +181,7 @@ export function UserMenu({
           aria-expanded={open}
           aria-controls={panelId}
           className={cn(
-            'block rounded-full transition-opacity hover:opacity-90',
+            "relative block rounded-full transition-opacity before:absolute before:-inset-1 before:content-[''] hover:opacity-90",
             // A foto mora na barra clara do topo (celular e sala ao vivo), com a borda azul.
             'border-2',
             open ? 'border-foreground' : 'border-(--menu-ativo)',

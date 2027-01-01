@@ -293,7 +293,7 @@ function ComCrianca({ home, now, playUrl }: { home: HomeData; now: Date; playUrl
         </div>
       ) : (
         // No celular, "Nos próximos dias" desce para depois das crianças (InicioCelularEmDia).
-        <div className="grid items-stretch gap-5 max-md:contents lg:grid-cols-[minmax(0,1.75fr)_minmax(19rem,1fr)]">
+        <div className="grid items-stretch gap-5 max-md:contents xl:grid-cols-[minmax(0,1.75fr)_minmax(19rem,1fr)]">
           <Curso home={home} now={now} variante="largo" />
           <ProximosDias
             className="max-md:order-1"
@@ -311,7 +311,7 @@ function ComCrianca({ home, now, playUrl }: { home: HomeData; now: Date; playUrl
 
       {decisoes ? semana : null}
       {capas.length ? (
-        <div className="grid items-start gap-5 max-md:order-2 max-md:gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(17rem,1fr)]">
+        <div className="grid items-start gap-5 max-md:order-2 max-md:gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(17rem,1fr)]">
           <ParaVoce capas={capas} />
           <div className="flex flex-col gap-5 max-md:gap-4">
             {rodape}
@@ -320,7 +320,7 @@ function ComCrianca({ home, now, playUrl }: { home: HomeData; now: Date; playUrl
         </div>
       ) : (
         <div className="flex flex-col gap-3 max-md:order-2">
-          <div className="grid items-start gap-5 max-md:gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid items-start gap-5 max-md:gap-4 md:grid-cols-2 xl:grid-cols-3">
             {rodape}
             {home.mural ? <MuralCard mural={home.mural} now={now} /> : null}
           </div>
@@ -386,8 +386,8 @@ function SemCrianca({
           className={
             junto
               ? primeiroProjeto
-                ? 'grid items-stretch gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]'
-                : 'grid items-stretch gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]'
+                ? 'grid items-stretch gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]'
+                : 'grid items-stretch gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]'
               : 'grid min-w-0 grid-cols-1 gap-5'
           }
         >
@@ -408,7 +408,7 @@ function SemCrianca({
       <div
         className={
           esquerda
-            ? 'grid items-start gap-5 max-md:gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(17.5rem,1fr)]'
+            ? 'grid items-start gap-5 max-md:gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(17.5rem,1fr)]'
             : 'grid min-w-0 grid-cols-1'
         }
       >
