@@ -31,4 +31,24 @@ Usar `informach/artes-3d`, revisão `3f9f28ce47ad8220c1f233e22b8c01e6605fac54`, 
 1. Conservar o mesmo navegador, perfil Construtor, avatar, versão das dependências e parâmetros nas duas revisões. Rodar `bun run build` e comparar os quatro tamanhos do orçamento de entrada.
 2. Em cada revisão rodar `ROTA=repetir LIST=construtor EVIDENCIAS=<diretório> bun run test:aventura`. Comparar o objeto `referencia` dos quatro arquivos. Medir o tempo separadamente dos dados determinísticos.
 3. Rodar `ROTA=controles LIST=construtor bun run test:aventura` para controles, câmera no castelo e regressão de R10. Repetir `bun run test:patio` com o servidor de QA ativo. Registrar navegador, GPU, resolução, arte, capturas de entrada, dica, ativação e conclusão. Os testes com relógio dirigido verificam lógica e controles. Medição de FPS exige o relógio normal e hardware representativo.
-4. Repetir com paleta alternativa e texto ampliado. Conferir câmera em repouso, falha de modelo, recuperação do contexto WebGL e retorno pela saída nos dois recintos. A topografia, o mirante, a entrega da arte compilada e a persistência no perfil pertencem às etapas seguintes.
+4. Repetir com paleta alternativa e texto ampliado. Conferir câmera em repouso, falha de modelo, recuperação do contexto WebGL e retorno pela saída nos dois recintos. Este ensaio isolado continua útil para variar os controles sem percorrer a ilha inteira.
+
+## Integração na Ilha Faísca · etapas 04 a 06
+
+A entrada fica ao norte do Pomar. Siga o corredor entre as fileiras em X −92 até Z −101 e as marcas douradas até o arco. O patamar da ilha usa a mesma altura para terreno e colisão. A reserva é aplicada depois do sorteio, antes das sombras. A cota é 9,25 m. A área plana mede 48 × 54 m e a transição mede 7 m. As nove salas compartilham 239 casas, sem um segundo piso de colisão.
+
+O botão do HUD, E e a ação do controle pedem um único empurrão. Dica marca no chão a face de apoio. Desfazer recupera os mecanismos e conserva os pés quando há espaço. Recomeçar afeta só a sala atual. Jogar de novo é um treino local com saída aberta. O pedestal fica depois da sala 9, em terreno plano até a etapa 07. A coleta é opcional. A capa e o retorno ao arco ficam no diário.
+
+### Dados e reversão
+
+A migração 0033 é aditiva. O GET de `/arquipelago/patio` devolve o registro do perfil autorizado ou uma resposta vazia. Só a resposta com registro carrega o módulo de cena. O PUT envia uma operação por revisão, com identificador para repetição. A API confere a transição. O V22 continua guardando a posição contínua do personagem. A retomada verifica o setor e usa a âncora lógica em caso de obstrução.
+
+A fila serial conserva pedidos pendentes na sessão da aba por perfil. A interface informa queda de conexão e permite tentar de novo. Se o navegador bloquear armazenamento, a fila existe apenas na memória. Num conflito, prevalece a revisão confirmada do servidor. A autorização é conferida ao abrir, ao retornar à aba e na gravação. Remover o perfil da lista e aplicar a configuração da API impede novas entradas. Quando recebe a revogação, o cliente retira o jogador do recinto, fecha a entrada e mantém o avanço gravado. A remontagem seguinte usa o terreno original.
+
+### Reproduzir
+
+- Em `packages/arquipelago`, rode `bun run build`, `bun run typecheck`, `bun run check` e `bun test`. Para os ensaios com banco, use as bases descartáveis da CI. O pacote da API tem testes de concorrência em `tests/db/patio.test.ts`.
+- Rode `ROTA=patio LIST=construtor bun run test:aventura`. O navegador usa um perfil sintético, controle simulado, teclado e ações de tela. O serviço local aplica as regras do contrato. A travessia parte do Pomar, confere as vinte árvores, testa a régua Kids das sete faixas, refaz a sala 1 sem premiar e termina com insígnia, capa e retorno. Indique `CHROME_PATH`, `AVATAR_QA_DIR` e `EVIDENCIAS` conforme o ambiente.
+- Para conferir a cena desenhada, acrescente `VIS=1 FOTO_PATIO=8`. Use `MOBILE=1 FOTO_PATIO=4 VIS=1` para retrato. Essas capturas usam um salvamento sintético com as salas anteriores concluídas. Os ensaios sem desenho não medem o desempenho de uma GPU.
+- Para regenerar a adaptação das peças Kids ao Shadow DOM, rode `bun scripts/regua-patio.ts`. A faixa numérica da aventura permanece na raiz. O painel recebe a faixa nominal e segue o controle ampliado do host.
+- Para regenerar a arte, rode `python scripts/converter-patio.py CAMINHO_DA_BIBLIOTECA_AVENTURA` com NumPy e Pillow. O manifesto `scripts/patio-origens.json` fixa as oito fontes, revisão e hashes. Use o acervo autorizado de desenvolvimento. O conversor centraliza a malha em XZ, posiciona o pivô na base e amostra a cor por vértice. O cliente carrega o módulo com hash sem baixar GLBs do repositório.

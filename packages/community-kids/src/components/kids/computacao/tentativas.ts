@@ -6,6 +6,7 @@ import { ActivityAttemptCardSchema } from '@sistemazero/core/activity-attempts/c
 import {
   ActivityRequestError,
   createActivityPlayerApi,
+  parseActivityView,
   retryActivityWrite,
 } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { oQueJaFez, pedir } from '../bibliotecas/adiantado'
@@ -182,7 +183,7 @@ export async function conectar(
       if (completed) {
         // Depois da conclusão, a área do adulto ainda oferece os arquivos criados.
         if (item.title === parque[2] || item.title === estudio[9]) {
-          const view = await api.get(completed.attemptId)
+          const view = await api.get(completed.attemptId, signal)
           if (view.attempt.revisionId === item.revisionId && !view.revisionWithdrawn) {
             validate(view, item)
             recuperarEscolhas(view, item)
@@ -192,7 +193,7 @@ export async function conectar(
       }
       for (const card of mine) {
         if (!active.has(card.state)) continue
-        const view = await api.get(card.attemptId)
+        const view = await api.get(card.attemptId, signal)
         if (view.attempt.revisionId !== item.revisionId) {
           // A atividade ganhou uma edição nova com esta partida aberta: a próxima jogada recomeça.
           if (!view.attempt.sharedSessionId && !antigas.has(game))
@@ -257,12 +258,14 @@ export async function conectar(
         : item.variants[0]
     if (!variant) throw Error()
     let id = opened.get(game)
+    let abertura: View | undefined
     const antiga = antigas.get(game)
     if (!id && antiga) {
       // Só o "Recomeçar" abre a edição nova quando há uma partida aberta na anterior.
       const restartId = starts.get(game) ?? crypto.randomUUID()
       starts.set(game, restartId)
-      id = (await api.restart(antiga.id, antiga.version, restartId)).attempt.id
+      abertura = await api.restart(antiga.id, antiga.version, restartId)
+      id = abertura.attempt.id
       starts.delete(game)
       antigas.delete(game)
       opened.set(game, id)
@@ -279,27 +282,28 @@ export async function conectar(
           origin: { kind: 'current_library', libraryId: library },
         })
       starts.set(game, body)
-      const created = await retryActivityWrite(async () => {
-        const result = await request(base + '/tentativas', {
-          signal,
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body,
-        })
-        const data = await result.json()
-        if (!result.ok)
-          throw new ActivityRequestError(
-            result.status,
-            data?.error?.code,
-            'Não foi possível abrir a partida.',
-          )
-        return data
-      }, signal)
-      id = created.attempt?.id
-      if (!id) throw Error()
+      abertura = await parseActivityView(
+        retryActivityWrite(async () => {
+          const result = await request(base + '/tentativas', {
+            signal,
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body,
+          })
+          const data = await result.json()
+          if (!result.ok)
+            throw new ActivityRequestError(
+              result.status,
+              data?.error?.code,
+              'Não foi possível abrir a partida.',
+            )
+          return data
+        }, signal),
+      )
+      id = abertura.attempt.id
       opened.set(game, id)
     }
-    let view = await api.get(id)
+    let view = abertura ?? (await api.get(id, signal))
     validate(view, item)
     // Uma queda entre abrir e registrar o convite pode deixar uma tentativa vazia.
     // Só nesse caso a criança ainda pode escolher a outra variante ao voltar.
@@ -325,8 +329,7 @@ export async function conectar(
         }),
       })
       if (!changed.ok) throw Error()
-      const { ActivityPlayerViewSchema } = await import('@sistemazero/core/activity-attempts')
-      view = ActivityPlayerViewSchema.parse(await changed.json())
+      view = await parseActivityView(changed.json())
       validate(view, item)
       if (view.attempt.variantId !== variant.id) throw Error()
       id = view.attempt.id

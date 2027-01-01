@@ -17,7 +17,7 @@ import { relogio } from '../../src/aventura/simulacao'
 beforeAll(async () => {
   await R.init()
 })
-for (const i of [3, 7]) {
+for (const i of patio.salas.keys()) {
   const r = patio.salas[i]!,
     ref = patio.referencias[i]!
   test(`sala ${r.nivel} • percorrer a pé com o integrador da ilha`, () => {
