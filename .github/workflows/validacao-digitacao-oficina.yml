@@ -34,7 +34,7 @@ jobs:
         env:
           SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
         run: node scripts/qa/aceite-staging-contas.mjs "$RUNNER_TEMP/contas-staging.json"
-      - name: Conferir as sete faixas do Kids
+      - name: Conferir o Family com a conta fictícia
         working-directory: ${{ runner.temp }}/qa
         env:
           ACEITE_CONTAS: ${{ runner.temp }}/contas-staging.json

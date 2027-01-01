@@ -1,13 +1,5 @@
 import { test, type Page, type Request as Pedido } from '@playwright/test'
-import {
-  lerContas,
-  entrarNaBorda,
-  codigoDeAcesso,
-  novaPessoa,
-  registrar,
-  borda,
-  mascarar,
-} from './staging'
+import { lerContas, novaPessoa, registrar } from './staging'
 
 const familia = 'https://community-staging-66f2.up.railway.app'
 const kids = 'https://community-kids-staging.up.railway.app'
@@ -27,7 +19,6 @@ const faixas = [
   'visionario',
   'realizador',
 ]
-const porPagina = new Map<Page, { faixa: string; telas: Set<string> }>()
 function local(p: Page) {
   const path = new URL(p.url()).pathname
   return (
@@ -183,94 +174,11 @@ async function estado(p: Page) {
     ].filter((k) => t.toLowerCase().includes(k)),
   }
 }
-// Só observar o tráfego. Não registrar endereços, cabeçalhos ou identificadores.
-function observarLeituras(p: Page, faixa: string) {
-  const pendentes = new Map<Pedido, { tipo: string; desde: number; origem: string }>()
-  const contagem: Record<string, number> = {}
-  const contar = (tipo: string) => {
-    contagem[tipo] = (contagem[tipo] ?? 0) + 1
-  }
-  let navegacao = 0
-  let saida = 0
-  const tela = () => {
-    const rota = new URL(p.url()).pathname
-    if (rota.startsWith('/bibliotecas/atividade/')) return 'abertura'
-    if (rota.startsWith('/bibliotecas/tentativa/')) return 'jogo'
-    return local(p)
-  }
-  p.on('request', (r) => {
-    const u = new URL(r.url())
-    if (u.origin !== kids) return
-    const path = u.pathname
-    if (path === '/api/study/leave') saida = Date.now()
-    if (r.isNavigationRequest()) navegacao = Date.now()
-    if (r.method() !== 'GET') return
-    const tipo =
-      path.startsWith('/api/bibliotecas/tentativas/') && path.split('/').length === 5
-        ? r.headers()['content-type']
-          ? 'partida'
-          : 'andamento'
-        : path.startsWith('/api/bibliotecas/vizinhas/')
-          ? 'atalhos'
-          : path.startsWith('/bibliotecas/atividade/')
-            ? r.isNavigationRequest()
-              ? 'ficha'
-              : r.headers().rsc
-                ? 'segmento'
-                : 'outro'
-            : path === '/api/meu-computador'
-              ? 'computador'
-              : path === '/api/members/gamification/ranking'
-                ? 'ranking'
-                : null
-    if (!tipo) return
-    const origem = tela()
-    const anterior = [...pendentes.keys()].find((k) => k.url() === r.url())
-    if (anterior) {
-      const antes = pendentes.get(anterior)!
-      contar('simultaneas-' + antes.tipo + '-' + tipo)
-      if (tipo === 'partida')
-        registrar('sobreposicao', {
-          faixa,
-          origem,
-          tipo,
-          anterior: antes.tipo,
-          intervalo: Date.now() - antes.desde,
-        })
-    }
-    pendentes.set(r, { tipo, desde: Date.now(), origem })
-    contar('iniciada-' + tipo)
-  })
-  p.on('requestfinished', (r) => {
-    const dados = pendentes.get(r)
-    if (dados) contar('concluida-' + dados.tipo)
-    pendentes.delete(r)
-  })
-  p.on('requestfailed', (r) => {
-    const dados = pendentes.get(r)
-    if (!dados) return
-    pendentes.delete(r)
-    const { tipo, origem, desde } = dados
-    contar('cancelada-' + tipo)
-    registrar('interrupcao', {
-      faixa,
-      origem,
-      tipo,
-      atual: tela(),
-      duracao: Date.now() - desde,
-      troca: navegacao >= desde,
-      saida: saida >= desde,
-      abortada: r.failure()?.errorText === 'net::ERR_ABORTED',
-    })
-  })
-  return () => registrar('leituras', { faixa, ...contagem })
-}
 async function go(p: Page, path: string) {
   const u = new URL(path, p.url())
-  if (![familia, kids].includes(u.origin) || u.origin !== new URL(p.url()).origin) throw Error()
+  if (u.origin !== familia || u.origin !== new URL(p.url()).origin) throw Error()
   const response = await p.goto(u.href, { waitUntil: 'domcontentloaded' })
-  const faixa = porPagina.get(p)?.faixa
-  await p.waitForTimeout(faixa === 'construtor' || faixa === 'arquiteto' ? 350 : 550)
+  await p.waitForTimeout(1150)
   return response?.status()
 }
 async function entrarPeloLink(p: Page, site: string) {
@@ -282,7 +190,7 @@ async function entrarPeloLink(p: Page, site: string) {
   })
 }
 async function quadro(p: Page, app: App, onde: string) {
-  const { faixa: esperada, telas: contagem } = porPagina.get(p)!
+  const esperada = 'realizador'
   const el = p.locator(boards[app] + ':not([inert] *):not([data-demonstracao] *):visible').first()
   await el.waitFor({ timeout: 9500 })
   await p.evaluate(() => document.fonts.ready)
@@ -440,50 +348,8 @@ async function quadro(p: Page, app: App, onde: string) {
   }
 
   if (dados.faixa !== esperada) throw Error('faixa incorreta')
-  contagem.add(app + '/' + onde)
+
   return dados.faixa
-}
-async function link(p: Page, s: string) {
-  const a = p.locator(s).first()
-  return (await a.count()) ? a.getAttribute('href') : null
-}
-async function aula(p: Page, app: App, faixa: string) {
-  const status = await go(p, '/cursos/' + app + '-' + faixa)
-  await p
-    .locator('a[href*="/aulas/"]')
-    .first()
-    .waitFor({ state: 'attached', timeout: 6500 })
-    .catch(() => {})
-  const mais = p.getByRole('button', { name: /^Ver mais( aulas| (\d+ )?módulos?)?$/i }).first()
-  if (await mais.isVisible()) await mais.click()
-  const modulos = p.locator('main button[aria-expanded="false"]').filter({ hasText: /Módulo/i })
-  for (let i = 0; i < 10 && (await modulos.count()); i++) {
-    if (!(await modulos.first().isVisible())) break
-    await modulos.first().click()
-  }
-  const aulas = [...new Set((await links(p, 'a[href*="/aulas/"]')).map((x) => new URL(x).pathname))]
-  registrar('curso disponível', { faixa, app, status, aulas: aulas.length })
-  let erros = 0
-  for (const [n, prox] of aulas.entries()) {
-    try {
-      registrar('abrindo aula', { faixa, app, n })
-      try {
-        await umaAula(p, app, prox)
-      } catch (e) {
-        registrar('repetir aula', {
-          faixa,
-          app,
-          n,
-          linha: String((e as Error).stack).match(/navegacao.spec.ts:(\d+)/)?.[1],
-        })
-        await umaAula(p, app, prox)
-      }
-    } catch {
-      erros++
-      registrar('problema aula', { faixa, app, n, ...(await estado(p)) })
-    }
-  }
-  if (erros || !aulas.length) throw Error()
 }
 async function umaAula(p: Page, app: App, prox: string) {
   if (!prox) throw Error()
@@ -506,533 +372,338 @@ async function umaAula(p: Page, app: App, prox: string) {
   }
   await quadro(p, app, 'aula')
 }
-async function links(p: Page, sel: string) {
-  const result = await p
-    .locator(sel)
-    .evaluateAll((xs) => xs.map((a) => (a as HTMLAnchorElement).href))
-  return [...new Set(result.filter((x) => new URL(x).origin === kids))]
-}
-// Só na partida de equipe já aberta. Para conferir a recuperação, o mesmo pedido
-// deve retornar a mesma partida, sem reiniciar, responder ou concluir a atividade.
-async function trilha(p: Page, app: App, faixa: string) {
-  await go(p, '/trilhas')
-  const a = p.locator('a[href*="/trilhas/"]').filter({ hasText: dicas[app] }).first()
-  await a.waitFor({ state: 'attached' })
-  const alvo = await a.getAttribute('href')
-  if (!alvo) throw Error()
-  await go(p, alvo)
-  const seletor = 'a[href*="/biblioteca/"],a[href^="/bibliotecas/"]'
-  await p.locator(seletor).first().waitFor({ state: 'attached' })
-  const libs = await links(p, seletor)
-  registrar('etapas', { app, faixa, total: libs.length })
-  let erros = 0
-  const vistos = new Set<string>()
-  for (const [nivel, lib] of libs.entries()) {
-    const end = new URL(lib)
-    const direto = end.pathname.startsWith('/bibliotecas/atividade/')
-    const id = direto ? end.searchParams.get('biblioteca') : end.pathname.split('/').pop()
-    if (!id || !/^[0-9a-f-]{36}$/i.test(id)) {
-      erros++
-      continue
+async function conferirAcervo(p: Page, crianca: string, tudo: boolean) {
+  const status = await go(p, '/aprender/bibliotecas?crianca=' + crianca)
+  const ver = p.getByRole('button', {
+    name: /^(Procurar bibliotecas liberadas|Ver mais bibliotecas)$/,
+  })
+  const cards = p.locator('button.sz-card[aria-pressed]')
+  const vazio = p.getByText(/Nenhuma biblioteca de atividades liberada para/)
+  await ver.or(cards).or(vazio).first().waitFor({ timeout: 20000 })
+  for (let i = 0; i < 18 && (await ver.isVisible()); i++) {
+    await ver.click()
+    await p.waitForTimeout(450)
+    await p.waitForFunction(
+      () =>
+        !Array.from(document.querySelectorAll('button')).some(
+          (x) =>
+            x.disabled && /Procurar bibliotecas liberadas|Ver mais bibliotecas/.test(x.innerText),
+        ),
+      null,
+      { timeout: 45000 },
+    )
+  }
+  registrar('acervo Family', {
+    status,
+    total: await cards.count(),
+    vazio: await vazio.isVisible(),
+    alertas: await p.locator('main [role=alert]').count(),
+  })
+  const autorais = cards.filter({ hasText: /digita[cç][aã]o|oficina de ideias|empreendedorismo/i })
+  registrar('bibliotecas do tema', { quantidade: await autorais.count() })
+  if ((await autorais.count()) !== 8 && (await cards.count()) !== 8) throw Error()
+  const todas = p.getByRole('button', { name: 'Todas as atividades', exact: true })
+  if (await todas.isVisible()) await todas.click()
+  await p.waitForTimeout(800)
+  const destinos = new Set<string>()
+  for (let i = 0; i < 8; i++) {
+    const card = ((await autorais.count()) === 8 ? autorais : cards).nth(i)
+    if ((await card.getAttribute('aria-pressed')) !== 'true') await card.click()
+    await p.waitForTimeout(550)
+    const itens = p.locator('section[aria-labelledby="atividades-biblioteca"] tbody tr button')
+    await itens
+      .first()
+      .waitFor({ timeout: 10000 })
+      .catch(() => {})
+    registrar('biblioteca Family', {
+      i,
+      n: await itens.count(),
+      realizador: /realizador/i.test(await card.innerText()),
+    })
+    for (let j = 0; j < (await itens.count()); j++) {
+      const item = itens.nth(j)
+      if ((await item.getAttribute('aria-pressed')) !== 'true') await item.click()
+      const abrir = p.getByRole('link', { name: 'Experimentar como adulto', exact: true }).first()
+      await abrir.waitFor({ timeout: 4500 })
+      const href = await abrir.getAttribute('href')
+      if (!href) throw Error()
+      const u = new URL(href, p.url())
+      if (
+        u.origin !== familia ||
+        u.pathname !== '/aprender/bibliotecas/experimentar' ||
+        u.searchParams.get('crianca') !== crianca
+      )
+        throw Error()
+      destinos.add(u.href)
     }
-    const jogos = 'a[href*="/bibliotecas/atividade/"]'
-    for (const avulsa of [false, true]) {
-      const onde = avulsa ? 'avulsa' : 'pela trilha'
-      try {
-        await go(p, avulsa ? '/bibliotecas/' + id : lib)
-        const ficha = new URL(p.url()).pathname.startsWith('/bibliotecas/atividade/')
-        if (!ficha) await p.locator(jogos).first().waitFor({ state: 'attached', timeout: 9000 })
-        // Conferir também os mapas em repouso, mantendo a navegação rápida nos demais.
-        if (!ficha && avulsa && nivel === 0) {
-          await p.waitForTimeout(3000)
-          registrar('repouso', { faixa, app })
+  }
+  registrar('links de atividades', { total: destinos.size, tudo })
+  if (destinos.size !== 20) throw Error()
+  let falhas = 0
+  for (const [n, href] of [...destinos].entries()) {
+    try {
+      await go(p, href)
+      const alvo = p.locator('.kz-dig:visible,.kz-ofi:visible').first()
+      await alvo.waitFor({ timeout: 11000 })
+      const app = (await p.locator('.kz-dig:visible').count()) ? 'digitacao' : 'empreendedorismo'
+      const faixa = await quadro(p, app, 'avulsa')
+      if (faixa !== 'realizador') throw Error()
+      let acao = false
+      if (app === 'digitacao') {
+        const frase = await alvo.locator('.kz-dig-frase').first().getAttribute('aria-label')
+        if (frase && /^[a-z0-9]$/i.test(frase[0]!)) {
+          await alvo.focus()
+          await p.keyboard.type(frase[0]!)
+          await alvo.locator('.kz-dig-letra[data-estado=feita]').first().waitFor({ timeout: 3000 })
+          acao = true
         }
-        const itens = ficha ? [p.url()] : await links(p, jogos)
-        registrar('mapa', { faixa, app, nivel, onde, itens: itens.length, ficha })
-        for (const [j, item] of itens.entries()) {
-          if (!avulsa && j > 0) break
-          try {
-            if (!ficha) await go(p, item)
-            registrar('abrindo atividade', { faixa, app, nivel, j, onde })
-            try {
-              if (faixa === 'faisca' && avulsa && nivel === 0 && j === 0) {
-                const botao = p.getByRole('button', { name: 'Para o adulto', exact: true }).first()
-                await botao.waitFor()
-                const consulta = p
-                  .waitForResponse(
-                    (r) =>
-                      r.request().method() === 'GET' &&
-                      new URL(r.url()).pathname.startsWith('/api/bibliotecas/tentativas/'),
-                    { timeout: 11500 },
-                  )
-                  .catch(() => null)
-                await botao.click()
-                const modal = p.getByRole('dialog', { name: 'Para o adulto' })
-                const resposta = await consulta
-                await modal
-                  .getByText(/\d+ de \d+ rodadas feitas/i)
-                  .first()
-                  .waitFor({ state: 'attached', timeout: 3000 })
-                registrar('rodadas do adulto', { faixa, app, status: resposta?.status() })
-                await modal.getByRole('button', { name: 'Voltar ao jogo' }).click()
-                await modal.waitFor({ state: 'hidden' })
-                if (!resposta?.ok()) erros++
-              }
-              await abrirJogo(p, app, onde)
-            } catch (e) {
-              registrar('repetir atividade', {
-                faixa,
-                app,
-                nivel,
-                j,
-                onde,
-                linha: String((e as Error).stack).match(/navegacao.spec.ts:(\d+)/)?.[1],
-                ...(await estado(p)),
-              })
-              await p.waitForTimeout(1500)
-              await go(p, item)
-              await abrirJogo(p, app, onde)
-            }
-            if (
-              !avulsa &&
-              nivel === 2 &&
-              j === 0 &&
-              ((faixa === 'construtor' && app === 'empreendedorismo') ||
-                (faixa === 'faisca' && app === 'digitacao'))
-            ) {
-              // Esperar o envio periódico natural do player, sem forjar tempo ou rodadas.
-              const dados = await p.evaluate(async () => {
-                // O player só lê response.ok. Ler a cópia no navegador para não depender
-                // do término da transferência de um corpo que a aplicação não consome.
-                const enviar = window.fetch
-                return new Promise<{ enviados: number; gravados: number; status: number }>(
-                  (resolve, reject) => {
-                    const timer = window.setTimeout(() => {
-                      window.fetch = enviar
-                      reject(new Error('Sem recibo dentro do prazo'))
-                    }, 48000)
-                    window.fetch = async (recurso, opcoes) => {
-                      const req = recurso instanceof Request ? recurso : null
-                      const u = new URL(req ? req.url : String(recurso), location.href)
-                      const monitorar =
-                        u.origin === location.origin &&
-                        u.pathname.startsWith('/api/bibliotecas/tentativas/') &&
-                        u.pathname.endsWith('/measurements') &&
-                        (opcoes?.method || req?.method) === 'POST'
-                      if (!monitorar) return enviar.call(window, recurso, opcoes)
-                      window.fetch = enviar
-                      const resposta = await enviar.call(window, recurso, opcoes)
-                      const copia = resposta.clone()
-                      void (async () => {
-                        const enviados = JSON.parse(String(opcoes?.body)).items.length
-                        const gravados = copia.ok ? (await copia.json()).recorded : 0
-                        clearTimeout(timer)
-                        resolve({ enviados, gravados, status: copia.status })
-                      })().catch(reject)
-                      return resposta
-                    }
-                  },
-                )
-              })
-              const { enviados, gravados } = dados
-              registrar('medicao', { faixa, app, ...dados })
-              if (!gravados || enviados !== gravados) throw Error('Lote sem confirmação')
-            }
-            vistos.add(new URL(item).pathname)
-          } catch (e) {
-            erros++
-            registrar('problema atividade', { faixa, app, nivel, j, onde, ...(await estado(p)) })
+      } else {
+        const opcao = alvo.locator('button[aria-pressed=false]:visible').first()
+        if (await opcao.isVisible()) {
+          await opcao.click()
+          await alvo.locator('button[aria-pressed=true]').first().waitFor({ timeout: 3500 })
+          acao = true
+        } else {
+          const b = alvo.locator('button.kz-escolha:enabled,button.kz-quadrado:enabled').first()
+          if (await b.isVisible()) {
+            const before = await alvo.innerText()
+            await b.click()
+            await p.waitForTimeout(300)
+            acao = (await alvo.innerText()) !== before
           }
         }
-      } catch {
-        erros++
-        registrar('problema mapa', { faixa, app, nivel, onde, ...(await estado(p)) })
       }
+      registrar('demonstracao', { n, app, faixa, acao })
+    } catch {
+      falhas++
+      if (falhas === 3) throw Error()
+      registrar('erro jogo', { n, tags: (await estado(p)).tags })
     }
   }
-  registrar('atividades conferidas', { faixa, app, quantidade: vistos.size, erros })
-  if (erros || vistos.size !== 10 || libs.length !== 4) throw Error()
-}
-async function abrirJogo(p: Page, app: App, nome: string) {
-  const comecar = p
-    .getByRole('button', {
-      name: /^(Vamos!|Continuar o jogo|Jogar de novo|Começar|Continuar de onde parei|Continuar)$/,
-    })
-    .first()
-  const jogo = p.locator(boards[app] + ':not([inert] *):not([data-demonstracao] *):visible').first()
-  await comecar.or(jogo).first().waitFor({ timeout: 12000 })
-  if (await comecar.isVisible()) {
-    await comecar.click()
-  }
-  await jogo.waitFor({ timeout: 15000 })
-  if (app === 'digitacao')
-    await jogo
-      .locator('button.kz-dig-tecla:enabled:visible')
-      .first()
-      .click({ trial: true, timeout: 7000 })
-  await quadro(p, app, nome)
+  if (falhas) throw Error()
 }
 
-const nomes = ['Brisa', 'Rubi', 'Kiwi', 'Tuca', 'Gota', 'Solar', 'Maré']
-const datas = [2021, 2019, 2017, 2015, 2013, 2011, 2007].map((y) => y + '-06-15')
-test('As sete faixas do Kids em staging', async ({ browser }) => {
-  const c = lerContas()
-  if (
-    c.kids !== kids ||
-    c.gateway !== 'https://api-gateway-staging-9fa3.up.railway.app' ||
-    !c.admin.email.endsWith('@teste.invalid') ||
-    c.admin.userId === c.familia.userId
-  )
-    throw Error('Ambiente')
-  const login = async () => {
-    const t = await entrarNaBorda(c, c.admin, 'teste Kids')
-    const r = await borda(c, 'GET', '/auth/me', undefined, t)
-    const u = r.dados?.user
-    registrar('identidade', {
-      status: r.status,
-      presente: !!u,
-      conta: !!u && u.id === c.admin.userId,
-      emailCorreto: !!u && u.email === c.admin.email,
-      equipe: !!u && ['admin', 'superadmin', 'staff'].includes(u.role),
-      responsavel: !!u && u.role === 'customer',
-    })
-    if (
-      !u ||
-      u.id !== c.admin.userId ||
-      u.email !== c.admin.email ||
-      !['admin', 'superadmin', 'staff'].includes(u.role)
+async function catalogo(p: Page) {
+  const status = await go(p, '/aprender')
+  const busca = p.locator('#buscar-curso')
+  await busca.waitFor()
+  const ler = async () =>
+    p
+      .locator('p[aria-live=polite]')
+      .filter({ hasText: /\d+ de \d+ cursos?/ })
+      .first()
+      .innerText({ timeout: 3000 })
+      .catch(() => '')
+  const cursos = () =>
+    p.locator('main a[href*="/cursos/"]').evaluateAll(
+      (l) =>
+        [
+          ...new Set(
+            l
+              .map((x) => new URL((x as HTMLAnchorElement).href).pathname)
+              .map((s) => s.match(/^\/cursos\/[^/]+/)?.[0])
+              .filter(Boolean),
+          ),
+        ] as string[],
     )
-      throw Error('Conta')
-    return t
+  const resumo = (await ler()).match(/\d+/g)
+  const todos = await cursos()
+  const trilhas = await p.locator('a[href*="/aprender/trilhas/"]').count()
+  registrar('catalogo', {
+    status,
+    resumo,
+    links: todos.length,
+    trilhas,
+    alertas: await p.locator('main [role=alert]').count(),
+  })
+  if (!resumo || status !== 200) throw Error()
+  const alvos = new Map<string, App>()
+  for (const [q, app] of [
+    ['Digitação', 'digitacao'],
+    ['Oficina de Ideias', 'empreendedorismo'],
+    ['Empreendedorismo', 'empreendedorismo'],
+  ] as const) {
+    await busca.fill(q)
+    await p.waitForTimeout(650)
+    const amostra = await cursos()
+    const linhas = (await ler()).match(/\d+/g)
+    const exatos = amostra.filter((x) => /digitacao|oficina-de-ideias|empreendedorismo/i.test(x))
+    registrar('busca', {
+      q,
+      linhas,
+      exatos: exatos.length,
+      infantil: exatos.some((x) => x.endsWith('-realizador')),
+    })
+    for (const x of exatos) alvos.set(x, app)
   }
-  let token = await login()
-  const lista = async () => {
-    const r = await borda(c, 'GET', '/auth/profiles', undefined, token)
-    const perfis = r.dados?.profiles
-    if (!Array.isArray(perfis) || !perfis.some((x) => x.id === c.adminPerfil.profileId))
-      throw Error('Perfis')
-    return perfis
-  }
-  const anteriores = await lista()
-  const alvos = new Map<string, string>()
-  for (const [i, faixa] of faixas.entries()) {
-    if (faixa === 'arquiteto') {
-      alvos.set(faixa, c.adminPerfil.profileId)
+  await busca.fill('')
+  for (const x of todos)
+    if (/digitacao|oficina-de-ideias|empreendedorismo/i.test(x))
+      alvos.set(x, x.includes('digitacao') ? 'digitacao' : 'empreendedorismo')
+  const abertos = new Set<string>()
+  for (const path of [...new Set([...alvos.keys(), ...todos])].slice(0, 65)) {
+    const app = alvos.get(path)
+    if (path.endsWith('-realizador') && app) {
+      registrar('curso infantil no catalogo', { app })
       continue
     }
-    const publicNickname = 'Visual ' + nomes[i]
-    const birthDate = datas[i]
-    const perfil = anteriores.find(
-      (x) => x.publicNickname === publicNickname && x.birthDate === birthDate,
-    )
-    if (
-      perfil &&
-      perfil.birthDate === birthDate &&
-      perfil.publicNickname === publicNickname &&
-      perfil.publicProfileEnabled === false &&
-      !perfil.voiceInputEnabled &&
-      /^[0-9a-f-]{36}$/.test(perfil.id)
-    ) {
-      mascarar(perfil.id)
-      alvos.set(faixa, perfil.id)
+    const resp = await go(p, path)
+    const modulos = p.locator('main button[aria-expanded="false"]').filter({ hasText: /Módulo/i })
+    for (let i = 0; i < 18 && (await modulos.first().isVisible()); i++)
+      await modulos.first().click()
+    const matches = await p
+      .locator('main a[href*="/aulas/"]')
+      .evaluateAll((as) =>
+        as.map((a) => ({
+          url: new URL((a as HTMLAnchorElement).href).pathname,
+          tip: /digita[cç][aã]o|teclado/i.test(a.textContent ?? '')
+            ? 'digitacao'
+            : /oficina de ideias|empreendedorismo/i.test(a.textContent ?? '')
+              ? 'empreendedorismo'
+              : '',
+        })),
+      )
+    registrar('curso do catalogo', {
+      status: resp,
+      total: matches.length,
+      associado: !!app,
+      dosApps: matches.filter((x) => x.tip).length,
+    })
+    for (const item of matches) {
+      const tema = app || (item.tip as App)
+      if (!tema || abertos.has(item.url) || !item.url.startsWith(path + '/aulas/')) continue
+      abertos.add(item.url)
+      await umaAula(p, tema, item.url)
     }
   }
-  const problemas: string[] = []
-  async function verificar(faixa: string, i: number) {
-    const contagem = new Set<string>()
-    registrar('perfil', { faixa })
-    const id = alvos.get(faixa)
-    if (!id) {
-      problemas.push(faixa + '/perfil')
-      return
-    }
-    const pessoa = await novaPessoa(browser, 'Kids')
-    const p = pessoa.page
-    await p.setViewportSize({ width: 1366, height: 900 })
-    porPagina.set(p, { faixa, telas: contagem })
-    p.setDefaultTimeout(13500)
-    p.setDefaultNavigationTimeout(50000)
-    let erros = 0
-    const leituras = observarLeituras(p, faixa)
-    p.on('pageerror', () => erros++)
-    let etapa = 'entrada'
-    let ultimos: number[] = []
-    const janela: number[] = []
-    const relogio = {
-      beat: 0,
-      pause: 0,
-      picoMinuto: 0,
-      lidos: 0,
-      avancou: false,
-      falhas: 0,
-      semKeepalive: 0,
-    }
-    let inicio: number | null = null
-    const rotaTempo = kids + '/api/usage/heartbeat'
-    // O Chromium transfere o keepalive para fora da página durante a navegação.
-    // Anotar só instante e ação na própria aba de teste, sem alterar o envio.
-    await p.addInitScript((rota) => {
-      if (window !== window.top || location.origin !== new URL(rota).origin) return
-      // Relacionar os 499 do servidor à saída efetiva do documento.
-      // Registrar somente o instante UTC e a categoria da tela antiga.
-      window.addEventListener('pagehide', () => {
-        const log = JSON.parse(sessionStorage.getItem('qa-trocas') ?? '[]')
-        const path = location.pathname
-        const via = path.startsWith('/bibliotecas/atividade/')
-          ? 'abertura'
-          : path.startsWith('/bibliotecas/tentativa/')
-            ? 'jogo'
-            : path.startsWith('/bibliotecas/')
-              ? 'mapa'
-              : path.startsWith('/trilhas')
-                ? 'trilha'
-                : path.startsWith('/meu-computador')
-                  ? 'computador'
-                  : 'outra'
-        log.push([Date.now(), via])
-        sessionStorage.setItem('qa-trocas', JSON.stringify(log))
-      })
-      const original = window.fetch
-      window.fetch = function (resource, options) {
-        const resposta = original.call(window, resource, options)
-        try {
-          const destino = resource instanceof Request ? resource.url : String(resource)
-          if (new URL(destino, location.href).href === rota && typeof options?.body === 'string') {
-            const action = JSON.parse(options.body).action
-            if (action === 'beat' || action === 'pause') {
-              const log = JSON.parse(sessionStorage.getItem('qa-uso') ?? '[]')
-              log.push([Date.now(), action, options.keepalive === true])
-              sessionStorage.setItem('qa-uso', JSON.stringify(log))
-            }
-          }
-        } catch {}
-        return resposta
-      }
-    }, rotaTempo)
-    p.on('response', (r) => {
-      const url = new URL(r.url())
-      if (r.url() === rotaTempo) {
-        if (!r.ok()) relogio.falhas++
-        else if (r.request().postDataJSON()?.action === 'beat') {
-          // Algumas páginas saem antes de o Playwright ler o corpo. Os códigos de
-          // todas as pausas, inclusive na saída, também são conferidos no Railway.
-          void r
-            .json()
-            .then((dados) => {
-              if (typeof dados?.todaySeconds !== 'number' || !dados.counted) return
-              relogio.lidos++
-              inicio ??= dados.todaySeconds
-              if (dados.todaySeconds > inicio!) relogio.avancou = true
-            })
-            .catch(() => {})
-        }
-      }
-      if (
-        url.origin === kids &&
-        url.pathname.startsWith('/api/bibliotecas/') &&
-        (url.pathname.includes('/fichas/') || url.pathname.endsWith('/measurements'))
-      ) {
-        const tipo = url.pathname.includes('/fichas/') ? 'ficha' : 'medicao'
-        registrar('rede', { faixa, tipo, status: r.status() })
-        if (r.status() >= 500) problemas.push(faixa + '/' + tipo)
-      }
-      if (r.status() >= 400 && new URL(r.url()).origin === kids) {
-        ultimos.push(r.status())
-        const u = new URL(r.url())
-        const via = u.pathname
-          .split('/')
-          .filter((x) =>
-            [
-              'api',
-              'atividades',
-              'tentativas',
-              'usage',
-              'heartbeat',
-              'measurements',
-              'fichas',
-              'attempts',
-              'activities',
-              'bibliotecas',
-              'activity-library',
-              'cursos',
-              'aulas',
-              'start',
-              'steps',
-              'trilhas',
-              'open',
-              'missions',
-              'jogos',
-              'activity-attempts',
-              'comecar',
-              'iniciar',
-              'save',
-              'sync',
-            ].includes(x),
-          )
-          .join('/')
-        registrar('resposta', {
-          faixa,
-          etapa,
-          status: r.status(),
-          metodo: r.request().method(),
-          via,
-        })
-      }
+  registrar('aulas da conta', { cursosDosApps: alvos.size, aulasDosApps: abertos.size })
+}
+test('Family em staging com a conta fictícia comum', async ({ browser }) => {
+  const c = lerContas()
+  const conta = c.familia
+  if (
+    c.gateway !== 'https://api-gateway-staging-9fa3.up.railway.app' ||
+    c.kids !== kids ||
+    !conta.email.endsWith('@teste.invalid') ||
+    conta.userId === c.admin.userId ||
+    c.criancas.length < 2
+  )
+    throw Error('Ambiente')
+  const pessoa = await novaPessoa(browser, 'Family')
+  const p = pessoa.page
+  const falhas: string[] = []
+  const trafego: Record<string, number> = {}
+  const ativos = new Set<Pedido>()
+  const onde = (r: Pedido) => {
+    const u = new URL(r.url())
+    if (u.origin !== familia) return ''
+    return u.pathname.includes('/demonstracoes')
+      ? 'demo'
+      : u.pathname.includes('/bibliotecas')
+        ? 'biblioteca'
+        : u.pathname.includes('/meu-computador')
+          ? 'computador'
+          : u.pathname.includes('/courses') || u.pathname.includes('/cursos')
+            ? 'curso'
+            : u.pathname.startsWith('/api/')
+              ? 'api'
+              : 'pagina'
+  }
+  const contar = (key: string) => {
+    trafego[key] = (trafego[key] ?? 0) + 1
+  }
+  p.on('pageerror', () => falhas.push('js'))
+  p.on('request', (r) => {
+    if (!onde(r)) return
+    if (
+      r.method() === 'GET' &&
+      r.resourceType() === 'fetch' &&
+      [...ativos].some((k) => k.url() === r.url() && k.method() === 'GET')
+    )
+      contar('simultanea-' + onde(r))
+    ativos.add(r)
+  })
+  p.on('requestfinished', (r) => ativos.delete(r))
+  p.on('requestfailed', (r) => {
+    ativos.delete(r)
+    if (!onde(r)) return
+    contar('interrompida-' + r.method() + '-' + onde(r))
+    registrar('interrupcao', {
+      onde: onde(r),
+      metodo: r.method(),
+      classe: r.resourceType(),
+      cancelada: r.failure()?.errorText === 'net::ERR_ABORTED',
     })
-    async function conferir(app: App, nome: string, abrir: () => Promise<void>) {
-      etapa = nome
-      ultimos = []
-      try {
-        await abrir()
-      } catch (e) {
-        registrar('pendencia', {
-          faixa,
-          app,
-          nome,
-          ultimos: ultimos.slice(-6),
-          linha: String((e as Error).stack).match(/navegacao.spec.ts:(\d+)/)?.[1],
-          ...(await estado(p)),
-        })
-        problemas.push(faixa + '/' + app + '/' + nome)
-      }
+  })
+  p.on('response', (r) => {
+    const req = r.request()
+    if (!onde(req)) return
+    if (req.resourceType() === 'fetch' || req.isNavigationRequest())
+      contar(onde(req) + '-' + req.method() + '-' + r.status())
+    if (r.status() >= 400) {
+      registrar('resposta', { via: onde(req), status: r.status(), metodo: req.method() })
+      falhas.push('http')
     }
+  })
+  await p.addInitScript(() => {
+    if (window !== window.top) return
+    window.addEventListener('pagehide', () => {
+      const a = JSON.parse(sessionStorage.getItem('qa-trocas') ?? '[]')
+      a.push(Date.now())
+      sessionStorage.setItem('qa-trocas', JSON.stringify(a))
+    })
+  })
+  p.setDefaultTimeout(15000)
+  p.setDefaultNavigationTimeout(55000)
+  await p.setViewportSize({ width: 1366, height: 900 })
+  async function etapa(nome: string, fn: () => Promise<void>) {
     try {
-      if (i === 4 || i === 6) token = await login()
-      const pedir = () => codigoDeAcesso(c, token, { profileId: id, name: 'Teste' }, faixa)
-      const codigo = await pedir().catch(async (error: unknown) => {
-        const motivo = String((error as Error).message).match(
-          /: (STUDY_AUTHORITY_UNAVAILABLE|TOO_MANY_REQUESTS)$/,
-        )?.[1]
-        if (!motivo) throw error
-        const pausa = motivo === 'TOO_MANY_REQUESTS' ? 180000 : 15000
-        registrar('aguardar entrada', { faixa, motivo, pausa })
-        await p.waitForTimeout(pausa)
-        if (pausa > 60000) token = await login()
-        return pedir()
-      })
-      await entrarPeloLink(p, kids)
-      if (new URL(p.url()).origin !== kids || local(p) !== '/login') throw Error()
-      await p.getByRole('textbox', { name: 'Código de acesso' }).fill(codigo)
-      await p.getByRole('button', { name: 'Entrar', exact: true }).click()
-      await p.waitForURL((u) => u.pathname === '/meu-computador', { timeout: 16000 })
-      for (const app of apps) {
-        await conferir(app, 'computador', async () => {
-          await go(p, '/meu-computador')
-          await p
-            .locator('button')
-            .filter({ hasText: app === 'digitacao' ? 'Digitação' : 'Oficina de Ideias' })
-            .first()
-            .click()
-          await quadro(p, app, 'computador')
-        })
-        if (app === 'digitacao')
-          await conferir(app, 'livre', async () => {
-            await p.getByText('Livre', { exact: true }).first().click()
-            await p.locator('.kz-pc-projeto .kz-dig:visible').first().waitFor()
-            await quadro(p, app, 'livre')
-          })
-        await conferir(app, 'aula', () => aula(p, app, faixa))
-        await conferir(app, 'biblioteca', () => trilha(p, app, faixa))
-      }
-      if (faixa === 'arquiteto') {
-        etapa = 'saída com duas abas'
-        // Usar o menu oficial da conta fictícia. A página da primeira aba fica aberta.
-        await go(p, '/meu-computador')
-        const segunda = await p.context().newPage()
-        const leiturasSaida = observarLeituras(segunda, faixa + '-saida')
-        segunda.setDefaultTimeout(15000)
-        const ativo = segunda.waitForResponse((r) => r.url() === rotaTempo && r.ok())
-        await segunda.goto(kids + '/meu-computador', { waitUntil: 'domcontentloaded' })
-        await ativo
-        await segunda
-          .getByRole('button', { name: /^Menu da conta/ })
-          .filter({ visible: true })
-          .first()
-          .click()
-        const saida = segunda.waitForResponse((r) => r.url() === kids + '/api/study/leave')
-        await segunda
-          .getByRole('button', { name: 'Sair', exact: true })
-          .filter({ visible: true })
-          .first()
-          .click()
-        const saiu = await saida
-        if (!saiu.ok()) throw Error('Falha na saída')
-        await segunda.waitForURL((u) => u.pathname.startsWith('/login'), { timeout: 18000 })
-        await p.bringToFront()
-        await p
-          .getByRole('dialog', { name: /O perfil mudou em outra aba|Entre de novo para continuar/ })
-          .first()
-          .waitFor({ timeout: 15000 })
-        const total = () =>
-          p.evaluate(() => JSON.parse(sessionStorage.getItem('qa-uso') ?? '[]').length as number)
-        const anterior = await total()
-        const visivel = await p.evaluate(() => document.visibilityState === 'visible')
-        await p.waitForTimeout(17500)
-        const depois = await total()
-        registrar('saida', {
-          faixa,
-          status: saiu.status(),
-          visivel,
-          depoisDaSaida: depois - anterior,
-        })
-        if (!visivel || anterior !== depois) throw Error('Emissão em página encerrada')
-        leiturasSaida()
-        await segunda.close()
-      }
+      await fn()
     } catch (e) {
+      falhas.push(nome)
       registrar('falha', {
-        faixa,
-        etapa,
-        ultimos: ultimos.slice(-6),
-        motivo: String((e as Error).message).match(/: ([A-Z_0-9]{4,})$/)?.[1],
+        nome,
+        linha: String((e as Error).stack).match(/navegacao.spec.ts:(\d+)/)?.[1],
         ...(await estado(p)),
       })
-      problemas.push(faixa + '/' + etapa)
-    } finally {
-      const log = await p
-        .evaluate(
-          () =>
-            JSON.parse(sessionStorage.getItem('qa-uso') ?? '[]') as [
-              number,
-              'beat' | 'pause',
-              boolean,
-            ][],
-        )
-        .catch(() => [])
-      for (const [agora, acao, protegido] of log) {
-        if (!protegido) relogio.semKeepalive++
-        relogio[acao]++
-        janela.push(agora)
-        while (janela.length && janela[0] <= agora - 60_000) janela.shift()
-        relogio.picoMinuto = Math.max(relogio.picoMinuto, janela.length)
-      }
-      const trocas = await p
-        .evaluate(() => JSON.parse(sessionStorage.getItem('qa-trocas') ?? '[]'))
-        .catch(() => [])
-      registrar('saidas das telas', { faixa, trocas })
-      leituras()
-      registrar('relogio', { faixa, ...relogio })
-      if (
-        !relogio.beat ||
-        !relogio.pause ||
-        relogio.falhas ||
-        !relogio.avancou ||
-        relogio.semKeepalive
-      )
-        problemas.push(faixa + '/tempo')
-      registrar('fim', { faixa, erros, telas: contagem.size })
-      if (erros || contagem.size !== 9) problemas.push(faixa + '/cobertura')
-      await pessoa.contexto.close()
+      await p.setViewportSize({ width: 1366, height: 900 })
     }
   }
-  let indice = 0
-  async function fila() {
-    while (indice < faixas.length) {
-      const i = indice++
-      await verificar(faixas[[2, 5, 6, 0, 1, 3, 4][i]], i)
-    }
+  try {
+    await entrarPeloLink(p, familia)
+    if (new URL(p.url()).origin !== familia || local(p) !== '/login') throw Error()
+    await p.locator('input[type=email]').fill(conta.email)
+    await p.locator('input[type=password]').fill(conta.password)
+    await p.getByRole('button', { name: 'Entrar', exact: true }).click()
+    await p.waitForURL((u) => u.origin === familia && u.pathname === '/meu-computador', {
+      timeout: 32000,
+    })
+    registrar('login Family', { ok: true })
+    for (const app of apps)
+      await etapa('computador ' + app, async () => {
+        await go(p, '/meu-computador')
+        await p
+          .locator('button')
+          .filter({ hasText: app === 'digitacao' ? 'Digitação' : 'Oficina de Ideias' })
+          .first()
+          .click()
+        await quadro(p, app, 'computador')
+        if (app === 'digitacao') {
+          await p.getByText('Livre', { exact: true }).first().click()
+          await p.locator('.kz-pc-projeto .kz-dig:visible').first().waitFor()
+          await quadro(p, app, 'livre')
+        }
+      })
+    await etapa('aulas', () => catalogo(p))
+    for (const [i, crianca] of c.criancas.slice(0, 2).entries())
+      await etapa('bibliotecas ' + i, () => conferirAcervo(p, crianca.profileId, true))
+    await p.waitForTimeout(1800)
+    registrar('saidas', {
+      trocas: await p.evaluate(() => JSON.parse(sessionStorage.getItem('qa-trocas') ?? '[]')),
+    })
+  } finally {
+    registrar('fim', { trafego, falhas })
+    await pessoa.contexto.close()
   }
-  // Defasar as entradas dos dois navegadores, sem rajada de códigos na conta fictícia.
-  await Promise.all([fila(), new Promise<void>((resolve) => setTimeout(resolve, 60000)).then(fila)])
-  if (problemas.length) throw Error(problemas.join(', '))
+  if (falhas.length) throw Error(falhas.join(','))
 })
