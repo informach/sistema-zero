@@ -67,8 +67,14 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
   const a = d.areas[indice]!,
     perfil = d.perfis[f]!
   const missoes = useMemo(
-    () => perfil.missoes.filter((m) => m.ilha === a.ilha && m.ponto === a.ponto),
-    [a, perfil],
+    () =>
+      (fase === 'inicio'
+        ? perfil.missoes
+        : fase === 'brotos'
+          ? perfil.brotos
+          : perfil.festa
+      ).filter((m) => m.ilha === a.ilha && m.ponto === a.ponto),
+    [a, perfil, fase],
   )
   const recanto = a.id === 'f17'
   const opcoes = d.pecas.filter((p) => p.area === a.id && livre(p))
@@ -99,7 +105,9 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
           (p) =>
             (!p.fase || p.fase.split(',').includes(fase)) && perto(p.matriz[12]!, p.matriz[14]!),
         ),
-        volumes: verVolumes ? d.volumes.filter((v) => perto(v[0]!, v[1]!)) : [],
+        volumes: verVolumes
+          ? d.volumes.filter((v) => (!v[8] || fase === 'festa') && perto(v[0]!, v[1]!))
+          : [],
         pontos,
       },
       ctrl.signal,
@@ -248,6 +256,18 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
               <strong>Lia · conversa a {d.mirante.alcanceDaConversa} m</strong>
               <p>{perfil.tarefa.pedido}</p>
               <p>{perfil.tarefa.pista}</p>
+            </article>
+          )}
+          {a.id === 'b10' && (
+            <article>
+              <strong>Convites da Capi</strong>
+              <p>{perfil.convite}</p>
+            </article>
+          )}
+          {a.id === 'f03' && (
+            <article>
+              <strong>Três canteiros</strong>
+              <p>Plantar, regar e colher para a cesta. Confira também o Piquenique no Bosque.</p>
             </article>
           )}
           {missoes.map((m) => (

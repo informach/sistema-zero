@@ -14,7 +14,7 @@ import { montarIlha, type Patamar } from '../src/aventura/ilhas/montagem'
 import { objetosDaIlha } from '../src/aventura/ilhas/objetos'
 import { relevoDasIlhas } from '../src/aventura/ilhas/relevo'
 import { liberarDecoracao } from '../src/aventura/ilhas/reserva'
-import { abrirLivro, plantas } from '../src/aventura/jornada'
+import { abrirLivro, convidar, convites, cultivar, plantas } from '../src/aventura/jornada'
 import { catalogo } from '../src/aventura/missoes/catalogo'
 import modelos from '../src/aventura/modelos.json'
 import { ARQUIPELAGO } from '../src/aventura/motor'
@@ -31,10 +31,21 @@ import { abrirSinais } from '../src/aventura/sinais'
 import { LOTE_DA_CASA_GRANDE } from '../src/sistemas/construcao/lote'
 
 const lote = { ...LOTE_DA_CASA_GRANDE, ocupadas: [] }
-function criar(faixa: Faixa = 'faisca') {
+function criar(faixa: Faixa, fase = 'inicio') {
   const g = restaurarProgresso({ faixa }, lote)
   const livro = abrirLivro(g)
   g.livro = livro
+  if (fase !== 'inicio') {
+    g.phase = 6
+    for (const [i, planta] of plantas.entries()) cultivar(livro, i, planta)
+    if (fase === 'festa') {
+      for (const i of plantas.keys()) cultivar(livro, i, 'regar')
+      livro.colheitas[0] = 1
+      g.pets = [2]
+      for (const animal of convites[faixa].ordem) convidar(livro, faixa, animal)
+      livro.piquenique = true
+    }
+  }
   const sinais = abrirSinais(livro)
   const patio = { descoberto: false, concluidos: 0, insigniaRecolhida: false }
   const dados = { g, livro, sinais, patio, faixa, oficinas: locais }
@@ -126,10 +137,13 @@ const solid: Solido = (
   height = 6,
   circular = false,
 ) => {
+  let ativo = false
   const hit = {
-    setEnabled() {},
+    setEnabled(v: boolean) {
+      ativo = v
+    },
     isEnabled() {
-      return false
+      return ativo
     },
   } as unknown as Colisor
   if (!home)
@@ -207,11 +221,13 @@ for (const [modelo, lote] of Object.entries(objetos.batch))
     pecas.push({ ...chave, modelo, matriz: p.m.toArray(), volume: !!p.collider })
   }
 const livro = abrirLivro(restaurarProgresso({ faixa: 'faisca' }, lote))
+const inicioDosRecantos = solids.length
 const atividades = montarRecantos({ ...objetos, land, solid, scene, livro })
 scene.updateMatrixWorld(true)
 const proximos = new Map<Mesh, Set<string>>()
 for (const fase of ['inicio', 'brotos', 'festa']) {
   livro.piquenique = fase === 'festa'
+  livro.colheitas[0] = livro.piquenique ? 1 : 0
   for (const [j, planta] of plantas.entries())
     livro.canteiros[j] = fase === 'inicio' ? null : { planta, etapa: fase === 'brotos' ? 1 : 2 }
   atividades.atualizar()
@@ -239,13 +255,26 @@ for (const [o, fases] of proximos) {
     fase: [...fases].join(','),
   })
 }
-const volumes = solids.map((v) => [v.x, v.z, v.w, v.d, v.ang, Number(v.circular), v.base, v.height])
+const volumes = solids.map((v, i) => [
+  v.x,
+  v.z,
+  v.w,
+  v.d,
+  v.ang,
+  Number(v.circular),
+  v.base,
+  v.height,
+  Number(i >= inicioDosRecantos && v.hit.isEnabled()),
+])
 const todos: Record<string, string> = { ...modelos, ...arte, ...recanto }
 const arte3d = Object.fromEntries(pecas.map((p) => [p.modelo, todos[p.modelo]]))
 const faixas = Object.keys(propostas) as Faixa[]
 const perfis = faixas.map((faixa) => ({
   faixa,
   missoes: criar(faixa),
+  brotos: criar(faixa, 'brotos'),
+  festa: criar(faixa, 'festa'),
+  convite: convites[faixa].pista,
   tarefa: tarefaDoRecanto[faixa],
 }))
 if (

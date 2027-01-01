@@ -18,6 +18,9 @@ type Missao = {
 export type Perfil = {
   faixa: string
   missoes: Missao[]
+  brotos: Missao[]
+  festa: Missao[]
+  convite: string
   tarefa: { luzes: string[]; vistas: string[]; pedido: string; pista: string }
 }
 export type Ilhas = {

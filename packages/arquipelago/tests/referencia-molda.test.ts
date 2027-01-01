@@ -18,3 +18,35 @@ test('a leitura da malha é a mesma na oficina e no worker isolado', () => {
     fonte('../../molda-cenarios-motor/src/malha-compacta.ts'),
   )
 })
+
+import { type Faixa, propostas } from '../src/aventura/faixas'
+import { abrirLivro, convidar, convites, cultivar } from '../src/aventura/jornada'
+import { estradas } from '../src/aventura/missoes/rota'
+import { trilha } from '../src/aventura/patio/terreno'
+import { restaurarProgresso } from '../src/aventura/sessao/progresso'
+import { LOTE_DA_CASA_GRANDE } from '../src/sistemas/construcao/lote'
+
+for (const faixa of Object.keys(propostas) as Faixa[]) {
+  test(faixa + ' · estado anterior ao livro, colheita e ida e volta pela ponte', () => {
+    const lote = { ...LOTE_DA_CASA_GRANDE, ocupadas: [] }
+    const antigo = restaurarProgresso({ faixa }, lote)
+    antigo.phase = 6
+    antigo.farm = 2
+    const jogo = restaurarProgresso({ faixa, estado: antigo }, lote)
+    const livro = abrirLivro(jogo)
+    jogo.livro = livro
+    expect(cultivar(livro, 0, 'colher')).toContain('cesta')
+    jogo.pets = [2]
+    for (const animal of convites[faixa].ordem) expect(convidar(livro, faixa, animal)).toBeTrue()
+    const rota = estradas(trilha)
+    const ponte = { x: 0, z: -310 }
+    expect(rota({ x: 70, z: -566 })(ponte).z).toBeLessThan(ponte.z)
+    livro.piquenique = true
+    expect(rota({ x: -79, z: 11 })(ponte).z).toBeGreaterThan(ponte.z)
+    const volta = restaurarProgresso({ faixa, estado: JSON.parse(JSON.stringify(jogo)) }, lote)
+    expect(volta.livro).toEqual(livro)
+    expect(volta.houses).toEqual(antigo.houses)
+    expect(volta.phase).toBe(6)
+    expect(antigo.livro).toBeUndefined()
+  })
+}
