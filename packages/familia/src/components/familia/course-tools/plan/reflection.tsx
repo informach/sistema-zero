@@ -389,6 +389,7 @@ export function Reflection(
           {answers.map((a, i) => (
             <button
               type="button"
+              className="pl-answer"
               key={a}
               disabled={dictating}
               aria-pressed={(answer ?? old?.answer) === a}

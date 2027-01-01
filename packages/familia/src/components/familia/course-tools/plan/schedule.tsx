@@ -257,7 +257,10 @@ function Phrase(props: Props) {
   const msg = (child.answers.idade ?? 0) >= 12 && day.kind === 'corrido'
   const text = day.pergunta ?? day.frase
   return (
-    <section className="pl-box pl-sun pl-stack pl-phrase" data-message={msg || undefined}>
+    <section
+      className="pl-box pl-sun pl-stack pl-phrase"
+      data-message={msg ? (text.length > 150 ? 'long' : 'short') : undefined}
+    >
       {day.kind === 'parar' ? (
         <>
           <b>O que fica pronto pra {he}</b>

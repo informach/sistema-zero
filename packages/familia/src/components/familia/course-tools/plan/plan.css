@@ -736,6 +736,7 @@
   background: #f7f9fc;
 }
 .pl-story {
+  container: answers / inline-size;
   gap: 10px;
 }
 .pl-story > div,
@@ -1400,6 +1401,13 @@
 .pl-week-day .pl-feedback .pl-story button {
   font-size: 15px;
 }
+@container answers (min-width: 600px) and (max-width: 735px) {
+  .plan .pl-content .pl-story > div .pl-answer {
+    font-size: max(14px, 0.82rem);
+    padding: 8px 14px 8px 6px;
+    gap: 5px;
+  }
+}
 .pl-form button,
 .pl-feedback button {
   max-width: 100%;
@@ -1525,6 +1533,24 @@
   .pl-content .pl-phrase[data-message] .pl-message {
     margin: 0;
   }
+  .pl-today:has(.pl-phrase[data-message="long"]) .pl-today-top {
+    grid-template-columns: 1fr;
+  }
+  .pl-today:has(.pl-phrase[data-message="long"]) .pl-today-top .pl-scene,
+  .pl-phrase[data-message="long"] > b {
+    display: none;
+  }
+  .pl-today:has(.pl-phrase[data-message="long"]) .pl-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .pl-content .pl-phrase[data-message="long"] .pl-quote {
+    font-size: max(16px, 0.94rem);
+    line-height: 1.15;
+    font-weight: 800;
+  }
 }
 .pl-content .pl-form[data-screen="frase"],
 .pl-content .pl-feedback:not(.pl-invite) {
@@ -1558,6 +1584,46 @@
 @container body-plan (min-width: 600px) {
   .plan .pl-content .pl-story > div button span {
     text-align: left;
+  }
+}
+@container answers (max-width: 599px) {
+  .plan .pl-content .pl-story > div {
+    gap: 3px;
+    grid-template-columns: 0.82fr 1fr 1.18fr;
+  }
+  .plan .pl-content .pl-story > div .pl-answer {
+    display: grid;
+    justify-items: center;
+    justify-content: center;
+    min-height: 86px;
+    padding: 8px 0;
+    font-size: max(13.5px, 0.8rem);
+    letter-spacing: -0.025em;
+  }
+  .plan .pl-content .pl-story > div .pl-answer span {
+    text-align: center;
+    text-wrap: balance;
+  }
+}
+@container answers (max-width: max(279px, 15rem)) {
+  .plan .pl-content .pl-story > div {
+    grid-template-columns: 1fr;
+  }
+  .plan .pl-content .pl-story > div .pl-answer {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+  }
+  .plan .pl-content .pl-story > div .pl-answer img {
+    margin: 0;
+    width: 28px;
+    height: 28px;
+  }
+}
+@container answers (min-width: max(280px, 15rem)) and (max-width: 599px) {
+  .plan .pl-content .pl-story > div .pl-answer span {
+    white-space: nowrap;
   }
 }
 .plan .pl-content .pl-story > div button[aria-pressed="true"] {
