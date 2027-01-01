@@ -1,8 +1,10 @@
 import { expect, test } from 'bun:test'
+import { navegavel } from '../src/aventura/aguas'
 import { locais } from '../src/aventura/expedicoes'
 import { type Faixa, propostas } from '../src/aventura/faixas'
 import { abrirLivro, convidar, convites, ponteAberta } from '../src/aventura/jornada'
 import { catalogo, nomeLocal, selecionar } from '../src/aventura/missoes/catalogo'
+import { piers, testeDeAtracacao } from '../src/aventura/missoes/correspondencia/locais'
 import { atende, explicacao } from '../src/aventura/missoes/paineis'
 import { estradas } from '../src/aventura/missoes/rota'
 import { trilha } from '../src/aventura/patio/terreno'
@@ -203,4 +205,17 @@ test('Pátio oferece ajuda conforme a faixa e mantém as placas nas salas 4 e 8'
   expect(buscar('patio').dica).toContain('atrás do sol')
   patio.concluidos = 7
   expect(buscar('patio').dica).toMatch(/azul.*losango.*roxo.*triângulo.*sol/)
+})
+
+test('a aproximação do barco demonstrativo fica fora da área pilotável e da saída da canoa', () => {
+  // Fundo arbitrariamente profundo. Verificar o limite da navegação, sem
+  // depender de uma onda ou de um banco de areia para separar as rotas.
+  for (const [j, p] of testeDeAtracacao.entries()) {
+    const q = testeDeAtracacao[j + 1] ?? p
+    for (let i = 0; i <= 20; i++) {
+      const t = i / 20
+      expect(navegavel(p.x + (q.x - p.x) * t, p.z + (q.z - p.z) * t, 0, () => -3)).toBeFalse()
+    }
+  }
+  for (const p of piers) expect(navegavel(p.x, p.z - 4.1, 0, () => -3)).toBeFalse()
 })

@@ -79,7 +79,19 @@ export function acaoApoios({
       modal('help', 'ritmoLivre')
       return
     }
-    if (['perfil', 'missoes', 'help', 'hint', 'pause', 'map', 'book', 'reset'].includes(id)) {
+    if (
+      [
+        'perfil',
+        'missoes',
+        'help',
+        'hint',
+        'pause',
+        'map',
+        'book',
+        'correspondenciaDiario',
+        'reset',
+      ].includes(id)
+    ) {
       modal(id)
       return
     }

@@ -10,6 +10,7 @@ import type { AtividadeAtual, RotinaDoJogador } from './estado-do-jogador'
 import type { restaurarProgresso } from './progresso'
 
 export function resolverToque({
+  tocarEstacao,
   atividade,
   colisao,
   rotina,
@@ -29,6 +30,7 @@ export function resolverToque({
   pointWalk,
   usarMovel,
 }: {
+  tocarEstacao: () => boolean
   atividade: AtividadeAtual
   colisao: ColisaoDasIlhas
   rotina: RotinaDoJogador
@@ -59,6 +61,7 @@ export function resolverToque({
     }
     if (rotina.uso) return
     ray(e)
+    if (tocarEstacao()) return
     if (livre() && pertoDaCasa()) {
       const casa = buildings[island()]!
       casa.group.updateMatrixWorld(true)

@@ -4,6 +4,8 @@ export const extensoes = {
   apoios: [
     'perfil',
     'missoes',
+    'oficinaNico',
+    'correspondenciaDiario',
     'objetivo',
     'detalhar',
     'passear',

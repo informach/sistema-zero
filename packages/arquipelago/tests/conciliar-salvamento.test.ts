@@ -1,6 +1,12 @@
 import { expect, test } from 'bun:test'
 import { criarSalvamentoInicial, type Obra } from '@sistemazero/arquipelago-contracts'
+import {
+  type Correspondencia,
+  CorrespondenciaSchema,
+} from '@sistemazero/arquipelago-contracts/correspondencia'
+import { restaurarProgresso } from '../src/aventura/sessao/progresso'
 import { conciliarSalvamento, mesmosDados } from '../src/sistemas/conciliar-salvamento'
+import { LOTE_DA_CASA_GRANDE } from '../src/sistemas/construcao/lote'
 
 const base = criarSalvamentoInicial(new Date('2026-10-28T10:00:00Z'))
 const obra: Obra = {
@@ -105,4 +111,45 @@ test('V20: a galeria do Farol vale a da sessão que mudou; mudada nas duas, a cr
   expect(conciliarSalvamento(fim, remoto, local)?.farol.galeria).toEqual([jogo])
   const outra = { ...remoto, farol: { ...fim.farol, galeria: [null, minijogo] } }
   expect(conciliarSalvamento(fim, local, outra)).toBeNull()
+})
+
+test('duas sessões podem concluir as oficinas em ordens independentes', () => {
+  const aventura = restaurarProgresso({ faixa: 'faisca' }, LOTE_DA_CASA_GRANDE)
+  const antes = { ...base, aventura }
+  const ensaio: NonNullable<NonNullable<Correspondencia['vento']>['entrega']> = {
+    faixa: 'faisca',
+    placas: [
+      [0, 1, 1],
+      [1, 1, 1],
+    ],
+  }
+  const registro = structuredClone({ primeira: ensaio, entrega: ensaio })
+  const salvo = (correspondencia: Correspondencia) => ({
+    ...antes,
+    aventura: { ...aventura, correspondencia },
+  })
+  const l = salvo(CorrespondenciaSchema.parse({ versao: 1, vento: registro }))
+  const r = salvo(CorrespondenciaSchema.parse({ versao: 1, cais: registro }))
+  expect(conciliarSalvamento(antes, l, r)?.aventura?.correspondencia).toEqual({
+    versao: 1,
+    vento: registro,
+    cais: registro,
+  })
+  const conflitante = (v: number) =>
+    salvo(
+      CorrespondenciaSchema.parse({
+        versao: 1,
+        vento: {
+          rascunho: {
+            faixa: 'faisca',
+            placas: [
+              [v, 1, 1],
+              [1, 1, 1],
+            ],
+            aprovados: 0,
+          },
+        },
+      }),
+    )
+  expect(conciliarSalvamento(antes, conflitante(1), conflitante(2))).toBeNull()
 })
