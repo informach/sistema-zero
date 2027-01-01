@@ -722,8 +722,8 @@
   .plan-main.sz-card {
     padding: 12px;
   }
-  .plan-main:has(.pl-tabs) .tool-purpose,
-  .plan-main:has(.pl-tabs) .tool-actions {
+  .plan-main .tool-purpose,
+  .plan-main .tool-actions {
     display: none;
   }
 }
@@ -761,7 +761,7 @@
     display: none;
   }
   .pl-tabs {
-    margin-block: 12px 14px;
+    margin-block: 8px 10px;
     gap: 2px;
     padding: 5px;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.08fr) minmax(0, 1.1fr);
@@ -793,10 +793,15 @@
     left: 3px;
   }
   .pl-content .pl-phrase {
-    gap: 11px;
+    gap: 9px;
+    padding: 12px;
+  }
+  .pl-content .pl-phrase > b {
+    font-size: max(15px, 0.875rem);
+    line-height: 1.3;
   }
   .pl-content .pl-quote {
-    font-size: max(21px, 1.18rem);
+    font-size: max(18px, 1.125rem);
   }
   .pl-content .pl-today-top h2 {
     font-size: max(19px, 1.11rem);
