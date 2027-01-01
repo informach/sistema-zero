@@ -180,7 +180,8 @@ export async function runFamiliaComponentBrowser(options, verify) {
     })
     page = await context.newPage()
     page.setDefaultTimeout(15000)
-    page.on('pageerror', (cause) => errors.push(cause))
+    const pageErrors = []
+    page.on('pageerror', (cause) => pageErrors.push(cause))
     const larguras = process.env.FAMILIA_LARGURAS ? varrerLarguras(page, artifacts) : []
     await verify({
       page,
@@ -190,6 +191,10 @@ export async function runFamiliaComponentBrowser(options, verify) {
       assertFonts: () => assertKidsBrowserFonts(page),
     })
     assert.deepEqual(errors, [])
+    assert.deepEqual(
+      pageErrors.filter((cause) => !options.expectedPageError?.(cause)),
+      [],
+    )
     assert.equal(larguras.length, 0, 'Há tela com defeito em alguma largura. Veja as linhas acima.')
   } catch (cause) {
     if (page) {
