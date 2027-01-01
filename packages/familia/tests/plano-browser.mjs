@@ -29,9 +29,15 @@ await runFamiliaComponentBrowser(
         assert.equal(cmd.action, 'plan')
         assert.equal(cmd.child, state.active)
         if (
-          ['phrase', 'result', 'closeReview', 'deleteDay', 'settings', 'change'].includes(
-            cmd.operation,
-          )
+          [
+            'phrase',
+            'result',
+            'closeReview',
+            'deleteDay',
+            'settings',
+            'change',
+            'reminder',
+          ].includes(cmd.operation)
         ) {
           current = JSON.parse(
             execFileSync(
@@ -225,6 +231,14 @@ await runFamiliaComponentBrowser(
       await page.locator('[data-screen=resumo] button').last().click()
       await page.locator('[data-screen=semana] .pl-week').waitFor({ timeout: 7000 })
       await capture('nova', width)
+      await page.getByRole('button', { name: 'Mudar a hora' }).click()
+      await page.getByRole('button', { name: 'Outra hora' }).click()
+      await page.locator('[data-screen=lembrete] input').fill('18:35')
+      await capture('lembrete', width)
+      await page.getByRole('button', { name: 'Ligar o lembrete' }).click()
+      await page.locator('.pl-reminder [aria-checked=true]').waitFor({ timeout: 7000 })
+      await page.locator('.pl-reminder [role=switch]').click()
+      await page.locator('.pl-reminder [aria-checked=false]').waitFor({ timeout: 7000 })
     }
     await page.setViewportSize({ width: 360, height: 640 })
     await open('dias')
@@ -232,6 +246,49 @@ await runFamiliaComponentBrowser(
     await page.locator('[data-screen=semana]').waitFor()
     await page.getByRole('button', { name: /Guardar a semana/ }).click()
     await page.locator('[data-screen=corrido]').waitFor()
+    for (const [width, height, scale] of [
+      [640, 360, 100],
+      [360, 640, 200],
+    ]) {
+      await page.setViewportSize({ width, height })
+      for (const screen of ['dias', 'semana', 'corrido', 'parar', 'resumo']) {
+        await open(screen)
+        await page.evaluate((percent) => {
+          document.documentElement.style.fontSize = percent + '%'
+        }, scale)
+        await page.evaluate(() => document.fonts.ready)
+        const issues = await page.evaluate(medirLargura)
+        if (issues.length) defects.push({ photo: screen + '-' + width + '-' + scale, issues })
+        await page.screenshot({
+          path: join(artifacts, screen + '-' + width + '-' + scale + '.png'),
+          fullPage: true,
+        })
+      }
+    }
+    const email = execFileSync(
+      'bun',
+      [
+        '--no-env-file',
+        '-e',
+        "import {seeds} from './packages/messaging/scripts/seed-templates'; process.stdout.write(seeds.find(t=>t.key==='plano-telas-aliadas').body)",
+      ],
+      { encoding: 'utf8' },
+    )
+    const letter = await page.context().newPage()
+    await letter.route('**/*', (route) => route.abort())
+    await letter.setContent(
+      email
+        .replaceAll('{{frase}}', 'Theo, me mostra como você descobriu de quem era o avião?')
+        .replaceAll('{{sinal}}', 'ele volta ao vídeo pra conferir uma pista.')
+        .replaceAll('{{link}}', 'https://example.invalid/hoje')
+        .replaceAll('{{parar}}', 'https://example.invalid/parar'),
+    )
+    for (const width of sizes) {
+      await letter.setViewportSize({ width, height: 800 })
+      assert.ok(await letter.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+      await letter.screenshot({ path: join(artifacts, 'email-' + width + '.png'), fullPage: true })
+    }
+    await letter.close()
     console.log(JSON.stringify(defects))
     assert.deepEqual(defects, [])
   },
