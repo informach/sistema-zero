@@ -11,18 +11,31 @@ export function liberarDecoracao(
   abranger: (x: number, z: number, raio: number) => boolean,
   preservar = (_id: string, _x: number, _z: number) => false,
 ) {
+  retirarInstancias(
+    { batch, shadows },
+    { world, solids },
+    navegante,
+    (id, { x, z, w, d }) =>
+      /^(pine2?|tree|oak|sakura|palm|orchard|bush|rock|grass|pink|red|tulip|daisy|flowers|stone)$/.test(
+        id,
+      ) &&
+      !preservar(id, x, z) &&
+      abranger(x, z, Math.hypot(w, d) / 2),
+  )
+}
+
+export function retirarInstancias(
+  { batch, shadows }: Pick<ReturnType<typeof objetosDaIlha>, 'batch' | 'shadows'>,
+  { world, solids }: { world: Pick<MundoDasIlhas, 'removeCollider'>; solids: Volume[] },
+  navegante: Pick<ReturnType<typeof navegacao>, 'remover'>,
+  retirar: (id: string, item: import('../contratos').Instancia) => boolean,
+) {
   const removidos = new Set<string>()
   for (const [id, lote] of Object.entries(batch)) {
-    if (
-      !/^(pine2?|tree|oak|sakura|palm|orchard|bush|rock|grass|pink|red|tulip|daisy|flowers|stone)$/.test(
-        id,
-      )
-    )
-      continue
     for (let i = lote.items.length - 1; i >= 0; i--) {
-      const { x, z, w, d, collider } = lote.items[i]!
-      if (preservar(id, x, z)) continue
-      if (!abranger(x, z, Math.hypot(w, d) / 2)) continue
+      const item = lote.items[i]!
+      if (!retirar(id, item)) continue
+      const { x, z, collider } = item
       removidos.add(x + ',' + z)
       lote.items.splice(i, 1)
       if (!collider) continue

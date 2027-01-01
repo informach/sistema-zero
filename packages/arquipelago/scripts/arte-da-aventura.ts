@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto'
 import { basename, join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
+import fontesDosCenarios from '../src/aventura/cenarios/fontes.json'
+import integridadeDosCenarios from '../src/aventura/cenarios/integridade.json'
 import origensRecanto from '../src/aventura/recanto/origens.json'
 
 import {
@@ -52,6 +54,19 @@ export async function arteDaAventura() {
     if (d.length !== 3 || !d.every(Number.isFinite) || !v.length || v.length !== n.length)
       throw Error('Modelo inválido ' + id)
     grupos[faisca.has(id) ? 'faisca' : bosque.has(id) ? 'bosque' : 'comum']![id] = modelo
+  }
+  const arteDosCenarios: Record<string, string> = await Bun.file(
+    join(import.meta.dir, '../src/aventura/cenarios/arte.json'),
+  ).json()
+  const integridade: Readonly<Record<string, string>> = integridadeDosCenarios
+  if (Object.keys(arteDosCenarios).length !== Object.keys(fontesDosCenarios.modelos).length)
+    throw Error('Inventário dos cenários incompleto')
+  for (const [nome, origem] of Object.entries(fontesDosCenarios.modelos)) {
+    const id = 'cenario_' + nome
+    const modelo = arteDosCenarios[id]
+    if (!modelo || createHash('sha256').update(modelo).digest('hex') !== integridade[id])
+      throw Error('Modelo de cenário sem origem: ' + id)
+    grupos[origem.setor as Exclude<Setor, 'substituto'>][id] = modelo
   }
   grupos.substituto = {
     reserva: Buffer.from(
