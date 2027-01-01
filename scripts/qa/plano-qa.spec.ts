@@ -22,13 +22,23 @@ try {
     )
     const course = dados?.course ?? dados
     console.log('Curso indicado, leitura da Família', status, course?.courseTools?.enabled ?? [])
-    const loggedIn = await page.request.post(origin + '/api/auth/login', {
-      headers: { origin, referer: origin + '/login' },
-      data: { email: account.email, password: account.password },
-      maxRedirects: 0,
-    })
-    console.log('Entrada na Família', loggedIn.status())
-    if (!loggedIn.ok()) throw new Error('A entrada da conta de teste não abriu a Família')
+    await page.goto(origin + '/login', { waitUntil: 'domcontentloaded', timeout: 45000 })
+    if (new URL(page.url()).origin !== origin) throw new Error('A entrada saiu da staging')
+    const statusLogin = await page.evaluate(
+      async (body) =>
+        (
+          await fetch('/api/auth/login', {
+            method: 'POST',
+            cache: 'no-store',
+            credentials: 'same-origin',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(body),
+          })
+        ).status,
+      { email: account.email, password: account.password },
+    )
+    console.log('Sessão de teste da Família', statusLogin)
+    if (statusLogin !== 200) throw Error('Não foi possível abrir a sessão de teste')
     await page.setViewportSize({ width: 360, height: 640 })
     const cdp = await page.context().newCDPSession(page)
     await cdp.send('Network.enable')
@@ -46,10 +56,10 @@ try {
     const paths = [coursePath]
     if (course?.courseTools?.gates?.plano?.open) paths.push(planPath)
     for (const path of paths) {
-      const target = path === coursePath ? 'h1' : '.pl-today [data-first]'
+      const target = path === coursePath ? 'main h1' : '.pl-today [data-first]'
       const samples = []
       for (let i = 0; i < 3; i++) {
-        const nav = await page.goto(origin + path, { waitUntil: 'commit', timeout: 25000 })
+        const nav = await page.goto(origin + path, { waitUntil: 'commit', timeout: 40000 })
         if (!nav?.ok() || new URL(page.url()).pathname.replace(/\/$/, '') !== path) {
           console.log(
             'Página indisponível para esta conta',
@@ -70,10 +80,7 @@ try {
           console.log('Sem curso acessível ou sem semana salva')
           break
         }
-        if (
-          path === coursePath &&
-          !(await el.innerText()).toLocaleLowerCase('pt-BR').includes('aliado')
-        ) {
+        if (path === coursePath && !(await el.innerText()).toLowerCase().includes('aliado')) {
           console.log('Título do curso indisponível')
           break
         }
