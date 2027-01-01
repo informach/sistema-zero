@@ -62,9 +62,28 @@ export function isCourseAccessible(status: CourseStatus): boolean {
   return (ACCESSIBLE_COURSE_STATUSES as readonly CourseStatus[]).includes(status)
 }
 
-// Só os cursos da antiga trilha comum recebem o vínculo no arquivamento.
-export function archivedCreatorJourney(course: Pick<Course, 'metadata' | 'status'>): boolean {
+/** Arquivo da Jornada de 2026. A compra dá acesso ao material, nunca à descoberta.
+ * Arquivos de outras coleções seguem as regras da própria oferta. */
+export function archivedCreatorJourney(
+  course: Pick<Course, 'status'> & Partial<Pick<Course, 'metadata'>>,
+): boolean {
   return course.status === 'archived' && typeof course.metadata?.archivedJourneyTrackId === 'string'
+}
+
+export function previousCourseApp(course: Course) {
+  if (
+    !archivedCreatorJourney(course) ||
+    course.modality !== 'recorded' ||
+    course.learner !== 'child'
+  )
+    return null
+  if (course.audience === 'adult' && course.destination === 'familia') return 'familia'
+  if (
+    course.audience === 'kids' &&
+    (course.origin === 'shared_journey' || course.destination === 'kids')
+  )
+    return 'kids'
+  return null
 }
 
 export interface Course {

@@ -1,6 +1,7 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { CourseContentPreview } from '@sistemazero/member-shell/components/course-content-preview'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
+import { requirePurchaseEntry } from '@sistemazero/member-shell/server/previous-course'
 import { notFound } from 'next/navigation'
 import { EsperandoOMural } from '@/components/kids/curso/esperando-o-mural'
 import { CursoNaoAbre } from '@/components/kids/curso/nao-abre'
@@ -13,6 +14,7 @@ import { type CourseBackTarget, resolveCourseBack } from '@/lib/course-return'
 import { modulosDoCurso, oQueVaiAoMural } from '@/lib/curso'
 import { courseMuralHref } from '@/lib/kids-walls-screens'
 import type { StudyCourseDetailView } from '@/lib/types'
+import { familiaHref } from '@/server/familia-url'
 import { getMyWallsReadonly } from '@/server/hub'
 import { bandTrackReadonly, bandTracksReadonly, getMyCourse } from '@/server/members'
 import { lerPartesDaAula } from '@/server/partes-da-aula'
@@ -56,6 +58,7 @@ export default async function CoursePage({
     )
   if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
 
+  await requirePurchaseEntry(course, session, familiaHref('/conta/compras') ?? '/pais/conta/planos')
   if (!session) throw new Error('Sessão indisponível. Abra a página novamente.')
   // Sem faixa conhecida, a tela é a do meio.
   const faixa = plataforma.presentationBand ?? 'construtor'

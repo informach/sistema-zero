@@ -49,11 +49,7 @@ async function readEmAndamento(
   notes: Read<CourseNextStepEntry[]>,
 ): Promise<CursoEmAndamento> {
   const detail = await ler(
-    () =>
-      shell.members.getMyCourseReadonly(
-        course.courseSlug,
-        course.forParents ? { parents: true } : undefined,
-      ),
+    () => shell.members.getMyCourseReadonly(course.courseSlug),
     (reply) => {
       const study = reply.status === 200 ? studyCourseOf(reply.body) : null
       return study ? lido(study) : FALHOU

@@ -18,6 +18,10 @@ import { Check, CreditCard, Pause, Receipt, ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
 import { use, useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
+import {
+  CursosComprados,
+  type HistoricoDeCursos,
+} from '@/components/familia/account/compras/cursos-comprados'
 import { useAssinaturaDaFamilia } from '@/components/familia/account/use-assinatura-da-familia'
 import {
   ConfirmarLink,
@@ -981,12 +985,14 @@ const COLUMNS_CONTA = 'xl:grid-cols-[5.5rem_minmax(0,1fr)_5rem_6rem_6rem_6.5rem]
  * faz parte de uma família que vê a cobrança, cai no histórico da própria conta.
  */
 export function PurchasesClient({
+  historicoDeCursos,
   familia = false,
   onRegularizada,
   semRenovacao,
 }: {
   familia?: boolean
   onRegularizada?: () => void
+  historicoDeCursos?: HistoricoDeCursos
   semRenovacao?: string
 } = {}) {
   const pronto = useInterativo()
@@ -1161,6 +1167,9 @@ export function PurchasesClient({
                       <span aria-hidden className="max-xl:hidden" />
                     )}
                   </div>
+                  {historicoDeCursos?.items.length && compraTemDetalhe(payment) ? (
+                    <CursosComprados {...historicoDeCursos} payment={payment} />
+                  ) : null}
                   {compraTemDetalhe(payment) &&
                   payment.status === 'FAILED' &&
                   payment.method === 'CREDIT_CARD' &&

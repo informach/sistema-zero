@@ -302,13 +302,22 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       // Escapa os curingas do LIKE (`%`/`_`) e o próprio escape (`\`) — um `q`
       // com `%` viraria match-tudo (busca literal, não padrão).
       const like = `%${q.replace(/[\\%_]/g, '\\$&')}%`
-      const m = sql`(${courses.title} ilike ${like} or ${courses.slug} ilike ${like})`
+      const m = sql`(${courses.title} ilike ${like} or ${courses.slug} ilike ${like} or ${courses.id}::text = ${q})`
       clauses.push(m)
     }
     if (filter.status) clauses.push(eq(courses.status, filter.status))
     if (filter.audience) clauses.push(eq(courses.audience, filter.audience))
     if (filter.modality) clauses.push(eq(courses.modality, filter.modality))
     if (filter.learner) clauses.push(eq(courses.learner, filter.learner))
+    // Mesmo recorte na página e no total. Uma linha por curso, inclusive na Jornada.
+    const catalog = filter.catalog
+    if (catalog === 'legacy') clauses.push(eq(courses.origin, 'journey_copy'))
+    else if (catalog === 'shared_journey') clauses.push(eq(courses.origin, 'shared_journey'))
+    else if (catalog && catalog !== 'all') {
+      clauses.push(
+        sql`(${courses.origin}='shared_journey' or (${courses.origin}='app_specific' and ${courses.destination}=${catalog}))`,
+      )
+    }
     const where = clauses.length > 0 ? and(...clauses) : undefined
 
     const [rows, [counted]] = await Promise.all([
@@ -316,7 +325,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         .select()
         .from(courses)
         .where(where)
-        .orderBy(asc(courses.title))
+        .orderBy(asc(courses.title), asc(courses.id))
         .limit(filter.limit)
         .offset(filter.offset),
       this.db.select({ c: count() }).from(courses).where(where),

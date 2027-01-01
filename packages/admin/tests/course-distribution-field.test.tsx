@@ -25,12 +25,9 @@ afterEach(() => {
   globalThis.fetch = originalFetch
 })
 
-/**
- * Jornada única (J6): o cadastro do curso pede a origem. A Jornada compartilhada só vale para o
- * curso Kids gravado para a criança; a escolha que deixa de valer volta ao padrão do público.
- */
+/** Aplicativos de autoria e proteção dos cursos anteriores. */
 describe('origem do curso no cadastro', () => {
-  test('escolhe a Jornada compartilhada, volta ao padrão no ao vivo e vai no POST', async () => {
+  test('cria para responsáveis sem publicar nos outros aplicativos', async () => {
     const sent: Record<string, unknown>[] = []
     globalThis.fetch = (async (_url: string, init?: RequestInit) => {
       if (init?.method === 'POST') sent.push(JSON.parse(String(init.body)))
@@ -59,15 +56,14 @@ describe('origem do curso no cadastro', () => {
       )
       expect(select('cdistribution').value).toBe('kids')
       const familia = [...select('cdistribution').options].find((o) => o.value === 'familia')
-      expect(familia?.disabled).toBe(true)
-      await choose('cdistribution', 'shared_journey')
-      expect(select('cdistribution').value).toBe('shared_journey')
-      // Ao vivo não é Jornada: a escolha volta ao específico do Kids.
-      await choose('cmodality', 'live')
-      expect(select('cdistribution').value).toBe('kids')
-      // De volta a gravado, a escolha guardada volta a valer (sem escolher de novo).
-      await choose('cmodality', 'recorded')
-      expect(select('cdistribution').value).toBe('shared_journey')
+      expect(familia?.disabled).toBe(false)
+      await choose('cdistribution', 'familia')
+      expect(select('cdistribution').value).toBe('familia')
+      expect([...select('cdistribution').options].map((o) => o.value)).toEqual([
+        'kids',
+        'familia',
+        'escola',
+      ])
       const title = document.querySelector('#title') as HTMLInputElement | null
       if (title)
         await act(async () => {
@@ -79,7 +75,11 @@ describe('origem do curso no cadastro', () => {
         (button) => button.textContent?.trim() === 'Salvar',
       )
       await act(async () => save?.click())
-      expect(sent.at(-1)?.distribution).toBe('shared_journey')
+      expect(sent.at(-1)).toMatchObject({
+        distribution: 'familia',
+        learner: 'parents',
+        audience: 'kids',
+      })
     } finally {
       await act(async () => root.unmount())
       container.remove()
@@ -131,7 +131,7 @@ describe('origem do curso no cadastro', () => {
     }
   })
 
-  test('publicado, trocar a comunidade não muda a origem (o destino acompanha no banco)', async () => {
+  test('publicado, não deixa mudar de aplicativo na edição', async () => {
     globalThis.fetch = (async () => Response.json({})) as unknown as typeof fetch
     const container = document.createElement('div')
     document.body.append(container)
@@ -162,12 +162,7 @@ describe('origem do curso no cadastro', () => {
         ),
       )
       expect(select('cdistribution').disabled).toBe(true)
-      await act(async () => {
-        select('caudience').value = 'adult'
-        select('caudience').dispatchEvent(new Event('change', { bubbles: true }))
-      })
-      // Travado, a origem não muda sozinha (o Members aceita a troca de comunidade e o destino
-      // do curso específico acompanha o público no banco).
+      expect(document.querySelector('#caudience') === null).toBe(true)
       expect(select('cdistribution').value).toBe('kids')
     } finally {
       await act(async () => root.unmount())

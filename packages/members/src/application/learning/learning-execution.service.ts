@@ -24,7 +24,7 @@ import {
   LessonNotFoundError,
   submissionBlockNotFoundError,
 } from '../../domain/course/course.errors'
-import { courseMatchesAudience } from '../../domain/course/course-distribution'
+import { courseMatchesAudience, courseMatchesRead } from '../../domain/course/course-distribution'
 import type { SubmissionBlockKind } from '../../domain/course/lesson-block'
 import { hasComingSoonBlock } from '../../domain/course/lesson-block'
 import type { QuizAnswers } from '../../domain/course/quiz'
@@ -746,7 +746,11 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     const scope = await this.authorize(request, lessonId, 'read', courseSlug)
     if (
       scope.course.slug !== courseSlug ||
-      (audience && !courseMatchesAudience(scope.course, audience))
+      !courseMatchesRead(
+        scope.course,
+        audience,
+        isSchoolLearningExecutionRequest(request) ? undefined : request.actor.session,
+      )
     )
       throw new LessonNotFoundError()
     if (scope.privileged) {

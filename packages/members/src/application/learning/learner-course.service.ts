@@ -1,6 +1,8 @@
+import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { type CourseToolView, releaseView } from '@sistemazero/core/course-tools'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { CourseAudience, ModuleWithLessons } from '../../domain/course/course'
+import { archivedCreatorJourney } from '../../domain/course/course'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
 import type { CourseRatingUpsert } from '../../domain/ports/course-rating-repository.port'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
@@ -25,10 +27,12 @@ import type {
   LearningCourseRequest,
 } from './learning-course-authorization'
 import type { SchoolLearningExecutionRequest } from './learning-execution-request'
+import { purchaseEntry } from './previous-purchases'
 
 const COURSE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 export interface CourseContentPreviewView {
+  forParents?: true
   courseTools?: CourseToolView
   viewMode: 'content_preview'
   id: string
@@ -51,6 +55,9 @@ export interface CourseContentPreviewView {
 }
 export type NativeLearningCourseView =
   | (CourseDetailView & {
+      forParents?: true
+      previousEdition?: true
+      purchaseEntry?: string
       viewMode: 'study'
       ratingState: 'known' | 'classification_pending'
       accessPeriod: AuthorizedLearningCourse['period']
@@ -85,6 +92,7 @@ export class LearnerCourseService {
       scope.assertCurrent()
       return {
         viewMode: 'content_preview',
+        ...(isParentsCourse(course) ? { forParents: true as const } : {}),
         ...(course.courseTools?.enabled.length
           ? {
               courseTools: releaseView(
@@ -173,9 +181,18 @@ export class LearnerCourseService {
             view.continueLessonId,
           )
         : undefined
+    const source = 'commerceAccessSource' in scope ? scope.commerceAccessSource : null
+    const previousEdition = archivedCreatorJourney(course)
+    const entry =
+      previousEdition && source?.sourceKind === 'payment'
+        ? await purchaseEntry(course.id, source.entitlementId)
+        : undefined
     scope.assertCurrent()
     return {
       ...view,
+      ...(entry ? { purchaseEntry: entry } : {}),
+      ...(previousEdition ? { previousEdition: true as const } : {}),
+      ...(isParentsCourse(course) ? { forParents: true as const } : {}),
       ...(courseTools ? { courseTools } : {}),
       viewMode: 'study',
       accessPeriod: scope.period,

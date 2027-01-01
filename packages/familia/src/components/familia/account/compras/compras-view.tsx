@@ -5,6 +5,7 @@ import { ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, Suspense, use, useCallback, useState } from 'react'
 import { PurchasesClient, SubscriptionsSection } from '@/app/(app)/conta/compras/purchases-client'
+import type { HistoricoDeCursos } from '@/components/familia/account/compras/cursos-comprados'
 import { CourseCreditsSection } from '@/components/familia/account/course-credits-section'
 import { FamilyExtrasSection } from '@/components/familia/account/family-extras-section'
 import { FamilyScholarships } from '@/components/familia/account/family-scholarships'
@@ -37,6 +38,7 @@ export function ComprasView({
   initialPayer,
   pedidoDaExtra,
   escola,
+  cursosAnteriores,
   escolaDepois,
 }: {
   plano?: Promise<'active' | 'none' | 'unknown'>
@@ -49,6 +51,7 @@ export function ComprasView({
   initialPayer: PayerForm | null
   pedidoDaExtra: string | null
   escola?: ReactNode
+  cursosAnteriores?: HistoricoDeCursos['items']
   escolaDepois?: ReactNode
 }) {
   const [revisao, atualizar] = useState(0)
@@ -142,6 +145,9 @@ export function ComprasView({
         <PendingPurchases />
       )}
       <PurchasesClient
+        historicoDeCursos={
+          contaPropria && cursosAnteriores ? { items: cursosAnteriores, filhos } : undefined
+        }
         semRenovacao={
           destaque &&
           (destaque.cancelRequestedAt ||

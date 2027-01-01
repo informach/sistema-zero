@@ -439,15 +439,10 @@ export async function readHome(
   ])
   const parents = parentCollection?.status === 200 ? studyCoursesOf(parentCollection.body) : null
   const myCourses = withParentCourses(adultCourses, parents ?? [])
-  const parentIds = new Set(myCourses.slice(adultCourses.length).map((item) => item.courseId))
   const profiles = directory ?? []
   const temCrianca = profiles.length > 0
 
-  const continuationRead = readContinuation(
-    myCourses,
-    tracks.state === 'ok' ? tracks.value : null,
-    parentIds,
-  )
+  const continuationRead = readContinuation(myCourses, tracks.state === 'ok' ? tracks.value : null)
   const [
     continuation,
     semPlanoConfirmado,
@@ -598,15 +593,9 @@ type StudyCourses = NonNullable<ReturnType<typeof studyCoursesOf>>
 async function readContinuation(
   myCourses: StudyCourses,
   tracks: Parameters<typeof proximoEstudo>[0],
-  parentIds: ReadonlySet<string>,
 ) {
   const nextCourse = proximoEstudo(tracks, myCourses)
-  const detail = nextCourse
-    ? await getMyCourse(
-        nextCourse.courseSlug,
-        parentIds.has(nextCourse.courseId) ? { parents: true } : undefined,
-      ).catch(() => null)
-    : null
+  const detail = nextCourse ? await getMyCourse(nextCourse.courseSlug).catch(() => null) : null
   const course = studyCourseOf(detail?.status === 200 ? detail.body : null)
   // O próximo passo anotado ao parar ou no fim da aula (Realizador): melhor esforço.
   const nextStepRead = course

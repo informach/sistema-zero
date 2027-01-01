@@ -105,6 +105,7 @@ export function createCourseExecutionHttpFixture(input: {
   return {
     parentCatalog: input.parentCatalog,
     collection: {
+      previousPurchases: async () => ({ items: [] }),
       list: async (request, audience = 'adult', learner = 'child') => {
         if (request.actor.privileged) {
           const rows = await courses.listPublishedCourses(audience, learner)

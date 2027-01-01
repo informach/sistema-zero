@@ -50,16 +50,14 @@ describe('Origem do curso no cadastro (J6)', () => {
     expect(distributionChoiceRefusal(kids, 'escola')).toContain('formação do professor')
   })
 
-  test('cadastro com a Jornada compartilhada e com o Escola; a escolha errada é recusada', async () => {
+  test('cadastro da Escola aceita formação e recusa uma nova Jornada compartilhada', async () => {
     const { app } = buildApp()
-    const shared = await readJson(
-      await send(app, '/members/admin/courses', 'POST', {
-        ...COURSE,
-        audience: 'kids',
-        distribution: 'shared_journey',
-      }),
-    )
-    expect(shared).toMatchObject({ origin: 'shared_journey', destination: null })
+    const shared = await send(app, '/members/admin/courses', 'POST', {
+      ...COURSE,
+      audience: 'kids',
+      distribution: 'shared_journey',
+    })
+    expect(shared.status).toBe(400)
     const school = await readJson(
       await send(app, '/members/admin/courses', 'POST', {
         ...COURSE,
@@ -79,7 +77,39 @@ describe('Origem do curso no cadastro (J6)', () => {
     expect((await readJson(refused)).error?.message ?? '').toContain('Kids gravado')
   })
 
-  test('a origem muda só em rascunho, e o curso da Jornada não vira adulto', async () => {
+  test('busca Família une os dois cadastros antes da paginação e isola os outros destinos', async () => {
+    const { app } = buildApp()
+    const create = async (
+      slug: string,
+      audience: 'kids' | 'adult',
+      learner: 'child' | 'parents',
+      distribution: 'kids' | 'familia' | 'escola',
+    ) => {
+      const reply = await send(app, '/members/admin/courses', 'POST', {
+        ...COURSE,
+        title: `Série ${slug}`,
+        slug,
+        audience,
+        learner,
+        distribution,
+      })
+      expect(reply.ok).toBe(true)
+      return readJson(reply)
+    }
+    const pilot = await create('piloto', 'kids', 'parents', 'familia')
+    await create('anterior', 'adult', 'child', 'familia')
+    await create('crianca', 'kids', 'child', 'kids')
+    await create('formacao', 'adult', 'child', 'escola')
+    const list = (param: string) => get(app, `/members/admin/courses?${param}`).then(readJson)
+    const page = await list('catalog=familia&q=Série&limit=1&offset=1')
+    expect(page.total).toBe(2)
+    expect(page.items.map((i: { id: string }) => i.id)).toEqual([pilot.id])
+    expect((await list(`catalog=all&q=${pilot.id}`)).total).toBe(1)
+    expect((await list('catalog=kids&q=piloto')).total).toBe(0)
+    expect((await list('catalog=escola&q=Série')).total).toBe(1)
+    expect((await get(app, '/members/admin/courses?catalog=naoexiste')).status).toBe(400)
+  })
+  test('não habilita compartilhamento ao editar um rascunho', async () => {
     const { app } = buildApp()
     const created = await readJson(
       await send(app, '/members/admin/courses', 'POST', {
@@ -88,22 +118,11 @@ describe('Origem do curso no cadastro (J6)', () => {
         distribution: 'kids',
       }),
     )
-    const moved = await readJson(
-      await patchCourse(app, created.id, { distribution: 'shared_journey' }),
-    )
-    expect(moved).toMatchObject({ origin: 'shared_journey', destination: null })
-    // Curso da Jornada compartilhada continua Kids para a criança.
-    const adult = await patchCourse(app, created.id, { audience: 'adult' })
-    expect(adult.status).toBe(400)
-    // Mandar a mesma escolha não é troca.
-    const same = await patchCourse(app, created.id, {
-      title: 'Outro nome',
-      distribution: 'shared_journey',
-    })
-    expect(same.status).toBe(200)
+    const moved = await patchCourse(app, created.id, { distribution: 'shared_journey' })
+    expect(moved.status).toBe(400)
   })
 
-  test('curso específico publicado troca de comunidade: o destino acompanha o público', async () => {
+  test('curso publicado não muda de aplicativo por mudança de público', async () => {
     const { app, courses } = buildApp()
     const created = await readJson(
       await send(app, '/members/admin/courses', 'POST', {
@@ -129,7 +148,7 @@ describe('Origem do curso no cadastro (J6)', () => {
       audience: 'adult',
       distribution: 'familia',
     })
-    expect(moved.status).toBe(200)
+    expect(moved.status).toBe(400)
     // A troca de verdade continua só em rascunho.
     const refused = await patchCourse(app, created.id, {
       slug: 'curso-que-muda-de-comunidade',

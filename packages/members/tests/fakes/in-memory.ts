@@ -1,6 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { randomUUID } from 'node:crypto'
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { inCourseCatalog } from '@sistemazero/core/course/distribution'
 import { type CourseLearner, courseLearnerOf } from '@sistemazero/core/course/learner'
 import { recordedCourseLiveCohortEligible } from '@sistemazero/core/course/modality'
 import { isPaidCodePlanEntitlement } from '@sistemazero/core/family-tier'
@@ -59,7 +60,6 @@ import {
   type EntitlementState,
 } from '../../src/domain/entitlement/entitlement.aggregate'
 import { familyTierOfEntitlements } from '../../src/domain/entitlement/family-tier'
-import type { AccessType } from '../../src/domain/entitlement/fulfillment'
 import {
   type PaymentRefundInput,
   paymentRefundPlan,
@@ -127,6 +127,7 @@ import type {
 } from '../../src/domain/ports/course-rating-repository.port'
 import type { CourseRepository } from '../../src/domain/ports/course-repository.port'
 import type {
+  CourseGrantFilter,
   EntitlementRepository,
   ListMembersFilter,
   ListMembersResult,
@@ -300,15 +301,24 @@ export class InMemoryEntitlementRepository implements EntitlementRepository {
     userId: string,
     courseRef: string,
     now: Date,
-    opts?: { masterType?: AccessType | null },
+    opts?: CourseGrantFilter,
   ): Promise<EntitlementAggregate | null> {
     // Mirror do SQL: matrícula específica OU a chave-mestra da AUDIÊNCIA do curso
     // (`masterType` = all_courses p/ adult, all_kids_courses p/ kids); a mais forte.
     let strongest: EntitlementState | null = null
     for (const s of this.byId.values()) {
+      if (opts?.paymentOnly && s.sourceKind !== 'payment') continue
+      if (
+        (opts?.independentOnly || opts?.paymentOnly) &&
+        (s.subscriptionId || s.sourceKind === 'subscription' || s.revokedAt || s.grantedAt > now)
+      )
+        continue
       const covers =
         (s.accessType === 'course' && s.courseRef === courseRef) ||
-        (opts?.masterType != null && s.accessType === opts.masterType)
+        (!opts?.paymentOnly &&
+          !opts?.independentOnly &&
+          opts?.masterType != null &&
+          s.accessType === opts.masterType)
       if (s.userId === userId && covers && isActive(s, now)) {
         if (!strongest || isStrongerState(s, strongest)) strongest = s
       }
@@ -801,13 +811,32 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     let all = [...this.courses]
     const q = filter.q?.trim().toLowerCase()
     if (q) {
-      all = all.filter((c) => c.title.toLowerCase().includes(q) || c.slug.toLowerCase().includes(q))
+      all = all.filter(
+        (c) => c.title.toLowerCase().includes(q) || c.slug.toLowerCase().includes(q) || c.id === q,
+      )
     }
     if (filter.status) all = all.filter((c) => c.status === filter.status)
     if (filter.audience) all = all.filter((c) => c.audience === filter.audience)
     if (filter.modality) all = all.filter((c) => c.modality === filter.modality)
     if (filter.learner) all = all.filter((c) => courseLearnerOf(c.learner) === filter.learner)
-    all.sort((a, b) => a.title.localeCompare(b.title))
+    const filterCatalog = filter.catalog
+    if (filterCatalog)
+      all = all.filter((c) =>
+        inCourseCatalog(
+          c.origin === 'shared_journey'
+            ? { origin: c.origin, destination: null }
+            : c.origin === 'journey_copy'
+              ? { origin: c.origin, destination: 'familia' }
+              : {
+                  origin: 'app_specific',
+                  destination:
+                    c.destination ??
+                    (c.audience === 'kids' && c.learner !== 'parents' ? 'kids' : 'familia'),
+                },
+          filterCatalog,
+        ),
+      )
+    all.sort((a, b) => a.title.localeCompare(b.title) || a.id.localeCompare(b.id))
     return { items: all.slice(filter.offset, filter.offset + filter.limit), total: all.length }
   }
 

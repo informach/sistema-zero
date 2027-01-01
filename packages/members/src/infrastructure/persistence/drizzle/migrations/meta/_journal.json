@@ -2528,6 +2528,13 @@
       "when": 1798739321815,
       "tag": "0360_tool_unlocks",
       "breakpoints": true
+    },
+    {
+      "idx": 361,
+      "version": "7",
+      "when": 1798826356450,
+      "tag": "0361_course_app_catalog",
+      "breakpoints": true
     }
   ]
 }

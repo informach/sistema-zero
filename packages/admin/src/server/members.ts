@@ -303,6 +303,7 @@ export function manageEntitlement(
 // ── Autoria de conteúdo (cursos → módulos → aulas → blocos/anexos) ──────────
 
 export interface ListCoursesParams {
+  catalog?: import('@sistemazero/core/course/distribution').CourseCatalog
   q?: string
   status?: string
   /** Plataforma (seletor global do painel) — o members filtra a listagem. */
@@ -321,6 +322,7 @@ export function listCourses(p: ListCoursesParams): Promise<GatewayResponse<Pagin
       q: p.q,
       status: p.status,
       audience: p.audience,
+      ...(p.catalog ? { catalog: p.catalog } : {}),
       modality: p.modality,
       learner: p.learner,
       limit: p.limit,

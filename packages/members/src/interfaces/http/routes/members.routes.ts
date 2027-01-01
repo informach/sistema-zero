@@ -202,7 +202,7 @@ export interface MembersRoutesDeps {
   familyTrial?: FamilyTrialService
   courseExecution: {
     parentCatalog: Pick<LearningCourseExecution['parentCatalog'], 'list'>
-    collection: Pick<LearningCourseExecution['collection'], 'list'>
+    collection: Pick<LearningCourseExecution['collection'], 'list' | 'previousPurchases'>
     courses: Pick<
       LearningCourseExecution['courses'],
       'detail' | 'schoolDetail' | 'progress' | 'rating' | 'saveRating'
@@ -485,6 +485,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           ),
         },
       )
+      .get('/my-purchases/previous-courses', ({ headers, set }) => {
+        resolveAdultLearnerId(headers)
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.courseExecution.collection.previousPurchases(courseRequest(headers))
+      })
       // Listagens por VITRINE: `?audience=adult|kids` (ausente → adult; inválido → 400).
       .onBeforeHandle(({ headers, query }) => {
         if (query.audience === 'adult') resolveAdultLearnerId(headers)

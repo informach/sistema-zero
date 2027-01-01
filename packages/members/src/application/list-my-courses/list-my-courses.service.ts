@@ -1,5 +1,6 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseAudience, ModuleWithLessons } from '../../domain/course/course'
+import { archivedCreatorJourney } from '../../domain/course/course'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import {
   independentCourseAccessReason,
@@ -89,22 +90,23 @@ export class ListMyCoursesService {
 
     // Chave-mestra → todos os PUBLICADOS da audiência; matrículas específicas
     // ainda incluem cursos `archived` (quem matriculou mantém acesso). Dedupe por id.
-    const courses = master
+    const candidates = master
       ? await this.courses.listPublishedCourses(audience, learner)
       : await this.courses.findAccessibleCoursesBySlugs(
           [...byCourseRef.keys()].map((ref) => reading.aliases.get(ref) ?? ref),
           learner,
         )
     if (master && byCourseRef.size > 0) {
-      const have = new Set(courses.map((c) => c.slug))
+      const have = new Set(candidates.map((c) => c.slug))
       const missing = [...byCourseRef.keys()]
         .map((ref) => reading.aliases.get(ref) ?? ref)
         .filter((slug) => !have.has(slug))
       if (missing.length > 0) {
-        courses.push(...(await this.courses.findAccessibleCoursesBySlugs(missing, learner)))
+        candidates.push(...(await this.courses.findAccessibleCoursesBySlugs(missing, learner)))
       }
     }
 
+    const courses = candidates.filter((course) => !archivedCreatorJourney(course))
     // O perfil Kids (fora da equipe) precisa estar admitido na conta. Os marcos (o selo) são os do
     // ledger da pessoa, na vitrine pedida.
     if (audience === 'kids' && !privileged && !parents)

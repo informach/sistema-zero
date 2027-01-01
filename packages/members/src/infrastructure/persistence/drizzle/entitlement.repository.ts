@@ -20,8 +20,8 @@ import {
   sql,
 } from 'drizzle-orm'
 import { EntitlementAggregate } from '../../../domain/entitlement/entitlement.aggregate'
-import type { AccessType } from '../../../domain/entitlement/fulfillment'
 import type {
+  CourseGrantFilter,
   EntitlementRepository,
   ListMembersFilter,
   ListMembersResult,
@@ -193,7 +193,7 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
     userId: string,
     courseRef: string,
     now: Date,
-    opts?: { masterType?: AccessType | null; independentOnly?: boolean },
+    opts?: CourseGrantFilter,
   ): Promise<EntitlementAggregate | null> {
     // Acesso ao curso = matrícula específica (courseRef) OU a chave-mestra da
     // AUDIÊNCIA do curso (`all_courses` p/ adult, `all_kids_courses` p/ kids).
@@ -205,7 +205,8 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
     const ownCourse = and(
       eq(entitlements.accessType, 'course'),
       eq(entitlements.courseRef, courseRef),
-      opts?.independentOnly
+      opts?.paymentOnly ? eq(entitlements.sourceKind, 'payment') : undefined,
+      opts?.independentOnly || opts?.paymentOnly
         ? and(
             isNull(entitlements.subscriptionId),
             ne(entitlements.sourceKind, 'subscription'),
@@ -215,7 +216,7 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
         : undefined,
     )
     const coverage =
-      !opts?.independentOnly && opts?.masterType
+      !opts?.paymentOnly && !opts?.independentOnly && opts?.masterType
         ? or(ownCourse, eq(entitlements.accessType, opts.masterType))
         : ownCourse
     const [row] = await this.db

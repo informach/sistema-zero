@@ -114,8 +114,8 @@ describe('cadastro de curso', () => {
       />,
     )
     try {
-      expect((document.querySelector('#caudience') as HTMLSelectElement | null)?.value).toBe(
-        audience,
+      expect((document.querySelector('#cdistribution') as HTMLSelectElement | null)?.value).toBe(
+        audience === 'adult' ? 'familia' : 'kids',
       )
       expect(document.querySelector('#journey-slot') === null).toBe(true)
     } finally {

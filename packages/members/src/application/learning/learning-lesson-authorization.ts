@@ -9,10 +9,16 @@ import {
   AccountSessionLearningStorageContextSchema as LearningStorageContextSchema,
   type LearningStorageContext as NativeLearningStorageContext,
 } from '@sistemazero/core/learning-identity'
-import { type Course, isCourseAccessible, type LessonWithContent } from '../../domain/course/course'
+import {
+  archivedCreatorJourney,
+  type Course,
+  isCourseAccessible,
+  type LessonWithContent,
+} from '../../domain/course/course'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
 import { type CourseSession, courseServesSession } from '../../domain/course/course-distribution'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
+import { activeCoursePurchase } from '../../domain/entitlement/independent-course-access'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
@@ -90,6 +96,7 @@ export class LearningLessonAuthorization {
     const own = await this.deps.own.resolve({ actor, storage: provider }),
       context = own.context,
       window = captureLearningStorageWindow(context, this.deps.clock)
+    const fromPurchase = archivedCreatorJourney(course)
     const commercialExempt = own.role !== null && isTeamRole(own.role)
     actor.privileged =
       commercialExempt && isStaffLearningPreviewActor({ ...actor, privileged: true })
@@ -117,7 +124,7 @@ export class LearningLessonAuthorization {
           course.origin !== 'shared_journey'
         )
           throw new AccessDeniedError()
-        if (!commercialExempt) {
+        if (fromPurchase || !commercialExempt) {
           const {
             entitlement,
             course: currentCourse,
@@ -132,6 +139,11 @@ export class LearningLessonAuthorization {
           )
           if (currentCourse.id !== course.id || currentCourse.version !== course.version)
             throw new LearningIdentityUnavailableError()
+          if (
+            fromPurchase &&
+            !activeCoursePurchase(entitlement, actor.userId, new Date(window.assertCurrent()))
+          )
+            throw new AccessDeniedError()
           const source = entitlement.toSnapshot()
           grantDeadline = Math.min(
             source.expiresAt?.getTime() ?? Infinity,

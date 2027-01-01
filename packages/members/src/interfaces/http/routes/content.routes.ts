@@ -274,6 +274,7 @@ export function contentRoutes(deps: ContentRoutesDeps) {
         async ({ query, headers }) => {
           guard(headers)
           return deps.courses.list({
+            ...(query.catalog ? { catalog: query.catalog } : {}),
             q: query.q,
             status: query.status as CourseStatus | undefined,
             audience: query.audience,

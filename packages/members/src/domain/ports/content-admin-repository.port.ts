@@ -141,6 +141,7 @@ export interface AttachmentFields {
 }
 
 export interface ListCoursesAdminFilter {
+  catalog?: import('@sistemazero/core/course/distribution').CourseCatalog
   q?: string
   status?: CourseStatus
   audience?: CourseAudience

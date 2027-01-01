@@ -130,10 +130,7 @@ async function trial(request: Request) {
               .filter((c) => c.progress.completedLessons > 0)
               .map(async (c) => {
                 const marco = marcoDaSemana(c.courseSlug)
-                const detail = await shell.members.getMyCourseReadonly(
-                  c.courseSlug,
-                  parents?.includes(c) ? { parents: true } : undefined,
-                )
+                const detail = await shell.members.getMyCourseReadonly(c.courseSlug)
                 const course = detail.status === 200 ? studyCourseOf(detail.body) : null
                 if (!marco || !course?.modules.flatMap((m) => m.lessons)[marco.aula - 1]?.completed)
                   return null

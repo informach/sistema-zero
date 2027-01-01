@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Suspense } from 'react'
 import { parentDirectoryGroups } from '@/app/(app)/minha-familia/parent-directory-presentation'
 import { ComprasView } from '@/components/familia/account/compras/compras-view'
+import type { HistoricoDeCursos } from '@/components/familia/account/compras/cursos-comprados'
 import {
   ChildrenSchoolAccessAfterRead,
   SchoolIfSomethingChangesAfterRead,
@@ -54,12 +55,25 @@ export default async function PurchasesPage({
     if (!planoAtual || (planoAtual.state === 'none' && ate === undefined)) return 'unknown' as const
     return planoAtual.state
   })
-  const [familia, buyer] = await Promise.all([
+  const [familia, buyer, compras] = await Promise.all([
     criancasDaFamilia(session).catch(() => null),
     contaPropria ? readOwnCheckout().catch(() => null) : null,
+    contaPropria
+      ? shell.gateway
+          .gatewayFetchReadonly<Pick<HistoricoDeCursos, 'items'>>(
+            '/members/my-purchases/previous-courses',
+            { timeoutMs: 4000 },
+          )
+          .catch(() => null)
+      : null,
   ])
   return (
     <ComprasView
+      cursosAnteriores={
+        contaPropria && compras?.status === 200 && Array.isArray(compras.body?.items)
+          ? compras.body.items
+          : undefined
+      }
       plano={plano}
       contaPropria={contaPropria}
       lotacao={vagas?.then((v) => (v?.kind === 'pacote' ? pacoteLotado(v) : undefined))}

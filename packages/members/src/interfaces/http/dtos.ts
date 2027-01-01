@@ -1121,6 +1121,16 @@ export const CourseUpdateBody = t.Object({
 
 /** Query de `GET /members/admin/courses`. */
 export const ListCoursesQuery = t.Object({
+  catalog: t.Optional(
+    t.Union([
+      t.Literal('kids'),
+      t.Literal('familia'),
+      t.Literal('escola'),
+      t.Literal('shared_journey'),
+      t.Literal('legacy'),
+      t.Literal('all'),
+    ]),
+  ),
   q: t.Optional(t.String({ minLength: 1, maxLength: 200 })),
   status: t.Optional(COURSE_STATUS),
   audience: t.Optional(AUDIENCE),

@@ -1,4 +1,9 @@
 'use client'
+import {
+  type CourseCatalog,
+  isCourseCatalog,
+  newCourseFor,
+} from '@sistemazero/core/course/distribution'
 import { Button, buttonVariants } from '@sistemazero/ui/button'
 import { Card } from '@sistemazero/ui/card'
 import { Dialog } from '@sistemazero/ui/dialog'
@@ -38,7 +43,6 @@ import {
 } from '@/lib/latest-wins'
 import { COMMUNITY_NAMES } from '@/lib/platform'
 import { offsetForPlatform, pageForPlatform } from '@/lib/platform-pagination'
-import { courseCreationPrefill } from '@/lib/platform-transition'
 import { slugify } from '@/lib/slug'
 import { fetchSubmissionCountsSafe, submissionCountWarning } from '@/lib/submission-counts'
 import {
@@ -61,7 +65,7 @@ export function CoursesClient({
   showCoursePromotion?: boolean
 }) {
   const canWrite = currentRole === 'superadmin' || currentRole === 'admin'
-  // Seletor global: a listagem mostra só os cursos da plataforma ativa.
+  // A plataforma sugere o catálogo inicial sem limitar a busca da equipe.
   const platform = usePlatform()
 
   const [items, setItems] = useState<CourseView[]>([])
@@ -72,16 +76,19 @@ export function CoursesClient({
   const [status, setStatus] = useState('')
   /** Gravado × ao vivo ('' = todos). O BFF repassa `?modality=` ao members. */
   const [modality, setModality] = useState('')
-  /** Para crianças × para pais ('' = todos), só no Kids. O BFF repassa `?learner=`. */
-  const [learner, setLearner] = useState('')
+  const [filter, setFilter] = useState<{ platform: typeof platform; catalog: CourseCatalog }>()
+  const catalog =
+    filter?.platform === platform ? filter.catalog : platform === 'adult' ? 'familia' : 'kids'
+  function changeCatalog(raw: string) {
+    if (!isCourseCatalog(raw)) return
+    setPage({ platform, offset: 0 })
+    setFilter({ platform, catalog: raw })
+  }
   const [loading, setLoading] = useState(true)
   const [open, setOpen] = useState(false)
   const [editing, setEditing] = useState<CourseView | null>(null)
   const [cloning, setCloning] = useState<CourseView | null>(null)
   const [publishing, setPublishing] = useState<CourseView | null>(null)
-  const [publicationOperation, setPublicationOperation] = useState<'copy-adult' | 'promote-kids'>(
-    'copy-adult',
-  )
   const [prefill, setPrefill] = useState<CoursePrefill | undefined>(undefined)
   const { confirm, confirmDialog } = useConfirm()
   const loadAuthority = useRef(createForegroundPriority()).current
@@ -105,11 +112,10 @@ export function CoursesClient({
       loadAuthority,
       () => {
         const params = new URLSearchParams({ limit: String(LIMIT), offset: String(offset) })
-        params.set('audience', platform)
+        params.set('catalog', catalog)
         if (q.trim()) params.set('q', q.trim())
         if (status) params.set('status', status)
         if (modality) params.set('modality', modality)
-        if (learner && platform === 'kids') params.set('learner', learner)
         return apiGet<Paginated<CourseView>>(`/api/members/courses?${params}`)
       },
       {
@@ -123,7 +129,7 @@ export function CoursesClient({
         onSettled: () => setLoading(false),
       },
     )
-  }, [offset, q, status, modality, learner, platform, loadAuthority])
+  }, [offset, q, status, modality, catalog, loadAuthority])
 
   useEffect(() => {
     const timer = setTimeout(() => void load(), 250)
@@ -135,7 +141,15 @@ export function CoursesClient({
 
   function openCreate() {
     setEditing(null)
-    setPrefill(courseCreationPrefill(platform))
+    setPrefill(
+      newCourseFor(
+        catalog === 'all' || catalog === 'legacy' || catalog === 'shared_journey'
+          ? platform === 'adult'
+            ? 'familia'
+            : 'kids'
+          : catalog,
+      ),
+    )
     setOpen(true)
   }
   function openEdit(c: CourseView) {
@@ -185,7 +199,7 @@ export function CoursesClient({
       {confirmDialog}
       <AdminHeader
         title="Cursos"
-        description="Os cursos gravados e ao vivo da comunidade. Aqui você monta os módulos, as aulas e as partes de cada aula."
+        description="Encontre o curso, confira onde ele aparece e organize as aulas."
         action={
           <Button onClick={openCreate} disabled={!canWrite}>
             <Plus className="size-4" /> Novo curso
@@ -195,11 +209,12 @@ export function CoursesClient({
       <CursosTabs />
       {canWrite ? null : <ReadOnlyNotice />}
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="relative flex-1">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="relative min-w-0 flex-1 sm:min-w-56">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Buscar pelo título ou pelo endereço…"
+            aria-label="Buscar curso"
+            placeholder="Buscar por título, endereço ou código…"
             value={q}
             onChange={(e) => {
               setPage({ platform, offset: 0 })
@@ -237,21 +252,19 @@ export function CoursesClient({
           <option value="recorded">Só gravados</option>
           <option value="live">Só ao vivo</option>
         </Select>
-        {platform === 'kids' ? (
-          <Select
-            aria-label="Para quem"
-            value={learner}
-            onChange={(e) => {
-              setPage({ platform, offset: 0 })
-              setLearner(e.target.value)
-            }}
-            className="sm:w-44"
-          >
-            <option value="">Crianças e pais</option>
-            <option value="child">{COURSE_LEARNER_LABELS.child}</option>
-            <option value="parents">{COURSE_LEARNER_LABELS.parents}</option>
-          </Select>
-        ) : null}
+        <Select
+          aria-label="Catálogo"
+          value={catalog}
+          onChange={(e) => changeCatalog(e.target.value)}
+          className="sm:w-56"
+        >
+          <option value="all">Todos os cursos</option>
+          <option value="familia">Família</option>
+          <option value="kids">Kids</option>
+          <option value="escola">Escola</option>
+          <option value="shared_journey">Jornada anterior</option>
+          <option value="legacy">Cópias antigas</option>
+        </Select>
       </div>
 
       <Card>
@@ -270,15 +283,22 @@ export function CoursesClient({
             ) : items.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={4}>
-                  {q.trim() || status || modality || learner ? (
+                  {q.trim() || status || modality || catalog !== 'all' ? (
                     <EmptyState
                       title="Nenhum curso com esse filtro"
                       description="Tente outra busca ou tire um dos filtros."
+                      action={
+                        catalog !== 'all' ? (
+                          <Button variant="outline" onClick={() => changeCatalog('all')}>
+                            Buscar nos outros catálogos
+                          </Button>
+                        ) : undefined
+                      }
                     />
                   ) : (
                     <EmptyState
                       zappy="happy"
-                      title="Nenhum curso nesta comunidade ainda"
+                      title="Nenhum curso cadastrado ainda"
                       description="Comece criando o primeiro curso. Ele nasce como rascunho."
                       action={
                         canWrite ? (
@@ -295,13 +315,9 @@ export function CoursesClient({
               items.map((c) => (
                 <TableRow key={c.id}>
                   <TableCell>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="font-medium">{c.title}</span>
-                      {c.audience === 'kids' ? (
-                        <span className="rounded-full bg-success/15 px-2 py-0.5 text-[11px] font-medium text-success-foreground">
-                          Kids
-                        </span>
-                      ) : null}
+
                       {c.learner === 'parents' ? (
                         <span className="rounded-full bg-warning-tint px-2 py-0.5 text-[11px] font-medium text-warning">
                           {COURSE_LEARNER_LABELS.parents}
@@ -366,40 +382,30 @@ export function CoursesClient({
                       <MoreMenu
                         label="Mais ações"
                         items={[
-                          // O curso canônico escondia esta ação quando a política adulta da
-                          // Jornada já citava os canônicos; essa leitura saiu com a Jornada, e a
-                          // ação vale para todo curso Kids gravado.
-                          ...(c.audience === 'kids' && !isLiveCourse(c)
+                          ...(c.origin === 'app_specific' &&
+                          c.learner !== 'parents' &&
+                          c.destination !== 'escola'
                             ? [
                                 {
-                                  label: 'Publicar e atualizar no adulto',
-                                  icon: <Copy className="size-4" aria-hidden />,
-                                  onSelect: () => {
-                                    setPublicationOperation('copy-adult')
-                                    setPublishing(c)
-                                  },
-                                  disabled: !canWrite || c.status !== 'published',
-                                  disabledReason:
-                                    c.status !== 'published'
-                                      ? 'Publique o curso Kids antes de copiar o conteúdo'
-                                      : undefined,
-                                },
-                              ]
-                            : [
-                                {
-                                  label: `Criar cópia na ${COMMUNITY_NAMES[c.audience === 'kids' ? 'adult' : 'kids']}`,
+                                  label:
+                                    c.audience === 'kids'
+                                      ? 'Criar rascunho na Família'
+                                      : 'Criar rascunho no Kids',
                                   icon: <Copy className="size-4" aria-hidden />,
                                   onSelect: () => setCloning(c),
                                   disabled: !canWrite,
                                 },
-                              ]),
-                          ...(showCoursePromotion && c.audience === 'kids' && !isLiveCourse(c)
+                              ]
+                            : []),
+                          ...(showCoursePromotion &&
+                          c.learner !== 'parents' &&
+                          c.audience === 'kids' &&
+                          !isLiveCourse(c)
                             ? [
                                 {
                                   label: 'Promover para produção',
                                   icon: <Copy className="size-4" aria-hidden />,
                                   onSelect: () => {
-                                    setPublicationOperation('promote-kids')
                                     setPublishing(c)
                                   },
                                   disabled: !canWrite || c.status !== 'published',
@@ -454,7 +460,7 @@ export function CoursesClient({
       />
       <CoursePublicationDialog
         course={publishing}
-        operation={publicationOperation}
+        operation="promote-kids"
         onClose={() => setPublishing(null)}
         onPublished={() => {
           if (mutationScope.isCurrent(renderScope)) void load()
@@ -525,7 +531,7 @@ function CloneCourseDialog({
         live
           ? 'O curso inteiro é copiado: módulos, aulas, partes e anexos. A cópia também é ao vivo e nasce como rascunho, sem turmas. Depois de copiar, o que muda num curso não muda no outro.'
           : course?.learner === 'parents'
-            ? 'O curso inteiro é copiado: módulos, aulas, partes e anexos. Curso para pais só existe no Kids: a cópia vira um curso comum, nasce como rascunho e, depois de copiar, o que muda num curso não muda no outro.'
+            ? 'O curso inteiro é copiado: módulos, aulas, partes e anexos. Revise o conteúdo para a faixa antes de publicar. A cópia nasce em rascunho.'
             : 'O curso inteiro é copiado: módulos, aulas, partes e anexos. A cópia nasce como rascunho. Depois de copiar, o que muda num curso não muda no outro.'
       }
       footer={

@@ -1333,7 +1333,6 @@ export async function createApplication(env: Env): Promise<Application> {
       clock,
     }),
     reader: new DrizzleLearnerTrackReader(db),
-    journeyAccess: { entitlements, inventory: new DrizzleAccessRightsRepository(db) },
     bands: learnerBands.service,
   })
   // Trilhas por faixa (U4): as leituras da equipe sobre o XP e a liga por faixa.

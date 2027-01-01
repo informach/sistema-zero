@@ -6,6 +6,7 @@ import {
   MAX_WORKLOAD_HOURS,
   MIN_WORKLOAD_HOURS,
 } from '@sistemazero/core/course/certificate'
+import { COURSE_DESTINATIONS, newCourseFor } from '@sistemazero/core/course/distribution'
 import { type CourseLearner, courseLearnerOf } from '@sistemazero/core/course/learner'
 import { type CourseModality, courseModalityOf } from '@sistemazero/core/course/modality'
 import { MAX_COURSE_PRESENTER_NAME_LENGTH } from '@sistemazero/core/course/presenter'
@@ -25,21 +26,17 @@ import { useConfirm } from '@/components/admin/use-confirm'
 import { ImageUploader } from '@/components/media/image-uploader'
 import { TrailBadgeField } from '@/components/media/trail-badge-field'
 import { StudioCourseBlocksPicker } from '@/components/studio/studio-course-blocks-picker'
-import { type ApiError, apiGet, apiSend } from '@/lib/api'
+import { type ApiError, apiSend } from '@/lib/api'
 import {
   adjustedDistribution,
   COURSE_DISTRIBUTION_LABELS,
   type CourseDistributionChoice,
   courseDistributionOf,
-  distributionRefusal,
 } from '@/lib/course-distribution'
 import { courseSaveError } from '@/lib/course-errors'
 import { LIVE_MODALITY_HINT, modalityChangeWarning } from '@/lib/course-modality'
-import { COMMUNITY_NAMES } from '@/lib/platform'
 import { slugify } from '@/lib/slug'
 import {
-  COURSE_AUDIENCES,
-  COURSE_LEARNER_LABELS,
   COURSE_MODALITY_LABELS,
   COURSE_STATUSES,
   COURSE_TIER_OPTIONS,
@@ -49,6 +46,7 @@ import { CourseSaleOfferField } from './course-sale-offer-field'
 
 /** Pré-preenchimento ao criar um curso a partir de um contexto (comunidade, Oficinas, pais). */
 export interface CoursePrefill {
+  distribution?: CourseDistributionChoice
   audience?: string
   /** Oficinas ao vivo: "Criar curso ao vivo" abre o formulário já em Ao vivo. */
   modality?: CourseModality
@@ -127,7 +125,7 @@ const EMPTY: FormState = {
   studioUnlockBlocks: [],
   // Padrão DESLIGADO: a equipe marca de propósito o curso gravado que serve para turma.
   liveCohortEligible: false,
-  // Curso Kids para a criança nasce específico do Kids; a Jornada é escolhida de propósito.
+  // O catálogo de origem é escolhido ao cadastrar o rascunho.
   distribution: 'kids',
 }
 
@@ -182,7 +180,7 @@ function formFromPrefill(prefill: CoursePrefill | undefined): FormState {
         learner: prefill.learner ?? EMPTY.learner,
         modality: prefill.modality ?? EMPTY.modality,
       },
-      EMPTY.distribution === 'journey_copy' ? 'kids' : EMPTY.distribution,
+      prefill.distribution ?? 'kids',
     ),
   }
 }
@@ -232,10 +230,12 @@ export function CourseFormDialog({
   const isLive = form.modality === 'live'
   // Curso para pais (14/11/2026): feito pelo responsável, fora do Estúdio da criança.
   const isParents = isKids && form.learner === 'parents'
-  // Quem apresenta aparece para o adulto (Família): o curso adulto e o curso para pais.
+  // Cursos da Família e formações têm apresentação.
   const showsPresenter = form.audience === 'adult' || isParents
   // A origem muda só em rascunho (o Members recusa a troca num curso publicado).
-  const distributionLocked = Boolean(editing && editing.status !== 'draft')
+  const distributionLocked = Boolean(
+    editing && (editing.status !== 'draft' || editing.origin === 'shared_journey'),
+  )
   // A escolha da pessoa fica guardada; a origem efetiva volta ao padrão do público só enquanto a
   // escolha não vale (e volta a ela quando valer de novo). Travado, o curso fica como está: o
   // destino do curso específico acompanha o público pela regra do banco.
@@ -250,12 +250,7 @@ export function CourseFormDialog({
         'A criança recebe as ferramentas quando conclui todas as aulas.'
       : 'O aluno adulto recebe estes blocos ao concluir o curso. A criação livre também verifica a licença da ferramenta.'
 
-  /**
-   * Avisos PRÉ-SALVAR (informar, nunca bloquear além do que o server já bloqueia):
-   * checklist da TRANSIÇÃO p/ publicado + mudança de audiência com matrícula ativa.
-   * Zero avisos → salva direto, sem fricção.
-   */
-  async function collectSaveWarnings(): Promise<string[]> {
+  function collectSaveWarnings(): string[] {
     const warnings: string[] = []
     const modalityWarning = editing
       ? modalityChangeWarning(courseModalityOf(editing.modality), form.modality)
@@ -266,31 +261,6 @@ export function CourseFormDialog({
       if (!form.coverImageUrl.trim())
         warnings.push('O curso está sem imagem de capa: o cartão dele no catálogo fica sem arte.')
       if (!form.description.trim()) warnings.push('O curso está sem descrição.')
-    }
-    // Mudança de AUDIÊNCIA de curso publicado: avisa quando há matrícula ativa
-    // (fetch falhou → avisa sempre; limitação aceita: matrícula só por chave-mestra
-    // não casa o filtro por courseRef).
-    if (
-      editing &&
-      form.audience !== (editing.audience ?? 'adult') &&
-      editing.status === 'published'
-    ) {
-      let suffix = ''
-      try {
-        const res = await apiGet<{ total: number }>(
-          `/api/members?courseRef=${encodeURIComponent(editing.slug)}&status=active&limit=1`,
-        )
-        if (res.total === 0) return warnings // sem matrícula → troca sem fricção
-        suffix =
-          res.total === 1
-            ? ' A conta que tem matrícula continua com acesso, mas'
-            : ` As ${res.total} contas que têm matrícula continuam com acesso, mas`
-      } catch {
-        suffix = ' Quem tem matrícula continua com acesso, mas'
-      }
-      warnings.push(
-        `Trocar a comunidade leva o curso para a outra.${suffix} ele sai do catálogo de agora. Curso da Comunidade dos Criadores fica fora do acesso a "todos os cursos".`,
-      )
     }
     return warnings
   }
@@ -330,7 +300,7 @@ export function CourseFormDialog({
       return
     }
     setSaving(true)
-    const warnings = await collectSaveWarnings()
+    const warnings = collectSaveWarnings()
     if (warnings.length > 0) {
       setSaving(false)
       confirm({
@@ -385,7 +355,7 @@ export function CourseFormDialog({
         // SEMPRE enviado: o members antigo descarta o campo; o novo só recusa a TROCA de
         // modalidade de um curso que já tem turma (409 com o recado, mostrado no toast).
         modality: form.modality,
-        // SEMPRE enviado: curso para pais só existe no Kids (no adulto vai sempre `child`).
+        // O campo histórico de matrícula é independente do aplicativo escolhido.
         learner: isKids ? form.learner : 'child',
         level: form.level,
         track: form.track,
@@ -497,55 +467,50 @@ export function CourseFormDialog({
             </Select>
           </Field>
         </div>
-        <Field
-          label="Comunidade"
-          htmlFor="caudience"
-          hint="Onde o curso aparece. Curso da Comunidade dos Criadores fica fora do acesso a todos os cursos: cada criança entra pela matrícula dele."
-        >
-          <Select
-            id="caudience"
-            value={form.audience}
-            onChange={(e) =>
-              setForm((f) => ({
-                ...f,
-                audience: e.target.value,
-                // Curso para pais só existe no Kids.
-                learner: e.target.value === 'kids' ? f.learner : 'child',
-              }))
+        {form.distribution === 'journey_copy' ? (
+          <Field label="Origem do curso">
+            <p className="text-sm text-muted-foreground">
+              Cópia antiga de um curso canônico. A origem é preservada até a conferência da Jornada.
+            </p>
+          </Field>
+        ) : (
+          <Field
+            label="Onde este curso aparece?"
+            htmlFor="cdistribution"
+            hint={
+              distributionLocked
+                ? 'Este curso já saiu do rascunho. Para transferi-lo, revise antes as matrículas, as ofertas e o progresso.'
+                : 'Escolha o aplicativo de quem vai estudar. Na Família, quem estuda é o responsável.'
             }
           >
-            {COURSE_AUDIENCES.map((a) => (
-              <option key={a} value={a}>
-                {COMMUNITY_NAMES[a]}
-              </option>
-            ))}
-          </Select>
-        </Field>
-        {isKids ? (
-          <Field
-            label="Para quem"
-            htmlFor="clearner"
-            hint="Curso para pais aparece só em Cursos para pais, na área dos pais. É gravado e não dá XP."
-          >
             <Select
-              id="clearner"
-              value={form.learner}
+              id="cdistribution"
+              value={effectiveDistribution}
+              disabled={distributionLocked}
               onChange={(e) => {
-                const learner: CourseLearner = e.target.value === 'parents' ? 'parents' : 'child'
+                const choice = COURSE_DESTINATIONS.find((option) => option === e.target.value)
+                if (!choice || distributionLocked) return
                 setForm((f) => ({
                   ...f,
-                  learner,
-                  // Curso para pais é gravado e sem ferramentas do Estúdio.
-                  modality: learner === 'parents' ? 'recorded' : f.modality,
-                  studioUnlockBlocks: learner === 'parents' ? [] : f.studioUnlockBlocks,
+                  ...newCourseFor(choice),
+                  modality: choice === 'familia' ? 'recorded' : f.modality,
+                  ...(choice === 'familia'
+                    ? { liveCohortEligible: false, studioUnlockBlocks: [] }
+                    : {}),
                 }))
               }}
             >
-              <option value="child">{COURSE_LEARNER_LABELS.child}</option>
-              <option value="parents">{COURSE_LEARNER_LABELS.parents}</option>
+              {form.distribution === 'shared_journey' ? (
+                <option value="shared_journey">Jornada anterior · acessos preservados</option>
+              ) : null}
+              {COURSE_DESTINATIONS.map((choice) => (
+                <option key={choice} value={choice}>
+                  {COURSE_DISTRIBUTION_LABELS[choice]}
+                </option>
+              ))}
             </Select>
           </Field>
-        ) : null}
+        )}
         <Field
           label="Modalidade"
           htmlFor="cmodality"
@@ -559,12 +524,13 @@ export function CourseFormDialog({
             id="cmodality"
             value={form.modality}
             onChange={(e) => {
+              if (isParents || effectiveDistribution === 'shared_journey') return
               const modality: CourseModality = e.target.value === 'live' ? 'live' : 'recorded'
               setForm((f) => ({ ...f, modality }))
             }}
           >
             <option value="recorded">{COURSE_MODALITY_LABELS.recorded}</option>
-            <option value="live" disabled={isParents}>
+            <option value="live" disabled={isParents || effectiveDistribution === 'shared_journey'}>
               {COURSE_MODALITY_LABELS.live}
             </option>
           </Select>
@@ -590,50 +556,6 @@ export function CourseFormDialog({
             </label>
           </Field>
         ) : null}
-        {form.distribution === 'journey_copy' ? (
-          <Field label="Origem do curso">
-            <p className="text-sm text-muted-foreground">
-              Cópia antiga de um curso canônico, feita para os adultos. Ela sai do catálogo quando
-              os apps passam a ler o curso canônico, e a origem não muda.
-            </p>
-          </Field>
-        ) : (
-          <Field
-            label="Origem do curso"
-            htmlFor="cdistribution"
-            hint={
-              distributionLocked
-                ? 'Para mudar a origem, deixe o curso em rascunho primeiro: quem já começou em um app perderia o acesso.'
-                : effectiveDistribution !== form.distribution
-                  ? `${COURSE_DISTRIBUTION_LABELS[form.distribution]} não vale com este público, "Para quem" ou modalidade. Enquanto for assim, o curso fica como ${COURSE_DISTRIBUTION_LABELS[effectiveDistribution as CourseDistributionChoice].toLowerCase()}.`
-                  : 'O curso canônico é um só para o Kids, o Família e o Escola: a criança estuda no Kids e o adulto no Família ou no Escola, cada um com o seu progresso. O curso específico aparece só no app dele.'
-            }
-          >
-            <Select
-              id="cdistribution"
-              value={effectiveDistribution}
-              disabled={distributionLocked}
-              onChange={(e) =>
-                setForm((f) => ({
-                  ...f,
-                  distribution: e.target.value as CourseDistributionChoice,
-                }))
-              }
-            >
-              {(Object.keys(COURSE_DISTRIBUTION_LABELS) as CourseDistributionChoice[]).map(
-                (choice) => (
-                  <option
-                    key={choice}
-                    value={choice}
-                    disabled={Boolean(distributionRefusal(form, choice))}
-                  >
-                    {COURSE_DISTRIBUTION_LABELS[choice]}
-                  </option>
-                ),
-              )}
-            </Select>
-          </Field>
-        )}
         <Field
           label="Configuração das ferramentas e tipo de jogo"
           htmlFor="clevel"

@@ -1,3 +1,4 @@
+import { requirePurchaseEntry } from '@sistemazero/member-shell/server/previous-course'
 import 'server-only'
 import { CourseNextStepResponseSchema } from '@sistemazero/core/learning-identity'
 import { movedCourseFromBody } from '@sistemazero/member-shell/lib/course-view'
@@ -31,6 +32,8 @@ export async function readCursoBase(slug: string): Promise<CursoBase> {
   const course = result.body
   if (course.viewMode === 'content_preview') return { kind: 'previa', course }
   if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
+  if (course.previousEdition)
+    await requirePurchaseEntry(course, await getSession(), '/conta/compras')
   return { kind: 'curso', course, parents }
 }
 

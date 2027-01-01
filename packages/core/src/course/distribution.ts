@@ -21,7 +21,7 @@ export type CourseDestination = (typeof COURSE_DESTINATIONS)[number]
 export const COURSE_DISTRIBUTION_CHOICES = ['shared_journey', ...COURSE_DESTINATIONS] as const
 export type CourseDistributionChoice = (typeof COURSE_DISTRIBUTION_CHOICES)[number]
 
-interface CourseShape {
+export interface CourseShape {
   audience: 'kids' | 'adult'
   learner?: 'child' | 'parents'
   modality?: 'recorded' | 'live'
@@ -54,4 +54,45 @@ export function distributionChoiceRefusal(
   return course.audience === 'adult'
     ? null
     : 'Curso específico do Escola é a formação do professor, no público adulto.'
+}
+
+/** Filtro editorial. Uma origem compartilhada aparece em cada visão de aplicativo.
+ * As cópias históricas só aparecem na gestão, nunca como outra Jornada. */
+export const COURSE_CATALOGS = [...COURSE_DESTINATIONS, 'shared_journey', 'legacy', 'all'] as const
+export type CourseCatalog = (typeof COURSE_CATALOGS)[number]
+export type CoursePlacement =
+  | { origin: 'app_specific'; destination: CourseDestination }
+  | { origin: 'shared_journey'; destination: null }
+  | { origin: 'journey_copy'; destination: 'familia' }
+
+export function isCourseCatalog(raw: unknown): raw is CourseCatalog {
+  return COURSE_CATALOGS.some((c) => c === raw)
+}
+export function inCourseCatalog(course: CoursePlacement, filter: CourseCatalog): boolean {
+  switch (filter) {
+    case 'all':
+      return true
+    case 'legacy':
+      return course.origin === 'journey_copy'
+    case 'shared_journey':
+      return course.origin === 'shared_journey'
+    default:
+      return (
+        course.origin === 'shared_journey' ||
+        (course.origin === 'app_specific' && course.destination === filter)
+      )
+  }
+}
+
+/** Tradução para os campos de autoria ainda consumidos pelo comércio e pela jornada.
+ * Não aplicar sobre um curso existente ao salvar título, capa ou descrição. */
+export function newCourseFor(choice: CourseDestination) {
+  switch (choice) {
+    case 'familia':
+      return { audience: 'kids', learner: 'parents', distribution: choice } as const
+    case 'escola':
+      return { audience: 'adult', learner: 'child', distribution: choice } as const
+    case 'kids':
+      return { audience: 'kids', learner: 'child', distribution: choice } as const
+  }
 }

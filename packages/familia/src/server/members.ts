@@ -47,6 +47,11 @@ export const listParentCourses: typeof shell.members.listParentCourses = async (
 
 export const getMyCourse: typeof shell.members.getMyCourse = async (slug, options) => {
   const reply = await shell.members.getMyCourse(slug, options)
-  if (!options?.parents || reply.status !== 200 || reply.body?.viewMode !== 'study') return reply
+  if (
+    reply.status !== 200 ||
+    reply.body?.viewMode !== 'study' ||
+    !(reply.body.forParents || options?.parents)
+  )
+    return reply
   return { ...reply, body: presentFamilyCourse(reply.body) }
 }

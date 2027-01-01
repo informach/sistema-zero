@@ -51,6 +51,15 @@ export function independentEnrollment(item: EntitlementAggregate, now: Date): bo
   )
 }
 
+/** O histórico da compra pertence à conta pagadora e segue a validade da matrícula avulsa. */
+export function activeCoursePurchase(right: EntitlementAggregate, accountId: string, at: Date) {
+  return (
+    right.userId === accountId &&
+    right.toSnapshot().sourceKind === 'payment' &&
+    independentEnrollment(right, at)
+  )
+}
+
 function specificCourseAccessReason(
   courseSlug: string,
   entitlements: readonly EntitlementAggregate[],

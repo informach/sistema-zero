@@ -527,7 +527,7 @@ describe('Oficinas ao vivo: as turmas dos cursos ao vivo da plataforma', () => {
     await act(async () => button(view, 'Criar curso ao vivo').click())
     await settle()
     expect(document.querySelector<HTMLSelectElement>('#cmodality')?.value).toBe('live')
-    expect(document.querySelector<HTMLSelectElement>('#caudience')?.value).toBe('kids')
+    expect(document.querySelector<HTMLSelectElement>('#cdistribution')?.value).toBe('kids')
     // Curso ao vivo abre pela turma: sem a trava das aulas em ordem.
     expect(document.querySelector('#csequentiallock') === null).toBe(true)
     expect(document.body.textContent).toContain(

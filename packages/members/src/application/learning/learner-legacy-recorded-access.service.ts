@@ -12,7 +12,10 @@ import { archivedCreatorJourney, type Course, isCourseAccessible } from '../../d
 import { courseServesSession } from '../../domain/course/course-distribution'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
-import { independentCourseAccessReason } from '../../domain/entitlement/independent-course-access'
+import {
+  activeCoursePurchase,
+  independentCourseAccessReason,
+} from '../../domain/entitlement/independent-course-access'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
@@ -245,6 +248,8 @@ export class LearnerLegacyRecordedAccessService {
       this.deps.shadow.observeRecordedCourse(profileId, course.id, false, action)
       throw new AccessDeniedError()
     }
+    const fromPurchase = archivedCreatorJourney(course)
+    if (fromPurchase && origin.teamAccess) return denied()
     if (origin.teamAccess) {
       const catalogue = await this.deps.courses.findCourseById(course.id)
       assertCurrent()
@@ -279,10 +284,13 @@ export class LearnerLegacyRecordedAccessService {
             accountId,
             course.slug,
             new Date(assertCurrent()),
-            { masterType: archivedCreatorJourney(course) ? null : 'all_kids_courses' },
+            fromPurchase
+              ? { paymentOnly: true, masterType: null }
+              : { masterType: 'all_kids_courses' },
           )
         : null
     assertCurrent()
+    if (fromPurchase && !entitlement && !origin.allocationRequired) return denied()
     const supplemental = origin.familyLegacy && !entitlement && !!this.deps.positive
     if (origin.allocationRequired || supplemental) {
       const license = await readProfileRecordedLicense(
@@ -301,6 +309,11 @@ export class LearnerLegacyRecordedAccessService {
       )
       assertCurrent()
       // Trilhas por faixa (T7): a posição na Jornada não trava mais o curso.
+      if (
+        fromPurchase &&
+        (!license.independent || license.resource.kind !== 'course' || !accountId)
+      )
+        return denied()
       const direct = license.independent
       const latest = await this.deps.courses.findCourseById(course.id)
       assertCurrent()
@@ -323,6 +336,8 @@ export class LearnerLegacyRecordedAccessService {
       }
     }
     if (!accountId || !entitlement) return denied()
+    if (fromPurchase && !activeCoursePurchase(entitlement, accountId, new Date(assertCurrent())))
+      return denied()
     const source = entitlement.toSnapshot()
     if (
       source.userId !== accountId ||

@@ -127,3 +127,23 @@ export function courseServesSession(
     )
   return !adult && session.app === 'kids'
 }
+
+/** O parâmetro histórico é um filtro, nunca uma licença. Na Família o endereço
+ * resolve os dois cadastros na própria leitura, inclusive na prévia da equipe. */
+export function courseMatchesRead(
+  course: Parameters<typeof courseServesSession>[0],
+  audience: 'kids' | 'adult' | undefined,
+  session?: CourseSession,
+): boolean {
+  if (session?.app === 'familia') {
+    if (session.subjectKind !== 'adult_account') return false
+    if (
+      course.origin
+        ? !courseServesSession(course, session)
+        : legacyCourseDestination(course) !== 'familia'
+    )
+      return false
+    if (audience === 'adult' && course.learner === 'parents') return true
+  }
+  return !audience || courseMatchesAudience(course, audience)
+}

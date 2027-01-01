@@ -40,10 +40,14 @@ export interface SubscriptionStatusUpdateResult {
   userIds: string[]
 }
 
-/**
- * Persistência da matrícula. `save` é uma inserção idempotente (ON CONFLICT DO
- * NOTHING na `idempotencyKey`); `update` usa concorrência otimista (`version`).
- */
+export interface CourseGrantFilter {
+  masterType?: AccessType | null
+  /** Uma matrícula específica, sem assinatura, pode manter um curso arquivado. */
+  independentOnly?: boolean
+  /** Material da antiga Jornada exige a compra avulsa do título. */
+  paymentOnly?: boolean
+}
+/** Persistência da matrícula. A criação é idempotente e a atualização compara versões. */
 export interface EntitlementRepository {
   findByIdempotencyKey(idempotencyKey: string): Promise<EntitlementAggregate | null>
   /** Por id (admin: gerenciar uma matrícula específica). `null` se não existe. */
@@ -68,7 +72,7 @@ export interface EntitlementRepository {
     userId: string,
     courseRef: string,
     now: Date,
-    opts?: { masterType?: AccessType | null; independentOnly?: boolean },
+    opts?: CourseGrantFilter,
   ): Promise<EntitlementAggregate | null>
   /** Todas as matrículas ATIVAS do aluno (qualquer tipo). */
   listActiveByUser(userId: string, now: Date): Promise<EntitlementAggregate[]>

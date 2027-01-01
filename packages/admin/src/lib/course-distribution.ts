@@ -9,18 +9,18 @@ export type { CourseDistributionChoice }
 
 /** Os nomes da origem do curso no cadastro e na lista (o canônico vale no Kids, no Família e no Escola). */
 export const COURSE_DISTRIBUTION_LABELS: Record<CourseDistributionChoice, string> = {
-  shared_journey: 'Curso canônico (Kids, Família e Escola)',
+  shared_journey: 'Jornada anterior · acessos preservados',
   kids: 'Curso específico do Kids',
-  familia: 'Curso específico do Família',
-  escola: 'Curso específico do Escola',
+  familia: 'Família · responsáveis',
+  escola: 'Escola · formação',
 }
 /** O selo curto da lista de cursos. */
 export const COURSE_DISTRIBUTION_BADGES: Record<CourseDistributionChoice | 'journey_copy', string> =
   {
-    shared_journey: 'Canônico',
+    shared_journey: 'Jornada anterior',
     kids: 'Só no Kids',
-    familia: 'Só no Família',
-    escola: 'Só no Escola',
+    familia: 'Família',
+    escola: 'Escola',
     journey_copy: 'Cópia antiga da Jornada',
   }
 

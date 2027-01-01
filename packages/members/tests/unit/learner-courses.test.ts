@@ -511,3 +511,49 @@ test('o pacote do adulto lista o catálogo do Família sem liberar a formação 
   expect(view.courses.map((item) => item.courseId)).toEqual([f.courses[0]!.id])
   expect(f.factsContext()).toMatchObject({ kind: 'adult_account', accountId })
 })
+
+test('a Jornada comprada sai de Meus cursos e da continuação, até para a conta com progresso', async () => {
+  const f = setup()
+  for (const row of f.courses) {
+    row.status = 'archived'
+    row.metadata = { archivedJourneyTrackId: '2026' }
+    row.origin = 'shared_journey'
+    row.destination = null
+  }
+  expect(await f.service.list(f.request, 'kids')).toEqual({ viewMode: 'study', courses: [] })
+  await expect(f.service.previousPurchases(f.request)).rejects.toThrow()
+})
+test('somente o pagador na Família pode montar os itens do histórico', async () => {
+  const f = setup()
+  for (const row of f.courses) {
+    row.status = 'archived'
+    row.metadata = { archivedJourneyTrackId: '2026' }
+    row.origin = 'shared_journey'
+    row.destination = null
+  }
+  const req: LearningCourseRequest = {
+    actor: {
+      userId: f.owner,
+      accountId: f.owner,
+      regularSessionId: f.sessionId,
+      sessionExpiresAt: new Date(f.base + 360000).toISOString(),
+      privileged: false,
+      session: { app: 'familia', subjectKind: 'adult_account', schoolStaff: false },
+    },
+    storage: { resolve: async () => ({ kind: 'adult_account', accountId: f.owner }) },
+  }
+  const result = await f.service.previousPurchases(req)
+  expect(result.items.map((x) => x.slug).sort()).toEqual(f.courses.map((x) => x.slug).sort())
+  expect(f.state.factsCalls).toBe(0)
+  expect(f.state.entitlementCalls).toEqual([f.owner])
+  await expect(
+    f.service.previousPurchases({
+      ...req,
+      actor: {
+        ...req.actor,
+        session: { app: 'kids', subjectKind: 'adult_account', schoolStaff: false },
+      },
+    }),
+  ).rejects.toThrow()
+  expect(f.state.entitlementCalls).toEqual([f.owner])
+})

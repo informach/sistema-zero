@@ -225,6 +225,10 @@ export class CourseAdminService {
       ? distributionChoiceRefusal(normalized, normalized.distribution)
       : null
     if (refusal) throw new InvalidContentCommandError(refusal)
+    if (normalized.distribution === 'shared_journey')
+      throw new InvalidContentCommandError(
+        'Escolha Kids, Família ou Escola. A Jornada anterior só preserva acessos existentes.',
+      )
     return toCourseView(await this.content.createCourse(normalized))
   }
 
@@ -299,6 +303,15 @@ export class CourseAdminService {
       distribution !== undefined && distribution !== currentChoice && !followsAudience
         ? distribution
         : undefined
+    if (
+      distributionChange === 'shared_journey' ||
+      (distributionChange && existing.origin === 'shared_journey')
+    )
+      throw new InvalidContentCommandError('A Jornada anterior só preserva acessos existentes.')
+    if (existing.status !== 'draft' && audience !== undefined && audience !== existing.audience)
+      throw new InvalidContentCommandError(
+        'Para mudar o aplicativo, revise os acessos do curso antes da transferência.',
+      )
     if (distributionChange) {
       if (existing.origin === 'journey_copy')
         throw new InvalidContentCommandError(

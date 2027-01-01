@@ -466,6 +466,8 @@ export interface CourseRatingView {
 
 /** `GET /members/courses/:slug` — detalhe com módulos/aulas (outline). */
 export interface CourseDetailView {
+  previousEdition?: true
+  purchaseEntry?: string
   courseTools?: import('@sistemazero/core/course-tools').CourseToolView | null
   ratingState?: 'known' | 'classification_pending'
   accessReason?:
@@ -547,7 +549,9 @@ export interface CourseContentPreviewView {
     lessons: Omit<LessonOutlineView, 'completed' | 'locked'>[]
   })[]
 }
-export type NativeCourseDetailView = StudyCourseDetailView | CourseContentPreviewView
+export type NativeCourseDetailView = (StudyCourseDetailView | CourseContentPreviewView) & {
+  forParents?: true
+}
 export interface CourseCollectionPreviewEntry {
   courseId: string
   courseSlug: string

@@ -1,5 +1,6 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseAudience } from '../../domain/course/course'
+import { archivedCreatorJourney } from '../../domain/course/course'
 import { type CourseSession, courseServesSession } from '../../domain/course/course-distribution'
 import {
   independentCourseAccessReason,
@@ -93,6 +94,7 @@ export class ListCatalogService {
         const archived = await this.courses.findAccessibleCoursesBySlugs(slugs, learner)
         for (const course of archived) {
           if (
+            archivedCreatorJourney(course) ||
             course.status !== 'archived' ||
             course.destination !== 'familia' ||
             course.audience !== audience ||

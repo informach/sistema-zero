@@ -1,3 +1,4 @@
+import { isCourseCatalog } from '@sistemazero/core/course/distribution'
 import { learnerFilterParam, modalityFilterParam } from '@/lib/course-modality'
 import { parseLimit, parseOffset } from '@/lib/list-params'
 import { forwardUpstream } from '@/server/forward'
@@ -5,8 +6,15 @@ import { createCourse, listCourses } from '@/server/members'
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url)
+  const catalog = searchParams.get('catalog')
+  if (catalog !== null && !isCourseCatalog(catalog))
+    return Response.json(
+      { error: { code: 'INVALID_CATALOG', message: 'Escolha um catálogo válido.' } },
+      { status: 400 },
+    )
   const audienceParam = searchParams.get('audience')
   const { status, body } = await listCourses({
+    ...(catalog ? { catalog } : {}),
     q: searchParams.get('q') ?? undefined,
     status: searchParams.get('status') ?? undefined,
     // Seletor global de plataforma: repassa só valores válidos (lixo → sem filtro).

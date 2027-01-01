@@ -11,10 +11,16 @@ import {
   type AccountSessionLearningStorageContext as LearningStorageContext,
   AccountSessionLearningStorageContextSchema as LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
-import { type Course, type CourseAudience, isCourseAccessible } from '../../domain/course/course'
+import {
+  archivedCreatorJourney,
+  type Course,
+  type CourseAudience,
+  isCourseAccessible,
+} from '../../domain/course/course'
 import { CourseNotFoundError } from '../../domain/course/course.errors'
-import { courseMatchesAudience, courseServesSession } from '../../domain/course/course-distribution'
+import { courseMatchesRead, courseServesSession } from '../../domain/course/course-distribution'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
+import { activeCoursePurchase } from '../../domain/entitlement/independent-course-access'
 import {
   type LearningCoursePeriod,
   learningCoursePeriod,
@@ -108,7 +114,7 @@ export class LearningCourseAuthorization {
     if (
       !course ||
       !isCourseAccessible(course.status) ||
-      (audience && !courseMatchesAudience(course, audience))
+      !courseMatchesRead(course, audience, actor.session)
     )
       throw new CourseNotFoundError()
     assertCurrent()
@@ -192,7 +198,7 @@ export class LearningCourseAuthorization {
         course.origin !== 'shared_journey'
       )
         throw new AccessDeniedError()
-      if (own.role && isTeamRole(own.role)) {
+      if (!archivedCreatorJourney(course) && own.role && isTeamRole(own.role)) {
         access = { accessType: 'course', expiresAt: null }
         period = null
         accessReason = 'staff'
@@ -209,6 +215,8 @@ export class LearningCourseAuthorization {
         if (legacy.course.id !== course.id || legacy.course.version !== course.version)
           throw new LearningIdentityUnavailableError()
         if (
+          (archivedCreatorJourney(course) &&
+            !activeCoursePurchase(legacy.entitlement, actor.userId, new Date(assertCurrent()))) ||
           state.userId !== actor.userId ||
           state.status !== 'active' ||
           state.revokedAt ||

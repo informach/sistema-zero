@@ -253,9 +253,10 @@ test('a Jornada arquivada recusa a chave geral por link e preserva o id da compr
         _user: string,
         slug: string,
         _date: Date,
-        opts: { masterType?: string | null },
+        opts: { masterType?: string | null; paymentOnly?: boolean },
       ) => {
         expect(opts.masterType).toBeNull()
+        expect(opts.paymentOnly).toBe(true)
         return purchased && slug === copy.slug ? right : null
       },
       listActiveByUser: async () => [right],
@@ -276,7 +277,7 @@ test('a Jornada arquivada recusa a chave geral por link e preserva o id da compr
   expect((await open(copy.slug)).course.id).toBe(copy.id)
 })
 
-test('Família mostra o arquivo só com matrícula específica vigente, sem link de venda', async () => {
+test('até a conta com compra vigente vê o arquivo fora da vitrine da Família', async () => {
   const old: Course = {
     ...canonical,
     ...copy,
@@ -318,14 +319,7 @@ test('Família mostra o arquivo só com matrícula específica vigente, sem link
   const read = () => list.execute(accountId, false, 'adult', accountId, 'child', familyAdult)
   expect(await read()).toEqual([])
   active = [master, paid]
-  const rows = await read()
-  expect(rows).toHaveLength(1)
-  expect(rows[0]).toMatchObject({
-    courseId: old.id,
-    hasAccess: true,
-    salesOfferRef: null,
-    salesPageUrl: null,
-  })
+  expect(await read()).toEqual([])
   for (const blocked of [
     { expiresAt: now },
     { status: 'revoked' as const, revokedAt: now },

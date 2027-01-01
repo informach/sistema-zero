@@ -10,6 +10,7 @@ import {
 import { courseServesSession } from '../../domain/course/course-distribution'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import {
+  activeCoursePurchase,
   independentCourseAccessReason,
   independentEnrollment,
   parentsCourseAccessReason,
@@ -40,6 +41,7 @@ import {
 import type { LearnerLegacyRecordedAccessService } from './learner-legacy-recorded-access.service'
 import type { LearningCourseRequest } from './learning-course-authorization'
 import type { LearningOwnIdentityService } from './learning-own-identity.service'
+import { previousCourseItems } from './previous-purchases'
 import { isStaffLearningPreviewActor } from './staff-learning-preview'
 
 export interface CourseCollectionPreviewEntry {
@@ -82,6 +84,35 @@ export class LearnerCoursesService {
       clock: () => Date
     },
   ) {}
+  /** Somente a conta pagadora na Família. Vínculos do perfil são verificados novamente ao abrir. */
+  async previousPurchases(request: LearningCourseRequest) {
+    const own = await this.deps.own.resolve(request)
+    if (
+      own.context.kind !== 'adult_account' ||
+      own.sessionKind !== 'regular' ||
+      !familyAdultSession(request.actor.session) ||
+      own.context.accountId !== request.actor.userId ||
+      request.actor.accountId !== request.actor.userId
+    )
+      throw new AccessDeniedError()
+
+    const account = own.context.accountId
+    const active = await this.deps.entitlements.listActiveByUser(
+      account,
+      new Date(own.assertCurrent()),
+    )
+    const at = new Date(own.assertCurrent())
+    const slugs = new Set<string>()
+    for (const grant of active) {
+      if (grant.courseRef && activeCoursePurchase(grant, account, at)) slugs.add(grant.courseRef)
+    }
+    if (!slugs.size) return { items: [] }
+    const courses = await this.deps.courses.findAccessibleCoursesBySlugs([...slugs])
+    const items = await previousCourseItems(account, active, courses, new Date(own.assertCurrent()))
+    const now = own.assertCurrent()
+    return { items: items.filter((row) => !row.expiresAt || Date.parse(row.expiresAt) > now) }
+  }
+
   async list(
     request: LearningCourseRequest,
     audience: CourseAudience = 'adult',
@@ -151,13 +182,9 @@ export class LearnerCoursesService {
       entitlementFor = (course: Course) =>
         ownArchived && course.status === 'archived' && course.destination === 'familia'
           ? (ownArchived.get(course.slug) ?? null)
-          : archivedCreatorJourney(course)
-            ? sharedForAdult(course)
-              ? null
-              : (selection.bySlug.get(course.slug) ?? null)
-            : sharedForAdult(course)
-              ? adultSharedJourneyEntitlement(course.slug, active, reading)
-              : selection.forCourse(course.slug)
+          : sharedForAdult(course)
+            ? adultSharedJourneyEntitlement(course.slug, active, reading)
+            : selection.forCourse(course.slug)
     const family =
       (parents || (adultReader && familyAdultSession(request.actor.session))) &&
       ownAccountId &&
@@ -221,6 +248,7 @@ export class LearnerCoursesService {
     assertCurrent()
     const courses = candidates.filter(
         (course) =>
+          !archivedCreatorJourney(course) &&
           course.modality === 'recorded' &&
           (!adultReader ||
             request.actor.session?.app !== 'familia' ||
@@ -230,9 +258,6 @@ export class LearnerCoursesService {
             course.status !== 'archived' ||
             course.destination !== 'familia' ||
             ownArchived.has(course.slug)) &&
-          (!archivedCreatorJourney(course) ||
-            entitlementFor(course) ||
-            profileLicense?.(course)?.directCourse) &&
           (!recorded?.supplemental || !isParentsCourse(course)) &&
           (!profileLicense ||
             (recorded?.supplemental && entitlementFor(course)) ||

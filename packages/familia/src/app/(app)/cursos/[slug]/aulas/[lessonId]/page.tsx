@@ -1,5 +1,6 @@
 import { LessonContentPreview } from '@sistemazero/member-shell/components/lesson-content-preview'
 import { movedCourseFromBody } from '@sistemazero/member-shell/lib/course-view'
+import { requirePurchaseEntry } from '@sistemazero/member-shell/server/previous-course'
 import { ArrowRight, Lock } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
@@ -77,6 +78,8 @@ export default async function LessonPage({
     )
   if (courseRes.status !== 200 || !courseRes.body) throw new Error('Falha ao carregar o curso')
   const course = courseRes.body
+  if (course.viewMode === 'study' && course.previousEdition)
+    await requirePurchaseEntry(course, session, '/conta/compras')
 
   // Aula travada pela trava sequencial (members → 423): recado gentil, não erro.
   if (lessonRes.status === 423)

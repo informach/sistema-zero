@@ -2,6 +2,7 @@ import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { LessonContentPreview } from '@sistemazero/member-shell/components/lesson-content-preview'
 import { cenaVivaModeForBand } from '@sistemazero/member-shell/lib/cena-viva-band'
 import { learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-tools'
+import { requirePurchaseEntry } from '@sistemazero/member-shell/server/previous-course'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { notFound } from 'next/navigation'
 import { AulaTrancada } from '@/components/kids/aula/trancada'
@@ -12,6 +13,7 @@ import { rankingShownFor } from '@/lib/gamification-label'
 import { studioRecordedSpeechAllowed } from '@/lib/recorded-speech'
 import type { LessonOutlineView } from '@/lib/types'
 import { computeAgeFromBirthDate } from '@/lib/user-display'
+import { familiaHref } from '@/server/familia-url'
 import {
   getAvatarReadonly,
   getGamificationReadonly,
@@ -40,6 +42,12 @@ export default async function LessonPage({
   if (courseRes.status === 404 || courseRes.status === 403) notFound()
   if (courseRes.status !== 200 || !courseRes.body) throw new Error('Falha ao carregar o curso')
   const course = courseRes.body
+  if (course.viewMode === 'study' && course.previousEdition)
+    await requirePurchaseEntry(
+      course,
+      session,
+      familiaHref('/conta/compras') ?? '/pais/conta/planos',
+    )
 
   // Aula travada pela trava sequencial (members → 423): recado kids, não erro.
   if (lessonRes.status === 423) {

@@ -286,42 +286,6 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
       : this.tracks(requested, viewer)
   }
 
-  async archivedJourney(
-    audience: BandTrackAudience,
-    trackId?: string,
-  ): Promise<PublishedBandTrack[]> {
-    // A cópia adulta mantém seu próprio id, matrícula, aulas e progresso. Só a posição vem do original.
-    const rows = await this.db.execute<ItemRow & { name: string; area_slug: string | null }>(sql`
-      select t.id as track_id, t.name, t.area_slug, 'course' as kind, c.id,
-        c.origin, c.destination, c.audience::text as audience, c.learner, c.slug, c.title,
-        c.subtitle, c.cover_image_url, c.trail_badge, c.presenter_name, c.age_band,
-        false as challenge, null as library_id, null as revision_id
-      from members.editorial_tracks t
-      join members.editorial_track_items i on i.track_id=t.id and i.kind='course'
-      join members.courses c on c.metadata ->> 'archivedJourneyTrackId' = t.id::text
-        and case when t.audience='kids' then c.id=i.course_id
-          else c.metadata -> 'contentMirror' ->> 'sourceCourseId'=i.course_id::text end
-      where t.archived_at is not null and t.age_band is null and t.status='published'
-        and t.audience=${audience} and c.audience::text=t.audience::text
-        and c.status='archived' and c.modality='recorded' and c.learner='child'
-        ${trackId ? sql`and t.id=${trackId}::uuid` : sql``}
-      order by i.position`)
-    const first = rows[0]
-    if (!first) return []
-    return [
-      {
-        id: first.track_id,
-        name: first.name,
-        areaSlug: first.area_slug,
-        ageBand: null,
-        nextTrackId: null,
-        objective: 'Continue os cursos que ainda estão disponíveis para você.',
-        goals: [],
-        items: [...rows].filter((row) => row.track_id === first.track_id).map(item),
-      },
-    ]
-  }
-
   async allAgesCourses(audience: BandTrackAudience): Promise<OpenableTrackItem[]> {
     const rows = await this.db.execute<ItemRow>(sql`
       select null as track_id, 'course' as kind, c.id, c.origin, c.destination,

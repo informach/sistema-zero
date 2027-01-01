@@ -180,22 +180,19 @@ export class CheckAccessService {
     // `all_kids_courses` só `kids`. A do outro tipo não entra no OR.
     const archivedFamily =
       course.status === 'archived' && (parentsCourse || course.destination === 'familia')
+    const previousEdition = archivedCreatorJourney(course)
+    const needsEnrollment = archivedFamily || previousEdition
     const entitlement = await this.entitlements.findActiveForCourse(
       userId,
       course.slug,
       this.clock(),
-      {
-        independentOnly: archivedFamily,
-        masterType:
-          archivedFamily || archivedCreatorJourney(course)
-            ? null
-            : course.audience === 'adult'
-              ? 'all_courses'
-              : 'all_kids_courses',
-      },
+      previousEdition
+        ? { paymentOnly: true, masterType: null }
+        : archivedFamily
+          ? { independentOnly: true, masterType: null }
+          : { masterType: course.audience === 'adult' ? 'all_courses' : 'all_kids_courses' },
     )
-    if ((archivedFamily || archivedCreatorJourney(course)) && !entitlement)
-      throw new AccessDeniedError()
+    if (needsEnrollment && !entitlement) throw new AccessDeniedError()
     if (
       !entitlement &&
       course.status === 'published' &&

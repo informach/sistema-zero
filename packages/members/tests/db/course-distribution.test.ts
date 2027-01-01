@@ -98,7 +98,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Distribuição dos cursos (Jornada ú
     expect(await distribution(id)).toEqual({ origin: 'app_specific', destination: 'escola' })
   })
 
-  test('o preenchimento marca a Jornada compartilhada e a cópia provada', async () => {
+  test('o currículo e o seed não compartilham novos cursos, a equivalência provada continua válida', async () => {
     const { sql } = database.connection
     const cited = await legacyCourse('kids')
     const canonical = await legacyCourse('kids')
@@ -123,7 +123,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Distribuição dos cursos (Jornada ú
     // A regra única do banco (0250), a mesma da publicação da Jornada e da equivalência.
     await sql`select members.sync_course_distribution()`
 
-    expect(await distribution(cited)).toEqual({ origin: 'shared_journey', destination: null })
+    expect(await distribution(cited)).toEqual({ origin: 'app_specific', destination: 'kids' })
     expect(await distribution(canonical)).toEqual({ origin: 'shared_journey', destination: null })
     expect(await distribution(copy)).toEqual({ origin: 'journey_copy', destination: 'familia' })
     // A compra da cópia vale no canônico (J4c): a consulta das cópias pela equivalência.
@@ -133,8 +133,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('Distribuição dos cursos (Jornada ú
     // Sem prova, a cópia continua específica do Família; curso para pais nunca é da Jornada.
     expect(await distribution(unproven)).toEqual({ origin: 'app_specific', destination: 'familia' })
     expect(await distribution(parents)).toEqual({ origin: 'app_specific', destination: 'familia' })
-    // O curso do seed é da Jornada, como o seed o grava; o clone dele nasce específico.
-    expect(await distribution(seeded)).toEqual({ origin: 'shared_journey', destination: null })
+    // Nem o seed nem o seu clone concedem acesso em outro aplicativo.
+    expect(await distribution(seeded)).toEqual({ origin: 'app_specific', destination: 'kids' })
     expect(await distribution(cloned)).toEqual({ origin: 'app_specific', destination: 'kids' })
   })
 
