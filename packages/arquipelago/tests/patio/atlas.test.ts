@@ -11,7 +11,8 @@ test('o atlas preserva os destinos e leva à frente do arco sem saltar a primeir
   }
   expect(sites[0]).toHaveLength(16)
   expect(atlas.locais[1]).toBe(sites[1]!)
-  expect(atlas.locais[0]).toHaveLength(17)
+  expect(atlas.locais[0]).toHaveLength(18)
+  expect(atlas.locais[0]![17]?.[0]).toBe('Recanto do Mirante')
   expect(sites[0]![7]!.slice(1, 3)).toEqual([...ramais[0].pontos[0]])
   const [x, z] = patio.origemGlobalXZMetros
   const arcoX = x + patio.entrada[0] * patio.unidadeMetros

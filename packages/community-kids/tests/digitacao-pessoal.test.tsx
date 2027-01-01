@@ -16,6 +16,7 @@ import {
   totalDeVisitas,
 } from '../../member-shell/src/components/simulador/pessoal/digitacao/licoes'
 import { DigitacaoPessoal } from '../../member-shell/src/components/simulador/pessoal/digitacao/programa'
+import { blocosDeReferencia } from '../../member-shell/src/components/simulador/pessoal/digitacao/ritmo'
 
 afterEach(() => {
   cleanup()
@@ -33,6 +34,15 @@ test('cada faixa tem doze grupos de cinco lições e todos os alvos servem ao te
       }
     }
   }
+})
+
+test('as amostras usadas para comparar o ritmo cabem no teclado de cada faixa', () => {
+  for (const faixa of AGE_BANDS)
+    for (const conjunto of [blocosDeReferencia(faixa, 0), blocosDeReferencia(faixa, 1)]) {
+      expect(conjunto.join('').length).toBeGreaterThanOrEqual(30)
+      for (const texto of conjunto)
+        expect(cabeNoTecladoDaFaixa(faixa, texto), `${faixa}: ${texto}`).toBe(true)
+    }
 })
 
 const medida: Medida = {
@@ -152,4 +162,28 @@ test('Evolução mostra a rodada mais recente de cada forma de digitar', async (
   const tecladoNaTela = screen.getByRole('heading', { name: /^Teclas na tela$/ })
   expect(within(tecladoFisico.closest('section')!).getByText('10 de 10')).toBeTruthy()
   expect(within(tecladoNaTela.closest('section')!).getByText('9 de 10')).toBeTruthy()
+})
+
+test('a evolução do Inventor mantém a primeira prática da Faísca', async () => {
+  const perfil = 'teste-migracao'
+  const dia = '2021-05-04'
+  localStorage.setItem(
+    `sz:meu-computador:1:faisca:${perfil}:digitacao:2`,
+    JSON.stringify(concluir(vazio, { medida, id: 'faísca:0', dia, visita: 0 })),
+  )
+  render(
+    <DigitacaoPessoal
+      janela={{ programa: { id: 'Digitação', nome: 'Digitação', cor: 'azul', icone: Keyboard } }}
+      faixa="inventor"
+      n={3}
+      perfil={perfil}
+      chave={`sz:meu-computador:1:inventor:${perfil}`}
+      ativo
+    />,
+  )
+  await screen.findByRole('button', { name: 'Começar treino' })
+  fireEvent.click(screen.getByRole('tab', { name: 'Evolução' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Desde o começo' }))
+  expect(screen.getByText(/04\/05\/2021 na faixa Faísca/)).toBeTruthy()
+  expect(screen.getByText(/1 dia de prática · 1 lição concluída/)).toBeTruthy()
 })

@@ -12,6 +12,7 @@ import { ILHA_IDS } from './ilhas'
 import { ehLumiDeLuz, temOLumi } from './lumis-de-luz'
 import { MOVEIS_NA_CASA_MAXIMO, MovelNaObraSchema } from './moveis'
 import { GELADEIRA_GUARDA, OBJETOS_DA_CASA } from './objetos'
+import { RecantoSchema } from './recanto'
 import { contarCartoes, LIMITES_DA_ROTINA, RotinaSchema } from './rotinas'
 
 /**
@@ -617,6 +618,7 @@ const segundoMapa = z.strictObject({
 })
 export const AventuraDasIlhasSchema = z.strictObject({
   correspondencia: CorrespondenciaSchema.optional(),
+  recanto: RecantoSchema.optional(),
   phase: marcaDaIlha(6),
   houses: z.tuple([casaDaIlha, casaDaIlha]),
   mapa: segundoMapa.optional(),

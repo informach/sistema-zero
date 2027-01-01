@@ -8,7 +8,7 @@ import type { propostas } from '../faixas'
 import type { teclado } from '../fisica/comandos'
 import type { criarMovimento } from '../fisica/locomocao'
 import type { historia } from '../historia'
-import { destino } from '../ilhas/geografia'
+import { atlasBase, destino } from '../ilhas/geografia'
 import { mostrarDialogo } from '../interface/dialogos'
 import { desenharAtlas } from '../interface/mapa'
 import { atualizarPainel } from '../interface/painel'
@@ -31,6 +31,7 @@ import type { restaurarProgresso } from './progresso'
 
 interface Dependencias {
   nico: ReturnType<typeof import('../missoes/correspondencia/sessao').correspondencia>
+  recanto: ReturnType<typeof import('../recanto/sessao').prepararRecanto>
   orientar(p?: C.Ponto): void
   medir: ReturnType<typeof import('../interface/medidores').criarMedidores>
   controles: ReturnType<typeof import('../interface/aparelho').criarControles>
@@ -77,6 +78,7 @@ interface Dependencias {
 }
 export function prepararPaineis({
   nico,
+  recanto,
   orientar,
   controles,
   medir,
@@ -171,6 +173,7 @@ export function prepararPaineis({
       roteiro,
       faixa,
       oficinaNico: nico.local(b),
+      recantoLocal: recanto.local(b),
       painelLocal: lugaresDaIlha.visitaParque.painelLocal,
       destinos,
       buildings,
@@ -179,7 +182,14 @@ export function prepararPaineis({
   }
   function modal(id: string, foco?: string | null, indice?: number) {
     mostrarDialogo({
-      oficinaNico: id === 'correspondencia' ? nico.menu(b) : undefined,
+      atividadeLocal:
+        id === 'recanto'
+          ? recanto.painel(b)
+          : id === 'diarioRecanto'
+            ? recanto.diario()
+            : id === 'correspondencia'
+              ? nico.menu(b)
+              : undefined,
       guia: guia.modelo(),
       preferencia: controles.preferencia,
       livre: livre() && !rotina.uso,
@@ -236,7 +246,7 @@ export function prepararPaineis({
   function drawMap() {
     return desenharAtlas({
       guia: guia.modelo(),
-      atlas: perfil.patio?.atlas,
+      atlas: perfil.patio?.atlas ?? atlasBase,
       $,
       activeMap: comandos.activeMap,
       geo,

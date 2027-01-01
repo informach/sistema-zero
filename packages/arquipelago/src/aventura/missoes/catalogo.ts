@@ -1,4 +1,9 @@
 import { oficinasDoNico } from '@sistemazero/arquipelago-contracts/correspondencia'
+import {
+  concluiuRecanto,
+  luzesCorretas,
+  tarefaDoRecanto,
+} from '@sistemazero/arquipelago-contracts/recanto'
 import type { Estado, Faixa } from '../contratos'
 import { propostas } from '../faixas'
 import { sites } from '../ilhas/geografia'
@@ -12,6 +17,7 @@ import {
   ponteAberta,
   tarefa,
 } from '../jornada'
+import { encontro, nomeDoRecanto, pontoDoRecanto, vistasDoRecanto } from '../recanto/planta'
 import { lugares, proximo, type Sinais } from '../sinais'
 import { oficinas as correio } from './correspondencia/locais'
 
@@ -48,6 +54,7 @@ export type Dados = {
     Estado,
     | 'phase'
     | 'correspondencia'
+    | 'recanto'
     | 'dirs'
     | 'mode'
     | 'signal'
@@ -95,6 +102,7 @@ export const regioesPaginas = [
   [1, 3],
 ] as const
 export function nomeLocal(o: Objetivo) {
+  if (o.ilha === 0 && o.ponto === pontoDoRecanto) return nomeDoRecanto
   return o.ponto === 16 ? 'Pátio do Sol' : (sites[o.ilha]?.[o.ponto]?.[0] ?? 'Diário')
 }
 export function capi({ g, faixa }: Dados): Objetivo {
@@ -417,6 +425,34 @@ export function catalogo(d: Dados) {
       acao: 'oficinaNico:' + id,
     })
   }
+  const tarefa = tarefaDoRecanto[d.faixa]
+  const iluminacao = g.recanto?.rascunho?.faixa === d.faixa ? g.recanto.rascunho : undefined
+  const finalizado = iluminacao ? concluiuRecanto(iluminacao) : false
+  const lado =
+    iluminacao && luzesCorretas(iluminacao)
+      ? tarefa.vistas.find((v) => !iluminacao.vistas.includes(v))
+      : undefined
+  lista.push({
+    id: 'luzesMirante',
+    grupo: 'Trilhas da Faísca',
+    titulo: 'Luzes do Mirante',
+    icone: 'lightbulb',
+    ilha: 0,
+    ponto: pontoDoRecanto,
+    texto: finalizado
+      ? 'Volte à Lia para registrar no Diário.'
+      : iluminacao
+        ? lado
+          ? 'Confira deste lado da estrada.'
+          : tarefa.pedido
+        : g.recanto?.entrega
+          ? 'A sinalização está no Diário.'
+          : 'Encontre a Lia junto à mesa coberta.',
+    dica: tarefa.pista,
+    estado: finalizado ? 2 : iluminacao ? 1 : g.recanto?.entrega ? 3 : 0,
+    alvo: lado ? vistasDoRecanto[lado] : encontro,
+    repetir: true,
+  })
   for (const o of lista) if (o.ilha && !ponteAberta(g)) o.bloqueio = 'Abra a ponte com a Capi.'
   return lista
 }

@@ -5,6 +5,8 @@ export const extensoes = {
     'perfil',
     'missoes',
     'oficinaNico',
+    'recanto',
+    'diarioRecanto',
     'correspondenciaDiario',
     'objetivo',
     'detalhar',
