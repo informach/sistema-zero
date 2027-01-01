@@ -19,7 +19,7 @@ function teclas(texto: string) {
     '\u0302': '^',
     '\u0300': '`',
   }
-  const shift: Record<string, string> = { '^': '~', '`': '´', ':': ';', $: '4' }
+  const shift: Record<string, string> = { '!': '1', '^': '~', '`': '´', ':': ';', $: '4' }
   function apertar(c: string) {
     const codigo = mapa.get(shift[c] ?? c.toLowerCase())
     if (!codigo) throw Error('tecla sem código')
@@ -123,9 +123,9 @@ async function versaoDoSite(p: Page, site: string) {
   registrar('versão', {
     sistema: site === kids ? 'Kids' : 'Family',
     versao: dpl?.slice(0, 10),
-    certa: dpl === 'd45d9e5070fe597242d765b55594f9bf2895926a',
+    certa: dpl === '1410681b338df2ff801fa4c2ff3dc4621f8d4bc9',
   })
-  confere(dpl === 'd45d9e5070fe597242d765b55594f9bf2895926a', 'versão da implantação')
+  confere(dpl === '1410681b338df2ff801fa4c2ff3dc4621f8d4bc9', 'versão da implantação')
 }
 
 async function abrirApp(p: Page, faixa: Faixa) {
@@ -233,181 +233,139 @@ test('Meu Computador no Family', async ({ browser }) => {
 
 async function verificar(p: Page, site: string, faixa: Faixa) {
   const sistema = site === kids ? 'Kids' : 'Family'
-  const pequena = faixa === 'faisca' || faixa === 'explorador'
-  const botao = (name: string) => p.getByRole('button', { name, exact: true })
-  const aba = (name: string) => p.getByRole('tab', { name, exact: true }).click()
+  const faisca = faixa === 'faisca'
+  const alvos = faisca
+    ? ['e']
+    : faixa === 'explorador'
+      ? ['c', 'u']
+      : faixa === 'construtor'
+        ? ['J', 'ã', 'á']
+        : ['ê', 'ç', 'á']
+  const esperadas = faisca ? ['1', 'e'] : alvos
+  const btn = (nome: string) => p.getByRole('button', { name: nome, exact: true })
+  const aba = (nome: string) => p.getByRole('tab', { name: nome, exact: true }).click()
+  const raiz = p.locator('.kz-dig:visible')
+  const frase = () => raiz.locator('.kz-dig-frase').getAttribute('aria-label')
+  const lista = p.locator('.kz-dig-teclas kbd')
   const salvo = () =>
     expect(p.getByText('Histórico guardado na conta.', { exact: true })).toBeVisible({
       timeout: 25000,
     })
-  const detalhes = async () => {
-    if (pequena && (await botao('Ver tempo e ritmo').isVisible()))
-      await botao('Ver tempo e ritmo').click()
-    await p.getByLabel('Forma de digitar').selectOption('abnt2')
+  const cdp = await p.context().newCDPSession(p)
+  async function dia(fuso: string) {
+    await cdp.send('Emulation.setTimezoneOverride', { timezoneId: fuso })
+    return p.evaluate(() => new Date().toLocaleDateString('sv-SE'))
   }
-  async function abrir() {
-    await abrirApp(p, faixa)
+  async function evolucao() {
     await aba('Evolução')
     await salvo()
-    await detalhes()
   }
-  async function historico() {
-    return p.evaluate((faixa) => {
-      const chave = Object.keys(localStorage).find((c) => c.startsWith('sz:digitacao:3:'))
-      const f = JSON.parse(localStorage.getItem(chave!)!).faixas[faixa]
-      return {
-        ultimo: f.registros.at(-1),
-        recentes: f.registros.slice(-3),
-        total: f.referencias.abnt2?.length ?? 0,
-        tela: f.referencias.tela?.length ?? 0,
-      }
-    }, faixa)
-  }
-  await abrir()
-  const inicial = await historico()
-  const previstos: number[][] = []
-  const concluido = p.locator('.kz-dig:visible .kz-dig-letra[data-estado=feita]')
-  const raiz = p.locator('.kz-dig:visible')
-  const linhas = p
-    .locator('details')
-    .filter({ hasText: 'Todas as medições comparáveis' })
-    .locator('dd')
-  for (const tipo of ['pausa', 'erros', 'limpa']) {
-    const pausa = tipo === 'pausa'
-    const problema = tipo === 'erros'
-    const blocos = faixa === 'faisca' ? 4 : 3
-    let alvos = 0,
-      acentos = 0,
-      tempo = 0,
-      intervalo = 0
-    const erros: Record<string, number> = {}
-    let trocouAcento = false
-    await botao('Medir meu ritmo').click()
-    for (let i = 0; i < blocos; i++) {
-      const frase = (await raiz.locator('.kz-dig-frase').getAttribute('aria-label'))!
-      confere(!!frase, 'texto da rodada')
-      acentos += (frase.match(/[áéíóúãõâêôàç]/gi) ?? []).length
-      alvos += frase.length
-      await raiz.focus()
-      await p.evaluate(() => {
-        const tempos: number[] = []
-        ;(window as any).tempos = tempos
-        window.addEventListener(
-          'keydown',
-          (e) => {
-            if (e.key.length === 1) tempos.push(performance.now())
-          },
-          true,
-        )
-      })
-      if (problema && i === 0) {
-        teclas('zz')
-        erros[frase[0]!] = 2
-        await p.keyboard.press('Backspace')
-      }
-      teclas(frase[0]!)
-      await expect(concluido).toHaveCount(1, { timeout: 3500 })
-      if (i === 0) {
-        if (pausa) {
-          await p.waitForTimeout(450)
-          await botao('Pausar').click()
-          const inicio = await p.evaluate(() => performance.now())
-          await p.waitForTimeout(3000)
-          intervalo = (await p.evaluate(() => performance.now())) - inicio
-          await aba('Treino')
-          await botao('Retomar treino').click()
-          await raiz.focus()
-          await p.waitForTimeout(15100)
-        } else await p.waitForTimeout(problema ? 15300 : 16600)
-      }
-      let resto = frase.slice(1)
-      const idx = resto.search(/[áéíóúãõâêôà]/i)
-      if (problema && !trocouAcento && idx >= 0) {
-        const letra = resto[idx]!
-        teclas(resto.slice(0, idx) + letra.normalize('NFD')[0])
-        await expect(concluido).toHaveCount(idx + 1, { timeout: 3500 })
-        erros[letra] = (erros[letra] ?? 0) + 1
-        trocouAcento = true
-        resto = resto.slice(idx)
-      }
-      teclas(resto)
-      const avancar = botao(i === blocos - 1 ? 'Terminar treino' : 'Próxima rodada')
-      await expect(avancar).toBeVisible({ timeout: 5500 })
-      tempo += await p.evaluate(() => {
-        const t = (window as any).tempos
-        return t.at(-1) - t[0]
-      })
-      await avancar.click()
+  async function digitar(falhas: string[]) {
+    const texto = (await frase())!
+    const faltam = new Set(falhas)
+    let entrada = ''
+    for (const letra of texto) {
+      if (faltam.delete(letra)) entrada += 'xx'
+      entrada += letra
     }
-    await detalhes()
-    await salvo()
-    const { ultimo: r, total, tela } = await historico()
-    const toques = alvos + Object.values(erros).reduce((a, b) => a + b, 0)
-    const primeira = alvos - Object.keys(erros).length
-    registrar('ABNT2', {
+    confere(!faltam.size, 'alvos da rodada')
+    await raiz.focus()
+    teclas(entrada)
+    await expect(raiz).toHaveAttribute('data-fim', 'true', { timeout: 6000 })
+  }
+  async function livre() {
+    await aba('Livre')
+    if ((await raiz.getAttribute('data-fim')) === 'true')
+      await btn(faisca ? 'Outra letra' : 'Recomeçar').click()
+    if (faisca) {
+      for (let i = 0; i < 5 && (await frase()) !== 'e'; i++) await btn('Outra letra').click()
+    } else if (faixas.indexOf(faixa) >= 3) {
+      await p.getByRole('textbox', { name: 'Seu texto para praticar' }).fill('vê çá')
+    }
+    await digitar(alvos)
+    await evolucao()
+  }
+  async function numero() {
+    await aba('Missões')
+    const card = p.locator('.kz-dig-missoes > li').filter({ hasText: 'Conte e toque' })
+    if (await card.getByRole('button', { name: 'Ver lições' }).isVisible())
+      await card.getByRole('button', { name: 'Ver lições' }).click()
+    await card.getByRole('button', { name: /^(Repetir l|L)ição 1$/i }).click()
+    await digitar(['1'])
+    await evolucao()
+  }
+  async function checarBlocos() {
+    const blocos = faisca
+      ? ['ee', '11']
+      : [(await lista.allTextContents()).map((t) => t.repeat(2)).join(' ')]
+    await btn('Revisar agora').click()
+    for (const [i, bloco] of blocos.entries()) {
+      expect(await frase()).toBe(bloco)
+      if (faisca) {
+        const numeros = await raiz.locator('button[data-tecla="1"]').count()
+        expect(numeros).toBe(i)
+      }
+      await digitar([])
+      await btn(i === blocos.length - 1 ? 'Terminar treino' : 'Próxima rodada').click()
+    }
+  }
+  const ontem = await dia('Pacific/Pago_Pago')
+  await abrirApp(p, faixa)
+  await evolucao()
+  const ja = await lista.allTextContents()
+  const completo = esperadas.every((t) => ja.includes(t))
+  if (!completo) {
+    if (faisca) await numero()
+    await livre()
+    await livre()
+    expect((await lista.allTextContents()).filter((t) => esperadas.includes(t))).toHaveLength(0)
+    registrar('mesmo dia', { sistema, faixa, ontem })
+    const hoje = await dia('Pacific/Kiritimati')
+    expect(hoje).not.toBe(ontem)
+    if (faisca) await numero()
+    await livre()
+    registrar('outro dia', { sistema, faixa, hoje, teclas: await lista.allTextContents() })
+  }
+  expect((await lista.allTextContents()).sort()).toEqual([...esperadas].sort())
+  await checarBlocos()
+  await salvo()
+  const cookies = (await p.context().storageState()).cookies
+  const novo = await p
+    .context()
+    .browser()!
+    .newContext({ storageState: { cookies, origins: [] }, timezoneId: 'Pacific/Kiritimati' })
+  try {
+    const q = await novo.newPage()
+    await q.goto(site + '/meu-computador')
+    await abrirApp(q, faixa)
+    await q.getByRole('tab', { name: 'Evolução' }).click()
+    await expect(q.getByText('Histórico guardado na conta.', { exact: true })).toBeVisible({
+      timeout: 25000,
+    })
+    const remotas = await q.locator('.kz-dig-teclas kbd').allTextContents()
+    expect([...remotas].sort()).toEqual([...esperadas].sort())
+    await q.getByRole('tab', { name: 'Treino' }).click()
+    await q.getByRole('button', { name: /^(Começar treino|Praticar mais)$/ }).click()
+    const blocos = faisca ? ['ee', '11'] : [remotas.map((t) => t.repeat(2)).join(' ')]
+    for (const bloco of blocos) {
+      const teclado = q.locator('.kz-dig:visible')
+      await expect(teclado.locator('.kz-dig-frase')).toHaveAttribute('aria-label', bloco)
+      await teclado.focus()
+      teclas(bloco)
+      await q.getByRole('button', { name: 'Próxima rodada' }).click()
+    }
+    const pratica = await q.locator('.kz-dig-frase:visible').getAttribute('aria-label')
+    confere(!!pratica && !blocos.includes(pratica), 'retomada da lição')
+    registrar('revisão confirmada', {
       sistema,
       faixa,
-      tipo,
-      alvos,
-      acentos,
-      toques: r.toques,
-      primeira: r.dePrimeira,
-      tempo: r.tempoMs,
-      decorrido: Math.round(tempo),
-      intervalo: Math.round(intervalo),
-      interrompida: r.interrompida,
-      total,
-      erros: Object.values(r.erros),
+      teclas: remotas,
+      manual: true,
+      novoNavegador: true,
+      aquecimento: blocos,
+      pratica: true,
     })
-    expect(r.entrada).toBe('teclado')
-    expect(r.referencia).toBe('abnt2')
-    expect(r.alvos).toBe(alvos)
-    expect(r.dePrimeira).toBe(primeira)
-    expect(r.toques).toBe(toques)
-    expect(r.interrompida).toBe(pausa)
-    expect(Math.abs(tempo - intervalo - r.tempoMs)).toBeLessThan(pausa ? 850 : 350)
-    expect(tela).toBe(inicial.tela)
-    if (!pausa)
-      previstos.push([
-        Math.round((toques * 60000) / r.tempoMs),
-        Math.round(r.tempoMs / 1000),
-        Math.round((100 * primeira) / alvos),
-      ])
-    expect(total).toBe(Math.min(20, inicial.total + previstos.length))
-    expect(r.erros).toEqual(erros)
-    if (pausa) {
-      expect(r.tempoMs).toBeGreaterThanOrEqual(15000)
-      await expect(p.getByText(/Tempo registrado. Para comparar o ritmo/)).toBeVisible()
-    }
-    if (problema && !pequena) confere(trocouAcento, 'erro de acentuação')
+  } finally {
+    await novo.close()
   }
-  const dados = await linhas.allTextContents()
-  const recentes = (await historico()).recentes
-  confere(recentes?.length === 3, 'três medições locais')
-  await p.evaluate(() => {
-    for (const chave of Object.keys(localStorage)) {
-      if (chave.startsWith('sz:digitacao:3:') || chave.endsWith(':digitacao:2'))
-        localStorage.removeItem(chave)
-    }
-  })
-  await p.reload()
-  await abrir()
-  expect((await historico()).recentes).toEqual(recentes)
-  expect(await linhas.allTextContents()).toEqual(dados)
-  await p.setViewportSize({ width: 320, height: 760 })
-  const valores = []
-  for (const [nome, titulo] of [
-    ['Ritmo', 'Toques por minuto'],
-    ['Tempo', 'Tempo de digitação'],
-    ['Precisão', 'Acertos de primeira'],
-  ]) {
-    await botao(nome!).click()
-    const grafico = p.locator('svg[aria-label^="' + titulo + ':"]')
-    await expect(grafico).toBeVisible()
-    const rotulo = await grafico.getAttribute('aria-label')
-    const pontos = [...rotulo!.matchAll(/, (\d+)/g)].map((m) => Number(m[1])).slice(-2)
-    expect(pontos).toEqual(previstos.map((v) => v[valores.length]))
-    valores.push(pontos)
-  }
-  registrar('gráficos ABNT2', { sistema, faixa, valores })
 }
