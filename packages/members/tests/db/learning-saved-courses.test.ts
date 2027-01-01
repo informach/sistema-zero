@@ -60,7 +60,28 @@ describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujei
     updatedAt: clock(),
   })
   beforeAll(async () => {
-    database = await openAccessRightsDatabase()
+    database = await openAccessRightsDatabase(undefined, {
+      beforeTag: '0362_adult_course_plans',
+      run: async ({ sql }) => {
+        // Este caminho precisa começar com a 0361 já confirmada no Postgres.
+        const [base] = await sql`select max(created_at)::text as stamp,
+      to_regclass('members.cenario_espacos_oficial_uq') is not null as cenario,
+      to_regclass('members.adult_course_plans') is null as before_plan,
+      to_regclass('members.adult_plan_days') is null as before_days
+      from drizzle.members_migrations`
+        expect(base).toMatchObject({
+          stamp: '1798850000000',
+          cenario: true,
+          before_plan: true,
+          before_days: true,
+        })
+        console.log(
+          'Antes do plano: 0361_cenarios_oficial, when',
+          base?.stamp,
+          'sem as tabelas do plano.',
+        )
+      },
+    })
     await database.connection.db
       .insert(courses)
       .values([
@@ -71,6 +92,27 @@ describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujei
   }, 60_000)
   afterAll(async () => {
     await database?.close()
+  })
+
+  test('0361_cenarios_oficial já aplicada recebe a 0362 do plano uma única vez', async () => {
+    const [proof] = await database.connection.sql`
+     select count(*)::int as copies,
+       to_regclass('members.cenario_espacos_oficial_uq') is not null as cenario,
+       to_regclass('members.adult_course_plans') is not null as plans,
+       to_regclass('members.adult_plan_days') is not null as days,
+       to_regclass('members.adult_course_plan_reminders') is not null as reminder
+       from drizzle.members_migrations where created_at=1798850000001`
+    expect(proof).toMatchObject({
+      copies: 1,
+      cenario: true,
+      plans: true,
+      days: true,
+      reminder: true,
+    })
+    console.log(
+      'Depois de duas passagens pelo Drizzle: 0362_adult_course_plans, when 1798850000001.',
+      proof,
+    )
   })
 
   test('ferramentas isolam conta, curso e ficha, inclusive na exclusão', async () => {

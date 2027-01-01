@@ -56,6 +56,7 @@ export interface CenarioGuardado {
 export interface OpcoesDoHostEmMemoria {
   /** Além do espaço da conta, cria o espaço da equipe. */
   equipe?: boolean
+  administrador?: boolean
   /** Atraso de cada chamada, para ver os estados de espera. */
   atrasoMs?: number
   /** O interruptor das regiões (o `CENARIOS_REGIOES` do Members). Padrão: ligado. */
@@ -83,6 +84,14 @@ export function criarHostEmMemoria(opcoes: OpcoesDoHostEmMemoria = {}): Cenarios
       id: 'equipe',
       tipo: 'equipe',
       nome: 'Equipe Sistema Zero',
+      usadoBytes: 0,
+      limiteBytes: 20 * 1024 ** 3,
+    })
+  if (opcoes.equipe && opcoes.administrador)
+    espacos.push({
+      id: 'oficial',
+      tipo: 'oficial',
+      nome: 'Projetos oficiais',
       usadoBytes: 0,
       limiteBytes: 20 * 1024 ** 3,
     })
@@ -940,7 +949,7 @@ export function criarHostEmMemoria(opcoes: OpcoesDoHostEmMemoria = {}): Cenarios
       return endereco
     },
   }
-  if (opcoes.equipe)
+  if (opcoes.equipe && opcoes.administrador)
     host.publicacoes = criarPublicacoesEmMemoria({
       preparar: (id, revisao, sinal) => host.prepararExportacao(id, revisao, sinal),
       guardar: (espacoId, arquivos) => {

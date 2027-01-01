@@ -5764,7 +5764,7 @@ export const cenarioEspacos = members.table(
   'cenario_espacos',
   {
     id: uuid('id').primaryKey(),
-    tipo: text('tipo').$type<'conta' | 'equipe'>().notNull(),
+    tipo: text('tipo').$type<'conta' | 'equipe' | 'oficial'>().notNull(),
     /** A conta dona. Nulo só no espaço da equipe. */
     contaId: uuid('conta_id'),
     limiteBytes: bigint('limite_bytes', { mode: 'number' }).notNull(),
@@ -5773,10 +5773,11 @@ export const cenarioEspacos = members.table(
   (t) => [
     check(
       'cenario_espacos_tipo_check',
-      sql`(${t.tipo} = 'conta' and ${t.contaId} is not null) or (${t.tipo} = 'equipe' and ${t.contaId} is null)`,
+      sql`(${t.tipo} = 'conta' and ${t.contaId} is not null) or (${t.tipo} in ('equipe', 'oficial') and ${t.contaId} is null)`,
     ),
     uniqueIndex('cenario_espacos_conta_uq').on(t.contaId).where(sql`${t.tipo} = 'conta'`),
     // Um espaço da equipe só.
+    uniqueIndex('cenario_espacos_oficial_uq').on(t.tipo).where(sql`${t.tipo} = 'oficial'`),
     uniqueIndex('cenario_espacos_equipe_uq').on(t.tipo).where(sql`${t.tipo} = 'equipe'`),
   ],
 )

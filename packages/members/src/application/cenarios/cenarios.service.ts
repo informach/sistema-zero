@@ -21,6 +21,7 @@ import {
 import {
   type AberturaDosCenarios,
   type Ator,
+  administraCenarios,
   type Biblioteca,
   type Cenario,
   type ConferenciaDeBlob,
@@ -62,6 +63,7 @@ import { ConjuntosService } from './conjuntos.service'
 import { ExportacaoDeCenariosService } from './exportacao.service'
 
 export interface EspacoView {
+  nome?: string
   id: string
   tipo: Espaco['tipo']
   usadoBytes: number
@@ -122,6 +124,7 @@ const texto = (valor: string, oque: string, max = 120): string => {
   return limpo
 }
 const espacoView = (e: Espaco): EspacoView => ({
+  ...(e.tipo === 'oficial' ? { nome: 'Arquipélago' } : {}),
   id: e.id,
   tipo: e.tipo,
   usadoBytes: e.usadoBytes,
@@ -151,7 +154,7 @@ const resumoView = (c: ResumoDeCenario): ResumoDeCenarioView => ({
 /** `restrita` é o acervo licenciado da equipe: numa conta, a própria pessoa ficaria sem poder
  * exportar os modelos dela. Para "só eu uso" existe `propria`. */
 function exigirLicencaDoEspaco(espaco: Espaco, licenca: Licenca) {
-  if (licenca === 'restrita' && espaco.tipo !== 'equipe')
+  if (licenca === 'restrita' && espaco.tipo === 'conta')
     throw new ValidationError('A licença restrita é só do acervo da equipe. Use "uso próprio".')
 }
 
@@ -253,6 +256,10 @@ export class CenariosService {
     ]
     if (equipeNaPropriaConta(ator))
       lista.push(await this.repo.espacoDaEquipe(LIMITES_DOS_CENARIOS.bytesDaEquipe, agora))
+    if (administraCenarios(ator))
+      lista.push(
+        await this.repo.espacoDaEquipe(LIMITES_DOS_CENARIOS.bytesDaEquipe, agora, 'oficial'),
+      )
     return lista.map(espacoView)
   }
 
@@ -1048,14 +1055,13 @@ export class CenariosService {
       )
       if (trancadas.length) throw new CenarioFerramentaTrancadaError(trancadas)
     }
-    // O Arquipélago é da equipe: fora do espaço dela, nenhum lote cria ou muda um campo dele
+    // O Arquipélago usa o espaço oficial: fora dele, nenhum lote cria ou muda um campo dele
     // (tirar um campo que já estava lá continua valendo).
     if (
-      autoria &&
-      espaco.tipo !== 'equipe' &&
+      espaco.tipo !== 'oficial' &&
       camposDoArquipelagoMudados(cenario.documento, depois.documento).length
     )
-      throw new CenarioInvalidoError(['Os campos que começam com "arquipelago." são só da equipe'])
+      throw new CenarioInvalidoError(['Campo reservado. Escolha outro nome.'])
     const gravado = await this.repo.gravarLote(
       {
         cenarioId: id,

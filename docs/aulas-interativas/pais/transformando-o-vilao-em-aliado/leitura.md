@@ -638,6 +638,8 @@ Nos três, uma coisa não muda. Quem pensa, escolhe e testa é o seu filho. É a
 
 Nas próximas aulas, a gente vai conversar sobre como usar esses três jeitos quando seu filho tá assistindo, jogando, se comunicando, pesquisando ou criando. Vamos começar pelos vídeos.
 
+E você já pode começar a praticar. Quando concluir esta aula, vai liberar a “O que eu digo agora?”, uma ferramenta que fica na página do curso. Seu filho travou, ficou bravo ou pediu “faz pra mim”? Você toca no que aconteceu, e ela te dá uma frase pra falar na hora.
+
 Agora, faça a atividade “Três jeitos de ajudar”.
 
 [Fazer a atividade Três jeitos de ajudar](index.html#3)

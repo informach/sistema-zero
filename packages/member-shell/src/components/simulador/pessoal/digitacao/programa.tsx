@@ -8,7 +8,7 @@ import {
   Programa,
 } from '@sistemazero/ui/kids/computador'
 import { ArrowRight, BookOpen, Keyboard, Play, RotateCcw, Star, TrendingUp } from 'lucide-react'
-import { Activity, type ComponentProps, useEffect, useId, useRef, useState } from 'react'
+import { Activity, type ComponentProps, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { tocarNotas } from '../../../../lib/scene-sons'
 import { Abas, Balao, Botao, Cartao, Estrelas, Ladrilho, Progresso } from '../../../kids'
 import { Treinar } from '../treinar'
@@ -39,10 +39,23 @@ type Aba = (typeof abas)[number]['id']
 
 const som = (f: number) => tocarNotas([{ f, em: 0, dura: 0.1, vol: 0.035, tipo: 'sine' }])
 type Rodada =
-  | { id: string; tipo: 'licao'; visita: number; etapa: 0 | 1 | 2; aquecimento: string }
+  | { id: string; tipo: 'licao'; visita: number; etapa: 0 | 1 | 2; revisao: string[] }
   | { id: string; tipo: 'classica'; missao: number; etapa: number }
-  | { id: string; tipo: 'revisao'; texto: string }
+  | { id: string; tipo: 'revisao'; revisao: string[] }
   | { id: string; tipo: 'referencia'; modo: 'abnt2' | 'tela'; forma: 0 | 1; etapa: number }
+
+function blocosDeRevisao(faixa: AgeBand, teclas: string[]) {
+  const disponiveis = teclas.filter((tecla) => cabeNoTecladoDaFaixa(faixa, tecla))
+  if (!disponiveis.length) return []
+  if (faixa !== 'faisca') return [disponiveis.map((t) => t.repeat(2)).join(' ')]
+
+  // A Faísca troca de teclado entre vogais e números, sem barra de espaço.
+  const vogais = disponiveis.filter((t) => /^[aeiou]$/.test(t))
+  const numeros = disponiveis.filter((t) => /^[123]$/.test(t))
+  return [vogais, numeros]
+    .filter((grupo) => grupo.length)
+    .map((grupo) => grupo.map((t) => t.repeat(2)).join(''))
+}
 
 export function DigitacaoPessoal({
   ativo,
@@ -67,7 +80,7 @@ export function DigitacaoPessoal({
     situacao,
     invalida,
   } = usePercurso(perfil, faixa, chaveDoTreino)
-  const historico = abrirFaixa(percurso, faixa, local)
+  const historico = useMemo(() => abrirFaixa(percurso, faixa, local), [percurso, faixa, local])
   const partesDaReferencia = useRef<Medida[]>([])
   const [resultadoDaReferencia, mostrarResultadoDaReferencia] = useState<string | null>(null)
   const [classicasAntigas, antigas] = useState<string[]>([])
@@ -82,7 +95,7 @@ export function DigitacaoPessoal({
   const [guardado, confirmar] = useState(true)
   const id = useId()
   const antigasDaFaixa = treinos[faixa]
-  const paraRever = teclasParaRever(historico)
+  const paraRever = useMemo(() => teclasParaRever(historico), [historico])
   const feitas = Object.keys(historico.visitas).length
   const campeas = new Set([...classicasAntigas, ...historico.classicas])
   const pequena = n < 2
@@ -138,24 +151,12 @@ export function DigitacaoPessoal({
   }
 
   function iniciarLicao(indice: number) {
-    const atual = licao(faixa, indice)
-    const revisar = paraRever.find(
-      (tecla) =>
-        [...atual.texto, ...(atual.aquecer ?? '')].includes(tecla) &&
-        (faixa !== 'faisca' || /^[aeiou123]$/.test(tecla)) &&
-        cabeNoTecladoDaFaixa(faixa, tecla),
-    )
-    const aquecimento = revisar
-      ? faixa === 'faisca'
-        ? revisar.repeat(2)
-        : `${revisar}${revisar} ${revisar}`
-      : atual.aquecer
     iniciar({
       id: crypto.randomUUID(),
       tipo: 'licao',
       visita: indice,
       etapa: historico.sessao?.visita === indice ? historico.sessao.etapa : 0,
-      aquecimento,
+      revisao: blocosDeRevisao(faixa, paraRever),
     })
   }
 
@@ -164,29 +165,34 @@ export function DigitacaoPessoal({
     abrir(voltarPara)
   }
 
+  const maisRevisao =
+    (rodada?.tipo === 'revisao' || (rodada?.tipo === 'licao' && rodada.etapa === 0)) &&
+    rodada.revisao.length > 1
+
   function registrar(medida: Medida) {
     if (!rodada || invalida) return
+    if (rodada.tipo === 'referencia') {
+      partesDaReferencia.current[rodada.etapa] = medida
+      if (rodada.etapa !== blocosDeReferencia(faixa, rodada.forma).length - 1) return
+    }
     const atual = abrirFaixa(percurso, faixa, (guardado ? ler(chaveDoTreino) : null) ?? local)
     const data = hoje()
     marcarDia(data)
     if (rodada.tipo === 'referencia') {
-      partesDaReferencia.current[rodada.etapa] = medida
-      if (rodada.etapa === blocosDeReferencia(faixa, rodada.forma).length - 1) {
-        const resumo = resumirReferencia(partesDaReferencia.current, rodada.modo)
-        guardar(
-          concluir(atual, {
-            id: rodada.id,
-            medida: resumo,
-            dia: data,
-            instante: new Date().toISOString(),
-          }),
-        )
-        mostrarResultadoDaReferencia(
-          toquesPorMinuto(resumo) === null
-            ? 'Tempo registrado. Para comparar o ritmo, use o teclado escolhido e faça a amostra completa sem pausa.'
-            : 'Medição guardada. Você pode comparar as amostras em Evolução.',
-        )
-      }
+      const resumo = resumirReferencia(partesDaReferencia.current, rodada.modo)
+      guardar(
+        concluir(atual, {
+          id: rodada.id,
+          medida: resumo,
+          dia: data,
+          instante: new Date().toISOString(),
+        }),
+      )
+      mostrarResultadoDaReferencia(
+        toquesPorMinuto(resumo) === null
+          ? 'Tempo registrado. Para comparar o ritmo, use o teclado escolhido e faça a amostra completa sem pausa.'
+          : 'Medição guardada. Você pode comparar as amostras em Evolução.',
+      )
       return
     }
     const registro = concluir(atual, {
@@ -198,13 +204,17 @@ export function DigitacaoPessoal({
       ...(rodada.tipo === 'classica' ? { classica: `${rodada.missao}-${rodada.etapa}` } : {}),
     })
     const continuar =
-      rodada.tipo === 'licao' && rodada.etapa !== 2 && !atual.visitas[rodada.visita]
+      rodada.tipo === 'licao' && !maisRevisao && rodada.etapa !== 2 && !atual.visitas[rodada.visita]
         ? { visita: rodada.visita, etapa: rodada.etapa === 0 ? (1 as const) : (2 as const) }
         : registro.sessao
     guardar({ ...registro, sessao: continuar })
   }
 
   function avancar() {
+    if (maisRevisao && rodada && 'revisao' in rodada) {
+      definirRodada({ ...rodada, id: crypto.randomUUID(), revisao: rodada.revisao.slice(1) })
+      return
+    }
     if (
       rodada?.tipo === 'referencia' &&
       rodada.etapa + 1 < blocosDeReferencia(faixa, rodada.forma).length
@@ -228,11 +238,11 @@ export function DigitacaoPessoal({
   const outroPasso =
     rodada?.tipo === 'referencia'
       ? rodada.etapa + 1 < (referencia?.length ?? 0)
-      : rodada && rodada.tipo !== 'revisao' && rodada.etapa < 2
+      : maisRevisao || (rodada && rodada.tipo !== 'revisao' && rodada.etapa < 2)
   const texto =
     rodada?.tipo === 'licao'
       ? aquecendo
-        ? rodada.aquecimento
+        ? (rodada.revisao[0] ?? atual!.aquecer)
         : aplicando
           ? atual!.texto
           : atual!.praticar
@@ -240,7 +250,7 @@ export function DigitacaoPessoal({
         ? (classica?.lines[rodada.etapa] ?? '')
         : rodada?.tipo === 'referencia'
           ? referencia![rodada.etapa]!
-          : (rodada?.texto ?? '')
+          : (rodada?.revisao[0] ?? '')
   const verTreino = aba === 'treino' && emPratica
 
   return (
@@ -473,6 +483,7 @@ export function DigitacaoPessoal({
                 faixa={faixa}
                 percurso={percurso}
                 historico={historico}
+                paraRever={paraRever}
                 estrelas={campeas.size}
                 situacao={situacao}
                 medir={(modo) => {
@@ -486,15 +497,8 @@ export function DigitacaoPessoal({
                   })
                 }}
                 revisar={() => {
-                  if (!paraRever.length) return
-                  iniciar({
-                    id: crypto.randomUUID(),
-                    tipo: 'revisao',
-                    texto:
-                      faixa === 'faisca'
-                        ? paraRever[0]!.repeat(2)
-                        : paraRever.map((t) => `${t}${t}`).join(' '),
-                  })
+                  const revisao = blocosDeRevisao(faixa, paraRever)
+                  if (revisao.length) iniciar({ id: crypto.randomUUID(), tipo: 'revisao', revisao })
                 }}
               />
             </>

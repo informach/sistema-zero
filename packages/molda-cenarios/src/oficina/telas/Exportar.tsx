@@ -1,12 +1,13 @@
 import { Button } from '@sistemazero/molda/ui'
 import { Download, Loader2 } from 'lucide-react'
-import { type JSX, useEffect, useState } from 'react'
+import { type JSX, lazy, Suspense, useEffect, useState } from 'react'
 import type { DestinoDeArquivo } from '../../exportar/preparar'
 import type { ControladorDaOficina } from '../controlador'
 import { Chegando, Dialogo } from '../pecas'
 import type { CenariosHost } from '../portas'
 import { useExportacao } from '../useExportacao'
-import Publicar from './Publicar'
+
+const Publicar = lazy(() => import('./Publicar'))
 
 const bytes = (n: number) =>
   n < 1024 * 1024
@@ -50,23 +51,24 @@ export default function Exportar({
     desabilitado = tarefa.pendente || e.tipo === 'carregando' || !preparo || divergente,
     restritas = preparo?.contexto.bibliotecas.filter((b) => b.licenca === 'restrita') ?? []
   const [modo, setModo] = useState<'arquivo' | 'publicar'>('arquivo')
-  const [podePublicar, setPodePublicar] = useState(false)
+  const [oficial, setOficial] = useState<string>()
   const espacoDaFonte = preparo?.espacoId,
     equipeDaFonte = preparo?.contexto.equipe
+  const podePublicar =
+    !!host.publicacoes && equipeDaFonte === true && !!oficial && oficial === espacoDaFonte
   useEffect(() => {
     if (!host.publicacoes || equipeDaFonte === false) {
-      setPodePublicar(false)
+      setOficial(undefined)
       return
     }
     if (!espacoDaFonte || equipeDaFonte !== true) return
     let vivo = true
     void host.espacos().then(
       (espacos) => {
-        if (vivo)
-          setPodePublicar(espacos.some((e) => e.tipo === 'equipe' && e.id === espacoDaFonte))
+        if (vivo) setOficial(espacos.find((e) => e.tipo === 'oficial')?.id)
       },
       () => {
-        if (vivo) setPodePublicar(false)
+        if (vivo) setOficial(undefined)
       },
     )
     return () => {
@@ -79,27 +81,26 @@ export default function Exportar({
     setErroLocal(null)
     setModo(novo)
   }
-  const modos =
-    podePublicar || modo === 'publicar' ? (
-      <fieldset className="mcn-publicar-modos">
-        <legend className="sr-only">O que fazer com o cenário</legend>
-        <Button
-          variant={modo === 'arquivo' ? 'primary' : 'outline'}
-          aria-pressed={modo === 'arquivo'}
-          onClick={() => mudarModo('arquivo')}
-        >
-          Baixar arquivo
-        </Button>
-        <Button
-          variant={modo === 'publicar' ? 'primary' : 'outline'}
-          aria-pressed={modo === 'publicar'}
-          disabled={!podePublicar && modo !== 'publicar'}
-          onClick={() => mudarModo('publicar')}
-        >
-          Publicar no Arquipélago
-        </Button>
-      </fieldset>
-    ) : null
+  const modos = podePublicar ? (
+    <fieldset className="mcn-publicar-modos">
+      <legend className="sr-only">O que fazer com o cenário</legend>
+      <Button
+        variant={modo === 'arquivo' ? 'primary' : 'outline'}
+        aria-pressed={modo === 'arquivo'}
+        onClick={() => mudarModo('arquivo')}
+      >
+        Baixar arquivo
+      </Button>
+      <Button
+        variant={modo === 'publicar' ? 'primary' : 'outline'}
+        aria-pressed={modo === 'publicar'}
+        disabled={!podePublicar && modo !== 'publicar'}
+        onClick={() => mudarModo('publicar')}
+      >
+        Publicar no Arquipélago
+      </Button>
+    </fieldset>
+  ) : null
   const reabrir = async () => {
     setReabrindo(true)
     setErroLocal(null)
@@ -111,7 +112,7 @@ export default function Exportar({
       setReabrindo(false)
     }
   }
-  if (modo === 'publicar')
+  if (podePublicar && modo === 'publicar')
     return (
       <Dialogo
         titulo="Publicar no Arquipélago"
@@ -125,14 +126,16 @@ export default function Exportar({
               {erroLocal}
             </p>
           ) : null}
-          <Publicar
-            host={host}
-            tarefa={tarefa}
-            autorizado={podePublicar}
-            aoFechar={aoFechar}
-            aoReabrir={() => void reabrir()}
-            reabrindo={reabrindo}
-          />
+          <Suspense fallback={<p role="status">Carregando…</p>}>
+            <Publicar
+              host={host}
+              tarefa={tarefa}
+              autorizado={podePublicar}
+              aoFechar={aoFechar}
+              aoReabrir={() => void reabrir()}
+              reabrindo={reabrindo}
+            />
+          </Suspense>
         </div>
       </Dialogo>
     )
