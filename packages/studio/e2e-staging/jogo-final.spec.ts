@@ -32,6 +32,15 @@ test('Encontrar um curso de teste sem modificar o catálogo', async({browser})=>
  const p=await browser.newPage()
  await login(p,admin,contas.admin)
  const list=await cursos(p)
+ const pub=[]
+ for(let i=0;i<10;i++){
+ const r=await p.request.get(admin+'/api/members/courses?audience=adult&status=published&limit=50&offset='+i*50)
+ if(!r.ok())break
+ const rows=(await r.json()).items
+ pub.push(...rows.map(r=>r.slug))
+ if(rows.length<50)break
+ }
+ console.log("Slugs públicos em staging",pub.length,pub.join(' '))
  for(const item of list.filter(x=>!x.status||/published|ativo|publicado/i.test(x.status)).slice(0,10)){
  const response=await p.request.get(admin+'/api/members/courses/'+item.id)
  if(response.status()!==200)continue
@@ -40,21 +49,26 @@ test('Encontrar um curso de teste sem modificar o catálogo', async({browser})=>
  }
  await p.close()
 })
-test('Os seis projetos novos e o arquivo da versão anterior pelo Estúdio do Kids',async({browser})=>{
- const pessoa=await novaPessoa(browser,'aluno')
- const token=await entrarNaBorda(contas,contas.familia,'familia')
- const code=await codigoDeAcesso(contas,token,contas.criancas[1],'aluno')
- await entrarNoKids(contas,pessoa,code)
+test('Os seis projetos novos e o arquivo da versão anterior no Estúdio pela Família',async({browser})=>{
+ const pessoa=await novaPessoa(browser,'familia')
  const p=pessoa.page
+ await login(p,familia,contas.admin)
  try{
- await abrirEstudio(p,contas.kids)
+ await p.goto(familia+'/estudio',{waitUntil:'domcontentloaded'})
+ await p.locator('input[name="project-import-file"]').waitFor({state:'attached',timeout:65000})
  console.log('Projetos antigos de treino identificáveis na primeira tela:',await p.getByText(/Grupos iguais|Dá dez|Jogo de Treino/i).count())
  for(const nome of ['Lista','Busca','Barco','Salto','Dupla','Relogio','Antigo']){
  const projeto=JSON.parse(readFileSync(join(process.env.RUNNER_TEMP,nome+'.json'),'utf8'))
  console.log('Importar',nome)
- await trazerEAbrir(pessoa,contas.kids,projeto,projeto.name)
+ await p.goto(familia+'/estudio',{waitUntil:'domcontentloaded'})
+ await p.locator('input[name="project-import-file"]').setInputFiles({name:nome+'.szproject.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(projeto))})
  let frame,rodou=false
  for(let i=0;i<60&&!frame;i++){
+ if(i%10===5){
+ const open=p.getByRole('button',{name:/^Abrir/}).filter({hasText:projeto.name}).or(p.getByRole('dialog').getByRole('button',{name:/^Abrir/})).first()
+ if(await open.isVisible())await open.click()
+ console.log('Etapa',nome,new URL(p.url()).pathname.split('/')[1],await p.locator('.monaco-editor,.blocklySvg').count(),p.frames().length,await p.getByText('Este projeto usa ferramentas',{exact:false}).count())
+ }
  for(const f of p.frames()){
  if(await f.locator('.szt').first().isVisible().catch(()=>false)){frame=f;break}
  const rodar=f.getByRole('button',{name:'Rodar',exact:true}).first()
