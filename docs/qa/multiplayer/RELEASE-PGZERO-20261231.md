@@ -96,34 +96,63 @@ hosts: os 12 de hoje, na mesma ordem, e o da release nova.
 
 ## CI
 
-CI completo na ref `qa/release-pgzero-e`, no SHA final (com a origin/staging juntada): o run e o
-resultado estão no relatório da entrega. Essa ref fica: o `deploy-qualified-runtime.yml` exige o CI
-na mesma ref e no mesmo SHA.
+CI completo na ref `qa/release-pgzero-e`, SHA `dab0975afa498a104073114122041bd3b42fa921` (com a
+origin/staging `38f40384b4` juntada), run
+[53051132776](https://github.com/informach/sistema-zero/actions/runs/53051132776):
+
+- **Tentativa 1** (31/12 22:46 UTC): 57 jobs verdes; só o `ci-pacotes` reprovou, em dois testes de
+  tempo do `api-gateway` (recusa cedo do upstream, 5 s), e com ele o agregador `ci`.
+- **Tentativa 2** (rerun só do que falhou, depois da meia-noite UTC): o `api-gateway` passou; o
+  `ci-pacotes` reprovou em `members` (`multiplayer-s2s-contract.test.ts:170`, MP-24, a prévia Kids
+  com `policyVersion` 2 em vez de 3) e em `member-shell` (`mural-pedidos.test.ts:201`, "dos 13 aos
+  17", 403 em vez de 200; o teste monta a idade com o ano corrente). **Nenhum pacote difere da
+  origin/staging `38f40384b4`** nesse SHA (a branch só muda descritor, candidata, um teste de
+  `scripts/ci` e documentos), logo as duas falhas são do código da staging. Nenhum CI da staging
+  terminou o `ci-pacotes` nessa janela (todos cancelados pelo push seguinte) para citar.
+- **A porta do deploy** (`stagingRuntimeCiJobs`, que não inclui `ci` nem `ci-pacotes`): os 42 jobs
+  exigidos estão verdes na tentativa 2, inclusive `ci-estudio`, `ci-demais`, `ci-banco`,
+  `ci-multiplayer` e `multiplayer-kernel`. No `ci-pacotes`, `studio-policy-configuration.test.ts`
+  passou (7 de 7).
+
+O commit seguinte ao `dab0975afa` só corrige este recibo (a ordem dos passos, abaixo), sem código.
 
 ## Passos que faltam (não feitos aqui)
 
-1. **Integrar** a branch na staging (merge). O push da staging não mexe no Worker. Esperar o deploy
-   do Members de staging com esse código: o arquivo `78711deb….json` precisa estar na imagem do
-   Members antes de ser selecionado. Não trocar as variáveis antes do Worker.
-2. **Ler a versão ativa do Worker de staging** e guardar para a reversão (em 31/12 era
+1. **Integrar** a branch na staging (merge; sem conflito com a `dec72a835c`). O push da staging não
+   mexe no Worker. **Precisa vir antes do deploy do Worker**: a porta
+   (`staging-runtime-source.mjs`) só aceita candidata igual ou à frente da staging, ou atrás dela
+   contendo a origem do último deploy do runtime; uma ref que divergiu (a `qa/release-pgzero-e`
+   está 6 à frente e 45 atrás) é recusada com "Candidate omits current staging". Conferir também
+   que o Members de staging roda um SHA com o `78711deb….json` (ele já está na staging desde
+   `4a2bf9e425`). Não trocar as variáveis antes do Worker.
+2. **Fixar um SHA da staging com a branch dentro numa ref e rodar o CI completo nela**, como em
+   28/12 (os pushes da staging cancelam o CI anterior):
+   `git push origin <sha>:refs/heads/qa/runtime-pgzero-<data>`, cancelar o CI focado e
+   `gh workflow run ci.yml --ref qa/runtime-pgzero-<data>`. Os 42 jobs da porta precisam ficar
+   verdes (o `ci` e o `ci-pacotes` não entram nela).
+3. **Ler a versão ativa do Worker de staging** e guardar para a reversão (em 31/12 era
    `45c7eff7-1600-4e1c-8414-cd7f463e3ff2`).
-3. **Deploy qualificado do Worker** na ref do CI (vale antes ou depois do passo 1; o artefato da
-   imagem vence em 03/01/2027 22:30 UTC):
+4. **Deploy qualificado do Worker** na ref do passo 2 (o artefato da imagem vence em 03/01/2027
+   22:30 UTC; depois disso é preciso imagem nova):
 
    ```sh
-   gh workflow run deploy-qualified-runtime.yml --ref qa/release-pgzero-e \
+   gh workflow run deploy-qualified-runtime.yml --ref qa/runtime-pgzero-<data> \
      -f target=staging \
-     -f expected_sha=<SHA final da qa/release-pgzero-e> \
+     -f expected_sha=<SHA do passo 2> \
      -f qualification_run=53044958473 \
      -f qualification_sha=3f731d412ee9a00ec5b5798cad2cc4aa0552f1ba \
      -f gameplay_run=53048818013 \
-     -f expected_worker_version=<versão do passo 2>
+     -f expected_worker_version=<versão do passo 3>
    ```
 
    Sobe a distribuição, o `complete.json` e o catálogo ao R2 de staging e só então troca o seletor
    (`35900195…` → `2b3a6dd0…`). O `validation-profile.json` do SHA tem de ser o da imagem; se a
-   staging mudar o perfil ou o studio-runtime antes do deploy, é preciso imagem nova.
-4. **Conferir o Worker** (público):
+   staging mudar o perfil ou o studio-runtime antes do deploy, é preciso imagem nova (até a
+   `dec72a835c` nada mudou em `packages/studio-runtime/runtime`, `src` nem no `Dockerfile` desde a
+   imagem). Em 31/12 23:55 UTC o deploy de outra frente (run 53056664981, a imagem sem o MP-44)
+   parou neste passo com "Distribuição não publicada integralmente (authentication)", antes de
+   mudar qualquer seletor: vale conferir o segredo `SZ_RUNTIME_EPHEMERAL_TOKEN` antes.
+5. **Conferir o Worker** (público):
 
    ```sh
    curl -s https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev/healthz
@@ -132,7 +161,7 @@ na mesma ref e no mesmo SHA.
    ```
 
    Esperado: `{"ok":true}`, `200` (release nova) e `200` (a da Escola, agora `retired`).
-5. **Members de staging**, os dois juntos e sem deploy no meio (da raiz do repositório):
+6. **Members de staging**, os dois juntos e sem deploy no meio (da raiz do repositório):
 
    ```sh
    railway variable set STUDIO_AUTHORING_POLICY_SHA256=78711debd458a921c8e3ccd8c4a34830cfbc3473f4786d409265dfc93ddc9d78 --skip-deploys -s members -e staging
@@ -144,7 +173,7 @@ na mesma ref e no mesmo SHA.
 
    Esperado na releitura: as duas linhas com os valores novos (13 hosts) e `0`. Esperar a saúde do
    Members.
-6. **Aceite**: o da sala pela tela do Pygame Zero (`qa/aceite-staging-sala-tela-mp40-*`); projeto
+7. **Aceite**: o da sala pela tela do Pygame Zero (`qa/aceite-staging-sala-tela-mp40-*`); projeto
    Python novo abre na `2026-12-31-multiplayer-pgzero-1`; um projeto salvo na
    `2026-12-29-multiplayer-escola-1` abre e roda; medir abrir o editor, rodar e entrar na sala antes
    e depois.
@@ -161,7 +190,7 @@ Na ordem: Members primeiro, depois o Worker.
    railway redeploy -s members -e staging -y
    ```
 
-2. **Worker**: voltar à versão do passo 2 (`wrangler rollback <versão> --env staging` no pacote, ou
+2. **Worker**: voltar à versão do passo 3 (`wrangler rollback <versão> --env staging` no pacote, ou
    o painel). O seletor volta a `35900195…`. Os objetos do bucket são imutáveis e ficam. Atenção: a
    versão anterior do Worker também não tem o MP-44.
 3. Projetos criados na `2026-12-31-multiplayer-pgzero-1` durante a janela ficam sem abrir até a
@@ -176,13 +205,14 @@ fixada na imagem de 28/12 (`objectives-python-production.json` e o seletor de pr
 
 ## Decisões tomadas pela recomendação
 
-1. **Tudo nas refs `qa/release-pgzero-*`, nada na staging.** A imagem e a jogabilidade aceitam
-   `workflow_dispatch` em qualquer ref, e a porta do deploy de staging
-   (`scripts/ci/staging-runtime-source.mjs`) aceita uma ref interna com CI completo no mesmo SHA,
-   desde que ela contenha a staging (ou, se a staging andou, a origem do último deploy do runtime,
-   hoje `e008e400fe`, que está dentro). A candidata contém a imagem (`3f731d412e`) e a jogabilidade
-   (mesmo SHA). Por isso a branch não precisa estar na staging para o deploy do Worker; precisa estar
-   antes de trocar as variáveis do Members (o arquivo da política vai na imagem do Members).
+1. **Imagem, cenários e preparação nas refs `qa/release-pgzero-*`; o deploy, depois da
+   integração.** A imagem e a jogabilidade aceitam `workflow_dispatch` em qualquer ref, e a porta do
+   deploy de staging (`scripts/ci/staging-runtime-source.mjs`) aceita uma ref interna com CI
+   completo no mesmo SHA, desde que ela contenha a staging ou esteja só atrás dela contendo a origem
+   do último deploy do runtime (hoje `e008e400fe`). A staging andou 45 commits durante o CI, e uma
+   ref com commits próprios fora da staging diverge e é recusada. Por isso o deploy sai de um SHA
+   da staging com esta branch dentro (passos 1 e 2); ele contém a imagem e a jogabilidade
+   (`3f731d412e`), e o `e008e400fe`.
 2. **A baseline foi refeita do plano da Escola**, e não lida do Railway nem do Worker: o artefato da
    preparação de 29/12 (run 52574922324) tem o catálogo do Worker `35900195…` com os bytes exatos e
    os 12 hosts; a política `0b3c18bb…` já estava commitada. O hash de cada parte foi conferido antes
