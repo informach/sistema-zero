@@ -311,3 +311,17 @@ test('mapa por filho e respostas com limite, exclusão e janela única', () => {
   save({ ...response, times: 3 }, '2027-01-09T12:00:01.000Z')
   expect(state.reflection?.week).toBe(1)
 })
+
+test('as dez aulas de teste incluem os doze blocos uma única vez e em ordem', () => {
+  const ids: string[] = []
+  for (let n = 1; n <= 10; n++) {
+    const file = new URL(
+      '../../../docs/propostas/vilao-em-aliado-2026-12-30/aulas-teste/aula-' + n + '.json',
+      import.meta.url,
+    )
+    const doc = JSON.parse(readFileSync(file, 'utf8'))
+    expect(isLearningManifest(doc)).toBe(true)
+    for (const block of doc.blocks) ids.push(block.content.activity.readyId)
+  }
+  expect(ids).toEqual(readyActivities.map((a) => a.id))
+})

@@ -1,1 +1,186 @@
-{"ready": {"Assistir": {"frase": "Uma aula curta sobre {assunto} que faz perguntas no caminho", "sinal": "Ela explica um pedacinho, pergunta e mostra no que deu a resposta?", "pergunta": "O que essa aula falou que você ainda não sabia?", "permite": "Parar, voltar e ver de novo a parte que ele não entendeu.", "habilidade": "Atenção"}, "Jogar": {"frase": "Um jogo com {assunto} que dá uma pista quando ele trava", "sinal": "Olhe uma rodada. Ele decide alguma coisa e vê na hora no que deu?", "pergunta": "Onde você travou e como saiu de lá?", "permite": "Testar, ver na hora no que deu e tentar de outro jeito.", "habilidade": "Planejamento"}, "Comunicar": {"frase": "Um áudio pra alguém da família contando uma novidade sobre {assunto}", "sinal": "Combine antes pra quem vai e peça pra ele ouvir o áudio antes de mandar.", "pergunta": "O que você precisou explicar melhor?", "permite": "Gravar, ouvir e gravar de novo antes de mandar.", "habilidade": "Organização da fala"}, "Pesquisar": {"frase": "Uma busca feita pra criança, com uma pergunta sobre {assunto} já combinada", "sinal": "Ela ajuda a conferir quem escreveu?", "pergunta": "Qual resposta te convenceu? Por quê?", "permite": "Abrir mais de uma resposta e comparar.", "habilidade": "Avaliar informações"}, "Criar": {"frase": "Uma aula que ensina a desenhar, animar ou criar um jogo, um pedacinho de cada vez", "sinal": "A ferramenta fica do lado da aula, e a ideia é dele?", "pergunta": "Qual parte é só sua?", "permite": "Testar, desfazer e mudar sem começar do zero.", "habilidade": "Criatividade"}}, "alternatives": {"Assistir": {"tempo": [{"frase": "Me mostra o melhor pedaço? Quero ver o que você viu.", "sinal": "ele volta o vídeo pra te provar uma coisa."}], "corrido": [{"frase": "Repara numa coisa que ninguém mais ia perceber e me conta {quando}.", "sinal": "ele volta o vídeo pra ter certeza."}, {"frase": "Escolhe a melhor parte e me mostra {quando} por que é a melhor.", "sinal": "ele dá um motivo, e não só “porque é legal”."}]}, "Jogar": {"tempo": [{"frase": "Posso entrar? Você manda, e eu faço o que você falar.", "sinal": "ele explica melhor quando você erra."}], "corrido": [{"frase": "Descobre um truque dessa fase e me ensina {quando}.", "sinal": "ele explica quando usar o truque."}, {"frase": "Vê o que te fez perder e me conta {quando} o que você vai mudar.", "sinal": "ele fala do que fez, e não só da sorte."}]}, "Comunicar": {"tempo": [{"frase": "Vamos ligar pra alguém que a gente não vê faz tempo? Você começa.", "sinal": "ele percebe quando a pessoa não entendeu."}], "corrido": [{"frase": "Pergunta uma coisa que você não sabe dessa pessoa e me conta {quando}.", "sinal": "a pergunta puxa uma história, e não só um “sim”."}, {"frase": "Conta num áudio a melhor parte do seu dia e me fala {quando} o que responderam.", "sinal": "ele começa pelo começo."}]}, "Pesquisar": {"tempo": [{"frase": "Vamos procurar uma coisa que nenhum de nós dois sabe?", "sinal": "ele troca as palavras da busca quando não acha."}], "corrido": [{"frase": "Descobre uma coisa sobre isso que eu não sei e me mostra {quando} onde você achou.", "sinal": "ele lembra onde leu."}, {"frase": "Acha duas respostas pra mesma pergunta e me conta {quando} qual te convenceu.", "sinal": "ele compara quem escreveu cada uma."}]}, "Criar": {"tempo": [{"frase": "Me ensina a fazer um? Eu mexo e você me explica.", "sinal": "ele explica onde mexer sem pegar o aparelho."}], "corrido": [{"frase": "Faz uma versão, muda uma coisa só e me mostra as duas {quando}.", "sinal": "ele sabe dizer o que a mudança melhorou."}, {"frase": "Escolhe a parte que deu mais trabalho e me mostra {quando}.", "sinal": "ele conta o que tentou antes de dar certo."}]}}, "help": {"Memória": "Quando alguém conta a continuação de uma história, lembrar de quem apareceu no começo ajuda a acompanhar o que mudou.", "Atenção": "Na hora de arrumar a mochila, ele também precisa encontrar o livro pedido entre vários parecidos.", "Comparação": "Na escola, ele pode usar o mesmo critério pra comparar a altura de duas plantas. Vale observar do mesmo ponto de partida.", "Comunicação": "Na escola, dizer em que parte da conta se perdeu ajuda o professor a saber onde entrar.", "Tomada de decisão": "Ao escolher uma brincadeira pro recreio, ele considera o tempo que tem e o que a turma quer fazer.", "Estratégia": "Quando uma conta não fecha, dá pra testar outro caminho e conferir o resultado.", "Flexibilidade": "Se começa a chover no dia do passeio, pensar em outra brincadeira é uma forma de mudar de plano.", "Criatividade": "Inventar outro final pra uma história também começa com uma possibilidade que ele imaginou.", "Levantar hipóteses": "Antes de plantar um feijão, ele pode imaginar qual semente vai brotar primeiro e depois conferir.", "Interpretação": "Em uma história, uma reação do personagem pode dar uma pista do que ele sentiu, mesmo sem dizer nada.", "Planejamento": "Pra sair na hora, ele precisa pensar no que pode deixar pronto na noite anterior.", "Escuta": "Quando um amigo conta um problema, ouvir até o fim ajuda a entender se ele quer um conselho ou companhia.", "Raciocínio lógico": "Se o material não coube na mochila, ele pode descobrir o motivo olhando a largura da pasta e da abertura.", "Memória de trabalho": "Pra seguir “pegue a toalha e deixe na cadeira”, ele mantém a segunda parte na cabeça enquanto faz a primeira.", "Organização da fala": "Quando ele conta o que aconteceu no recreio, a ordem dos fatos ajuda você a entender a história.", "Orientação espacial": "Na hora de guardar os brinquedos, ele pode imaginar como virar a caixa pra caber na prateleira.", "Reconhecer padrões": "Na matemática, perceber o que se repete ajuda a continuar uma sequência de formas ou números.", "Avaliar informações": "Se alguém diz que amanhã não tem aula, ele pode procurar o aviso da escola e conferir a data.", "Causa e efeito": "Se uma torre cai sempre que ganha mais um andar, dá pra investigar o que acontece quando a base muda.", "Ordenar etapas": "Preparar um lanche envolve descobrir o que precisa vir primeiro e o que pode ficar pro fim.", "Perceber outro ponto de vista": "Ao explicar uma brincadeira pra quem acabou de chegar, ele precisa lembrar do que o outro ainda não sabe.", "Controle do impulso": "Esperar o colega terminar de falar, mesmo com a resposta na ponta da língua, também exige segurar o impulso.", "Vocabulário": "Quando uma palavra nova aparece num texto, ele pode lembrar de outra situação em que já ouviu aquilo.", "Revisar uma ideia": "Ao reler um recado antes de entregar, ele pode notar que faltou dizer a hora do encontro e completar.", "Classificação": "Separar o material da escola por matéria ou por dia da semana são dois jeitos de criar grupos."}, "topics": {}, "trains": {"Comunicação": ["explicar"], "Organização da fala": ["explicar", "memoria"], "Vocabulário": ["explicar"], "Perceber outro ponto de vista": ["explicar", "sentir", "mudar"], "Escuta": ["atencao"], "Atenção": ["atencao"], "Memória": ["memoria"], "Memória de trabalho": ["memoria"], "Planejamento": ["planejar"], "Ordenar etapas": ["planejar"], "Estratégia": ["planejar"], "Orientação espacial": ["planejar", "atencao"], "Tomada de decisão": ["planejar", "freio"], "Controle do impulso": ["freio", "sentir"], "Flexibilidade": ["mudar"], "Criatividade": ["mudar"], "Revisar uma ideia": ["persistir", "mudar"], "Comparação": ["pensar", "atencao"], "Causa e efeito": ["pensar"], "Levantar hipóteses": ["pensar"], "Raciocínio lógico": ["pensar"], "Interpretação": ["pensar"], "Avaliar informações": ["pensar", "freio"], "Classificação": ["pensar"], "Reconhecer padrões": ["pensar", "atencao"]}}
+{
+  "ready": {
+    "Assistir": {
+      "frase": "Uma aula curta sobre {assunto} que faz perguntas no caminho",
+      "sinal": "Ela explica um pedacinho, pergunta e mostra no que deu a resposta?",
+      "pergunta": "O que essa aula falou que você ainda não sabia?",
+      "permite": "Parar, voltar e ver de novo a parte que ele não entendeu.",
+      "habilidade": "Atenção"
+    },
+    "Jogar": {
+      "frase": "Um jogo com {assunto} que dá uma pista quando ele trava",
+      "sinal": "Olhe uma rodada. Ele decide alguma coisa e vê na hora no que deu?",
+      "pergunta": "Onde você travou e como saiu de lá?",
+      "permite": "Testar, ver na hora no que deu e tentar de outro jeito.",
+      "habilidade": "Planejamento"
+    },
+    "Comunicar": {
+      "frase": "Um áudio pra alguém da família contando uma novidade sobre {assunto}",
+      "sinal": "Combine antes pra quem vai e peça pra ele ouvir o áudio antes de mandar.",
+      "pergunta": "O que você precisou explicar melhor?",
+      "permite": "Gravar, ouvir e gravar de novo antes de mandar.",
+      "habilidade": "Organização da fala"
+    },
+    "Pesquisar": {
+      "frase": "Uma busca feita pra criança, com uma pergunta sobre {assunto} já combinada",
+      "sinal": "Ela ajuda a conferir quem escreveu?",
+      "pergunta": "Qual resposta te convenceu? Por quê?",
+      "permite": "Abrir mais de uma resposta e comparar.",
+      "habilidade": "Avaliar informações"
+    },
+    "Criar": {
+      "frase": "Uma aula que ensina a desenhar, animar ou criar um jogo, um pedacinho de cada vez",
+      "sinal": "A ferramenta fica do lado da aula, e a ideia é dele?",
+      "pergunta": "Qual parte é só sua?",
+      "permite": "Testar, desfazer e mudar sem começar do zero.",
+      "habilidade": "Criatividade"
+    }
+  },
+  "alternatives": {
+    "Assistir": {
+      "tempo": [
+        {
+          "frase": "Me mostra o melhor pedaço? Quero ver o que você viu.",
+          "sinal": "ele volta o vídeo pra te provar uma coisa."
+        }
+      ],
+      "corrido": [
+        {
+          "frase": "Repara numa coisa que ninguém mais ia perceber e me conta {quando}.",
+          "sinal": "ele volta o vídeo pra ter certeza."
+        },
+        {
+          "frase": "Escolhe a melhor parte e me mostra {quando} por que é a melhor.",
+          "sinal": "ele dá um motivo, e não só “porque é legal”."
+        }
+      ]
+    },
+    "Jogar": {
+      "tempo": [
+        {
+          "frase": "Posso entrar? Você manda, e eu faço o que você falar.",
+          "sinal": "ele explica melhor quando você erra."
+        }
+      ],
+      "corrido": [
+        {
+          "frase": "Descobre um truque dessa fase e me ensina {quando}.",
+          "sinal": "ele explica quando usar o truque."
+        },
+        {
+          "frase": "Vê o que te fez perder e me conta {quando} o que você vai mudar.",
+          "sinal": "ele fala do que fez, e não só da sorte."
+        }
+      ]
+    },
+    "Comunicar": {
+      "tempo": [
+        {
+          "frase": "Vamos ligar pra alguém que a gente não vê faz tempo? Você começa.",
+          "sinal": "ele percebe quando a pessoa não entendeu."
+        }
+      ],
+      "corrido": [
+        {
+          "frase": "Pergunta uma coisa que você não sabe dessa pessoa e me conta {quando}.",
+          "sinal": "a pergunta puxa uma história, e não só um “sim”."
+        },
+        {
+          "frase": "Conta num áudio a melhor parte do seu dia e me fala {quando} o que responderam.",
+          "sinal": "ele começa pelo começo."
+        }
+      ]
+    },
+    "Pesquisar": {
+      "tempo": [
+        {
+          "frase": "Vamos procurar uma coisa que nenhum de nós dois sabe?",
+          "sinal": "ele troca as palavras da busca quando não acha."
+        }
+      ],
+      "corrido": [
+        {
+          "frase": "Descobre uma coisa sobre isso que eu não sei e me mostra {quando} onde você achou.",
+          "sinal": "ele lembra onde leu."
+        },
+        {
+          "frase": "Acha duas respostas pra mesma pergunta e me conta {quando} qual te convenceu.",
+          "sinal": "ele compara quem escreveu cada uma."
+        }
+      ]
+    },
+    "Criar": {
+      "tempo": [
+        {
+          "frase": "Me ensina a fazer um? Eu mexo e você me explica.",
+          "sinal": "ele explica onde mexer sem pegar o aparelho."
+        }
+      ],
+      "corrido": [
+        {
+          "frase": "Faz uma versão, muda uma coisa só e me mostra as duas {quando}.",
+          "sinal": "ele sabe dizer o que a mudança melhorou."
+        },
+        {
+          "frase": "Escolhe a parte que deu mais trabalho e me mostra {quando}.",
+          "sinal": "ele conta o que tentou antes de dar certo."
+        }
+      ]
+    }
+  },
+  "help": {
+    "Memória": "Quando alguém conta a continuação de uma história, lembrar de quem apareceu no começo ajuda a acompanhar o que mudou.",
+    "Atenção": "Na hora de arrumar a mochila, ele também precisa encontrar o livro pedido entre vários parecidos.",
+    "Comparação": "Na escola, ele pode usar o mesmo critério pra comparar a altura de duas plantas. Vale observar do mesmo ponto de partida.",
+    "Comunicação": "Na escola, dizer em que parte da conta se perdeu ajuda o professor a saber onde entrar.",
+    "Tomada de decisão": "Ao escolher uma brincadeira pro recreio, ele considera o tempo que tem e o que a turma quer fazer.",
+    "Estratégia": "Quando uma conta não fecha, dá pra testar outro caminho e conferir o resultado.",
+    "Flexibilidade": "Se começa a chover no dia do passeio, pensar em outra brincadeira é uma forma de mudar de plano.",
+    "Criatividade": "Inventar outro final pra uma história também começa com uma possibilidade que ele imaginou.",
+    "Levantar hipóteses": "Antes de plantar um feijão, ele pode imaginar qual semente vai brotar primeiro e depois conferir.",
+    "Interpretação": "Em uma história, uma reação do personagem pode dar uma pista do que ele sentiu, mesmo sem dizer nada.",
+    "Planejamento": "Pra sair na hora, ele precisa pensar no que pode deixar pronto na noite anterior.",
+    "Escuta": "Quando um amigo conta um problema, ouvir até o fim ajuda a entender se ele quer um conselho ou companhia.",
+    "Raciocínio lógico": "Se o material não coube na mochila, ele pode descobrir o motivo olhando a largura da pasta e da abertura.",
+    "Memória de trabalho": "Pra seguir “pegue a toalha e deixe na cadeira”, ele mantém a segunda parte na cabeça enquanto faz a primeira.",
+    "Organização da fala": "Quando ele conta o que aconteceu no recreio, a ordem dos fatos ajuda você a entender a história.",
+    "Orientação espacial": "Na hora de guardar os brinquedos, ele pode imaginar como virar a caixa pra caber na prateleira.",
+    "Reconhecer padrões": "Na matemática, perceber o que se repete ajuda a continuar uma sequência de formas ou números.",
+    "Avaliar informações": "Se alguém diz que amanhã não tem aula, ele pode procurar o aviso da escola e conferir a data.",
+    "Causa e efeito": "Se uma torre cai sempre que ganha mais um andar, dá pra investigar o que acontece quando a base muda.",
+    "Ordenar etapas": "Preparar um lanche envolve descobrir o que precisa vir primeiro e o que pode ficar pro fim.",
+    "Perceber outro ponto de vista": "Ao explicar uma brincadeira pra quem acabou de chegar, ele precisa lembrar do que o outro ainda não sabe.",
+    "Controle do impulso": "Esperar o colega terminar de falar, mesmo com a resposta na ponta da língua, também exige segurar o impulso.",
+    "Vocabulário": "Quando uma palavra nova aparece num texto, ele pode lembrar de outra situação em que já ouviu aquilo.",
+    "Revisar uma ideia": "Ao reler um recado antes de entregar, ele pode notar que faltou dizer a hora do encontro e completar.",
+    "Classificação": "Separar o material da escola por matéria ou por dia da semana são dois jeitos de criar grupos."
+  },
+  "topics": {},
+  "trains": {
+    "Comunicação": ["explicar"],
+    "Organização da fala": ["explicar", "memoria"],
+    "Vocabulário": ["explicar"],
+    "Perceber outro ponto de vista": ["explicar", "sentir", "mudar"],
+    "Escuta": ["atencao"],
+    "Atenção": ["atencao"],
+    "Memória": ["memoria"],
+    "Memória de trabalho": ["memoria"],
+    "Planejamento": ["planejar"],
+    "Ordenar etapas": ["planejar"],
+    "Estratégia": ["planejar"],
+    "Orientação espacial": ["planejar", "atencao"],
+    "Tomada de decisão": ["planejar", "freio"],
+    "Controle do impulso": ["freio", "sentir"],
+    "Flexibilidade": ["mudar"],
+    "Criatividade": ["mudar"],
+    "Revisar uma ideia": ["persistir", "mudar"],
+    "Comparação": ["pensar", "atencao"],
+    "Causa e efeito": ["pensar"],
+    "Levantar hipóteses": ["pensar"],
+    "Raciocínio lógico": ["pensar"],
+    "Interpretação": ["pensar"],
+    "Avaliar informações": ["pensar", "freio"],
+    "Classificação": ["pensar"],
+    "Reconhecer padrões": ["pensar", "atencao"]
+  }
+}

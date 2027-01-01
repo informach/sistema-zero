@@ -2850,3 +2850,7 @@ As telas e as regras de largura ficam em `src/components/familia/course-tools/pl
 ### O que eu digo agora?
 
 A rota o-que-eu-digo-agora lê os textos no servidor depois de conferir o acesso. A página aconteceu-algo-estranho exige o curso com Dizer habilitado, desde o primeiro dia. Preserve a situação e o tempo apenas na memória. Não os envie em endereços, chamadas de rede, telemetria ou síntese de voz remota. Para gerar o material rode bun packages/familia/scripts/dizer.mjs na raiz e confira com --check. A prova dizer-browser.mjs cobre Chromium e WebKit, incluindo os desenhos sem rede.
+
+## Atividades prontas da Família
+
+A rota da aula injeta FamilyActivities apenas na Família. Em lesson-activities, cada tela usa o identificador do registro de course-tools. A ficha é comum às ferramentas e o catálogo se limita aos assuntos da pessoa. A reflexão de abertura é opcional. O comparativo aparece só depois da resposta final. A prova dez-atividades-browser.mjs usa dados fictícios e captura 360, 768 e 1440 px em Chromium e WebKit. Confira também 320, 390 e 1024 px.

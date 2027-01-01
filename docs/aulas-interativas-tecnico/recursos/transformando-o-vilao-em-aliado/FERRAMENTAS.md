@@ -471,7 +471,9 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 
 ### Dados das atividades
 
-- O mapa, o nome, menino ou menina e a idade passam a chegar em todas as atividades. Hoje só o plano e o banco de ideias recebem o mapa.
+- O provedor FamilyActivities recebe os dados do curso e a ficha ativa. O mapa guarda até três assuntos e os usos por assunto. A primeira ficha pode aproveitar o mapa antigo. Cada filho mantém seus jogos e combinados.
+- Os blocos usam `activity.type = platform` e um `readyId` do registro em core/course-tools. Os exemplos ficam em `docs/propostas/vilao-em-aliado-2026-12-30/atividades`. As aulas agrupadas ficam em `aulas-teste`.
+- As respostas inicial, final e semanal ficam na ficha privada da conta por curso. O Admin recebe contagens de opções a partir de cinco respostas em cada pergunta. A fila do plano envia o convite uma vez a partir do sétimo dia, com tolerância de três dias. O teste exige o modelo `plano-pergunta-semana` e um destinatário de teste autorizado.
 - Todo texto que fala do filho tem a versão com “ele” e a versão com “ela”.
 - As 425 ideias já estão revisadas em `interesses.txt`: o último campo diz o que a tela permite. `ideias.ts` lê o arquivo e faz a versão com “ela”; o sinal ~ marca o “ele” que não é o filho. “Onde isso ajuda” vem do texto por habilidade que já existe em `mapa-interesses.js`.
 - As 425 frases do dia corrido estão em `pistas.txt`, uma para cada ideia. Cada linha traz o uso, “onde olhar”, “me conta depois” e o que reparar. `lerPistas` e `fraseDaPista`, em `ideias.ts`, leem o arquivo e montam a frase. A marca `{quando}` é a hora que a pessoa escolhe na ferramenta (no jantar, no carro, antes de dormir, quando eu acabar). A vírgula no fim de “onde olhar” é da frase inteira e não aparece no campo.

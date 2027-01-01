@@ -7337,3 +7337,7 @@ O BFF courseTools usa sessão adulta, resposta privada e comandos validados. Em 
 ## Liberação de ferramentas na comemoração
 
 A conclusão lê os cartões liberados pela aula. Se a última aula abre o Plano Telas Aliadas, a ação principal leva ao plano. A conta conserva cada liberação no curso. O cadastro e os jogos de uma criança continuam na ficha compartilhada.
+
+## Atividades prontas da Família
+
+O bloco interativo platform resolve a tela pelo provedor da aplicação. As telas destas doze atividades pertencem ao pacote familia. Evite importá-las pelo shell ou pelo Kids. Preserve a navegação de partes opcionais e a confirmação de conclusão das obrigatórias.

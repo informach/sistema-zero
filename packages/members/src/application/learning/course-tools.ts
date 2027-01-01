@@ -67,6 +67,7 @@ export function requireToolGrant(tool: Tool, grants: readonly string[]) {
     throw new LessonLockedError(`Conclua a aula que libera “${tool.title}”.`)
 }
 export interface ToolStore {
+  hasPublishedActivity?(courseId: string): Promise<boolean>
   plan?(
     context: LearningStorageContext,
     courseId: string,
@@ -125,11 +126,14 @@ export class CourseToolService {
                   : 'antes-de-ir'))
       )
         invalid()
+    } else if (tool) {
+      if (!course.courseTools?.enabled.includes(tool.id)) throw new CourseNotFoundError()
     } else if (
-      !course.courseTools?.enabled.length ||
-      (tool && !course.courseTools.enabled.includes(tool.id))
-    )
+      !course.courseTools?.enabled.length &&
+      !(await this.store.hasPublishedActivity?.(course.id))
+    ) {
       throw new CourseNotFoundError()
+    }
     access.assertCurrent()
     const staff = access.accessReason === 'staff'
     if (!staff && tool) {

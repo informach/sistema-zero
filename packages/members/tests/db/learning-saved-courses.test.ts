@@ -18,6 +18,7 @@ import {
   lessons,
   modules,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujeito', () => {
@@ -243,8 +244,21 @@ describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujei
       .insert(adultCourseTools)
       .values(Array.from({ length: 4 }, response))
     expect(await analytics.reflectionCounts(adultCourse)).toEqual({})
-    await database.connection.db.insert(adultCourseTools).values(response())
+    const fifth = response()
+    await database.connection.db.insert(adultCourseTools).values(fifth)
     expect(await analytics.reflectionCounts(adultCourse)).toEqual({ 'start.belief': [0, 5, 0, 0] })
+    await new DrizzleUserDataPurgeRepository(db).purgeForUser({
+      userIds: [fifth.accountId],
+      accountId: fifth.accountId,
+      cleanup: { id: randomUUID(), prefixes: [], createdAt: clock(), notBefore: clock() },
+    })
+    expect(
+      await db
+        .select()
+        .from(adultCourseTools)
+        .where(eq(adultCourseTools.accountId, fifth.accountId)),
+    ).toHaveLength(0)
+    expect(await analytics.reflectionCounts(adultCourse)).toEqual({})
   })
   test('idempotente com o primeiro saved_at; ordem mais novo primeiro; não cria matrícula', async () => {
     const db = database.connection.db,

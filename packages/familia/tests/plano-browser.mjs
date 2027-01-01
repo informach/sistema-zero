@@ -118,6 +118,13 @@ await runFamiliaComponentBrowser(
         let raw = ''
         for await (const chunk of request) raw += chunk
         const cmd = JSON.parse(raw)
+        if (cmd.action === 'week') {
+          assert.equal(cmd.child, state.active)
+          assert.equal(state.weekDue, true)
+          state.weekDue = false
+          state.reflection.week = cmd.times
+          return send(state)
+        }
         assert.equal(cmd.action, 'plan')
         assert.equal(cmd.child, state.active)
         if (
@@ -605,6 +612,23 @@ await runFamiliaComponentBrowser(
           )
           const { writeFile } = await import('node:fs/promises')
           await writeFile(join(artifacts, 'usos.pdf'), Buffer.from(bytes))
+        }
+      })
+      await prove('pergunta-sete-dias', width, async () => {
+        state.weekDue = true
+        state.reflection = { child: state.active, start: { times: 0 } }
+        try {
+          await open('semana')
+          await page.getByText('Uma pergunta rápida sobre a sua semana').waitFor()
+          await capture('pergunta-sete-dias', width)
+          await page.getByRole('button', { name: 'Duas ou três', exact: true }).click()
+          await page.getByText(/Na primeira aula, você marcou/).waitFor()
+          assert.equal(state.reflection.week, 2)
+          await open('semana')
+          assert.equal(await page.getByText('Uma pergunta rápida sobre a sua semana').count(), 0)
+        } finally {
+          delete state.weekDue
+          delete state.reflection
         }
       })
       await prove('editar-semana', width, async () => {

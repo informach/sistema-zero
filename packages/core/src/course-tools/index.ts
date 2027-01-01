@@ -576,18 +576,20 @@ export function applyToolCommand(
     if (state.children.length >= 30) invalid()
     const id = crypto.randomUUID()
     const source = { origin: 'tool' as const, at }
+    const legacy = !state.children.length && state.mapOwner !== null ? state.legacy : undefined
     const child = {
       id,
-      answers: { ...cmd.data, ...(state.legacy ? { assunto: state.legacy } : {}) },
+      answers: { ...cmd.data, ...(legacy ? { assunto: legacy } : {}) },
       source: {
         nome: source,
         idade: source,
-        ...(state.legacy ? { assunto: { at, origin: 'activity' as const } } : {}),
+        ...(legacy ? { assunto: { at, origin: 'activity' as const } } : {}),
       },
       games: [],
     }
     return {
       ...state,
+      legacy: undefined,
       mapOwner: state.mapOwner === undefined ? (state.children[0]?.id ?? id) : state.mapOwner,
       active: id,
       children: [...state.children, child],

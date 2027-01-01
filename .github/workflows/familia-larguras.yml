@@ -123,6 +123,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && matrix.provas == 'dizer'
         with:
+          name: ferramentas-admin
+          path: .cache/fase1-familias/ferramentas-do-curso/*.png
+          include-hidden-files: true
+          retention-days: 10
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.provas == 'dizer'
+        with:
           name: dizer
           path: .cache/familia-mesa/dizer-*/
           include-hidden-files: true

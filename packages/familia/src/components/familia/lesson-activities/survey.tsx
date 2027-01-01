@@ -291,9 +291,10 @@ function Comparison({
       rows: [
         ...headings.map((heading, i) => ({
           heading,
-          text: (before ? 'Na primeira aula · ' + before[i] + '\\n' : '') + 'Hoje · ' + today[i],
+          text: before ? '' : 'Hoje · ' + today[i],
+          comparison: before ? ([before[i] ?? '', today[i] ?? ''] as [string, string]) : undefined,
         })),
-        ...(idea ? [{ heading: 'O que a tela já pode fazer', text: lines.join('\\n') }] : []),
+        ...(idea ? [{ heading: 'O que a tela já pode fazer', text: lines.join('\n') }] : []),
       ],
     })
     const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: 'application/pdf' }))
