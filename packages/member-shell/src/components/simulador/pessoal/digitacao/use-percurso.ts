@@ -96,7 +96,11 @@ export function usePercurso(perfil: string, faixa: AgeBand, chaveAtual: string) 
 
   useEffect(() => {
     if (invalida || !pageSessionId() || !navigator.onLine) return
-    const prazo = pulso === ultimoPulso.current ? 350 : 0
+    const reconferir = pulso !== ultimoPulso.current
+    const snapshot = JSON.stringify(percurso)
+    // Aplicar a resposta remota muda o estado da tela, mas já confirmou este histórico.
+    if (!reconferir && snapshot === confirmado.current) return
+    const prazo = reconferir ? 0 : 350
     ultimoPulso.current = pulso
     const controller = new AbortController()
     const vigente = captura()
@@ -104,7 +108,7 @@ export function usePercurso(perfil: string, faixa: AgeBand, chaveAtual: string) 
     async function sincronizar(tentativas = 0) {
       if (controller.signal.aborted || fechou.current || !vigente()) return
       const original = tentativas ? atual.current : percurso
-      const json = JSON.stringify(original)
+      const json = tentativas ? JSON.stringify(original) : snapshot
       const enviar = Object.keys(original.faixas).length > 0 && json !== confirmado.current
       avisar('sincronizando')
       try {
