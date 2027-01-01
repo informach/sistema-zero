@@ -3780,8 +3780,9 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: membersInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
-      // Um batimento a cada 15 s por aba (4/min); a folga cobre várias abas e a volta da pausa.
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      // Além dos batimentos a cada 15 s, cada navegação completa gera uma pausa na
+      // saída e uma entrada na página seguinte. Até 60 pares/min, somando todas as abas.
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
       id: 'members-usage-today',

@@ -49,9 +49,10 @@ describe('filtros do Mural no BFF (`?sort=`)', () => {
 describe('"Minha turma" no Mural do Kids (`?turma=1`)', () => {
   function montarKids(classroom: { classmates: Array<{ profileId: string }> } | null) {
     const recebidos: Array<{ authors?: readonly string[] }> = []
+    const getSession = mock(async () => ({ id: 'bia', role: 'customer', status: 'active' }))
     const routes = createHubRoutes({
       audience: 'kids',
-      session: { getSession: async () => ({ id: 'bia', role: 'customer', status: 'active' }) },
+      session: { getSession },
       members: {
         getMyClass: async () => ({ status: 200, body: { classroom } }),
         getAvatarsByProfiles: async () => ({ status: 200, body: {} }),
@@ -68,13 +69,15 @@ describe('"Minha turma" no Mural do Kids (`?turma=1`)', () => {
         new Request(`https://kids.test/api/hub/channels/${CHANNEL}/threads${qs}`),
         { params: Promise.resolve({ id: CHANNEL }) },
       )
-    return { recebidos, listar }
+    return { recebidos, listar, getSession }
   }
   test('vão ao hub os autores da turma (com a própria criança); sem turma, nenhum autor real', async () => {
     const comTurma = montarKids({ classmates: [{ profileId: 'caio' }, { profileId: 'luna' }] })
     expect((await comTurma.listar('?turma=1')).status).toBe(200)
+    expect(comTurma.getSession).toHaveBeenCalledTimes(1)
     expect(comTurma.recebidos[0]?.authors).toEqual(['bia', 'caio', 'luna'])
     await comTurma.listar('')
+    expect(comTurma.getSession).toHaveBeenCalledTimes(2)
     expect(comTurma.recebidos[1]?.authors).toBeUndefined()
     const semTurma = montarKids(null)
     await semTurma.listar('?turma=1')

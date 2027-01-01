@@ -79,15 +79,12 @@ const variacoes = [
   [
     'busca',
     'Dois resultados diferentes',
-    'O amigo testou em casa e o outro avião foi mais longe.',
+    'Um vídeo diz que peixe não dorme. A página de um aquário diz que dorme.',
     'O que comparar primeiro?',
+    ['A quantidade de curtidas de cada vídeo.', 'Quem publicou cada um e o que mostrou.'],
     [
-      'A quantidade de curtidas de cada vídeo.',
-      'As dobras, a largada e quantas tentativas fizeram.',
-    ],
-    [
-      'Popularidade não explica o resultado. Olhem como cada teste foi feito.',
-      'Se as condições mudaram, os dois relatos podem ser verdadeiros. Anotem uma diferença e investiguem.',
+      'Curtida não quer dizer que tá certo. Olhem quem publicou e o que mostrou.',
+      'O aquário cuida de peixe todo dia. Vejam se mais alguém que estuda peixe explica a mesma coisa.',
     ],
     'Que dúvida do seu filho merece ficar em aberto até aparecer uma pista melhor?',
   ],

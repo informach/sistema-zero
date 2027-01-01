@@ -1,14 +1,14 @@
 # Aula 9. O que a criança descobre quando alguém joga?
 
-Jogar o jogo que o filho inventou, dar uma pista contando a própria dúvida e escolher uma aula que ensina a criar jogos.
+Jogar na tela o jogo que o filho inventou, dar uma pista contando o que aconteceu com você e escolher uma aula que ensina a criar jogos.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#9)
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. Pai, acha o filhote! | Jogar de verdade o jogo que o filho inventou e trocar de lugar com ele. |
-| 2. Em qual ilha o avião pousou? | Jogar uma vez, contar a dúvida como pista e deixar o filho consertar o jogo. |
-| 3. O passarinho que sumiu | Escolher uma aula que ensina a fazer jogos, acompanhar de longe e ser o primeiro a jogar. |
+| 1. Pai, acha o filhote! | Jogar de verdade o jogo que o filho inventou na tela e trocar de lugar com ele. |
+| 2. Bati e nem vi no quê | Jogar uma vez, contar o que aconteceu com você e deixar o filho achar o motivo e consertar o jogo. |
+| 3. O passarinho que sumiu | Escolher uma aula que ensina a fazer jogos, com a ferramenta do lado, acompanhar de longe e ser o primeiro a jogar. |
 
 ### O esconderijo do filhote
 

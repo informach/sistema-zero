@@ -119,11 +119,12 @@ function quadro(c,f){
    stage.className='explica'
    if(typeof f.painel==='string'){
      showImage(f.painel,'room')
-     Object.assign(stage.lastChild.style,{inset:'0',position:'absolute',height:'100%',width:'100%',objectFit:'contain',objectPosition:f.marca?'left center':'center'})
-     // A marca do aplicativo fica pequena ao lado da tela durante a demonstração.
+     Object.assign(stage.lastChild.style,{inset:'0',position:'absolute',height:'100%',width:'100%',objectFit:'contain'})
+     // Durante a demonstração, a tela sobe um pouco e a marca fica embaixo, sem cobrir nenhum botão.
+     if(f.marca)Object.assign(stage.lastChild.style,{height:'89%',objectPosition:'center top'})
      if(f.marca){
        showImage(f.marca,'room')
-       Object.assign(stage.lastChild.style,{position:'absolute',inset:'auto 1.5% 6% auto',width:'17%',height:'auto'})
+       Object.assign(stage.lastChild.style,{position:'absolute',inset:'auto 2% 2.5% auto',width:'17%',height:'auto'})
      }
    }else{
      const fila=document.createElement('div')

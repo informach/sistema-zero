@@ -57,6 +57,10 @@ quando elas falarem de aparência, de régua ou de classe.
 - **CSS:** um bloco só, "O Molda por dentro", no fim do `molda.css`, com os tokens da régua
   (`--fx-*`, `--sz-*`). Nele fica o que é do Molda: a mesa e o que aparece por cima dela, a lista de
   partes, as casas e as medidas. Botão, cartão, campo ou painel novo não ganha CSS aqui: muda a peça.
+- **Na aula** (31/12/2026) a ferramenta é baixa e estreita: a coluna fica ao lado, as tarefas e as
+  vistas ficam só com a palavra e a mesa aparece inteira. É o bloco "Baixa e estreita" no fim do
+  `molda.css`, que só vale com `medeAltura` na `TelaDaFerramenta`. Quem confere é
+  `community-kids/e2e-scenes/aula-folha-inteira.spec.ts`.
 - **Tela menor:** nada vira aba. No tablet em pé a coluna desce para baixo da mesa; no celular a tela
   rola, a mesa tem altura própria e as peças ficam presas embaixo (na Faísca, em cima). As vistas
   ficam numa linha própria, nunca por cima do modelo.

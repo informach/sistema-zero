@@ -125,7 +125,9 @@ function Lista({ estado, jogos }: { estado: EstadoDoEspaco; jogos: readonly HubT
     <>
       {feed.threads.length === 0 ? (
         <p role="status" className="kz-apoio m-0 py-(--fx-vao) text-center">
-          {VAZIO_DE[feed.origin]}
+          {feed.threadsHasMore
+            ? 'Toque em Ver mais para procurar outros jogos.'
+            : VAZIO_DE[feed.origin]}
         </p>
       ) : (
         <Cartoes estado={estado} jogos={jogos} />

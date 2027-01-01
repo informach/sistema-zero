@@ -64,6 +64,7 @@ async function fixture() {
     sources = new Map<string, CurrentLearningActorContext>(),
     bands = new Map<string, AgeBand | null>(),
     names = new Map<string, ProfileIdentity>()
+  let identityReads = 0
   const store = new DrizzleCurrentRankingRepository(
     db,
     { readOn: readSubjectDomainOriginsOn },
@@ -167,8 +168,10 @@ async function fixture() {
         bands: ids.map((profileId) => ({ profileId, band: bands.get(profileId) ?? null })),
       }),
     },
-    identities: async (ids) =>
-      new Map(ids.flatMap((id) => (names.has(id) ? [[id, names.get(id)!] as const] : []))),
+    identities: async (ids) => {
+      identityReads++
+      return new Map(ids.flatMap((id) => (names.has(id) ? [[id, names.get(id)!] as const] : [])))
+    },
     cursors: new EncryptedRankingCursorCodec('sql-current-cohort'),
     selfOnly: new DrizzleRankingSelfOnlyReader(db),
     clock,
@@ -290,7 +293,17 @@ async function fixture() {
     })
     return { id, source, actor: source.actor }
   }
-  return { db, store, service, child, adult, bands, sources, names }
+  return {
+    db,
+    store,
+    service,
+    child,
+    adult,
+    bands,
+    sources,
+    names,
+    identityReads: () => identityReads,
+  }
 }
 const errorCode = (work: Promise<unknown>) =>
   work.then(
@@ -409,6 +422,18 @@ sqlTest(
       'x-auth-kids-session-id': me.actor.actor.sessionId,
       [SESSION_EXPIRATION_HEADER]: me.actor.sessionExpiresAt,
     }
+    const reads = f.identityReads()
+    const position = await app.handle(
+      new Request('http://local/members/gamification/league/me?audience=kids&view=position', {
+        headers,
+      }),
+    )
+    expect(position.status).toBe(200)
+    expect(position.headers.get('cache-control')).toBe('private, no-store')
+    expect(f.identityReads()).toBe(reads)
+    const full = await f.service.league(me.actor, 'kids')
+    expect(f.identityReads()).toBeGreaterThan(reads)
+    expect(await position.json()).toEqual({ tier: full.tier, myPosition: full.myPosition })
     const result = await app.handle(
       new Request('http://local/members/gamification/ranking?audience=kids&limit=1', { headers }),
     )

@@ -8,7 +8,8 @@
  *
  * `aula` (1), `etapa` (o projeto depois do passo N), `codigo` (o projeto deste código da Cena Viva),
  * `visto` (0 a 1: o tanto do vídeo da parte), `feitos` (quantos passos do pé já estão feitos) e
- * `pronta=1` são opcionais. Sem eles, o Estúdio abre com o projeto do manifesto. O Verificar projeto usa as regras
+ * `pronta=1` são opcionais. Na parte de desenhar, `desenho=pixel` abre o desenho em quadradinhos e
+ * `desenho=molda` troca o Pinta pelo Molda. Sem eles, o Estúdio abre com o projeto do manifesto. O Verificar projeto usa as regras
  * do manifesto e o avaliador de verdade.
  */
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
@@ -29,6 +30,8 @@ import {
   etapasDoCurso,
 } from '../../../../../docs/aulas-interativas-tecnico/qa/faixa-explorador-cena-viva'
 import { projetoCenaViva } from '../../../../../docs/aulas-interativas-tecnico/qa/faixa-faisca-cena-viva'
+import { pintaAssetToWire } from '../../../../pinta/src/assets'
+import { createPixelSpriteAsset } from '../../../../pinta/src/core/projectConfig'
 import { evaluateStudioProjectStructure } from '../../../../studio/src/blockly/projectCheckAuthoring'
 import { loadKidsBrowserFonts } from '../../../tests/fixtures/kids-browser-fonts.mjs'
 
@@ -45,8 +48,14 @@ interface Pedido {
   /** Quantos passos da parte já estão feitos. */
   feitos?: number
   pronta?: boolean
+  /** Na parte de desenhar: o desenho em quadradinhos, ou o Molda no lugar do Pinta. */
+  desenho?: string
 }
 const REVISAO = '99999999-9999-4999-8999-999999999999'
+/** Um só para o servidor inteiro: o player relê a aula, e o desenho não pode trocar de identidade. */
+const DESENHO_EM_PIXEL = pintaAssetToWire(
+  createPixelSpriteAsset({ name: 'meu-heroi', frameSize: 32, now: 0 }),
+)
 const ENVIO = /_NOT_SUBMITTED$/
 const app = resolve(import.meta.dir, '../../..')
 const pasta = resolve(app, '../../docs/aulas-interativas/explorador/criacao-de-jogos')
@@ -63,6 +72,23 @@ const manifesto = (p: Pedido): Solto => {
   if (p.codigo) projeto.content.initialProject = projetoCenaViva(p.curso, curso.titulo, p.codigo)
   else if (p.etapa !== undefined)
     projeto.content.initialProject = etapasDoCurso(curso)[p.etapa] ?? projeto.content.initialProject
+  const arte = m.blocks.find((b: Solto) => b.content?.kind === 'pinta')
+  if (arte && p.desenho === 'pixel')
+    arte.content = {
+      ...arte.content,
+      allowTools: undefined,
+      initialAsset: DESENHO_EM_PIXEL,
+    }
+  if (arte && p.desenho === 'molda')
+    arte.content = {
+      kind: 'molda',
+      purpose: 'submission',
+      start: { kind: 'empty' },
+      modelName: 'minha-peca',
+      allowTools: 'basic',
+      maxTriangles: 2000,
+      artSlot: { name: 'minha-peca' },
+    }
   return m
 }
 function lerAula(p: Pedido): Solto {
@@ -203,6 +229,7 @@ Bun.serve({
           ...(q.has('visto') ? { visto: Number(q.get('visto')) } : {}),
           ...(q.has('feitos') ? { feitos: Number(q.get('feitos')) } : {}),
           ...(q.has('pronta') ? { pronta: true } : {}),
+          ...(q.has('desenho') ? { desenho: q.get('desenho') ?? '' } : {}),
         }),
       )
     }

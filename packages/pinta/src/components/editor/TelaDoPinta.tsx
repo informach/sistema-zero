@@ -56,6 +56,7 @@ export function TelaDoPinta({
     <VozDaFerramenta daAula={adapter.renderPlatformListen}>
       <TelaDaFerramenta
         nome={nome}
+        medeAltura
         className={`pin-faisca ${FAIXA[faixa][pixel ? 'pixel' : 'vetor']}${pixel ? ' pin-pixel' : ''}`}
         data-pin-faisca=""
         data-pin-pixel={pixel ? '' : undefined}

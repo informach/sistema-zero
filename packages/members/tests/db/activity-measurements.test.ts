@@ -64,6 +64,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('medição agregada do Jogo de Treino'
       origin: { kind: 'family_library', libraryLicenseId: card.libraryLicenseId },
     })
     expect(started.status).toBe(200)
+    // O relógio da fixture é fixo e o do PostgreSQL continua correndo. Sincronizar
+    // antes do pedido, sem avançar a janela durante a operação que estamos testando.
+    h.setNow(new Date())
     return (started.body.attempt as { id: string }).id
   }
 

@@ -122,7 +122,7 @@ type Repository = Pick<
   | 'findAttempt'
   | 'findOpenSolo'
   | 'libraryProgress'
-  | 'listAttempts'
+  | 'recentAttemptCards'
   | 'openForLearner'
   | 'historyForLearner'
   | 'insertAttempt'
@@ -547,13 +547,13 @@ export class ActivityAttemptService {
     activityId?: string,
   ): Promise<readonly ActivityAttemptCard[]> {
     const learner = await this.learner(input)
-    const open = activityId ? await this.deps.repository.openForLearner(learner, activityId) : null
-    const attempts = activityId
-      ? open
-        ? [open]
-        : []
-      : await this.deps.repository.listAttempts(learner.profileId)
-    const cards = await this.cards(attempts)
+    if (!activityId) {
+      const recent = await this.deps.repository.recentAttemptCards(learner.profileId)
+      learner.assertCurrent()
+      return recent
+    }
+    const open = await this.deps.repository.openForLearner(learner, activityId)
+    const cards = await this.cards(open ? [open] : [])
     learner.assertCurrent()
     return cards
   }
