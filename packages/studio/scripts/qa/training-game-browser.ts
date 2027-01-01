@@ -37,8 +37,8 @@ async function mount(source: string) {
   await expect(page.locator('.szt')).toBeVisible()
   await expect(page.locator('.szt-warn')).toHaveCount(0)
 }
-const game = (rule: string, mechanic: string) =>
-  `SZTreino.jogo({ regra: function () { ${rule} }, rodadas: function () { SZTreino.responder(${JSON.stringify(mechanic)}, 4); SZTreino.rodadas(1); } });`
+const game = (rule: string, mechanic: string, size = 4) =>
+  `SZTreino.jogo({ regra: function () { ${rule} }, rodadas: function () { SZTreino.responder(${JSON.stringify(mechanic)}, ${size}); SZTreino.rodadas(1); } });`
 async function passed(scenario: string, message = 'Isso!') {
   await expect(page.locator('.szt-msg[role="status"]')).toContainText(message)
   results.push({ scenario })
@@ -178,6 +178,72 @@ try {
   await expect(page.getByRole('button', { name: 'Modo calmo: ligado', exact: true })).toBeVisible()
   await page.screenshot({ path: join(output, 'pausa.png'), fullPage: true })
   results.push({ scenario: 'Pausa por teclado, retorno e preferências no reinício' })
+  // Jogos normais e lotados. Cada primeiro toque é feito com o teclado,
+  // sem depender de imagens ou fontes externas.
+  const tasks: Record<string, [string, string?]> = {
+    tocar: ['SZTreino.certa(12); SZTreino.mostrar("grupos",3,4);'],
+    sequencia: ['SZTreino.sequencia(2,2);', 'SZTreino.padrao("azul,verde,rosa,amarelo");'],
+    ordenar: ['SZTreino.ordenarNumeros(3,1,3);', 'SZTreino.ordenarNumeros(8,1,40);'],
+    reta: ['SZTreino.certa(7);', 'SZTreino.certa(-1.1);'],
+    digitar: ['SZTreino.certa(42);', 'SZTreino.certa(-15.75);'],
+    montar: ['SZTreino.certa(8); SZTreino.pecasParaMontar("1,2,5,10");'],
+    vf: [
+      'SZTreino.certa(true);',
+      'SZTreino.perguntar("Quando a gente junta seis grupos com sete em cada um, encontramos o mesmo resultado que sete grupos com seis?"); SZTreino.certa(true);',
+    ],
+    caixas: [
+      'SZTreino.separar(2,"laranja, uva"); SZTreino.caixa("A",SZTreino.itemTem("uva")); SZTreino.resto("B");',
+      'SZTreino.separar(8,"mochila pequena, mochila grande, mala grande, mala pequena, mala verde, mala azul, mochila amarela, mochila vermelha"); SZTreino.caixa("A",SZTreino.itemTem("grande")); SZTreino.caixa("B",SZTreino.itemTem("pequena")); SZTreino.resto("C");',
+    ],
+    caminho: [
+      'SZTreino.malha(3,4); SZTreino.roboInicio(1,1); SZTreino.tesouro(3,4);',
+      'SZTreino.malha(6,6); SZTreino.roboInicio(1,1); SZTreino.tesouro(6,6); SZTreino.comandosRobo("repetir");',
+    ],
+    historia: [
+      'SZTreino.cena("1","O que fazer?"); SZTreino.escolha("Pedir ajuda","fim","boa");',
+      'SZTreino.cena("1","Ela está em dúvida. Como ajudar?",{cara:"duvida",junto:"pronta:coruja"}); SZTreino.escolha("Conversar","fim","boa"); SZTreino.escolha("Chamar alguém","fim","boa"); SZTreino.escolha("Pedir ajuda","fim","boa"); SZTreino.escolha("Ouvir","fim","boa");',
+    ],
+  }
+  await page.context().setOffline(true)
+  for (const [width, height] of [
+    [320, 640],
+    [390, 640],
+    [560, 700],
+    [1024, 768],
+    [1013, 720],
+    [1440, 900],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    for (const full of [false, true]) {
+      await page.emulateMedia({ reducedMotion: full ? 'reduce' : 'no-preference' })
+      for (const [id, [intro, dense]] of Object.entries(tasks)) {
+        const scenario = id + (full ? ' cheio' : ' normal')
+        await mount(game(full ? (dense ?? intro) : intro, id, full ? 8 : 4))
+        const board = page.locator('.szt')
+        const outside = await board.evaluate((el) =>
+          [...el.querySelectorAll('button:not([disabled])')]
+            .filter((b) => {
+              const r = b.getBoundingClientRect()
+              return (
+                r.width &&
+                r.height &&
+                (r.left < -1 ||
+                  r.right > innerWidth + 1 ||
+                  r.top < -1 ||
+                  r.bottom > innerHeight + 1)
+              )
+            })
+            .map((b) => b.getAttribute('aria-label') || b.textContent),
+        )
+        if (outside.length) errors.push([scenario, width, height, ...outside].join(' '))
+        const target = board.locator('button:visible:enabled').last()
+        await target.focus()
+        await page.keyboard.press('Enter')
+        await expect(board).toBeVisible()
+        results.push({ scenario, viewport: width + 'x' + height })
+      }
+    }
+  }
   expect(errors).toEqual([])
   console.log(JSON.stringify({ browser: name, scenarios: results.length, errors, results }))
 } finally {
