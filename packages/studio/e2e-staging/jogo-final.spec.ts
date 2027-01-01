@@ -1,8 +1,8 @@
 import { test,expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { lerContas,RAIZ } from './staging'
-import { equipeNoKids,trazerEAbrir,abrirEstudio } from './estudio'
+import { lerContas,RAIZ,entrarNaBorda,novaPessoa,codigoDeAcesso,entrarNoKids } from './staging'
+import { trazerEAbrir,abrirEstudio } from './estudio'
 const contas=lerContas()
 const admin='https://admin-staging-f8fe.up.railway.app'
 const familia='https://community-staging-66f2.up.railway.app'
@@ -41,7 +41,10 @@ test('Encontrar um curso de teste sem modificar o catálogo', async({browser})=>
  await p.close()
 })
 test('Os seis projetos novos e o arquivo da versão anterior pelo Estúdio do Kids',async({browser})=>{
- const pessoa=await equipeNoKids(browser)
+ const pessoa=await novaPessoa(browser,'aluno')
+ const token=await entrarNaBorda(contas,contas.familia,'familia')
+ const code=await codigoDeAcesso(contas,token,contas.criancas[1],'aluno')
+ await entrarNoKids(contas,pessoa,code)
  const p=pessoa.page
  try{
  await abrirEstudio(p,contas.kids)
