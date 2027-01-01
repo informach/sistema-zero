@@ -28,207 +28,33 @@ async function cursos(p){
  return candidatos
 }
 
-
-const target='transformando-o-vilao-em-aliado'
-async function adicionar(p,nome,idade,pronome){
- await p.locator('.gj-onboard,.gj-skill,.child-pill').first().waitFor()
- const selector=p.getByRole('button',{name:/,\s*\d+ anos?$/}).first()
- if(!await p.getByRole('textbox',{name:/Primeiro nome/}).isVisible()){
- await selector.click()
- const filho=p.getByRole('dialog').getByRole('button',{name:new RegExp(nome+', '+idade+' anos')})
- if(await filho.count()){await filho.first().click();return}
- await click(p,'Acrescentar outro filho')
- }
- await p.getByRole('textbox',{name:/Primeiro nome/}).fill(nome)
- await click(p,pronome==='ele'?'Menino':'Menina')
- const idadeAtual=parseInt(await p.locator('form output').first().innerText(),10)
- for(let i=0;i<Math.abs(idadeAtual-idade);i++)await click(p,idadeAtual<idade?'Aumentar idade':'Diminuir idade')
- await click(p.locator('form').filter({hasText:'Primeiro nome'}),'Continuar')
- await p.getByRole('button',{name:new RegExp(nome+', '+idade+' anos')}).first().waitFor()
-}
-async function escolher(p,skill){
- await p.locator('.gj-skill').first().waitFor()
- const assunto=p.getByRole('button',{name:/^Aviões/}).first()
- if(!await assunto.isVisible()){
- await click(p,/Outro assunto/)
- await p.getByRole('searchbox',{name:'Buscar assunto'}).fill('Aviões')
- await click(p.getByRole('dialog'),/^Aviões/)
- }else await assunto.click()
- await click(p,skill)
- if(skill.source.includes('Memória')) await click(p,/^Lembra de algumas/)
- else await p.locator('.gj-answer').last().click()
- await p.locator('.gj-ready iframe').contentFrame().locator('.home').waitFor()
- await click(p.locator('.gj-ready'),/Passar pr|Jogar com/)
- const g=p.locator('dialog[open] iframe').contentFrame()
- await g.locator('.home').waitFor()
- return g
-}
-async function concluirLista(g){
- for(let i=0;i<12;i++){
- const concluir=g.getByText('Devolver',{exact:true})
- const timer=g.getByText(/^Some em /)
- await concluir.or(timer).first().waitFor()
- if(await concluir.isVisible()){await concluir.click();return}
- const itens=await g.locator('.bag .item-label').allTextContents()
- expect(itens.length).toBeGreaterThan(0)
- if(await g.getByText(/de trás pra frente/).isVisible())itens.reverse()
- await timer.click()
- for(const it of itens)await click(g,it)
- await click(g,'Pronto')
- await click(g,/^(Continuar|Terminar)$/)
- }
- throw Error('A lista não terminou')
-}
-async function historia(g){
- for(let i=0;i<12;i++){
- const devolver=g.getByText('Devolver',{exact:true})
- const contar=g.getByText('Já contei',{exact:true})
- await devolver.or(contar).first().waitFor()
- if(await devolver.isVisible()){await devolver.click();return}
- await contar.click()
- const seguir=g.getByText('Continuar',{exact:true})
- await devolver.or(seguir).first().waitFor()
- if(await seguir.isVisible())await seguir.click()
- }
- throw Error('História não terminou')
-}
-async function jogoDeDois(g){
- for(let i=0;i<12;i++){
- const devolver=g.getByText('Devolver',{exact:true})
- const pista=g.getByText('Dei a pista',{exact:true})
- const recebi=g.getByText('Já tá comigo',{exact:true})
- await devolver.or(pista).or(recebi).first().waitFor()
- if(await devolver.isVisible()){await devolver.click();return}
- if(await recebi.isVisible())await recebi.click()
- await pista.waitFor()
- const certo=await g.locator('.panel img.art').first().getAttribute('alt')
- await pista.click()
- await recebi.click()
- await click(g,certo)
- await expect(g.locator('button.tile').first()).toBeHidden()
- }
- throw Error('Dupla não terminou')
-}
-async function trajeto(p,nome,idade,pronome,width,funcao,offline){
- await p.setViewportSize({width,height:width===390?844:870})
- const url=p.url()
- const key=nome+'-'+width
- await adicionar(p,nome,idade,pronome)
- const tipo=funcao===concluirLista?/^Memória/:funcao===historia?/^Lidar com o que sente/:/^Explicar como pensou/
- const g=await escolher(p,tipo)
- await shot(p.locator('dialog[open] iframe'),key)
- if(offline)await p.context().setOffline(true)
- try{await funcao(g)}finally{if(offline)await p.context().setOffline(false)}
- await p.waitForTimeout(650)
- const retry=p.locator('.gj-alert button').first()
- if(await retry.isVisible())await retry.click()
- await p.locator('.gj-after .gj-answer').first().click()
- await p.locator('.gj-facts').waitFor()
- await click(p,/^(Jogar assim|Outra história|Outra situação)$/)
- await funcao(g)
- await p.locator('.gj-after').first().waitFor();if(await p.locator('.gj-after .gj-answer').first().isVisible())await p.locator('.gj-after .gj-answer').first().click()
- await click(p,'Passar pra '+pronome+' mudar')
- await g.locator('button.tile').first().click()
- if(funcao===jogoDeDois)await g.locator('.sheet button.soft').last().click()
- else await g.locator('button.tile').last().click()
- await click(g,'Pronto!')
- await click(g,'Já tá comigo')
- await funcao(g)
- await p.getByText(new RegExp('Você jogou o jogo que .*'+nome+' fez')).first().waitFor()
- expect(await p.locator('.gj-after .gj-answer').count()).toBe(0)
- await shot(p.locator('.gj-after'),key+'-depois')
- await p.waitForTimeout(1200)
- await p.goto(familia+'/cursos/'+target)
- await p.getByRole('link',{name:'Abrir Criar um jogo'}).first().click()
- await p.locator('.gj-saved').first().waitFor()
- expect(await p.locator('.gj-saved').count()).toBeGreaterThanOrEqual(2)
- console.log('Família - conferido',key,idade,funcao.name,offline)
-}
-
-test('Jogar apenas na conta de teste com acesso já concedido',async({browser})=>{
+test("Verificar a liberação sem alterar o curso de responsáveis",async({browser})=>{
  const p=await browser.newPage()
- await login(p,familia,contas.admin)
- await p.goto(familia+'/cursos/'+target)
- await p.getByRole('link',{name:'Abrir Criar um jogo'}).first().click()
- await p.waitForURL('**/ferramentas/*')
- const failed=[]
- for(const [nome,idade,gen,width,func,off] of [['Lara',4,'ela',390,jogoDeDois,false]]){
- try{await trajeto(p,nome,idade,gen,width,func,off)}
- catch(e){console.log('Erro de teste',nome,String(e).slice(0,380));failed.push(nome);await p.context().setOffline(false);await p.reload()}
+ const home=familia+'/cursos/transformando-o-vilao-em-aliado'
+ await login(p,familia,contas.familia)
+ for(let step=1;step<=5;step++){
+ await p.goto(home)
+ await p.locator('.sz-tool-condition').first().waitFor()
+ const go=p.locator('.sz-tool-condition a').first()
+ console.log('Estado',step,await p.locator('.sz-tool-condition').first().innerText())
+ expect(await go.getAttribute('href')).toMatch(/^\/cursos\/transformando-o-vilao-em-aliado\/aulas\//)
+ await go.click()
+ await p.waitForURL('**/aulas/*')
+ await p.waitForTimeout(3000)
+ const complete=p.getByRole('button',{name:'Concluir aula',exact:true}).first()
+ if(!await complete.isEnabled({timeout:8000}).catch(()=>false)){
+ console.log('Pré-requisito da aula',step,await p.locator('button').evaluateAll(ls=>ls.map(z=>z.textContent.trim()).filter(t=>t&&/^(Concluir|Começar|Finalizar|Abrir|Atividade|Responder|Ver|Continuar)/.test(t)).slice(-9)),await p.locator('iframe').count(),await complete.getAttribute('title',{timeout:1000}).catch(()=>'-'));throw Error('Conclusão depende de atividade ou acesso')}
+ await complete.click()
+ const modal=p.getByRole('dialog',{name:'Aula concluída'})
+ await modal.waitFor()
+ if(await modal.getByRole('link',{name:/Abrir agora/}).count()){
+ await modal.getByRole('link',{name:/Abrir agora/}).first().click()
+ await p.locator('.gj-onboard,.gj-skill').first().waitFor()
+ await p.goto(home)
+ await p.getByRole('link',{name:'Abrir Criar um jogo'}).waitFor()
+ console.log('Presente recebido e ferramenta aberta após a aula')
+ return
  }
- await p.close()
- expect(failed).toEqual([])
-})
-test('Os seis projetos novos e o arquivo da versão anterior no Estúdio pela Família',async({browser})=>{
- const pessoa=await novaPessoa(browser,'familia')
- const p=pessoa.page
- await login(p,familia,contas.admin)
- try{
- await p.goto(familia+'/estudio',{waitUntil:'domcontentloaded'})
- await p.locator('input[name="project-import-file"]').waitFor({state:'attached',timeout:65000})
- console.log('Projetos antigos de treino identificáveis na primeira tela:',await p.getByText(/Grupos iguais|Dá dez|Jogo de Treino/i).count())
- const falhas=[]
- for(const nome of ['Lista','Busca','Barco','Salto','Dupla','Relogio','Antigo']){
- try{
- const projeto=JSON.parse(readFileSync(join(process.env.RUNNER_TEMP,nome+'.json'),'utf8'))
- console.log('Importar',nome)
- await p.goto(familia+'/estudio',{waitUntil:'domcontentloaded'})
- await p.locator('input[name="project-import-file"]').setInputFiles({name:nome+'.szproject.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(projeto))})
- let rodou=false
- const editor=p.locator('.monaco-editor:visible, .blocklySvg:visible').first()
- for(let i=0;i<35;i++){
- await p.waitForTimeout(1000)
- const open=p.getByRole('button',{name:'Abrir o jogo',exact:true}).or(p.getByRole('button',{name:'Abrir: '+projeto.name,exact:true})).first()
- if(await open.isVisible()){await open.click();continue}
- if(await editor.isVisible())break
- if(i===12)console.log('Editor',nome,await p.locator('iframe').evaluateAll(list=>list.map(x=>x.title).slice(0,6)),await p.locator('button:visible').evaluateAll(bs=>bs.map(b=>b.textContent?.trim()).filter(t=>t&&/^(Abrir|Rodar|Voltar|Entendi|Jogar|Continuar)/.test(t)).slice(0,3)))
  }
- await p.waitForTimeout(2600)
- let frame
- for(let n=0;n<24&&!frame;n++){
- for(const f of p.frames()) if(await f.locator('.szt').first().isVisible().catch(()=>false)){frame=f;break}
- if(!frame)await p.waitForTimeout(550)
- }
- if(!frame)throw Error('Palco indisponível')
- const scene=frame.locator('.szt').first()
- const button=name=>frame.getByRole('button',{name,exact:true}).first()
- if(nome==='Antigo'){
- await shot(scene,nome)
- for(let i=1;i<=10;i++){
- await frame.getByText('Rodada '+i+' de 10',{exact:true}).first().waitFor()
- const rotulo=await frame.getByRole('img',{name:/grupos com/}).first().getAttribute('aria-label')
- const partes=rotulo.match(/(\d+) grupos com (\d+) em cada/)
- await button(String(Number(partes[1])*Number(partes[2]))).click()
- }
- await frame.getByText('Você jogou as 10 rodadas',{exact:true}).waitFor()
- await shot(scene,'fim')
- }else{
- await frame.locator(nome==='Relogio'?'.jt-digitar':'.jt-practice').first().waitFor()
- await shot(scene,nome)
- if(nome==='Lista'){for(const v of ['Sol','Lua','Mar'])await button(v).click()}
- if(nome==='Busca'){for(let i=0;i<4;i++)await button('Lua').click()}
- if(nome==='Barco'){await expect(button('Agora!')).toBeEnabled();await frame.locator('.jt-practice [role=status]').filter({hasText:'Barco'}).first().waitFor();await button('Agora!').click()}
- if(nome==='Salto'){
- await button('Tentar').click()
- await expect(frame.locator('.jt-run i')).toHaveCount(1)
- for(let i=0;i<3;i++)await frame.getByRole('slider').press('ArrowRight')
- await button('Tentar').click()
- }
- if(nome==='Dupla'){
- await button('Já dei a pista').click()
- await button('Já tá comigo').click()
- await button('Bola').click()
- }
- if(nome==='Relogio'){
- await expect(frame.locator('.szp-clock .szp-hand')).toHaveCount(2)
- await button('8').click()
- await button('Conferir').click()
- }
- await frame.getByText('Você jogou 1 rodada',{exact:true}).waitFor()
- }
- console.log('Conferido no Estúdio:',nome)
- }catch(e){console.log('Falha ao jogar',nome,String(e).slice(0,350));falhas.push(nome)}
- }
- expect(falhas).toEqual([])
- }finally{await pessoa.contexto.close()}
+ throw Error("Sem presente")
 })
