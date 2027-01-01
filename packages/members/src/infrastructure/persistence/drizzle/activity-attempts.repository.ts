@@ -479,7 +479,12 @@ export class DrizzleActivityAttemptRepository {
   }
 
   /** Guardian purpose and coverage remain adult capabilities; no synthetic learner context. */
-  private guardianBudget(tx: Tx, guardian: CurrentActivityGuardian, opening = false) {
+  private guardianBudget(
+    tx: Tx,
+    guardian: CurrentActivityGuardian,
+    reuse: boolean,
+    capturePid?: (pid: number) => void,
+  ) {
     let installed = 0
     const timing = DemoOpenTiming.of(guardian)
     return async () => {
@@ -488,13 +493,15 @@ export class DrizzleActivityAttemptRepository {
         1,
         Math.floor(Date.parse(guardian.validUntil) - guardian.assertCurrent()),
       )
-      // SET LOCAL vale até o fim desta transação. Na primeira abertura, reservar
+      // SET LOCAL vale até o fim desta transação. Nas leituras e na primeira abertura, reservar
       // até 5% do prazo para os comandos seguintes. Ainda conferimos a prova antes
       // de CADA comando e reduzimos os limites assim que ultrapassariam o saldo.
-      if (!opening || installed === 0 || installed > remaining) {
-        const limit = opening ? remaining - Math.floor(remaining / 20) : remaining
-        await tx.execute(sql`select set_config('statement_timeout', ${`${limit}ms`}, true),
-          set_config('lock_timeout', ${`${limit}ms`}, true)`)
+      if (!reuse || installed === 0 || installed > remaining) {
+        const limit = reuse ? remaining - Math.floor(remaining / 20) : remaining
+        const [row] =
+          await tx.execute(sql`select set_config('statement_timeout', ${`${limit}ms`}, true),
+          set_config('lock_timeout', ${`${limit}ms`}, true)${capturePid ? sql`, pg_backend_pid() as backend` : sql``}`)
+        if (typeof row?.backend === 'number') capturePid?.(row.backend)
         installed = limit
       }
       timing?.mark('work')
@@ -506,6 +513,7 @@ export class DrizzleActivityAttemptRepository {
     guardian: CurrentActivityGuardian,
     profileId: string,
     work: (tx: Tx, beforeSql: () => Promise<void>) => Promise<T>,
+    scope?: 'demo',
   ): Promise<T> {
     if (!(guardian instanceof CurrentActivityGuardian)) throw new ParentAuthorityUnavailableError()
     guardian.assertProfiles([profileId])
@@ -515,7 +523,7 @@ export class DrizzleActivityAttemptRepository {
       try {
         const result = await this.db.transaction(
           async (tx) => {
-            const beforeSql = this.guardianBudget(tx, guardian)
+            const beforeSql = this.guardianBudget(tx, guardian, scope === 'demo')
             await beforeSql()
             const response = await work(tx, beforeSql)
             await beforeSql()
@@ -534,10 +542,48 @@ export class DrizzleActivityAttemptRepository {
     })
   }
 
+  private samplingCommit = false
+
+  /** Staging: uma amostra apenas se o COMMIT desta abertura demorar. Nunca
+   * aguardar a sonda, expor o pid ou inferir uma causa se a sessão já terminou. */
+  private observeCommit(timing: DemoOpenTiming, backend: number) {
+    if (this.samplingCommit) return
+    let finished = false
+    const timer = setTimeout(async () => {
+      if (this.samplingCommit || finished) return
+      this.samplingCommit = true
+      try {
+        const [row] = await this.db.execute(sql`
+          select case
+            when wait_event = 'SyncRep' then 'replication'
+            when wait_event like 'WAL%' then 'wal'
+            when wait_event_type = 'Lock' then 'lock'
+            when wait_event_type = 'IO' then 'io'
+            else 'other' end as phase
+          from pg_stat_activity
+          where pid = ${backend} and datname = current_database() and usename = current_user
+            and state = 'active' and lower(trim(query)) in ('commit','commit;')`)
+        if (!finished && typeof row?.phase === 'string') timing.commitWait = row.phase
+      } catch {
+        // A indisponibilidade da amostra não muda o resultado da operação.
+      } finally {
+        this.samplingCommit = false
+      }
+    }, 180)
+    return () => {
+      finished = true
+      clearTimeout(timer)
+    }
+  }
+
   async inGuardianOperation<T extends Record<string, unknown>>(
     guardian: CurrentActivityGuardian,
     library: Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>,
-    target: Readonly<{ revisionId: string; profileIds: readonly string[] }>,
+    target: Readonly<{
+      revisionId: string
+      profileIds: readonly string[]
+      proposedDemoId?: string
+    }>,
     operation: Readonly<{
       actorId: string
       operationId: string
@@ -559,10 +605,22 @@ export class DrizzleActivityAttemptRepository {
     if (operation.actorId !== guardian.actor.userId) throw attemptErrors.sharedNotFound()
     const timing = DemoOpenTiming.of(guardian)
     timing?.mark('pool')
+    let stopSample: (() => void) | undefined
     return withPrivateLearningStorage(() =>
       this.db
         .transaction(async (tx) => {
-          const beforeSql = this.guardianBudget(tx, guardian, operation.kind === 'demo.open')
+          let backend: number | undefined
+          const opening = operation.kind === 'demo.open'
+          const beforeSql = this.guardianBudget(
+            tx,
+            guardian,
+            opening,
+            opening && timing
+              ? (pid) => {
+                  backend = pid
+                }
+              : undefined,
+          )
           this.budgets.set(tx, beforeSql)
           try {
             // A demo belongs to the adult, unlike the child's shared work or suggestion.
@@ -603,18 +661,25 @@ export class DrizzleActivityAttemptRepository {
               pinned.revision.withdrawal?.blocksExecution
             )
               throw new ActivityRevisionWithdrawnError()
-            const result = await this.operationInTransaction(tx, operation, now, (inner) =>
-              work(inner, beforeSql),
+            const result = await this.operationInTransaction(
+              tx,
+              operation,
+              now,
+              (inner) => work(inner, beforeSql),
+              operation.kind === 'demo.open' ? target.proposedDemoId : undefined,
             )
             await beforeSql()
             await tx.execute(sql`set constraints all immediate`)
             await beforeSql()
+            if (timing && backend && !result.replayed)
+              stopSample = this.observeCommit(timing, backend)
             timing?.mark('commit')
             return result
           } finally {
             this.budgets.delete(tx)
           }
         })
+        .finally(() => stopSample?.())
         .then((result) => {
           timing?.mark('app')
           guardian.assertCurrent()
@@ -650,11 +715,15 @@ export class DrizzleActivityAttemptRepository {
     }>,
     now: Date,
     work: (tx: Tx) => Promise<T>,
+    proposedDemoId?: string,
   ): Promise<Readonly<{ response: Record<string, unknown>; replayed: boolean }>> {
+    // O id já é conhecido ao reservar a operação. O recibo e o início ficam
+    // invisíveis até o mesmo COMMIT. Em conflito vale o id realmente aberto.
+    const initial = proposedDemoId ? { demoId: proposedDemoId } : {}
     await this.beforeSql(tx)
     const [claimed] = await tx
       .insert(activityAttemptOperations)
-      .values({ ...operation, response: {}, createdAt: now })
+      .values({ ...operation, response: initial, createdAt: now })
       .onConflictDoNothing()
       .returning({ operationId: activityAttemptOperations.operationId })
     if (!claimed) {
@@ -678,6 +747,8 @@ export class DrizzleActivityAttemptRepository {
       return { response: existing.response, replayed: true }
     }
     const response = await work(tx)
+    if (proposedDemoId && response.demoId === proposedDemoId && Object.keys(response).length === 1)
+      return { response, replayed: false }
     await this.beforeSql(tx)
     await tx
       .update(activityAttemptOperations)

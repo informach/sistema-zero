@@ -7,7 +7,8 @@ import type {
 import { ActivityAttemptCardSchema } from '@sistemazero/core/activity-attempts/card'
 import type { GuardianActivityDemo } from '@sistemazero/core/activity-guidance'
 import { z } from 'zod'
-import { sessionFetch as fetch } from '../../lib/session-fetch'
+import { demoResumeUrl, takeDocumentRead } from '../../lib/demo-resume'
+import { checkSessionResponse, sessionFetch as fetch } from '../../lib/session-fetch'
 
 /** Falha que a tela mostra como veio do BFF (mensagem já em português). */
 export class ActivityRequestError extends Error {
@@ -26,14 +27,19 @@ async function request<T>(
   url: string,
   init: RequestInit,
   parse: (body: unknown) => T | Promise<T>,
+  early?: Promise<Response | null>,
 ): Promise<T> {
   let response: Response
   try {
-    response = await fetch(url, {
-      ...init,
-      headers: { 'content-type': 'application/json', ...(init.headers ?? {}) },
-      cache: 'no-store',
-    })
+    const read = early ? await early : null
+    init.signal?.throwIfAborted()
+    response = read
+      ? await checkSessionResponse(read)
+      : await fetch(url, {
+          ...init,
+          headers: { 'content-type': 'application/json', ...(init.headers ?? {}) },
+          cache: 'no-store',
+        })
   } catch {
     throw new ActivityRequestError(
       0,
@@ -272,22 +278,39 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
   const demo = (id: string) => `${demos}/${id}`
   const viewer = { 'x-sz-viewer': viewerId }
   const parse = async (body: unknown): Promise<GuardianActivityDemo> => {
+    const { SimulatorDemoSchema } = await import('@sistemazero/core/activity-guidance/simulator')
+    const direct = SimulatorDemoSchema.safeParse(body)
+    if (direct.success) return direct.data
     const { GuardianActivityDemoSchema } = await import('@sistemazero/core/activity-guidance')
     return GuardianActivityDemoSchema.parse(body)
   }
   return {
     // A consulta só informa se há uma demonstração. É a tela ainda ativa que
     // decide iniciar uma operação quando recebe explicitamente { demo: null }.
-    async resume(revisionId: string, variantId: string | null, signal: AbortSignal) {
-      const query = new URLSearchParams({ resume: revisionId })
-      if (variantId) query.set('variantId', variantId)
+    async resume(
+      revisionId: string,
+      variantId: string | null,
+      signal: AbortSignal,
+      onInteractive?: () => void,
+    ) {
+      const url = demoResumeUrl(demos, revisionId, variantId)
       const raw = await request(
-        `${demos}?${query}`,
+        url,
         { method: 'GET', headers: viewer, signal },
         (value) => value,
+        takeDocumentRead(url, viewerId, signal),
       )
       const empty = EmptyDemoSchema.safeParse(raw)
       if (empty.success) return empty.data
+      // Só uma pista para baixar os controles. A validação completa continua
+      // obrigatória antes de exibir qualquer dado ou decidir abrir um trabalho.
+      const hint = raw as { demo?: { content?: { modality?: unknown } } } | null
+      if (!signal.aborted && hint?.demo?.content?.modality === 'interactive') onInteractive?.()
+      const { ResumeSimulatorDemoSchema } = await import(
+        '@sistemazero/core/activity-guidance/simulator'
+      )
+      const direct = ResumeSimulatorDemoSchema.safeParse(raw)
+      if (direct.success) return direct.data
       const { ResumeGuardianDemoResultSchema } = await import('@sistemazero/core/activity-guidance')
       return ResumeGuardianDemoResultSchema.parse(raw)
     },
@@ -304,11 +327,11 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
       const body = JSON.stringify({ operationId: operationId(), revisionId, variantId })
       // O contrato completo só será necessário na resposta. Carregá-lo durante a gravação.
       const send = async () => {
-        const [raw, { GuardianActivityDemoSchema }] = await Promise.all([
+        const [raw] = await Promise.all([
           request(demos, { method: 'POST', headers: viewer, body, signal }, (value) => value),
-          import('@sistemazero/core/activity-guidance'),
+          import('@sistemazero/core/activity-guidance/simulator'),
         ])
-        return GuardianActivityDemoSchema.parse(raw)
+        return parse(raw)
       }
       try {
         return await send()
@@ -325,7 +348,8 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
         return send()
       }
     },
-    get: (demoId: string) => request(demo(demoId), { method: 'GET', headers: viewer }, parse),
+    get: (demoId: string, signal?: AbortSignal) =>
+      request(demo(demoId), { method: 'GET', headers: viewer, signal }, parse),
     loadProject: (demoId: string, stepId: string) =>
       loadProjectAt(`${demo(demoId)}/projetos/${stepId}`, viewer),
     saveProject: (

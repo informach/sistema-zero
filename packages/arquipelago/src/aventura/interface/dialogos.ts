@@ -6,12 +6,17 @@ import { sites } from '../ilhas/geografia'
 import { animais as animal, ponteAberta } from '../jornada'
 import { menuDoLivro } from '../livro'
 import { atracoes } from '../passeios'
+import { opcoes, type Preferencia } from './aparelho'
 import { atualizarTrecho } from './conteudo'
 import { restaurarFoco } from './despacho'
+import { menuAvatar } from './menu-avatar'
 import type { Linha, Menu, Tela } from './tipos'
 export function mostrarDialogo({
   b,
   ico,
+  preferencia,
+  livre,
+  local,
   projetos,
   id,
   indice,
@@ -46,6 +51,9 @@ export function mostrarDialogo({
   dlg,
   foco,
 }: Tela & {
+  preferencia: Preferencia
+  livre: boolean
+  local: string
   projetos?: { menu(id: string, row: Linha, indice?: number): Menu | undefined } | null
   id: string
   indice?: number
@@ -82,7 +90,38 @@ export function mostrarDialogo({
     projetos?.menu(id, row, indice) ??
     roteiro.menu(id, indice ?? (id === 'lembranca' ? lembrancaPerto : localSinal), row) ??
     menuDoLivro(id, { g, livro, faixa, row, b, go, recado, pagina, dica })
-  if (id === 'cuidados') {
+  if (id === 'perfil') {
+    title = 'Minha aventura'
+    html = menuAvatar(b, ico, proposta.nome, local, livre, mission, perfil.somenteLeitura)
+  } else if (id === 'missoes') {
+    title = 'Missões'
+    html =
+      row(
+        g.phase >= 5 && !ride ? 'caminho' : 'mission',
+        'O caminho da Capi',
+        ponteAberta(g)
+          ? 'Ponte aberta'
+          : g.phase === 4
+            ? 'Leve a primeira luz ao Farol'
+            : 'Ajude o filhote para abrir a ponte',
+        'flag',
+      ) +
+      (!mission && !ride
+        ? row(
+            'jornada',
+            'O Piquenique da Capi',
+            livro.piquenique
+              ? 'Festa preparada'
+              : ponteAberta(g)
+                ? 'Ver o próximo passo'
+                : 'Depois de abrir a ponte',
+            'apple',
+          ) +
+          row('sinais', 'Os sinais da Íris', sinais.acesos.length + ' de 4 sinais', 'sparkles') +
+          row('segundoMapa', 'O segundo mapa da Íris', 'Aventuras e criações', 'map-pinned')
+        : '') +
+      row('book', 'Abrir Diário', 'Ver todas as descobertas', 'book-open')
+  } else if (id === 'cuidados') {
     ;[title, html] = menuCuidados(
       row,
       cuidados,
@@ -216,6 +255,25 @@ export function mostrarDialogo({
   } else if (id === 'help') {
     title = 'Como jogar'
     html =
+      '<h3>Controles na tela</h3><div class="aparelhos">' +
+      opcoes
+        .map((o, i) =>
+          b(
+            'controles:' + o,
+            ['Automático', 'Computador', 'Celular ou tablet'][i]!,
+            '',
+            preferencia === o ? 'selected' : '',
+            'aria-pressed="' + (preferencia === o) + '"',
+          ),
+        )
+        .join('') +
+      '</div>' +
+      row(
+        'ritmoLivre',
+        'Ritmo de movimento',
+        opts.fast ? 'Correndo · mudar para andar' : 'Andando · mudar para correr',
+        'footprints',
+      ) +
       '<p>Arraste a cena para olhar ao redor. Use o controle redondo, as setas ou WASD para andar. Toque no chão para ir até lá.</p><p>Use Espaço para pular, M para o mapa e E para interagir. A roda do mouse aproxima a câmera.</p>' +
       '<p>No parque, entre nos brinquedos a pé ou use Brincar na seta. No laguinho, entre pela borda e nade no centro. Você também pode subir no barco.</p><p>No Porto, no Rio das Estrelas e no Lago da Lua, escolha Nadar ou Canoa. Entre pela margem para nadar. Use Voltar à margem para sair. Na canoa, escolha Remar para dirigir. E ou Esc encerra o passeio.</p>' +
       '<p>No parque, vá até uma seta ou escolha Brinquedos. Use E ou Esc para sair. Menos movimento mantém a câmera fixa nos passeios.</p>' +
@@ -299,15 +357,19 @@ export function mostrarDialogo({
       go('close', 'Continuar', 'play')
   }
   dlg.setAttribute('aria-label', title)
-  dlg.className = id === 'map' ? 'map' : ''
+  dlg.className =
+    id === 'map' ? 'map' : id === 'perfil' ? 'menuAvatar' : id === 'cuidados' ? 'menuCuidados' : ''
+  dlg.dataset.painel = id
   atualizarTrecho(
     dlg,
-    '<div class="row"><h2>' +
-      title +
-      '</h2>' +
-      b('close', '', 'x', 'square', 'aria-label="Fechar"') +
-      '</div>' +
-      html,
+    id === 'perfil'
+      ? html
+      : '<div class="row"><h2>' +
+          title +
+          '</h2>' +
+          b('close', '', 'x', 'square', 'aria-label="Fechar"') +
+          '</div>' +
+          html,
   )
   if (!dlg.open) {
     dlg.showModal()

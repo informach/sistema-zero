@@ -1,11 +1,6 @@
 // O jogo é publicado isoladamente. Extrair apenas os seletores usados no Shadow DOM.
 const fonte = (path: string) => Bun.file(new URL('../../ui/src/' + path, import.meta.url)).text()
-export async function reguaPatio() {
-  const [regua, pecas, cores] = await Promise.all([
-    fonte('kids/regua.css'),
-    fonte('kids/pecas.css'),
-    fonte('styles/palettes/community.css'),
-  ])
+function extrair(regua: string, escopo: string, atributo: string) {
   const regras: string[] = []
   // A aventura mantém o tamanho de toque de referência mesmo em paisagem curta.
   for (const [_, seletor, bloco] of regua.split('@media')[0]!.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
@@ -16,14 +11,27 @@ export async function reguaPatio() {
     )
     if (props)
       regras.push(
-        '#patio' +
-          (faixa ? '[data-band="' + faixa + '"]' : '') +
+        escopo +
+          (faixa ? '[' + atributo + '="' + faixa + '"]' : '') +
           (grande ? '[data-sz-large-controls="true"]' : '') +
           '{' +
           props.join('') +
           '}',
       )
   }
+  return regras.join('\n')
+}
+
+export async function reguaHud() {
+  return extrair(await fonte('kids/regua.css'), '.mundo', 'data-faixa')
+}
+
+export async function reguaPatio() {
+  const [regua, pecas, cores] = await Promise.all([
+    fonte('kids/regua.css'),
+    fonte('kids/pecas.css'),
+    fonte('styles/palettes/community.css'),
+  ])
   const seletor = pecas.slice(
     pecas.indexOf('  .kz-botao {'),
     pecas.indexOf('  /* A segunda ação da trilha'),
@@ -40,15 +48,20 @@ export async function reguaPatio() {
       .map(([, k, v]) => [k, v]),
   )
   return (
-    regras.join('\n') +
+    extrair(regua, '#patio', 'data-band') +
     '\n' +
     css.replace(/var\(--sz-([\w-]+)\)/g, (s, k) =>
       paleta[k] ? 'var(--sz-' + k + ',' + paleta[k] + ')' : s,
     )
   )
 }
-if (import.meta.main)
+if (import.meta.main) {
+  await Bun.write(
+    new URL('../src/aventura/interface/regua.json', import.meta.url),
+    JSON.stringify({ css: await reguaHud() }, null, 2) + '\n',
+  )
   await Bun.write(
     new URL('../src/aventura/patio/regua.json', import.meta.url),
     JSON.stringify({ css: await reguaPatio() }, null, 2) + '\n',
   )
+}

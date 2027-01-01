@@ -152,66 +152,20 @@ p {
   line-height: 1.32;
   color: #415371;
 }
-header,
-header > div,
 .row,
 .hud,
 .actions,
 .textrow,
-.mark,
 .choice {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-header {
-  background: var(--navy);
-  color: white;
-  padding: 10px 22px 12px;
-  justify-content: space-between;
-  z-index: 3;
-  box-shadow: 0 3px 0 #00347425;
-  gap: 6px;
-}
-header button,
 .close {
   --h: 44px;
   --r: 13px;
   font-size: 16px;
   --ledge: 2px;
-}
-header button {
-  color: white;
-  border: 1.5px solid #426397;
-  background: #113d7e;
-  box-shadow: 0 2px 0 #001e55;
-}
-header button:focus-visible {
-  outline-color: white;
-}
-header button:first-child svg:last-child:not(:only-child) {
-  width: 18px;
-}
-header h1 {
-  font-size: 25px;
-}
-header .mark {
-  height: 44px;
-  width: 44px;
-  border-radius: 14px;
-  background: #175bfa;
-  justify-content: center;
-  font-size: 23px;
-}
-#band svg:first-child {
-  color: #ffce41;
-}
-#band {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  font-weight: 800;
-  padding: 8px 13px;
 }
 #view {
   width: 100%;
@@ -264,95 +218,9 @@ main {
   --c: 56px;
   --b: 18px;
 }
-header h1 {
-  font-size: 24px;
-}
-#band svg:first-child {
-  color: #ffd04a;
-}
-#bar button {
-  min-height: 44px;
-}
 #view {
   position: absolute;
   inset: 0;
-}
-#hud {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  right: 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  pointer-events: none;
-}
-#hud > * {
-  pointer-events: auto;
-}
-.pill {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink);
-  background: #fff;
-  box-shadow:
-    0 3px #16354b40,
-    0 5px 20px #29466520;
-  padding: 9px 15px;
-  border: 2px solid #e4edfa;
-  border-radius: 17px;
-  font: 800 21px / 1.1 var(--arq-titulo);
-  min-height: 49px;
-}
-.pill svg {
-  color: #087957;
-}
-.pill small {
-  font:
-    800 14px var(--font-nunito, Nunito),
-    system-ui,
-    sans-serif;
-  color: #42557a;
-}
-.pill.r {
-  font:
-    900 17px var(--font-nunito, Nunito),
-    system-ui,
-    sans-serif;
-  gap: 7px;
-}
-.pill.r svg:first-child {
-  color: #b16b00;
-  fill: #ffcd24;
-}
-.pill.r svg:nth-child(2) {
-  color: #175bfa;
-  margin-left: 6px;
-}
-#left,
-#right {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-#right {
-  justify-content: flex-end;
-}
-#right button,
-#left button {
-  font-size: 17px;
-  min-height: 49px;
-  box-shadow:
-    0 3px #a8bbdb,
-    0 6px 12px #11324424;
-}
-#right button svg,
-#left button svg {
-  color: #175bfa;
-}
-#right .construct svg {
-  color: #8241c8;
 }
 #dial {
   position: absolute;
@@ -732,51 +600,8 @@ dialog.map {
   #motion button {
     height: 58px;
   }
-  #right button {
-    padding: 8px 11px;
-  }
-  header > div {
-    gap: 8px;
-  }
 }
 @media (max-width: 810px) {
-  header h1 span,
-  header .mark,
-  #help span,
-  #full,
-  #right span,
-  #left button span {
-    display: none;
-  }
-  header {
-    padding: 7px 10px 9px;
-  }
-  header h1 {
-    font-size: 21px;
-  }
-  header button,
-  #band {
-    padding: 6px 9px;
-    gap: 6px;
-  }
-  #hud {
-    top: 12px;
-    left: 12px;
-    right: 12px;
-  }
-  .pill {
-    padding: 7px 10px;
-    font-size: 17px;
-    min-height: 44px;
-  }
-  #hud button {
-    padding: 6px 10px;
-    min-height: 44px;
-  }
-  #right,
-  #left {
-    gap: 7px;
-  }
   #dial .buttons > button {
     padding: 8px 12px;
     font-size: 16px;
@@ -842,36 +667,6 @@ dialog.map {
   #motion button {
     height: 56px;
     min-width: 54px;
-  }
-  #right {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-  }
-  #right .r {
-    position: absolute;
-    top: 55px;
-    right: 0;
-    font-size: 15px;
-  }
-  .pill svg {
-    width: 21px;
-  }
-  #left {
-    flex-wrap: nowrap;
-  }
-  #left .pill {
-    max-width: min(172px, calc(100vw - 247px));
-    overflow-wrap: anywhere;
-    font-size: 16px;
-  }
-  #note {
-    top: 110px;
-  }
-  #band svg:first-child {
-    display: none;
-  }
-  #band {
-    font-size: 15px;
   }
   #edit .tools > div:nth-child(2) button {
     min-width: 68px;
@@ -1005,26 +800,10 @@ dialog.map {
   }
 }
 @media (max-width: 365px) {
-  header h1 {
-    font-size: 17px;
-  }
-  header > div {
-    gap: 5px;
-  }
-  #band {
-    font-size: 14px;
-  }
-  #left .pill {
-    max-width: 132px;
-  }
   #edit .row button {
     min-width: 44px;
     padding: 5px;
   }
-}
-.mundo.editor #bar button:not(#full) {
-  pointer-events: none;
-  opacity: 0.65;
 }
 #pin {
   cursor: pointer;
@@ -1158,9 +937,6 @@ dialog.map {
     font-size: 15px;
   }
 }
-.mundo.solving #hud {
-  display: none;
-}
 @media (max-height: 520px) and (min-width: 560px) {
   .mundo.solving #dial.puzzle {
     left: auto;
@@ -1202,9 +978,6 @@ dialog.map {
 }
 .mundo {
   overflow: hidden;
-}
-#band {
-  cursor: default;
 }
 .atracoes,
 .simbolos {
@@ -1559,7 +1332,7 @@ dialog.map {
     padding: 4px;
   }
 }
-.mundo.visitandoObra :is(#hud, #pin, #bar button) {
+.mundo.visitandoObra :is(#hud, #pin) {
   visibility: hidden;
 }
 #pistaIris:not([hidden]) {
@@ -1583,8 +1356,7 @@ dialog.map {
   font-size: 16px;
 }
 .mundo.emProjeto :is(#hud, #motion, #pin, #dial, #finder, #note, #pistaIris),
-.mundo.emProjeto:not(.emCircuito) #joystick,
-.mundo.emProjeto #bar button:not(#full) {
+.mundo.emProjeto:not(.emCircuito) #joystick {
   display: none;
 }
 #projetoIris {
@@ -1806,25 +1578,10 @@ dialog.map {
   width: 100%;
   accent-color: #175bfa;
 }
-#right .precisa {
-  background: #fff0bb;
-  color: var(--navy);
-}
 .mundo.usando :is(#pin, #hud, #joystick, #motion, #finder, #note) {
   visibility: hidden;
 }
-@media (max-width: 1050px) {
-  #right button[data-id="cuidados"] span {
-    display: none;
-  }
-}
 @media (max-width: 470px) {
-  #right {
-    gap: 5px;
-  }
-  #right button {
-    padding-inline: 8px;
-  }
   #pistaIris {
     max-width: 71%;
   }
@@ -1835,21 +1592,6 @@ dialog.map {
   }
   #pistaIris button {
     white-space: normal;
-  }
-  #right {
-    gap: 5px;
-  }
-  #hud #right button {
-    padding-inline: 8px;
-    min-width: 44px;
-  }
-  #right:not(:has([data-id="cuidados"])) {
-    grid-template-columns: repeat(2, auto);
-  }
-}
-@media (max-width: 540px) and (max-height: 520px) {
-  #right .r {
-    display: none;
   }
 }
 .mundo #dial.cultivo {

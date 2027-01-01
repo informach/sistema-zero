@@ -154,13 +154,23 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
     try {
       const active = () =>
         !controller.signal.aborted && currentRequest() && sequence === refreshSequence.current
-      const { demo: existing } = await api.resume(revisionId, variantId, controller.signal)
+      // Na retomada os controles podem baixar durante a validação do conteúdo.
+      let controls: Promise<Fields | null> | undefined
+      const loadControls = () => {
+        if (active()) controls ??= loadFields().catch(() => null)
+      }
+      const { demo: existing } = await api.resume(
+        revisionId,
+        variantId,
+        controller.signal,
+        loadControls,
+      )
       if (!active()) return
       // Na primeira visita, enviar a gravação antes de disputar a thread do
       // navegador com o código dos controles. A resposta continua obrigatória.
       const openingWork =
         existing === null ? api.open(revisionId, variantId, active, controller.signal) : existing
-      const controls = existing === null ? loadFields().catch(() => null) : null
+      if (existing === null) loadControls()
       const opened = await openingWork
       if (!active()) return
       // Na retomada já sabemos se a atividade precisa de controles.
@@ -305,34 +315,41 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
   // Requalify at the original commercial deadline and when this document regains focus.
   useEffect(() => {
     if (!demo || closed) return
-    let alive = true
-    const refresh = async () => {
+    let pending: AbortController | undefined
+    const refresh = async (deadlineReached = false) => {
+      if (pending && !deadlineReached) return
+      pending?.abort()
+      const controller = new AbortController()
+      pending = controller
       const currentRequest = captureRequest()
       const sequence = ++refreshSequence.current
       setChecking(true)
       try {
-        const next = await api.get(demo.demoId)
+        const next = await api.get(demo.demoId, controller.signal)
         if (staleDemoCapabilities(next.capabilities))
           throw new Error('Não deu para conferir o prazo do trabalho. Tente de novo.')
-        if (alive && currentRequest() && sequence === refreshSequence.current) setDemo(next)
+        if (!controller.signal.aborted && currentRequest() && sequence === refreshSequence.current)
+          setDemo(next)
       } catch (error) {
-        if (alive && currentRequest() && sequence === refreshSequence.current)
+        if (!controller.signal.aborted && currentRequest() && sequence === refreshSequence.current)
           setFailure(errorText(error))
       } finally {
-        if (alive && currentRequest() && sequence === refreshSequence.current) setChecking(false)
+        if (pending === controller) pending = undefined
+        if (!controller.signal.aborted && currentRequest() && sequence === refreshSequence.current)
+          setChecking(false)
       }
     }
     const deadlines = liveDemoDeadlines(demo.capabilities)
     const timer = deadlines.length
       ? setTimeout(
-          () => void refresh(),
+          () => void refresh(true),
           Math.max(0, Math.min(Math.min(...deadlines) - Date.now() + 1, 2_147_000_000)),
         )
       : null
     const onFocus = () => void refresh()
     window.addEventListener('focus', onFocus)
     return () => {
-      alive = false
+      pending?.abort()
       if (timer !== null) clearTimeout(timer)
       window.removeEventListener('focus', onFocus)
     }
@@ -497,24 +514,24 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
           ) : null}
 
           {workspace?.kind === 'interactive' && fields ? (
-            <Suspense fallback={<p role="status">Abrindo a atividade...</p>}>
-              <div className="flex flex-col gap-3">
-                <p className="text-base leading-relaxed">
-                  {instrucaoDaDemonstracao(workspace.interaction.prompt)}
-                </p>
-                {workspace.interaction.hints.length ? (
-                  <details className="sz-card-sm p-3 text-sm">
-                    <summary className="cursor-pointer font-semibold">
-                      Uma ajuda para explorar
-                    </summary>
-                    <ul className="mt-3 list-disc space-y-2 pl-5">
-                      {workspace.interaction.hints.map((hint, index) => (
-                        // biome-ignore lint/suspicious/noArrayIndexKey: dicas editoriais são texto estático e podem repetir.
-                        <li key={index}>{hint}</li>
-                      ))}
-                    </ul>
-                  </details>
-                ) : null}
+            <div className="flex flex-col gap-3">
+              <p className="text-base leading-relaxed">
+                {instrucaoDaDemonstracao(workspace.interaction.prompt)}
+              </p>
+              {workspace.interaction.hints.length ? (
+                <details className="sz-card-sm p-3 text-sm">
+                  <summary className="cursor-pointer font-semibold">
+                    Uma ajuda para explorar
+                  </summary>
+                  <ul className="mt-3 list-disc space-y-2 pl-5">
+                    {workspace.interaction.hints.map((hint, index) => (
+                      // biome-ignore lint/suspicious/noArrayIndexKey: dicas editoriais são texto estático e podem repetir.
+                      <li key={index}>{hint}</li>
+                    ))}
+                  </ul>
+                </details>
+              ) : null}
+              <Suspense fallback={<p role="status">Abrindo a atividade...</p>}>
                 <fields.DemoInteractionFields
                   id={`demo-${demo.demoId}-${step.id}`}
                   interaction={workspace.interaction}
@@ -531,12 +548,12 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
                     setInteractiveWork((all) => ({ ...all, [step.id]: state }))
                   }}
                 />
-                <p className="text-sm text-muted-foreground">
-                  Esta demonstração permite explorar as opções. As respostas não são conferidas nem
-                  salvas; suas escolhas ficam apenas nesta tela.
-                </p>
-              </div>
-            </Suspense>
+              </Suspense>
+              <p className="text-sm text-muted-foreground">
+                Esta demonstração permite explorar as opções. As respostas não são conferidas nem
+                salvas; suas escolhas ficam apenas nesta tela.
+              </p>
+            </div>
           ) : null}
 
           {workspace?.kind === 'project' ? (

@@ -9,6 +9,7 @@ export class DemoOpenTiming {
   private since = this.started
   private step: Step = 'auth'
   private readonly ms = { auth: 0, pool: 0, timeout: 0, work: 0, commit: 0, app: 0 }
+  commitWait?: string
   private transaction = 0
   private commands = 0
   private peak = { step: 'auth' as Step, transaction: 0, command: 0, ms: 0 }
@@ -46,6 +47,7 @@ export class DemoOpenTiming {
         Object.entries(this.ms).map(([step, duration]) => [`${step}Ms`, Math.round(duration)]),
       ),
       commands: this.commands,
+      commitWait: this.commitWait,
       peakStep: this.peak.step,
       peakTransaction: this.peak.transaction,
       peakCommand: this.peak.command,

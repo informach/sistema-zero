@@ -349,6 +349,22 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       }
     })
 
+    test('duas aberturas simultâneas guardam o mesmo trabalho nos dois recibos', async () => {
+      const { kid, parent } = await family()
+      const commands = [randomUUID(), randomUUID()].map((operationId) => ({
+        operationId,
+        revisionId: revisionId(),
+        variantId: homeVariant,
+      }))
+      const results = await Promise.all(commands.map((command) => open(parent, kid, command)))
+      const ids = results.map((r) => GuardianActivityDemoSchema.parse(r.body).demoId)
+      expect(ids[0]).toBe(ids[1])
+      for (const command of commands) {
+        const replay = await open(parent, kid, command)
+        expect(GuardianActivityDemoSchema.parse(replay.body).demoId).toBe(ids[0]!)
+      }
+    })
+
     test('primeira gravação cabe na janela original mesmo com latência por comando SQL', async () => {
       const { kid, parent } = await family()
       const command = { operationId: randomUUID(), revisionId: revisionId() }
@@ -357,9 +373,14 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const started = h.now()
       // A prova dura 1 s. Contar inclusive as viagens para instalar os timeouts.
       try {
-        options.debug = () => h.setNow(new Date(h.now().getTime() + 12))
+        let updates = 0
+        options.debug = (_, statement) => {
+          if (/^update .*activity_attempt_operations/i.test(statement)) updates++
+          h.setNow(new Date(h.now().getTime() + 12))
+        }
         const first = await open(parent, kid, command)
         expect(first.status).toBe(200)
+        expect(updates).toBe(0)
         const demo = GuardianActivityDemoSchema.parse(first.body)
         expect(h.now().getTime() - started.getTime()).toBeGreaterThan(0)
         expect(h.now().getTime() - started.getTime()).toBeLessThan(1000)

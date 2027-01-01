@@ -293,8 +293,12 @@ export class ActivityDemoService {
       undefined,
       {
         evidence: () =>
-          this.deps.repository.inGuardianRead(current, context.profileId, (tx, beforeSql) =>
-            this.deps.demos.evidence(tx, context.profileId, demo.libraryId, beforeSql),
+          this.deps.repository.inGuardianRead(
+            current,
+            context.profileId,
+            (tx, beforeSql) =>
+              this.deps.demos.evidence(tx, context.profileId, demo.libraryId, beforeSql),
+            'demo',
           ),
       },
     )
@@ -303,7 +307,7 @@ export class ActivityDemoService {
     const { response } = await this.deps.repository.inGuardianOperation(
       current,
       this.deps.library,
-      { revisionId: pinned.revision.id, profileIds: [context.profileId] },
+      { revisionId: pinned.revision.id, profileIds: [context.profileId], proposedDemoId: demo.id },
       {
         actorId: actor.userId,
         operationId: command.operationId,
@@ -371,41 +375,47 @@ export class ActivityDemoService {
     operation?: { operationId: string; openingHash: string },
   ) {
     const accountId = current.actor.userId
-    return this.deps.repository.inGuardianRead(current, profileId, async (tx, beforeSql) => {
-      if (operation) {
-        const demoId = await this.deps.demos.opening(
+    return this.deps.repository.inGuardianRead(
+      current,
+      profileId,
+      async (tx, beforeSql) => {
+        if (operation) {
+          const demoId = await this.deps.demos.opening(
+            tx,
+            accountId,
+            operation.operationId,
+            operation.openingHash,
+            beforeSql,
+          )
+          if (demoId) return { kind: 'replay', demoId } as const
+        }
+        const revision = await this.deps.library.pinnedRevision(command.revisionId, tx, beforeSql)
+        if (!revision) throw new ActivityAccessDeniedError()
+        const variantId =
+          command.variantId ??
+          revision.content.variants.find((item) => item.audience === 'home')?.id
+        if (!variantId) throw new ActivityAccessDeniedError()
+        const owned = await this.deps.demos.findByTarget(
           tx,
           accountId,
-          operation.operationId,
-          operation.openingHash,
+          command.revisionId,
+          variantId,
           beforeSql,
         )
-        if (demoId) return { kind: 'replay', demoId } as const
-      }
-      const revision = await this.deps.library.pinnedRevision(command.revisionId, tx, beforeSql)
-      if (!revision) throw new ActivityAccessDeniedError()
-      const variantId =
-        command.variantId ?? revision.content.variants.find((item) => item.audience === 'home')?.id
-      if (!variantId) throw new ActivityAccessDeniedError()
-      const owned = await this.deps.demos.findByTarget(
-        tx,
-        accountId,
-        command.revisionId,
-        variantId,
-        beforeSql,
-      )
-      if (!owned) return { kind: 'new', revision } as const
-      if (owned.accountId !== accountId) throw demoNotFound()
-      await beforeSql()
-      await assertAdultNamespaceOpen(tx, accountId)
-      const canAssociate = await this.deps.demos.hasOriginal(tx, owned, beforeSql)
-      const facts = await this.deps.demos.evidence(tx, profileId, owned.libraryId, beforeSql)
-      if (!operation) await this.deps.privateObjects.assertReady(tx, beforeSql)
-      const recorded = operation
-        ? null
-        : await this.deps.demos.recordedStarts(tx, owned, profileId, beforeSql)
-      return { kind: 'existing', owned, canAssociate, facts, recorded } as const
-    })
+        if (!owned) return { kind: 'new', revision } as const
+        if (owned.accountId !== accountId) throw demoNotFound()
+        await beforeSql()
+        await assertAdultNamespaceOpen(tx, accountId)
+        const canAssociate = await this.deps.demos.hasOriginal(tx, owned, beforeSql)
+        const facts = await this.deps.demos.evidence(tx, profileId, owned.libraryId, beforeSql)
+        if (!operation) await this.deps.privateObjects.assertReady(tx, beforeSql)
+        const recorded = operation
+          ? null
+          : await this.deps.demos.recordedStarts(tx, owned, profileId, beforeSql)
+        return { kind: 'existing', owned, canAssociate, facts, recorded } as const
+      },
+      'demo',
+    )
   }
 
   async get(context: Context, demoId: string): Promise<GuardianActivityDemo> {
@@ -646,8 +656,12 @@ export class ActivityDemoService {
     profileId: string,
     demo: ActivityDemoRecord,
   ) {
-    return this.deps.repository.inGuardianRead(current, profileId, (tx, beforeSql) =>
-      this.deps.demos.capabilities(tx, demo, profileId, this.deps.clock(), beforeSql),
+    return this.deps.repository.inGuardianRead(
+      current,
+      profileId,
+      (tx, beforeSql) =>
+        this.deps.demos.capabilities(tx, demo, profileId, this.deps.clock(), beforeSql),
+      'demo',
     )
   }
 
@@ -711,6 +725,7 @@ export class ActivityDemoService {
         const revisions = await this.deps.demos.latest(tx, demo.id, beforeSql)
         return { demo, pinned, revisions }
       },
+      'demo',
     )
     const content = toLearnerActivityContent(pinned.content, demo.variantId)
     if (!content) throw new ActivityAccessDeniedError()

@@ -26,6 +26,7 @@ export function ligarPonteiros(s: Controles) {
     null
   const joypad = $('#joystick'),
     view = $('#view')
+  let dedo: number | undefined
   function stick(e: PointerEvent) {
     const r = joypad.getBoundingClientRect(),
       x = (e.clientX - r.left) / r.width - 0.5,
@@ -37,17 +38,27 @@ export function ligarPonteiros(s: Controles) {
     $('#knob').style.transform = 'translate(' + joy[0] * 32 + 'px,' + joy[1] * 32 + 'px)'
   }
   joypad.onpointerdown = (e) => {
+    if (dedo !== undefined || !joypad.clientWidth || s.pausa()) return
+    dedo = e.pointerId
     joypad.setPointerCapture(e.pointerId)
     stick(e)
   }
   joypad.onpointermove = (e) => {
-    if (joypad.hasPointerCapture(e.pointerId)) stick(e)
+    if (e.pointerId === dedo && joypad.hasPointerCapture(e.pointerId)) stick(e)
   }
   const soltarJoystick = () => {
+    const id = dedo
+    dedo = undefined
+    if (id !== undefined && joypad.hasPointerCapture(id)) joypad.releasePointerCapture(id)
     s.mover(0, 0)
     $('#knob').style.transform = ''
   }
-  joypad.onlostpointercapture = soltarJoystick
+  joypad.onpointercancel =
+    joypad.onpointerup =
+    joypad.onlostpointercapture =
+      (e) => {
+        if (e.pointerId === dedo) soltarJoystick()
+      }
   view.onpointerdown = (e) => {
     if (projetos?.ocupado && !projetos.correndo) {
       projetos.tocar(e, view)
@@ -136,6 +147,7 @@ export function ligarPonteiros(s: Controles) {
   return {
     soltarJoystick,
     cancelar() {
+      if (pointer && view.hasPointerCapture(pointer.id)) view.releasePointerCapture(pointer.id)
       pointer = null
     },
   }

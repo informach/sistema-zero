@@ -14,8 +14,9 @@ export function enquadrarLote(
 ) {
   const w = tela.clientWidth,
     h = tela.clientHeight,
-    top = $('#edit .row').getBoundingClientRect().bottom - $('#bar').offsetHeight + 8,
-    bot = $('.tools').getBoundingClientRect().top - $('#bar').offsetHeight - 8
+    origem = tela.getBoundingClientRect().top,
+    top = $('#edit .row').getBoundingClientRect().bottom - origem + 8,
+    bot = $('.tools').getBoundingClientRect().top - origem - 8
   const { x, z, dx, dy, dz, escala: scale, giro } = vista.ajustar(w, bot - top)
   const mid = (top + bot) / 2
   Object.assign(editCam, {

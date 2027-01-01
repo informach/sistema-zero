@@ -121,6 +121,7 @@
     "./activity-attempts/card": "./src/activity-attempts/card.ts",
     "./activity-attempts/catalogue-page": "./src/activity-attempts/catalogue-page.ts",
     "./activity-attempts": "./src/activity-attempts/index.ts",
+    "./activity-guidance/simulator": "./src/activity-guidance/simulator.ts",
     "./activity-guidance": "./src/activity-guidance/index.ts",
     "./activity-demos-list": "./src/activity-demos-list/index.ts",
     "./pensa": "./src/pensa/index.ts",

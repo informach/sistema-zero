@@ -1,6 +1,5 @@
 import { nomes, trecho } from '../aguas'
 import type { Consulta, Ponto, Uso, Viagem } from '../contratos'
-import { motivos } from '../cuidados'
 import { painelEstufa } from '../estufaCasa'
 import { animais as animal, percursos, ponteAberta, tarefa } from '../jornada'
 import { lugares } from '../sinais'
@@ -13,7 +12,6 @@ export function atualizarPainel({
   atSite,
   $,
   ico,
-  proposta,
   mission,
   nearLabel,
   b,
@@ -83,35 +81,19 @@ export function atualizarPainel({
   container.dataset.band = String(band)
   const u = island(),
     nearHome = atSite === u + ':0'
-  atualizarTrecho($('#band'), ico(['zap', 'hammer', 'rocket'][band]!) + proposta.nome)
+  $('#medidores').hidden = !livre() || !!uso
+  const local = mission ? 'Trilha da Capi' : nearLabel || (u ? 'Bosque dos Bichos' : 'Ilha Faísca')
+  const luz = g.phase >= 4 || ponteAberta(g) ? 1 : 0
   atualizarTrecho(
-    $('#left'),
-    '<div class="pill">' +
-      ico('map-pin') +
-      (mission ? 'Trilha da Capi' : nearLabel || 'Ilha Faísca') +
-      '</div>' +
-      b('map', '<span>Mapa</span>', 'map', '', 'aria-label="Mapa"'),
-  )
-  atualizarTrecho(
-    $('#right'),
-    '<div class="pill r">' +
-      ico('lightbulb') +
-      (g.phase >= 4 || ponteAberta(g) ? 1 : 0) +
-      '/1' +
-      ico('gem') +
-      g.found.length +
-      '/20</div>' +
-      (livre()
-        ? b(
-            'cuidados',
-            '<span>Cuidados</span>',
-            'heart',
-            motivos(cuidados) ? 'precisa' : '',
-            'aria-label="Meus cuidados"',
-          )
-        : '') +
-      b('book', '<span>Diário</span>', 'book-open', '', 'aria-label="Diário"') +
-      b('build', '<span>Construir</span>', 'hammer', 'construct', 'aria-label="Construir"'),
+    $('#local'),
+    b('map', '<span>' + local + '</span>', 'compass', '', 'aria-label="Mapa · ' + local + '"') +
+      b(
+        'book',
+        ico('lightbulb') + luz + '/1' + ico('gem') + g.found.length + '/20',
+        '',
+        '',
+        'aria-label="Diário · ' + luz + ' de 1 luz e ' + g.found.length + ' de 20 baús"',
+      ),
   )
   let movimento =
     b(
