@@ -10,7 +10,10 @@ import {
   ActivityAccessDeniedError,
   ActivityRevisionWithdrawnError,
 } from '../../../domain/activity-library/errors'
-import { MeasurementConfirmationExpiredError } from '../../../domain/activity-measurements/confirmation'
+import {
+  MeasurementConfirmationExpiredError,
+  MeasurementPreparationExpiredError,
+} from '../../../domain/activity-measurements/confirmation'
 import type {
   ActivityMeasurementCounter,
   ActivityMeasurementView,
@@ -52,6 +55,8 @@ export class DrizzleActivityMeasurementRepository implements ActivityMeasurement
     if (!(learner instanceof CurrentActivityLearner)) throw new LearningIdentityUnavailableError()
     learner.assertCurrent()
     if (counters.length === 0) return
+    let insertStarted = false
+    const deadline = Date.parse(learner.validUntil)
     await withPrivateLearningStorage(() =>
       withLearningStorageWrite(
         this.db,
@@ -117,6 +122,7 @@ export class DrizzleActivityMeasurementRepository implements ActivityMeasurement
               a.stepId.localeCompare(b.stepId) ||
               Number(a.afterCompletion) - Number(b.afterCompletion),
           )
+          insertStarted = true
           await tx
             .insert(m)
             .values(ordered.map((counter) => ({ ...counter })))
@@ -141,7 +147,16 @@ export class DrizzleActivityMeasurementRepository implements ActivityMeasurement
         },
         () => new MeasurementConfirmationExpiredError(),
       ),
-    )
+    ).catch((error: unknown) => {
+      // Depois de enviar a soma nem um timeout prova que ela não foi gravada.
+      if (
+        !insertStarted &&
+        error instanceof LearningIdentityUnavailableError &&
+        this.clock().getTime() >= deadline
+      )
+        throw new MeasurementPreparationExpiredError(error)
+      throw error
+    })
   }
 
   async report(activityId: string, since: string): Promise<readonly ActivityMeasurementRow[]> {

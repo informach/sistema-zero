@@ -10,6 +10,7 @@ import {
   abrirQuatroJogadores,
   abrirSalaDaEquipe,
   bloqueiosVistos,
+  botaoDoProjeto,
   CORES_DAS_VAGAS,
   caso,
   codigosDaRodada,
@@ -33,6 +34,7 @@ import {
   instalar,
   irParaPonte,
   type Json,
+  janelaNovoProjeto,
   limpar,
   lugarDaCrianca,
   ms,
@@ -200,10 +202,7 @@ async function salaPython(
         timeout: 60_000,
       })
       await equipe.page.waitForTimeout(5_000)
-      await equipe.page
-        .getByRole('button', { name: `Abrir: ${nome}` })
-        .first()
-        .click()
+      await botaoDoProjeto(equipe.page, nome).click()
       await expect(editorAberto(equipe.page)).toBeVisible({ timeout: 90_000 })
       return ateGuardado
     })
@@ -695,20 +694,30 @@ test('1. a criança comum não vê o Python nem a extensão Multiplayer que não
 
       // O "Novo projeto" da convidada: sem Python.
       await convidada.page.getByRole('button', { name: 'Novo projeto' }).click()
-      const janela = convidada.page.getByRole('dialog')
+      const janela = janelaNovoProjeto(convidada.page)
       await expect(janela).toBeVisible()
-      evidencia.novoProjeto = (await controles(convidada.page, '[role="dialog"]')).map(limpar)
+      evidencia.novoProjeto = (await controles(convidada.page, janela)).map(limpar)
       await foto(convidada.page, '1-convidada-novo-projeto')
       await expect(janela.getByRole('radio', { name: /^Python/ })).toHaveCount(0)
       await expect(janela.getByText(/Python/)).toHaveCount(0)
 
       // Um projeto dela (o mesmo a cada run): "Mais blocos" sem o Multiplayer.
       const nome = 'Aceite sem Multiplayer'
-      const abrir = convidada.page.getByRole('button', { name: `Abrir: ${nome}` })
+      const abrir = botaoDoProjeto(convidada.page, nome)
       await janela.getByRole('button', { name: 'Agora não' }).click()
-      if (await abrir.isVisible().catch(() => false)) await abrir.click()
+      await expect(janela).toBeHidden()
+      if (
+        await abrir
+          .waitFor({ state: 'visible', timeout: 8_000 })
+          .then(() => true)
+          .catch(() => false)
+      )
+        await abrir.click()
       else {
         await convidada.page.getByRole('button', { name: 'Novo projeto' }).click()
+        await expect(janela).toBeVisible()
+        const js = janela.getByRole('radio', { name: /^JavaScript/ })
+        if (await js.isVisible()) await js.click()
         await janela.locator('input[name="new-project-name"]').fill(nome)
         await janela.getByRole('button', { name: 'Criar e abrir', exact: true }).click()
       }
@@ -729,9 +738,9 @@ test('1. a criança comum não vê o Python nem a extensão Multiplayer que não
       }
       if (await maisBlocos.isVisible().catch(() => false)) {
         await maisBlocos.click()
-        const extensoes = convidada.page.getByRole('dialog')
+        const extensoes = convidada.page.getByRole('dialog', { name: 'Mais blocos', exact: true })
         await expect(extensoes).toBeVisible({ timeout: 30_000 })
-        evidencia.extensoes = (await controles(convidada.page, '[role="dialog"]')).map(limpar)
+        evidencia.extensoes = (await controles(convidada.page, extensoes)).map(limpar)
         await foto(convidada.page, '1-convidada-mais-blocos')
         await expect(extensoes.getByText('Multiplayer', { exact: true })).toHaveCount(0)
         await expect(extensoes.getByRole('button', { name: /Multiplayer/ })).toHaveCount(0)
@@ -1520,7 +1529,10 @@ test('8. sala de duas pessoas do Jogo 2D (prova de sala da staging)', async ({ b
     const convidada = await convidadaNoKids(browser)
     try {
       await abrirEstudio(equipe.page, contas.kids)
-      const abrir = equipe.page.getByRole('button', { name: /^Abrir:? Coleta da família$/ }).first()
+      const abrir = botaoDoProjeto(equipe.page, 'Coleta da família')
+      const busca = equipe.page.getByRole('searchbox', { name: /^Procurar/ })
+      if (!(await abrir.isVisible()) && (await busca.isVisible()))
+        await busca.fill('Coleta da família')
       await expect(abrir).toBeVisible({ timeout: 60_000 })
       const inicio = performance.now()
       await abrir.click()

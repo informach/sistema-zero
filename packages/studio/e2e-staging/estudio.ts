@@ -383,6 +383,19 @@ export async function abrirEstudio(page: Page, kids: string) {
   await expect(novo).toBeVisible({ timeout: 90_000 })
   return ms(inicio)
 }
+/** A galeria Kids usa “Abrir Nome”. A anterior usa “Abrir: Nome”.
+ * Não confundir uma cópia ou outro projeto cujo título começa igual. */
+export function botaoDoProjeto(page: Page, nome: string) {
+  return page
+    .getByRole('button', { name: `Abrir ${nome}`, exact: true })
+    .or(page.getByRole('button', { name: `Abrir: ${nome}`, exact: true }))
+    .first()
+}
+
+export function janelaNovoProjeto(page: Page) {
+  return page.getByRole('dialog').filter({ has: page.locator('input[name="new-project-name"]') })
+}
+
 export const relogar = new WeakMap<Page, () => Promise<void>>()
 /** O nome do projeto aberto no editor desta página (para reabrir depois de recarregar). */
 export const projetoAberto = new WeakMap<Page, string>()
@@ -426,7 +439,7 @@ export async function criarProjetoPython(
   return passo(pessoa, `criar ${pedido.nome}`, async () => {
     const galeria = await abrirEstudio(page, kids)
     await page.getByRole('button', { name: 'Novo projeto' }).click()
-    const janela = page.getByRole('dialog')
+    const janela = janelaNovoProjeto(page)
     await expect(janela).toBeVisible()
     await janela.locator('input[name="new-project-name"]').fill(pedido.nome)
     const python = janela.getByRole('radio', { name: /^Python/ })
@@ -442,7 +455,7 @@ export async function criarProjetoPython(
       else jeito = 'blocos'
     } else if (await blocos.isVisible().catch(() => false)) await blocos.click()
     if (pedido.ponto) await janela.getByRole('button', { name: pedido.ponto }).click()
-    const opcoes = (await controles(page, '[role="dialog"]')).map(limpar)
+    const opcoes = (await controles(page, janela)).map(limpar)
     const criar = janela.getByRole('button', { name: 'Criar e abrir', exact: true })
     await expect(criar).toBeEnabled({ timeout: 30_000 })
     const inicio = performance.now()
@@ -589,7 +602,7 @@ export async function blocosProntos(pessoa: Pessoa) {
       })
       await page.reload()
       const nome = projetoAberto.get(page)
-      const naGaleria = nome ? page.getByRole('button', { name: `Abrir: ${nome}` }).first() : null
+      const naGaleria = nome ? botaoDoProjeto(page, nome) : null
       await expect(naGaleria ? editorAberto(page).or(naGaleria) : editorAberto(page)).toBeVisible({
         timeout: 90_000,
       })
@@ -1010,7 +1023,7 @@ export async function trazerEAbrir(pessoa: Pessoa, kids: string, projeto: Json, 
     // A galeria pode abrir o editor direto, perguntar na janela "O jogo chegou!" ou só guardar.
     const abrirNaJanela = page.getByRole('dialog').getByRole('button', { name: /^Abrir/ })
     const depois = page.getByRole('button', { name: 'Ver depois' })
-    const naGaleria = page.getByRole('button', { name: `Abrir: ${nome}` }).first()
+    const naGaleria = botaoDoProjeto(page, nome)
     const caminho: string[] = []
     let trazerAteResposta: number | null = null
     while (performance.now() - inicio < 150_000) {

@@ -22,6 +22,17 @@ O recibo de preparação abaixo registra outra candidata que chegou ao repositó
   anterior à ativação do catálogo, o perfil de admin não recebeu `teamPreview`.
   A prévia do Kids requer uma conta de teste staff e perfil próprio. Não ampliar os privilégios
   de um perfil de admin para passar no teste.
+- Depois disso, com a preparação de `1397fbd8920`, o Worker foi publicado de novo
+  ([execução 53076292306](https://github.com/informach/sistema-zero/actions/runs/53076292306), ref
+  `qa/runtime-pgzero-20270101-a` com o [CI 53067181901](https://github.com/informach/sistema-zero/actions/runs/53067181901)).
+  Ele usou a [imagem 53044958473](https://github.com/informach/sistema-zero/actions/runs/53044958473)
+  (`3f731d412ee`, também com MP-44) e manteve o mesmo seletor, sem transição. A republicação não
+  era necessária, porque a imagem anterior já tinha o MP-44. Ela ficou registrada para a reversão.
+  Versão anterior: `357c6225-c730-4fdf-9657-66f672f79e56`. Versão instalada:
+  `760475c8-8b09-4332-9583-22ab9a72b8b8`. Fumaça: `/healthz` 200, manifestos `3d9d41cc…` e
+  `083c08fe…` 200, `POST /v1/build` 401 e rota inexistente 404 com `no-store`. O Members não mudou.
+- O aceite pela tela na [execução 53077918093](https://github.com/informach/sistema-zero/actions/runs/53077918093)
+  parou antes do navegador, porque o segredo `SZ_STAGE_TEST_STAFF` ainda não existe no repositório.
 
 ## Histórico da preparação
 

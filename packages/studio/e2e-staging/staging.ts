@@ -187,9 +187,8 @@ export async function bff(page: Page, caminho: string) {
 }
 
 /** Os nomes acessíveis dos controles visíveis (para saber o que a tela oferece). */
-export async function controles(page: Page, dentro = 'body') {
-  return page.evaluate((seletor) => {
-    const raiz = document.querySelector(seletor) ?? document.body
+export async function controles(page: Page, dentro = page.locator('body')) {
+  return dentro.evaluate((raiz) => {
     const nomes: string[] = []
     for (const el of raiz.querySelectorAll<HTMLElement>(
       'button, a[href], [role="tab"], [role="button"], [role="radio"], [role="menuitem"], input, select',
@@ -208,7 +207,7 @@ export async function controles(page: Page, dentro = 'body') {
       nomes.push(`${el.getAttribute('role') ?? el.tagName.toLowerCase()}: ${nome}`)
     }
     return [...new Set(nomes)].slice(0, 200)
-  }, dentro)
+  })
 }
 
 /** Os hosts (sem caminho) que a página pediu, com a contagem. */

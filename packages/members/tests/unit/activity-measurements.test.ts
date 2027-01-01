@@ -8,7 +8,10 @@ import {
   ActivityAccessDeniedError,
   ActivityAccessUnavailableError,
 } from '../../src/domain/activity-library/errors'
-import { MeasurementConfirmationExpiredError } from '../../src/domain/activity-measurements/confirmation'
+import {
+  MeasurementConfirmationExpiredError,
+  MeasurementPreparationExpiredError,
+} from '../../src/domain/activity-measurements/confirmation'
 import {
   type ActivityMeasurementCounter,
   measurementCounters,
@@ -236,6 +239,43 @@ describe('ActivityMeasurementService', () => {
     expect(added).toHaveLength(1)
   })
 
+  test('com pouco tempo para o banco, reautoriza uma vez antes da única soma', async () => {
+    const { svc, added, input, attempts, repository } = await service()
+    const read = attempts.readForMeasurement
+    const first = await read()
+    first.learner.limitTo(NOW.getTime() + 60)
+    const next = await read()
+    let reads = 0
+    attempts.readForMeasurement = async () => (++reads === 1 ? first : next)
+    const add = repository.add
+    repository.add = async (ctx, counters) => {
+      expect(ctx.learner).toBe(next.learner)
+      await add(ctx, counters)
+    }
+    expect(await svc.record(input, randomUUID(), batch)).toEqual({ recorded: 1 })
+    expect(reads).toBe(2)
+    expect(added).toHaveLength(1)
+  })
+
+  test('a autorização curta não permite gravar após recusa ou cancelamento na nova consulta', async () => {
+    for (const recusa of [true, false]) {
+      const { svc, added, input, attempts } = await service()
+      const controller = new AbortController()
+      const read = attempts.readForMeasurement
+      let reads = 0
+      attempts.readForMeasurement = async () => {
+        const current = await read()
+        if (++reads === 1) current.learner.limitTo(NOW.getTime() + 50)
+        else if (recusa) throw new ActivityAccessDeniedError()
+        else controller.abort()
+        return current
+      }
+      await expect(svc.record(input, randomUUID(), batch, controller.signal)).rejects.toThrow()
+      expect(reads).toBe(2)
+      expect(added).toHaveLength(0)
+    }
+  })
+
   test('fila de auditoria lenta em duas leituras: terceira autorização, uma única soma', async () => {
     const { svc, added, input, attempts } = await service()
     const read = attempts.readForMeasurement
@@ -275,6 +315,26 @@ describe('ActivityMeasurementService', () => {
     await expect(svc.record(input, randomUUID(), batch)).rejects.toThrow(ActivityAccessDeniedError)
     expect(reads).toBe(3)
     expect(added).toHaveLength(0)
+  })
+
+  test('só retoma o preparo antes do INSERT e com a mesma identidade', async () => {
+    for (const mudou of [true, false]) {
+      const { svc, added, input, attempts, repository } = await service()
+      const other = await service()
+      const add = repository.add
+      let calls = 0
+      repository.add = async (ctx, counters) => {
+        if (++calls === 1) {
+          if (mudou) attempts.readForMeasurement = other.attempts.readForMeasurement
+          throw new MeasurementPreparationExpiredError()
+        }
+        await add(ctx, counters)
+      }
+      const result = svc.record(input, randomUUID(), batch)
+      if (mudou) await expect(result).rejects.toThrow(MeasurementPreparationExpiredError)
+      else expect(await result).toEqual({ recorded: 1 })
+      expect(added).toHaveLength(mudou ? 0 : 1)
+    }
   })
 
   test('COMMIT tardio: reautoriza a mesma tentativa sem repetir a soma', async () => {
