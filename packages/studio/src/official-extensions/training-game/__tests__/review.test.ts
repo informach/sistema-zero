@@ -208,10 +208,14 @@ describe('revisão de continuidade e representação do Jogo de Treino', () => {
       },
       (api) => api.responder('montar', 4),
     )
-    button('+0,1')?.click()
-    button('+0,2')?.click()
+    for (const value of ['+0,10', '+0,20']) {
+      const coin = button(value)
+      expect(coin).toBeDefined()
+      coin?.click()
+    }
+    expect(document.querySelectorAll('.jt-coin')).toHaveLength(2)
     button('Conferir')?.click()
-    expect(status()).toContain('Isso!')
+    expect(status()).toBe('Isso! A resposta é R$\u00a00,30.')
   })
 
   test('números negativos continuam com alternativas distintas', () => {

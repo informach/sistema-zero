@@ -243,7 +243,7 @@ function composePlay(root,c,stage){
  if(type==='montar'){
  var n=Number(value.slice(1));b.textContent='';
  stock(b,V.em(51,51,1,V.moeda('',46,n<2?'#f5b66f':n<5?'#dce6f7':'#ffcb45')),102,102);
- var label=el('span','jt-denomination');label.appendChild(el('span','szt-sr','+'));label.appendChild(document.createTextNode(coinLabel(c,n)));b.appendChild(label);
+ var label=el('span','jt-denomination');if(coinLabel(c,n).length>=4)label.classList.add('jt-cents');label.appendChild(el('span','szt-sr','+'));label.appendChild(document.createTextNode(coinLabel(c,n)));b.appendChild(label);
  }else if(type==='sequencia'){
  wagon(b,value,'#7760eb',false);
  }else if(type==='tocar'){
@@ -344,6 +344,7 @@ export const classicCss = String.raw`
 .jt-montar .szt-ans,.jt-digitar .szt-ans,.jt-screen{border:4px solid #142d53;border-radius:18px;background:white;box-shadow:inset 0 -7px #142d5321,0 5px #142d5344}
 .jt-montar .szt-ans .jt-stock{inset:5%}
 .jt-montar .jt-denomination{font-size:max(17px,calc(27 * var(--u)));line-height:1}
+.jt-montar .jt-cents{font-size:clamp(16px,5.2cqw,calc(23 * var(--u)))}
 .jt-montar .szt-ans:has(.jt-denomination){padding:0}
 
 .jt-sequencia .szt-answers .jt-painted .jt-tag{font-size:15px}

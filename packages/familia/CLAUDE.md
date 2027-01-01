@@ -2803,3 +2803,9 @@ adultos: esse encadeamento permanece gate comercial, não usar perfil infantil f
 ## Ferramentas de curso na Família
 
 A área abaixo do cabeçalho usa CourseTools somente quando há chaves habilitadas. Acrescente a tela em cursos/[slug]/ferramentas com a chave do registro de core e o mesmo controle de acesso da página criar-um-jogo. Reutilize useProfiles, ChildSelector e ChildForm. Mudar preserva a ficha e acrescentar gera outra. O mapa antigo pertence à primeira. Para revisar as histórias, na raiz execute bun --no-env-file packages/familia/scripts/revisao-jogos.ts revisao.html. A prévia é local e não habilita o curso.
+
+## Arte compartilhada do Jogo de Treino
+
+A página da Família usa o motor gerado pelo Estúdio no documento isolado da ferramenta. Mantenha as regras dos jogos da Família em `familyRuntime.ts` e `familyBoards.ts` da extensão. A camada de cenário é independente da fala, do personagem e dos controles. O bico fica atrás do texto e os espaços de preços mudam apenas na tela.
+
+Para acrescentar cenário, desenho ou nome, parta de `packages/studio/src/official-extensions/training-game`. Use as funções de `visual/illustrations.mjs` para o cenário, a mesma chave em `drawings.json` e `lexicon.json` para a figura, e `visual/names.ts` para sinônimos. Veja o passo a passo no CLAUDE.md do Estúdio. Regere a arte e a cópia de Família com `gen:training-visual` e `gen:family-training` no pacote studio. Confira `check:family-training` e jogue também uma partida salva. As cópias em `src/components/familia/course-tools` são geradas.

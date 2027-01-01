@@ -78,7 +78,7 @@ try {
   await mount(
     'SZTreino.jogo({ visual: function () { SZTreino.cenario("pronta:espaco"); }, regra: function () { SZTreino.mostrar("numero", 25, ""); SZTreino.certa(25); } });',
   )
-  await expect(page.locator('.szp-number')).toHaveCSS('color', 'rgb(27, 35, 64)')
+  await expect(page.locator('.szp-number')).toHaveCSS('color', 'rgb(20, 45, 83)')
   await page.screenshot({ path: join(output, 'cenario-escuro.png'), fullPage: true })
   results.push({ scenario: 'Contraste da peça numérica em cenário escuro' })
   await mount(
@@ -104,7 +104,7 @@ try {
   for (const number of ['1', '2', '3'])
     await page.getByRole('button', { name: number, exact: true }).click()
   await page.getByRole('button', { name: 'Conferir', exact: true }).click()
-  await passed('Ordenar')
+  await passed('Ordenar', 'Isso! Na ordem certa.')
   await mount(
     game(
       'SZTreino.separar(2, "vermelho, azul"); SZTreino.caixa("A", SZTreino.itemTem("vermelho")); SZTreino.resto("B");',
@@ -121,11 +121,11 @@ try {
   await page.getByRole('button', { name: 'Conferir', exact: true }).click()
   await passed('Caixas por toque')
   await mount(game('SZTreino.certa(-2.5);', 'reta'))
-  await page.getByRole('button', { name: '-2.5', exact: true }).click()
+  await page.getByRole('button', { name: '−2,5', exact: true }).click()
   await passed('Reta com valor negativo e decimal')
   await mount(game('SZTreino.certa(0.3); SZTreino.pecasParaMontar("0.1,0.2");', 'montar'))
-  await page.getByRole('button', { name: 'Pôr uma peça de 0.1', exact: true }).click()
-  await page.getByRole('button', { name: 'Pôr uma peça de 0.2', exact: true }).click()
+  await page.getByRole('button', { name: 'Pôr uma peça de 0,10', exact: true }).click()
+  await page.getByRole('button', { name: 'Pôr uma peça de 0,20', exact: true }).click()
   await page.getByRole('button', { name: 'Conferir', exact: true }).click()
   await passed('Montar soma decimal')
   await mount(
