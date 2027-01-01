@@ -36,6 +36,8 @@ export function criarDespacho(r: Receptores) {
 }
 
 const manter = new Set<AcaoLocal['id']>([
+  'controles',
+  'ritmoLivre',
   'qualidade',
   'efeitos',
   'reduce',
