@@ -9,6 +9,7 @@ import { DrizzleLearningSavedCourseRepository } from '../../src/infrastructure/p
 import {
   adultCourseHomeIdeas,
   adultCoursePlans,
+  adultCourseTools,
   adultPlanDays,
   courses,
   entitlements,
@@ -127,6 +128,37 @@ describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujei
     } as const
     const id = (await repo.access(adult, adultCourse, add)).active!
     const second = (await repo.access(adult, adultCourse, add)).active!
+    const lastWrite = async () => {
+      const [row] = await database.connection.db
+        .select({ at: adultCourseTools.updatedAt })
+        .from(adultCourseTools)
+        .where(eq(adultCourseTools.courseId, adultCourse))
+      return row!.at.getTime()
+    }
+    try {
+      now = base + 100
+      await repo.access(adult, adultCourse, { action: 'select', child: second })
+      expect(await lastWrite()).toBe(base)
+      now = base + 200
+      await repo.access(adult, adultCourse, { action: 'select', child: id })
+      expect(await lastWrite()).toBe(now)
+      now = base + 300
+      await repo.access(adult, adultCourse, {
+        action: 'first',
+        child: id,
+        data: { exercitar: ['memoria'] },
+      })
+      expect(await lastWrite()).toBe(now)
+      now = base + 400
+      await repo.access(adult, adultCourse, {
+        action: 'first',
+        child: id,
+        data: { exercitar: ['freio'] },
+      })
+      expect(await lastWrite()).toBe(base + 300)
+    } finally {
+      now = base
+    }
     expect(second).not.toBe(id)
     const other = { kind: 'adult_account', accountId: creator } as const
     expect((await repo.access(other, adultCourse)).children).toHaveLength(0)

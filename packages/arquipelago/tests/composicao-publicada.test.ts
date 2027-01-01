@@ -21,6 +21,7 @@ test('sessões abertas conservam o par de ilhas mesmo após reversão', async ()
   const depois = await lerComposicao(porta(await versao(2)), sinal)
   const put = (_id: string, x: number, z: number) => ({ x, z }) as Instancia
   expect(antes!.aplicar(put)(p.modelo, p.x, p.z, 1).x).toBe(p.x + 0.25)
+  expect(depois!.aplicar(put)).toBe(put)
   expect(depois!.aplicar(put)(p.modelo, p.x, p.z, 1).x).toBe(p.x)
   expect(antes!.aplicar(put)('outro', p.x, p.z, 1).x).toBe(p.x)
   expect(setorEm(-323)).toBe(0)

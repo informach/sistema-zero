@@ -107,14 +107,19 @@ export class CourseToolsRepository implements ToolStore {
         requireToolGrant(tool, await resolveGrants(tx, accountId, courseId, at, tool.id))
       if (cmd.action === 'remove')
         await tx.delete(adultCoursePlans).where(planScope(accountId, courseId, cmd.child))
-      const state = changeState(await read(tx), cmd, at.toISOString())
+      const previous = await read(tx)
+      const active = previous.active
+      const state = changeState(previous, cmd, at.toISOString())
+      // A seleção já foi validada sob a trava da conta e do curso.
+      if (cmd.action === 'select' && active === cmd.child) return present(tx, state)
       await budget()
       await tx
         .insert(tools)
         .values({ accountId, courseId, state, updatedAt: at })
         .onConflictDoUpdate({
           target: [tools.accountId, tools.courseId],
-          set: { state, updatedAt: at },
+          set: { state: sql`excluded.state`, updatedAt: at },
+          setWhere: sql`${tools.state} is distinct from excluded.state`,
         })
       return present(tx, state)
     })

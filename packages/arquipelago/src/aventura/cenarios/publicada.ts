@@ -24,6 +24,7 @@ export async function lerComposicao(
     revisao: ativa.revisao,
     digest: ativa.digest,
     aplicar(put: Adicionar): Adicionar {
+      if (!posicoes.size) return put
       return (id, x, z, ...rest) => {
         const d = posicoes.get(JSON.stringify([id, x, z]))
         return put(id, x + (d?.x ?? 0), z + (d?.z ?? 0), ...rest)
