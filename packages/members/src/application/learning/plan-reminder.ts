@@ -1,5 +1,6 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import type { Child } from '@sistemazero/core/course-tools'
+import { planHint } from '@sistemazero/core/course-tools/plan'
 import type { PlanDay, PlanSettings } from '@sistemazero/core/course-tools/plan-commands'
 import { CourseNotFoundError } from '../../domain/course/course.errors'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
@@ -167,7 +168,7 @@ export function reminderText(day: PlanDay, profile: Child['answers'], recipient?
     frase: day.kind === 'parar' ? day.frase : '“' + day.frase + '”',
     noite:
       day.kind === 'parar' && day.pergunta ? 'No fim do dia, pergunte: “' + day.pergunta + '”' : '',
-    sinal: day.sinal,
+    ...planHint(day),
   }
 }
 export function planReminders(

@@ -834,6 +834,11 @@ await runFamiliaComponentBrowser(
             .replaceAll('>', '&gt;')
         })
         await letter.setContent(html)
+        const body = await letter.locator('body').innerText()
+        const signals = body.match(/Repare se/g) ?? []
+        assert.equal(signals.length, kind === 'parar' ? 0 : 1)
+        if (kind === 'parar') assert.ok(body.includes(fields.sinal))
+        else assert.match(body, /Repare se \p{Ll}/u)
         await letter.evaluate(() => document.fonts.ready.then(() => true))
         for (const width of sizes) {
           await letter.setViewportSize({ width, height: 800 })
