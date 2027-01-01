@@ -38,7 +38,7 @@ MECH.historia=function(root,c,respond){
  if(!c.authored&&!c.rethink&&!c.done&&S.round>1)q='E agora?';
  var panel=v.message;
  panel.classList.add('szm-story');
- panel.textContent=scene;panel.appendChild(el('strong','',' '+q));c.narration=S.storySpoken===id?q:scene+' '+q;
+ v.readback=scene+' '+q;panel.textContent=displayText(scene);panel.appendChild(el('strong','',' '+q));c.narration=S.storySpoken===id?q:scene+' '+q;
  storyFigure(root,c,r,scene);
  // Durante a celebração ainda não se pode jogar a próxima rodada.
  if(c.transition)c.narration=scene;

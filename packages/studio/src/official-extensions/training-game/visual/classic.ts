@@ -77,7 +77,11 @@ function orderStumps(node,c,r){
  if(i===0||i===n-1)slot.appendChild(el('small','',i?'maior':'menor'));
  });
 }
-function countedCoins(tray,values){
+function coinLabel(c,n){
+ return moneyGame(c)&&!Number.isInteger(n)?n.toFixed(2).replace('.',','):pt(n);
+}
+function countedCoins(tray,c){
+ var values=c.tray;
  var stack=values.length>12;
  tray.textContent='';
  var counts=new Map();
@@ -86,7 +90,7 @@ function countedCoins(tray,values){
  tray.classList.toggle('jt-stacked',coins.length>5);
  coins.forEach(function(v){
  var cell=layer(tray,'jt-coin');
- cell.innerHTML=svgBox(102,102,V.em(51,51,1,V.moeda(pt(v),46,v<2?'#f5b66f':v<5?'#dce6f7':'#ffcb45')));
+ cell.innerHTML=svgBox(102,102,V.em(51,51,1,V.moeda(coinLabel(c,v),46,v<2?'#f5b66f':v<5?'#dce6f7':'#ffcb45')));
  if(stack&&counts.get(v)>1)cell.appendChild(el('b','','×'+counts.get(v)));
  });
 }
@@ -189,7 +193,7 @@ function composePlay(root,c,stage){
  var msg=v.message;
  if(long)msg.classList.add('jt-verbose');
  if(long)for(var fs=parseFloat(window.getComputedStyle(msg).fontSize);fs>15&&msg.offsetHeight>cap;fs--)msg.style.fontSize=(fs-1)+'px';
- c.narration=v.message.textContent;
+ c.narration=v.readback;
  stage.hidden=!c.piece;stage.className='szt-stage jt-scroll';
  var flowY=side&&long?Math.max(236,Math.ceil(qy+msg.offsetHeight/r.y+34)):236;
  if(c.piece){
@@ -226,7 +230,7 @@ function composePlay(root,c,stage){
  if(type==='sequencia')track(root,c,r,flowY);else orderStumps(root,c,r);
  }
  if(type==='montar'){
- countedCoins(train,c.tray);
+ countedCoins(train,c);
  place(train,r,sx,m?Math.max(flowY,296):273,sw*.72,m?141:165);
  var price=layer(root,'jt-price');price.appendChild(el('b','jt-board',win||priceGiven(c)?answerLabel(c):'?'));
  if(scene==='feira')stock(price,V.melancia,142,130);
@@ -239,7 +243,7 @@ function composePlay(root,c,stage){
  if(type==='montar'){
  var n=Number(value.slice(1));b.textContent='';
  stock(b,V.em(51,51,1,V.moeda('',46,n<2?'#f5b66f':n<5?'#dce6f7':'#ffcb45')),102,102);
- var label=el('span','jt-denomination');label.appendChild(el('span','szt-sr','+'));label.appendChild(document.createTextNode(pt(n)));b.appendChild(label);
+ var label=el('span','jt-denomination');label.appendChild(el('span','szt-sr','+'));label.appendChild(document.createTextNode(coinLabel(c,n)));b.appendChild(label);
  }else if(type==='sequencia'){
  wagon(b,value,'#7760eb',false);
  }else if(type==='tocar'){
@@ -344,7 +348,7 @@ export const classicCss = String.raw`
 
 .jt-sequencia .szt-answers .jt-painted .jt-tag{font-size:15px}
 .jt-sequencia .szt-answers .jt-painted{padding:0}
-.jt-classic .szt-msg .jt-tail{bottom:calc(-26 * var(--u))}
+.jt-classic .szt-msg .jt-tail{bottom:calc(-33 * var(--u))}
 .jt-digitar .jt-scroll .szp-number{font-size:max(21px,calc(42 * var(--u)))}
 .jt-montar .jt-actions{flex-direction:column;align-items:start}
 .jt-montar .jt-actions button{width:100%}.jt-montar .jt-actions button:first-child{width:80%}

@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 import { chromium, expect } from '@playwright/test'
+import sharp from 'sharp'
 import { FONTE } from '../../src/official-extensions/gameUiFonts/baloo2'
 import { trainingGameRuntime } from '../../src/official-extensions/training-game/runtime'
 
@@ -115,6 +116,75 @@ try {
   page.setDefaultTimeout(4200)
   const button = (name: string) => page.getByRole('button', { name, exact: true })
   const tap = async (name: string) => button(name).click()
+  // O terceiro recorte, sem texto, isola a tinta das letras da borda do balão.
+  const inkChecks: Record<string, number> = {}
+  async function compareTip(key: string) {
+    const msg = page.getByRole('status')
+    await expect(msg.locator('.jt-tail')).toBeVisible()
+    await page.addStyleTag({
+      content: '.szt *{animation-play-state:paused!important;transition:none!important}',
+    })
+    await photo('Bico-' + key)
+    const clip = async (style: string) =>
+      sharp(await msg.screenshot({ style }))
+        .removeAlpha()
+        .raw()
+        .toBuffer()
+    const hide = '.jt-tail{visibility:hidden!important}'
+    const normal = await clip('')
+    const clean = await clip(hide)
+    const empty = await clip(hide + ' .jt-talk{-webkit-text-fill-color:transparent!important}')
+    expect(normal.length).toBe(clean.length)
+    expect(empty.length).toBe(clean.length)
+    let ink = 0,
+      lost = 0
+    for (let i = 0; i < clean.length; i += 3) {
+      if (empty[i] - clean[i] < 3) continue
+      ink++
+      if (normal[i] > clean[i] + 1) lost++
+    }
+    inkChecks[key] = lost
+    expect(ink, key + ' sem texto visível').toBeGreaterThan(100)
+    if (lost) errors.push(key + ' perdeu tinta em ' + lost + ' pixels')
+  }
+  async function checkShelves(label: string) {
+    const problems = await page.locator('.jt-shelves .jt-tag').evaluateAll((tags) => {
+      const issues: string[] = []
+      for (const tag of tags) {
+        const rect = tag.getBoundingClientRect()
+        const text = document.createRange()
+        text.selectNodeContents(tag)
+        const item = tag.parentElement!
+        if (
+          parseFloat(getComputedStyle(tag).fontSize) < 15 ||
+          tag.scrollHeight > tag.clientHeight + 1 ||
+          tag.scrollWidth > tag.clientWidth + 1 ||
+          Array.from(text.getClientRects()).some(
+            (t) =>
+              t.bottom > rect.bottom - 1 ||
+              t.top < rect.top + 1 ||
+              t.left < rect.left ||
+              t.right > rect.right,
+          )
+        )
+          issues.push('texto cortado ' + tag.textContent)
+        for (const art of document.querySelectorAll('.jt-shelves .jt-art')) {
+          const r = art.getBoundingClientRect()
+          if (
+            !item.contains(art) &&
+            r.bottom > rect.top &&
+            r.top < rect.bottom + 2 &&
+            r.left < rect.right &&
+            r.right > rect.left
+          )
+            issues.push('sobreposição ' + tag.textContent)
+        }
+      }
+      return issues
+    })
+    await expect(page.locator('.jt-shelves .jt-tag')).toHaveCount(4)
+    if (problems.length) errors.push(label + ' ' + problems.join(', '))
+  }
   async function shot(key: string) {
     await page.mouse.move(1, 1)
     await page.waitForTimeout(495)
@@ -208,6 +278,7 @@ try {
     await expect(page.getByRole('status')).toContainText('cesto')
     expect(await page.evaluate(() => document.documentElement.dataset.spoken)).toContain('cesto')
     await shot('Cestos' + suffix)
+    await checkShelves('Cestos' + suffix)
     for (const type of ['tocar', 'sequencia', 'ordenar', 'reta', 'vf', 'digitar', 'montar']) {
       try {
         await openGame(
@@ -481,6 +552,74 @@ try {
     await page.setViewportSize({ width, height })
     try {
       const spoken = () => page.evaluate(() => document.documentElement.dataset.spoken)
+      if (width === 390 || width === 1440) {
+        const books =
+          'A turma levou 3 caixas com 4 livros em cada uma e depois ganhou mais 2 livros da professora. Quantos livros a turma tem agora?'
+        for (const type of width === 390 ? ['digitar', 'reta', 'vf'] : ['tocar', 'montar']) {
+          const text =
+            type === 'montar'
+              ? 'Você foi à feira comprar o lanche da tarde. O suco custa R$ 3 e o pão, R$ 5. Põe o total na bandeja para pagar os dois juntos.'
+              : books
+          await openGame(
+            type,
+            'g.perguntar(' +
+              JSON.stringify(text) +
+              ');g.certa(' +
+              (type === 'montar' ? 8 : 14) +
+              ')',
+          )
+          await compareTip(type + label)
+        }
+      }
+      const bike = 'A bicicleta custa R$ 1.500 e o capacete, R$ 250. Quanto dá tudo?'
+      await openGame('digitar', 'g.perguntar(' + JSON.stringify(bike) + ');g.certa(1750)')
+      const status = page.getByRole('status')
+      expect(await status.textContent()).toBe(bike.replaceAll('R$ ', 'R$\u00a0'))
+      expect(await spoken()).toBe(bike)
+      await tap('Ouvir a pergunta de novo')
+      expect(await spoken()).toBe(bike)
+      const onSameLine = await status.evaluate((el) => {
+        const text = el.firstChild!
+        return Array.from((text.textContent ?? '').matchAll(/R\$\u00a0[\d.]+/g), (m) => {
+          const range = document.createRange()
+          range.setStart(text, m.index!)
+          range.setEnd(text, m.index! + m[0].length)
+          return range.getClientRects().length
+        })
+      })
+      expect(onSameLine).toEqual([1, 1])
+      await shot('Bicicleta-' + label)
+      await page.keyboard.type('1740')
+      await tap('Conferir')
+      expect(await status.textContent()).toContain('R$\u00a01.500')
+      expect(await spoken()).toContain(bike)
+      await shot('BicicletaErro-' + label)
+      for (const cash of [true, false]) {
+        const values = cash ? ['0,50', '0,25'] : ['0,5', '0,25']
+        const text = cash ? 'Junte R$ 0,75 na bandeja.' : 'Junte as peças até formar 0,75.'
+        await openGame(
+          'montar',
+          'g.perguntar(' +
+            JSON.stringify(text) +
+            ');g.certa(0.75);g.pecasParaMontar("0.5,0.25,1,2")',
+          false,
+          !cash,
+        )
+        for (const value of values) {
+          const coin = button('Pôr uma peça de ' + value)
+          await expect(coin.locator('.jt-denomination')).toHaveText('+' + value)
+          await coin.click()
+        }
+        expect(await page.locator('.jt-coin text').allTextContents()).toEqual(values)
+        await shot((cash ? 'Centavos-' : 'Decimais-') + label)
+        await tap('Conferir')
+        await expect(page.locator('.jt-right')).toHaveCount(1)
+        if (cash) {
+          expect(await status.textContent()).toContain('R$\u00a00,75')
+          expect(await spoken()).toContain('R$ 0,75')
+          expect(await page.locator('.jt-price b').textContent()).toBe('R$\u00a00,75')
+        }
+      }
       const groups =
         'A turma juntou seis sacolas com sete figurinhas em cada uma. Se ninguém tirou nenhuma figurinha, quantas figurinhas a turma tem ao todo?'
       for (const type of ['vf', 'digitar', 'reta']) {
@@ -598,8 +737,8 @@ try {
       )
       expect(await spoken()).toContain('R$ 3,50')
       await expect(page.locator('.jt-price b')).toHaveText('R$ 3,50')
-      for (const coin of ['0,5', '1', '2']) await tap('Pôr uma peça de ' + coin)
-      await expect(page.locator('.jt-coin').first()).toContainText('0,5')
+      for (const coin of ['0,50', '1', '2']) await tap('Pôr uma peça de ' + coin)
+      await expect(page.locator('.jt-coin').first()).toHaveText('0,50')
       await shot('Preco-' + label)
       await tap('Conferir')
       expect(await spoken()).toContain('R$ 3,50')
@@ -659,7 +798,9 @@ try {
     }
   }
   if (Object.keys(measurements).length !== 90) errors.push('Faltou medir um dos 90 estados')
+  if (Object.keys(inkChecks).length !== 5) errors.push('Comparação do bico incompleta')
   const metrics = {
+    inkChecks,
     measurements,
     bytes: Buffer.byteLength(trainingGameRuntime),
     gzip: gzipSync(trainingGameRuntime).length,

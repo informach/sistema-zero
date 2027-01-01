@@ -226,7 +226,7 @@ export const trainingMechanicsRuntime = `
     var pieces = round.buildPieces && round.buildPieces.length ? round.buildPieces : [1, 2, 5, 10];
     round.tray = round.tray || [];
     var tray = el('div', 'szm-train');
-    tray.setAttribute('aria-label', 'Peças juntadas: ' + round.tray.map(pt).join(', '));
+    tray.setAttribute('aria-label', 'Peças juntadas: ' + round.tray.map(function(n){return coinLabel(round,n);}).join(', '));
     if (!round.tray.length) tray.appendChild(el('span', 'szm-tile q', ' '));
     round.tray.forEach(function (v) { tray.appendChild(el('span', 'szm-tile', v)); });
     root.appendChild(tray);
@@ -234,7 +234,7 @@ export const trainingMechanicsRuntime = `
     pieces.forEach(function (v) {
       var b = el('button', 'szt-ans', '+' + v);
       b.type = 'button';
-      b.setAttribute('aria-label', 'Pôr uma peça de ' + pt(v));
+      b.setAttribute('aria-label', 'Pôr uma peça de ' + coinLabel(round,v));
       b.onclick = function () { if (!round.done) { round.tray.push(v);soundCue(440,170,.1); render(); } };
       pal.appendChild(b);
     });

@@ -54,7 +54,7 @@ function createView(){
  v.back.setAttribute('aria-hidden','true');v.party.setAttribute('aria-hidden','true');
  v.label=layer(v.top,'szt-pill');v.icons=layer(v.top,'szt-icons');
  function icon(label,path,fn){var b=el('button','szt-icon');b.type='button';b.setAttribute('aria-label',label);b.innerHTML=symbol(path);b.onclick=fn;v.icons.appendChild(b);}
- icon('Ouvir a pergunta de novo','M11 4 5 9H2v6h3l6 5zM15 9q3 3 0 6m3-9q6 6 0 12',function(){speak(v.message.textContent);});
+ icon('Ouvir a pergunta de novo','M11 4 5 9H2v6h3l6 5zM15 9q3 3 0 6m3-9q6 6 0 12',function(){speak(v.readback);});
  icon('Pausar o jogo','M5 4h4v16H5zM15 4h4v16h-4z',function(){api.pause();});
  v.host=layer(v.question,'szt-host');v.message=layer(v.question,'szt-msg');
  v.message.setAttribute('role','status');v.message.setAttribute('aria-live','polite');
@@ -81,6 +81,7 @@ function updateView(c){
  if(v.hostId!==S.look.host){v.hostId=S.look.host;v.host.textContent='';ART.paintHost(v.host,S.look.host);}
  var said=c.feedback?c.feedback.text:c.question||'Qual é a resposta?';
  if(c.feedback&&c.feedback.kind==='try'&&c.question&&!c.rethink&&(!c.robot&&!c.sortItems||c.authored)&&said.indexOf(c.question)<0)said=c.question+' '+said;
+ v.readback=said;
  if(v.message.textContent!==said||v.message.childElementCount)v.message.textContent=said;
  v.game.textContent='';
  return v;

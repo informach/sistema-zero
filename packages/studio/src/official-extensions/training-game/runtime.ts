@@ -85,7 +85,7 @@ const trainingEngineSource = `
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
-    if (text !== undefined && text !== null) e.textContent = pt(text);
+    if (text !== undefined && text !== null) e.textContent = cls==='szt-msg'?pt(text):displayText(pt(text));
     return e;
   }
   function num(v, fallback) {
@@ -371,7 +371,7 @@ const trainingEngineSource = `
           : 'Quase. Tente outra vez.';
       c.feedback = { kind: 'try', text: hint };
       render();
-      speak(c.narration||S.view.message.textContent);
+      speak(c.narration||S.view.readback);
       S.events.miss.forEach(function (fn) { lifecycleRun(fn); });
     }
   }

@@ -19,7 +19,7 @@ function stylePiece(stage,p){
  stage.dataset.kind=p.kind;
  if(p.kind==='dinheiro'){
  var notes={'R$ 2':'#89cafa','R$ 5':'#c5a6df','R$ 10':'#ff9789','R$ 20':'#ffda65'};
- node.querySelectorAll('.szp-note').forEach(function(note){note.style.backgroundColor=notes[note.textContent];});
+ node.querySelectorAll('.szp-note').forEach(function(note){note.style.backgroundColor=notes[note.textContent.replace('\u00a0',' ')];});
  }
  if(p.kind==='grupos'){
  node.className='jt-groups';node.style.setProperty('--n',Math.min(4,a)||1);eachIn(node,drawGroup);
