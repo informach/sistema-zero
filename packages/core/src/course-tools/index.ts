@@ -214,6 +214,12 @@ export const readyActivities: readonly ReadyActivity[] = [
     description: 'Três respostas para a mesma pergunta.',
     collects: [],
   },
+  {
+    id: 'o-esconderijo-do-filhote',
+    title: 'O esconderijo do filhote',
+    description: 'Montar, testar e ajustar um jogo com dois caminhos.',
+    collects: [],
+  },
 ]
 export interface Source {
   optional?: boolean

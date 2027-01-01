@@ -523,6 +523,20 @@ export function platformCompleted(id: string, answers: LearningAnswers) {
       return [0, 1, 2].every((i) => valid('pick' + i))
     case 'uma-rodada-do-seu-lado':
       return valid('look') && valid('reply') && valid('genre', 6)
+    case 'o-esconderijo-do-filhote': {
+      const paths = answers.paths
+      return (
+        Array.isArray(paths) &&
+        paths.length === 2 &&
+        new Set(paths).size === 2 &&
+        paths.every((x) => /^[0-3]$/.test(x)) &&
+        typeof answers.good === 'string' &&
+        paths.includes(answers.good) &&
+        valid('ending') &&
+        valid('other') &&
+        answers.fix === 1
+      )
+    }
     case 'da-pra-concluir-isso':
       return (
         valid('reply') && [0, 1, 2].every((i) => [0, 1, 2].every((j) => answers['q' + i + j] === 0))
