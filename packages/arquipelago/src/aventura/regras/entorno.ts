@@ -17,6 +17,7 @@ export const pomar = [
 ] as const
 
 interface Regiao {
+  readonly locais?: typeof sites
   tokens: readonly Ponto[]
   moradores: readonly Ponto[]
   inicio: number
@@ -46,7 +47,7 @@ export function avaliarEntorno(regiao: Regiao, u: Posicao, ilha: number, estado:
     label = '',
     tok = -1,
     pet = -1
-  const pontos = sites[ilha]!
+  const pontos = (regiao.locais ?? sites)[ilha]!
   const zLocal = u.z - regiao.offset(ilha)
   for (let j = 0; j < pontos.length; j++) {
     const [nome, x, z] = pontos[j]!

@@ -17,6 +17,7 @@ import { abs, clamp, hypot, max, PI } from './matematica'
 import type { restaurarProgresso } from './progresso'
 
 interface Dependencias {
+  patio?: import('../sessao').PerfilAventura['patio']
   atividade: AtividadeAtual
   indicadores: IndicadoresLocais
   lugaresDaIlha: AtracoesDaSessao
@@ -46,6 +47,7 @@ interface Dependencias {
   sincronizar: () => void
 }
 export function prepararCaminhos({
+  patio,
   atividade,
   indicadores,
   lugaresDaIlha,
@@ -215,7 +217,7 @@ export function prepararCaminhos({
   function visit(i: number, j: number) {
     if (i && !ponteAberta(g)) return toast('Ajude a Capi e acenda o Farol para abrir a ponte.')
     if (atividade.ride || atividade.running) return
-    const vista = destino(i, j, offset(i), cam.aspect, !!sinais.bandeira)
+    const vista = (patio?.atlas?.destino ?? destino)(i, j, offset(i), cam.aspect, !!sinais.bandeira)
     if (!vista) return
     const p = chegar(vista.x, vista.z)
     if (!p) return

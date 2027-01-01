@@ -11,9 +11,13 @@ import { isLearningManifest } from '../../../packages/core/src/learning'
 import { isSectionCompletion } from '../../../packages/core/src/learning/section-progression'
 import {
   comPronome,
+  faixaDaIdade,
   fraseDaPista,
+  ideiaDoDia,
+  lerIdades,
   lerIdeias,
   lerPistas,
+  lerPlanoGeral,
 } from '../recursos/transformando-o-vilao-em-aliado/ideias'
 import { PASTA_CURSOS } from './caminhos'
 
@@ -275,5 +279,83 @@ describe('Frases do dia corrido', () => {
         expect(comPronome(texto, 'ela')).toBe(comPronome(texto, 'ele'))
       expect(comPronome(`${p.sinal} ${p.permite}`, 'ela')).not.toMatch(/~|\bseu filho\b/i)
     }
+  })
+})
+
+describe('Ideias pra cada idade', () => {
+  const ideias = lerIdeias()
+  const idades = lerIdades()
+  const habilidades = new Set(ideias.map((i) => i.habilidade))
+  const usos = ['Assistir', 'Jogar', 'Comunicar', 'Pesquisar', 'Criar']
+
+  test('cada assunto tem os cinco usos pra até 7 anos e pra 12 ou mais', () => {
+    const assuntos = [...new Set(ideias.map((i) => i.assunto))]
+    expect(idades.map((i) => `${i.assunto}|${i.faixa}|${i.uso}`)).toEqual(
+      assuntos.flatMap((a) => ['7', '12'].flatMap((f) => usos.map((u) => `${a}|${f}|${u}`))),
+    )
+    expect(idades.filter((i) => Object.values(i).some((campo) => !campo.trim()))).toEqual([])
+    expect(idades.filter((i) => !habilidades.has(i.habilidade))).toEqual([])
+    for (const campo of ['convite', 'frase'] as const) {
+      expect({ campo, distintas: new Set(idades.map((i) => i[campo])).size }).toEqual({
+        campo,
+        distintas: 850,
+      })
+    }
+  })
+
+  test('com os pequenos a conversa vem na hora, e a hora escolhida é só dos maiores', () => {
+    for (const i of idades) {
+      const onde = `${i.assunto} ${i.faixa} ${i.uso}`
+      const texto = Object.values(i).join(' ')
+      expect({
+        onde,
+        horas: i.frase.split('{quando}').length - 1 <= (i.faixa === '7' ? 0 : 1),
+      }).toEqual({ onde, horas: true })
+      if (i.faixa === '7')
+        expect({ onde, chama: i.frase.endsWith('!') }).toEqual({ onde, chama: true })
+      expect({ onde, comprida: i.frase.length > 128 }).toEqual({ onde, comprida: false })
+      expect(texto).not.toMatch(/[—–]|\bpais\b|\baluno|tempo de tela|\bestão\b/i)
+      expect(comPronome(texto, 'ela')).not.toMatch(/~|\bseu filho\b/i)
+    }
+  })
+
+  test('o plano acha a ideia do dia pra qualquer idade, com a frase pronta', () => {
+    expect([5, 7, 8, 11, 12, 16].map(faixaDaIdade)).toEqual(['7', '7', '8', '8', '12', '12'])
+    expect(ideiaDoDia('janelas', 'Assistir', 9, 'corrido', 'no jantar').frase).toBe(
+      'Repara em quem empurra o avião antes do voo e me explica no jantar.',
+    )
+    expect(ideiaDoDia('janelas', 'Assistir', 6, 'corrido', 'no jantar').frase).toBe(
+      'Quem tá empurrando esse avião? Vem me mostrar!',
+    )
+    expect(ideiaDoDia('gato', 'Criar', 13, 'corrido', '').frase).toBe(
+      'Cria um cartaz pra ajudar um bicho a ser adotado e me mostra?',
+    )
+    for (const anos of [6, 9, 13]) {
+      for (const dia of ['tempo', 'corrido'] as const) {
+        const ideia = ideiaDoDia('coracao', 'Criar', anos, dia, 'amanhã')
+        expect(ideia.frase).not.toMatch(/[{}]|\s\s/)
+        expect(ideia.fazer !== '').toBe(dia === 'tempo')
+      }
+    }
+  })
+
+  test('o que serve pra qualquer assunto cobre as três idades e os cinco usos', () => {
+    const geral = lerPlanoGeral()
+    const frases = geral.get('frases') ?? []
+    const prontas = geral.get('prontas') ?? []
+    for (const faixa of ['7', '8', '12']) {
+      for (const uso of usos) {
+        const quantas = (dia: string) =>
+          frases.filter(([f, d, u]) => f === faixa && d === dia && u === uso).length
+        expect({ faixa, uso, corrido: quantas('corrido'), tempo: quantas('tempo') }).toEqual({
+          faixa,
+          uso,
+          corrido: 2,
+          tempo: 1,
+        })
+        expect(prontas.some(([f, u]) => f === faixa && u === uso)).toBe(true)
+      }
+    }
+    expect(JSON.stringify([...geral])).not.toMatch(/[—–]|\bpais\b|\baluno|tempo de tela/i)
   })
 })

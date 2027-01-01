@@ -451,3 +451,8 @@ test('A35: a porta sai na versão negociada com o jogo; sem versão, a atual', (
       }).versaoContrato,
     ).toBe(versao)
 })
+
+test('o Pátio usa o mesmo caminho do jogo no Kids e na Família', () => {
+  expect(caminhoDoJogo('/patio')).toBe(true)
+  expect(soDoKids('/patio')).toBe(false)
+})

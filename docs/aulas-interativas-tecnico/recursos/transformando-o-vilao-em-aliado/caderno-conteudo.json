@@ -6441,6 +6441,12 @@
         "t": "helena",
         "texto": "Ajudar não é só sentar do lado. Nos três jeitos, quem pensa é o filho. Por isso, nenhum vale menos que o outro.",
         "pose": "helena-fala"
+      },
+      {
+        "t": "dica",
+        "titulo": "A sua semana pode ter um tipo só",
+        "texto": "Se são quatro dias corridos, são quatro frases. Uma semana toda corrida também ajuda seu filho.",
+        "icone": "calendario"
       }
     ],
     "fields": [],
@@ -6466,7 +6472,7 @@
       {
         "t": "dica",
         "titulo": "Essas duas você responde uma vez só",
-        "texto": "Elas valem pra semana inteira. As outras três mudam com o dia.",
+        "texto": "Elas valem pra semana inteira. Se ele gosta de três ou quatro coisas, cada dia fica com uma. As outras três perguntas mudam com o dia.",
         "icone": "estrela"
       },
       {
@@ -6474,16 +6480,16 @@
         "cab": ["Sobre o dia", "No sábado", "Na terça-feira", "Na quinta-feira"],
         "linhas": [
           [
-            "#tablet 3. O que ele vai fazer na tela?",
+            "#calendario 3. Como vai ser o meu dia?",
+            "Com tempo. Dá pra sentar do lado e fazer junto.",
+            "Corrido. Com a panela no fogo, dá pra deixar uma pista.",
+            "Sem poder parar. O Júlio tá em reunião, e a atividade orienta."
+          ],
+          [
+            "#tablet 4. O que ele vai fazer na tela?",
             "Criar uma fase de avião.",
             "Assistir ao vídeo da hora da janta.",
             "Criar um jogo, numa aula que ensina."
-          ],
-          [
-            "#coracao 4. De que jeito dá pra participar?",
-            "Sentar do lado e fazer junto.",
-            "Deixar uma pista, com a panela no fogo.",
-            "A atividade orienta. O Júlio tá em reunião."
           ],
           [
             "#fala 5. O que eu vou dizer?",
@@ -6974,7 +6980,7 @@
     "id": "plano",
     "n": 10,
     "title": "Meu Plano Telas Aliadas",
-    "lead": "O plano é uma ferramenta da página do curso e abre quando você conclui a aula 10. Se preferir escrever, use esta folha. Uma linha pra cada pergunta já basta.",
+    "lead": "O plano é uma ferramenta da página do curso e abre quando você conclui a aula 10. Lá, você marca os dias e a semana já vem montada. Se preferir escrever, use esta folha pra um dia.",
     "blocos": [
       {
         "t": "dica",
@@ -6986,8 +6992,8 @@
     "fields": [
       "1. Do que ele gosta?",
       "2. O que vale a pena exercitar?",
-      "3. No dia que eu escolhi, o que ele vai fazer na tela?",
-      "4. De que jeito dá pra eu participar?",
+      "3. Como vai ser o meu dia? Com tempo, corrido ou sem poder parar?",
+      "4. O que ele vai fazer na tela?",
       "5. O que eu vou dizer?"
     ],
     "letra": 18
@@ -6996,12 +7002,12 @@
     "id": "c10-semana",
     "n": 10,
     "title": "A sua primeira semana",
-    "lead": "No dia com tempo, façam juntos. No corrido, deixe uma frase. No dia que não para, use a atividade já escolhida. E comece por um só.",
+    "lead": "Com tempo, façam juntos. Corrido, deixe uma frase. Sem poder parar, use a atividade já escolhida. Pode ser tudo corrido. E comece por um dia só.",
     "blocos": [
       {
         "t": "ciclo",
         "itens": [
-          ["Hoje", "Escolha o dia e a frase.", "fala"],
+          ["Hoje", "Marque um dia e escolha a frase.", "fala"],
           ["No dia", "Fale na hora em que a tela já aparece.", "relogio"],
           ["Depois", "Repare no que ele fez.", "busca"],
           ["No domingo", "Mude uma coisa só.", "volta"]

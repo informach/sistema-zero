@@ -10,6 +10,7 @@ import { sites } from '../ilhas/geografia'
 import { ponteAberta } from '../jornada'
 
 export function desenharAtlas({
+  atlas,
   $,
   activeMap,
   geo,
@@ -22,6 +23,7 @@ export function desenharAtlas({
   g,
   click,
 }: {
+  atlas?: typeof import('../patio/atlas').atlas
   $: (seletor: string) => HTMLElement
   activeMap: number
   geo: (typeof A.ARQUIPELAGO)[number][]
@@ -91,7 +93,7 @@ export function desenharAtlas({
         13: [-4, 2],
         14: [-1, 4],
       }
-  const pins = sites[i]!.map(([_, x, z], j): [number, number] => {
+  const pins = (atlas?.locais ?? sites)[i]!.map(([_, x, z], j): [number, number] => {
     const [dx, dz] = deslocamentos[j] ?? [0, 0]
     q.lineWidth = 3
     q.strokeStyle = 'white'

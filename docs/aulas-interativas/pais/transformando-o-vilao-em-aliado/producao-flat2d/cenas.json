@@ -14636,7 +14636,7 @@
       "clipe": "video-a10-rotina",
       "aula": 10,
       "titulo": "O dia com tempo",
-      "duracaoEstimadaS": 394,
+      "duracaoEstimadaS": 402,
       "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["tablet"],
@@ -14665,6 +14665,14 @@
         },
         {
           "ancora": "Vamos montar o do Dedé.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Se o seu filho gosta de três ou quatro coisas, melhor ainda.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "A segunda. O que vale a pena exercitar?",
           "plano": "conjunto"
         },
         {
@@ -14917,6 +14925,18 @@
           "detalhe": "A primeira linha do plano se completa com um avião."
         },
         {
+          "ancora": "Se o seu filho gosta de três ou quatro coisas, melhor ainda.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Se o seu filho gosta de três ou quatro coisas, melhor ainda.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Três assuntos na primeira linha. Cada um vai pra um dia diferente da semana."
+        },
+        {
           "ancora": "A segunda. O que vale a pena exercitar?",
           "alvo": "helena",
           "pose": "apresentar",
@@ -14938,40 +14958,40 @@
           "ancora": "Essas duas valem pra semana inteira.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A mesa do café e o tablet no sofá."
+          "detalhe": "A terceira linha ganha um sofá."
         },
         {
-          "ancora": "A terceira. O que ele vai fazer na tela?",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "A terceira. O que ele vai fazer na tela?",
-          "alvo": "tablet",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Os cinco usos na tela, um por vez, no tempo da fala. No fim, fica o Criar em destaque."
-        },
-        {
-          "ancora": "A quarta. De que jeito dá pra participar?",
+          "ancora": "O Dedé sempre pega o tablet depois do café.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "A quarta. De que jeito dá pra participar?",
+          "ancora": "O Dedé sempre pega o tablet depois do café.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Os dois no sofá."
+          "detalhe": "A mesa do café e o tablet no sofá."
         },
         {
-          "ancora": "E a quinta. O que ele vai dizer?",
+          "ancora": "A quarta. O que ele vai fazer na tela?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E a quinta. O que ele vai dizer?",
+          "ancora": "A quarta. O que ele vai fazer na tela?",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os cinco usos na tela, um por vez, no tempo da fala. No fim, fica o Criar em destaque."
+        },
+        {
+          "ancora": "E a quinta. O que o Júlio vai dizer?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E a quinta. O que o Júlio vai dizer?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "A última linha do plano, em branco."
@@ -15317,7 +15337,7 @@
           "arte": "aviao",
           "foco": "Dedé",
           "ancora": "Puxei! Ih, meu avião passou direto!",
-          "linha": 25
+          "linha": 26
         },
         {
           "funcao": "Explicação",
@@ -15325,7 +15345,7 @@
           "arte": "coracao",
           "foco": "Helena",
           "ancora": "O Júlio errou umas cinco vezes, porque ele não sabia mesmo.",
-          "linha": 28
+          "linha": 29
         },
         {
           "funcao": "Aplicação",
@@ -15333,7 +15353,7 @@
           "arte": "desenhotela",
           "foco": "Debinha",
           "ancora": "E quando você senta do lado e ele pede pra você fazer tudo?",
-          "linha": 31
+          "linha": 32
         },
         {
           "funcao": "Aplicação",
@@ -15341,7 +15361,7 @@
           "arte": "estrela",
           "foco": "Helena",
           "ancora": "E se o seu filho nem gosta de criar fase?",
-          "linha": 36
+          "linha": 37
         },
         {
           "funcao": "Aplicação",
@@ -15349,7 +15369,7 @@
           "arte": "fala",
           "foco": "Helena",
           "ancora": "E se o assunto dele não tem graça nenhuma pra você?",
-          "linha": 39
+          "linha": 40
         },
         {
           "funcao": "Aplicação",
@@ -15357,7 +15377,7 @@
           "arte": "convite",
           "foco": "Helena",
           "ancora": "Com os pequenos, o convite pode ser Vamos achar onde o cachorro se escondeu?",
-          "linha": 40
+          "linha": 41
         },
         {
           "funcao": "Passo a passo",
@@ -15365,7 +15385,7 @@
           "arte": "calendario",
           "foco": "Helena",
           "ancora": "Agora é a sua vez.",
-          "linha": 41
+          "linha": 42
         },
         {
           "funcao": "Fechamento",
@@ -15373,7 +15393,7 @@
           "arte": "coracao",
           "foco": "Helena",
           "ancora": "Então, guarda assim. No dia com tempo, você entra na brincadeira dele.",
-          "linha": 44
+          "linha": 45
         }
       ]
     },
@@ -15381,7 +15401,7 @@
       "clipe": "video-a10-convite",
       "aula": 10,
       "titulo": "O dia corrido",
-      "duracaoEstimadaS": 237,
+      "duracaoEstimadaS": 259,
       "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
       "objetos": ["celular"],
@@ -15494,16 +15514,16 @@
           "detalhe": "O plano do sábado na tela do celular. As duas linhas de cima continuam. As três de baixo ficam em branco."
         },
         {
-          "ancora": "O que ele vai fazer na tela?",
+          "ancora": "Como vai ser o dia do Júlio?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "O que ele vai fazer na tela?",
+          "ancora": "Como vai ser o dia do Júlio?",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A terceira linha ganha um vídeo. A quarta ganha uma pista. A quinta espera."
+          "detalhe": "A terceira linha ganha uma panela. A quarta ganha um vídeo. A quinta espera."
         },
         {
           "ancora": "Filho, repara no que o avião faz antes de pousar e depois me explica?",
@@ -15765,6 +15785,30 @@
           "detalhe": "A frase anotada na tela do celular, com o jeito de falar da casa."
         },
         {
+          "ancora": "E se, na sua casa, a semana inteira é uma terça-feira?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E se, na sua casa, a semana inteira é uma terça-feira?",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Uma semana com quatro dias marcados. Em cada um, um uso da tela e uma frase curta."
+        },
+        {
+          "ancora": "Uma semana toda corrida também ajuda seu filho.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Uma semana toda corrida também ajuda seu filho.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "As quatro frases na tela do celular."
+        },
+        {
           "ancora": "E se você não faz ideia do que ele tá vendo?",
           "alvo": "helena",
           "pose": "apresentar",
@@ -15894,11 +15938,19 @@
         },
         {
           "funcao": "Aplicação",
+          "texto": "E se todo dia for corrido?",
+          "arte": "calendario",
+          "foco": "Helena",
+          "ancora": "E se, na sua casa, a semana inteira é uma terça-feira?",
+          "linha": 27
+        },
+        {
+          "funcao": "Aplicação",
           "texto": "E se eu não sei nada do assunto?",
           "arte": "busca",
           "foco": "Helena",
           "ancora": "E se você não faz ideia do que ele tá vendo?",
-          "linha": 27
+          "linha": 29
         },
         {
           "funcao": "Aplicação",
@@ -15906,7 +15958,7 @@
           "arte": "telefone",
           "foco": "Helena",
           "ancora": "Com os pequenos, a conversa vem logo em seguida, porque eles esquecem.",
-          "linha": 28
+          "linha": 30
         },
         {
           "funcao": "Fechamento",
@@ -15914,7 +15966,7 @@
           "arte": "convite",
           "foco": "Helena",
           "ancora": "Então, guarda assim. No dia corrido, o plano é uma frase.",
-          "linha": 29
+          "linha": 31
         }
       ]
     },
@@ -15922,7 +15974,7 @@
       "clipe": "video-a10-semana",
       "aula": 10,
       "titulo": "O dia em que você não pode parar",
-      "duracaoEstimadaS": 328,
+      "duracaoEstimadaS": 358,
       "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["tablet"],
@@ -16206,19 +16258,31 @@
           "detalhe": "Uma semana com três dias marcados."
         },
         {
-          "ancora": "Não precisa fazer os três logo de cara.",
+          "ancora": "Essa é a semana do Júlio.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Essa é a semana do Júlio.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os dias marcados mudam de lugar. Depois, a semana fica toda com dias corridos."
+        },
+        {
+          "ancora": "E não precisa marcar a semana inteira logo de cara.",
           "alvo": "helena",
           "pose": "pensar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Não precisa fazer os três logo de cara.",
+          "ancora": "E não precisa marcar a semana inteira logo de cara.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "Só um dos dias continua marcado."
         },
         {
-          "ancora": "Qual dos três dias você vai experimentar primeiro?",
+          "ancora": "Qual dia você vai experimentar primeiro?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -16234,19 +16298,31 @@
           "ancora": "Pra te ajudar nisso, tem o Plano Telas Aliadas.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da ferramenta. As duas perguntas sobre o filho já respondidas. Gravar só quando ela estiver pronta no aplicativo."
+          "detalhe": "Tela real da ferramenta. O que o filho gosta e o que vale a pena exercitar já vêm marcados. Gravar só quando ela estiver pronta no aplicativo."
         },
         {
-          "ancora": "Você escolhe o dia e o que seu filho vai fazer na tela.",
+          "ancora": "Você marca os dias e diz como vai estar em cada um.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Você escolhe o dia e o que seu filho vai fazer na tela.",
+          "ancora": "Você marca os dias e diz como vai estar em cada um.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real. Os três dias, os cinco usos e a frase, um por vez. Gravar só quando a ferramenta estiver pronta no aplicativo."
+          "detalhe": "Tela real. Os dias marcados e a semana pronta. Um toque troca o uso, e a frase muda. Gravar só quando a ferramenta estiver pronta no aplicativo."
+        },
+        {
+          "ancora": "E, na hora da correria, é só abrir e ler a frase de hoje.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "E, na hora da correria, é só abrir e ler a frase de hoje.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Tela real. A frase de hoje, grande, e os três botões de como foi. Gravar só quando a ferramenta estiver pronta no aplicativo."
         },
         {
           "ancora": "No domingo, para um minutinho e pensa em duas coisas.",
@@ -16490,7 +16566,7 @@
           "arte": "livro",
           "foco": "Helena",
           "ancora": "No domingo, para um minutinho e pensa em duas coisas.",
-          "linha": 23
+          "linha": 25
         },
         {
           "funcao": "Fechamento",
@@ -16498,7 +16574,7 @@
           "arte": "estrela",
           "foco": "Helena",
           "ancora": "Então, guarda assim. Pro dia em que você não pode parar, a ajuda fica escolhida antes.",
-          "linha": 26
+          "linha": 28
         },
         {
           "funcao": "Situação",
@@ -16506,7 +16582,7 @@
           "arte": "panela",
           "foco": "Dedé",
           "ancora": "Pra terminar, eu queria voltar com você pra cozinha do Júlio.",
-          "linha": 29
+          "linha": 31
         },
         {
           "funcao": "Comparação",
@@ -16514,7 +16590,7 @@
           "arte": "panela",
           "foco": "Helena",
           "ancora": "É o mesmo fogo, o mesmo celular e o mesmo pedido da primeira aula.",
-          "linha": 34
+          "linha": 36
         },
         {
           "funcao": "Fechamento",
@@ -16522,7 +16598,7 @@
           "arte": "coracao",
           "foco": "Helena",
           "ancora": "Lá no começo, talvez você visse só a tela.",
-          "linha": 36
+          "linha": 38
         }
       ]
     }

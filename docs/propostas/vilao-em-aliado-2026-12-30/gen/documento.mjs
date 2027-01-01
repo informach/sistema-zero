@@ -163,7 +163,26 @@ ${ATIV.map((f) => `| ${f.n}. ${f.nome} | ${aulas[f.n - 1].texto} | ${f.texto} |`
 - Todo texto que fala do filho tem a versão com “ele” e a versão com “ela”.
 - As 425 ideias já estão revisadas em \`interesses.txt\`: o último campo diz o que a tela permite. \`ideias.ts\` lê o arquivo e faz a versão com “ela”; o sinal ~ marca o “ele” que não é o filho. “Onde isso ajuda” vem do texto por habilidade que já existe em \`mapa-interesses.js\`.
 - As 425 frases do dia corrido estão em \`pistas.txt\`, uma para cada ideia. Cada linha traz o uso, “onde olhar”, “me conta depois” e o que reparar. \`lerPistas\` e \`fraseDaPista\`, em \`ideias.ts\`, leem o arquivo e montam a frase. A marca \`{quando}\` é a hora que a pessoa escolhe na ferramenta (no jantar, no carro, antes de dormir, quando eu acabar). A vírgula no fim de “onde olhar” é da frase inteira e não aparece no campo.
-- No dia com tempo, o plano usa a ideia de \`interesses.txt\`. No dia corrido, usa a frase de \`pistas.txt\` do mesmo assunto e do mesmo uso. A pessoa pode mudar qualquer pedaço da frase, por exemplo quando ela fala da vó e a ligação vai ser com outra pessoa da família.
+- **As ideias têm três idades.** \`interesses.txt\` e \`pistas.txt\` valem dos 8 aos 11 anos. \`idades.txt\` traz as mesmas 425, no dia com tempo e no dia corrido, para até 7 anos e para 12 ou mais. \`lerIdades\` e \`ideiaDoDia\`, em \`ideias.ts\`, escolhem a linha certa pela idade. As três ferramentas que usam ideia seguem a mesma regra.
+- \`plano-geral.txt\` guarda o que é só do plano: as outras frases que servem para qualquer vídeo ou jogo, o que deixar pronto no dia sem poder parar, a dica de cada habilidade da aula 2 e a dica de cada idade.
+
+### O Plano Telas Aliadas
+
+- **Abre sempre em “Hoje”** quando já existe uma semana guardada. Sem nada marcado hoje, mostra o próximo dia e o botão “Quero uma ideia pra hoje”. Na primeira vez, abre em “Em quais dias você quer usar o plano?”.
+- **A pessoa marca de um a sete dias** e diz como vai estar em cada um: com tempo, corrido ou sem poder parar. Os tipos podem se repetir. Cada dia já vem marcado pelo que ela respondeu na aula 3; quem não respondeu começa em “Corrido”.
+- **O dia responde de que jeito ela ajuda.** Com tempo é fazer junto, corrido é dar uma pista e sem poder parar é uma atividade que orienta. O plano não pergunta isso de novo.
+- **Como a semana sai pronta:** cada dia recebe um uso, um interesse e uma frase. O primeiro dia usa o que o filho mais faz na tela, marcado no mapa da aula 1. Os outros passam pelos cinco usos sem repetir antes da hora, e os interesses se revezam. Entre as ideias que cabem, vem primeiro a que treina o que a pessoa marcou na aula 2. A lista \`@treina\` liga a habilidade da ideia à habilidade da aula 2.
+- **Nada se repete** antes de acabar: o plano guarda as frases usadas e mostra as novas primeiro. Cada interesse tem dez ideias por idade. Quando as de um interesse acabam, ele usa “Outra frase” e convida a acrescentar outro assunto.
+- **Tudo se troca com um toque:** o tipo do dia, o uso, o interesse e a frase. Trocar um não apaga os outros dias. “Mudar do meu jeito” abre a frase inteira num campo, com a hora de contar. A frase mudada fica guardada e não é trocada sozinha.
+- **Dia sem poder parar:** primeiro as atividades que a pessoa já olhou em “O que isso exercita?” ou criou em “Criar um jogo”. Depois, a sugestão da idade. Se ela responde “Ainda não” em “Ele já faz sem ajuda?”, o plano sugere fazer a primeira vez num dia com tempo e escolhe outra para este.
+- **“Como foi?” ajusta a semana seguinte.** Deu certo: continua o uso e troca o interesse. Ele não quis: a pessoa escolhe o que muda, a hora, o uso ou o interesse, e o resto fica. Não deu tempo: a frase vai para outro dia. Dia sem resposta não conta como falha e não gera cobrança.
+- **Sem mapa**, o plano pergunta idade e interesse na própria tela e usa as frases que servem para qualquer coisa enquanto a pessoa não escolhe.
+- A partir dos 12 anos, no dia corrido, o botão principal é “Copiar a mensagem”. Antes disso, é “Ouvir”.
+- “Como fazer” sai do fechamento do vídeo certo: as aulas 4 a 8 são os cinco usos, e os vídeos 1, 2 e 3 de cada uma são os três tipos de dia. “Rever esse pedaço” leva a esse vídeo.
+- O lembrete manda a frase do dia por e-mail, na hora que a pessoa escolheu, só nos dias marcados.
+
+### O resto
+
 - A aula 1 ganha uma parte antes do primeiro vídeo (“Antes de começar”). “Antes de ir” fica na última parte da aula 10, depois do vídeo, como nas outras aulas.
 - O Plano Telas Aliadas sai de dentro das aulas. Hoje ele é um bloco que se repete nas dez, e as respostas já guardadas passam para a ferramenta.
 - As atividades rodam dentro da aula, sem internet e sem microfone. “Antes de começar”, “Antes de ir” e o plano ficam em telas da plataforma, por causa da voz, do texto guardado e do lembrete.
@@ -186,7 +205,8 @@ ${ATIV.map((f) => `| ${f.n}. ${f.nome} | ${aulas[f.n - 1].texto} | ${f.texto} |`
 - “Não sei por onde começar”: aula 1, até o mapa. Depois de concluir a aula, “Ideia pra agora”.
 - “Tenho dois filhos”: toque no nome do filho, no alto da atividade, e em “Acrescentar outro filho”. Cada um tem o próprio mapa e o próprio plano.
 - “A ferramenta tá com cadeado”: ela abre quando a pessoa conclui a aula escrita no cartão. Confira se ela tocou em “Concluir aula”.
-- “Ele não quis”: “Plano Telas Aliadas”, na página do curso, opção “Não quis agora”. A resposta sugere outra hora ou outro assunto.
+- “Ele não quis”: “Plano Telas Aliadas”, na página do curso, botão “Ele não quis”. A pessoa escolhe o que muda na próxima: a hora, o uso da tela ou o interesse.
+- “Minha semana é toda corrida”: no plano, marque os dias como “Corrido”. Cada um recebe uma frase diferente.
 - “Mudei de ideia sobre o que marquei”: “Fazer de novo” na atividade da aula. O plano acompanha.
 - Relato de perigo com a criança: mande abrir “Aconteceu algo estranho” na hora.
 `

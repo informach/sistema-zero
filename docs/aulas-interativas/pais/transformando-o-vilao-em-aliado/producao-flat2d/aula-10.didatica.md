@@ -98,25 +98,29 @@ Parte 1 · Situação · [Ensaiar](ensaio.html#10-6)
 
 Vamos montar o do Dedé. A primeira. Do que ele gosta? Essa você já sabe. Avião.
 
+**Helena**
+
+Se o seu filho gosta de três ou quatro coisas, melhor ainda. Você vai variando, e cada dia fica com uma.
+
 **Helena narra**
 
 A segunda. O que vale a pena exercitar? Na escola, o Dedé acerta a conta e trava na hora de explicar como chegou nela. Então o Júlio quer que ele pratique a explicação.
 
 **Helena narra**
 
-Essas duas valem pra semana inteira. Agora vem o dia. É sábado, e o Júlio tem tempo. O Dedé sempre pega o tablet depois do café. O Júlio não inventa um horário novo. Aproveita esse.
+Essas duas valem pra semana inteira. Agora vem o dia. A terceira. Como vai ser o dia do Júlio? É sábado, e ele tem tempo. Então dá pra sentar do lado e fazer junto.
 
 **Helena narra**
 
-A terceira. O que ele vai fazer na tela? Assistir, jogar, conversar, pesquisar ou criar? Nesse sábado, o Dedé quer criar mais uma fase de avião.
+O Dedé sempre pega o tablet depois do café. O Júlio não inventa um horário novo. Aproveita esse.
 
 **Helena narra**
 
-A quarta. De que jeito dá pra participar? Hoje dá pra sentar do lado e fazer junto.
+A quarta. O que ele vai fazer na tela? Assistir, jogar, conversar, pesquisar ou criar? Nesse sábado, o Dedé quer criar mais uma fase de avião.
 
 **Helena narra**
 
-E a quinta. O que ele vai dizer?
+E a quinta. O que o Júlio vai dizer?
 
 **Júlio**
 
@@ -270,7 +274,7 @@ As duas perguntas sobre o Dedé já têm resposta. Ele gosta de avião, e o que 
 
 **Helena narra**
 
-O que ele vai fazer na tela? Assistir. É o vídeo que ele já vê na hora da janta. De que jeito dá pra participar? Com a panela no fogo, dá pra deixar uma pista. E o que o Júlio vai dizer?
+Como vai ser o dia do Júlio? Corrido. Com a panela no fogo, dá pra deixar uma pista. O que o Dedé vai fazer na tela? Assistir. É o vídeo que ele já vê na hora da janta. E o que o Júlio vai dizer?
 
 **Júlio**
 
@@ -386,25 +390,37 @@ E, se ele cria, “Escolhe a parte que deu mais trabalho e me mostra quando eu a
 
 Reparou? A frase é sempre a mesma. Só muda onde olhar. Aí você deixa com a sua cara. Mais curta, mais engraçada, do jeito que vocês falam em casa.
 
-## 23. E se eu não sei nada do assunto?
+## 23. E se todo dia for corrido?
 
 Parte 2 · Aplicação · [Ensaiar](ensaio.html#10-23)
 
 **Helena**
 
-E se você não faz ideia do que ele tá vendo? Tem uma frase que serve pra tudo. “Depois me conta uma coisa que eu não sei.” Só com essa, ele já vai procurar, escolher e explicar.
+E se, na sua casa, a semana inteira é uma terça-feira? Tudo bem. Se são quatro dias corridos, são quatro frases. Num dia ele assiste, no outro ele joga, e a pista muda junto.
 
-## 24. Cada idade, uma frase
+**Helena**
+
+Uma semana toda corrida também ajuda seu filho. São quatro conversas que talvez nem fossem acontecer.
+
+## 24. E se eu não sei nada do assunto?
 
 Parte 2 · Aplicação · [Ensaiar](ensaio.html#10-24)
 
 **Helena**
 
+E se você não faz ideia do que ele tá vendo? Tem uma frase que serve pra tudo. “Depois me conta uma coisa que eu não sei.” Só com essa, ele já vai procurar, escolher e explicar.
+
+## 25. Cada idade, uma frase
+
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#10-25)
+
+**Helena**
+
 Com os pequenos, a conversa vem logo em seguida, porque eles esquecem. “Que barulho esse bicho faz? Vem me mostrar!” Com um adolescente, manda uma mensagem no meio da tarde. “Me conta a melhor jogada de hoje?”
 
-## 25. O dia corrido, em poucas palavras
+## 26. O dia corrido, em poucas palavras
 
-Parte 2 · Fechamento · [Ensaiar](ensaio.html#10-25)
+Parte 2 · Fechamento · [Ensaiar](ensaio.html#10-26)
 
 **Helena**
 
@@ -418,9 +434,9 @@ A sua parte é deixar a frase e saber esperar. A parte dele é olhar com atenç�
 
 E sabe como você percebe que deu certo? Quando quem faz o convite é ele.
 
-## 26. Quando não dá nem pra uma frase
+## 27. Quando não dá nem pra uma frase
 
-Parte 3 · Explicação · [Ensaiar](ensaio.html#10-26)
+Parte 3 · Explicação · [Ensaiar](ensaio.html#10-27)
 
 **Helena**
 
@@ -430,9 +446,9 @@ E chegou a quinta-feira. O Júlio tá naquela reunião, de câmera ligada. Na su
 
 Nesse dia, quem ajuda é uma atividade que orienta. E o segredo é deixar ela escolhida antes, num dia mais calmo.
 
-## 27. A ajuda que já vem dentro
+## 28. A ajuda que já vem dentro
 
-Parte 3 · Exemplo · [Ensaiar](ensaio.html#10-27)
+Parte 3 · Exemplo · [Ensaiar](ensaio.html#10-28)
 
 **Helena**
 
@@ -462,9 +478,9 @@ E, pra quem cria, o passarinho sumiu até a Debinha descobrir como ele volta.
 
 Em todas elas, a criança tenta, vê o que aconteceu e continua. A ajuda já vem dentro.
 
-## 28. Como deixar tudo pronto?
+## 29. Como deixar tudo pronto?
 
-Parte 3 · Passo a passo · [Ensaiar](ensaio.html#10-28)
+Parte 3 · Passo a passo · [Ensaiar](ensaio.html#10-29)
 
 **Helena**
 
@@ -478,9 +494,9 @@ Faz a primeira vez com ele, pra ele saber como funciona e onde pede uma dica. E 
 
 Se ele é pequeno ou ainda não dá conta, deixa essa pra uma hora em que você possa ficar perto. Pro dia em que você não pode parar, só vale o que ele já consegue fazer sozinho.
 
-## 29. Me mostra o que você fez?
+## 30. Me mostra o que você fez?
 
-Parte 3 · Situação · [Ensaiar](ensaio.html#10-29)
+Parte 3 · Situação · [Ensaiar](ensaio.html#10-30)
 
 **Helena narra**
 
@@ -502,9 +518,9 @@ Em outro lugar? Como é que você fez isso?
 
 Essa conversa pode ser no fim do dia ou no fim de semana, do tamanho que couber. É assim que seu filho sente que você se interessa, mesmo quando não tava ali.
 
-## 30. A sua primeira semana
+## 31. A sua primeira semana
 
-Parte 3 · Passo a passo · [Ensaiar](ensaio.html#10-30)
+Parte 3 · Passo a passo · [Ensaiar](ensaio.html#10-31)
 
 **Helena**
 
@@ -512,25 +528,33 @@ Então, a sua primeira semana pode ser assim. No dia com tempo, vocês fazem uma
 
 **Helena**
 
-Não precisa fazer os três logo de cara. Quem resolve mudar tudo na segunda-feira costuma desistir na quarta. Escolhe um e começa por ele.
+Essa é a semana do Júlio. Na sua, pode ter dois dias com tempo. Pode ser tudo corrido. Quem manda é a sua rotina.
 
 **Helena**
 
-Qual dos três dias você vai experimentar primeiro?
+E não precisa marcar a semana inteira logo de cara. Quem resolve mudar tudo na segunda-feira costuma desistir na quarta. Escolhe um dia e começa por ele.
+
+**Helena**
+
+Qual dia você vai experimentar primeiro?
 
 Esperar 6 segundos em silêncio.
 
 **Helena**
 
-Pra te ajudar nisso, tem o Plano Telas Aliadas. Ele abre na página do curso quando você concluir esta aula, e já vem com o que você respondeu nas outras.
+Pra te ajudar nisso, tem o Plano Telas Aliadas. Ele abre na página do curso quando você concluir esta aula. E já conhece o seu filho, porque usa a idade dele, os assuntos de que ele gosta e o que você escolheu exercitar.
 
 **Helena**
 
-Você escolhe o dia e o que seu filho vai fazer na tela. O plano te dá uma ideia com o assunto que ele adora e a frase pra começar. E, depois que você tentar, ele te pergunta como foi.
+Você marca os dias e diz como vai estar em cada um. A semana já vem montada, com uma ideia e uma frase pra cada dia. Não combinou com a sua casa? Você troca o assunto, o que ele vai fazer na tela ou a própria frase.
 
-## 31. O que aconteceu de verdade?
+**Helena**
 
-Parte 3 · Explicação · [Ensaiar](ensaio.html#10-31)
+E, na hora da correria, é só abrir e ler a frase de hoje. O sábado calmo virou uma confusão? Você troca ali mesmo. Depois, conta como foi, e a semana seguinte já vem ajustada.
+
+## 32. O que aconteceu de verdade?
+
+Parte 3 · Explicação · [Ensaiar](ensaio.html#10-32)
 
 **Helena**
 
@@ -544,9 +568,9 @@ No domingo, para um minutinho e pensa em duas coisas. O que ele fez? O que eu mu
 
 E tem dia em que o plano espera. Ele chega triste, vocês sentam um pouco na varanda e ele te conta do recreio. Seu filho vem antes do plano.
 
-## 32. O dia em que não dá pra parar, em poucas palavras
+## 33. O dia em que não dá pra parar, em poucas palavras
 
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#10-32)
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#10-33)
 
 **Helena**
 
@@ -560,9 +584,9 @@ A sua parte é deixar pronto, acompanhar de longe e querer saber depois. A parte
 
 E sabe como você percebe que tá funcionando? Quando seu filho tá na tela e você sabe a hora de entrar, o que dizer e a hora de deixar com ele.
 
-## 33. A mesma cozinha
+## 34. A mesma cozinha
 
-Parte 3 · Situação · [Ensaiar](ensaio.html#10-33)
+Parte 3 · Situação · [Ensaiar](ensaio.html#10-34)
 
 **Helena**
 
@@ -584,9 +608,9 @@ Um avião que pousa na água! Quer ver?
 
 Na água? Essa eu quero que você me explique!
 
-## 34. Vilã ou aliada?
+## 35. Vilã ou aliada?
 
-Parte 3 · Comparação · [Ensaiar](ensaio.html#10-34)
+Parte 3 · Comparação · [Ensaiar](ensaio.html#10-35)
 
 **Helena**
 
@@ -596,9 +620,9 @@ Parte 3 · Comparação · [Ensaiar](ensaio.html#10-34)
 
 Lembra da pergunta que eu te fiz sobre o fogo? Vilão ou aliado? Com a tela é igualzinho. Depende do uso que a gente faz e dos cuidados que a gente toma.
 
-## 35. Uma aliada na sua casa
+## 36. Uma aliada na sua casa
 
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#10-35)
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#10-36)
 
 **Helena**
 
@@ -610,7 +634,7 @@ Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor
 
 **Helena**
 
-Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade “Antes de ir” e veja o que mudou. Depois, conclua a aula, abra o seu plano e escolha por onde começar.
+Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade “Antes de ir” e veja o que mudou. Depois, conclua a aula, abra o seu plano e marque o seu primeiro dia.
 
 [Prática · Meu combinado da semana](../index.html#10)
 

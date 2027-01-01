@@ -105,15 +105,18 @@ export function mostrarDialogo({
         .join('') +
       (!mission && !ride ? b('vooMapa:' + activeMap, 'Vista aérea', 'eye') : '') +
       '</div><div id="atlas"><canvas width="510" height="510"></canvas><div class="places">' +
-      sites[activeMap]!.map(([n, x, z, ic], i) =>
-        b(
-          'place:' + i,
-          '<strong>' + (i + 1) + '</strong> ' + n,
-          ic,
-          atSite === activeMap + ':' + i ? 'selected' : '',
-          activeMap && !ponteAberta(g) ? 'disabled' : '',
-        ),
-      ).join('') +
+      (perfil.patio?.atlas?.locais ?? sites)
+        [activeMap]!.map(([n, x, z, ic], i) =>
+          b(
+            'place:' + i,
+            '<strong>' + (i + 1) + '</strong> ' + n,
+            ic,
+            (atSite === activeMap + ':' + i ? 'selected' : '') +
+              (!activeMap && i >= sites[0]!.length ? ' ramal' : ''),
+            activeMap && !ponteAberta(g) ? 'disabled' : '',
+          ),
+        )
+        .join('') +
       '</div></div><p>' +
       (activeMap && !ponteAberta(g)
         ? 'Resolva a missão e acenda o Farol para liberar a visita ao Bosque.'
