@@ -192,7 +192,9 @@ const interactiveDemo = (prompt = 'Como você organizaria o começo de uma cria�
 const originalFetch = globalThis.fetch
 type Call = { path: string; method: string; body: unknown; viewer: string | null }
 let calls: Call[] = []
-function install(respond: (call: Call) => Response) {
+let lookups: Call[] = []
+function install(respond: (call: Call) => Response, lookup = () => Response.json({ demo: null })) {
+  lookups = []
   calls = []
   globalThis.fetch = Object.assign(
     mock(async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -201,6 +203,10 @@ function install(respond: (call: Call) => Response) {
         method: init?.method ?? 'GET',
         body: typeof init?.body === 'string' ? JSON.parse(init.body) : null,
         viewer: new Headers(init?.headers).get('x-sz-viewer'),
+      }
+      if (call.method === 'GET' && call.path.includes('/demonstracoes?resume=')) {
+        lookups.push(call)
+        return lookup()
       }
       calls.push(call)
       return respond(call)
@@ -226,11 +232,42 @@ const props = {
 }
 
 describe('a tela de experimentar como adulto', () => {
+  test('reabre a variante existente com uma leitura, sem enviar comando', async () => {
+    install(
+      () => Response.error(),
+      () => Response.json({ demo: demo() }),
+    )
+    render(<DemoClient {...props} variantId={VARIANT} />)
+    expect(await screen.findByRole('heading', { name: 'Jogo de treino' })).toBeTruthy()
+    expect(lookups).toEqual([
+      {
+        path: `${base}/demonstracoes?resume=${REVISION}&variantId=${VARIANT}`,
+        method: 'GET',
+        body: null,
+        viewer: VIEWER,
+      },
+    ])
+    expect(calls).toHaveLength(0)
+  })
+
+  test('uma recusa na consulta não inicia uma gravação', async () => {
+    install(
+      () => Response.error(),
+      () =>
+        Response.json({ error: { code: 'FORBIDDEN', message: 'Sem acesso.' } }, { status: 403 }),
+    )
+    render(<DemoClient {...props} />)
+    expect(await screen.findByText('Sem acesso.')).toBeTruthy()
+    expect(lookups).toHaveLength(1)
+    expect(calls).toHaveLength(0)
+  })
+
   test('abre a demonstração, diz que nada conta para a criança e não tem concluir', async () => {
     install(() => Response.json(demo()))
     render(<DemoClient {...props} />)
     expect(await screen.findByRole('heading', { name: 'Jogo de treino' })).toBeTruthy()
     expect(screen.getByText(/Nada daqui conta como trabalho de Theo/)).toBeTruthy()
+    expect(lookups[0]?.path).toBe(`${base}/demonstracoes?resume=${REVISION}`)
     expect(calls[0]).toEqual({
       path: `${base}/demonstracoes`,
       method: 'POST',

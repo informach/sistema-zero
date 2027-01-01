@@ -277,6 +277,24 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
       isCurrent?: () => boolean,
       signal?: AbortSignal,
     ) {
+      // Ler pela revisão antes de gerar um comando. Um erro ou uma troca de sessão
+      // nunca deve transformar uma consulta em gravação.
+      const query = new URLSearchParams({ resume: revisionId })
+      if (variantId) query.set('variantId', variantId)
+      const existing = await request(
+        `${demos}?${query}`,
+        { method: 'GET', headers: viewer, signal },
+        async (raw) => {
+          const { ResumeGuardianDemoResultSchema } = await import(
+            '@sistemazero/core/activity-guidance'
+          )
+          return ResumeGuardianDemoResultSchema.parse(raw).demo
+        },
+      )
+      signal?.throwIfAborted()
+      if (isCurrent && !isCurrent())
+        throw new ActivityRequestError(409, 'SESSION_CHANGED', FALLBACK)
+      if (existing) return existing
       // Compatibilidade com o BFF anterior. Repetir a mesma operação
       // permite recuperar a resposta sem criar outro trabalho para o responsável.
       const body = JSON.stringify({ operationId: operationId(), revisionId, variantId })

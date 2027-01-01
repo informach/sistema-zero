@@ -17,6 +17,7 @@ import {
   GuardianActivityDemoSchema,
   type OpenGuardianActivityDemoCommand,
   OpenGuardianActivityDemoCommandSchema,
+  ResumeGuardianDemoQuerySchema,
 } from '@sistemazero/core/activity-guidance'
 import { toLearnerActivityContent } from '@sistemazero/core/activity-library'
 import { ValidationError } from '@sistemazero/core/errors'
@@ -131,6 +132,40 @@ export class ActivityDemoService {
   async open(context: Context, raw: unknown, signal?: AbortSignal): Promise<GuardianActivityDemo> {
     const parsed = OpenGuardianActivityDemoCommandSchema.safeParse(raw)
     if (!parsed.success) throw new ValidationError('Escolha a atividade para experimentar.')
+    return this.authorizedOpening(context, signal, (current) =>
+      this.openAuthorized(context, parsed.data, current, signal),
+    )
+  }
+
+  /** A retomada não cria operação, não associa fontes nem muda o início já registrado. */
+  async resume(context: Context, raw: unknown, signal?: AbortSignal) {
+    const parsed = ResumeGuardianDemoQuerySchema.safeParse(raw)
+    if (!parsed.success) throw new ValidationError('Retomada inválida.')
+    return this.authorizedOpening(context, signal, async (current) => {
+      const target = await this.openingTarget(current, context.profileId, {
+        revisionId: parsed.data.resume,
+        variantId: parsed.data.variantId ?? null,
+      })
+      if (target.kind !== 'existing' || !target.recorded) return { demo: null }
+      const original = await this.existingStart(
+        context.profileId,
+        target.owned,
+        target.canAssociate,
+        target.facts,
+      )
+      // Perfil novo, nova cobertura ou fonte ainda sem recibo: só o POST pode admitir.
+      const recorded = target.recorded
+      if (!original?.rows.every((row) => recorded.has(row.id))) return { demo: null }
+      signal?.throwIfAborted()
+      return { demo: await this.view(current, context.profileId, target.owned) }
+    })
+  }
+
+  private async authorizedOpening<T>(
+    context: Context,
+    signal: AbortSignal | undefined,
+    run: (current: CurrentActivityGuardian) => Promise<T>,
+  ): Promise<T> {
     signal?.throwIfAborted()
     const started = performance.now()
     const current = this.current(context)
@@ -139,7 +174,7 @@ export class ActivityDemoService {
     timing?.mark('app')
     const deadline = Date.parse(current.validUntil)
     try {
-      return await this.openAuthorized(context, parsed.data, current, signal)
+      return await run(current)
     } catch (error) {
       // Só uma janela do Auth esgotada com a sessão original ainda válida.
       // Nunca prolongar a prova, repetir uma recusa ou reaproveitar fatos da transação.
@@ -160,7 +195,7 @@ export class ActivityDemoService {
       if (confirmed !== version) throw error
       // A mesma operação consulta primeiro o recibo. Se houve COMMIT, só relê a
       // demonstração. Se houve rollback, passa novamente pelas travas e licenças.
-      return this.openAuthorized(context, parsed.data, fresh, signal)
+      return run(fresh)
     } finally {
       if (timing) this.deps.logger.info('activity_demo.open_timing', timing.result())
     }
@@ -178,7 +213,10 @@ export class ActivityDemoService {
       profileId: context.profileId,
       ...command,
     })
-    const target = await this.openingTarget(current, context.profileId, command, openingHash)
+    const target = await this.openingTarget(current, context.profileId, command, {
+      operationId: command.operationId,
+      openingHash,
+    })
     if (target.kind === 'replay') {
       const owned = await this.mustOwn(current, context.profileId, target.demoId)
       const capabilities = await this.capabilities(current, context.profileId, owned)
@@ -187,38 +225,7 @@ export class ActivityDemoService {
     }
     if (target.kind === 'existing') {
       const { owned, canAssociate, facts } = target
-      const covered = licenseCoverage(
-        {
-          profileId: context.profileId,
-          resource: {
-            kind: 'activity_library',
-            libraryId: owned.libraryId,
-            catalogAudience: 'family',
-          },
-          action: 'read',
-        },
-        facts,
-        this.deps.clock(),
-      )
-      const original =
-        canAssociate && covered.state === 'covered' && this.deps.continuity
-          ? await this.deps.continuity.prepareStart(
-              {
-                profileId: context.profileId,
-                owner: { kind: 'adult_account', accountId: actor.userId },
-                admission: 'existing_work',
-                work: { kind: 'activity_demo', demoId: owned.id, accountId: actor.userId },
-                licensedResource: {
-                  kind: 'activity_library',
-                  libraryId: owned.libraryId,
-                  catalogAudience: 'family',
-                },
-              },
-              this.deps.clock(),
-              undefined,
-              { evidence: async () => facts },
-            )
-          : null
+      const original = await this.existingStart(context.profileId, owned, canAssociate, facts)
       signal?.throwIfAborted()
       await this.deps.repository.inGuardianOperation(
         current,
@@ -320,24 +327,65 @@ export class ActivityDemoService {
     return this.view(current, context.profileId, owned)
   }
 
+  private existingStart(
+    profileId: string,
+    owned: ActivityDemoRecord,
+    canAssociate: boolean,
+    facts: Awaited<ReturnType<ActivityDemoStore<Tx>['evidence']>>,
+  ) {
+    const covered = licenseCoverage(
+      {
+        profileId,
+        resource: {
+          kind: 'activity_library',
+          libraryId: owned.libraryId,
+          catalogAudience: 'family',
+        },
+        action: 'read',
+      },
+      facts,
+      this.deps.clock(),
+    )
+    return canAssociate && covered.state === 'covered' && this.deps.continuity
+      ? this.deps.continuity.prepareStart(
+          {
+            profileId,
+            owner: { kind: 'adult_account', accountId: owned.accountId },
+            admission: 'existing_work',
+            work: { kind: 'activity_demo', demoId: owned.id, accountId: owned.accountId },
+            licensedResource: {
+              kind: 'activity_library',
+              libraryId: owned.libraryId,
+              catalogAudience: 'family',
+            },
+          },
+          this.deps.clock(),
+          undefined,
+          { evidence: async () => facts },
+        )
+      : null
+  }
+
   /** Uma única fotografia para decidir o caminho. Sem rede nem escrita nesta transação.
    * A operação continua travando e revalidando a conta e a revisão por conta própria. */
   private openingTarget(
     current: CurrentActivityGuardian,
     profileId: string,
-    command: OpenGuardianActivityDemoCommand,
-    openingHash: string,
+    command: Pick<OpenGuardianActivityDemoCommand, 'revisionId' | 'variantId'>,
+    operation?: { operationId: string; openingHash: string },
   ) {
     const accountId = current.actor.userId
     return this.deps.repository.inGuardianRead(current, profileId, async (tx, beforeSql) => {
-      const demoId = await this.deps.demos.opening(
-        tx,
-        accountId,
-        command.operationId,
-        openingHash,
-        beforeSql,
-      )
-      if (demoId) return { kind: 'replay', demoId } as const
+      if (operation) {
+        const demoId = await this.deps.demos.opening(
+          tx,
+          accountId,
+          operation.operationId,
+          operation.openingHash,
+          beforeSql,
+        )
+        if (demoId) return { kind: 'replay', demoId } as const
+      }
       const revision = await this.deps.library.pinnedRevision(command.revisionId, tx, beforeSql)
       if (!revision) throw new ActivityAccessDeniedError()
       const variantId =
@@ -356,7 +404,11 @@ export class ActivityDemoService {
       await assertAdultNamespaceOpen(tx, accountId)
       const canAssociate = await this.deps.demos.hasOriginal(tx, owned, beforeSql)
       const facts = await this.deps.demos.evidence(tx, profileId, owned.libraryId, beforeSql)
-      return { kind: 'existing', owned, canAssociate, facts } as const
+      if (!operation) await this.deps.privateObjects.assertReady(tx, beforeSql)
+      const recorded = operation
+        ? null
+        : await this.deps.demos.recordedStarts(tx, owned, profileId, beforeSql)
+      return { kind: 'existing', owned, canAssociate, facts, recorded } as const
     })
   }
 

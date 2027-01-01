@@ -449,6 +449,44 @@ const demoPermit = (sha256: string, targetDemo = demoId) => {
 }
 
 describe('"Experimentar como adulto" no BFF do responsável', () => {
+  test('retomar por revisão é uma leitura privada com conta, revisão e variante conferidas', async () => {
+    const { routes, calls } = routesFor(parent, () => ({ demo }))
+    const read = (query: string) =>
+      routes.demoList.GET(
+        parentRequest(`http://fixture/demonstracoes?${query}`),
+        params({ profileId: profile }),
+      )
+    const paramsBusca = `resume=${revision}&variantId=${variant}`
+    const res = await read(paramsBusca)
+    expect(await res.json()).toEqual({ demo })
+    expect(res.headers.get('cache-control')).toBe('private, no-store')
+    expect(calls).toEqual([
+      {
+        path: demoPath,
+        method: 'GET',
+        body: undefined,
+        query: { resume: revision, variantId: variant },
+      },
+    ])
+    expect((await read(`${paramsBusca}&limit=1`)).status).toBe(400)
+    expect((await read(`${paramsBusca}&resume=${revision}`)).status).toBe(400)
+    expect(calls).toHaveLength(1)
+    expect((await read(`resume=${randomUUID()}`)).status).toBe(503)
+    expect((await read(`resume=${revision}&variantId=${randomUUID()}`)).status).toBe(503)
+    const support = routesFor({ ...parent, act: { sub: randomUUID() } } as SessionUser, () => ({
+      demo,
+    }))
+    expect(
+      (
+        await support.routes.demoList.GET(
+          parentRequest(`http://fixture?${paramsBusca}`),
+          params({ profileId: profile }),
+        )
+      ).status,
+    ).toBe(403)
+    expect(support.calls).toHaveLength(0)
+  })
+
   test('abrir: corpo estrito pelo Core, resposta remontada e ids conferidos sem rede', async () => {
     const { routes, calls } = routesFor(parent, () => demo)
     const command = { operationId: randomUUID(), revisionId: revision }
