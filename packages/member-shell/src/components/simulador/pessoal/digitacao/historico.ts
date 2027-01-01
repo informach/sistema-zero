@@ -1,27 +1,32 @@
 import { z } from 'zod'
 import { totalDeVisitas } from './licoes'
 
-const diaSchema = z.iso.date()
+export const diaSchema = z.iso.date()
 const visitaSchema = z.number().int().min(0).lt(totalDeVisitas)
 const entradaSchema = z.enum(['teclado', 'tela', 'mista', 'campo'])
 const contagem = z.number().int().min(0).max(500)
-const medidaSchema = z.strictObject({
+export const medidaSchema = z.strictObject({
   entrada: entradaSchema,
   alvos: contagem,
   dePrimeira: contagem.nullable(),
-  erros: z.record(z.string().length(1), contagem),
+  erros: z.record(z.string().regex(/^[\p{L}\p{N} \p{P}\p{S}]$/u), contagem),
   ritmo: z.number().int().positive().max(500).optional(),
   comDica: z.boolean(),
+  tempoMs: z.number().int().min(0).max(86_400_000).optional(),
+  toques: z.number().int().min(0).max(10000).optional(),
+  interrompida: z.boolean().optional(),
+  referencia: z.enum(['abnt2', 'tela']).optional(),
 })
-const registroSchema = medidaSchema.extend({
+export const registroSchema = medidaSchema.extend({
   id: z.string().max(80),
   dia: diaSchema,
+  instante: z.iso.datetime().optional(),
 })
 const sessaoSchema = z.strictObject({
   visita: visitaSchema,
   etapa: z.union([z.literal(1), z.literal(2)]),
 })
-const historicoSchema = z.strictObject({
+export const historicoSchema = z.strictObject({
   visitas: z.partialRecord(z.string().regex(/^(?:[0-9]|[1-5][0-9])$/), diaSchema),
   registros: z.array(registroSchema).max(90),
   sessao: sessaoSchema.nullable(),
@@ -69,9 +74,16 @@ export function proximaVisita({ visitas }: Historico) {
 
 export function concluir(
   historico: Historico,
-  resultado: { medida: Medida; id: string; dia: string; visita?: number; classica?: string },
+  resultado: {
+    medida: Medida
+    id: string
+    dia: string
+    instante?: string
+    visita?: number
+    classica?: string
+  },
 ) {
-  const { medida, id, dia, visita, classica } = resultado
+  const { medida, id, dia, instante, visita, classica } = resultado
   return {
     visitas:
       visita === undefined || historico.visitas[visita]
@@ -79,9 +91,10 @@ export function concluir(
         : { ...historico.visitas, [visita]: dia },
     sessao: historico.sessao?.visita === visita ? null : historico.sessao,
     classicas: classica ? [...new Set([...historico.classicas, classica])] : historico.classicas,
-    registros: [...historico.registros.filter((r) => r.id !== id), { ...medida, id, dia }].slice(
-      -90,
-    ),
+    registros: [
+      ...historico.registros.filter((r) => r.id !== id),
+      { ...medida, id, dia, ...(instante ? { instante } : {}) },
+    ].slice(-90),
   }
 }
 
