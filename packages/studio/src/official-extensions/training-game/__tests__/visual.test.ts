@@ -69,11 +69,14 @@ test('Os 30 cenários do bloco, as cópias e os obstáculos usam as ilustraçõe
   expect(new Set(scenes.map((a) => a.id)).size).toBe(30)
   expect(Object.keys(illustrations.OBSTACULO)).toHaveLength(17)
   for (const { id, label, svg } of scenes) {
-    const [name, , , , , floor] = illustrations.LUGAR[id]
+    const info = illustrations.LUGAR[id]
+    const draw = illustrations.CENARIO[id]
+    if (!info || !draw) throw new Error('Cenário ausente: ' + id)
+    const [name, , obstacle, , , floor] = info
     expect(label).toBe(name)
-    expect(svg.includes(illustrations.CENARIO[id](1013, 720, floor))).toBe(true)
-    expect(illustrations.OBSTACULO[illustrations.LUGAR[id][2]]).toBeTruthy()
-    expect(illustrations.CENARIO[id](390, 640, floor)).not.toMatch(/undefined|NaN/)
+    expect(svg.includes(draw(1013, 720, floor))).toBe(true)
+    expect(illustrations.OBSTACULO[obstacle]).toBeTruthy()
+    expect(draw(390, 640, floor)).not.toMatch(/undefined|NaN/)
   }
   for (const art of READY_ART.filter((a) => a.kind === 'character' && a.id !== 'zappy'))
     expect(art.svg.length).toBeGreaterThan(650)

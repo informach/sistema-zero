@@ -39,7 +39,10 @@ export function adultCat() {
 }
 
 function scene(id: string): ReadyArt {
-  const [label, , , background, , floor, dark] = V.LUGAR[id]
+  const location = V.LUGAR[id]
+  const draw = V.CENARIO[id]
+  if (!location || !draw) throw new Error('Cenário incompleto no seletor de treino: ' + id)
+  const [label, , , background, , floor, dark] = location
   return {
     id,
     label,
@@ -47,7 +50,7 @@ function scene(id: string): ReadyArt {
     background,
     dark: !!dark,
     get svg() {
-      return svg(V.CENARIO[id](1013, 720, floor), '0 0 1013 720')
+      return svg(draw(1013, 720, floor), '0 0 1013 720')
     },
   }
 }
