@@ -10,7 +10,9 @@ test('a publicação e o playground compartilham os quatro pacotes e o mesmo Wor
   const { arquivos, define } = await arteDaAventura()
   const m: ManifestoDaAventura = JSON.parse(define.ARQUIPELAGO_ARTE)
   const legado = await Bun.file(new URL('../src/aventura/modelos.json', import.meta.url)).json()
-  const recanto = await Bun.file(new URL('../src/aventura/recanto/arte.json', import.meta.url)).json()
+  const recanto = await Bun.file(
+    new URL('../src/aventura/recanto/arte.json', import.meta.url),
+  ).json()
   const fonte = { ...legado, ...recanto }
   const encontrados: Record<string, string> = {}
   expect(arquivos.size).toBe(5)

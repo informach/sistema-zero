@@ -123,7 +123,7 @@ const PROPS = 8
 const NONE = 9
 
 /** Quanto menor, mais perto do que foi escrito: primeiro o nome do assunto, por último o adereço. */
-function distance(word: string, t: (typeof index)[number]) {
+function distance(word: string, t: (typeof index)[number]): number {
   const starts = (x: string) => x.startsWith(word)
   if (t.name[0] === word) return t.name.length === 1 ? 0 : 1
   if (t.alias.includes(word)) return 2

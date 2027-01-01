@@ -560,7 +560,7 @@ describe('Cena final e devolução das peças', () => {
           Object.assign(sizes, { clientWidth: width, clientHeight: height })
           reset()
           const api = boot((g) => {
-            const more = g as unknown as Record<string, Fn>
+            const more = g as Api & Record<'espalhar' | 'parecido' | 'quantosAchar', Fn>
             g.jogo({
               regra: () => {
                 more.espalhar('borboleta')
