@@ -127,6 +127,7 @@ de verdade, sockets do SDK):
 | só os testes, com o store preso ao objeto | `qa/multiplayer-sala-redeploy-a2` | `39f999877e` | [53020347649](https://github.com/informach/sistema-zero/actions/runs/53020347649) (`ci-multiplayer`; o resto cancelado) | os mesmos 4 reprovaram; o dono vivo agora pelo motivo da staging: lugar 201 na geração 1 e **conexão 409 `STALE_GENERATION`** (esperado 503 `SERVICE_UNAVAILABLE`) |
 | o conserto, com a staging `598c81006f` | `qa/multiplayer-sala-redeploy-b` | `367e5b0944` | [53026414899](https://github.com/informach/sistema-zero/actions/runs/53026414899) | `ci-multiplayer` verde: 698 passaram e 0 reprovaram na fundação, os quatro de cima incluídos (o oráculo alcançou `open:SERVICE_UNAVAILABLE` 1.452 vezes contra o banco); reprovaram, também na reexecução, `ci-pacotes` (o `child-limits.test.tsx` do Família, consertado na staging em `c97d6b4a3d`, depois da junção) e `community-kids-telas-5` (as oficinas do Construtor a 320 px); a staging seguinte foi juntada e o CI completo rodou de novo |
 | com a staging `89af2d94c4` | `qa/multiplayer-sala-redeploy-c` | `33dbc49df4` | [53041200791](https://github.com/informach/sistema-zero/actions/runs/53041200791) | cancelado no meio (o `community-kids-telas-5` já tinha passado) para juntar a staging com o MP-44, que a coordenação implantou na staging |
+| **final**, com a staging `1bd100a22c` (MP-44) | `qa/multiplayer-sala-redeploy-d` | `c387e32954` | [53045302044](https://github.com/informach/sistema-zero/actions/runs/53045302044) | 56 de 59 jobs verdes, `ci-multiplayer` incluído (698 passaram e 0 reprovaram na fundação, com os quatro testes desta entrega); reprovou só o `ci-pacotes` (e o agregador `ci` por causa dele, e o `deploy-staging` pulado), num teste do Members que esta entrega não toca: `multiplayer-s2s-contract.test.ts` › "MP-24: a prévia Kids da própria conta reconfirma a equipe na retomada pelo contrato real" (esperava `policyVersion: 3`, recebeu 2). **Falha igual na origin/staging**: run [53050331803](https://github.com/informach/sistema-zero/actions/runs/53050331803) (`38f40384b4`, que contém o `1bd100a22c`), job `ci-pacotes`, o mesmo teste; e no run 53043747132 de outra frente (`qa/folha-inteira-na-aula-2`). A reexecução só do `ci-pacotes` (tentativa 2, à meia-noite UTC de 01/01/2027) reprovou no mesmo teste do Members e também em `member-shell/tests/mural-pedidos.test.ts` › "dos 13 aos 17 o Hub verifica…" (idade pela data, virou com o ano; passou na tentativa 1 deste SHA às 22:34 UTC e na staging às 23:29 UTC); nenhum dos dois está em arquivo desta entrega |
 
 ## O que a produção vai precisar
 
@@ -134,6 +135,9 @@ Só a implantação do serviço `multiplayer` com este commit (sem migration, se
 sem mudança no cliente, no BFF ou na borda). Hoje o Multiplayer só abre para a equipe da staging.
 
 ## O que segue em aberto
+
+- **A implantação de amostra de 31/12, à noite** (`f97a3066`, commit `1bd100a22c`, feita pela coordenação) não serviu de
+  prova: os registros dela ainda estavam vazios quando li, e nenhuma sala desta entrega estava aberta.
 
 - **A prova na staging de verdade** fica para depois da implantação: forçar a posse a vencer num
   processo vivo pede mexer no banco ou no serviço da staging, fora desta tarefa. A prova é a do CI
