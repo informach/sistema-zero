@@ -1,4 +1,4 @@
-import { janelaDaPoseNaAgua } from '../../personagem/transicao-na-agua'
+import { janelaDaPoseNaAgua } from '../../sistemas/transicao-na-agua'
 import type * as C from '../contratos'
 import { poseEscorregador } from '../escorregador'
 import { fracaoDoQuadro } from '../interacoes'

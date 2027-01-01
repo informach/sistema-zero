@@ -15,8 +15,8 @@
  */
 import { AVATAR_CATALOG, type AvatarGameClip } from '@sistemazero/avatar-quarto/avatar/pack-catalog'
 import { MUNDO } from '../mundo/mundo-escolhido'
-import { faseErguendoDaAgua } from '../personagem/transicao-na-agua'
 import { CORPO } from './corpo'
+import { faseErguendoDaAgua } from './transicao-na-agua'
 /** Os clipes que o jogo usa (os do GLB `game.file`): os de movimento do pack e os que a arte fez. */
 export const CLIPES_DO_JOGO = [
   'parado_relaxado',
