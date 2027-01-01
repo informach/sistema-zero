@@ -12,7 +12,8 @@ async function entrar(p: Page, conta: Conta) {
 }
 test('isolamento e reversão das ilhas em staging', async ({ browser }) => {
   const { admin, familia } = lerContas()
-  const p = await browser.newPage()
+  const contexto = await browser.newContext()
+  const p = await contexto.newPage()
   p.on('response', (r) => {
     const path = new URL(r.url()).pathname
     if (path.startsWith('/api/cenarios/') && r.status() >= 400)
@@ -55,7 +56,7 @@ test('isolamento e reversão das ilhas em staging', async ({ browser }) => {
   await expect(p.getByRole('button', { name: 'Sem mudanças' })).toBeDisabled()
   await clicar('Cancelar')
   async function jogo(n: number) {
-    const j = await p.context().newPage()
+    const j = await contexto.newPage()
     j.on('response', (r) => {
       if (new URL(r.url()).pathname === '/api/cenarios/jogo/aventura')
         registrar('leitura no jogo', { status: r.status() })
