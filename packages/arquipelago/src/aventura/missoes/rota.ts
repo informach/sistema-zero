@@ -47,7 +47,18 @@ export function estradas(ramal?: readonly (readonly [number, number])[]) {
   trecho(inserir(0, -205), inserir(0, -437))
   const pontos = [...nos.values()]
   function perto(p: Ponto) {
-    return pontos.reduce((a, b) => (dist(a, p) < dist(b, p) ? a : b))
+    let maisProximo = pontos[0]!
+    let menorDistancia = Infinity
+    for (const no of pontos) {
+      const dx = no.x - p.x
+      const dz = no.z - p.z
+      const quadrado = dx * dx + dz * dz
+      if (quadrado <= menorDistancia) {
+        menorDistancia = quadrado
+        maisProximo = no
+      }
+    }
+    return maisProximo
   }
   // Uma árvore por destino. A posição da criança não participa do cálculo.
   return (destino: Ponto) => {
