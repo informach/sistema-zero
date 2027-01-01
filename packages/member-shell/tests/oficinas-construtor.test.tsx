@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { OficinaDePratica } from '../src/components/oficinas-de-pratica'
+import { Opcoes } from '../src/components/oficinas-de-pratica/pecas'
 
 const base = resolve(import.meta.dir, '../../../docs/aulas-interativas')
 function json(caminho: string) {
@@ -116,4 +117,17 @@ test('entrar na aula não carrega os jogos das quatro coleções de oficinas', a
   expect(entry).toBeDefined()
   // Só o seletor e o botão. As oficinas completas têm mais de 30 KB.
   expect(entry!.size).toBeLessThan(8 * 1024)
+})
+
+// O fundo da opção marcada é claro. No papel de botão cheio, a letra era branca e sumia.
+test('Oficinas · a opção escolhida continua legível', () => {
+  const html = renderToStaticMarkup(
+    <Opcoes rotulo="Legenda" itens={['1 pinta', '0 pinta']} valor={0} mudar={() => {}} />,
+  )
+  const botoes = html.match(/<button[^>]*>/g) ?? []
+  expect(botoes).toHaveLength(2)
+  expect(botoes[0]).toContain('aria-pressed="true"')
+  expect(botoes[1]).toContain('aria-pressed="false"')
+  const classe = (b: string) => b.match(/class="([^"]*)"/)?.[1]
+  expect(classe(botoes[0] as string)).toBe(classe(botoes[1] as string))
 })

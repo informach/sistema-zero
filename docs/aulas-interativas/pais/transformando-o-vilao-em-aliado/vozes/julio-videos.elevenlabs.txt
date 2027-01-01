@@ -362,11 +362,11 @@
 
 [long pause]
 
-[curious] Filha, me mostra uma coisa que você fez hoje?
+[curious] Filho, me mostra uma coisa que você fez hoje?
 
 [long pause]
 
-[curious] Em outro lugar? Como é que você fez isso?
+[curious] E sem a luz, ele não acha?
 
 [long pause]
 

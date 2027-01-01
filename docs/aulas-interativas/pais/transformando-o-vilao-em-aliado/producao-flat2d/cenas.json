@@ -4961,7 +4961,7 @@
       "clipe": "video-a4-conferir",
       "aula": 4,
       "titulo": "Agora me explica",
-      "duracaoEstimadaS": 375,
+      "duracaoEstimadaS": 387,
       "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["celular"],
@@ -5029,17 +5029,17 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "O vídeo é curtinho.",
+          "ancora": "Ela conta como um desenho viaja de um aparelho pro outro.",
           "plano": "detalhe",
           "alvo": "celular"
         },
         {
-          "ancora": "Três! Ele só virou de lado!",
+          "ancora": "Um, zero, um... É o meu coração! Chegou igualzinho!",
           "plano": "proximo",
           "alvo": "debinha-crianca"
         },
         {
-          "ancora": "Olha que legal. Repetir o vídeo não resolve, porque a figura mudou.",
+          "ancora": "Olha que legal. Só repetir o vídeo não resolve, porque agora o desenho é outro.",
           "plano": "detalhe",
           "alvo": "celular"
         },
@@ -5378,55 +5378,55 @@
           "ancora": "E no dia em que você não consegue perguntar?",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da aula. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração."
+          "detalhe": "Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a videoaula. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração."
         },
         {
-          "ancora": "O vídeo é curtinho.",
+          "ancora": "Ela conta como um desenho viaja de um aparelho pro outro.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "O vídeo é curtinho.",
+          "ancora": "Ela conta como um desenho viaja de um aparelho pro outro.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Trecho real do vídeo da aula, com o quadrado girado e os quatro lados contados."
+          "detalhe": "Trecho real da videoaula. O desenho ganha a grade, e os números 1 e 0 aparecem embaixo dos quadradinhos. Gravar só quando o vídeo dessa aula estiver pronto no aplicativo."
         },
         {
-          "ancora": "E, logo em seguida, vem a atividade sobre o que ela acabou de ver.",
+          "ancora": "E, logo em seguida, vem a atividade.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E, logo em seguida, vem a atividade sobre o que ela acabou de ver.",
+          "ancora": "E, logo em seguida, vem a atividade.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da atividade. O triângulo virado e as opções dois, três e quatro."
+          "detalhe": "Tela real da atividade. O coração montado, o toque em Transmitir desenho e os números que chegam."
         },
         {
-          "ancora": "Três! Ele só virou de lado!",
+          "ancora": "Um, zero, um... É o meu coração! Chegou igualzinho!",
           "alvo": "debinha-crianca",
           "pose": "falando",
           "tom": "[excited]"
         },
         {
-          "ancora": "Três! Ele só virou de lado!",
+          "ancora": "Um, zero, um... É o meu coração! Chegou igualzinho!",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Debinha toca no três."
+          "detalhe": "Debinha lê os números e pinta os quadradinhos, um por um."
         },
         {
-          "ancora": "Olha que legal. Repetir o vídeo não resolve, porque a figura mudou.",
+          "ancora": "Olha que legal. Só repetir o vídeo não resolve, porque agora o desenho é outro.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Olha que legal. Repetir o vídeo não resolve, porque a figura mudou.",
+          "ancora": "Olha que legal. Só repetir o vídeo não resolve, porque agora o desenho é outro.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real. Ao lado, o quadrado do vídeo e o triângulo da atividade."
+          "detalhe": "Tela real. O desenho enviado e o recebido, lado a lado, iguais."
         },
         {
           "ancora": "E vale o que a gente combinou na aula passada.",
@@ -14636,7 +14636,7 @@
       "clipe": "video-a10-rotina",
       "aula": 10,
       "titulo": "O dia com tempo",
-      "duracaoEstimadaS": 402,
+      "duracaoEstimadaS": 452,
       "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["tablet"],
@@ -14664,15 +14664,47 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "Vamos montar o do Dedé.",
+          "ancora": "Passo um. Do que ele gosta?",
           "plano": "conjunto"
         },
         {
-          "ancora": "Se o seu filho gosta de três ou quatro coisas, melhor ainda.",
+          "ancora": "Na sua casa, pode ser um bicho, um jogo, uma música, um personagem.",
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "A segunda. O que vale a pena exercitar?",
+          "ancora": "Passo dois. O que vale a pena exercitar?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Pra achar a sua resposta, lembra que toda criança trava em alguma coisa.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Passo três. Como vai ser o meu dia?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Na sua casa, pode ser no sábado de manhã, pode ser depois do banho.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Passo quatro. O que ele vai fazer na tela?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "No dia com tempo, cabe qualquer um dos cinco usos.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Passo cinco. O que eu vou dizer?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Repara que um passo puxa o outro.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "E como foi o sábado do Júlio?",
           "plano": "conjunto"
         },
         {
@@ -14738,13 +14770,13 @@
           "detalhe": "As duas perguntas na tela. A primeira apaga, a segunda fica."
         },
         {
-          "ancora": "E olha quanta coisa você já tem pra responder.",
+          "ancora": "E você já tem quase tudo pra responder.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E olha quanta coisa você já tem pra responder.",
+          "ancora": "E você já tem quase tudo pra responder.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "Cinco telas, uma pra cada uso, no tempo da fala. Depois, os três jeitos, um por vez."
@@ -14877,18 +14909,6 @@
           "detalhe": "Uma semana com três dias marcados, um por vez."
         },
         {
-          "ancora": "Claro que, mesmo com tempo de sobra, tem hora em que ele só precisa de uma pista.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Claro que, mesmo com tempo de sobra, tem hora em que ele só precisa de uma pista.",
-          "alvo": "tablet",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Helena em quadro, com a semana ao lado."
-        },
-        {
           "ancora": "E o plano? Não é uma tabela na geladeira com horário pra tudo.",
           "alvo": "helena",
           "pose": "apresentar",
@@ -14898,103 +14918,258 @@
           "ancora": "E o plano? Não é uma tabela na geladeira com horário pra tudo.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Uma tabela enorme encolhe até caber na tela do celular, com cinco linhas."
+          "detalhe": "Uma tabela enorme encolhe até virar um plano pequeno, com cinco linhas, na tela do celular."
         },
         {
-          "ancora": "São cinco perguntas. Duas são sobre o seu filho, e você responde uma vez só.",
+          "ancora": "São cinco passos, e cada passo é uma pergunta.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "São cinco perguntas. Duas são sobre o seu filho, e você responde uma vez só.",
+          "ancora": "São cinco passos, e cada passo é uma pergunta.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O plano na tela do celular. As duas linhas de cima ganham uma cor. As três de baixo, outra."
+          "detalhe": "O plano em branco. Os números de 1 a 5 acendem, um por vez."
         },
         {
-          "ancora": "Vamos montar o do Dedé.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Vamos montar o do Dedé.",
-          "alvo": "tablet",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "A primeira linha do plano se completa com um avião."
-        },
-        {
-          "ancora": "Se o seu filho gosta de três ou quatro coisas, melhor ainda.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Se o seu filho gosta de três ou quatro coisas, melhor ainda.",
-          "alvo": "tablet",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Três assuntos na primeira linha. Cada um vai pra um dia diferente da semana."
-        },
-        {
-          "ancora": "A segunda. O que vale a pena exercitar?",
+          "ancora": "Passo um. Do que ele gosta?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "A segunda. O que vale a pena exercitar?",
+          "ancora": "Passo um. Do que ele gosta?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Um caderno com a conta certa e a explicação em branco."
+          "detalhe": "O plano do sábado. O número 1 acende, e a linha se completa com “Avião”."
         },
         {
-          "ancora": "Essas duas valem pra semana inteira.",
+          "ancora": "Na sua casa, pode ser um bicho, um jogo, uma música, um personagem.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Essas duas valem pra semana inteira.",
+          "ancora": "Na sua casa, pode ser um bicho, um jogo, uma música, um personagem.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A terceira linha ganha um sofá."
+          "detalhe": "Quatro assuntos, um por vez."
         },
         {
-          "ancora": "O Dedé sempre pega o tablet depois do café.",
+          "ancora": "E o seu filho? Do que ele gosta hoje?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 5
+        },
+        {
+          "ancora": "Lembrou de três ou quatro coisas?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Lembrou de três ou quatro coisas?",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A linha 1 ganha um visto."
+        },
+        {
+          "ancora": "Passo dois. O que vale a pena exercitar?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "O Dedé sempre pega o tablet depois do café.",
+          "ancora": "Passo dois. O que vale a pena exercitar?",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um caderno com a conta certa e a explicação em branco. Depois, a linha 2 se completa com “Explicar”."
+        },
+        {
+          "ancora": "Pra achar a sua resposta, lembra que toda criança trava em alguma coisa.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Pra achar a sua resposta, lembra que toda criança trava em alguma coisa.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Três cenas do curso, uma por vez. A cabana que caiu, a mochila sem o chinelo e a busca com uma resposta errada."
+        },
+        {
+          "ancora": "E o seu filho? O que ajudaria mais, agora?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 5
+        },
+        {
+          "ancora": "Guarda bem essas duas respostas.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Guarda bem essas duas respostas.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O plano em dois grupos. Os passos 1 e 2 numa cor, e os passos 3, 4 e 5 em outra."
+        },
+        {
+          "ancora": "Passo três. Como vai ser o meu dia?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Passo três. Como vai ser o meu dia?",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A linha 3 se completa com “Com tempo”."
+        },
+        {
+          "ancora": "E ele não inventa um horário novo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E ele não inventa um horário novo.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "A mesa do café e o tablet no sofá."
         },
         {
-          "ancora": "A quarta. O que ele vai fazer na tela?",
+          "ancora": "Na sua casa, pode ser no sábado de manhã, pode ser depois do banho.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "A quarta. O que ele vai fazer na tela?",
+          "ancora": "Na sua casa, pode ser no sábado de manhã, pode ser depois do banho.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Os cinco usos na tela, um por vez, no tempo da fala. No fim, fica o Criar em destaque."
+          "detalhe": "Uma semana com um dia em destaque."
         },
         {
-          "ancora": "E a quinta. O que o Júlio vai dizer?",
+          "ancora": "Em que dia você tem um tempinho e a tela já aparece?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 5
+        },
+        {
+          "ancora": "Passo quatro. O que ele vai fazer na tela?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Passo quatro. O que ele vai fazer na tela?",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os cinco usos na tela, um por vez, no tempo da fala. No fim, fica o Criar em destaque, e a linha 4 se completa."
+        },
+        {
+          "ancora": "No dia com tempo, cabe qualquer um dos cinco usos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E a quinta. O que o Júlio vai dizer?",
+          "ancora": "No dia com tempo, cabe qualquer um dos cinco usos.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A última linha do plano, em branco."
+          "detalhe": "Um vídeo que volta. Depois, um jogo com o mapa do copiloto."
+        },
+        {
+          "ancora": "Se ele conversa, vocês ligam juntos pra alguém da família.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Se ele conversa, vocês ligam juntos pra alguém da família.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Uma chamada, uma busca e um vídeo sendo gravado, um por vez."
+        },
+        {
+          "ancora": "E o seu filho? O que ele vai fazer nesse dia?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 5
+        },
+        {
+          "ancora": "Passo cinco. O que eu vou dizer?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Passo cinco. O que eu vou dizer?",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A linha 5 se completa, e o plano do sábado fica inteiro."
+        },
+        {
+          "ancora": "Repara que um passo puxa o outro.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Repara que um passo puxa o outro.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "As linhas 1 e 2 acendem junto com a linha 5."
+        },
+        {
+          "ancora": "Com os pequenos, pode ser Vamos achar onde o cachorro se escondeu?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Com os pequenos, pode ser Vamos achar onde o cachorro se escondeu?",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Três frases, uma por vez. Um desenho animado no tablet, um jogo no computador e uma tela qualquer."
+        },
+        {
+          "ancora": "E você? Com que frase você vai começar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 5
+        },
+        {
+          "ancora": "Pronto. Cinco respostas, e o seu dia com tempo já tá montado.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Pronto. Cinco respostas, e o seu dia com tempo já tá montado.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O plano da sua casa, com os cinco passos respondidos."
+        },
+        {
+          "ancora": "E como foi o sábado do Júlio?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E como foi o sábado do Júlio?",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A sala de manhã. O tablet no sofá."
         },
         {
           "ancora": "Filho, hoje eu tenho tempo. Me ensina a montar uma fase dessas? Eu mexo e você me explica.",
@@ -15153,97 +15328,6 @@
           "detalhe": "O dinossauro com os dentes prontos, na tela."
         },
         {
-          "ancora": "E se o seu filho nem gosta de criar fase?",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "E se o seu filho nem gosta de criar fase?",
-          "alvo": "tablet",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Os cinco usos na tela."
-        },
-        {
-          "ancora": "Se ele assiste, vocês param na parte que ninguém entendeu e voltam.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Se ele assiste, vocês param na parte que ninguém entendeu e voltam.",
-          "alvo": "tablet",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Um vídeo que volta. Depois, um jogo com o mapa do copiloto."
-        },
-        {
-          "ancora": "Se ele conversa, vocês ligam juntos pra alguém da família.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Se ele conversa, vocês ligam juntos pra alguém da família.",
-          "alvo": "tablet",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Uma chamada, uma busca e um vídeo sendo gravado, um por vez."
-        },
-        {
-          "ancora": "E se o assunto dele não tem graça nenhuma pra você?",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "E se o assunto dele não tem graça nenhuma pra você?",
-          "alvo": "tablet",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "O adulto sentado do lado, olhando a tela que a criança mostra."
-        },
-        {
-          "ancora": "Com os pequenos, o convite pode ser Vamos achar onde o cachorro se escondeu?",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Com os pequenos, o convite pode ser Vamos achar onde o cachorro se escondeu?",
-          "alvo": "tablet",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Um desenho animado no tablet e um jogo no computador, um de cada lado."
-        },
-        {
-          "ancora": "Agora é a sua vez.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Agora é a sua vez.",
-          "alvo": "tablet",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Uma semana com um dia em destaque."
-        },
-        {
-          "ancora": "Nessa hora, o que o seu filho gosta de fazer na tela?",
-          "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "curiosa",
-          "pausaS": 6
-        },
-        {
-          "ancora": "Achou? Então junta com o assunto que ele ama e escolhe uma frase pra começar.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Achou? Então junta com o assunto que ele ama e escolhe uma frase pra começar.",
-          "alvo": "tablet",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Três frases, uma por vez."
-        },
-        {
           "ancora": "Então, guarda assim. No dia com tempo, você entra na brincadeira dele.",
           "alvo": "helena",
           "pose": "apresentar",
@@ -15321,23 +15405,55 @@
           "arte": "telefone",
           "foco": "Helena",
           "ancora": "E o plano? Não é uma tabela na geladeira com horário pra tudo.",
-          "linha": 15
+          "linha": 14
+        },
+        {
+          "funcao": "Passo a passo",
+          "texto": "1. Do que ele gosta?",
+          "arte": "coracao",
+          "foco": "Dedé",
+          "ancora": "Passo um. Do que ele gosta?",
+          "linha": 16
+        },
+        {
+          "funcao": "Passo a passo",
+          "texto": "2. O que vale a pena exercitar?",
+          "arte": "estrela",
+          "foco": "Dedé",
+          "ancora": "Passo dois. O que vale a pena exercitar?",
+          "linha": 20
+        },
+        {
+          "funcao": "Passo a passo",
+          "texto": "3. Como vai ser o meu dia?",
+          "arte": "calendario",
+          "foco": "Dedé",
+          "ancora": "Passo três. Como vai ser o meu dia?",
+          "linha": 24
+        },
+        {
+          "funcao": "Passo a passo",
+          "texto": "4. O que ele vai fazer na tela?",
+          "arte": "tablet",
+          "foco": "Dedé",
+          "ancora": "Passo quatro. O que ele vai fazer na tela?",
+          "linha": 28
+        },
+        {
+          "funcao": "Passo a passo",
+          "texto": "5. O que eu vou dizer?",
+          "arte": "convite",
+          "foco": "Dedé",
+          "ancora": "Passo cinco. O que eu vou dizer?",
+          "linha": 32
         },
         {
           "funcao": "Situação",
           "texto": "O sábado do Júlio",
           "arte": "aviao",
           "foco": "Dedé",
-          "ancora": "Vamos montar o do Dedé.",
-          "linha": 17
-        },
-        {
-          "funcao": "Situação",
-          "texto": "Meia hora no sofá",
-          "arte": "aviao",
-          "foco": "Dedé",
-          "ancora": "Puxei! Ih, meu avião passou direto!",
-          "linha": 26
+          "ancora": "E como foi o sábado do Júlio?",
+          "linha": 37
         },
         {
           "funcao": "Explicação",
@@ -15345,7 +15461,7 @@
           "arte": "coracao",
           "foco": "Helena",
           "ancora": "O Júlio errou umas cinco vezes, porque ele não sabia mesmo.",
-          "linha": 29
+          "linha": 43
         },
         {
           "funcao": "Aplicação",
@@ -15353,39 +15469,7 @@
           "arte": "desenhotela",
           "foco": "Debinha",
           "ancora": "E quando você senta do lado e ele pede pra você fazer tudo?",
-          "linha": 32
-        },
-        {
-          "funcao": "Aplicação",
-          "texto": "E nos outros usos?",
-          "arte": "estrela",
-          "foco": "Helena",
-          "ancora": "E se o seu filho nem gosta de criar fase?",
-          "linha": 37
-        },
-        {
-          "funcao": "Aplicação",
-          "texto": "E se eu não gosto do que ele gosta?",
-          "arte": "fala",
-          "foco": "Helena",
-          "ancora": "E se o assunto dele não tem graça nenhuma pra você?",
-          "linha": 40
-        },
-        {
-          "funcao": "Aplicação",
-          "texto": "Cada idade, um convite",
-          "arte": "convite",
-          "foco": "Helena",
-          "ancora": "Com os pequenos, o convite pode ser Vamos achar onde o cachorro se escondeu?",
-          "linha": 41
-        },
-        {
-          "funcao": "Passo a passo",
-          "texto": "O seu dia com tempo",
-          "arte": "calendario",
-          "foco": "Helena",
-          "ancora": "Agora é a sua vez.",
-          "linha": 42
+          "linha": 46
         },
         {
           "funcao": "Fechamento",
@@ -15393,7 +15477,7 @@
           "arte": "coracao",
           "foco": "Helena",
           "ancora": "Então, guarda assim. No dia com tempo, você entra na brincadeira dele.",
-          "linha": 45
+          "linha": 51
         }
       ]
     },
@@ -15401,7 +15485,7 @@
       "clipe": "video-a10-convite",
       "aula": 10,
       "titulo": "O dia corrido",
-      "duracaoEstimadaS": 259,
+      "duracaoEstimadaS": 291,
       "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
       "objetos": ["celular"],
@@ -15411,7 +15495,7 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "As duas perguntas sobre o Dedé já têm resposta.",
+          "ancora": "O plano do Dedé continua o mesmo.",
           "plano": "conjunto"
         },
         {
@@ -15502,28 +15586,52 @@
           "detalhe": "O plano na tela do celular, com uma frase só."
         },
         {
-          "ancora": "As duas perguntas sobre o Dedé já têm resposta.",
+          "ancora": "O plano do Dedé continua o mesmo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "As duas perguntas sobre o Dedé já têm resposta.",
+          "ancora": "O plano do Dedé continua o mesmo.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O plano do sábado na tela do celular. As duas linhas de cima continuam. As três de baixo ficam em branco."
+          "detalhe": "O plano da terça-feira. As linhas 1 e 2 já vêm respondidas. As três de baixo estão em branco."
         },
         {
-          "ancora": "Como vai ser o dia do Júlio?",
+          "ancora": "Passo três. Como vai ser o meu dia?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Passo três. Como vai ser o meu dia?",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A linha 3 se completa com “Corrido”."
+        },
+        {
+          "ancora": "Passo quatro. O que ele vai fazer na tela?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Passo quatro. O que ele vai fazer na tela?",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A linha 4 se completa com “Assistir ao vídeo”."
+        },
+        {
+          "ancora": "E o passo cinco?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Como vai ser o dia do Júlio?",
+          "ancora": "E o passo cinco?",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A terceira linha ganha uma panela. A quarta ganha um vídeo. A quinta espera."
+          "detalhe": "A linha 5 acesa, em branco."
         },
         {
           "ancora": "Filho, repara no que o avião faz antes de pousar e depois me explica?",
@@ -15713,25 +15821,51 @@
           "detalhe": "O convite continua de pé, como uma porta aberta."
         },
         {
-          "ancora": "Primeiro, escolhe a hora da correria em que a tela já aparece.",
+          "ancora": "Agora é a sua vez.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Primeiro, escolhe a hora da correria em que a tela já aparece.",
+          "ancora": "Agora é a sua vez.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Três momentos, um por vez. Em cada um, a criança tá com uma tela."
+          "detalhe": "O plano da sua casa, com dois vistos. Depois, três momentos, um por vez."
         },
         {
-          "ancora": "Depois, junta as duas partes.",
+          "ancora": "Qual é a sua hora da correria?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 5
+        },
+        {
+          "ancora": "No passo quatro, não precisa inventar nada.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Depois, junta as duas partes.",
+          "ancora": "No passo quatro, não precisa inventar nada.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os cinco usos na tela."
+        },
+        {
+          "ancora": "O que o seu filho costuma fazer?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 5
+        },
+        {
+          "ancora": "E, no passo cinco, a frase tem sempre aquelas duas partes.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E, no passo cinco, a frase tem sempre aquelas duas partes.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
           "detalhe": "As duas partes da frase, em cores diferentes."
@@ -15770,19 +15904,26 @@
           "ancora": "E, se ele cria, Escolhe a parte que deu mais trabalho e me mostra quando eu acabar aqui.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Um desenho na tela do tablet, com a frase ao lado."
+          "detalhe": "Um desenho na tela do tablet, com a frase ao lado. Depois, a frase anotada no celular."
         },
         {
-          "ancora": "Reparou? A frase é sempre a mesma.",
+          "ancora": "Como vai ficar a sua frase?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 5
+        },
+        {
+          "ancora": "Prontinho. Mais um dia montado.",
           "alvo": "helena",
           "pose": "apresentar",
-          "expressao": "atencao"
+          "expressao": "satisfeita"
         },
         {
-          "ancora": "Reparou? A frase é sempre a mesma.",
+          "ancora": "Prontinho. Mais um dia montado.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A frase anotada na tela do celular, com o jeito de falar da casa."
+          "detalhe": "O plano da sua casa, com os cinco passos respondidos."
         },
         {
           "ancora": "E se, na sua casa, a semana inteira é uma terça-feira?",
@@ -15881,11 +16022,11 @@
           "linha": 1
         },
         {
-          "funcao": "Situação",
-          "texto": "Só três perguntas mudam",
+          "funcao": "Passo a passo",
+          "texto": "Só três passos mudam",
           "arte": "panela",
           "foco": "Dedé",
-          "ancora": "As duas perguntas sobre o Dedé já têm resposta.",
+          "ancora": "O plano do Dedé continua o mesmo.",
           "linha": 3
         },
         {
@@ -15894,7 +16035,7 @@
           "arte": "garfo",
           "foco": "Dedé",
           "ancora": "Olha! Primeiro abre um pedaço da asa. Depois desce a roda. Aí ele pousa!",
-          "linha": 7
+          "linha": 9
         },
         {
           "funcao": "Explicação",
@@ -15902,7 +16043,7 @@
           "arte": "relogio",
           "foco": "Helena",
           "ancora": "Quanto custou pro Júlio?",
-          "linha": 10
+          "linha": 12
         },
         {
           "funcao": "Impasse",
@@ -15910,7 +16051,7 @@
           "arte": "fala",
           "foco": "Dedé",
           "ancora": "E tem terça-feira em que nem a frase funciona.",
-          "linha": 12
+          "linha": 14
         },
         {
           "funcao": "Resposta",
@@ -15918,15 +16059,15 @@
           "arte": "coracao",
           "foco": "Dedé",
           "ancora": "Tá bom! Se der vontade, depois você me chama.",
-          "linha": 16
+          "linha": 18
         },
         {
           "funcao": "Passo a passo",
-          "texto": "Como montar a sua frase?",
+          "texto": "O seu dia corrido",
           "arte": "convite",
           "foco": "Helena",
-          "ancora": "Primeiro, escolhe a hora da correria em que a tela já aparece.",
-          "linha": 21
+          "ancora": "Agora é a sua vez.",
+          "linha": 23
         },
         {
           "funcao": "Exemplo",
@@ -15934,7 +16075,7 @@
           "arte": "busca",
           "foco": "Helena",
           "ancora": "Se ele assiste, Repara em quem tá mentindo nessa história e me conta no jantar.",
-          "linha": 23
+          "linha": 28
         },
         {
           "funcao": "Aplicação",
@@ -15942,7 +16083,7 @@
           "arte": "calendario",
           "foco": "Helena",
           "ancora": "E se, na sua casa, a semana inteira é uma terça-feira?",
-          "linha": 27
+          "linha": 33
         },
         {
           "funcao": "Aplicação",
@@ -15950,7 +16091,7 @@
           "arte": "busca",
           "foco": "Helena",
           "ancora": "E se você não faz ideia do que ele tá vendo?",
-          "linha": 29
+          "linha": 35
         },
         {
           "funcao": "Aplicação",
@@ -15958,7 +16099,7 @@
           "arte": "telefone",
           "foco": "Helena",
           "ancora": "Com os pequenos, a conversa vem logo em seguida, porque eles esquecem.",
-          "linha": 30
+          "linha": 36
         },
         {
           "funcao": "Fechamento",
@@ -15966,7 +16107,7 @@
           "arte": "convite",
           "foco": "Helena",
           "ancora": "Então, guarda assim. No dia corrido, o plano é uma frase.",
-          "linha": 31
+          "linha": 37
         }
       ]
     },
@@ -15974,7 +16115,7 @@
       "clipe": "video-a10-semana",
       "aula": 10,
       "titulo": "O dia em que você não pode parar",
-      "duracaoEstimadaS": 358,
+      "duracaoEstimadaS": 442,
       "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["tablet"],
@@ -15984,35 +16125,48 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "Pra quem assiste, a aula da pipa perguntou quantos lados o triângulo tinha.",
+          "ancora": "O plano do Dedé continua com os mesmos passos.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "E que atividade pode ser essa?",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Pra quem assiste, aquela videoaula de como um desenho viaja de um aparelho pro outro.",
           "plano": "detalhe",
           "alvo": "tablet"
         },
         {
-          "ancora": "Num domingo tranquilo, escolhe uma atividade com aqueles quatro sinais.",
+          "ancora": "Agora é a sua vez.",
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "E a última pergunta do plano, o que eu vou dizer?",
+          "ancora": "E o passo cinco?",
           "plano": "conjunto"
         },
         {
-          "ancora": "Filha, me mostra uma coisa que você fez hoje?",
+          "ancora": "Filho, me mostra uma coisa que você fez hoje?",
           "plano": "proximo",
           "alvo": "julio"
         },
         {
-          "ancora": "O passarinho! Agora ele volta em outro lugar!",
+          "ancora": "Olha! Agora o piloto acende as luzes, e o avião acha a pista no escuro!",
           "plano": "proximo",
-          "alvo": "debinha-crianca"
+          "alvo": "dede-inventor"
         },
         {
-          "ancora": "Em outro lugar? Como é que você fez isso?",
+          "ancora": "E sem a luz, ele não acha?",
           "plano": "proximo",
           "alvo": "julio"
         },
         {
-          "ancora": "Essa conversa pode ser no fim do dia ou no fim de semana, do tamanho que couber.",
+          "ancora": "Não! De noite, lá de cima, é tudo preto! Ele precisa enxergar a pista!",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "Olha a explicação aí de novo.",
           "plano": "medio-da-professora"
         },
         {
@@ -16066,28 +16220,64 @@
           "detalhe": "O tablet com a atividade já separada na tela."
         },
         {
-          "ancora": "Lembra das atividades que você viu aqui no curso?",
+          "ancora": "O plano do Dedé continua com os mesmos passos.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "O plano do Dedé continua com os mesmos passos.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O plano da quinta-feira. As linhas 1 e 2 já vêm respondidas. A linha 3 se completa com “Sem poder parar”."
+        },
+        {
+          "ancora": "Passo quatro. O que ele vai fazer na tela?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Passo quatro. O que ele vai fazer na tela?",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A linha 4 se completa com “Criar, com uma aula”."
+        },
+        {
+          "ancora": "E o passo cinco fica pra mais tarde, quando o Júlio sair da reunião.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Lembra das atividades que você viu aqui no curso?",
+          "ancora": "E o passo cinco fica pra mais tarde, quando o Júlio sair da reunião.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A linha 5 acesa, em branco."
+        },
+        {
+          "ancora": "E que atividade pode ser essa?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E que atividade pode ser essa?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, as telas reais, uma por vez. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração."
         },
         {
-          "ancora": "Pra quem assiste, a aula da pipa perguntou quantos lados o triângulo tinha.",
+          "ancora": "Pra quem assiste, aquela videoaula de como um desenho viaja de um aparelho pro outro.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Pra quem assiste, a aula da pipa perguntou quantos lados o triângulo tinha.",
+          "ancora": "Pra quem assiste, aquela videoaula de como um desenho viaja de um aparelho pro outro.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da atividade do triângulo."
+          "detalhe": "Trecho real da videoaula. Em seguida, a tela real da atividade, com o desenho montado. Gravar só quando o vídeo dessa aula estiver pronto no aplicativo."
         },
         {
           "ancora": "Pra quem joga, o trem dos carimbos mostrou o vagão que ficou vazio.",
@@ -16150,13 +16340,32 @@
           "detalhe": "As telas lado a lado."
         },
         {
-          "ancora": "Num domingo tranquilo, escolhe uma atividade com aqueles quatro sinais.",
+          "ancora": "Agora é a sua vez.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Num domingo tranquilo, escolhe uma atividade com aqueles quatro sinais.",
+          "ancora": "Agora é a sua vez.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O plano da sua casa, com dois vistos e a linha 3 acesa."
+        },
+        {
+          "ancora": "Que dia é esse na sua casa?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 5
+        },
+        {
+          "ancora": "O passo quatro você resolve antes, num domingo tranquilo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O passo quatro você resolve antes, num domingo tranquilo.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "Os quatro sinais, um por vez."
@@ -16186,76 +16395,112 @@
           "detalhe": "Duas telas. A atividade de fazer perto e a de fazer sozinho."
         },
         {
-          "ancora": "E a última pergunta do plano, o que eu vou dizer?",
+          "ancora": "E o passo cinco?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E a última pergunta do plano, o que eu vou dizer?",
+          "ancora": "E o passo cinco?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A sala à noite. O tablet na mesa."
+          "detalhe": "A sala à noite. O tablet na mesa. A linha 5 se completa."
         },
         {
-          "ancora": "Filha, me mostra uma coisa que você fez hoje?",
+          "ancora": "Filho, me mostra uma coisa que você fez hoje?",
           "alvo": "julio",
           "pose": "falando",
           "tom": "[curious]"
         },
         {
-          "ancora": "Filha, me mostra uma coisa que você fez hoje?",
+          "ancora": "Filho, me mostra uma coisa que você fez hoje?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "Júlio senta no sofá."
         },
         {
-          "ancora": "O passarinho! Agora ele volta em outro lugar!",
-          "alvo": "debinha-crianca",
+          "ancora": "Olha! Agora o piloto acende as luzes, e o avião acha a pista no escuro!",
+          "alvo": "dede-inventor",
           "pose": "falando",
-          "tom": "[excited]"
+          "tom": "[thoughtful]"
         },
         {
-          "ancora": "O passarinho! Agora ele volta em outro lugar!",
+          "ancora": "Olha! Agora o piloto acende as luzes, e o avião acha a pista no escuro!",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Debinha mostra o tablet."
+          "detalhe": "Dedé mostra o tablet. Na tela, é noite, e as luzes da pista acendem."
         },
         {
-          "ancora": "Em outro lugar? Como é que você fez isso?",
+          "ancora": "E sem a luz, ele não acha?",
           "alvo": "julio",
           "pose": "falando",
           "tom": "[curious]"
         },
         {
-          "ancora": "Em outro lugar? Como é que você fez isso?",
+          "ancora": "E sem a luz, ele não acha?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "Júlio olha com curiosidade."
         },
         {
-          "ancora": "Essa conversa pode ser no fim do dia ou no fim de semana, do tamanho que couber.",
+          "ancora": "Não! De noite, lá de cima, é tudo preto! Ele precisa enxergar a pista!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Não! De noite, lá de cima, é tudo preto! Ele precisa enxergar a pista!",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Na tela, a mesma pista com as luzes apagadas."
+        },
+        {
+          "ancora": "Olha a explicação aí de novo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Essa conversa pode ser no fim do dia ou no fim de semana, do tamanho que couber.",
+          "ancora": "Olha a explicação aí de novo.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "Os dois no sofá, com o tablet no meio."
         },
         {
-          "ancora": "Então, a sua primeira semana pode ser assim.",
+          "ancora": "Agora olha os três dias do Júlio, um do lado do outro.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Agora olha os três dias do Júlio, um do lado do outro.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os planos do sábado, da terça e da quinta. As linhas 1 e 2 acendem nos três."
+        },
+        {
+          "ancora": "O que muda é do passo três pra baixo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Então, a sua primeira semana pode ser assim.",
+          "ancora": "O que muda é do passo três pra baixo.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Uma semana com três dias marcados."
+          "detalhe": "As linhas 3, 4 e 5 acendem, um dia por vez, no tempo da fala."
+        },
+        {
+          "ancora": "São três dias bem diferentes.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "São três dias bem diferentes.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os três planos inteiros. Embaixo, o Dedé em cada um dos três dias."
         },
         {
           "ancora": "Essa é a semana do Júlio.",
@@ -16289,28 +16534,40 @@
           "pausaS": 6
         },
         {
-          "ancora": "Pra te ajudar nisso, tem o Plano Telas Aliadas.",
+          "ancora": "E você não precisa montar isso tudo de cabeça.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Pra te ajudar nisso, tem o Plano Telas Aliadas.",
+          "ancora": "E você não precisa montar isso tudo de cabeça.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da ferramenta. O que o filho gosta e o que vale a pena exercitar já vêm marcados. Gravar só quando ela estiver pronta no aplicativo."
+          "detalhe": "Tela real da ferramenta, na página do curso. Gravar só quando ela estiver pronta no aplicativo."
         },
         {
-          "ancora": "Você marca os dias e diz como vai estar em cada um.",
+          "ancora": "O um e o dois ele já sabe, porque usa o que você contou durante o curso, até a idade do seu filho.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "O um e o dois ele já sabe, porque usa o que você contou durante o curso, até a idade do seu filho.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Tela real. O que o filho gosta e o que vale a pena exercitar já vêm marcados. Depois, os dias são marcados, um por vez. Gravar só quando a ferramenta estiver pronta no aplicativo."
+        },
+        {
+          "ancora": "Aí o quatro e o cinco já vêm prontos, com uma ideia e uma frase pra cada dia.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Você marca os dias e diz como vai estar em cada um.",
+          "ancora": "Aí o quatro e o cinco já vêm prontos, com uma ideia e uma frase pra cada dia.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real. Os dias marcados e a semana pronta. Um toque troca o uso, e a frase muda. Gravar só quando a ferramenta estiver pronta no aplicativo."
+          "detalhe": "Tela real. A semana pronta. Um toque troca o uso, e a frase muda. Gravar só quando a ferramenta estiver pronta no aplicativo."
         },
         {
           "ancora": "E, na hora da correria, é só abrir e ler a frase de hoje.",
@@ -16529,36 +16786,60 @@
           "linha": 1
         },
         {
+          "funcao": "Passo a passo",
+          "texto": "A quinta-feira do Júlio",
+          "arte": "calendario",
+          "foco": "Dedé",
+          "ancora": "O plano do Dedé continua com os mesmos passos.",
+          "linha": 3
+        },
+        {
           "funcao": "Exemplo",
           "texto": "A ajuda que já vem dentro",
           "arte": "kids-logo",
           "foco": "Helena",
-          "ancora": "Lembra das atividades que você viu aqui no curso?",
-          "linha": 3
+          "ancora": "E que atividade pode ser essa?",
+          "linha": 6
         },
         {
           "funcao": "Passo a passo",
           "texto": "Como deixar tudo pronto?",
           "arte": "calendario",
           "foco": "Helena",
-          "ancora": "Num domingo tranquilo, escolhe uma atividade com aqueles quatro sinais.",
-          "linha": 10
+          "ancora": "Agora é a sua vez.",
+          "linha": 13
         },
         {
           "funcao": "Situação",
           "texto": "Me mostra o que você fez?",
-          "arte": "coracao",
-          "foco": "Debinha",
-          "ancora": "E a última pergunta do plano, o que eu vou dizer?",
-          "linha": 13
+          "arte": "aviao",
+          "foco": "Dedé",
+          "ancora": "E o passo cinco?",
+          "linha": 18
+        },
+        {
+          "funcao": "Comparação",
+          "texto": "Três dias, um do lado do outro",
+          "arte": "calendario",
+          "foco": "Helena",
+          "ancora": "Agora olha os três dias do Júlio, um do lado do outro.",
+          "linha": 24
         },
         {
           "funcao": "Passo a passo",
           "texto": "A sua primeira semana",
           "arte": "calendario",
           "foco": "Helena",
-          "ancora": "Então, a sua primeira semana pode ser assim.",
-          "linha": 18
+          "ancora": "Essa é a semana do Júlio.",
+          "linha": 27
+        },
+        {
+          "funcao": "Passo a passo",
+          "texto": "O plano que já vem montado",
+          "arte": "telefone",
+          "foco": "Helena",
+          "ancora": "E você não precisa montar isso tudo de cabeça.",
+          "linha": 30
         },
         {
           "funcao": "Explicação",
@@ -16566,7 +16847,7 @@
           "arte": "livro",
           "foco": "Helena",
           "ancora": "No domingo, para um minutinho e pensa em duas coisas.",
-          "linha": 25
+          "linha": 34
         },
         {
           "funcao": "Fechamento",
@@ -16574,7 +16855,7 @@
           "arte": "estrela",
           "foco": "Helena",
           "ancora": "Então, guarda assim. Pro dia em que você não pode parar, a ajuda fica escolhida antes.",
-          "linha": 28
+          "linha": 37
         },
         {
           "funcao": "Situação",
@@ -16582,7 +16863,7 @@
           "arte": "panela",
           "foco": "Dedé",
           "ancora": "Pra terminar, eu queria voltar com você pra cozinha do Júlio.",
-          "linha": 31
+          "linha": 40
         },
         {
           "funcao": "Comparação",
@@ -16590,7 +16871,7 @@
           "arte": "panela",
           "foco": "Helena",
           "ancora": "É o mesmo fogo, o mesmo celular e o mesmo pedido da primeira aula.",
-          "linha": 36
+          "linha": 45
         },
         {
           "funcao": "Fechamento",
@@ -16598,7 +16879,7 @@
           "arte": "coracao",
           "foco": "Helena",
           "ancora": "Lá no começo, talvez você visse só a tela.",
-          "linha": 38
+          "linha": 47
         }
       ]
     }

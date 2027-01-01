@@ -295,24 +295,46 @@ def _reuniao():
     def gente(x,y,fundo,pele,cabelo,roupa): return f'<rect x="{x}" y="{y}" width="35" height="20" rx="2.500" fill="{fundo}" stroke-width="1.300"/><svg x="{x}" y="{y}" width="35" height="20" viewBox="0 0 35 20"><path d="M8 20Q9 14 17.500 14T27 20Z" fill="{roupa}" stroke-width="1.300"/><circle cx="17.500" cy="9.500" r="4.600" fill="{pele}" stroke-width="1.300"/><path d="M12.700 9Q12.500 3.500 17.500 3.500T22.300 9Q17.500 5.500 12.700 9Z" fill="{cabelo}" stroke-width="1.100"/></svg>'
     return _notebook(gente(17.500,11,'#cfe2ff','#e8b083','#4a2f24','#35bd79')+gente(55.500,11,'#ffe6c2','#a86b45','#21324f','#ff7b6a')+gente(17.500,33,'#e4dbff','#f2c9a0','#a4562a','#ffca45')+gente(55.500,33,'#d6f3e4','#c98a5c','#2b2440','#3f86f5')
         +'<rect x="15" y="54" width="78" height="9" fill="#243f73" stroke="none"/><circle cx="46" cy="57.800" r="3" fill="#35bd79" stroke="none"/><circle cx="54" cy="57.800" r="3" fill="#35bd79" stroke="none"/><circle cx="62" cy="57.800" r="3" fill="#ff4d4d" stroke="none"/>','#f4f7fd')
-def _planogrupos(linhas=5):
-    """As cinco perguntas em dois grupos: duas sobre o filho, respondidas uma vez, e três que mudam com o dia."""
-    o='<rect x="32" y="9" width="44" height="26" fill="#fff2c4" stroke="none"/><rect x="32" y="35" width="44" height="42" fill="#dcebff" stroke="none"/>'
-    o+='<g transform="translate(35 10.800) scale(.085)" stroke-width="12"><circle cx="54" cy="34" r="25" fill="#e8b083"/><path d="M29 32Q27 5 54 5T79 32Q54 14 29 32Z" fill="#4a2f24"/></g>'+_texto(59.500,16.800,'Meu filho',5)+_texto(54,42.600,'O meu dia',5)
-    for i,(y,x2) in enumerate([(22,69),(29,64),(50,70),(59,65),(68,67)]):
-        ok=i<linhas
-        o+=f'<rect x="36" y="{y-2.600}" width="5.600" height="5.600" rx="1.700" fill="{("#ffb020" if i<2 else "#3f86f5") if ok else "#fff"}" stroke-width="1.400"/><path d="M45.500 {y+.300}H{x2}" stroke="{"#5b7196" if ok else "#b9c8e2"}" stroke-width="2.600"/>'
-    return _celular(o,'#fff')
-def _planocel(linhas=5):
-    """O plano na tela do celular: cinco linhas, com quantas já estiverem preenchidas."""
-    cores=['#ffd45c','#ff9a8b','#8fd9c2','#b3a6f5','#7cc8f2']
-    o='<rect x="32" y="9" width="44" height="12" fill="#315abe" stroke="none"/>'+_texto(54,17.500,'Meu plano',7)
-    o=o.replace('fill="#142d53" stroke="none" text-anchor','fill="#fff" stroke="none" text-anchor')
-    for i,c in enumerate(cores):
-        y=26+i*10
-        o+=f'<rect x="36" y="{y}" width="6.500" height="6.500" rx="2" fill="{c if i<linhas else "#fff"}" stroke-width="1.500"/>'
-        o+=f'<path d="M47 {y+3.300}H{[70,64,71,66,68][i]}" stroke="{"#5b7196" if i<linhas else "#d5dfef"}" stroke-width="2.800"/>'
-    return _celular(o,'#fff')
+PASSOS=['Do que ele gosta?','O que vale a pena exercitar?','Como vai ser o meu dia?','O que ele vai fazer na tela?','O que eu vou dizer?']
+DIAS={
+ 'sab':('Sábado','#17966b',['Avião','Explicar','Com tempo','Criar uma fase','“Me ensina a montar?”']),
+ 'ter':('Terça-feira','#c2620c',['Avião','Explicar','Corrido','Assistir ao vídeo','“Repara e me explica?”']),
+ 'qui':('Quinta-feira','#6a48c9',['Avião','Explicar','Sem poder parar','Criar, com uma aula','“Me mostra o que fez?”']),
+ 'voce':('Na sua casa','#315abe',[None]*5),
+}
+def _plano(dia,ate=5,focos=()):
+    """O plano de um dia: os cinco passos, com número. Só aparecem as respostas que já foram dadas.
+
+    Na casa de quem assiste, o passo respondido ganha um visto. O passo da vez fica em amarelo.
+    """
+    nome,cor,respostas=DIAS[dia]
+    o='<rect x="1.500" y="1.500" width="105" height="85" rx="7" fill="#fff" stroke-width="2"/><path d="M1.500 13V8.500Q1.500 1.500 8.500 1.500H99.500Q106.500 1.500 106.500 8.500V13Z" fill="'+cor+'" stroke-width="2"/>'+_texto(54,10.300,nome,7.200,'#fff',900)
+    for i,(pergunta,resposta) in enumerate(zip(PASSOS,respostas)):
+        y=15.300+i*14.100; foco=i+1 in focos; cheio=i<ate
+        o+=f'<rect x="4.500" y="{y:.1f}" width="99" height="12.900" rx="3.400" fill="{"#fff0b8" if foco else "#f4f7fd"}" stroke="{"#ff7b52" if foco else "#d5dfef"}" stroke-width="{1.700 if foco else .900}"/>'
+        o+=f'<circle cx="11.800" cy="{y+6.450:.1f}" r="4.500" fill="{"#ff7b52" if foco else cor if cheio else "#9fb4d8"}" stroke="none"/>'+_texto(11.800,f'{y+8.650:.1f}',i+1,6.200,'#fff',900)
+        o+=_texto(19.500,f'{y+4.450:.1f}',pergunta,3.950,'#4a6285',700,'start')
+        if cheio and resposta: o+=_texto(19.500,f'{y+11:.1f}',resposta,6,'#142d53',900,'start')
+        elif cheio: o+=f'<path d="M91.500 {y+6.700:.1f}l2.700 2.700 5 -5.600" stroke="#17966b" stroke-width="2.400"/>'
+        else: o+=f'<path d="M20 {y+10.500:.1f}H{[62,70,58,74,90][i]}" stroke="#b9c8e2" stroke-width="1.300" stroke-dasharray="2.600 2.600"/>'
+    return o
+def _planos():
+    """Todos os momentos do plano que a aula 10 mostra: um passo por vez, no dia do Júlio e na casa de quem assiste."""
+    d={'plan'+x:_plano(x) for x in ('sab','ter','qui')}
+    d.update({f'plan{x}{n}':_plano(x,n,(n,)) for x,ns in (('sab',range(1,6)),('ter',(3,4,5)),('qui',(3,4,5))) for n in ns})
+    d.update({f'plan{x}falta{n}':_plano(x,n-1,(n,)) for x,n in (('ter',5),('qui',5))})
+    d.update({f'plan{x}casa':_plano(x,2) for x in ('ter','qui')})
+    d.update({f'plan{x}iguais':_plano(x,5,(1,2)) for x in ('sab','ter','qui')})
+    d.update({f'plan{x}muda':_plano(x,5,(3,4,5)) for x in ('sab','ter','qui')})
+    d.update({f'planvoce{n}':_plano('voce',n-1,(n,)) for n in range(1,6)})
+    d.update(planvoce=_plano('voce',0),planvocedois=_plano('voce',2),planvocepronto=_plano('voce'),planliga=_plano('sab',5,(1,2,5)))
+    return d
+def _pistanoite(luz=True):
+    """A fase de noite. Com as luzes acesas, o avião enxerga onde a pista começa."""
+    o='<rect x="8" y="11" width="93" height="67" fill="#22335f" stroke="none"/><g fill="#ffe9a8" stroke="none">'+''.join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x,y,r in ((20,20,1),(36,28,.8),(52,18,1),(88,24,1),(70,31,.8)))+'</g><circle cx="90" cy="38" r="0" fill="#fff"/>'
+    o+='<path d="M8 62H101V78H8Z" fill="#33473f" stroke-width="1.900"/><rect x="18" y="62" width="74" height="7" rx="2" fill="#5a6780" stroke-width="1.700"/>'
+    if luz: o+=''.join(f'<path d="M{x} 61L{x-3.400} 51H{x+3.400}Z" fill="#ffe28a" fill-opacity=".55" stroke="none"/><circle cx="{x}" cy="61" r="2.300" fill="#ffca45" stroke-width="1.300"/>' for x in range(24,90,13))
+    return _fase(o+_aviaozinho(38,35,14,.9)+_piloto(13.500,69,.72))
 def _frasecel():
     return _celular('<rect x="32" y="9" width="44" height="68" fill="#eaf6ff" stroke="none"/><path d="M37 22H71Q73.500 22 73.500 24.500V50Q73.500 52.500 71 52.500H50L42 60V52.500H37Q34.500 52.500 34.500 50V24.500Q34.500 22 37 22Z" fill="#fff" stroke-width="2.200"/><path d="M39.500 30H68.500M39.500 36H61" stroke="#e0a21b" stroke-width="3.200"/><path d="M39.500 43.500H66" stroke="#17966b" stroke-width="3.200"/>')
 def _perguntascel():
@@ -619,14 +641,13 @@ CAPITULOS={
  'dinodente':_dinotablet('pequeno'),
  'dinodentegrande':_dinotablet('grande'),
  'dinodentes':_dinotablet('pronto'),
- 'planocel':_planocel(),
- 'planogrupos':_planogrupos(),
- 'planodois':_planogrupos(2),
+ **_planos(),
+ 'pistanoite':_pistanoite(),
+ 'pistaescura':_pistanoite(False),
  'cincousos':_cincousos(),
  'usocriarfoco':_cincousos('Criar'),
  'usoassistirfoco':_cincousos('Assistir'),
  'reuniao':_reuniao(),
- 'planovazio':_planocel(0),
  'frasecel':_frasecel(),
  'perguntascel':_perguntascel(),
  'separada':_separada(),

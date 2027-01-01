@@ -2350,24 +2350,29 @@
     "id": "c4-exemplo",
     "n": 4,
     "title": "A pergunta logo depois do vídeo",
-    "lead": "Existem plataformas em que a atividade vem logo em seguida e faz a criança usar o que entendeu.",
+    "lead": "Existem plataformas em que a atividade vem logo em seguida e faz a criança usar o que entendeu. Esta é pra quem tem 9 ou 10 anos.",
     "blocos": [
       {
         "t": "marca"
       },
       {
         "t": "fotos",
-        "colunas": "dois",
+        "colunas": "tres",
         "itens": [
           [
-            "video-pipa",
-            "Primeiro, o vídeo",
-            "O papel da pipa gira e parece outra forma. A criança conta os lados e vê que continua sendo um quadrado."
+            "recado-video",
+            "Primeiro, a videoaula",
+            "Como um desenho viaja de um aparelho pro outro? Ele vira quadradinhos. Pintado vale 1, e vazio vale 0."
           ],
           [
-            "atividade-triangulo",
-            "Logo depois, a atividade",
-            "Agora é um triângulo que vira. Quantos lados ele ainda tem? Repetir o vídeo não resolve. Ela precisa usar o que entendeu."
+            "recado-monta",
+            "Logo depois, a vez da criança",
+            "Ela monta um desenho e manda. Do outro lado, só chegam os números."
+          ],
+          [
+            "recado-igual",
+            "E o que ela entendeu aparece",
+            "Com os números, ela monta tudo de novo, na ordem certa. Só repetir o vídeo não resolve."
           ]
         ]
       },
@@ -2393,7 +2398,7 @@
         "itens": [
           "Assista com ele, pra ele entender como funciona.",
           "É pequeno ou não dá conta? Continue junto.",
-          "Deixe seguir. No fim do dia, pergunte “Por que ele virou e continuou quadrado?”"
+          "Deixe seguir. No fim do dia, pergunte “Como é que o desenho chegou do outro lado?”"
         ],
         "rotulos": ["Na primeira vez", "Se ele ainda precisa", "Quando já consegue"]
       },
@@ -6378,7 +6383,7 @@
       },
       "vai": [
         "Por que cada tipo de dia pede um jeito de ajudar",
-        "Como montar um plano com cinco perguntas, com qualquer uso da tela",
+        "Como montar o plano de um dia em cinco passos, com qualquer uso da tela",
         "Como olhar o que aconteceu e ajustar"
       ]
     },
@@ -6439,7 +6444,7 @@
       },
       {
         "t": "helena",
-        "texto": "Ajudar não é só sentar do lado. Nos três jeitos, quem pensa é o filho. Por isso, nenhum vale menos que o outro.",
+        "texto": "Ajudar não é só sentar do lado. Nos três jeitos, quem pensa é o filho, e nenhum vale menos que o outro. Mesmo no dia com tempo, tem hora em que ele só precisa de uma pista.",
         "pose": "helena-fala"
       },
       {
@@ -6455,8 +6460,8 @@
   {
     "id": "c10-visao",
     "n": 10,
-    "title": "As cinco perguntas do plano",
-    "lead": "Plano aqui não é tabela na geladeira. É decidir, antes, uma coisa pequena pro dia que você tem.",
+    "title": "O plano em cinco passos",
+    "lead": "Plano aqui não é tabela na geladeira. É decidir, antes, uma coisa pequena pro dia que você tem. Cada passo é uma pergunta.",
     "blocos": [
       {
         "t": "tabela",
@@ -6471,8 +6476,8 @@
       },
       {
         "t": "dica",
-        "titulo": "Essas duas você responde uma vez só",
-        "texto": "Elas valem pra semana inteira. Se ele gosta de três ou quatro coisas, cada dia fica com uma. As outras três perguntas mudam com o dia.",
+        "titulo": "Os passos 1 e 2 você responde uma vez só",
+        "texto": "Eles são sobre o seu filho e valem pra semana inteira. Os passos 3, 4 e 5 são sobre o dia. Mudou o dia, muda a resposta.",
         "icone": "estrela"
       },
       {
@@ -6501,12 +6506,68 @@
       },
       {
         "t": "helena",
-        "texto": "As perguntas são as mesmas todo dia. O que muda é o que cabe em cada um.",
+        "texto": "Os passos são os mesmos todo dia. O que muda é o que cabe em cada um.",
         "pose": "helena-fala"
       }
     ],
     "fields": [],
     "letra": 18
+  },
+  {
+    "id": "c10-passos",
+    "n": 10,
+    "title": "Como responder cada passo",
+    "lead": "Faça um por vez, pensando num dia só. No fim, o seu primeiro dia já tá montado.",
+    "blocos": [
+      {
+        "t": "tabela",
+        "cab": ["O passo", "Como achar a sua resposta"],
+        "linhas": [
+          [
+            "#coracao 1. Do que ele gosta?",
+            "Pense no que faz ele te chamar pra ver. Um bicho, um jogo, uma música, um personagem. Se são três ou quatro coisas, cada dia fica com uma."
+          ],
+          [
+            "#estrela 2. O que vale a pena exercitar?",
+            "Repare na hora em que ele trava. O quadro aqui embaixo ajuda a escolher."
+          ],
+          [
+            "#calendario 3. Como vai ser o meu dia?",
+            "Com tempo, corrido ou sem poder parar. Procure uma hora em que a tela já aparece. Não precisa inventar um horário novo."
+          ],
+          [
+            "#tablet 4. O que ele vai fazer na tela?",
+            "Assistir, jogar, conversar, pesquisar ou criar. Comece pelo que ele já faz nessa hora."
+          ],
+          [
+            "#fala 5. O que eu vou dizer?",
+            "Uma frase só. Ela junta o assunto do passo 1 com o que você escolheu no passo 2."
+          ]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Toda criança trava em alguma coisa"
+      },
+      {
+        "t": "tabela",
+        "cab": ["Se ele", "Vale a pena exercitar"],
+        "linhas": [
+          ["Desiste no primeiro erro", "#volta Tentar de outro jeito"],
+          ["Começa sem pensar no que vai precisar", "#mapa Planejar"],
+          ["Acredita em tudo o que aparece", "#busca Conferir"],
+          ["Faz, mas não consegue contar como fez", "#fala Explicar"]
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "Repare como um passo puxa o outro",
+        "texto": "“Me ensina a montar uma fase dessas? Eu mexo e você me explica.” A fase é de avião, que é do que o Dedé gosta. E o “você me explica” é o que o Júlio quer que ele pratique.",
+        "icone": "convite"
+      }
+    ],
+    "fields": [],
+    "letra": 17.4
   },
   {
     "id": "c10-usos",
@@ -6522,7 +6583,7 @@
             "#filme Assistir",
             "Parem na parte que ninguém entendeu e voltem.",
             "“Repara em quem tá mentindo nessa história e me conta no jantar.”",
-            "Uma aula curta que faz uma pergunta no fim."
+            "Uma videoaula curta, com uma atividade logo depois."
           ],
           [
             "#jogar Jogar",
@@ -6894,17 +6955,20 @@
         "quadros": [
           {
             "fundo": "casa",
-            "bonecos": [["debinha-mostra", -4, 46], ["julio-feliz", 57, 44]],
+            "bonecos": [["dede-mostra", -4, 46], ["julio-feliz", 57, 44]],
             "falas": [
-              ["Júlio", "Filha, me mostra uma coisa que você fez hoje?", "d"],
-              ["Debinha", "O passarinho! Agora ele volta em outro lugar!", "e"]
+              ["Júlio", "Filho, me mostra uma coisa que você fez hoje?", "d"],
+              ["Dedé", "Agora o piloto acende as luzes, e o avião acha a pista no escuro!", "e"]
             ]
           },
           {
             "fundo": "casa",
-            "bonecos": [["debinha-ideia", 1, 34], ["julio-surpreso", 57, 44]],
-            "falas": [["Júlio", "Em outro lugar? Como é que você fez isso?", "d"]],
-            "objeto": ["esconde", 45, 30]
+            "bonecos": [["dede-chama", 1, 34], ["julio-surpreso", 57, 44]],
+            "falas": [
+              ["Júlio", "E sem a luz, ele não acha?", "d"],
+              ["Dedé", "Não! De noite, lá de cima, é tudo preto!", "e"]
+            ],
+            "objeto": ["pistanoite", 45, 30]
           }
         ]
       },
@@ -6980,12 +7044,12 @@
     "id": "plano",
     "n": 10,
     "title": "Meu Plano Telas Aliadas",
-    "lead": "O plano é uma ferramenta da página do curso e abre quando você conclui a aula 10. Lá, você marca os dias e a semana já vem montada. Se preferir escrever, use esta folha pra um dia.",
+    "lead": "O plano é uma ferramenta da página do curso e abre quando você conclui a aula 10. Ele segue estes cinco passos, e a semana já vem montada. Se preferir escrever, use esta folha pra um dia.",
     "blocos": [
       {
         "t": "dica",
-        "titulo": "Ficou em dúvida em alguma?",
-        "texto": "Volte ao mapa da página {pag:a1} pra lembrar do que ele gosta. Os exemplos da casa do Dedé estão na página {pag:c10-visao}, e uma ideia pra cada uso da tela, na página {pag:c10-usos}.",
+        "titulo": "Ficou em dúvida em algum passo?",
+        "texto": "Veja como achar cada resposta na página {pag:c10-passos}. Os exemplos da casa do Dedé estão na página {pag:c10-visao}, e uma ideia pra cada uso da tela, na página {pag:c10-usos}.",
         "icone": "mapa"
       }
     ],

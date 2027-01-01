@@ -414,6 +414,14 @@
 
 [long pause]
 
+[thoughtful] Olha! Agora o piloto acende as luzes, e o avião acha a pista no escuro!
+
+[long pause]
+
+[thoughtful] Não! De noite, lá de cima, é tudo preto! Ele precisa enxergar a pista!
+
+[long pause]
+
 [curious] Pai, posso assistir mais um pouquinho?
 
 [long pause]

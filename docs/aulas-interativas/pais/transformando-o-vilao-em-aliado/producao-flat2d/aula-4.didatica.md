@@ -508,27 +508,27 @@ Parte 3 · Exemplo · [Ensaiar](ensaio.html#4-28)
 
 **Helena**
 
-E no dia em que você não consegue perguntar? Existem plataformas que já fazem essa parte com a criança. Olha essa aula aqui.
+E no dia em que você não consegue perguntar? Existem plataformas que já fazem essa parte com a criança. Olha essa videoaula aqui, feita pra quem tem nove ou dez anos.
 
 **Helena narra**
 
-O vídeo é curtinho. Ele mostra um quadrado de papel que vai virar pipa. Quando o papel gira, parece outra forma. Aí a criança conta os lados e vê que continua sendo um quadrado.
+Ela conta como um desenho viaja de um aparelho pro outro. O aparelho não manda desenho, ele manda número. Então o desenho vira um monte de quadradinhos. Pintado vale um. Vazio vale zero. É desse jeito que uma foto sai do seu celular e chega no da sua mãe.
 
 **Helena narra**
 
-E, logo em seguida, vem a atividade sobre o que ela acabou de ver. Só que agora com um triângulo. Ele gira, e a tela pergunta quantos lados ainda tem.
+E, logo em seguida, vem a atividade. Agora é a vez da criança. Ela monta um desenho, manda, e do outro lado só chegam os números.
 
 **Debinha**
 
-Três! Ele só virou de lado!
+Um, zero, um... É o meu coração! Chegou igualzinho!
 
 **Helena narra**
 
-Olha que legal. Repetir o vídeo não resolve, porque a figura mudou. Ela precisa usar o que entendeu. É como se a atividade fizesse o “Agora me explica” no seu lugar.
+Olha que legal. Só repetir o vídeo não resolve, porque agora o desenho é outro. Ela precisa usar o que entendeu pra montar tudo de novo, na ordem certa. É como se a atividade fizesse o “Agora me explica” no seu lugar.
 
 **Helena**
 
-E vale o que a gente combinou na aula passada. Na primeira vez, você assiste com ele. Se ele ainda não dá conta, continua junto. Se já dá, deixa seguir sozinho e, no fim do dia, pede pra ele te explicar uma coisa da aula. “Por que o quadrado virou e continuou quadrado?”
+E vale o que a gente combinou na aula passada. Na primeira vez, você assiste com ele. Se ele ainda não dá conta, continua junto. Se já dá, deixa seguir sozinho e, no fim do dia, pede pra ele te explicar uma coisa da aula. “Como é que o desenho chegou do outro lado?”
 
 ## 29. Pedir a explicação, em poucas palavras
 

@@ -118,7 +118,7 @@
 
 [long pause]
 
-[excited] Três! Ele só virou de lado!
+[excited] Um, zero, um... É o meu coração! Chegou igualzinho!
 
 [long pause]
 
@@ -287,7 +287,3 @@
 [long pause]
 
 [excited] Aumenta, que eu vou tentar!
-
-[long pause]
-
-[excited] O passarinho! Agora ele volta em outro lugar!
