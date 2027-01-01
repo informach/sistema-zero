@@ -146,3 +146,38 @@ test('as peças fora de toda região continuam "de todas": o lote não atravessa
   for (const lote of lotes) expect(lote.volume.max.x < 4.4 || lote.volume.min.x > 4.6).toBe(true)
   expect(cena.regioes).toEqual(calcularPertencaDasRegioes(casa, cena))
 })
+
+test('regra da praça atravessa a compilação e a leitura externa sem trocar o ID', async () => {
+  const { compilarCenario } = await import('@sistemazero/molda-cenarios-motor/compilar')
+  const { criarDocumentoVazio, comEvento, lerRegras } = await import(
+    '@sistemazero/molda-cenarios-core/v2'
+  )
+  const d = criarDocumentoVazio('praca', 'Praça')
+  d.marcadores.push(
+    comEvento(
+      {
+        id: 'chafariz',
+        nome: 'Chafariz',
+        grupo: null,
+        bloqueado: false,
+        oculto: false,
+        posicao: { x: 1, y: 0, z: 2 },
+        giro: 0,
+        noChao: true,
+        objeto: null,
+      },
+      'chegar',
+    ),
+  )
+  const vazio = async () => new ArrayBuffer(0)
+  const pacote = await compilarCenario(
+    d,
+    { cenario: d.id, revisao: 1 },
+    { equipe: false, bibliotecas: [] },
+    { modelo: vazio, textura: vazio, terreno: vazio },
+    new AbortController().signal,
+  )
+  const leitor = lerRegras(JSON.parse(JSON.stringify(pacote.cena.marcadores)))
+  expect(leitor.atende('chafariz', 'chegar')).toBeTrue()
+  expect(leitor.atende('chafariz', 'usar')).toBeFalse()
+})

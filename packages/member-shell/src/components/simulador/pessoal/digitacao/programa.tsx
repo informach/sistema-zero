@@ -39,10 +39,23 @@ type Aba = (typeof abas)[number]['id']
 
 const som = (f: number) => tocarNotas([{ f, em: 0, dura: 0.1, vol: 0.035, tipo: 'sine' }])
 type Rodada =
-  | { id: string; tipo: 'licao'; visita: number; etapa: 0 | 1 | 2; aquecimento: string }
+  | { id: string; tipo: 'licao'; visita: number; etapa: 0 | 1 | 2; revisao: string[] }
   | { id: string; tipo: 'classica'; missao: number; etapa: number }
-  | { id: string; tipo: 'revisao'; texto: string }
+  | { id: string; tipo: 'revisao'; revisao: string[] }
   | { id: string; tipo: 'referencia'; modo: 'abnt2' | 'tela'; forma: 0 | 1; etapa: number }
+
+function blocosDeRevisao(faixa: AgeBand, teclas: string[]) {
+  const disponiveis = teclas.filter((tecla) => cabeNoTecladoDaFaixa(faixa, tecla))
+  if (!disponiveis.length) return []
+  if (faixa !== 'faisca') return [disponiveis.map((t) => t.repeat(2)).join(' ')]
+
+  // A Faísca troca de teclado entre vogais e números, sem barra de espaço.
+  const vogais = disponiveis.filter((t) => /^[aeiou]$/.test(t))
+  const numeros = disponiveis.filter((t) => /^[123]$/.test(t))
+  return [vogais, numeros]
+    .filter((grupo) => grupo.length)
+    .map((grupo) => grupo.map((t) => t.repeat(2)).join(''))
+}
 
 export function DigitacaoPessoal({
   ativo,
@@ -138,24 +151,12 @@ export function DigitacaoPessoal({
   }
 
   function iniciarLicao(indice: number) {
-    const atual = licao(faixa, indice)
-    const revisar = paraRever.find(
-      (tecla) =>
-        [...atual.texto, ...(atual.aquecer ?? '')].includes(tecla) &&
-        (faixa !== 'faisca' || /^[aeiou123]$/.test(tecla)) &&
-        cabeNoTecladoDaFaixa(faixa, tecla),
-    )
-    const aquecimento = revisar
-      ? faixa === 'faisca'
-        ? revisar.repeat(2)
-        : `${revisar}${revisar} ${revisar}`
-      : atual.aquecer
     iniciar({
       id: crypto.randomUUID(),
       tipo: 'licao',
       visita: indice,
       etapa: historico.sessao?.visita === indice ? historico.sessao.etapa : 0,
-      aquecimento,
+      revisao: blocosDeRevisao(faixa, paraRever),
     })
   }
 
@@ -163,6 +164,10 @@ export function DigitacaoPessoal({
     praticar(false)
     abrir(voltarPara)
   }
+
+  const maisRevisao =
+    (rodada?.tipo === 'revisao' || (rodada?.tipo === 'licao' && rodada.etapa === 0)) &&
+    rodada.revisao.length > 1
 
   function registrar(medida: Medida) {
     if (!rodada || invalida) return
@@ -199,13 +204,17 @@ export function DigitacaoPessoal({
       ...(rodada.tipo === 'classica' ? { classica: `${rodada.missao}-${rodada.etapa}` } : {}),
     })
     const continuar =
-      rodada.tipo === 'licao' && rodada.etapa !== 2 && !atual.visitas[rodada.visita]
+      rodada.tipo === 'licao' && !maisRevisao && rodada.etapa !== 2 && !atual.visitas[rodada.visita]
         ? { visita: rodada.visita, etapa: rodada.etapa === 0 ? (1 as const) : (2 as const) }
         : registro.sessao
     guardar({ ...registro, sessao: continuar })
   }
 
   function avancar() {
+    if (maisRevisao && rodada && 'revisao' in rodada) {
+      definirRodada({ ...rodada, id: crypto.randomUUID(), revisao: rodada.revisao.slice(1) })
+      return
+    }
     if (
       rodada?.tipo === 'referencia' &&
       rodada.etapa + 1 < blocosDeReferencia(faixa, rodada.forma).length
@@ -229,11 +238,11 @@ export function DigitacaoPessoal({
   const outroPasso =
     rodada?.tipo === 'referencia'
       ? rodada.etapa + 1 < (referencia?.length ?? 0)
-      : rodada && rodada.tipo !== 'revisao' && rodada.etapa < 2
+      : maisRevisao || (rodada && rodada.tipo !== 'revisao' && rodada.etapa < 2)
   const texto =
     rodada?.tipo === 'licao'
       ? aquecendo
-        ? rodada.aquecimento
+        ? (rodada.revisao[0] ?? atual!.aquecer)
         : aplicando
           ? atual!.texto
           : atual!.praticar
@@ -241,7 +250,7 @@ export function DigitacaoPessoal({
         ? (classica?.lines[rodada.etapa] ?? '')
         : rodada?.tipo === 'referencia'
           ? referencia![rodada.etapa]!
-          : (rodada?.texto ?? '')
+          : (rodada?.revisao[0] ?? '')
   const verTreino = aba === 'treino' && emPratica
 
   return (
@@ -377,7 +386,7 @@ export function DigitacaoPessoal({
                   const visitas = grupo.praticas.map((_, diaDaSemana) => inicio + diaDaSemana)
                   const total = visitas.filter((i) => historico.visitas[i]).length
                   return (
-                    <li className="kz-carta kz-carta--branca" key={grupo.nome}>
+                    <Cartao como="li" solto key={grupo.nome}>
                       <Ladrilho
                         icone={Keyboard}
                         cor={visita !== null && visitas.includes(visita) ? 'amarelo' : 'azul'}
@@ -413,7 +422,7 @@ export function DigitacaoPessoal({
                           ))}
                         </div>
                       )}
-                    </li>
+                    </Cartao>
                   )
                 })}
               </ul>
@@ -432,7 +441,7 @@ export function DigitacaoPessoal({
                   {antigasDaFaixa.map((grupo, missao) => {
                     const acesas = [0, 1, 2].filter((r) => campeas.has(`${missao}-${r}`))
                     return (
-                      <li className="kz-carta kz-carta--branca" key={grupo.name}>
+                      <Cartao como="li" solto key={grupo.name}>
                         <Ladrilho icone={Star} cor="amarelo" />
                         <div>
                           <b className="kz-nome">{grupo.name}</b>
@@ -456,7 +465,7 @@ export function DigitacaoPessoal({
                               ? 'Continuar'
                               : 'Começar'}
                         </Botao>
-                      </li>
+                      </Cartao>
                     )
                   })}
                 </ul>
@@ -488,15 +497,8 @@ export function DigitacaoPessoal({
                   })
                 }}
                 revisar={() => {
-                  if (!paraRever.length) return
-                  iniciar({
-                    id: crypto.randomUUID(),
-                    tipo: 'revisao',
-                    texto:
-                      faixa === 'faisca'
-                        ? paraRever[0]!.repeat(2)
-                        : paraRever.map((t) => `${t}${t}`).join(' '),
-                  })
+                  const revisao = blocosDeRevisao(faixa, paraRever)
+                  if (revisao.length) iniciar({ id: crypto.randomUUID(), tipo: 'revisao', revisao })
                 }}
               />
             </>

@@ -166,6 +166,16 @@ export class MundoDoTeste {
     }
   }
 
+  /** Reajusta somente a folha movida e seus ancestrais. */
+  reposicionar(objeto: string, matriz: Matrix4) {
+    const i = this.entradas.findIndex((e) => e.objeto === objeto)
+    const e = this.entradas[i]
+    if (!e) throw Error('Colisor ausente')
+    e.matriz.copy(matriz)
+    e.inversa.copy(matriz).invert()
+    e.caixa.copy(e.arvore.geometry.boundingBox!).applyMatrix4(matriz)
+    this.indice.atualizar(i, e.caixa)
+  }
   resolver(pes: Vector3, altura: number, raio: number) {
     if (this.descartado) throw new Error('A colisão do ensaio já foi encerrada')
     const posicao = pes.clone(),
@@ -320,6 +330,8 @@ export class MundoDoTeste {
   rastrear(
     de: Vector3,
     ate: Vector3,
+    ignorar?: string,
+    alvo?: string,
   ): { ponto: Vector3; normal: Vector3; distancia: number } | null {
     if (this.descartado) return null
     const tamanho = de.distanceTo(ate)
@@ -328,8 +340,9 @@ export class MundoDoTeste {
     let resposta: { ponto: Vector3; normal: Vector3; distancia: number } | null = null
     // Só o que o trecho alcança: além de `tamanho` nenhuma face seria aceita mesmo.
     for (const i of this.indice.consultar(this.raio, 0, tamanho)) {
-      const e = this.entradas[i]!,
-        local = this.raio.clone().applyMatrix4(e.inversa)
+      const e = this.entradas[i]!
+      if ((ignorar && e.objeto === ignorar) || (alvo && e.objeto === alvo)) continue
+      const local = this.raio.clone().applyMatrix4(e.inversa)
       const hit = e.arvore.raycastFirst(local, DoubleSide)
       if (!hit?.face) continue
       this.ponto.copy(hit.point).applyMatrix4(e.matriz)

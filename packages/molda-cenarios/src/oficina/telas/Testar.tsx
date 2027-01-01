@@ -2,6 +2,7 @@ import {
   type DocumentoDeCenario,
   indiceDaOrganizacao,
   type ModeloDoCenario,
+  missaoDe,
 } from '@sistemazero/molda-cenarios-core/v2'
 import type {
   ComandoDoTeste,
@@ -24,6 +25,7 @@ import {
 } from 'lucide-react'
 import { type JSX, useEffect, useState, useSyncExternalStore } from 'react'
 import { Dialogo } from '../pecas'
+import { MapaDeJogo } from './MapaDeJogo'
 
 const MODOS = [
   ['terceira', 'Terceira pessoa'],
@@ -57,6 +59,14 @@ export function PrepararTeste({
     inicios = documento.marcadores.filter(
       (m) => m.configuracao?.tipo === 'inicio' && !indice.flags.get(m.id)?.oculto,
     )
+  const [versao, escolher] = useState(''),
+    [progresso, retomar] = useState(''),
+    [falha, avisar] = useState('')
+  const missoes = documento.marcadores.flatMap((p) => {
+    const m = missaoDe(p)
+    return m && !indice.flags.get(p.id)?.oculto ? [m] : []
+  })
+  const modos = [...new Set(missoes.flatMap((m) => m.variantes.map((x) => x.modo)))]
   const modelos =
     modeloDaBiblioteca && !documento.modelos.some((m) => m.id === modeloDaBiblioteca.id)
       ? [modeloDaBiblioteca, ...documento.modelos]
@@ -66,6 +76,45 @@ export function PrepararTeste({
     <Dialogo titulo="Testar o cenário" aoFechar={fechar}>
       <p>Escolha onde começar a exploração. O teste não muda sua montagem.</p>
       <fieldset disabled={ocupado} className="mcn-teste-preparar">
+        {missoes.length > 0 && (
+          <>
+            {modos.length > 0 && (
+              <label className="mcn-campo">
+                Versão das missões
+                <select value={versao} onChange={(e) => escolher(e.target.value)}>
+                  <option value="">Padrão</option>
+                  {modos.map((k) => (
+                    <option key={k}>{k}</option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <label className="mcn-campo">
+              Retomar ensaio (opcional)
+              <input
+                type="file"
+                accept=".json"
+                onChange={async (e) => {
+                  const f = e.target.files?.[0]
+                  retomar('')
+                  avisar('')
+                  if (!f) return
+                  try {
+                    if (f.size > 16000000) throw Error()
+                    const txt = await f.text()
+                    const dados = JSON.parse(txt)
+                    if (dados.cenario !== documento.id || dados.v !== 1) throw Error()
+                    retomar(txt)
+                    escolher(dados.modo ?? '')
+                  } catch {
+                    avisar('Escolha um progresso válido deste cenário.')
+                  }
+                }}
+              />
+            </label>
+            {falha && <p role="alert">{falha}</p>}
+          </>
+        )}
         <label className="mcn-campo">
           Lugar de entrada
           <select value={inicio} onChange={(e) => setInicio(e.target.value)}>
@@ -162,6 +211,7 @@ export function PrepararTeste({
           }
           onClick={() =>
             iniciar({
+              missoes: { modo: versao, ...(progresso ? { progresso } : {}) },
               modo,
               ...(inicio === 'centro'
                 ? { marcadorDeInicio: null }
@@ -283,6 +333,8 @@ export function ControlesTeste({
   useEffect(() => {
     if (estado.pausado) setCorrer(false)
   }, [estado.pausado])
+  const [medir, alternar] = useState(false)
+  const a = estado.atividades
   const p = estado.percurso
   return (
     <section className="mcn-teste-controles" aria-label="Exploração do cenário">
@@ -327,61 +379,142 @@ export function ControlesTeste({
         </button>
       </div>
       <div className="mcn-teste-medida mld-float">
-        <div className="flex flex-wrap items-center gap-2">
-          <Footprints aria-hidden="true" />
-          <strong>Percurso</strong>
-          <span>
-            {p.estado === 'medindo'
-              ? 'Medindo'
-              : p.estado === 'concluido'
-                ? 'Concluído'
-                : 'Pronto para medir'}
-          </span>
-        </div>
-        <dl>
-          <div>
-            <dt>Direta</dt>
-            <dd>{numero(p.direta)} m</dd>
-          </div>
-          <div>
-            <dt>Caminhada</dt>
-            <dd>{numero(p.caminhada)} m</dd>
-          </div>
-          <div>
-            <dt>Tempo ativo</dt>
-            <dd>{numero(p.segundos)} s</dd>
-          </div>
-        </dl>
-        <div className="flex flex-wrap gap-1">
-          <button
-            type="button"
-            className="sz-tool-pill"
-            disabled={estado.modo === 'voo' || estado.pausado || estado.caiu}
-            onClick={() => comandar({ percurso: p.estado === 'medindo' ? 'finalizar' : 'iniciar' })}
-          >
-            {p.estado === 'medindo' ? <Square aria-hidden="true" /> : <Play aria-hidden="true" />}
-            {p.estado === 'medindo' ? 'Finalizar' : 'Medir caminhada'}
+        {a && (
+          <button type="button" className="sz-tool-pill" onClick={() => alternar(!medir)}>
+            {medir ? 'Ver objetivos' : 'Medir percurso'}
           </button>
-          <button
-            type="button"
-            className="sz-tool-pill"
-            onClick={() => comandar({ percurso: 'zerar' })}
-          >
-            Zerar
-          </button>
-        </div>
-        <small>Conta só a caminhada no chão. Pausas, voo, nado e retornos ficam de fora.</small>
-        {p.inicio && p.fim ? (
-          <details>
-            <summary>Pontos do percurso</summary>
-            <p>
-              Início: {numero(p.inicio.x)}; {numero(p.inicio.y)}; {numero(p.inicio.z)} m
-            </p>
-            <p>
-              Fim: {numero(p.fim.x)}; {numero(p.fim.y)}; {numero(p.fim.z)} m
-            </p>
-          </details>
-        ) : null}
+        )}
+        {a && !medir ? (
+          <>
+            {a.missoes?.map((m) => (
+              <section key={m.id} className="mcn-grupo">
+                <strong>
+                  {m.nome} · {m.modo || 'Padrão'}
+                </strong>
+                <progress max={m.total} value={m.passo} aria-label={m.nome} />
+                <span>
+                  {m.passo === m.total
+                    ? `✓ ${m.premio || 'Missão concluída'}`
+                    : `${m.passo + 1} de ${m.total} · ${m.texto}`}
+                </span>
+                {m.pendentes.length > 1 && (
+                  <small>
+                    {m.todos ? 'Todos' : 'Uma alternativa'} ·{' '}
+                    {a.pontos
+                      .filter((p) => m.pendentes.includes(p.id))
+                      .map((p) => p.nome)
+                      .join(', ')}
+                  </small>
+                )}
+              </section>
+            ))}
+            <strong>{a.area || 'Objetivos'}</strong>
+            <MapaDeJogo pontos={a.pontos} eu={estado.posicao} />
+            <div role="status">
+              {estado.modo === 'voo'
+                ? 'Volte a caminhar para interagir.'
+                : a.aviso || 'Aproxime-se de um objetivo.'}
+            </div>
+            {a.acao && (
+              <button
+                type="button"
+                className="sz-tool-pill sz-tool-pill--primary"
+                disabled={estado.pausado || estado.caiu}
+                onClick={() => comandar({ usar: true })}
+              >
+                {a.acao} · F
+              </button>
+            )}
+            <button
+              type="button"
+              className="sz-tool-pill"
+              onClick={() => comandar({ reiniciarDesafios: true })}
+            >
+              Reiniciar desafios
+            </button>
+            {a.progresso && (
+              <button
+                className="sz-tool-pill"
+                type="button"
+                onClick={() => {
+                  const link = document.createElement('a')
+                  link.href = URL.createObjectURL(
+                    new Blob([a.progresso], { type: 'application/json' }),
+                  )
+                  link.download = 'ensaio-molda.json'
+                  link.click()
+                  setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+                }}
+              >
+                Salvar progresso
+              </button>
+            )}
+          </>
+        ) : (
+          <>
+            <div className="flex flex-wrap items-center gap-2">
+              <Footprints aria-hidden="true" />
+              <strong>Percurso</strong>
+              <span>
+                {p.estado === 'medindo'
+                  ? 'Medindo'
+                  : p.estado === 'concluido'
+                    ? 'Concluído'
+                    : 'Pronto para medir'}
+              </span>
+            </div>
+            <dl>
+              <div>
+                <dt>Direta</dt>
+                <dd>{numero(p.direta)} m</dd>
+              </div>
+              <div>
+                <dt>Caminhada</dt>
+                <dd>{numero(p.caminhada)} m</dd>
+              </div>
+              <div>
+                <dt>Tempo ativo</dt>
+                <dd>{numero(p.segundos)} s</dd>
+              </div>
+            </dl>
+            <div className="flex flex-wrap gap-1">
+              <button
+                type="button"
+                className="sz-tool-pill"
+                disabled={estado.modo === 'voo' || estado.pausado || estado.caiu}
+                onClick={() =>
+                  comandar({ percurso: p.estado === 'medindo' ? 'finalizar' : 'iniciar' })
+                }
+              >
+                {p.estado === 'medindo' ? (
+                  <Square aria-hidden="true" />
+                ) : (
+                  <Play aria-hidden="true" />
+                )}
+                {p.estado === 'medindo' ? 'Finalizar' : 'Medir caminhada'}
+              </button>
+              <button
+                type="button"
+                className="sz-tool-pill"
+                onClick={() => comandar({ percurso: 'zerar' })}
+              >
+                Zerar
+              </button>
+            </div>
+            <small>Conta só a caminhada no chão. Pausas, voo, nado e retornos ficam de fora.</small>
+            {p.inicio && p.fim ? (
+              <details>
+                <summary>Pontos do percurso</summary>
+                <p>
+                  Início: {numero(p.inicio.x)}; {numero(p.inicio.y)}; {numero(p.inicio.z)} m
+                </p>
+                <p>
+                  Fim: {numero(p.fim.x)}; {numero(p.fim.y)}; {numero(p.fim.z)} m
+                </p>
+              </details>
+            ) : null}
+          </>
+        )}
       </div>
       {estado.pausado || estado.caiu ? (
         <div className="mcn-teste-pausa mld-float" role="status">

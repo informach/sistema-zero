@@ -145,7 +145,7 @@ export interface CenariosRepository extends ConjuntosRepository {
   /** O espaço da conta, criado na primeira vez. */
   espacoDaConta(contaId: string, limiteBytes: number, agora: Date): Promise<Espaco>
   /** O espaço único da equipe, criado na primeira vez. */
-  espacoDaEquipe(limiteBytes: number, agora: Date): Promise<Espaco>
+  espacoDaEquipe(limiteBytes: number, agora: Date, tipo?: 'oficial' | 'equipe'): Promise<Espaco>
   espaco(id: string): Promise<Espaco | null>
   /** Troca a cota do espaço de uma conta (a cota configurada vale também para os que já existem). */
   definirLimiteDaConta(espacoId: string, limiteBytes: number): Promise<void>

@@ -1677,3 +1677,96 @@
     color: var(--color-mld-text-soft);
   }
 }
+
+.mcn-mapa-jogo {
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+.mcn-mapa-jogo summary,
+.mcn-mapa-jogo button {
+  cursor: pointer;
+  text-align: left;
+  display: block;
+  padding: 6px;
+}
+.mcn-mapa-jogo summary {
+  display: list-item;
+  font-weight: 600;
+}
+.mcn-mapa-jogo button:hover {
+  text-decoration: underline;
+}
+.mcn-mapa-jogo svg {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: var(--color-mld-surface);
+}
+.mcn-teste-medida:has(.mcn-mapa-jogo) {
+  max-height: calc(100% - 246px);
+  min-height: 96px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.mcn-teste-medida:has(.mcn-mapa-jogo) .sz-tool-pill {
+  white-space: normal;
+  height: auto;
+  min-height: 36px;
+  padding-block: 6px;
+}
+.mcn-missoes {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mcn-missoes summary {
+  font-weight: 600;
+  cursor: pointer;
+  padding-block: 8px;
+}
+.mcn-missoes fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.mcn-missoes label {
+  display: block;
+  font-size: 0.875rem;
+  padding-block: 4px;
+}
+.mcn-missoes :is(.sz-tool-input, .sz-tool-select) {
+  width: 100%;
+  margin-top: 4px;
+}
+.mcn-missoes .sz-tool-pill {
+  white-space: normal;
+  min-height: 36px;
+  height: auto;
+}
+.mcn-missoes section {
+  border-inline-start: 3px solid var(--color-mld-accent);
+  padding-left: 10px;
+}
+.mcn-teste-medida progress {
+  width: 100%;
+  accent-color: var(--color-mld-accent);
+}
+.mcn-missoes details[open] {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  background: var(--color-mld-bg);
+  border-radius: 12px;
+}
+.mcn-missoes label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  min-height: 36px;
+}
+.mcn-missoes input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--color-mld-accent);
+}

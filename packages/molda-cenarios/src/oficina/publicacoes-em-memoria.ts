@@ -86,8 +86,8 @@ export function criarPublicacoesEmMemoria(deps: {
       await conferirConteudoCompilado(snapshot.cena, pacote.arquivos, sinal)
       const preparo = await deps.preparar(pedido.fonte.cenario, pedido.fonte.revisao, sinal)
       sinal?.throwIfAborted()
-      if (preparo.espacoId !== 'equipe' || !preparo.contexto.equipe)
-        throw Error('Publique a partir do espaço da equipe')
+      if (preparo.espacoId !== 'oficial' || !preparo.contexto.equipe)
+        throw Error('Publique a partir do espaço oficial')
       if (preparo.digest !== pedido.fonte.digest) throw Error('A fonte da publicação mudou')
       conferirProcedenciaDaPublicacao(snapshot.cena, preparo)
       // A conferência final e a troca são síncronas, como o commit do host de autoria.

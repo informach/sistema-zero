@@ -14,6 +14,7 @@ const TECLAS = new Set([
   'ShiftRight',
   'KeyQ',
   'KeyE',
+  'KeyF',
 ])
 /** Listeners pertencem à sessão. Perder foco nunca deixa uma tecla presa. */
 export class ControlesDoTeste {
@@ -26,6 +27,7 @@ export class ControlesDoTeste {
     private readonly canvas: HTMLCanvasElement,
     private readonly olhar: (x: number, y: number) => void,
     private readonly pausar: () => void,
+    private readonly usar?: () => void,
   ) {
     this.documento = canvas.ownerDocument
     this.janela = this.documento.defaultView!
@@ -83,6 +85,10 @@ export class ControlesDoTeste {
       return
     if (!TECLAS.has(e.code) || e.ctrlKey || e.metaKey || e.altKey) return
     e.preventDefault()
+    if (e.code === 'KeyF') {
+      if (!e.repeat) this.usar?.()
+      return
+    }
     this.teclas.add(e.code)
   }
   private readonly soltar = (e: KeyboardEvent) => {

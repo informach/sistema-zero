@@ -13,7 +13,7 @@ export type Licenca = 'livre' | 'propria' | 'restrita'
 
 export interface Espaco {
   id: string
-  tipo: 'conta' | 'equipe'
+  tipo: 'conta' | 'equipe' | 'oficial'
   nome: string
   usadoBytes: number
   limiteBytes: number

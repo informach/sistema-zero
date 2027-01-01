@@ -76,6 +76,8 @@ import {
 import {
   type DragEvent,
   type JSX,
+  lazy,
+  Suspense,
   useCallback,
   useEffect,
   useMemo,
@@ -135,7 +137,7 @@ import { useTerreno } from '../useTerreno'
 import { Agua, FERRAMENTAS_AGUA } from './Agua'
 import { Aparencia } from './Aparencia'
 import { Caminhos, FERRAMENTAS_CAMINHOS } from './Caminhos'
-import { CamposDoArquipelago } from './CamposDoArquipelago'
+
 import { Encaixes } from './Encaixes'
 import { Espalhar } from './Espalhar'
 import Exportar from './Exportar'
@@ -153,6 +155,10 @@ import { Regioes } from './Regioes'
 import { FERRAMENTAS_TERRENO_RAIL, NOMES_TERRENO, Terreno } from './Terreno'
 import { ControlesDoTesteAoVivo, criarLojaDoTeste, PrepararTeste } from './Testar'
 import { Versoes } from './Versoes'
+
+const CamposDoArquipelago = lazy(() =>
+  import('./CamposDoArquipelago').then((m) => ({ default: m.CamposDoArquipelago })),
+)
 
 type Aba = 'terreno' | 'agua' | 'objetos' | 'caminhos' | 'jogo' | 'luz'
 
@@ -425,13 +431,14 @@ function OficinaAberta({
   const [saindo, setSaindo] = useState(false)
   const [versoesAbertas, setVersoesAbertas] = useState(false)
   const [implantacaoAberta, setImplantacaoAberta] = useState(false)
-  // Os campos do Arquipélago só aparecem no espaço da equipe: publicar no jogo é da equipe.
-  const [naEquipe, setNaEquipe] = useState(false)
+  // A autorização vem do espaço oficial retornado pelo servidor.
+  const [oficial, setOficial] = useState<string>()
+  const noEspacoOficial = oficial === mundo.espacoId
   useEffect(() => {
     let vivo = true
     host.espacos().then(
       (lista) =>
-        vivo && setNaEquipe(lista.some((e) => e.id === mundo.espacoId && e.tipo === 'equipe')),
+        vivo && setOficial(lista.find((e) => e.id === mundo.espacoId && e.tipo === 'oficial')?.id),
       () => {},
     )
     return () => {
@@ -2420,6 +2427,7 @@ function OficinaAberta({
                 ) : null}
                 {!ambiente.rascunho && !regioes.rascunho && !regioes.criando ? (
                   <Jogo
+                    executar={executar}
                     jogo={jogo}
                     documento={documento}
                     selecao={escolha}
@@ -2427,7 +2435,7 @@ function OficinaAberta({
                     palco={palco.current}
                     apenasLuzes={aba === 'luz'}
                     alturaDoAvatar={alturaDoAvatar}
-                    {...(naEquipe ? {} : { chavesDaEquipe: PREFIXO_ARQUIPELAGO })}
+                    {...(noEspacoOficial ? {} : { chavesDaEquipe: PREFIXO_ARQUIPELAGO })}
                     aoSelecionar={aoSelecionarMarcador}
                     indisponivel={
                       !relevoPronto ||
@@ -2600,7 +2608,7 @@ function OficinaAberta({
                       <Propriedades
                         key={entidade.id}
                         valor={entidade.propriedades}
-                        {...(naEquipe ? {} : { chavesDaEquipe: PREFIXO_ARQUIPELAGO })}
+                        {...(noEspacoOficial ? {} : { chavesDaEquipe: PREFIXO_ARQUIPELAGO })}
                         desligado={
                           estado.ocupado ||
                           !relevoPronto ||
@@ -2616,27 +2624,29 @@ function OficinaAberta({
                           )
                         }
                       />
-                      {naEquipe && 'modelo' in entidade ? (
-                        <CamposDoArquipelago
-                          key={`arquipelago:${entidade.id}`}
-                          propriedades={entidade.propriedades}
-                          desligado={
-                            estado.ocupado ||
-                            !relevoPronto ||
-                            Boolean(
-                              indiceDaOrganizacao(documento).flags.get(entidade.id)?.bloqueado,
-                            )
-                          }
-                          aoGuardar={(p) =>
-                            executar(
-                              comandosParaPropriedades(
-                                controlador.getState().documento,
-                                entidade.id,
-                                p,
-                              ),
-                            )
-                          }
-                        />
+                      {noEspacoOficial && 'modelo' in entidade ? (
+                        <Suspense fallback={<p role="status">Carregando…</p>}>
+                          <CamposDoArquipelago
+                            key={`arquipelago:${entidade.id}`}
+                            propriedades={entidade.propriedades}
+                            desligado={
+                              estado.ocupado ||
+                              !relevoPronto ||
+                              Boolean(
+                                indiceDaOrganizacao(documento).flags.get(entidade.id)?.bloqueado,
+                              )
+                            }
+                            aoGuardar={(p) =>
+                              executar(
+                                comandosParaPropriedades(
+                                  controlador.getState().documento,
+                                  entidade.id,
+                                  p,
+                                ),
+                              )
+                            }
+                          />
+                        </Suspense>
                       ) : null}
                     </div>
                   ) : null

@@ -15,6 +15,7 @@ import {
   lerCenaParaStudio,
   MIME_DA_CENA_PARA_STUDIO,
 } from '@sistemazero/molda-cenarios-core/studio'
+import { atividadeDe, catalogoMissoes } from '@sistemazero/molda-cenarios-core/v2'
 import {
   decodeProjectAsset,
   digestAssetBytes,
@@ -120,6 +121,12 @@ export async function prepararImportacaoDeCena3D(
   const python = isPythonProject(capturado)
   if (python && !projectUsesRaylib3D(capturado))
     throw Error('Cenários 3D precisam da extensão Raylib 3D neste projeto Python.')
+  const missoes = catalogoMissoes(pacote.cena.marcadores)
+  const interativos = pacote.cena.marcadores.some((m) => atividadeDe(m))
+  if (python && missoes.length)
+    throw Error(
+      'O leitor Python não executa interativos ou missões do Molda. Use JavaScript clássico ou Pro para registrar os eventos.',
+    )
   const baseHash = await sha256Hex(encodeProjectJsonGraph(capturado)),
     { conferirConteudoCompilado, inspecionarGlbDaCompilacao } = await import(
       '@sistemazero/molda-cenarios-motor/conteudo'
@@ -127,6 +134,16 @@ export async function prepararImportacaoDeCena3D(
   sinal.throwIfAborted()
   await conferirConteudoCompilado(pacote.cena, pacote.arquivos, sinal)
   const avisos: string[] = []
+  if (interativos && !missoes.length)
+    avisos.push(
+      python
+        ? 'O leitor Python importa os marcadores como dados. As atividades não são executadas.'
+        : 'O jogo deve implementar as interações e colisões dos marcadores.',
+    )
+  if (missoes.length)
+    avisos.push(
+      'Inicie cena.criarMissoes() e confirme as ações do personagem com registrar(id, evento). O jogo controla colisões, salvamento e prêmios.',
+    )
   if (python) {
     const { normalizarPelesParaRaylib } = await import('@sistemazero/molda-cenarios-motor/raylib')
     sinal.throwIfAborted()

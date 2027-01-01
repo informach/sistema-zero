@@ -175,7 +175,7 @@ export class DrizzlePublicacoesDeCenariosRepository implements CenariosPublicaco
           and(
             eq(cenarioCenarios.id, dados.pedido.fonte.cenario),
             eq(cenarioEspacos.id, dados.espacoId),
-            eq(cenarioEspacos.tipo, 'equipe'),
+            eq(cenarioEspacos.tipo, 'oficial'),
           ),
         )
         .limit(1)
@@ -327,10 +327,7 @@ export class DrizzlePublicacoesDeCenariosRepository implements CenariosPublicaco
         )
         .limit(1)
       if (!escolhida) throw new CenarioNaoEncontradoError('A versão')
-      if (escolhida.tipo !== 'equipe')
-        throw new CenarioInvalidoError([
-          'O mundo compartilhado deve ser publicado a partir do espaço da equipe',
-        ])
+      if (escolhida.tipo !== 'oficial') throw new CenarioInvalidoError(['Use o espaço oficial'])
       const alvo = publicacao(escolhida.versao)
       const atual = await this.atualCom(tx, perfil)
       if ((atual?.versao ?? 0) !== dados.pedido.versaoEsperada)

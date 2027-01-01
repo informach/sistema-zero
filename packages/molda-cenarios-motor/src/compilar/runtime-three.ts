@@ -8,7 +8,12 @@ import {
   type PacoteCompilado,
   regiaoDoPonto,
 } from '@sistemazero/molda-cenarios-core/compilar'
-import { type FonteDeAlturas, lerPngDePesos } from '@sistemazero/molda-cenarios-core/v2'
+import {
+  criarMissoes,
+  type FonteDeAlturas,
+  lerPngDePesos,
+  type OpcoesMissao,
+} from '@sistemazero/molda-cenarios-core/v2'
 import {
   BoxGeometry,
   type Camera,
@@ -83,6 +88,7 @@ export type AlvoDaRegiao =
   | { position: { x: number; z: number } }
   | { mesh: { position: { x: number; z: number } } }
 export interface CenaNoThree {
+  criarMissoes(op?: OpcoesMissao): ReturnType<typeof criarMissoes>
   readonly cena: Scene
   readonly raiz: Group
   readonly dados: CenaCompilada
@@ -776,6 +782,7 @@ export async function carregarCenaNoThree(
       cena,
       raiz,
       dados,
+      criarMissoes: (op) => criarMissoes(dados.fonte.cenario, dados.marcadores, op),
       get colisoes() {
         return colisoes!
       },

@@ -244,11 +244,15 @@ export class CenariosEmMemoria implements CenariosRepository {
     this.espacosGuardados.set(espaco.id, espaco)
     return this.copia(espaco)
   }
-  async espacoDaEquipe(limiteBytes: number): Promise<Espaco> {
-    for (const e of this.espacosGuardados.values()) if (e.tipo === 'equipe') return this.copia(e)
+  async espacoDaEquipe(
+    limiteBytes: number,
+    _agora?: Date,
+    tipo: 'equipe' | 'oficial' = 'equipe',
+  ): Promise<Espaco> {
+    for (const e of this.espacosGuardados.values()) if (e.tipo === tipo) return this.copia(e)
     const espaco: Espaco = {
       id: randomUUID(),
-      tipo: 'equipe',
+      tipo,
       contaId: null,
       usadoBytes: 0,
       limiteBytes,
