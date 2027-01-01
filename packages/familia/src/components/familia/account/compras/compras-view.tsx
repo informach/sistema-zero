@@ -111,7 +111,7 @@ export function ComprasView({
       {contaPropria ? vagas : null}
       {escola}
       {contaPropria ? (
-        <div className="grid items-start gap-5 lg:grid-cols-2">
+        <div className="grid items-start gap-5 xl:grid-cols-2">
           <OrigemDasVagas criancas={filhos} />
           <Suspense fallback={null}>
             <ExtrasDoPacote
@@ -125,7 +125,7 @@ export function ComprasView({
         </div>
       ) : null}
       {contaPropria ? (
-        <div className="grid items-start gap-5 lg:grid-cols-2">
+        <div className="grid items-start gap-5 xl:grid-cols-2">
           <CourseCreditsSection viewerId={contaPropria} />
           <section
             aria-labelledby="compras-bolsas"

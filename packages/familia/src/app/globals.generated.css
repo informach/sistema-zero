@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 9bdf8ae1e82db31db6ae580f2a9c4f0628ead273612bb7cd45fdca50116301f4
+ * Fontes SHA-256: 7bf4918dca9b2c32e682f227dc000b2489abd4e59d134a051966b274c27a5981
  */
 @import "tailwindcss";
 @import "./lesson-navigation.css";
@@ -1401,13 +1401,6 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
     transform: translateY(-50%);
     content: "";
   }
-  /* Campo com letra menor que 16 px faz o iPhone aproximar a tela quando a pessoa toca nele. */
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(input, textarea).text-sm {
-    font-size: max(16px, calc(0.9 * var(--sz-community-rem, 1rem)));
-  }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) input.h-9 {
-    height: calc(2.45 * var(--sz-community-rem, 1rem));
-  }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-btn, .sz-btn-outline, .sz-btn-quiet, .sz-btn-white, .sz-btn-danger):disabled,
 :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(
     .sz-btn,
@@ -1912,6 +1905,15 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
       inset 0 0 0 calc(0.4 * var(--sz-community-rem, 1rem)) var(--escuro),
       inset 0 0 0 calc(0.5 * var(--sz-community-rem, 1rem)) color-mix(in oklab, var(--dourado) 35%, transparent);
   }
+}
+
+/* Campo com letra menor que 16 px faz o iPhone aproximar a tela quando a pessoa toca nele. Fora das
+   camadas, para valer sobre o tamanho que vem da peça de `ui`. */
+:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(input, textarea).text-sm {
+  font-size: max(16px, calc(0.9 * var(--sz-community-rem, 1rem)));
+}
+:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) input.h-9 {
+  height: 44px;
 }
 
 /* Foco sempre visível e largo nas peças da pele adulta, na cor de ação (3:1 sobre o claro). Sobre

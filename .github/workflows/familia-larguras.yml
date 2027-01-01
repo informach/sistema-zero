@@ -29,12 +29,14 @@ jobs:
       fail-fast: false
       matrix:
         provas:
-          - moldura inicio estados
-          - familia crianca
-          - cursos aprender
-          - criar recados ajuda
-          - comunidade
-          - conta entrada
+          - mesa-moldura mesa-inicio mesa-estados welcome
+          - mesa-familia mesa-crianca
+          - mesa-cursos mesa-aprender library acompanhamento
+          - mesa-criar mesa-recados mesa-ajuda criar-jogo
+          - mesa-comunidade
+          - mesa-conta mesa-entrada subscribe
+          - bilhete conta-escola escola-do-filho familia-so-escola minha-familia-escola semana-em-familia
+          - family-profile-creation guardian-management parent-profile-details device-handoff learner-removal profile-seats guarded-parent
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
@@ -54,7 +56,7 @@ jobs:
           falhou=0
           for prova in ${{ matrix.provas }}; do
             echo "== $prova"
-            node "packages/familia/tests/mesa-${prova}-browser.mjs" || falhou=1
+            node "packages/familia/tests/${prova}-browser.mjs" || falhou=1
           done
           exit $falhou
       - uses: actions/upload-artifact@v4

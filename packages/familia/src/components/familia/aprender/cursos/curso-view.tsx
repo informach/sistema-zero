@@ -290,11 +290,11 @@ export function CursoView({
               </h3>
               <ul className="m-0 flex list-none flex-col gap-1 p-0">
                 {comMaterial.map((aula) => (
-                  <li key={aula.lesson.id} className="flex items-center gap-3">
+                  <li key={aula.lesson.id} className="flex flex-wrap items-center gap-3">
                     <span className="sz-ico sz-parte-aprender">
                       {aula.estado === 'travada' ? <Lock aria-hidden /> : <FileText aria-hidden />}
                     </span>
-                    <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="flex min-w-0 flex-1 basis-32 flex-col">
                       <b className="[overflow-wrap:anywhere]">{aula.lesson.title}</b>
                       <span className="text-[0.85rem] text-muted-foreground">
                         {aula.estado === 'travada'

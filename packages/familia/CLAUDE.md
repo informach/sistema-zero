@@ -2809,8 +2809,14 @@ filho usa quase sempre o celular. Antes de entregar uma tela, abra em 320, 360, 
   coluna estreita demais: a grade encolhe e a palavra quebra. Use `break-words` e dê espaço à coluna;
 - de 1024 a 1279 px o menu do lado já aparece, e o meio tem só uns 660 px, menos que no tablet em pé.
   Coluna fixa de 20rem ao lado do conteúdo começa em `xl:`, e não em `lg:`;
+- tabela ou linha com colunas fixas dentro de um cartão mede o cartão, e não a tela (`@container` com
+  `@min-[600px]:`), porque no notebook ele divide o espaço com a lateral;
 - alvo de toque com 44 px, campo com letra de 16 px e nada que dependa de passar o mouse;
 - em 360 × 640, o principal da tela aparece sem rolar.
+
+O fluxo `familia-larguras` abre no GitHub cada tela que uma prova de navegador fotografa inteira e mede
+tudo isso em seis larguras (`tests/fixtures/larguras.mjs`). Prova nova entra na lista dele. Para uma só:
+`FAMILIA_LARGURAS=1 node packages/familia/tests/<prova>-browser.mjs`.
 
 O alto das ferramentas de curso é uma peça só: `ToolPath` e `ToolHeader`, em
 `components/familia/course-tools/tool-header.tsx`. Ferramenta nova usa as duas.

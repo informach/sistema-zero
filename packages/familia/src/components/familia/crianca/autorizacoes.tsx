@@ -401,7 +401,8 @@ function TudoOQuePode({
   return (
     <section
       aria-labelledby="autorizacoes-todas"
-      className="sz-card flex min-w-0 flex-col p-5 max-md:p-4"
+      // As três colunas dependem do espaço do cartão: no notebook ele divide a tela com a lateral.
+      className="sz-card @container flex min-w-0 flex-col p-5 max-md:p-4"
     >
       <div className="mb-1.5 flex flex-wrap items-end justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
@@ -436,7 +437,7 @@ function TudoOQuePode({
         <>
           <div
             aria-hidden
-            className="grid grid-cols-[minmax(0,1fr)_11rem_12rem] gap-4 pt-1.5 pb-2 max-md:hidden"
+            className="grid grid-cols-[minmax(0,1fr)_11rem_12rem] gap-4 pt-1.5 pb-2 @max-[600px]:hidden"
           >
             <span className="sz-kicker">Para quê</span>
             <span className="sz-kicker">Onde vale</span>
@@ -455,7 +456,7 @@ function TudoOQuePode({
               return (
                 <li
                   key={chave}
-                  className="grid items-center gap-x-4 gap-y-1.5 border-border border-t py-3.5 md:grid-cols-[minmax(0,1fr)_11rem_12rem]"
+                  className="grid items-center gap-x-4 gap-y-1.5 border-border border-t py-3.5 @min-[600px]:grid-cols-[minmax(0,1fr)_11rem_12rem]"
                 >
                   <div className="flex min-w-0 flex-col gap-0.5">
                     <b className="[overflow-wrap:anywhere]">{item.purposeLabel}</b>

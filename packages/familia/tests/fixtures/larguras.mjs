@@ -1,8 +1,8 @@
 import { join } from 'node:path'
 
 /**
- * Celular, tablet e computador (regra de 01/01/2027): cada tela que uma prova fotografa inteira em
- * 1440 px é aberta também nestas larguras. Liga com `FAMILIA_LARGURAS=1` (fluxo `familia-larguras`).
+ * Celular, tablet e computador (regra de 01/01/2027): cada tela que uma prova fotografa inteira no
+ * computador é aberta também nestas larguras. Liga com `FAMILIA_LARGURAS=1` (fluxo `familia-larguras`).
  */
 export const LARGURAS = [320, 360, 390, 768, 1024, 1280]
 
@@ -10,6 +10,12 @@ export const LARGURAS = [320, 360, 390, 768, 1024, 1280]
 export function medirLargura() {
   const defeitos = new Set()
   const largura = window.innerWidth
+  // O texto de leitor de tela mora numa caixa de 1 px (o `sr-only`, inclusive o de uma largura só).
+  const soParaLeitor = (el) => {
+    for (let pai = el; pai && pai !== document.body; pai = pai.parentElement)
+      if (pai.offsetWidth <= 1 && getComputedStyle(pai).overflowX === 'hidden') return true
+    return false
+  }
   const visivel = (el) => {
     const estilo = getComputedStyle(el)
     const caixa = el.getBoundingClientRect()
@@ -18,7 +24,8 @@ export function medirLargura() {
       estilo.visibility !== 'hidden' &&
       caixa.width > 1 &&
       caixa.height > 1 &&
-      !el.closest('.sr-only, [aria-hidden="true"], [inert]')
+      !el.closest('.sr-only, [aria-hidden="true"], [inert]') &&
+      !soParaLeitor(el)
     )
   }
   const todos = (seletor) => [...document.querySelectorAll(seletor)].filter(visivel)
@@ -41,17 +48,40 @@ export function medirLargura() {
       defeitos.add(`passa da largura: ${nome(el)}`)
   }
 
+  // Dentro do cartão: botão ou texto que atravessa a borda fica por cima do vizinho ou some.
+  for (const el of todos(
+    '.sz-card :is(a, button, input, select, b, strong, p, h2, h3, h4, th, td)',
+  )) {
+    const cartao = el.closest('.sz-card')
+    if (
+      el === cartao ||
+      el.getBoundingClientRect().right <= cartao.getBoundingClientRect().right + 1
+    )
+      continue
+    let previsto = false
+    for (let pai = el; pai && pai !== cartao.parentElement; pai = pai.parentElement) {
+      const estilo = getComputedStyle(pai)
+      if (/auto|scroll/.test(estilo.overflowX) || estilo.textOverflow === 'ellipsis')
+        previsto = true
+    }
+    if (!previsto) defeitos.add(`sai do cartão: ${nome(el)}`)
+  }
+
   // O dedo alcança o que está debaixo do ponto: a borda invisível da peça (`::before`) conta.
   const alcanca = (el) => {
     const dono = el.closest('label') ?? el
-    el.scrollIntoView({ block: 'center', inline: 'nearest' })
+    el.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'nearest' })
     const caixa = el.getBoundingClientRect()
     const x = caixa.left + caixa.width / 2
     const y = caixa.top + caixa.height / 2
     const toca = (dx, dy) => {
+      // Na beirada da tela não há vizinho: o dedo que passa do vidro ainda toca a peça.
+      if (x + dx < 0 || x + dx >= largura || y + dy < 0) return true
       const achado = document.elementFromPoint(x + dx, y + dy)
       return !!achado && dono.contains(achado)
     }
+    // A primeira leitura depois de rolar ainda responde pela posição antiga: fica de fora.
+    document.elementFromPoint(x, y)
     const alto = caixa.height >= 43.5 || (toca(0, -21) && toca(0, 21))
     const largo = caixa.width >= 43.5 || (toca(-21, 0) && toca(21, 0))
     return alto && largo
@@ -71,6 +101,17 @@ export function medirLargura() {
       (el.matches('input') && !marcador && !/^(range|file|color|hidden)$/.test(el.type))
     if (escreve && Number.parseFloat(estilo.fontSize) < 16)
       defeitos.add(`campo com letra de ${estilo.fontSize}: ${nome(el)}`)
+    if (escreve && el.matches('input') && /^(text|tel|email|search|date)$/.test(el.type)) {
+      const regua = document.createElement('canvas').getContext('2d')
+      regua.font = `${estilo.fontWeight} ${estilo.fontSize} ${estilo.fontFamily}`
+      const texto = el.type === 'date' ? '00/00/0000 00' : el.value || el.placeholder
+      const espaco =
+        el.clientWidth -
+        Number.parseFloat(estilo.paddingLeft) -
+        Number.parseFloat(estilo.paddingRight)
+      if (regua.measureText(texto).width > espaco + 1)
+        defeitos.add(`texto cortado no campo: ${texto.slice(0, 44)}`)
+    }
   }
 
   const textos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
@@ -89,18 +130,18 @@ export function medirLargura() {
   return [...defeitos]
 }
 
-/** Troca `page.screenshot`: a foto inteira em 1440 também mede as outras larguras. */
+/** Troca `page.screenshot`: a foto inteira no computador também mede as outras larguras. */
 export function varrerLarguras(page, artifacts) {
   const achados = []
   const fotografar = page.screenshot.bind(page)
   page.screenshot = async (opcoes = {}) => {
     const foto = await fotografar(opcoes)
     const tela = page.viewportSize()
-    if (!opcoes.fullPage || tela?.width !== 1440) return foto
+    if (!opcoes.fullPage || (tela?.width ?? 0) < 1280) return foto
     const nome = String(opcoes.path ?? 'tela')
       .split(/[\\/]/)
       .pop()
-      .replace(/(-1440)?\.png$/, '')
+      .replace(/(-1\d{3})?\.png$/, '')
     const rolagem = await page.evaluate(() => window.scrollY)
     for (const width of LARGURAS) {
       await page.setViewportSize({ width, height: width < 700 ? 740 : 1000 })
