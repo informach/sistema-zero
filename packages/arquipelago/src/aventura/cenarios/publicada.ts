@@ -14,20 +14,27 @@ export async function lerComposicao(
   sinal.throwIfAborted()
   if (r.status !== 200 || !r.corpo) return
   const ativa = await validarAtiva(r.corpo)
-  const posicoes = new Map(
-    ativa.conteudo.pecas.map((delta) => {
-      const p = base.pecas.find((p) => p.id === delta.id)!
-      return [JSON.stringify([p.modelo, p.x, p.z]), delta]
-    }),
-  )
+  // Indexar somente os ajustes evita serializar a chave de milhares de peças.
+  type Ajuste = { modelo: string; z: number; dx: number; dz: number }
+  const posicoes = new Map<number, Ajuste[]>()
+  for (const delta of ativa.conteudo.pecas) {
+    const p = base.pecas.find((p) => p.id === delta.id)!
+    const linha = posicoes.get(p.x) ?? []
+    linha.push({ modelo: p.modelo, z: p.z, dx: delta.x, dz: delta.z })
+    posicoes.set(p.x, linha)
+  }
   return {
     revisao: ativa.revisao,
     digest: ativa.digest,
     aplicar(put: Adicionar): Adicionar {
       if (!posicoes.size) return put
       return (id, x, z, ...rest) => {
-        const d = posicoes.get(JSON.stringify([id, x, z]))
-        return put(id, x + (d?.x ?? 0), z + (d?.z ?? 0), ...rest)
+        const linha = posicoes.get(x)
+        if (linha)
+          for (const d of linha) {
+            if (d.modelo === id && d.z === z) return put(id, x + d.dx, z + d.dz, ...rest)
+          }
+        return put(id, x, z, ...rest)
       }
     },
   }
