@@ -554,7 +554,7 @@ function filhote() {
     return (
       quadro(
         'dino',
-        'Você inventa a rodada',
+        'Agora quem cria o jogo é você',
         'Escolha em segredo onde o filhote está. Tente deixar uma única resposta. Se quiser, chame alguém só depois de preparar as pistas.',
       ) +
       '<h3>Onde você vai esconder?</h3>' +
@@ -646,7 +646,12 @@ function filhote() {
               ? 'Você percebeu que as pistas se contradizem. '
               : ''),
     ) +
-    nota('Pra quem inventou', feedback, 'fala') +
+    nota('Pra quem criou', feedback, 'fala') +
+    nota(
+      'O que você acabou de exercitar',
+      'Você planejou, imaginou o que a outra pessoa ia entender, testou e viu o que mudar. Seu filho faz tudo isso quando cria o próprio jogo.',
+      'estrela',
+    ) +
     acao('fase', 'Mudar uma pista', 0)
   )
 }

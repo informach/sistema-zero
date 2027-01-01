@@ -438,7 +438,7 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 | 6. Quem tá do outro lado? | Em cada cena, escolha o que você diria e veja o que seu filho pode responder. Se a chamada cair, comece por “A conversa ficou pra depois”. | A Debinha tem uma novidade, e a avó entendeu outra coisa. Escolha como ajudar sem contar a história por ela. |
 | 7. Dá pra concluir isso? | Compare o que duas fontes mostram. Escolha o que já dá para afirmar e combine onde conferir. | O Dedé fez uma pergunta e apareceram três respostas. Use três perguntas pra descobrir em qual dá pra confiar. |
 | 8. Ateliê de ideias | Monte um convite a partir do que seu filho gosta de fazer. Depois, ajuste a seta de um mapa na tela até outra pessoa conseguir entender. | Veja o que três crianças criaram na tela com três convites e monte um em que a ideia seja do seu filho. |
-| 9. O esconderijo do filhote | Escolha o esconderijo e duas pistas. Se quiser, faça uma previsão em segredo. Teste uma rodada e confira o que aconteceu. | Esconda o filhote em um de oito lugares, dê as pistas, teste e conserte. Depois, passe pro seu filho. |
+| 9. O esconderijo do filhote | Agora quem cria o jogo é você. Escolha o esconderijo e duas pistas, teste uma rodada e conserte se precisar. | Esconda o filhote em um de oito lugares, dê as pistas, teste e conserte. Depois, passe pro seu filho. |
 | 10. Antes de ir | Escolha uma situação, o que deseja proteger e quanto tempo consegue acompanhar. Adapte o convite e faça uma revisão depois de experimentar. | Responda de novo às perguntas do começo do curso e veja o que mudou. |
 
 - Na aula 10, a atividade de hoje, “Meu combinado da semana”, sai. O que ela pergunta já está no plano.

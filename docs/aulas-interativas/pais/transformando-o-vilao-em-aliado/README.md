@@ -1,6 +1,6 @@
 # Transformando o vilão em aliado
 
-**Edição de trabalho de 31/12/2026.** Dez aulas para responsáveis. As duas primeiras têm duas partes cada, a aula 5 tem quatro e as demais têm três. **Cada parte é um vídeo**, com a sua ideia, a sua cena e o seu fechamento. A leitura e o ensaio mostram “Parte 1 de 3 · Vídeo 1” antes de cada uma. São 29 vídeos. Esta edição ainda não tem vídeos, áudio ou publicação.
+**Edição de trabalho de 01/01/2027.** Dez aulas para responsáveis. As duas primeiras têm duas partes cada, a aula 5 tem quatro e as demais têm três. **Cada parte é um vídeo**, com a sua ideia, a sua cena e o seu fechamento. A leitura e o ensaio mostram “Parte 1 de 3 · Vídeo 1” antes de cada uma. São 29 vídeos. Esta edição ainda não tem vídeos, áudio ou publicação.
 
 Para avaliar no seu computador, abra [COMECE-AQUI.html](COMECE-AQUI.html) nesta pasta com o navegador. Escolha **Começar pela aula 1** para acompanhar as cenas desde o início ou selecione uma aula para testar a prática. Depois da última fala da aula 1, **Abrir o mapa** leva à atividade. Quando terminar, escolha **Guardar meu mapa**, selecione o símbolo e a faixa de idade, guarde as respostas e siga para **Ver a aula 2**. Ao fim da primeira parte da aula 2, escolha **Fazer a atividade**. Depois da prática, selecione **Continuar a aula 2 · Parte 2** para voltar à história da Debinha. O percurso funciona sem servidor e sem login. Os links para as fontes externas precisam de internet.
 
@@ -34,12 +34,12 @@ A primeira aula parte do que desperta a curiosidade do filho. Na segunda, o adul
 | [2. O que meu filho precisa desenvolver?](leitura.html#a2) | [Guardar um pedido e reconhecer o que cada cena exige](index.html#2) | [Páginas 11 a 19](apostila.html#cap2) |
 | [3. Como ajudar meu filho a desenvolver essas habilidades?](leitura.html#a3) | [Experimentar três jeitos de ajudar](index.html#3) | [Páginas 20 a 31](apostila.html#cap3) |
 | [4. Quando ele diz “vem ver esse vídeo”](leitura.html#a4) | [Se aproximar mesmo sem convite e respeitar quando a criança quer silêncio](index.html#4) | [Páginas 32 a 43](apostila.html#cap4) |
-| [5. Quando ele quer jogar](leitura.html#a5) | [Observar uma partida, dar uma pista e perceber o que mudou](index.html#5) | [Páginas 44 a 57](apostila.html#cap5) |
-| [6. Quando a conversa acontece pela tela](leitura.html#a6) | [Ajudar o filho a se fazer entender numa chamada, num áudio e numa mensagem](index.html#6) | [Páginas 58 a 69](apostila.html#cap6) |
-| [7. Como descobrir se a resposta faz sentido?](leitura.html#a7) | [Comparar duas fontes e descobrir o que ainda falta conferir](index.html#7) | [Páginas 70 a 80](apostila.html#cap7) |
-| [8. Uma ideia que é dele](leitura.html#a8) | [Testar uma ideia no mapa, com ou sem convidado](index.html#8) | [Páginas 81 a 93](apostila.html#cap8) |
-| [9. O que a criança descobre quando alguém joga?](leitura.html#a9) | [Prever, testar as pistas e rever uma regra](index.html#9) | [Páginas 94 a 104](apostila.html#cap9) |
-| [10. E na minha casa, por onde eu começo?](leitura.html#a10) | “Antes de ir”, ainda por programar. Depois, [abrir o Plano Telas Aliadas](index.html#plano) | [Páginas 105 a 116](apostila.html#cap10) |
+| [5. Quando ele quer jogar](leitura.html#a5) | [Observar uma partida, dar uma pista e perceber o que mudou](index.html#5) | [Páginas 44 a 60](apostila.html#cap5) |
+| [6. Quando a conversa acontece pela tela](leitura.html#a6) | [Ajudar o filho a se fazer entender numa chamada, num áudio e numa mensagem](index.html#6) | [Páginas 61 a 73](apostila.html#cap6) |
+| [7. Como descobrir se a resposta faz sentido?](leitura.html#a7) | [Comparar duas fontes e descobrir o que ainda falta conferir](index.html#7) | [Páginas 74 a 84](apostila.html#cap7) |
+| [8. Uma ideia que é dele](leitura.html#a8) | [Testar uma ideia no mapa, com ou sem convidado](index.html#8) | [Páginas 85 a 97](apostila.html#cap8) |
+| [9. Quando ele cria o próprio jogo](leitura.html#a9) | [Criar uma rodada de um jogo, testar e consertar a regra](index.html#9) | [Páginas 98 a 110](apostila.html#cap9) |
+| [10. E na minha casa, por onde eu começo?](leitura.html#a10) | “Antes de ir”, ainda por programar. Depois, [abrir o Plano Telas Aliadas](index.html#plano) | [Páginas 111 a 122](apostila.html#cap10) |
 
 ## Como usar o curso quando há pouco tempo
 
@@ -73,7 +73,7 @@ A [apostila para celular](apostila.html) permite baixar anotações e recuperá-
 
 A carga cadastrada de **duas horas** vem do [registro de 30/11](../../../qa/certificados-2026-11-30/vilao-producao.json). O manifesto conserva o fundo e as referências de assinatura de Júlio Felipe pela Informach e de Helena Oliveira, ministrante e engenheira de software. A prévia usa os nomes e o fundo local, sem imagens de assinatura, emissão ou código de validação. Conferir o [histórico da configuração](../../../plans/2026-11-30-certificados-producao.md) se o ambiente divergir.
 
-[Modelo de conferência](certificado-modelo.pdf). Os 29 vídeos somam cerca de 134 minutos previstos com as pausas para pensar. Só eles já cobrem as duas horas cadastradas, sem contar as atividades. Estimativa a conferir com a voz gravada. A participação nas práticas é opcional. Quando as ferramentas entrarem no ar, o Mapa de Interesses passa a contar para concluir a aula 1.
+[Modelo de conferência](certificado-modelo.pdf). Os 29 vídeos somam cerca de 144 minutos previstos com as pausas para pensar. Só eles já cobrem as duas horas cadastradas, sem contar as atividades. Estimativa a conferir com a voz gravada. A participação nas práticas é opcional. Quando as ferramentas entrarem no ar, o Mapa de Interesses passa a contar para concluir a aula 1.
 
 ## Para a equipe
 

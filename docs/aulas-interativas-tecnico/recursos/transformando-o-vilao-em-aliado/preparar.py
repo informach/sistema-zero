@@ -74,7 +74,7 @@ REMIND = [
     'Numa chamada, empreste as mãos e deixe as palavras com ele. Antes de uma mensagem sair, peça “Lê de novo, como se você fosse o seu amigo.” Pra quando você não pode ficar perto, deixe ele treinar numa atividade e, no fim do dia, pergunte quem mandou a coisa mais engraçada.',
     'Com tempo, fale “não sei, vamos ver?” e procurem juntos. Na correria, faça uma pergunta e saia. Quem tá dizendo isso? O que essa pessoa mostrou? O que ainda falta saber? Quando ele pesquisar sozinho, depois peça pra ele te contar o que descobriu.',
     'Quando ele quiser criar, seja o ajudante e pergunte “Como você quer?” Se ele vier perguntar se ficou bom, diga com quem dá pra testar. E, se ele criar com um programa, no fim do dia peça pra ver.',
-    'Jogue do jeito que ele explicou. Só tem um minuto? Conte onde ficou na dúvida e deixe com ele. E, se uma aula ensinar seu filho a fazer um jogo, seja o primeiro a jogar.',
+    'Com tempo, abra um programa de slides e pergunte que jogo ele quer criar. O que a pessoa vê primeiro? E se ela acertar? E se ela errar? Se o jogo dele travar e você não puder parar, deixe uma pista. Faz de conta que você nunca viu esse jogo. E, se uma aula ensinar seu filho a criar, seja o primeiro a jogar.',
     'No dia com tempo, façam uma coisa juntos. No dia corrido, deixe uma frase. Pro dia em que você não pode parar, deixe uma atividade escolhida antes. Comece por um só. Se ele disser não, o convite continua de pé.',
 ]
 def put(path, content):

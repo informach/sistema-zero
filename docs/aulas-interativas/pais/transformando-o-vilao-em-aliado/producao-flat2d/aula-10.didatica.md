@@ -436,7 +436,7 @@ No domingo, para um minutinho e pensa em duas coisas. O que ele fez? O que eu mu
 
 **Helena**
 
-É o mesmo caminho que o Dedé fez com a nuvem e a Debinha fez com o passarinho. Tentar, olhar, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.
+É o mesmo caminho que o Dedé fez com a chave e a Debinha fez com o passarinho. Tentar, olhar, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.
 
 **Helena**
 
