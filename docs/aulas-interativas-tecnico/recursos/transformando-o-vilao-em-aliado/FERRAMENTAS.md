@@ -72,6 +72,15 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 
 ## As atividades das aulas
 
+Toda atividade treina o que o vídeo acabou de ensinar, num caso que não está nele. O filho de verdade entra no fim, com uma frase pronta pra casa.
+
+- **Da aula 3 à 8, a pessoa escolhe o que diria.** São sempre três frases, das que a gente fala em casa, e nenhuma avisa qual é. A criança reage, e a barra “Quem pensou aqui?” mostra quanto da ideia ficou com ela. “Ver o que as outras fazem” mostra a reação às outras duas.
+- **As aulas 4 e 6 treinam os três jeitos de ajudar**, cada um num momento. A da aula 5 treina a pista e mostra o que olhar num jogo. As das aulas 7 e 8 treinam a pista. Na aula 9, quem cria é a própria pessoa.
+- **Ninguém leva bronca nem nota.** O resumo mostra o que a pessoa escolheu de verdade, e o “Fazer de novo” fica no alto o tempo todo.
+- **Toda atividade fecha com o mesmo quadro:** o que a tela permitiu, o que ele exercitou e onde isso ajuda.
+- **“Leve pra casa”** traz uma frase do banco de 425 ideias, com um assunto do filho e na idade dele. “Outra ideia” troca, e “Vou tentar” guarda.
+- **A atividade seguinte começa perguntando como foi:** “Deu certo”, “Ele não quis” ou “Não deu tempo”. É um toque só, e dá pra seguir sem responder. Aparece da aula 2 à 9, e só pra quem tocou em “Vou tentar”.
+
 ### Aula 1. Mapa de interesses do meu filho
 
 - **Pra quê:** Descobrir o interesse que vai fazer a tela trabalhar a favor do seu filho.
@@ -96,9 +105,9 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 - **Pra quê:** Reconhecer, no que seu filho faz na tela, as habilidades que ele precisa desenvolver.
 - **Uso da tela:** Jogar e criar
 - **A tela permite:** Tentar de novo na hora e ver o resultado.
-- **O filho exercita:** Memória de trabalho, controle inibitório, flexibilidade cognitiva e planejamento.
-- **Onde isso ajuda:** Entender um problema, esperar a vez, refazer uma conta, montar um trabalho.
-- **O caso:** Quatro crianças usando a tela: jogo da memória, corrida, labirinto e vídeo.
+- **O filho exercita:** Memória de trabalho, controle inibitório, flexibilidade cognitiva, planejamento, criatividade e regulação emocional.
+- **Onde isso ajuda:** Entender um problema, esperar a vez, refazer uma conta, montar um trabalho, inventar uma história e continuar a prova depois de um erro.
+- **O caso:** Seis crianças usando a tela: jogo da memória, corrida, labirinto, vídeo, desenho e uma partida perdida.
 - **Onde:** Aula 2, na primeira parte, entre os dois vídeos. No fim da aula, uma pergunta curta: onde ele mais precisa da sua ajuda. Essa pergunta conta pra concluir a aula.
 - **Deixa no vídeo:** “Agora é a sua vez. Faça a atividade ‘O que entrou em ação?’”
 - **Quando:** Logo depois do primeiro vídeo, com as habilidades ainda na cabeça.
@@ -106,7 +115,7 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 - **Como:**
   1. Veja a cena e escolha o que a criança precisou fazer com a cabeça.
   2. Leia o nome da habilidade, o que a tela permitiu e onde ela faz falta na escola.
-  3. Depois do segundo vídeo, marque uma ou duas situações da sua casa.
+  3. Depois do segundo vídeo, marque uma ou duas situações da sua casa. São dez pra escolher.
 - **O que fica guardado:** Uma ou duas situações em que ele mais precisa de ajuda.
 - **Pra onde vai:** “Criar um jogo” e o plano.
 
@@ -115,7 +124,7 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 - **Pra quê:** Escolher a ajuda que faz a tela trabalhar a favor do seu filho, no tempo que você tem.
 - **Uso da tela:** Jogar e criar
 - **A tela permite:** Desfazer, testar outra vez e receber uma pista da própria atividade.
-- **O filho exercita:** Achar a causa, consertar e conferir.
+- **O filho exercita:** Flexibilidade, raciocínio, criatividade e planejamento. Uma habilidade em cada momento da semana.
 - **Onde isso ajuda:** Descobrir onde errou uma conta sem esperar alguém corrigir.
 - **O caso:** Uma semana comum: no ônibus, terminando o jantar, em reunião e num sábado livre.
 - **Onde:** Aula 3, na última parte.
@@ -123,75 +132,79 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 - **Quando:** Depois das cenas da estrada, em que os três jeitos aparecem.
 - **Quando voltar:** Quando estiver em dúvida entre ajudar e esperar.
 - **Como:**
-  1. Leia o momento e escolha como você entraria.
-  2. Veja o que o Dedé faz e quanto da ideia foi dele.
-  3. No fim da semana, diga quanto tempo cabe pra você num dia comum.
-- **O que fica guardado:** O tempo que cabe num dia comum.
+  1. Leia o momento e escolha o jeito que cabe ali.
+  2. Escolha a frase que você diria. No dia sem poder parar, escolha a atividade.
+  3. Veja o que o Dedé faz e quanto da ideia foi dele.
+  4. No fim da semana, diga como costuma ser um dia comum na sua casa: com tempo, corrido ou sem poder parar.
+- **O que fica guardado:** Como costuma ser um dia comum.
 - **Pra onde vai:** O plano, que já marca como cada dia costuma ser.
 
 ### Aula 4. Assiste comigo?
 
-- **Pra quê:** Usar um vídeo pra ajudar seu filho a observar, descobrir e explicar.
+- **Pra quê:** Treinar o que dizer pro seu filho voltar o vídeo, descobrir e explicar.
 - **Uso da tela:** Assistir
 - **A tela permite:** Parar e voltar bem na hora da pista.
 - **O filho exercita:** Interpretação: juntar pistas e concluir o que ninguém falou.
 - **Onde isso ajuda:** Entender um texto em que a resposta não tá escrita.
-- **O caso:** Um desenho novo, de um minuto, visto ao lado da Debinha.
+- **O caso:** Um desenho novo, “O caminhão das melancias”. Em cada lombada cai uma, e ninguém fala por quê. A Debinha assiste e descobre.
 - **Onde:** Aula 4, na última parte.
 - **Deixa no vídeo:** “Agora é a sua vez. Faça a atividade ‘Assiste comigo?’”
 - **Quando:** Depois do último vídeo da aula.
 - **Quando voltar:** Antes de ver um vídeo novo com ele.
 - **Como:**
-  1. Dê o play e escolha a hora de parar, voltar ou falar.
-  2. Escolha a frase e veja o que a Debinha descobre.
-  3. Compare os momentos em que você falou e em que ficou em silêncio.
-- **O que fica guardado:** Nada. A frase com o assunto dele vai pra casa.
-- **Pra onde vai:** A frase da semana.
+  1. No primeiro momento, você tá do lado dela. Escolha a frase que faz ela voltar o desenho.
+  2. No segundo, você tem dez segundos. Escolha a pista e saia.
+  3. No terceiro, o desenho já acabou. Escolha como pedir a explicação.
+  4. Veja as três juntas e leve uma frase pra casa, com um assunto do seu filho.
+- **O que fica guardado:** A frase, se a pessoa tocar em “Vou tentar”.
+- **Pra onde vai:** O começo da atividade seguinte, que pergunta como foi.
 
 ### Aula 5. Uma rodada do seu lado
 
-- **Pra quê:** Enxergar o que um jogo ajuda seu filho a desenvolver, mesmo sem entender de jogo.
+- **Pra quê:** Treinar a pista que ajuda seu filho num jogo, mesmo sem entender do jogo.
 - **Uso da tela:** Jogar
 - **A tela permite:** Ver na hora o que aconteceu e tentar de outro jeito.
-- **O filho exercita:** Flexibilidade, persistência e planejamento.
+- **O filho exercita:** Flexibilidade: mudar uma coisa de cada vez, até dar. No jogo do filho, a habilidade depende do tipo de jogo.
 - **Onde isso ajuda:** Quando a conta não bate e ele precisa achar onde errou.
-- **O caso:** Três rodadas de um jogo novo. O Dedé cai duas vezes e muda uma coisa em cada uma.
+- **O caso:** Um jogo de basquete que você nunca viu. O Dedé arremessa, erra, muda a força e acerta na terceira rodada.
 - **Onde:** Aula 5, na última parte, depois do vídeo em que o Júlio monta um jogo pro Dedé. No fim, ela lembra que o “Criar um jogo” abre quando a pessoa concluir a aula.
 - **Deixa no vídeo:** “Agora, faça a atividade ‘Uma rodada do seu lado’.”
-- **Quando:** Depois da cena da curva.
+- **Quando:** Depois do último vídeo da aula.
 - **Quando voltar:** Quando ele perder e quiser desistir, ou quando mudar de jogo.
 - **Como:**
-  1. Veja as três rodadas e descubra o que ele mudou em cada uma.
-  2. Diga que tipo de jogo seu filho escolhe.
-  3. Leve as três perguntas pra próxima partida dele.
+  1. Olhe uma rodada inteira e repare onde a bola caiu.
+  2. Escolha a hora e a frase. Veja o que o Dedé faz com a sua pista.
+  3. Diga que tipo de jogo seu filho mais escolhe e veja as três coisas pra olhar nele.
+  4. Leve uma frase pra próxima partida.
 - **O que fica guardado:** O tipo de jogo preferido.
 - **Pra onde vai:** “O que isso exercita?” e “Criar um jogo”.
 
 ### Aula 6. Quem tá do outro lado?
 
-- **Pra quê:** Usar uma chamada pra ajudar seu filho a organizar o que quer contar.
+- **Pra quê:** Treinar o que dizer pro seu filho pensar em quem vai receber.
 - **Uso da tela:** Conversar
-- **A tela permite:** Contar pra quem não tava lá e ver no rosto da pessoa se ela entendeu.
+- **A tela permite:** Ver no rosto da avó se ela entendeu, reler a mensagem e cortar a foto antes de mandar.
 - **O filho exercita:** Organizar as ideias e imaginar o que o outro já sabe.
-- **Onde isso ajuda:** Explicar pro médico onde dói ou apresentar um trabalho.
-- **O caso:** A Debinha conta da pipa na árvore, e a avó entende que é uma pessoa.
+- **Onde isso ajuda:** Explicar pro médico onde dói ou escrever um texto que a professora entenda.
+- **O caso:** Três conversas. A Debinha conta da pipa que ficou na árvore, e a avó entende que é uma pessoa. O Dedé manda “pode ficar” e não diz até quando. Numa atividade, ele prepara uma foto em que aparecia o nome da escola.
 - **Onde:** Aula 6, na última parte.
 - **Deixa no vídeo:** “Agora, faça a atividade ‘Quem tá do outro lado?’”
-- **Quando:** Depois da chamada com a avó.
-- **Quando voltar:** Antes de uma chamada com alguém da família.
+- **Quando:** Depois do último vídeo da aula.
+- **Quando voltar:** Antes de uma chamada com alguém da família ou de mandar uma foto.
 - **Como:**
-  1. Ouça a Debinha e veja o que a avó já sabe.
-  2. Escolha o que você faria.
-  3. Compare as três ajudas: quem contou e quanto a avó entendeu.
-- **O que fica guardado:** Nada. A frase com o assunto dele vai pra casa.
-- **Pra onde vai:** A frase da semana.
+  1. Na chamada, veja o que a avó já sabe e escolha o que dizer pra Debinha.
+  2. Na mensagem, escolha a pergunta que faz o Dedé reler antes de mandar.
+  3. Na foto, ele já fez a atividade. Escolha como puxar o assunto no fim do dia.
+  4. Veja as três juntas e leve uma frase pra casa.
+- **O que fica guardado:** A frase, se a pessoa tocar em “Vou tentar”.
+- **Pra onde vai:** O começo da atividade seguinte, que pergunta como foi.
 
 ### Aula 7. Dá pra concluir isso?
 
 - **Pra quê:** Usar uma pesquisa pra ajudar seu filho a descobrir em qual resposta dá pra confiar.
 - **Uso da tela:** Pesquisar
 - **A tela permite:** Colocar três respostas lado a lado e voltar pra conferir.
-- **O filho exercita:** Análise: comparar as provas e desconfiar.
+- **O filho exercita:** Pensamento crítico: comparar as provas e desconfiar.
 - **Onde isso ajuda:** Numa pesquisa da escola e numa notícia que chega no grupo.
 - **O caso:** “O avestruz enfia a cabeça na areia?” Um vídeo curto, um zoológico e uma inteligência artificial respondem.
 - **Onde:** Aula 7, na última parte.
@@ -199,47 +212,49 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 - **Quando:** Depois da aula, com as três perguntas na cabeça.
 - **Quando voltar:** Quando ele trouxer uma resposta pronta da internet.
 - **Como:**
-  1. Leia a resposta e diga quem falou, o que mostrou e o que falta saber.
+  1. Leia a primeira resposta e use as três perguntas da aula: quem tá dizendo, o que mostrou e o que falta saber.
   2. Repita com as outras duas.
-  3. Escolha a pista que você daria pro Dedé chegar lá.
-- **O que fica guardado:** Nada. As três perguntas vão pra casa.
-- **Pra onde vai:** A frase da semana.
+  3. Você já sabe a resposta, e o Dedé ainda não. Escolha a pista que faz ele chegar lá.
+  4. Leve uma frase pra casa.
+- **O que fica guardado:** A frase, se a pessoa tocar em “Vou tentar”.
+- **Pra onde vai:** O começo da atividade seguinte, que pergunta como foi.
 
 ### Aula 8. Ateliê de ideias
 
-- **Pra quê:** Fazer um convite em que a tela ajuda e a ideia é do seu filho.
+- **Pra quê:** Treinar o pedido e a pista que deixam a ideia com o seu filho.
 - **Uso da tela:** Criar
 - **A tela permite:** Copiar o desenho, testar outra ideia e comparar as duas.
 - **O filho exercita:** Criatividade e planejamento.
 - **Onde isso ajuda:** Quando precisa rever um trabalho e deixar melhor.
-- **O caso:** Três crianças recebem três convites num aplicativo de desenho. Em um deles, cada desenho sai diferente.
+- **O caso:** Nove crianças recebem três pedidos num aplicativo de desenho, três em cada um. No pedido do avião pra girafa, cada desenho sai diferente. Depois a Debinha mostra o dela e pergunta se ficou bom.
 - **Onde:** Aula 8, na última parte.
 - **Deixa no vídeo:** “Agora, faça a atividade ‘Ateliê de ideias’.”
-- **Quando:** Depois da aula, pra sair dela com um convite pronto.
+- **Quando:** Depois da aula, pra sair dela com um pedido pronto.
 - **Quando voltar:** No fim de semana ou quando ele disser que não tem nada pra fazer.
 - **Como:**
-  1. Olhe os desenhos e descubra em qual convite a ideia foi da criança.
-  2. Junte um assunto dele com o que ele adora criar.
-  3. Leve o convite pra casa.
-- **O que fica guardado:** O que ele gosta de criar.
-- **Pra onde vai:** “Ideia pra agora” e a frase da semana.
+  1. Olhe os desenhos e descubra em qual pedido a ideia foi da criança.
+  2. A Debinha pergunta “Ficou bom?”. Escolha a resposta que faz ela testar.
+  3. Escolha um assunto do seu filho e com quem ele testa. Saem o pedido e a pista, na idade dele.
+- **O que fica guardado:** O pedido, se a pessoa tocar em “Vou tentar”.
+- **Pra onde vai:** O começo da atividade seguinte, que pergunta como foi.
 
 ### Aula 9. O esconderijo do filhote
 
 - **Pra quê:** Sentir o que seu filho exercita quando cria um jogo, criando um.
 - **Uso da tela:** Criar jogos
-- **A tela permite:** Testar a ideia e ver na hora quantos lugares sobraram.
-- **O filho exercita:** Prever, testar, achar o que faltou e consertar.
-- **Onde isso ajuda:** Quando revisa um texto ou refaz uma experiência de Ciências.
-- **O caso:** Oito lugares, com árvore ou pedra, água e sol. Duas pistas ainda deixam dois.
+- **A tela permite:** Ligar uma tela na outra, jogar na hora e mudar sem começar de novo.
+- **O filho exercita:** Pensar com a cabeça de quem vai jogar. Quem cria usa também as sete habilidades que a Helena mostra na aula.
+- **Onde isso ajuda:** Quando escreve um texto pra outra pessoa entender.
+- **O caso:** Uma história de escolher o caminho, em três telas. O filhote se escondeu na floresta, e quem joga vai pela ponte ou pela caverna. A caverna nasce sem saída, e o jogo trava ali.
 - **Onde:** Aula 9, na última parte.
 - **Deixa no vídeo:** “Antes, faça a atividade ‘O esconderijo do filhote’.”
 - **Quando:** Depois da aula. Se seu filho estiver por perto, chame pra segunda rodada.
 - **Quando voltar:** Quando quiserem jogar juntos por cinco minutos.
 - **Como:**
-  1. Esconda o filhote, dê duas pistas e diga quantos lugares vão sobrar.
-  2. Teste, veja o que faltou e conserte.
-  3. Passe o aparelho pro seu filho. Depois ele esconde e você procura.
+  1. Responda as três perguntas da aula: o que a pessoa vê primeiro, e se ela acertar, e se ela errar. Cada resposta vira uma tela.
+  2. Jogue antes de passar pro seu filho. O jogo trava, e você descobre o que falta.
+  3. Conserte e veja as habilidades que você acabou de usar.
+  4. Passe o aparelho pro seu filho. Ele joga, muda uma tela e devolve pra você jogar.
 - **O que fica guardado:** Nada. O jogo fica aberto pra jogar de novo.
 - **Pra onde vai:** “O que isso exercita?”, que usa os quatro sinais.
 
@@ -247,8 +262,8 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 
 - **Pra quê:** Ver o que mudou no seu jeito de enxergar a tela e de usar com o seu filho.
 - **Uso da tela:** Todos
-- **A tela permite:** O que a pessoa contar. No exemplo, voltar o vídeo e mostrar a diferença entre dois aviões.
-- **O filho exercita:** O que ela já sabe dizer sobre o filho. No exemplo, comparar e explicar como pensou.
+- **A tela permite:** O que a pessoa contar. No exemplo, voltar o vídeo e mostrar a hora em que o gato decidiu pular.
+- **O filho exercita:** O que ela já sabe dizer sobre o filho. No exemplo, reparar num detalhe e explicar como pensou.
 - **Onde isso ajuda:** O lugar da escola ou da vida em que essa habilidade faz falta.
 - **O caso:** As mesmas perguntas do começo do curso, agora com o que ela aprendeu.
 - **Onde:** Aula 10, na última parte, depois do vídeo. É a única atividade da aula.
@@ -313,7 +328,7 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 - **A tela permite:** Decidir, ver na hora, tentar de outro jeito e receber pista. A ferramenta confere um por um.
 - **O filho exercita:** Sai do que ele mais faz ali: construir, escolher caminhos, procurar, contar.
 - **Onde isso ajuda:** O resultado diz onde a habilidade aparece na escola.
-- **Onde:** Página do curso, acima das aulas. Abre quando a pessoa conclui a aula 9. As perguntas vêm da aula 5, e os sinais, da aula 9.
+- **Onde:** Página do curso, acima das aulas. Abre quando a pessoa conclui a aula 9. As perguntas são os quatro sinais da aula 9, mais “Dá pra tentar de outro jeito?”, da aula 5.
 - **Quando:** Ele adora um jogo que você não conhece, ou apareceu um novo.
 - **Quando não usar:** No meio da partida. Primeiro olhe uma rodada.
 - **Como:**
@@ -321,7 +336,7 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
   2. Olhe uma rodada e responda cinco perguntas.
   3. Veja o que aquilo exercita e onde você entra. No fim, confira três cuidados de segurança.
 - **O que fica guardado:** O que aquele jogo exercita, pra consultar depois.
-- **Do que é feita:** As cinco perguntas da aula 5, os quatro sinais da aula 9 e os cuidados de segurança, que o curso já tem.
+- **Do que é feita:** Os quatro sinais da aula 9, o “tentar de outro jeito” da aula 5 e os cuidados de segurança, que o curso já tem.
 
 ### Plano Telas Aliadas
 
@@ -391,7 +406,7 @@ As quatro trazem a frase “Feita para cursos de quem tem filho”. Quem monta o
 | Jogo de Treino, do Estúdio | “Criar um jogo”, na página do curso | Rodar o motor dentro da ferramenta. Dos 18 jogos, seis já rodam, dois pedem um ajuste e dez pedem cinco peças novas: mostrar e esconder, procurar na cena, tocar na hora certa, ajustar e tentar de novo, e dois no mesmo aparelho. |
 | As 425 ideias por assunto | As frases do fim de cada atividade, “Ideia pra agora” e o plano | Levar o mapa, o nome e a idade pra todas as atividades. O texto tá pronto em três idades: cada ideia diz o que a tela permite, tem uma frase curta pro dia corrido e sai com “ele” ou com “ela”. |
 | Plano Telas Aliadas | A ferramenta de mesmo nome, na página do curso | Montar a semana pelos dias que a pessoa marca, revezar os interesses e os cinco usos, e abrir direto no dia de hoje. Guardar a frase que a pessoa mudou, ajustar com o “como foi” e lembrar por e-mail. Os textos já estão escritos em três idades. As partes do plano que hoje aparecem em cada aula saem. |
-| As cinco perguntas, os quatro sinais e os cuidados | “O que isso exercita?” | Juntar tudo num resultado só: o que desenvolve, onde a pessoa entra e, no fim, a segurança. |
+| Os quatro sinais e os cuidados | “O que isso exercita?” | Juntar tudo num resultado só: o que desenvolve, onde a pessoa entra e, no fim, a segurança. |
 | O lugar da prática no curso de finanças | As quatro ferramentas na página do curso | Usar o mesmo espaço, entre o cabeçalho e as aulas. |
 | A tela do curso e o editor de aula, no admin | O cadastro das ferramentas | Uma aba “Ferramentas” no curso, com ligar, ordem, título, a aula que libera e o verificador. Na atividade, o campo “O que esta atividade recolhe”. As telas estão na página 9. |
 | Filhos de “Minha família” | O primeiro passo do mapa | Trazer o nome e a idade de quem já tá cadastrado e perguntar só se é menino ou menina. Quem comprou só o curso preenche os três. |
@@ -430,15 +445,15 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 
 | Aula | Texto de hoje | Texto novo |
 |---|---|---|
-| 1. Mapa de interesses do meu filho | Marque os assuntos de que seu filho gosta e o que ele costuma fazer nas telas. Se ainda estiver em dúvida, vale observar e voltar ao mapa depois. | Diga quem é seu filho, marque os assuntos de que ele gosta e veja como a tela pode ajudar com cada um. |
-| 2. O que entrou em ação? | Experimente lembrar de um pedido enquanto resolve outra coisa. Depois, observe o que muda quando a criança precisa esperar, mudar de plano ou organizar uma tarefa. | Quatro cenas de crianças usando a tela. Descubra a habilidade que cada uma exercita e onde ela vai precisar disso. |
-| 3. Três jeitos de ajudar | Na estrada do Dedé, escolha o que você diria e repare no que ele ainda precisa decidir. Experimente os três jeitos e compare. | Quatro momentos de uma semana comum. Escolha como você entraria em cada um e veja quanto da ideia ficou com seu filho. |
-| 4. Assiste comigo? | Escolha uma situação e veja o que seu filho pode responder. Se ele quase nunca chama, comece por “Sem convite”. | Veja um desenho de um minuto com a Debinha. Volte na hora da pista e veja o que ela descobre sozinha. |
-| 5. Uma rodada do seu lado | Compare as duas tentativas na curva. Depois teste a sua. Se quiser montar uma partida para seu filho, escolha Criar um jogo. | O Dedé joga três rodadas, e você só olha. Descubra o que ele mudou em cada uma e leve as três perguntas pro jogo do seu filho. |
-| 6. Quem tá do outro lado? | Em cada cena, escolha o que você diria e veja o que seu filho pode responder. Se a chamada cair, comece por “A conversa ficou pra depois”. | A Debinha tem uma novidade, e a avó entendeu outra coisa. Escolha como ajudar sem contar a história por ela. |
-| 7. Dá pra concluir isso? | Compare o que duas fontes mostram. Escolha o que já dá para afirmar e combine onde conferir. | O Dedé fez uma pergunta e apareceram três respostas. Use três perguntas pra descobrir em qual dá pra confiar. |
-| 8. Ateliê de ideias | Monte um convite a partir do que seu filho gosta de fazer. Depois, ajuste a seta de um mapa na tela até outra pessoa conseguir entender. | Veja o que três crianças criaram na tela com três convites e monte um em que a ideia seja do seu filho. |
-| 9. O esconderijo do filhote | Agora quem cria o jogo é você. Escolha o esconderijo e duas pistas, teste uma rodada e conserte se precisar. | Esconda o filhote em um de oito lugares, dê as pistas, teste e conserte. Depois, passe pro seu filho. |
+| 1. Mapa de interesses do meu filho | Marque os assuntos de que seu filho gosta e o que ele costuma fazer nas telas. Se ainda estiver em dúvida, vale observar e voltar ao mapa depois. | Diga quem é seu filho e do que ele gosta. O curso inteiro vai usar o que você marcar aqui. |
+| 2. O que entrou em ação? | Experimente lembrar de um pedido enquanto resolve outra coisa. Depois, observe o que muda quando a criança precisa esperar, mudar de plano ou organizar uma tarefa. | Seis cenas de crianças usando a tela. O que cada uma tá exercitando? |
+| 3. Três jeitos de ajudar | Na estrada do Dedé, escolha o que você diria e repare no que ele ainda precisa decidir. Experimente os três jeitos e compare. | Quatro momentos de uma semana comum. Como você entra em cada um, e o que diz? |
+| 4. Assiste comigo? | Escolha uma situação e veja o que seu filho pode responder. Se ele quase nunca chama, comece por “Sem convite”. | Um desenho de um minuto e três momentos com a Debinha. Em cada um, escolha o que você diz. |
+| 5. Uma rodada do seu lado | Compare as duas tentativas na curva. Depois teste a sua. Se quiser montar uma partida para seu filho, escolha Criar um jogo. | O Dedé tá num jogo que você nunca viu. Olhe uma rodada inteira e escolha o que dizer. |
+| 6. Quem tá do outro lado? | Em cada cena, escolha o que você diria e veja o que seu filho pode responder. Se a chamada cair, comece por “A conversa ficou pra depois”. | Três conversas que acontecem pela tela. Em cada uma, escolha o que você diz. |
+| 7. Dá pra concluir isso? | Compare o que duas fontes mostram. Escolha o que já dá para afirmar e combine onde conferir. | O Dedé fez uma pergunta e apareceram três respostas. Em qual dá pra confiar? |
+| 8. Ateliê de ideias | Monte um convite a partir do que seu filho gosta de fazer. Depois, ajuste a seta de um mapa na tela até outra pessoa conseguir entender. | Veja três pedidos, responda um “ficou bom?” e leve um pedido pronto pra casa. |
+| 9. O esconderijo do filhote | Agora quem cria o jogo é você. Escolha o esconderijo e duas pistas, teste uma rodada e conserte se precisar. | Um jogo de três telas pro seu filho jogar. Você responde as perguntas, e ele vai aparecendo. |
 | 10. Antes de ir | Escolha uma situação, o que deseja proteger e quanto tempo consegue acompanhar. Adapte o convite e faça uma revisão depois de experimentar. | Responda de novo às perguntas do começo do curso e veja o que mudou. |
 
 - Na aula 10, a atividade de hoje, “Meu combinado da semana”, sai. O que ela pergunta já está no plano.
@@ -483,6 +498,11 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 
 - A aula 1 ganha uma parte antes do primeiro vídeo (“Antes de começar”). “Antes de ir” fica na última parte da aula 10, depois do vídeo, como nas outras aulas.
 - O Plano Telas Aliadas sai de dentro das aulas. Hoje ele é um bloco que se repete nas dez, e o que a pessoa marcou no mapa passa para a ferramenta.
+- **Cada frase da atividade tem a própria reação**, a própria barra e a própria linha no resumo. Não existe frase sem resposta nem “tente outra vez”.
+- **“Vou tentar” guarda a frase**, a aula e o filho. A atividade da aula seguinte lê o que ficou guardado e mostra “Da última vez, você ia tentar”. As três respostas são as mesmas do “como foi?” do Plano Telas Aliadas.
+- **A frase de casa sai do banco**, pelas mesmas funções do plano, com o assunto, a idade e “ele” ou “ela”. Ela não fica escrita dentro da atividade.
+- O texto de apresentação de cada atividade é um só. O da tela e o da tabela “Texto novo” são o mesmo.
+- O desenho da aula 4, o jogo da aula 5 e a história da aula 9 são feitos por nós e rodam dentro da atividade.
 - As atividades rodam dentro da aula, sem internet e sem microfone. “Antes de começar”, “Antes de ir” e o plano ficam em telas da plataforma, por causa da voz, do texto guardado e do lembrete.
 - Texto escrito pela pessoa precisa de campo próprio, de botão para apagar e de entrar na exclusão da conta.
 - “Criar um jogo” usa o motor do Jogo de Treino, gerado por script com conferência, para não virar uma cópia que envelhece.

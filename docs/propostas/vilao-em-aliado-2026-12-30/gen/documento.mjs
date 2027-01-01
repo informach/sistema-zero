@@ -73,6 +73,15 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 
 ## As atividades das aulas
 
+Toda atividade treina o que o vídeo acabou de ensinar, num caso que não está nele. O filho de verdade entra no fim, com uma frase pronta pra casa.
+
+- **Da aula 3 à 8, a pessoa escolhe o que diria.** São sempre três frases, das que a gente fala em casa, e nenhuma avisa qual é. A criança reage, e a barra “Quem pensou aqui?” mostra quanto da ideia ficou com ela. “Ver o que as outras fazem” mostra a reação às outras duas.
+- **As aulas 4 e 6 treinam os três jeitos de ajudar**, cada um num momento. A da aula 5 treina a pista e mostra o que olhar num jogo. As das aulas 7 e 8 treinam a pista. Na aula 9, quem cria é a própria pessoa.
+- **Ninguém leva bronca nem nota.** O resumo mostra o que a pessoa escolheu de verdade, e o “Fazer de novo” fica no alto o tempo todo.
+- **Toda atividade fecha com o mesmo quadro:** o que a tela permitiu, o que ele exercitou e onde isso ajuda.
+- **“Leve pra casa”** traz uma frase do banco de 425 ideias, com um assunto do filho e na idade dele. “Outra ideia” troca, e “Vou tentar” guarda.
+- **A atividade seguinte começa perguntando como foi:** “Deu certo”, “Ele não quis” ou “Não deu tempo”. É um toque só, e dá pra seguir sem responder. Aparece da aula 2 à 9, e só pra quem tocou em “Vou tentar”.
+
 ${ATIV.map((f) => ficha(f, `Aula ${f.n}. ${f.nome}`)).join('\n')}
 ## As quatro ferramentas para usar com o filho
 
@@ -196,6 +205,11 @@ ${ATIV.map((f) => `| ${f.n}. ${f.nome} | ${aulas[f.n - 1].texto} | ${f.texto} |`
 
 - A aula 1 ganha uma parte antes do primeiro vídeo (“Antes de começar”). “Antes de ir” fica na última parte da aula 10, depois do vídeo, como nas outras aulas.
 - O Plano Telas Aliadas sai de dentro das aulas. Hoje ele é um bloco que se repete nas dez, e o que a pessoa marcou no mapa passa para a ferramenta.
+- **Cada frase da atividade tem a própria reação**, a própria barra e a própria linha no resumo. Não existe frase sem resposta nem “tente outra vez”.
+- **“Vou tentar” guarda a frase**, a aula e o filho. A atividade da aula seguinte lê o que ficou guardado e mostra “Da última vez, você ia tentar”. As três respostas são as mesmas do “como foi?” do Plano Telas Aliadas.
+- **A frase de casa sai do banco**, pelas mesmas funções do plano, com o assunto, a idade e “ele” ou “ela”. Ela não fica escrita dentro da atividade.
+- O texto de apresentação de cada atividade é um só. O da tela e o da tabela “Texto novo” são o mesmo.
+- O desenho da aula 4, o jogo da aula 5 e a história da aula 9 são feitos por nós e rodam dentro da atividade.
 - As atividades rodam dentro da aula, sem internet e sem microfone. “Antes de começar”, “Antes de ir” e o plano ficam em telas da plataforma, por causa da voz, do texto guardado e do lembrete.
 - Texto escrito pela pessoa precisa de campo próprio, de botão para apagar e de entrar na exclusão da conta.
 - “Criar um jogo” usa o motor do Jogo de Treino, gerado por script com conferência, para não virar uma cópia que envelhece.

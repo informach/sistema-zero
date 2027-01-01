@@ -32,7 +32,9 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
 - **O filho.** Primeiro nome, menino ou menina e idade, no primeiro passo do mapa (aula 1). Os textos falam do Theo ou da Lara.
 - **Atividade ou ferramenta, nunca as duas** (decisão de 31/12/2026). A atividade é pra aprender: fica dentro da aula e tem fim. A ferramenta é pra usar com o filho: fica na página do curso e
   continua depois dele. O Plano Telas Aliadas é só ferramenta.
-- **Dez atividades, uma por aula.** Cada uma mostra o propósito no alto e usa um caso que não está no vídeo. A da aula 10 é “Antes de ir”: as perguntas do começo do curso, com as duas respostas
+- **Dez atividades, uma por aula**, revistas em 01/01/2027 depois que as falas das dez aulas fecharam. Cada uma treina o que o vídeo ensinou, num caso que não está nele. Da aula 3 à 8, a pessoa
+  escolhe o que diria, e a criança reage. As das aulas 4, 5, 6, 8 e 9 foram refeitas. No fim, sai uma frase pra casa na idade do filho, e a atividade seguinte pergunta como foi (`gen/t1-comeco.mjs`,
+  `gen/t2-aulas-4-7.mjs`, `gen/t3-aulas-8-9.mjs` e `gen/arte-atividades.mjs`). Nenhuma fala mudou. A da aula 10 é “Antes de ir”: as perguntas do começo do curso, com as duas respostas
   lado a lado.
 - **Quatro ferramentas**, só na página do curso, acima das aulas: Ideia pra agora, O que isso exercita?, Criar um jogo e Plano Telas Aliadas. Nenhuma entra dentro de uma aula (decisão de
   31/12/2026). No plano, a semana já vem pronta (decisão de 01/01/2027): a pessoa marca os dias e diz como
