@@ -898,6 +898,57 @@ try {
     if (saved) scenes[type] = saved
     else delete scenes[type]
   }
+
+  const matrix: Record<string, unknown> = {}
+  for (const [width, height] of [
+    [390, 700],
+    [1013, 720],
+    [1440, 860],
+  ]) {
+    await page.setViewportSize({ width, height })
+    for (const type of ['digitar', 'reta', 'sequencia', 'montar', 'vf', 'tocar']) {
+      for (const [name, args] of Object.entries(pieces)) {
+        const extra =
+          type === 'sequencia' ? rules.sequencia : type === 'montar' ? rules.montar : 'g.certa(12)'
+        await openGame(
+          type,
+          extra +
+            ';g.perguntar("Observe as peças.");g.mostrar(' +
+            [name, ...args].map((x) => JSON.stringify(x)).join(',') +
+            ')',
+        )
+        const key = ['Desenho', type, name, width].join('-')
+        await photo(key)
+        matrix[key] = await page.locator('.szt-stage').evaluate((el) => {
+          const r = el.getBoundingClientRect(),
+            bad = []
+          for (const child of el.querySelectorAll('*')) {
+            const b = child.getBoundingClientRect()
+            if (
+              b.width <= 1 ||
+              b.height <= 1 ||
+              (child.closest('svg') !== null && child.nodeName !== 'svg')
+            )
+              continue
+            if (
+              b.left < r.left - 1 ||
+              b.right > r.right + 1 ||
+              b.top < r.top - 1 ||
+              b.bottom > r.bottom + 1
+            )
+              bad.push([
+                child.nodeName,
+                child.getAttribute('class'),
+                Math.round(b.width),
+                Math.round(b.height),
+              ])
+          }
+          return [el.clientWidth, el.clientHeight, el.scrollWidth, el.scrollHeight, bad.slice(0, 3)]
+        })
+      }
+    }
+  }
+  await writeFile(dir + '/matriz.json', JSON.stringify(matrix))
   const metrics = {
     inkChecks,
     measurements,
@@ -927,6 +978,18 @@ try {
     await page.evaluate(async () => {
       await document.fonts.ready
     })
+
+    for (const [width, height] of [
+      [390, 700],
+      [1440, 860],
+      [1013, 720],
+    ]) {
+      await page.setViewportSize({ width, height })
+      await page.evaluate(
+        () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+      )
+      await photo('exemplo-' + index + '-' + width)
+    }
     await photo('exemplo-' + index)
   }
   expect(errors).toEqual([])

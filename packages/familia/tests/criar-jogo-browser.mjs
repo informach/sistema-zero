@@ -173,6 +173,43 @@ await runFamiliaComponentBrowser(
               await page.screenshot({ path: join(artifacts, key + width + '.png') })
             }
           }
+
+      for (const [topic, id] of [
+        ['oceano', 'regra'],
+        ['oceano', 'secreta'],
+        ['espaco', 'caminho'],
+        ['gato', 'aviao'],
+        ['gato', 'contrario'],
+        ['gato', 'quanto'],
+        ['gato', 'regra'],
+        ['gato', 'secreta'],
+        ['bola', 'lista'],
+      ]) {
+        for (const [width, height] of [
+          [390, 700],
+          [1013, 720],
+          [1440, 860],
+        ]) {
+          await page.setViewportSize({ width, height })
+          await page.goto(
+            origin +
+              '/?board=' +
+              id +
+              '&topic=' +
+              topic +
+              (id === 'caminho' ? '&age=15&hard' : '&age=8'),
+          )
+          const root = page.frameLocator('iframe').locator('.home')
+          await root.waitFor()
+          await root.evaluate(async (el) => {
+            await document.fonts.ready
+            await Promise.all([...el.querySelectorAll('img')].map((img) => img.decode()))
+          })
+          await page.screenshot({
+            path: join(artifacts, ['Final', topic, id, width].join('-') + '.png'),
+          })
+        }
+      }
       for (const [topic, id, print] of [
         ['oceano', 'caminho', 'Mar'],
         ['trem', 'ordem', 'Trem'],
