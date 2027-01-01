@@ -139,6 +139,7 @@ test('as telas usam só as peças do design system: nenhuma classe solta, nenhum
   const css = [
     'computador/moldura.css',
     'computador/suite.css',
+    'computador/digitacao.css',
     'computador/programas.css',
     'computador/pessoal.css',
     'computador/oficina.css',
