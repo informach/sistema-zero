@@ -62,12 +62,13 @@ const buttons = () => [...document.querySelectorAll('button')] as HTMLButtonElem
 const byText = (text: string) => buttons().find((b) => b.textContent?.trim() === text)
 const status = () => document.querySelector('[role="status"]')?.textContent ?? ''
 
-beforeEach(() => {
+function reset() {
   document.body.innerHTML = ''
   for (const key of ['SZTreino', '__szReportRound', '__SZProjectLifecycle', '__szTreinoExtraCss'])
     delete (win as unknown as Record<string, unknown>)[key]
   document.getElementById('szt-style')?.remove()
-})
+}
+beforeEach(reset)
 afterEach(() => {
   win.SZTreino?.disposeAll?.()
 })
@@ -539,6 +540,58 @@ describe('motor do Jogo de Treino: defeitos consertados', () => {
 })
 
 describe('Cena final e devolução das peças', () => {
+  test('os cartões de procurar cabem no quadro com a palavra inteira, do celular ao computador', () => {
+    const sizes = { clientWidth: 0, clientHeight: 0 }
+    const saved = Object.entries(sizes).map(([key]) => {
+      const before = Object.getOwnPropertyDescriptor(HTMLElement.prototype, key)
+      Object.defineProperty(HTMLElement.prototype, key, {
+        configurable: true,
+        get: () => sizes[key as keyof typeof sizes],
+      })
+      return [key, before] as const
+    })
+    try {
+      for (const [width, height, area] of [
+        [320, 560, [366 / 390, 448 / 740]],
+        [390, 740, [366 / 390, 448 / 740]],
+        [1013, 720, [681 / 1013, 457 / 720]],
+      ] as const)
+        for (const pairs of [1, 2, 3, 4, 5, 6, 8]) {
+          Object.assign(sizes, { clientWidth: width, clientHeight: height })
+          reset()
+          const api = boot((g) => {
+            const more = g as unknown as Record<string, Fn>
+            g.jogo({
+              regra: () => {
+                more.espalhar('borboleta')
+                more.parecido('dinossauro')
+                more.quantosAchar(pairs)
+              },
+              rodadas: () => g.rodadas(2),
+            })
+          })
+          const row = document.querySelector('.jt-cards') as HTMLElement
+          const value = (name: string) => Number.parseFloat(row.style.getPropertyValue(name))
+          const columns = value('--tracks') / 2
+          const lines = Math.ceil((pairs * 2) / columns)
+          const room = (width * area[0] - 10 * (columns - 1)) / columns - 10
+          const tall = lines * value('--high') + 10 * (lines - 1) + 64
+          expect([width, pairs, tall <= height * area[1] + 0.5]).toEqual([width, pairs, true])
+          expect([width, pairs, 'dinossauro'.length * value('--type') * 0.6 <= room + 0.5]).toEqual(
+            [width, pairs, true],
+          )
+          expect(Number(row.dataset.rest)).toBe((pairs * 2) % columns)
+          expect(row.querySelectorAll('button')).toHaveLength(pairs * 2)
+          api.disposeAll()
+        }
+    } finally {
+      for (const [key, before] of saved) {
+        if (before) Object.defineProperty(HTMLElement.prototype, key, before)
+        else delete (HTMLElement.prototype as unknown as Record<string, unknown>)[key]
+      }
+    }
+  })
+
   test('A última decisão conserva a Nina calma durante a festa', async () => {
     boot((a) =>
       a.jogo({
