@@ -157,10 +157,7 @@ try {
           await page.getByRole('button', { name: 'Menino', exact: true }).click()
           await page.locator('form').filter({ has: name }).locator('button[type=submit]').click()
         }
-        if (!await topic.isVisible()) {
-          console.log(profile, 'formulário abriu; esta conta requer ficha ou progresso salvo para jogar')
-          break
-        }
+        await topic.waitFor({ timeout: 12000 })
         await topic.click()
         const search = page.getByRole('searchbox', { name: 'Buscar assunto' })
         await search.fill('tubarões')
@@ -176,6 +173,13 @@ try {
         await board.locator('.home').waitFor({ timeout: 12000 })
         console.log(profile, width, 'tabuleiro abriu ms', Math.round(performance.now() - clickAt))
         opened = true
+        const text = board.locator('.home')
+        if (!(await text.isVisible())) throw new Error('A abertura não apresentou o tabuleiro.')
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)
+        if (overflow) throw new Error('A ferramenta ficou mais larga que o aparelho.')
+        console.log(profile, width, 'abertura sem rolagem horizontal')
+        await page.getByRole('button', { name: 'Sair', exact: true }).click()
+        await page.locator('dialog[open] iframe').waitFor({ state: 'hidden', timeout: 12000 })
       }
     } catch (error) {
       console.log(profile, 'aceite incompleto', error.name === 'TimeoutError' ? 'tempo excedido' : 'fluxo não confirmado')

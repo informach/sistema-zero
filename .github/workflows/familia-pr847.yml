@@ -19,7 +19,6 @@ jobs:
         run: bun node_modules/@playwright/test/cli.js install --with-deps chromium
       - name: Conferir o Família publicado com as contas fictícias oficiais
         env:
-          HABILITAR_JOGO_STAGING: "yes"
           SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
         run: |
           node scripts/qa/aceite-staging-contas.mjs "$RUNNER_TEMP/contas-staging.json"
