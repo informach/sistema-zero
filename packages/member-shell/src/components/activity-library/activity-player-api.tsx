@@ -271,11 +271,16 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
     return GuardianActivityDemoSchema.parse(body)
   }
   return {
-    async open(revisionId: string, variantId: string | null, isCurrent?: () => boolean) {
-      // O Members pode ter criado a demonstração antes do 503. Repetir a mesma operação
+    async open(
+      revisionId: string,
+      variantId: string | null,
+      isCurrent?: () => boolean,
+      signal?: AbortSignal,
+    ) {
+      // Compatibilidade com o BFF anterior. Repetir a mesma operação
       // permite recuperar a resposta sem criar outro trabalho para o responsável.
       const body = JSON.stringify({ operationId: operationId(), revisionId, variantId })
-      const send = () => request(demos, { method: 'POST', headers: viewer, body }, parse)
+      const send = () => request(demos, { method: 'POST', headers: viewer, body, signal }, parse)
       try {
         return await send()
       } catch (error) {

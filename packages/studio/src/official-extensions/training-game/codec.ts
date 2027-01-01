@@ -116,7 +116,12 @@ export function trainingStatementToCode(node: TrainingStatement, tools: Training
     })
     return `${pad}${TRAINING_GLOBAL}.jogo({\n${parts.join('\n')}\n${pad}});`
   }
-  const args = node.args.map(tools.expression)
+  // O bloco juntar texto conserva a origem de cada parcela até a apresentação.
+  const args = node.args.map((arg) =>
+    arg.type === 'concat'
+      ? `${TRAINING_GLOBAL}.juntar(${arg.parts.map(tools.expression).join(', ')})`
+      : tools.expression(arg),
+  )
   if (node.type === 'jt:event') {
     const inner = tools.body(node.body ?? [], 1)
     args.push(`function () {\n${inner}${inner ? '\n' : ''}${pad}}`)
@@ -276,6 +281,17 @@ function readCall(
   if (nodes.length !== entry.args.length) return null
   const args: JSExpr[] = []
   for (const node of nodes) {
+    const joined = asTrainingCall(node)
+    if (joined?.method === 'juntar') {
+      const parts: JSExpr[] = []
+      for (const part of joined.args) {
+        const value = tools.toExpr(part)
+        if (!tools.isSimpleValue(value)) return null
+        parts.push(value)
+      }
+      args.push({ type: 'concat', parts })
+      continue
+    }
     const expr = tools.toExpr(node)
     if (!tools.isSimpleValue(expr)) return null
     args.push(expr)

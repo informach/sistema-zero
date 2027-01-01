@@ -87,6 +87,19 @@ describe('Jogo de Treino: código, IR e blocos', () => {
     expect(rebuilt.extensions.map((e) => e.extensionId)).toContain('jogo-de-treino')
   })
 
+  test('juntar mantém valores e texto autoral separados na ida e volta pelos blocos', () => {
+    const { rebuilt } = roundTrip(
+      GROUPS_GAME.replace(
+        '"Quantas maçãs ao todo?"',
+        '`R$ 1.500 e ${SZTreino.conta("grupos", "/", "itens")}`',
+      ),
+    )
+    const code = compileStatements(behaviorStatements(rebuilt), 0)
+    expect(code).toContain('SZTreino.juntar(')
+    expect(code).toContain('R$ 1.500 e ')
+    expect(compileStatements(parseJS(code), 0)).toBe(code)
+    expect(JSON.stringify(parseJS(code))).not.toContain('rawJS')
+  })
   test('as áreas vazias continuam no projeto (são a forma do jogo)', () => {
     const { tops } = roundTrip(
       'SZTreino.jogo({ visual: function () {}, regra: function () {}, rodadas: function () {} });',
