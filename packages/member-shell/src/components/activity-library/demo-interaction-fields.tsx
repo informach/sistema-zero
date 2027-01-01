@@ -4,7 +4,7 @@ import {
   type ActivityInteractionState,
   createActivityInteractionState,
 } from '@sistemazero/core/activity-interactions'
-import { type ComponentProps, lazy, Suspense } from 'react'
+import { type ComponentProps, lazy } from 'react'
 import { rodadaDePratica } from '../simulador/pratica-direta'
 import type { ActivityInteractionFields } from './activity-interaction-fields'
 
@@ -37,9 +37,5 @@ export function DemoInteractionFields(
     })
     if (practice) return <div className="flex min-w-0 flex-col gap-4">{practice}</div>
   }
-  return (
-    <Suspense fallback={<p role="status">Abrindo a atividade...</p>}>
-      <OtherFields {...props} state={state} />
-    </Suspense>
-  )
+  return <OtherFields {...props} state={state} />
 }
