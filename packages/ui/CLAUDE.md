@@ -441,3 +441,7 @@ os testes de contrato, sem substituir a compilação Tailwind e a conferência n
 ## Ferramentas de curso na Família
 
 ToolCards e ToolArt são compartilhados entre a prévia do Admin e a página do curso na Família. Inclua o desenho da chave art, preserve as cores do tema e confira a grade com uma e quatro ferramentas e a ausência do painel com zero. Os cartões de teste adicionais vivem na prova de navegador da Família.
+
+### O que eu digo agora?
+
+A chave fala usa os dois balões de Dizer nos cartões, no cadeado, no cabeçalho e na comemoração. Preserve o mesmo ToolArt na prévia do Admin e na Família.

@@ -76,7 +76,7 @@ export function ScreenPlan(props: Props) {
               <ChildSelector
                 profile={profile}
                 suggestions={suggestions}
-                title="Pra quem é o plano?"
+                question="Pra quem é o plano?"
               />
             ) : null
           }

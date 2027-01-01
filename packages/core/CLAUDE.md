@@ -3398,3 +3398,7 @@ Use o ponto de entrada @sistemazero/core/course-tools. Nova ferramenta entra em 
 ## Plano Telas Aliadas no catálogo do curso
 
 `course-tools/index.ts` contém a ficha e os requisitos. A chave `participar` aceita tempo, corrido e parar. Os comandos e seus limites ficam em `plan-commands.ts`. A semana de `plan.ts` recebe o catálogo pelo servidor. O mapa usa outra ordem de bits, com dois tipos de vídeo no primeiro uso. A tela chama Comunicar de Conversar. Confira a ordem e os avisos em `tests/plan-tools.test.ts` e `packages/members/tests/unit/plan-week.test.ts`.
+
+### O que eu digo agora?
+
+Dizer é a primeira opção do catálogo. Use dizerTool e mantenha a ativação explícita por curso. O índice 7 representa Outro assunto e o índice 8 a escolha em aberto. Os dois usam a frase sem assunto.

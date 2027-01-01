@@ -65,6 +65,7 @@ jobs:
       fail-fast: false
       matrix:
         provas:
+          - dizer
           - mesa-moldura mesa-inicio mesa-estados welcome
           - mesa-familia mesa-crianca
           - mesa-cursos mesa-aprender library acompanhamento
@@ -85,9 +86,20 @@ jobs:
       - name: Preparar o Chromium
         working-directory: packages/studio
         run: bun node_modules/@playwright/test/cli.js install --with-deps chromium
+      - name: Preparar WebKit para Dizer
+        if: matrix.provas == 'dizer'
+        working-directory: packages/studio
+        run: bun node_modules/@playwright/test/cli.js install --with-deps webkit
       - name: Copiar os desenhos dos personagens
         working-directory: packages/familia
         run: bun --no-env-file ../edisvg/scripts/sync-assets.ts public
+      - name: Conferir os textos e desenhos de Dizer
+        if: matrix.provas == 'dizer'
+        run: |
+          bun packages/familia/scripts/dizer.mjs --check
+          bun test packages/familia/src/components/familia/course-tools/dizer/
+          bun test packages/admin/tests/course-tools.test.tsx
+          node packages/admin/tests/curso-ferramentas-browser.mjs
       - name: Abrir as telas em todas as larguras
         env:
           FAMILIA_LARGURAS: '1'
@@ -97,6 +109,9 @@ jobs:
             echo "== $prova"
             node "packages/familia/tests/${prova}-browser.mjs" || falhou=1
           done
+          if [ "${{ matrix.provas }}" = dizer ]; then
+            TRAINING_BROWSER=webkit node packages/familia/tests/dizer-browser.mjs || falhou=1
+          fi
           exit $falhou
       - uses: actions/upload-artifact@v4
         if: failure()
@@ -105,3 +120,10 @@ jobs:
           path: .cache/familia-mesa/**/largura-*.png
           include-hidden-files: true
           retention-days: 5
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.provas == 'dizer'
+        with:
+          name: dizer
+          path: .cache/familia-mesa/dizer-*/
+          include-hidden-files: true
+          retention-days: 10

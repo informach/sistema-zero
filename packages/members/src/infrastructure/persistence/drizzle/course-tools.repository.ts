@@ -70,7 +70,13 @@ export class CourseToolsRepository implements ToolStore {
         courseId,
       )
       const rows = await tx
-        .select({ id: lessons.id })
+        .select({
+          id: lessons.id,
+          skill: sql<boolean>`${blocks.content}->'collects' @> '["exercitar"]'::jsonb`,
+          readyId: sql<
+            string | null
+          >`case when ${blocks.content}#>>'{activity,type}' = 'platform' then ${blocks.content}#>>'{activity,readyId}' end`,
+        })
         .from(blocks)
         .innerJoin(lessons, eq(lessons.id, blocks.lessonId))
         .where(
@@ -79,10 +85,13 @@ export class CourseToolsRepository implements ToolStore {
             eq(lessons.isPublished, true),
             isNull(lessons.archivedAt),
             eq(blocks.kind, 'interactive'),
-            sql`${blocks.content}->'collects' @> '["exercitar"]'::jsonb`,
           ),
         )
-      return { ...withMap(state, map?.topics), skillLessons: rows.map((row) => row.id) }
+      return {
+        ...withMap(state, map?.topics),
+        skillLessons: rows.filter((row) => row.skill).map((row) => row.id),
+        activityLessons: rows.flatMap(({ id, readyId }) => (readyId ? [{ id, readyId }] : [])),
+      }
     }
     if (!cmd)
       return withLearningStorageRead(this.db, context, this.clock, async (tx, _, budget) => {
