@@ -45,10 +45,22 @@ try {
         const started = performance.now()
         const response = await page.goto(origin + tool, { waitUntil: 'domcontentloaded' })
         console.log(profile, width, 'rota', response?.status(), 'documento ms', Math.round(performance.now() - started))
-        if (!response?.ok() || new URL(page.url()).pathname !== tool) break
+        if (!response?.ok() || new URL(page.url()).pathname !== tool) {
+          console.log(profile, 'página:', new URL(page.url()).pathname === '/login' ? 'login' : 'indisponível')
+          break
+        }
         const heading = page.getByRole('heading', { name: 'Criar um jogo', exact: true })
-        const locked = page.getByText(/esta ferramenta abre|libera esta ferramenta|voltar ao curso/i).first()
-        await heading.or(locked).first().waitFor({ timeout: 12000 })
+        const locked = page.getByRole('heading', { name: /ainda não abriu/i })
+        const missing = page.getByText(/não encontramos esta página|página não encontrada/i).first()
+        if (await locked.isVisible()) {
+          console.log(profile, 'bloqueio por conclusão de aula confirmado')
+          break
+        }
+        if (await missing.isVisible()) {
+          console.log(profile, 'a rota não foi disponibilizada para esta conta')
+          break
+        }
+        await heading.waitFor({ timeout: 12000 })
         if (!(await heading.count()) || !(await page.locator('.gj-main').count())) {
           console.log(profile, 'regra de acesso apresentou a tela fechada')
           break
