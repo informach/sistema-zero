@@ -13,7 +13,7 @@ import {
   Tablet,
   Volume2,
 } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { cursoHref } from '@/lib/familia-routes'
 import { ChildForm, ChildSelector, type Suggestion, useProfiles } from '../profiles'
 import { ToolHeader, ToolPath } from '../tool-header'
@@ -134,6 +134,7 @@ export function Dizer({ slug, course, material, preview, suggestions, lessons }:
       ) : (
         <div
           className="sz-page gj dizer"
+          style={{ '--dz-fala': 'url(/dizer/fala.svg)' } as CSSProperties}
           data-step={step}
           onClickCapture={(e) => {
             if ((e.target as Element).closest('.tool-child')) parar()
