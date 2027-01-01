@@ -235,6 +235,11 @@ async function quadro(p: Page, app: App, onde: string) {
         .filter((v) => v && /^[aeiou123]$/.test(v))
         .join(''),
       cartoes: e.querySelectorAll('.kz-carta').length,
+      ilustracoes: [
+        ...e.querySelectorAll('.kz-ofi-vinheta,.kz-ofi-ilustracao,.kz-ofi-feira,.kz-ofi-grafico'),
+      ]
+        .filter((n) => n.getBoundingClientRect().width > 0 && n.getBoundingClientRect().height > 0)
+        .map((n) => n.getAttribute('class')),
       artes: e.querySelectorAll('img,svg').length,
       fontes: [...document.fonts]
         .filter((f) => f.status === 'loaded' && /nunito|baloo/i.test(f.family))
@@ -283,6 +288,15 @@ async function quadro(p: Page, app: App, onde: string) {
             ),
             quebradas: [...e.querySelectorAll('img')].filter((i) => i.complete && !i.naturalWidth)
               .length,
+            ilustracoes: [
+              ...e.querySelectorAll(
+                '.kz-ofi-vinheta,.kz-ofi-ilustracao,.kz-ofi-feira,.kz-ofi-grafico',
+              ),
+            ]
+              .filter(
+                (n) => n.getBoundingClientRect().width > 0 && n.getBoundingClientRect().height > 0,
+              )
+              .map((n) => n.getAttribute('class')),
             larguraApp: e.getBoundingClientRect().width,
             escala: e.getBoundingClientRect().width / e.offsetWidth,
             botoes: e.querySelectorAll('button.kz-dig-tecla:enabled').length,
@@ -425,6 +439,12 @@ async function conferirAcervo(p: Page, crianca: string, tudo: boolean) {
       if ((await item.getAttribute('aria-pressed')) !== 'true') await item.click()
       const abrir = p.getByRole('link', { name: 'Experimentar como adulto', exact: true }).first()
       await abrir.waitFor({ timeout: 4500 })
+      // Esperar também o texto do guia do responsável de cada atividade.
+      await p
+        .locator('section[aria-labelledby="guia-da-ficha"]')
+        .getByText(/O guia ajuda a acompanhar/)
+        .waitFor({ timeout: 12000 })
+      registrar('guia', { i, j })
       const href = await abrir.getAttribute('href')
       if (!href) throw Error()
       const u = new URL(href, p.url())
@@ -541,6 +561,7 @@ async function catalogo(p: Page) {
     if (/digitacao|oficina-de-ideias|empreendedorismo/i.test(x))
       alvos.set(x, x.includes('digitacao') ? 'digitacao' : 'empreendedorismo')
   const abertos = new Set<string>()
+  const consultadas = new Set<string>()
   for (const path of [...new Set([...alvos.keys(), ...todos])].slice(0, 65)) {
     const app = alvos.get(path)
     if (path.endsWith('-realizador') && app) {
@@ -551,18 +572,16 @@ async function catalogo(p: Page) {
     const modulos = p.locator('main button[aria-expanded="false"]').filter({ hasText: /Módulo/i })
     for (let i = 0; i < 18 && (await modulos.first().isVisible()); i++)
       await modulos.first().click()
-    const matches = await p
-      .locator('main a[href*="/aulas/"]')
-      .evaluateAll((as) =>
-        as.map((a) => ({
-          url: new URL((a as HTMLAnchorElement).href).pathname,
-          tip: /digita[cç][aã]o|teclado/i.test(a.textContent ?? '')
-            ? 'digitacao'
-            : /oficina de ideias|empreendedorismo/i.test(a.textContent ?? '')
-              ? 'empreendedorismo'
-              : '',
-        })),
-      )
+    const matches = await p.locator('main a[href*="/aulas/"]').evaluateAll((as) =>
+      as.map((a) => ({
+        url: new URL((a as HTMLAnchorElement).href).pathname,
+        tip: /digita[cç][aã]o|teclado/i.test(a.textContent ?? '')
+          ? 'digitacao'
+          : /oficina de ideias|empreendedorismo/i.test(a.textContent ?? '')
+            ? 'empreendedorismo'
+            : '',
+      })),
+    )
     registrar('curso do catalogo', {
       status: resp,
       total: matches.length,
@@ -571,9 +590,43 @@ async function catalogo(p: Page) {
     })
     for (const item of matches) {
       const tema = app || (item.tip as App)
-      if (!tema || abertos.has(item.url) || !item.url.startsWith(path + '/aulas/')) continue
-      abertos.add(item.url)
-      await umaAula(p, tema, item.url)
+      if (consultadas.has(item.url) || !item.url.startsWith(path + '/aulas/')) continue
+      consultadas.add(item.url)
+      if (tema) {
+        abertos.add(item.url)
+        await umaAula(p, tema, item.url)
+        continue
+      }
+      // Consultar só aulas que o Family ofereceu na tela. Sem concluir etapas.
+      const rede = p
+        .waitForResponse(
+          (r) =>
+            new URL(r.url()).origin === familia &&
+            new URL(r.url()).pathname.includes('/lessons/') &&
+            r.request().method() === 'GET',
+          { timeout: 8500 },
+        )
+        .catch(() => null)
+      const status = await go(p, item.url)
+      const r = await rede
+      const doc = await r?.json().catch(() => null)
+      const atividades = JSON.stringify(
+        (doc?.blocks ?? []).filter((x: any) => x.kind === 'interactive'),
+      )
+      const alvo = await p.locator('.kz-ofi:visible,.kz-dig:visible').count()
+      const conteudo = /digitacao|oficina.de.ideias|empreendedorismo|rl\.oficina/i.test(atividades)
+      registrar('aula adulta aberta', {
+        status,
+        leitura: r?.status(),
+        blocos: doc?.blocks?.length,
+        alvo,
+        conteudo,
+        player: await p.locator('.sz-lesson-sections').count(),
+      })
+      if (alvo || conteudo) {
+        abertos.add(item.url)
+        await umaAula(p, /digitacao/i.test(atividades) ? 'digitacao' : 'empreendedorismo', item.url)
+      }
     }
   }
   registrar('aulas da conta', { cursosDosApps: alvos.size, aulasDosApps: abertos.size })
@@ -697,6 +750,30 @@ test('Family em staging com a conta fictícia comum', async ({ browser }) => {
     await etapa('aulas', () => catalogo(p))
     for (const [i, crianca] of c.criancas.slice(0, 2).entries())
       await etapa('bibliotecas ' + i, () => conferirAcervo(p, crianca.profileId, true))
+    await etapa('experimentos', async () => {
+      const status = await go(p, '/criar')
+      const links = await p
+        .locator('a[aria-label^="Abrir o experimento"]')
+        .evaluateAll((l) => l.map((a) => (a as HTMLAnchorElement).href))
+      registrar('meus experimentos', { status, total: links.length })
+      for (const link of links) {
+        const u = new URL(link)
+        if (
+          u.origin !== familia ||
+          u.pathname !== '/aprender/bibliotecas/experimentar' ||
+          !c.criancas.some((x) => x.profileId === u.searchParams.get('crianca'))
+        )
+          throw Error()
+        await go(p, link)
+        const app = p.locator('.kz-dig:visible,.kz-ofi:visible').first()
+        await app.waitFor()
+        await quadro(
+          p,
+          (await p.locator('.kz-dig:visible').count()) ? 'digitacao' : 'empreendedorismo',
+          'retomada',
+        )
+      }
+    })
     await p.waitForTimeout(1800)
     registrar('saidas', {
       trocas: await p.evaluate(() => JSON.parse(sessionStorage.getItem('qa-trocas') ?? '[]')),
