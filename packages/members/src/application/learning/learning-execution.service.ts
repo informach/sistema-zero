@@ -699,7 +699,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
   /**
    * C2: the authorization of a write. The badge is admitted explicitly here, after the lesson,
    * the seat and the sequence lock were authorized and before the canonical writer runs, inside
-   * the same short Auth window. A parent lesson also admits a new adult before its first fact.
+   * the same short Auth window. Família admits a new adult before its first fact, including shared courses.
    */
   private async writable(
     request: LearningExecutionRequest,
@@ -711,7 +711,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     if (!isSchoolLearningExecutionRequest(request)) {
       if (
         !scope.privileged &&
-        scope.course.learner === 'parents' &&
+        (scope.course.learner === 'parents' || request.actor.session?.app === 'familia') &&
         scope.context.kind === 'adult_account' &&
         this.deps.parentAdmission
       ) {

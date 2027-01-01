@@ -10,6 +10,7 @@ import { LearnerAccessService } from './application/access-rights/learner-access
 import { WorkAccessResolver } from './application/access-rights/work-access.resolver'
 import { WorkContinuityService } from './application/access-rights/work-continuity.service'
 import { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'
+import { activeKidsCommunityOffer } from './domain/entitlement/community-offer'
 import { LearningIdentityUnavailableError } from './domain/learning/learning-identity.errors'
 import type { AccessIdentityAuthority } from './domain/ports/access-scope.port'
 import type { LearnerStorageAuthority } from './domain/ports/learner-storage-authority.port'
@@ -23,6 +24,7 @@ import { DrizzleAccessRightsOperationsRepository } from './infrastructure/persis
 import { DrizzleWorkOwnership } from './infrastructure/persistence/drizzle/access-work-ownership.repository'
 import type { Database, PgClient } from './infrastructure/persistence/drizzle/db'
 import { observeAuditWait } from './infrastructure/persistence/drizzle/decision-audit-wait'
+import { readActiveEntitlements } from './infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleLegacyEntitlementMigrationRepository } from './infrastructure/persistence/drizzle/legacy-entitlement-migration.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 
@@ -114,6 +116,13 @@ export function createAccessRights(input: {
     logger,
   })
   const guardianCoverage = new GuardianCoverageService({
+    async communityOffer(accountId, now) {
+      const active = await readActiveEntitlements(db, accountId, now)
+      return activeKidsCommunityOffer(
+        active.map((row) => row.toSnapshot()),
+        now,
+      )
+    },
     guardian,
     rights,
     operations,
