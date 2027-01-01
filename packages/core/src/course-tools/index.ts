@@ -235,6 +235,12 @@ export const readyActivities: readonly ReadyActivity[] = [
     collects: [],
   },
   {
+    id: 'atelie-de-ideias',
+    title: 'Ateliê de ideias',
+    description: 'Três pedidos, um desenho e uma ideia pra testar em casa.',
+    collects: [],
+  },
+  {
     id: 'esconderijo-do-filhote',
     title: 'O esconderijo do filhote',
     description: 'Montar, testar e ajustar um jogo com dois caminhos.',
@@ -397,6 +403,19 @@ export const gameSchema = z
 export type Game = z.infer<typeof gameSchema>
 const id = z.uuid()
 const data = answersSchema.partial()
+const takeawaySchema = z.strictObject({
+  lessonId: id,
+  topic: topicSchema.nullable(),
+  use: z.number().int().min(0).max(4),
+  workshop: z.boolean(),
+  variant: z.number().int().min(0).max(1),
+  partner: z.number().int().min(0).max(3),
+})
+export type Takeaway = z.infer<typeof takeawaySchema>
+export type ActivityIdeas = Pick<
+  import('./plan').Catalog,
+  'topics' | 'help' | 'alternatives' | 'ready'
+>
 export const toolCommandSchema = z.discriminatedUnion('action', [
   z.strictObject({
     action: z.literal('add'),
@@ -406,6 +425,13 @@ export const toolCommandSchema = z.discriminatedUnion('action', [
     action: z.literal('edit'),
     child: id,
     data: answersSchema.pick({ nome: true, idade: true }),
+  }),
+  z.strictObject({ action: z.literal('ideas') }),
+  z.strictObject({
+    action: z.literal('takeaway'),
+    child: id,
+    idea: takeawaySchema,
+    operation: z.enum(['agree', 'cancel', 'reply']),
   }),
   z.strictObject({ action: z.literal('select'), child: id }),
   z.strictObject({ action: z.literal('remove'), child: id }),
@@ -441,9 +467,11 @@ export interface Child {
   source: Partial<
     Record<Info, { at: string; lessonId?: string; blockId?: string; origin: 'activity' | 'tool' }>
   >
+  takeaway?: Takeaway
   games: SavedGame[]
 }
 export interface ToolState {
+  ideas?: ActivityIdeas
   children: Child[]
   active?: string
   legacy?: number[]
@@ -461,6 +489,7 @@ export function applyToolCommand(
   at: string,
   invalid: () => never,
 ): ToolState {
+  if (cmd.action === 'ideas') return state
   if (cmd.action === 'add') {
     if (state.children.length >= 30) invalid()
     const id = crypto.randomUUID()
@@ -483,6 +512,16 @@ export function applyToolCommand(
   }
   const child = state.children.find((x) => x.id === cmd.child)
   if (!child) invalid()
+  if (cmd.action === 'takeaway') {
+    const previous = child.takeaway
+    if (cmd.operation === 'agree') child.takeaway = cmd.idea
+    else if (
+      previous &&
+      Object.entries(cmd.idea).every(([key, v]) => Reflect.get(previous, key) === v)
+    )
+      delete child.takeaway
+    return state
+  }
   if (cmd.action === 'remove') {
     if ((state.mapOwner === undefined ? state.children[0]?.id : state.mapOwner) === child.id)
       state.mapOwner = null

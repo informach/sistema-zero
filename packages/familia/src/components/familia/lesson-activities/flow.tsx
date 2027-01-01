@@ -1,5 +1,6 @@
 import { Check, Eye, Gamepad2, MessageCircle, RotateCcw, Search, Users } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
+import { FamilyContext, Home, LastIdea } from './home'
 import { lessons } from './language'
 import { Bar, Frame, Next, Options, type Profile, type Props, Reveal, Say } from './shared'
 import './flow.css'
@@ -30,7 +31,12 @@ export function activityPage(
       }
       goal={item.goal}
     >
-      {render}
+      {(profile) => (
+        <FamilyContext.Provider value={{ profile, index }}>
+          <LastIdea key={profile.child?.id} profile={profile} activity={activity} />
+          {render(profile)}
+        </FamilyContext.Provider>
+      )}
     </Frame>
   )
 }
@@ -83,16 +89,20 @@ export function Steps({
 }
 export function Again({ activity }: { activity: Props }) {
   return (
-    <button
-      type="button"
-      className="fa-link"
-      onClick={(e) => {
-        e.currentTarget.closest('.fa-lesson')?.scrollIntoView({ block: 'start' })
-        activity.onChange({})
-      }}
-    >
-      <RotateCcw size={18} /> Fazer de novo
-    </button>
+    <>
+      {' '}
+      <Home activity={activity} />
+      <button
+        type="button"
+        className="fa-link"
+        onClick={(e) => {
+          e.currentTarget.closest('.fa-lesson')?.scrollIntoView({ block: 'start' })
+          activity.onChange({})
+        }}
+      >
+        <RotateCcw size={18} /> Fazer de novo
+      </button>
+    </>
   )
 }
 function MethodIcon({ kind }: { kind: number }) {

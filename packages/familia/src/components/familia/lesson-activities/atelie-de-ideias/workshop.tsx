@@ -49,7 +49,7 @@ export function Requests({ activity }: { activity: Props }) {
   )
 }
 export function ReviewDrawing({ activity, next }: { activity: Props; next: string }) {
-  const { answers, update, go } = flow(activity)
+  const { answers, update } = flow(activity)
   const pick = Number(answers.response)
   const result = responses[pick]
   return (
@@ -87,7 +87,17 @@ export function ReviewDrawing({ activity, next }: { activity: Props; next: strin
             <p>{result.line}</p>
             <Bar parts={result.parts} />
           </div>
-          <Next label={next} go={() => go(2)} />
+          <Next
+            label={next}
+            go={() =>
+              activity.onChange({
+                ...answers,
+                step: 2,
+                partner: answers.partner ?? 0,
+                completed: true,
+              })
+            }
+          />
         </Reveal>
       )}
     </>

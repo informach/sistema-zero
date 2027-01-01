@@ -1,4 +1,4 @@
-import { activityPage, flow, Steps } from '../flow'
+import { Again, activityPage, flow, Steps } from '../flow'
 import type { Props } from '../shared'
 import { Requests, ReviewDrawing } from './workshop'
 export default function Workshop(activity: Props) {
@@ -11,7 +11,7 @@ export default function Workshop(activity: Props) {
       ) : step === 1 ? (
         <ReviewDrawing activity={activity} next="O seu pedido" />
       ) : (
-        <p>O seu pedido espera o Plano Telas Aliadas.</p>
+        <Again activity={activity} />
       )}
     </>
   ))

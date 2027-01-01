@@ -28,14 +28,6 @@ import { FamilyActivities } from '../../src/components/familia/lesson-activities
 import { lessons } from '../../src/components/familia/lesson-activities/language'
 import { aulaDeExemplo } from './aprender-cursos-exemplo'
 
-// Só neste processo de demonstração. O Ateliê ainda não está disponível na autoria.
-const workshop = {
-  id: 'atelie-de-ideias',
-  title: 'Ateliê de ideias',
-  description: 'Três pedidos',
-  collects: [],
-}
-Object.assign(readyActivities, { [readyActivities.length]: workshop })
 const titles = [
   'A tela é mesmo a vilã?',
   'O que meu filho precisa desenvolver?',
@@ -55,7 +47,7 @@ function Fixture() {
   const n = Number(query.get('lesson'))
   const ready =
     n === 9
-      ? workshop
+      ? readyActivities.find((a) => a.id === 'atelie-de-ideias')
       : n === 10
         ? readyActivities.find((a) => a.id === 'esconderijo-do-filhote')
         : readyActivities[n - 2]

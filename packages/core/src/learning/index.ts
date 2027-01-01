@@ -523,6 +523,8 @@ export function platformCompleted(id: string, answers: LearningAnswers) {
       return [0, 1, 2].every((i) => valid('pick' + i))
     case 'uma-rodada-do-seu-lado':
       return valid('look') && valid('reply') && valid('genre', 6)
+    case 'atelie-de-ideias':
+      return valid('request') && valid('response') && valid('partner', 4)
     case 'esconderijo-do-filhote': {
       const paths = answers.paths
       return (

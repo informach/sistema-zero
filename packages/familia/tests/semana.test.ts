@@ -173,7 +173,9 @@ test('cada fala tem reação, linha e barra com uma participação de cada lado'
 
 test('a arte de cada cena funciona em img sem referências externas', () => {
   const dir = new URL('../public/atividades/', import.meta.url)
-  for (const file of readdirSync(dir).filter((file) => file.endsWith('.svg'))) {
+  for (const file of readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((file) =>
+    file.endsWith('.svg'),
+  )) {
     const svg = readFileSync(new URL(file, dir), 'utf8')
     for (const match of svg.matchAll(/\bhref\s*=\s*["']([^"']*)["']/gi)) {
       expect(file + ':' + match[1]).toContain(':#')
@@ -215,4 +217,43 @@ test('os 216 jogos têm dois caminhos diferentes e só terminam com a seta', () 
           }
     }
   expect(count).toBe(216)
+})
+
+import { ideaList, describe as renderIdea } from '../src/components/familia/lesson-activities/ideas'
+import preview from '../src/components/familia/lesson-activities/preview-ideas.json'
+
+test('aula 8 e as ideias do plano respeitam assunto, idade e linguagem', () => {
+  const items = ideaList([6, 0, 51], 2, false, 'lesson', 0)
+  expect(items.map((i) => i.use)).toEqual([2, 0, 1, 3, 4, 2, 0, 1, 3, 4, 2, 0, 1, 3, 4])
+  expect(new Set(items.map((i) => i.topic + '-' + i.use)).size).toBe(15)
+  const guest = ideaList([], 4, true, 'lesson', 2)
+  expect(guest.length).toBe(2)
+  for (const choice of guest) {
+    const young = renderIdea(preview, choice, true, 5)
+    const teen = renderIdea(preview, choice, true, 13)
+    expect(young.phrase).not.toContain('{quando}')
+    expect(young.after).toContain('Mostra pra uma amiga')
+    expect(teen.after).toContain('Manda pra uma amiga')
+  }
+  const answers = { completed: true, request: 2, response: 1 }
+  expect(platformCompleted('atelie-de-ideias', answers)).toBe(false)
+  expect(platformCompleted('atelie-de-ideias', { ...answers, partner: 0 })).toBe(true)
+})
+test('o combinado é por filho e uma resposta antiga não apaga o último', () => {
+  const state: ToolState = {
+    children: ['a', 'b'].map((id) => ({ id, games: [], source: {}, answers: {} })),
+  }
+  const [first, next] = ideaList([6], 1, false, 'aula', 0)
+  if (!first || !next) throw Error()
+  const send = (operation: 'agree' | 'reply', idea: typeof first) =>
+    applyToolCommand(state, { action: 'takeaway', operation, child: 'a', idea }, 'hoje', () => {
+      throw Error()
+    })
+  send('agree', first)
+  send('agree', next)
+  send('reply', first)
+  expect(state.children[0]?.takeaway).toEqual(next)
+  expect(state.children[1]?.takeaway).toBeUndefined()
+  send('reply', next)
+  expect(state.children[0]?.takeaway).toBeUndefined()
 })

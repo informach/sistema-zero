@@ -1,10 +1,20 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 import { medirLargura } from './fixtures/larguras.mjs'
 
 const browser = process.env.ENGINE || 'chromium'
 const id = '66666666-aaaa-4666-8666-666666666666'
+const readPlan = (file) =>
+  JSON.parse(
+    readFileSync(
+      new URL('../../members/src/domain/learning/plan-data/' + file + '.json', import.meta.url),
+      'utf8',
+    ),
+  )
+const topics = [6, 0, 51]
+const general = readPlan('geral')
 let daughter = false,
   guest = false
 await runFamiliaComponentBrowser(
@@ -46,15 +56,31 @@ await runFamiliaComponentBrowser(
         return send({ count: 0, items: [] })
       if (!_url.pathname.endsWith('/tools'))
         return req.method === 'GET' ? send({ error: { code: 'NOT_FOUND' } }, 404) : send({})
-      if (guest) return send({ children: [], active: null })
+      let command
       let participar
       if (req.method === 'PUT') {
         let body = ''
         for await (const chunk of req) body += chunk
-        participar = JSON.parse(body).data.participar
+        command = JSON.parse(body)
+        participar = command.data?.participar
         if (participar) assert.equal(participar, 'corrido')
       }
+      const who = daughter ? 'ela' : 'ele'
+      const { help, alternatives, ready } = general['8'][who]
+      const ideas =
+        command?.action === 'ideas'
+          ? {
+              help,
+              alternatives,
+              ready,
+              topics: Object.fromEntries(
+                (guest ? [] : topics).map((t) => [t, readPlan(t)['8'][who]]),
+              ),
+            }
+          : undefined
+      if (guest) return send({ ideas, children: [], active: null })
       return send({
+        ideas,
         active: id,
         children: [
           {
@@ -62,6 +88,7 @@ await runFamiliaComponentBrowser(
             answers: {
               nome: { first: daughter ? 'Lara' : 'Theo', pronoun: daughter ? 'ela' : 'ele' },
               idade: 8,
+              assunto: topics,
               participar,
             },
             source: {},
@@ -176,6 +203,7 @@ await runFamiliaComponentBrowser(
             await photo('passo-' + n + '-' + i)
             await click('.fa-next')
           }
+          await page.locator('[data-idea]').waitFor()
           await photo('passo-' + n + '-fim')
         }
         if (n === 6) {
@@ -185,6 +213,7 @@ await runFamiliaComponentBrowser(
           await photo('passo-cesta')
           await click('.fa-next')
           await click('.fa-chip', 4)
+          await page.locator('[data-idea]').waitFor()
           await photo('passo-jogo')
           await page.goto(origin + '/?lesson=6&open')
           await click('.fa-options button')
@@ -193,6 +222,7 @@ await runFamiliaComponentBrowser(
           await click('.fa-next')
           await click('.fa-chip', 0)
           await page.getByText('Abrir o Criar um jogo').waitFor()
+          await page.locator('[data-idea]').waitFor()
           await photo('passo-jogo-aberto')
         }
         if (n === 8) {
@@ -202,6 +232,7 @@ await runFamiliaComponentBrowser(
             await click('.fa-next')
           }
           await click('.fa-options button', 1)
+          await page.locator('[data-idea]').waitFor()
           await photo('passo-pista')
         }
         if (n === 9) {
@@ -212,6 +243,23 @@ await runFamiliaComponentBrowser(
             await click('.fa-options button', i)
             await photo('passo-aviao-' + i)
           }
+          await click('.fa-next')
+          const phrase = page.locator('[data-idea]')
+          await phrase.waitFor()
+          const prior = await phrase.innerText()
+          await click('.fa-subject', 1)
+          assert.notEqual(await phrase.innerText(), prior)
+          await photo('passo-pedido')
+          const selected = await phrase.innerText()
+          await click('.fa-partner', 3)
+          assert.equal(await phrase.innerText(), selected)
+          await page.getByText(/Deixa eu olhar sem/).waitFor()
+          await photo('passo-voce')
+          await page.getByRole('button', { name: 'Vou tentar', exact: true }).click()
+          await page.getByText(/Combinado. A gente pergunta/).waitFor()
+          await page.getByRole('button', { name: 'Outra ideia', exact: true }).click()
+          await page.getByRole('button', { name: 'Vou tentar', exact: true }).waitFor()
+          assert.notEqual(await phrase.innerText(), selected)
         }
         if (n === 10) {
           const complete = page.getByRole('button', { name: 'Concluir aula', exact: true }).last()
@@ -241,6 +289,7 @@ await runFamiliaComponentBrowser(
             .waitFor({ timeout: 12000 })
           assert.equal(passed, true)
           assert.equal(await complete.isEnabled(), true)
+          await page.locator('[data-idea]').waitFor()
           await photo('passo-concluir')
           await click('.fa-next')
           const game = page.getByRole('dialog')

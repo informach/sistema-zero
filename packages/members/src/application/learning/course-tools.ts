@@ -1,5 +1,6 @@
 import {
   applyToolCommand,
+  currentChild,
   gameTool,
   type Info,
   planTool,
@@ -14,6 +15,7 @@ import { ValidationError } from '@sistemazero/core/errors'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { CourseNotFoundError, LessonLockedError } from '../../domain/course/course.errors'
+import { planCatalog } from '../../domain/learning/plan-catalog'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type {
   LearningCourseAuthorization,
@@ -132,6 +134,18 @@ export class CourseToolService {
       const result = await this.store.plan(context, course.id, cmd, staff)
       access.assertCurrent()
       return result
+    }
+    if (cmd?.action === 'ideas') {
+      const state = await this.store.access(context, course.id, undefined, staff)
+      access.assertCurrent()
+      const child = currentChild(state)
+      const ids = child?.answers.assunto ?? state.legacy ?? []
+      const { topics, help, alternatives, ready } = planCatalog(
+        ids,
+        child?.answers.idade ?? 8,
+        child?.answers.nome?.pronoun ?? 'ele',
+      )
+      return { ...state, ideas: { topics, help, alternatives, ready } }
     }
     const state = await this.store.access(context, course.id, cmd, staff)
     access.assertCurrent()

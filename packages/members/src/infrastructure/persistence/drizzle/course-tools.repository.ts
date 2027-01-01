@@ -19,6 +19,7 @@ import {
   adultCoursePlans,
   activeLessonBlocks as blocks,
   lessons,
+  modules,
   adultCourseTools as tools,
 } from './schema'
 export class CourseToolsRepository implements ToolStore {
@@ -79,6 +80,8 @@ export class CourseToolsRepository implements ToolStore {
         })
         .from(blocks)
         .innerJoin(lessons, eq(lessons.id, blocks.lessonId))
+        .innerJoin(modules, eq(modules.id, lessons.moduleId))
+        .orderBy(modules.sortOrder, lessons.sortOrder, lessons.id)
         .where(
           and(
             eq(lessons.courseId, courseId),
