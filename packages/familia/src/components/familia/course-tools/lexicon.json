@@ -1008,5 +1008,45 @@
     "name": "a lata de tinta",
     "clues": ["lata", "tinta", "pincel", "pintar", "cor"],
     "traits": []
+  },
+  "aviaopapel": {
+    "name": "o avião de papel",
+    "clues": ["papel", "dobra", "asa", "voo", "papel dobrado"],
+    "traits": []
+  },
+  "cestinha": {
+    "name": "a cesta",
+    "clues": ["alça", "palha", "piquenique", "trama", "carregar"],
+    "traits": []
+  },
+  "correio": {
+    "name": "a caixa de correio",
+    "clues": ["carta", "envelope", "entrega", "endereço", "bandeira"],
+    "traits": []
+  },
+  "estante": {
+    "name": "a estante",
+    "clues": ["prateleira", "livros", "tábua", "guardar", "organizar"],
+    "traits": []
+  },
+  "recicla": {
+    "name": "a lixeira de reciclar",
+    "clues": ["lixo", "separar", "reciclar", "setas", "reutilizar"],
+    "traits": []
+  },
+  "cartola": {
+    "name": "a cartola",
+    "clues": ["mágico", "chapéu", "truque", "fita", "coelho"],
+    "traits": []
+  },
+  "mesa": {
+    "name": "a mesa",
+    "clues": ["tampo", "pernas", "jantar", "móvel", "apoiar"],
+    "traits": []
+  },
+  "tenda": {
+    "name": "a barraca de acampar",
+    "clues": ["acampamento", "camping", "lona", "acampar", "estacas"],
+    "traits": []
   }
 }

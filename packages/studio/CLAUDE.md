@@ -1627,7 +1627,7 @@ liga a extensão; a equipe vê tudo). Repasse do que falta nas bibliotecas:
   leitura quando há travas, lacunas ou cartões; editar código não pode apagar essas marcas.
   O montador só escreve em campos marcados/elegíveis de um workspace editável.
 - **Arte oficial e prova remota:** `scripts/gen-training-art.ts --check` confere o Zappy empacotado
-  em `art.generated.json` contra a origem canônica. Workflow `studio-training-game.yml` executa
+  em `art.generated.json` e `visual/celebration.generated.json` contra a origem canônica. A paleta usa a primeira imagem. Carregue a segunda apenas com o jogo para preservar o tamanho de abertura do editor. O workflow `studio-training-game.yml` executa
   `scripts/qa/training-game-browser.ts` nos três motores. Nenhuma suíte/build pesado local.
   Relatório: `docs/qa/2026-12-04-jogo-de-treino.md`; não confundir as 16 peças atuais com todas as
   representações da proposta, nem o motor com a conclusão das integrações P1-10/P1-11.
@@ -7478,4 +7478,12 @@ Blockly fica na plataforma e pede só o visual por esta entrada.
 
 ## Ferramentas de curso na Família
 
-A extensão training-game mantém o conjunto essencial de 16 blocos. As opções extras ficam no catálogo, paleta e exemplos. Para atualizar o motor isolado da Família, rode bun --no-env-file run --cwd packages/studio gen:family-training na raiz. Verifique check:family-training e __tests__/familia.test.js. Conserve a leitura das partidas anteriores ao evoluir a definição. Nenhum projeto comum deve receber arte ou mudanças de regra da Família.
+A extensão training-game mantém o conjunto essencial de 16 blocos. As opções extras ficam no catálogo, paleta e exemplos. Para atualizar o motor isolado da Família, rode bun --no-env-file run --cwd packages/studio gen:family-training na raiz. Verifique check:family-training e __tests__/familia.test.js. Conserve a leitura das partidas anteriores ao evoluir a definição. Referência antes da troca em 31/12 (Actions 53021348642): 103075 bytes, 42432 gzip, primeira tela entre 28 e 49 ms e toque em 9 ms com CPU 4x mais lenta. A arte e os nomes vêm de training-game, inclusive nos projetos anteriores. Edite a fonte na extensão, rode gen:training-visual e gen:family-training. O gerador sincroniza desenhos, cenas e dicionário para o documento isolado. Apenas as regras dos 18 jogos e os perfis pertencem à Família.
+
+### Como manter o visual do Jogo de Treino
+
+A fonte fica em `src/official-extensions/training-game`. Em `visual`, `frame.ts` mantém cenário, personagem e fala entre rodadas. `stage.ts` posiciona o balão com o bico atrás das letras. O tabuleiro e os controles vêm das mecânicas. Aplique o espaço inquebrável só na exibição de quantias. O texto do projeto e a leitura em voz alta mantêm o original. Use `coinLabel` na bandeja e nas peças. Na feira, confira se o preço só aparece quando é dado ou quando se acerta.
+
+Para acrescentar uma cena, implemente a função em `CENARIO` e os dados de `LUGAR` em `visual/illustrations.mjs` e confira a chave no catálogo. Para uma peça, associe o mesmo identificador à arte em `drawings.json` e ao nome em `lexicon.json`. Os desenhos comuns estão em `visual/common.json`. Acrescente sinônimos em `visual/names.ts` e teste palavras inteiras, plural, cor e precedência dos desenhos do projeto. Rode `gen:training-visual` e depois `gen:family-training` no pacote studio.
+
+A prova visual do Actions 53072675991 mediu 376555 bytes e 131576 com gzip. Com limitação de CPU de 4×, a primeira tela levou de 32,6 a 46,6 ms e o toque levou 86,2 ms. A prova compara pixels com e sem bico e verifica preços, centavos, prateleiras e as distâncias entre fala e personagem.
