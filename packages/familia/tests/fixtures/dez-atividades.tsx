@@ -28,6 +28,18 @@ import { FamilyActivities } from '../../src/components/familia/lesson-activities
 import { lessons } from '../../src/components/familia/lesson-activities/language'
 import { aulaDeExemplo } from './aprender-cursos-exemplo'
 
+const titles = [
+  'A tela é mesmo a vilã?',
+  'O que meu filho precisa desenvolver?',
+  'Como ajudar meu filho a desenvolver essas habilidades?',
+  'Quando ele diz “vem ver esse vídeo”',
+  'Quando ele quer jogar',
+  'Quando a conversa acontece pela tela',
+  'Como descobrir se a resposta faz sentido?',
+  'Uma ideia que é dele',
+  'Quando ele cria o próprio jogo',
+  'E na minha casa, por onde eu começo?',
+]
 function Fixture() {
   const memory = location.search.includes('memory')
   const [answers, onChange] = useState<LearningAnswers>({})
@@ -37,12 +49,27 @@ function Fixture() {
   const item = lessons[n]
   if (ready && item) {
     const { course, lesson } = aulaDeExemplo()
+    const position = Math.max(2, n - 1)
+    const module = course.modules[0]
+    if (!module) throw Error('Curso sem aulas')
+    module.lessons = titles.map((title, i) => ({
+      title,
+      id: i + 1 === position ? lesson.id : 'demo-' + i,
+      slug: 'aula-' + (i + 1),
+      sortOrder: i,
+      completed: i + 1 < position,
+      locked: false,
+      estimatedMinutes: null,
+    }))
+    course.progress.totalLessons = titles.length
+    course.progress.completedLessons = position - 1
+    course.progress.percent = (position - 1) * 10
     const parts = lesson.sections?.slice(0, 3)
     const last = parts?.[2]
     if (!last || !lesson.sectionProgress) throw Error('Parte da atividade ausente')
     const model: typeof lesson = {
       ...lesson,
-      title: item.title,
+      title: titles[position - 1] ?? item.title,
       sections: parts,
       sectionProgress: {
         ...lesson.sectionProgress,

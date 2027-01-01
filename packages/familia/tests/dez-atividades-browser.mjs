@@ -10,6 +10,7 @@ let daughter = false,
 await runFamiliaComponentBrowser(
   {
     browser,
+    css: 'generated',
     entry: 'tests/fixtures/dez-atividades.tsx',
     cache: 'familia-mesa',
     artifacts: 'atividades-' + browser,
@@ -82,6 +83,10 @@ await runFamiliaComponentBrowser(
         if ([360, 768, 1440].includes(width))
           await page.screenshot({
             path: join(artifacts, name + '-' + width + '.png'),
+            // Só na foto longa: ancorar as barras ao início e ao fim do documento.
+            // O primeiro quadro e a medição de largura mantêm o comportamento real de rolagem.
+            style:
+              '#root{position:relative}.kids-menu.sticky{position:relative!important}nav[aria-label="Principal"].fixed,#kids-lesson-outline{position:absolute!important}',
             fullPage: true,
           })
         const clipped = await page.evaluate(() =>
