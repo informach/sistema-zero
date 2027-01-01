@@ -6,7 +6,10 @@ import {
 } from '../../domain/activity-library/errors'
 import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
 import type { DrizzleActivityAttemptRepository } from '../../infrastructure/persistence/drizzle/activity-attempts.repository'
-import type { DrizzleActivityLibraryRepository } from '../../infrastructure/persistence/drizzle/activity-library.repository'
+import type {
+  DrizzleActivityLibraryRepository,
+  PinnedActivityRevision,
+} from '../../infrastructure/persistence/drizzle/activity-library.repository'
 import {
   type GuardianCoverageSource,
   guardianLibraryCovered,
@@ -71,6 +74,10 @@ export class GuardianActivityAccess {
     variantId: string | null,
   ) {
     const pinned = await this.pinned(current, profileId, revisionId)
+    return this.requireCurrentHomeRevision(pinned, variantId)
+  }
+
+  requireCurrentHomeRevision(pinned: PinnedActivityRevision | null, variantId: string | null) {
     if (!pinned) throw new ActivityAccessDeniedError()
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
     if (!pinned.revision.current || pinned.revision.withdrawal) throw attemptErrors.notCurrent()

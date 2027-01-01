@@ -349,6 +349,34 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       }
     })
 
+    test('primeira gravação cabe na janela original mesmo com latência por comando SQL', async () => {
+      const { kid, parent } = await family()
+      const command = { operationId: randomUUID(), revisionId: revisionId() }
+      const options = h.database.connection.sql.options
+      const previous = options.debug
+      const started = h.now()
+      // A prova dura 1 s. Contar inclusive as viagens para instalar os timeouts.
+      try {
+        options.debug = () => h.setNow(new Date(h.now().getTime() + 12))
+        const first = await open(parent, kid, command)
+        expect(first.status).toBe(200)
+        const demo = GuardianActivityDemoSchema.parse(first.body)
+        expect(h.now().getTime() - started.getTime()).toBeGreaterThan(0)
+        expect(h.now().getTime() - started.getTime()).toBeLessThan(1000)
+        options.debug = previous
+        const read = await h.call(
+          h.parentHeaders(parent),
+          'GET',
+          demoPath(kid, `?resume=${revisionId()}`),
+        )
+        expect(read.body).toEqual({ demo })
+        expect((await open(parent, kid, command)).body).toEqual(demo)
+      } finally {
+        options.debug = previous
+        h.setNow(started)
+      }
+    })
+
     test('reabertura com latência SQL cabe na autorização original e preserva o recibo', async () => {
       const { kid, parent } = await family()
       const first = await open(parent, kid, { operationId: randomUUID(), revisionId: revisionId() })
