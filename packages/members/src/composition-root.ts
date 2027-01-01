@@ -1246,7 +1246,10 @@ export async function createApplication(env: Env): Promise<Application> {
       : undefined
   const guardianProgress = new GetGuardianCourseProgressService({
     authority: guardianAuthority,
-    reader: new DrizzleGuardianCourseProgressReader(db, clock),
+    reader: new DrizzleGuardianCourseProgressReader(db, clock, {
+      access: profileScopedAccess,
+      entitlements,
+    }),
     clock,
   })
   // O que a criança conta na aula (11/12/2026): a aula grava e lê; o responsável lê os recentes.
