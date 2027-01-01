@@ -1,0 +1,38 @@
+name: Pátio do Sol • configurar somente o próximo deploy de staging
+on:
+  push:
+    branches: ['qa/arquipelago-patio-v4']
+    paths: ['.github/workflows/patio-qa.yml']
+permissions:
+  contents: read
+jobs:
+  patio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/qa
+      - name: Validar as contas de teste
+        env:
+          SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
+        run: node scripts/qa/aceite-staging-contas.mjs "$RUNNER_TEMP/patio.json"
+      - name: Aplicar a lista de QA sem disparar publicação
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs'
+          const {admin,adminPerfil,familia,criancas}=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/patio.json'))
+          const ids=[adminPerfil.profileId,criancas[0].profileId]
+          if(![admin,familia].every(c=>c.email.endsWith('@teste.invalid'))||!ids.every(id=>/^[0-9a-f-]{36}$/i.test(id))) throw Error('Conta fora de QA')
+          const input={...{"projectId":"415d5a1c-5f75-432c-8445-b395d0977ce3","environmentId":"f634cff6-aafb-4804-8b69-172fad4e946e","serviceId":"ee19a264-7708-471a-adf9-c9db1cfdb9a2"}, name:'ARQUIPELAGO_PATIO_PERFIS',value:ids.join(','),skipDeploys:true}
+          const query='mutation($input:VariableUpsertInput!){variableUpsert(input:$input)}'
+          const resposta=await fetch('https://backboard.railway.com/graphql/v2',{method:'POST',headers:{authorization:'Bearer '+process.env.RAILWAY_TOKEN,'content-type':'application/json'},body:JSON.stringify({query,variables:{input}})})
+          const retorno=await resposta.json()
+          if(!retorno.data?.variableUpsert) throw Error('Falha ao preparar staging. HTTP '+resposta.status)
+          console.log('Lista de dois perfis sintéticos preparada para o próximo deploy de staging.')
+          JS
+      - if: always()
+        run: node -e 'require("fs").rmSync(process.env.RUNNER_TEMP+"/patio.json",{force:true})'
