@@ -1,4 +1,5 @@
 'use client'
+import type { ToolGate } from '@sistemazero/core/course-tools'
 import {
   type PlatformActivityProps,
   type PlatformActivityScreens,
@@ -6,7 +7,7 @@ import {
 } from '@sistemazero/member-shell/components/platform-activity'
 import { Component, type ComponentType, lazy, type ReactNode, Suspense, useState } from 'react'
 import type { Suggestion } from '../course-tools/profiles'
-import { ChildSuggestions } from './suggestions'
+import { ChildSuggestions, GameGate } from './suggestions'
 
 class Boundary extends Component<{ children: ReactNode; retry: () => void }> {
   state = { failed: false }
@@ -49,18 +50,27 @@ function screen(load: () => Promise<{ default: ComponentType<PlatformActivityPro
 }
 const screens: PlatformActivityScreens = {
   'tres-jeitos-de-ajudar': screen(() => import('./tres-jeitos-de-ajudar')),
+  'o-que-treinar': screen(() => import('./o-que-treinar')),
+  'assiste-comigo': screen(() => import('./assiste-comigo')),
+  'uma-rodada-do-seu-lado': screen(() => import('./uma-rodada-do-seu-lado')),
+  'quem-ta-do-outro-lado': screen(() => import('./quem-ta-do-outro-lado')),
+  'da-pra-concluir-isso': screen(() => import('./da-pra-concluir-isso')),
   'o-que-entrou-em-acao': screen(() => import('./o-que-entrou-em-acao')),
 }
 export function FamilyActivities({
   children,
   suggestions = [],
+  gate,
 }: {
   children: ReactNode
+  gate?: ToolGate
   suggestions?: Suggestion[]
 }) {
   return (
     <ChildSuggestions.Provider value={suggestions}>
-      <PlatformScreens.Provider value={screens}>{children}</PlatformScreens.Provider>
+      <GameGate.Provider value={gate}>
+        <PlatformScreens.Provider value={screens}>{children}</PlatformScreens.Provider>
+      </GameGate.Provider>
     </ChildSuggestions.Provider>
   )
 }

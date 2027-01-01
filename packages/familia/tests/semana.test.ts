@@ -48,7 +48,7 @@ test('os três ritmos ficam só na ficha escolhida e o servidor recusa outro fil
   const invalid = (): never => {
     throw Error('inexistente')
   }
-  for (const participar of ['tempo', 'corrido', 'parar']) {
+  for (const participar of ['tempo', 'corrido', 'parar'] as const) {
     const cmd = toolCommandSchema.parse({
       action: 'activity',
       lessonId: id,
@@ -64,5 +64,62 @@ test('os três ritmos ficam só na ficha escolhida e o servidor recusa outro fil
     ])
     if (cmd.action === 'activity')
       expect(() => applyToolCommand(state, { ...cmd, child: 'fora' }, 'agora', invalid)).toThrow()
+  }
+})
+
+import { feminine, lessons } from '../src/components/familia/lesson-activities/language'
+
+test('Pra quê acompanha a filha em todas as atividades', () => {
+  expect(lessons).toHaveLength(12)
+  for (const { goal } of lessons) {
+    const text = feminine(goal)
+    expect(text).not.toMatch(/\b(do|no|pro|o) sua filha|seu filho|\bele\b/)
+    if (goal.includes('seu filho')) expect(text).toContain('sua filha')
+  }
+  expect(feminine('do seu filho, no seu filho, pro seu filho, o seu filho')).toBe(
+    'da sua filha, na sua filha, pra sua filha, a sua filha',
+  )
+})
+
+import { moments } from '../src/components/familia/lesson-activities/assiste-comigo/content'
+import { sources } from '../src/components/familia/lesson-activities/da-pra-concluir-isso/content'
+import { scenes } from '../src/components/familia/lesson-activities/o-que-entrou-em-acao/content'
+import { situations } from '../src/components/familia/lesson-activities/o-que-treinar/content'
+import { conversations } from '../src/components/familia/lesson-activities/quem-ta-do-outro-lado/content'
+import {
+  genres,
+  observations,
+  phrases,
+} from '../src/components/familia/lesson-activities/uma-rodada-do-seu-lado/content'
+
+test('as escolhas da tela coincidem com o que valida cada atividade', () => {
+  expect(scenes.map((x) => x.options.length)).toEqual([4, 4, 4, 4, 4, 4])
+  expect(situations.length).toBe(10)
+  expect([genres.length, observations.length, phrases.length]).toEqual([6, 3, 3])
+  for (const rows of [moments, conversations, sources])
+    expect(rows.map((s) => s.length)).toEqual([3, 3, 3])
+  const valid: Record<string, LearningAnswers> = {
+    'o-que-entrou-em-acao': { scene0: 3, scene1: 0, scene2: 1, scene3: 2, scene4: 3, scene5: 2 },
+    'o-que-treinar': { selection: ['8', '9'] },
+    'assiste-comigo': { pick0: 2, pick1: 1, pick2: 0 },
+    'uma-rodada-do-seu-lado': { look: 1, reply: 0, genre: 5 },
+    'quem-ta-do-outro-lado': { pick0: 1, pick1: 1, pick2: 1 },
+    'da-pra-concluir-isso': {
+      q00: 0,
+      q01: 0,
+      q02: 0,
+      q10: 0,
+      q11: 0,
+      q12: 0,
+      q20: 0,
+      q21: 0,
+      q22: 0,
+      reply: 2,
+    },
+  }
+  for (const [id, data] of Object.entries(valid)) {
+    expect(platformCompleted(id, { ...data, completed: true })).toBe(true)
+    for (const k of Object.keys(data))
+      expect(platformCompleted(id, { ...data, completed: true, [k]: -1 })).toBe(false)
   }
 })

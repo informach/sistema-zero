@@ -119,6 +119,9 @@ export default async function LessonPage({
 
   return (
     <FamilyActivities
+      gate={
+        course.courseTools?.enabled.includes('jogo') ? course.courseTools.gates.jogo : undefined
+      }
       suggestions={
         lesson.blocks.some(
           (b) =>

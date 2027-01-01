@@ -7,7 +7,7 @@
   --line: var(--sz-familia-line-strong, #c0cee5);
   color: var(--ink);
   font:
-    600 1.0625rem / 1.45 Nunito,
+    400 1.0625rem / 1.45 Nunito,
     sans-serif;
   padding: clamp(14px, 2vw, 28px);
   background: white;
@@ -148,7 +148,7 @@
 }
 .fa-methods button {
   font-size: 0.94rem;
-  font-weight: 600;
+  font-weight: 400;
   padding: 11px;
   text-align: left;
 }
@@ -180,7 +180,6 @@
 .fa-lesson button[aria-pressed="true"] {
   background: var(--light);
   border-color: var(--blue);
-  font-weight: 800;
 }
 .fa-options [aria-pressed="true"] > span,
 .fa-week button[aria-current] {
@@ -206,10 +205,11 @@
   display: block;
 }
 .fa-week svg {
+  margin-right: 3px;
   display: inline;
   vertical-align: middle;
 }
-.fa-week button:disabled {
+.fa-week button:not([aria-current])[data-done="false"] {
   background: var(--paper);
   color: #455474;
 }
@@ -487,5 +487,39 @@
 @container fa (width < 290px) {
   .fa-child .child-pill-face {
     display: none;
+  }
+}
+
+.fa-legend > span {
+  position: relative;
+  padding-left: 20px;
+}
+.fa-legend i {
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+}
+.fa-methods button:not([aria-pressed="true"])::after {
+  content: "";
+  flex: none;
+  width: 18px;
+}
+.fa-lesson {
+  font-size: 1rem;
+}
+@container fa (width < 640px) {
+  .fa-goal,
+  .fa-title p {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .fa-header {
+    gap: 10px 5px;
+  }
+  .fa-week button {
+    padding: 5px 0;
+  }
+  .fa-stack {
+    gap: 12px;
   }
 }

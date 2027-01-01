@@ -1,76 +1,167 @@
-import { Star } from 'lucide-react'
-import { Art, Frame, Options, Outcome, type Props, Reveal } from '../shared'
+import { Check, RefreshCcw, Star } from 'lucide-react'
+import { activityPage, childInfo, flow } from '../flow'
+import { feminine } from '../language'
+import { Art, Listen, Next, Options, Outcome, type Props, Reveal } from '../shared'
+import { ideas, scenes } from './content'
+import { summary } from './summary'
 
-const options = [
-  'Guardar uma informação e usar logo depois.',
-  'Segurar uma vontade.',
-  'Mudar de caminho.',
-  'Pensar no que vem primeiro.',
-]
-const replies = [
-  '',
-  'Ela até pode ter segurado a pressa. O que fez ela ir direto no gato foi outra coisa.',
-  'Ela não precisou mudar. Já sabia pra onde ir.',
-  'Aqui não tinha uma ordem pra montar. Ela foi direto na carta.',
-]
-export default function Memory(activity: Props) {
-  const selected = activity.answers.scene0
+function Scene({ i }: { i: number }) {
+  if (i === 0)
+    return (
+      <div
+        className="fa-tablet fa-memory"
+        role="img"
+        aria-label="Jogo da memória com dois gatos virados"
+      >
+        {['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map((id) => (
+          <span key={id}>{id === 'b' || id === 'g' ? <Art id="gato" size={56} /> : <Star />}</span>
+        ))}
+      </div>
+    )
   return (
-    <Frame
-      activity={activity}
-      title="O que entrou em ação?"
-      art="mochila"
-      goal="Reconhecer, no que seu filho faz na tela, as habilidades que ele precisa desenvolver."
-    >
-      {() => (
+    <div className="fa-tablet">
+      {i === 5 ? (
+        <div
+          className="fa-stack"
+          style={{ justifyItems: 'center', background: '#dbf3ff', padding: 24 }}
+        >
+          <Art id="trofeu" size={90} />
+          <h3>Fim de jogo</h3>
+          <span className="fa-line fa-kind">
+            <RefreshCcw size={19} />
+            Tentar de novo
+          </span>
+        </div>
+      ) : (
+        <Art
+          id={'memoria' + i}
+          size={720}
+          alt={
+            [
+              '',
+              'Carrinho na largada, com sinal vermelho',
+              'Uma pedra bloqueou a passagem da formiga',
+              'Limões, jarra e copo, nessa ordem',
+              'Peixe com quatro rodas na rua',
+            ][i]
+          }
+        />
+      )}
+    </div>
+  )
+}
+export default function Memory(activity: Props) {
+  const { step, answers, go, update } = flow(activity)
+  const scene = scenes[step]
+  const chosen = answers['scene' + step]
+  return activityPage(activity, 2, 'mochila', (profile) => {
+    if (!scene) {
+      const { who, girl } = childInfo(profile)
+      const idea = ideas[Number(answers.idea)] ?? ideas[0]
+      const text = idea.map((s) => (girl ? feminine(s) : s))
+      const agreed = answers.agreed === true && answers.child === (profile.child?.id ?? null)
+      return (
         <>
-          <b>Cena 1 de 6</b>
-          <div className="fa-two">
-            <div className="fa-stack">
-              <div
-                className="fa-tablet fa-memory"
-                role="img"
-                aria-label="Jogo da memória com dois gatos virados"
-              >
-                {['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map((id) => (
-                  <span key={id}>
-                    {id === 'b' || id === 'g' ? <Art id="gato" size={56} /> : <Star />}
-                  </span>
-                ))}
-              </div>
-              <p className="fa-question">
-                A Debinha virou um gato. Duas jogadas antes, ela tinha visto outro gato lá em cima.
-                Foi direto nele.
+          <h3 data-step="">Seis cenas na tela, seis habilidades</h3>
+          {summary.map(([art, label, title, allow, help], i) => (
+            <article className="fa-recap" key={art}>
+              <button type="button" onClick={() => go(i)}>
+                <Art id={art} />
+                <span>
+                  <strong>{title}</strong>
+                  <br />
+                  {label}
+                </span>
+              </button>
+              <p className="fa-summary">
+                <b>A tela permitiu</b>
+                <br />
+                {allow}
               </p>
-            </div>
-            <div className="fa-stack">
-              <h3>O que ela precisou fazer com a cabeça?</h3>
-              <Options
-                options={options}
-                value={selected}
-                choose={(scene0) => activity.onChange({ scene0 })}
-              />
+              <p className="fa-summary" style={{ background: '#def2e6' }}>
+                <b>Na escola, serve pra</b>
+                <br />
+                {help}
+              </p>
+            </article>
+          ))}
+          <div className="fa-home fa-stack">
+            <h3>Leve pra casa</h3>
+            <p>Pra próxima vez que {who} jogar.</p>
+            <div className="fa-paper fa-stack">
+              <h3>{text[0]}</h3>
+              <div className="fa-two">
+                <p>
+                  <b>Depois</b>
+                  {text[1]}
+                </p>
+                <p>
+                  <b>Repare se</b>
+                  {text[2]}
+                </p>
+              </div>
+              <div className="fa-line">
+                <button
+                  type="button"
+                  className="sz-btn"
+                  disabled={agreed}
+                  onClick={() =>
+                    update({
+                      agreed: true,
+                      child: profile.child?.id ?? null,
+                      idea: ideas.indexOf(idea),
+                    })
+                  }
+                >
+                  <Check size={17} />
+                  {agreed ? 'Combinado. A gente pergunta como foi.' : 'Vou tentar'}
+                </button>
+                <button
+                  className="sz-btn-outline"
+                  type="button"
+                  onClick={() => update({ agreed: false, idea: (ideas.indexOf(idea) + 1) % 3 })}
+                >
+                  Outra ideia
+                </button>
+                <Listen read={() => text.join('. ')} />
+              </div>
             </div>
           </div>
-          {typeof selected === 'number' && (
-            <Reveal>
-              {replies[selected] && <p>{replies[selected]}</p>}
-              <div>
-                <h3>É a memória de trabalho.</h3>A mesma que ela usou pra não esquecer os chinelos
-                enquanto resolvia a toalha. Aqui, ela tá treinando com um jogo.
-              </div>
-              <Outcome
-                female
-                texts={[
-                  'Jogar sozinha. O jogo embaralha, confere o par na hora e topa outra rodada.',
-                  'Lembrar onde tava o primeiro gato enquanto procurava o par.',
-                  'Quando lê o problema e ainda precisa lembrar da pergunta na hora de responder.',
-                ]}
-              />
-            </Reveal>
-          )}
         </>
-      )}
-    </Frame>
-  )
+      )
+    }
+    return (
+      <div className="fa-stack" key={step}>
+        <b data-step="">Cena {step + 1} de 6</b>
+        <div className="fa-two">
+          <div className="fa-stack">
+            <Scene i={step} />
+            <p className="fa-question">{scene.scene}</p>
+          </div>
+          <div className="fa-stack">
+            <h3>{scene.question}</h3>
+            <Options
+              options={scene.options.map((o) => o[0])}
+              value={chosen}
+              choose={(i) => update({ ['scene' + step]: i })}
+            />
+          </div>
+        </div>
+        {typeof chosen === 'number' && (
+          <Reveal>
+            {scene.options[chosen]?.[1] && <p>{scene.options[chosen]?.[1]}</p>}
+            <div>
+              <h3>{scene.title}</h3>
+              <p>{scene.description}</p>
+            </div>
+            <Outcome female={step % 2 === 0} texts={scene.outcome} />
+            <Next
+              label={step === 5 ? 'Ver as seis juntas' : 'Próxima cena'}
+              go={() => go(step + 1, step === 5)}
+            />
+          </Reveal>
+        )}
+      </div>
+    )
+  })
 }

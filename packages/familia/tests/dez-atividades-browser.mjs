@@ -4,6 +4,8 @@ import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser
 
 const browser = process.env.ENGINE || 'chromium'
 const id = '66666666-aaaa-4666-8666-666666666666'
+let daughter = false,
+  guest = false
 await runFamiliaComponentBrowser(
   {
     browser,
@@ -12,6 +14,8 @@ await runFamiliaComponentBrowser(
     artifacts: 'atividades-' + browser,
     sessionId: id,
     async api(req, _url, send) {
+      if (!_url.pathname.endsWith('/tools')) return send({})
+      if (guest) return send({ children: [], active: null })
       let participar
       if (req.method === 'PUT') {
         let body = ''
@@ -24,7 +28,11 @@ await runFamiliaComponentBrowser(
         children: [
           {
             id,
-            answers: { nome: { first: 'Theo', pronoun: 'ele' }, idade: 8, participar },
+            answers: {
+              nome: { first: daughter ? 'Lara' : 'Theo', pronoun: daughter ? 'ela' : 'ele' },
+              idade: 8,
+              participar,
+            },
             source: {},
             games: [],
           },
@@ -62,6 +70,31 @@ await runFamiliaComponentBrowser(
         if (clipped.length) issues.push({ width, name, clipped })
       }
       const click = (s, i = 0) => page.locator(s).nth(i).click()
+      if ([360, 768, 1440].includes(width)) {
+        for (const n of [2, 3, 4, 5, 6, 7, 8]) {
+          daughter = n === 4
+          guest = n === 3
+          await page.goto(origin + '/?lesson=' + n)
+          await page.locator('.fa-lesson').waitFor({ timeout: 8000 })
+          await page.evaluate(async () => {
+            await document.fonts.ready
+            await Promise.all([...document.images].map((img) => img.decode()))
+          })
+          if (width === 360)
+            await page.screenshot({ path: join(artifacts, 'abertura-' + n + '.png') })
+          await photo('aula-' + n)
+          if (n === 4) {
+            for (const [i, method] of [1, 1, 2, 0].entries()) {
+              await click('.fa-methods button', method)
+              await click('.fa-options button', [1, 2, 1, 1][i])
+              await click('.fa-next')
+            }
+            await page.locator('.fa-home').waitFor()
+            await photo('resumo-filha')
+          }
+        }
+        daughter = guest = false
+      }
       await page.goto(origin + '/?memory')
       await page.locator('.child-pill').waitFor()
       for (const i of [1, 2, 3, 0]) {

@@ -241,7 +241,7 @@ function Activity({
       }
   }
   function change(next: LearningAnswers, nextHints = hintsUsed) {
-    if (busy || !isLearningAnswers(next)) return
+    if ((busy && content.activity.type !== 'platform') || !isLearningAnswers(next)) return
     requestId.current = null
     setAnswers(next)
     setHintsUsed(nextHints)
@@ -425,7 +425,7 @@ function Activity({
       : undefined
   if (a.type === 'platform')
     return (
-      <fieldset className="min-w-0" disabled={busy}>
+      <fieldset className="min-w-0" aria-busy={busy}>
         <PlatformActivityView
           id={a.readyId}
           courseSlug={player?.courseSlug ?? location?.courseSlug ?? ''}

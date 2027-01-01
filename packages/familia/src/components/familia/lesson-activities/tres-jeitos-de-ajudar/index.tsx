@@ -29,7 +29,7 @@ function Home({ activity, profile }: { activity: Props; profile: Profile }) {
   const [failed, fail] = useState(false)
   const savedIdea =
     activity.answers.ideaChild === (child?.id ?? null) ? activity.answers.idea : undefined
-  const [offset, rotate] = useState(typeof savedIdea === 'number' ? savedIdea : 0)
+  const [ideaIndex, rotate] = useState(typeof savedIdea === 'number' ? savedIdea : undefined)
   const name = child?.answers.nome
   const female = name?.pronoun === 'ela'
   const who = name ? (female ? 'a ' : 'o ') + name.first : 'seu filho'
@@ -41,14 +41,15 @@ function Home({ activity, profile }: { activity: Props; profile: Profile }) {
       : !child && typeof activity.answers.day === 'number'
         ? activity.answers.day
         : -1)
-  const day = days[((selected < 0 ? 1 : selected) + offset) % days.length] ?? days[1]
+  const index = ideaIndex ?? (selected < 0 ? 1 : selected)
+  const day = days[index] ?? days[1]
   const personalize = (s: string) => (female ? s.replace(/\bele\b/g, 'ela') : s)
   const [trying, agree] = useState(typeof savedIdea === 'number')
   async function pick(i: number) {
     if (pending !== undefined && !failed && child) return
     const { idea, ideaChild, ...remaining } = activity.answers
     if (idea !== undefined) activity.onChange(remaining)
-    rotate(0)
+    rotate(i)
     agree(false)
     fail(false)
     setPending(i)
@@ -123,7 +124,7 @@ function Home({ activity, profile }: { activity: Props; profile: Profile }) {
               agree(true)
               activity.onChange({
                 ...activity.answers,
-                idea: offset % days.length,
+                idea: index,
                 ideaChild: child?.id ?? null,
               })
             }}
@@ -135,7 +136,7 @@ function Home({ activity, profile }: { activity: Props; profile: Profile }) {
             type="button"
             className="sz-btn-outline"
             onClick={() => {
-              rotate(offset + 1)
+              rotate((index + 1) % days.length)
               agree(false)
               const { idea, ideaChild, ...rest } = activity.answers
               activity.onChange(rest)
@@ -167,8 +168,8 @@ function Summary({ activity, profile }: { activity: Props; profile: Profile }) {
       <div className="fa-two">
         {week.map((item, i) => {
           const r = results[i] ?? item.choices[0]
-          const method = Number(activity.answers['method' + i])
-          const [art, label] = methods[method] ?? methods[item.method]
+          const method = item.method
+          const [art, label] = methods[method]
           return (
             <article className="fa-summary fa-stack" key={item.day}>
               <b>{item.day}</b>
@@ -254,11 +255,18 @@ export default function Week(activity: Props) {
                     key={d.day}
                     type="button"
                     aria-current={step === i ? 'step' : undefined}
-                    disabled={i > step && answers['phrase' + i] === undefined}
+                    data-done={answers['phrase' + i] !== undefined}
+                    disabled={
+                      i !== step &&
+                      answers['phrase' + i] === undefined &&
+                      (i === 0 || answers['phrase' + (i - 1)] === undefined)
+                    }
                     onClick={() => move(i)}
                   >
                     <b>
-                      {i < step && <Check size={15} />}
+                      {answers['phrase' + i] !== undefined && (
+                        <Check aria-label="Feito" size={14} />
+                      )}
                       {d.day.slice(0, 3)}
                     </b>
                     {d.day.split(', ')[1]}

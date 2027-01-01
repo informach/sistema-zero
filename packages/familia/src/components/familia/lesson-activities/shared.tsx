@@ -5,6 +5,24 @@ import { ChildForm, ChildSelector, useProfiles } from '../course-tools/profiles'
 import { ChildSuggestions } from './suggestions'
 import './activities.css'
 
+import { feminine } from './language'
+
+function narration(root: HTMLElement | null) {
+  if (!root) return ''
+  const copy = root.cloneNode(true) as HTMLElement
+  for (const el of copy.querySelectorAll(
+    '.fa-actions,.fa-child,.fa-title p,nav,.fa-link,.fa-next,.fa-home button,button:not([aria-pressed]),[aria-hidden=true],svg',
+  ))
+    el.remove()
+  return Array.from(
+    copy.querySelectorAll(
+      'h2,h3,h4,p,button[aria-pressed],.fa-outcome>div,.fa-legend>span,[data-read]',
+    ),
+  )
+    .filter((el) => !el.parentElement?.closest('[data-read]'))
+    .map((el) => el.textContent?.trim())
+    .join('. ')
+}
 export type Props = PlatformActivityProps
 export function Art({ id, alt = '', size = 46 }: { id: string; alt?: string; size?: number }) {
   return (
@@ -47,7 +65,7 @@ export function Frame({
   activity,
   children,
 }: {
-  title: string
+  title: string | ((profile: Profile) => string)
   art: string
   goal: string
   activity: Props
@@ -59,39 +77,42 @@ export function Frame({
   const root = useRef<HTMLElement>(null)
   const female = profile.child?.answers.nome?.pronoun === 'ela'
   return (
-    <section className="fa-lesson sz-card" ref={root} aria-label={title}>
+    <section
+      className="fa-lesson sz-card"
+      ref={root}
+      aria-label={typeof title === 'string' ? title : title(profile)}
+    >
       <div className="fa-header">
         <div className="fa-title">
           <span>
             <Art id={art} size={60} />
           </span>
           <div>
-            <h2>{title}</h2>
-            <p>{activity.instructions}</p>
+            <h2>{typeof title === 'string' ? title : title(profile)}</h2>
+            <p>{female ? feminine(activity.instructions) : activity.instructions}</p>
           </div>
         </div>
         <div className="fa-actions">
-          <Listen read={() => root.current?.innerText ?? ''} />
-          <button
-            aria-label="Fazer de novo"
-            className="sz-btn-outline"
-            type="button"
-            onClick={() => {
-              activity.onChange({})
-              root.current?.scrollIntoView({ block: 'start' })
-            }}
-          >
-            <RotateCcw size={18} />
-            <span>Fazer de novo</span>
-          </button>
+          <Listen read={() => narration(root.current)} />
+          {art !== 'chave' && (
+            <button
+              aria-label="Fazer de novo"
+              className="sz-btn-outline"
+              type="button"
+              onClick={() => {
+                activity.onChange({})
+                root.current?.scrollIntoView({ block: 'start' })
+              }}
+            >
+              <RotateCcw size={18} />
+              <span>Fazer de novo</span>
+            </button>
+          )}
         </div>
         <p className="fa-goal">
           <Target size={21} />
           <span>
-            <b>Pra quê:</b>{' '}
-            {female
-              ? goal.replaceAll('seu filho', 'sua filha').replaceAll('ele precisa', 'ela precisa')
-              : goal}
+            <b>Pra quê:</b> {female ? feminine(goal) : goal}
           </span>
         </p>
         <div className="fa-child">
@@ -161,13 +182,15 @@ export function Outcome({
   texts,
   female = false,
   adult = false,
+  labels,
 }: {
   texts: readonly string[]
   female?: boolean
   adult?: boolean
+  labels?: readonly string[]
 }) {
   const who = female ? 'ela' : 'ele'
-  const titles = [
+  const titles = labels ?? [
     adult ? 'A tela permite' : 'A tela permitiu',
     adult ? 'Quando é ' + who + ' que pensa, exercita' : female ? 'Ela exercitou' : 'Ele exercitou',
     'Onde isso ajuda',
@@ -181,7 +204,14 @@ export function Outcome({
           </span>
           <div>
             <b>{titles[i]}</b>
-            {texts[i]}
+            {i === 1 && texts[i]?.includes('. ') ? (
+              <>
+                <strong>{texts[i].split('. ')[0]}.</strong>{' '}
+                {texts[i].slice(texts[i].indexOf('. ') + 2)}
+              </>
+            ) : (
+              texts[i]
+            )}
           </div>
         </div>
       ))}
@@ -196,14 +226,14 @@ export function Next({ label, go }: { label: string; go: () => void }) {
     </button>
   )
 }
-export function Say({ text }: { text: string }) {
+export function Say({ text, girl = false }: { text: string; girl?: boolean }) {
   return (
     <div className="fa-say">
       <span>
-        <Art id="dede" size={119} />
+        <Art id={girl ? 'debinha' : 'dede'} size={119} />
       </span>
       <p>
-        <b>Dedé</b>
+        <b>{girl ? 'Debinha' : 'Dedé'}</b>
         {text}
       </p>
     </div>
