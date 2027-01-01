@@ -40,7 +40,7 @@ function Kids({ activity }: { activity: Props }) {
   if (!dest.length)
     return (
       <a
-        className="sz-btn-outline"
+        className="sz-btn-outline forest-kids"
         href={assinarHref(cursoHref(activity.courseSlug, activity.lessonId))}
       >
         Ver uma aula do Kids
@@ -79,7 +79,7 @@ export function Finish({
     [
       'Quando você testou',
       [
-        ['Controle inibitório', 'Jogou antes de passar pra ' + child + '.'],
+        ['Controle inibitório', 'Jogou antes de passar ' + (girl ? 'pra ' : 'pro ') + child + '.'],
         ['Raciocínio', 'Achou em que tela o jogo travava.'],
       ],
     ],
@@ -142,7 +142,7 @@ export function Finish({
         ))}
       </div>
       <div className="fa-summary fa-line">
-        <Art id="jogar" size={52} />
+        <Art id="dino" size={52} />
         <p style={{ flex: '1 1 240px' }}>
           <b>
             {girl ? 'Se ela quiser criar um jogo só dela,' : 'Se ele quiser criar um jogo só dele,'}

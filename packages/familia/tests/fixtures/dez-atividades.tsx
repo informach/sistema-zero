@@ -57,7 +57,7 @@ function Fixture() {
     n === 9
       ? workshop
       : n === 10
-        ? readyActivities.find((a) => a.id === 'o-esconderijo-do-filhote')
+        ? readyActivities.find((a) => a.id === 'esconderijo-do-filhote')
         : readyActivities[n - 2]
   const item = lessons[n]
   if (ready && item) {
@@ -87,11 +87,11 @@ function Fixture() {
       sectionProgress: {
         ...lesson.sectionProgress,
         total: 3,
-        completed: 2,
-        percent: 67,
+        completed: n === 10 ? 2 : 3,
+        percent: n === 10 ? 67 : 100,
         sections: lesson.sectionProgress.sections
           .slice(0, 3)
-          .map((s, i) => ({ ...s, status: i < 2 ? 'completed' : 'available' })),
+          .map((s, i) => ({ ...s, status: i < 2 || n !== 10 ? 'completed' : 'available' })),
       },
       learningProgress: { sectionId: last.id, blocks: [] },
       blocks: [

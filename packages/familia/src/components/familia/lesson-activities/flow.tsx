@@ -1,7 +1,7 @@
-import { Check, Eye, RotateCcw } from 'lucide-react'
+import { Check, Eye, Gamepad2, MessageCircle, RotateCcw, Search, Users } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { lessons } from './language'
-import { Art, Bar, Frame, Next, Options, type Profile, type Props, Reveal, Say } from './shared'
+import { Bar, Frame, Next, Options, type Profile, type Props, Reveal, Say } from './shared'
 import './flow.css'
 export function childInfo(profile: Profile) {
   const n = profile.child?.answers.nome
@@ -95,11 +95,15 @@ export function Again({ activity }: { activity: Props }) {
     </button>
   )
 }
+function MethodIcon({ kind }: { kind: number }) {
+  const Icon = [Users, Search, Gamepad2, MessageCircle][kind] ?? MessageCircle
+  return <Icon aria-hidden="true" size={18} style={{ flexShrink: 0 }} />
+}
 export function Context({ kind, text }: { kind: number; text: string }) {
   return (
     <div className="fa-stack">
       <strong className="fa-kind">
-        <Art size={26} id={['amizade', 'busca', 'jogar', 'fala'][kind] ?? 'fala'} />
+        <MethodIcon kind={kind} />
         {
           [
             'Fazer junto',
@@ -211,9 +215,11 @@ export function Recap({
   methods,
   girls,
   short,
+  shortQuotes,
 }: {
   items: Reply[]
   methods: number[]
+  shortQuotes: string[]
   short: string[]
   girls: boolean[]
 }) {
@@ -222,7 +228,7 @@ export function Recap({
       {items.map((r, i) => (
         <article className="fa-summary fa-stack" key={r.phrase}>
           <div className="fa-line">
-            <Art size={38} id={['amizade', 'busca', 'jogar', 'fala'][methods[i] ?? 0] ?? 'fala'} />
+            <MethodIcon kind={methods[i] ?? 0} />
             <b>
               {
                 ['Fazer junto', 'Dar uma pista', 'Atividade que orienta', 'Pedir a explicação'][
@@ -231,7 +237,7 @@ export function Recap({
               }
             </b>
           </div>
-          <strong>{r.phrase}</strong>
+          <strong>{(r.independent && shortQuotes[i]) || r.phrase}</strong>
           <Say short girl={girls[i]} text={(r.independent && short[i]) || r.reaction} />
         </article>
       ))}

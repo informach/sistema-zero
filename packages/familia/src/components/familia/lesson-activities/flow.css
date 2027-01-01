@@ -53,11 +53,11 @@
 .fa-call {
   border: 10px solid #142d53;
   border-radius: 18px;
-  background: #ffdf9c;
+  background: #ffe1a8;
   overflow: hidden;
   position: relative;
 }
-.fa-call img:first-child {
+.fa-call > img:first-child {
   width: 100%;
   height: auto;
   aspect-ratio: 1.55;
@@ -172,12 +172,12 @@
   .fa-lesson .fa-steps button[aria-current] {
     min-width: 0;
     max-width: none;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
     line-height: 1.15;
   }
 }
 .fa-lesson .fa-outcome b {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: #52617c;
   font-weight: 750;
 }
@@ -213,9 +213,13 @@
 }
 .fa-film b {
   position: absolute;
-  inset: 0 0 auto;
-  padding: 8px;
-  background: linear-gradient(#061531bf, transparent);
+  top: 8px;
+  left: 8px;
+  max-width: calc(100% - 16px);
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #0e1b3dd9;
+  font-size: 0.94rem;
   text-shadow: 0 1px 3px #000;
 }
 .fa-track {
@@ -268,9 +272,9 @@
   border: 2px solid white;
 }
 .fa-call span img {
-  width: 185%;
-  max-width: none;
-  margin-left: -42%;
+  width: 215% !important;
+  max-width: none !important;
+  margin-left: -57.5%;
   height: auto;
 }
 .fa-call p {
@@ -283,17 +287,20 @@
   width: 71%;
   font-size: 0.94rem;
 }
-.fa-call img:first-child {
+.fa-call > img:first-child {
   aspect-ratio: 1.18;
   object-position: center 20%;
 }
 @container fa (width < 380px) {
-  .fa-call img:first-child {
-    aspect-ratio: 1.5;
-    margin-bottom: 96px;
+  .fa-call > img:first-child {
+    aspect-ratio: 1.04;
+    object-position: top;
+    background: #ffe1a8;
+    object-fit: contain;
+    padding-bottom: 23%;
   }
   .fa-call p {
-    font-size: 0.89rem;
+    font-size: 0.94rem;
   }
 }
 .fa-known .fa-line {
@@ -354,7 +361,69 @@
 }
 @container fa (width >= 620px) {
   .fa-source .fa-compact,
-  .fa-lesson .fa-source button {
+  .fa-lesson .fa-source .fa-toggle {
     display: none;
   }
+}
+
+.fa-lesson .fa-movie button {
+  background: #ffffff20;
+  border: 0;
+  padding-inline: 9px;
+}
+.fa-movie button svg {
+  flex-shrink: 0;
+}
+.fa-source {
+  background: white;
+  border: 1.5px solid var(--line);
+  align-content: start;
+}
+.fa-full > p:not(:first-child) {
+  padding: 10px;
+  background: var(--paper);
+  border-radius: 12px;
+}
+.fa-full > p strong {
+  font-size: 0.94rem;
+  color: #495a78;
+}
+.fa-toggle {
+  justify-content: space-between;
+  gap: 4px;
+}
+.fa-toggle .fa-info {
+  padding: 0;
+  gap: 4px;
+  background: transparent;
+  font-size: 0.94rem;
+}
+.fa-lesson .fa-toggle button {
+  padding: 0;
+  gap: 4px;
+}
+.fa-toggle [aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.fa-source .fa-line > strong {
+  min-width: 0;
+}
+.fa-lesson .fa-scene-card p:first-of-type {
+  background: var(--light);
+}
+.fa-known [data-known="true"] {
+  background: #def5e8;
+}
+.fa-known .fa-line {
+  border-radius: 12px;
+  padding: 9px;
+  background: var(--paper);
+}
+.fa-known {
+  background: white;
+  padding: 0;
+  gap: 6px;
+}
+.fa-source .fa-line img {
+  flex-shrink: 0;
 }

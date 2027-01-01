@@ -1,7 +1,8 @@
 import { X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { Listen, Options } from '../shared'
+import { Art, Listen, Options } from '../shared'
 import { type Game, obstacles } from './game'
+import { LocalVoice } from './local-voice'
 import { Paths, Scene } from './scene'
 
 export function Play({ model, close }: { model: Game; close: () => void }) {
@@ -35,7 +36,8 @@ export function Play({ model, close }: { model: Game; close: () => void }) {
         <Listen read={() => ref.current?.querySelector('main')?.innerText ?? ''} />
       </header>
       <main className="fa-stack">
-        <h2 id="forest-title" tabIndex={-1}>
+        <h2 className="fa-line" id="forest-title" tabIndex={-1}>
+          <Art id="dino" size={60} />
           {stage === 'won' ? 'Achou!' : stage === 'ready' ? 'Pronto!' : 'Cadê o filhote?'}
         </h2>
         {stage === 'start' && (
@@ -66,23 +68,28 @@ export function Play({ model, close }: { model: Game; close: () => void }) {
                   choose={pick}
                 />
                 {choice === 3 && (
-                  <label>
-                    Outra ideia minha
+                  <div>
+                    <label htmlFor="forest-idea">Outra ideia minha</label>
                     <input
+                      id="forest-idea"
+                      autoComplete="off"
                       maxLength={80}
                       type="text"
                       value={idea}
                       onChange={(e) => write(e.target.value)}
                     />
-                    <span>Você pode usar o microfone do teclado.</span>
+                    <LocalVoice write={write} />
                     <Listen read={() => idea} />
-                  </label>
+                  </div>
                 )}
                 {choice !== undefined && (choice !== 3 || idea.trim()) && (
                   <button type="button" className="sz-btn" onClick={() => set('ready')}>
-                    Pronto
+                    Mudar a {model.away[0].toLowerCase()}
                   </button>
                 )}
+                <button type="button" className="fa-link" onClick={() => set('start')}>
+                  Jogar de novo
+                </button>
               </>
             )}
           </>

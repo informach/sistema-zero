@@ -28,6 +28,11 @@ export default function Messages(activity: Props) {
             : 'Três conversas, e o que a criança respondeu'}
         </h3>
         <Recap
+          shortQuotes={[
+            '“A vó tá achando que é uma pessoa!”',
+            '“Se você recebesse ‘pode ficar’, ia entender o quê?”',
+            '“O que mais aparecia na foto?”',
+          ]}
           short={[
             'Não, vó! Foi a minha pipa!',
             'Faltou dizer até quando.',

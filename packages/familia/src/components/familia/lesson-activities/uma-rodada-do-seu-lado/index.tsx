@@ -120,7 +120,9 @@ export default function Basketball(activity: Props) {
             <Conversation
               renderOption={(s) => (
                 <div>
-                  <small style={{ display: 'block' }}>{s.slice(0, s.indexOf(':'))}</small>
+                  <small style={{ display: 'block', fontSize: '0.94rem', color: '#516180' }}>
+                    {s.slice(0, s.indexOf(':'))}
+                  </small>
                   {s.slice(s.indexOf(':') + 2)}
                 </div>
               )}

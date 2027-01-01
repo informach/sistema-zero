@@ -1,4 +1,4 @@
-import { Check, CircleCheck, CircleHelp, Search } from 'lucide-react'
+import { Check, ChevronDown, CircleCheck, CircleHelp } from 'lucide-react'
 import { useState } from 'react'
 import { Again, activityPage, Context, Conversation, flow, Steps } from '../flow'
 import { Art, Next, Outcome, type Props, Reveal, Say } from '../shared'
@@ -26,7 +26,7 @@ const conclusions = [
   'Combina, mas falta conferir. A resposta bate com a do zoológico. Só que ela não mostrou de onde veio. Mesmo quando parece boa, vale pedir.',
 ]
 function Verdict({ index, compact = false }: { index: number; compact?: boolean }) {
-  const Icon = [CircleHelp, CircleCheck, Search][index] ?? Search
+  const Icon = [CircleHelp, CircleCheck, CircleHelp][index] ?? CircleHelp
   const message = conclusions[index] ?? ''
   const end = message.indexOf('.') + 1
   return (
@@ -50,14 +50,20 @@ function Compare({ index }: { index: number }) {
   return (
     <article className="fa-summary fa-stack fa-source" data-expanded={open}>
       <div className="fa-line">
-        <Art id={['avestruz', 'ninho', 'fala'][index] ?? 'fala'} size={85} />
+        <Art id={['filme', 'ambiente', 'robo'][index] ?? 'fala'} size={42} />
         <strong>{sourceNames[index]}</strong>
       </div>
       <div className="fa-compact">
         <p>
-          Mostrou: <strong>{rows[1][0].toLowerCase()}</strong>
+          Mostrou:{' '}
+          <strong>
+            {
+              ['só um desenho', 'fotos do ninho e dos ovos', 'nada. Só respondeu com certeza'][
+                index
+              ]
+            }
+          </strong>
         </p>
-        <Verdict index={index} compact />
       </div>
       <div className="fa-stack fa-full">
         <p>{quotes[index]}</p>
@@ -70,9 +76,18 @@ function Compare({ index }: { index: number }) {
         ))}
         <Verdict index={index} />
       </div>
-      <button className="fa-link" type="button" aria-expanded={open} onClick={() => toggle(!open)}>
-        {open ? 'Fechar' : 'Abrir'}
-      </button>
+      <div className="fa-line fa-toggle">
+        {!open && <Verdict index={index} compact />}
+        <button
+          className="fa-link"
+          type="button"
+          aria-expanded={open}
+          onClick={() => toggle(!open)}
+        >
+          <ChevronDown size={17} />
+          {open ? 'Fechar' : 'Abrir'}
+        </button>
+      </div>
     </article>
   )
 }

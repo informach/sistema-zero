@@ -174,7 +174,21 @@ function ResumedLessonPlayer({
   // A lista de aulas: aberta no computador e fechada no celular até medir a janela (`null`).
   const [outlineOpen, setOutlineOpen] = useState<boolean | null>(null)
   useEffect(() => {
-    setOutlineOpen(window.matchMedia?.('(min-width: 1024px)').matches ?? false)
+    // No WebKit, a barra de rolagem pode aparecer só depois da releitura da aula.
+    // O fundo do painel usa lg:hidden e indica se a lista é lateral ou sobreposta.
+    const backdrop = document.querySelector('[data-lesson-backdrop]')
+    if (!backdrop) return
+    const desktop = () => getComputedStyle(backdrop).display === 'none'
+    let wide = desktop()
+    setOutlineOpen(wide)
+    const resize = new ResizeObserver(() => {
+      const next = desktop()
+      if (next === wide) return
+      wide = next
+      setOutlineOpen(next)
+    })
+    resize.observe(document.documentElement)
+    return () => resize.disconnect()
   }, [])
   const [sectionPosition, setSectionPosition] = useState<{ index: number; total: number } | null>(
     () => {

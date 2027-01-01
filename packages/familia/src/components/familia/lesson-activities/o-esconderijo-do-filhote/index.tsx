@@ -14,24 +14,35 @@ function MapView({ model }: { model: Game }) {
       className="fa-summary fa-stack forest-map"
       aria-live="polite"
     >
-      <h3>O mapa do jogo</h3>
       <figure>
         <Scene model={model} />
-        <figcaption>Primeira tela</figcaption>
+        <figcaption>
+          <strong>Primeira tela</strong>
+          <p>Dois caminhos na floresta.</p>
+        </figcaption>
       </figure>
-      <ArrowDown aria-hidden="true" />
       <div className="fa-pair">
-        {(['won', 'lost'] as const).map((side, i) => {
-          const place = i ? model.away : model.home
+        {model.paths.map((id) => {
+          const won = id === model.good
+          const filled = won ? model.prize : model.other
           return (
-            <figure key={side}>
-              {model.good && <Scene model={model} side={side} />}
-              <figcaption>
-                <strong>{i ? 'Se errar' : 'Se acertar'}</strong>
-                {model.good && <p>{place[0]}</p>}
-                {i ? model.other?.[0] : model.prize?.[1]}
-              </figcaption>
-            </figure>
+            <div key={id}>
+              <strong className="forest-label">
+                <ArrowDown aria-hidden="true" size={16} />
+                {places[Number(id)]?.[0]}
+              </strong>
+              <figure>
+                {model.good && filled ? (
+                  <Scene model={model} side={won ? 'won' : 'lost'} />
+                ) : (
+                  <div className="forest-empty">Vem daqui a pouco</div>
+                )}
+                <figcaption>
+                  <strong>{model.good ? (won ? 'Se acertar' : 'Se errar') : 'Caminho'}</strong>
+                  {model.good && <p>{won ? model.prize?.[1] : model.other?.[0]}</p>}
+                </figcaption>
+              </figure>
+            </div>
           )
         })}
       </div>
@@ -39,7 +50,7 @@ function MapView({ model }: { model: Game }) {
   )
 }
 function Test({ activity, model, to }: { activity: Props; model: Game; to: string }) {
-  const { answers, update } = flow(activity)
+  const { answers, update, go } = flow(activity)
   const [side, set] = useState<'start' | 'won' | 'lost'>('start')
   const place = model.away
   const item = model.other?.[1] ?? ''
@@ -88,12 +99,7 @@ function Test({ activity, model, to }: { activity: Props; model: Game; to: strin
               }
             </p>
           )}
-          {solved && (
-            <Next
-              label="Ver o que você usou"
-              go={() => activity.onChange({ ...answers, step: 4, completed: true })}
-            />
-          )}
+          {solved && <Next label="Ver o que você usou" go={() => go(4, true)} />}
         </>
       )}
     </div>
@@ -104,7 +110,7 @@ export default function Hide(activity: Props) {
   const [hint, show] = useState(-1)
   const model = game(answers)
   const { paths, home, away, good, prize, other } = model
-  return activityPage(activity, 10, 'jogar', (profile) => {
+  return activityPage(activity, 10, 'dino', (profile) => {
     const { who, girl } = childInfo(profile)
     const to = who === 'seu filho' ? 'pro seu filho' : (girl ? 'pra ' : 'pro ') + who.slice(2)
     if (step === 4 && good && prize && other && answers.fix === 1)

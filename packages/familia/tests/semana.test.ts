@@ -201,7 +201,7 @@ test('os 216 jogos têm dois caminhos diferentes e só terminam com a seta', () 
             expect(model.home).not.toEqual(model.away)
             expect(model.other?.[1]).toBeTruthy()
             expect(model.prize?.[1]).toBeTruthy()
-            const id = 'o-esconderijo-do-filhote'
+            const id = 'esconderijo-do-filhote'
             expect(platformCompleted(id, answers)).toBe(true)
             for (const invalid of [
               { paths: [good, good] },

@@ -50,15 +50,60 @@
   background: #ffca43;
   color: #142d53;
 }
+
 .forest-map > figure {
-  width: min(100%, 300px);
+  width: min(64%, 290px);
   justify-self: center;
 }
-.forest-map > svg {
-  justify-self: center;
+.forest-map figure {
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.forest-map > figure {
+  border-color: var(--blue);
 }
 .forest-map figcaption {
+  padding: 8px 10px;
+  margin: 0;
+}
+.forest-map .forest {
+  border-radius: 0;
+}
+.forest-label,
+.forest-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 0.94rem;
+}
+.forest-label {
+  color: var(--blue);
+  min-height: 52px;
+  line-height: 1.12;
+}
+.forest-empty {
+  background: var(--paper);
+  min-height: 95px;
   text-align: center;
+}
+.forest-game .forest {
+  border: 6px solid #142d53;
+}
+.forest-game .forest:has(.forest-idea) {
+  aspect-ratio: auto;
+  display: grid;
+}
+.forest-game .forest:has(.forest-idea) img,
+.forest-game p.forest-idea {
+  grid-area: 1 / 1;
+}
+.forest-game p.forest-idea {
+  position: static;
+  align-self: center;
+  margin: 8px 8px 58px;
+  z-index: 1;
 }
 .fa-lesson.forest-game {
   margin: 0;
@@ -136,4 +181,20 @@
       transform: rotate(7deg);
     }
   }
+}
+
+.fa-lesson .forest-kids {
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  background: white;
+  color: var(--ink);
+  font-weight: 800;
+}
+.forest-game .forest-sprite,
+.forest-map .forest-sprite {
+  pointer-events: none;
 }

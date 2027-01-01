@@ -92,7 +92,13 @@ function Movie({ activity }: { activity: Props }) {
                 <Truck t={time} />
               )}
             </div>
-            <div className="fa-track">
+            <div
+              className="fa-track"
+              style={{
+                background:
+                  'linear-gradient(to right,white ' + (time / 60) * 100 + '%,#ffffff38 0)',
+              }}
+            >
               <span style={{ left: (time / 60) * 100 + '%' }} />
             </div>
             <div className="fa-line">
@@ -172,6 +178,11 @@ export default function Watch(activity: Props) {
       <>
         <h3 data-step="">O mesmo desenho, três conversas</h3>
         <Recap
+          shortQuotes={[
+            '“Sumiu melancia? Onde é que tinha mais?”',
+            '“Fica de olho na parte de trás do caminhão.”',
+            '“Como é que as melancias sumiam?”',
+          ]}
           short={['Peraí que eu volto!', 'A tampa tá aberta!', 'Pulava na lombada e caía uma!']}
           items={items}
           methods={[0, 1, 3]}

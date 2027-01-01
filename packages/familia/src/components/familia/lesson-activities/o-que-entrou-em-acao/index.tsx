@@ -87,7 +87,7 @@ export default function Memory(activity: Props) {
           ))}
           <div className="fa-home fa-stack">
             <h3 className="fa-line">
-              <Art id="mochila" size={55} />
+              <Art id="lar" size={55} />
               Leve pra casa
             </h3>
             <p>Pra próxima vez que {who} jogar.</p>

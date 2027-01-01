@@ -28,7 +28,7 @@ export function Scene({
           </b>
         ))
       ) : idea ? (
-        <p>{idea}</p>
+        <p className="forest-idea">{idea}</p>
       ) : (
         sprite && (
           <div className="forest-sprite" data-action={sprite[2]}>
@@ -50,7 +50,7 @@ export function Paths({ model, select }: { model: Game; select: (path: string) =
     <>
       <Scene model={model} />
       <b>Ele se escondeu na floresta. Pra onde você vai?</b>
-      <div className="fa-line">
+      <div className="fa-stack">
         {model.paths.map((id) => (
           <button type="button" className="sz-btn" key={id} onClick={() => select(id)}>
             Ir {places[Number(id)]?.[2]}
