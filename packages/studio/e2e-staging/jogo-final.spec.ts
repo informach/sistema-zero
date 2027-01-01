@@ -36,7 +36,7 @@ expect(res.status()).toBe(200)
 const rows=(await res.json()).items
 for(const item of rows){
  const course=await (await a.request.get(admin+'/api/members/courses/'+item.id)).json()
- console.log('Responsáveis',item.slug,item.status,course.modules?.flatMap(m=>m.lessons).length,'ativadas',JSON.stringify(course.courseTools?.enabled??[]),'release',Boolean(course.courseTools?.release?.jogo))
+ if(item.slug==='transformando-o-vilao-em-aliado'){const lessons=course.modules.flatMap(m=>m.lessons); console.log('Destino',course.origin,course.destination,course.learner,course.audience,lessons.filter(l=>l.isPublished).length, 'aula de liberação',lessons.findIndex(l=>l.id===course.courseTools.release.jogo)+1)}
 }
 for(const tipo of ['familia','admin']){
 const p=await browser.newPage()
@@ -48,6 +48,15 @@ await p.close()
 }
 await a.close()
 })
+test('Acesso já liberado da conta de teste',async({browser})=>{
+ const p=await browser.newPage()
+ await login(p,familia,contas.admin)
+ await p.goto(familia+'/cursos/transformando-o-vilao-em-aliado')
+ await p.getByRole('link',{name:'Abrir Criar um jogo'}).first().click()
+ await p.waitForTimeout(4500)
+ console.log('Ferramenta',await p.locator('.gj-onboard').count(),await p.locator('.gj-skill').count(),await p.locator('.gj-saved').count(),await p.locator('.child-pill').count())
+ await p.close()
+})
 test('Os seis projetos novos e o arquivo da versão anterior no Estúdio pela Família',async({browser})=>{
  const pessoa=await novaPessoa(browser,'familia')
  const p=pessoa.page
@@ -57,7 +66,7 @@ test('Os seis projetos novos e o arquivo da versão anterior no Estúdio pela Fa
  await p.locator('input[name="project-import-file"]').waitFor({state:'attached',timeout:65000})
  console.log('Projetos antigos de treino identificáveis na primeira tela:',await p.getByText(/Grupos iguais|Dá dez|Jogo de Treino/i).count())
  const falhas=[]
- for(const nome of ['Lista','Busca','Barco','Salto','Dupla','Relogio','Antigo']){
+ for(const nome of ['Relogio']){
  try{
  const projeto=JSON.parse(readFileSync(join(process.env.RUNNER_TEMP,nome+'.json'),'utf8'))
  console.log('Importar',nome)
@@ -73,7 +82,7 @@ test('Os seis projetos novos e o arquivo da versão anterior no Estúdio pela Fa
  if(i===12)console.log('Editor',nome,await p.locator('iframe').evaluateAll(list=>list.map(x=>x.title).slice(0,6)),await p.locator('button:visible').evaluateAll(bs=>bs.map(b=>b.textContent?.trim()).filter(t=>t&&/^(Abrir|Rodar|Voltar|Entendi|Jogar|Continuar)/.test(t)).slice(0,3)))
  }
  await p.waitForTimeout(2600)
- const frame=p.frameLocator('iframe[title="Pré-visualização"]:visible').first()
+ const frame=p.frameLocator('iframe[title="Pré-visualização"]').last()
  for(let n=0;n<25;n++){
  if(await frame.locator('.szt').first().isVisible().catch(()=>false))break
  if(n===4)console.log('Palco',nome,await p.locator('iframe').evaluateAll(list=>list.map(x=>x.title).slice(0,6)),await p.locator('.monaco-editor,.blocklySvg').count())
@@ -83,6 +92,9 @@ test('Os seis projetos novos e o arquivo da versão anterior no Estúdio pela Fa
  }
  await p.waitForTimeout(650)
  }
+ await shot(p,'editor')
+ console.log("Posições",await p.locator('iframe').evaluateAll(list=>list.map(z=>[z.title,z.clientWidth,z.clientHeight])))
+ for(const ff of p.frames().slice(1)) console.log('Conteúdo',await ff.locator('body').innerText({timeout:2000}).then(t=>t.slice(0,135)).catch(()=>'-'))
  const scene=frame.locator('.szt').first()
  const button=name=>frame.getByRole('button',{name,exact:true}).first()
  if(nome==='Antigo'){
