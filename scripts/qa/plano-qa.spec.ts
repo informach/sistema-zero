@@ -22,16 +22,13 @@ try {
     )
     const course = dados?.course ?? dados
     console.log('Curso indicado, leitura da Família', status, course?.courseTools?.enabled ?? [])
-    await page.context().addCookies([
-      {
-        name: '__Host-sz_member_access',
-        value: token,
-        url: origin + '/',
-        httpOnly: true,
-        secure: true,
-        sameSite: 'Lax',
-      },
-    ])
+    const loggedIn = await page.request.post(origin + '/api/auth/login', {
+      headers: { origin, referer: origin + '/login' },
+      data: { email: account.email, password: account.password },
+      maxRedirects: 0,
+    })
+    console.log('Entrada na Família', loggedIn.status())
+    if (!loggedIn.ok()) throw new Error('A entrada da conta de teste não abriu a Família')
     await page.setViewportSize({ width: 360, height: 640 })
     const cdp = await page.context().newCDPSession(page)
     await cdp.send('Network.enable')
@@ -53,8 +50,14 @@ try {
       const samples = []
       for (let i = 0; i < 3; i++) {
         const nav = await page.goto(origin + path, { waitUntil: 'commit', timeout: 25000 })
-        if (!nav?.ok() || new URL(page.url()).pathname !== path) {
-          console.log('Página indisponível para esta conta', nav?.status())
+        if (!nav?.ok() || new URL(page.url()).pathname.replace(/\/$/, '') !== path) {
+          console.log(
+            'Página indisponível para esta conta',
+            nav?.status(),
+            new URL(page.url()).origin === origin
+              ? new URL(page.url()).pathname.split('/')[1]
+              : 'redirecionamento da staging',
+          )
           break
         }
         const el = page.locator(target).first()
@@ -67,7 +70,10 @@ try {
           console.log('Sem curso acessível ou sem semana salva')
           break
         }
-        if (path === coursePath && !/vil[aã]o em aliado/i.test(await el.innerText())) {
+        if (
+          path === coursePath &&
+          !(await el.innerText()).toLocaleLowerCase('pt-BR').includes('aliado')
+        ) {
           console.log('Título do curso indisponível')
           break
         }
