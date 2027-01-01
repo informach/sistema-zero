@@ -33,6 +33,7 @@ import {
   resolveProjectSource,
 } from '../../domain/activity-attempts/project-source'
 import { type ActivityDemoRecord, demoIdFor, demoNotFound } from '../../domain/activity-demos/demo'
+import { DemoOpenTiming } from '../../domain/activity-demos/open-timing'
 import {
   ActivityAccessDeniedError,
   ActivityAccessUnavailableError,
@@ -76,6 +77,7 @@ export class ActivityDemoService {
 
   constructor(
     private readonly deps: {
+      measureOpen?: boolean
       logger: Logger
       demos: ActivityDemoStore<Tx>
       repository: Pick<DrizzleActivityAttemptRepository, 'inGuardianOperation' | 'inGuardianRead'>
@@ -132,7 +134,9 @@ export class ActivityDemoService {
     signal?.throwIfAborted()
     const started = performance.now()
     const current = this.current(context)
+    const timing = this.deps.measureOpen ? new DemoOpenTiming(current) : undefined
     const version = await this.access.organize(current, context.profileId)
+    timing?.mark('app')
     const deadline = Date.parse(current.validUntil)
     try {
       return await this.openAuthorized(context, parsed.data, current, signal)
@@ -157,6 +161,8 @@ export class ActivityDemoService {
       // A mesma operação consulta primeiro o recibo. Se houve COMMIT, só relê a
       // demonstração. Se houve rollback, passa novamente pelas travas e licenças.
       return this.openAuthorized(context, parsed.data, fresh, signal)
+    } finally {
+      if (timing) this.deps.logger.info('activity_demo.open_timing', timing.result())
     }
   }
 
