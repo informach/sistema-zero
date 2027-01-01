@@ -19,8 +19,10 @@ import {
   Volume2,
   Wind,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { cursoHref } from '@/lib/familia-routes'
+import { image } from '../definition'
+import { themeOf, titleFor } from '../material'
 import { dayName, KindPicker, labels, Scene, TopicButton } from './first-days'
 import type { Content } from './screen-plan'
 
@@ -66,13 +68,58 @@ function Choices({ day, view, act }: Props) {
     </div>
   )
 }
+function gameTitle(child: Content['child'], id?: string) {
+  const game = child.games.find((g) => g.id === id)?.game
+  return game ? titleFor(game.game, themeOf(game.topic)) : undefined
+}
+function Ready(props: Props) {
+  const { day, view, child, act } = props
+  if (day.use !== 'Jogar')
+    return (
+      <div className="pl-ready">
+        <Check />
+        <div>
+          <strong data-first>{day.frase}</strong>
+          <p>{day.sinal}</p>
+        </div>
+      </div>
+    )
+  const options = [...view.activities, { id: null, title: view.suggestion, skill: undefined }]
+  return (
+    <div className="pl-stack pl-games" role="group" aria-label="Escolha uma atividade">
+      {options.map((opt) => {
+        const picked = (day.gameId ?? null) === opt.id
+        return (
+          <button
+            key={opt.id ?? 'age'}
+            className="pl-ready"
+            type="button"
+            aria-pressed={picked}
+            onClick={() => act({ operation: 'change', date: day.date, change: { gameId: opt.id } })}
+          >
+            <span className="pl-tick">{picked && <Check />}</span>
+            <span>
+              <strong data-first={picked || undefined}>
+                {gameTitle(child, opt.id ?? undefined) ?? opt.title}
+              </strong>
+              <small>
+                {opt.id ? 'Você fez em “Criar um jogo”.' : 'Uma sugestão pra idade.'}{' '}
+                {opt.skill && <>Treina {lower(view.choices[opt.skill] ?? '')}.</>}
+              </small>
+            </span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
 function Training({ day, view }: Props) {
   const marked = day.skill && view.choices[day.skill]
-  const ability = day.habilidade
+  const ability = day.gameId && marked ? marked : day.habilidade
   return (
     <>
-      {ability}
-      {marked && marked !== ability ? ` e ${lower(marked)}` : ''}
+      {lower(ability ?? '')}
+      {marked && marked !== ability && day.kind !== 'parar' ? ` e ${lower(marked)}` : ''}
     </>
   )
 }
@@ -123,7 +170,14 @@ function WeekCard(props: Props & { open: boolean; expand: () => void }) {
           <Choices {...props} />
         </div>
         <p className="pl-quote">
-          {day.kind === 'parar' ? `Deixe pronto ${lower(day.frase)}` : `“${day.frase}”`}
+          {day.kind === 'parar' ? (
+            <>
+              <small>Deixe pronto</small>
+              {gameTitle(props.child, day.gameId) ?? day.frase}
+            </>
+          ) : (
+            `“${day.frase}”`
+          )}
         </p>
         <div className="pl-edit pl-stack">
           {day.pergunta && <p>À noite, pergunte “{day.pergunta}”</p>}
@@ -214,22 +268,16 @@ function Phrase(props: Props) {
       {day.kind === 'parar' ? (
         <>
           <b>O que fica pronto pra {he}</b>
-          <div className="pl-ready">
-            <Check />
-            <div>
-              <strong data-first>{day.frase}</strong>
-              <p>{day.gameId ? 'Você fez em “Criar um jogo”.' : day.sinal}</p>
-            </div>
-          </div>
+          <Ready {...props} />
           <h3>{he === 'ele' ? 'Ele' : 'Ela'} já faz sem ajuda?</h3>
-          <div className="pl-actions">
+          <div className="pl-actions pl-alone">
             <button
               type="button"
               aria-pressed={day.independent === true}
               onClick={() => act({ operation: 'alone', date: day.date, can: true })}
               className="sz-btn-outline"
             >
-              Já
+              {day.independent === true && <Check />} Já
             </button>
             <button
               type="button"
@@ -237,7 +285,7 @@ function Phrase(props: Props) {
               onClick={() => act({ operation: 'alone', date: day.date, can: false })}
               className="sz-btn-outline"
             >
-              Ainda não
+              {day.independent === false && <Check />} Ainda não
             </button>
           </div>
           {day.independent === false && (
@@ -296,27 +344,32 @@ function Phrase(props: Props) {
 
 function Guide({ day, child, slug, outline, view }: Props & { slug: string; outline: string[] }) {
   const { guide } = day
+  const practiceName = day.skill ? view.choices[day.skill] : undefined
   const name = child.answers.nome
   const [opened, expand] = useState(false)
   const lesson = outline[guide.aula - 1]
   const [section, setSection] = useState<string>()
-  async function toggle() {
-    expand(!opened)
-    if (opened || section || !lesson) return
-    try {
-      const url = `${cursoHref(slug)}/ferramentas/plano-telas-aliadas/parte?${new URLSearchParams({ aula: lesson, video: String(guide.video), nome: guide.nome })}`
-      const response = await fetch(url, { cache: 'no-store' })
-      if (response.ok) {
-        const data: unknown = await response.json()
-        if (typeof data === 'string' && data) setSection(data)
+  useEffect(() => {
+    if (!lesson) return
+    const controller = new AbortController()
+    async function findPart(lesson: string) {
+      try {
+        const url = `${cursoHref(slug)}/ferramentas/plano-telas-aliadas/parte?${new URLSearchParams({ aula: lesson, video: String(guide.video), nome: guide.nome })}`
+        const response = await fetch(url, { cache: 'no-store', signal: controller.signal })
+        if (response.ok) {
+          const data: unknown = await response.json()
+          if (typeof data === 'string' && data) setSection(data)
+        }
+      } catch {
+        /* O passo a passo continua disponível se a aula estiver fora do ar. */
       }
-    } catch {
-      /* O passo a passo continua disponível se a aula estiver fora do ar. */
     }
-  }
+    void findPart(lesson)
+    return () => controller.abort()
+  }, [lesson, slug, guide])
   return (
     <section className="pl-guide">
-      <button type="button" aria-expanded={opened} onClick={toggle}>
+      <button type="button" aria-expanded={opened} onClick={() => expand(!opened)}>
         <Lightbulb />
         <span>
           <b>Como fazer</b>
@@ -336,13 +389,8 @@ function Guide({ day, child, slug, outline, view }: Props & { slug: string; outl
           {guide.child.charAt(0).toUpperCase() + guide.child.slice(1)}.
         </p>
         <p>
-          <b>
-            Treino de hoje
-            {day.skill && view.choices[day.skill]
-              ? `: ${lower(view.choices[day.skill] ?? '')}`
-              : ''}
-          </b>
-          {day.exercise ?? guide.sinal}
+          <b>Treino de hoje{practiceName ? `: ${lower(practiceName)}` : ''}</b>
+          {day.exercise ?? (day.kind === 'parar' ? day.sinal : guide.sinal)}
         </p>
         <p>
           <b>{child.answers.idade === 1 ? 'Com 1 ano' : `Aos ${child.answers.idade} anos`}</b>
@@ -385,7 +433,7 @@ function Details(props: Props) {
           <Brain />
           <span>
             <b>{he} exercita</b>
-            <Training {...props} />
+            <Training {...props} />.
           </span>
         </p>
       )}
@@ -402,7 +450,7 @@ function Details(props: Props) {
   )
 }
 
-function Next({ view }: Content) {
+function Next({ view, child }: Content) {
   const coming = [
     ...view.days.filter((d) => d.date > view.today),
     ...view.days.filter((d) => d.date < view.today && !d.extra),
@@ -416,7 +464,16 @@ function Next({ view }: Content) {
             <h3>
               {dayName(day.date)} · {useLabels[day.use]}
             </h3>
-            <p>{day.kind === 'parar' ? day.frase : `“${day.frase}”`}</p>
+            <p>
+              {day.kind === 'parar' ? (
+                <>
+                  <small>Deixe pronto</small>
+                  {gameTitle(child, day.gameId) ?? day.frase}
+                </>
+              ) : (
+                `“${day.frase}”`
+              )}
+            </p>
           </div>
         ))}
       </div>
@@ -463,13 +520,14 @@ export function Today(props: Content & { slug: string; outline: string[]; week: 
     <div className="pl-today" data-screen={day.kind}>
       <header className={`pl-today-top ${day.kind}`}>
         <Scene girl={girl} kind={day.kind} />
-        <div>
+        <div className={`pl-heading ${day.kind}`}>
           <h2>Hoje é {today}</h2>
-          <p>Um dia {labels[day.kind].toLowerCase()}</p>
+          <p className="pl-mobile-day">Um dia {labels[day.kind].toLowerCase()}</p>
+          <p className="pl-prompt">Como você tá hoje? Se mudou, é só trocar.</p>
         </div>
       </header>
       <Phrase {...data} />
-      <section className="pl-shift">
+      <section className={`pl-shift ${day.kind}`}>
         <h3>Seu dia mudou?</h3>
         <KindPicker
           value={day.kind}
@@ -480,10 +538,10 @@ export function Today(props: Content & { slug: string; outline: string[]; week: 
         <h3>Já tentou? Conte como foi</h3>
         <div>
           {['Deu certo', girl ? 'Ela não quis' : 'Ele não quis', 'Não deu tempo'].map((s, i) => {
-            const Icon = [Star, Wind, Clock][i] ?? Star
+            const art = ['estrela', 'vento', 'relogio'][i] ?? 'estrela'
             return (
               <button type="button" disabled key={s}>
-                <Icon />
+                <img alt="" width={40} height={40} src={image(art)} />
                 {s}
               </button>
             )

@@ -4,13 +4,14 @@ import { join } from 'node:path'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 import { medirLargura } from './fixtures/larguras.mjs'
 
-const { state, fixtures } = JSON.parse(
+const { state, fixtures, girls } = JSON.parse(
   execFileSync('bun', ['--no-env-file', 'packages/familia/tests/fixtures/plano-server.ts'], {
     encoding: 'utf8',
   }),
 )
 const browser = process.env.PLAN_BROWSER ?? 'chromium'
 let current
+const demo = state.children[0]
 const defects = []
 await runFamiliaComponentBrowser(
   {
@@ -20,6 +21,12 @@ await runFamiliaComponentBrowser(
     artifacts: `plano-${browser}`,
     sessionId: '66666666-aaaa-4666-8666-666666666666',
     async api(request, url, send) {
+      if (
+        url.pathname.endsWith('/parte') &&
+        url.searchParams.has('aula') &&
+        url.searchParams.has('video')
+      )
+        return send('video-' + url.searchParams.get('video'))
       if (url.pathname.endsWith('/tools')) {
         if (request.method === 'GET') return send(state)
         let raw = ''
@@ -40,15 +47,29 @@ await runFamiliaComponentBrowser(
     const wide = [360, 768, 1440]
     const sizes = process.env.PLAN_MATRIX ? [320, 360, 390, 768, 1024, 1440] : wide
     const open = async (screen) => {
+      state.children[0] = girls[screen] ?? demo
       current = fixtures[screen]
       await page.goto(`${origin}/cursos/curso-teste/ferramentas/plano-telas-aliadas`)
-      await page.locator(`[data-screen="${screen}"]`).waitFor({ timeout: 12000 })
+      await page
+        .locator(
+          `[data-screen="${screen === 'jogos' ? 'parar' : girls[screen] ? 'corrido' : screen}"]`,
+        )
+        .waitFor({ timeout: 12000 })
       await page.evaluate(() => document.fonts.ready)
     }
     for (const width of sizes) {
       const height = width === 360 ? 640 : width < 600 ? 800 : 1000
       await page.setViewportSize({ width, height })
-      for (const screen of ['dias', 'semana', 'corrido', 'tempo', 'parar', 'livre']) {
+      for (const screen of [
+        'dias',
+        'semana',
+        'corrido',
+        'tempo',
+        'parar',
+        'livre',
+        'jogos',
+        ...(width === 360 ? ['menina5', 'menina13'] : []),
+      ]) {
         await open(screen)
         const photo = `${screen}-${width}`
         await page.evaluate(async () => {
@@ -56,6 +77,34 @@ await runFamiliaComponentBrowser(
           window.scrollTo(0, 0)
         })
         const issues = await page.evaluate(medirLargura)
+        issues.push(
+          ...(await page.evaluate(() => {
+            const errors = []
+            for (const el of document.querySelectorAll('.pl-uses button')) {
+              if (!el.clientWidth) continue
+              const range = new Range()
+              const text = [...el.childNodes].find(
+                (n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim(),
+              )
+              if (!text) throw new Error('Falta o nome do uso')
+              range.selectNodeContents(text)
+              const label = range.getBoundingClientRect(),
+                box = el.getBoundingClientRect()
+              if (
+                label.left < box.left + 4 ||
+                label.right > box.right - 4 ||
+                range.getClientRects().length > 1
+              )
+                errors.push(
+                  el.textContent + ' não cabe com folga: ' + label.width + ' / ' + box.width,
+                )
+            }
+            const heading = document.querySelector('.pl-today-top h2')?.getBoundingClientRect()
+            const picker = document.querySelector('.pl-shift .pl-kinds')?.getBoundingClientRect()
+            if (heading && picker && heading.bottom > picker.top) errors.push('Título coberto')
+            return errors
+          })),
+        )
         await page.evaluate(() => window.scrollTo(0, 0))
         if (width === 360 && ['tempo', 'corrido', 'parar'].includes(screen)) {
           const box = await page.locator('[data-first]').first().boundingBox()
@@ -80,6 +129,7 @@ await runFamiliaComponentBrowser(
         if (screen === 'corrido') {
           await page.getByRole('button', { name: /Como fazer/ }).click()
           await page.getByText('Treino de hoje').first().waitFor()
+          await page.locator('.pl-steps a').first().waitFor({ timeout: 5000 })
           await page.screenshot({ path: join(artifacts, `como-${width}.png`), fullPage: true })
         }
       }

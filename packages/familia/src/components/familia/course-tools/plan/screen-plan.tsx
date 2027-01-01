@@ -26,6 +26,7 @@ export function ScreenPlan(props: Props) {
   const { state, error, child, load } = profile
   const ready = !!child?.answers.nome && child.answers.idade !== undefined
   const girl = child?.answers.nome?.pronoun === 'ela'
+  const [first, showIntro] = useState(true)
   const content = useRef<HTMLDivElement>(null)
   const voice = useSceneVoice()
   return (
@@ -35,7 +36,11 @@ export function ScreenPlan(props: Props) {
         <ToolHeader
           art={planTool.art}
           name={planTool.title}
-          intro="Marque os dias que você consegue. O plano monta a semana."
+          intro={
+            first
+              ? 'Marque os dias que você consegue. O plano monta a semana.'
+              : 'A semana pronta, com o que você contou nas aulas.'
+          }
           purpose={
             girl
               ? 'Usar a tela a favor dela no dia que você tem, e ajustar com o que aconteceu.'
@@ -71,7 +76,13 @@ export function ScreenPlan(props: Props) {
           ) : preview ? (
             <p>Abra o plano pela página do curso pra escolher os dias.</p>
           ) : (
-            <Workspace key={child.id} child={child} slug={slug} outline={props.outline} />
+            <Workspace
+              showIntro={showIntro}
+              key={child.id}
+              child={child}
+              slug={slug}
+              outline={props.outline}
+            />
           )}
         </div>
       </div>
@@ -85,7 +96,12 @@ export interface Content {
   child: Child
   act: PlanAction
 }
-function Workspace({ slug, child, outline }: Pick<Props, 'slug' | 'outline'> & { child: Child }) {
+function Workspace({
+  slug,
+  child,
+  outline,
+  showIntro,
+}: Pick<Props, 'slug' | 'outline'> & { child: Child } & { showIntro: (first: boolean) => void }) {
   const [view, setView] = useState<PlanView>()
   const [tab, select] = useState<'today' | 'week' | 'start' | 'past'>()
   const [busy, wait] = useState(false)
@@ -134,6 +150,7 @@ function Workspace({ slug, child, outline }: Pick<Props, 'slug' | 'outline'> & {
     if (!view || busy) return
     await send({ ...cmd, action: 'plan', child: child.id, revision: view.revision })
   }
+  useEffect(() => showIntro(!tab || tab === 'start'), [tab, showIntro])
   const tabs = [
     ['today', 'Hoje'],
     ['week', 'A semana'],
@@ -170,7 +187,8 @@ function Workspace({ slug, child, outline }: Pick<Props, 'slug' | 'outline'> & {
                     announce('')
                   }}
                 >
-                  {text}
+                  {key === 'past' && <span className="pl-full-tab">O que </span>}
+                  {key === 'past' ? <span className="pl-tab-label">já fizeram</span> : text}
                 </button>
               ))}
             </nav>

@@ -110,6 +110,18 @@ function versions(data: unknown) {
   )
 }
 
+const games: Record<string, { skill: string; title: string }> = JSON.parse(
+  readFileSync(
+    resolve(
+      import.meta.dir,
+      '../../packages/familia/src/components/familia/course-tools/games.json',
+    ),
+    'utf8',
+  ),
+)
+const savedGames = Object.fromEntries(
+  Object.entries(games).map(([code, { skill, title }]) => [code, { skill, title }]),
+)
 const generalByAge: Record<string, unknown> = {}
 const bands = [7, 8, 12].map((age) => {
   assert.equal(faixaDaIdade(age), bandOf(age))
@@ -132,7 +144,10 @@ for (const band of bands) {
       section('prontas', 15).find(([age, u]) => age === band && u === use),
       use,
     )
-    return { frase, sinal, pergunta }
+    const [, , permite, habilidade] =
+      section('permite', 15).find(([age, u]) => age === band && u === use) ?? []
+    assert(habilidade && trains[habilidade] && help[habilidade] && permite, use + band)
+    return { frase, sinal, pergunta, permite, habilidade }
   })
   const tips = Object.fromEntries(
     section('idade', 9)
@@ -142,7 +157,16 @@ for (const band of bands) {
   const practice = Object.fromEntries(
     section('treinar', 9).map(([id, name, tempo, depois]) => [id, { name, tempo, depois }]),
   )
-  generalByAge[band] = versions({ alternatives, ready, tips, practice, guides, help, trains })
+  generalByAge[band] = versions({
+    alternatives,
+    ready,
+    tips,
+    practice,
+    guides,
+    help,
+    trains,
+    savedGames,
+  })
 }
 save('geral.json', generalByAge)
 

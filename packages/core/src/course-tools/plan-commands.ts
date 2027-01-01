@@ -44,6 +44,7 @@ export const planCommandSchema = z.discriminatedUnion('operation', [
       z.strictObject({ use: z.enum(uses) }),
       z.strictObject({ topic: topicSchema }),
       z.strictObject({ another: z.literal(true) }),
+      z.strictObject({ gameId: z.uuid().nullable() }),
     ]),
   }),
   z.strictObject({
@@ -89,6 +90,8 @@ export interface PlanView {
   names: Record<number, string>
   defaultKind: (typeof kinds)[number]
   choices: Record<string, string>
+  suggestion: string
+  activities: { id: string | null; title: string; skill?: string; topic: number }[]
   today: string
   days: PlanDay[]
 }

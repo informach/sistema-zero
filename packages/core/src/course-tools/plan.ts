@@ -45,6 +45,7 @@ export interface Catalog {
   topics: Record<number, Topic>
   alternatives: Record<Use, Record<'tempo' | 'corrido', Suggestion[]>>
   ready: Record<Use, Suggestion>
+  savedGames: Record<string, { skill: string; title: string }>
   trains: Record<string, string[]>
   help: Record<string, string>
   tips: Record<Kind, string>
@@ -66,7 +67,7 @@ export interface Day extends Selection, Suggestion {
 export interface Preferences {
   topics: number[]
   skills: string[]
-  games?: readonly { id: string; topic: number; title: string }[]
+  games?: readonly { id: string; topic: number; title: string; skill?: string }[]
   used?: readonly string[]
   uses?: number
   usual?: Kind
@@ -86,6 +87,7 @@ export function suggest(
   prefs: Preferences,
   choice: Selection,
   history: readonly string[] = [],
+  gameId?: string | null,
 ): Day {
   const { kind, use, topic, when = kind === 'corrido' ? 'no jantar' : '' } = choice
   const subject = catalog.topics[topic]
@@ -93,12 +95,20 @@ export function suggest(
   const used = new Set(history)
   if (kind === 'parar') {
     const games = use === 'Jogar' ? (prefs.games?.slice(0, 2) ?? []) : []
-    const game = games.find((g) => !used.has('game:' + g.id))
+    const game =
+      gameId === undefined
+        ? games.find((g) => !used.has('game:' + g.id))
+        : games.find((g) => g.id === gameId)
     const ready = catalog.ready[use]
+    const skill =
+      game?.skill ??
+      prefs.skills.find((s) => catalog.practice[s]) ??
+      catalog.trains[ready.habilidade ?? '']?.[0]
     const item = game ? { ...ready, frase: game.title, gameId: game.id } : ready
     return {
       ...choice,
       ...item,
+      skill,
       pergunta: fill(item.pergunta ?? '', subject.name),
       key: game ? 'game:' + game.id : 'ready:' + use + ':' + topic,
       frase: fill(item.frase, subject.name),

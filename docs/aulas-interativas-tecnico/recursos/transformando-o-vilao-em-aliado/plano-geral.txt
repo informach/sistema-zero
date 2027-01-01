@@ -125,3 +125,22 @@ Interpretação|pensar
 Avaliar informações|pensar freio
 Classificação|pensar
 Reconhecer padrões|pensar atencao
+
+# ── O quadro do dia sem poder parar.
+# Linha: faixa|uso|a tela permite|habilidade
+@permite
+7|Assistir|Parar e voltar na parte que ele quiser ver de novo.|Atenção
+7|Jogar|Testar, ver na hora no que deu e tentar de outro jeito.|Raciocínio lógico
+7|Comunicar|Gravar, ouvir e gravar de novo antes de mandar.|Organização da fala
+7|Pesquisar|Ouvir a mesma página quantas vezes ele quiser.|Interpretação
+7|Criar|Desfazer, trocar a cor e continuar o mesmo desenho.|Criatividade
+8|Assistir|Parar, voltar e ver de novo a parte que ele não entendeu.|Atenção
+8|Jogar|Testar, ver na hora no que deu e tentar de outro jeito.|Planejamento
+8|Comunicar|Gravar, ouvir e gravar de novo antes de mandar.|Organização da fala
+8|Pesquisar|Abrir mais de uma resposta e comparar.|Avaliar informações
+8|Criar|Testar, desfazer e mudar sem começar do zero.|Criatividade
+12|Assistir|Parar, voltar e procurar na hora o que ele não entendeu.|Interpretação
+12|Jogar|Testar uma estratégia, ver no que deu e mudar o plano.|Planejamento
+12|Comunicar|Conversar e montar o trabalho junto, cada um na sua casa.|Perceber outro ponto de vista
+12|Pesquisar|Abrir os dois modelos lado a lado e comparar.|Comparação
+12|Criar|Seguir a aula e testar no projeto dele na mesma hora.|Planejamento

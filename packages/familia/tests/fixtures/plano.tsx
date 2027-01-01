@@ -5,7 +5,6 @@ import {
 } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
 import { CommunityFrame } from '../../src/components/community/community-frame'
-import { PageBody } from '../../src/components/community/page'
 import { ScreenPlan } from '../../src/components/familia/course-tools/plan/screen-plan'
 
 const MARIANA = '66666666-aaaa-4666-8666-666666666666'
@@ -38,14 +37,12 @@ function Fixture() {
             ]}
             nickname="Lua Criadora"
           >
-            <PageBody>
-              <ScreenPlan
-                title="Transformando o vilão em aliado"
-                slug="curso-teste"
-                suggestions={[]}
-                outline={[]}
-              />
-            </PageBody>
+            <ScreenPlan
+              title="Transformando o vilão em aliado"
+              slug="curso-teste"
+              suggestions={[]}
+              outline={Array.from({ length: 10 }, (_, i) => 'aula-' + (i + 1))}
+            />
           </CommunityFrame>
         </SearchParamsContext.Provider>
       </PathnameContext.Provider>

@@ -42,7 +42,11 @@ export function Scene({ kind, girl }: { kind: Kind; girl: boolean }) {
       <img
         alt=""
         className="pl-item"
-        src={`/plano/${{ tempo: 'fasemonta', corrido: 'panela', parar: 'separada' }[kind]}.svg`}
+        src={
+          kind === 'tempo'
+            ? image('tablet')
+            : `/plano/${kind === 'corrido' ? 'panela' : 'separada'}.svg`
+        }
       />
     </div>
   )
@@ -60,7 +64,7 @@ export function TopicButton({
   const theme = themeOf(id)
   return (
     <button type="button" className="pl-topic" aria-pressed={selected} onClick={toggle}>
-      <img alt="" src={image(theme.hero)} width="28" height="24" />
+      <img alt="" src={image(theme.key)} width="28" height="24" />
       {theme.name}
     </button>
   )
@@ -88,7 +92,7 @@ export function FirstDays({ child, view, act }: Content) {
     mark(kind ? [...next, { weekday, kind }] : next)
   }
   return (
-    <div className="pl-stack" data-screen="dias">
+    <div className="pl-stack pl-first" data-screen="dias">
       <section className="pl-box pl-sun pl-stack">
         <div>
           <h2>

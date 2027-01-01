@@ -96,12 +96,13 @@ export function runPlan(
     uses: mask,
     usual: participar,
     games: child.games.slice(0, 2).map(({ id, game }) => {
-      const theme = planCatalog([game.topic], idade, nome.pronoun).topics[game.topic]
-      if (!theme) invalid()
+      const definition = catalog.savedGames[game.game]
+      if (!definition) invalid()
       return {
         id,
         topic: game.topic,
-        title: `Um jogo com ${theme.name.toLocaleLowerCase('pt-BR')}`,
+        title: definition.title,
+        skill: definition.skill,
       }
     }),
     used: [...(current.used ?? []), ...[...days.values()].map((day) => day.key)],
@@ -216,7 +217,15 @@ export function runPlan(
           const i = history.lastIndexOf(old.key)
           if (i >= 0) history.splice(i, 1)
         }
-        const item = suggest(catalog, prefs, choice, history)
+        const gameId = 'gameId' in change ? change.gameId : undefined
+        if (
+          gameId !== undefined &&
+          (kind !== 'parar' ||
+            use !== 'Jogar' ||
+            (gameId !== null && !prefs.games?.some((g) => g.id === gameId)))
+        )
+          invalid()
+        const item = suggest(catalog, prefs, choice, history, gameId)
         const updated = freeze(cmd.date, item)
         days.set(cmd.date, {
           ...updated,
@@ -229,8 +238,20 @@ export function runPlan(
       }
     }
   }
+  const topic = settings.topics[0]
   return {
+    suggestion:
+      topic === undefined
+        ? ''
+        : suggest(
+            catalog,
+            prefs,
+            { topic: days.get(today)?.topic ?? topic, use: 'Jogar', kind: 'parar' },
+            [],
+            null,
+          ).frase,
     revision: current.revision,
+    activities: prefs.games ?? [],
     defaultKind: participar,
     today,
     settings,

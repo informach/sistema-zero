@@ -13,12 +13,24 @@ const child: Child = {
     exercitar: ['explicar', 'planejar'],
   },
   source: {},
-  games: [],
+  games: ['lista', 'caminho'].map((game, i) => ({
+    id: i ? '22222222-bbbb-4222-8222-222222222222' : '11111111-aaaa-4111-8111-111111111111',
+    at: '2026-12-01T09:00:00.000Z',
+    game: {
+      version: 1,
+      game: game as 'lista' | 'caminho',
+      topic: i ? 6 : 0,
+      age: 8,
+      answer: 0,
+      seed: i + 1,
+    },
+  })),
 }
 const today = '2027-01-05'
 const base = { action: 'plan' as const, child: child.id, revision: null }
 const fixtures: Record<string, unknown> = {}
 function snapshot(name: string, kind: Kind, weekday: number, preview = false) {
+  const mask = kind === 'parar' || preview ? 1 : 2
   const days = [
     { weekday: 1, kind: 'corrido' },
     { weekday, kind },
@@ -32,10 +44,34 @@ function snapshot(name: string, kind: Kind, weekday: number, preview = false) {
     skills: child.answers.exercitar,
     days,
   })
-  const week = runPlan(initialPlan(child), cmd, child, today, 2)
-  const saved = preview ? week : runPlan(week, { ...base, operation: 'saveWeek' }, child, today, 2)
+  const week = runPlan(initialPlan(child), cmd, child, today, mask)
+  const saved = preview
+    ? week
+    : runPlan(week, { ...base, operation: 'saveWeek' }, child, today, mask)
   const response = { ...saved, revision: crypto.randomUUID() }
   fixtures[name] = response
+  if (name === 'parar') {
+    fixtures.parar = runPlan(
+      response,
+      {
+        ...base,
+        revision: response.revision,
+        operation: 'change',
+        date: today,
+        change: { use: 'Comunicar' },
+      },
+      child,
+      today,
+      mask,
+    )
+    fixtures.jogos = runPlan(
+      response,
+      { ...base, revision: response.revision, operation: 'alone', date: today, can: true },
+      child,
+      today,
+      mask,
+    )
+  }
 }
 const initial = runPlan(
   initialPlan(child),
@@ -59,4 +95,31 @@ fixtures.dias = {
 snapshot('semana', 'corrido', 2, true)
 snapshot('livre', 'corrido', 3)
 for (const k of kinds) snapshot(k, k, 2)
-console.log(JSON.stringify({ state: { active: child.id, children: [child] }, fixtures }))
+const girls: Record<string, Child> = {}
+for (const age of [5, 13]) {
+  const label = 'menina' + age
+  const daughter: Child = {
+    ...child,
+    answers: {
+      ...child.answers,
+      nome: { first: age === 5 ? 'Bia' : 'Sofia', pronoun: 'ela' },
+      idade: age,
+    },
+  }
+  girls[label] = daughter
+  const preview = runPlan(
+    initialPlan(daughter),
+    {
+      ...base,
+      operation: 'preview',
+      days: [{ weekday: 2, kind: 'corrido' }],
+      topics: [6],
+      skills: ['explicar'],
+    },
+    daughter,
+    today,
+    0,
+  )
+  fixtures[label] = runPlan(preview, { ...base, operation: 'saveWeek' }, daughter, today, 0)
+}
+console.log(JSON.stringify({ girls, state: { active: child.id, children: [child] }, fixtures }))
