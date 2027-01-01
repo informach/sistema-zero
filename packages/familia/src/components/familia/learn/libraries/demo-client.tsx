@@ -514,24 +514,24 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
           ) : null}
 
           {workspace?.kind === 'interactive' && fields ? (
-            <Suspense fallback={<p role="status">Abrindo a atividade...</p>}>
-              <div className="flex flex-col gap-3">
-                <p className="text-base leading-relaxed">
-                  {instrucaoDaDemonstracao(workspace.interaction.prompt)}
-                </p>
-                {workspace.interaction.hints.length ? (
-                  <details className="sz-card-sm p-3 text-sm">
-                    <summary className="cursor-pointer font-semibold">
-                      Uma ajuda para explorar
-                    </summary>
-                    <ul className="mt-3 list-disc space-y-2 pl-5">
-                      {workspace.interaction.hints.map((hint, index) => (
-                        // biome-ignore lint/suspicious/noArrayIndexKey: dicas editoriais são texto estático e podem repetir.
-                        <li key={index}>{hint}</li>
-                      ))}
-                    </ul>
-                  </details>
-                ) : null}
+            <div className="flex flex-col gap-3">
+              <p className="text-base leading-relaxed">
+                {instrucaoDaDemonstracao(workspace.interaction.prompt)}
+              </p>
+              {workspace.interaction.hints.length ? (
+                <details className="sz-card-sm p-3 text-sm">
+                  <summary className="cursor-pointer font-semibold">
+                    Uma ajuda para explorar
+                  </summary>
+                  <ul className="mt-3 list-disc space-y-2 pl-5">
+                    {workspace.interaction.hints.map((hint, index) => (
+                      // biome-ignore lint/suspicious/noArrayIndexKey: dicas editoriais são texto estático e podem repetir.
+                      <li key={index}>{hint}</li>
+                    ))}
+                  </ul>
+                </details>
+              ) : null}
+              <Suspense fallback={<p role="status">Abrindo a atividade...</p>}>
                 <fields.DemoInteractionFields
                   id={`demo-${demo.demoId}-${step.id}`}
                   interaction={workspace.interaction}
@@ -548,12 +548,12 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
                     setInteractiveWork((all) => ({ ...all, [step.id]: state }))
                   }}
                 />
-                <p className="text-sm text-muted-foreground">
-                  Esta demonstração permite explorar as opções. As respostas não são conferidas nem
-                  salvas; suas escolhas ficam apenas nesta tela.
-                </p>
-              </div>
-            </Suspense>
+              </Suspense>
+              <p className="text-sm text-muted-foreground">
+                Esta demonstração permite explorar as opções. As respostas não são conferidas nem
+                salvas; suas escolhas ficam apenas nesta tela.
+              </p>
+            </div>
           ) : null}
 
           {workspace?.kind === 'project' ? (

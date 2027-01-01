@@ -22,13 +22,13 @@ import {
   parseActivityPiecesArrangement,
   parseActivityPiecesState,
 } from '../activity-pieces/schemas'
+import { common } from './common'
 import {
   ACTIVITY_JUSTIFICATION_PART_MAX,
   ExamDrawingRefSchema,
   ExamVoiceRefSchema,
   justificationPartsAnswer,
 } from './explained-answer'
-import { ActivityInteractionFigureSchema } from './figures'
 import {
   ACTIVITY_GRID_COMMANDS,
   activityGridPointInside,
@@ -49,11 +49,10 @@ import {
   ActivityNumericSolutionSchema,
 } from './question-schemas'
 
+export { ACTIVITY_INTERACTION_VERSION } from './common'
 export * from './explorador-figuras'
 export * from './figures'
 export * from './question-schemas'
-
-export const ACTIVITY_INTERACTION_VERSION = 1
 /** Duas montagens de laboratório e registros textuais, com envelope limitado. */
 export const ACTIVITY_INTERACTION_REQUEST_MAX_BYTES = 128 * 1024
 export const ACTIVITY_INTERACTION_ORDER_MAX = 8
@@ -76,16 +75,6 @@ export const ActivityInteractionProvenanceSchema = z
     adaptationVersion: z.number().int().min(1).max(10_000),
   })
   .readonly()
-
-const common = {
-  version: z.literal(ACTIVITY_INTERACTION_VERSION),
-  prompt: z.string().trim().min(1).max(1_600),
-  hints: z.array(z.string().trim().min(1).max(500)).max(4).readonly(),
-  // Sem default: as revisões publicadas antes deste campo mantêm seus bytes.
-  figure: ActivityInteractionFigureSchema.optional(),
-  /** Apoio autoral opcional, sem gabarito e sem avaliação automática da representação. */
-  representationTools: z.literal('math-board').optional(),
-}
 
 export const ActivityOrderingConfigSchema = z
   .strictObject({
