@@ -1,0 +1,74 @@
+name: Pátio • cinco pares em movimento no Chromium
+on:
+  push:
+    branches: ['qa/arquipelago-patio-medidas']
+    paths: ['.github/workflows/patio-medidas.yml']
+permissions:
+  contents: read
+jobs:
+  medir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        par: [1, 2, 3, 4, 5]
+    env:
+      PAR: ${{ matrix.par }}
+      BASE: d64dfdebac528455991f5b81c666334f75afd711
+      NOVO: bc216dd093128f684f823acb263a9b384ffadc1d
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Comparar na entrada do Pátio
+        working-directory: packages/arquipelago
+        env:
+          LIST: construtor
+          W: '800'
+          H: '500'
+          AQUECER: '15'
+          MEDIR: '90'
+          ROTA: medir
+          MEDIR_PATIO: '1'
+          VIS: '1'
+          ANIMAR: '1'
+        run: |
+          set -eu
+          export CHROME_PATH="$(command -v google-chrome)"
+          "$CHROME_PATH" --version
+          for SHA in "$BASE" "$NOVO"; do
+            git restore --source="$SHA" --worktree -- src
+            git diff --quiet "$SHA" -- src
+            if [ "$SHA" = "$BASE" ]; then
+              export ARQUIPELAGO_VERSAO=20270101012356
+            else
+              export ARQUIPELAGO_VERSAO=20270101013601
+            fi
+            bun run build
+            mv dist/cliente "$RUNNER_TEMP/$SHA"
+          done
+          for qualidade in fixa automatica; do
+            unset FIXA
+            if [ "$qualidade" = fixa ]; then export FIXA=1; fi
+            ordem="$BASE $NOVO"
+            if (( PAR%2==0 )); then ordem="$NOVO $BASE"; fi
+            for SHA in $ordem; do
+              lado=atual
+              if [ "$SHA" = "$BASE" ]; then lado=base; fi
+              export EVIDENCIAS="$RUNNER_TEMP/medidas/$qualidade/$PAR/$lado"
+              DIST="$RUNNER_TEMP/$SHA" node playground/verificar-aventura.mjs
+              node -e 'const {intervalo:i,metricas:m,fria,quente,mutacoes,descartados}=require(process.env.EVIDENCIAS+"/medida.json");console.log("RESULTADO",JSON.stringify({i,t:m.triangulos.p50,c:m.chamadas.p50,sim:m.logica.p50,fis:m.fisica.p50,fria,quente,mutacoes,descartados}))'
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 'patio-par-${{ matrix.par }}'
+          path: '${{ runner.temp }}/medidas/**/*.json'
+          retention-days: 7
