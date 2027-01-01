@@ -93,6 +93,10 @@ export function FirstDays({ child, view, act }: Content) {
   }
   return (
     <div className="pl-stack pl-first" data-screen="dias">
+      <p className="pl-purpose">
+        <strong>Pra quê: </strong>Usar a tela a favor {girl ? 'dela' : 'dele'} no dia que você tem,
+        e ajustar com o que aconteceu.
+      </p>
       <section className="pl-box pl-sun pl-stack">
         <div>
           <h2>
@@ -120,7 +124,7 @@ export function FirstDays({ child, view, act }: Content) {
             {picker === 'topics' && (
               <div className="pl-picker">
                 <label>
-                  Procure um assunto
+                  Procure um interesse
                   <input type="search" value={query} onChange={(e) => search(e.target.value)} />
                 </label>
                 <div className="pl-actions">
@@ -139,7 +143,7 @@ export function FirstDays({ child, view, act }: Content) {
                       />
                     ))}
                 </div>
-                {!matches.length && <p role="status">Tente outro nome pra esse assunto.</p>}
+                {!matches.length && <p role="status">Tente outro nome pra esse interesse.</p>}
               </div>
             )}
           </div>
@@ -219,7 +223,7 @@ export function FirstDays({ child, view, act }: Content) {
         {!valid && (
           <p id="plan-needed">
             {!topics.length
-              ? 'Escolha um assunto pra montar a semana.'
+              ? 'Escolha um interesse pra montar a semana.'
               : 'Marque pelo menos um dia pra montar a semana.'}
           </p>
         )}

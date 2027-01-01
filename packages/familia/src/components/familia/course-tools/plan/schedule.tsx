@@ -15,15 +15,15 @@ import {
   Tablet,
   Volume2,
 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { cursoHref } from '@/lib/familia-routes'
 import { image } from '../definition'
 import { themeOf, titleFor } from '../material'
 import { dayName, KindPicker, labels, Scene, TopicButton } from './first-days'
 import { Review } from './history'
-import { EditPhrase, Reflection } from './reflection'
+import { Reflection } from './reflection'
 import { Reminder } from './reminder'
-import type { Content } from './screen-plan'
+import { type Content, OpenPhrase } from './screen-plan'
 import { ExportPlan, SendMessage } from './send'
 
 export const icons = {
@@ -55,7 +55,7 @@ function Choices({ day, view, act }: Props) {
           </button>
         ))}
       </div>
-      <div className="pl-actions" role="group" aria-label="Assunto">
+      <div className="pl-actions" role="group" aria-label="Interesse">
         {view.settings.topics.map((id) => (
           <TopicButton
             key={id}
@@ -103,7 +103,9 @@ function Ready(props: Props) {
                 {gameTitle(child, opt.id ?? undefined) ?? opt.title}
               </strong>
               <small>
-                {opt.id ? 'Você fez em “Criar um jogo”.' : 'Uma sugestão pra idade.'}{' '}
+                {opt.id
+                  ? 'Você fez em “Criar um jogo”.'
+                  : `Uma sugestão pra quem tem ${child.answers.idade} ${child.answers.idade === 1 ? 'ano' : 'anos'}. Olhe uma rodada antes.`}{' '}
                 {opt.skill && <>Treina {lower(view.choices[opt.skill] ?? '')}.</>}
               </small>
             </span>
@@ -113,18 +115,21 @@ function Ready(props: Props) {
     </div>
   )
 }
-function Training({ day, view }: Props) {
+function Training({ day, view, capital }: Props & { capital?: boolean }) {
   const marked = day.skill && view.choices[day.skill]
   const ability = day.gameId && marked ? marked : day.habilidade
   return (
     <>
-      {lower(ability ?? '')}
+      {capital && ability
+        ? ability.charAt(0).toUpperCase() + ability.slice(1)
+        : lower(ability ?? '')}
       {marked && marked !== ability && day.kind !== 'parar' ? ` e ${lower(marked)}` : ''}
     </>
   )
 }
 function Swaps(props: Props) {
   const { day, act } = props
+  const edit = useContext(OpenPhrase)
   return (
     <>
       <button
@@ -136,7 +141,10 @@ function Swaps(props: Props) {
         <RefreshCw />
         {day.kind === 'parar' ? 'Outra atividade' : 'Outra frase'}
       </button>
-      <EditPhrase key={props.view.revision} {...props} />
+      <button type="button" className="sz-btn-outline" onClick={() => edit(day)}>
+        <Pencil />
+        Mudar do meu jeito
+      </button>
     </>
   )
 }
@@ -198,9 +206,9 @@ function WeekCard(props: Props & { open: boolean; expand: () => void }) {
   )
 }
 
-export function Week(props: Content & { edit: () => void }) {
+export function Week(props: Content & { edit: () => void; expanded?: string }) {
   const { view, child, act, edit } = props
-  const [opened, expand] = useState<string>()
+  const [opened, expand] = useState<string | undefined>(props.expanded)
   const name = child.answers.nome
   if (view.review?.length)
     return (
@@ -397,7 +405,7 @@ function Guide({ day, child, slug, outline, view }: Props & { slug: string; outl
   )
 }
 
-function Details(props: Props) {
+function Details(props: Props & { past?: boolean }) {
   const { day } = props
   const he = person(props) === 'ela' ? 'Ela' : 'Ele'
   return (
@@ -406,7 +414,7 @@ function Details(props: Props) {
         <p>
           <Tablet />
           <span>
-            <b>A tela permite</b>
+            <b>A tela {props.past ? 'permitiu' : 'permite'}</b>
             {day.permite}
           </span>
         </p>
@@ -415,8 +423,10 @@ function Details(props: Props) {
         <p>
           <Brain />
           <span>
-            <b>{he} exercita</b>
-            <Training {...props} />.
+            <b>
+              {he} {props.past ? 'exercitou' : 'exercita'}
+            </b>
+            <Training {...props} capital />.
           </span>
         </p>
       )}
@@ -517,7 +527,7 @@ export function Today(props: Content & { slug: string; outline: string[]; week: 
           {...data}
           initial={answer}
           exit={() => respond(undefined)}
-          details={<Details {...data} />}
+          details={<Details {...data} past />}
         />
       </div>
     )

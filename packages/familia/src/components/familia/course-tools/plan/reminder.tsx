@@ -74,6 +74,7 @@ export function Reminder({ act, view }: Content) {
               <label>
                 Hora
                 <select
+                  aria-label="Hora"
                   value={Math.floor(draft / 60)}
                   onChange={(e) => pick(Number(e.currentTarget.value) * 60 + (draft % 60))}
                 >
@@ -87,6 +88,7 @@ export function Reminder({ act, view }: Content) {
               <label>
                 Minutos
                 <select
+                  aria-label="Minutos"
                   value={draft % 60}
                   onChange={(e) =>
                     pick(Math.trunc(draft / 60) * 60 + Number(e.currentTarget.value))

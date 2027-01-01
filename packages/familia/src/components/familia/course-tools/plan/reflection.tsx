@@ -1,12 +1,18 @@
 import { freeDates, useLabels, uses } from '@sistemazero/core/course-tools/plan'
-import { hours, type PlanDay, type PlanResult } from '@sistemazero/core/course-tools/plan-commands'
+import {
+  hours,
+  type PlanDay,
+  type PlanResult,
+  type PlanView,
+} from '@sistemazero/core/course-tools/plan-commands'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
-import { Check, Pencil } from 'lucide-react'
-import { useContext, useId, useState } from 'react'
+import { Check } from 'lucide-react'
+import { useContext, useEffect, useId, useState } from 'react'
+import { apiSend } from '@/lib/api'
 import { image } from '../definition'
 import { dayName, TopicButton } from './first-days'
 import { observations } from './observations'
-import { type Content, PlanViewer } from './screen-plan'
+import { type Content, CourseSlug, PlanViewer } from './screen-plan'
 
 export type RecordProps = Content & { day: PlanDay }
 
@@ -40,10 +46,9 @@ function Speak({
 }
 const dateLabel = (date: string) => dayName(date) + ', ' + date.slice(8) + '/' + date.slice(5, 7)
 const textOf = (d: PlanDay) => d.pergunta ?? d.frase
-export function EditPhrase({ day, act, child }: RecordProps) {
+export function EditPhrase({ day, act, child, back }: RecordProps & { back: () => void }) {
   const field = useId()
   const [dictating, record] = useState(false)
-  const [open, show] = useState(false)
   const [value, write] = useState(textOf(day))
   const [time, pick] = useState<(typeof hours)[number]>(
     hours.find((h) => h === day.when) ?? hours[0],
@@ -54,18 +59,11 @@ export function EditPhrase({ day, act, child }: RecordProps) {
     write(value.replace(time, h))
     pick(h)
   }
-  if (!open)
-    return (
-      <button type="button" className="sz-btn-outline" onClick={() => show(true)}>
-        <Pencil />
-        Mudar do meu jeito
-      </button>
-    )
   return (
     <div className="pl-form pl-stack" data-screen="frase">
       <header className="pl-row">
         <h3>A frase de {dayName(day.date)?.toLowerCase()}</h3>
-        <button type="button" className="sz-btn-outline" onClick={() => show(false)}>
+        <button type="button" className="sz-btn-outline" onClick={back}>
           Voltar
         </button>
       </header>
@@ -174,6 +172,43 @@ export function storyText(day: PlanDay, girl: boolean) {
   const options = observations(day.use, girl)
   return [r.note, ...r.observed.map((i) => options[i])].filter(Boolean).join(' · ') || 'Deu certo'
 }
+function usePhrases(
+  day: PlanDay,
+  child: string,
+  topic: number,
+  use: PlanDay['use'],
+  active: boolean,
+  revision: string | null,
+) {
+  const slug = useContext(CourseSlug)
+  const [reply, receive] = useState<PlanView['ideas']>()
+  const [failed, fail] = useState(false)
+  const [attempt, retry] = useState(0)
+  useEffect(() => {
+    if (!active) return
+    let current = true
+    receive(undefined)
+    fail(false)
+    apiSend<PlanView>('/api/members/courses/' + encodeURIComponent(slug) + '/tools', 'PUT', {
+      action: 'plan',
+      operation: 'read',
+      child,
+      ideas: { date: day.date, topic, use },
+    })
+      .then((data) => {
+        if (!current) return
+        if (!data.ideas?.phrases.length || data.revision !== revision) fail(true)
+        else receive(data.ideas)
+      })
+      .catch(() => {
+        if (current) fail(true)
+      })
+    return () => {
+      current = false
+    }
+  }, [slug, child, day.date, topic, use, active, revision, attempt])
+  return { ideas: reply, failed, again: () => retry((n) => n + 1) }
+}
 type Answer = PlanResult['answer']
 const answers = ['yes', 'no', 'later'] as const
 export function Reflection(
@@ -197,14 +232,30 @@ export function Reflection(
     old?.answer === 'no' ? old.change : 'hora',
   )
   const topics = view.settings.topics
-  const [topic, pick] = useState(
-    old?.answer === 'yes' && old.next
+  const other = topics.find((n) => n !== day.topic) ?? day.topic
+  const [topic, pick] = useState(old?.answer === 'no' ? (old.topic ?? other) : other)
+  const [next, setNext] = useState(
+    old?.answer === 'yes' && old.next !== undefined && topics.includes(old.next)
       ? old.next
-      : (topics.find((n) => n !== day.topic) ?? day.topic),
+      : day.topic,
   )
-  const [use, select] = useState(uses.find((u) => u !== day.use) ?? day.use)
+  const [nextUse, setUse] = useState(old?.answer === 'yes' ? (old.use ?? day.use) : day.use)
+  const [option, setOption] = useState(0)
+
+  const [changing, changeNext] = useState(false)
+  const { ideas, failed, again } = usePhrases(
+    day,
+    child.id,
+    next,
+    nextUse,
+    answer === 'yes',
+    view.revision,
+  )
+  const [use, select] = useState(
+    old?.answer === 'no' && old.use ? old.use : (uses.find((u) => u !== day.use) ?? day.use),
+  )
   const [hour, when] = useState<(typeof hours)[number]>(
-    hours.find((h) => h !== day.when) ?? hours[0],
+    old?.answer === 'no' && old.when ? old.when : (hours.find((h) => h !== day.when) ?? hours[0]),
   )
   const { free, same, tomorrow } = freeDates(
     view.today,
@@ -223,17 +274,56 @@ export function Reflection(
     assunto: 'O interesse',
     nada: 'Nada, foi só um dia',
   } as const
+  const interest = (n: number) => view.names[n]?.toLocaleLowerCase('pt-BR') ?? 'esse interesse'
+  const nextDay = dayName(same)?.toLowerCase() ?? ''
+  const article = nextDay === 'domingo' || nextDay === 'sábado' ? 'o' : 'a'
+  const following = 'próxim' + article + ' ' + nextDay
+  const descriptions = {
+    hora: day.when
+      ? 'Espero ' +
+        (day.use === 'Assistir' ? 'o vídeo' : 'a atividade') +
+        ' acabar e falo depois, ' +
+        hour +
+        '.'
+      : 'Espero a atividade acabar e falo depois.',
+    uso:
+      'N' +
+      article +
+      ' ' +
+      nextDay +
+      ' ' +
+      he +
+      ' prefere ' +
+      useLabels[use].toLowerCase() +
+      '. O interesse continua ' +
+      interest(day.topic) +
+      '.',
+    assunto:
+      {
+        Assistir: 'Continua assistindo',
+        Jogar: 'Continua jogando',
+        Comunicar: 'Continua conversando',
+        Pesquisar: 'Continua pesquisando',
+        Criar: 'Continua criando',
+      }[day.use] +
+      ', agora com ' +
+      interest(topic) +
+      '.',
+    nada: 'A mesma frase volta n' + article + ' ' + following + '.',
+  }
   const nextSubjects = (
     <div className="pl-actions">
-      {topics.map((id) => (
-        <TopicButton id={id} key={id} selected={id === topic} toggle={() => pick(id)} />
-      ))}
+      {topics
+        .filter((id) => id !== day.topic)
+        .map((id) => (
+          <TopicButton id={id} key={id} selected={id === topic} toggle={() => pick(id)} />
+        ))}
     </div>
   )
   const save = () => {
     const result: PlanResult =
       answer === 'yes'
-        ? { answer, observed: checked, note: note.trim() || undefined, next: topic }
+        ? { answer, observed: checked, note: note.trim() || undefined, next, use: nextUse, option }
         : answer === 'no'
           ? {
               answer,
@@ -284,7 +374,10 @@ export function Reflection(
                 alt=""
                 src={image(['estrela', 'vento', 'relogio'][i] ?? 'estrela')}
               />
-              {['Deu certo', girl ? 'Ela não quis' : 'Ele não quis', 'Não deu tempo'][i]}
+              {(answer ?? old?.answer) === a && <Check className="pl-selected" aria-hidden />}
+              <span>
+                {['Deu certo', girl ? 'Ela não quis' : 'Ele não quis', 'Não deu tempo'][i]}
+              </span>
             </button>
           ))}
         </div>
@@ -337,15 +430,85 @@ export function Reflection(
           <Speak value={note} onChange={type} field={field} limit={300} busy={record} />
           {details}
           <section className="pl-box pl-mist pl-stack">
-            <h3>Na próxima {dayName(same)?.toLowerCase()}</h3>
-            <p>
-              Continua em {useLabels[day.use].toLowerCase()}
-              {day.when ? ', ' + day.when : ''}.{' '}
-              {topic === day.topic
-                ? 'Com o mesmo interesse.'
-                : 'Agora com ' + view.names[topic]?.toLocaleLowerCase('pt-BR') + '.'}
-            </p>
-            {nextSubjects}
+            <h3>
+              N{article} {following}
+            </h3>
+            {failed ? (
+              <div role="alert">
+                Abra o plano de novo pra conferir a frase.
+                <button type="button" onClick={again}>
+                  Tentar de novo
+                </button>
+              </div>
+            ) : !ideas ? (
+              <p role="status">Buscando a frase…</p>
+            ) : (
+              <>
+                <p>
+                  {ideas.locked
+                    ? 'Essa frase já estava guardada.'
+                    : (nextUse === day.use ? 'Continua em ' : 'Muda pra ') +
+                      useLabels[nextUse].toLowerCase() +
+                      ', agora com ' +
+                      interest(next) +
+                      '.'}
+                </p>
+                <p className="pl-quote" data-preview={ideas.date} aria-live="polite">
+                  “{ideas.phrases[option]}”
+                </p>
+                {!ideas.locked && (
+                  <>
+                    <div className="pl-actions">
+                      {ideas.phrases.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => setOption((option + 1) % ideas.phrases.length)}
+                        >
+                          Outra frase
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        aria-expanded={changing}
+                        onClick={() => changeNext(!changing)}
+                      >
+                        Mudar o uso ou o interesse
+                      </button>
+                    </div>
+                    {changing && (
+                      <div className="pl-actions">
+                        {uses.map((u) => (
+                          <button
+                            type="button"
+                            key={u}
+                            aria-pressed={nextUse === u}
+                            onClick={() => {
+                              setUse(u)
+                              setOption(0)
+                            }}
+                          >
+                            {useLabels[u]}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    <div className="pl-actions" data-topics>
+                      {topics.map((id) => (
+                        <TopicButton
+                          key={id}
+                          id={id}
+                          selected={id === next}
+                          toggle={() => {
+                            setNext(id)
+                            setOption(0)
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </>
+                )}
+              </>
+            )}
           </section>
         </>
       )}
@@ -356,17 +519,21 @@ export function Reflection(
             <p>Você pode dizer “Tá bom. Se der vontade, depois você me chama.”</p>
           </div>
           <h3>O que você quer mudar na próxima?</h3>
-          <div className="pl-stack">
+          <div className="pl-stack pl-explanations">
             {(['hora', 'uso', 'assunto', 'nada'] as const).map((key) => (
               <button
                 key={key}
+                className="pl-explain"
                 type="button"
                 disabled={key === 'assunto' && topics.length < 2}
                 aria-pressed={change === key}
                 onClick={() => choose(key)}
               >
                 {change === key && <Check />}
-                {changeLabels[key]}
+                <span>
+                  <b>{changeLabels[key]}</b>
+                  <small>{descriptions[key]}</small>
+                </span>
               </button>
             ))}
           </div>
@@ -401,16 +568,43 @@ export function Reflection(
           </div>
           <h3>Pra quando ela vai?</h3>
           {[...new Set([free, same])].map((t) => (
-            <button type="button" key={t} aria-pressed={target === t} onClick={() => move(t)}>
+            <button
+              type="button"
+              className="pl-explain"
+              key={t}
+              aria-pressed={target === t}
+              onClick={() => move(t)}
+            >
               {t === target && <Check />}
-              {t === tomorrow ? 'Amanhã' : dateLabel(t)}
-              {t === same ? ' · No mesmo dia da semana' : ' · Dia livre'}
+              <span>
+                <b>
+                  {t === same
+                    ? article.toUpperCase() + ' ' + following
+                    : t === tomorrow
+                      ? 'Amanhã'
+                      : dayName(t)}
+                </b>
+                <small>
+                  {t === same
+                    ? 'Entra no lugar da que ia vir.'
+                    : dayName(t) + ' ainda não tem nada no plano.'}
+                </small>
+              </span>
             </button>
           ))}
         </>
       )}
       {answer && (
-        <button type="button" className="sz-btn" disabled={dictating} onClick={save}>
+        <button
+          type="button"
+          className="sz-btn"
+          disabled={
+            dictating ||
+            (failed && answer === 'yes') ||
+            (answer === 'yes' && !ideas?.phrases[option])
+          }
+          onClick={save}
+        >
           <Check />
           {answer === 'yes' ? 'Tá bom assim' : 'Guardar'}
         </button>

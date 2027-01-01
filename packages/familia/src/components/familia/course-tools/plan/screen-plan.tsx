@@ -1,7 +1,12 @@
 'use client'
 
 import { type Child, planTool } from '@sistemazero/core/course-tools'
-import type { PlanCommand, PlanEdit, PlanView } from '@sistemazero/core/course-tools/plan-commands'
+import type {
+  PlanCommand,
+  PlanDay,
+  PlanEdit,
+  PlanView,
+} from '@sistemazero/core/course-tools/plan-commands'
 import { useSceneVoice } from '@sistemazero/member-shell/components/use-scene-voice'
 import { Volume2 } from 'lucide-react'
 import { createContext, useCallback, useEffect, useRef, useState } from 'react'
@@ -10,9 +15,12 @@ import { ChildForm, ChildSelector, type Suggestion, useProfiles } from '../profi
 import { ToolHeader, ToolPath } from '../tool-header'
 import { FirstDays } from './first-days'
 import { Past } from './history'
+import { EditPhrase } from './reflection'
 import { Today, Week } from './schedule'
 import './plan.css'
 
+export const CourseSlug = createContext('')
+export const OpenPhrase = createContext<(day: PlanDay) => void>(() => {})
 export const PlanViewer = createContext<string | null>(null)
 interface Props {
   viewerId?: string | null
@@ -47,7 +55,6 @@ export function ScreenPlan(props: Props) {
       .finally(() => openChild(false))
   }, [active, choose, child?.id])
   const ready = !!child?.answers.nome && child.answers.idade !== undefined
-  const girl = child?.answers.nome?.pronoun === 'ela'
   const [first, showIntro] = useState(true)
   const content = useRef<HTMLDivElement>(null)
   const voice = useSceneVoice()
@@ -63,11 +70,7 @@ export function ScreenPlan(props: Props) {
               ? 'Marque os dias que você consegue. O plano monta a semana.'
               : 'A semana pronta, com o que você contou nas aulas.'
           }
-          purpose={
-            girl
-              ? 'Usar a tela a favor dela no dia que você tem, e ajustar com o que aconteceu.'
-              : 'Usar a tela a favor dele no dia que você tem, e ajustar com o que aconteceu.'
-          }
+          purpose=""
           child={
             ready ? (
               <ChildSelector
@@ -149,6 +152,18 @@ function Workspace({
   const [retry, setRetry] = useState<PlanCommand>()
   const [problem, explain] = useState<'access' | 'newer' | 'retry'>('retry')
   const [notice, announce] = useState('')
+  const [editing, edit] = useState<PlanDay>()
+  const [expanded, expand] = useState<string>()
+  const returnY = useRef(0)
+  const back = useCallback(() => {
+    edit(undefined)
+    requestAnimationFrame(() => window.scrollTo(0, returnY.current))
+  }, [])
+  useEffect(() => {
+    if (!notice || notice.startsWith('Sem internet')) return
+    const timer = window.setTimeout(() => announce(''), 3000)
+    return () => window.clearTimeout(timer)
+  }, [notice])
   const current = useRef(0)
   const archiveTab = useRef(false)
   useEffect(() => {
@@ -195,6 +210,7 @@ function Workspace({
             archive: [...(prev?.archive ?? []), ...(data.archive ?? [])],
           }))
         else setView(data)
+        if (cmd.operation === 'phrase') back()
         if (cmd.operation === 'read')
           select(
             cmd.archive
@@ -244,7 +260,7 @@ function Workspace({
         if (seq === current.current) wait(false)
       }
     },
-    [slug],
+    [slug, back],
   )
   const read = useCallback(
     () => send({ action: 'plan', operation: 'read', child: child.id }),
@@ -300,7 +316,7 @@ function Workspace({
         !retry && <p role="status">Montando o plano…</p>
       ) : (
         <div aria-busy={busy}>
-          {tab !== 'start' && (
+          {!editing && tab !== 'start' && (
             <nav aria-label="Plano" className="pl-tabs">
               {tabs.map(([key, text]) => (
                 <button
@@ -329,40 +345,64 @@ function Workspace({
           <div className="pl-notice" role="status">
             {notice}
           </div>
-          <fieldset className="pl-content" disabled={busy || !!retry}>
-            <legend className="sr-only">Plano Telas Aliadas</legend>
-            {tab === 'start' ? (
-              <FirstDays child={child} view={view} act={act} />
-            ) : tab === 'week' ? (
-              <Week child={child} view={view} act={act} edit={() => select('start')} />
-            ) : tab === 'today' ? (
-              <Today
-                key={view.revision}
-                child={child}
-                view={view}
-                act={act}
-                slug={slug}
-                outline={outline}
-                week={() => select('week')}
-              />
-            ) : (
-              <Past
-                key={view.revision}
-                child={child}
-                act={act}
-                view={view}
-                loadMore={() =>
-                  void send({
-                    action: 'plan',
-                    operation: 'read',
-                    archive: true,
-                    child: child.id,
-                    before: view.archive?.at(-1)?.date,
-                  })
-                }
-              />
-            )}
-          </fieldset>
+          <CourseSlug.Provider value={slug}>
+            <OpenPhrase.Provider
+              value={(day) => {
+                returnY.current = window.scrollY
+                expand(day.date)
+                edit(day)
+                window.scrollTo(0, 0)
+              }}
+            >
+              <fieldset
+                className="pl-content"
+                onClickCapture={() => {
+                  if (notice && navigator.onLine) announce('')
+                }}
+                disabled={busy || !!retry}
+              >
+                <legend className="sr-only">Plano Telas Aliadas</legend>
+                {editing ? (
+                  <EditPhrase day={editing} child={child} view={view} act={act} back={back} />
+                ) : tab === 'start' ? (
+                  <FirstDays child={child} view={view} act={act} />
+                ) : tab === 'week' ? (
+                  <Week
+                    expanded={expanded}
+                    child={child}
+                    view={view}
+                    act={act}
+                    edit={() => select('start')}
+                  />
+                ) : tab === 'today' ? (
+                  <Today
+                    key={view.revision}
+                    child={child}
+                    view={view}
+                    act={act}
+                    slug={slug}
+                    outline={outline}
+                    week={() => select('week')}
+                  />
+                ) : (
+                  <Past
+                    child={child}
+                    act={act}
+                    view={view}
+                    loadMore={() =>
+                      void send({
+                        action: 'plan',
+                        operation: 'read',
+                        archive: true,
+                        child: child.id,
+                        before: view.archive?.at(-1)?.date,
+                      })
+                    }
+                  />
+                )}
+              </fieldset>
+            </OpenPhrase.Provider>
+          </CourseSlug.Provider>
         </div>
       )}
     </>
