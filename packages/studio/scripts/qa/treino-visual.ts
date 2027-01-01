@@ -56,6 +56,7 @@ async function openGame(
   full = false,
   farm = false,
   zappy = false,
+  narrator?: string,
 ) {
   await page.goto('about:blank')
   await page.setContent(
@@ -63,7 +64,7 @@ async function openGame(
   )
   await page.addScriptTag({
     content: `window.speechSynthesis.speak=u=>{document.documentElement.dataset.spoken=u.text};Math.random=()=>${type === 'vf' ? 0.25 : 0.999};window.SZGameUIFont={family:'"Baloo 2",sans-serif'};performance.mark('engine');${trainingGameRuntime}
-SZTreino.runProject(function(){var g=SZTreino;g.jogo({visual:function(){g.cenario('pronta:${farm ? 'fazenda' : scenes[type] || 'feira'}');g.objeto('pronta:${type === 'tocar' ? 'peixe' : 'maca'}');g.personagem('pronta:${zappy ? 'zappy' : farm ? 'gata' : people[type] || 'robo'}')},regra:function(){${rule}},rodadas:function(){g.responder('${type}',${full ? 8 : 4});g.rodadas(${zappy ? 1 : type === 'historia' ? 2 : farm || ['caixas', 'caminho'].includes(type) ? 3 : 5})}})})`,
+SZTreino.runProject(function(){var g=SZTreino;g.jogo({visual:function(){g.cenario('pronta:${farm ? 'fazenda' : scenes[type] || 'feira'}');g.objeto('pronta:${type === 'tocar' ? 'peixe' : 'maca'}');g.personagem('pronta:${narrator || (zappy ? 'zappy' : farm ? 'gata' : people[type] || 'robo')}')},regra:function(){${rule}},rodadas:function(){g.responder('${type}',${full ? 8 : 4});g.rodadas(${zappy ? 1 : type === 'historia' ? 2 : farm || ['caixas', 'caminho'].includes(type) ? 3 : 5})}})})`,
   })
   times[type] = await page.evaluate(async () => {
     await document.fonts.ready
@@ -211,6 +212,70 @@ try {
     const mobile = width < 700
     await page.setViewportSize({ width, height: width === 320 ? 640 : mobile ? 740 : 720 })
     const suffix = width === 320 ? '320' : mobile ? 'C' : ''
+    for (const [face, companion] of [
+      ['medo', 'pronta:gata'],
+      ['duvida', 'ninguem'],
+      ['festa', 'pronta:coruja'],
+    ] as const) {
+      await openGame(
+        'historia',
+        'g.cena("1","O que há no caminho?",' +
+          JSON.stringify({ cara: face, junto: companion }) +
+          ');g.escolha("Olhar de novo","fim","boa")',
+        false,
+        false,
+        false,
+        'robo',
+      )
+      await photo('Cena-' + face + '-' + width)
+    }
+    for (const narrator of ['robo', 'gata', 'coruja', 'zappy']) {
+      for (const type of Object.keys(rules)) {
+        await openGame(type, rules[type], false, false, false, narrator)
+        const key = 'Quem-' + narrator + '-' + type + '-' + width
+        const issue = await page.evaluate(
+          ({ type, narrator }) => {
+            const robot = document.querySelector('.szt-host [data-actor]')
+            const host = document.querySelector(
+              type === 'caminho' && narrator !== 'robo' ? '.jt-portrait' : '.szt-host',
+            )
+            if (!host?.querySelector('svg,img')) return 'sem personagem'
+            const h = host.querySelector('[data-actor]') || host
+            const a = h.getBoundingClientRect()
+            if (!a.width || !a.height) return 'sem tamanho'
+            const targets =
+              type === 'caixas'
+                ? [...document.querySelectorAll('.jt-item')]
+                : type === 'caminho' && narrator !== 'robo' && robot
+                  ? [robot]
+                  : []
+            for (const t of targets) {
+              const b = t.getBoundingClientRect()
+              if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)
+                return 'sobreposição'
+            }
+            if (
+              ['robo', 'gata', 'coruja'].includes(narrator) &&
+              host.querySelectorAll('path,ellipse,circle,rect').length < 6
+            )
+              return 'arte antiga'
+            return ''
+          },
+          { type, narrator },
+        )
+        if (issue) errors.push(key + ': ' + issue)
+        await photo(key)
+      }
+    }
+    await openGame(
+      'montar',
+      'g.perguntar("Junte R$ 3,75");g.certa(3.75);g.pecasParaMontar("0.5,0.25,1,2")',
+      false,
+      true,
+    )
+    await expect(page.locator('.jt-price')).toHaveText('R$ 3,75')
+    await expect(page.locator('.jt-denomination').first()).toHaveText('+0,50')
+    await photo('Moeda-Fazenda-' + width)
     async function checkActor(type: string, state: number) {
       const key = [type, width, ['', 'início', 'erro', 'acerto'][state]].join('-')
       const gap = await page.getByRole('status').evaluate((el) => {
@@ -475,10 +540,16 @@ try {
           await tap('Andar')
           await expect(page.getByRole('status')).toContainText('pedra')
           await take(2)
-          await tap('Recomeçar')
-          await right()
-          await right()
+          await expect(page.locator('.jt-strip .jt-hit')).toHaveAccessibleName(
+            'Seta 3 de 3, para a direita, foi aqui que ele bateu.',
+          )
+          await expect(page.locator('.jt-map')).toHaveAccessibleName(/linha 1 coluna 1/, {
+            timeout: 3500,
+          })
+          await expect(page.locator('.jt-strip button:not(.jt-empty)')).toHaveCount(3)
           await down()
+          await expect(page.locator('.jt-strip button:not(.jt-empty)')).toHaveCount(3)
+          await photo('Conserto-' + width)
           await down()
           await right()
           await tap('Andar')

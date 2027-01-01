@@ -9,8 +9,16 @@ import { stageCss, stageRuntime } from './stage'
 import { storyCss, storyRuntime } from './story'
 export function visualRuntime(family: boolean) {
   return (
-    'var celebrateZappy=' +
-    JSON.stringify(family ? '' : celebration.dataUrl) +
+    'var zappyFaces=' +
+    JSON.stringify(
+      family
+        ? {}
+        : {
+            festa: celebration.celebrating.dataUrl,
+            alegre: celebration.happy.dataUrl,
+            duvida: celebration.thinking.dataUrl,
+          },
+    ) +
     ', V=' +
     illustrations +
     ';' +
@@ -43,7 +51,7 @@ function repaintScene(){
  view.w=w;view.h=h;view.art=S.look.scene;
  var f=Object.prototype.hasOwnProperty.call(V.CENARIO,id)&&V.CENARIO[id];
  if(f){
- var ratio=crowded?.30:id==='pista'?(w<700?.41:.515):id==='planeta'?.36:id==='fazenda'&&w<700?.319:V.LUGAR[id]?V.LUGAR[id][5]/720:.455;
+ var ratio=Math.max(.4,Math.min(.55,(V.LUGAR[key]||V.LUGAR.feira)[5]/720));
  view.back.innerHTML=svgBox(w,h,f(w,h,h*ratio),'none');
  }else ART.paintScene(view.back,S.look.scene);
 }

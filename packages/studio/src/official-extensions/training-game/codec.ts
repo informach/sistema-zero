@@ -47,7 +47,7 @@ export interface TrainingBlockTools {
 }
 
 function readArgs(block: Blockly.Block, entry: TrainingMethod, tools: TrainingBlockTools) {
-  return entry.args.map((arg): JSExpr => {
+  const args = entry.args.map((arg): JSExpr => {
     if (arg.kind === 'value') return tools.expression(block, arg.name, literal(arg.value))
     const raw = tools.field(block, arg.name)
     if (arg.kind === 'number') {
@@ -56,6 +56,9 @@ function readArgs(block: Blockly.Block, entry: TrainingMethod, tools: TrainingBl
     }
     return literal(raw)
   })
+  if (entry.method === 'cena' && args.slice(2).every((a) => a.type === 'str' && a.value === 'auto'))
+    return args.slice(0, 2)
+  return args
 }
 
 /** Comando ou "Quando…" do Jogo de Treino; undefined quando o bloco não é da extensão. */
@@ -122,6 +125,9 @@ export function trainingStatementToCode(node: TrainingStatement, tools: Training
       ? `${TRAINING_GLOBAL}.juntar(${arg.parts.map(tools.expression).join(', ')})`
       : tools.expression(arg),
   )
+  if (node.method === 'cena' && args.length === 4) {
+    args.splice(2, 2, '{ cara: ' + args[2] + ', junto: ' + args[3] + ' }')
+  }
   if (node.type === 'jt:event') {
     const inner = tools.body(node.body ?? [], 1)
     args.push(`function () {\n${inner}${inner ? '\n' : ''}${pad}}`)
@@ -160,6 +166,10 @@ function callToBlock(
   for (let index = 0; index < entry.args.length; index++) {
     const arg = entry.args[index]!
     const expr = node.args[index]
+    if (!expr && node.method === 'cena' && index >= 2) {
+      fields[arg.name] = 'auto'
+      continue
+    }
     if (!expr) return undefined
     if (arg.kind === 'value') {
       const born = trainingLiteralShadow(arg)
@@ -278,7 +288,41 @@ function readCall(
   nodes: readonly unknown[],
   tools: TrainingParserTools,
 ): JSExpr[] | null {
-  if (nodes.length !== entry.args.length) return null
+  if (entry.method === 'cena') {
+    if (nodes.length === 3) {
+      const options = nodes[2] as {
+        type?: string
+        properties?: Array<{
+          type: string
+          computed?: boolean
+          key?: { type: string; name: string }
+          value?: { type: string; value: string }
+        }>
+      }
+      if (options?.type !== 'ObjectExpression') return null
+      const fields = new Map<string, string>()
+      for (const prop of options.properties ?? []) {
+        if (
+          prop.type !== 'ObjectProperty' ||
+          prop.computed ||
+          prop.key?.type !== 'Identifier' ||
+          prop.value?.type !== 'StringLiteral'
+        )
+          return null
+        const key = prop.key.name
+        if ((key !== 'cara' && key !== 'junto') || fields.has(key)) return null
+        fields.set(key, prop.value.value)
+      }
+      const base = readCall(entry, nodes.slice(0, 2), tools)
+      if (!base) return null
+      const face = fields.get('cara') ?? 'auto',
+        companion = fields.get('junto') ?? 'auto'
+      return face === 'auto' && companion === 'auto'
+        ? base
+        : [...base, literal(face), literal(companion)]
+    }
+    if (nodes.length !== 2) return null
+  } else if (nodes.length !== entry.args.length) return null
   const args: JSExpr[] = []
   for (const node of nodes) {
     const joined = asTrainingCall(node)

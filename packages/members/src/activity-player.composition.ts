@@ -189,6 +189,7 @@ export function createActivityPlayer(input: {
   })
   // "Experimentar como adulto": agregado próprio, sem tentativa, evidência nem conclusão.
   const demos = new ActivityDemoService({
+    measureOpen: process.env.RAILWAY_ENVIRONMENT_NAME === 'staging',
     logger: input.logger,
     privateObjects,
     continuity: input.continuity,

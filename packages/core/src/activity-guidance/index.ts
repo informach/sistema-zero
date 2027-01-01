@@ -298,6 +298,16 @@ export const GuardianActivityDemoSchema = z.strictObject({
 })
 export type GuardianActivityDemo = z.infer<typeof GuardianActivityDemoSchema>
 
+/** Leitura de uma demonstração já iniciada. Só uma resposta explícita sem trabalho
+ * autoriza o cliente a solicitar a abertura pelo comando idempotente. */
+export const ResumeGuardianDemoQuerySchema = z.strictObject({
+  resume: IdentityUuidSchema,
+  variantId: IdentityUuidSchema.optional(),
+})
+export const ResumeGuardianDemoResultSchema = z.strictObject({
+  demo: GuardianActivityDemoSchema.nullable(),
+})
+
 /** Chave do projeto salvo da demonstração: pelo conteúdo, nunca escolhida pelo navegador. */
 export const activityDemoProjectKey = (demoId: string, stepId: string, sha256: string) =>
   `activity-demos/${demoId}/${stepId}/${sha256}.json`

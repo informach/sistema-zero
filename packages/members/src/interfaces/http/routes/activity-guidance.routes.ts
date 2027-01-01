@@ -148,9 +148,22 @@ export function activityGuidanceRoutes(deps: ActivityGuidanceRoutesDeps) {
       )
       .get(
         `${child}/activity-demos`,
-        ({ headers, params, request }) =>
-          deps.demos.list(context(headers, params.profileId), suggestionPageQuery(request)),
-        { params: t.Object({ profileId: Uuid }), query: PageQuery },
+        ({ headers, params, request }) => {
+          const input = context(headers, params.profileId)
+          const query = suggestionPageQuery(request)
+          if ('resume' in query) return deps.demos.resume(input, query, request.signal)
+          return deps.demos.list(input, query)
+        },
+        {
+          params: t.Object({ profileId: Uuid }),
+          query: t.Union([
+            PageQuery,
+            t.Object(
+              { resume: Uuid, variantId: t.Optional(Uuid) },
+              { additionalProperties: false },
+            ),
+          ]),
+        },
       )
       .get(
         demo,

@@ -319,6 +319,36 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(unknown.status).toBe(403)
     })
 
+    test('retoma por revisão sem gravar nem reaproveitar a autorização de outro perfil', async () => {
+      const { kid, parent } = await family()
+      const path = demoPath(kid, `?resume=${revisionId()}`)
+      const read = (url = path) => h.call(h.parentHeaders(parent), 'GET', url)
+      expect((await read()).body).toEqual({ demo: null })
+      const first = await open(parent, kid, { operationId: randomUUID(), revisionId: revisionId() })
+      const options = h.database.connection.sql.options
+      const previous = options.debug
+      const writes: string[] = []
+      try {
+        options.debug = (_, statement) => {
+          if (/^\s*(insert|update|delete)\b/i.test(statement))
+            writes.push(statement.trim().split(' ')[0] ?? '')
+        }
+        const again = await read()
+        expect(again.status).toBe(200)
+        expect(again.body).toEqual({ demo: first.body })
+        expect((await read(`${path}&variantId=${homeVariant}`)).body).toEqual({ demo: first.body })
+        expect((await read(`${path}&variantId=${professionalVariant}`)).body).toEqual({
+          demo: null,
+        })
+        expect((await read(`${path}&limit=1`)).status).toBe(400)
+        expect((await read(`${path}&resume=${revisionId()}`)).status).toBe(400)
+        expect((await h.call(h.parentHeaders(h.parentOf(h.child())), 'GET', path)).status).toBe(404)
+        expect(writes).toEqual([])
+      } finally {
+        options.debug = previous
+      }
+    })
+
     test('reabertura com latência SQL cabe na autorização original e preserva o recibo', async () => {
       const { kid, parent } = await family()
       const first = await open(parent, kid, { operationId: randomUUID(), revisionId: revisionId() })

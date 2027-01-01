@@ -11,7 +11,11 @@ import type {
 } from '../../../domain/activity-demos/demo'
 import type { ActivityDemoStore } from '../../../domain/ports/activity-demos.port'
 import { readAccessGrantEvidence } from './access-rights.repository'
-import { insertDemoWorkStart, readActivityDemoCapabilitiesOn } from './activity-demo-continuity'
+import {
+  demoWork,
+  insertDemoWorkStart,
+  readActivityDemoCapabilitiesOn,
+} from './activity-demo-continuity'
 import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import type { Database } from './db'
 import {
@@ -82,6 +86,27 @@ export class DrizzleActivityDemoRepository implements ActivityDemoStore<Tx> {
           : null,
     })
   }
+  async recordedStarts(
+    tx: Tx,
+    demo: ActivityDemoRecord,
+    profileId: string,
+    beforeSql: () => Promise<void>,
+  ) {
+    await beforeSql()
+    const rows = await tx
+      .select({ id: accessWorkStarts.id })
+      .from(accessWorkStarts)
+      .where(
+        and(
+          eq(accessWorkStarts.profileId, profileId),
+          sql`${accessWorkStarts.work} = ${JSON.stringify(demoWork(demo))}::jsonb`,
+          sql`${accessWorkStarts.owner} = ${JSON.stringify({ kind: 'adult_account', accountId: demo.accountId })}::jsonb`,
+        ),
+      )
+      .limit(1001)
+    return new Set(rows.map((row) => row.id))
+  }
+
   async hasOriginal(tx: Tx, demo: ActivityDemoRecord, beforeSql: () => Promise<void>) {
     await beforeSql()
     const [row] = await tx
