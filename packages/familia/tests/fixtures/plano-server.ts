@@ -123,4 +123,58 @@ for (const age of [5, 13]) {
   )
   fixtures[label] = runPlan(preview, { ...base, operation: 'saveWeek' }, daughter, today, 0)
 }
-console.log(JSON.stringify({ girls, state: { active: child.id, children: [child] }, fixtures }))
+
+// A prova envia comandos reais. Cada retorno congelado simula só o recorte que o banco entregaria.
+const current = runPlan(
+  initialPlan(child),
+  planCommandSchema.parse({
+    ...base,
+    operation: 'preview',
+    days: [1, 2, 4, 6].map((weekday) => ({ weekday, kind: 'corrido' })),
+    topics: [6, 0, 51],
+    skills: child.answers.exercitar,
+  }),
+  child,
+  today,
+  0,
+)
+let past = runPlan(current, { ...base, operation: 'saveWeek' }, child, today, 0)
+const oldDate = today.slice(0, 8) + '04'
+for (const day of past.days.filter((d) => d.date <= today)) {
+  past = runPlan(
+    past,
+    {
+      ...base,
+      operation: 'result',
+      date: day.date,
+      result: {
+        answer: 'yes',
+        observed: [0, 1],
+        note:
+          day.date === oldDate
+            ? 'Achou o detalhe e me explicou como viu.'
+            : 'Me chamou pra ver como ficou.',
+        next: 0,
+      },
+    },
+    child,
+    today,
+    0,
+  )
+}
+const next = runPlan(
+  past,
+  { action: 'plan', operation: 'read', child: child.id },
+  child,
+  '2027-01-11',
+  0,
+)
+fixtures.historico = { ...past, archive: [], revision: crypto.randomUUID() }
+fixtures.resumo = { ...next, revision: crypto.randomUUID() }
+if (process.argv.includes('--operation')) {
+  const { cmd, view } = JSON.parse(await Bun.stdin.text())
+  const command = planCommandSchema.parse(cmd)
+  const response = runPlan(view, command, child, view.today, 2)
+  console.log(JSON.stringify({ ...response, revision: crypto.randomUUID() }))
+} else
+  console.log(JSON.stringify({ girls, state: { active: child.id, children: [child] }, fixtures }))

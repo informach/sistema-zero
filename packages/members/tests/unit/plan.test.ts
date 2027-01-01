@@ -167,3 +167,125 @@ test('os jogos disponíveis são do filho e cada escolha traz a habilidade e o t
   expect(pick(null)?.gameId).toBeUndefined()
   expect(() => pick(crypto.randomUUID())).toThrow()
 })
+
+function planWithTwoDays() {
+  const week = runPlan(initialPlan(child), preview, child, today, 2)
+  return runPlan(week, { ...edit, operation: 'saveWeek' }, child, today, 2)
+}
+test('a frase da pessoa sobrevive à troca e pode voltar pra do plano', () => {
+  const view = planWithTwoDays()
+  expect(view.days[0]?.presets?.length).toBe(2)
+  const original = 'Olha o que apareceu e vem me chamar.'
+  const updated = runPlan(
+    view,
+    { ...edit, operation: 'phrase', date: today, phrase: original },
+    child,
+    today,
+    2,
+  )
+  const other = runPlan(
+    updated,
+    { ...edit, operation: 'change', date: today, change: { topic: 2 } },
+    child,
+    today,
+    2,
+  )
+  expect(other.days[0]?.frase).toBe(original)
+  const back = runPlan(other, { ...edit, operation: 'phrase', date: today }, child, today, 2)
+  expect(back.days[0]?.custom).toBeUndefined()
+  expect(back.days[0]?.frase).toBe(other.days[0]?.original)
+  expect(back.days[1]).toEqual(view.days[1])
+})
+test('o relato continua no mesmo uso, pode mudar e não duplica o dia que foi adiado', () => {
+  const view = planWithTwoDays()
+  const day = view.days[0]
+  if (!day) throw Error('Dia ausente')
+  const again = '2027-01-08'
+  const first = runPlan(
+    view,
+    {
+      ...edit,
+      operation: 'result',
+      date: today,
+      result: { answer: 'yes', observed: [1, 3], note: 'Me chamou pra ver.', next: 3 },
+    },
+    child,
+    today,
+    2,
+  )
+  expect(first.days.find((d) => d.date === again)).toMatchObject({
+    topic: 3,
+    use: day.use,
+    when: day.when,
+  })
+  const later = runPlan(
+    first,
+    {
+      ...edit,
+      operation: 'result',
+      date: today,
+      result: { answer: 'later', target: '2027-01-03' },
+    },
+    child,
+    today,
+    2,
+  )
+  expect(later.days.find((d) => d.date === '2027-01-03')?.frase).toBe(day.frase)
+  expect(later.days.some((d) => d.date === again)).toBe(false)
+  expect(later.days[1]).toEqual(view.days[1])
+  const no = runPlan(
+    later,
+    {
+      ...edit,
+      operation: 'result',
+      date: today,
+      result: { answer: 'no', change: 'uso', use: 'Criar' },
+    },
+    child,
+    today,
+    2,
+  )
+  expect(no.days.find((d) => d.date === again)).toMatchObject({
+    topic: day.topic,
+    use: 'Criar',
+    when: day.when,
+  })
+  expect(no.days.find((d) => d.date === '2027-01-03')).toBeUndefined()
+  expect(() =>
+    runPlan(
+      no,
+      {
+        ...edit,
+        operation: 'result',
+        date: today,
+        result: { answer: 'later', target: '2027-01-02' },
+      },
+      child,
+      today,
+      2,
+    ),
+  ).toThrow()
+})
+test('domingo vira resumo, aceita registro de outro dia e o fechamento vale pra semana', () => {
+  const saved = planWithTwoDays()
+  const week = runPlan(saved, read, child, '2027-01-04', 2)
+  expect(week.review).toHaveLength(2)
+  const late = runPlan(
+    week,
+    { ...edit, operation: 'result', date: today, result: { answer: 'yes', observed: [] } },
+    child,
+    '2027-01-04',
+    2,
+  )
+  expect(late.review?.[0]?.result?.answer).toBe('yes')
+  const newWeek = runPlan(late, { ...edit, operation: 'closeReview' }, child, '2027-01-04', 2)
+  expect(runPlan(newWeek, read, child, '2027-01-05', 2).review).toHaveLength(0)
+  const deleted = runPlan(
+    newWeek,
+    { ...edit, operation: 'deleteDay', date: today },
+    child,
+    '2027-01-05',
+    2,
+  )
+  expect(deleted.days.some((d) => d.date === today)).toBe(false)
+})

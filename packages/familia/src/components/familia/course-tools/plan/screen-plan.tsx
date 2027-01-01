@@ -9,6 +9,7 @@ import { apiSend } from '@/lib/api'
 import { ChildForm, ChildSelector, type Suggestion, useProfiles } from '../profiles'
 import { ToolHeader, ToolPath } from '../tool-header'
 import { FirstDays } from './first-days'
+import { Past } from './history'
 import { Today, Week } from './schedule'
 import './plan.css'
 
@@ -108,6 +109,22 @@ function Workspace({
   const [retry, setRetry] = useState<PlanCommand>()
   const [notice, announce] = useState('')
   const current = useRef(0)
+  const archiveTab = useRef(false)
+  useEffect(() => {
+    function showOffline() {
+      announce('Sem internet. Suas mudanças ficam aqui até você tentar de novo.')
+    }
+    function showOnline() {
+      announce('A conexão voltou.')
+    }
+    window.addEventListener('offline', showOffline)
+    window.addEventListener('online', showOnline)
+    if (!navigator.onLine) showOffline()
+    return () => {
+      window.removeEventListener('offline', showOffline)
+      window.removeEventListener('online', showOnline)
+    }
+  }, [])
   const send = useCallback(
     async (cmd: PlanCommand) => {
       const seq = ++current.current
@@ -120,10 +137,37 @@ function Workspace({
           'PUT',
           cmd,
         )
+        if (cmd.operation === 'result') window.scrollTo(0, 0)
+        if (cmd.operation !== 'read' && cmd.operation !== 'deletePlan' && archiveTab.current) {
+          const refreshed = await apiSend<PlanView>(
+            `/api/members/courses/${encodeURIComponent(slug)}/tools`,
+            'PUT',
+            { action: 'plan', operation: 'read', child: cmd.child, archive: true },
+          )
+          if (seq === current.current) setView(refreshed)
+          return
+        }
         if (seq !== current.current) return
-        setView(data)
+        if (cmd.operation === 'read' && cmd.archive && cmd.before)
+          setView((prev) => ({
+            ...data,
+            archive: [...(prev?.archive ?? []), ...(data.archive ?? [])],
+          }))
+        else setView(data)
         if (cmd.operation === 'read')
-          select(data.settings.saved ? 'today' : data.days.length ? 'week' : 'start')
+          select(
+            cmd.archive
+              ? 'past'
+              : data.review?.length
+                ? 'week'
+                : data.settings.saved
+                  ? 'today'
+                  : data.days.length
+                    ? 'week'
+                    : 'start',
+          )
+        else if (cmd.operation === 'deletePlan') select('start')
+        else if (cmd.operation === 'closeReview') select('week')
         else if (cmd.operation === 'preview') select('week')
         else if (cmd.operation === 'saveWeek') select('today')
         else announce('Guardado')
@@ -148,6 +192,7 @@ function Workspace({
   }, [read])
   const act: PlanAction = async (cmd) => {
     if (!view || busy) return
+    archiveTab.current = tab === 'past'
     await send({ ...cmd, action: 'plan', child: child.id, revision: view.revision })
   }
   useEffect(() => showIntro(!tab || tab === 'start'), [tab, showIntro])
@@ -180,10 +225,18 @@ function Workspace({
               {tabs.map(([key, text]) => (
                 <button
                   type="button"
+                  disabled={busy}
                   key={key}
                   aria-current={tab === key ? 'page' : undefined}
                   onClick={() => {
-                    select(key)
+                    if (key === 'past')
+                      void send({
+                        action: 'plan',
+                        operation: 'read',
+                        archive: true,
+                        child: child.id,
+                      })
+                    else select(key)
                     announce('')
                   }}
                 >
@@ -204,6 +257,7 @@ function Workspace({
               <Week child={child} view={view} act={act} edit={() => select('start')} />
             ) : tab === 'today' ? (
               <Today
+                key={view.revision}
                 child={child}
                 view={view}
                 act={act}
@@ -212,7 +266,21 @@ function Workspace({
                 week={() => select('week')}
               />
             ) : (
-              <p>Quando você contar como foi, vai aparecer aqui o que vocês já fizeram.</p>
+              <Past
+                key={view.revision}
+                child={child}
+                act={act}
+                view={view}
+                loadMore={() =>
+                  void send({
+                    action: 'plan',
+                    operation: 'read',
+                    archive: true,
+                    child: child.id,
+                    before: view.archive?.at(-1)?.date,
+                  })
+                }
+              />
             )}
           </fieldset>
         </div>

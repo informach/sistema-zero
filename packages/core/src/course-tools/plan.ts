@@ -183,3 +183,21 @@ export function makeWeek(
       return { date, ...best }
     })
 }
+export function freeDates(
+  today: string,
+  dates: readonly string[],
+  schedule: readonly { weekday: number }[],
+  source: string,
+) {
+  const day = (date: string) => new Date(date + 'T12:00:00Z').getUTCDay()
+  const planned = new Set(schedule.map((d) => d.weekday))
+  const blocked = new Set(dates)
+  const next = (offset: number) =>
+    new Date(Date.parse(today + 'T12:00:00Z') + 86400000 * offset).toISOString().slice(0, 10)
+  const same = next((day(source) - day(today) + 7) % 7 || 7)
+  const tomorrow = next(1)
+  const available = Array.from({ length: 7 }, (_, i) => next(i + 1)).find(
+    (d) => !blocked.has(d) && !planned.has(day(d)),
+  )
+  return { same, free: available ?? same, tomorrow }
+}

@@ -13,7 +13,8 @@ const schedule = z
   .max(7)
   .refine((days) => unique(days.map((d) => d.weekday)))
 const date = z.iso.date()
-const hour = z.enum(['no jantar', 'no carro', 'antes de dormir', 'quando eu acabar'])
+export const hours = ['no jantar', 'no carro', 'antes de dormir', 'quando eu acabar'] as const
+const hour = z.enum(hours)
 const result = z.discriminatedUnion('answer', [
   z.strictObject({
     answer: z.literal('yes'),
@@ -21,7 +22,13 @@ const result = z.discriminatedUnion('answer', [
     note: z.string().trim().max(300).optional(),
     next: topicSchema.optional(),
   }),
-  z.strictObject({ answer: z.literal('no'), change: z.enum(['hora', 'uso', 'assunto', 'nada']) }),
+  z.strictObject({
+    answer: z.literal('no'),
+    change: z.enum(['hora', 'uso', 'assunto', 'nada']),
+    when: hour.optional(),
+    use: z.enum(uses).optional(),
+    topic: topicSchema.optional(),
+  }),
   z.strictObject({ answer: z.literal('later'), target: date }),
 ])
 
@@ -29,7 +36,12 @@ const result = z.discriminatedUnion('answer', [
 const base = { action: z.literal('plan'), child: z.uuid() }
 const edit = { ...base, revision: z.uuid().nullable() }
 export const planCommandSchema = z.discriminatedUnion('operation', [
-  z.strictObject({ ...base, operation: z.literal('read') }),
+  z.strictObject({
+    ...base,
+    operation: z.literal('read'),
+    archive: z.boolean().optional(),
+    before: date.optional(),
+  }),
   z.strictObject({ ...edit, operation: z.literal('preview'), ...settings, days: schedule }),
   z.strictObject({ ...edit, operation: z.literal('saveWeek') }),
   z.strictObject({ ...edit, operation: z.literal('settings'), ...settings }),
@@ -55,6 +67,7 @@ export const planCommandSchema = z.discriminatedUnion('operation', [
     when: hour.optional(),
   }),
   z.strictObject({ ...edit, operation: z.literal('result'), date, result }),
+  z.strictObject({ ...edit, operation: z.literal('closeReview') }),
   z.strictObject({ ...edit, operation: z.literal('deleteDay'), date }),
   z.strictObject({ ...edit, operation: z.literal('deletePlan') }),
 ])
@@ -71,6 +84,8 @@ export type PlanSettings = {
   skills: (typeof skills)[number][]
   days: { weekday: number; kind: (typeof kinds)[number] }[]
   saved: boolean
+  made?: string
+  reviewed?: string
 }
 export interface PlanDay extends Day {
   guide: import('./plan').Guide
@@ -78,7 +93,14 @@ export interface PlanDay extends Day {
   daily?: string
   exercise?: string
   date: string
+  presets?: string[]
   custom?: string
+  original?: string
+  baseTime?: string
+  alternative?: number
+  sourceDate?: string
+  planned?: string
+  changeText?: string
   result?: PlanResult
   extra?: boolean
   independent?: boolean
@@ -92,6 +114,10 @@ export interface PlanView {
   choices: Record<string, string>
   suggestion: string
   activities: { id: string | null; title: string; skill?: string; topic: number }[]
+  archive?: PlanDay[]
+  more?: boolean
+  review?: PlanDay[]
+  scheduled?: string[]
   today: string
   days: PlanDay[]
 }

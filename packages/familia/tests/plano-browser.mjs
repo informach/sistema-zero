@@ -28,7 +28,25 @@ await runFamiliaComponentBrowser(
         const cmd = JSON.parse(raw)
         assert.equal(cmd.action, 'plan')
         assert.equal(cmd.child, state.active)
+        if (
+          ['phrase', 'result', 'closeReview', 'deleteDay', 'settings', 'change'].includes(
+            cmd.operation,
+          )
+        ) {
+          current = JSON.parse(
+            execFileSync(
+              'bun',
+              ['--no-env-file', 'packages/familia/tests/fixtures/plano-server.ts', '--operation'],
+              {
+                input: JSON.stringify({ cmd, view: current }),
+                encoding: 'utf8',
+                maxBuffer: 2 * 1024 * 1024,
+              },
+            ),
+          )
+        }
         if (cmd.operation === 'preview') current = fixtures.semana
+        if (cmd.operation === 'read' && cmd.archive) return send(fixtures.historico)
         if (cmd.operation === 'saveWeek') current = fixtures.corrido
         return send(current)
       }
@@ -38,15 +56,16 @@ await runFamiliaComponentBrowser(
   },
   async ({ page, origin, artifacts }) => {
     // A imagem do Linux pode vir sem vozes. Exercite a mesma detecção do aparelho com uma voz pt-BR de teste.
-    await page.addInitScript(() => {
-      if (!('speechSynthesis' in window))
-        Object.defineProperty(window, 'speechSynthesis', { value: new EventTarget() })
-      if (!window.SpeechSynthesisUtterance)
-        Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: class {} })
-      Object.defineProperty(window.speechSynthesis, 'getVoices', {
-        value: () => [{ lang: 'pt-BR' }],
+    if (browser === 'chromium')
+      await page.addInitScript(() => {
+        if (!('speechSynthesis' in window))
+          Object.defineProperty(window, 'speechSynthesis', { value: new EventTarget() })
+        if (!window.SpeechSynthesisUtterance)
+          Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: class {} })
+        Object.defineProperty(window.speechSynthesis, 'getVoices', {
+          value: () => [{ lang: 'pt-BR' }],
+        })
       })
-    })
     await page.route(/\/ferramentas\/plano-telas-aliadas\/parte\?/, (route) => {
       const values = new URL(route.request().url()).searchParams
       assert.match(values.get('aula') ?? '', /^aula-[4-8]$/)
@@ -58,14 +77,27 @@ await runFamiliaComponentBrowser(
     const sizes = process.env.PLAN_MATRIX ? [320, 360, 390, 768, 1024, 1440] : wide
     const open = async (screen) => {
       state.children[0] = girls[screen] ?? demo
-      current = fixtures[screen]
+      current = fixtures[screen === 'historico' ? 'corrido' : screen]
       await page.goto(`${origin}/cursos/curso-teste/ferramentas/plano-telas-aliadas`)
       await page
         .locator(
-          `[data-screen="${screen === 'jogos' ? 'parar' : girls[screen] ? 'corrido' : screen}"]`,
+          `[data-screen="${screen === 'resumo' ? 'resumo' : screen === 'jogos' ? 'parar' : girls[screen] ? 'corrido' : screen}"]`,
         )
         .waitFor({ timeout: 12000 })
       await page.evaluate(() => document.fonts.ready)
+    }
+
+    const capture = async (label, width) => {
+      await page.evaluate(async () => {
+        await Promise.all([...document.images].map((img) => img.decode().catch(() => null)))
+        window.scrollTo(0, 0)
+      })
+      const errors = await page.evaluate(medirLargura)
+      if (errors.length) defects.push({ photo: label + '-' + width, issues: errors })
+      const height = await page.evaluate(() => document.documentElement.scrollHeight)
+      await page.setViewportSize({ width, height: Math.max(650, height) })
+      await page.screenshot({ path: join(artifacts, label + '-' + width + '.png'), fullPage: true })
+      await page.setViewportSize({ width, height: width === 360 ? 640 : width < 600 ? 800 : 1000 })
     }
     for (const width of sizes) {
       const height = width === 360 ? 640 : width < 600 ? 800 : 1000
@@ -77,12 +109,13 @@ await runFamiliaComponentBrowser(
         'tempo',
         'parar',
         'livre',
+        'resumo',
         'jogos',
         ...(width === 360 ? ['menina5', 'menina13'] : []),
       ]) {
         await open(screen)
         const photo = `${screen}-${width}`
-        if (width >= 768)
+        if (width >= 768 && browser === 'chromium')
           await page.locator('.tool-actions button').first().waitFor({ timeout: 4500 })
         if (screen.startsWith('menina')) await page.locator('.pl-guide button').first().click()
         await page.evaluate(async () => {
@@ -150,6 +183,48 @@ await runFamiliaComponentBrowser(
           await page.screenshot({ path: join(artifacts, `como-${width}.png`), fullPage: true })
         }
       }
+    }
+
+    for (const width of sizes) {
+      await page.setViewportSize({ width, height: width === 360 ? 640 : width < 600 ? 800 : 1000 })
+      await open('corrido')
+      await page
+        .locator('.pl-phrase')
+        .getByRole('button', { name: /Mudar do meu jeito/ })
+        .first()
+        .click()
+      await page.locator('[data-screen=frase]').waitFor()
+      await capture('editar', width)
+      const sentence = 'Me conta no jantar de quem era o avião e como você descobriu.'
+      await page.locator('.pl-form textarea').fill(sentence)
+      await page.locator('.pl-form button').last().click()
+      await page
+        .locator('.pl-phrase [data-first]')
+        .filter({ hasText: sentence })
+        .waitFor({ timeout: 7500 })
+      for (const [i, code] of ['yes', 'no', 'later'].entries()) {
+        await page.locator('.pl-invite .pl-story button').nth(i).click()
+        const panel = page.locator(`[data-screen="${code}"]`)
+        await panel.waitFor({ timeout: 6000 })
+        if (i === 0) {
+          await panel.locator('.pl-actions button').first().click()
+          await panel.locator('textarea').fill('Ele me explicou como reconheceu o avião pela asa.')
+        }
+        await capture(code, width)
+        await panel.locator('button').last().click()
+        await page.locator('.pl-invite').waitFor({ timeout: 7000 })
+      }
+      await open('corrido')
+      await page.locator('.pl-tabs button').last().click()
+      await page.locator('[data-screen=historico]').waitFor({ timeout: 7000 })
+      await page.locator('.pl-record summary').first().click()
+      await capture('historico', width)
+      await page.locator('.pl-record summary').first().click()
+      await capture('usos', width)
+      await open('resumo')
+      await page.locator('[data-screen=resumo] button').last().click()
+      await page.locator('[data-screen=semana] .pl-week').waitFor({ timeout: 7000 })
+      await capture('nova', width)
     }
     await page.setViewportSize({ width: 360, height: 640 })
     await open('dias')

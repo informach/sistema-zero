@@ -1,7 +1,7 @@
 import type { ToolState } from '@sistemazero/core/course-tools'
 import type { PlanCommand, PlanView } from '@sistemazero/core/course-tools/plan-commands'
 import { ValidationError } from '@sistemazero/core/errors'
-import { and, eq, gte, lt, sql } from 'drizzle-orm'
+import { and, desc, eq, gte, lt, or, sql } from 'drizzle-orm'
 import { changeState, withMap } from '../../../application/learning/course-tools'
 import {
   initialPlan,
@@ -72,18 +72,35 @@ export async function executePlan(
     eq(days.childId, childId),
   )
   const start = monday(today)
+  const previousWeek = plusDays(start, -7)
+  const archive = cmd.operation === 'read' && cmd.archive
+  const until = cmd.operation === 'read' && cmd.before && cmd.before < today ? cmd.before : today
   const rows = plan
     ? await tx
         .select({ entry: days.entry })
         .from(days)
-        .where(and(range, gte(days.day, start)))
+        .where(
+          and(
+            range,
+            or(gte(days.day, previousWeek), 'date' in cmd ? eq(days.day, cmd.date) : undefined),
+          ),
+        )
         .orderBy(days.day)
     : []
+  const records =
+    plan && archive
+      ? await tx
+          .select({ entry: days.entry })
+          .from(days)
+          .where(and(range, lt(days.day, until)))
+          .orderBy(desc(days.day))
+          .limit(36)
+      : []
   const used = plan
     ? await tx
         .selectDistinct({ key: sql<string>`${days.entry}->>'key'` })
         .from(days)
-        .where(and(range, lt(days.day, start)))
+        .where(and(range, lt(days.day, previousWeek)))
     : []
   const before = plan
     ? { ...plan, used: used.map((row) => row.key), days: rows.map((row) => row.entry) }
@@ -104,9 +121,11 @@ export async function executePlan(
   const keep = (date: string) => date >= start && date < end
   const previous = new Map(before.days.map((d) => [d.date, d]))
   const changed = view.days.filter(
-    (d) => previous.get(d.date) !== d || (cmd.operation === 'preview' && d.date >= today),
+    (d) =>
+      previous.get(d.date) !== d ||
+      (cmd.operation === 'preview' && d.date >= today && d.date < end),
   )
-  if (cmd.operation !== 'read' || changed.length) {
+  if (cmd.operation !== 'read' || changed.length || before.settings.made !== view.settings.made) {
     await budget()
     if (cmd.operation === 'saveWeek') {
       const data = {
@@ -131,7 +150,15 @@ export async function executePlan(
       .values({ ...owner, ...values })
       .onConflictDoUpdate({ target: [plans.accountId, plans.courseId, plans.childId], set: values })
     if (cmd.operation === 'preview')
-      await tx.delete(days).where(view.settings.saved ? and(range, gte(days.day, today)) : range)
+      await tx
+        .delete(days)
+        .where(view.settings.saved ? and(range, gte(days.day, today), lt(days.day, end)) : range)
+    if (cmd.operation === 'deleteDay' || cmd.operation === 'result') {
+      const after = new Set(view.days.map((d) => d.date))
+      for (const [date, day] of previous)
+        if (day.sourceDate === cmd.date && !after.has(date))
+          await tx.delete(days).where(and(range, eq(days.day, date)))
+    }
     if (cmd.operation === 'deleteDay')
       await tx.delete(days).where(and(range, eq(days.day, cmd.date)))
     if (changed.length)
@@ -144,5 +171,10 @@ export async function executePlan(
         })
     view.revision = revision
   }
-  return { ...view, days: view.days.filter((d) => keep(d.date)) }
+  return {
+    ...view,
+    days: view.days.filter((d) => keep(d.date)),
+    archive: archive ? records.slice(0, 35).map((r) => r.entry) : undefined,
+    more: records.length > 35,
+  }
 }

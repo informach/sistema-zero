@@ -1,5 +1,5 @@
 import { kinds, type Use, useLabels, uses } from '@sistemazero/core/course-tools/plan'
-import type { PlanDay } from '@sistemazero/core/course-tools/plan-commands'
+import type { PlanDay, PlanResult } from '@sistemazero/core/course-tools/plan-commands'
 import { useSceneVoice } from '@sistemazero/member-shell/components/use-scene-voice'
 import {
   ArrowRight,
@@ -8,25 +8,24 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
-  Clock,
   Eye,
   Lightbulb,
   Pencil,
   RefreshCw,
   School,
-  Star,
   Tablet,
   Volume2,
-  Wind,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { cursoHref } from '@/lib/familia-routes'
 import { image } from '../definition'
 import { themeOf, titleFor } from '../material'
 import { dayName, KindPicker, labels, Scene, TopicButton } from './first-days'
+import { Review } from './history'
+import { EditPhrase, Reflection } from './reflection'
 import type { Content } from './screen-plan'
 
-const icons = {
+export const icons = {
   Assistir: 'filme',
   Jogar: 'jogar',
   Comunicar: 'fala',
@@ -123,27 +122,27 @@ function Training({ day, view }: Props) {
     </>
   )
 }
-function Swaps({ day, act }: Props) {
+function Swaps(props: Props) {
+  const { day, act } = props
   return (
     <>
       <button
         type="button"
         className="sz-btn-outline"
+        disabled={!!day.custom}
         onClick={() => act({ operation: 'change', date: day.date, change: { another: true } })}
       >
         <RefreshCw />
         {day.kind === 'parar' ? 'Outra atividade' : 'Outra frase'}
       </button>
-      <button type="button" className="sz-btn-outline" disabled>
-        <Pencil />
-        Mudar do meu jeito
-      </button>
+      <EditPhrase key={props.view.revision} {...props} />
     </>
   )
 }
 function WeekCard(props: Props & { open: boolean; expand: () => void }) {
   const { day, view, act, open, expand } = props
   const title = dayName(day.date)
+  const passed = day.date < view.today && view.settings.saved
   return (
     <article className={`pl-week-day ${day.kind}`} data-open={open}>
       <header>
@@ -156,19 +155,19 @@ function WeekCard(props: Props & { open: boolean; expand: () => void }) {
           </button>
         </div>
         <div className="pl-edit">
-          <KindPicker
-            value={day.kind}
-            select={(kind) => act({ operation: 'change', date: day.date, change: { kind } })}
-          />
+          {!passed && (
+            <KindPicker
+              value={day.kind}
+              select={(kind) => act({ operation: 'change', date: day.date, change: { kind } })}
+            />
+          )}
         </div>
       </header>
       <div className="pl-stack">
         <p className="pl-compact">
           {useLabels[day.use]} · {view.names[day.topic]}
         </p>
-        <div className="pl-edit">
-          <Choices {...props} />
-        </div>
+        <div className="pl-edit">{!passed && <Choices {...props} />}</div>
         <p className="pl-quote">
           {day.kind === 'parar' ? (
             <>
@@ -190,7 +189,7 @@ function WeekCard(props: Props & { open: boolean; expand: () => void }) {
             </p>
           )}
           <div className="pl-actions">
-            <Swaps {...props} />
+            {passed ? <Reflection {...props} key={view.revision} /> : <Swaps {...props} />}
           </div>
         </div>
       </div>
@@ -202,6 +201,12 @@ export function Week(props: Content & { edit: () => void }) {
   const { view, child, act, edit } = props
   const [opened, expand] = useState<string>()
   const name = child.answers.nome
+  if (view.review?.length)
+    return (
+      <section data-screen="semana">
+        <Review {...props} />
+      </section>
+    )
   return (
     <section className="pl-stack" data-screen="semana">
       <header className="pl-row">
@@ -482,8 +487,10 @@ function Next({ view, child }: Content) {
 }
 
 export function Today(props: Content & { slug: string; outline: string[]; week: () => void }) {
+  const [answer, respond] = useState<PlanResult['answer']>()
   const { view, act, child } = props
   const day = view.days.find((d) => d.date === view.today)
+
   const today = dayName(view.today)?.toLocaleLowerCase('pt-BR')
   if (!day)
     return (
@@ -516,6 +523,26 @@ export function Today(props: Content & { slug: string; outline: string[]; week: 
     )
   const girl = child.answers.nome?.pronoun === 'ela'
   const data = { ...props, day }
+  if (answer)
+    return (
+      <div data-screen={day.kind} className="pl-stack">
+        <div className="pl-box pl-sun pl-line pl-remember">
+          <img alt="" width={52} height={48} src={`/plano/${icons[day.use]}.svg`} />
+          <div>
+            <b>
+              {dayName(day.date)} · {useLabels[day.use]} · {view.names[day.topic]}
+            </b>
+            <h2>“{day.pergunta ?? day.frase}”</h2>
+          </div>
+        </div>
+        <Reflection
+          {...data}
+          initial={answer}
+          exit={() => respond(undefined)}
+          details={<Details {...data} />}
+        />
+      </div>
+    )
   return (
     <div className="pl-today" data-screen={day.kind}>
       <header className={`pl-today-top ${day.kind}`}>
@@ -534,20 +561,14 @@ export function Today(props: Content & { slug: string; outline: string[]; week: 
           select={(kind) => act({ operation: 'change', date: day.date, change: { kind } })}
         />
       </section>
-      <section className="pl-story">
-        <h3>Já tentou? Conte como foi</h3>
-        <div>
-          {['Deu certo', girl ? 'Ela não quis' : 'Ele não quis', 'Não deu tempo'].map((s, i) => {
-            const art = ['estrela', 'vento', 'relogio'][i] ?? 'estrela'
-            return (
-              <button type="button" disabled key={s}>
-                <img alt="" width={40} height={40} src={image(art)} />
-                {s}
-              </button>
-            )
-          })}
-        </div>
-      </section>
+      <Reflection
+        key={view.revision}
+        {...data}
+        start={(a) => {
+          respond(a)
+          window.scrollTo(0, 0)
+        }}
+      />
       <Guide key={day.key} {...data} />
       <section className="pl-box pl-mist pl-stack pl-replace">
         <div>
@@ -556,7 +577,7 @@ export function Today(props: Content & { slug: string; outline: string[]; week: 
         </div>
         <Choices {...data} />
       </section>
-      <Details {...data} />
+      {day.result?.answer !== 'no' && <Details {...data} />}
       <Next {...props} />
     </div>
   )
