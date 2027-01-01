@@ -241,9 +241,9 @@ export function AberturaDoJogoDaTrilha({
   const faisca = jogo.faixa === 'faisca'
   const total = content.steps.length
   const [dispensada, dispensar] = useState<string | null>(null)
-  // Na Faísca só o desafio mostra a história em que a criança parou.
+  // Fora do desafio, a Faísca só precisa da contagem ao abrir a gaveta do adulto.
   const { registro, pendente } = useRodadasFeitas(
-    acao.tipo === 'continuar' && (!faisca || jogo.desafio) ? acao.tentativa : null,
+    acao.tipo === 'continuar' && (!faisca || jogo.desafio || adulto) ? acao.tentativa : null,
   )
   const feitas =
     acao.tipo === 'deNovo'
@@ -406,7 +406,7 @@ export function AberturaDoJogoDaTrilha({
           <AdultoDoJogo
             content={content}
             mecanica={mecanica}
-            feitas={feitas.filter(Boolean).length}
+            feitas={acao.tipo === 'continuar' && !registro ? null : feitas.filter(Boolean).length}
           />
         </JanelaDoAdulto>
       ) : null}

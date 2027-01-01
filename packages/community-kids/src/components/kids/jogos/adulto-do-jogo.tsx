@@ -20,7 +20,7 @@ export function AdultoDoJogo({
 }: {
   content: LearnerActivityContent
   mecanica: FaiscaGameMechanic
-  feitas: number
+  feitas: number | null
 }) {
   const { parada, pagina, faixa } = jogoNaTrilha(content.title, mecanica, content)
   const guia = FAISCA_GAME_MECHANIC_GUIDE[mecanica]
@@ -43,6 +43,7 @@ export function AdultoDoJogo({
         'A última rodada é um cartão de desafio, como nas provas: uma figura e as alternativas com letra. Tocar numa alternativa já responde. O botão Testar abre a mesma brincadeira para experimentar antes, e conta como uma ajuda.',
       ]
     : []
+  const progresso = feitas === null ? '' : `${feitas} de ${content.steps.length} rodadas feitas. `
   const itens: LinhaDoAdulto[] = [
     {
       titulo: faixa === 'faisca' ? 'O que a criança aprende' : 'O que se aprende',
@@ -69,7 +70,7 @@ export function AdultoDoJogo({
       : []),
     {
       titulo: 'Rodadas e tempo',
-      texto: `${feitas} de ${content.steps.length} rodadas feitas. Cerca de ${content.estimatedMinutes} minutos, sem nota. Se sair no meio, o jogo fica guardado e volta na mesma rodada.`,
+      texto: `${progresso}Cerca de ${content.estimatedMinutes} minutos, sem nota. Se sair no meio, o jogo fica guardado e volta na mesma rodada.`,
       icone: Clock,
       cor: 'cinza',
     },
