@@ -37,7 +37,9 @@ const mudarNome = (page) => page.getByTitle('Mudar o nome').click()
 const aba = (name) => (page) => page.getByRole('tab', { name, exact: true }).click()
 /** Na tela estreita, o que não cabe na barra fica em "Mais opções". */
 const daBarra = (name) => async (page) => {
-  if (!(await botao(page, name).isVisible())) await botao(page, 'Mais opções').click()
+  // Nas três larguras do roteiro, a ação fica na barra em 1440 e no painel em
+  // 834 e 390. Não decidir pelo primeiro quadro, antes de o ResizeObserver medir.
+  if (page.viewportSize().width < 896) await botao(page, 'Mais opções').click()
   await botao(page, name).click()
 }
 

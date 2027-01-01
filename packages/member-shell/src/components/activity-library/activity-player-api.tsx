@@ -56,8 +56,13 @@ async function request<T>(
 // A tela do mapa só lê cartões. Ao abrir uma partida, carregar o validador
 // completo em paralelo ao primeiro pedido, inclusive na retomada.
 async function requestView(url: string, init: RequestInit): Promise<ActivityPlayerView> {
+  return parseActivityView(request(url, init, (value) => value))
+}
+
+/** A abertura já devolve a visão atual. Validar como na retomada, sem uma segunda leitura. */
+export async function parseActivityView(response: Promise<unknown>): Promise<ActivityPlayerView> {
   const [body, { ActivityPlayerViewSchema }] = await Promise.all([
-    request(url, init, (value) => value),
+    response,
     import('@sistemazero/core/activity-attempts'),
   ])
   return ActivityPlayerViewSchema.parse(body)
