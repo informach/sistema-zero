@@ -1,7 +1,7 @@
 import type { ExtensionExample } from '#extensions'
 import { normalizeSZIR, SZIRV2Schema } from '../../ir'
 import { parseJS } from '../../parsers/js'
-import covers from './covers.generated.json'
+import covers from './covers.generated.json' with { type: 'json' }
 
 /**
  * Exemplos da vitrine do Jogo de Treino: um por jeito de montar (conta, padrão, decisão, caminho
