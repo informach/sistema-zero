@@ -154,6 +154,7 @@
   align-content: start;
 }
 .fa-lesson .fa-steps button {
+  transition-property: color, background-color;
   padding: 0;
   gap: 5px;
   flex-wrap: nowrap;
@@ -169,8 +170,11 @@
     justify-content: center;
     min-width: 44px;
   }
+  .fa-lesson .fa-steps button:not([aria-current]) {
+    flex: 0 0 44px;
+  }
   .fa-lesson .fa-steps button[aria-current] {
-    min-width: 0;
+    min-width: 44px;
     max-width: none;
     overflow-wrap: normal;
     line-height: 1.15;

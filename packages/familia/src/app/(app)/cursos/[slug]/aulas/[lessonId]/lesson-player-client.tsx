@@ -171,24 +171,13 @@ function ResumedLessonPlayer({
     gamification: GamificationDelta | null
   } | null>(null)
   const [completing, setCompleting] = useState(false)
-  // A lista de aulas: aberta no computador e fechada no celular até medir a janela (`null`).
+  // O CSS escolhe entre coluna e gaveta. Só um toque pode abrir a gaveta.
   const [outlineOpen, setOutlineOpen] = useState<boolean | null>(null)
   useEffect(() => {
-    // No WebKit, a barra de rolagem pode aparecer só depois da releitura da aula.
-    // O fundo do painel usa lg:hidden e indica se a lista é lateral ou sobreposta.
-    const backdrop = document.querySelector('[data-lesson-backdrop]')
-    if (!backdrop) return
-    const desktop = () => getComputedStyle(backdrop).display === 'none'
-    let wide = desktop()
-    setOutlineOpen(wide)
-    const resize = new ResizeObserver(() => {
-      const next = desktop()
-      if (next === wide) return
-      wide = next
-      setOutlineOpen(next)
-    })
-    resize.observe(document.documentElement)
-    return () => resize.disconnect()
+    const layout = window.matchMedia('(min-width: 64rem)')
+    const reset = () => setOutlineOpen(null)
+    layout.addEventListener('change', reset)
+    return () => layout.removeEventListener('change', reset)
   }, [])
   const [sectionPosition, setSectionPosition] = useState<{ index: number; total: number } | null>(
     () => {
@@ -376,8 +365,8 @@ function ResumedLessonPlayer({
           textosParaOuvir={textosDaParte(lesson, parte)}
           listaAberta={outlineOpen}
           onLista={() =>
-            setOutlineOpen((open) =>
-              open === null ? !window.matchMedia?.('(min-width: 1024px)').matches : !open,
+            setOutlineOpen(
+              document.getElementById('kids-lesson-outline')?.getClientRects().length === 0,
             )
           }
         />

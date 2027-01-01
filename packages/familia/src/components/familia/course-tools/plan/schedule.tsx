@@ -346,7 +346,8 @@ function Guide({ day, child, slug, outline, view }: Props & { slug: string; outl
   const lesson = outline[guide.aula - 1]
   const [section, setSection] = useState<string>()
   useEffect(() => {
-    if (!lesson) return
+    if (!opened || !lesson) return
+    setSection(undefined)
     const controller = new AbortController()
     async function findPart(lesson: string) {
       try {
@@ -354,7 +355,7 @@ function Guide({ day, child, slug, outline, view }: Props & { slug: string; outl
         const response = await fetch(url, { cache: 'no-store', signal: controller.signal })
         if (response.ok) {
           const data: unknown = await response.json()
-          if (typeof data === 'string' && data) setSection(data)
+          if (!controller.signal.aborted && typeof data === 'string' && data) setSection(data)
         }
       } catch {
         /* O passo a passo continua disponível se a aula estiver fora do ar. */
@@ -362,7 +363,7 @@ function Guide({ day, child, slug, outline, view }: Props & { slug: string; outl
     }
     void findPart(lesson)
     return () => controller.abort()
-  }, [lesson, slug, guide])
+  }, [opened, lesson, slug, guide.video, guide.nome])
   return (
     <section className="pl-guide">
       <button type="button" aria-expanded={opened} onClick={() => expand(!opened)}>
