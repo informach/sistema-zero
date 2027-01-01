@@ -1,0 +1,87 @@
+[
+  {
+    "kind": "scene",
+    "label": "Feira",
+    "value": "pronta:feira"
+  },
+  {
+    "kind": "scene",
+    "label": "Fazenda",
+    "value": "pronta:fazenda"
+  },
+  {
+    "kind": "scene",
+    "label": "Espaço",
+    "value": "pronta:espaco"
+  },
+  {
+    "kind": "scene",
+    "label": "Fundo do mar",
+    "value": "pronta:mar"
+  },
+  {
+    "kind": "scene",
+    "label": "Sala de aula",
+    "value": "pronta:sala"
+  },
+  {
+    "kind": "scene",
+    "label": "Floresta",
+    "value": "pronta:floresta"
+  },
+  {
+    "kind": "character",
+    "label": "Zappy",
+    "value": "pronta:zappy"
+  },
+  {
+    "kind": "character",
+    "label": "Robô",
+    "value": "pronta:robo"
+  },
+  {
+    "kind": "character",
+    "label": "Gata",
+    "value": "pronta:gata"
+  },
+  {
+    "kind": "character",
+    "label": "Coruja",
+    "value": "pronta:coruja"
+  },
+  {
+    "kind": "object",
+    "label": "Maçã",
+    "value": "pronta:maca"
+  },
+  {
+    "kind": "object",
+    "label": "Estrela",
+    "value": "pronta:estrela"
+  },
+  {
+    "kind": "object",
+    "label": "Bola",
+    "value": "pronta:bola"
+  },
+  {
+    "kind": "object",
+    "label": "Flor",
+    "value": "pronta:flor"
+  },
+  {
+    "kind": "object",
+    "label": "Peixe",
+    "value": "pronta:peixe"
+  },
+  {
+    "kind": "object",
+    "label": "Moeda",
+    "value": "pronta:moeda"
+  },
+  {
+    "kind": "object",
+    "label": "Bloco",
+    "value": "pronta:bloco"
+  }
+]

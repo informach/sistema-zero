@@ -12,7 +12,7 @@ export interface AssetPickerBuiltin {
   /** O nome que a criança vê. */
   label: string
   /** O desenho, como SVG completo (vira a miniatura e a cópia, se a criança quiser mudar). */
-  svg: string
+  svg: string | (() => Promise<string>)
 }
 
 const BUILTINS = new Map<string, readonly AssetPickerBuiltin[]>()
@@ -39,6 +39,7 @@ export function assetPickerBuiltinLabel(value: string): string | undefined {
 }
 
 /** O SVG como endereço de imagem (miniatura e cópia para o projeto). */
-export function builtinDataUrl(svg: string): string {
+export async function builtinDataUrl(source: AssetPickerBuiltin['svg']): Promise<string> {
+  const svg = typeof source === 'function' ? await source() : source
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
 }

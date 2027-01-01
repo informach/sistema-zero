@@ -7,7 +7,7 @@ function direction(q){
 function drawPath(root,c,r,pos,isWall){
  var b=layout(c,'path'),m=b.m,crash=c.crash,win=goalReached(c),alone=readyId(S.look.host)==='robo';
  var grid=layer(root,'jt-map'),gap=m?6:8;
- var tw=Math.min(m?66:128,((m?354:720)-(r.cols-1)*gap)/r.cols),th=Math.min(m?58:80,(m?220:302)/r.rows*.78);
+ var tw=Math.min(m?66:128,((m?354:alone?720:660)-(r.cols-1)*gap)/r.cols),th=Math.min(m?58:80,(m?220:302)/r.rows*.78);
  var pass=th*(m?1.31:1.275),s=Math.min(m?.52:1,tw/125,th/78);
  var x0=(b.w-r.cols*(tw+gap)+gap)/2,y0=(m?268:226)+((m?228:306)-pass*r.rows)/2;
  var cx=function(k){return x0+(k-1)*(tw+gap)+tw/2;},cy=function(l){return y0+(l-1)*pass+th/2;};
@@ -42,7 +42,7 @@ function drawPath(root,c,r,pos,isWall){
  else if(crash)bubble(b,28,74,320,248);
  else if(win)bubble(b,250,74,330,250);
  else bubble(b,296,74,330,26,true);
- if(!alone){var portrait=place(layer(root,'jt-portrait'),b,m?298:168,m?78:64,m?78:110,m?90:108);ART.paintHost(portrait,S.look.host);}
+ if(!alone){var portrait=place(layer(root,'jt-portrait'),b,m?298:22,m?78:215,m?78:100,m?90:168);mascot(portrait,win?'festa':crash?'duvida':'normal');}
  var strip=layer(root,'jt-strip jt-scroll');strip.setAttribute('aria-label','Comandos: '+c.program.join(' '));strip.appendChild(el('b','','Caminho'));
  c.program.forEach(function(q,i){var chip=el('i',i===c.hitIndex?'jt-hit':win?'jt-ok':'');chip.innerHTML=direction(q);strip.appendChild(chip);});
  if(crash)strip.appendChild(el('span','jt-hit-note','Foi aqui que ele bateu.'));

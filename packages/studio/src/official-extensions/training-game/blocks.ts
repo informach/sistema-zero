@@ -11,7 +11,6 @@ import {
   TRAINING_AREA_LABELS,
   TRAINING_AREA_TOOLTIPS,
 } from './areas'
-import { readyArtBuiltins } from './art'
 import {
   TRAINING_AREAS,
   TRAINING_METHODS,
@@ -21,11 +20,22 @@ import {
 } from './catalog'
 import { trainingLiteralShadow } from './codec'
 import { TRAINING_GAME_PALETTE } from './palette'
+import artwork from './picker.generated.json' with { type: 'json' }
 
 // As artes prontas no seletor de imagem dos blocos de Aparência (antes dos desenhos do Pinta).
-registerAssetPickerBuiltins('jt-scene', readyArtBuiltins('scene'))
-registerAssetPickerBuiltins('jt-character', readyArtBuiltins('character'))
-registerAssetPickerBuiltins('jt-object', readyArtBuiltins('object'))
+// Apenas nomes e identificadores fazem parte da abertura do Blockly.
+for (const kind of ['scene', 'character', 'object']) {
+  registerAssetPickerBuiltins(
+    'jt-' + kind,
+    artwork
+      .filter((a) => a.kind === kind)
+      .map(({ label, value }) => ({
+        label,
+        value,
+        svg: async () => (await import('./art')).pickup(value),
+      })),
+  )
+}
 
 /**
  * Jogo de Treino = UMA cor: AZUL-PETRÓLEO. As famílias são tons dela (`categoryShades`).

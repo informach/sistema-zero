@@ -1,3 +1,4 @@
+// Artes originais
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 
@@ -26,3 +27,19 @@ for (const [pose, file] of [
   } else writeFileSync(output, content)
 }
 console.log('Arte do treino idêntica ao Zappy oficial, sem transformação de imagem.')
+
+const { READY_ART, readyArtValue } = await import('../src/official-extensions/training-game/art')
+const index = new URL(
+  '../src/official-extensions/training-game/picker.generated.json',
+  import.meta.url,
+)
+const names =
+  JSON.stringify(
+    READY_ART.map((a) => ({ kind: a.kind, label: a.label, value: readyArtValue(a) })),
+    null,
+    2,
+  ) + '\n'
+if (process.argv.includes('--check')) {
+  if (readFileSync(index, 'utf8') !== names)
+    throw Error('Atualize as opções da paleta com gen-training-art.ts')
+} else writeFileSync(index, names)

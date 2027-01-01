@@ -1,5 +1,5 @@
-import type { AssetPickerBuiltin } from '../../blockly/fields/assetPickerBuiltins'
 import zappyArt from './art.generated.json' with { type: 'json' }
+import { illustrations as V } from './visual/illustrations.mjs'
 
 /**
  * Artes prontas do Jogo de Treino: a criança começa um jogo sem depender do Pinta. Guardadas
@@ -102,25 +102,19 @@ export const READY_ART: readonly ReadyArt[] = [
     id: 'robo',
     label: 'Robô',
     kind: 'character',
-    svg: svg(
-      '<rect x="6" y="9" width="28" height="24" rx="7" fill="#55607f"/><circle cx="15" cy="20" r="3.5" fill="#fff"/><circle cx="25" cy="20" r="3.5" fill="#fff"/><path d="M20 3v6" stroke="#55607f" stroke-width="3"/>',
-    ),
+    svg: svg(V.em(25, 10, 1, V.robo('normal')), '0 0 180 184'),
   },
   {
     id: 'gata',
     label: 'Gata',
     kind: 'character',
-    svg: svg(
-      '<path d="M8 14l4-10 6 7h4l6-7 4 10v12a12 12 0 0 1-24 0z" fill="#f4b400"/><circle cx="15" cy="21" r="2.5" fill="#1b2340"/><circle cx="25" cy="21" r="2.5" fill="#1b2340"/>',
-    ),
+    svg: svg(V.gato({ cara: 'alegre', num: '' }), '0 0 300 452'),
   },
   {
     id: 'coruja',
     label: 'Coruja',
     kind: 'character',
-    svg: svg(
-      '<ellipse cx="20" cy="22" rx="15" ry="16" fill="#8d5a2b"/><circle cx="14" cy="18" r="6" fill="#fff"/><circle cx="26" cy="18" r="6" fill="#fff"/><circle cx="14" cy="18" r="2.5" fill="#1b2340"/><circle cx="26" cy="18" r="2.5" fill="#1b2340"/>',
-    ),
+    svg: svg(V.em(20, 0, 1, V.coruja('normal')), '0 0 280 314'),
   },
   {
     id: 'maca',
@@ -180,11 +174,6 @@ export const READY_ART: readonly ReadyArt[] = [
 
 export const readyArtValue = (art: Pick<ReadyArt, 'id'>): string => `pronta:${art.id}`
 
-/** As artes prontas de um tipo, no formato do seletor de imagem. */
-export function readyArtBuiltins(kind: ReadyArtKind): AssetPickerBuiltin[] {
-  return READY_ART.filter((art) => art.kind === kind).map((art) => ({
-    value: readyArtValue(art),
-    label: art.label,
-    svg: art.svg,
-  }))
+export function pickup(value: string) {
+  return READY_ART.find((art) => readyArtValue(art) === value)?.svg ?? ''
 }
