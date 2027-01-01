@@ -8,7 +8,10 @@ import {
   ActivityAccessDeniedError,
   ActivityAccessUnavailableError,
 } from '../../src/domain/activity-library/errors'
-import { MeasurementConfirmationExpiredError } from '../../src/domain/activity-measurements/confirmation'
+import {
+  MeasurementConfirmationExpiredError,
+  MeasurementPreparationExpiredError,
+} from '../../src/domain/activity-measurements/confirmation'
 import {
   type ActivityMeasurementCounter,
   measurementCounters,
@@ -312,6 +315,26 @@ describe('ActivityMeasurementService', () => {
     await expect(svc.record(input, randomUUID(), batch)).rejects.toThrow(ActivityAccessDeniedError)
     expect(reads).toBe(3)
     expect(added).toHaveLength(0)
+  })
+
+  test('só retoma o preparo antes do INSERT e com a mesma identidade', async () => {
+    for (const mudou of [true, false]) {
+      const { svc, added, input, attempts, repository } = await service()
+      const other = await service()
+      const add = repository.add
+      let calls = 0
+      repository.add = async (ctx, counters) => {
+        if (++calls === 1) {
+          if (mudou) attempts.readForMeasurement = other.attempts.readForMeasurement
+          throw new MeasurementPreparationExpiredError()
+        }
+        await add(ctx, counters)
+      }
+      const result = svc.record(input, randomUUID(), batch)
+      if (mudou) await expect(result).rejects.toThrow(MeasurementPreparationExpiredError)
+      else expect(await result).toEqual({ recorded: 1 })
+      expect(added).toHaveLength(mudou ? 0 : 1)
+    }
   })
 
   test('COMMIT tardio: reautoriza a mesma tentativa sem repetir a soma', async () => {

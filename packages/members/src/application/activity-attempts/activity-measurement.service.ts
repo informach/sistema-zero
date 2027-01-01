@@ -9,7 +9,10 @@ import { canonicalJson } from '@sistemazero/core/creations'
 import { ValidationError } from '@sistemazero/core/errors'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { ActivityAccessUnavailableError } from '../../domain/activity-library/errors'
-import { MeasurementConfirmationExpiredError } from '../../domain/activity-measurements/confirmation'
+import {
+  MeasurementConfirmationExpiredError,
+  MeasurementPreparationExpiredError,
+} from '../../domain/activity-measurements/confirmation'
 import { measurementCounters } from '../../domain/activity-measurements/measurements'
 import { localDateSaoPaulo } from '../../domain/gamification/gamification'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
@@ -49,7 +52,7 @@ export class ActivityMeasurementService {
           const current = await this.deps.attempts.readForMeasurement(input, attemptId)
           // A auditoria pode deixar só alguns milissegundos para as travas e a soma.
           // Usar a primeira repetição disponível para uma autorização nova, antes de
-          // abrir a transação. Nunca estender a anterior nem repetir repository.add.
+          // abrir a transação. Nunca estender a anterior nem repetir a soma.
           if (
             phase === 'write' &&
             retries === 0 &&
@@ -80,42 +83,62 @@ export class ActivityMeasurementService {
         }
       }
     }
-    const current = await read('write')
-    signal?.throwIfAborted()
-    const counters = measurementCounters(current.view, parsed.data, this.deps.clock())
-    const deadline = Date.parse(current.learner.validUntil)
-    let committed = false
-    try {
-      await this.deps.repository.add(current, counters)
-      committed = true
-      current.learner.assertCurrent()
-    } catch (error) {
-      // Reconciliar só um COMMIT confirmado. Falha de transporte, rollback e relógio
-      // regressivo não são recibos. A segunda leitura não repete o INSERT.
-      if (
-        !(
-          error instanceof MeasurementConfirmationExpiredError ||
-          (committed &&
-            error instanceof LearningIdentityUnavailableError &&
-            this.deps.clock().getTime() >= deadline)
-        )
-      )
-        throw error
+    let current = await read('write')
+    for (;;) {
       signal?.throwIfAborted()
-      const fresh = await read('confirm')
-      const original = current.learner.context.scope
-      const next = fresh.learner.context.scope
-      if (
-        canonicalJson(original.actor) !== canonicalJson(next.actor) ||
-        canonicalJson(original.identity) !== canonicalJson(next.identity) ||
-        original.authorizationVersion !== next.authorizationVersion ||
-        original.verifiedActor.familyId !== next.verifiedActor.familyId ||
-        current.view.attempt.id !== fresh.view.attempt.id ||
-        current.view.attempt.revisionId !== fresh.view.attempt.revisionId ||
-        current.view.attempt.variantId !== fresh.view.attempt.variantId
-      )
-        throw error
-      fresh.learner.assertCurrent()
+      const counters = measurementCounters(current.view, parsed.data, this.deps.clock())
+      const deadline = Date.parse(current.learner.validUntil)
+      let committed = false
+      try {
+        await this.deps.repository.add(current, counters)
+        committed = true
+        current.learner.assertCurrent()
+        break
+      } catch (error) {
+        // Só o repositório sabe que o INSERT ainda não começou. Revalidar também
+        // o perfil e a revisão antes de preparar a transação novamente.
+        const preparing =
+          !committed &&
+          error instanceof MeasurementPreparationExpiredError &&
+          retries < 2 &&
+          performance.now() - started < 10000
+        // Reconciliar só um COMMIT confirmado. Falha de transporte, rollback e relógio
+        // regressivo não são recibos. A segunda leitura não repete o INSERT.
+        if (
+          !(
+            preparing ||
+            error instanceof MeasurementConfirmationExpiredError ||
+            (committed &&
+              error instanceof LearningIdentityUnavailableError &&
+              this.deps.clock().getTime() >= deadline)
+          )
+        )
+          throw error
+        signal?.throwIfAborted()
+        if (preparing) {
+          const pause = retries === 0 ? 350 : 1000
+          if (performance.now() - started + pause >= 10000) throw error
+          retries++
+          await delay(pause, undefined, { signal })
+          if (performance.now() - started >= 10000) throw error
+        }
+        const fresh = await read(preparing ? 'write' : 'confirm')
+        const original = current.learner.context.scope
+        const next = fresh.learner.context.scope
+        if (
+          canonicalJson(original.actor) !== canonicalJson(next.actor) ||
+          canonicalJson(original.identity) !== canonicalJson(next.identity) ||
+          original.authorizationVersion !== next.authorizationVersion ||
+          original.verifiedActor.familyId !== next.verifiedActor.familyId ||
+          current.view.attempt.id !== fresh.view.attempt.id ||
+          current.view.attempt.revisionId !== fresh.view.attempt.revisionId ||
+          current.view.attempt.variantId !== fresh.view.attempt.variantId
+        )
+          throw error
+        fresh.learner.assertCurrent()
+        if (!preparing) break
+        current = fresh
+      }
     }
     return { recorded: parsed.data.items.length }
   }
