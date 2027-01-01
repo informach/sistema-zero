@@ -329,7 +329,10 @@ function Activity({
   const checkRef = useRef(check)
   checkRef.current = check
   const a = content.activity
-  const gameComplete = a.type === 'project-play' && projectPlayComplete(a, answers)
+  const gameComplete =
+    a.type === 'platform'
+      ? answers.completed === true
+      : a.type === 'project-play' && projectPlayComplete(a, answers)
   useEffect(() => {
     // Um navegador pode ser fechado depois do último achado, mas antes de o
     // servidor confirmar. Ao recuperar os achados, conclua a tentativa uma vez.
@@ -418,11 +421,38 @@ function Activity({
     etapaFamilia === '1'
       ? execution?.progress.map((p) => confirmedFamilyInterests(p.answers)).find(Boolean)
       : undefined
+  if (a.type === 'platform')
+    return (
+      <fieldset className="min-w-0" disabled={busy}>
+        <PlatformActivityView
+          id={a.readyId}
+          courseSlug={player?.courseSlug ?? ''}
+          lessonId={player?.lessonId ?? execution?.scopeId ?? ''}
+          blockId={block.id}
+          preview={!execution || Boolean(rehearsal)}
+          instructions={content.instructions}
+          answers={answers}
+          onChange={set}
+        />
+        {(error || (gameComplete && tentouGuardar && !result?.passed && !busy)) && (
+          <p role="alert">
+            Não deu pra guardar agora. Suas escolhas continuam aqui.{' '}
+            <button
+              className="sz-btn-outline"
+              type="button"
+              onClick={() => {
+                if (gameComplete && !result?.passed) void check()
+                else tentarDeNovo()
+              }}
+            >
+              Tentar guardar
+            </button>
+          </p>
+        )}
+      </fieldset>
+    )
   const body = (
     <fieldset disabled={busy && !jogo && !faisca} className="min-w-0 space-y-5">
-      {a.type === 'platform' && (
-        <PlatformActivityView id={a.readyId} answers={answers} onChange={set} />
-      )}
       {a.type === 'html' && (
         <LearningHtml
           html={a.html}

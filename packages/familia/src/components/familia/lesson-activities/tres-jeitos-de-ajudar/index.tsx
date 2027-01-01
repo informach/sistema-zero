@@ -1,0 +1,348 @@
+import { Check, Eye, RefreshCw, RotateCcw } from 'lucide-react'
+import { useRef, useState } from 'react'
+import {
+  Art,
+  Bar,
+  Frame,
+  Listen,
+  Next,
+  Options,
+  Outcome,
+  type Profile,
+  type Props,
+  Reveal,
+  Say,
+} from '../shared'
+import { days, methods, week } from './content'
+
+const images = ['', 'ponte', 'dragao', 'cidade']
+const descriptions = [
+  '',
+  'Uma ponte de blocos com um pedaço caído no meio',
+  'A asa e o dragão inventado pelo Dedé',
+  'Uma cidade começando a ser montada',
+]
+const preferences = ['tempo', 'corrido', 'parar'] as const
+function Home({ activity, profile }: { activity: Props; profile: Profile }) {
+  const { child, send } = profile
+  const [pending, setPending] = useState<number>()
+  const [failed, fail] = useState(false)
+  const [offset, rotate] = useState(0)
+  const name = child?.answers.nome
+  const female = name?.pronoun === 'ela'
+  const who = name ? (female ? 'a ' : 'o ') + name.first : 'seu filho'
+  const saved = child?.answers.participar
+  const selected =
+    pending ??
+    (saved
+      ? preferences.indexOf(saved)
+      : !child && typeof activity.answers.day === 'number'
+        ? activity.answers.day
+        : -1)
+  const day = days[((selected < 0 ? 1 : selected) + offset) % days.length] ?? days[1]
+  const personalize = (s: string) => (female ? s.replace(/\bele\b/g, 'ela') : s)
+  const [trying, agree] = useState(false)
+  async function pick(i: number) {
+    rotate(0)
+    agree(false)
+    fail(false)
+    setPending(i)
+    if (!child) {
+      activity.onChange({ ...activity.answers, day: i })
+      return
+    }
+    try {
+      await send({
+        action: 'activity',
+        child: child.id,
+        lessonId: activity.lessonId,
+        blockId: activity.blockId,
+        data: { participar: preferences[i] },
+      })
+      setPending(undefined)
+    } catch {
+      fail(true)
+    }
+  }
+  return (
+    <div className="fa-home fa-stack">
+      <div className="fa-line">
+        <Art id="casa" />
+        <div>
+          <h3>Leve pra casa</h3>Pra próxima vez que {who} travar num jogo ou num desenho.
+        </div>
+      </div>
+      <b>Como costuma ser um dia comum na sua casa?</b>
+      <div className="fa-line">
+        {days.map((d, i) => (
+          <button
+            type="button"
+            key={d.label}
+            disabled={!!child && pending !== undefined && !failed}
+            aria-pressed={selected === i}
+            onClick={() => pick(i)}
+          >
+            <Art id={['coracao', 'jogar', 'estrela'][i] ?? 'estrela'} size={28} />
+            {d.label}
+            {selected === i && <Check size={16} />}
+          </button>
+        ))}
+      </div>
+      {failed && pending !== undefined && (
+        <p role="alert">
+          Não deu pra guardar agora. Suas escolhas continuam aqui.{' '}
+          <button type="button" onClick={() => pick(pending)}>
+            Tentar guardar
+          </button>
+        </p>
+      )}
+      {selected >= 0 && <p>{personalize((days[selected] ?? days[1]).line)}</p>}
+      <div className="fa-paper fa-stack">
+        <h3>{day.phrase}</h3>
+        <div className="fa-two">
+          <p>
+            <b>Depois</b>
+            {personalize(day.after)}
+          </p>
+          <p>
+            <b>Repare se</b>
+            {personalize(day.watch)}
+          </p>
+        </div>
+        <div className="fa-line">
+          <button
+            className="sz-btn"
+            type="button"
+            disabled={trying}
+            onClick={() => {
+              agree(true)
+              activity.onChange({ ...activity.answers, idea: days.indexOf(day) })
+            }}
+          >
+            <Check size={18} />
+            {trying ? 'Combinado. A gente pergunta como foi.' : 'Vou tentar'}
+          </button>
+          <button
+            type="button"
+            className="sz-btn-outline"
+            onClick={() => {
+              rotate(offset + 1)
+              agree(false)
+              const { idea, ...rest } = activity.answers
+              activity.onChange(rest)
+            }}
+          >
+            <RefreshCw size={16} />
+            Outra ideia
+          </button>
+          <Listen
+            read={() =>
+              personalize(day.phrase + ' Depois: ' + day.after + ' Repare se ' + day.watch)
+            }
+          />
+        </div>
+      </div>
+    </div>
+  )
+}
+function Summary({ activity, profile }: { activity: Props; profile: Profile }) {
+  const results = week.map(
+    (item, i) => item.choices[Number(activity.answers['phrase' + i])] ?? item.choices[0],
+  )
+  return (
+    <>
+      <h3>
+        Na mesma semana, {results.every((r) => r.independent) ? 'você usou' : 'couberam'} os três
+        jeitos
+      </h3>
+      <div className="fa-two">
+        {week.map((item, i) => {
+          const r = results[i] ?? item.choices[0]
+          const [art, label] = methods[item.method]
+          return (
+            <article className="fa-summary fa-stack" key={item.day}>
+              <b>{item.day}</b>
+              <p>{item.summary}</p>
+              <div className="fa-line">
+                <Art id={art} />
+                <div>
+                  <b>{item.method === 2 ? 'Atividade que orienta' : label}</b>
+                  {r.line}
+                </div>
+              </div>
+              <Bar parts={r.parts} small />
+              <p className="fa-paper">
+                <b>A tela {r.independent ? 'permitiu' : 'permite'}</b>{' '}
+                {item.allows.charAt(0).toLowerCase() + item.allows.slice(1)}.{' '}
+                {r.independent ? 'Ele exercitou' : 'Quando é ele que pensa, exercita'}{' '}
+                <strong>{item.skill}</strong>.
+              </p>
+            </article>
+          )
+        })}
+      </div>
+      <div className="fa-legend">
+        {[
+          'Você',
+          'A atividade',
+          ...(results.some((r) => r.parts.some((p) => p.who === 'A irmã')) ? ['A irmã'] : []),
+          'Dedé',
+        ].map((who) => (
+          <span key={who}>
+            <i data-person={who} />
+            {who} pensou
+          </span>
+        ))}
+      </div>
+      <Home key={profile.child?.id ?? 'guest'} profile={profile} activity={activity} />
+      <button className="fa-link" type="button" onClick={() => activity.onChange({})}>
+        <RotateCcw size={17} />
+        Fazer de novo
+      </button>
+    </>
+  )
+}
+export default function Week(activity: Props) {
+  const { answers, onChange } = activity
+  const step = Number(answers.step) || 0
+  const item = week[step] ?? week[0]
+  const method = Number(answers['method' + step])
+  const phrase = Number(answers['phrase' + step])
+  const choice = item?.choices[phrase]
+  const [others, toggle] = useState(false)
+  const heading = useRef<HTMLDivElement>(null)
+  function move(next: number) {
+    toggle(false)
+    onChange({ ...answers, step: next, completed: next === 4 })
+    requestAnimationFrame(() => {
+      heading.current?.focus({ preventScroll: true })
+      heading.current?.scrollIntoView({ block: 'start' })
+    })
+  }
+  return (
+    <Frame
+      activity={activity}
+      title="Três jeitos de ajudar"
+      art="volta"
+      goal="Escolher a ajuda que faz a tela trabalhar a favor do seu filho, no tempo que você tem."
+    >
+      {(profile) => (
+        <div
+          ref={heading}
+          tabIndex={-1}
+          className="fa-stack"
+          role="group"
+          aria-label={step === 4 ? 'A semana inteira' : (item?.day ?? 'A semana inteira')}
+        >
+          {step === 4 ? (
+            <Summary profile={profile} activity={activity} />
+          ) : (
+            <>
+              <nav className="fa-week" aria-label="Momentos da semana">
+                {week.map((d, i) => (
+                  <button
+                    key={d.day}
+                    type="button"
+                    aria-current={step === i ? 'step' : undefined}
+                    disabled={i > step && answers['phrase' + i] === undefined}
+                    onClick={() => move(i)}
+                  >
+                    <b>
+                      {i < step && <Check size={15} />}
+                      {d.day.slice(0, 3)}
+                    </b>
+                    {d.day.split(', ')[1]}
+                  </button>
+                ))}
+              </nav>
+              <div className="fa-two fa-scene">
+                <div className="fa-tablet">
+                  {step === 0 ? (
+                    <div className="fa-messages">
+                      {['Travei na fase do rio', 'O barco vira toda hora!'].map((t) => (
+                        <p key={t}>
+                          <b>Dedé</b>
+                          {t}
+                        </p>
+                      ))}
+                    </div>
+                  ) : (
+                    <Art id={images[step] ?? 'ponte'} size={720} alt={descriptions[step]} />
+                  )}
+                </div>
+                <div className="fa-stack">
+                  <p>
+                    <b>{item.day}.</b> {item.scene}
+                  </p>
+                  {item.message && <Say text={item.message} />}
+                </div>
+              </div>
+              <div className="fa-stack">
+                <h3>O que cabe agora?</h3>
+                <div className="fa-methods">
+                  {methods.map(([art, label, hint], i) => (
+                    <button
+                      type="button"
+                      aria-pressed={method === i}
+                      key={art}
+                      onClick={() => onChange({ ...answers, ['method' + step]: i })}
+                    >
+                      <Art id={art} />
+                      <span>
+                        <b>{label}</b>
+                        {hint}
+                      </span>
+                      {method === i && <Check size={18} />}
+                    </button>
+                  ))}
+                </div>
+                {item.hints[method] && <p role="status">{item.hints[method]}</p>}
+              </div>
+              {methods[method] && (
+                <Reveal>
+                  <h3>{item.question}</h3>
+                  <Options
+                    options={item.choices.map((c) => c.phrase)}
+                    value={phrase}
+                    choose={(i) => onChange({ ...answers, ['phrase' + step]: i })}
+                  />
+                  {choice && (
+                    <Reveal>
+                      <div className="fa-response fa-stack">
+                        <Say text={choice.reaction} />
+                        <Bar parts={choice.parts} />
+                      </div>
+                      <Outcome texts={item.concepts} adult={!choice.independent} />
+                      <div className="fa-line">
+                        <Next label={item.next} go={() => move(step + 1)} />
+                        <button
+                          type="button"
+                          className="fa-link"
+                          aria-expanded={others}
+                          onClick={() => toggle(!others)}
+                        >
+                          <Eye size={18} />
+                          Ver o que as outras fazem
+                        </button>
+                      </div>
+                      {others &&
+                        item.choices
+                          .filter((c) => c !== choice)
+                          .map((c) => (
+                            <div className="fa-response fa-stack" key={c.phrase}>
+                              <b>{c.phrase}</b>
+                              <Say text={c.reaction} />
+                              <Bar parts={c.parts} />
+                            </div>
+                          ))}
+                    </Reveal>
+                  )}
+                </Reveal>
+              )}
+            </>
+          )}
+        </div>
+      )}
+    </Frame>
+  )
+}

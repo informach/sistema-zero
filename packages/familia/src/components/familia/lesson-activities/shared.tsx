@@ -1,0 +1,230 @@
+import type { PlatformActivityProps } from '@sistemazero/member-shell/components/platform-activity'
+import { ArrowRight, Brain, Check, RotateCcw, School, Tablet, Target, Volume2 } from 'lucide-react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { ChildForm, ChildSelector, useProfiles } from '../course-tools/profiles'
+import './activities.css'
+
+export type Props = PlatformActivityProps
+export function Art({ id, alt = '', size = 46 }: { id: string; alt?: string; size?: number }) {
+  return (
+    <img
+      src={'/atividades/' + id + '.svg'}
+      alt={alt}
+      width={size}
+      style={{ width: size, maxWidth: '100%' }}
+    />
+  )
+}
+export function Listen({ read }: { read: () => string }) {
+  const [supported, set] = useState(false)
+  useEffect(() => {
+    set(Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance))
+    return () => window.speechSynthesis?.cancel()
+  }, [])
+  if (!supported) return null
+  return (
+    <button
+      type="button"
+      className="sz-btn-outline"
+      onClick={() => {
+        speechSynthesis.cancel()
+        const speech = new SpeechSynthesisUtterance(read())
+        speech.lang = 'pt-BR'
+        speechSynthesis.speak(speech)
+      }}
+    >
+      <Volume2 size={19} />
+      Ouvir
+    </button>
+  )
+}
+export type Profile = ReturnType<typeof useProfiles>
+export function Frame({
+  title,
+  art,
+  goal,
+  activity,
+  children,
+}: {
+  title: string
+  art: string
+  goal: string
+  activity: Props
+  children: (profile: Profile) => ReactNode
+}) {
+  const profile = useProfiles(activity.courseSlug, activity.preview)
+  const [form, toggle] = useState(false)
+  const root = useRef<HTMLElement>(null)
+  const female = profile.child?.answers.nome?.pronoun === 'ela'
+  return (
+    <section className="fa-lesson sz-card" ref={root} aria-label={title}>
+      <div className="fa-header">
+        <div className="fa-title">
+          <span>
+            <Art id={art} size={60} />
+          </span>
+          <div>
+            <h2>{title}</h2>
+            <p>{activity.instructions}</p>
+          </div>
+        </div>
+        <div className="fa-actions">
+          <Listen read={() => root.current?.innerText ?? ''} />
+          <button
+            aria-label="Fazer de novo"
+            className="sz-btn-outline"
+            type="button"
+            onClick={() => {
+              activity.onChange({})
+              root.current?.scrollIntoView({ block: 'start' })
+            }}
+          >
+            <RotateCcw size={18} />
+            <span>Fazer de novo</span>
+          </button>
+        </div>
+        <p className="fa-goal">
+          <Target size={21} />
+          <span>
+            <b>Pra quê:</b>{' '}
+            {female
+              ? goal.replaceAll('seu filho', 'sua filha').replaceAll('ele precisa', 'ela precisa')
+              : goal}
+          </span>
+        </p>
+        <div className="fa-child">
+          {profile.child ? (
+            <ChildSelector profile={profile} />
+          ) : (
+            <button
+              className="sz-btn-outline"
+              type="button"
+              aria-expanded={form}
+              onClick={() => toggle(!form)}
+            >
+              Dizer quem é seu filho
+            </button>
+          )}
+        </div>
+      </div>
+      {profile.error && (
+        <p role="alert">
+          Não deu pra abrir a atividade agora.{' '}
+          <button type="button" className="sz-btn-outline" onClick={profile.load}>
+            Tentar de novo
+          </button>
+        </p>
+      )}
+      {form && !profile.child && <ChildForm profile={profile} done={() => toggle(false)} />}
+      {children(profile)}
+    </section>
+  )
+}
+export function Options({
+  options,
+  value,
+  choose,
+}: {
+  options: readonly string[]
+  value: unknown
+  choose: (i: number) => void
+}) {
+  return (
+    <div className="fa-options">
+      {options.map((text, i) => (
+        <button type="button" aria-pressed={value === i} key={text} onClick={() => choose(i)}>
+          <span>{value === i && <Check size={17} />}</span>
+          {text}
+        </button>
+      ))}
+    </div>
+  )
+}
+export function Reveal({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (el && el.getBoundingClientRect().top > window.innerHeight - 95)
+      window.scrollBy({ top: el.getBoundingClientRect().top - window.innerHeight + 115 })
+  }, [])
+  return (
+    <div className="fa-stack" ref={ref} aria-live="polite">
+      {children}
+    </div>
+  )
+}
+export function Outcome({
+  texts,
+  female = false,
+  adult = false,
+}: {
+  texts: readonly string[]
+  female?: boolean
+  adult?: boolean
+}) {
+  const who = female ? 'ela' : 'ele'
+  const titles = [
+    adult ? 'A tela permite' : 'A tela permitiu',
+    adult ? 'Quando é ' + who + ' que pensa, exercita' : female ? 'Ela exercitou' : 'Ele exercitou',
+    'Onde isso ajuda',
+  ]
+  return (
+    <div className="fa-outcome">
+      {[Tablet, Brain, School].map((Icon, i) => (
+        <div key={titles[i]}>
+          <span>
+            <Icon size={22} />
+          </span>
+          <div>
+            <b>{titles[i]}</b>
+            {texts[i]}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+export function Next({ label, go }: { label: string; go: () => void }) {
+  return (
+    <button type="button" className="sz-btn fa-next" onClick={go}>
+      {label}
+      <ArrowRight size={20} />
+    </button>
+  )
+}
+export function Say({ text }: { text: string }) {
+  return (
+    <div className="fa-say">
+      <span>
+        <Art id="dede" size={130} />
+      </span>
+      <p>
+        <b>Dedé</b>
+        {text}
+      </p>
+    </div>
+  )
+}
+type Part = { who: string; weight: number; text: string }
+export function Bar({ parts, small = false }: { parts: readonly Part[]; small?: boolean }) {
+  return (
+    <div className="fa-bar">
+      {!small && <b>Quem pensou aqui?</b>}
+      <div className="fa-strip" aria-hidden="true">
+        {parts.map((p) => (
+          <span key={p.who} data-person={p.who} style={{ flex: p.weight }} />
+        ))}
+      </div>
+      {!small && (
+        <div className="fa-legend">
+          {parts.map((p) => (
+            <span key={p.who}>
+              <i data-person={p.who} />
+              <b>{p.who}</b> {p.text}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
