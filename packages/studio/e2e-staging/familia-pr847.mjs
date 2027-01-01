@@ -8,80 +8,9 @@ const course = '/cursos/transformando-o-vilao-em-aliado'
 const tool = course + '/ferramentas/criar-um-jogo'
 const accounts = JSON.parse(readFileSync(process.env.ACEITE_CONTAS, 'utf8'))
 const browser = await chromium.launch({ headless: true, executablePath: process.env.QA_CHROMIUM_PATH || undefined })
-const adminOrigin = 'https://admin-staging-f8fe.up.railway.app'
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-
-async function activateGame() {
-  const { email, password } = accounts.admin
-  if (!/^[^@\s]+@teste\.invalid$/i.test(email)) throw new Error('A conta administrativa precisa ser fictícia.')
-  const context = await browser.newContext()
-  try {
-    const page = await context.newPage()
-    await page.goto(adminOrigin + '/login', { waitUntil: 'domcontentloaded' })
-    if (new URL(page.url()).origin !== adminOrigin) throw new Error('Origem administrativa inesperada.')
-    async function request(path, method = 'GET', data) {
-      return page.evaluate(async ({ path, method, data }) => {
-        const r = await fetch(path, {
-          method, cache: 'no-store', redirect: 'error',
-          headers: { accept: 'application/json', 'content-type': 'application/json' },
-          body: data === undefined ? undefined : JSON.stringify(data),
-        })
-        return { status: r.status, body: await r.json().catch(() => null) }
-      }, { path, method, data })
-    }
-    const login = await request('/api/admin/login', 'POST', { email, password })
-    if (login.status !== 200) throw new Error('Autenticação no Admin de staging: HTTP ' + login.status)
-    const slug = 'transformando-o-vilao-em-aliado'
-    const list = await request('/api/members/courses?q=' + encodeURIComponent('Transformando o vilão em aliado') + '&limit=50')
-    if (list.status !== 200 || !Array.isArray(list.body?.items))
-      throw new Error('Falha ao ler catálogo do Admin: HTTP ' + list.status)
-    const matches = list.body.items.filter((c) => c.slug === slug && c.status === 'published'
-      && (c.audience === 'adult' || c.learner === 'parents'))
-    if (matches.length !== 1 || !uuid.test(matches[0].id))
-      throw new Error('Esperava um único curso publicado e elegível; encontrados: ' + matches.length)
-    const path = '/api/members/courses/' + matches[0].id
-    const before = await request(path)
-    const c = before.body
-    if (before.status !== 200 || c.slug !== slug || c.status !== 'published' || !Number.isInteger(c.version))
-      throw new Error('Curso ou versão antiga não confirmados.')
-    const modules = c.modules
-    const fifth = modules.flatMap((m) => m.lessons).filter((l) => l.isPublished)[4]
-    const releaseLesson = modules.flatMap((m) => m.lessons)[4]
-    if (!fifth || !releaseLesson || fifth.id !== releaseLesson.id || !uuid.test(fifth.id))
-      throw new Error('A aula 5 publicada não pôde ser confirmada.')
-    const currentTools = c.courseTools ?? { title: 'Use a tela a favor do seu filho', enabled: [], release: {} }
-    if (currentTools.enabled.includes('jogo')) {
-      if (currentTools.release.jogo !== fifth.id) throw new Error('A ferramenta já está ativa com outro critério.')
-      console.log('Admin: ferramenta já habilitada após a aula 5')
-      return
-    }
-    const { title, subtitle, description, status, coverImageUrl, salesPageUrl, version } = c
-    const updated = await request(path, 'PATCH', {
-      slug, title, subtitle, description, status, coverImageUrl, salesPageUrl, version,
-      courseTools: {
-        ...currentTools,
-        enabled: [...currentTools.enabled, 'jogo'],
-        release: { ...currentTools.release, jogo: fifth.id },
-      },
-    })
-    if (updated.status !== 200)
-      throw new Error('O Admin recusou a ativação: HTTP ' + updated.status + ' ' +
-        (/^[A-Z_]+$/.test(updated.body?.error?.code ?? '') ? updated.body.error.code : ''))
-    const after = await request(path)
-    if (after.status !== 200 || after.body.status !== status || after.body.slug !== slug ||
-        after.body.courseTools?.release?.jogo !== fifth.id ||
-        !after.body.courseTools?.enabled.includes('jogo') ||
-        JSON.stringify(after.body.modules) !== JSON.stringify(modules))
-      throw new Error('Não foi possível confirmar a ativação preservando as aulas.')
-    console.log('Admin: ativação confirmada somente neste curso de staging, após a aula 5')
-  } finally {
-    await context.close()
-  }
-}
-
 let opened = false
 try {
-  if (process.env.HABILITAR_JOGO_STAGING === 'yes') await activateGame()
   for (const profile of ['familia', 'admin']) {
     const { email, password } = accounts[profile]
     if (!/^[^@\s]+@teste\.invalid$/i.test(email)) {
@@ -106,7 +35,7 @@ try {
       if (status !== 200) continue
 
       const toolsEndpoint = '/api/members/courses/transformando-o-vilao-em-aliado/tools'
-      const fixture = 'Theo QA ' + randomUUID().slice(0, 8)
+      const fixture = 'Theoqa' + randomUUID().slice(0, 8).replace(/\d/g, (n) => String.fromCharCode(97 + Number(n)))
       let fixtureId
       let canAdd = false
       await context.route('**/*', (route) => {
