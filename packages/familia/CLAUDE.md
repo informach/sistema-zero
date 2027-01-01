@@ -2839,3 +2839,10 @@ A arte anterior é substituída ao abrir uma partida existente. Preserve a ficha
 Para alterar um assunto, edite `themes.json` da ferramenta. Confira lugar, personagem, destino e obstáculo com a tabela editorial de `docs/propostas/vilao-em-aliado-2026-12-30/gen`. Cada caminho usa um obstáculo de cenário ou um desenho do dicionário, com a frase correspondente em `NO_CAMINHO`. Mantenha destino e bagagem distintos. O gerador escreve as miniaturas em `public/treino`. Confira os testes de material, as rotas nos oito níveis e as imagens de caminho e lista dos 85 assuntos no artefato criar-um-jogo-chromium. As prévias dos cartões são inertes. Para conferir a interação no teste, use a partida jogável.
 
 A busca de assunto fica em `course-tools/theme-search.ts`. Ela prioriza o nome do assunto, as palavras da criança (como Lego, princesa e slime), o grupo e, por último, o que aparece no jogo. O adereço de um assunto só entra quando nada mais serve, para "avião" não trazer Dinossauros. Cadastre novas palavras em `theme-search-aliases.json`, no assunto cujo jogo combina com elas, e confira a busca em `material.test.ts`. O seletor monta a lista ao abrir e prepara o índice na primeira busca preenchida.
+
+
+## Plano Telas Aliadas
+
+A entrada é `/cursos/[slug]/ferramentas/plano-telas-aliadas`. O curso fornece a liberação por ferramenta, as aulas e a ficha comum a Criar um jogo. A primeira visita pede os dias. Com uma semana guardada, entra em Hoje e mostra o resumo da semana passada quando houver. A prévia da equipe fica sem gravação.
+
+As telas e as regras de largura ficam em `src/components/familia/course-tools/plan/`. A prova do GitHub usa a moldura da Família, fichas fictícias, duas aulas com jogos guardados e o gerador do Members. Confira as fotos de Chromium e WebKit em `familia-larguras.yml`. A frase precisa caber antes da rolagem em 360 × 640. A voz depende do aparelho. Os dois PDFs carregam o gerador ao tocar. O cancelamento por e-mail usa `/lembrete-do-plano` e só envia a assinatura ao confirmar.
