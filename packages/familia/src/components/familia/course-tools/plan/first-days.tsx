@@ -28,7 +28,13 @@ export function KindPicker({ value, select }: { value: Kind; select: (k: Kind) =
 
 export function Scene({ kind, girl }: { kind: Kind; girl: boolean }) {
   return (
-    <div className={`pl-scene ${kind}`} aria-hidden="true">
+    <div
+      className={`pl-scene ${kind}`}
+      style={{
+        backgroundImage: kind === 'corrido' ? 'url(/plano/cozinha.svg)' : 'url(/plano/sala.svg)',
+      }}
+      aria-hidden="true"
+    >
       {kind !== 'parar' && <img className="pl-adult" alt="" src="/plano/julio.svg" />}
       {kind !== 'corrido' && (
         <img className="pl-kid" alt="" src={girl ? '/plano/debinha.svg' : '/plano/dede.svg'} />

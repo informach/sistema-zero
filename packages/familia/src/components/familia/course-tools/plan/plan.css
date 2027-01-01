@@ -287,12 +287,10 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #ffe7c6 url("/plano/sala.svg") center 35% / cover;
+  background: #ffe7c6 center 35% / cover;
   min-height: 104px;
 }
-.pl-scene.corrido {
-  background-image: url("/plano/cozinha.svg");
-}
+
 .pl-scene img {
   position: absolute;
   max-width: none;
