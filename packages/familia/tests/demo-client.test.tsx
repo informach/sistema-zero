@@ -283,6 +283,16 @@ describe('a tela de experimentar como adulto', () => {
     expect(calls).toHaveLength(0)
   })
 
+  test('demo nula com um campo inesperado não autoriza a primeira gravação', async () => {
+    install(
+      () => Response.error(),
+      () => Response.json({ demo: null, error: 'indisponível' }),
+    )
+    render(<DemoClient {...props} />)
+    expect(await screen.findByRole('button', { name: 'Tentar novamente' })).toBeTruthy()
+    expect(calls).toHaveLength(0)
+  })
+
   test('uma recusa na consulta não inicia uma gravação', async () => {
     install(
       () => Response.error(),

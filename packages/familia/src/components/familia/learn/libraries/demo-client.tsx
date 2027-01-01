@@ -154,20 +154,18 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
     try {
       const active = () =>
         !controller.signal.aborted && currentRequest() && sequence === refreshSequence.current
-      // O pedido começa junto com o carregamento dos controles. Nenhum comando
-      // sai antes da resposta validada e da conferência da instância da tela.
-      const lookup = api.resume(revisionId, variantId, controller.signal)
-      const controls = loadFields().catch(() => null)
-      const { demo: existing } = await lookup
+      const { demo: existing } = await api.resume(revisionId, variantId, controller.signal)
       if (!active()) return
-      const opened =
-        existing === null
-          ? await api.open(revisionId, variantId, active, controller.signal)
-          : existing
+      // Na primeira visita, enviar a gravação antes de disputar a thread do
+      // navegador com o código dos controles. A resposta continua obrigatória.
+      const openingWork =
+        existing === null ? api.open(revisionId, variantId, active, controller.signal) : existing
+      const controls = existing === null ? loadFields().catch(() => null) : null
+      const opened = await openingWork
       if (!active()) return
-      // Projetos do Estúdio não dependem dos controles das atividades interativas.
+      // Na retomada já sabemos se a atividade precisa de controles.
       if (opened.content.steps.some((item) => item.workspace?.kind === 'interactive')) {
-        const loaded = await controls
+        const loaded = await (controls ?? loadFields())
         if (!active()) return
         if (!loaded) throw new Error(FAILURE)
         setFields(loaded)
