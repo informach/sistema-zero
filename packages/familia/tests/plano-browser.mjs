@@ -58,11 +58,24 @@ await runFamiliaComponentBrowser(
         await page.evaluate(() => window.scrollTo(0, 0))
         if (width === 360 && ['tempo', 'corrido', 'parar'].includes(screen)) {
           const box = await page.locator('[data-first]').first().boundingBox()
-          if (!box || box.y + box.height > 640)
+          const usable = await page.evaluate(() => {
+            const nav = [...document.querySelectorAll('nav')]
+              .map((el) => el.getBoundingClientRect())
+              .find((r) => r.width > 0 && r.bottom >= innerHeight - 1 && r.top > 0)
+            return nav?.top ?? innerHeight
+          })
+          if (!box || box.y + box.height > usable)
             issues.push(`Frase abaixo da primeira tela: ${JSON.stringify(box)}`)
         }
+        if (width === 360)
+          await page.screenshot({ path: join(artifacts, `primeira-${screen}.png`) })
         if (issues.length) defects.push({ photo, issues })
-        await page.screenshot({ path: join(artifacts, `${photo}.png`), fullPage: true })
+        // A barra fixa precisa aparecer no rodapé da captura inteira. A medida acima é sempre
+        // feita na altura original do aparelho, inclusive a navegação.
+        const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight)
+        await page.setViewportSize({ width, height: Math.max(height, pageHeight) })
+        await page.screenshot({ path: join(artifacts, photo + '.png'), fullPage: true })
+        await page.setViewportSize({ width, height })
         if (screen === 'corrido') {
           await page.getByRole('button', { name: /Como fazer/ }).click()
           await page.getByText('Treino de hoje').first().waitFor()

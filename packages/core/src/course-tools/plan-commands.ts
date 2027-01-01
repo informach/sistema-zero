@@ -34,6 +34,7 @@ export const planCommandSchema = z.discriminatedUnion('operation', [
   z.strictObject({ ...edit, operation: z.literal('saveWeek') }),
   z.strictObject({ ...edit, operation: z.literal('settings'), ...settings }),
   z.strictObject({ ...edit, operation: z.literal('today'), kind: z.enum(kinds) }),
+  z.strictObject({ ...edit, operation: z.literal('alone'), date, can: z.boolean() }),
   z.strictObject({
     ...edit,
     operation: z.literal('change'),
@@ -79,6 +80,8 @@ export interface PlanDay extends Day {
   custom?: string
   result?: PlanResult
   extra?: boolean
+  independent?: boolean
+  together?: string
 }
 export interface PlanView {
   revision: string | null

@@ -87,7 +87,7 @@ export function suggest(
   choice: Selection,
   history: readonly string[] = [],
 ): Day {
-  const { kind, use, topic, when } = choice
+  const { kind, use, topic, when = kind === 'corrido' ? 'no jantar' : '' } = choice
   const subject = catalog.topics[topic]
   if (!subject) throw new Error('Escolha um interesse.')
   const used = new Set(history)
@@ -118,6 +118,7 @@ export function suggest(
   return {
     ...choice,
     ...selected,
+    when: when || undefined,
     habilidade: idea.habilidade,
     permite: idea.permite,
     skill,

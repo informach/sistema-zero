@@ -204,7 +204,7 @@ export function Week(props: Content & { edit: () => void }) {
   )
 }
 function Phrase(props: Props) {
-  const { day, child } = props
+  const { day, child, act } = props
   const he = person(props)
   const voice = useSceneVoice()
   const msg = (child.answers.idade ?? 0) >= 12 && day.kind === 'corrido'
@@ -217,19 +217,36 @@ function Phrase(props: Props) {
           <div className="pl-ready">
             <Check />
             <div>
-              <strong>{day.frase}</strong>
+              <strong data-first>{day.frase}</strong>
               <p>{day.gameId ? 'Você fez em “Criar um jogo”.' : day.sinal}</p>
             </div>
           </div>
           <h3>{he === 'ele' ? 'Ele' : 'Ela'} já faz sem ajuda?</h3>
           <div className="pl-actions">
-            <button type="button" disabled className="sz-btn-outline">
+            <button
+              type="button"
+              aria-pressed={day.independent === true}
+              onClick={() => act({ operation: 'alone', date: day.date, can: true })}
+              className="sz-btn-outline"
+            >
               Já
             </button>
-            <button type="button" disabled className="sz-btn-outline">
+            <button
+              type="button"
+              aria-pressed={day.independent === false}
+              onClick={() => act({ operation: 'alone', date: day.date, can: false })}
+              className="sz-btn-outline"
+            >
               Ainda não
             </button>
           </div>
+          {day.independent === false && (
+            <p role="status">
+              {day.together
+                ? `A primeira atividade ficou pra ${dayName(day.together)?.toLowerCase()}. Façam junto nessa primeira vez.`
+                : 'Faça a primeira vez junto, num dia com tempo.'}
+            </p>
+          )}
           <b>No fim do dia</b>
         </>
       ) : (
@@ -241,7 +258,7 @@ function Phrase(props: Props) {
               : 'Fale e volte pro que tava fazendo'}
         </b>
       )}
-      <p data-first className="pl-quote">
+      <p data-first={day.kind === 'parar' ? undefined : true} className="pl-quote">
         “{text}”
       </p>
       {day.fazer && day.kind === 'tempo' && <p>{day.fazer}</p>}
@@ -310,16 +327,21 @@ function Guide({ day, child, slug, outline }: Props & { slug: string; outline: s
       <div className="pl-steps" data-open={opened}>
         <p className="pl-desktop">
           <b>A sua parte</b>
-          {guide.sua}.
+          {guide.sua.charAt(0).toUpperCase() + guide.sua.slice(1)}.
         </p>
         <p>
           <b>
             A parte {name?.pronoun === 'ela' ? 'da' : 'do'} {name?.first}
           </b>
-          {guide.child}.
+          {guide.child.charAt(0).toUpperCase() + guide.child.slice(1)}.
         </p>
         <p>
-          <b>Treino de hoje</b>
+          <b>
+            Treino de hoje
+            {day.skill && props.view.choices[day.skill]
+              ? `: ${lower(props.view.choices[day.skill] ?? '')}`
+              : ''}
+          </b>
           {day.exercise ?? guide.sinal}
         </p>
         <p>
@@ -327,14 +349,15 @@ function Guide({ day, child, slug, outline }: Props & { slug: string; outline: s
           {day.tip}
         </p>
         <p>
-          <b>Se {name?.pronoun} não quiser</b>O convite continua de pé. Tente em outro dia.
+          <b>Se {name?.pronoun} não quiser</b>“Tá bom. Se der vontade, depois você me chama.” O
+          convite continua de pé.
         </p>
         {section && lesson && (
           <a
             className="pl-link"
             href={`${cursoHref(slug, lesson)}#section=${encodeURIComponent(section)}`}
           >
-            Rever esse pedaço
+            Rever esse pedaço na aula {guide.aula}
             <ArrowRight />
           </a>
         )}

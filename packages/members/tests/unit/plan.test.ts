@@ -91,3 +91,45 @@ test('só os interesses do plano mudam e uma edição mantém a outra data', () 
     '2027-01-09',
   ])
 })
+test('quando ainda precisa de ajuda a atividade vai para o dia com tempo', () => {
+  const draft = planCommandSchema.parse({
+    ...preview,
+    days: [
+      { weekday: 5, kind: 'parar' },
+      { weekday: 6, kind: 'tempo' },
+    ],
+  })
+  const week = runPlan(initialPlan(child), draft, child, today, 2)
+  const daytime = week.days[0]!
+  const next = runPlan(
+    week,
+    { ...edit, operation: 'alone', date: today, can: false },
+    child,
+    today,
+    2,
+  )
+  expect(next.days[0]?.frase).not.toBe(daytime.frase)
+  expect(next.days[0]?.together).toBe('2027-01-02')
+  expect(next.days[1]).toMatchObject({ use: daytime.use, topic: daytime.topic, kind: 'tempo' })
+  const only = runPlan(
+    { ...week, days: [daytime] },
+    { ...edit, operation: 'alone', date: today, can: false },
+    child,
+    today,
+    2,
+  )
+  expect(only.days).toHaveLength(1)
+  expect(only.days[0]?.together).toBeUndefined()
+})
+test('uma nova sugestão não aceita trocar a data, a chave da frase ou o conteúdo pelo navegador', () => {
+  for (const change of [
+    { topic: 8 },
+    { frase: 'eu decido' },
+    { another: true, key: 'chave' },
+    { date: '2027-02-06' },
+  ]) {
+    expect(
+      planCommandSchema.safeParse({ ...edit, operation: 'change', date: today, change }).success,
+    ).toBe(false)
+  }
+})

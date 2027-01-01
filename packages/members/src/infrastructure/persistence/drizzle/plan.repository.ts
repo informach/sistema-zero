@@ -103,7 +103,9 @@ export async function executePlan(
   const end = plusDays(start, 7)
   const keep = (date: string) => date >= start && date < end
   const previous = new Map(before.days.map((d) => [d.date, d]))
-  const changed = view.days.filter((d) => previous.get(d.date) !== d)
+  const changed = view.days.filter(
+    (d) => previous.get(d.date) !== d || (cmd.operation === 'preview' && d.date >= today),
+  )
   if (cmd.operation !== 'read' || changed.length) {
     await budget()
     if (cmd.operation === 'saveWeek') {

@@ -6,10 +6,11 @@
   color: var(--pen-tinta, #0e214a);
   max-width: 1180px;
   margin: auto;
+  padding-inline: clamp(12px, 3.8vw, 28px);
   container: plan / inline-size;
   width: 100%;
   padding-bottom: 40px;
-  font-size: 1rem;
+  font-size: max(16px, 0.9rem);
   line-height: 1.45;
 }
 .plan-main.sz-card {
@@ -248,7 +249,7 @@
 .pl-kinds {
   padding: 4px;
   display: grid;
-  grid-template-columns: 1fr 1fr 1.35fr;
+  grid-template-columns: 1fr 1.05fr 1.4fr;
   background: #ffffffbb;
   gap: 3px;
   border-radius: 14px;
@@ -718,12 +719,149 @@
   min-height: 64px;
 }
 @container plan (max-width: 590px) {
+  .plan-main.sz-card {
+    padding: 12px;
+  }
   .plan-main:has(.pl-tabs) .tool-purpose,
   .plan-main:has(.pl-tabs) .tool-actions {
     display: none;
   }
 }
-@container body-plan (max-width: 316px) {
+@container plan (max-width: 560px) {
+  .plan .tool-path > div {
+    padding-block: 4px;
+    min-height: 48px;
+  }
+  .plan .tool-path a {
+    font-size: max(15px, 0.83rem);
+    gap: 4px;
+    line-height: 1.24;
+  }
+  .plan .tool-name h1 {
+    font-size: max(18px, 1rem);
+    text-wrap: pretty;
+  }
+  .plan .tool-name {
+    padding-inline: 8px;
+  }
+  .plan .tool-child .child-pill {
+    font-size: max(15px, 0.84rem);
+    gap: 6px;
+    padding-inline: 7px;
+  }
+  .plan .tool-child .child-pill-face {
+    width: 28px;
+    height: 28px;
+  }
+  .plan .tool-top .sz-tool-art {
+    width: 42px;
+    height: 42px;
+  }
+  .plan .tool-calculation {
+    display: none;
+  }
+  .pl-tabs {
+    margin-block: 12px 14px;
+    gap: 2px;
+    padding: 5px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.08fr) minmax(0, 1.1fr);
+  }
+  .pl-tabs button {
+    font-size: max(15px, 0.84rem);
+    min-height: 44px;
+  }
+  .pl-content h2 {
+    font-size: max(21px, 1.18rem);
+  }
+  .pl-content h3 {
+    font-size: max(17px, 1rem);
+  }
+  .pl-content .pl-ready {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .pl-ready svg {
+    width: 17px;
+  }
+  .pl-content .pl-phrase {
+    gap: 11px;
+  }
+  .pl-content .pl-quote {
+    font-size: max(21px, 1.18rem);
+  }
+  .pl-content .pl-today-top h2 {
+    font-size: max(19px, 1.11rem);
+  }
+  .pl-content .pl-today-top > div:last-child {
+    padding: 8px 10px;
+  }
+  .pl-content .pl-today-top .pl-scene {
+    min-height: 76px;
+  }
+  .pl-content .pl-today-top .pl-item {
+    bottom: 5px;
+    top: auto;
+  }
+  .pl-today-top .pl-scene.corrido .pl-adult {
+    width: 118px;
+    left: -25px;
+    top: 8px;
+  }
+  .pl-content :is(.pl-kinds, .pl-actions, .pl-story, .pl-uses) button {
+    font-size: max(15px, 0.84rem);
+  }
+  .pl-content .pl-kinds {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.17fr) minmax(0, 1.55fr);
+    padding: 3px;
+  }
+  .pl-content .pl-kinds button {
+    padding-inline: 0;
+  }
+  .pl-content .pl-date .pl-kinds {
+    margin-inline: 3px;
+  }
+  .pl-content .pl-box {
+    padding-inline: 14px;
+  }
+  .pl-content :is(.sz-btn, .sz-btn-outline) {
+    padding-inline: 10px;
+  }
+  .pl-content .pl-topic {
+    padding-inline: 10px;
+  }
+  .pl-content .pl-week-day > div {
+    padding: 12px;
+  }
+  .pl-content .pl-week-day .pl-quote {
+    font-size: max(18px, 1.04rem);
+  }
+  .pl-content .pl-story button svg {
+    width: 32px;
+    height: 32px;
+  }
+  .pl-content .pl-quote + p {
+    margin-top: 0;
+  }
+  .pl-content .pl-guide > button {
+    padding: 13px 14px;
+  }
+  .pl-uses button img {
+    max-width: 100%;
+  }
+}
+@container body-plan (max-width: 270px) {
+  .pl-content .pl-kinds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pl-content .pl-kinds button:last-child {
+    grid-column: 1 / -1;
+  }
+  .pl-tabs button {
+    padding-inline: 1px;
+    font-size: 0.84rem;
+  }
+}
+@container body-plan (max-width: 310px) {
   .pl-uses button {
     grid-column: span 3;
   }
@@ -775,6 +913,54 @@
   .pl-today > * {
     grid-column: 1 / -1;
   }
+  .pl-today .pl-shift {
+    grid-area: 1 / 1 / 2 / 3;
+    align-self: end;
+    justify-self: end;
+    width: 65%;
+    padding: 0 18px 15px 0;
+  }
+  .pl-today .pl-shift h3,
+  .pl-today-top > div > p {
+    display: none;
+  }
+  .pl-today .pl-today-top {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .pl-today-top > div:last-child {
+    align-self: start;
+    padding: 16px 16px 76px;
+  }
+  .pl-today .pl-details {
+    grid-area: 3 / 1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pl-today .pl-details p + p {
+    border: 0;
+    border-top: 2px solid #cde0ff;
+  }
+  .pl-today .pl-replace {
+    grid-row: 4;
+  }
+  .pl-today .pl-story {
+    grid-row: 5;
+  }
+  .pl-today .pl-guide > button {
+    cursor: default;
+  }
+  .pl-today .pl-guide .pl-steps p + p {
+    border-top: 1px solid var(--edge);
+    padding-top: 12px;
+  }
+  .pl-today .pl-guide .pl-steps .pl-desktop {
+    display: grid;
+  }
+  .pl-week-day .pl-kinds button {
+    font-size: max(15px, 0.86rem);
+  }
+  .pl-today .pl-steps {
+    gap: 16px;
+  }
   .pl-today-top {
     border-radius: 20px;
     grid-template-columns: 32% auto;
@@ -792,7 +978,7 @@
     border-radius: 20px;
   }
   .pl-guide {
-    grid-area: 2 / 2;
+    grid-area: 2 / 2 / 4 / 3;
     align-self: stretch;
     border: 1px solid var(--edge);
     background: white;

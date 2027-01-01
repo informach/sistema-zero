@@ -76,14 +76,34 @@ export function runPlan(
     settings.saved = true
   }
   const catalog = planCatalog(settings.topics, idade, nome.pronoun)
+  if (cmd.operation === 'preview') {
+    if (current.settings.saved) {
+      for (const prior of current.days) {
+        const requested = settings.days.find((d) => d.weekday === weekday(prior.date))
+        if (
+          prior.date >= today &&
+          requested?.kind === prior.kind &&
+          settings.topics.includes(prior.topic) &&
+          !prior.extra
+        )
+          days.set(prior.date, prior)
+      }
+    }
+  }
   const prefs: Preferences = {
     topics: settings.topics,
     skills: settings.skills,
     uses: mask,
     usual: participar,
-    games: child.games
-      .slice(0, 2)
-      .map(({ id, game }) => ({ id, topic: game.topic, title: 'Você fez em “Criar um jogo”' })),
+    games: child.games.slice(0, 2).map(({ id, game }) => {
+      const theme = planCatalog([game.topic], idade, nome.pronoun).topics[game.topic]
+      if (!theme) invalid()
+      return {
+        id,
+        topic: game.topic,
+        title: `Um jogo com ${theme.name.toLocaleLowerCase('pt-BR')}`,
+      }
+    }),
     used: [...(current.used ?? []), ...[...days.values()].map((day) => day.key)],
   }
   const freeze = (date: string, item: Day): PlanDay => {
@@ -120,7 +140,43 @@ export function runPlan(
     if (!item) invalid()
     days.set(today, { ...freeze(today, item), extra: true })
   }
-  if ('date' in cmd) {
+  if (cmd.operation === 'alone') {
+    const item = days.get(cmd.date)
+    if (!item || item.kind !== 'parar' || cmd.date !== today) invalid()
+    if (cmd.can) days.set(today, { ...item, independent: true })
+    else {
+      const together = [...days.values()]
+        .filter((d) => d.date > today && d.kind === 'tempo' && !d.custom && !d.result)
+        .sort((a, b) => a.date.localeCompare(b.date))[0]
+      if (together) {
+        const replacement = suggest(
+          catalog,
+          prefs,
+          { topic: item.topic, use: item.use, kind: 'tempo' },
+          prefs.used,
+        )
+        days.set(together.date, freeze(together.date, replacement))
+      }
+      const other = Object.keys(catalog.ready) as (keyof typeof catalog.ready)[]
+      const use =
+        other.find(
+          (u) => u !== item.use && !prefs.used?.includes(['ready', u, item.topic].join(':')),
+        ) ?? other.find((u) => u !== item.use)
+      if (!use) invalid()
+      const alternative = suggest(
+        catalog,
+        prefs,
+        { kind: 'parar', topic: item.topic, use },
+        prefs.used,
+      )
+      days.set(today, {
+        ...freeze(today, alternative),
+        extra: item.extra,
+        independent: false,
+        together: together?.date,
+      })
+    }
+  } else if ('date' in cmd) {
     const old = days.get(cmd.date)
     if (!old) invalid()
     if (cmd.operation === 'deleteDay') days.delete(cmd.date)
@@ -148,7 +204,18 @@ export function runPlan(
         }
         if (!settings.topics.includes(choice.topic)) invalid()
         const history = [...(prefs.used ?? [])]
-        if (cmd.operation === 'phrase') history.splice(history.indexOf(old.key), 1)
+        if (kind === 'parar' && cmd.operation === 'change' && 'another' in change) {
+          const available = Object.keys(catalog.ready) as (keyof typeof catalog.ready)[]
+          const alt = available.find(
+            (u) => u !== use && !history.includes(['ready', u, topic].join(':')),
+          )
+          if (!old.gameId || !prefs.games?.some((g) => !history.includes('game:' + g.id)))
+            choice.use = alt ?? available[(available.indexOf(use) + 1) % available.length] ?? use
+        }
+        if (cmd.operation === 'phrase') {
+          const i = history.lastIndexOf(old.key)
+          if (i >= 0) history.splice(i, 1)
+        }
         const item = suggest(catalog, prefs, choice, history)
         const updated = freeze(cmd.date, item)
         days.set(cmd.date, {
