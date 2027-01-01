@@ -1,0 +1,294 @@
+import { createHash } from 'node:crypto'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { gunzipSync, gzipSync } from 'node:zlib'
+import { tarefaDoRecanto } from '@sistemazero/arquipelago-contracts/recanto'
+import { Mesh, Scene } from 'three'
+import arte from '../src/aventura/cenarios/arte.json'
+import fontes from '../src/aventura/cenarios/fontes.json'
+import planta from '../src/aventura/cenarios/implantacao.json'
+import { implantarCenarios, ramaisDosCenarios } from '../src/aventura/cenarios/montagem'
+import type { Colisor, Instancia, Solido, Volume } from '../src/aventura/contratos'
+import { locais } from '../src/aventura/expedicoes'
+import { type Faixa, propostas } from '../src/aventura/faixas'
+import { montarIlha, type Patamar } from '../src/aventura/ilhas/montagem'
+import { objetosDaIlha } from '../src/aventura/ilhas/objetos'
+import { relevoDasIlhas } from '../src/aventura/ilhas/relevo'
+import { liberarDecoracao } from '../src/aventura/ilhas/reserva'
+import { abrirLivro, plantas } from '../src/aventura/jornada'
+import { catalogo } from '../src/aventura/missoes/catalogo'
+import modelos from '../src/aventura/modelos.json'
+import { ARQUIPELAGO } from '../src/aventura/motor'
+import { atlas, ramais } from '../src/aventura/patio/atlas'
+import { nivelar, reservar } from '../src/aventura/patio/terreno'
+import recanto from '../src/aventura/recanto/arte.json'
+import { comporRecanto } from '../src/aventura/recanto/cena'
+import * as mirante from '../src/aventura/recanto/planta'
+import { montarRecantos } from '../src/aventura/recantos'
+import { montarGeometrias } from '../src/aventura/recursos/acervo'
+import { decodificar } from '../src/aventura/recursos/decodificar'
+import { restaurarProgresso } from '../src/aventura/sessao/progresso'
+import { abrirSinais } from '../src/aventura/sinais'
+import { LOTE_DA_CASA_GRANDE } from '../src/sistemas/construcao/lote'
+
+const lote = { ...LOTE_DA_CASA_GRANDE, ocupadas: [] }
+function criar(faixa: Faixa = 'faisca') {
+  const g = restaurarProgresso({ faixa }, lote)
+  const livro = abrirLivro(g)
+  g.livro = livro
+  const sinais = abrirSinais(livro)
+  const patio = { descoberto: false, concluidos: 0, insigniaRecolhida: false }
+  const dados = { g, livro, sinais, patio, faixa, oficinas: locais }
+  return catalogo(dados)
+}
+
+// O gerador continua sorteando na ordem do jogo. Registrar os traços dos caminhos;
+// o ruído por pixel e os glifos de placas não são malhas nem volumes físicos.
+const caminhos: { ilha: number; pontos: number[][]; largura: number; cor: string }[] = []
+let setor = 0
+let pontos: number[][] = []
+const pincel = {
+  lineWidth: 0,
+  strokeStyle: '',
+  beginPath() {
+    pontos = []
+  },
+  lineTo(x: number, z: number) {
+    pontos.push([x, z + offset(setor)])
+  },
+  moveTo(x: number, z: number) {
+    this.lineTo(x, z)
+  },
+  stroke() {
+    if (pontos.length)
+      caminhos.push({ ilha: setor, pontos, largura: this.lineWidth, cor: this.strokeStyle })
+  },
+  createRadialGradient() {
+    return { addColorStop() {} }
+  },
+  fill() {},
+  fillText() {},
+  strokeRect() {},
+  ellipse() {},
+  arc() {},
+  roundRect() {},
+  closePath() {},
+  translate() {},
+  scale() {},
+  fillRect() {},
+  save() {},
+  restore() {},
+  rotate() {},
+}
+Object.defineProperty(globalThis, 'document', {
+  value: { createElement: () => ({ getContext: () => pincel }) },
+  configurable: true,
+})
+const files = Object.fromEntries(
+  await Promise.all(
+    Object.entries({ ...modelos, ...arte, ...recanto }).map(async ([id, data]) => [
+      id,
+      montarGeometrias(await decodificar(id, data)),
+    ]),
+  ),
+)
+const flats: Patamar[] = []
+const offset = (i: number) => (i ? -700 : 0)
+const ilha = (z: number) => (z < -323 ? 1 : 0)
+const original = relevoDasIlhas(flats, ARQUIPELAGO, ilha, offset)
+const land = (x: number, z: number) => nivelar(x, z, original(x, z))
+const areas = atlas.locais.flatMap((lista, i) =>
+  lista.map(([nome, x, z], ponto) => ({
+    id: (i ? 'b' : 'f') + String(ponto).padStart(2, '0'),
+    nome,
+    x,
+    z: z + offset(i),
+    ilha: i,
+    ponto,
+  })),
+)
+const pecas: {
+  area: string
+  id: string
+  modelo: string
+  matriz: number[]
+  volume: boolean
+  fase?: string
+}[] = []
+const solids: Volume[] = []
+const solid: Solido = (
+  x,
+  z,
+  w,
+  d,
+  ang = 0,
+  home = false,
+  base = land(x, z),
+  height = 6,
+  circular = false,
+) => {
+  const hit = {
+    setEnabled() {},
+    isEnabled() {
+      return false
+    },
+  } as unknown as Colisor
+  if (!home)
+    solids.push({
+      x,
+      z,
+      w,
+      d,
+      ang,
+      base,
+      height,
+      circular,
+      hit,
+      c: Math.cos(ang),
+      s: Math.sin(ang),
+    })
+  return hit
+}
+const world = { removeCollider() {} } as unknown as Parameters<typeof reservar>[1]['world']
+const navegante = { remover() {} } as unknown as Parameters<typeof reservar>[2]
+const scene = new Scene()
+const objetos = objetosDaIlha(scene, files, land, solid, -11, (n) => (n ? -650 : 40), ilha)
+const chaves = new Map<Instancia, { area: string; id: string }>()
+for (const i of [0, 1]) {
+  setor = i
+  const gerador = montarIlha(i, {
+    offset,
+    ...objetos,
+    flats,
+    land,
+    geo: ARQUIPELAGO.slice(0, 2),
+    lotX: -11,
+    pals: [],
+    solid,
+    solids,
+    prepararMapa() {},
+    ground: [],
+    world,
+    ramais: i
+      ? undefined
+      : [...ramais, mirante.ramalDoRecanto, mirante.recuo, ...ramaisDosCenarios],
+  })
+  for (const etapa of gerador) if (etapa === 'volumes') break
+  const ordem = planta.areas
+    .filter((a) => a.ilha === i)
+    .flatMap((a) => a.pecas.map((_, j) => ({ area: a.id, id: a.id + '/' + j })))
+  let n = 0
+  const put: typeof objetos.put = (...args) => {
+    const item = objetos.put(...args)
+    chaves.set(item, ordem.shift() ?? { area: 'f17', id: 'f17/' + n++ })
+    return item
+  }
+  implantarCenarios(
+    i,
+    offset(i),
+    scene,
+    land,
+    solid,
+    { ...objetos, put },
+    { world, solids },
+    navegante,
+  )
+  if (ordem.length) throw Error('Implantação incompleta')
+  if (!i) {
+    reservar(objetos, { world, solids }, navegante)
+    liberarDecoracao(objetos, { world, solids }, navegante, mirante.reservaDoRecanto)
+    comporRecanto(put)
+  }
+}
+const proxima = (x: number, z: number) =>
+  areas.reduce((a, b) => (Math.hypot(a.x - x, a.z - z) < Math.hypot(b.x - x, b.z - z) ? a : b)).id
+for (const [modelo, lote] of Object.entries(objetos.batch))
+  for (const [i, p] of lote.items.entries()) {
+    const chave = chaves.get(p) ?? { area: proxima(p.x, p.z), id: 'base/' + modelo + '/' + i }
+    pecas.push({ ...chave, modelo, matriz: p.m.toArray(), volume: !!p.collider })
+  }
+const livro = abrirLivro(restaurarProgresso({ faixa: 'faisca' }, lote))
+const atividades = montarRecantos({ ...objetos, land, solid, scene, livro })
+scene.updateMatrixWorld(true)
+const proximos = new Map<Mesh, Set<string>>()
+for (const fase of ['inicio', 'brotos', 'festa']) {
+  livro.piquenique = fase === 'festa'
+  for (const [j, planta] of plantas.entries())
+    livro.canteiros[j] = fase === 'inicio' ? null : { planta, etapa: fase === 'brotos' ? 1 : 2 }
+  atividades.atualizar()
+  for (const [x, z] of [
+    [-79, 6],
+    [70, -566],
+  ] as const) {
+    atividades.mostrar(x, z)
+    scene.traverseVisible((o) => {
+      if (!(o instanceof Mesh) || !o.name || !files[o.name]) return
+      const lista = proximos.get(o) ?? new Set<string>()
+      lista.add(fase)
+      proximos.set(o, lista)
+    })
+  }
+}
+for (const [o, fases] of proximos) {
+  const { x, z } = o.position
+  pecas.push({
+    area: proxima(x, z),
+    id: 'atividade/' + pecas.length,
+    modelo: o.name,
+    matriz: o.matrixWorld.toArray(),
+    volume: false,
+    fase: [...fases].join(','),
+  })
+}
+const volumes = solids.map((v) => [v.x, v.z, v.w, v.d, v.ang, Number(v.circular), v.base, v.height])
+const todos: Record<string, string> = { ...modelos, ...arte, ...recanto }
+const arte3d = Object.fromEntries(pecas.map((p) => [p.modelo, todos[p.modelo]]))
+const faixas = Object.keys(propostas) as Faixa[]
+const perfis = faixas.map((faixa) => ({
+  faixa,
+  missoes: criar(faixa),
+  tarefa: tarefaDoRecanto[faixa],
+}))
+if (
+  areas.length !== 33 ||
+  perfis.length !== 7 ||
+  perfis.some(
+    (p) =>
+      p.missoes.length !== 53 ||
+      p.missoes.some((m) => !areas.some((a) => a.ilha === m.ilha && a.ponto === m.ponto)),
+  )
+)
+  throw Error('Vínculos incompletos')
+const terreno = areas.map((a) =>
+  Array.from({ length: 51 * 51 }, (_, j) =>
+    land(a.x + (j % 51) - 25, a.z + Math.floor(j / 51) - 25),
+  ),
+)
+const dados = {
+  areas,
+  caminhos,
+  planta,
+  flats,
+  pecas,
+  volumes,
+  perfis,
+  mirante,
+  terreno,
+  fontes,
+  arte: arte3d,
+}
+const digest = createHash('sha256').update(JSON.stringify(dados)).digest('hex')
+const destino = new URL(
+  '../../members/src/application/cenarios/ilhas.generated.json',
+  import.meta.url,
+)
+const json =
+  JSON.stringify({ digest, conteudo: gzipSync(JSON.stringify(dados)).toString('base64') }) + '\n'
+if (process.argv.includes('--check')) {
+  const anterior = JSON.parse(readFileSync(destino, 'utf8'))
+  if (
+    anterior.digest !== digest ||
+    gunzipSync(Buffer.from(anterior.conteudo, 'base64')).toString() !== JSON.stringify(dados)
+  )
+    throw Error('Divergência geométrica ou funcional. Refaça a revisão das ilhas antes de ativar.')
+} else writeFileSync(destino, json)
+console.log({ digest, pecas: pecas.length, volumes: volumes.length })

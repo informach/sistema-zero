@@ -120,6 +120,11 @@ export function cenariosRoutes(deps: CenariosRoutesDeps) {
       app
         // Para o menu saber se mostra a ferramenta. Nunca recusa.
         .get('/acesso', async ({ headers }) => s.acesso(atorDe(headers)))
+        .get(
+          '/espacos/:espacoId/referencia',
+          ({ headers, params }) => s.referenciaDasIlhas(atorDe(headers), params.espacoId),
+          { params: EspacoId },
+        )
         .get('/espacos', ({ headers }) => s.espacos(atorDe(headers)))
         .get('/mundos/:id', ({ headers, params }) => s.abrirMundo(atorDe(headers), params.id), {
           params: Id,

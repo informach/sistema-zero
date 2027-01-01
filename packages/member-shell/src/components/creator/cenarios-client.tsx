@@ -17,8 +17,10 @@ import {
   type ServerCreationSource,
 } from '../../lib/canonical-creations-cloud'
 import { enderecoDaRota, idDoEndereco as id, rotaDoEndereco } from '../../lib/cenarios-endereco'
+import { jogosDoPerfil } from '../../lib/cenarios-jogos'
 import { criarFonteDeMoldes, criarFonteDeTexturas } from '../../lib/cenarios-moldes'
 import { sessionFetch } from '../../lib/session-fetch'
+import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
 import { FerramentaNaoAbriu } from './nao-abriu'
@@ -78,12 +80,19 @@ export function CenariosClient({
           maxFormatVersion: 2,
         })
       : null
+    const studio = viewerId
+      ? createStudioCloudTransport({ viewerId, source: creationSourceFromServer(creationSource) })
+      : null
+    if (studio) novo.jogos = jogosDoPerfil(novo, studio)
     if (viewerId && cloud) {
       novo.molda = criarFonteDeMoldes({ perfilId: viewerId, cloud, host: novo })
       novo.texturasMolda = criarFonteDeTexturas({ perfilId: viewerId, cloud, host: novo })
     }
     setConexao({ perfil: viewerId, host: novo })
-    return () => cloud?.dispose({ abort: true })
+    return () => {
+      cloud?.dispose({ abort: true })
+      studio?.dispose({ abort: true })
+    }
   }, [mod, viewerId, creationSource])
   const host = conexao?.perfil === viewerId ? conexao.host : null
 

@@ -934,6 +934,14 @@ describe('o Arquipélago é exclusivo da administração', () => {
     ).toEqual({ revisao: 1 })
   })
 
+  test('a referência exige administrador no espaço oficial', async () => {
+    const { servico } = montar('aberto')
+    const admin = { ...ana, administrador: true }
+    const [pessoal, , oficial] = await servico.espacos(admin)
+    await expect(servico.referenciaDasIlhas(ana, oficial!.id)).rejects.toThrow()
+    await expect(servico.referenciaDasIlhas(admin, pessoal!.id)).rejects.toThrow()
+    expect((await servico.referenciaDasIlhas(admin, oficial!.id)).digest).toHaveLength(64)
+  })
   test('no espaço oficial os campos do Arquipélago entram', async () => {
     const { servico } = montar('aberto')
     const admin = { ...ana, administrador: true }

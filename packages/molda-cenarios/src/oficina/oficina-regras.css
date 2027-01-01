@@ -1770,3 +1770,42 @@
   flex: none;
   accent-color: var(--color-mld-accent);
 }
+
+.mcn-dialogo.mcn-dialogo-ilhas {
+  width: min(1140px, calc(100vw - 32px));
+}
+.mcn-dialogo-ilhas .mcn-dialogo-cartao {
+  overflow: auto;
+}
+.mcn-ilhas {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+}
+.mcn-ilhas canvas {
+  width: 100%;
+  height: clamp(260px, 48dvh, 540px);
+  border-radius: 16px;
+}
+.mcn-ilhas > :last-child {
+  max-height: 56dvh;
+  overflow: auto;
+}
+.mcn-ilhas article {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--color-mld-border);
+}
+.mcn-dialogo-ilhas select,
+.mcn-ilhas input {
+  max-width: 100%;
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .mcn-ilhas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mcn-ilhas > :last-child {
+    max-height: none;
+  }
+}
