@@ -76,17 +76,69 @@ async function list(token: string, child: string, kind: string, lib = '') {
 }
 const tema =
   /^(digitacao|empreendedorismo)-(faisca|explorador|construtor|inventor|arquiteto|visionario|realizador)-(basico|intermediario|avancado|desafio-final)$/
-const faixa = 'inventor'
+const faixa = 'construtor'
 const familia = 'https://community-staging-66f2.up.railway.app'
 const pausa = (ms: number) => new Promise((r) => setTimeout(r, ms))
+async function preparar(admin: string, child: string) {
+  const token = admin
+  let after = null
+  const libs: any[] = []
+  for (let n = 0; n < 25; n++) {
+    const q = new URLSearchParams({ limit: '20' })
+    if (after) q.set('after', JSON.stringify(after))
+    const r = await api(token, '/members/admin/activity-libraries?' + q)
+    if (r.status !== 200 || !Array.isArray(r.dados?.items)) {
+      registrar('falha lista', { status: r.status, codigo: seg(codigoDoErro(r.dados, r.status)) })
+      break
+    }
+    libs.push(...r.dados.items)
+    if (!r.dados.hasMore) break
+    after = r.dados.nextCursor
+    if (!after) break
+  }
+  const base = '/members/admin/access-rights/'
+  const st = await api(admin, base + 'profiles/' + child)
+  confere(st.status === 200 && st.dados.profileId === child)
+  const endsAt = new Date(Date.now() + 86400000).toISOString()
+  for (const area of areas)
+    for (const nivel of ['basico']) {
+      const lib = libs.find(
+        (l) => l.slug === area + '-' + faixa + '-' + nivel && (l.status ?? l.state) === 'published',
+      )
+      confere(lib && uuid(lib.id))
+      if (
+        st.dados.grants.some((g: any) => g.resource?.libraryId === lib.id && g.status === 'active')
+      )
+        continue
+      const r = await borda(
+        c,
+        'POST',
+        base + 'manual-grants',
+        {
+          operationId: crypto.randomUUID(),
+          profileId: child,
+          resource: { kind: 'activity_library', libraryId: lib.id, catalogAudience: 'family' },
+          actions: ['read', 'start', 'continue', 'execute', 'edit', 'mediate'],
+          endsAt,
+          reason:
+            'Staging — primeira abertura no Family com conta fictícia por 24h, Digitação e Oficina.',
+        },
+        admin,
+      )
+      registrar('acesso temporário', { area, nivel, faixa, status: r.status })
+      confere(r.status >= 200 && r.status < 300)
+      await pausa(800)
+    }
+}
 test('Primeiras aberturas reais no Family', async ({ browser }) => {
   const pessoa = await novaPessoa(browser, 'Family')
   const p = pessoa.page
   try {
     const [adm, a] = await identidades()
     confere(adm.admin && adm.ok && adm.mesmo && a.ok && a.mesmo && !a.admin)
-    const child = a.esperado[0].profileId
+    const child = a.esperado[1].profileId
 
+    await preparar(adm.token, child)
     const seen = await list(a.token, child, 'activity-demos')
     const feitos = new Set(seen.map((x) => x.revisionId + ':' + x.variantId))
     const libs = (await list(a.token, child, 'activity-libraries')).filter(
@@ -96,14 +148,23 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
     const items: any[] = []
     for (const l of libs) {
       await pausa(1050)
-      for (const x of await list(a.token, child, 'activity-libraries', l.libraryId)) {
+      for (const [pos, x] of (
+        await list(a.token, child, 'activity-libraries', l.libraryId)
+      ).entries()) {
         confere(uuid(x.revisionId) && x.variants.length === 1 && uuid(x.variants[0].id))
         if (!feitos.has(x.revisionId + ':' + x.variants[0].id))
-          items.push({ app: l.slug.split('-')[0], rev: x.revisionId, v: x.variants[0].id })
+          items.push({
+            pos,
+            title: l.title,
+            label: l.label,
+            app: l.slug.split('-')[0],
+            rev: x.revisionId,
+            v: x.variants[0].id,
+          })
       }
     }
     registrar('inéditas', { n: items.length })
-    confere(items.length === 10)
+    confere(items.length > 0 && libs.length === 2)
     const conta = a.conta
     await p.goto(familia + '/meu-computador')
     confere(new URL(p.url()).origin === familia && new URL(p.url()).pathname === '/login')
@@ -129,7 +190,7 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
       })
       watch.observe(document, { childList: true, subtree: true })
     })
-    const cache = await pessoa.contexto.newCDPSession(p)
+
     const ids = new Set<string>()
     let posts = 0
     p.on('request', (r) => {
@@ -142,13 +203,65 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
       if (r.status() >= 400) rede.push(r.status())
     })
     for (const [i, x] of items.entries()) {
-      await pausa(2400)
-      if (i % 2 === 0) await cache.send('Network.clearBrowserCache')
+      await pausa(1700)
+      await p.goto(familia + '/aprender/bibliotecas?crianca=' + child, {
+        waitUntil: 'domcontentloaded',
+      })
+      const ver = p.getByRole('button', {
+        name: /^(Procurar bibliotecas liberadas|Ver mais bibliotecas)$/,
+      })
+      const cards = p.locator('button.sz-card[aria-pressed]')
+      await ver.or(cards).first().waitFor({ timeout: 15000 })
+      for (let n = 0; n < 5 && (await ver.isVisible()); n++) {
+        await ver.click()
+        await pausa(900)
+      }
+      const todas = p.getByRole('button', { name: 'Todas as atividades', exact: true })
+      if (await todas.isVisible()) await todas.click()
+      await pausa(650)
+      const indice = await cards.evaluateAll(
+        (l, { title, label }) =>
+          l.findIndex(
+            (e) =>
+              e.querySelector('b')?.textContent === title &&
+              (!label || e.textContent?.includes(label)),
+          ),
+        { title: x.title, label: x.label },
+      )
+      registrar('cartao', { i, total: await cards.count(), indice })
+      confere(indice >= 0)
+      const card = cards.nth(indice)
+      if ((await card.getAttribute('aria-pressed')) !== 'true') await card.click()
+      await pausa(700)
+      const item = p
+        .locator('section[aria-labelledby="atividades-biblioteca"] tbody tr button')
+        .nth(x.pos)
+      await item.waitFor({ timeout: 12000 })
+      if ((await item.getAttribute('aria-pressed')) !== 'true') await item.click()
+      const link = p.getByRole('link', { name: 'Experimentar como adulto', exact: true }).first()
+      await link.waitFor({ timeout: 11000 })
+      await p
+        .locator('section[aria-labelledby="guia-da-ficha"]')
+        .getByText(/O guia ajuda a acompanhar/)
+        .waitFor({ timeout: 12000 })
+      const dest = new URL((await link.getAttribute('href'))!, p.url())
+      confere(
+        dest.origin === familia &&
+          dest.searchParams.get('crianca') === child &&
+          dest.searchParams.get('revisao') === x.rev,
+      )
+      const href = dest.href
+      await link.scrollIntoViewIfNeeded()
+      await link.evaluate((e) =>
+        e.addEventListener(
+          'click',
+          () => {
+            ;(window as any).__clicou = performance.now()
+          },
+          { once: true },
+        ),
+      )
       const inicio = Date.now()
-      const href =
-        familia +
-        '/aprender/bibliotecas/experimentar?' +
-        new URLSearchParams({ crianca: child, revisao: x.rev })
       const medir = async (m: string) => {
         const r = await p.waitForResponse(
           (r) => new URL(r.url()).pathname.endsWith('/demonstracoes') && r.request().method() === m,
@@ -162,11 +275,7 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
       try {
         const get = medir('GET'),
           post = medir('POST')
-        const [g, w] = await Promise.all([
-          get,
-          post,
-          p.goto(href, { waitUntil: 'domcontentloaded' }),
-        ])
+        const [g, w] = await Promise.all([get, post, link.click()])
         const fim = Date.now() - inicio
         const el = p.locator('.kz-dig:visible,.kz-ofi:visible').first()
         await el.waitFor({ timeout: 16000 })
@@ -189,7 +298,8 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
               nav.loadEventEnd,
             ].map(Math.round),
             api: apis.map(anotar),
-            pronto: Math.round(fim),
+            pronto: Math.round(fim - ((window as any).__clicou ?? 0)),
+            viaClique: !!(window as any).__clicou,
             scripts: js.length,
             kb: Math.round(js.reduce((a, x) => a + x.transferSize, 0) / 1024),
             tarde: js
