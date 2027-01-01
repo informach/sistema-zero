@@ -56,15 +56,18 @@ export function GuardedChildCard({
     >
       <Link
         href={childHref(profile.profileId, undefined, studentDestination)}
-        className={`flex min-w-0 items-center gap-4 text-foreground ${compact ? 'py-4' : ''}`}
+        className={`flex min-w-0 items-center gap-4 text-foreground max-[359px]:gap-2.5 ${compact ? 'py-4' : ''}`}
       >
         <UserAvatar
           avatarUrl={photoUrl ?? profile.avatarUrl}
           firstName={profile.label}
           size={compact ? 'lg' : 'xl'}
+          className={compact ? undefined : 'max-[359px]:size-14'}
         />
         <span className="flex min-w-0 flex-1 flex-col gap-1">
-          <strong className="sz-display break-words text-2xl leading-tight">{profile.label}</strong>
+          <strong className="sz-display break-words text-2xl leading-tight max-[359px]:text-xl">
+            {profile.label}
+          </strong>
           <span className="text-muted-foreground text-sm">
             {profile.guardian.role === 'principal'
               ? 'Responsável principal'

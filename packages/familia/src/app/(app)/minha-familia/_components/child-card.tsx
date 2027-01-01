@@ -121,10 +121,17 @@ export function ChildCard({
   const week = weekWithPractice(child)
   return (
     <li className="sz-card flex flex-col gap-5 p-5 sm:p-6">
-      <div className="flex items-start gap-4">
-        <UserAvatar avatarUrl={photoUrl} firstName={profile.name} size="xl" />
+      <div className="flex items-start gap-4 max-[359px]:gap-2.5">
+        <UserAvatar
+          avatarUrl={photoUrl}
+          firstName={profile.name}
+          size="xl"
+          className="max-[359px]:size-14"
+        />
         <div className="min-w-0 flex-1 pt-1">
-          <h3 className="sz-display break-words text-2xl leading-tight">{profile.name}</h3>
+          <h3 className="sz-display break-words text-2xl leading-tight max-[359px]:text-xl">
+            {profile.name}
+          </h3>
           {profile.identityConfirmed !== true ? (
             <Link
               href={childEditHref(profile.id)}
