@@ -1,5 +1,6 @@
 import { type PerspectiveCamera, type Scene, Vector3 } from 'three'
 import type { FonteDeAguaDoTeste } from './agua'
+import type { AtividadesDoTeste } from './atividades'
 import type { MundoDoTeste } from './colisoes'
 import { ControlesDoTeste } from './controles'
 import { MovimentoDoTeste } from './movimento'
@@ -25,6 +26,7 @@ export class SessaoDoTeste {
     private readonly aoEstado: (estado: EstadoDoTeste) => void,
     private readonly pedirQuadro: () => void,
     agua?: FonteDeAguaDoTeste,
+    private readonly atividades?: AtividadesDoTeste,
   ) {
     this.movimento = new MovimentoDoTeste(mundo, inicio, personagem.altura, agua)
     this.movimento.definirModo(config.modo)
@@ -42,14 +44,20 @@ export class SessaoDoTeste {
         this.pedirQuadro()
       },
       () => this.comandar({ pausado: true }),
+      () => this.comandar({ usar: true }),
     )
     cena.add(personagem.grupo)
+    if (atividades) {
+      cena.add(atividades.grupo)
+      atividades.atualizar(this.movimento, mundo)
+    }
     this.atualizarCamera()
     this.informar()
   }
   estado(): EstadoDoTeste {
     const m = this.movimento
     return {
+      ...(this.atividades ? { atividades: this.atividades.estado() } : {}),
       modo: m.modo,
       pausado: m.pausado,
       caiu: m.caiu,
@@ -72,6 +80,14 @@ export class SessaoDoTeste {
   }
   comandar(comando: ComandoDoTeste) {
     const m = this.movimento
+    if (comando.reiniciarDesafios) {
+      this.atividades?.reiniciar(this.mundo)
+      m.retomar()
+      m.pausado = false
+      this.controles.limpar()
+      this.ultimo = performance.now()
+    }
+    if (comando.usar) this.atividades?.usar(m, this.mundo)
     if (comando.modo) m.definirModo(comando.modo)
     if (comando.retomarInicio) m.retomar()
     if (comando.pausado !== undefined) {
@@ -82,6 +98,7 @@ export class SessaoDoTeste {
     if (comando.percurso === 'iniciar' && m.modo !== 'voo' && !m.caiu) m.percurso.iniciar(m.posicao)
     if (comando.percurso === 'finalizar') m.percurso.finalizar(m.posicao)
     if (comando.percurso === 'zerar') m.percurso.zerar()
+    if (!m.pausado) this.atividades?.atualizar(m, this.mundo)
     if (comando.clipes) this.personagem.definirClipes(comando.clipes)
     this.informar()
     this.pedirQuadro()
@@ -98,13 +115,18 @@ export class SessaoDoTeste {
       m = this.movimento
     const cos = Math.cos(this.yaw),
       sin = Math.sin(this.yaw)
-    m.avancar(delta, {
-      x: entrada.lado * cos - entrada.frente * sin,
-      z: -entrada.frente * cos - entrada.lado * sin,
-      vertical: entrada.vertical,
-      correr: entrada.correr,
-      saltar: entrada.saltar,
-    })
+    m.avancar(
+      delta,
+      {
+        x: entrada.lado * cos - entrada.frente * sin,
+        z: -entrada.frente * cos - entrada.lado * sin,
+        vertical: entrada.vertical,
+        correr: entrada.correr,
+        saltar: entrada.saltar,
+      },
+      this.atividades?.aoPasso,
+    )
+    if (!m.pausado) this.atividades?.atualizar(m, this.mundo)
     const velocidade = Math.hypot(m.velocidade.x, m.velocidade.z)
     if (velocidade > 0.05)
       this.personagem.grupo.rotation.y = Math.atan2(m.velocidade.x, m.velocidade.z)
@@ -160,5 +182,6 @@ export class SessaoDoTeste {
     this.controles.descartar()
     this.personagem.descartar()
     this.mundo.descartar()
+    this.atividades?.descartar()
   }
 }

@@ -102,6 +102,7 @@ import { escolherNaArea } from './selecao-area'
 import { type SuperficieDoObjeto, SuperficiesDosObjetos } from './superficies'
 import { TerrenoDoPalco } from './Terreno'
 import { AguasDoTeste } from './teste/agua'
+import { AtividadesDoTeste, pontosDoTeste } from './teste/atividades'
 import { MundoDoTeste } from './teste/colisoes'
 import { prepararColisoesDoTeste } from './teste/fontes'
 import { PersonagemDoTeste } from './teste/personagem'
@@ -1040,6 +1041,7 @@ class PalcoThree implements Palco {
     this.preparandoTeste = controle
     this.atualizarAlca()
     sinal?.addEventListener('abort', cancelar, { once: true })
+    let atividades: AtividadesDoTeste | undefined
     let modelo: ModeloCarregado | null = null,
       mundo: MundoDoTeste | null = null,
       personagem: PersonagemDoTeste | null = null
@@ -1067,9 +1069,14 @@ class PalcoThree implements Palco {
         controle.signal.throwIfAborted()
       }
       personagem = new PersonagemDoTeste(modelo, config)
+      const escondidosDoTeste = idsEscondidos(this.visual!)
+      const pontos = pontosDoTeste(this.documento, escondidosDoTeste, this.fonteDeAlturas())
+      if (pontos.length) atividades = new AtividadesDoTeste(pontos, personagem.altura * 0.17)
       const pacote = this.prepararColisoes()
       try {
-        mundo = new MundoDoTeste(pacote.fontes)
+        mundo = new MundoDoTeste(
+          atividades ? [...pacote.fontes, ...atividades.fontes] : pacote.fontes,
+        )
       } finally {
         pacote.descartar()
       }
@@ -1134,7 +1141,6 @@ class PalcoThree implements Palco {
       this.colisoesVisiveis.grupo.visible = false
       if (this.fundoDecorativo) this.fundoDecorativo.visible = false
       this.contornos.definirVisivel(false)
-      const escondidosDoTeste = idsEscondidos(this.visual!)
       this.teste = new SessaoDoTeste(
         this.canvas,
         this.camera,
@@ -1150,6 +1156,7 @@ class PalcoThree implements Palco {
           this.fonteDeAlturas() ?? (() => 0),
           this.aguas.consultasDoTeste(),
         ).nivel,
+        atividades,
       )
       this.preparandoTeste = null
       this.atualizarAlca()
@@ -1158,6 +1165,7 @@ class PalcoThree implements Palco {
       mundo = null
       personagem = null
     } catch (e) {
+      atividades?.descartar()
       personagem?.descartar()
       if (!personagem) modelo?.descartar()
       mundo?.descartar()

@@ -1677,3 +1677,40 @@
     color: var(--color-mld-text-soft);
   }
 }
+
+.mcn-mapa-jogo {
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+.mcn-mapa-jogo summary,
+.mcn-mapa-jogo button {
+  cursor: pointer;
+  text-align: left;
+  display: block;
+  padding: 6px;
+}
+.mcn-mapa-jogo summary {
+  display: list-item;
+  font-weight: 600;
+}
+.mcn-mapa-jogo button:hover {
+  text-decoration: underline;
+}
+.mcn-mapa-jogo svg {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: var(--color-mld-surface);
+}
+.mcn-teste-medida:has(.mcn-mapa-jogo) {
+  max-height: calc(100% - 246px);
+  min-height: 96px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.mcn-teste-medida:has(.mcn-mapa-jogo) .sz-tool-pill {
+  white-space: normal;
+  height: auto;
+  min-height: 36px;
+  padding-block: 6px;
+}
