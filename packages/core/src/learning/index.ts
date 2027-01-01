@@ -500,7 +500,38 @@ export type LearningAnswers = Record<string, LearningValue>
 
 // Participar é opcional. O resumo só existe depois das quatro decisões e frases.
 export function platformCompleted(id: string, answers: LearningAnswers) {
-  if (answers.completed !== true || id !== 'tres-jeitos-de-ajudar') return false
+  if (answers.completed !== true) return false
+  function valid(key: string, max = 3) {
+    const v = answers[key]
+    return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < max
+  }
+  switch (id) {
+    case 'o-que-entrou-em-acao':
+      return [0, 1, 2, 3, 4, 5].every((i) => valid('scene' + i, 4))
+    case 'o-que-treinar': {
+      const s = answers.selection
+      return (
+        Array.isArray(s) &&
+        s.length > 0 &&
+        s.length <= 2 &&
+        new Set(s).size === s.length &&
+        s.every((i) => /^[0-9]$/.test(i))
+      )
+    }
+    case 'assiste-comigo':
+    case 'quem-ta-do-outro-lado':
+      return [0, 1, 2].every((i) => valid('pick' + i))
+    case 'uma-rodada-do-seu-lado':
+      return valid('look') && valid('reply') && valid('genre', 6)
+    case 'da-pra-concluir-isso':
+      return (
+        valid('reply') && [0, 1, 2].every((i) => [0, 1, 2].every((j) => answers['q' + i + j] === 0))
+      )
+    case 'tres-jeitos-de-ajudar':
+      break
+    default:
+      return false
+  }
   return ['method', 'phrase'].every((prefix) =>
     [0, 1, 2, 3].every((i) => {
       const value = answers[prefix + i]

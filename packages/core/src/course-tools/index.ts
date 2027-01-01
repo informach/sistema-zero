@@ -173,10 +173,46 @@ export interface ReadyActivity {
 }
 export const readyActivities: readonly ReadyActivity[] = [
   {
+    id: 'o-que-entrou-em-acao',
+    title: 'O que entrou em ação?',
+    description: 'Seis cenas para reconhecer a habilidade.',
+    collects: [],
+  },
+  {
+    id: 'o-que-treinar',
+    title: 'O que a tela pode ajudar seu filho a treinar',
+    description: 'A pessoa escolhe uma ou duas dificuldades do filho.',
+    collects: ['exercitar'],
+  },
+  {
     id: 'tres-jeitos-de-ajudar',
     title: 'Três jeitos de ajudar',
-    collects: ['participar'],
     description: 'Quatro momentos da semana, com o jeito e a frase.',
+    collects: ['participar'],
+  },
+  {
+    id: 'assiste-comigo',
+    title: 'Assiste comigo?',
+    description: 'Um desenho de um minuto e três conversas.',
+    collects: [],
+  },
+  {
+    id: 'uma-rodada-do-seu-lado',
+    title: 'Uma rodada do seu lado',
+    description: 'Observar uma partida e escolher a pista.',
+    collects: [],
+  },
+  {
+    id: 'quem-ta-do-outro-lado',
+    title: 'Quem tá do outro lado?',
+    description: 'Uma chamada, uma mensagem e uma foto.',
+    collects: [],
+  },
+  {
+    id: 'da-pra-concluir-isso',
+    title: 'Dá pra concluir isso?',
+    description: 'Três respostas para a mesma pergunta.',
+    collects: [],
   },
 ]
 export interface Source {
@@ -347,7 +383,13 @@ export const toolCommandSchema = z.discriminatedUnion('action', [
   }),
   z.strictObject({ action: z.literal('select'), child: id }),
   z.strictObject({ action: z.literal('remove'), child: id }),
-  z.strictObject({ action: z.literal('activity'), child: id, lessonId: id, blockId: id, data }),
+  z.strictObject({
+    action: z.literal('activity'),
+    child: id,
+    lessonId: id,
+    blockId: id,
+    data: data.extend({ exercitar: z.array(z.enum(skills)).max(2).refine(unique).optional() }),
+  }),
   z.strictObject({
     action: z.literal('first'),
     child: id,
@@ -443,6 +485,11 @@ export function applyToolCommand(
   else {
     for (const key of Object.keys(cmd.data) as Info[]) {
       if (cmd.action === 'first' && child.answers[key] !== undefined) continue
+      if (cmd.action === 'activity' && key === 'exercitar' && cmd.data.exercitar?.length === 0) {
+        delete child.answers.exercitar
+        delete child.source.exercitar
+        continue
+      }
       Object.assign(child.answers, { [key]: Reflect.get(cmd.data, key) })
       child.source[key] =
         cmd.action === 'activity'
