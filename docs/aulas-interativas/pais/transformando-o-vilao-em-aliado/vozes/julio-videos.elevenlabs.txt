@@ -282,31 +282,43 @@
 
 [long pause]
 
-[curious] Tá bom! E qual é a pista?
+[curious] Oba! Eu mexo no programa e você manda. O que a pessoa vê primeiro?
 
 [long pause]
 
-[warmly] Eu posso ir na pedra ou na árvore. As duas tão perto da água.
+[curious] E se a pessoa tocar na toca certa?
 
 [long pause]
 
-[warmly] Então só pode ser essa aqui!
+[curious] E se ela tocar na toca errada, o que acontece?
 
 [long pause]
 
-[warmly] Fecha o olho! Pronto, escondi. Ele tá atrás de uma pedra.
+[curious] Então a gente precisa de mais uma tela. E como a pessoa sai de lá?
 
 [long pause]
 
-[warmly] É mesmo! Tá longe da água.
+[warmly] Antes, vamos testar só nós dois? Eu jogo.
 
 [long pause]
 
-[warmly] Bati, filho! E eu nem vi no quê!
+[curious] Hum... As três são iguais. Eu vou ter que chutar?
 
 [long pause]
 
-[curious] Opa, montanha! Desviei! O que foi que você mudou?
+[warmly] Então ele tá aqui. Achei!
+
+[long pause]
+
+[curious] Não apaga ainda! Faz de conta que você nunca viu esse jogo. O que o piloto pega primeiro?
+
+[long pause]
+
+[curious] Pulei, peguei a chave... Voei! E o que era que tinha de errado?
+
+[long pause]
+
+[warmly] Cadê ele? Sumiu... Achei!
 
 [long pause]
 

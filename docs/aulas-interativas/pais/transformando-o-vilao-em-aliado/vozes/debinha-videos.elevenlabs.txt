@@ -218,27 +218,43 @@
 
 [long pause]
 
-[excited] Pai, acha o filhote pela pista! Não vale chutar!
+[excited] Pai, eu quero fazer um jogo de achar o coelho!
 
 [long pause]
 
-[excited] Ele tá perto da água!
+[excited] Três tocas! E o coelho já entrou numa delas!
 
 [long pause]
 
-[excited] Ah, eu esqueci! Ele tá atrás de uma árvore!
+[excited] O coelho aparece dando um pulo!
 
 [long pause]
 
-[excited] Achou! Agora é sua vez de esconder!
+[excited] Ih... Nessa parte eu não pensei.
 
 [long pause]
 
-[excited] Tem duas pedras, pai! Fala mais uma coisa!
+[excited] Já sei! Aparece um tatu bravo! Essa toca é dele!
 
 [long pause]
 
-[excited] É essa! Achei!
+[excited] Com uma seta! Ela volta e tenta outra vez!
+
+[long pause]
+
+[excited] Acabou! Vou chamar o Dedé!
+
+[long pause]
+
+[excited] É mesmo! Precisa de uma pista!
+
+[long pause]
+
+[excited] O coelho deixou pegadas! Passa aqui, passa aqui... e entra nessa!
+
+[long pause]
+
+[excited] Agora sim! Dedé, vem jogar o meu jogo!
 
 [long pause]
 
@@ -254,7 +270,15 @@
 
 [long pause]
 
+[excited] Vou deixar pouco. Senão a pessoa desiste!
+
+[long pause]
+
 [excited] Voltou! Pai, vem jogar!
+
+[long pause]
+
+[excited] Agora ele vai voltar em outro lugar! Quero ver você achar!
 
 [long pause]
 

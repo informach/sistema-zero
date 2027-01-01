@@ -4495,7 +4495,7 @@
       }
     ],
     "fields": [],
-    "letra": 15.8
+    "letra": 15.4
   },
   {
     "id": "a7",
@@ -5643,17 +5643,18 @@
   {
     "id": "cap9",
     "n": 9,
-    "title": "O que a criança descobre quando alguém joga?",
+    "title": "Quando ele cria o próprio jogo",
     "abertura": {
       "cena": {
         "fundo": "casa",
         "bonecos": [["debinha-fala", 2, 36], ["julio-ouve", 56, 42]],
-        "objeto": ["lugares", 46, 24]
+        "objeto": ["tocaspegadas", 45, 25]
       },
       "vai": [
-        "Como jogar de verdade o jogo que ele inventou",
-        "Como o que aconteceu com você vira a melhor pista",
-        "Como escolher uma aula que ensina a fazer jogos"
+        "Por que criar o próprio jogo é a atividade mais completa do curso",
+        "Como criar um jogo com seu filho num programa de slides",
+        "Como ajudar quando o jogo dele não funciona",
+        "Como escolher uma aula que ensina a criar jogos"
       ]
     },
     "fields": []
@@ -5661,8 +5662,8 @@
   {
     "id": "c9-visao",
     "n": 9,
-    "title": "Jogar e inventar o jogo",
-    "lead": "Quem joga procura a resposta. Quem inventa precisa imaginar, explicar, ver o que a pessoa entendeu e consertar.",
+    "title": "Por que criar o próprio jogo?",
+    "lead": "Quem joga procura a resposta. Quem cria precisa inventar o que a pessoa vai procurar, qual é a regra e o que acontece quando ela erra.",
     "blocos": [
       {
         "t": "comparar",
@@ -5673,41 +5674,41 @@
             "desenho": "jogosimples"
           },
           {
-            "selo": "Quando ele inventa",
-            "texto": "Pensa no que você vai entender e conserta o que não funcionou.",
-            "desenho": "lugares",
+            "selo": "Quando ele cria",
+            "texto": "Inventa o caminho, a regra e o que acontece em cada escolha.",
+            "desenho": "tocasfila",
             "bom": true
           }
         ]
       },
       {
         "t": "titulo",
-        "texto": "Os três jeitos de ajudar, num jogo que ele inventou"
+        "texto": "Os três jeitos de ajudar, quando ele cria um jogo"
       },
       {
         "t": "tabela",
         "cab": ["O jeito", "O que pede de você", "Como fica"],
         "linhas": [
           [
-            "#lugaresagua **1.** Fazer junto",
+            "#tocaspegadas **1.** Fazer junto",
             "Um tempo do seu dia",
-            "Você joga de verdade e depois troca de lugar com ele."
+            "Você mexe no programa e pergunta. Ele inventa e decide."
           ],
           [
-            "#fasebatida **2.** Dar uma pista",
+            "#aerodentro **2.** Dar uma pista",
             "Um minutinho",
-            "Você joga uma vez, conta o que aconteceu com você e sai."
+            "O jogo dele não funciona. Você faz uma pergunta e sai."
           ],
           [
             "#esconde **3.** Escolher uma atividade que orienta",
             "Quase nada na hora",
-            "Uma aula ensina a fazer o jogo. Você joga no fim."
+            "Uma aula ensina a criar. Você acompanha de longe e joga no fim."
           ]
         ]
       },
       {
         "t": "helena",
-        "texto": "Quando o André, meu filho, era pequeno, o Júlio e eu ensinamos ele a fazer os próprios jogos. O que eu mais lembro é a alegria dele de mostrar pra gente.",
+        "texto": "Pela minha experiência, e por tudo o que eu estudo e acompanho, pra mim essa é a melhor atividade que uma criança pode fazer na tela.",
         "pose": "helena-feliz"
       }
     ],
@@ -5715,14 +5716,14 @@
     "letra": 18
   },
   {
-    "id": "c9-jogar",
+    "id": "c9-tocas",
     "n": 9,
-    "title": "Pai, acha o filhote!",
-    "lead": "O **primeiro jeito** é fazer junto. Um jogo só existe quando alguém joga, e esse alguém é você.",
+    "title": "Em qual toca ele entrou?",
+    "lead": "O **primeiro jeito** é fazer junto. A Debinha inventa e decide. O Júlio mexe no programa de slides e pergunta.",
     "blocos": [
       {
         "t": "titulo",
-        "texto": "Olha como funciona"
+        "texto": "Olha como o jogo nasceu"
       },
       {
         "t": "quadrinhos",
@@ -5731,106 +5732,144 @@
           {
             "fundo": "casa",
             "bonecos": [["debinha-fala", 1, 34], ["julio-ouve", 57, 44]],
-            "falas": [["Debinha", "Acha o filhote! Ele tá perto da água!", "e"]],
-            "objeto": ["lugares", 45, 30]
+            "falas": [["Debinha", "Três tocas! E o coelho entrou numa delas!", "e"]],
+            "objeto": ["tocas", 45, 30]
           },
           {
             "fundo": "casa",
             "bonecos": [["debinha-pensa", 1, 34], ["julio-aponta", 48, 54]],
-            "falas": [["Júlio", "Eu posso ir na pedra ou na árvore. As duas servem.", "d"]],
-            "objeto": ["lugaresagua", 45, 30]
+            "falas": [["Júlio", "E se a pessoa tocar na toca errada?", "d"]],
+            "objeto": ["tocas", 45, 30]
           },
           {
             "fundo": "casa",
             "bonecos": [["debinha-surpresa", 8, 38]],
-            "falas": [["Debinha", "Ah, eu esqueci! Ele tá atrás de uma árvore!", "e"]],
-            "objeto": ["lugaresarvore", 70, 36]
+            "falas": [["Debinha", "Já sei! Aparece um tatu bravo! Essa toca é dele!", "e"]],
+            "objeto": ["tocatatu", 70, 36]
           },
           {
             "fundo": "casa",
             "bonecos": [["debinha-ideia", 1, 34], ["julio-feliz", 57, 44]],
             "falas": [
-              ["Júlio", "Agora eu escondi! Atrás de uma pedra.", "d"],
-              ["Debinha", "Tem duas pedras, pai!", "e"]
+              ["Júlio", "As três são iguais. Vou ter que chutar?", "d"],
+              ["Debinha", "Precisa de uma pista! O coelho deixou pegadas!", "e"]
             ],
-            "objeto": ["lugarespedra", 45, 30]
+            "objeto": ["tocaspegadas", 45, 30]
           }
         ]
       },
       {
-        "t": "titulo",
-        "texto": "O que ela exercitou"
-      },
+        "t": "helena",
+        "texto": "O Júlio cuidou do programa. Quem criou o jogo foi a Debinha.",
+        "pose": "helena-fala"
+      }
+    ],
+    "fields": [],
+    "letra": 18
+  },
+  {
+    "id": "c9-tres-telas",
+    "n": 9,
+    "title": "O jogo tem só três telas",
+    "lead": "Num programa de slides, um toque no desenho pode abrir outra tela. Foi assim que a ideia da Debinha virou um jogo.",
+    "blocos": [
       {
         "t": "cartoes",
         "colunas": "tres",
         "itens": [
           [
-            null,
-            "Quando procura",
-            "Guarda uma pista enquanto usa a outra. É a **memória de trabalho**."
+            "tocaspegadas",
+            "A pessoa escolhe",
+            "As pegadas passam na frente de duas tocas e entram na terceira."
           ],
-          [null, "Quando esconde", "Imagina o que o pai vai entender."],
-          [
-            null,
-            "A tela",
-            "Escondeu o filhote e deixou mudar uma pedra de lugar pra jogar de novo."
-          ]
-        ]
+          ["tocacoelho", "Tocou na certa", "O coelho aparece dando um pulo."],
+          ["tocavolta", "Tocou na errada", "Aparece o tatu. A seta volta pras tocas."]
+        ],
+        "grande": true
+      },
+      {
+        "t": "titulo",
+        "texto": "A pergunta que fez o jogo crescer"
       },
       {
         "t": "comparar",
         "lados": [
           {
-            "selo": "Avisar",
-            "texto": "“Filha, essa pista não serve.” Resolve, e a graça vai embora junto."
+            "selo": "Inventar por ela",
+            "texto": "“Faz uma tela com um tatu e uma seta.” É mais rápido, e o jogo vira do pai."
           },
           {
-            "selo": "Jogar",
-            "texto": "“Eu posso ir na pedra ou na árvore.” Quem percebe o problema é ela.",
+            "selo": "Perguntar",
+            "texto": "“E se a pessoa errar, o que acontece?” Quem descobre que falta uma tela é ela.",
             "bom": true
           }
         ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Ela ia chamar o irmão. Antes, testaram os dois"
+      },
+      {
+        "t": "comparar",
+        "lados": [
+          {
+            "selo": "Na primeira vez",
+            "texto": "As três tocas eram iguais. O pai não sabia onde tocar.",
+            "desenho": "tocas"
+          },
+          {
+            "selo": "Depois do teste",
+            "texto": "Ela pensou no que ele ainda não sabia e pôs as pegadas.",
+            "desenho": "tocaspegadas",
+            "bom": true
+          }
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "Só quem cria passa por isso",
+        "texto": "Na cabeça da Debinha, tava claro onde o coelho entrou. Foi quando o pai jogou que ela descobriu o que faltava contar.",
+        "icone": "busca"
       }
     ],
     "fields": [],
-    "letra": 14.8
+    "letra": 16
   },
   {
     "id": "c9-junto-casa",
     "n": 9,
-    "title": "Jogar o jogo que ele inventou",
-    "lead": "A sua ajuda é jogar. E, se você não gosta de jogar, tem um lugar pra você também.",
+    "title": "Como criar um jogo junto em casa",
+    "lead": "Três telas já são um jogo. Você cuida do programa, e as decisões ficam com ele.",
     "blocos": [
       {
         "t": "passos",
         "itens": [
           [
-            "lugaresnote",
-            "Se ele nunca inventou um jogo, comece por este",
-            "Num programa de desenho, façam quatro lugares e escondam um bichinho atrás de um deles."
+            "slidesvazio",
+            "Abra um programa de slides no computador",
+            "Pergunte que jogo ele quer fazer. Se ele não souber, parta do que ele ama. “O que a pessoa tem que achar?”"
           ],
-          ["jogar", "Jogue do jeito que ele explicou", "Mesmo que a regra esteja esquisita."],
           [
             "fala",
-            "Conte a sua dúvida em voz alta e espere",
-            "Se ele quiser mudar a regra no meio, deixe. Mudem e joguem outra vez."
+            "Faça três perguntas",
+            "“O que a pessoa vê primeiro?” “E se ela acertar?” “E se ela errar?” Cada resposta vira uma tela."
           ],
           [
-            "volta",
-            "Troque de lugar com ele",
-            "Agora você esconde e ele procura. Uma pista confusa sua também diverte."
-          ]
+            "tocaslink",
+            "Ligue uma tela na outra",
+            "Clique no desenho, procure o comando de inserir link e escolha a tela que vai abrir."
+          ],
+          ["volta", "Joguem do começo ao fim", "Faltou alguma coisa? Mudem e joguem outra vez."]
         ]
       },
       {
         "t": "titulo",
-        "texto": "Se você não gosta de jogar, vire o juiz"
+        "texto": "Se você não leva jeito com isso"
       },
       {
         "t": "texto",
         "p": [
-          "Chame um irmão, uma prima ou a avó pra jogar. Sente do lado e vá perguntando sobre as decisões dele. “Por que você escondeu aí?” “E se ela achar de primeira, ganha o quê?”"
+          "Não precisa ligar nada. Ele desenha as três telas, você aponta pra uma toca, e ele mesmo troca a tela com a seta do teclado. Você fica só com as perguntas."
         ]
       },
       {
@@ -5839,41 +5878,41 @@
       },
       {
         "t": "tabela",
-        "cab": ["Idade", "O jogo que ele inventa", "O que você pode dizer"],
+        "cab": ["Idade", "O jogo que ele cria", "O que você pode perguntar"],
         "linhas": [
           [
             "Até 6 anos",
-            "Um bichinho escondido atrás de um desenho, no tablet",
-            "“Tô chegando perto ou tô ficando longe?”"
+            "Duas portas na tela e um bichinho atrás de uma delas",
+            "“O que aparece se eu abrir essa?”"
           ],
           [
             "7 a 10 anos",
-            "Um esconde-esconde com pistas, na tela",
-            "“Essa pista serve pra dois lugares!”"
+            "Três lugares, uma pista e uma surpresa pra quem erra",
+            "“Como a pessoa vai saber qual é a certa?”"
           ],
           [
             "11 anos ou mais",
-            "Uma fase no jogo preferido dele",
-            "“Monta uma que eu consiga passar?”"
+            "Uma história em que quem joga escolhe o caminho",
+            "“E se ela escolher a outra porta?”"
           ]
         ]
       },
       {
         "t": "guarda",
-        "texto": "Quando seu filho inventa um jogo, fazer junto é jogar de verdade.",
-        "sua": "Jogar e contar a sua dúvida.",
-        "dele": "Perceber o que faltou na regra.",
-        "sinal": "Deu certo quando ele fala “Peraí, vou mudar uma coisa” e te chama pra jogar de novo."
+        "texto": "Criar um jogo junto é cuidar do programa e deixar as decisões com o seu filho.",
+        "sua": "Perguntar o que acontece depois.",
+        "dele": "Inventar, decidir e testar.",
+        "sinal": "Deu certo quando ele fala “E se a pessoa fizer isso?” antes de você perguntar."
       }
     ],
     "fields": [],
-    "letra": 15.6
+    "letra": 14.8
   },
   {
     "id": "a9",
     "n": 9,
     "title": "O esconderijo do filhote",
-    "lead": "Abra um programa de desenho no tablet ou no computador e desenhe os quatro lugares. Um esconde o filhote, o outro tenta achar.",
+    "lead": "Um jogo pequeno pra vocês criarem hoje. Abra um programa de desenho no tablet ou no computador e desenhe os quatro lugares.",
     "blocos": [
       {
         "t": "quatro"
@@ -5884,7 +5923,7 @@
           [
             "dino",
             "Esconda",
-            "Ponha o filhote atrás de um dos lugares, sem ninguém ver, e invente uma pista."
+            "Um de vocês põe o filhote atrás de um dos lugares, sem ninguém ver, e inventa uma pista."
           ],
           [
             "busca",
@@ -5905,10 +5944,10 @@
     "letra": 18
   },
   {
-    "id": "c9-testar",
+    "id": "c9-porta",
     "n": 9,
-    "title": "Bati e nem vi no quê",
-    "lead": "O **segundo jeito** é dar uma pista e esperar. Serve praquela hora em que ele te chama pra testar e você só tem um minutinho.",
+    "title": "Ninguém conseguia ganhar",
+    "lead": "O **segundo jeito** é dar uma pista e esperar. Serve praquela hora em que o jogo dele não funciona e você não pode parar.",
     "blocos": [
       {
         "t": "quadrinhos",
@@ -5917,21 +5956,28 @@
           {
             "fundo": "casa",
             "bonecos": [["dede-chama", 8, 38]],
-            "falas": [["Dedé", "Pai, joga a fase que eu montei? É rapidinho!", "e"]],
-            "legenda": "O Júlio tá descendo com o lixo."
+            "falas": [["Dedé", "Pai, minha fase estragou! A porta não abre!", "e"]],
+            "objeto": ["aeroporta", 60, 38],
+            "legenda": "O Júlio tá de saída pra comprar pão."
           },
           {
             "fundo": "casa",
             "bonecos": [["dede-pensa", 1, 34], ["julio-fala", 48, 54]],
-            "falas": [["Júlio", "Bati, filho! E eu nem vi no quê!", "d"]],
-            "legenda": "E desceu."
+            "falas": [
+              [
+                "Júlio",
+                "Faz de conta que você nunca viu esse jogo. O que o piloto pega primeiro?",
+                "d"
+              ]
+            ],
+            "legenda": "E foi comprar o pão."
           },
           {
             "fundo": "casa",
             "bonecos": [["dede-surpreso", 8, 38]],
-            "falas": [
-              ["Dedé", "A nuvem tapou a montanha! Eu só passo porque sei que ela tá ali!", "e"]
-            ]
+            "falas": [["Dedé", "A chave tá lá dentro! Assim ninguém ia conseguir ganhar!", "e"]],
+            "objeto": ["aerodentro", 60, 38],
+            "legenda": "Ele refez o caminho do piloto."
           }
         ]
       },
@@ -5940,13 +5986,13 @@
         "lados": [
           {
             "selo": "Como tava",
-            "texto": "A nuvem escondia a montanha. Só quem montou sabia.",
-            "desenho": "fasenuvem"
+            "texto": "A chave ficou trancada do lado de dentro, junto com o avião.",
+            "desenho": "aerodentro"
           },
           {
             "selo": "O que ele mudou",
-            "texto": "Puxou a nuvem pro lado. Agora dá pra ver.",
-            "desenho": "fasecerta",
+            "texto": "Pôs a chave lá em cima. Agora precisa pular pra pegar.",
+            "desenho": "aerocerta",
             "bom": true
           }
         ]
@@ -5962,94 +6008,89 @@
           [
             null,
             "O Júlio",
-            "Jogou uma vez e contou o que aconteceu com ele. Não falou que a fase tava errada."
+            "Viu a chave e não contou. Fez uma pergunta que mostra por onde começar a procurar."
           ],
           [
             null,
             "O Dedé",
-            "Refez o caminho do pai, achou o motivo e mudou uma coisa só. Isso é **planejar e conferir**."
+            "Ficou bravo, respirou, refez o caminho e achou o motivo. Ainda largou a primeira ideia e inventou outra."
           ],
           [
             null,
             "A tela",
-            "Deixou passar pela mesma nuvem de novo, mudar com o dedo e testar na hora."
+            "Mostrou que a porta não abria e deixou puxar a chave com o dedo e testar na hora."
           ]
         ]
       },
       {
         "t": "dica",
-        "titulo": "Depois, o Júlio jogou de novo",
-        "texto": "“O que foi que você mudou?” “Só a nuvem! Continua difícil, mas agora dá pra ver!”",
+        "titulo": "Depois, o Júlio jogou",
+        "texto": "“E o que era que tinha de errado?” “A chave tava trancada lá dentro! Eu tive que fazer o caminho inteiro pra descobrir!”",
         "icone": "fala"
       }
     ],
     "fields": [],
-    "letra": 16.6
+    "letra": 15.4
   },
   {
     "id": "c9-pista-casa",
     "n": 9,
-    "title": "O que aconteceu com você é a melhor pista",
-    "lead": "Você joga uma vez, conta onde se perdeu e deixa com ele.",
+    "title": "A pista que ajuda a procurar",
+    "lead": "Todo jogo que alguém cria, uma hora, não funciona. Achar por que é um exercício e tanto. Escolha uma pergunta só e volte pro que você tava fazendo.",
     "blocos": [
       {
         "t": "tabela",
-        "cab": ["O que aconteceu com você", "A pista"],
+        "cab": ["O que ele fala", "A pista"],
         "linhas": [
-          ["Dava pra ir em dois lugares", "“Eu fiquei na dúvida aqui.”"],
-          ["Você perdeu", "“Eu perdi e não entendi por quê.”"],
-          ["Acabou logo", "“Eu achei rápido demais.”"],
-          ["Você não entendeu nada", "“Filho, eu não entendi o que eu faço primeiro.”"]
+          ["“Não funciona!”", "“Até onde tá funcionando?”"],
+          ["“Tava funcionando e parou.”", "“O que você mudou por último?”"],
+          [
+            "“Ninguém consegue ganhar.”",
+            "“Faz de conta que você nunca viu esse jogo. O que você faz primeiro?”"
+          ],
+          ["“Não sei o que deu errado.”", "“Me explica do começo?”"]
         ]
       },
       {
         "t": "dica",
-        "titulo": "Não entendeu? Essa já é a pista",
-        "texto": "Quem inventou sabe tudo de cabeça. Só descobre o que faltou explicar quando alguém fica perdido.",
+        "titulo": "Você não entende nada do jogo dele? Melhor ainda",
+        "texto": "Enquanto te explica do começo, ele vai conferindo. Muitas vezes, para no meio e fala “Ah, já sei!”",
         "icone": "busca"
       },
       {
         "t": "titulo",
-        "texto": "E se a Debinha tivesse dado outra pista?"
-      },
-      {
-        "t": "texto",
-        "p": [
-          "A primeira pista era “perto da água”. Ela consertou com “atrás de uma árvore”. “Do lado esquerdo” também resolvia?"
-        ]
+        "texto": "O que muda com uma pergunta?"
       },
       {
         "t": "comparar",
         "lados": [
           {
-            "selo": "Do lado esquerdo",
-            "texto": "Sobram os mesmos dois lugares. A pista repete o que já se sabia.",
-            "desenho": "lugaresagua"
+            "selo": "Dar a resposta",
+            "texto": "“Filho, a chave tá lá dentro.” A fase fica pronta em dois segundos. E ele aprende que, quando trava, é só chamar você."
           },
           {
-            "selo": "Atrás de uma árvore",
-            "texto": "A pedra sai. Sobra um lugar só.",
-            "desenho": "lugaresarvore",
+            "selo": "Mostrar como procurar",
+            "texto": "“O que o piloto pega primeiro?” Ele acha o motivo e leva esse jeito de procurar pro próximo jogo e pra lição de casa.",
             "bom": true
           }
         ]
       },
       {
         "t": "dica",
-        "titulo": "Uma mudança de cada vez",
-        "texto": "Quem troca duas pistas juntas não descobre qual delas resolveu.",
-        "icone": "volta"
+        "titulo": "E se ele quiser apagar tudo?",
+        "texto": "Ficar bravo faz parte. Um “não apaga ainda” já ajuda. Se ele tá travado faz tempo, “vai beber uma água e volta daqui a pouco”.",
+        "icone": "coracao"
       },
       {
         "t": "guarda",
-        "texto": "No jogo que seu filho inventou, a melhor pista é contar o que aconteceu com você.",
-        "sua": "Jogar uma vez e contar onde se perdeu.",
-        "dele": "Procurar o motivo e consertar.",
+        "texto": "Quando o jogo do seu filho não funciona, a melhor pista é a que ajuda ele a procurar.",
+        "sua": "Dar a pista e deixar o conserto com ele.",
+        "dele": "Refazer o caminho, achar o motivo e mudar.",
         "sinal": "Deu certo quando você vai abrir a boca e ele fala “Não conta! Eu quero descobrir sozinho.”"
       }
     ],
     "fields": [],
-    "letra": 13.8
+    "letra": 15.4
   },
   {
     "id": "c9-regra",
@@ -6187,7 +6228,7 @@
           [
             "passaro-escondido",
             "Ela completa a regra",
-            "Sumir, esperar e aparecer. Quanto tempo ele fica escondido? Quem escolhe é ela."
+            "Sumir, esperar e aparecer. Quanto tempo ele fica escondido? Ela escolheu pouco, pra pessoa não desistir."
           ],
           ["passaro-voltou", "Ele voltou!", "Agora é hora de chamar alguém pra jogar."]
         ]
@@ -6208,7 +6249,7 @@
       }
     ],
     "fields": [],
-    "letra": 16
+    "letra": 15.4
   },
   {
     "id": "c9-longe",
@@ -6245,19 +6286,81 @@
       {
         "t": "dica",
         "titulo": "Com um filho adolescente",
-        "texto": "Ele pode querer um jogo inteiro, com fases e placar. A sua parte continua a mesma. Jogar e contar o que você entendeu.",
+        "texto": "Ele pode querer um jogo inteiro, com fases e placar. A sua parte continua a mesma. Jogar, contar o que você entendeu e perguntar qual parte deu mais trabalho.",
         "icone": "jogar"
       },
       {
         "t": "guarda",
         "texto": "Uma boa aula ensina um pedacinho de cada vez e deixa a ideia com o seu filho.",
         "sua": "Escolher bem, acompanhar de longe e ser o primeiro a jogar.",
-        "dele": "Montar, testar e consertar.",
-        "sinal": "Deu certo quando o jogo não faz o que ele queria e ele vai atrás do motivo."
+        "dele": "Criar, testar e consertar.",
+        "sinal": "Deu certo quando ele acaba um jogo e já tá falando do próximo."
       }
     ],
     "fields": [],
     "letra": 18
+  },
+  {
+    "id": "c9-tudo",
+    "n": 9,
+    "title": "Tudo o que cabe num jogo",
+    "lead": "São as habilidades da página {pag:c2-visao}, agora numa atividade só. Olha onde cada uma apareceu e onde ela ajuda depois.",
+    "blocos": [
+      {
+        "t": "tabela",
+        "cab": ["A habilidade", "Na criação do jogo", "Onde isso ajuda"],
+        "linhas": [
+          [
+            "#tocatatu **Criatividade**",
+            "Inventou o coelho que pula e o tatu bravo.",
+            "Escrever uma história do jeito dele."
+          ],
+          [
+            "#tocasfila **Planejamento**",
+            "Pensou em que tela vem primeiro e o que abre depois.",
+            "Saber por onde começar um trabalho."
+          ],
+          [
+            "#tocacoelho **Memória de trabalho**",
+            "Montou uma tela lembrando pra onde a outra levava.",
+            "Fazer uma conta com várias etapas."
+          ],
+          [
+            "#tocas **Controle inibitório**",
+            "Segurou a vontade de mostrar e testou primeiro.",
+            "Reler a prova antes de entregar."
+          ],
+          [
+            "#aeroapaga **Regulação emocional**",
+            "Ficou bravo com a porta e não apagou tudo.",
+            "Continuar numa lição difícil."
+          ],
+          [
+            "#aeroporta **Raciocínio**",
+            "Refez o caminho até achar onde travava.",
+            "Descobrir em que parte a conta saiu errada."
+          ],
+          [
+            "#aeroalto **Flexibilidade**",
+            "Largou uma ideia que não funcionou e tentou outra.",
+            "Mudar de plano quando alguma coisa muda."
+          ]
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "E tem uma que só aparece quando alguém joga",
+        "texto": "Quem cria precisa pensar com a cabeça de quem vai jogar. “O que essa pessoa ainda não sabe?” É a mesma pergunta de quem escreve um texto pra outra pessoa entender.",
+        "icone": "busca"
+      },
+      {
+        "t": "helena",
+        "texto": "Assistir, jogar, conversar e pesquisar também ajudam, cada um do seu jeito. Mas criar um jogo junta tudo. Por isso, pra mim, é a melhor coisa que seu filho pode fazer numa tela.",
+        "pose": "helena-fala"
+      }
+    ],
+    "fields": [],
+    "letra": 17.2
   },
   {
     "id": "cap10",

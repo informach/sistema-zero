@@ -1,20 +1,20 @@
-# Aula 9. O que a criança descobre quando alguém joga?
+# Aula 9. Quando ele cria o próprio jogo
 
-Jogar na tela o jogo que o filho inventou, dar uma pista contando o que aconteceu com você e escolher uma aula que ensina a criar jogos.
+Criar um jogo na tela junto com o filho, dar uma pista quando o jogo não funciona e escolher uma aula que ensina a criar jogos.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#9)
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. Pai, acha o filhote! | Jogar de verdade o jogo que o filho inventou na tela e trocar de lugar com ele. |
-| 2. Bati e nem vi no quê | Jogar uma vez, contar o que aconteceu com você e deixar o filho achar o motivo e consertar o jogo. |
-| 3. O passarinho que sumiu | Escolher uma aula que ensina a fazer jogos, com a ferramenta do lado, acompanhar de longe e ser o primeiro a jogar. |
+| 1. Em qual toca ele entrou? | Criar um jogo do lado do filho. O adulto mexe no programa e pergunta, e o filho inventa e decide. |
+| 2. Ninguém conseguia ganhar | Dar uma pista quando o jogo do filho não funciona, sair e deixar ele refazer o caminho até achar o motivo. |
+| 3. O passarinho que sumiu | Escolher uma aula que ensina a criar jogos, com a ferramenta do lado, acompanhar de longe e ser o primeiro a jogar. |
 
 ### O esconderijo do filhote
 
-Escolha o esconderijo e duas pistas. Se quiser, faça uma previsão em segredo. Teste uma rodada e confira o que aconteceu.
+Agora quem cria o jogo é você. Escolha o esconderijo e duas pistas, teste uma rodada e conserte se precisar.
 
-Jogue do jeito que ele explicou. Só tem um minuto? Conte onde ficou na dúvida e deixe com ele. E, se uma aula ensinar seu filho a fazer um jogo, seja o primeiro a jogar.
+Com tempo, abra um programa de slides e pergunte que jogo ele quer criar. O que a pessoa vê primeiro? E se ela acertar? E se ela errar? Se o jogo dele travar e você não puder parar, deixe uma pista. Faz de conta que você nunca viu esse jogo. E, se uma aula ensinar seu filho a criar, seja o primeiro a jogar.
 
 [Experimentar a prática](index.html#9) · [Roteiro](transformando-o-vilao-em-aliado-aula-9.roteiro.md)
 

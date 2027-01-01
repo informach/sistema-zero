@@ -181,7 +181,7 @@ describe('Aula 10 do Vilão encerra a aprendizagem em família', () => {
       resolve(pasta, 'transformando-o-vilao-em-aliado-aula-9.elevenlabs.txt'),
       'utf8',
     )
-    expect(jogo).toContain('quatro lugares')
+    expect(jogo).toContain('Três tocas')
     expect(jogo).toContain('O esconderijo do filhote')
     expect(jogo).not.toContain('certificado')
     // Desde 31/12/2026 o plano é só ferramenta, na página do curso. A atividade da última aula é “Antes de ir”.

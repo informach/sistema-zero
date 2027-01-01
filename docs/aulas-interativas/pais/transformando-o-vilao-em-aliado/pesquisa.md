@@ -78,15 +78,19 @@ No capítulo [Situating Constructionism, 1991](https://web.eecs.umich.edu/~mjguz
 
 Dedé já sabia onde ficava a entrada. Quando a irmã apontou o outro portão, ele descobriu algo sobre o próprio desenho e moveu a seta. Dizer “eu entraria por aqui” dá ao autor uma informação para revisar. O capítulo apresenta uma perspectiva pedagógica. Não mede benefícios do tempo de tela, nem compara a eficácia de plataformas.
 
-### Aula 9. O que o adulto pode dizer quando testa um jogo?
+### Aula 9. O que a criança exercita quando cria o próprio jogo?
 
 A [meta-análise de Wu e colaboradores, 2026](https://doi.org/10.1016/j.edurev.2026.100854) reuniu 48 estudos experimentais e quase-experimentais na educação básica. Houve efeito médio positivo moderado sobre pensamento computacional. Entre os cinco fatores comparados, só o método de ensino teve diferenças estatisticamente significativas entre grupos. Isso não torna ferramentas equivalentes nem permite prever a nota escolar de uma criança.
 
 Duas revisões sobre blocos, [uma com 29 estudos independentes](https://eric.ed.gov/?id=EJ1468122) e [outra sobre resultados acadêmicos](https://doi.org/10.1080/02635143.2025.2593936), encontraram efeitos médios favoráveis nos contextos pesquisados. Na segunda, as diferenças por disciplina e etapa não foram significativas. As revisões podem incluir pesquisas em comum. Não somamos amostras nem alegamos vantagem especial em ciências.
 
-Na prática, o computador já está programado. O responsável escolhe o esconderijo, formula condições, prevê o resultado e verifica em que pista cada carta saiu. Por exemplo, pedir água e depois a fileira superior mantém exatamente as mesmas opções. Trocar a segunda pista por árvore resolve a ambiguidade. O pai pode ver uma regra em ação sem instalar nada. Isso ilustra raciocínio sobre condições, sem equivaler a ter feito um curso de programação.
+As histórias da aula seguem o processo de criar. Debinha inventa o jogo das três tocas num programa de slides e descobre, quando o pai joga, que faltou uma pista. Dedé monta uma fase de aeroporto que ninguém consegue ganhar e refaz o caminho do piloto até achar a chave trancada. Cada habilidade da aula 2 aparece ligada a um momento dessas histórias. São exemplos do que o responsável pode observar, e não uma medida de ganho.
 
-O exemplo do passarinho vem de uma atividade de criação. É uma ilustração do que o responsável pode observar. Se o pássaro volta tão depressa que parece não ter saído, quem joga pode contar isso e esperar o autor decidir o que alterar. A mesma ajuda cabe no jogo das quatro cartas da página 15. Nenhuma das fontes citadas avalia ou endossa um produto do Sistema Zero.
+**“Pra mim essa é a melhor atividade que uma criança pode fazer na tela.”** A frase é de Helena, decidida por ela em 01/01/2027, e vem da experiência dela e do que ela estuda e acompanha. Na fala, manter sempre o “pra mim”. Nenhuma das fontes desta página compara todas as atividades de tela nem conclui que criar jogos é a melhor delas. Por isso, a narração não diz que os estudos afirmam isso.
+
+Na atividade, o computador já está programado. O responsável cria a rodada: escolhe o esconderijo, formula as pistas, testa e verifica em que pista cada lugar saiu. Pode ver uma regra em ação sem instalar nada. Isso ilustra raciocínio sobre condições, sem equivaler a ter feito um curso de programação.
+
+O exemplo do passarinho vem de uma atividade de criação. É uma ilustração do que o responsável pode observar. Se o pássaro volta tão depressa que parece não ter saído, quem joga pode contar isso e esperar o autor decidir o que alterar. A mesma ajuda cabe no jogo das tocas e na fase do aeroporto. Nenhuma das fontes citadas avalia ou endossa um produto do Sistema Zero.
 
 ### Aula 10. Como escolher o que experimentar?
 
@@ -173,7 +177,7 @@ Registre a pergunta em palavras da criança. Uma foto pode mostrar o animal e de
 
 Uma [revisão sobre estratégias de aprendizagem por faixa etária](https://link.springer.com/article/10.1007/s10648-020-09571-9) mostra que desenhar para explicar um conceito estudado pode exigir bastante orientação de alunos menores. Não é uma avaliação de desenho livre ou de talento artístico. Por isso, no mapa da aula 8, o adulto pode fornecer a base com dois portões. A criança escolhe o que alterar e observa por onde outra pessoa entraria. Criatividade aparece quando decide uma função para a asa inventada. Planejamento aparece na ordem das fotos. O apoio deve retirar uma dificuldade acessória, como segurar o papel, e preservar a decisão que importa.
 
-A [revisão de Kafai e Burke sobre autoria de jogos](https://pmc.ncbi.nlm.nih.gov/articles/PMC4784508/) sintetiza 55 estudos, muitos voltados a programação e conteúdos escolares. Ela não classifica criar jogos como a forma mais eficiente de desenvolver qualquer criança. A aula 9 apresenta uma razão concreta para essa preferência pedagógica de Helena. Quem inventa pode ver outra pessoa cumprir a regra e ainda chegar a uma resposta inesperada. Fazer esse teste une planejar, lembrar pistas, esperar, conferir e rever a ideia. É possível fazê-lo com quatro cartas ou na prática incluída.
+A [revisão de Kafai e Burke sobre autoria de jogos](https://pmc.ncbi.nlm.nih.gov/articles/PMC4784508/) sintetiza 55 estudos, muitos voltados a programação e conteúdos escolares. Ela não classifica criar jogos como a forma mais eficiente de desenvolver qualquer criança. A aula 9 apresenta razões concretas para a preferência pedagógica de Helena. Quem cria precisa inventar, planejar o que abre depois, lembrar o que já montou, testar antes de mostrar, lidar com o que não funcionou, procurar o motivo e mudar de ideia. E só descobre o que faltou explicar quando outra pessoa joga. É possível começar com três telas num programa de slides.
 
 ## 6. O que ficou fora da narração e por quê
 

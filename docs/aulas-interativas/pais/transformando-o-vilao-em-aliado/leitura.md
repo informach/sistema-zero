@@ -2158,191 +2158,221 @@ E, já que o bichinho foi parar num jogo, na próxima aula a gente vai ver o que
 
 [Registrar minha resposta da aula 8](index.html#plano-8)
 
-## 9. O que a criança descobre quando alguém joga?
+## 9. Quando ele cria o próprio jogo
 
-Jogar na tela o jogo que o filho inventou, dar uma pista contando o que aconteceu com você e escolher uma aula que ensina a criar jogos.
+Criar um jogo na tela junto com o filho, dar uma pista quando o jogo não funciona e escolher uma aula que ensina a criar jogos.
 
 Esta aula tem três vídeos, um para cada parte.
 
-### Parte 1 de 3 · Vídeo 1 · Pai, acha o filhote!
+### Parte 1 de 3 · Vídeo 1 · Em qual toca ele entrou?
 
-Cerca de 4 min
+Cerca de 6 min
 
-#### A vez de inventar
+#### O primeiro jogo do André
 
 Quando o André, meu filho, era pequeno, gostava muito de jogar. Um dia, o Júlio e eu resolvemos ensinar ele a fazer os próprios jogos. O que eu mais lembro daquele primeiro jogo é a alegria dele de mostrar pra gente.
 
-#### Jogar e inventar o jogo
+#### A minha preferida
 
-Quem joga procura a resposta. Quem inventa o jogo precisa imaginar uma regra, explicar pra alguém, ver o que a pessoa entendeu e consertar. É quase tudo o que a gente viu até aqui, numa brincadeira só.
+E eu vou te falar uma coisa. Pela minha experiência, e por tudo o que eu estudo e acompanho, pra mim essa é a melhor atividade que uma criança pode fazer na tela. Criar o próprio jogo.
 
-E, na tela, isso acontece rapidinho. Ele inventa, você joga, ele muda uma coisa com o dedo e vocês jogam de novo.
+Sabe por quê? Porque, pra criar um jogo, ela usa de uma vez só todas aquelas habilidades que a gente conheceu na segunda aula. Hoje eu vou te mostrar cada uma delas acontecendo.
 
-O primeiro jeito é fazer junto. E aqui a sua parte é a mais gostosa. Um jogo só existe quando alguém joga, e esse alguém é você.
+Pensa comigo. Quem joga procura a resposta. Quem cria precisa inventar o que a pessoa vai procurar, qual é a regra e o que acontece quando ela erra. E tudo isso tem que funcionar na mão de outra pessoa.
 
-#### Quatro lugares pra procurar
+O primeiro jeito é fazer junto. E nem precisa de um programa especial. Dá pra criar um jogo de verdade num programa de fazer slides, daqueles de apresentação.
 
-A Debinha inventou um jogo no tablet. Ela desenhou quatro lugares com o dedo. Duas árvores e duas pedras. Uma árvore e uma pedra ficam perto da água. Aí ela puxou um filhote de dinossauro pra trás de um deles, e ele sumiu.
+#### A ideia da Debinha
 
-Debinha diz “Pai, acha o filhote pela pista! Não vale chutar!”
+Debinha diz “Pai, eu quero fazer um jogo de achar o coelho!”
 
-Júlio pergunta “Tá bom! E qual é a pista?”
+Júlio pergunta “Oba! Eu mexo no programa e você manda. O que a pessoa vê primeiro?”
 
-Debinha diz “Ele tá perto da água!”
+Debinha diz “Três tocas! E o coelho já entrou numa delas!”
 
-Com essa pista, dá pra saber com certeza onde ele tá?
+E não precisou programar nada. Nesse tipo de programa, dá pra escolher um desenho e mandar abrir outra tela quando alguém toca nele. A Debinha foi inventando, e o Júlio foi montando.
 
-#### Duas respostas servem
+Júlio pergunta “E se a pessoa tocar na toca certa?”
 
-Júlio diz “Eu posso ir na pedra ou na árvore. As duas tão perto da água.”
+Debinha diz “O coelho aparece dando um pulo!”
 
-Debinha diz “Ah, eu esqueci! Ele tá atrás de uma árvore!”
+Júlio pergunta “E se ela tocar na toca errada, o que acontece?”
 
-Júlio diz “Então só pode ser essa aqui!”
+E pra você, o que podia acontecer na toca errada?
 
-Debinha diz “Achou! Agora é sua vez de esconder!”
+#### Nessa parte eu não pensei
 
-#### Agora quem esconde é o pai
+Debinha diz “Ih... Nessa parte eu não pensei.”
 
-Júlio diz “Fecha o olho! Pronto, escondi. Ele tá atrás de uma pedra.”
+Debinha diz “Já sei! Aparece um tatu bravo! Essa toca é dele!”
 
-Debinha diz “Tem duas pedras, pai! Fala mais uma coisa!”
+Júlio pergunta “Então a gente precisa de mais uma tela. E como a pessoa sai de lá?”
 
-Júlio diz “É mesmo! Tá longe da água.”
+Debinha diz “Com uma seta! Ela volta e tenta outra vez!”
 
-Debinha diz “É essa! Achei!”
+Pronto. Agora o jogo tem a tela das tocas, a do coelho e a do tatu, com uma seta pra voltar.
+
+#### Espera, vamos testar primeiro
+
+Debinha diz “Acabou! Vou chamar o Dedé!”
+
+Júlio diz “Antes, vamos testar só nós dois? Eu jogo.”
+
+Júlio pergunta “Hum... As três são iguais. Eu vou ter que chutar?”
+
+Debinha diz “É mesmo! Precisa de uma pista!”
+
+Debinha diz “O coelho deixou pegadas! Passa aqui, passa aqui... e entra nessa!”
+
+Júlio diz “Então ele tá aqui. Achei!”
+
+Debinha diz “Agora sim! Dedé, vem jogar o meu jogo!”
 
 #### O que ela exercitou?
 
-Olha quanta coisa numa brincadeira de cinco minutos. Quando a Debinha procura, ela guarda a primeira pista enquanto usa a segunda. É a memória de trabalho de novo.
+Agora volta comigo e repara quanta coisa aconteceu. O coelho que pula e o tatu bravo saíram da cabeça dela. Olha a criatividade aí.
 
-E, quando ela esconde, precisa imaginar o que o pai vai entender. Foi vendo ele em dúvida entre dois lugares que ela descobriu o que tinha faltado. Na escola, é assim que se percebe que uma explicação ficou pela metade.
+Pra decidir que tela vinha depois de qual, ela precisou pensar no jogo inteiro. Isso é planejamento. E, enquanto inventava a tela do tatu, tinha que lembrar pra onde cada toca levava. É a memória de trabalho de novo.
 
-E a tela fez a parte dela. O filhote ficou escondido de verdade, atrás do desenho. E, pra virar um jogo novo, foi só arrastar uma pedra pra outro canto. Ninguém precisou desenhar tudo outra vez.
+E aquela hora em que ela queria sair correndo pra chamar o irmão? Ela segurou a vontade e testou primeiro. É o freio que a gente conheceu, o controle inibitório.
 
-#### Avisar ou jogar?
+E tem uma coisa que só quem cria precisa fazer. Quando o pai ficou sem saber onde tocar, ela pensou com a cabeça dele. “O que essa pessoa ainda não sabe?” É a mesma pergunta que ela vai fazer na escola, quando escrever um texto pra outra pessoa entender.
 
-O Júlio percebeu na hora que a pista tava incompleta. Se ele falasse “Filha, essa pista não serve”, resolvia. Só que a graça de inventar ia embora junto.
+E a tela fez a parte dela. A toca abriu outra tela de verdade. E, quando faltou a pista, foi só pôr as pegadas e jogar de novo.
 
-Ele jogou de verdade e contou a dúvida dele. “Eu posso ir na pedra ou na árvore.” Quem percebeu o problema foi ela.
+#### Perguntar ou inventar por ela?
 
-#### Como jogar o jogo que ele inventou?
+O Júlio podia ter falado logo “Faz uma tela com um tatu e uma seta pra voltar”. Ia ser bem mais rápido. Só que aí quem criava o jogo era ele.
 
-Na sua casa, joga do jeito que ele explicar, mesmo que a regra esteja esquisita. E, se ele nunca inventou um jogo, começa por esse. Abre no tablet ou no computador um programa de desenho ou daqueles de fazer slides. Desenhem quatro lugares e escondam um bichinho atrás de um deles.
+Ele cuidou do programa e deixou as decisões com ela. “E se a pessoa errar, o que acontece?” Foi com essa pergunta que ela descobriu, sozinha, que faltava uma tela.
 
-Se ficar em dúvida, conta a sua dúvida em voz alta e espera. Se ele quiser mudar a regra no meio, deixa. Muda e joga outra vez.
+#### Como criar um jogo junto?
 
-E troca de lugar com ele. Agora você esconde e ele procura. As crianças adoram quando o adulto também dá uma pista confusa.
+Na sua casa, abre um programa de slides no computador e pergunta que jogo ele quer fazer. Se ele não souber, parte do que ele ama. “O que a pessoa tem que achar?” Pode ser um dinossauro, um foguete, a bola do time dele.
 
-#### E se eu não gosto de jogar?
+Aí vai montando com três perguntas. “O que a pessoa vê primeiro?” “E se ela acertar?” “E se ela errar?” Cada resposta vira uma tela.
 
-E se você não gosta de jogar nem um pouquinho? Então vira o juiz. Chama o irmão, a prima ou a avó pra jogar, senta do lado e vai perguntando sobre as decisões dele. “Por que você escondeu aí?” “E se ela achar de primeira, ganha o quê?” Pra responder, ele também precisa pensar na regra.
+Pra ligar uma tela na outra, clica no desenho e procura o comando de inserir link. Ele deixa você escolher qual tela vai abrir.
+
+Depois, joguem do começo ao fim. Faltou alguma coisa? Muda e joga outra vez. E começa pequeno. Três telas já são um jogo.
+
+#### E se eu não levo jeito com isso?
+
+E se você não gosta de jogo ou não sabe ligar uma tela na outra? Então não liga. Ele desenha as três telas, você aponta pra uma toca, e ele mesmo troca a tela com a seta do teclado. Nesse jogo, o computador é ele. E você fica só com as perguntas.
 
 #### E com um filho adolescente?
 
-Com um filho mais velho, pede um desafio dentro do jogo que ele já ama. Muitos jogos deixam construir a própria fase. “Monta uma que eu consiga passar?” Aí ele vai ter que pensar no que você sabe e no que você ainda não sabe fazer.
+Um filho mais velho pode criar uma história em que quem joga escolhe o caminho. “Você entra na casa ou vai embora?” Cada escolha leva pra uma tela. E a sua pergunta continua a mesma. “E se a pessoa escolher a outra porta?”
 
-#### Jogar o jogo dele, em poucas palavras
+#### Criar um jogo junto, em poucas palavras
 
-Então, guarda assim. Quando seu filho inventa um jogo, fazer junto é jogar de verdade.
+Então, guarda assim. Criar um jogo junto é cuidar do programa e deixar as decisões com o seu filho.
 
-A sua parte é jogar e contar a sua dúvida. A parte dele é perceber o que faltou na regra. E a tela deixa mudar e jogar de novo na hora.
+A sua parte é perguntar o que acontece depois. A parte dele é inventar, decidir e testar. E a tela deixa jogar e mudar na hora.
 
-E sabe como você percebe que deu certo? Quando ele fala “Peraí, vou mudar uma coisa” e te chama pra jogar de novo.
+E sabe como você percebe que deu certo? Quando ele fala “E se a pessoa fizer isso?” antes de você perguntar.
 
-### Parte 2 de 3 · Vídeo 2 · Bati e nem vi no quê
+### Parte 2 de 3 · Vídeo 2 · Ninguém conseguia ganhar
 
-Cerca de 4 min
+Cerca de 5 min
 
-#### O que aconteceu com você é a pista
+#### Quando o jogo não funciona
 
-O segundo jeito é dar uma pista e esperar. Ele serve praquela hora em que seu filho fez um jogo na tela, te chama pra testar e você só tem um minutinho.
+Todo jogo que alguém cria, uma hora, não funciona. A porta não abre, o personagem não anda, ninguém consegue passar. E aí seu filho te chama bem na hora em que você não pode parar.
 
-E a melhor pista é o que aconteceu com você. Você joga uma vez, conta onde se perdeu e volta pro que tava fazendo. O motivo, ele descobre.
+O segundo jeito é dar uma pista e esperar. E essa hora em que dá tudo errado vale ouro. Achar por que um jogo não funciona é um exercício e tanto. Por isso, você não conserta. Você ajuda ele a procurar.
 
-#### Joga rapidinho, pai?
+#### A porta que não abre
 
-O Dedé tem um jogo de avião no tablet que deixa montar a própria fase. Ele puxou com o dedo uma montanha, as nuvens e a pista de pouso. Pronto, já dava pra jogar.
+O Dedé tem um jogo no tablet que deixa montar a própria fase. Ele montou uma no aeroporto. O piloto precisa pegar a chave, abrir a porta do hangar, que é a garagem do avião, e sair voando.
 
-Dedé diz “Pai, joga a fase que eu montei? É rapidinho!”
+Dedé diz “Pai, minha fase estragou! O piloto chega na porta e ela não abre!”
 
-O Júlio tá com o saco de lixo na mão, e o caminhão já entrou na rua. Ele joga uma vez. O avião entra numa nuvem e, lá dentro, bate numa montanha.
+O Júlio tá na porta de casa, de saída pra comprar pão. E o Dedé já tá com o dedo em cima do botão de apagar tudo.
 
-O que você diria, sem consertar o jogo por ele?
+Olha bem essa fase. Dá pra ganhar?
 
-#### Mas eu sempre passo aqui
+#### O que o piloto pega primeiro?
 
-Júlio diz “Bati, filho! E eu nem vi no quê!”
+Júlio pergunta “Não apaga ainda! Faz de conta que você nunca viu esse jogo. O que o piloto pega primeiro?”
 
-E desceu com o lixo.
+E foi comprar o pão.
 
-Dedé diz “Nem viu? Mas a montanha é enorme! E eu sempre passo aqui.”
+Dedé diz “Primeiro? A chave, ué! Todo mundo sabe!”
 
-Dedé diz “Deixa eu ir por onde ele foi...”
+Dedé diz “Ele sai daqui... anda, anda... e a porta tá trancada.”
 
-Dedé diz “Ah! A nuvem tapou a montanha! Eu só passo porque sei que ela tá ali!”
+Dedé diz “Então ele pega a chave, que tá... Ih! A chave tá lá dentro!”
 
-Dedé diz “Vou puxar essa nuvem pra cá!”
+Dedé diz “Assim ninguém ia conseguir ganhar! Nem eu!”
 
-#### De novo, pai!
+#### Onde a chave vai ficar?
 
-Dedé diz “Joga de novo, pai! Vê se agora você bate!”
+Dedé diz “Vou puxar ela pra cá, do lado do piloto.”
 
-Júlio pergunta “Opa, montanha! Desviei! O que foi que você mudou?”
+Dedé diz “Não... Aqui ficou fácil demais. Já sei! Vai ficar lá em cima!”
 
-Dedé diz “Só a nuvem! Continua difícil, mas agora dá pra ver!”
+Dedé diz “Pulou, pegou a chave, abriu a porta... Ganhei!”
 
-#### O que essa batida ensinou?
+#### Pai, joga a minha fase!
 
-O Júlio jogou uma vez e contou o que aconteceu com ele. Não falou que a fase tava errada nem mostrou onde mexer.
+Júlio pergunta “Pulei, peguei a chave... Voei! E o que era que tinha de errado?”
 
-O resto foi com o Dedé. Ele refez o caminho do pai, achou o motivo e mudou uma coisa só. É o que ele precisa fazer na escola quando a conta não bate. Voltar pelo caminho até achar onde foi.
+Dedé diz “A chave tava trancada lá dentro! Eu tive que fazer o caminho inteiro pra descobrir!”
 
-E a tela fez a parte dela. Ele passou pela mesma nuvem de novo, puxou com o dedo e testou na mesma hora. Num jogo que já vem pronto, ele só podia reclamar. Nesse, ele conserta.
+#### O que ele exercitou?
 
-#### Tira essa nuvem daí, filho
+Olha quanta coisa coube nesse conserto. O Dedé chegou bravo, querendo apagar tudo. Com uma frase do pai, respirou e voltou pro jogo. É a regulação emocional, aquela da segunda aula.
 
-Se o Júlio diz “Tira essa nuvem daí, filho”, o jogo fica pronto na hora, e o Dedé não aprende a procurar o que deu errado. E, se ele só diz “Que legal!” e sai, o Dedé nem fica sabendo que tem um problema.
+Aí ele fez o caminho do piloto, um passo de cada vez, até achar onde travava. Isso é raciocínio. É o que ele precisa fazer na escola quando a conta não bate. Voltar pelo caminho até achar onde foi.
 
-Contar o que aconteceu com você, com carinho, ajuda muito mais. Não é crítica. É só o que você viu quando jogou.
+E repara na flexibilidade. Ele gostava da chave do lado do avião e largou essa ideia. Tentou outra, viu que ficou fácil demais e mudou de novo.
+
+E a tela fez a parte dela. Mostrou que a porta não abria, deixou puxar a chave com o dedo e testar na mesma hora. E o resto da fase continuou lá, inteirinho.
+
+#### Filho, a chave tá lá dentro
+
+Se o Júlio diz “Filho, a chave tá lá dentro”, a fase fica pronta em dois segundos. E o Dedé aprende que, quando alguma coisa trava, é só chamar o pai.
+
+A pergunta dele fez outra coisa. Mostrou um jeito de procurar. E esse jeito serve pro próximo jogo, pra lição de casa e pra muita coisa que ainda vai travar.
 
 #### Como dar essa pista na sua casa?
 
-Se seu filho ainda não inventa jogo, procura com ele um que deixe montar a própria fase. Tem de corrida, de labirinto, de blocos.
+Se seu filho ainda não cria jogo, procura com ele um que deixe montar a própria fase. Tem de corrida, de labirinto, de blocos.
 
-Quando ele te chamar, joga uma vez, do jeito que ele explicou. Depois, conta só o que aconteceu com você. “Eu fiquei na dúvida aqui.” “Eu perdi e não entendi por quê.” “Eu achei rápido demais.” Escolhe uma e deixa com ele.
+Quando ele falar que não funciona, escolhe uma pista só e volta pro que você tava fazendo. “Faz de conta que você nunca viu esse jogo.” “Até onde tá funcionando?” “O que você mudou por último?”
 
-E, na próxima vez que jogar, repara no que mudou. “Ficou diferente! O que você fez?”
+Mais tarde, joga a fase e pergunta “O que era que tinha de errado?” Contar como achou também é um exercício.
 
-#### E se eu não entendi nada do jogo?
+#### E se eu não entendo nada do jogo dele?
 
-E se ele explica, explica, e você continua sem entender nada? Essa já é a sua pista. “Filho, eu não entendi o que eu faço primeiro.” Quem inventou sabe tudo de cabeça. Só descobre o que faltou explicar quando alguém fica perdido.
+E se você não entende nada do jogo dele? Nem precisa entender. “Filho, me explica do começo. O que a pessoa faz primeiro?” Enquanto explica, ele vai conferindo. Muitas vezes, para no meio e fala “Ah, já sei!”
 
 #### E com um filho mais velho?
 
-Se ele já faz jogo no computador, joga uma fase e fala “Eu caí três vezes no mesmo buraco. Era pra ser assim?” Às vezes era mesmo. Aí ele te explica por quê.
+Se ele já programa, sabe procurar o erro melhor do que você. A sua pista pode ser “Já testou um pedaço de cada vez?” E, se ele tá travado faz tempo, “Vai beber uma água e volta daqui a pouco”. Às vezes, a resposta aparece no caminho da cozinha.
 
 #### Dar uma pista no jogo dele, em poucas palavras
 
-Então, guarda assim. No jogo que seu filho inventou, a melhor pista é contar o que aconteceu com você.
+Então, guarda assim. Quando o jogo do seu filho não funciona, a melhor pista é a que ajuda ele a procurar.
 
-A sua parte é jogar uma vez e contar onde se perdeu. A parte dele é procurar o motivo e consertar. E a tela deixa testar na hora.
+A sua parte é dar a pista e deixar o conserto com ele. A parte dele é refazer o caminho, achar o motivo e mudar. E a tela deixa testar na hora.
 
 E sabe como você percebe que deu certo? Quando você vai abrir a boca e ele fala “Não conta! Eu quero descobrir sozinho.”
 
 ### Parte 3 de 3 · Vídeo 3 · O passarinho que sumiu
 
-Cerca de 4 min
+Cerca de 6 min
 
 #### Mas eu não sei programar
 
 E quando seu filho quer fazer um jogo de verdade, daqueles de computador? “Mas, Helena, eu não sei programar. Como é que eu vou ensinar isso?”
 
-Você não precisa ensinar. É pra isso que serve o terceiro jeito. Tem plataforma em que a aula fica de um lado da tela e o jogo do seu filho fica do outro. Ele aprende uma parte, já faz e já vê funcionando.
+Você não precisa ensinar. É pra isso que serve o terceiro jeito. Tem plataforma em que a aula fica de um lado da tela e a ferramenta de criar jogos fica do outro. Ele aprende uma parte, já faz e já vê funcionando.
 
 #### O que é programar?
 
-Programar é dizer pro computador o que fazer, na ordem certa. E ele não adivinha o que a gente quis dizer. Faz exatamente o que a gente mandou. Por isso é um treino tão bom. A criança precisa pensar direitinho no que quer.
+Programar é dizer pro computador o que fazer, na ordem certa. E ele não adivinha o que a gente quis dizer. Faz exatamente o que a gente mandou. Por isso a criança precisa pensar direitinho no que quer, e explicar sem pular nenhum pedaço.
 
 #### Cadê o passarinho?
 
@@ -2362,11 +2392,21 @@ Debinha diz “Ah! Tem que mandar ele voltar!”
 
 Ela coloca uma espera e depois manda o passarinho aparecer. Quanto tempo ele fica escondido, quem decide é ela.
 
+Debinha diz “Vou deixar pouco. Senão a pessoa desiste!”
+
 Debinha diz “Voltou! Pai, vem jogar!”
+
+#### O primeiro a jogar
+
+Júlio diz “Cadê ele? Sumiu... Achei!”
+
+Debinha diz “Agora ele vai voltar em outro lugar! Quero ver você achar!”
 
 #### Quem ajudou a Debinha?
 
-O Júlio só entrou na hora de jogar. Quem ensinou foi a aula. Já o plano, o teste e o conserto foram da Debinha. Ela viu que o passarinho não voltava e foi atrás do motivo.
+O Júlio só entrou na hora de jogar. Quem ensinou foi a aula. Já o plano, o teste e o conserto foram da Debinha. Ela pôs os comandos em ordem, viu que o passarinho não voltava e foi atrás do motivo.
+
+E repara que o jogo nem tinha acabado e ela já tava inventando a próxima parte. Um vídeo termina. Um jogo que é dela sempre tem mais uma ideia pra testar.
 
 E a tela fez a parte dela. Mostrou na hora o que aconteceu, sem bronca e sem nota. Ninguém precisou falar que tava errado.
 
@@ -2378,7 +2418,7 @@ Os três primeiros você já conhece. O quarto faz muita diferença aqui, porque
 
 #### E se ele travar e me chamar?
 
-E se ele travar bem no meio e vier te perguntar? Você continua sem precisar saber a resposta. Pergunta “O que você queria que acontecesse? E o que foi que aconteceu?” Muitas vezes, só de te contar, ele mesmo descobre o que faltou. Se não descobrir, voltem juntos naquele pedacinho da aula.
+E se ele travar bem no meio e vier te perguntar? Você continua sem precisar saber a resposta. Pergunta “O que você queria que acontecesse? E o que foi que aconteceu?” Muitas vezes, só de te contar, ele mesmo descobre. Se não descobrir, voltem juntos naquele pedacinho da aula.
 
 #### A primeira vez e as outras
 
@@ -2386,23 +2426,29 @@ Na primeira aula, faz com ele, pra ele entender como funciona. Se ele é pequeno
 
 #### Como acompanhar de longe?
 
-Daí em diante, você acompanha de longe. E tem uma hora em que ele vai fazer questão de você. É quando o jogo fica pronto.
+Daí em diante, você acompanha de longe. No fim do dia ou no fim de semana, pergunta como foi. “O que você criou hoje?” “Qual parte deu mais trabalho?” “O que mais vai ter nesse jogo?”
 
-No fim do dia ou no fim de semana, joga o que ele fez. “Ué, eu nem vi o passarinho sumir!” “Qual parte deu mais trabalho?” “O que mais vai ter nesse jogo?” Ele te explica tudinho, com um orgulho danado.
+E joga. Um jogo só fica completo quando alguém joga, e ele vai querer que seja você. Não entendeu a regra? Fala. Perdeu? Conta onde. Ele vai sair correndo pra mudar alguma coisa.
 
 #### Escolher uma aula de criar jogos, em poucas palavras
 
 Então, guarda assim. Uma boa aula ensina um pedacinho de cada vez e deixa a ideia com o seu filho.
 
-A sua parte é escolher bem, acompanhar de longe e ser o primeiro a jogar. A parte dele é montar, testar e consertar.
+A sua parte é escolher bem, acompanhar de longe e ser o primeiro a jogar. A parte dele é criar, testar e consertar.
 
-E sabe como você percebe que deu certo? Quando o jogo não faz o que ele queria e ele vai atrás do motivo.
+E sabe como você percebe que deu certo? Quando ele acaba um jogo e já tá falando do próximo.
 
-#### Os três jeitos num jogo inventado
+#### Os três jeitos de ajudar a criar um jogo
 
-Agora olha os três jeitos juntos. No jogo do filhote, o Júlio sentou e jogou. No jogo do avião, ele contou que bateu e desceu com o lixo. No do passarinho, quem ensinou foi a aula, e ele veio jogar no fim.
+Agora olha os três jeitos juntos. No jogo das tocas, o Júlio cuidou do programa e a Debinha inventou. Na fase do aeroporto, ele deixou uma pergunta e foi comprar pão. No passarinho, quem ensinou foi a aula, e ele veio jogar no fim.
 
-Nos três, quem inventou e quem consertou foi o filho. E a tela deixou ele testar na hora, quantas vezes quis.
+#### Tudo o que cabe num jogo
+
+E lembra que eu prometi te mostrar cada habilidade? A criatividade apareceu no coelho e no tatu bravo. O planejamento, na ordem das telas. A memória de trabalho, na hora de lembrar pra onde cada toca levava. E o controle inibitório, quando a Debinha testou antes de chamar o irmão.
+
+Com o Dedé, teve regulação emocional, porque ele ficou bravo e não apagou tudo. Teve raciocínio, no caminho refeito passo a passo. E teve flexibilidade, quando ele largou uma ideia e foi atrás de outra.
+
+Assistir, jogar, conversar e pesquisar também ajudam, cada um do seu jeito, e continuam valendo. Mas criar um jogo junta tudo. Por isso, pra mim, é a melhor coisa que seu filho pode fazer numa tela. E, se hoje ele só joga, já tem metade do caminho andado. Ele já sabe do que gosta num jogo.
 
 Agora você tem todas as peças. Na última aula, a gente vai juntar tudo num plano pra sua casa. Antes, faça a atividade “O esconderijo do filhote”.
 
@@ -2640,7 +2686,7 @@ Pra te ajudar nisso, tem o Plano Telas Aliadas. Ele abre na página do curso qua
 
 No domingo, para um minutinho e pensa em duas coisas. O que ele fez? O que eu mudo na próxima? Se você perguntou bem na hora do pouso e ele pediu silêncio, da próxima vez espera o vídeo terminar.
 
-É o mesmo caminho que o Dedé fez com a nuvem e a Debinha fez com o passarinho. Tentar, olhar, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.
+É o mesmo caminho que o Dedé fez com a chave e a Debinha fez com o passarinho. Tentar, olhar, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.
 
 E tem dia em que o plano espera. Ele chega triste, vocês sentam um pouco na varanda e ele te conta do recreio. Seu filho vem antes do plano.
 
