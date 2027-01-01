@@ -57,7 +57,11 @@ const ENVIOS_JUNTOS = 4
 const RETRATO_MAX_BYTES = 256 * 1024
 const CAPA_MAX_BYTES = 512 * 1024
 
-const NOMES_DOS_ESPACOS = { conta: 'Meu espaço', equipe: 'Equipe Sistema Zero' } as const
+const NOMES_DOS_ESPACOS = {
+  conta: 'Meu espaço',
+  equipe: 'Equipe Sistema Zero',
+  oficial: 'Projetos oficiais',
+} as const
 
 /** O que o servidor recusou, com a frase dele quando há uma. */
 export class ErroDaOficina extends Error {
@@ -318,8 +322,8 @@ export function criarHostHttp(opcoes: OpcoesDoHostHttp = {}): CenariosHost {
   const host: CenariosHost = {
     publicacoes: criarPublicacoesHttp({ pedir, subir }),
     async espacos() {
-      const lista = await pedir<Array<Omit<Espaco, 'nome'>>>('GET', 'espacos')
-      return lista.map((e) => ({ ...e, nome: NOMES_DOS_ESPACOS[e.tipo] }))
+      const lista = await pedir<Array<Omit<Espaco, 'nome'> & { nome?: string }>>('GET', 'espacos')
+      return lista.map((e) => ({ ...e, nome: e.nome ?? NOMES_DOS_ESPACOS[e.tipo] }))
     },
     async recursos() {
       const acesso = await pedir<{ aberto?: unknown; regioes?: unknown }>('GET', 'acesso')

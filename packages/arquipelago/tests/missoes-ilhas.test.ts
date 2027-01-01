@@ -7,6 +7,7 @@ import { catalogo, nomeLocal, selecionar } from '../src/aventura/missoes/catalog
 import { piers, testeDeAtracacao } from '../src/aventura/missoes/correspondencia/locais'
 import { atende, explicacao } from '../src/aventura/missoes/paineis'
 import { estradas } from '../src/aventura/missoes/rota'
+import { atlas } from '../src/aventura/patio/atlas'
 import { trilha } from '../src/aventura/patio/terreno'
 import { restaurarProgresso } from '../src/aventura/sessao/progresso'
 import { abrirSinais, lugares } from '../src/aventura/sinais'
@@ -218,4 +219,19 @@ test('a aproximação do barco demonstrativo fica fora da área pilotável e da 
     }
   }
   for (const p of piers) expect(navegavel(p.x, p.z - 4.1, 0, () => -3)).toBeFalse()
+})
+
+test('referência do Molda • áreas e destinos dos objetivos nas sete faixas', () => {
+  const faixas = Object.keys(propostas) as Faixa[]
+  expect(faixas).toHaveLength(7)
+  expect(atlas.locais.flat()).toHaveLength(33)
+  const mapa = Object.fromEntries(
+    faixas.map((faixa) => {
+      const { dados } = criar(faixa)
+      const lista = catalogo(dados)
+      expect(new Set(lista.map((o) => o.id)).size).toBe(53)
+      return [faixa, lista.map((o) => [o.id, o.ilha, o.ponto, o.acao ?? null])]
+    }),
+  )
+  expect({ areas: atlas.locais, mapa }).toMatchSnapshot()
 })

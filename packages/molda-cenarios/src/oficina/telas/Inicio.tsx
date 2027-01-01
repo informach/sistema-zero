@@ -342,11 +342,7 @@ export function Inicio({
             aoAbrirBiblioteca(biblioteca.id)
           }}
         >
-          <SeletorDeLicenca
-            valor={licenca}
-            aoMudar={setLicenca}
-            equipe={espaco.tipo === 'equipe'}
-          />
+          <SeletorDeLicenca valor={licenca} aoMudar={setLicenca} equipe={espaco.tipo !== 'conta'} />
           <label className="mcn-campo">
             Descrição
             <textarea

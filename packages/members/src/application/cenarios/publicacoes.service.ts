@@ -19,8 +19,8 @@ import {
 import { z } from 'zod'
 import {
   type Ator,
+  administraCenarios,
   chaveDoBlob,
-  equipeNaPropriaConta,
   LIMITES_DOS_CENARIOS,
   podeNoEspaco,
 } from '../../domain/cenarios/cenarios'
@@ -96,12 +96,10 @@ export class PublicacoesDeCenariosService {
     private readonly novoId: () => string = randomUUID,
   ) {}
 
-  private exigirEquipe(identidade: Ator): Ator {
+  private exigirAdministrador(identidade: Ator): Ator {
     const ator = { ...identidade }
-    if (!equipeNaPropriaConta(ator) || !this.cenarios.modoAdmite(ator))
-      throw new CenariosFechadosError(
-        'Somente a equipe, na própria conta e fora de suporte, pode publicar no Arquipélago',
-      )
+    if (!administraCenarios(ator) || !this.cenarios.modoAdmite(ator))
+      throw new CenariosFechadosError('Operação indisponível')
     return ator
   }
 
@@ -112,17 +110,14 @@ export class PublicacoesDeCenariosService {
       pedido.fonte.revisao,
     )
     const espaco = await this.autoria.espaco(preparo.espacoId)
-    if (espaco?.tipo !== 'equipe')
-      throw new CenarioInvalidoError([
-        'O mundo compartilhado deve ser publicado a partir do espaço da equipe',
-      ])
+    if (espaco?.tipo !== 'oficial') throw new CenarioInvalidoError(['Use o espaço oficial'])
     if (preparo.digest !== pedido.fonte.digest)
       throw new CenarioInvalidoError(['A fonte publicada não corresponde ao documento salvo'])
     return { preparo, espaco }
   }
 
   async preparar(identidade: Ator, entrada: unknown) {
-    const ator = this.exigirEquipe(identidade),
+    const ator = this.exigirAdministrador(identidade),
       pedido = lerPedido(entrada)
     const digest = await digestDoPedidoDePublicacao(pedido),
       repetida = await this.repo.operacao(pedido.operacaoId)
@@ -143,7 +138,7 @@ export class PublicacoesDeCenariosService {
   }
 
   async lerPerfilDaOficina(ator: Ator, entrada: unknown) {
-    this.exigirEquipe(ator)
+    this.exigirAdministrador(ator)
     return this.perfilDoJogo(entrada)
   }
 
@@ -155,7 +150,7 @@ export class PublicacoesDeCenariosService {
 
   /** As versões guardadas da ilha, a atual primeiro. Mesma autorização de quem publica. */
   async listarVersoes(identidade: Ator, entrada: unknown): Promise<VersoesPublicadas> {
-    this.exigirEquipe(identidade)
+    this.exigirAdministrador(identidade)
     const perfil = lerPerfil(entrada)
     const versoes = await this.repo.listarVersoes(perfil, LIMITE_DE_VERSOES_LISTADAS)
     return VersoesPublicadasSchema.parse({
@@ -178,7 +173,7 @@ export class PublicacoesDeCenariosService {
    * uma publicação. Os arquivos já estão no espaço; a transação confere que nenhum saiu.
    */
   async voltarParaVersao(identidade: Ator, entrada: unknown): Promise<PublicacaoGravada> {
-    const ator = this.exigirEquipe(identidade),
+    const ator = this.exigirAdministrador(identidade),
       pedido = lerPedidoDeVolta(entrada)
     const digestDaOperacao = await digestDoPedidoDeVolta(pedido)
     const repetida = await this.repo.operacao(pedido.operacaoId)
@@ -194,10 +189,8 @@ export class PublicacoesDeCenariosService {
     if (!alvo || alvo.perfil.tipo !== pedido.perfil.tipo || alvo.perfil.ilha !== pedido.perfil.ilha)
       throw new CenarioNaoEncontradoError('A versão')
     const espaco = await this.autoria.espaco(alvo.espacoId)
-    if (espaco?.tipo !== 'equipe' || !podeNoEspaco(espaco, ator))
-      throw new CenarioInvalidoError([
-        'O mundo compartilhado deve ser publicado a partir do espaço da equipe',
-      ])
+    if (espaco?.tipo !== 'oficial' || !podeNoEspaco(espaco, ator))
+      throw new CenarioInvalidoError(['Use o espaço oficial'])
     const atual = await this.repo.atual(pedido.perfil)
     if ((atual?.versao ?? 0) !== pedido.versaoEsperada)
       throw new PublicacaoDeCenarioConflitanteError()
@@ -293,7 +286,7 @@ export class PublicacoesDeCenariosService {
   }
 
   async reservarManifesto(identidade: Ator, entrada: unknown) {
-    const ator = this.exigirEquipe(identidade),
+    const ator = this.exigirAdministrador(identidade),
       pedido = lerPedido(entrada)
     const { espaco } = await this.autorizar(ator, pedido)
     const atual = await this.repo.atual(pedido.perfil)
@@ -308,7 +301,7 @@ export class PublicacoesDeCenariosService {
   /** Chamada interna: o BFF leu o manifesto no bucket, conferiu o hash e escolheu estes recursos
    * do inventário dele; aqui só entra metadado de recurso compilado, nunca o manifesto. */
   async reservarRecursosDoManifesto(identidade: Ator, entrada: unknown, recursos: unknown) {
-    const ator = this.exigirEquipe(identidade),
+    const ator = this.exigirAdministrador(identidade),
       pedido = lerPedido(entrada)
     const lidos = RecursosAReservarSchema.safeParse(recursos)
     if (!lidos.success)
@@ -328,7 +321,7 @@ export class PublicacoesDeCenariosService {
     resumoRecebido: unknown,
     arquivos: readonly ArquivoPublicadoConferido[],
   ): Promise<PublicacaoGravada> {
-    const ator = this.exigirEquipe(identidade)
+    const ator = this.exigirAdministrador(identidade)
     const conferidos = arquivos.map((a) => ({ ...a }))
     const pedido = lerPedido(entrada)
     const resumo = resumoDe(pedido, structuredClone(resumoRecebido))

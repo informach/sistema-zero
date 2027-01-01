@@ -156,8 +156,8 @@ function pacote(fonte: { cenario: string; revisao: number; digest: string }, hor
 }
 const perfil = { tipo: 'arquipelago-v2', ilha: 'bosque' } as const
 async function duasVersoes() {
-  const host = criarHostEmMemoria({ equipe: true })
-  const mundo = await host.criarMundo('equipe', 'Faísca'),
+  const host = criarHostEmMemoria({ equipe: true, administrador: true })
+  const mundo = await host.criarMundo('oficial', 'Faísca'),
     c = await host.criarCenario(mundo.id, 'Praça')
   const preparo = await host.prepararExportacao(c.id, 0),
     fonte = { ...preparo.fonte, digest: preparo.digest }

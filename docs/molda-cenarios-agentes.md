@@ -78,11 +78,11 @@ de cada destino) e `capturar_cenario` (foto).
 | Tipo | Quando |
 |---|---|
 | `flutuando` | Um canto da base fica mais de 15 cm acima do chão. Só para quem pisa no relevo: apoio em outro objeto, na água ou absoluto fica de fora. |
-| `enterrado` | Mais de 30% da altura abaixo do chão, no centro da base. Com `arquipelago.enterrada`, o limite passa a ser a parte marcada mais 10%. |
-| `solido-no-caminho` | Objeto com colisão invade a faixa de uma trilha, praça, estrada ou ponte, entre 10 cm e 2 m acima do piso. Cerca e muro não contam; peças com `arquipelago.fisica` `ponte`, `escada` ou `solo` também não (fazem parte do piso). O tronco (`tronco`) conta pelo cilindro do jogo, não pela copa. |
+| `enterrado` | Mais de 30% da altura abaixo do chão, no centro da base. Com profundidade de fundação definida, o limite passa a ser a parte marcada mais 10%. |
+| `solido-no-caminho` | Objeto com colisão invade a faixa de uma trilha, praça, estrada ou ponte, entre 10 cm e 2 m acima do piso. Cerca e muro não contam; peças de piso do tipo `ponte`, `escada` ou `solo` também não (fazem parte do piso). O tronco (`tronco`) conta pelo cilindro do jogo, não pela copa. |
 | `quase-no-mesmo-plano` | Peça com menos de 6 cm de altura cujo topo fica a até 2 cm do chão, do piso de um caminho ou da água: pode piscar. |
-| `ator-repetido`, `ator-invalido`, `placa-incompleta`, `fisica-invalida`, `raio-do-tronco-invalido`, `enterrada-invalida`, `fundacao-invalida` | Campos `arquipelago.*` que o jogo recusaria ao abrir o cenário (o campo vai em `campo`). |
-| `transformacao-do-papel` | A Íris, o tronco ou a fundação inclinados, ou com escala que o jogo não aceita. |
+| `ator-repetido`, `ator-invalido`, `placa-incompleta`, `fisica-invalida`, `raio-do-tronco-invalido`, `enterrada-invalida`, `fundacao-invalida` | Campos do destino que o jogo recusaria ao abrir o cenário (o campo vai em `campo`). |
+| `transformacao-do-papel` | O personagem, o tronco ou a fundação inclinados, ou com escala que o jogo não aceita. |
 
 A resposta traz `total`, `mostrados` e `grupos` (`tipo`, `quantidade` e até 50 exemplos no
 total, repartidos entre os tipos). A faixa dos caminhos é medida em trechos retos da curva já
@@ -115,24 +115,6 @@ biblioteca e a leitura do cenário continuam pelo token do agente.
   leve. `saida` é o arquivo ou a pasta onde gravar (sem ela, a pasta atual); um arquivo que já
   existe não é sobrescrito (o novo ganha " (2)"). Volta o caminho gravado, as medidas e os
   avisos. Com `revisaoEsperada` vencida, nada é exportado.
-
-### Jogar no `/macro` o que foi publicado
-
-O jogo integrado ainda não lê cenários publicados: o mundo V2 e as publicações só existem no
-`/macro`, o playground local do Arquipélago. Para andar com o personagem de verdade (Rapier) no
-que está no ar numa ilha:
-
-```
-MOLDA_CENARIOS_APP=... MOLDA_CENARIOS_GATEWAY=... MOLDA_CENARIOS_EMAIL=... MOLDA_CENARIOS_SENHA=... \
-  bun packages/molda-cenarios-agente/scripts/levar-publicacao-ao-macro.ts sua-ilha
-cd packages/arquipelago && CENARIOS_PUBLICADOS_QA_DIR=<pasta que o script mostrou> bun run dev
-```
-
-e abrir `http://127.0.0.1:4520/macro`. O script lê pelas mesmas rotas do jogo (perfil da ilha,
-manifesto e arquivos em lote), confere o hash de cada arquivo e grava em
-`output/cenarios-reforma/macro-staging` (ou na pasta passada depois da ilha). Rodar de novo só
-baixa o que mudou; o perfil só é gravado no fim, com tudo no lugar. Publicar continua pela tela da
-oficina.
 
 ## Receitas
 

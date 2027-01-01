@@ -70,7 +70,7 @@ export class PublicacoesEmMemoria implements CenariosPublicacoesRepository {
       const cenario = await this.autoria.cenario(dados.pedido.fonte.cenario)
       const mundo = cenario && (await this.autoria.mundo(cenario.mundoId))
       const espaco = mundo && (await this.autoria.espaco(mundo.espacoId))
-      if (!cenario || mundo?.espacoId !== dados.espacoId || espaco?.tipo !== 'equipe')
+      if (!cenario || mundo?.espacoId !== dados.espacoId || espaco?.tipo !== 'oficial')
         throw new CenarioNaoEncontradoError('O cenário')
       if (cenario.revisao !== dados.pedido.fonte.revisao)
         throw new CenarioDesatualizadoError(cenario.revisao)
@@ -122,7 +122,7 @@ export class PublicacoesEmMemoria implements CenariosPublicacoesRepository {
         alvo.perfil.ilha !== perfil.ilha
       )
         throw new CenarioNaoEncontradoError('A versão')
-      if ((await this.autoria.espaco(alvo.espacoId))?.tipo !== 'equipe')
+      if ((await this.autoria.espaco(alvo.espacoId))?.tipo !== 'oficial')
         throw new CenarioInvalidoError([
           'O mundo compartilhado deve ser publicado a partir do espaço da equipe',
         ])
