@@ -40,7 +40,7 @@
 .pl-full-tab {
   display: none;
 }
-.pl-tabs button {
+.plan .pl-tabs button {
   display: block;
 }
 .pl-tab-label {
@@ -960,11 +960,12 @@
     top: auto;
   }
   .pl-today-top .pl-scene.corrido .pl-adult {
-    width: 100%;
+    width: 96%;
     left: 0;
     top: 7%;
   }
   .pl-today-top .pl-scene.tempo .pl-item {
+    display: block;
     left: 50%;
     right: auto;
     bottom: 2px;

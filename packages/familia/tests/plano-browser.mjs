@@ -21,12 +21,6 @@ await runFamiliaComponentBrowser(
     artifacts: `plano-${browser}`,
     sessionId: '66666666-aaaa-4666-8666-666666666666',
     async api(request, url, send) {
-      if (
-        url.pathname.endsWith('/parte') &&
-        url.searchParams.has('aula') &&
-        url.searchParams.has('video')
-      )
-        return send('video-' + url.searchParams.get('video'))
       if (url.pathname.endsWith('/tools')) {
         if (request.method === 'GET') return send(state)
         let raw = ''
@@ -43,6 +37,12 @@ await runFamiliaComponentBrowser(
     },
   },
   async ({ page, origin, artifacts }) => {
+    await page.route(/\/ferramentas\/plano-telas-aliadas\/parte\?/, (route) => {
+      const values = new URL(route.request().url()).searchParams
+      assert.match(values.get('aula') ?? '', /^aula-[4-8]$/)
+      assert.ok(values.get('nome'))
+      return route.fulfill({ json: 'video-' + values.get('video') })
+    })
     page.on('pageerror', (error) => console.error(error.stack))
     const wide = [360, 768, 1440]
     const sizes = process.env.PLAN_MATRIX ? [320, 360, 390, 768, 1024, 1440] : wide
@@ -106,6 +106,10 @@ await runFamiliaComponentBrowser(
           })),
         )
         await page.evaluate(() => window.scrollTo(0, 0))
+        if (screen === 'jogos') {
+          assert.equal(await page.locator('.pl-games button').count(), 3)
+          assert.equal(await page.locator('.pl-alone [aria-pressed="true"]').count(), 1)
+        }
         if (width === 360 && ['tempo', 'corrido', 'parar'].includes(screen)) {
           const box = await page.locator('[data-first]').first().boundingBox()
           const usable = await page.evaluate(() => {

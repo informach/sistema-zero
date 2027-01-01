@@ -133,3 +133,37 @@ test('uma nova sugestão não aceita trocar a data, a chave da frase ou o conte�
     ).toBe(false)
   }
 })
+test('os jogos disponíveis são do filho e cada escolha traz a habilidade e o treino do jogo', () => {
+  const withGames: Child = {
+    ...child,
+    games: (['lista', 'caminho'] as const).map((game, i) => ({
+      id: crypto.randomUUID(),
+      at: today + 'T10:00:00Z',
+      game: { version: 1, game, topic: 0, age: 9, answer: 0, seed: i + 1 },
+    })),
+  }
+  const start = runPlan(
+    initialPlan(withGames),
+    planCommandSchema.parse({ ...preview, days: [{ weekday: 5, kind: 'parar' }] }),
+    withGames,
+    today,
+    2,
+  )
+  const pick = (gameId: string | null) =>
+    runPlan(
+      start,
+      { ...edit, operation: 'change', date: today, change: { gameId } },
+      withGames,
+      today,
+      2,
+    ).days[0]
+  expect(start.activities).toHaveLength(2)
+  const first = pick(start.activities[0]?.id ?? null)
+  const second = pick(start.activities[1]?.id ?? null)
+  expect(first?.skill).toBe('memoria')
+  expect(second?.skill).toBe('planejar')
+  expect(first?.exercise).toBeTruthy()
+  expect(second?.exercise).not.toBe(first?.exercise)
+  expect(pick(null)?.gameId).toBeUndefined()
+  expect(() => pick(crypto.randomUUID())).toThrow()
+})

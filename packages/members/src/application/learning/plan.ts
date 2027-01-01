@@ -201,7 +201,7 @@ export function runPlan(
           use,
           kind,
           when: cmd.operation === 'phrase' ? cmd.when : when,
-          ...change,
+          ...('gameId' in change ? {} : change),
         }
         if (!settings.topics.includes(choice.topic)) invalid()
         const history = [...(prefs.used ?? [])]
