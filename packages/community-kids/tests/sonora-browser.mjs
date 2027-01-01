@@ -458,6 +458,39 @@ async function duplicarDoZero({ novaPagina, origin }) {
   await page.close()
 }
 
+async function conferirMidi({ novaPagina, origin }) {
+  const page = await novaPagina()
+  page.setDefaultTimeout(10000)
+  for (const [faixa, cena] of [
+    ['visionario', 'mesa'],
+    ['realizador', 'aula'],
+    ['realizador', 'mesa'],
+  ]) {
+    await page.goto(`${origin}/?faixa=${faixa}&cena=${cena}`)
+    await page.locator('.sonora-piano').waitFor()
+    if (faixa !== 'realizador' || cena === 'aula')
+      assert.equal(await botao(page, 'MIDI').count(), 0)
+  }
+  await daBarra('MIDI')(page)
+  await page.getByRole('button', { name: /Experimentar com um exemplo/ }).click()
+  await page.getByLabel('Destino de Ritmo').selectOption('-1')
+  await page.getByText(/20 notas ·/).waitFor()
+  await botao(page, 'Ouvir prévia').click()
+  await botao(page, 'Importar música').click()
+  await page.locator('.son-midi').waitFor({ state: 'detached' })
+  await daBarra('Baixar')(page)
+  await botao(page, 'Baixar música em MIDI').click()
+  const download = page.waitForEvent('download')
+  await botao(page, 'Baixar MIDI').click()
+  const file = await download
+  assert.match(file.suggestedFilename(), /\.mid$/)
+  await aba('Importar')(page)
+  await page.locator('.son-midi input[type=file]').setInputFiles(await file.path())
+  await page.getByText(/20 notas ·/).waitFor()
+  await botao(page, 'Cancelar').click()
+  await page.close()
+}
+
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/sonora-browser.tsx',
@@ -468,6 +501,7 @@ await runKidsComponentBrowser(
   },
   async (navegador) => {
     if (!so && !soFaixa) {
+      await conferirMidi(navegador)
       await conferirEfeitos(navegador)
       await guardarNaoPerde(navegador)
       await editarPistas(navegador)

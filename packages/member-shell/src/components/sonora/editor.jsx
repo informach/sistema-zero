@@ -282,8 +282,9 @@ export function Editor({
             musicas: db.lista.map((m) => naFaixa(m, faixa)).filter((m) => m.band === faixa),
             efeito,
             abrirMusica: (obj, uid) => {
-              if (falhaLocal.current && !tentar()) return
+              if (falhaLocal.current && !tentar()) return false
               entrar(trocarMusica(db, obj), null, uid)
+              return true
             },
             ajuda,
             estado,
