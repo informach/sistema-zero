@@ -14752,7 +14752,7 @@
       "clipe": "video-a9-instrucoes",
       "aula": 9,
       "titulo": "O passarinho que sumiu",
-      "duracaoEstimadaS": 362,
+      "duracaoEstimadaS": 367,
       "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["computador"],
@@ -15216,6 +15216,18 @@
           "detalhe": "A conversa e a pesquisa entram no jogo, uma por vez, no tempo da fala."
         },
         {
+          "ancora": "Aí desenha o coelho dele na tela, do jeito que imaginou.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Aí desenha o coelho dele na tela, do jeito que imaginou.",
+          "alvo": "computador",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O coelho desenhado e a nota musical aparecem num canto e entram no jogo."
+        },
+        {
           "ancora": "E joga o próprio jogo um monte de vezes, pra ver se funciona.",
           "alvo": "helena",
           "pose": "apresentar",
@@ -15353,7 +15365,7 @@
         }
       ],
       "origem": "docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/transformando-o-vilao-em-aliado-aula-9.roteiro.md",
-      "hashFala": "0c19832770f37c451ae0f5cb27666579c1c6e81bb1c939264cb5a15d6cbd5874",
+      "hashFala": "e13d97ab2d097dd33c07de058e5174461f4a8363292f3da480d9ec624e1d02a4",
       "locutor": "helena",
       "direcao": "Terminar com o jogo das tocas na tela e um calendário."
     },

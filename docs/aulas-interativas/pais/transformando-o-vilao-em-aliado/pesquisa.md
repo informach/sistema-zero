@@ -88,7 +88,7 @@ As histórias da aula seguem o processo de criar. Debinha inventa o jogo das tr�
 
 **“Pra mim essa é a melhor atividade que uma criança pode fazer na tela.”** A frase é de Helena, decidida por ela em 01/01/2027, e vem da experiência dela e do que ela estuda e acompanha. Na fala, manter sempre o “pra mim”. Nenhuma das fontes desta página compara todas as atividades de tela nem conclui que criar jogos é a melhor delas. Por isso, a narração não diz que os estudos afirmam isso.
 
-O fim da aula não compara criar com assistir, jogar, conversar e pesquisar, também por decisão de Helena em 01/01/2027. Mostra que a criança usa os quatro na hora de criar um jogo. A inspiração pode vir de qualquer coisa que ela assiste, e não só de outro jogo.
+O fim da aula não compara criar com assistir, jogar, conversar e pesquisar, também por decisão de Helena em 01/01/2027. Mostra que a criança usa os quatro na hora de criar um jogo, e que também pode desenhar os personagens e fazer a música, como na aula 8. A inspiração pode vir de qualquer coisa que ela assiste, e não só de outro jogo.
 
 Na atividade, o computador já está programado. O responsável cria a rodada: escolhe o esconderijo, formula as pistas, testa e verifica em que pista cada lugar saiu. Pode ver uma regra em ação sem instalar nada. Isso ilustra raciocínio sobre condições, sem equivaler a ter feito um curso de programação.
 

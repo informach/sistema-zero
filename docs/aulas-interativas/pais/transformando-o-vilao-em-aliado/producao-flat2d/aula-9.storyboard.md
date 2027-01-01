@@ -178,7 +178,7 @@ Dar uma pista quando o jogo do filho não funciona, sair e deixar ele refazer o 
 
 ## video-a9-instrucoes · O passarinho que sumiu
 
-Escolher uma aula que ensina a criar jogos, com a ferramenta do lado, acompanhar de longe e ser o primeiro a jogar. Cerca de 362 s com as pausas. Cenário `sala`. Grupo de objetos `computador`. Elenco helena, julio, dede-inventor, debinha-crianca.
+Escolher uma aula que ensina a criar jogos, com a ferramenta do lado, acompanhar de longe e ser o primeiro a jogar. Cerca de 367 s com as pausas. Cenário `sala`. Grupo de objetos `computador`. Elenco helena, julio, dede-inventor, debinha-crianca.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
@@ -215,9 +215,10 @@ Escolher uma aula que ensina a criar jogos, com a ferramenta do lado, acompanhar
 | 31 | “E sabe o que eu acho mais bonito?” | medio-da-professora | Só o jogo das tocas, no meio da tela. Em volta, lugar vazio. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 | 32 | “O que ele assiste vira inspiração.” | medio-da-professora | O vídeo do tatu aparece num canto e entra no jogo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 | 33 | “Ele conversa com você ou com um amigo pra decidir uma regra.” | medio-da-professora | A conversa e a pesquisa entram no jogo, uma por vez, no tempo da fala. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
-| 34 | “E joga o próprio jogo um monte de vezes, pra ver se funciona.” | medio-da-professora | O botão de jogar entra por último, e o coelho aparece na toca. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
-| 35 | “Uma coisa puxa a outra.” | medio-da-professora | Helena fala de perto. Ao lado, o jogo pronto, com o coelho na toca. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
-| 36 | “Agora você tem todas as peças.” | medio-da-professora | Terminar com o jogo das tocas na tela e um calendário. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 34 | “Aí desenha o coelho dele na tela, do jeito que imaginou.” | medio-da-professora | O coelho desenhado e a nota musical aparecem num canto e entram no jogo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 35 | “E joga o próprio jogo um monte de vezes, pra ver se funciona.” | medio-da-professora | O botão de jogar entra por último, e o coelho aparece na toca. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 36 | “Uma coisa puxa a outra.” | medio-da-professora | Helena fala de perto. Ao lado, o jogo pronto, com o coelho na toca. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
+| 37 | “Agora você tem todas as peças.” | medio-da-professora | Terminar com o jogo das tocas na tela e um calendário. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
@@ -226,7 +227,7 @@ Escolher uma aula que ensina a criar jogos, com a ferramenta do lado, acompanhar
 - Linha 23. “O que você criou hoje?”
 - Linha 23. “Qual parte deu mais trabalho?”
 - Linha 23. “O que mais vai ter nesse jogo?”
-- Linha 36. “O esconderijo do filhote”
+- Linha 37. “O esconderijo do filhote”
 
 **Debinha** “Começar... sumir. Vai, passarinho!”
 

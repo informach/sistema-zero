@@ -2452,7 +2452,9 @@ E sabe o que eu acho mais bonito? Quando seu filho cria um jogo, ele acaba usand
 
 O que ele assiste vira inspiração. Pode ser um desenho, um filme, um vídeo de bicho. De qualquer um pode sair uma ideia pro jogo dele.
 
-Ele conversa com você ou com um amigo pra decidir uma regra. Pesquisa como é um coelho de verdade pra fazer o dele.
+Ele conversa com você ou com um amigo pra decidir uma regra. Pesquisa como é um coelho de verdade.
+
+Aí desenha o coelho dele na tela, do jeito que imaginou. Pode criar até a música do jogo.
 
 E joga o próprio jogo um monte de vezes, pra ver se funciona.
 

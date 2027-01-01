@@ -564,7 +564,11 @@ O que ele assiste vira inspiração. Pode ser um desenho, um filme, um vídeo de
 
 **Helena**
 
-Ele conversa com você ou com um amigo pra decidir uma regra. Pesquisa como é um coelho de verdade pra fazer o dele.
+Ele conversa com você ou com um amigo pra decidir uma regra. Pesquisa como é um coelho de verdade.
+
+**Helena**
+
+Aí desenha o coelho dele na tela, do jeito que imaginou. Pode criar até a música do jogo.
 
 **Helena**
 
