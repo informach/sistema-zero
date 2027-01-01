@@ -3,12 +3,13 @@ import { Check, RefreshCw } from 'lucide-react'
 import { createContext, useContext, useEffect, useState } from 'react'
 import { apiSend } from '@/lib/api'
 import { describe, ideaList } from './ideas'
+import { ideas as memory } from './o-que-entrou-em-acao/content'
 import { practice } from './practice'
-
 import { Art, Listen, Outcome, type Profile, type Props } from './shared'
+import { days } from './tres-jeitos-de-ajudar/content'
 export const FamilyContext = createContext<{ profile: Profile; index: number } | null>(null)
 
-function useCatalog(activity: Props, profile: Profile) {
+export function useCatalog(activity: Props, profile: Profile) {
   const { child, state } = profile
   const loaded = !!state
   const key = JSON.stringify([activity.courseSlug, child?.id, child?.answers, state?.legacy])
@@ -51,7 +52,7 @@ function useCatalog(activity: Props, profile: Profile) {
 }
 export function Home({ activity }: { activity: Props }) {
   const context = useContext(FamilyContext)
-  if (!context || context.index < 5) return null
+  if (!context || (context.index !== 1 && context.index < 5)) return null
   return <Ideas key={context.profile.child?.id ?? 'guest'} activity={activity} {...context} />
 }
 function Ideas({ activity, profile, index }: { activity: Props; profile: Profile; index: number }) {
@@ -67,7 +68,12 @@ function Ideas({ activity, profile, index }: { activity: Props; profile: Profile
   const same = answers.ideaOwner === (child?.id ?? null)
   const partner = same ? Number(answers.partner) || 0 : 0
   const workshop = index === 9
-  const start = index === 6 && answers.genre === 5 ? 0 : ([0, 1, 2, 3, 4, 4][index - 5] ?? 0)
+  const start =
+    index === 1
+      ? Number(answers.lastUse) || 0
+      : index === 6 && answers.genre === 5
+        ? 0
+        : ([0, 1, 2, 3, 4, 4][index - 5] ?? 0)
   if (failed)
     return (
       <p role="alert">
@@ -79,6 +85,8 @@ function Ideas({ activity, profile, index }: { activity: Props; profile: Profile
     )
   if (!data) return <p role="status">Buscando uma ideia…</p>
   const ids = (child?.answers.assunto ?? profile.state?.legacy ?? []).filter((t) => data.topics[t])
+  if (index === 1 && ids.includes(Number(answers.topic)))
+    ids.unshift(...ids.splice(ids.indexOf(Number(answers.topic)), 1))
   const ideas = ideaList(ids, start, workshop, lessonId, partner)
   const pos = same ? Number(answers.idea) || 0 : 0
   const idea = ideas[pos] ?? ideas[0]!
@@ -92,12 +100,12 @@ function Ideas({ activity, profile, index }: { activity: Props; profile: Profile
   async function change(next: number, person: number, agree = false) {
     if (busy) return
     setError(undefined)
-    if (child && (agree || agreed)) {
+    if (agree || agreed) {
       setBusy(true)
       try {
         await profile.send({
           action: 'takeaway',
-          child: child.id,
+          child: child?.id ?? null,
           idea,
           operation: agree ? 'agree' : 'cancel',
         })
@@ -238,7 +246,7 @@ function Ideas({ activity, profile, index }: { activity: Props; profile: Profile
 
 export function LastIdea({ activity, profile }: { activity: Props; profile: Profile }) {
   const [reply, set] = useState<number>()
-  const pending = profile.child?.takeaway
+  const pending = profile.child?.takeaway ?? (!profile.child ? profile.state?.guestIdea : undefined)
   if (reply !== undefined)
     return (
       <p className="fa-info" role="status">
@@ -275,13 +283,13 @@ function Recall({
   const [busy, set] = useState(false)
   const [error, fail] = useState<number>()
   const child = profile.child
-  if (!data || !child || (idea.topic !== null && !data.topics[idea.topic])) return null
-  const girl = child.answers.nome?.pronoun === 'ela'
+  if (!data || (idea.topic !== null && !data.topics[idea.topic])) return null
+  const girl = child?.answers.nome?.pronoun === 'ela'
   async function reply(i: number) {
-    if (!child || busy) return
+    if (busy) return
     set(true)
     try {
-      await profile.send({ action: 'takeaway', operation: 'reply', child: child.id, idea })
+      await profile.send({ action: 'takeaway', operation: 'reply', child: child?.id ?? null, idea })
       done(i)
     } catch {
       fail(i)
@@ -292,7 +300,15 @@ function Recall({
   return (
     <div className="fa-home fa-stack">
       <h3>Da última vez, você ia tentar</h3>
-      <p>“{describe(data, idea, girl, child.answers.idade ?? 8).phrase}”</p>
+      <p>
+        {idea.fixed === 'days'
+          ? days[idea.variant]?.phrase
+          : idea.fixed === 'memory'
+            ? memory[idea.variant]?.[0]
+            : idea.fixed === 'unknown'
+              ? '“Do que você queria me mostrar outro dia?”'
+              : '“' + describe(data, idea, girl, child?.answers.idade ?? 8).phrase + '”'}
+      </p>
       <div className="fa-line">
         {['Deu certo', girl ? 'Ela não quis' : 'Ele não quis', 'Não deu tempo'].map((text, i) => (
           <button type="button" disabled={busy} key={text} onClick={() => reply(i)}>
@@ -307,4 +323,51 @@ function Recall({
       )}
     </div>
   )
+}
+
+export function useAgreement(
+  profile: Profile,
+  activity: Props,
+  fixed: NonNullable<Takeaway['fixed']>,
+) {
+  const [retry, fail] = useState<() => void>()
+  const [pending, set] = useState(false)
+  async function remember(variant: number, agree: boolean, after: () => void) {
+    if (pending) return
+    set(true)
+    fail(undefined)
+    try {
+      await profile.send({
+        action: 'takeaway',
+        operation: agree ? 'agree' : 'cancel',
+        child: profile.child?.id ?? null,
+        idea: {
+          fixed,
+          variant,
+          lessonId: activity.lessonId,
+          topic: null,
+          use: 1,
+          partner: 0,
+          workshop: false,
+        },
+      })
+      after()
+    } catch {
+      fail(() => () => remember(variant, agree, after))
+    } finally {
+      set(false)
+    }
+  }
+  return {
+    pending,
+    remember,
+    notice: retry ? (
+      <p role="alert">
+        Não deu pra guardar agora. Suas escolhas continuam aqui.{' '}
+        <button type="button" onClick={retry}>
+          Tentar guardar
+        </button>
+      </p>
+    ) : null,
+  }
 }

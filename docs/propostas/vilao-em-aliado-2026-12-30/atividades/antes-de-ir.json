@@ -1,0 +1,41 @@
+{
+  "version": 5,
+  "courseSlug": "teste-atividades-familia",
+  "lessonSlug": "aula-10",
+  "title": "Antes de ir",
+  "blocks": [
+    {
+      "key": "antes-de-ir",
+      "content": {
+        "kind": "interactive",
+        "title": "Antes de ir",
+        "instructions": "As mesmas perguntas da primeira aula. Responda do jeito que você pensa hoje.",
+        "required": false,
+        "collects": [],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "antes-de-ir"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte",
+      "title": "Antes de ir",
+      "objective": "",
+      "intent": "application",
+      "blockKeys": [
+        "antes-de-ir"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

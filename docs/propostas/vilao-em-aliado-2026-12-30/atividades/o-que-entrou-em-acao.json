@@ -1,0 +1,41 @@
+{
+  "version": 5,
+  "courseSlug": "teste-atividades-familia",
+  "lessonSlug": "aula-2",
+  "title": "O que entrou em ação?",
+  "blocks": [
+    {
+      "key": "o-que-entrou-em-acao",
+      "content": {
+        "kind": "interactive",
+        "title": "O que entrou em ação?",
+        "instructions": "Seis cenas de crianças usando a tela. O que cada uma tá exercitando?",
+        "required": false,
+        "collects": [],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "o-que-entrou-em-acao"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte",
+      "title": "O que entrou em ação?",
+      "objective": "Reconhecer, no que seu filho faz na tela, as habilidades que ele precisa desenvolver.",
+      "intent": "application",
+      "blockKeys": [
+        "o-que-entrou-em-acao"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

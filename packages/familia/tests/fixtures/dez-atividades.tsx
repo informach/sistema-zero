@@ -44,17 +44,17 @@ function Fixture() {
   const memory = location.search.includes('memory')
   const [answers, onChange] = useState<LearningAnswers>({})
   const query = new URLSearchParams(location.search)
-  const n = Number(query.get('lesson'))
+  const n = Number(query.get('lesson') ?? -1)
   const ready =
     n === 9
       ? readyActivities.find((a) => a.id === 'atelie-de-ideias')
       : n === 10
         ? readyActivities.find((a) => a.id === 'esconderijo-do-filhote')
-        : readyActivities[n - 2]
+        : readyActivities[n]
   const item = lessons[n]
   if (ready && item) {
     const { course, lesson } = aulaDeExemplo()
-    const position = Math.max(2, n - 1)
+    const position = n <= 1 ? 1 : Math.max(2, n - 1)
     const module = course.modules[0]
     if (!module) throw Error('Curso sem aulas')
     module.lessons = titles.map((title, i) => ({
@@ -116,7 +116,14 @@ function Fixture() {
           <SearchParamsContext.Provider value={query}>
             <AdultGamificationProvider initial={null}>
               <CommunityFrame user={user} banner={null}>
-                <FamilyActivities gate={{ lessonId: lesson.id, open: query.has('open') }}>
+                <FamilyActivities
+                  links={{
+                    viewer: user.id,
+                    plan: { lessonId: lesson.id, open: false },
+                    ids: module.lessons.map((l) => l.id),
+                  }}
+                  gate={{ lessonId: lesson.id, open: query.has('open') }}
+                >
                   <LessonPlayer
                     parents
                     course={course}

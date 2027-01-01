@@ -168,6 +168,12 @@ test('a fila confere conta de teste, acesso e ferramenta antes de enviar, e repe
   expect(sent).toHaveLength(0)
   expect(await run()).toBe(0)
   expect(sent).toHaveLength(1)
+  queue.due = async () => [{ ...due, weekly: true }]
+  queue.attemptWeek = async (_row, _clock, deliver) =>
+    deliver(grant.consent, { nome: { first: 'Theo', pronoun: 'ele' } })
+  expect(await run()).toBe(0)
+  expect(sent[1]?.templateKey).toBe('plano-pergunta-semana')
+  expect(sent[1]?.variables.link).toContain('#semana')
   expect(sent[0]?.recipient.email).toBe(identity.email)
   expect(sent[0]?.idempotencyKey).toBe(dedupe(grant, date))
   expect(

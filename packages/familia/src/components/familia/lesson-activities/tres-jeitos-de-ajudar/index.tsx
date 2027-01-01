@@ -1,5 +1,6 @@
 import { Check, Eye, RefreshCw, RotateCcw } from 'lucide-react'
 import { useRef, useState } from 'react'
+import { LastIdea, useAgreement } from '../home'
 import {
   Art,
   Bar,
@@ -34,6 +35,7 @@ function Reaction({ day, option, text }: { day: number; option: number; text: st
 }
 const preferences = ['tempo', 'corrido', 'parar'] as const
 function Home({ activity, profile }: { activity: Props; profile: Profile }) {
+  const promise = useAgreement(profile, activity, 'days')
   const { child, send } = profile
   const [pending, setPending] = useState<number>()
   const [failed, fail] = useState(false)
@@ -129,15 +131,17 @@ function Home({ activity, profile }: { activity: Props; profile: Profile }) {
           <button
             className="sz-btn"
             type="button"
-            disabled={trying}
-            onClick={() => {
-              agree(true)
-              activity.onChange({
-                ...activity.answers,
-                idea: index,
-                ideaChild: child?.id ?? null,
+            disabled={trying || promise.pending}
+            onClick={() =>
+              promise.remember(index, true, () => {
+                agree(true)
+                activity.onChange({
+                  ...activity.answers,
+                  idea: index,
+                  ideaChild: child?.id ?? null,
+                })
               })
-            }}
+            }
           >
             <Check size={18} />
             {trying ? 'Combinado. A gente pergunta como foi.' : 'Vou tentar'}
@@ -145,16 +149,19 @@ function Home({ activity, profile }: { activity: Props; profile: Profile }) {
           <button
             type="button"
             className="sz-btn-outline"
-            onClick={() => {
-              rotate((index + 1) % days.length)
-              agree(false)
-              const { idea, ideaChild, ...rest } = activity.answers
-              activity.onChange(rest)
-            }}
+            onClick={() =>
+              promise.remember(index, false, () => {
+                rotate((index + 1) % days.length)
+                agree(false)
+                const { idea, ideaChild, ...rest } = activity.answers
+                activity.onChange(rest)
+              })
+            }
           >
             <RefreshCw size={16} />
             Outra ideia
           </button>
+          {promise.notice}
           <Listen
             read={() =>
               personalize(day.phrase + ' Depois: ' + day.after + ' Repare se ' + day.watch)
@@ -256,6 +263,7 @@ export default function Week(activity: Props) {
           role="group"
           aria-label={step === 4 ? 'A semana inteira' : (item?.day ?? 'A semana inteira')}
         >
+          <LastIdea profile={profile} activity={activity} />
           {step === 4 ? (
             <Summary profile={profile} activity={activity} />
           ) : (

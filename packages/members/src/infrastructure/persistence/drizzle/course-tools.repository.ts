@@ -92,6 +92,11 @@ export class CourseToolsRepository implements ToolStore {
         )
       return {
         ...withMap(state, map?.topics),
+        legacyUses: map?.uses,
+        weekDue:
+          !!state.reflection?.due &&
+          state.reflection.due <= this.clock().toISOString() &&
+          state.reflection.week === undefined,
         skillLessons: rows.filter((row) => row.skill).map((row) => row.id),
         activityLessons: rows.flatMap(({ id, readyId }) => (readyId ? [{ id, readyId }] : [])),
       }

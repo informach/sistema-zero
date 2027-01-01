@@ -14,6 +14,8 @@ const readPlan = (file) =>
     ),
   )
 const topics = [6, 0, 51]
+let reflection = {}
+let usages
 const general = readPlan('geral')
 let daughter = false,
   guest = false
@@ -66,11 +68,15 @@ await runFamiliaComponentBrowser(
         if (participar) assert.equal(participar, 'corrido')
       }
       const who = daughter ? 'ela' : 'ele'
-      const { help, alternatives, ready } = general['8'][who]
+      if (command?.action === 'survey') reflection[command.phase] = command.data
+      if (command?.action === 'map')
+        usages = Object.fromEntries(command.topics.map((t, i) => [t, command.uses[i]]))
+      const { help, alternatives, ready, trains } = general['8'][who]
       const ideas =
         command?.action === 'ideas'
           ? {
               help,
+              trains,
               alternatives,
               ready,
               topics: Object.fromEntries(
@@ -82,9 +88,11 @@ await runFamiliaComponentBrowser(
       return send({
         ideas,
         active: id,
+        reflection,
         children: [
           {
             id,
+            usos: usages,
             answers: {
               nome: { first: daughter ? 'Lara' : 'Theo', pronoun: daughter ? 'ela' : 'ele' },
               idade: 8,
@@ -160,7 +168,10 @@ await runFamiliaComponentBrowser(
         if (clipped.length) issues.push({ width, name, clipped })
       }
       const click = (s, i = 0) => page.locator(s).nth(i).click()
-      for (const n of [2, 3, 4, 5, 6, 7, 8, 9, 10]) {
+      reflection = {}
+      usages = undefined
+      for (const n of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
+        console.log(browser, width, n)
         passed = false
         daughter = n === 4
         guest = n === 3
@@ -178,7 +189,63 @@ await runFamiliaComponentBrowser(
         })
         if (width === 360)
           await page.screenshot({ path: join(artifacts, 'abertura-' + n + '.png') })
+        if (n === 0 || n === 11) await page.locator('.fa-survey').waitFor()
+        if (n === 1) await page.locator('.fa-next').waitFor()
         await photo('aula-' + n)
+        if (n === 0 || n === 11) {
+          await click('.fa-options button', n === 0 ? 0 : 3)
+          await page
+            .locator('.fa-survey textarea')
+            .first()
+            .fill(
+              n === 0
+                ? 'Colocaria um vídeo educativo.'
+                : 'Hoje eu pediria pra voltar o vídeo e me mostrar quando percebeu que o gato ia pular.',
+            )
+          await click('.fa-options button', n === 0 ? 4 : 6)
+          if (n === 0) {
+            await click('.fa-options button', 7)
+            await page.getByText(/Guardado. Não tem/).waitFor()
+            await photo('passo-antes')
+          } else {
+            await page
+              .locator('.fa-survey textarea')
+              .last()
+              .fill('No jogo de construção, ele planeja a base antes de subir a torre.')
+            await photo('passo-depois')
+            await page.getByRole('button', { name: 'Ver o que mudou' }).click()
+            await page.getByText(/Colocaria um vídeo/).waitFor()
+            await page.locator('.fa-outcome').waitFor()
+            await photo('passo-lado')
+            const [file] = await Promise.all([
+              page.waitForEvent('download'),
+              page.getByText('Baixar em PDF').click(),
+            ])
+            assert.equal(await file.failure(), null)
+            await page.getByText('Mudar as minhas respostas').click()
+            await page.getByText('Apagar o que escrevi').first().click()
+            assert.equal(await page.locator('.fa-survey textarea').first().inputValue(), '')
+          }
+        }
+        if (n === 1) {
+          await click('.fa-next')
+          await photo('passo-temas')
+          await page.locator('.fa-topics button[aria-pressed=false]').first().click()
+          await page.getByText(/Você já escolheu três/).waitFor()
+          await page.getByText('Continuar com 3 assuntos').click()
+          await click('.fa-map button', 1)
+          await click('.fa-chip', 0)
+          await page.locator('[data-idea]').waitFor()
+          await photo('passo-mapa')
+          await click('.fa-chip', 3)
+          await page.getByRole('heading', { name: /O que uma pesquisa/ }).waitFor()
+          await click('.fa-chip', 3)
+          await page.getByRole('heading', { name: /O que um vídeo/ }).waitFor()
+          await click('.fa-steps button', 1)
+          await page.getByText('Ainda não sei dizer', { exact: true }).click()
+          await page.getByText('Quando souber, volte aqui e marque.').waitFor()
+          await photo('passo-indeciso')
+        }
         if (n === 2) {
           for (let i = 0; i < 6; i++) {
             await click('.fa-options button', i % 4)
@@ -303,14 +370,14 @@ await runFamiliaComponentBrowser(
             await page.setViewportSize(original)
           }
           await game.waitFor()
-          await photo('passo-filho')
+          issues.push(...(await page.evaluate(medirLargura)))
           await childPhoto('filho')
           await play('Ir pra caverna')
           await play('Voltar')
           await play('Ir pra ponte')
           await play('Outra ideia minha')
           await game.locator('input').fill('Um tucano de chapéu')
-          await photo('passo-troca')
+          issues.push(...(await page.evaluate(medirLargura)))
           await childPhoto('troca')
           await play('Mudar a caverna')
           await play('Jogar')

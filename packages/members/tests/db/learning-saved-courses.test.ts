@@ -4,6 +4,7 @@ import type { LearningStorageContext } from '@sistemazero/core/learning-identity
 import { eq } from 'drizzle-orm'
 import { CourseNotFoundError, LessonNotFoundError } from '../../src/domain/course/course.errors'
 import { DrizzleAdultCourseNextStepRepository } from '../../src/infrastructure/persistence/drizzle/adult-course-next-step.repository'
+import { DrizzleAnalyticsRepository } from '../../src/infrastructure/persistence/drizzle/analytics.repository'
 import { CourseToolsRepository } from '../../src/infrastructure/persistence/drizzle/course-tools.repository'
 import { DrizzleLearningSavedCourseRepository } from '../../src/infrastructure/persistence/drizzle/learning-saved-course.repository'
 import {
@@ -231,6 +232,19 @@ describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujei
       0,
     )
     expect(end.children.map((c) => [c.id, c.games.length])).toEqual([[second, 0]])
+    const analytics = new DrizzleAnalyticsRepository(database.connection.db)
+    const response = () => ({
+      accountId: randomUUID(),
+      courseId: adultCourse,
+      state: { children: [], reflection: { start: { belief: 1, idea: 'segredo' } } },
+      updatedAt: clock(),
+    })
+    await database.connection.db
+      .insert(adultCourseTools)
+      .values(Array.from({ length: 4 }, response))
+    expect(await analytics.reflectionCounts(adultCourse)).toEqual({})
+    await database.connection.db.insert(adultCourseTools).values(response())
+    expect(await analytics.reflectionCounts(adultCourse)).toEqual({ 'start.belief': [0, 5, 0, 0] })
   })
   test('idempotente com o primeiro saved_at; ordem mais novo primeiro; não cria matrícula', async () => {
     const db = database.connection.db,

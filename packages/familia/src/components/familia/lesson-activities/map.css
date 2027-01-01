@@ -1,0 +1,78 @@
+.fa-topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(116px, 100%), 1fr));
+  gap: 10px;
+}
+.fa-lesson .fa-topics button,
+.fa-lesson .fa-map button,
+.fa-map > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: white;
+  border: 1.5px solid var(--line);
+  border-radius: 15px;
+  gap: 5px;
+  text-align: center;
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+.fa-topics button svg {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  background: var(--blue);
+  color: white;
+  border-radius: 50%;
+}
+.fa-map {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 46px 16px;
+  padding: 14px;
+  position: relative;
+  background: #e1eeff;
+  border-radius: 20px;
+  justify-items: center;
+  min-height: 310px;
+  align-content: space-between;
+}
+.fa-map > div,
+.fa-lesson .fa-map button {
+  width: 102px;
+  min-height: 102px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 9px #002d7014;
+}
+.fa-map > div {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.fa-map button:nth-child(3) {
+  grid-column: 1 / -1;
+}
+.fa-lesson :is(.fa-topics, .fa-map) button[aria-pressed="true"] {
+  border: 2px solid var(--blue);
+  background: #e4f0ff;
+}
+.fa-lesson .fa-map button[aria-pressed="true"] {
+  background: white;
+}
+@container fa (max-width: 340px) {
+  .fa-map {
+    gap: 88px 8px;
+  }
+  .fa-map > div {
+    width: 82px;
+    min-height: 82px;
+  }
+  .fa-map {
+    min-height: 328px;
+  }
+}

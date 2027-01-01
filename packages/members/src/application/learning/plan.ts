@@ -126,6 +126,7 @@ export function runPlan(
   const prefs: Preferences = {
     topics: settings.topics,
     skills: settings.skills,
+    usos: child.usos,
     uses: mask,
     usual: participar,
     games: child.games.slice(0, 2).map(({ id, game }) => {

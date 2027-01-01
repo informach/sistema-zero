@@ -121,8 +121,17 @@ export function checkStop(token: string, secret: string, at: Date): Grant | null
   return { accountId, courseId, childId, consent }
 }
 
-export type Pending = Owner & { due: Date }
+export function weekEligible(due: Date, at: Date) {
+  const age = at.getTime() - due.getTime()
+  return age >= 0 && age <= 3 * 86400000
+}
+export type Pending = Owner & { due: Date; weekly?: boolean }
 export interface ReminderQueue {
+  attemptWeek?: (
+    candidate: Pending,
+    clock: () => Date,
+    deliver: (consent: string, profile: Child['answers']) => Promise<void>,
+  ) => Promise<void>
   due: (at: Date) => Promise<Pending[]>
   attempt: (
     row: Pending,
@@ -212,6 +221,32 @@ export function planReminders(
             }
           }
           const selected = owner
+          if (selected.weekly) {
+            await queue.attemptWeek?.(selected, clock, async (consent, profile) => {
+              if (!allowed || !identity || !slug) throw new SkipReminder()
+              const link = new URL(
+                '/cursos/' + encodeURIComponent(slug) + '/ferramentas/plano-telas-aliadas',
+                opts.root,
+              )
+              link.searchParams.set('filho', childId)
+              link.hash = 'semana'
+              const stop = new URL('/lembrete-do-plano', opts.root)
+              stop.hash = signStop({ accountId, courseId, childId, consent }, opts.secret, clock())
+              const who = profile.nome
+              await messages.sendEmail({
+                templateKey: 'plano-pergunta-semana',
+                recipient: { name: identity.firstName || 'Família', email: identity.email },
+                variables: {
+                  filho: who ? (who.pronoun === 'ela' ? 'da ' : 'do ') + who.first : 'do seu filho',
+                  pronome: who?.pronoun ?? 'ele',
+                  link: link.href,
+                  parar: stop.href,
+                },
+                idempotencyKey: dedupe(selected, 'semana-' + selected.due.toISOString()),
+              })
+            })
+            continue
+          }
           await queue.attempt(selected, clock, async (day, consent, profile) => {
             if (!allowed || !identity || !slug) throw new SkipReminder()
             const link = new URL(

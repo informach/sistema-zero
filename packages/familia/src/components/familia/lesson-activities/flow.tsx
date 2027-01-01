@@ -33,7 +33,9 @@ export function activityPage(
     >
       {(profile) => (
         <FamilyContext.Provider value={{ profile, index }}>
-          <LastIdea key={profile.child?.id} profile={profile} activity={activity} />
+          {index >= 2 && index <= 10 && (
+            <LastIdea key={profile.child?.id} profile={profile} activity={activity} />
+          )}
           {render(profile)}
         </FamilyContext.Provider>
       )}

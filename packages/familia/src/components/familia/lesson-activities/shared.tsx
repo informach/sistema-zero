@@ -84,9 +84,11 @@ export function Frame({
     >
       <div className="fa-header">
         <div className="fa-title">
-          <span>
-            <Art id={art} size={60} />
-          </span>
+          {goal && (
+            <span>
+              <Art id={art} size={60} />
+            </span>
+          )}
           <div>
             <h2>{typeof title === 'string' ? title : title(profile)}</h2>
             <p>{female ? feminine(activity.instructions) : activity.instructions}</p>
@@ -94,7 +96,7 @@ export function Frame({
         </div>
         <div className="fa-actions">
           <Listen read={() => narration(root.current)} />
-          {art !== 'chave' && (
+          {goal && art !== 'chave' && (
             <button
               aria-label="Fazer de novo"
               className="sz-btn-outline"
@@ -109,26 +111,30 @@ export function Frame({
             </button>
           )}
         </div>
-        <p className="fa-goal">
-          <Target size={21} />
-          <span>
-            <b>Pra quê:</b> {female ? feminine(goal) : goal}
-          </span>
-        </p>
-        <div className="fa-child">
-          {profile.child ? (
-            <ChildSelector suggestions={suggestions} profile={profile} />
-          ) : (
-            <button
-              className="sz-btn-outline"
-              type="button"
-              aria-expanded={form}
-              onClick={() => toggle(!form)}
-            >
-              Dizer quem é seu filho
-            </button>
-          )}
-        </div>
+        {goal && (
+          <p className="fa-goal">
+            <Target size={21} />
+            <span>
+              <b>Pra quê:</b> {female ? feminine(goal) : goal}
+            </span>
+          </p>
+        )}
+        {goal && (art !== 'mapa' || profile.child) && (
+          <div className="fa-child">
+            {profile.child ? (
+              <ChildSelector suggestions={suggestions} profile={profile} />
+            ) : (
+              <button
+                className="sz-btn-outline"
+                type="button"
+                aria-expanded={form}
+                onClick={() => toggle(!form)}
+              >
+                Dizer quem é seu filho
+              </button>
+            )}
+          </div>
+        )}
       </div>
       {profile.error && (
         <p role="alert">

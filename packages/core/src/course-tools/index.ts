@@ -184,6 +184,7 @@ export function releaseView(
   }
   return { ...config, gates }
 }
+export { lessons } from './lesson-copy'
 export interface ReadyActivity {
   id: string
   title: string
@@ -192,6 +193,19 @@ export interface ReadyActivity {
   description?: string
 }
 export const readyActivities: readonly ReadyActivity[] = [
+  {
+    id: 'antes-de-comecar',
+    pair: 'antes-de-ir',
+    title: 'Antes de começar',
+    description: 'As quatro perguntas, antes do primeiro vídeo.',
+    collects: [],
+  },
+  {
+    id: 'mapa-de-interesses',
+    title: 'Mapa de interesses do meu filho',
+    description: 'Quem é o filho, do que ele gosta e o que faz na tela.',
+    collects: ['nome', 'idade', 'assunto'],
+  },
   {
     id: 'o-que-entrou-em-acao',
     title: 'O que entrou em ação?',
@@ -237,13 +251,20 @@ export const readyActivities: readonly ReadyActivity[] = [
   {
     id: 'atelie-de-ideias',
     title: 'Ateliê de ideias',
-    description: 'Três pedidos, um desenho e uma ideia pra testar em casa.',
+    description: 'O pedido que deixa a ideia com a criança.',
     collects: [],
   },
   {
     id: 'esconderijo-do-filhote',
     title: 'O esconderijo do filhote',
-    description: 'Montar, testar e ajustar um jogo com dois caminhos.',
+    description: 'A pessoa cria um jogo de três telas.',
+    collects: [],
+  },
+  {
+    id: 'antes-de-ir',
+    pair: 'antes-de-comecar',
+    title: 'Antes de ir',
+    description: 'As mesmas perguntas no fim, com as duas respostas lado a lado.',
     collects: [],
   },
 ]
@@ -408,14 +429,32 @@ const takeawaySchema = z.strictObject({
   topic: topicSchema.nullable(),
   use: z.number().int().min(0).max(4),
   workshop: z.boolean(),
-  variant: z.number().int().min(0).max(1),
+  fixed: z.enum(['memory', 'days', 'unknown']).optional(),
+  variant: z.number().int().min(0).max(2),
   partner: z.number().int().min(0).max(3),
 })
 export type Takeaway = z.infer<typeof takeawaySchema>
 export type ActivityIdeas = Pick<
   import('./plan').Catalog,
-  'topics' | 'help' | 'alternatives' | 'ready'
+  'topics' | 'help' | 'alternatives' | 'ready' | 'trains'
 >
+export const surveySchema = z.strictObject({
+  belief: z.number().int().min(0).max(3).optional(),
+  idea: z.string().max(600).optional(),
+  recognize: z.number().int().min(0).max(2).optional(),
+  example: z.string().max(600).optional(),
+  times: z.number().int().min(0).max(3).optional(),
+})
+export type Survey = z.infer<typeof surveySchema>
+export interface Reflection {
+  start?: Survey
+  end?: Survey
+  due?: string
+  child?: string
+  sent?: boolean
+  consent?: string
+  week?: number
+}
 export const toolCommandSchema = z.discriminatedUnion('action', [
   z.strictObject({
     action: z.literal('add'),
@@ -428,8 +467,26 @@ export const toolCommandSchema = z.discriminatedUnion('action', [
   }),
   z.strictObject({ action: z.literal('ideas') }),
   z.strictObject({
-    action: z.literal('takeaway'),
+    action: z.literal('survey'),
+    lessonId: id,
+    blockId: id,
+    phase: z.enum(['start', 'end']),
+    data: surveySchema,
+    finished: z.boolean(),
+    child: id.optional(),
+  }),
+  z.strictObject({ action: z.literal('week'), child: id, times: z.number().int().min(0).max(3) }),
+  z.strictObject({
+    action: z.literal('map'),
+    lessonId: id,
+    blockId: id,
     child: id,
+    topics: z.array(topicSchema).max(3).refine(unique),
+    uses: z.array(z.number().int().min(0).max(63)).max(3),
+  }),
+  z.strictObject({
+    action: z.literal('takeaway'),
+    child: id.nullable(),
     idea: takeawaySchema,
     operation: z.enum(['agree', 'cancel', 'reply']),
   }),
@@ -467,10 +524,15 @@ export interface Child {
   source: Partial<
     Record<Info, { at: string; lessonId?: string; blockId?: string; origin: 'activity' | 'tool' }>
   >
+  usos?: Record<number, number>
   takeaway?: Takeaway
   games: SavedGame[]
 }
 export interface ToolState {
+  guestIdea?: Takeaway
+  reflection?: Reflection
+  legacyUses?: number
+  weekDue?: boolean
   ideas?: ActivityIdeas
   children: Child[]
   active?: string
@@ -490,6 +552,26 @@ export function applyToolCommand(
   invalid: () => never,
 ): ToolState {
   if (cmd.action === 'ideas') return state
+  if (cmd.action === 'survey') {
+    if (cmd.child && !state.children.some((x) => x.id === cmd.child)) invalid()
+    const r = state.reflection ?? {}
+    const data = { ...cmd.data }
+    if (data.recognize !== 2) delete data.example
+    if (cmd.phase === 'end') {
+      delete data.times
+      if (cmd.finished) {
+        if (data.belief === undefined || data.recognize === undefined) invalid()
+        if (!r.due) {
+          r.due = new Date(Date.parse(at) + 7 * 86400000).toISOString()
+          r.child = cmd.child
+          r.consent = crypto.randomUUID()
+        }
+      }
+    }
+    r[cmd.phase] = data
+    state.reflection = r
+    return state
+  }
   if (cmd.action === 'add') {
     if (state.children.length >= 30) invalid()
     const id = crypto.randomUUID()
@@ -505,13 +587,33 @@ export function applyToolCommand(
       games: [],
     }
     return {
+      ...state,
       mapOwner: state.mapOwner === undefined ? (state.children[0]?.id ?? id) : state.mapOwner,
       active: id,
       children: [...state.children, child],
     }
   }
+  if (cmd.action === 'takeaway' && !cmd.child) {
+    if (cmd.operation === 'agree') state.guestIdea = cmd.idea
+    else if (state.guestIdea?.lessonId === cmd.idea.lessonId) delete state.guestIdea
+    return state
+  }
   const child = state.children.find((x) => x.id === cmd.child)
   if (!child) invalid()
+  if (cmd.action === 'week') {
+    const r = state.reflection
+    if (!r?.due || r.due > at || (r.child && r.child !== child.id)) invalid()
+    r.week ??= cmd.times
+    return state
+  }
+  if (cmd.action === 'map') {
+    if (cmd.topics.length !== cmd.uses.length) invalid()
+    child.usos = Object.fromEntries(cmd.topics.map((id, i) => [id, cmd.uses[i] ?? 0]))
+    if (cmd.topics.length) child.answers.assunto = cmd.topics
+    else delete child.answers.assunto
+    child.source.assunto = { origin: 'activity', lessonId: cmd.lessonId, blockId: cmd.blockId, at }
+    return state
+  }
   if (cmd.action === 'takeaway') {
     const previous = child.takeaway
     if (cmd.operation === 'agree') child.takeaway = cmd.idea
@@ -523,6 +625,10 @@ export function applyToolCommand(
     return state
   }
   if (cmd.action === 'remove') {
+    if (state.reflection?.child === child.id) {
+      delete state.reflection.child
+      delete state.reflection.consent
+    }
     if ((state.mapOwner === undefined ? state.children[0]?.id : state.mapOwner) === child.id)
       state.mapOwner = null
     state.children = state.children.filter((x) => x !== child)

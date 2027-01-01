@@ -180,9 +180,13 @@ export async function runFamiliaComponentBrowser(options, verify) {
     assert.deepEqual(errors, [])
     assert.equal(larguras.length, 0, 'Há tela com defeito em alguma largura. Veja as linhas acima.')
   } catch (cause) {
-    if (page) {
-      await page.screenshot({ path: join(artifacts, 'falha.png'), fullPage: true })
-      writeFileSync(join(artifacts, 'falha.html'), await page.content())
+    if (page && !page.isClosed()) {
+      try {
+        await page.screenshot({ path: join(artifacts, 'falha.png'), fullPage: true })
+        writeFileSync(join(artifacts, 'falha.html'), await page.content())
+      } catch (error) {
+        console.error('Falha ao guardar a tela', error)
+      }
     }
     throw cause
   } finally {

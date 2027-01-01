@@ -34,7 +34,7 @@ export function withMap(state: ToolState, topics: number[] = []): ToolState {
   const owner = state.mapOwner === undefined ? state.children[0]?.id : state.mapOwner
   if (!owner) return state.mapOwner === null ? state : { ...state, ...initialState(topics) }
   const map = initialState(topics).legacy
-  if (!map) return state
+  if (!map || state.children.find((c) => c.id === owner)?.usos) return state
   return {
     ...state,
     children: state.children.map((ch) =>
@@ -101,7 +101,7 @@ export class CourseToolService {
     )
       throw new ForbiddenError('Entre com a sua conta no Família.')
     const { course, context } = access
-    if (cmd?.action === 'activity') {
+    if (cmd?.action === 'activity' || cmd?.action === 'survey' || cmd?.action === 'map') {
       const lesson = await this.courses.findLessonWithContent(cmd.lessonId)
       const block = lesson?.blocks.find((b) => b.id === cmd.blockId && b.kind === 'interactive')
       const content = block?.content as
@@ -114,8 +114,15 @@ export class CourseToolService {
       if (
         !lesson?.isPublished ||
         lesson.courseId !== course.id ||
-        !keys?.length ||
-        Object.keys(cmd.data).some((x) => !keys.includes(x as Info))
+        (cmd.action === 'activity'
+          ? !keys?.length || Object.keys(cmd.data).some((x) => !keys.includes(x as Info))
+          : content?.activity?.type !== 'platform' ||
+            content.activity.readyId !==
+              (cmd.action === 'map'
+                ? 'mapa-de-interesses'
+                : cmd.phase === 'start'
+                  ? 'antes-de-comecar'
+                  : 'antes-de-ir'))
       )
         invalid()
     } else if (
@@ -140,12 +147,12 @@ export class CourseToolService {
       access.assertCurrent()
       const child = currentChild(state)
       const ids = child?.answers.assunto ?? state.legacy ?? []
-      const { topics, help, alternatives, ready } = planCatalog(
+      const { topics, help, alternatives, ready, trains } = planCatalog(
         ids,
         child?.answers.idade ?? 8,
         child?.answers.nome?.pronoun ?? 'ele',
       )
-      return { ...state, ideas: { topics, help, alternatives, ready } }
+      return { children: [], ideas: { topics, help, alternatives, ready, trains } }
     }
     const state = await this.store.access(context, course.id, cmd, staff)
     access.assertCurrent()

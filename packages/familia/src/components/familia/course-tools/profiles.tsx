@@ -72,8 +72,10 @@ export function ChildForm({
   profile,
   child,
   done,
+  example = false,
   suggestions = [],
 }: {
+  example?: boolean
   profile: Profiles
   child?: Child
   done?: () => void
@@ -208,6 +210,19 @@ export function ChildForm({
           </div>
         </div>
       )}
+      {example && (
+        <div className="fa-info fa-stack">
+          <b>O curso vai falar assim com você</b>
+          <p className="fa-paper">
+            “Peça {pronoun === 'ela' ? 'pra' : 'pro'} {first.trim() || 'seu filho'} voltar o vídeo e
+            te mostrar a parte preferida.”
+          </p>
+          <p>
+            O nome serve pra escrever os textos do curso pra você. Dá pra mudar ou apagar quando
+            quiser.
+          </p>
+        </div>
+      )}
       {error && <p role="alert">{error}</p>}
       <button type="submit" disabled={busy} className="sz-btn">
         {child ? 'Guardar' : 'Continuar'} <ArrowRight size={18} />
@@ -279,24 +294,26 @@ export function ChildSelector({
               Mudar
             </button>
             <button className="min-h-11" type="button" onClick={() => change('remove')}>
-              Apagar a ficha de {first}
+              Apagar as respostas {child.answers.nome.pronoun === 'ela' ? 'da' : 'do'} {first}
             </button>
           </div>
         ) : mode === 'remove' ? (
           <div className="space-y-3">
             <p>
-              As respostas, os jogos e o plano de {first} também vão ser apagados. Isso não muda o
-              cadastro em Minha família.
+              Apagar o que você contou {child.answers.nome.pronoun === 'ela' ? 'da' : 'do'} {first}{' '}
+              neste curso? Os jogos e o plano{' '}
+              {child.answers.nome.pronoun === 'ela' ? 'dela' : 'dele'} também saem. Não dá pra
+              desfazer.
             </p>
             <button className="sz-btn-outline" type="button" onClick={close}>
-              Cancelar
+              Deixar como está
             </button>{' '}
             <button
               type="button"
               className="sz-btn"
               onClick={() => apply({ action: 'remove', child: child.id })}
             >
-              Apagar ficha, jogos e plano
+              Apagar
             </button>
           </div>
         ) : (

@@ -1,7 +1,8 @@
 import { Check, RefreshCcw, Star } from 'lucide-react'
 import { activityPage, childInfo, flow } from '../flow'
+import { useAgreement } from '../home'
 import { feminine } from '../language'
-import { Art, Listen, Next, Options, Outcome, type Props, Reveal } from '../shared'
+import { Art, Listen, Next, Options, Outcome, type Profile, type Props, Reveal } from '../shared'
 import { ideas, scenes } from './content'
 import { summary } from './summary'
 
@@ -51,120 +52,131 @@ function Scene({ i }: { i: number }) {
   )
 }
 export default function Memory(activity: Props) {
+  return activityPage(activity, 2, 'mochila', (profile) => (
+    <MemorySteps profile={profile} activity={activity} />
+  ))
+}
+function MemorySteps({ profile, activity }: { profile: Profile; activity: Props }) {
+  const promise = useAgreement(profile, activity, 'memory')
   const { step, answers, go, update } = flow(activity)
   const scene = scenes[step]
   const chosen = answers['scene' + step]
-  return activityPage(activity, 2, 'mochila', (profile) => {
-    if (!scene) {
-      const { who, girl } = childInfo(profile)
-      const idea = ideas[Number(answers.idea)] ?? ideas[0]
-      const text = idea.map((s) => (girl ? feminine(s) : s))
-      const agreed = answers.agreed === true && answers.child === (profile.child?.id ?? null)
-      return (
-        <>
-          <h3 data-step="">Seis cenas na tela, seis habilidades</h3>
-          {summary.map(([art, label, title, allow, help], i) => (
-            <article className="fa-recap fa-scene-card" key={art}>
-              <button type="button" onClick={() => go(i)}>
-                <Art id={art} />
-                <span>
-                  <strong>{title}</strong>
-                  <br />
-                  {label}
-                </span>
-              </button>
-              <p className="fa-summary">
-                <b>A tela permitiu</b>
+  if (!scene) {
+    const { who, girl } = childInfo(profile)
+    const idea = ideas[Number(answers.idea)] ?? ideas[0]
+    const text = idea.map((s) => (girl ? feminine(s) : s))
+    const agreed = answers.agreed === true && answers.child === (profile.child?.id ?? null)
+    return (
+      <>
+        <h3 data-step="">Seis cenas na tela, seis habilidades</h3>
+        {summary.map(([art, label, title, allow, help], i) => (
+          <article className="fa-recap fa-scene-card" key={art}>
+            <button type="button" onClick={() => go(i)}>
+              <Art id={art} />
+              <span>
+                <strong>{title}</strong>
                 <br />
-                {allow}
+                {label}
+              </span>
+            </button>
+            <p className="fa-summary">
+              <b>A tela permitiu</b>
+              <br />
+              {allow}
+            </p>
+            <p className="fa-summary" style={{ background: '#def2e6' }}>
+              <b>Na escola, serve pra</b>
+              <br />
+              {help}
+            </p>
+          </article>
+        ))}
+        <div className="fa-home fa-stack">
+          <h3 className="fa-line">
+            <Art id="lar" size={55} />
+            Leve pra casa
+          </h3>
+          <p>Pra próxima vez que {who} jogar.</p>
+          <div className="fa-paper fa-stack">
+            <h3>{text[0]}</h3>
+            <div className="fa-two">
+              <p>
+                <b>Depois</b>
+                {text[1]}
               </p>
-              <p className="fa-summary" style={{ background: '#def2e6' }}>
-                <b>Na escola, serve pra</b>
-                <br />
-                {help}
+              <p>
+                <b>Repare se</b>
+                {text[2]}
               </p>
-            </article>
-          ))}
-          <div className="fa-home fa-stack">
-            <h3 className="fa-line">
-              <Art id="lar" size={55} />
-              Leve pra casa
-            </h3>
-            <p>Pra próxima vez que {who} jogar.</p>
-            <div className="fa-paper fa-stack">
-              <h3>{text[0]}</h3>
-              <div className="fa-two">
-                <p>
-                  <b>Depois</b>
-                  {text[1]}
-                </p>
-                <p>
-                  <b>Repare se</b>
-                  {text[2]}
-                </p>
-              </div>
-              <div className="fa-line">
-                <button
-                  type="button"
-                  className="sz-btn"
-                  disabled={agreed}
-                  onClick={() =>
+            </div>
+            <div className="fa-line">
+              <button
+                type="button"
+                className="sz-btn"
+                disabled={agreed || promise.pending}
+                onClick={() =>
+                  promise.remember(ideas.indexOf(idea), true, () =>
                     update({
                       agreed: true,
                       child: profile.child?.id ?? null,
                       idea: ideas.indexOf(idea),
-                    })
-                  }
-                >
-                  <Check size={17} />
-                  {agreed ? 'Combinado. A gente pergunta como foi.' : 'Vou tentar'}
-                </button>
-                <button
-                  className="sz-btn-outline"
-                  type="button"
-                  onClick={() => update({ agreed: false, idea: (ideas.indexOf(idea) + 1) % 3 })}
-                >
-                  Outra ideia
-                </button>
-                <Listen read={() => text.join('. ')} />
-              </div>
+                    }),
+                  )
+                }
+              >
+                <Check size={17} />
+                {agreed ? 'Combinado. A gente pergunta como foi.' : 'Vou tentar'}
+              </button>
+              <button
+                className="sz-btn-outline"
+                type="button"
+                onClick={() =>
+                  promise.remember(ideas.indexOf(idea), false, () =>
+                    update({ agreed: false, idea: (ideas.indexOf(idea) + 1) % 3 }),
+                  )
+                }
+              >
+                Outra ideia
+              </button>
+              {promise.notice}
+              <Listen read={() => text.join('. ')} />
             </div>
-          </div>
-        </>
-      )
-    }
-    return (
-      <div className="fa-stack" key={step}>
-        <b data-step="">Cena {step + 1} de 6</b>
-        <div className="fa-two">
-          <div className="fa-stack">
-            <Scene i={step} />
-            <p className="fa-question">{scene.scene}</p>
-          </div>
-          <div className="fa-stack">
-            <h3>{scene.question}</h3>
-            <Options
-              options={scene.options.map((o) => o[0])}
-              value={chosen}
-              choose={(i) => update({ ['scene' + step]: i })}
-            />
           </div>
         </div>
-        {typeof chosen === 'number' && (
-          <Reveal>
-            {scene.options[chosen]?.[1] && <p>{scene.options[chosen]?.[1]}</p>}
-            <div>
-              <h3>{scene.title}</h3>
-              <p>{scene.description}</p>
-            </div>
-            <Outcome female={step % 2 === 0} texts={scene.outcome} />
-            <Next
-              label={step === 5 ? 'Ver as seis juntas' : 'Próxima cena'}
-              go={() => go(step + 1, step === 5)}
-            />
-          </Reveal>
-        )}
-      </div>
+      </>
     )
-  })
+  }
+  return (
+    <div className="fa-stack" key={step}>
+      <b data-step="">Cena {step + 1} de 6</b>
+      <div className="fa-two">
+        <div className="fa-stack">
+          <Scene i={step} />
+          <p className="fa-question">{scene.scene}</p>
+        </div>
+        <div className="fa-stack">
+          <h3>{scene.question}</h3>
+          <Options
+            options={scene.options.map((o) => o[0])}
+            value={chosen}
+            choose={(i) => update({ ['scene' + step]: i })}
+          />
+        </div>
+      </div>
+      {typeof chosen === 'number' && (
+        <Reveal>
+          {scene.options[chosen]?.[1] && <p>{scene.options[chosen]?.[1]}</p>}
+          <div>
+            <h3>{scene.title}</h3>
+            <p>{scene.description}</p>
+          </div>
+          <Outcome female={step % 2 === 0} texts={scene.outcome} />
+          <Next
+            label={step === 5 ? 'Ver as seis juntas' : 'Próxima cena'}
+            go={() => go(step + 1, step === 5)}
+          />
+        </Reveal>
+      )}
+    </div>
+  )
 }

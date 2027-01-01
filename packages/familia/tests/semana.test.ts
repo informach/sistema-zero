@@ -257,3 +257,57 @@ test('o combinado é por filho e uma resposta antiga não apaga o último', () =
   send('reply', next)
   expect(state.children[0]?.takeaway).toBeUndefined()
 })
+
+import { lessons, readyActivities } from '../../core/src/course-tools'
+import { isLearningManifest } from '../../core/src/learning'
+import { advice } from '../src/components/familia/lesson-activities/survey-copy'
+
+test('as doze atividades prontas são importáveis e recolhem só o que declaram', () => {
+  expect(readyActivities.length).toBe(12)
+  for (const [i, r] of readyActivities.entries()) {
+    const file = new URL(
+      '../../../docs/propostas/vilao-em-aliado-2026-12-30/atividades/' + r.id + '.json',
+      import.meta.url,
+    )
+    const manifest = JSON.parse(readFileSync(file, 'utf8'))
+    expect(manifest.blocks[0].content.instructions).toBe(lessons[i]?.instructions)
+    expect(isLearningManifest(manifest)).toBe(true)
+    manifest.blocks[0].content.collects = ['inexistente']
+    expect(isLearningManifest(manifest)).toBe(false)
+  }
+})
+test('a devolutiva usa a primeira regra aplicável', () => {
+  for (const belief of [0, 1, 2, 3])
+    for (const recognize of [0, 1, 2]) {
+      const tip = advice({ belief, recognize }, 'a Lara', true)
+      expect(tip.lesson).toBe([1, 5, 4, recognize === 0 ? 2 : 0][belief])
+      expect(tip.text).not.toMatch(/\bele\b|Theo/)
+    }
+})
+test('mapa por filho e respostas com limite, exclusão e janela única', () => {
+  const id = crypto.randomUUID()
+  const state: ToolState = { children: [{ id, answers: {}, source: {}, games: [] }] }
+  const save = (x: unknown, at = '2027-01-02T12:00:00.000Z') =>
+    applyToolCommand(state, toolCommandSchema.parse(x), at, () => {
+      throw Error('inválido')
+    })
+  const cmd = { child: id, lessonId: id, blockId: id }
+  save({ ...cmd, action: 'map', topics: [6, 0], uses: [1, 12] })
+  expect(state.children[0]?.usos).toEqual({ 6: 1, 0: 12 })
+  const end = {
+    ...cmd,
+    action: 'survey',
+    phase: 'end',
+    finished: true,
+    data: { belief: 2, recognize: 1, idea: 'escrito' },
+  }
+  expect(() => save({ ...end, data: { ...end.data, idea: 'x'.repeat(601) } })).toThrow()
+  save(end)
+  save({ ...end, data: { ...end.data, idea: '' } })
+  expect(state.reflection?.end?.idea).toBe('')
+  const response = { action: 'week', child: id, times: 1 }
+  expect(() => save(response)).toThrow()
+  save(response, '2027-01-09T12:00:00.000Z')
+  save({ ...response, times: 3 }, '2027-01-09T12:00:01.000Z')
+  expect(state.reflection?.week).toBe(1)
+})

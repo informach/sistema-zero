@@ -119,6 +119,13 @@ export default async function LessonPage({
 
   return (
     <FamilyActivities
+      links={{
+        viewer: session?.id,
+        plan: course.courseTools?.enabled.includes('plano')
+          ? course.courseTools.gates.plano
+          : undefined,
+        ids: flat.map((l) => l.id),
+      }}
       gate={
         course.courseTools?.enabled.includes('jogo') ? course.courseTools.gates.jogo : undefined
       }

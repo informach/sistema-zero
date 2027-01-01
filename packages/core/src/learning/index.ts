@@ -506,6 +506,12 @@ export function platformCompleted(id: string, answers: LearningAnswers) {
     return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < max
   }
   switch (id) {
+    case 'antes-de-comecar':
+      return answers.responded === true
+    case 'antes-de-ir':
+      return answers.compared === true
+    case 'mapa-de-interesses':
+      return answers.unknown === true || answers.hasUse === true
     case 'o-que-entrou-em-acao':
       return [0, 1, 2, 3, 4, 5].every((i) => valid('scene' + i, 4))
     case 'o-que-treinar': {
