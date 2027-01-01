@@ -24,10 +24,12 @@ const resposta = (id, t, p, c) => { const s = S.find((x) => x.id === id), [, ger
   return `<section class="rsp" aria-live="polite"><div style="background:${cor};display:flow-root"><header>${situacao(id, c ? 78 : 108, p.filha)}<div><small>${gerundio}</small><h3>${e(s.nome)}</h3></div>${c ? btn('Trocar', { st: 'background:#fff;padding:0 13px' }) : ''}</header>${c ? '' : tempo(t)}</div>
 <div class="diz"><b>Fale do seu jeito</b><p class="fr" data-primeira>“${e(s[p.faixa][t])}”</p><p class="dp"><b>Depois</b>${e(s.depois[t])}</p>${btn('Ouvir', { i: 'volume-2' })}${c ? tempo(t) : ''}</div>
 <p class="nao"><b>${e(s.senao[0])}</b>“${e(s.senao[1])}”</p>${s.cuidado ? `<div class="avs"><p>${e(s.cuidado[0])}</p>${s.cuidado[0].includes('Aconteceu') ? btn('Abrir “Aconteceu algo estranho”', { d: 'arrow-right' }) : ''}</div>` : ''}<div class="mais5">${p.aulas >= aula ? `<a href="#">${ix('circle-play', 20, 2.3)}Rever isso na aula ${aula}</a>` : `<span>${ix('book-open', 20, 2.3)}A aula ${aula} vai mostrar mais sobre isso</span>`}</div></section>${c ? regua(id, p) + btn('Ver outra situação', { i: 'arrow-left', st: 'width:100%' }) : ''}` }
-const quadro = (w, p, x, o = {}) => { const c = cel(w), e = (t) => p.filha ? ela(t) : t; return app(w, `${cam(F.nome, c)}${cab({ ...F, curto: e(F.curto), pra: e(F.pra) }, `${CSS}${x}`, { c, quem: p.quem, ...o })}`) }
+const compacta = (w) => w < 720
+const quadro = (w, p, x, o = {}) => { const c = compacta(w), e = (t) => p.filha ? ela(t) : t; const conteudo = c && !cel(w) ? `<div class="cel col">${x}</div>` : x; return app(w, `${cam(F.nome, c)}${cab({ ...F, curto: e(F.curto), pra: e(F.pra) }, `${CSS}${conteudo}`, { c, quem: p.quem, ...o })}`) }
 const artigo = (p) => `${p.filha ? 'a' : 'o'} ${p.nome}`
 const comeco = (p = THEO) => (w) => quadro(w, p, `<section class="col"><h3>O que ${artigo(p)} tá fazendo na tela?</h3>${fazendo()}</section>`, { b: 0 })
-const inteira = (id, t, p = THEO) => (w) => { const u = S.find((s) => s.id === id).uso, larga = w >= 1200
+const inteira = (id, t, p = THEO) => (w) => { if (compacta(w)) return pronta(id, t, p)(w)
+  const u = S.find((s) => s.id === id).uso, larga = w >= 1200
   return quadro(w, p, `<section class="col"><h3>O que ${artigo(p)} tá fazendo na tela?</h3>${fazendo(u)}</section><div style="${duas(0, larga ? '.82fr' : '.9fr', larga ? '1.18fr' : '1.1fr')}"><section class="col"><h3>O que aconteceu?</h3>${lista(u, id, p)}</section><div class="col" style="gap:14px"><h3>O que você pode dizer</h3>${resposta(id, t, p)}</div></div>${regua(id, p)}`) }
 const escolher = (u, p = THEO) => (w) => { const [, g, d, cor] = USOS.find((x) => x[0] === u); return quadro(w, p, `<div class="fzd" style="background:${cor}">${des(d, 40)}<span>${g}</span>${btn('Trocar')}</div><section class="col"><h3>O que aconteceu?</h3>${lista(u, '', p, 1)}</section>`, { semPra: 1, b: 0 }) }
 const pronta = (id, t, p = THEO) => (w) => quadro(w, p, resposta(id, t, p, 1), { semPra: 1, b: 0 })
