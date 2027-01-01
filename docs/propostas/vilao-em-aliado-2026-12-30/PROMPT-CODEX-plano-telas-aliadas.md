@@ -156,9 +156,9 @@ Leia o `CLAUDE.md` da raiz e o de cada pacote antes de editar nele: `familia`, `
    a janela.
 2. **No celular, a frase do dia aparece sem rolar** em 360 × 640. É a tela que a pessoa mais abre, muitas vezes em pé, com uma mão.
 3. **O cabeçalho no celular é baixo e igual nas ferramentas:** uma linha "← nome do curso", o desenho, o nome da ferramenta e o botão do
-   filho. Sem segunda frase de apresentação. Essa peça está sendo feita por outra frente agora, em
-   `packages/familia/src/components/familia/course-tools/tool-header.tsx`, e vai estar na `staging` quando você chegar nas telas. **Use essa
-   peça.** Se ela ainda não estiver lá, comece pelas partes 7 a 9 e atualize a sua branch antes das telas.
+   filho. Sem segunda frase de apresentação. Essa peça já está na `staging`, e "Criar um jogo" usa: `ToolPath` e `ToolHeader`, em
+   `packages/familia/src/components/familia/course-tools/tool-header.tsx`. **Use as duas.** Elas já cuidam do celular, do tablet e do
+   computador.
 4. Nada passa da largura da tela, a partir de 320 px, e nada rola de lado.
 5. Botão, opção e interruptor têm 44 px ou mais nos dois sentidos, com espaço entre eles para o dedo.
 6. No celular, "Guardar a semana" fica preso embaixo, acima das abas do aplicativo, respeitando a área segura do aparelho
@@ -171,11 +171,13 @@ Leia o `CLAUDE.md` da raiz e o de cada pacote antes de editar nele: `familia`, `
 **Prova:** cada tela e cada estado são abertos em 320, 360, 390, 768, 1024 e 1440 px, no Chromium e no WebKit, no GitHub. A prova falha
 quando há rolagem de lado, texto cortado, palavra partida, alvo menor que 44 px ou frase do dia abaixo da primeira tela em 360 × 640. Siga o
 jeito de `packages/familia/tests/criar-jogo-browser.mjs` e guarde as fotos.
+A medida já existe em `packages/familia/tests/fixtures/larguras.mjs`, e o fluxo `.github/workflows/familia-larguras.yml` abre as páginas da
+Família nessas larguras. Acrescente a prova do plano a ele.
 
 ## 6. Duas sessões ao mesmo tempo
 
-A outra sessão do Codex trabalha no PR 847, branch `qa/visual-dos-jogos`. Outra frente está ajustando o celular de "Criar um jogo" e da
-página do curso. Para ninguém desfazer o trabalho do outro:
+A outra sessão do Codex trabalha no PR 847, branch `qa/visual-dos-jogos`. Os ajustes de celular de "Criar um jogo" e da página do curso já
+estão na `staging`. Para ninguém desfazer o trabalho do outro:
 
 **Não mexa em:**
 
