@@ -1,6 +1,8 @@
 /** Escreve o FERRAMENTAS.md do curso com o mesmo texto do canvas. node gen/documento.mjs */
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import { REPO } from './base.mjs'; import { FOCO, REGUA, NATUREZA, MEDE, ATIV, CASA, INFO, PRECISA, DESDE, FEITA, REUSO, FORA, TREINO } from './ferramentas.mjs'
+import { leSituacoes, pronome } from './situacoes.mjs'
+const SIT = leSituacoes()
 const PASTA = `${REPO}docs/aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/`
 /* lê os roteiros: as falas de cada aula e o texto que hoje descreve a atividade */
 const aulas = []; for (const a of readdirSync(PASTA).filter((x) => /^aulas-.*\.txt$/.test(x)).sort((a, b) => parseInt(a.slice(6)) - parseInt(b.slice(6)))) for (const l of readFileSync(PASTA + a, 'utf8').split(/\r?\n/)) {
@@ -94,6 +96,19 @@ ${CASA.map((f) => `| ${f.quando} | ${f.nome} |`).join('\n')}
 | Tenho uma dúvida que o curso não respondeu | Travou em algum ponto? |
 
 ${CASA.map((f) => ficha(f)).join('\n')}
+### Como funciona “O que eu digo agora?”
+
+- **Três passos:** o que ele tá fazendo, o que aconteceu e a frase. No computador e no tablet, tudo fica na mesma tela. No celular, é uma pergunta de cada vez, e a de cima encolhe quando a pessoa toca.
+- **São ${SIT.length} situações,** nos cinco usos da tela. Cada uma tem seis frases: três idades (até 7, de 8 a 11, 12 ou mais) e dois tempos, “Só um minutinho” e “Dá pra sentar”. Ela abre em “Só um minutinho”. Os textos estão em \`situacoes.txt\`.
+- **Depois da frase** vêm o que fazer, o que dizer se não funcionar, a aula que ensina aquilo e o quadro “A tela permite, ele exercita, onde isso ajuda”.
+- **Quando ele tá com raiva,** a frase só acolhe. A pista fica pra depois.
+- **${SIT.filter((s) => s.cuidado?.[0].includes('Aconteceu')).length} situações pedem cuidado** e levam para “Aconteceu algo estranho”: ${SIT.filter((s) => s.cuidado?.[0].includes('Aconteceu')).map((s) => '“' + pronome(s.nome) + '”').join(' e ')}.
+- **“Conte pra nossa equipe”** abre a mensagem que o curso já tem. É por ali que a gente descobre qual situação falta.
+
+| Ele tá | O que aconteceu |
+|---|---|
+${[['Assistir', 'Assistindo'], ['Jogar', 'Jogando'], ['Comunicar', 'Conversando'], ['Pesquisar', 'Pesquisando'], ['Criar', 'Criando']].map(([u, n]) => `| ${n} | ${SIT.filter((s) => s.uso === u).map((s) => pronome(s.nome)).join('; ')} |`).join('\n')}
+
 ## Como entram no admin
 
 As ferramentas já vêm prontas na plataforma, com os desenhos, os jogos e as 425 ideias dentro. Servem para qualquer curso. Quem cadastra só liga as que o curso usa. As telas estão na página 9 do canvas.

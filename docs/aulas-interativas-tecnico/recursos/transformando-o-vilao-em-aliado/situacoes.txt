@@ -6,6 +6,25 @@
 # permite, exercita (habilidade|onde isso ajuda).
 # {o/a} muda com filho ou filha. ~ele e ~ela não são o filho. {assunto} é um interesse do mapa, em minúsculas.
 
+# O que é cada habilidade, em poucas palavras: = nome|explicação.
+= Comunicação|Dizer o que pensa de um jeito que a outra pessoa entenda.
+= Interpretação|Juntar o que viu e entender o sentido.
+= Atenção|Reparar no que importa.
+= Flexibilidade|Mudar o jeito quando o primeiro não dá certo.
+= Regulação emocional|Perceber o que sente e se acalmar pra continuar.
+= Tomada de decisão|Pensar nas opções antes de escolher.
+= Planejamento|Pensar no que vem primeiro.
+= Organização da fala|Contar as coisas em ordem.
+= Controle do impulso|Esperar um instante antes de agir.
+= Perceber outro ponto de vista|Imaginar o que a outra pessoa pensou.
+= Vocabulário|Achar a palavra certa.
+= Avaliar informações|Conferir antes de acreditar.
+= Levantar hipóteses|Dar um palpite antes de procurar.
+= Criatividade|Ter uma ideia e fazer do jeito dele.
+= Ordenar etapas|Separar uma tarefa grande em pedaços.
+= Revisar uma ideia|Olhar de novo e melhorar.
+= Raciocínio lógico|Ir passo a passo até achar o motivo.
+
 ## chamou|Assistir|Me chamou pra ver
 7|Deixa eu sentar aqui. O que você quer que eu veja?|Mostra o pedacinho mais legal, que eu quero ver!
 8|Me mostra! Em que parte eu tenho que prestar atenção?|Tenho um minuto. Qual pedaço eu não posso perder?
@@ -238,7 +257,7 @@ exercita|Raciocínio lógico|Refazer uma conta passo a passo até achar onde err
 7|Não apaga ainda! Me mostra a parte que você não gostou.|Guarda esse e faz outro! Depois eu quero ver os dois.
 8|Espera um pouquinho! O que já ficou do jeito que você queria?|Guarda esse e mexe numa cópia. Depois você escolhe.
 12|O que te incomodou? Me mostra antes de apagar.|Salva com outro nome antes de recomeçar. Amanhã você olha de novo.
-depois|Se ele tiver com raiva, primeiro acolha. Depois, achem juntos uma parte que vale guardar.|Mais tarde, pergunte com qual ele ficou.
+depois|Se ele tá com raiva, primeiro acolha. Depois, achem juntos uma parte que vale guardar.|Mais tarde, pergunte com qual ele ficou.
 senao|Se ele já apagou|Vamos ver se dá pra desfazer? Se não der, você já sabe como começar.
 permite|Desfazer, guardar uma cópia e comparar as duas.
 exercita|Regulação emocional|Corrigir um trabalho sem jogar tudo fora.

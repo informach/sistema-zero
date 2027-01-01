@@ -9,15 +9,17 @@ const USOS = ['Assistir', 'Jogar', 'Comunicar', 'Pesquisar', 'Criar']
 const PARTES = { 7: 2, 8: 2, 12: 2, depois: 2, senao: 2, cuidado: 1, permite: 1, exercita: 2 }
 
 export const leSituacoes = () => {
-  const lista = []
+  const lista = [], hab = {}
   for (const l of readFileSync(ARQ, 'utf8').split(/\r?\n/)) {
     if (l.startsWith('## ')) { const [id, uso, nome, ...resto] = l.slice(3).split('|'); if (!nome || resto.length || !USOS.includes(uso)) throw Error('título: ' + l); lista.push({ id, uso, nome }); continue }
+    if (l.startsWith('= ')) { const [n, x] = l.slice(2).split('|'); if (!x || hab[n]) throw Error('habilidade: ' + l); hab[n] = x; continue }
     if (!l.trim() || l.startsWith('#')) continue
     const [campo, ...v] = l.split('|'), s = lista.at(-1)
     if (PARTES[campo] !== v.length || v.some((x) => !x.trim()) || s[campo]) throw Error('linha: ' + l)
     s[campo] = v
   }
   for (const s of lista) for (const c of Object.keys(PARTES)) if (c !== 'cuidado' && !s[c]) throw Error(`falta ${c} em ${s.id}`)
+  for (const s of lista) { s.oque = hab[s.exercita[0]]; if (!s.oque) throw Error('sem explicação: ' + s.exercita[0]) }
   if (new Set(lista.map((s) => s.id)).size !== lista.length) throw Error('id repetido')
   const todas = lista.flatMap((s) => [7, 8, 12].flatMap((f) => s[f])), rep = todas.filter((x, i) => todas.indexOf(x) !== i)
   if (rep.length) throw Error('frase repetida: ' + rep.join(' / '))
@@ -57,7 +59,7 @@ const $=(i)=>document.getElementById(i)
 let uso='',idade='8',ela=false
 const pr=${pronome.toString()}
 const t=(x)=>pr(x.replace('{assunto}','bichos'),ela).replace(/[&<>]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))
-const cartao=(s)=>'<article><h3>'+t(s.nome)+'</h3><div class="falas">'+['Dá pra sentar','Só um minutinho'].map((h,i)=>'<div><b>'+h+'</b><blockquote>“'+t(s[idade][i])+'”</blockquote><p>'+t(s.depois[i])+'</p></div>').join('')+'</div>'+(s.cuidado?'<p class="aviso">'+t(s.cuidado[0])+'</p>':'')+'<div class="fim"><div><p><b>'+t(s.senao[0])+'</b>“'+t(s.senao[1])+'”</p></div><div class="tela"><p><b>A tela permite</b>'+t(s.permite[0])+'</p><p><b>'+t('Ele exercita: ')+t(s.exercita[0])+'</b></p><p><b>Onde isso ajuda</b>'+t(s.exercita[1])+'</p></div></div></article>'
+const cartao=(s)=>'<article><h3>'+t(s.nome)+'</h3><div class="falas">'+['Dá pra sentar','Só um minutinho'].map((h,i)=>'<div><b>'+h+'</b><blockquote>“'+t(s[idade][i])+'”</blockquote><p>'+t(s.depois[i])+'</p></div>').join('')+'</div>'+(s.cuidado?'<p class="aviso">'+t(s.cuidado[0])+'</p>':'')+'<div class="fim"><div><p><b>'+t(s.senao[0])+'</b>“'+t(s.senao[1])+'”</p></div><div class="tela"><p><b>A tela permite</b>'+t(s.permite[0])+'</p><p><b>'+t('Ele exercita: ')+t(s.exercita[0])+'</b>'+t(s.oque)+'</p><p><b>Onde isso ajuda</b>'+t(s.exercita[1])+'</p></div></div></article>'
 function mostra(){$('lista').innerHTML=USOS.filter(([u])=>!uso||u===uso).map(([u,n])=>'<section><h2>'+ARTE[u]+n+'</h2><div class="lista">'+S.filter((s)=>s.uso===u).map(cartao).join('')+'</div></section>').join('')}
 const marca=(c,f)=>{for(const b of c.children)b.setAttribute('aria-pressed',f(b))}
 $('usos').innerHTML=USOS.map(([u,n])=>'<button type="button" id="u'+u+'" data-u="'+u+'" aria-pressed="false">'+n+'</button>').join('')

@@ -3124,7 +3124,7 @@
       "clipe": "video-a3-escolhas",
       "aula": 3,
       "titulo": "Escolher uma atividade que orienta",
-      "duracaoEstimadaS": 469,
+      "duracaoEstimadaS": 489,
       "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["controle"],
@@ -3715,6 +3715,18 @@
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
           "detalhe": "Mostrar um uso de cada vez, sem cartela de texto."
+        },
+        {
+          "ancora": "E você já pode começar a praticar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E você já pode começar a praticar.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Tela real da comemoração de fim de aula, com “Você liberou uma ferramenta”. Depois, a página do curso, com a ferramenta em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo."
         },
         {
           "ancora": "Agora, faça a atividade Três jeitos de ajudar.",

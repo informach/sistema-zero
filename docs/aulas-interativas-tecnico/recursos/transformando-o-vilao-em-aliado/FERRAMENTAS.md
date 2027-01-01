@@ -337,6 +337,23 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 - **O que fica guardado:** Os dias marcados, as frases que a pessoa mudou e o que o filho já fez em cada um dos cinco usos.
 - **Do que é feita:** As 425 ideias e frases, em três idades, e os três jeitos de ajudar que o curso ensina.
 
+### Como funciona “O que eu digo agora?”
+
+- **Três passos:** o que ele tá fazendo, o que aconteceu e a frase. No computador e no tablet, tudo fica na mesma tela. No celular, é uma pergunta de cada vez, e a de cima encolhe quando a pessoa toca.
+- **São 26 situações,** nos cinco usos da tela. Cada uma tem seis frases: três idades (até 7, de 8 a 11, 12 ou mais) e dois tempos, “Só um minutinho” e “Dá pra sentar”. Ela abre em “Só um minutinho”. Os textos estão em `situacoes.txt`.
+- **Depois da frase** vêm o que fazer, o que dizer se não funcionar, a aula que ensina aquilo e o quadro “A tela permite, ele exercita, onde isso ajuda”.
+- **Quando ele tá com raiva,** a frase só acolhe. A pista fica pra depois.
+- **2 situações pedem cuidado** e levam para “Aconteceu algo estranho”: “Ficou chateado com uma mensagem” e “Quer mandar uma foto”.
+- **“Conte pra nossa equipe”** abre a mensagem que o curso já tem. É por ali que a gente descobre qual situação falta.
+
+| Ele tá | O que aconteceu |
+|---|---|
+| Assistindo | Me chamou pra ver; Nunca me chama pra ver; Viu e não entendeu; Só quer ver a mesma coisa; Não quis conversar |
+| Jogando | Travou na mesma parte; Perdeu e ficou bravo; Quer desistir; Pediu pra eu passar a fase; Não entendo nada desse jogo |
+| Conversando | Ficou com vergonha na chamada; Só responde “foi boa”; Escreveu uma mensagem que pode dar briga; Ficou chateado com uma mensagem; Quer mandar uma foto |
+| Pesquisando | Não acha nada; Acreditou na primeira resposta; Quer copiar tudo; Pediu pra inteligência artificial fazer; Me perguntou, e eu não sei |
+| Criando | Não sabe por onde começar; Pediu “faz pra mim”; Perguntou se ficou bom; Só faz igual ao dos outros; O jogo que ele criou não funciona; Quer apagar tudo |
+
 ## Como entram no admin
 
 As ferramentas já vêm prontas na plataforma, com os desenhos, os jogos e as 425 ideias dentro. Servem para qualquer curso. Quem cadastra só liga as que o curso usa. As telas estão na página 9 do canvas.
