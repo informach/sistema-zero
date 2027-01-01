@@ -6,6 +6,8 @@ import {
   makeWeek,
   type Preferences,
   suggest,
+  type Use,
+  useLabels,
   uses,
 } from '@sistemazero/core/course-tools/plan'
 import type {
@@ -17,6 +19,7 @@ import type {
 import { ValidationError } from '@sistemazero/core/errors'
 import { planCatalog } from '../../domain/learning/plan-catalog'
 
+const weekNames = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'] as const
 const calendar = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'America/Sao_Paulo',
   year: 'numeric',
@@ -95,6 +98,9 @@ export function runPlan(
     settings.saved = true
   }
   const scopedTopics = [...settings.topics]
+  const query = cmd.operation === 'read' ? cmd.ideas : undefined
+  const askedDay = query && days.get(query.date)
+  if (askedDay && !scopedTopics.includes(askedDay.topic)) scopedTopics.push(askedDay.topic)
   if (
     'date' in cmd &&
     (cmd.operation === 'result' || cmd.operation === 'change' || cmd.operation === 'phrase')
@@ -166,6 +172,37 @@ export function runPlan(
           : undefined,
       exercise: item.kind === 'tempo' ? practice?.tempo : practice?.depois,
     }
+  }
+  // A escolha da tela é apenas o índice. Refaça a mesma sequência na confirmação.
+  const candidates = (base: PlanDay, topic: number, use: Use) => {
+    if (!settings.topics.includes(topic) && base.topic !== topic) invalid()
+    let history = [...(prefs.used ?? [])]
+    const options: Day[] = []
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const choice = { topic, use, kind: base.kind, when: base.when }
+      let item = suggest(catalog, prefs, choice, history)
+      if (options.some((o) => o.key === item.key)) {
+        history = options.map((o) => o.key)
+        item = suggest(catalog, prefs, choice, history)
+      }
+      if (options.some((o) => o.key === item.key)) break
+      options.push(item)
+      history.push(item.key)
+    }
+    return options
+  }
+  let ideas: PlanView['ideas']
+  if (query) {
+    if (!askedDay || query.date > today || !settings.saved) invalid()
+    const { same } = freeDates(today, [...days.keys()], settings.days, query.date)
+    const prior = days.get(same)
+    const locked = !!(
+      prior?.custom ||
+      prior?.result ||
+      (prior?.sourceDate && prior.sourceDate !== query.date)
+    )
+    const items = locked && prior ? [prior] : candidates(askedDay, query.topic, query.use)
+    ideas = { date: same, locked, phrases: items.map((d) => d.pergunta ?? d.frase) }
   }
   // Congele o que foi combinado. Uma leitura só cria datas da semana que ainda não começou no banco.
   if (cmd.operation === 'preview' || (settings.saved && settings.made !== first)) {
@@ -273,11 +310,14 @@ export function runPlan(
           ...changed,
           planned: result.target,
           changeText:
-            'A frase vai pra ' +
-            (result.target === tomorrow
-              ? 'amanhã'
-              : result.target.split('-').reverse().slice(0, 2).join('/')) +
-            '.',
+            result.target === same
+              ? 'Entra no lugar da frase ' +
+                ([0, 6].includes(weekday(same)) ? 'do próximo ' : 'da próxima ') +
+                weekNames[weekday(same)] +
+                '.'
+              : 'A frase vai pra ' +
+                (result.target === tomorrow ? 'amanhã' : weekNames[weekday(result.target)]) +
+                '.',
         })
       } else {
         const { topic, use, when, kind } = old
@@ -291,9 +331,11 @@ export function runPlan(
               : topic
         if (!options.includes(newTopic) && newTopic !== topic) invalid()
         const newUse =
-          result.answer === 'no' && result.change === 'uso'
-            ? (result.use ?? uses[(uses.indexOf(use) + 1) % uses.length] ?? use)
-            : use
+          result.answer === 'yes'
+            ? (result.use ?? use)
+            : result.answer === 'no' && result.change === 'uso'
+              ? (result.use ?? uses[(uses.indexOf(use) + 1) % uses.length] ?? use)
+              : use
         const newTime =
           result.answer === 'no' && result.change === 'hora'
             ? (result.when ?? (when === 'no jantar' ? 'antes de dormir' : 'no jantar'))
@@ -309,6 +351,11 @@ export function runPlan(
           const repeat =
             result.answer === 'no' && (result.change === 'nada' || result.change === 'hora')
 
+          const chosen =
+            result.answer === 'yes'
+              ? candidates(old, newTopic, newUse)[result.option ?? 0]
+              : undefined
+          if (result.answer === 'yes' && !chosen) invalid()
           const follow = repeat
             ? {
                 ...carry,
@@ -318,12 +365,13 @@ export function runPlan(
               }
             : freeze(
                 same,
-                suggest(
-                  catalog,
-                  prefs,
-                  { topic: newTopic, use: newUse, kind, when: newTime },
-                  prefs.used,
-                ),
+                chosen ??
+                  suggest(
+                    catalog,
+                    prefs,
+                    { topic: newTopic, use: newUse, kind, when: newTime },
+                    prefs.used,
+                  ),
               )
           days.set(same, {
             ...follow,
@@ -332,16 +380,40 @@ export function runPlan(
             planned: undefined,
             changeText: undefined,
           })
+          const name = catalog.topics[newTopic]?.name.toLocaleLowerCase('pt-BR') ?? 'esse interesse'
+          const label = useLabels[newUse].toLowerCase()
+          const pronoun = nome.pronoun
+          const article = weekday(same) === 0 || weekday(same) === 6 ? 'o' : 'a'
           const message =
             result.answer === 'yes'
-              ? 'Na próxima, ' +
-                (catalog.topics[newTopic]?.name.toLocaleLowerCase('pt-BR') ?? 'outro assunto') +
+              ? (use === newUse ? 'Continua em ' : 'Muda pra ') +
+                label +
+                (newTopic === topic ? ', de novo com ' : ', agora com ') +
+                name +
                 '.'
               : {
-                  hora: 'Muda só a hora.',
-                  uso: 'Muda só o uso.',
-                  assunto: 'Muda só o assunto.',
-                  nada: 'O convite continua de pé.',
+                  hora: 'A frase volta ' + (newTime ?? 'em outro horário') + '.',
+                  uso:
+                    'N' +
+                    article +
+                    ' ' +
+                    weekNames[weekday(same)] +
+                    ' ' +
+                    pronoun +
+                    ' prefere ' +
+                    label +
+                    '. O interesse continua ' +
+                    name +
+                    '.',
+                  assunto: 'Continua em ' + label + ', agora com ' + name + '.',
+                  nada:
+                    'A mesma frase volta n' +
+                    article +
+                    ' próxim' +
+                    article +
+                    ' ' +
+                    weekNames[weekday(same)] +
+                    '.',
                 }[result.change]
           days.set(cmd.date, { ...changed, planned: same, changeText: message })
         }
@@ -418,6 +490,7 @@ export function runPlan(
       : []
   const topic = settings.topics[0]
   return {
+    ideas,
     suggestion:
       topic === undefined
         ? ''

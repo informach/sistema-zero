@@ -83,7 +83,14 @@ export async function executePlan(
         .where(
           and(
             range,
-            or(gte(days.day, previousWeek), 'date' in cmd ? eq(days.day, cmd.date) : undefined),
+            or(
+              gte(days.day, previousWeek),
+              'date' in cmd
+                ? eq(days.day, cmd.date)
+                : cmd.operation === 'read' && cmd.ideas
+                  ? eq(days.day, cmd.ideas.date)
+                  : undefined,
+            ),
           ),
         )
         .orderBy(days.day)

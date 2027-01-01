@@ -32,6 +32,36 @@ const preview = planCommandSchema.parse({
   skills: ['memoria'],
   days: [{ weekday: 5 }, { weekday: 6, kind: 'tempo' }],
 })
+test('a frase que aparece na escolha é a que fica na semana seguinte', () => {
+  const draft = runPlan(initialPlan(child), preview, child, today, 2)
+  const saved = runPlan(draft, { ...edit, operation: 'saveWeek' }, child, today, 2)
+  const day = saved.days.find((d) => d.date === today)
+  if (!day) throw new Error('Falta hoje')
+  const choices = (topic: number) =>
+    runPlan(saved, { ...read, ideas: { date: today, topic, use: day.use } }, child, today, 2).ideas
+  const first = choices(1)
+  const second = choices(2)
+  if (!first || !second) throw new Error('Falta a frase')
+  expect(first.phrases[0]).not.toBe(second.phrases[0])
+  expect(second.phrases.length).toBeGreaterThan(1)
+  expect(saved.days.some((d) => d.date === second.date)).toBe(false)
+  for (const [option, phrase] of second.phrases.entries()) {
+    const result = runPlan(
+      saved,
+      {
+        ...edit,
+        operation: 'result',
+        date: today,
+        result: { answer: 'yes', observed: [1], next: 2, use: day.use, option },
+      },
+      child,
+      today,
+      2,
+    )
+    const follow = result.days.find((d) => d.date === second.date)
+    expect(follow?.pergunta ?? follow?.frase).toBe(phrase)
+  }
+})
 test('datas de São Paulo e primeira segunda de janeiro', () => {
   expect(localDay(new Date('2027-01-01T02:59:59Z'))).toBe('2026-12-31')
   expect(localDay(new Date('2027-01-01T03:00:00Z'))).toBe(today)

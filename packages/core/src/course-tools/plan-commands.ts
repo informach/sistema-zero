@@ -21,6 +21,8 @@ const result = z.discriminatedUnion('answer', [
     observed: z.array(z.int().min(0).max(3)).max(4).refine(unique),
     note: z.string().trim().max(300).optional(),
     next: topicSchema.optional(),
+    use: z.enum(uses).optional(),
+    option: z.int().min(0).max(2).optional(),
   }),
   z.strictObject({
     answer: z.literal('no'),
@@ -41,6 +43,7 @@ export const planCommandSchema = z.discriminatedUnion('operation', [
     operation: z.literal('read'),
     archive: z.boolean().optional(),
     before: date.optional(),
+    ideas: z.strictObject({ date, topic: topicSchema, use: z.enum(uses) }).optional(),
   }),
   z.strictObject({ ...edit, operation: z.literal('preview'), ...settings, days: schedule }),
   z.strictObject({
@@ -118,6 +121,7 @@ export interface PlanDay extends Day {
   together?: string
 }
 export interface PlanView {
+  ideas?: { date: string; locked: boolean; phrases: string[] }
   revision: string | null
   settings: PlanSettings
   names: Record<number, string>
