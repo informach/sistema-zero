@@ -2,12 +2,13 @@ import {
   alteracoesDaCamera,
   type ComandoDeCenario,
   cameraDoMarcador,
-  comEvento,
+  conferirAtividades,
   type DocumentoDeCenario,
-  eventoDoMarcador,
+  definirAtividade,
   type FonteDeAlturas,
   indiceDaOrganizacao,
   medidasDoMarcador,
+  pontoAtivo,
 } from '@sistemazero/molda-cenarios-core/v2'
 import type { Palco } from '@sistemazero/molda-cenarios-motor'
 import {
@@ -26,7 +27,9 @@ import {
 import { useState } from 'react'
 import { mudarApoioDoMarcador, NOMES_JOGO, tipoDoMarcador } from '../jogo-formulario'
 import type { useJogo } from '../useJogo'
+import { AtividadeDoMarcador } from './AtividadeDoMarcador'
 import { CampoVetor } from './CamposDoJogo'
+import { MapaDeJogo } from './MapaDeJogo'
 import { MarcadorParametros } from './MarcadorParametros'
 import { MarcadorPontos } from './MarcadorPontos'
 import { CampoNumero } from './Painel'
@@ -94,6 +97,12 @@ export function Jogo({
       t.informarErro(erro instanceof Error ? erro.message : 'Não consegui usar esta vista.')
     }
   }
+  const pontos = apenasLuzes
+    ? []
+    : documento.marcadores.flatMap((p) => {
+        const a = pontoAtivo(p)
+        return a && !indice.flags.get(p.id)?.oculto ? [a] : []
+      })
   let medida: string | null = null
   if (m?.configuracao?.tipo === 'regua' || m?.configuracao?.tipo === 'rota') {
     try {
@@ -136,36 +145,32 @@ export function Jogo({
               </button>
             ))}
           </div>
+          <MapaDeJogo pontos={pontos} selecionar={aoSelecionar} />
+          {pontos.length > 0 &&
+            conferirAtividades(pontos, alturaDoAvatar() * 0.17).map((erro) => (
+              <p className="mcn-recusa" key={erro}>
+                {erro}
+              </p>
+            ))}
           {escolhido ? (
             <section className="mcn-grupo" aria-label="Marcador escolhido">
               <h3>{escolhido.nome}</h3>
               {executar && !apenasLuzes ? (
-                <label className="mcn-grupo">
-                  Objetivo do jogo
-                  <select
-                    className="sz-tool-select"
-                    disabled={indisponivel || indice.flags.get(escolhido.id)?.bloqueado}
-                    value={eventoDoMarcador(escolhido) ?? ''}
-                    onChange={(e) => {
-                      const valor = e.currentTarget.value
-                      const evento = valor === 'usar' || valor === 'chegar' ? valor : null
+                <AtividadeDoMarcador
+                  key={JSON.stringify([escolhido.id, escolhido.propriedades])}
+                  marcador={escolhido}
+                  bloqueado={indisponivel || !!indice.flags.get(escolhido.id)?.bloqueado}
+                  salvar={(a) =>
+                    tentar(() => {
                       if (
                         !executar([
-                          { tipo: 'marcador.definir', marcador: comEvento(escolhido, evento) },
+                          { tipo: 'marcador.definir', marcador: definirAtividade(escolhido, a) },
                         ])
                       )
                         t.informarErro('Não foi possível alterar o objetivo.')
-                    }}
-                  >
-                    <option value="">Sem objetivo</option>
-                    <option value="chegar">Chegar ao marcador</option>
-                    <option value="usar">Usar o marcador</option>
-                  </select>
-                  <span className="text-sm text-mld-muted">
-                    O cenário guarda a regra. O jogo precisa informar quando o personagem chega ou
-                    interage.
-                  </span>
-                </label>
+                    })
+                  }
+                />
               ) : null}
               <p className="text-sm text-mld-muted">
                 {NOMES_JOGO[tipoDoMarcador(escolhido)]} · use Mover e Girar no palco, ou abra os

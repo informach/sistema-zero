@@ -386,7 +386,7 @@ export function DigitacaoPessoal({
                   const visitas = grupo.praticas.map((_, diaDaSemana) => inicio + diaDaSemana)
                   const total = visitas.filter((i) => historico.visitas[i]).length
                   return (
-                    <li className="kz-carta kz-carta--branca" key={grupo.nome}>
+                    <Cartao como="li" solto key={grupo.nome}>
                       <Ladrilho
                         icone={Keyboard}
                         cor={visita !== null && visitas.includes(visita) ? 'amarelo' : 'azul'}
@@ -422,7 +422,7 @@ export function DigitacaoPessoal({
                           ))}
                         </div>
                       )}
-                    </li>
+                    </Cartao>
                   )
                 })}
               </ul>
@@ -441,7 +441,7 @@ export function DigitacaoPessoal({
                   {antigasDaFaixa.map((grupo, missao) => {
                     const acesas = [0, 1, 2].filter((r) => campeas.has(`${missao}-${r}`))
                     return (
-                      <li className="kz-carta kz-carta--branca" key={grupo.name}>
+                      <Cartao como="li" solto key={grupo.name}>
                         <Ladrilho icone={Star} cor="amarelo" />
                         <div>
                           <b className="kz-nome">{grupo.name}</b>
@@ -465,7 +465,7 @@ export function DigitacaoPessoal({
                               ? 'Continuar'
                               : 'Começar'}
                         </Botao>
-                      </li>
+                      </Cartao>
                     )
                   })}
                 </ul>

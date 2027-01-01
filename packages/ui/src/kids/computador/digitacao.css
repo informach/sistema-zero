@@ -1205,7 +1205,7 @@
         0 0 0 2px var(--sz-line),
         0 5px 0 2px var(--sz-card-step);
       color: var(--sz-ink);
-      font: 900 1.75rem / 1 inherit;
+      font: 900 1.75rem / 1 var(--font-display);
     }
   }
   @container kz-janela (width < 40rem) {

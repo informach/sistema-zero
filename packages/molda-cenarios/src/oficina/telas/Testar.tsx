@@ -24,6 +24,7 @@ import {
 } from 'lucide-react'
 import { type JSX, useEffect, useState, useSyncExternalStore } from 'react'
 import { Dialogo } from '../pecas'
+import { MapaDeJogo } from './MapaDeJogo'
 
 const MODOS = [
   ['terceira', 'Terceira pessoa'],
@@ -283,6 +284,8 @@ export function ControlesTeste({
   useEffect(() => {
     if (estado.pausado) setCorrer(false)
   }, [estado.pausado])
+  const [medir, alternar] = useState(false)
+  const a = estado.atividades
   const p = estado.percurso
   return (
     <section className="mcn-teste-controles" aria-label="Exploração do cenário">
@@ -327,61 +330,103 @@ export function ControlesTeste({
         </button>
       </div>
       <div className="mcn-teste-medida mld-float">
-        <div className="flex flex-wrap items-center gap-2">
-          <Footprints aria-hidden="true" />
-          <strong>Percurso</strong>
-          <span>
-            {p.estado === 'medindo'
-              ? 'Medindo'
-              : p.estado === 'concluido'
-                ? 'Concluído'
-                : 'Pronto para medir'}
-          </span>
-        </div>
-        <dl>
-          <div>
-            <dt>Direta</dt>
-            <dd>{numero(p.direta)} m</dd>
-          </div>
-          <div>
-            <dt>Caminhada</dt>
-            <dd>{numero(p.caminhada)} m</dd>
-          </div>
-          <div>
-            <dt>Tempo ativo</dt>
-            <dd>{numero(p.segundos)} s</dd>
-          </div>
-        </dl>
-        <div className="flex flex-wrap gap-1">
-          <button
-            type="button"
-            className="sz-tool-pill"
-            disabled={estado.modo === 'voo' || estado.pausado || estado.caiu}
-            onClick={() => comandar({ percurso: p.estado === 'medindo' ? 'finalizar' : 'iniciar' })}
-          >
-            {p.estado === 'medindo' ? <Square aria-hidden="true" /> : <Play aria-hidden="true" />}
-            {p.estado === 'medindo' ? 'Finalizar' : 'Medir caminhada'}
+        {a && (
+          <button type="button" className="sz-tool-pill" onClick={() => alternar(!medir)}>
+            {medir ? 'Ver objetivos' : 'Medir percurso'}
           </button>
-          <button
-            type="button"
-            className="sz-tool-pill"
-            onClick={() => comandar({ percurso: 'zerar' })}
-          >
-            Zerar
-          </button>
-        </div>
-        <small>Conta só a caminhada no chão. Pausas, voo, nado e retornos ficam de fora.</small>
-        {p.inicio && p.fim ? (
-          <details>
-            <summary>Pontos do percurso</summary>
-            <p>
-              Início: {numero(p.inicio.x)}; {numero(p.inicio.y)}; {numero(p.inicio.z)} m
-            </p>
-            <p>
-              Fim: {numero(p.fim.x)}; {numero(p.fim.y)}; {numero(p.fim.z)} m
-            </p>
-          </details>
-        ) : null}
+        )}
+        {a && !medir ? (
+          <>
+            <strong>{a.area || 'Objetivos'}</strong>
+            <MapaDeJogo pontos={a.pontos} eu={estado.posicao} />
+            <div role="status">
+              {estado.modo === 'voo'
+                ? 'Volte a caminhar para interagir.'
+                : a.aviso || 'Aproxime-se de um objetivo.'}
+            </div>
+            {a.acao && (
+              <button
+                type="button"
+                className="sz-tool-pill sz-tool-pill--primary"
+                disabled={estado.pausado || estado.caiu}
+                onClick={() => comandar({ usar: true })}
+              >
+                {a.acao} · F
+              </button>
+            )}
+            <button
+              type="button"
+              className="sz-tool-pill"
+              onClick={() => comandar({ reiniciarDesafios: true })}
+            >
+              Reiniciar desafios
+            </button>
+          </>
+        ) : (
+          <>
+            <div className="flex flex-wrap items-center gap-2">
+              <Footprints aria-hidden="true" />
+              <strong>Percurso</strong>
+              <span>
+                {p.estado === 'medindo'
+                  ? 'Medindo'
+                  : p.estado === 'concluido'
+                    ? 'Concluído'
+                    : 'Pronto para medir'}
+              </span>
+            </div>
+            <dl>
+              <div>
+                <dt>Direta</dt>
+                <dd>{numero(p.direta)} m</dd>
+              </div>
+              <div>
+                <dt>Caminhada</dt>
+                <dd>{numero(p.caminhada)} m</dd>
+              </div>
+              <div>
+                <dt>Tempo ativo</dt>
+                <dd>{numero(p.segundos)} s</dd>
+              </div>
+            </dl>
+            <div className="flex flex-wrap gap-1">
+              <button
+                type="button"
+                className="sz-tool-pill"
+                disabled={estado.modo === 'voo' || estado.pausado || estado.caiu}
+                onClick={() =>
+                  comandar({ percurso: p.estado === 'medindo' ? 'finalizar' : 'iniciar' })
+                }
+              >
+                {p.estado === 'medindo' ? (
+                  <Square aria-hidden="true" />
+                ) : (
+                  <Play aria-hidden="true" />
+                )}
+                {p.estado === 'medindo' ? 'Finalizar' : 'Medir caminhada'}
+              </button>
+              <button
+                type="button"
+                className="sz-tool-pill"
+                onClick={() => comandar({ percurso: 'zerar' })}
+              >
+                Zerar
+              </button>
+            </div>
+            <small>Conta só a caminhada no chão. Pausas, voo, nado e retornos ficam de fora.</small>
+            {p.inicio && p.fim ? (
+              <details>
+                <summary>Pontos do percurso</summary>
+                <p>
+                  Início: {numero(p.inicio.x)}; {numero(p.inicio.y)}; {numero(p.inicio.z)} m
+                </p>
+                <p>
+                  Fim: {numero(p.fim.x)}; {numero(p.fim.y)}; {numero(p.fim.z)} m
+                </p>
+              </details>
+            ) : null}
+          </>
+        )}
       </div>
       {estado.pausado || estado.caiu ? (
         <div className="mcn-teste-pausa mld-float" role="status">
