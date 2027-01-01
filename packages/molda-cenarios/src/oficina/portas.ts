@@ -239,6 +239,8 @@ export class CenarioDesatualizado extends Error {
 
 export interface CenariosHost {
   /** Publicação autorizada da equipe; o host de ensaio mantém estado separado. */
+  referencia?(espacoId: string): Promise<{ digest: string; conteudo: string }>
+  jogos?: Jogos
   publicacoes?: import('./publicacoes').PublicacoesDeCenariosHost
   espacos(): Promise<Espaco[]>
   /**
@@ -382,4 +384,23 @@ export interface CenariosHost {
     imagem: Blob,
     sinal?: AbortSignal,
   ): Promise<string>
+}
+
+export type VersaoJogo = { id: string; revisao: number; objetos: number; marcadores: number }
+export interface Jogos {
+  listar(signal: AbortSignal): Promise<{ itemId: string; name: string; revision: number }[]>
+  comparar(
+    item: string,
+    id: string,
+    revisao: number,
+    signal: AbortSignal,
+  ): Promise<{
+    atual: VersaoJogo | null
+    nova: VersaoJogo
+    anteriores: VersaoJogo[]
+    igual: boolean
+    avisos: string[]
+    base: number
+    confirmar(voltar?: string): Promise<number>
+  }>
 }
