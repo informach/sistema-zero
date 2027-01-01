@@ -4,10 +4,8 @@ import { activityPage, childInfo } from '../flow'
 import { feminine } from '../language'
 import { icons } from '../o-que-entrou-em-acao/summary'
 import { Art, Outcome, type Profile, type Props, Reveal } from '../shared'
-import { situations } from './content'
-export function selectedSkills(ids: number[]) {
-  return [...new Set(ids.flatMap((i) => situations[i]?.skill ?? []))]
-}
+import { selectedSkills, situations } from './content'
+
 function Choose({ activity, profile }: { activity: Props; profile: Profile }) {
   const { answers, onChange } = activity
   const { child } = profile

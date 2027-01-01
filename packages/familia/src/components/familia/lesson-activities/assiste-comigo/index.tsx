@@ -28,7 +28,7 @@ function Truck({ t }: { t: number }) {
           ? 244 + (t - 41) * 6
           : 334 + (t - 56) * 14
   const drop = Math.min(1, Math.max(0, (t - b - 1) / 1.5))
-  const view = close ? x + 155 + ' 154 180 218' : '0 0 720 405'
+  const view = close ? x + 161 + ' ' + (222 - jump * 58) + ' 146 82.125' : '0 0 720 405'
   return (
     <svg
       viewBox={view}
@@ -141,7 +141,7 @@ function Movie({ activity }: { activity: Props }) {
                   ))}
                 </div>
               )}
-              <p>{rows[i]?.line}</p>
+              {rows[i]?.line && <p>{rows[i]?.line}</p>}
             </>
           )}
           next={next[step]}

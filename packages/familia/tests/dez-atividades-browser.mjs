@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
+import { medirLargura } from './fixtures/larguras.mjs'
 
 const browser = process.env.ENGINE || 'chromium'
 const id = '66666666-aaaa-4666-8666-666666666666'
@@ -31,7 +32,18 @@ await runFamiliaComponentBrowser(
         }
         return send(attempt ? { attempt: { result }, progress } : progress)
       }
-      if (!_url.pathname.endsWith('/tools')) return send({ count: 0, items: [] })
+      if (_url.pathname.endsWith('/gamification/me'))
+        return send({
+          xp: 0,
+          streak: { current: 0, longest: 0, activeToday: false },
+          badges: [],
+          recent: [],
+          trackRewards: [],
+        })
+      if (_url.pathname.endsWith('/pendencias') || _url.pathname.includes('unread'))
+        return send({ count: 0, items: [] })
+      if (!_url.pathname.endsWith('/tools'))
+        return req.method === 'GET' ? send({ error: { code: 'NOT_FOUND' } }, 404) : send({})
       if (guest) return send({ children: [], active: null })
       let participar
       if (req.method === 'PUT') {
@@ -58,7 +70,7 @@ await runFamiliaComponentBrowser(
     },
   },
   async ({ page, origin, artifacts }) => {
-    page.on('pageerror', (e) => console.error(e.message))
+    page.on('pageerror', (e) => console.error(e.stack ?? e.message))
     const issues = []
     for (const width of [360, 768, 1440, 320, 390, 1024]) {
       await page.setViewportSize({ width, height: width < 600 ? 640 : 960 })
@@ -85,80 +97,118 @@ await runFamiliaComponentBrowser(
             )
             .map((el) => el.className + ':' + el.innerText.slice(0, 22)),
         )
+        if (name.startsWith('aula-') || name.startsWith('passo-'))
+          clipped.push(...(await page.evaluate(medirLargura)))
         if (clipped.length) issues.push({ width, name, clipped })
       }
       const click = (s, i = 0) => page.locator(s).nth(i).click()
-      if ([360, 768, 1440].includes(width)) {
-        for (const n of [2, 3, 4, 5, 6, 7, 8]) {
-          daughter = n === 4
-          guest = n === 3
-          await page.goto(origin + '/?lesson=' + n)
-          await page
-            .locator('.fa-lesson')
-            .waitFor({ timeout: 8000 })
-            .catch(async (err) => {
-              console.error(n, await page.locator('body').innerText())
-              throw err
-            })
-          await page.evaluate(async () => {
-            await document.fonts.ready
-            await Promise.all([...document.images].map((img) => img.decode()))
+      for (const n of [2, 3, 4, 5, 6, 7, 8]) {
+        daughter = n === 4
+        guest = n === 3
+        await page.goto(origin + '/?lesson=' + n)
+        await page
+          .locator('.fa-lesson')
+          .waitFor({ timeout: 8000 })
+          .catch(async (err) => {
+            console.error(n, await page.locator('body').innerText())
+            throw err
           })
-          if (width === 360)
-            await page.screenshot({ path: join(artifacts, 'abertura-' + n + '.png') })
-          await photo('aula-' + n)
-          if (n === 4) {
-            for (const [i, method] of [1, 1, 2, 0].entries()) {
-              if (i >= 2) {
-                const day = i === 2 ? 'sexta' : 'sabado'
-                const initial = page.locator('.fa-scene img[src$="' + day + '-antes.svg"]')
-                await initial.waitFor()
-                await photo(day + '-antes')
-                await click('.fa-methods button', method)
-                for (const opt of [0, 2, 1]) {
-                  await click('.fa-options button', opt)
-                  await page.locator('.fa-result img[src$="' + day + '-' + opt + '.svg"]').waitFor()
-                  assert.equal(await initial.count(), 1)
-                  await photo(day + '-' + opt)
-                }
-                await click('.fa-link')
-                for (const opt of [0, 1, 2])
-                  assert.equal(
-                    await page
-                      .locator('.fa-result img[src$="' + day + '-' + opt + '.svg"]')
-                      .count(),
-                    1,
-                  )
-                await click('.fa-link')
-                if (i === 3) {
-                  for (const dest of [0, 2, 3]) {
-                    await click('.fa-week button', dest)
-                    if (dest > 0)
-                      await page
-                        .locator(
-                          '.fa-result img[src$="' + (dest === 2 ? 'sexta' : 'sabado') + '-1.svg"]',
-                        )
-                        .waitFor()
-                  }
-                }
-              } else await click('.fa-methods button', method)
-              await click('.fa-options button', [1, 2, 1, 1][i])
-              await click('.fa-next')
-            }
-            await page.locator('.fa-home').waitFor()
-            await photo('resumo-filha')
-            await click('.fa-actions [aria-label="Fazer de novo"]')
-            assert.equal(await page.locator('.fa-result').count(), 0)
-            for (const method of [1, 1, 2, 0]) {
-              await click('.fa-methods button', method)
-              await click('.fa-options button', 0)
-              await click('.fa-next')
-            }
-            await photo('resumo-alternativo')
+        await page.evaluate(async () => {
+          await document.fonts.ready
+          await Promise.all([...document.images].map((img) => img.decode()))
+        })
+        if (width === 360)
+          await page.screenshot({ path: join(artifacts, 'abertura-' + n + '.png') })
+        await photo('aula-' + n)
+        if (n === 2) {
+          for (let i = 0; i < 6; i++) {
+            await click('.fa-options button', i % 4)
+            await photo('passo-cena-' + i)
+            await click('.fa-next')
           }
+          await photo('passo-seis')
         }
-        daughter = guest = false
+        if (n === 3) {
+          for (const opt of [7, 8, 2]) await click('.fa-methods button', opt)
+          assert.equal(await page.locator('.fa-methods [aria-pressed=true]').count(), 2)
+          await photo('passo-duas')
+        }
+        if (n === 5 || n === 7) {
+          for (const [i, opt] of (n === 5 ? [1, 2, 1] : [1, 1, 2]).entries()) {
+            if (n === 5) await click('.fa-media button')
+            await click('.fa-options button', opt)
+            await photo('passo-' + n + '-' + i)
+            await click('.fa-next')
+          }
+          await photo('passo-' + n + '-fim')
+        }
+        if (n === 6) {
+          await click('.fa-options button')
+          await click('.fa-next')
+          await click('.fa-options button', 1)
+          await photo('passo-cesta')
+          await click('.fa-next')
+          await click('.fa-chip', 4)
+          await photo('passo-jogo')
+        }
+        if (n === 8) {
+          for (let i = 0; i < 3; i++) {
+            for (let j = 0; j < 3; j++) await click('.fa-chip', 2 * j + ((i + j) % 2 ? 0 : 1))
+            await photo('passo-fontes-' + i)
+            await click('.fa-next')
+          }
+          await click('.fa-options button', 1)
+          await photo('passo-pista')
+        }
+        if (n === 4) {
+          for (const [i, method] of [1, 1, 2, 0].entries()) {
+            if (i >= 2) {
+              const day = i === 2 ? 'sexta' : 'sabado'
+              const initial = page.locator('.fa-scene img[src$="' + day + '-antes.svg"]')
+              await initial.waitFor()
+              await photo(day + '-antes')
+              await click('.fa-methods button', method)
+              for (const opt of [0, 2, 1]) {
+                await click('.fa-options button', opt)
+                await page.locator('.fa-result img[src$="' + day + '-' + opt + '.svg"]').waitFor()
+                assert.equal(await initial.count(), 1)
+                await photo(day + '-' + opt)
+              }
+              await click('.fa-link')
+              for (const opt of [0, 1, 2])
+                assert.equal(
+                  await page.locator('.fa-result img[src$="' + day + '-' + opt + '.svg"]').count(),
+                  1,
+                )
+              await click('.fa-link')
+              if (i === 3) {
+                for (const dest of [0, 2, 3]) {
+                  await click('.fa-week button', dest)
+                  if (dest > 0)
+                    await page
+                      .locator(
+                        '.fa-result img[src$="' + (dest === 2 ? 'sexta' : 'sabado') + '-1.svg"]',
+                      )
+                      .waitFor()
+                }
+              }
+            } else await click('.fa-methods button', method)
+            await click('.fa-options button', [1, 2, 1, 1][i])
+            await click('.fa-next')
+          }
+          await page.locator('.fa-home').waitFor()
+          await photo('resumo-filha')
+          await click('.fa-actions [aria-label="Fazer de novo"]')
+          assert.equal(await page.locator('.fa-result').count(), 0)
+          for (const method of [1, 1, 2, 0]) {
+            await click('.fa-methods button', method)
+            await click('.fa-options button', 0)
+            await click('.fa-next')
+          }
+          await photo('resumo-alternativo')
+        }
       }
+      daughter = guest = false
       await page.goto(origin + '/?memory')
       await page.locator('.child-pill').waitFor()
       for (const i of [1, 2, 3, 0]) {

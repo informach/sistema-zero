@@ -10,19 +10,20 @@ export function useReduced() {
   }, [])
   return reduced
 }
-export function useFilm(start: number, end: number) {
+export function useFilm(start: number, end: number, resumeOnReturn=false) {
   const [time, seek] = useState(start)
   const reduced = useReduced()
   const [play, run] = useState(true)
   useEffect(() => {
     function pause() {
       if (document.hidden) run(false)
+else if(resumeOnReturn) run(true)
     }
     document.addEventListener('visibilitychange', pause)
     return () => document.removeEventListener('visibilitychange', pause)
-  }, [])
+  }, [resumeOnReturn])
   useEffect(() => {
-    if (!play || reduced) return
+    if (!play || reduced || document.hidden) return
     let previous = performance.now(),
       id = 0
     function tick(now: number) {

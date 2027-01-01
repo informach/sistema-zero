@@ -81,10 +81,17 @@ test('Pra quê acompanha a filha em todas as atividades', () => {
   )
 })
 
+import { readFileSync } from 'node:fs'
 import { moments } from '../src/components/familia/lesson-activities/assiste-comigo/content'
-import { sources } from '../src/components/familia/lesson-activities/da-pra-concluir-isso/content'
+import {
+  clues,
+  sources,
+} from '../src/components/familia/lesson-activities/da-pra-concluir-isso/content'
 import { scenes } from '../src/components/familia/lesson-activities/o-que-entrou-em-acao/content'
-import { situations } from '../src/components/familia/lesson-activities/o-que-treinar/content'
+import {
+  selectedSkills,
+  situations,
+} from '../src/components/familia/lesson-activities/o-que-treinar/content'
 import { conversations } from '../src/components/familia/lesson-activities/quem-ta-do-outro-lado/content'
 import {
   genres,
@@ -121,5 +128,44 @@ test('as escolhas da tela coincidem com o que valida cada atividade', () => {
     expect(platformCompleted(id, { ...data, completed: true })).toBe(true)
     for (const k of Object.keys(data))
       expect(platformCompleted(id, { ...data, completed: true, [k]: -1 })).toBe(false)
+  }
+})
+
+import { responses } from '../src/components/familia/lesson-activities/atelie-de-ideias/content'
+import { scenes as illustrations } from '../src/components/familia/lesson-activities/tres-jeitos-de-ajudar/scenes'
+
+test('sexta e sábado têm cenas iniciais distintas das três consequências, com descrição', () => {
+  for (const [day, rows] of Object.entries(illustrations)) {
+    expect(rows.map((r) => r.id)).toEqual(['antes', 0, 1, 2].map((i) => day + '-' + i))
+    for (const { id, alt } of rows) {
+      const svg = new URL('../public/atividades/' + id + '.svg', import.meta.url)
+      expect(readFileSync(svg, 'utf8')).toContain('aria-label="' + alt + '"')
+    }
+  }
+})
+test('dez situações, isoladas e em pares nos dois sentidos, preservam ordem e não repetem pensar', () => {
+  for (const [i, row] of situations.entries()) {
+    expect(selectedSkills([i])).toEqual([row.skill])
+    for (const [j, other] of situations.entries()) {
+      if (i === j) continue
+      expect(selectedSkills([i, j])).toEqual([...new Set([row.skill, other.skill])])
+      expect(
+        platformCompleted('o-que-treinar', { completed: true, selection: [String(i), String(j)] }),
+      ).toBe(true)
+    }
+  }
+})
+test('cada fala tem reação, linha e barra com uma participação de cada lado', () => {
+  for (const rows of [...moments, ...conversations, phrases, responses, clues]) {
+    for (const item of rows) {
+      expect(item.parts.length).toBeGreaterThanOrEqual(2)
+      for (const s of [
+        item.phrase,
+        item.reaction,
+        ...(item.line === null ? [] : [item.line]),
+        ...item.parts.map((p) => p.text),
+      ])
+        expect(s.trim().length).toBeGreaterThan(0)
+    }
   }
 })

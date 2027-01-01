@@ -110,3 +110,7 @@ export const situations = [
     ],
   },
 ] as const
+
+export function selectedSkills(ids: number[]) {
+  return [...new Set(ids.flatMap((i) => situations[i]?.skill ?? []))]
+}

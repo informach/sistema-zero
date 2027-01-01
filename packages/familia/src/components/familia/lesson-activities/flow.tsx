@@ -101,7 +101,7 @@ export function Context({ kind, text }: { kind: number; text: string }) {
 export type Reply = {
   phrase: string
   reaction: string
-  line: string
+  line: string | null
   independent: boolean
   parts: readonly { who: string; weight: number; text: string }[]
 }

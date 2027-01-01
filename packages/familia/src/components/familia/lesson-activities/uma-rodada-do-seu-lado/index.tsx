@@ -18,7 +18,7 @@ function Shot({
   short?: boolean
   finish?: (v: boolean) => void
 }) {
-  const { time, reduced } = useFilm(0, delay + 2.2)
+  const { time, reduced } = useFilm(0, delay + 2.2,true)
   const t = Math.min(1, Math.max(0, (time - delay - 0.55) / 1.5))
   useEffect(() => {
     if (reduced || t === 1) finish?.(true)

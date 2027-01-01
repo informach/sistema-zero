@@ -116,7 +116,7 @@ export default function Research(activity: Props) {
             value={answers.reply}
             choose={(reply) => update({ reply, completed: true })}
             rows={clues}
-            after={(i) => <p>{clues[i]?.line}</p>}
+            after={(i) => clues[i]?.line && <p>{clues[i]?.line}</p>}
           />
           {typeof answers.reply === 'number' && (
             <Outcome

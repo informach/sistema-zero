@@ -3,7 +3,7 @@ export const moments = [
     {
       phrase: '“Caíram na lombada, olha ali atrás.”',
       reaction: 'Ah, é.',
-      line: '',
+      line: null,
       parts: [
         { who: 'Você', weight: 4, text: 'viu e contou' },
         { who: 'Debinha', weight: 1, text: 'olhou pra onde você mostrou' },
@@ -13,7 +13,7 @@ export const moments = [
     {
       phrase: '“Sumiu melancia? Onde é que tinha mais?”',
       reaction: 'Peraí que eu volto! Antes tinha cinco. Agora só tem três!',
-      line: '',
+      line: null,
       parts: [
         { who: 'Você', weight: 1, text: 'ficou na dúvida e quis ver' },
         { who: 'Debinha', weight: 4, text: 'voltou a cena, contou e comparou' },
@@ -23,7 +23,7 @@ export const moments = [
     {
       phrase: '“O que esse desenho tá te ensinando?”',
       reaction: 'Sei lá. É um caminhão!',
-      line: '',
+      line: null,
       parts: [
         { who: 'Você', weight: 1, text: 'perguntou da lição' },
         { who: 'Debinha', weight: 1, text: 'ficou sem saber o que dizer' },
@@ -45,7 +45,7 @@ export const moments = [
     {
       phrase: '“A tampa tá aberta, é por isso que elas caem.”',
       reaction: 'Ah, é.',
-      line: '',
+      line: null,
       parts: [
         { who: 'Você', weight: 4, text: 'descobriu e contou' },
         { who: 'Debinha', weight: 1, text: 'concordou' },
@@ -67,7 +67,7 @@ export const moments = [
     {
       phrase: '“E aí, o que você aprendeu com o desenho?”',
       reaction: 'Nada. Foi legal.',
-      line: '',
+      line: null,
       parts: [
         { who: 'Você', weight: 1, text: 'perguntou da lição' },
         { who: 'Debinha', weight: 1, text: 'respondeu rapidinho' },
@@ -88,7 +88,7 @@ export const moments = [
     {
       phrase: '“Que pena que ele perdeu as melancias na estrada, né?”',
       reaction: 'É. Coitado.',
-      line: '',
+      line: null,
       parts: [
         { who: 'Você', weight: 3, text: 'contou o que aconteceu' },
         { who: 'Debinha', weight: 1, text: 'concordou' },

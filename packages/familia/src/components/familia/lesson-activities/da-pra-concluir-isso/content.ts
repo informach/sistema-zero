@@ -49,7 +49,7 @@ export const clues = [
   {
     phrase: '“O zoológico mostrou uma foto. E o vídeo, mostrou o quê?”',
     reaction: 'Um desenho. Ué, desenhar qualquer um desenha! O do zoológico é foto do ninho!',
-    line: '',
+    line: null,
     parts: [
       { who: 'Você', weight: 1, text: 'perguntou o que o vídeo mostrou' },
       { who: 'Dedé', weight: 4, text: 'comparou as provas e mudou de ideia' },
