@@ -37,6 +37,16 @@ await runFamiliaComponentBrowser(
     },
   },
   async ({ page, origin, artifacts }) => {
+    // A imagem do Linux pode vir sem vozes. Exercite a mesma detecção do aparelho com uma voz pt-BR de teste.
+    await page.addInitScript(() => {
+      if (!('speechSynthesis' in window))
+        Object.defineProperty(window, 'speechSynthesis', { value: new EventTarget() })
+      if (!window.SpeechSynthesisUtterance)
+        Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: class {} })
+      Object.defineProperty(window.speechSynthesis, 'getVoices', {
+        value: () => [{ lang: 'pt-BR' }],
+      })
+    })
     await page.route(/\/ferramentas\/plano-telas-aliadas\/parte\?/, (route) => {
       const values = new URL(route.request().url()).searchParams
       assert.match(values.get('aula') ?? '', /^aula-[4-8]$/)
@@ -72,6 +82,9 @@ await runFamiliaComponentBrowser(
       ]) {
         await open(screen)
         const photo = `${screen}-${width}`
+        if (width >= 768)
+          await page.locator('.tool-actions button').first().waitFor({ timeout: 4500 })
+        if (screen.startsWith('menina')) await page.locator('.pl-guide button').first().click()
         await page.evaluate(async () => {
           await Promise.all([...document.images].map((img) => img.decode().catch(() => null)))
           window.scrollTo(0, 0)

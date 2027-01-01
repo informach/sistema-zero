@@ -104,6 +104,7 @@ for (const age of [5, 13]) {
       ...child.answers,
       nome: { first: age === 5 ? 'Bia' : 'Sofia', pronoun: 'ela' },
       idade: age,
+      exercitar: [age === 5 ? 'atencao' : 'pensar'],
     },
   }
   girls[label] = daughter
@@ -114,7 +115,7 @@ for (const age of [5, 13]) {
       operation: 'preview',
       days: [{ weekday: 2, kind: 'corrido' }],
       topics: [6],
-      skills: ['explicar'],
+      skills: daughter.answers.exercitar,
     },
     daughter,
     today,
