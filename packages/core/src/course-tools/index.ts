@@ -85,7 +85,17 @@ export const gameTool: Tool = {
   audience: 'Feita para cursos de quem tem filho',
   requires: ['nome', 'idade', 'assunto', 'exercitar'],
 }
-export const tools: readonly Tool[] = [gameTool]
+export const dizerTool: Tool = {
+  id: 'dizer',
+  slug: 'o-que-eu-digo-agora',
+  title: 'O que eu digo agora?',
+  description: 'Uma frase pra hora em que você não sabe o que falar.',
+  art: 'fala',
+  duration: '1 minuto',
+  audience: 'Feita para cursos de quem tem filho',
+  requires: ['nome', 'idade', 'assunto'],
+}
+export const tools: readonly Tool[] = [dizerTool, gameTool]
 export const defaultTitle = 'Use a tela a favor do seu filho'
 export const configSchema = (catalog: readonly Tool[] = tools) =>
   z
@@ -373,6 +383,7 @@ export interface ToolState {
   legacy?: number[]
   mapOwner?: string | null
   skillLessons?: string[]
+  activityLessons?: { id: string; readyId: string }[]
 }
 export function currentChild(state: ToolState) {
   return state.children.find((x) => x.id === state.active)

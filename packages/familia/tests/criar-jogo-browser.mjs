@@ -299,7 +299,7 @@ await runFamiliaComponentBrowser(
       await page.setViewportSize({ width, height: width === 390 ? 706 : width === 320 ? 620 : 900 })
       state.children = [ficha('Theo', 8, 'ele')]
       state.active = 'Theo'
-      for (const n of [0, 1, 4]) {
+      for (const n of [0, 1, 2, 3]) {
         await page.goto(origin + '/cursos/curso-teste?cards=' + n)
         await page.getByRole('heading', { name: 'Transformando o vilão em aliado' }).waitFor()
         const time = await page.evaluate(() => performance.now())
@@ -316,12 +316,22 @@ await runFamiliaComponentBrowser(
         assert.equal(await page.locator('.sz-tool-cards article').count(), n)
         await shoot('curso-' + n + '-' + width)
       }
-      for (const bonus of ['closed', 'direct', 'mixed', 'one', 'two', 'last', 'none', 'new']) {
+      for (const bonus of [
+        'closed',
+        'direct',
+        'mixed',
+        'one',
+        'two',
+        'three',
+        'last',
+        'none',
+        'new',
+      ]) {
         if (bonus === 'new') {
           state.children = []
           state.active = undefined
         }
-        const n = bonus === 'mixed' || bonus === 'new' ? 4 : 1
+        const n = bonus === 'mixed' || bonus === 'new' ? 3 : 1
         await page.goto(origin + '/cursos/curso-teste?cards=' + n + '&bonus=' + bonus)
         if (['closed', 'new', 'mixed'].includes(bonus)) {
           const locked = page.getByRole('article', { name: /fechada.*aula/ })
@@ -338,7 +348,7 @@ await runFamiliaComponentBrowser(
               )
             }),
           )
-          assert.equal(await locked.count(), bonus === 'mixed' ? 2 : n)
+          assert.equal(await locked.count(), bonus === 'mixed' ? 1 : n)
           const link = locked.getByRole('link')
           assert.equal(await link.count(), 1)
           assert.equal(
@@ -358,7 +368,10 @@ await runFamiliaComponentBrowser(
           const dialog = page.getByRole('dialog', { name: 'Aula concluída' })
           await dialog.waitFor()
           const gifts = dialog.getByRole('link', { name: /Abrir agora/ })
-          assert.equal(await gifts.count(), bonus === 'none' ? 0 : bonus === 'two' ? 2 : 1)
+          assert.equal(
+            await gifts.count(),
+            bonus === 'none' ? 0 : bonus === 'three' ? 3 : bonus === 'two' ? 2 : 1,
+          )
           await dialog
             .getByRole('link', { name: bonus === 'last' ? /Voltar ao curso/ : /Próxima aula/ })
             .waitFor()

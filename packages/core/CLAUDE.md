@@ -3393,3 +3393,7 @@ sete faixas (`config.band`). O estado é um registro de ações (`play.steps: [c
 ## Ferramentas de curso na Família
 
 Use o ponto de entrada @sistemazero/core/course-tools. Nova ferramenta entra em tools com chave, endereço, desenho, textos e requires. Para uma informação, defina a chave em infoNames, o formato em answersSchema e um teste de coleta. Os índices do mapa antigo em topics.ts são permanentes. Registre cada atividade pronta em readyActivities com collects e, se houver, pair. O verificador checkTools é compartilhado. A lista vazia mantém o tipo oculto.
+
+### O que eu digo agora?
+
+Dizer é a primeira opção do catálogo. Use dizerTool e mantenha a ativação explícita por curso. O índice 7 representa Outro assunto e o índice 8 a escolha em aberto. Os dois usam a frase sem assunto.

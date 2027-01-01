@@ -3029,3 +3029,7 @@ descrição e "estúdio" passaria a achar dois cartões.
 ## Ferramentas de curso na Família
 
 A aba ?aba=ferramentas usa o registro do core, os rascunhos e a prévia ToolCards. Salvar ferramentas atualiza o curso diretamente. Revisar e publicar avisa sobre informações ausentes e pares incompletos. Uma exploração interativa pode declarar collects. Para uma atividade pronta, use readyActivities e registre a tela em member-shell. Confira o manifesto de ida e volta e a permissão de leitura.
+
+### O que eu digo agora?
+
+O que eu digo agora? usa a chave dizer e requer nome, idade e assunto no verificador. A ferramenta também funciona sem um interesse preenchido. Habilitar e escolher a aula são ações explícitas por curso.

@@ -101,3 +101,7 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
 - `node gen/vista.mjs <página> <saida.jpg> [escala]` mostra uma página do canvas arrumada.
 - `node gen/ideias.mjs` monta em `out/ideias` a página de conferência das 425 ideias, com o dia com tempo e o dia corrido: https://claude.ai/artifact/Bk1fDCxCyCVKhvib6C6YyW
 - `node gen/documento.mjs` escreve o `FERRAMENTAS.md`. O texto das atividades e ferramentas mora só em `gen/ferramentas.mjs`.
+
+## O que eu digo agora?
+
+A ferramenta usa 26 situações, 156 frases e 52 ilustrações. Para revisar o material, rode `bun packages/familia/scripts/dizer.mjs --check`. A prova `dizer-browser.mjs` confere os desenhos sem internet nos dois navegadores. O Admin escolhe a aula por curso. Em “Transformando o vilão em aliado”, a escolha para staging é a aula 3. “Aconteceu algo estranho” acompanha o curso desde a habilitação. Nenhuma situação fica na ficha.
