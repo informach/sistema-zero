@@ -294,6 +294,42 @@ describe('a tela de experimentar como adulto', () => {
     expect(screen.getByRole('button', { name: 'Tentar novamente' })).toBeTruthy()
   })
 
+  test('o navegador não repete o pedido já recuperado pelo servidor', async () => {
+    install(() =>
+      Response.json(
+        { error: { code: 'ACTIVITY_DEMO_UNAVAILABLE', message: 'Tente mais tarde.' } },
+        { status: 503 },
+      ),
+    )
+    render(<DemoClient {...props} />)
+    expect(await screen.findByText('Tente mais tarde.')).toBeTruthy()
+    expect(calls).toHaveLength(1)
+    expect(screen.getByRole('button', { name: 'Tentar novamente' })).toBeTruthy()
+  })
+
+  test('fecha a consulta pendente ao sair da tela ou trocar de sessão', async () => {
+    for (const change of [false, true]) {
+      const signals: (AbortSignal | null | undefined)[] = []
+      globalThis.fetch = Object.assign(
+        mock(async (_: RequestInfo | URL, init?: RequestInit) => {
+          signals.push(init?.signal)
+          return new Promise<Response>((_, reject) =>
+            init?.signal?.addEventListener('abort', () => reject(new Error('cancelada')), {
+              once: true,
+            }),
+          )
+        }),
+        { preconnect: originalFetch.preconnect },
+      )
+      const page = render(<DemoClient {...props} />)
+      await waitFor(() => expect(signals).toHaveLength(1))
+      if (change) act(() => window.dispatchEvent(new Event('sz:session-changed')))
+      else page.unmount()
+      expect(signals[0]?.aborted).toBe(true)
+      if (change) page.unmount()
+    }
+  })
+
   test('a troca de sessão cancela a repetição da abertura', async () => {
     install(unavailable)
     render(<DemoClient {...props} />)

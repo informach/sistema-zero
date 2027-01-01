@@ -1454,12 +1454,36 @@ export function createGuardianLibraryRoutes(deps: {
         if (!body.success) return failure('INVALID_BODY', 'Pedido inválido.', 400)
         return guarded(
           request,
-          async () =>
-            demoReply(
-              await call(request, `${child(profileId)}/activity-demos`, 'POST', {
-                body: body.data,
-              }),
-            ),
+          async () => {
+            // O recibo de abertura pertence à conta e à operação. Se a autorização
+            // expirar no Members, consultar de novo com o mesmo comando, dentro
+            // do prazo original. Não repetir recusas nem pausas indicadas na borda.
+            const path = `${child(profileId)}/activity-demos`
+            const { signal } = request
+            const deadline = performance.now() + 15_000
+            const send = (timeoutMs: number) =>
+              deps.gateway(path, { method: 'POST', signal, timeoutMs, body: body.data })
+            let result = await send(15_000)
+            if (result.status === 503 && !result.retryAfter && deadline - performance.now() > 450) {
+              await delay(450, undefined, { signal })
+              const changed = await parent(true, request)
+              if (changed) return changed
+              signal.throwIfAborted()
+              const remaining = Math.floor(deadline - performance.now())
+              if (remaining > 0) result = await send(remaining)
+            }
+            const opened = await demoReply(result)
+            if (opened.status !== 503) return opened
+            // O cliente antigo só repete ACTIVITY_UNAVAILABLE. Não multiplicar
+            // as tentativas na troca de versão ou após uma pausa do serviço.
+            const response = failure(
+              'ACTIVITY_DEMO_UNAVAILABLE',
+              'Não deu para abrir a atividade agora. Tente de novo.',
+              503,
+            )
+            if (result.retryAfter) response.headers.set('retry-after', result.retryAfter)
+            return response
+          },
           'libraries.demo_open_failed',
         )
       },

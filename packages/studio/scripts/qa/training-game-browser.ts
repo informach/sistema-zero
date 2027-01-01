@@ -39,8 +39,8 @@ async function mount(source: string) {
 }
 const game = (rule: string, mechanic: string) =>
   `SZTreino.jogo({ regra: function () { ${rule} }, rodadas: function () { SZTreino.responder(${JSON.stringify(mechanic)}, 4); SZTreino.rodadas(1); } });`
-async function passed(scenario: string) {
-  await expect(page.locator('.szt-msg[role="status"]')).toContainText('Isso!')
+async function passed(scenario: string, message = 'Isso!') {
+  await expect(page.locator('.szt-msg[role="status"]')).toContainText(message)
   results.push({ scenario })
 }
 
@@ -78,14 +78,14 @@ try {
   await mount(
     'SZTreino.jogo({ visual: function () { SZTreino.cenario("pronta:espaco"); }, regra: function () { SZTreino.mostrar("numero", 25, ""); SZTreino.certa(25); } });',
   )
-  await expect(page.locator('.szp-number')).toHaveCSS('color', 'rgb(27, 35, 64)')
+  await expect(page.locator('.szp-number')).toHaveCSS('color', 'rgb(20, 45, 83)')
   await page.screenshot({ path: join(output, 'cenario-escuro.png'), fullPage: true })
   results.push({ scenario: 'Contraste da peça numérica em cenário escuro' })
   await mount(
     'SZTreino.jogo({ visual: function () { SZTreino.cenario("pronta:espaco"); }, regra: function () { SZTreino.cena("1", "Uma situação para pensar"); SZTreino.escolha("Pedir ajuda", "fim", "boa"); }, rodadas: function () { SZTreino.responder("historia", 2); } });',
   )
   for (const selector of ['.szm-story', '.szm-choice'])
-    await expect(page.locator(selector)).toHaveCSS('color', 'rgb(27, 35, 64)')
+    await expect(page.locator(selector)).toHaveCSS('color', 'rgb(20, 45, 83)')
   results.push({ scenario: 'Contraste da história em cenário escuro' })
   await mount(game('SZTreino.certa(2);', 'tocar'))
   const wrong = page.locator('.szt-answers button').filter({ hasNotText: /^2$/ }).first()
@@ -99,12 +99,12 @@ try {
 
   await mount(game('SZTreino.sequencia(1, 1);', 'sequencia'))
   await page.getByRole('button', { name: '6', exact: true }).click()
-  await passed('Sequência')
+  await passed('Sequência', 'Encaixou! Lá vai o trem!')
   await mount(game('SZTreino.ordenarNumeros(3, 1, 3);', 'ordenar'))
   for (const number of ['1', '2', '3'])
     await page.getByRole('button', { name: number, exact: true }).click()
   await page.getByRole('button', { name: 'Conferir', exact: true }).click()
-  await passed('Ordenar')
+  await passed('Ordenar', 'Isso! Na ordem certa.')
   await mount(
     game(
       'SZTreino.separar(2, "vermelho, azul"); SZTreino.caixa("A", SZTreino.itemTem("vermelho")); SZTreino.resto("B");',
@@ -116,16 +116,16 @@ try {
     ['azul', 'B'],
   ]) {
     await page.getByRole('button', { name: `Item ${item}`, exact: true }).click()
-    await page.getByRole('button', { name: `Caixa ${box}`, exact: true }).click()
+    await page.getByRole('button', { name: `Cesto ${box}`, exact: true }).click()
   }
   await page.getByRole('button', { name: 'Conferir', exact: true }).click()
   await passed('Caixas por toque')
   await mount(game('SZTreino.certa(-2.5);', 'reta'))
-  await page.getByRole('button', { name: '-2.5', exact: true }).click()
+  await page.getByRole('button', { name: '−2,5', exact: true }).click()
   await passed('Reta com valor negativo e decimal')
   await mount(game('SZTreino.certa(0.3); SZTreino.pecasParaMontar("0.1,0.2");', 'montar'))
-  await page.getByRole('button', { name: 'Pôr uma peça de 0.1', exact: true }).click()
-  await page.getByRole('button', { name: 'Pôr uma peça de 0.2', exact: true }).click()
+  await page.getByRole('button', { name: 'Pôr uma peça de 0,10', exact: true }).click()
+  await page.getByRole('button', { name: 'Pôr uma peça de 0,20', exact: true }).click()
   await page.getByRole('button', { name: 'Conferir', exact: true }).click()
   await passed('Montar soma decimal')
   await mount(
@@ -137,8 +137,9 @@ try {
   await page
     .getByRole('button', { name: 'Se houver parede à direita, andar para baixo', exact: true })
     .click()
-  await page.getByRole('button', { name: 'Rodar o robô', exact: true }).click()
-  await passed('Robô com condição')
+  await page.getByRole('button', { name: 'Andar', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('O robô chegou ao tesouro')
+  results.push({ scenario: 'Robô com condição' })
   await mount(game('SZTreino.certa(false);', 'vf'))
   await page.getByRole('button', { name: 'Falso', exact: true }).click()
   await passed('Verdadeiro ou falso')

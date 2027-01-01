@@ -4,8 +4,11 @@ import { PedirAjuda } from '../src/components/kids/moldura/pedir-ajuda'
 import { naFaixa } from './support/plataforma'
 
 const original = globalThis.fetch
+const hidden = Object.getOwnPropertyDescriptor(document, 'hidden')
 afterEach(() => {
   cleanup()
+  if (hidden) Object.defineProperty(document, 'hidden', hidden)
+  else Reflect.deleteProperty(document, 'hidden')
   globalThis.fetch = original
 })
 test('a volta à aba não acumula verificações do mesmo pedido e a saída cancela a leitura', async () => {
@@ -26,8 +29,15 @@ test('a volta à aba não acumula verificações do mesmo pedido e a saída canc
   )
   const view = render(<PedirAjuda topic="molda" />, { wrapper: naFaixa('explorador') })
   expect(signals).toHaveLength(0)
-  fireEvent.click(screen.getByRole('button', { name: 'Pedir ajuda' }))
+  // A mensagem pode aparecer antes de o React instalar o listener do pedido.
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Pedir ajuda' }))
+  })
   expect(await screen.findByText(/já recebeu seu pedido/)).toBeTruthy()
+  Object.defineProperty(document, 'hidden', { configurable: true, value: true })
+  fireEvent(document, new Event('visibilitychange'))
+  expect(signals).toHaveLength(1)
+  Object.defineProperty(document, 'hidden', { configurable: true, value: false })
   fireEvent(document, new Event('visibilitychange'))
   fireEvent(document, new Event('visibilitychange'))
   expect(signals).toHaveLength(2)
