@@ -1627,7 +1627,7 @@ liga a extensão; a equipe vê tudo). Repasse do que falta nas bibliotecas:
   leitura quando há travas, lacunas ou cartões; editar código não pode apagar essas marcas.
   O montador só escreve em campos marcados/elegíveis de um workspace editável.
 - **Arte oficial e prova remota:** `scripts/gen-training-art.ts --check` confere o Zappy empacotado
-  em `art.generated.json` contra a origem canônica. Workflow `studio-training-game.yml` executa
+  em `art.generated.json` e `visual/celebration.generated.json` contra a origem canônica. A paleta usa a primeira imagem. Carregue a segunda apenas com o jogo para preservar o tamanho de abertura do editor. O workflow `studio-training-game.yml` executa
   `scripts/qa/training-game-browser.ts` nos três motores. Nenhuma suíte/build pesado local.
   Relatório: `docs/qa/2026-12-04-jogo-de-treino.md`; não confundir as 16 peças atuais com todas as
   representações da proposta, nem o motor com a conclusão das integrações P1-10/P1-11.
@@ -7486,4 +7486,4 @@ A fonte fica em `src/official-extensions/training-game`. Em `visual`, `frame.ts`
 
 Para acrescentar uma cena, implemente a função em `CENARIO` e os dados de `LUGAR` em `visual/illustrations.mjs` e confira a chave no catálogo. Para uma peça, associe o mesmo identificador à arte em `drawings.json` e ao nome em `lexicon.json`. Os desenhos comuns estão em `visual/common.json`. Acrescente sinônimos em `visual/names.ts` e teste palavras inteiras, plural, cor e precedência dos desenhos do projeto. Rode `gen:training-visual` e depois `gen:family-training` no pacote studio.
 
-A prova visual do Actions 53064320611 mediu 376423 bytes e 131546 com gzip. Com limitação de CPU de 4×, a primeira tela levou de 29,8 a 46,8 ms e o toque levou 79,8 ms. A prova compara pixels com e sem bico e verifica preços, centavos, prateleiras e as distâncias entre fala e personagem.
+A prova visual do Actions 53072675991 mediu 376555 bytes e 131576 com gzip. Com limitação de CPU de 4×, a primeira tela levou de 32,6 a 46,6 ms e o toque levou 86,2 ms. A prova compara pixels com e sem bico e verifica preços, centavos, prateleiras e as distâncias entre fala e personagem.

@@ -11,16 +11,18 @@ function official(pose: 'speaking' | 'celebrating') {
     dataUrl: 'data:image/webp;base64,' + bytes.toString('base64'),
   }
 }
-const output = new URL(
-  '../src/official-extensions/training-game/art.generated.json',
-  import.meta.url,
-)
-const content =
-  JSON.stringify({ ...official('speaking'), celebrating: official('celebrating') }, null, 2) + '\n'
-if (process.argv.includes('--check')) {
-  if (readFileSync(output, 'utf8') !== content)
-    throw Error(
-      'Arte oficial do treino desatualizada: rode scripts/gen-training-art.ts no pacote studio.',
-    )
-} else writeFileSync(output, content)
+// A paleta precisa só da miniatura de fala. A comemoração acompanha o carregamento do jogo.
+for (const [pose, file] of [
+  ['speaking', 'art.generated.json'],
+  ['celebrating', 'visual/celebration.generated.json'],
+] as const) {
+  const output = new URL('../src/official-extensions/training-game/' + file, import.meta.url)
+  const content = JSON.stringify(official(pose), null, 2) + '\n'
+  if (process.argv.includes('--check')) {
+    if (readFileSync(output, 'utf8') !== content)
+      throw Error(
+        'Arte oficial do treino desatualizada: rode scripts/gen-training-art.ts no pacote studio.',
+      )
+  } else writeFileSync(output, content)
+}
 console.log('Arte do treino idêntica ao Zappy oficial, sem transformação de imagem.')
