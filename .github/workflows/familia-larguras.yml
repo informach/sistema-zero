@@ -49,6 +49,9 @@ jobs:
       - name: Preparar o Chromium
         working-directory: packages/studio
         run: bun node_modules/@playwright/test/cli.js install --with-deps chromium
+      - name: Copiar os desenhos dos personagens
+        working-directory: packages/familia
+        run: bun --no-env-file ../edisvg/scripts/sync-assets.ts public
       - name: Abrir as telas em todas as larguras
         env:
           FAMILIA_LARGURAS: '1'
