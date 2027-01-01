@@ -193,7 +193,10 @@ const originalFetch = globalThis.fetch
 type Call = { path: string; method: string; body: unknown; viewer: string | null }
 let calls: Call[] = []
 let lookups: Call[] = []
-function install(respond: (call: Call) => Response, lookup = () => Response.json({ demo: null })) {
+function install(
+  respond: (call: Call) => Response | Promise<Response>,
+  lookup: () => Response | Promise<Response> = () => Response.json({ demo: null }),
+) {
   lookups = []
   calls = []
   globalThis.fetch = Object.assign(
@@ -247,6 +250,36 @@ describe('a tela de experimentar como adulto', () => {
         viewer: VIEWER,
       },
     ])
+    expect(calls).toHaveLength(0)
+  })
+
+  test('a primeira abertura aguarda a confirmação de ausência e só mostra o trabalho gravado', async () => {
+    const lookup = Promise.withResolvers<Response>()
+    const write = Promise.withResolvers<Response>()
+    install(
+      () => write.promise,
+      () => lookup.promise,
+    )
+    render(<DemoClient {...props} variantId={VARIANT} />)
+    await waitFor(() => expect(lookups).toHaveLength(1))
+    expect(calls).toHaveLength(0)
+    lookup.resolve(Response.json({ demo: null }))
+    await waitFor(() => expect(calls).toHaveLength(1))
+    expect(calls[0]?.method).toBe('POST')
+    expect(calls[0]?.body).toMatchObject({ revisionId: REVISION, variantId: VARIANT })
+    expect(screen.queryByRole('heading', { name: 'Jogo de treino' })).toBeNull()
+    write.resolve(Response.json(demo()))
+    expect(await screen.findByRole('heading', { name: 'Jogo de treino' })).toBeTruthy()
+    expect(calls).toHaveLength(1)
+  })
+
+  test('uma resposta de retomada incompleta não autoriza criar um trabalho', async () => {
+    install(
+      () => Response.error(),
+      () => Response.json({}),
+    )
+    render(<DemoClient {...props} />)
+    expect(await screen.findByRole('button', { name: 'Tentar novamente' })).toBeTruthy()
     expect(calls).toHaveLength(0)
   })
 

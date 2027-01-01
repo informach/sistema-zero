@@ -322,6 +322,10 @@
 
 [long pause]
 
+[warmly] Opa! Abre espaço aí que eu quero ver!
+
+[long pause]
+
 [warmly] Filho, hoje eu tenho tempo. Me ensina a montar uma fase dessas? Eu mexo e você me explica.
 
 [long pause]

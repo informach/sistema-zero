@@ -279,6 +279,30 @@ def _dinotablet(modo):
     if modo=='pronto': return _app(f'<g transform="translate(33 18) scale(.53)" stroke-width="4.200">{_dinodesenho(4)}</g>')
     return _app(f'<g transform="translate(-103 0) scale(1.850)" stroke-width="1.700">{_dinodesenho(2)}</g>',_mao(75,52,.95))
 
+def _cincousos(escolhido=None):
+    """Os cinco usos da tela, com nome. Quando um é escolhido, ele ganha cor forte e os outros ficam claros."""
+    from ilustracoes import D
+    D=dict(D,desenho=_app(_foguetinho(),_mao(72,46,.95)))
+    usos=[('Assistir','filme','#ffd9a8'),('Jogar','jogar','#ffe28a'),('Conversar','fala','#bfeadb'),('Pesquisar','busca','#cfe2ff'),('Criar','desenho','#dccbff')]
+    o=''
+    for i,(nome,icone,cor) in enumerate(usos):
+        x,y=(2+i*35.5,2) if i<3 else (19.8+(i-3)*35.5,46)
+        foco=escolhido==nome; fora=escolhido and not foco
+        o+=f'<g{" opacity=\".38\"" if fora else ""}><rect x="{x}" y="{y}" width="33" height="40" rx="5.500" fill="{cor}" stroke="{"#ff6a3d" if foco else "#142d53"}" stroke-width="{3.400 if foco else 1.900}"/><svg x="{x+4}" y="{y+5}" width="25" height="20.400" viewBox="0 0 108 88"><g stroke-width="5">{D[icone]}</g></svg>'+_texto(x+16.500,y+34.600,nome,5.400)+'</g>'
+    return o
+def _reuniao():
+    """A reunião do Júlio no computador: quatro pessoas, com a câmera e o microfone ligados."""
+    def gente(x,y,fundo,pele,cabelo,roupa): return f'<rect x="{x}" y="{y}" width="35" height="20" rx="2.500" fill="{fundo}" stroke-width="1.300"/><svg x="{x}" y="{y}" width="35" height="20" viewBox="0 0 35 20"><path d="M8 20Q9 14 17.500 14T27 20Z" fill="{roupa}" stroke-width="1.300"/><circle cx="17.500" cy="9.500" r="4.600" fill="{pele}" stroke-width="1.300"/><path d="M12.700 9Q12.500 3.500 17.500 3.500T22.300 9Q17.500 5.500 12.700 9Z" fill="{cabelo}" stroke-width="1.100"/></svg>'
+    return _notebook(gente(17.500,11,'#cfe2ff','#e8b083','#4a2f24','#35bd79')+gente(55.500,11,'#ffe6c2','#a86b45','#21324f','#ff7b6a')+gente(17.500,33,'#e4dbff','#f2c9a0','#a4562a','#ffca45')+gente(55.500,33,'#d6f3e4','#c98a5c','#2b2440','#3f86f5')
+        +'<rect x="15" y="54" width="78" height="9" fill="#243f73" stroke="none"/><circle cx="46" cy="57.800" r="3" fill="#35bd79" stroke="none"/><circle cx="54" cy="57.800" r="3" fill="#35bd79" stroke="none"/><circle cx="62" cy="57.800" r="3" fill="#ff4d4d" stroke="none"/>','#f4f7fd')
+def _planogrupos(linhas=5):
+    """As cinco perguntas em dois grupos: duas sobre o filho, respondidas uma vez, e três que mudam com o dia."""
+    o='<rect x="32" y="9" width="44" height="26" fill="#fff2c4" stroke="none"/><rect x="32" y="35" width="44" height="42" fill="#dcebff" stroke="none"/>'
+    o+='<g transform="translate(35 10.800) scale(.085)" stroke-width="12"><circle cx="54" cy="34" r="25" fill="#e8b083"/><path d="M29 32Q27 5 54 5T79 32Q54 14 29 32Z" fill="#4a2f24"/></g>'+_texto(59.500,16.800,'Meu filho',5)+_texto(54,42.600,'O meu dia',5)
+    for i,(y,x2) in enumerate([(22,69),(29,64),(50,70),(59,65),(68,67)]):
+        ok=i<linhas
+        o+=f'<rect x="36" y="{y-2.600}" width="5.600" height="5.600" rx="1.700" fill="{("#ffb020" if i<2 else "#3f86f5") if ok else "#fff"}" stroke-width="1.400"/><path d="M45.500 {y+.300}H{x2}" stroke="{"#5b7196" if ok else "#b9c8e2"}" stroke-width="2.600"/>'
+    return _celular(o,'#fff')
 def _planocel(linhas=5):
     """O plano na tela do celular: cinco linhas, com quantas já estiverem preenchidas."""
     cores=['#ffd45c','#ff9a8b','#8fd9c2','#b3a6f5','#7cc8f2']
@@ -593,7 +617,12 @@ CAPITULOS={
  'dinodentegrande':_dinotablet('grande'),
  'dinodentes':_dinotablet('pronto'),
  'planocel':_planocel(),
- 'planotres':_planocel(3),
+ 'planogrupos':_planogrupos(),
+ 'planodois':_planogrupos(2),
+ 'cincousos':_cincousos(),
+ 'usocriarfoco':_cincousos('Criar'),
+ 'usoassistirfoco':_cincousos('Assistir'),
+ 'reuniao':_reuniao(),
  'planovazio':_planocel(0),
  'frasecel':_frasecel(),
  'perguntascel':_perguntascel(),

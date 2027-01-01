@@ -35,7 +35,8 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
 - **Dez atividades, uma por aula.** Cada uma mostra o propósito no alto e usa um caso que não está no vídeo. A da aula 10 é “Antes de ir”: as perguntas do começo do curso, com as duas respostas
   lado a lado.
 - **Quatro ferramentas**, só na página do curso, acima das aulas: Ideia pra agora, O que isso exercita?, Criar um jogo e Plano Telas Aliadas. Nenhuma entra dentro de uma aula (decisão de
-  31/12/2026). O plano se monta na própria ferramenta, com cinco perguntas, e já tem tudo de que precisa a partir da aula 3.
+  31/12/2026). O plano se monta na própria ferramenta, com as cinco perguntas da aula 10: a pessoa escolhe o dia e um dos cinco
+  usos da tela, e a ideia sai com o assunto do filho (decisão de 01/01/2027). Falta escrever uma pista curta pra cada uma das 425 ideias, pro dia corrido.
 - **A ferramenta é bônus de quem faz o curso** (decisão de 31/12/2026). Cada uma abre quando a pessoa conclui uma aula, escolhida no admin em “Libera ao concluir”: Ideia pra agora na 1,
   Criar um jogo na 5, O que isso exercita? na 9 e Plano Telas Aliadas na 10. Antes disso, ela aparece com cadeado e o nome da aula que libera. Na hora em que abre, a comemoração de fim de
   aula mostra “Você liberou uma ferramenta”. Depois de aberta, não fecha mais. O mapa da aula 1 e a pergunta “onde ele mais precisa” da aula 2 contam para concluir a aula. O recado ao

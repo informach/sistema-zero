@@ -48,7 +48,7 @@
       }
     ],
     "fields": [],
-    "letra": 16.8
+    "letra": 16.4
   },
   {
     "id": "cap1",
@@ -2839,7 +2839,8 @@
       }
     ],
     "fields": [],
-    "letra": 16.4
+    "letra": 16.4,
+    "curto": "Não entendo nada de jogo"
   },
   {
     "id": "a5",
@@ -2945,7 +2946,8 @@
       }
     ],
     "fields": [],
-    "letra": 18
+    "letra": 18,
+    "curto": "E quando ele tá triste?"
   },
   {
     "id": "c5-olhar",
@@ -5906,7 +5908,8 @@
       }
     ],
     "fields": [],
-    "letra": 14.8
+    "letra": 14.8,
+    "curto": "Criar um jogo na sua casa"
   },
   {
     "id": "a9",
@@ -6201,7 +6204,8 @@
       }
     ],
     "fields": [],
-    "letra": 18
+    "letra": 18,
+    "curto": "Sinais de uma boa aula"
   },
   {
     "id": "c9-exemplo",
@@ -6373,44 +6377,47 @@
         "objeto": ["panela", 45, 20]
       },
       "vai": [
-        "Como montar um plano com cinco perguntas",
-        "O que fazer no dia com tempo, no dia corrido e no dia em que não dá pra parar",
+        "Por que cada tipo de dia pede um jeito de ajudar",
+        "Como montar um plano com cinco perguntas, com qualquer uso da tela",
         "Como olhar o que aconteceu e ajustar"
       ]
     },
-    "fields": []
+    "fields": [],
+    "curto": "Por onde eu começo?"
   },
   {
-    "id": "c10-visao",
+    "id": "c10-pedido",
     "n": 10,
-    "title": "As cinco perguntas do plano",
-    "lead": "Plano aqui não é tabela na geladeira. É decidir, antes, uma coisa pequena.",
+    "title": "O mesmo pedido, três vezes",
+    "lead": "O filho é o mesmo, a tela é a mesma e a vontade de mostrar também. O que mudou foi o dia do Júlio.",
     "blocos": [
       {
-        "t": "tabela",
-        "cab": ["A pergunta", "No sábado", "Na terça-feira"],
-        "linhas": [
-          [
-            "#relogio 1. Em que momento a tela já aparece?",
-            "Depois do café.",
-            "Enquanto o Júlio faz o jantar."
-          ],
-          ["#coracao 2. Do que ele gosta?", "Avião e montar fase de avião.", "Avião."],
-          [
-            "#estrela 3. O que vale a pena exercitar?",
-            "Explicar. Na escola, ele acerta a conta e trava nessa hora.",
-            "Explicar, de novo."
-          ],
-          [
-            "#busca 4. De que jeito dá pra participar?",
-            "Tem tempo. Dá pra sentar do lado.",
-            "Com a panela no fogo, só uma pista."
-          ],
-          [
-            "#fala 5. O que eu vou dizer?",
-            "“Me ensina a montar uma fase dessas? Eu mexo e você me explica.”",
-            "“Repara no que o avião faz antes de pousar e depois me explica?”"
-          ]
+        "t": "quadrinhos",
+        "colunas": "tres",
+        "quadros": [
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-chama", -2, 46], ["julio-feliz", 54, 46]],
+            "falas": [
+              ["Dedé", "Pai, vem ver o que eu descobri!", "e"],
+              ["Júlio", "Opa! Abre espaço aí que eu quero ver!", "d"]
+            ],
+            "legenda": "Sábado, depois do café."
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-chama", -2, 46], ["julio-cuida", 54, 46]],
+            "falas": [["Dedé", "Pai, vem ver o que eu descobri!", "e"]],
+            "legenda": "Terça-feira, com o arroz no fogo.",
+            "objeto": ["panela", 38, 26]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-chama", -2, 46], ["julio-cuida", 54, 46]],
+            "falas": [["Dedé", "Pai, vem ver o que eu descobri!", "e"]],
+            "legenda": "Quinta-feira, no meio de uma reunião do trabalho.",
+            "objeto": ["reuniao", 38, 28]
+          }
         ]
       },
       {
@@ -6421,23 +6428,137 @@
         "t": "cartoes",
         "colunas": "tres",
         "itens": [
-          ["coracao", "O dia com tempo", "Faça junto."],
-          ["fala", "O dia corrido", "Deixe uma pista."],
+          ["coracao", "O dia com tempo", "Vocês fazem junto."],
+          ["fala", "O dia corrido", "Você deixa uma pista."],
           [
             "estrela",
             "O dia em que você não pode parar",
-            "Tenha uma atividade que orienta já escolhida."
+            "Quem orienta é uma atividade que você já escolheu."
           ]
         ]
       },
       {
         "t": "helena",
-        "texto": "As perguntas são as mesmas. O que muda é o jeito de participar.",
+        "texto": "Ajudar não é só sentar do lado. Nos três jeitos, quem pensa é o filho. Por isso, nenhum vale menos que o outro.",
         "pose": "helena-fala"
       }
     ],
     "fields": [],
     "letra": 18
+  },
+  {
+    "id": "c10-visao",
+    "n": 10,
+    "title": "As cinco perguntas do plano",
+    "lead": "Plano aqui não é tabela na geladeira. É decidir, antes, uma coisa pequena pro dia que você tem.",
+    "blocos": [
+      {
+        "t": "tabela",
+        "cab": ["Sobre o seu filho", "Na casa do Dedé"],
+        "linhas": [
+          ["#coracao 1. Do que ele gosta?", "Avião, e montar fase de avião."],
+          [
+            "#estrela 2. O que vale a pena exercitar?",
+            "Explicar. Na escola, ele acerta a conta e trava nessa hora."
+          ]
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "Essas duas você responde uma vez só",
+        "texto": "Elas valem pra semana inteira. As outras três mudam com o dia.",
+        "icone": "estrela"
+      },
+      {
+        "t": "tabela",
+        "cab": ["Sobre o dia", "No sábado", "Na terça-feira", "Na quinta-feira"],
+        "linhas": [
+          [
+            "#tablet 3. O que ele vai fazer na tela?",
+            "Criar uma fase de avião.",
+            "Assistir ao vídeo da hora da janta.",
+            "Criar um jogo, numa aula que ensina."
+          ],
+          [
+            "#coracao 4. De que jeito dá pra participar?",
+            "Sentar do lado e fazer junto.",
+            "Deixar uma pista, com a panela no fogo.",
+            "A atividade orienta. O Júlio tá em reunião."
+          ],
+          [
+            "#fala 5. O que eu vou dizer?",
+            "“Me ensina a montar uma fase dessas? Eu mexo e você me explica.”",
+            "“Repara no que o avião faz antes de pousar e depois me explica?”",
+            "Só depois do jantar. “Me mostra uma coisa que você fez hoje?”"
+          ]
+        ]
+      },
+      {
+        "t": "helena",
+        "texto": "As perguntas são as mesmas todo dia. O que muda é o que cabe em cada um.",
+        "pose": "helena-fala"
+      }
+    ],
+    "fields": [],
+    "letra": 18
+  },
+  {
+    "id": "c10-usos",
+    "n": 10,
+    "title": "Os cinco usos em cada dia",
+    "lead": "Seu filho não precisa criar fase de avião. Qualquer uso da tela cabe em qualquer dia.",
+    "blocos": [
+      {
+        "t": "tabela",
+        "cab": ["O que ele faz", "No dia com tempo", "No dia corrido", "No dia que não para"],
+        "linhas": [
+          [
+            "#filme Assistir",
+            "Parem na parte que ninguém entendeu e voltem.",
+            "“Repara em quem tá mentindo nessa história e me conta no jantar.”",
+            "Uma aula curta que faz uma pergunta no fim."
+          ],
+          [
+            "#jogar Jogar",
+            "Seja o copiloto dele.",
+            "“Descobre o truque pra passar dessa parte e me ensina amanhã.”",
+            "Um jogo que dá uma pista quando ele trava."
+          ],
+          [
+            "#fala Conversar",
+            "Liguem juntos pra alguém da família.",
+            "“Pergunta do que a vó brincava e depois me conta.”",
+            "Uma atividade de escolher quem pode ver a foto."
+          ],
+          [
+            "#busca Pesquisar",
+            "Escolham juntos as palavras da busca.",
+            "“Descobre qual é o bicho mais rápido e me mostra onde você achou.”",
+            "Uma busca feita pra criança, que pede pra conferir."
+          ],
+          [
+            "#desenhotela Criar",
+            "Seja o ajudante dele.",
+            "“Escolhe a parte que deu mais trabalho e me mostra depois.”",
+            "Uma aula que ensina um pedacinho de cada vez."
+          ]
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "Não precisa usar os cinco",
+        "texto": "Comece pelo que ele já faz na tela. Quando virar costume, experimentem outro.",
+        "icone": "estrela"
+      },
+      {
+        "t": "dica",
+        "titulo": "No dia que não para, só vale o que ele já faz sozinho",
+        "texto": "Faça a primeira vez com ele, num dia mais calmo. Os quatro sinais de uma boa atividade estão na página {pag:c9-sinais}.",
+        "icone": "tablet"
+      }
+    ],
+    "fields": [],
+    "letra": 16.8
   },
   {
     "id": "c10-tempo",
@@ -6622,7 +6743,7 @@
         "linhas": [
           ["“Repara em quem tá mentindo nessa história…”", "“…e me conta no jantar.”"],
           ["“Descobre qual é o bicho mais rápido…”", "“…e me fala no carro.”"],
-          ["“Olha como ele passou daquela parte…”", "“…e me ensina amanhã.”"]
+          ["“Descobre o truque pra passar dessa parte…”", "“…e me ensina amanhã.”"]
         ]
       },
       {
@@ -6790,7 +6911,8 @@
       }
     ],
     "fields": [],
-    "letra": 15.2
+    "letra": 15.2,
+    "curto": "O dia que não para"
   },
   {
     "id": "c10-idades",
@@ -6845,7 +6967,8 @@
       }
     ],
     "fields": [],
-    "letra": 18
+    "letra": 18,
+    "curto": "Uma ideia pra cada idade"
   },
   {
     "id": "plano",
@@ -6856,14 +6979,14 @@
       {
         "t": "dica",
         "titulo": "Ficou em dúvida em alguma?",
-        "texto": "Volte ao mapa da página {pag:a1} pra lembrar do que ele gosta. Os exemplos da casa do Dedé estão na página {pag:c10-visao}.",
+        "texto": "Volte ao mapa da página {pag:a1} pra lembrar do que ele gosta. Os exemplos da casa do Dedé estão na página {pag:c10-visao}, e uma ideia pra cada uso da tela, na página {pag:c10-usos}.",
         "icone": "mapa"
       }
     ],
     "fields": [
-      "1. Em que momento a tela já aparece?",
-      "2. Do que ele gosta?",
-      "3. O que vale a pena exercitar?",
+      "1. Do que ele gosta?",
+      "2. O que vale a pena exercitar?",
+      "3. No dia que eu escolhi, o que ele vai fazer na tela?",
       "4. De que jeito dá pra eu participar?",
       "5. O que eu vou dizer?"
     ],
@@ -6878,8 +7001,8 @@
       {
         "t": "ciclo",
         "itens": [
-          ["Hoje", "Escolha a frase.", "fala"],
-          ["Amanhã", "Fale na hora que você escolheu.", "relogio"],
+          ["Hoje", "Escolha o dia e a frase.", "fala"],
+          ["No dia", "Fale na hora em que a tela já aparece.", "relogio"],
           ["Depois", "Repare no que ele fez.", "busca"],
           ["No domingo", "Mude uma coisa só.", "volta"]
         ]
@@ -6901,7 +7024,7 @@
       },
       {
         "t": "helena",
-        "texto": "É o mesmo caminho que o Dedé fez com a nuvem e a Debinha fez com o passarinho. Tentar, olhar, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.",
+        "texto": "É o mesmo caminho que o Dedé fez com a chave e a Debinha fez com o passarinho. Tentar, olhar, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.",
         "pose": "helena-fala"
       },
       {
@@ -6959,7 +7082,8 @@
       "O que eu tentei? O que eu vi ou ouvi?",
       "Em outra situação, o que manteria ou mudaria? Por quê?"
     ],
-    "letra": 14.6
+    "letra": 14.6,
+    "curto": "O que aconteceu em casa?"
   },
   {
     "id": "consultar",
@@ -7023,6 +7147,7 @@
       }
     ],
     "fields": [],
-    "letra": 17.4
+    "letra": 17.4,
+    "curto": "Pra consultar depois"
   }
 ]

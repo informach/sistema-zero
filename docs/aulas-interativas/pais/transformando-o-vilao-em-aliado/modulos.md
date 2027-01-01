@@ -48,4 +48,4 @@ Criar um jogo na tela junto com o filho, dar uma pista quando o jogo não funcio
 
 ### Aula 10. E na minha casa, por onde eu começo?
 
-Montar um plano pra três tipos de dia, o que tem tempo, o corrido e aquele em que não dá pra parar, e saber o que ajustar depois de tentar. [Abrir aula](transformando-o-vilao-em-aliado-aula-10.md)
+Montar um plano pra três tipos de dia, o que tem tempo, o corrido e aquele em que não dá pra parar, usando os cinco usos da tela, e saber o que ajustar depois de tentar. [Abrir aula](transformando-o-vilao-em-aliado-aula-10.md)

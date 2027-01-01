@@ -96,7 +96,9 @@ O exemplo do passarinho vem de uma atividade de criação. É uma ilustração d
 
 ### Aula 10. Como escolher o que experimentar?
 
-O plano é um ensaio de uma intervenção pequena. O responsável escolhe uma das cinco ações ou protege uma rotina e volta para observar o que aconteceu. O resultado da atividade registra uma tentativa, sem dar pontuação ao filho nem medir seu desenvolvimento.
+A aula abre com o mesmo pedido do filho em três dias diferentes, porque o que impede a participação costuma ser o dia, e não a vontade. Os três jeitos de ajudar do curso viram três tipos de dia: com tempo, corrido e o que não para. Cada um vale com qualquer um dos cinco usos da tela, e nenhum jeito é apresentado como melhor que o outro.
+
+O plano é um ensaio de uma intervenção pequena. O responsável escolhe o dia e uma das cinco ações, e volta para observar o que aconteceu. O resultado da atividade registra uma tentativa, sem dar pontuação ao filho nem medir seu desenvolvimento.
 
 ## 1. O que é comum e o que é apenas um exemplo
 
