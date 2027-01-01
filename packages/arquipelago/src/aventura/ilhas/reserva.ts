@@ -1,0 +1,38 @@
+import type { Volume } from '../contratos'
+import type { MundoDasIlhas } from '../fisica/mundo'
+import type { navegacao } from '../fisica/navegacao'
+import type { objetosDaIlha } from './objetos'
+
+// Remover só a decoração, depois do sorteio, para preservar a composição fora da área.
+export function liberarDecoracao(
+  { batch, shadows }: Pick<ReturnType<typeof objetosDaIlha>, 'batch' | 'shadows'>,
+  { world, solids }: { world: Pick<MundoDasIlhas, 'removeCollider'>; solids: Volume[] },
+  navegante: Pick<ReturnType<typeof navegacao>, 'remover'>,
+  abranger: (x: number, z: number, raio: number) => boolean,
+  preservar = (_id: string, _x: number, _z: number) => false,
+) {
+  const removidos = new Set<string>()
+  for (const [id, lote] of Object.entries(batch)) {
+    if (
+      !/^(pine2?|tree|oak|sakura|palm|orchard|bush|rock|grass|pink|red|tulip|daisy|flowers|stone)$/.test(
+        id,
+      )
+    )
+      continue
+    for (let i = lote.items.length - 1; i >= 0; i--) {
+      const { x, z, w, d, collider } = lote.items[i]!
+      if (preservar(id, x, z)) continue
+      if (!abranger(x, z, Math.hypot(w, d) / 2)) continue
+      removidos.add(x + ',' + z)
+      lote.items.splice(i, 1)
+      if (!collider) continue
+      const j = solids.findIndex((v) => v.hit === collider)
+      if (j >= 0) navegante.remover(solids.splice(j, 1)[0]!)
+      world.removeCollider(collider, false)
+    }
+  }
+  for (let i = shadows.length - 1; i >= 0; i--) {
+    const [x, z] = shadows[i]!
+    if (removidos.has(x + ',' + z)) shadows.splice(i, 1)
+  }
+}

@@ -27,6 +27,7 @@ assert.ok(
     'missoes',
     'correspondencia',
     'porto',
+    'recanto',
     'parque',
     'projetos',
     'controles',
@@ -126,6 +127,7 @@ const bandas = [
     })
     const diagnostico = [
       'controles',
+      ...(process.env.PERCURSO ? ['recanto'] : []),
       'canoa',
       'travessia',
       'progresso',
@@ -371,6 +373,11 @@ const bandas = [
         })
       }
 
+      if (modo === 'recanto') {
+        const { verificarRecanto } = await import('./verificar-recanto.mjs')
+        await verificarRecanto(p, seq, shot, f)
+        continue
+      }
       if (modo === 'porto') {
         await verificarPorto(p, seq, shot, f)
         continue
@@ -913,7 +920,11 @@ const bandas = [
           }
         } else if (modo === 'destinos') {
           await seq('map mapTab:0')
-          assert.equal(await p.locator('.places button').count(), 16)
+          assert.equal(await p.locator('.places button').count(), 17)
+          await p
+            .locator('.places [data-id="place:17"]')
+            .getByText(/Recanto do Mirante/)
+            .waitFor()
           await seq('place:0')
           const tamanho = p.viewportSize()
           const alvos = async (seletor) => {

@@ -42,7 +42,7 @@ export async function verificarPatio(p, seq, f, registros, shot) {
     await seq('map mapTab:1')
     assert.equal(await alvo.count(), 0)
     await seq('mapTab:0')
-    assert.equal(await p.locator('.places button').count(), 17)
+    assert.equal(await p.locator('.places button').count(), 18)
     assert.match(await alvo.innerText(), /Pátio do Sol/)
     assert.equal(registros.get(f).progresso.descoberto, false)
     await shot('mapa')

@@ -1,4 +1,5 @@
 import type { objetosDaIlha } from '../ilhas/objetos'
+import { liberarDecoracao } from '../ilhas/reserva'
 import type { Colisao, Espaco } from './tipos'
 export const piso = 9.25,
   largura = 1.204,
@@ -33,31 +34,14 @@ export function reservar(
   { world, solids }: Pick<Colisao, 'world' | 'solids'>,
   navegante: Espaco['navegante'],
 ) {
-  const removidos = new Set<string>()
-  for (const [id, lote] of Object.entries(batch)) {
-    if (
-      !/^(pine2?|tree|oak|sakura|palm|orchard|bush|rock|grass|pink|red|tulip|daisy|flowers|stone)$/.test(
-        id,
-      )
-    )
-      continue
-    for (let i = lote.items.length - 1; i >= 0; i--) {
-      const { x, z, w, d, collider } = lote.items[i]!
-      // O ramal passa entre as fileiras fixas do Pomar. A copa alta pode cobrir a trilha.
-      if (id === 'orchard' && z >= -97 && z <= -76 && x >= -113 && x <= -89) continue
-      if (!reservado(x, z, Math.hypot(w, d) / 2)) continue
-      removidos.add(x + ',' + z)
-      lote.items.splice(i, 1)
-      if (!collider) continue
-      const j = solids.findIndex((v) => v.hit === collider)
-      if (j >= 0) navegante.remover(solids.splice(j, 1)[0]!)
-      world.removeCollider(collider, false)
-    }
-  }
-  for (let i = shadows.length - 1; i >= 0; i--) {
-    const [x, z] = shadows[i]!
-    if (removidos.has(x + ',' + z)) shadows.splice(i, 1)
-  }
+  // As fileiras fixas do Pomar permanecem ao lado do acesso ao Pátio.
+  liberarDecoracao(
+    { batch, shadows },
+    { world, solids },
+    navegante,
+    reservado,
+    (id, x, z) => id === 'orchard' && z >= -97 && z <= -76 && x >= -113 && x <= -89,
+  )
 
   // Bordas do ramal e da bifurcação. As mesmas espécies da Faísca, em
   // lotes já existentes e sem novos obstáculos ou sorteios da ilha.
