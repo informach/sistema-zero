@@ -459,3 +459,69 @@ test('um pedido da família não substitui a música em edição nem encerra uma
     expect(servidor.itens.get('antiga')?.name).toBe(musica.nome)
     expect(galeria.ler()?.lista.find((m) => m.id === 'antiga')?.nome).toBe('O vento')
   }))
+
+test('Sonora • em outro aparelho adianta só a próxima música e conserva a ordem da conta', async () => {
+  await emCasa('faisca', 'kids', 'canonical', async (casa) => {
+    casa.ligar()
+    const origem = casa.abrir(casa.a)
+    await origem.atualizar()
+    await origem.concluir()
+    for (const nome of ['Outra', 'Mais uma', 'Última']) {
+      origem.copiar('antiga', nome)
+      await origem.concluir()
+    }
+    const ids = [...casa.servidor.itens.keys()]
+    expect(ids).toHaveLength(4)
+    const destino = casa.abrir(casa.b)
+    const original = casa.servidor.fetch
+    const espera = Promise.withResolvers<void>()
+    const segunda = Promise.withResolvers<void>()
+    const pedidos: string[] = []
+    casa.servidor.fetch = async (input, init) => {
+      const url = new URL(String(input), 'https://app.test')
+      if (url.host === 'r2.test') {
+        pedidos.push(url.pathname.slice(1))
+        if (pedidos.length === 1) await espera.promise
+        else if (pedidos.length === 2) segunda.resolve()
+      }
+      return original(input, init)
+    }
+    const leitura = destino.atualizar()
+    try {
+      await Promise.race([segunda.promise, Bun.sleep(1000)])
+      await Bun.sleep(5)
+      expect(pedidos).toEqual(ids.slice(0, 2))
+      expect(destino.ler()).toBeNull()
+    } finally {
+      espera.resolve()
+      await leitura
+    }
+    expect(await leitura).toBe(true)
+    expect(destino.ler()?.lista.map((m) => m.id)).toEqual(ids)
+    expect(pedidos).toEqual(ids)
+  })
+})
+
+test('Sonora • uma transferência com falha não apaga nem impede as outras e pode ser refeita', async () => {
+  await emCasa('realizador', 'adult', 'canonical', async (casa) => {
+    casa.ligar()
+    const origem = casa.abrir(casa.a)
+    await origem.atualizar()
+    await origem.concluir()
+    const ausente = origem.copiar('antiga', 'Na fila')
+    await origem.concluir()
+    const ultima = origem.copiar('antiga', 'Outra')
+    await origem.concluir()
+    const destino = casa.abrir(casa.b)
+    const original = casa.servidor.fetch
+    casa.servidor.fetch = async (input, init) => {
+      if (String(input) === `https://r2.test/${ausente}`) return new Response(null, { status: 403 })
+      return original(input, init)
+    }
+    expect(await destino.atualizar()).toBe(false)
+    expect(destino.ler()?.lista.map((m) => m.id)).toEqual(['antiga', ultima])
+    casa.servidor.fetch = original
+    expect(await destino.atualizar()).toBe(true)
+    expect(destino.ler()?.lista.map((m) => m.id)).toEqual(['antiga', ultima, ausente])
+  })
+})
