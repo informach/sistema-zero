@@ -2,6 +2,7 @@ import { afterEach, describe, expect, mock, test } from 'bun:test'
 import type { UsageStatus } from '@sistemazero/core/usage-time'
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import { UsageGuard } from '../src/components/kids/usage-guard'
+import { endStudyDocument } from '../src/lib/study-document'
 
 // Tempo de uso (Famílias e Escolas, lote 4; tela B12): a área da criança bate o relógio e fecha
 // quando o tempo acaba. A semana e o limite que os pais põem moram no Família desde 12/2026
@@ -178,4 +179,73 @@ test('resposta antiga não reabre a área depois da confirmação do limite', as
   await act(async () => first.resolve(Response.json(STATUS)))
   expect(screen.queryByRole('alertdialog') !== null).toBe(true)
   expect(calls).toBe(4)
+})
+
+test('troca rápida de página preserva a entrada e a pausa sem repetir o envio', async () => {
+  const first = Promise.withResolvers<Response>()
+  const calls = serve((_url, init) =>
+    JSON.parse(String(init?.body)).action === 'beat' ? first.promise : Response.json(STATUS),
+  )
+  render(<UsageGuard initial={STATUS} profileId={PERFIL} />)
+  await act(async () => {
+    window.dispatchEvent(new Event('pagehide'))
+  })
+  await act(async () => first.resolve(Response.json({ ...STATUS, blocked: true })))
+  expect(calls.map((c) => JSON.parse(String(c.init?.body)).action)).toEqual(['beat', 'pause'])
+  expect(calls.every((c) => c.init?.keepalive === true)).toBe(true)
+  expect(screen.queryByRole('alertdialog')).toBeNull()
+})
+
+test.each([
+  'local',
+  'outra aba',
+])('o relógio invalida a página após a troca de sessão (%s)', async (origem) => {
+  const pending = Promise.withResolvers<Response>()
+  const calls = serve(() => pending.promise)
+  render(<UsageGuard initial={STATUS} profileId={PERFIL} />)
+  await act(async () => {
+    window.dispatchEvent(
+      origem === 'local'
+        ? new Event('sz:session-changed')
+        : new StorageEvent('storage', { key: 'sz:kids:session-change' }),
+    )
+    window.dispatchEvent(new Event('pagehide'))
+    window.dispatchEvent(new Event('pageshow'))
+    pending.resolve(Response.json({ ...STATUS, blocked: true }))
+  })
+  expect(calls).toHaveLength(1)
+  expect(screen.queryByRole('alertdialog')).toBeNull()
+})
+
+test.each([
+  401, 503,
+])('a página para com 401 e se recupera de indisponibilidade (%i)', async (status) => {
+  const calls = serve(() => Response.json({}, { status }))
+  await act(async () => {
+    render(<UsageGuard initial={STATUS} profileId={PERFIL} />)
+  })
+  await act(async () => {
+    window.dispatchEvent(new Event('pagehide'))
+    window.dispatchEvent(new Event('pageshow'))
+  })
+  expect(calls).toHaveLength(status === 401 ? 1 : 3)
+})
+
+test('o relógio que monta após o encerramento não envia pedidos nem contamina a página seguinte', async () => {
+  const calls = serve(() => Response.json(STATUS))
+  const proof = document.createElement('meta')
+  proof.name = 'sz-session'
+  document.head.append(proof)
+  try {
+    endStudyDocument()
+    const old = render(<UsageGuard initial={STATUS} profileId={PERFIL} />)
+    expect(calls).toHaveLength(0)
+    old.unmount()
+  } finally {
+    proof.remove()
+  }
+  await act(async () => {
+    render(<UsageGuard initial={STATUS} profileId={PERFIL} />)
+  })
+  expect(calls).toHaveLength(1)
 })

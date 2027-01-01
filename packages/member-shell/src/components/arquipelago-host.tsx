@@ -98,6 +98,7 @@ const BASE = '/api/arquipelago'
 const CAMINHOS_DO_JOGO = new Set([
   '/acesso',
   '/salvamento',
+  '/patio',
   '/tempo/recuperar',
   '/tempo/sessao',
   '/cartas',

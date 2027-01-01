@@ -381,6 +381,10 @@ export function createArquipelagoRoutes(deps: {
       GET: () => chamar('/obra-estendida', 'GET'),
       PUT: comCorpo('/obra-estendida', 'PUT', CORPO_DA_OBRA_ESTENDIDA_MAX_BYTES),
     },
+    arquipelagoPatio: {
+      GET: () => chamar('/patio', 'GET'),
+      PUT: comCorpo('/patio', 'PUT', 2048),
+    },
     arquipelagoSalvamento: {
       GET: () => chamar('/salvamento', 'GET'),
       PUT: comCorpo('/salvamento', 'PUT', CORPO_DO_SALVAMENTO),

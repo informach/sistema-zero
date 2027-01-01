@@ -433,4 +433,4 @@ O save V18 permanece igual. Nenhum contrato importa o jogo, React ou three.
 
 ## Ensaio do Pátio do Sol v4
 
-O subcaminho `./patio` exporta apenas os formatos do estudo v4 e do progresso experimental v1. A validação de ocupação, de ordem e de alcançabilidade é feita em `arquipelago/src/sistemas/patio`. O cliente de ensaio usa a aba local. O schema de salvamento V22 e a API continuam inalterados.
+O subcaminho `./patio` exporta apenas os formatos do estudo v4 e do progresso experimental v1. A validação de ocupação, de ordem e de alcançabilidade é feita em `arquipelago-contracts/src/patio`. O cliente de ensaio usa a aba local. O schema de salvamento V22 e a API continuam inalterados.

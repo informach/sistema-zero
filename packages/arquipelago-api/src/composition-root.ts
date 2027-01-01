@@ -2,6 +2,7 @@ import { createLogger, type Logger } from '@sistemazero/core/logging'
 import { DireitoAoJogo } from './application/direito-ao-jogo'
 import { ServicoDaExclusaoDaCrianca } from './application/exclusao-da-crianca'
 import { LeiturasDosMembros } from './application/leituras-dos-membros'
+import { ServicoPatio } from './application/patio'
 import { ServicoDaEquipe } from './application/servico-da-equipe'
 import { ServicoDaFamilia } from './application/servico-da-familia'
 import { ServicoDaGaleria } from './application/servico-da-galeria'
@@ -30,6 +31,7 @@ import { MoedasHttp } from './infrastructure/members/moedas-http'
 import { PosseHttp } from './infrastructure/members/posse-http'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { createDbConnection } from './infrastructure/persistence/drizzle/db'
+import { DrizzlePatio } from './infrastructure/persistence/drizzle/patio'
 import { DrizzleRepositorioDoJogo } from './infrastructure/persistence/drizzle/repositorio'
 import { DrizzleRepositorioDaExclusaoDaCrianca } from './infrastructure/persistence/drizzle/repositorio-da-exclusao-da-crianca'
 import { DrizzleRepositorioDaFamilia } from './infrastructure/persistence/drizzle/repositorio-da-familia'
@@ -85,6 +87,9 @@ export function createApplication(env: Env): Application {
     new RepositorioDeSessoesDeTempo(connection.db),
     (jogador) => galeria.aparenciasPagas(jogador),
     direito,
+    env.APP_ENV === 'staging' && env.ARQUIPELAGO_PATIO_PERFIS.length
+      ? new ServicoPatio(new DrizzlePatio(connection.db), new Set(env.ARQUIPELAGO_PATIO_PERFIS))
+      : undefined,
   )
   const leituras = new LeiturasDosMembros(membros)
   const cartas = new ServicoDasCartas(politica, leituras)

@@ -1,13 +1,18 @@
 import { beforeAll, expect, test } from 'bun:test'
 import R from '@dimforge/rapier3d-compat'
+import { patio } from '@sistemazero/arquipelago-contracts/patio/planta'
+import {
+  adjacente,
+  eixos,
+  type Sentido,
+  venceu,
+} from '@sistemazero/arquipelago-contracts/patio/regras'
 import { PerspectiveCamera } from 'three'
 import { controlador } from '../../playground/patio/controlador'
 import { centro, piso, unidade } from '../../playground/patio/recinto'
 import { bracoCamera } from '../../src/aventura/fisica/camera'
 import { RECUO_OBSTACULO } from '../../src/aventura/fisica/corpo'
 import { relogio } from '../../src/aventura/simulacao'
-import { patio } from '../../src/sistemas/patio/planta'
-import { adjacente, eixos, type Sentido, venceu } from '../../src/sistemas/patio/regras'
 
 beforeAll(async () => {
   await R.init()

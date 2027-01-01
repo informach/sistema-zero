@@ -1,10 +1,4 @@
-import {
-  type Peca,
-  PlantaPatioSchema,
-  pecas,
-  type Retangulo,
-  type Vao,
-} from '@sistemazero/arquipelago-contracts/patio'
+import { type Peca, PlantaPatioSchema, pecas, type Retangulo, type Vao } from '../patio'
 import dados from './planta-v4.json'
 
 export { type Peca, pecas }

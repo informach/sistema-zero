@@ -232,6 +232,13 @@
       "when": 1797411705065,
       "tag": "0032_concerned_redwing",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1798763333013,
+      "tag": "0033_patio_do_sol",
+      "breakpoints": true
     }
   ]
 }
