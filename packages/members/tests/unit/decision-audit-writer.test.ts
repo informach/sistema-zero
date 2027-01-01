@@ -380,3 +380,27 @@ test('uma falha ao gravar o par não libera a aula nem afeta outro perfil', asyn
   expect(results.map((r) => r.status)).toEqual(['rejected', 'fulfilled', 'rejected'])
   expect(writes).toEqual([2, 1])
 })
+
+test('sob pressão, os pares de biblioteca não abrem um commit por atividade', async () => {
+  const wait = Promise.withResolvers<void>()
+  const writes: string[][] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    writes.push(rows.map((r) => r.id))
+    await wait.promise
+  })
+  const records = Array.from({ length: 10 }, () => {
+    const read = mapRead()
+    return [read, { ...read, id: randomUUID(), action: 'start' as const }]
+  }).flat()
+  let confirmed = 0
+  const pending = records.map((r) => writer.append(r).then(() => confirmed++))
+  try {
+    expect(writes.map((w) => w.length)).toEqual([2, 2, 16])
+    expect(writes.flat()).toEqual(records.map((r) => r.id))
+    expect(confirmed).toBe(0)
+  } finally {
+    wait.resolve()
+    await Promise.all(pending)
+  }
+  expect(confirmed).toBe(records.length)
+})

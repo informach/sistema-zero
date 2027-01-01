@@ -8,6 +8,7 @@ import {
 import {
   CLOUD_MESSAGES,
   type CloudCreationSummary,
+  type CloudDownload,
   type CreationsCloud,
   messageForError,
 } from '../../lib/creations-cloud'
@@ -307,8 +308,15 @@ export class ContaSonora {
     if (revisao) await this.cloud.remove(id, revisao)
     this.esquecer(id)
   }
-  private async baixar(id: string) {
-    const item = await this.cloud.download(id)
+  private async baixar(id: string, anterior?: Promise<void>) {
+    // A rede pode adiantar a próxima música. Mesmo se ela falhar antes,
+    // a aplicação no disco respeita a ordem da conta e relê as edições locais.
+    let item: CloudDownload | null
+    try {
+      item = await this.cloud.download(id)
+    } finally {
+      if (anterior) await anterior
+    }
     if (this.fechada) return
     if (!item && this.recomecar(id)) return
     if (!item || !this.tipos.has(item.summary.kind) || item.summary.itemId !== id)
@@ -378,10 +386,14 @@ export class ContaSonora {
     const banco = this.ler()
     const pendencias = new Set(banco?.lista.filter((m) => pendente(banco, m)).map((m) => m.id))
     if (banco) this.completar(banco, itens, pendencias)
+    let anterior: Promise<void> | undefined
     for (const item of itens) {
       if (this.fechada) return
       const id = item.itemId
       if (item.deletedAt) {
+        if (anterior) await anterior
+        anterior = undefined
+        if (this.fechada) return
         // Apagada em outro aparelho. A que mudou aqui depois disso continua, como música nova.
         if (!banco?.nuvem?.[id] || this.emFila(id)) continue
         if (pendencias.delete(id)) this.recomecar(id)
@@ -392,12 +404,14 @@ export class ContaSonora {
       if ((banco?.nuvem?.[id]?.revisao ?? 0) >= item.revision) continue
       pendencias.delete(id)
       if (this.emFila(id)) continue
-      try {
-        await this.baixar(id)
-      } catch {
+      const proxima = this.baixar(id, anterior).catch(() => {
         this.falha = true
-      }
+      })
+      // No máximo duas transferências, independentemente do tamanho da galeria.
+      if (anterior) await anterior
+      anterior = proxima
     }
+    if (anterior) await anterior
     for (const id of pendencias) {
       if (!this.emFila(id)) this.enviar(id)
     }
