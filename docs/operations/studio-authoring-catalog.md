@@ -53,6 +53,11 @@ O seletor não altera direitos por conta, conquistas, privilégios de admin ou c
 
 ## Catálogos empacotados
 
+A [publicação de staging](https://github.com/informach/sistema-zero/actions/runs/53056664981)
+usou a imagem do Worker `53044830217` com MP-44 e confirmou o rollout em 01/01/2027 UTC.
+A candidata de SDK descrita abaixo produz os mesmos bytes de Python. O [recibo](../qa/multiplayer/RELEASE-PGZERO-20261231.md)
+distingue a preparação da implantação efetiva.
+
 - **Release Python de staging com o redesenho do Pygame Zero na sala (31/12/2026, MP-40)**. A
   política `78711debd458a921c8e3ccd8c4a34830cfbc3473f4786d409265dfc93ddc9d78`
   declara a versão `2026-12-31-multiplayer-pgzero-1` (manifesto `3d9d41cc…`), com os mesmos cinco

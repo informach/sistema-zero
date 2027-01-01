@@ -1,5 +1,30 @@
 # Release Python de staging 2026-12-31-multiplayer-pgzero-1 (31/12/2026)
 
+## Publicação concluída em staging em 01/01/2027 UTC
+
+A [execução oficial 53056664981](https://github.com/informach/sistema-zero/actions/runs/53056664981)
+terminou com `ROLLOUT_VERIFIED` na tentativa 4. **Não é preciso repetir a implantação desta versão.**
+O recibo de preparação abaixo registra outra candidata que chegou ao repositório após a publicação.
+
+- O deploy usou a [imagem 53044830217](https://github.com/informach/sistema-zero/actions/runs/53044830217)
+  do commit `1bd100a22ce`, com MP-44, e o [diagnóstico 53048363384](https://github.com/informach/sistema-zero/actions/runs/53048363384).
+  A imagem de origem do SDK e a imagem usada pelo Worker têm funções distintas.
+- O recibo de envio confirma 131 arquivos, 28.997.369 bytes e a distribuição `dec5ba6b…`.
+  A Cloudflare confirmou o seletor `2b3a6dd0…` em 100% do Worker de staging e os 13 marcadores
+  de conclusão no R2. As duas modalidades de aquecimento rodaram.
+- Versão anterior observada imediatamente antes da troca: `6feafa93-019c-4b1f-b704-243421aa4346`.
+  Versão instalada: `357c6225-c730-4fdf-9657-66f672f79e56`. Antes de qualquer reversão, verificar
+  o histórico atual, pois a versão informada no plano inicial era anterior à de origem real.
+- Depois da confirmação do Worker, o Members recebeu em conjunto a política `78711deb…` e os
+  [13 hosts](RELEASE-PGZERO-20261231.hosts.json). O deploy `dec72a835ca` terminou com sucesso.
+  A preparação de `1397fbd8920` mantém a mesma distribuição, manifesto, seletor, política e hosts.
+- O aceite pela tela permanece separado do rollout. Na [execução 53063371811](https://github.com/informach/sistema-zero/actions/runs/53063371811),
+  anterior à ativação do catálogo, o perfil de admin não recebeu `teamPreview`.
+  A prévia do Kids requer uma conta de teste staff e perfil próprio. Não ampliar os privilégios
+  de um perfil de admin para passar no teste.
+
+## Histórico da preparação
+
 Leva para a staging o [redesenho do Pygame Zero na sala](PGZERO-REDESENHO-20261231.md) (MP-40), que
 mora na distribuição Python (`pgzero/py`, `interpreter.py`, `worker.mjs`). O Worker só serve uma
 distribuição nova pelo seletor `STUDIO_PYTHON_DISTRIBUTIONS_SHA256` e pelo catálogo do Members, por
@@ -20,7 +45,7 @@ duas coisas. **A produção não muda.**
   fixada: a candidata, o `qualificationRun`/`qualifiedSource` do descritor, o teste que fixa a imagem
   de staging, o registro do catálogo e este recibo (com os hosts). O seletor e a política não mudam,
   porque a distribuição Python das duas imagens é a mesma (`dec5ba6b…`).
-- **Nada foi implantado.** Nenhum push na `staging`, nenhuma PR, nenhum deploy do Worker, nenhuma
+- **Na preparação desta candidata não houve implantação.** Nenhum push na `staging`, nenhuma PR, nenhum deploy do Worker, nenhuma
   variável do Railway, nenhum `deploy-qualified-runtime.yml`.
 
 ## Estado de partida (o que está commitado na staging)
@@ -116,7 +141,7 @@ origin/staging `38f40384b4` juntada), run
 
 O commit seguinte ao `dab0975afa` só corrige este recibo (a ordem dos passos, abaixo), sem código.
 
-## Passos que faltam (não feitos aqui)
+## Roteiro original de preparação e ativação (histórico)
 
 1. **Integrar** a branch na staging (merge; sem conflito com a `dec72a835c`). O push da staging não
    mexe no Worker. **Precisa vir antes do deploy do Worker**: a porta
@@ -149,7 +174,7 @@ O commit seguinte ao `dab0975afa` só corrige este recibo (a ordem dos passos, a
    (`35900195…` → `2b3a6dd0…`). O `validation-profile.json` do SHA tem de ser o da imagem; se a
    staging mudar o perfil ou o studio-runtime antes do deploy, é preciso imagem nova (até a
    `dec72a835c` nada mudou em `packages/studio-runtime/runtime`, `src` nem no `Dockerfile` desde a
-   imagem). Em 31/12 23:55 UTC o deploy de outra frente (run 53056664981, a imagem sem o MP-44)
+   imagem). Em 31/12 23:55 UTC o deploy de outra frente (run 53056664981, a imagem com o MP-44)
    parou neste passo com "Distribuição não publicada integralmente (authentication)", antes de
    mudar qualquer seletor: vale conferir o segredo `SZ_RUNTIME_EPHEMERAL_TOKEN` antes.
 5. **Conferir o Worker** (público):
