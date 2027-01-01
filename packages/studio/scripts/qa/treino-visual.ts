@@ -998,9 +998,40 @@ try {
     await photo('exemplo-' + index)
   }
 
+  for (const [width, height] of [
+    [390, 700],
+    [1013, 720],
+    [1440, 860],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await openGame('tocar', 'g.lembrarLista("Sol,Lua,Mar");g.esconderDepois(1)')
+    await expect(button('Sol')).toBeVisible()
+    await button('Sol').press('Enter')
+    await photo('Pratica-lista-' + width)
+    await openGame('tocar', 'g.espalhar("Lua");g.parecido("Sol");g.quantosAchar(4)')
+    for (let n = 0; n < 2; n++) await button('Lua').first().click()
+    await expect(page.getByText('2 de 4', { exact: true })).toBeVisible()
+    await photo('Pratica-busca-' + width)
+    await openGame('tocar', 'g.valeTocar("Barco");g.deixarPassar("Pedra")')
+    await expect(button('Agora!')).toBeEnabled()
+    await openGame('tocar', 'g.alvoDoSalto(7);g.forcaDoSalto(4)')
+    await tap('Tentar')
+    await page.getByRole('slider').press('ArrowRight')
+    await tap('Tentar')
+    await expect(page.locator('.jt-run i')).toHaveCount(2)
+    await photo('Pratica-marcas-' + width)
+    await openGame('tocar', 'g.segredoDaDupla("Bola");g.opcoesDaDupla("Copo,Chave,Sol")')
+    await tap('Já dei a pista')
+    await expect(page.getByText('Bola', { exact: true })).toHaveCount(0)
+    await photo('Pratica-vez-' + width)
+    await tap('Já tá comigo')
+    await expect(button('Bola')).toBeEnabled()
+    await photo('Pratica-dupla-' + width)
+  }
   const cuts = Object.entries(matrix).filter(
     ([, [w, h, sw, sh, bad]]) => !w || !h || sw > w + 1 || sh > h + 1 || bad.length,
   )
+  expect(metrics.gzip).toBeLessThanOrEqual(42_432 + 90_000)
   expect(Object.keys(matrix)).toHaveLength(288)
   expect(cuts).toEqual([])
   expect(errors).toEqual([])

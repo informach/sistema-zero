@@ -1,12 +1,13 @@
-import { boxesCss, boxesRuntime } from './boxes'
+import { boxesCss } from './boxes'
 import celebration from './celebration.generated.json' with { type: 'json' }
-import { classicCss, classicRuntime } from './classic'
+import { classicCss } from './classic'
 import illustrations from './illustrations.generated.json' with { type: 'json' }
 import { dictionarySource } from './names'
-import { pathCss, pathRuntime } from './path'
-import { questionCss, questionRuntime } from './question'
-import { stageCss, stageRuntime } from './stage'
-import { storyCss, storyRuntime } from './story'
+import { pathCss } from './path'
+import { questionCss } from './question'
+import { stageCss } from './stage'
+import { storyCss } from './story'
+import view from './view.generated.json' with { type: 'json' }
 export function visualRuntime(family: boolean) {
   return (
     'var zappyFaces=' +
@@ -23,12 +24,8 @@ export function visualRuntime(family: boolean) {
     illustrations +
     ';' +
     dictionarySource(family) +
-    stageRuntime +
-    classicRuntime +
-    questionRuntime +
-    storyRuntime +
-    boxesRuntime +
-    pathRuntime +
+    view +
+    '\n' +
     String.raw`
 function layer(parent,cls){var node=el('div',cls);parent.appendChild(node);return node;}
 function svgBox(w,h,inside,fit){
@@ -144,7 +141,7 @@ export const frameCss =
 .jt-practice [data-task=tap] .szm-row,.jt-practice [data-task=pair] .szm-row:not(.jt-cards){flex-direction:column;gap:7%}
 .jt-practice :is([data-task=tap],[data-task=pair]) .szm-row:not(.jt-cards)>*{width:72%;min-height:17%}
 .jt-practice :is([data-task=tap],[data-task=pair]) .szm-row:not(.jt-cards) .szt-pill{height:62%;padding:18px}
-.jt-practice [data-task=tap] .szm-row .szt-pill{animation:jt-fly linear both;background:transparent;box-shadow:none;border:0;text-shadow:0 0 6px white}
+.jt-practice [data-task=tap] .szm-row:not(.jt-cards) .szt-pill{width:46%;padding:3px;animation:jt-fly linear both;background:transparent;box-shadow:none;border:0;text-shadow:0 0 6px white}
 @keyframes jt-fly{from{transform:translateX(-50%)}to{transform:translateX(50%)}}
 .jt-run{display:flex;border-radius:16px;border:4px solid #142d53;width:100%;background:#fff6d8;color:#142d53}
 .jt-run div{flex:1;text-align:center;position:relative;font-size:clamp(17px,4cqw,34px);padding-block:9px;font-weight:800}
@@ -152,7 +149,7 @@ export const frameCss =
 .jt-goal:before{content:'';position:absolute;width:90%;aspect-ratio:1;bottom:107%;left:5%;border-radius:100%;background:radial-gradient(#ed4d53 22%,white 23% 46%,#ed4d53 47%);border:3px solid #142d53}
 .jt-run i{display:inline-block;width:8px;height:8px;background:#5046e4;border-radius:50%}
 .jt-practice input{width:50%;height:55px;accent-color:#5145e6}
-.jt-practice .jt-jumper{animation:jt-bound .7s ease-in-out both}
+.jt-practice .jt-jumper{overflow:visible;animation:none}.jt-practice .jt-jumper>*{animation:jt-bound .7s ease-in-out both}
 @keyframes jt-bound{25%{transform:translateX(calc(.18 * var(--land)))}58%{transform:translate(calc(.6 * var(--land)),-12cqh)}to{transform:translateX(var(--land))}}
 @media(prefers-reduced-motion:reduce){.jt-practice *{animation:none!important}}
 .szt .szt-over{z-index:10}.szt .szt-cap{z-index:9}

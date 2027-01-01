@@ -390,8 +390,8 @@ export const classicCss = String.raw`
 @container(max-width:699px){
 .jt-digitar .szt-stage:not([hidden])~.jt-screen{box-shadow:0 0 0 8px #5e95ff inset}
 .jt-digitar .szt-stage:not([hidden])~.jt-screen:before,.jt-digitar .szt-stage:not([hidden])~.jt-screen:after{display:none}
-.jt-digitar .szt-stage:not([hidden])~.szm-keys{gap:4px;grid-auto-rows:1fr}
-.jt-digitar .szt-stage:not([hidden])~.szm-keys .szt-ans{min-height:0;padding:0}
+.jt-digitar .szt-stage:not([hidden])~.szm-keys{gap:5px;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+.jt-digitar .szt-stage:not([hidden])~.szm-keys .szt-ans{min-height:44px;padding:0}
 }
 .jt-champion{position:absolute;left:7%;top:18%;width:34%;height:68%}
 .jt-finish .jt-award{position:absolute;inset:24% 6% 24% 41%;display:flex;justify-content:center;gap:18px;padding:20px;border-radius:30px;box-shadow:0 9px #142d5344}
