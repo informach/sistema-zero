@@ -111,7 +111,9 @@ export function AjudaBusca({
             href="#chamados"
             className="inline-flex min-h-11 items-center gap-2 font-bold text-white underline underline-offset-4"
           >
-            {esperando ? <span aria-hidden className="size-3 rounded-full bg-(--estrela)" /> : null}
+            {esperando ? (
+              <span aria-hidden className="size-3 shrink-0 rounded-full bg-(--estrela)" />
+            ) : null}
             {esperando ? 'Ver chamados pendentes' : 'Seus chamados'}
           </a>
           {colecoes.some((item) => item.publishedCount > 0) ? (
