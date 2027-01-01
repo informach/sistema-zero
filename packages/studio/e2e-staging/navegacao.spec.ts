@@ -8,7 +8,14 @@ const faixas = ['inventor', 'arquiteto', 'realizador']
 const niveis = ['basico', 'intermediario', 'avancado', 'desafio-final']
 const uuid = (s: string) => /^[a-f0-9-]{36}$/i.test(s)
 function confere(cond: unknown) {
-  if (!cond) throw Error('verificar dados')
+  if (!cond) {
+    registrar('verificar', {
+      linhas: [...String(new Error().stack).matchAll(/navegacao.spec.ts:(\d+)/g)]
+        .map((m) => m[1])
+        .slice(0, 4),
+    })
+    throw Error('verificar dados')
+  }
 }
 const seg = (v: any) => (typeof v === 'string' && /^[a-z_]{2,30}$/i.test(v) ? v : null)
 const api = (token: string, path: string) => borda(c, 'GET', path, undefined, token)
@@ -140,7 +147,9 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
 
     const seen = await list(a.token, child, 'activity-demos')
     const conta = a.conta
-    await p.goto(familia + '/meu-computador')
+    const version = async (response: import('@playwright/test').Response | null) =>
+      (await response?.text())?.match(/data-dpl-id="([a-f0-9]{40})"/)?.[1]
+    const initial = await p.goto(familia + '/meu-computador')
     confere(new URL(p.url()).origin === familia && new URL(p.url()).pathname === '/login')
     await p.locator('input[type=email]').fill(conta.email)
     await p.locator('input[type=password]').fill(conta.password)
@@ -184,10 +193,12 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
     p.on('response', (r) => {
       if (r.status() >= 400) rede.push(r.status())
     })
-    confere(
-      (await p.locator('html').getAttribute('data-dpl-id')) ===
-        '2b8d937bec804484b5bc5609a84193bdb748f173',
-    )
+    registrar('versao', {
+      servida: (await version(initial))?.slice(0, 10),
+      presente: !!(await p.locator('html').getAttribute('data-dpl-id')),
+      n: seen.length,
+    })
+    confere((await version(initial)) === '2b8d937bec804484b5bc5609a84193bdb748f173')
     confere(seen.length >= 6)
     for (const [i, x] of seen.slice(0, 6).entries()) {
       await pausa(1900)
@@ -289,7 +300,7 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
       try {
         const get = medir('GET'),
           post = medir('POST')
-        const [g, w] = await Promise.all([
+        const [g, w, html] = await Promise.all([
           get,
           post,
           p.goto(href, { waitUntil: 'domcontentloaded' }),
@@ -333,7 +344,7 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
           app: e.matches('.kz-dig') ? 'digitacao' : 'empreendedorismo',
           faixa: e.getAttribute('data-faixa'),
         }))
-        const dpl = await p.locator('html').getAttribute('data-dpl-id')
+        const dpl = await version(html)
         const ok =
           g.status === 200 &&
           g.b.demo === null &&
