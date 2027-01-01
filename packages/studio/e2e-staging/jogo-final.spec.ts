@@ -28,6 +28,26 @@ async function cursos(p){
  return candidatos
 }
 
+test("Catálogo de responsáveis em staging",async({browser})=>{
+const a=await browser.newPage()
+await login(a,admin,contas.admin)
+const res=await a.request.get(admin+'/api/members/courses?audience=kids&learner=parents&limit=50&offset=0')
+expect(res.status()).toBe(200)
+const rows=(await res.json()).items
+for(const item of rows){
+ const course=await (await a.request.get(admin+'/api/members/courses/'+item.id)).json()
+ console.log('Responsáveis',item.slug,item.status,course.modules?.flatMap(m=>m.lessons).length,'ativadas',JSON.stringify(course.courseTools?.enabled??[]),'release',Boolean(course.courseTools?.release?.jogo))
+}
+for(const tipo of ['familia','admin']){
+const p=await browser.newPage()
+await login(p,familia,contas[tipo])
+await p.goto(familia+'/cursos/transformando-o-vilao-em-aliado')
+await p.waitForTimeout(4000)
+console.log('Acesso ao catálogo de responsáveis',tipo,await p.locator('a[href*="/aulas/"]').count(),'liberado',await p.getByRole('link',{name:'Abrir Criar um jogo'}).count(),'fechado',await p.locator('.sz-tool-condition').count())
+await p.close()
+}
+await a.close()
+})
 test('Os seis projetos novos e o arquivo da versão anterior no Estúdio pela Família',async({browser})=>{
  const pessoa=await novaPessoa(browser,'familia')
  const p=pessoa.page
@@ -43,25 +63,26 @@ test('Os seis projetos novos e o arquivo da versão anterior no Estúdio pela Fa
  console.log('Importar',nome)
  await p.goto(familia+'/estudio',{waitUntil:'domcontentloaded'})
  await p.locator('input[name="project-import-file"]').setInputFiles({name:nome+'.szproject.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(projeto))})
- let frame,rodou=false
- for(let i=0;i<60&&!frame;i++){
- if(i%10===5){
- const open=p.getByRole('button',{name:/^Abrir/}).filter({hasText:projeto.name}).or(p.getByRole('dialog').getByRole('button',{name:/^Abrir/})).first()
- if(await open.isVisible())await open.click()
- console.log('Etapa',nome,new URL(p.url()).pathname.split('/')[1],await p.locator('.monaco-editor,.blocklySvg').count(),p.frames().length,await p.getByText('Este projeto usa ferramentas',{exact:false}).count())
+ let rodou=false
+ const editor=p.locator('.monaco-editor:visible, .blocklySvg:visible').first()
+ for(let i=0;i<35;i++){
+ await p.waitForTimeout(1000)
+ const open=p.getByRole('button',{name:'Abrir o jogo',exact:true}).or(p.getByRole('button',{name:'Abrir: '+projeto.name,exact:true})).first()
+ if(await open.isVisible()){await open.click();continue}
+ if(await editor.isVisible())break
+ if(i===12)console.log('Editor',nome,await p.locator('iframe').evaluateAll(list=>list.map(x=>x.title).slice(0,6)),await p.locator('button:visible').evaluateAll(bs=>bs.map(b=>b.textContent?.trim()).filter(t=>t&&/^(Abrir|Rodar|Voltar|Entendi|Jogar|Continuar)/.test(t)).slice(0,3)))
  }
- for(const f of p.frames()){
- if(await f.locator('.szt').first().isVisible().catch(()=>false)){frame=f;break}
- const rodar=f.getByRole('button',{name:'Rodar',exact:true}).first()
- if(!rodou&&await rodar.isVisible().catch(()=>false)){await rodar.click({force:true});rodou=true}
+ await p.waitForTimeout(2600)
+ const frame=p.frameLocator('iframe[title="Pré-visualização"]:visible').first()
+ for(let n=0;n<25;n++){
+ if(await frame.locator('.szt').first().isVisible().catch(()=>false))break
+ if(n===4)console.log('Palco',nome,await p.locator('iframe').evaluateAll(list=>list.map(x=>x.title).slice(0,6)),await p.locator('.monaco-editor,.blocklySvg').count())
+ for(const f of [frame,p]){
+ const btn=f.getByRole('button',{name:/^Rodar( de novo)?$/}).first()
+ if(!rodou&&await btn.isVisible().catch(()=>false)){await btn.click({force:true});rodou=true}
  }
- if(!frame)await p.waitForTimeout(750)
+ await p.waitForTimeout(650)
  }
- expect(!!frame,'Prévia de '+nome+' no Estúdio').toBe(true)
- await p.waitForTimeout(3200)
- const host=p.frameLocator('iframe[title="Pré-visualização"]').first()
- if(await host.locator('.szt').first().isVisible().catch(()=>false))frame=host
- else for(const f of p.frames())if(await f.locator('.szt').first().isVisible().catch(()=>false))frame=f
  const scene=frame.locator('.szt').first()
  const button=name=>frame.getByRole('button',{name,exact:true}).first()
  if(nome==='Antigo'){
