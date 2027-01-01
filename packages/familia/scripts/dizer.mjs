@@ -24,8 +24,20 @@ if (!process.argv.includes('--check')) mkdirSync(file(folder), { recursive: true
 function svg(name, xml) {
   save(folder + name + '.svg', xml.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))
 }
-for (const item of items) {
-  for (const sex of ['ele', 'ela']) svg(item.id + '-' + sex, situacao(item.id, 122, sex === 'ela'))
+// Cada pedido de imagem é do uso inteiro, com os dois pronomes.
+// O fragmento de <use> é resolvido no navegador.
+for (const use of new Set(items.map((item) => item.uso))) {
+  const symbols = items
+    .filter((item) => item.uso === use)
+    .flatMap((item, index) =>
+      ['ele', 'ela'].map((sex) => {
+        const xml = situacao(item.id, 122, sex === 'ela')
+        return xml
+          .replace(/^<svg [^>]*>/, '<symbol id="' + sex + index + '" viewBox="0 0 122 88">')
+          .replace(/<\/svg>$/, '</symbol>')
+      }),
+    )
+  svg('grupo-' + use, '<svg viewBox="0 0 122 88">' + symbols.join('\n') + '</svg>')
 }
 for (const icon of ['filme', 'jogar', 'fala', 'busca', 'desenhotela', 'escudo'])
   svg(icon, des(icon, 108))

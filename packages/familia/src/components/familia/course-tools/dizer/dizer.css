@@ -89,6 +89,10 @@
 .dz-uses button:nth-child(n + 4) {
   grid-column: span 3;
 }
+.dizer .dz-scene {
+  width: 76px;
+  height: auto;
+}
 .dz-uses svg {
   position: absolute;
   right: 4px;
@@ -151,8 +155,8 @@
   font-size: 0.9375rem;
   font-weight: 800;
 }
-.dz-card header img,
-.dz-options img {
+.dz-card header .dz-scene,
+.dz-options .dz-scene {
   max-width: 26%;
 }
 .dz-card header button {
@@ -338,7 +342,7 @@
   .dz-uses button:last-child {
     grid-column: 1 / -1;
   }
-  .dz-card header img {
+  .dz-card header .dz-scene {
     display: none;
   }
   .dz-say blockquote {
@@ -349,7 +353,7 @@
   .dz-strip,
   .dz-card header button,
   .dizer .dz-another,
-  .dz-options button[aria-pressed="false"] svg {
+  .dz-options button[aria-pressed="false"] svg:not(.dz-scene) {
     display: none;
   }
   .dz-uses {
@@ -384,7 +388,7 @@
   .dz-card header {
     padding: 14px 16px;
   }
-  .dz-card header img {
+  .dz-card header .dz-scene {
     width: 106px;
     max-width: 32%;
   }

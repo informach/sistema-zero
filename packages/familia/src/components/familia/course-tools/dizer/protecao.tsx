@@ -28,7 +28,7 @@ export function Protecao({
     <div className="sz-page gj dizer">
       <ToolPath slug={slug} course={course} name="Aconteceu algo estranho" />
       <section className="sz-card gj-main">
-        <h1 className="dz-shield">
+        <h1 className="dz-shield" tabIndex={-1}>
           <img src="/dizer/escudo.svg" width="56" alt="" />
           Aconteceu algo estranho
         </h1>

@@ -119,11 +119,16 @@ export function Dizer({ slug, course, material, preview, suggestions, lessons }:
     ) : null
   }
   function picture(s: Item) {
-    return <img alt="" width="76" src={'/dizer/' + s.id + '-' + (girl ? 'ela' : 'ele') + '.svg'} />
+    const href = '/dizer/grupo-' + s.uso + '.svg#' + (girl ? 'ela' : 'ele') + options.indexOf(s)
+    return (
+      <svg className="dz-scene" aria-hidden="true" viewBox="0 0 122 88">
+        <use href={href} />
+      </svg>
+    )
   }
   const ready = !!first && !!age
   return (
-    <div ref={frame} data-sentry-block="">
+    <div ref={frame} className="sentry-block" data-sentry-block="">
       {help ? (
         <Protecao slug={slug} course={course} girl={girl} back={() => history.back()} />
       ) : (

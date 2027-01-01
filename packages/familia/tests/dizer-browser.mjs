@@ -30,7 +30,7 @@ await runFamiliaComponentBrowser(
       return send({ count: 0, items: [] })
     },
   },
-  async ({ page, origin, artifacts }) => {
+  async ({ page, origin, artifacts, requests }) => {
     // Simula a disponibilidade de voz instalada nos aparelhos da família.
     await page.addInitScript(() => {
       if (window.speechSynthesis)
@@ -60,11 +60,12 @@ await runFamiliaComponentBrowser(
       await click('Jogando')
       await photo('lista')
       await click('Perdeu e ficou bravo')
-      await photo('raiva')
+      await photo('minuto')
       const quote = page.locator('blockquote')
       const before = await quote.innerText()
       await click('Dá pra sentar')
       assert.notEqual(await quote.innerText(), before)
+      await photo('raiva')
       await click('Só um minutinho')
       await page.goBack()
       await page.locator('.dz-options').waitFor()
@@ -76,6 +77,15 @@ await runFamiliaComponentBrowser(
       await click(/Lara/)
       await page.locator('.child-pill').filter({ hasText: 'Lara' }).waitFor()
       await photo('cuidado')
+      assert.equal(
+        requests.some((path) => /quer-mandar-foto|perdeu-bravo/.test(path)),
+        false,
+      )
+      assert.equal(
+        new URL(page.url()).pathname,
+        '/cursos/curso-teste/ferramentas/o-que-eu-digo-agora',
+      )
+      assert.equal(await page.evaluate(() => history.state.dizer), 2)
       await click(/Abrir “Aconteceu/)
       await page.locator('.dz-shield').waitFor()
       await photo('seguranca')
