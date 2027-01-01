@@ -20,6 +20,10 @@ export function montarCorrespondencia(scene: T.Scene, land: Terreno, solid: Soli
     creme = '#fff3c9',
     ouro = '#ffc52e'
   const hit: T.Object3D[] = []
+  const estaticos: Record<OficinaDoNico, Map<T.Material, T.Mesh[]>> = {
+    vento: new Map(),
+    cais: new Map(),
+  }
   const birutas: T.Object3D[][] = []
   const mostrar = { vento: [] as T.Object3D[][], cais: [] as T.Object3D[][] }
   const forma = new T.Shape()
@@ -44,8 +48,16 @@ export function montarCorrespondencia(scene: T.Scene, land: Terreno, solid: Soli
     h: number,
     d: number,
     c: string,
+    estacao?: OficinaDoNico,
   ) {
-    return arte.cube(g, x, y, z, w, h, d, c)
+    const o = arte.cube(g, x, y, z, w, h, d, c)
+    if (estacao) {
+      const lote = estaticos[estacao]
+      const grupo = lote.get(o.material) ?? []
+      grupo.push(o)
+      lote.set(o.material, grupo)
+    }
+    return o
   }
   function simbolos(g: T.Group, vento: boolean) {
     return [0, 1, 2].map((i) => {
@@ -79,9 +91,9 @@ export function montarCorrespondencia(scene: T.Scene, land: Terreno, solid: Soli
     if (id === 'vento') {
       // Bancada da Íris. O envelope repousa na superfície antes do teste.
       const y = land(x, z)
-      for (const dx of [-0.72, 0.72]) cubo(grupo, x + dx, y + 0.45, z, 0.15, 0.9, 0.7, madeira)
-      cubo(grupo, x, y + 0.9, z, 1.92, 0.15, 1.03, madeira)
-      cubo(grupo, x, y + 1.01, z, 0.6, 0.07, 0.38, creme)
+      for (const dx of [-0.72, 0.72]) cubo(grupo, x + dx, y + 0.45, z, 0.15, 0.9, 0.7, madeira, id)
+      cubo(grupo, x, y + 0.9, z, 1.92, 0.15, 1.03, madeira, id)
+      cubo(grupo, x, y + 1.01, z, 0.6, 0.07, 0.38, creme, id)
     }
     solid(x, z, 0.8, 0.8, 0, false, land(x, z), 0.8)
     for (const [i, p] of lugar.placas.entries()) {
@@ -91,7 +103,7 @@ export function montarCorrespondencia(scene: T.Scene, land: Terreno, solid: Soli
       poste.rotation.y = id === 'vento' ? 0.24 : 2.8
       grupo.add(poste)
       const h = 1.38 + i * 0.27
-      cubo(poste, 0, h / 2, 0, 0.16, h, 0.16, madeira)
+      cubo(poste, 0, h / 2, 0, 0.16, h, 0.16, madeira, id)
       solid(p.x, p.z, 0.16, 0.16, 0, false, y, h)
       const placa = cubo(poste, 0, h, 0, 1.15, 1.03, 0.17, azul)
       placa.userData.estacao = { oficina: id, indice: i } satisfies Alvo
@@ -101,7 +113,7 @@ export function montarCorrespondencia(scene: T.Scene, land: Terreno, solid: Soli
       poste.add(glifos)
       mostrar[id].push(simbolos(glifos, id === 'vento'))
       if (id === 'vento') {
-        cubo(poste, 0, h + 0.67, 0, 0.09, 0.43, 0.09, madeira)
+        cubo(poste, 0, h + 0.67, 0, 0.09, 0.43, 0.09, madeira, id)
         const biruta = new T.Group()
         biruta.scale.setScalar(0.52)
         biruta.position.set(0, h + 0.77, 0)
@@ -109,9 +121,10 @@ export function montarCorrespondencia(scene: T.Scene, land: Terreno, solid: Soli
         birutas.push(simbolos(biruta, true))
         // A rede recebe o envelope quando o teste termina nesta guia.
         for (let j = -2; j <= 2; j++) {
-          cubo(poste, -0.12 + j * 0.12, 0.47, 0.65, 0.027, 0.3, 0.62, creme).rotation.y = j * 0.12
+          cubo(poste, -0.12 + j * 0.12, 0.47, 0.65, 0.027, 0.3, 0.62, creme, id).rotation.y =
+            j * 0.12
         }
-        cubo(poste, -0.12, 0.7, 0.87, 0.77, 0.06, 0.06, madeira)
+        cubo(poste, -0.12, 0.7, 0.87, 0.77, 0.06, 0.06, madeira, id)
       }
     }
   }
@@ -128,12 +141,30 @@ export function montarCorrespondencia(scene: T.Scene, land: Terreno, solid: Soli
   copia.visible = false
   for (const [i, p] of piers.entries()) {
     for (let j = 0; j < 4; j++)
-      cubo(grupos.cais, p.x, MAR + 0.68, p.z - j * 1.15, 3, 0.24, 1.11, madeira)
-    for (const x of [p.x - 1.3, p.x + 1.3]) cubo(grupos.cais, x, MAR, p.z, 0.25, 1.7, 0.25, madeira)
+      cubo(grupos.cais, p.x, MAR + 0.68, p.z - j * 1.15, 3, 0.24, 1.11, madeira, 'cais')
+    for (const x of [p.x - 1.3, p.x + 1.3])
+      cubo(grupos.cais, x, MAR, p.z, 0.25, 1.7, 0.25, madeira, 'cais')
     const boia = new T.Group()
     boia.position.set(p.x, MAR + 0.7, p.z + 2)
     simbolos(boia, false)[i]!.visible = true
     grupos.cais.add(boia)
+  }
+  // Os suportes, as redes e as tábuas usam a mesma malha por material.
+  // O envelope, as placas acionáveis e o barco mantêm sua apresentação própria.
+  for (const id of oficinasDoNico) {
+    grupos[id].updateMatrixWorld(true)
+    for (const [material, pecas] of estaticos[id]) {
+      const lote = new T.InstancedMesh(arte.boxGeo, material, pecas.length)
+      pecas.forEach((p, i) => {
+        lote.setMatrixAt(i, p.matrixWorld)
+        p.removeFromParent()
+      })
+      lote.castShadow = true
+      lote.receiveShadow = true
+      lote.computeBoundingSphere()
+      grupos[id].add(lote)
+    }
+    estaticos[id].clear()
   }
   const barco = arte.shape('boat', espera.x, MAR, espera.z, 3.3, Math.PI, grupos.cais)
   let animacao: { id: OficinaDoNico; pontos: Trecho[]; inicio: number; duracao: number } | undefined
