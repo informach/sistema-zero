@@ -101,17 +101,34 @@ export async function consultarConvite(
   base: string,
   codigo: string,
   buscar: Buscar,
+  signal?: AbortSignal,
+  prazoMs = 8000,
 ): Promise<{ ok: true; expiresAt: string } | { ok: false; motivo: RecusaDoConvite }> {
-  try {
-    const response = await buscar(`${base}/convites/consulta`, corpo(codigo))
-    if (!response.ok) return { ok: false, motivo: await erroDoConvite(response) }
-    const parsed = InvitationResolvedSchema.safeParse(await response.json())
-    return parsed.success
-      ? { ok: true, expiresAt: parsed.data.invitation.expiresAt }
-      : { ok: false, motivo: 'outra' }
-  } catch {
-    return { ok: false, motivo: 'outra' }
+  // A consulta só lê o convite. Depois de um login, uma conexão pode ficar pendente.
+  // Repetimos apenas essa leitura sem resposta, nunca um pedido de entrada ou uma recusa.
+  for (let tentativa = 0; tentativa < 2 && !signal?.aborted; tentativa++) {
+    const leitura = new AbortController()
+    const cancelar = () => leitura.abort()
+    const limite = setTimeout(cancelar, prazoMs)
+    signal?.addEventListener('abort', cancelar, { once: true })
+    try {
+      const response = await buscar(`${base}/convites/consulta`, {
+        ...corpo(codigo),
+        signal: leitura.signal,
+      })
+      if (!response.ok) return { ok: false, motivo: await erroDoConvite(response) }
+      const parsed = InvitationResolvedSchema.safeParse(await response.json())
+      return parsed.success
+        ? { ok: true, expiresAt: parsed.data.invitation.expiresAt }
+        : { ok: false, motivo: 'outra' }
+    } catch {
+      if (!leitura.signal.aborted) break
+    } finally {
+      clearTimeout(limite)
+      signal?.removeEventListener('abort', cancelar)
+    }
   }
+  return { ok: false, motivo: 'outra' }
 }
 
 /** Pede para entrar: o pedido nasce esperando (o responsável ou quem abriu a sala). */
