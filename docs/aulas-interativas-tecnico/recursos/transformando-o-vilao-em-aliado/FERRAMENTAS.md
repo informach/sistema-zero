@@ -503,7 +503,7 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 - **A frase de casa sai do banco**, pelas mesmas funções do plano, com o assunto, a idade e “ele” ou “ela”. Ela não fica escrita dentro da atividade.
 - O texto de apresentação de cada atividade é um só. O da tela e o da tabela “Texto novo” são o mesmo.
 - O desenho da aula 4, o jogo da aula 5 e a história da aula 9 são feitos por nós e rodam dentro da atividade.
-- As atividades rodam dentro da aula, sem internet e sem microfone. “Antes de começar”, “Antes de ir” e o plano ficam em telas da plataforma, por causa da voz, do texto guardado e do lembrete.
+- As atividades são telas da plataforma que aparecem dentro da aula. Assim elas trocam de filho, buscam a ideia na idade dele, usam a voz e guardam o que a pessoa combinou de tentar.
 - Texto escrito pela pessoa precisa de campo próprio, de botão para apagar e de entrar na exclusão da conta.
 - “Criar um jogo” usa o motor do Jogo de Treino, gerado por script com conferência, para não virar uma cópia que envelhece.
 - As ferramentas do curso ficam num campo do curso (quais, em que ordem e o título), com uma lista fechada das que a plataforma tem. Serve para qualquer curso. Não há bloco de ferramenta dentro da aula.
@@ -515,7 +515,7 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 - **Quem decide se a ferramenta está aberta é o servidor**, pela conclusão da aula que ele já guarda. A liberação fica registrada por pessoa e por curso, e não volta atrás. O endereço direto e a rota da ferramenta também respondem “ainda não abriu”.
 - A resposta dada nas aulas continua sendo guardada antes de a ferramenta abrir.
 - Se a aula escolhida sair do ar ou for apagada, ninguém fica preso: a ferramenta fica aberta e o admin avisa.
-- “Antes de começar” e “Antes de ir” são cadastrados como “Exploração interativa”, com o tipo novo “Atividade pronta da plataforma”.
+- As doze telas de atividade (as dez das aulas, “Antes de começar” e a escolha do fim da aula 2) são cadastradas como “Exploração interativa”, com o tipo “Atividade pronta da plataforma”. O pedido completo está em `PROMPT-CODEX-dez-atividades.md`.
 - O filho não recebe nota, e a tela não promete resultado na escola.
 
 ## Para quem atende

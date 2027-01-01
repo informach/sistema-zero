@@ -75,7 +75,7 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
 - O campo das ferramentas no curso, com a aba do admin. Hoje a prática do curso de finanças é fixa no código, pelo endereço do curso.
 - A lista única de informações, o campo “O que esta atividade recolhe” (no admin e no arquivo da aula), o verificador e a ferramenta que pergunta o que falta. Hoje as respostas ficam guardadas por
   pessoa e por curso, só que o plano reconhece o mapa deste curso pelo endereço e por uma marca no HTML (`packages/members/src/domain/learning/family-interest-map.ts`).
-- O tipo “Atividade pronta da plataforma”, para “Antes de começar” e “Antes de ir”.
+- O tipo “Atividade pronta da plataforma”, para as doze telas de atividade. O pedido está em `PROMPT-CODEX-dez-atividades.md` (01/01/2027).
 - Para vender o curso próprio a quem não assina: o Estúdio aberto na conta do adulto que comprou e o bloco do Estúdio aceito em curso para adulto
   (`packages/core/src/course/learner.ts` recusa hoje).
 
@@ -84,8 +84,8 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
 - **Quem comprou só o curso usa tudo.** Nada depende da assinatura.
 - **O Sistema Zero Kids aparece nas aulas 3 a 10 como exemplo**, só pela marca e pelas telas, sem dizer que é nosso. Da aula 5 em diante, só no vídeo 3. O curso vale com qualquer jogo ou vídeo que a criança já usa.
 - **O filho não recebe nota**, e a tela não promete resultado na escola.
-- **Voz, lembrete e texto guardado ficam fora do bloco da aula**, porque o bloco roda sem internet e sem microfone. Por isso “Antes de
-  começar”, “Antes de ir” e o plano são telas da plataforma.
+- **As atividades são telas da plataforma**, e não páginas em HTML dentro de um quadro: o quadro roda sem internet e sem microfone, e elas
+  precisam do filho, das ideias na idade dele, da voz e do que a pessoa combinou de tentar.
 - **Roteiros e apostila já estão no foco.** As aulas 3 e 4 foram refeitas em 30/12/2026 e as aulas 5 a 10, em 31/12/2026, com um jeito de ajudar por vídeo. A apostila acompanhou. A fala só
   chama a atividade pelo nome, sem explicar, então a atividade pode mudar sem nova gravação. Os textos estão no `FERRAMENTAS.md`.
 - **As cenas que mostram as ferramentas** (quarto vídeo da aula 5 e terceiro da aula 10) só são gravadas depois que elas estiverem no aplicativo, com a tela real.
