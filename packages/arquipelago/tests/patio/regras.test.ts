@@ -1,7 +1,6 @@
 import { expect, test } from 'bun:test'
-import { analisar } from '../../src/sistemas/patio/busca'
-import { lerPlanta, patio } from '../../src/sistemas/patio/planta'
-import dados from '../../src/sistemas/patio/planta-v4.json'
+import { analisar } from '@sistemazero/arquipelago-contracts/patio/busca'
+import { lerPlanta, patio } from '@sistemazero/arquipelago-contracts/patio/planta'
 import {
   grafo,
   novo,
@@ -9,7 +8,7 @@ import {
   registrar,
   resgatar,
   retomar,
-} from '../../src/sistemas/patio/progresso'
+} from '@sistemazero/arquipelago-contracts/patio/progresso'
 import {
   ativa,
   inicio,
@@ -17,7 +16,8 @@ import {
   sentidos,
   tentar,
   venceu,
-} from '../../src/sistemas/patio/regras'
+} from '@sistemazero/arquipelago-contracts/patio/regras'
+import dados from '../../../arquipelago-contracts/src/patio/planta-v4.json'
 
 const quatro = patio.salas[3]!,
   oito = patio.salas[7]!

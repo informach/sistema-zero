@@ -1,5 +1,5 @@
+import type { Sala } from '@sistemazero/arquipelago-contracts/patio/planta'
 import icones from '../../src/aventura/icones.json'
-import type { Sala } from '../../src/sistemas/patio/planta'
 
 const ico = (k: keyof typeof icones) =>
   `<svg viewBox="0 0 24 24" aria-hidden="true">${icones[k]}</svg>`

@@ -1,12 +1,6 @@
 import R from '@dimforge/rapier3d-compat'
-import { apoioMovel } from '../../src/aventura/fisica/apoio'
-import { camada, grupo } from '../../src/aventura/fisica/camadas'
-import { CORPO } from '../../src/aventura/fisica/corpo'
-import type { Ambiente } from '../../src/aventura/fisica/estado'
-import { criarMovimento, locomover } from '../../src/aventura/fisica/locomocao'
-import { passo } from '../../src/aventura/simulacao'
-import type { Sala } from '../../src/sistemas/patio/planta'
-import { grafo, partida } from '../../src/sistemas/patio/progresso'
+import type { Sala } from '@sistemazero/arquipelago-contracts/patio/planta'
+import { grafo, partida } from '@sistemazero/arquipelago-contracts/patio/progresso'
 import {
   adjacente,
   ativa,
@@ -15,7 +9,13 @@ import {
   type Sentido,
   sentidos,
   venceu,
-} from '../../src/sistemas/patio/regras'
+} from '@sistemazero/arquipelago-contracts/patio/regras'
+import { apoioMovel } from '../../src/aventura/fisica/apoio'
+import { camada, grupo } from '../../src/aventura/fisica/camadas'
+import { CORPO } from '../../src/aventura/fisica/corpo'
+import type { Ambiente } from '../../src/aventura/fisica/estado'
+import { criarMovimento, locomover } from '../../src/aventura/fisica/locomocao'
+import { passo } from '../../src/aventura/simulacao'
 import { alto, centro, fundo, largura, piso, recinto, unidade } from './recinto'
 
 const identidade = { x: 0, y: 0, z: 0, w: 1 }

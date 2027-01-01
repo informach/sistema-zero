@@ -16,6 +16,7 @@ import {
 } from '@sistemazero/arquipelago-contracts'
 import { createLogger } from '@sistemazero/core/logging'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
+import { ServicoPatio } from '../../src/application/patio'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import { ServicoDasCartas } from '../../src/application/servico-das-cartas'
 import { ServicoDoJogo } from '../../src/application/servico-do-jogo'
@@ -63,10 +64,10 @@ const membrosComBlocos = (blocos: string[]): PortaDosMembros =>
     lerCurriculo: async () => curriculo,
   })
 
-function montar(servirMapas = true) {
+function montar(servirMapas = true, patio?: ServicoPatio) {
   app = createServer({
     logger: createLogger({ level: 'error' }),
-    servico: new ServicoDoJogo(repo, politica, () => AGORA),
+    servico: new ServicoDoJogo(repo, politica, () => AGORA, undefined, undefined, undefined, patio),
     cartas: new ServicoDasCartas(politica, new LeiturasDosMembros(membros)),
     equipe: new ServicoDaEquipe(desafios, membros, new LeiturasDosMembros(membros), () => AGORA),
     desafios: desafiosDesligados(politica),
@@ -981,5 +982,31 @@ describe('cartões dos Lumis na comunidade adulta', () => {
         { courseId: CURSO_KIDS, titulo: 'Laços Kids', slug: 'laços-kids', posto: 'coder' },
       ],
     })
+  })
+})
+test('Pátio • chave individual, leitura, pedidos forjados e convivência com V22', async () => {
+  const rota = '/arquipelago/patio'
+  const acao = { revisao: 0, id: randomUUID(), operacao: { acao: 'descobrir' } }
+  expect((await chamar('PUT', rota, crianca(), acao)).status).toBe(403)
+  montar(
+    true,
+    new ServicoPatio({ ler: async () => null, substituir: async () => true }, new Set([PERFIL])),
+  )
+  expect((await chamar('GET', rota, crianca())).json).toMatchObject({ revisao: 0 })
+  expect((await chamar('GET', rota, crianca(IRMAO))).json).toBeNull()
+  expect((await chamar('PUT', rota, crianca(), { ...acao, concluidos: 9 })).status).toBe(400)
+  expect(
+    (await chamar('PUT', rota, crianca(), { ...acao, operacao: { acao: 'resgatar' } })).status,
+  ).toBe(409)
+  expect(
+    (await chamar('PUT', rota, { ...crianca(), 'x-auth-impersonator-id': ADULTO }, acao)).status,
+  ).toBe(403)
+  expect((await chamar('PUT', rota, crianca(), acao)).json).toMatchObject({
+    revisao: 1,
+    progresso: { descoberto: true },
+  })
+  expect((await chamar('GET', '/arquipelago/salvamento', crianca())).json).toMatchObject({
+    revisao: 0,
+    salvamento: null,
   })
 })

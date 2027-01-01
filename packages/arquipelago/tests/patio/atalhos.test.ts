@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { patio } from '../../src/sistemas/patio/planta'
+import { patio } from '@sistemazero/arquipelago-contracts/patio/planta'
 import {
   adjacente,
   ativa,
@@ -11,7 +11,7 @@ import {
   solido,
   tentar,
   venceu,
-} from '../../src/sistemas/patio/regras'
+} from '@sistemazero/arquipelago-contracts/patio/regras'
 
 // Adversário mais livre que o avatar: pode transpor qualquer conjunto de blocos
 // dentro do setor, sem provar que um salto real tem essa altura ou alcance.

@@ -747,3 +747,7 @@ Leitura e PUT agora normalizam até V17 pelo contrato. Maré, Floco, Jade e Iri�
 JSONB, limite UTF-8 e revisão CAS, sem migração SQL. A prova HTTP guarda amizade e conquista,
 reabre, e confirma 409 para revisão atrasada. Os esquemas V1 a V16 permanecem históricos.
 Não usar banco remoto para testar ou fazer regravação em lote dos documentos existentes.
+
+## Pátio do Sol v4
+
+A API de GET e PUT em `/arquipelago/patio` guarda o registro v1 na tabela isolada `arquipelago.patios` (migração 0033). Em staging, `ARQUIPELAGO_PATIO_PERFIS` aceita apenas IDs de perfis Kids separados por vírgula. Vazio desliga. Produção não habilita. A remoção de criança inclui `perfil_id`. Leitura e escrita usam a identidade do gateway e a política do jogo. Só a API calcula o avanço, um comando por revisão, com repetição idempotente do último ID. Manter tabela e leitores ao desligar a chave. Para testar, use `ARQUIPELAGO_PATIO_TEST_DATABASE_URL` com banco local descartável de prefixo `arquipelago_test`.

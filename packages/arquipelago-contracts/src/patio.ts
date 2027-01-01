@@ -1,4 +1,4 @@
-// Contrato isolado do ensaio v4. Ainda não integra o salvamento da aventura.
+// Persistência separada do documento V22 para que clientes antigos continuem compatíveis.
 import { z } from 'zod'
 
 export const pecas = ['s', 'a', 'b'] as const
@@ -55,11 +55,18 @@ export const PlantaPatioSchema = z.strictObject({
 })
 export type Vao = z.infer<typeof vao>
 export type Retangulo = z.infer<typeof sala>['p']
+export const EstadoPatioSchema = z.strictObject({
+  p: z.int(),
+  s: z.int(),
+  a: z.int(),
+  b: z.int(),
+  memoria: z.boolean(),
+})
 const tentativa = z.strictObject({
   nivel: z.int().min(1).max(9),
   planta: z.literal(4),
   ancora: z.int().nonnegative(),
-  estado: z.strictObject({ p: z.int(), s: z.int(), a: z.int(), b: z.int(), memoria: z.boolean() }),
+  estado: EstadoPatioSchema,
 })
 export const ProgressoPatioSchema = z.strictObject({
   versao: z.literal(1),
