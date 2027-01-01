@@ -117,12 +117,37 @@ await runFamiliaComponentBrowser(
         'livre',
         'resumo',
         'jogos',
-        ...(width === 360 ? ['menina5', 'menina13'] : []),
+        'menina5',
+        'menina13',
       ]) {
         await open(screen)
         const photo = `${screen}-${width}`
         if (width >= 768 && browser === 'chromium')
           await page.locator('.tool-actions button').first().waitFor({ timeout: 4500 })
+        if (screen === 'menina13') {
+          await page.evaluate(() => {
+            Object.defineProperty(navigator, 'share', {
+              configurable: true,
+              value: () => Promise.reject(new DOMException('Cancelado', 'AbortError')),
+            })
+            Object.defineProperty(navigator, 'clipboard', {
+              configurable: true,
+              value: {
+                writeText: async (text) => {
+                  window.copiedMessage = text
+                },
+              },
+            })
+          })
+          await page
+            .locator('.pl-phrase button')
+            .filter({ hasText: /mensagem/ })
+            .first()
+            .click()
+          if (width >= 1024)
+            await page.getByText('Copiado', { exact: true }).waitFor({ timeout: 5000 })
+          else assert.equal(await page.evaluate(() => window.copiedMessage), undefined)
+        }
         if (screen.startsWith('menina')) await page.locator('.pl-guide button').first().click()
         await page.evaluate(async () => {
           await Promise.all([...document.images].map((img) => img.decode().catch(() => null)))
@@ -231,6 +256,23 @@ await runFamiliaComponentBrowser(
       await page.locator('[data-screen=resumo] button').last().click()
       await page.locator('[data-screen=semana] .pl-week').waitFor({ timeout: 7000 })
       await capture('nova', width)
+      if (width === 360) {
+        await page
+          .getByRole('button', { name: /Baixar em PDF/ })
+          .first()
+          .click()
+        const href = await page.getByRole('link', { name: 'Abrir PDF' }).first()
+        await href.waitFor({ timeout: 12000 })
+        assert.equal(
+          await href.evaluate(async (a) => (await (await fetch(a.href)).blob()).type),
+          'application/pdf',
+        )
+        const pdf = await href.evaluate(async (a) =>
+          Array.from(new Uint8Array(await (await fetch(a.href)).arrayBuffer())),
+        )
+        const { writeFile } = await import('node:fs/promises')
+        await writeFile(join(artifacts, 'semana.pdf'), Buffer.from(pdf))
+      }
       await page.getByRole('button', { name: 'Mudar a hora' }).click()
       await page.getByRole('button', { name: 'Outra hora' }).click()
       await page.locator('[data-screen=lembrete] input').fill('18:35')
