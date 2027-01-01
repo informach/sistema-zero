@@ -193,12 +193,16 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
         ?.match(/chunks\/[a-zA-Z0-9_~.-]+\.js(?:\?dpl=[a-z0-9]+)?:[0-9]+:[0-9]+/gi)
         ?.slice(0, 6),
     })
-    registrar('arquivos', { paths: [...chunks].join(' ') })
     const alvos = items.filter((_, i) => i % 2 === 0)
     for (const [i, x] of alvos.entries()) {
       await pausa(2700)
       const path = familia + '/api/familia/children/' + child + '/bibliotecas/demonstracoes'
-      const headers = { 'x-sz-viewer': conta.userId, origin: familia, referer: href }
+      const headers = {
+        'x-sz-session': (await p.locator('meta[name=sz-session]').getAttribute('content'))!,
+        'x-sz-viewer': conta.userId,
+        origin: familia,
+        referer: href,
+      }
       const g = await p.request.get(path + '?resume=' + x.rev, { headers })
       confere(g.status() === 200 && (await g.json()).demo === null)
       const inicio = Date.now()
