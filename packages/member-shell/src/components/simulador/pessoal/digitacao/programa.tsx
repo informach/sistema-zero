@@ -8,7 +8,7 @@ import {
   Programa,
 } from '@sistemazero/ui/kids/computador'
 import { ArrowRight, BookOpen, Keyboard, Play, RotateCcw, Star, TrendingUp } from 'lucide-react'
-import { Activity, type ComponentProps, useEffect, useId, useState } from 'react'
+import { Activity, type ComponentProps, useEffect, useId, useMemo, useState } from 'react'
 import { tocarNotas } from '../../../../lib/scene-sons'
 import { Abas, Balao, Botao, Cartao, Estrelas, Ladrilho, Progresso } from '../../../kids'
 import { Treinar } from '../treinar'
@@ -79,6 +79,11 @@ export function DigitacaoPessoal({
   const dias = datasDePratica(historico).size
   const paraRever = teclasParaRever(historico)
   const feitas = Object.keys(historico.visitas).length
+  const ultimasMedidas = useMemo(
+    () =>
+      new Map<string, Medida>(historico.registros.map((registro) => [registro.entrada, registro])),
+    [historico.registros],
+  )
   const campeas = new Set([...classicasAntigas, ...historico.classicas])
   const pequena = n < 2
 
@@ -469,7 +474,7 @@ export function DigitacaoPessoal({
                 </Cartao>
                 {!pequena &&
                   Object.entries(tipoDeEntrada).map(([entrada, rotulo]) => {
-                    const ultimo = historico.registros.findLast((r) => r.entrada === entrada)
+                    const ultimo = ultimasMedidas.get(entrada)
                     if (!ultimo) return null
                     return (
                       <Cartao como="section" key={entrada}>
