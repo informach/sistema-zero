@@ -184,7 +184,7 @@
 }
 .dz-say blockquote {
   font-weight: 900;
-  font-size: 1.4375rem;
+  font-size: 1.28rem;
   line-height: 1.28;
   text-wrap: pretty;
 }
@@ -312,6 +312,21 @@
   .dz-lesson {
     order: 3;
   }
+  .dz-uses button {
+    font-size: max(15px, 0.835rem);
+    padding-block: 6px;
+    min-height: 84px;
+  }
+  .dz-uses {
+    gap: 6px;
+  }
+  .dz-start {
+    margin-top: 10px;
+  }
+  .dizer .dz-start h2 {
+    font-size: max(17px, 0.95rem);
+    margin-bottom: 10px;
+  }
   .dizer .tool-path > div {
     padding-block: 2px;
   }
@@ -322,7 +337,7 @@
     padding-inline: 7px;
   }
   .dizer .tool-name h1 {
-    font-size: 1.1rem;
+    font-size: 1rem;
   }
   .dizer .tool-actions button {
     width: 100%;
@@ -335,7 +350,7 @@
     display: none;
   }
 }
-@container dizer (width < 19.7rem) {
+@container dizer (width < 316px) {
   .dz-uses button {
     grid-column: span 3;
   }
@@ -346,12 +361,12 @@
     display: none;
   }
   .dz-say blockquote {
-    font-size: 1.31rem;
+    font-size: 1.17rem;
   }
 }
 @container dizer (width >= 600px) {
   .dz-strip,
-  .dz-card header button,
+  .dizer .dz-card header button,
   .dizer .dz-another,
   .dz-options button[aria-pressed="false"] svg:not(.dz-scene) {
     display: none;
@@ -407,7 +422,7 @@
     padding: 20px 22px;
   }
   .dz-say blockquote {
-    font-size: 1.65rem;
+    font-size: 1.48rem;
   }
   .dz-start,
   .dz-body,

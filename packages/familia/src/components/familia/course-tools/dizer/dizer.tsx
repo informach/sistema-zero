@@ -133,7 +133,7 @@ export function Dizer({ slug, course, material, preview, suggestions, lessons }:
         <Protecao slug={slug} course={course} girl={girl} back={() => history.back()} />
       ) : (
         <div
-          className="sz-page gj dizer"
+          className="gj dizer"
           style={{ '--dz-fala': 'url(/dizer/fala.svg)' } as CSSProperties}
           data-step={step}
           onClickCapture={(e) => {

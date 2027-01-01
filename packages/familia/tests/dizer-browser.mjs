@@ -51,12 +51,30 @@ await runFamiliaComponentBrowser(
           await Promise.all([...document.images].map((img) => img.decode().catch(() => {})))
           window.scrollTo(0, 0)
         })
-        await page.screenshot({ path: join(artifacts, width + '-' + key + '.png'), fullPage })
+        // Foto inteira com a barra fixa no rodapé, sem encobrir o meio do texto.
+        if (fullPage && width < 1024) {
+          const extent = await page.evaluate(() =>
+            Math.ceil(document.querySelector('.gj-main').getBoundingClientRect().bottom),
+          )
+          await page.setViewportSize({ width, height: Math.max(height, extent + 105) })
+        }
+        await page.screenshot({
+          path: join(artifacts, width + '-' + key + '.png'),
+          fullPage: fullPage && width >= 1024,
+        })
+        await page.setViewportSize({ width, height })
       }
       state = { children, active: 'Theo' }
       await open()
       await page.locator('.dz-uses').waitFor()
       await photo('inicio', false)
+      if (width === 360)
+        console.log(
+          'Base dos usos',
+          await page
+            .locator('.dz-uses button')
+            .evaluateAll((buttons) => buttons.map((b) => b.getBoundingClientRect().bottom)),
+        )
       await click('Jogando')
       await photo('lista')
       await click('Perdeu e ficou bravo')

@@ -25,7 +25,7 @@ export function Protecao({
   back?: () => void
 }) {
   return (
-    <div className="sz-page gj dizer">
+    <div className="gj dizer">
       <ToolPath slug={slug} course={course} name="Aconteceu algo estranho" />
       <section className="sz-card gj-main">
         <h1 className="dz-shield" tabIndex={-1}>

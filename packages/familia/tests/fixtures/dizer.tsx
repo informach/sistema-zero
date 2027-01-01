@@ -39,7 +39,7 @@ function Fixture() {
             ]}
             nickname="Lua Criadora"
           >
-            <PageBody>
+            <PageBody className="pt-0">
               <Dizer
                 course="Transformando o vilão em aliado"
                 slug="curso-teste"
@@ -49,7 +49,7 @@ function Fixture() {
                   Comunicar: { number: 6, id: 'f', completed: true },
                 }}
               />
-            </PageBody>{' '}
+            </PageBody>
           </CommunityFrame>
         </SearchParamsContext.Provider>
       </PathnameContext.Provider>
