@@ -77,6 +77,10 @@ export async function sessionFetch(
   // Só o endereço em texto é desviado (o player não passa `Request` pronto, com corpo próprio).
   const target = input instanceof Request ? null : lessonApiTarget(url)
   const response = await fetch(target ?? input, { ...init, headers })
+  return checkSessionResponse(response)
+}
+
+export async function checkSessionResponse(response: Response) {
   if (response.status === 401 || response.status === 409) {
     const body = await response
       .clone()
