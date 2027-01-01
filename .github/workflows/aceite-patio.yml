@@ -1,0 +1,40 @@
+name: Pátio • testar staging pelo Kids após deploy
+on:
+  push:
+    branches: ['qa/arquipelago-patio-v4']
+permissions:
+  contents: read
+jobs:
+  perfil:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Aguardar a publicação do cliente
+        run: |
+          for i in {1..80}; do
+            if curl -fsS --max-time 10 'https://community-kids-staging.up.railway.app/api/arquipelago/cliente/manifesto.json' | grep -q 'entrada-efdh4gqx.js'; then exit 0; fi
+            sleep 20
+          done
+          exit 1
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+      - name: Contas mascaradas de staging
+        env:
+          SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
+        run: node scripts/qa/aceite-staging-contas.mjs "$RUNNER_TEMP/contas-staging.json"
+      - name: Validar sessão, controle e reabertura
+        working-directory: packages/studio
+        env:
+          ACEITE_CONTAS: ${{ runner.temp }}/contas-staging.json
+        run: bun e2e-staging/patio.ts
+      - name: Descartar contas do runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/contas-staging.json"
