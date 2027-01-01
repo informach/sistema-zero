@@ -95,7 +95,7 @@ export const planTool: Tool = {
   audience: 'Feita para cursos de quem tem filho',
   requires: ['nome', 'idade', 'assunto', 'exercitar', 'participar'],
 }
-export const tools: readonly Tool[] = [gameTool]
+export const tools: readonly Tool[] = [gameTool, planTool]
 export const defaultTitle = 'Use a tela a favor do seu filho'
 export const configSchema = (catalog: readonly Tool[] = tools) =>
   z
