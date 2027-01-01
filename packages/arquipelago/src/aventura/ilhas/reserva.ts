@@ -30,13 +30,18 @@ export function retirarInstancias(
   navegante: Pick<ReturnType<typeof navegacao>, 'remover'>,
   retirar: (id: string, item: import('../contratos').Instancia) => boolean,
 ) {
-  const removidos = new Set<string>()
+  const removidos = new Map<number, Set<number>>()
   for (const [id, lote] of Object.entries(batch)) {
     for (let i = lote.items.length - 1; i >= 0; i--) {
       const item = lote.items[i]!
       if (!retirar(id, item)) continue
       const { x, z, collider } = item
-      removidos.add(x + ',' + z)
+      let linha = removidos.get(x)
+      if (!linha) {
+        linha = new Set()
+        removidos.set(x, linha)
+      }
+      linha.add(z)
       lote.items.splice(i, 1)
       if (!collider) continue
       const j = solids.findIndex((v) => v.hit === collider)
@@ -44,8 +49,12 @@ export function retirarInstancias(
       world.removeCollider(collider, false)
     }
   }
-  for (let i = shadows.length - 1; i >= 0; i--) {
-    const [x, z] = shadows[i]!
-    if (removidos.has(x + ',' + z)) shadows.splice(i, 1)
+  if (!removidos.size) return
+  // Preservar a ordem e a referência da lista usada na pintura da ilha.
+  let destino = 0
+  for (const sombra of shadows) {
+    if (removidos.get(sombra[0])?.has(sombra[1])) continue
+    shadows[destino++] = sombra
   }
+  shadows.length = destino
 }
