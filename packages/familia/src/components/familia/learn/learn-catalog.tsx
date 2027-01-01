@@ -128,7 +128,7 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
                 onChange={(event) => setFilter('q', event.target.value)}
                 placeholder="Tema ou nome"
                 aria-description="Busque pelo curso, pelo tema ou por quem apresenta."
-                className="min-h-11 min-w-0 flex-1 self-stretch bg-transparent font-semibold text-[0.85rem] text-foreground outline-none placeholder:text-muted-foreground"
+                className="min-h-11 min-w-0 flex-1 self-stretch bg-transparent font-semibold text-[0.9rem] text-foreground outline-none placeholder:text-muted-foreground"
               />
             </div>
           </div>
@@ -314,7 +314,7 @@ function TodosOsCursos({
             disabled={!pronto}
             value={ordem}
             onChange={(event) => setFilter('ordem', event.target.value)}
-            className="min-h-11 rounded-[12px] border-[1.5px] border-(--linha-forte) bg-card px-3 font-semibold text-[0.85rem]"
+            className="min-h-11 rounded-[12px] border-[1.5px] border-(--linha-forte) bg-card px-3 font-semibold text-[0.9rem]"
           >
             <option value="recentes">{cartoes ? 'Por prioridade' : 'Mais recentes'}</option>
             <option value="az">A a Z</option>

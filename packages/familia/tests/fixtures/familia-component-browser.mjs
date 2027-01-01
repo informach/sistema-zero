@@ -178,8 +178,6 @@ export async function runFamiliaComponentBrowser(options, verify) {
       assertFonts: () => assertKidsBrowserFonts(page),
     })
     assert.deepEqual(errors, [])
-    for (const { nome, width, defeitos } of larguras)
-      for (const defeito of defeitos) console.log(`LARGURA ${nome} ${width}: ${defeito}`)
     assert.equal(larguras.length, 0, 'Há tela com defeito em alguma largura. Veja as linhas acima.')
   } catch (cause) {
     if (page) {

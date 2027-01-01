@@ -14,6 +14,7 @@ export function medirLargura() {
     const estilo = getComputedStyle(el)
     const caixa = el.getBoundingClientRect()
     return (
+      el.checkVisibility() &&
       estilo.visibility !== 'hidden' &&
       caixa.width > 1 &&
       caixa.height > 1 &&
@@ -40,6 +41,21 @@ export function medirLargura() {
       defeitos.add(`passa da largura: ${nome(el)}`)
   }
 
+  // O dedo alcança o que está debaixo do ponto: a borda invisível da peça (`::before`) conta.
+  const alcanca = (el) => {
+    const dono = el.closest('label') ?? el
+    el.scrollIntoView({ block: 'center', inline: 'nearest' })
+    const caixa = el.getBoundingClientRect()
+    const x = caixa.left + caixa.width / 2
+    const y = caixa.top + caixa.height / 2
+    const toca = (dx, dy) => {
+      const achado = document.elementFromPoint(x + dx, y + dy)
+      return !!achado && dono.contains(achado)
+    }
+    const alto = caixa.height >= 43.5 || (toca(0, -21) && toca(0, 21))
+    const largo = caixa.width >= 43.5 || (toca(-21, 0) && toca(21, 0))
+    return alto && largo
+  }
   const controles = 'a, button, input, select, textarea, summary, [role="button"], [role="tab"]'
   for (const el of todos(controles)) {
     const estilo = getComputedStyle(el)
@@ -48,7 +64,7 @@ export function medirLargura() {
       continue
     const marcador = el.matches('input[type="checkbox"], input[type="radio"]')
     const alvo = ((marcador && el.closest('label')) || el).getBoundingClientRect()
-    if (alvo.height < 43.5 || alvo.width < 43.5)
+    if ((alvo.height < 43.5 || alvo.width < 43.5) && !alcanca(el))
       defeitos.add(`alvo de ${Math.round(alvo.width)} × ${Math.round(alvo.height)}: ${nome(el)}`)
     const escreve =
       el.matches('textarea, select') ||
@@ -85,16 +101,19 @@ export function varrerLarguras(page, artifacts) {
       .split(/[\\/]/)
       .pop()
       .replace(/(-1440)?\.png$/, '')
+    const rolagem = await page.evaluate(() => window.scrollY)
     for (const width of LARGURAS) {
       await page.setViewportSize({ width, height: width < 700 ? 740 : 1000 })
       await page.evaluate(() => new Promise((ok) => setTimeout(ok, 120)))
       const defeitos = await page.evaluate(medirLargura)
       if (defeitos.length) {
         achados.push({ nome, width, defeitos })
+        for (const defeito of defeitos) console.log(`LARGURA ${nome} ${width}: ${defeito}`)
         await fotografar({ path: join(artifacts, `largura-${nome}-${width}.png`), fullPage: true })
       }
     }
     await page.setViewportSize(tela)
+    await page.evaluate((topo) => window.scrollTo(0, topo), rolagem)
     await page.evaluate(() => new Promise((ok) => setTimeout(ok, 120)))
     return foto
   }

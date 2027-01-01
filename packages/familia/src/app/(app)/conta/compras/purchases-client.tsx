@@ -971,8 +971,8 @@ function OutraAssinatura({
 const METODO_CURTO: Record<string, string> = { CREDIT_CARD: 'Cartão' }
 
 /** As colunas do histórico a partir do `lg` (com e sem "Quem pagou"). */
-const COLUMNS_FAMILIA = 'lg:grid-cols-[5.5rem_minmax(0,1fr)_5.5rem_5rem_6rem_6rem_6.5rem]'
-const COLUMNS_CONTA = 'lg:grid-cols-[5.5rem_minmax(0,1fr)_5rem_6rem_6rem_6.5rem]'
+const COLUMNS_FAMILIA = 'xl:grid-cols-[5.5rem_minmax(0,1fr)_5.5rem_5rem_6rem_6rem_6.5rem]'
+const COLUMNS_CONTA = 'xl:grid-cols-[5.5rem_minmax(0,1fr)_5rem_6rem_6rem_6.5rem]'
 
 /**
  * "Histórico" (Mesa da família, lote 6, prancha `Compras`): os filtros por tipo (`kind`), a tabela
@@ -1101,7 +1101,7 @@ export function PurchasesClient({
             <div
               aria-hidden
               className={cn(
-                'hidden gap-4 border-border border-b px-3 pb-2.5 font-extrabold text-[0.72rem] text-muted-foreground uppercase tracking-[0.06em] lg:grid',
+                'hidden gap-4 border-border border-b px-3 pb-2.5 font-extrabold text-[0.72rem] text-muted-foreground uppercase tracking-[0.06em] xl:grid',
                 columns,
               )}
             >
@@ -1118,13 +1118,13 @@ export function PurchasesClient({
                 <li key={payment.id} className={cn(index > 0 && 'border-border border-t')}>
                   <div
                     className={cn(
-                      'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-3 py-3.5 lg:min-h-[3.4rem] lg:py-2 lg:text-[0.9rem]',
+                      'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-3 py-3.5 xl:min-h-[3.4rem] xl:py-2 xl:text-[0.9rem]',
                       columns,
                     )}
                   >
-                    <span className="text-muted-foreground max-lg:order-3 max-lg:col-span-2 max-lg:text-[0.9rem]">
+                    <span className="text-muted-foreground max-xl:order-3 max-xl:col-span-2 max-xl:text-[0.9rem]">
                       {formatDay(payment.paidAt ?? payment.createdAt)}
-                      <span className="lg:hidden">
+                      <span className="xl:hidden">
                         {daFamilia && payment.payerFirstName ? ` · ${payment.payerFirstName}` : ''}
                         {' · '}
                         {PAYMENT_METHOD_LABELS[payment.method] ?? payment.method}
@@ -1132,33 +1132,33 @@ export function PurchasesClient({
                         {formatCentsStr(payment.amountInCents)}
                       </span>
                     </span>
-                    <span className="min-w-0 break-words max-lg:order-1 max-lg:font-bold">
+                    <span className="min-w-0 break-words max-xl:order-1 max-xl:font-bold">
                       {descricaoDaCompra(payment)}
                     </span>
                     {daFamilia ? (
-                      <span className="max-lg:hidden">{payment.payerFirstName ?? ''}</span>
+                      <span className="max-xl:hidden">{payment.payerFirstName ?? ''}</span>
                     ) : null}
-                    <span className="max-lg:hidden">
+                    <span className="max-xl:hidden">
                       {METODO_CURTO[payment.method] ??
                         PAYMENT_METHOD_LABELS[payment.method] ??
                         payment.method}
                     </span>
-                    <span className="max-lg:order-2">
+                    <span className="max-xl:order-2">
                       <PaymentStatusChip status={payment.status} />
                     </span>
-                    <span className="max-lg:hidden">{formatCentsStr(payment.amountInCents)}</span>
+                    <span className="max-xl:hidden">{formatCentsStr(payment.amountInCents)}</span>
                     {compraTemDetalhe(payment) ? (
                       <button
                         type="button"
                         onClick={() => setSelected(payment)}
-                        className="sz-link -my-2 min-h-11 justify-self-start py-2 text-left max-lg:order-4 max-lg:col-span-2"
+                        className="sz-link -my-2 min-h-11 justify-self-start py-2 text-left max-xl:order-4 max-xl:col-span-2"
                       >
                         Ver detalhes
                         <span className="sr-only"> de {descricaoDaCompra(payment)}</span>
                       </button>
                     ) : (
                       // A compra do outro adulto não tem detalhe para quem vê (o 404 do Payments).
-                      <span aria-hidden className="max-lg:hidden" />
+                      <span aria-hidden className="max-xl:hidden" />
                     )}
                   </div>
                   {compraTemDetalhe(payment) &&
@@ -1255,7 +1255,7 @@ function PurchaseDetail({
             href={payment.boleto.pdfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="sz-link self-start"
+            className="sz-link inline-flex min-h-11 items-center self-start"
           >
             Abrir PDF do boleto
           </a>

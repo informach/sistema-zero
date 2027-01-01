@@ -252,7 +252,7 @@ export function TemaDoMesView({
       title={dados.titulo}
       lead={`${dados.descricao} ${CONVITE}`}
     >
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22.5rem]">
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_22.5rem]">
         <div className="flex min-w-0 flex-col gap-6">
           <ComoParticipar dados={dados} />
           <Prateleira prateleira={dados.prateleira} />

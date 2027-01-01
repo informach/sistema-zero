@@ -144,7 +144,7 @@ export function BandTrackPage({
                 : `Faixa ${names.label(track.ageBand)}`}
             </span>
           </div>
-          <h1 className="sz-h1 [overflow-wrap:anywhere]">{track.name}</h1>
+          <h1 className="sz-h1 break-words max-sm:text-[clamp(1.5rem,8.4vw,2rem)]">{track.name}</h1>
           {track.objective ? <p className="sz-lead">{track.objective}</p> : null}
           <p className="text-[1rem]">Sugerida, não obrigatória. Pule o que você já sabe.</p>
         </div>
@@ -168,7 +168,7 @@ export function BandTrackPage({
         </div>
       </header>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_17.8rem]">
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_17.8rem]">
         <section aria-labelledby="caminho-sugerido" className="flex min-w-0 flex-col gap-3">
           <h2 id="caminho-sugerido" className="sz-h2">
             O caminho sugerido

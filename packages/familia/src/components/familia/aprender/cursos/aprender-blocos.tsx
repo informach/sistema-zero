@@ -250,7 +250,7 @@ export function ContinueAssistindo({
   return (
     <section aria-labelledby="continue-assistindo" className="flex min-w-0 flex-col gap-3.5">
       <TituloDaSecao id="continue-assistindo">Continue assistindo</TituloDaSecao>
-      <div className={cn('grid gap-5', coluna && 'lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]')}>
+      <div className={cn('grid gap-5', coluna && 'xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]')}>
         <CursoLargo item={largo} tom={tom(largo.course)} agora={agora} />
         {coluna ? <CursoNaColuna item={coluna} tom={tom(coluna.course)} agora={agora} /> : null}
       </div>
@@ -351,7 +351,7 @@ export function CapasDoAprender({
       >
         Meus cursos
       </TituloDaSecao>
-      <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(10.5rem,100%),1fr))] gap-4 p-0 lg:grid-cols-4">
+      <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(10.5rem,100%),1fr))] gap-4 p-0 xl:grid-cols-4">
         {cursos.map((course) => {
           const total = aulasDoCurso(course)
           const salvo = salvos.has(course.courseId)

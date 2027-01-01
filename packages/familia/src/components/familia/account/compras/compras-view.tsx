@@ -59,7 +59,11 @@ export function ComprasView({
     <div className="sz-page flex flex-col gap-6 pt-7 pb-16">
       <header className="flex flex-col gap-2">
         <nav aria-label="Caminho" className="flex items-center gap-1.5 text-[0.85rem]">
-          <Link prefetch={false} href={FAMILIA_ROUTES.conta} className="sz-link font-bold">
+          <Link
+            prefetch={false}
+            href={FAMILIA_ROUTES.conta}
+            className="sz-link inline-flex min-h-11 items-center min-w-11"
+          >
             Conta
           </Link>
           <ChevronRight aria-hidden className="size-4 text-muted-foreground" />

@@ -363,7 +363,7 @@ export function RecadoThreadClient({
                     {aula && message.id === lastTeam ? (
                       <a
                         href={aula.href}
-                        className="-my-2 inline-flex items-center gap-1.5 self-start py-2 font-bold text-(--link) text-[0.9rem] underline-offset-4 hover:underline"
+                        className="-my-2 inline-flex min-h-11 items-center gap-1.5 self-start font-bold text-(--link) text-[0.9rem] underline-offset-4 hover:underline"
                       >
                         {aula.rotulo}
                         <ExternalLink aria-hidden className="size-4" />
