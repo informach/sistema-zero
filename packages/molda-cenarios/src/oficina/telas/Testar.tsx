@@ -2,6 +2,7 @@ import {
   type DocumentoDeCenario,
   indiceDaOrganizacao,
   type ModeloDoCenario,
+  missaoDe,
 } from '@sistemazero/molda-cenarios-core/v2'
 import type {
   ComandoDoTeste,
@@ -58,6 +59,14 @@ export function PrepararTeste({
     inicios = documento.marcadores.filter(
       (m) => m.configuracao?.tipo === 'inicio' && !indice.flags.get(m.id)?.oculto,
     )
+  const [versao, escolher] = useState(''),
+    [progresso, retomar] = useState(''),
+    [falha, avisar] = useState('')
+  const missoes = documento.marcadores.flatMap((p) => {
+    const m = missaoDe(p)
+    return m && !indice.flags.get(p.id)?.oculto ? [m] : []
+  })
+  const modos = [...new Set(missoes.flatMap((m) => m.variantes.map((x) => x.modo)))]
   const modelos =
     modeloDaBiblioteca && !documento.modelos.some((m) => m.id === modeloDaBiblioteca.id)
       ? [modeloDaBiblioteca, ...documento.modelos]
@@ -67,6 +76,45 @@ export function PrepararTeste({
     <Dialogo titulo="Testar o cenário" aoFechar={fechar}>
       <p>Escolha onde começar a exploração. O teste não muda sua montagem.</p>
       <fieldset disabled={ocupado} className="mcn-teste-preparar">
+        {missoes.length > 0 && (
+          <>
+            {modos.length > 0 && (
+              <label className="mcn-campo">
+                Versão das missões
+                <select value={versao} onChange={(e) => escolher(e.target.value)}>
+                  <option value="">Padrão</option>
+                  {modos.map((k) => (
+                    <option key={k}>{k}</option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <label className="mcn-campo">
+              Retomar ensaio (opcional)
+              <input
+                type="file"
+                accept=".json"
+                onChange={async (e) => {
+                  const f = e.target.files?.[0]
+                  retomar('')
+                  avisar('')
+                  if (!f) return
+                  try {
+                    if (f.size > 16000000) throw Error()
+                    const txt = await f.text()
+                    const dados = JSON.parse(txt)
+                    if (dados.cenario !== documento.id || dados.v !== 1) throw Error()
+                    retomar(txt)
+                    escolher(dados.modo ?? '')
+                  } catch {
+                    avisar('Escolha um progresso válido deste cenário.')
+                  }
+                }}
+              />
+            </label>
+            {falha && <p role="alert">{falha}</p>}
+          </>
+        )}
         <label className="mcn-campo">
           Lugar de entrada
           <select value={inicio} onChange={(e) => setInicio(e.target.value)}>
@@ -163,6 +211,7 @@ export function PrepararTeste({
           }
           onClick={() =>
             iniciar({
+              missoes: { modo: versao, ...(progresso ? { progresso } : {}) },
               modo,
               ...(inicio === 'centro'
                 ? { marcadorDeInicio: null }
@@ -337,6 +386,28 @@ export function ControlesTeste({
         )}
         {a && !medir ? (
           <>
+            {a.missoes?.map((m) => (
+              <section key={m.id} className="mcn-grupo">
+                <strong>
+                  {m.nome} · {m.modo || 'Padrão'}
+                </strong>
+                <progress max={m.total} value={m.passo} aria-label={m.nome} />
+                <span>
+                  {m.passo === m.total
+                    ? `✓ ${m.premio || 'Missão concluída'}`
+                    : `${m.passo + 1} de ${m.total} · ${m.texto}`}
+                </span>
+                {m.pendentes.length > 1 && (
+                  <small>
+                    {m.todos ? 'Todos' : 'Uma alternativa'} ·{' '}
+                    {a.pontos
+                      .filter((p) => m.pendentes.includes(p.id))
+                      .map((p) => p.nome)
+                      .join(', ')}
+                  </small>
+                )}
+              </section>
+            ))}
             <strong>{a.area || 'Objetivos'}</strong>
             <MapaDeJogo pontos={a.pontos} eu={estado.posicao} />
             <div role="status">
@@ -361,6 +432,23 @@ export function ControlesTeste({
             >
               Reiniciar desafios
             </button>
+            {a.progresso && (
+              <button
+                className="sz-tool-pill"
+                type="button"
+                onClick={() => {
+                  const link = document.createElement('a')
+                  link.href = URL.createObjectURL(
+                    new Blob([a.progresso], { type: 'application/json' }),
+                  )
+                  link.download = 'ensaio-molda.json'
+                  link.click()
+                  setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+                }}
+              >
+                Salvar progresso
+              </button>
+            )}
           </>
         ) : (
           <>

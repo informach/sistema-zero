@@ -32,6 +32,7 @@ import { CampoVetor } from './CamposDoJogo'
 import { MapaDeJogo } from './MapaDeJogo'
 import { MarcadorParametros } from './MarcadorParametros'
 import { MarcadorPontos } from './MarcadorPontos'
+import { EditorMissao, ListaMissoes } from './Missoes'
 import { CampoNumero } from './Painel'
 import { Propriedades } from './Propriedades'
 
@@ -97,6 +98,7 @@ export function Jogo({
       t.informarErro(erro instanceof Error ? erro.message : 'Não consegui usar esta vista.')
     }
   }
+  const marcas = documento.marcadores.filter((p) => !indice.flags.get(p.id)?.oculto)
   const pontos = apenasLuzes
     ? []
     : documento.marcadores.flatMap((p) => {
@@ -145,6 +147,9 @@ export function Jogo({
               </button>
             ))}
           </div>
+          {!apenasLuzes && (
+            <ListaMissoes marcas={marcas} selecao={escolhido?.id} selecionar={aoSelecionar} />
+          )}
           <MapaDeJogo pontos={pontos} selecionar={aoSelecionar} />
           {pontos.length > 0 &&
             conferirAtividades(pontos, alturaDoAvatar() * 0.17).map((erro) => (
@@ -155,6 +160,17 @@ export function Jogo({
           {escolhido ? (
             <section className="mcn-grupo" aria-label="Marcador escolhido">
               <h3>{escolhido.nome}</h3>
+              {executar && !apenasLuzes && marcas.includes(escolhido) && (
+                <EditorMissao
+                  key={JSON.stringify(['missao', escolhido.id, escolhido.propriedades])}
+                  oficial={!chavesDaEquipe}
+                  marcas={marcas}
+                  marcador={escolhido}
+                  pontos={pontos}
+                  bloqueado={indisponivel || !!indice.flags.get(escolhido.id)?.bloqueado}
+                  salvar={(marcador) => executar([{ tipo: 'marcador.definir', marcador }])}
+                />
+              )}
               {executar && !apenasLuzes ? (
                 <AtividadeDoMarcador
                   key={JSON.stringify([escolhido.id, escolhido.propriedades])}

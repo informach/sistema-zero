@@ -1,3 +1,4 @@
+import type { criarMissoes, EventoMissao } from '@sistemazero/molda-cenarios-core/v2'
 import {
   conferirAtividades,
   type DocumentoDeCenario,
@@ -67,10 +68,66 @@ export class AtividadesDoTeste {
   private aviso = ''
   private perto: PontoAtivo | undefined
   private area = ''
-  constructor(entrada: PontoAtivo[], raio: number) {
+  private resumo?: ReturnType<ReturnType<typeof criarMissoes>['estado']>
+  private progresso = ''
+  private readonly alvoPorPeca = new Map<string, string>()
+  private sincronizar() {
+    this.resumo = this.missoes?.estado()
+    this.progresso = this.missoes?.salvar() ?? ''
+  }
+  private registrar(id: string, evento: EventoMissao) {
+    if (!this.missoes) return
+    this.missoes.registrar(id, evento)
+    this.sincronizar()
+  }
+  restaurar(mundo: MundoDoTeste) {
+    for (const id of this.missoes?.realizados() ?? []) {
+      const p = this.pontos.find((q) => q.id === id)!
+      if (p.tipo === 'portal') continue
+      this.acender(p)
+      if (p.tipo === 'sequencia')
+        for (const q of this.pontos)
+          if (q.tipo === 'sequencia' && q.grupo === p.grupo) this.acender(q)
+      if (p.tipo === 'placa')
+        for (const q of this.pontos)
+          if (q.grupo === p.grupo) {
+            if (q.tipo === 'bloco') {
+              this.mover(q, mundo, p.x, p.y + 0.47, p.z)
+              this.acender(q)
+            }
+            if (q.tipo === 'portao') this.mover(q, mundo, q.x, q.y + 6, q.z)
+          }
+    }
+  }
+  constructor(
+    entrada: PontoAtivo[],
+    raio: number,
+    private readonly missoes?: ReturnType<typeof criarMissoes>,
+  ) {
+    this.sincronizar()
     const erros = conferirAtividades(entrada, raio)
     if (erros.length) throw Error(erros.join(' '))
-    this.pontos = entrada.map((p) => ({ ...p }))
+    if (missoes?.reiniciadas.length)
+      this.aviso = `Requisitos alterados. Reiniciadas · ${missoes.reiniciadas.join(', ')}`
+    const placas = new Map(entrada.filter((p) => p.tipo === 'placa').map((p) => [p.grupo, p.id]))
+    const finais = new Map<string, PontoAtivo>()
+    for (const p of entrada)
+      if (p.tipo === 'sequencia' && p.ordem > (finais.get(p.grupo)?.ordem ?? 0))
+        finais.set(p.grupo, p)
+    this.pontos = entrada
+      .filter((p) => {
+        // As duas pontas de uma passagem continuam disponíveis para voltar.
+        if (p.tipo === 'portal') return true
+        const alvo =
+          p.tipo === 'sequencia'
+            ? finais.get(p.grupo)!.id
+            : p.tipo === 'bloco' || p.tipo === 'portao'
+              ? placas.get(p.grupo)!
+              : p.id
+        this.alvoPorPeca.set(p.id, alvo)
+        return !missoes || missoes.visivel(alvo)
+      })
+      .map((p) => ({ ...p }))
     this.chegadas = this.pontos.filter((p) => p.tipo === 'chegar')
     for (const p of this.pontos) {
       const bloco = p.tipo === 'bloco',
@@ -109,6 +166,8 @@ export class AtividadesDoTeste {
     mundo.reposicionar(chave(p), mesh.matrix)
   }
   reiniciar(mundo: MundoDoTeste) {
+    this.missoes?.reiniciar()
+    this.sincronizar()
     this.mapa = undefined
     this.feitos.clear()
     this.passos.clear()
@@ -173,6 +232,7 @@ export class AtividadesDoTeste {
     const placa = this.pontos.find((q) => q.tipo === 'placa' && q.grupo === p.grupo)!
     if (Math.hypot(fim.x - placa.x, fim.z - placa.z, fim.y - 0.47 - placa.y) > 0.18)
       return 'Bloco movido. Leve até a placa.'
+    this.registrar(placa.id, 'placa')
     this.acender(placa)
     this.acender(p)
     for (const q of this.pontos)
@@ -204,12 +264,15 @@ export class AtividadesDoTeste {
         continue
       }
       if (d >= menor && p.tipo !== 'chegar') continue
+      if (this.missoes && p.tipo !== 'portal' && !this.missoes.aceita(this.alvoPorPeca.get(p.id)!))
+        continue
       const de = m.posicao.clone()
       de.y += m.altura * 0.46
       const ate = new Vector3(pos.x, pos.y + (p.tipo === 'bloco' ? 0 : 0.48), pos.z)
       if (mundo.rastrear(de, ate, chave(p), p.objeto)) continue
       if (p.tipo === 'chegar') {
         this.acender(p)
+        this.registrar(p.id, 'chegar')
         this.aviso = `Chegou a ${p.nome}`
         continue
       }
@@ -245,6 +308,7 @@ export class AtividadesDoTeste {
         return
       }
       m.transferir(hit.ponto)
+      this.registrar(p.id, 'atravessar')
       this.aviso = `Chegou a ${outro.nome}`
     } else if (p.tipo === 'bloco') this.aviso = this.empurrar(p, m, mundo)
     else if (p.tipo === 'sequencia') {
@@ -261,6 +325,7 @@ export class AtividadesDoTeste {
       } else {
         this.acender(p)
         this.passos.set(p.grupo, p.ordem)
+        if (p.ordem === lista.length) this.registrar(p.id, 'sequencia')
         this.aviso =
           p.ordem === lista.length
             ? 'Sequência concluída!'
@@ -268,6 +333,7 @@ export class AtividadesDoTeste {
       }
     } else {
       this.acender(p)
+      this.registrar(p.id, 'usar')
       this.aviso = `${p.nome} · concluído!`
     }
     this.atualizar(m, mundo)
@@ -282,6 +348,8 @@ export class AtividadesDoTeste {
     }))
     const p = this.perto
     return {
+      missoes: this.resumo,
+      progresso: this.progresso,
       area: this.area,
       aviso: this.aviso,
       acao: p

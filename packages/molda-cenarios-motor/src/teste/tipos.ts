@@ -7,6 +7,7 @@ export interface PontoDoTeste {
   z: number
 }
 export interface ConfiguracaoDoTeste {
+  missoes?: import('@sistemazero/molda-cenarios-core/v2').OpcoesMissao
   modo: ModoDoTeste
   /** Ponto de partida da sessão fornecido pelo host, em metros; não edita o cenário. */
   inicio?: PontoDoTeste

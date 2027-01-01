@@ -217,6 +217,8 @@ export async function currentProMultiplayerInventory(): Promise<ProMultiplayerIn
     },
     sdk: sdk === annotated ? [sdk, previous] : [sdk],
     sceneLoader: [
+      // Projetos Pro convertidos antes das missões mantêm o leitor original.
+      '1cb78a29140f3952ce04dc34ff262434242fa85be0a936fce54a6d7d583b7a29',
       await studioProDigest(
         (await (await import('../../three/scene3dResources')).carregarModuloDeCenas3D()).script,
       ),
