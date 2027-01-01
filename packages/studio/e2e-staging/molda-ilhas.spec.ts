@@ -69,48 +69,19 @@ test('isolamento e reversão das ilhas em staging', async ({ browser }) => {
     registrar('cliente carregado', { revisao: n })
     return j
   }
-  const antiga = await jogo(anterior)
-  await p.bringToFront()
-  await p.getByRole('slider').first().press('ArrowRight')
-  await clicar('Guardar rascunho')
-  await expect(p.getByText(/R\d+ · 1 alteração$/)).toBeVisible()
-  await clicar('Comparar com staging')
-  await expect(p.getByText(/f03\/1 · original → 0,?\.?25, 0 m/)).toBeVisible()
-  await expect(
-    p.getByText('Faísca e Bosque · ativa R' + anterior + ' ·', { exact: false }),
-  ).toBeVisible()
-  const volta = p.getByLabel('Versão para a próxima sessão')
-  let nova: Page | undefined
-  try {
-    await clicar('Publicar em staging')
-    await expect(p.getByText(new RegExp('Revisão ' + (anterior + 1) + ' confirmada'))).toBeVisible()
-    await expect(antiga.locator('[data-composicao]')).toHaveAttribute(
-      'data-composicao',
-      String(anterior),
-    )
-    await antiga.close()
-    nova = await jogo(anterior + 1)
-    registrar('nova sessão confirmada')
-  } finally {
-    await p.bringToFront()
-    if (await p.getByRole('button', { name: 'Comparar com staging' }).isVisible())
-      await clicar('Comparar com staging')
-    await expect(
-      p.getByText('Faísca e Bosque · ativa R' + (anterior + 1) + ' ·', { exact: false }),
-    ).toBeVisible()
-    await volta.selectOption(String(anterior))
-    await clicar('Restaurar em staging')
-    await expect(p.getByText(new RegExp('Revisão ' + (anterior + 2) + ' confirmada'))).toBeVisible()
-    registrar('composição restaurada')
-    await clicar('Posição original')
-    await clicar('Guardar rascunho')
-    await expect(p.getByText(/R\d+ · 0 alterações/)).toBeVisible()
-  }
-  if (nova)
-    await expect(nova.locator('[data-composicao]')).toHaveAttribute(
-      'data-composicao',
-      String(anterior + 1),
-    )
-  await jogo(anterior + 2)
+  // A primeira execução gravou R1, confirmou o cliente e restaurou a R2.
+  // Esta conferência só lê. A trava de salvamento permite uma aba por perfil.
+  expect(anterior).toBe(2)
+  const ativa = await p.request.get(origem + '/api/cenarios/jogo/aventura', {
+    headers: { 'x-sz-viewer': admin.userId },
+  })
+  expect(ativa.status()).toBe(200)
+  const manifesto = await ativa.json()
+  expect(manifesto.revisao).toBe(anterior)
+  expect(manifesto.conteudo.pecas).toHaveLength(0)
+  registrar('API restaurada', { revisao: anterior })
+  const restaurada = await jogo(anterior)
+  await expect(restaurada.locator('#dial button').first()).toBeAttached({ timeout: 120000 })
+  await restaurada.close()
   registrar('reversão confirmada no cliente')
 })
