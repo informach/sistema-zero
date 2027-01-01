@@ -124,9 +124,11 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
   const [exporting, setExporting] = useState(false)
   const [checking, setChecking] = useState(false)
   const refreshSequence = useRef(0)
+  const opening = useRef<AbortController | null>(null)
   const captureRequest = useLearningRequestInstance(
     `${viewerId}:${child.id}:${revisionId}:${variantId ?? ''}`,
     () => {
+      opening.current?.abort()
       closedSession.current = true
       setClosed(true)
       setDemo(null)
@@ -144,12 +146,17 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
     const currentRequest = captureRequest()
     if (closed || !currentRequest()) return
     const sequence = ++refreshSequence.current
+    opening.current?.abort()
+    const controller = new AbortController()
+    opening.current = controller
     setChecking(true)
     try {
       const opened = await api.open(
         revisionId,
         variantId,
-        () => currentRequest() && sequence === refreshSequence.current,
+        () =>
+          !controller.signal.aborted && currentRequest() && sequence === refreshSequence.current,
+        controller.signal,
       )
       if (!currentRequest() || sequence !== refreshSequence.current) return
       setFailure(null)
@@ -162,11 +169,13 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
     } catch (error) {
       if (currentRequest() && sequence === refreshSequence.current) setFailure(errorText(error))
     } finally {
+      if (opening.current === controller) opening.current = null
       if (currentRequest() && sequence === refreshSequence.current) setChecking(false)
     }
   }, [api, revisionId, variantId, closed, captureRequest])
   useEffect(() => {
     void open()
+    return () => opening.current?.abort()
   }, [open])
 
   const onRevision = useCallback(
