@@ -4,6 +4,7 @@ import { chromium, expect } from '@playwright/test'
 import sharp from 'sharp'
 import { generateProjectFiles } from '../../src/generators/project'
 import { FONTE } from '../../src/official-extensions/gameUiFonts/baloo2'
+import { GAME_UI_FONTS } from '../../src/official-extensions/gameUiFonts/catalog'
 import { trainingGameExamples } from '../../src/official-extensions/training-game/examples'
 import { trainingGameRuntime } from '../../src/official-extensions/training-game/runtime'
 import { illustrations } from '../../src/official-extensions/training-game/visual/illustrations.mjs'
@@ -899,7 +900,7 @@ try {
     else delete scenes[type]
   }
 
-  const matrix: Record<string, unknown> = {}
+  const matrix: Record<string, [number, number, number, number, unknown[]]> = {}
   for (const [width, height] of [
     [390, 700],
     [1013, 720],
@@ -969,7 +970,11 @@ try {
         ')}</style><body></body>',
     )
     await page.addScriptTag({
-      content: 'Math.random=()=>.41;window.SZGameUIFont={family:"Baloo 2"};' + trainingGameRuntime,
+      content:
+        'Math.random=()=>.41;window.SZGameUIFont={family:' +
+        JSON.stringify(GAME_UI_FONTS.baloo2.family) +
+        '};' +
+        trainingGameRuntime,
     })
     await page.addScriptTag({
       content: generateProjectFiles({ ir: example.ir, projectName: example.name })['script.js'],
@@ -992,6 +997,12 @@ try {
     }
     await photo('exemplo-' + index)
   }
+
+  const cuts = Object.entries(matrix).filter(
+    ([, [w, h, sw, sh, bad]]) => !w || !h || sw > w + 1 || sh > h + 1 || bad.length,
+  )
+  expect(Object.keys(matrix)).toHaveLength(288)
+  expect(cuts).toEqual([])
   expect(errors).toEqual([])
 } finally {
   await browser.close()

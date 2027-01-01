@@ -94,7 +94,8 @@ function pieceName(text){
 function choiceName(text){
  var d=pieceName(text);if(d.id||d.project)return d;
  var t=plain(text);
- if(/\b(contar|conversar|falar)\b/.test(t))return {id:'fala'};
+ if(t==='escrevo o endereco')return {id:'casa'};
+ if(/\b(contar|conversar|falar|pergunto)\b/.test(t))return {id:'fala'};
  if(/\b(treino|corrida|correr)\b/.test(t))return {id:'corrida'};
  var words=t.split(' ');for(var i=1;i<words.length;i++){var x=pieceName(words[i]);if(x.id||x.project)return x;}
  return d;

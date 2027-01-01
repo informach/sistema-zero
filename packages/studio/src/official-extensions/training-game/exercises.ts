@@ -27,7 +27,19 @@ export const exerciseRuntime = String.raw`
   api.passarAparelho=function(name){exercise('pair','partner',String(name));};
   MECH.exercise=function(root,c,respond,el){
     var e=c.exercise, row=el('div','szm-row');
-    S.root.classList.add('jt-extra');
+    var r=layout(c,'practice'),m=r.m,v=S.view,host=v.host,kind=e.kind,jump=kind==='jump';
+    root.dataset.task=kind;
+    host.classList.add('jt-personal');
+    host.textContent='';mascot(host,c.done?'festa':c.feedback?'duvida':'normal');
+    place(host,r,m?jump?7:244:18,m?jump?272:76:jump?203:237,m?133:jump?181:260,m?171:jump?252:373);
+    if(!c.feedback&&!c.question)v.message.textContent={remember:'Lembre a ordem dos desenhos.',find:'Procure '+(e.yes||'Sol')+'.',tap:'Só toque quando passar '+(e.yes||'Sol')+'.',jump:'Ajuste a força do salto.',pair:'Dê uma pista sem falar o nome.'}[kind];
+    if(!c.feedback&&kind==='pair'&&e.step)v.message.textContent=e.step===1?'Passe o aparelho.':'Qual é o segredo?';
+    bubble(r,m?10:jump?113:176,m?78:82,m?227:604,m?166:46,!m);
+    place(row,r,jump?16:m?12:298,jump?452:m?263:208,jump?r.w-32:m?366:681,jump?250:m?448:457);
+    function grid(n){
+      row.classList.add('jt-cards');
+      row.style.setProperty('--cols',Math.min(n,n>9?4:m&&n<5?2:n<7?3:4));
+    }
     root.appendChild(row);
     function figure(parent,text){
       var d=pieceName(text);
@@ -37,7 +49,7 @@ export const exerciseRuntime = String.raw`
     function tap(label,fn){
       var b=el('button','szt-btn',label);b.type='button';b.disabled=!!c.done;
       b.onclick=function(){if(!c.done&&!S.paused&&c===S.current&&root.contains(b))fn();};
-      if(e.kind==='find'||e.kind==='tap'||e.kind==='remember'||e.kind==='pair'&&e.step===2)figure(b,label.replace(/^✓ /,''));
+      if(e.kind==='find'||e.kind==='remember'||e.kind==='pair'&&e.step===2)figure(b,label.replace(/^✓ /,''));
       row.appendChild(b);return b;
     }
     function schedule(fn,time){
@@ -45,7 +57,7 @@ export const exerciseRuntime = String.raw`
     }
     function ok(){respond('feito');}
     function retry(text){c.missText=text;respond('tentar');}
-    if(c.done){if(e.list)show(e.list.join(' · '));return;}
+    if(c.done&&!jump){if(e.list)show(e.list.join(' · '));return;}
     var yes=e.yes||'Sol',no=e.no||'Lua';
     if(yes===no)no='Outra coisa';
     if(e.kind==='remember'){
@@ -55,7 +67,17 @@ export const exerciseRuntime = String.raw`
         e.target=e.reverse?e.list.slice().reverse():e.list.slice();
         schedule(function(){e.hidden=true;},(e.seconds||5)*1000);
       }
-      if(!e.hidden){e.list.forEach(function(x){show(x);figure(row.lastChild,x);});return;}
+      grid(e.list.length);
+      if(!e.hidden){
+        row.classList.add('jt-memo');
+        row.style.setProperty('--delay',Math.max(.1,(e.seconds||5)-.45)+'s');
+        e.list.forEach(function(x,i){show(x);var item=row.lastChild;figure(item,x);item.style.setProperty('--col',i%Number(row.style.getPropertyValue('--cols')));});
+        var bin=layer(root,'jt-store'),type=(V.LUGAR[readyId(S.look.scene)]||[])[1]||'papelao';
+        place(bin,r,m?75:453,m?511:443,m?240:350,m?169:224);
+        bin.innerHTML=svgBox(358,190,V.em(29,4,1,V.CAIXA[type](300,150,'','',{})));
+        return;
+      }
+      row.classList.add('jt-picked');
       show((e.reverse?'De trás pra frente. ':'Na mesma ordem. ')+e.pick.join(' · '));
       e.pool.forEach(function(x){tap(x,function(){
         if(x!==e.target[e.pick.length]){e.pool=null;e.hidden=false;retry('Confira a sequência outra vez.');return;}
@@ -67,7 +89,8 @@ export const exerciseRuntime = String.raw`
         for(var i=0;i<(e.count||3);i++)e.pool.push(yes,no);
         shuffle(e.pool);
       }
-      show('Procure '+yes);
+      grid(e.pool.length);row.classList.add('jt-picked');
+      show(e.found.length+' de '+e.pool.length/2);row.lastChild.setAttribute('role','status');
       e.pool.forEach(function(x,i){
         var marked=e.found.indexOf(i)!==-1;
         tap(marked?'✓ '+x:x,function(){
@@ -78,13 +101,27 @@ export const exerciseRuntime = String.raw`
     }else if(e.kind==='tap'){
       if(e.active===undefined)e.active=S.round%2===0;
       if(!e.timer){e.timer=true;schedule(function(){e.active=!e.active;e.timer=false;},(e.seconds||2)*1000+Math.floor(Math.random()*350));}
-      show('Só vale '+yes);
-      tap(e.active?yes:no,function(){if(e.active)ok();else retry('Espere passar '+yes+'.');});
+      var current=e.active?yes:no;
+      show(current);var flyer=row.lastChild;figure(flyer,current);flyer.setAttribute('role','status');
+      flyer.style.animationDuration=(e.seconds||2)+'s';
+      tap('Agora!',function(){if(e.active)ok();else retry('Espere passar '+yes+'.');});
     }else if(e.kind==='jump'){
       var goal=e.goal||7;
       if(!e.power)e.power=4;
       if(!e.marks)e.marks=[];
-      show('Alvo: '+goal+' · Marcas: '+e.marks.join(', '));
+      var road=layer(row,'jt-run');
+      road.setAttribute('aria-label','Alvo: '+goal+' · Marcas: '+e.marks.join(', '));
+      road.setAttribute('role','img');
+      for(var n=1;n<=10;n++){
+        var slot=layer(road,n===goal?'jt-goal':'');slot.textContent=n;
+        e.marks.forEach(function(mark){if(mark===Number(slot.textContent))slot.appendChild(el('i'));});
+      }
+      if(e.marks.length){
+        var to=e.marks[e.marks.length-1];
+        host.style.setProperty('--land','calc('+((to-.5)*(r.w-32)/10+16-(m?74:109))+' * var(--x))');
+        host.classList.add('jt-jumper');
+      }else host.classList.remove('jt-jumper');
+      if(c.done)return;
       var input=el('input');input.type='range';input.min='1';input.max='10';input.value=e.power;
       input.setAttribute('aria-label','Força');row.appendChild(input);
       var label=el('output','szt-pill',String(e.power));row.appendChild(label);
@@ -102,7 +139,7 @@ export const exerciseRuntime = String.raw`
         tap('Já tá comigo',function(){e.step=2;render();});
       }else{
         if(!e.pool)e.pool=shuffle([secret].concat(e.other||['Lua','Mar']).filter(function(x,i,a){return a.indexOf(x)===i;}));
-        e.pool.forEach(function(x){tap(x,function(){if(x===secret)ok();else retry('Peça mais uma pista.');});});
+        grid(e.pool.length);e.pool.forEach(function(x){tap(x,function(){if(x===secret)ok();else retry('Peça mais uma pista.');});});
       }
     }
   };
