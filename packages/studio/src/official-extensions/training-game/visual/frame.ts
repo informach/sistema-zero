@@ -1,7 +1,7 @@
 import zappy from '../art.generated.json' with { type: 'json' }
 import { boxesCss, boxesRuntime } from './boxes'
 import { classicCss, classicRuntime } from './classic'
-import illustrations from './illustrations.generated.json'
+import illustrations from './illustrations.generated.json' with { type: 'json' }
 import { dictionarySource } from './names'
 import { pathCss, pathRuntime } from './path'
 import { questionCss, questionRuntime } from './question'

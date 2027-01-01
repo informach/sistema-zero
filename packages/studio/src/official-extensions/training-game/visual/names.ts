@@ -1,6 +1,6 @@
-import drawings from '../drawings.json'
-import lexicon from '../lexicon.json'
-import common from './common.json'
+import drawings from '../drawings.json' with { type: 'json' }
+import lexicon from '../lexicon.json' with { type: 'json' }
+import common from './common.json' with { type: 'json' }
 
 // Indexação fora do iframe. Não usamos as pistas como nomes (p. ex. "asa" não é avião).
 const keys: Record<string, string> = Object.create(null)
