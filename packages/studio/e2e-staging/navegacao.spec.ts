@@ -24,10 +24,7 @@ const faixas = [
 ] as const
 const nomes = ['Brisa', 'Rubi', 'Kiwi', 'Tuca', 'Gota', 'Solar', 'Maré']
 const datas = [2021, 2019, 2017, 2015, 2013, 2011, 2007].map((y) => y + '-06-15')
-const versoes = new Set([
-  'bee85fce10f6ed70ce75ed6092bf41ccfd879f98',
-  '07005d7814a59348ebbcae7da83eff699e051914',
-])
+const versoes = new Set(['9835f2c8b64e3b735ac45a43c0edc7578f296a59'])
 type Faixa = (typeof faixas)[number]
 
 function confere(condicao: unknown, motivo: string) {
@@ -150,7 +147,13 @@ async function treinar(p: Page, site: string, faixa: Faixa) {
   await p.getByRole('button', { name: 'Terminar treino' }).click()
   await expect(p.getByRole('button', { name: 'Praticar mais' })).toBeVisible()
   await p.getByRole('tab', { name: 'Evolução' }).click()
-  await expect(p.getByText('1 de 60', { exact: true })).toBeVisible()
+  await expect(p.getByText('1 de 60', { exact: true }).first()).toBeVisible()
+  await p.getByRole('button', { name: 'Desde o começo', exact: true }).click()
+  await expect(p.getByText('Primeiro treino registrado', { exact: true })).toBeVisible()
+  await p.getByRole('button', { name: 'Nesta faixa', exact: true }).click()
+  await expect(p.getByText('Histórico guardado na conta.', { exact: true })).toBeVisible({
+    timeout: 25000,
+  })
   if (!['faisca', 'explorador'].includes(faixa)) {
     await expect(p.getByRole('heading', { name: 'Teclado físico' })).toBeVisible()
     await expect(p.getByRole('heading', { name: 'Teclas na tela' })).toBeVisible()
@@ -200,7 +203,7 @@ async function treinar(p: Page, site: string, faixa: Faixa) {
 }
 
 let tokenEquipe: { token: string; desde: number } | null = null
-async function entraKids(browser: Browser, faixa: Faixa) {
+async function entraKids(browser: Browser, faixa: Faixa, migrar = false) {
   if (!tokenEquipe || Date.now() - tokenEquipe.desde > 180_000) {
     tokenEquipe = { token: await entrarNaBorda(c, c.admin, 'Equipe Kids'), desde: Date.now() }
   }
@@ -234,6 +237,19 @@ async function entraKids(browser: Browser, faixa: Faixa) {
       return pedir()
     })
     await entrarNoKids(c, pessoa, codigo, '/meu-computador')
+    if (migrar) {
+      await pessoa.page.evaluate((perfil) => {
+        localStorage.setItem(
+          `sz:meu-computador:1:faisca:${perfil}:digitacao:2`,
+          JSON.stringify({
+            visitas: { 0: '2021-05-04' },
+            registros: [],
+            sessao: null,
+            classicas: ['0-0'],
+          }),
+        )
+      }, p.id)
+    }
     return pessoa
   } catch (error) {
     await pessoa.contexto.close()
@@ -422,7 +438,7 @@ test('Biblioteca e demonstração existente no Family', async ({ browser }) => {
       'demonstração já existente',
     )
     let dig = false
-    for (const x of registros.slice(0, 10)) {
+    for (const x of registros.slice(0, 40)) {
       if (!x?.revisionId || !x?.variantId) continue
       const caminho = new URL('/aprender/bibliotecas/experimentar', familia)
       caminho.search = new URLSearchParams({
@@ -456,6 +472,124 @@ test('Biblioteca e demonstração existente no Family', async ({ browser }) => {
         })
       } else registrar('curso Family', { disponivel: false, status: curso.status() })
     }
+  } catch (e) {
+    falhou(e, 'Family', 'realizador')
+  } finally {
+    await pessoa.contexto.close()
+  }
+})
+
+async function medidaNaTela(p: Page, demorar: boolean) {
+  const teclado = p.locator('.kz-dig-teclado:visible')
+  const frase = await p.locator('.kz-dig-frase:visible').getAttribute('aria-label')
+  confere(frase, 'amostra de ritmo')
+  const acentos: Record<string, string> = {
+    '\u0301': '´',
+    '\u0303': '~',
+    '\u0302': '^',
+    '\u0300': '`',
+  }
+  const shift: Record<string, string> = { '!': '1', '?': '/', $: '4', ':': ';', '^': '~', '`': '´' }
+  const tocar = async (tecla: string) => {
+    const grande = tecla.toLowerCase() !== tecla && tecla.toLowerCase() !== tecla.toUpperCase()
+    if (grande || shift[tecla]) await teclado.locator('button[data-tecla="Shift"]').first().click()
+    await teclado
+      .locator('button[data-tecla=' + JSON.stringify(shift[tecla] ?? tecla.toLowerCase()) + ']')
+      .first()
+      .click()
+  }
+  for (const [i, letra] of [...frase!].entries()) {
+    const [base, marca] = [...letra.normalize('NFD')]
+    const sinal = letra.toLowerCase() !== 'ç' && marca && acentos[marca]
+    if (sinal) await tocar(sinal)
+    await tocar(sinal ? base! : letra)
+    if (i === 0 && demorar) await p.waitForTimeout(15500)
+  }
+}
+async function medirFamily(p: Page) {
+  await abrirApp(p, 'realizador')
+  await p.getByRole('tab', { name: 'Evolução' }).click()
+  await p.getByLabel('Forma de digitar').selectOption('tela')
+  for (let n = 0; n < 2; n++) {
+    await p.getByRole('button', { name: 'Medir meu ritmo' }).click()
+    for (let i = 0; i < 3; i++) {
+      await medidaNaTela(p, i === 0)
+      const avancar = i < 2 ? 'Próxima rodada' : 'Terminar treino'
+      await p.getByRole('button', { name: avancar, exact: true }).click()
+    }
+    await p.getByLabel('Forma de digitar').selectOption('tela')
+    await expect(
+      p.getByText('Medição guardada. Você pode comparar as amostras em Evolução.'),
+    ).toBeVisible()
+  }
+  await expect(p.getByText('Toques por minuto', { exact: true })).toBeVisible()
+  await p.getByRole('button', { name: 'Tempo', exact: true }).click()
+  await expect(p.getByText('Tempo de digitação', { exact: true })).toBeVisible()
+  await p.getByRole('button', { name: 'Precisão', exact: true }).click()
+  await expect(p.getByText('Acertos de primeira', { exact: true }).first()).toBeVisible()
+  await p.getByText('Todas as medições comparáveis', { exact: true }).click()
+  await expect(p.getByText('Atual', { exact: false }).first()).toBeVisible()
+  await expect(p.getByText('Histórico guardado na conta.', { exact: true })).toBeVisible({
+    timeout: 25000,
+  })
+  registrar('ritmo design system', {
+    sistema: 'Family',
+    amostras: 2,
+    ritmo: true,
+    tempo: true,
+    precisao: true,
+  })
+}
+
+test('Primeiro treino na Faísca recuperado no Inventor em outro navegador', async ({ browser }) => {
+  seguranca()
+  const pessoa = await entraKids(browser, 'inventor', true)
+  const p = pessoa.page
+  try {
+    await abrirApp(p, 'inventor')
+    await p.getByRole('tab', { name: 'Evolução' }).click()
+    await p.getByRole('button', { name: 'Desde o começo' }).click()
+    await expect(p.getByText(/04\/05\/2021 na faixa Faísca/)).toBeVisible()
+    await expect(p.getByText('Histórico guardado na conta.', { exact: true })).toBeVisible({
+      timeout: 25000,
+    })
+    const cookies = (await pessoa.contexto.storageState()).cookies
+    const outro = await browser.newContext({
+      storageState: { cookies, origins: [] },
+      viewport: { width: 320, height: 750 },
+      locale: 'pt-BR',
+      timezoneId: 'America/Sao_Paulo',
+    })
+    try {
+      const pagina = await outro.newPage()
+      await pagina.goto(kids + '/meu-computador')
+      await abrirApp(pagina, 'inventor')
+      await pagina.getByRole('tab', { name: 'Evolução' }).click()
+      await pagina.getByRole('button', { name: 'Desde o começo' }).click()
+      await expect(pagina.getByText(/04\/05\/2021 na faixa Faísca/)).toBeVisible({ timeout: 25000 })
+      registrar('percurso entre faixas', {
+        praticaInicial: 'faisca',
+        faixaAtual: 'inventor',
+        recuperado: true,
+        cache: 'novo',
+      })
+    } finally {
+      await outro.close()
+    }
+  } catch (e) {
+    falhou(e, 'Kids', 'inventor')
+  } finally {
+    await pessoa.contexto.close()
+  }
+})
+
+test('Duas medições comparáveis com toque, precisão e tempo no Realizador Family', async ({
+  browser,
+}) => {
+  seguranca()
+  const pessoa = await entraFamily(browser)
+  try {
+    await medirFamily(pessoa.page)
   } catch (e) {
     falhou(e, 'Family', 'realizador')
   } finally {
