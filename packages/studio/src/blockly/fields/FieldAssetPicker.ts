@@ -526,7 +526,17 @@ export class FieldAssetPicker extends Blockly.FieldTextInput {
       label.textContent = art.label
       label.style.cssText =
         'font-size:9px;max-width:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-sz-fg);'
-      btn.append(miniaturaEmImagem(builtinDataUrl(art.svg), false), label)
+      const thumb = miniaturaEmImagem('data:,', false)
+      thumb.removeAttribute('src')
+      void builtinDataUrl(art.svg).then(
+        (url) => {
+          thumb.src = url
+        },
+        () => {
+          thumb.hidden = true
+        },
+      )
+      btn.append(thumb, label)
       btn.addEventListener('click', () => {
         this.setValue(art.value)
         Blockly.DropDownDiv.hideIfOwner(this)
@@ -536,14 +546,22 @@ export class FieldAssetPicker extends Blockly.FieldTextInput {
     wrap.appendChild(grid)
     // Mudar uma arte pronta no Pinta: a cópia vai para o projeto e o bloco passa a usá-la.
     const current = builtins.find((art) => art.value === this.getValue())
-    if (current && ws?.__szAddAsset) {
+    if (current && current.copyable !== false && ws?.__szAddAsset) {
       const copy = document.createElement('button')
       copy.type = 'button'
       copy.className = 'sz-field-picker__button'
       copy.textContent = `Fazer uma cópia de "${current.label}" para mudar no Pinta`
       copy.style.cssText =
         'width:100%;margin-bottom:8px;padding:5px 8px;border:1px solid var(--color-sz-border);border-radius:6px;background:var(--color-sz-bg);color:var(--color-sz-fg);cursor:pointer;font-size:12px;font-weight:600;'
-      copy.addEventListener('click', () => {
+      copy.addEventListener('click', async () => {
+        copy.disabled = true
+        const image = await builtinDataUrl(current.svg).catch(() => null)
+        if (!image) {
+          copy.disabled = false
+          copy.textContent = 'Não foi possível abrir a arte. Tentar de novo'
+          return
+        }
+        if (!copy.isConnected || current.value !== this.getValue()) return
         const base = current.label
           .toLowerCase()
           .normalize('NFD')
@@ -552,7 +570,7 @@ export class FieldAssetPicker extends Blockly.FieldTextInput {
         const existing = new Set((ws.__szAssets?.() ?? []).map((a) => a.name))
         let name = base
         for (let n = 2; existing.has(name); n++) name = `${base}-${n}`
-        const error = ws.__szAddAsset?.(name, builtinDataUrl(current.svg))
+        const error = ws.__szAddAsset?.(name, image)
         if (!error) this.setValue(name)
         Blockly.DropDownDiv.hideIfOwner(this)
       })

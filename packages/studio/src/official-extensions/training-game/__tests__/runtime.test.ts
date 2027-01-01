@@ -7,6 +7,10 @@ type Fn = (...args: unknown[]) => unknown
 type Api = Record<
   | 'runProject'
   | 'jogo'
+  | 'cena'
+  | 'escolha'
+  | 'personagem'
+  | 'cenario'
   | 'pause'
   | 'resume'
   | 'disposeAll'
@@ -129,7 +133,8 @@ describe('motor do Jogo de Treino', () => {
       })
     })
     expect(api).toBeDefined()
-    // Cada item aparece como botão; a resposta esperada é uma caixa por item.
+    expect(status()).toContain('cesto')
+    // No cenário inicial, cada item tem um cesto de destino.
     const items = buttons().filter((b) => b.getAttribute('aria-label')?.startsWith('Item '))
     expect(items).toHaveLength(4)
     for (const item of items) {
@@ -137,11 +142,11 @@ describe('motor do Jogo de Treino', () => {
       item.click()
       const box = name.includes('vermelho') ? 'A' : 'B'
       buttons()
-        .find((b) => b.getAttribute('aria-label') === `Caixa ${box}`)
+        .find((b) => b.getAttribute('aria-label') === `Cesto ${box}`)
         ?.click()
     }
     byText('Conferir')?.click()
-    expect(status()).toContain('Tudo na caixa certa')
+    expect(status()).toContain('Isso! Vermelho de um lado, azul do outro.')
   })
 
   test('o robô chega ao tesouro pelos comandos', async () => {
@@ -161,7 +166,7 @@ describe('motor do Jogo de Treino', () => {
     buttons()
       .find((b) => b.getAttribute('aria-label') === 'Andar para a direita')
       ?.click()
-    byText('Rodar o robô')?.click()
+    byText('Andar')?.click()
     await new Promise((resolve) => setTimeout(resolve, 900))
     expect(status()).toContain('O robô chegou ao tesouro')
   })
@@ -183,12 +188,12 @@ describe('motor do Jogo de Treino', () => {
         rodadas: () => api.responder('sequencia', 3),
       }),
     )
-    expect(document.body.textContent).toContain('Qual é o próximo número?')
+    expect(document.body.textContent).toContain('Qual vagão falta no fim do trem?')
     expect(document.body.textContent).toContain('14')
     buttons()
       .find((b) => b.getAttribute('aria-label') === '17')
       ?.click()
-    expect(status()).toContain('Isso!')
+    expect(status()).toContain('Encaixou! Lá vai o trem!')
   })
 
   test('toda peça da paleta desenha a pergunta com rótulo para o leitor de tela', () => {
@@ -234,12 +239,24 @@ describe('motor do Jogo de Treino: defeitos consertados', () => {
           rodadas: () => api.responder('reta', 4),
         }),
       )
-      const mark = byText(String(right))
+      const mark = byText(String(right).replace('.', ',').replace('-', '−'))
       expect(mark === undefined, `marca ${right}`).toBe(false)
       mark?.click()
       expect(status(), `resposta ${right}`).toContain('Isso!')
       win.SZTreino?.disposeAll?.()
     }
+  })
+
+  test('o erro de verdadeiro ou falso repete a proposta com vírgula sem trocar o valor', () => {
+    boot((api) => api.jogo({ regra: () => api.certa(0.7), rodadas: () => api.responder('vf', 4) }))
+    const prompt = status()
+    expect(prompt).toStartWith('A resposta é ')
+    expect(prompt).not.toMatch(/\d\.\d/)
+    const truth = prompt === 'A resposta é 0,7?'
+    byText(truth ? 'Falso' : 'Verdadeiro')?.click()
+    expect(status()).toBe(prompt + ' Quase. Tente outra vez.')
+    byText(truth ? 'Verdadeiro' : 'Falso')?.click()
+    expect(status()).toBe('Isso! A resposta é 0,7.')
   })
 
   test('pausar logo depois de acertar não trava: a próxima rodada espera o Continuar', async () => {
@@ -252,7 +269,7 @@ describe('motor do Jogo de Treino: defeitos consertados', () => {
     expect(document.body.textContent).toContain('Rodada 1 de 10')
     api.resume()
     expect(dialog() === null).toBe(true)
-    await wait(1450)
+    await wait(2350)
     expect(document.body.textContent).toContain('Rodada 2 de 10')
     byText('1')?.click()
     expect(status()).toContain('Isso!')
@@ -275,7 +292,7 @@ describe('motor do Jogo de Treino: defeitos consertados', () => {
     buttons()
       .find((b) => b.getAttribute('aria-label') === 'Andar para a direita')
       ?.click()
-    byText('Rodar o robô')?.click()
+    byText('Andar')?.click()
     api.pause()
     await wait(800)
     expect(dialog()?.getAttribute('aria-label')).toBe('Em pausa')
@@ -348,7 +365,7 @@ describe('motor do Jogo de Treino: defeitos consertados', () => {
     expect(status()).toContain('O tempo acabou')
     expect(rounds).toEqual([{ round: 1, total: 10, correct: false, firstTry: false }])
     expect(misses).toBe(0)
-    await wait(1400)
+    await wait(2350)
     expect(document.body.textContent).toContain('Rodada 2 de 10')
   }, 10000)
 
@@ -493,13 +510,14 @@ describe('motor do Jogo de Treino: defeitos consertados', () => {
       }),
     )
     byText('1')?.click()
-    await wait(1400)
-    expect(document.body.textContent).toContain('Você jogou as 1 rodadas')
+    await wait(2350)
+    expect(document.body.textContent).toContain('Você jogou 1 rodada')
     expect(ends).toBe(1)
     api.pause()
     api.resume()
     expect(ends).toBe(1)
-    expect(document.body.textContent).toContain('Você jogou as 1 rodadas')
+    expect(document.body.textContent).toContain('Você jogou 1 rodada')
+    expect(document.querySelector('.jt-award p')?.textContent).toBe('1 de primeira.')
     expect(byText('Jogar de novo') === undefined).toBe(false)
   }, 10000)
 
@@ -518,4 +536,72 @@ describe('motor do Jogo de Treino: defeitos consertados', () => {
       /^center \/ cover no-repeat url\("(.*)"\)$/.exec(fake.style.background ?? '')?.[1] ?? ''
     expect(inner).toBe('x.png%22%29;%20color:%20red;%20background:%20url%28%5Cevil')
   })
+})
+
+describe('Cena final e devolução das peças', () => {
+  test('A última decisão conserva a Nina calma durante a festa', async () => {
+    boot((a) =>
+      a.jogo({
+        visual: () => a.personagem('pronta:gata'),
+        regra: () => {
+          a.cena('início', 'A Nina ficou brava.')
+          a.escolha('Contar', 'calma', 'boa')
+          a.cena('calma', 'Você contou tudo. A raiva foi ficando menor.')
+          a.escolha('Pensar no próximo treino', 'fim', 'boa')
+        },
+        rodadas: () => {
+          a.responder('historia', 2)
+          a.rodadas(2)
+        },
+      }),
+    )
+    const choose = (name: string) =>
+      buttons()
+        .find((b) => b.getAttribute('aria-label') === name)
+        ?.click()
+    choose('Contar')
+    expect(status()).toContain('foi ficando menor')
+    expect(document.querySelector('.szt-host')?.getAttribute('data-pose')).toContain('hug')
+    await wait(2350)
+    choose('Pensar no próximo treino')
+    expect(status()).toContain('Boa escolha!')
+    expect(status()).toContain('foi ficando menor')
+    expect(status()).not.toContain('ficou brava')
+  })
+  for (const n of [1, 2, 3]) {
+    test('Oito peças em uma das ' + n + ' caixas mantêm seus próprios lugares', () => {
+      const items = ['peteca', 'pano', 'tecido', 'sacola', 'pipoca', 'tomate', 'peruca', 'chapéu']
+      boot((a) =>
+        a.jogo({
+          visual: () => a.cenario('pronta:aeroporto'),
+          regra: () => {
+            a.separar(8, items.join(','))
+            a.caixa('A', a.itemTem('e'))
+            if (n === 3) a.caixa('C', a.itemTem('o'))
+            a.resto(n === 1 ? 'A' : 'B')
+          },
+          rodadas: () => a.responder('caixas', 4),
+        }),
+      )
+      const hit = (name: string) =>
+        buttons()
+          .find((b) => b.getAttribute('aria-label') === name)
+          ?.click()
+      for (const item of items) {
+        hit('Item ' + item)
+        hit('Caixa A')
+      }
+      expect(document.querySelectorAll('.jt-crate')).toHaveLength(n)
+      const packed = [...document.querySelectorAll<HTMLElement>('.jt-parcel')]
+      expect(packed).toHaveLength(8)
+      expect(
+        new Set(packed.map((cell) => cell.style.gridColumn + '-' + cell.style.gridRow)).size,
+      ).toBe(8)
+      byText('Conferir')?.click()
+      const expected = items.filter((item) => n !== 1 && !item.includes('e'))
+      expect(document.querySelectorAll('.jt-item')).toHaveLength(expected.length)
+      for (const item of expected)
+        expect(buttons().some((b) => b.getAttribute('aria-label') === 'Item ' + item)).toBe(true)
+    })
+  }
 })

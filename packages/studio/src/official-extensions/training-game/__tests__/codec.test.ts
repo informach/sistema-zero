@@ -78,6 +78,21 @@ describe('Jogo de Treino: código, IR e blocos', () => {
     expect(tops).not.toContain('sz_frame_start')
   })
 
+  test('Cena conserva as duas formas entre código e blocos', () => {
+    for (const suffix of [
+      '',
+      ', { cara: "medo", junto: "pronta:coruja" }',
+      ', { cara: "auto", junto: "minha-imagem" }',
+      ', { cara: "calma", junto: "ninguem" }',
+    ]) {
+      const scene = 'SZTreino.cena("1", "O passeio"' + suffix + ');'
+      const { rebuilt, saved } = roundTrip(
+        'SZTreino.jogo({ regra: function () { ' + scene + ' } });',
+      )
+      expect(JSON.stringify(saved)).toContain('sz_jt_scene_step')
+      expect(compileStatements(behaviorStatements(rebuilt), 0)).toContain(scene)
+    }
+  })
   test('código → blocos → código é estável', () => {
     const { ir, rebuilt } = roundTrip(GROUPS_GAME)
     const before = compileStatements(behaviorStatements(ir), 0)
@@ -87,6 +102,19 @@ describe('Jogo de Treino: código, IR e blocos', () => {
     expect(rebuilt.extensions.map((e) => e.extensionId)).toContain('jogo-de-treino')
   })
 
+  test('juntar mantém valores e texto autoral separados na ida e volta pelos blocos', () => {
+    const { rebuilt } = roundTrip(
+      GROUPS_GAME.replace(
+        '"Quantas maçãs ao todo?"',
+        '`R$ 1.500 e ${SZTreino.conta("grupos", "/", "itens")}`',
+      ),
+    )
+    const code = compileStatements(behaviorStatements(rebuilt), 0)
+    expect(code).toContain('SZTreino.juntar(')
+    expect(code).toContain('R$ 1.500 e ')
+    expect(compileStatements(parseJS(code), 0)).toBe(code)
+    expect(JSON.stringify(parseJS(code))).not.toContain('rawJS')
+  })
   test('as áreas vazias continuam no projeto (são a forma do jogo)', () => {
     const { tops } = roundTrip(
       'SZTreino.jogo({ visual: function () {}, regra: function () {}, rodadas: function () {} });',
@@ -102,7 +130,8 @@ describe('Jogo de Treino: código, IR e blocos', () => {
   test('cada comando do catálogo volta ao mesmo código', () => {
     for (const entry of TRAINING_METHODS) {
       if (entry.value || entry.event) continue
-      const args = entry.args.map((arg) => JSON.stringify(arg.value))
+      const fields = entry.method === 'cena' ? entry.args.slice(0, 2) : entry.args
+      const args = fields.map((arg) => JSON.stringify(arg.value))
       const area = entry.area === 'look' ? 'visual' : entry.area === 'rounds' ? 'rodadas' : 'regra'
       const code = `SZTreino.jogo({ ${area}: function () { SZTreino.${entry.method}(${args.join(', ')}); } });`
       const { ir, rebuilt } = roundTrip(code)

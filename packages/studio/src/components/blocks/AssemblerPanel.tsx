@@ -5,6 +5,25 @@ import { type AssemblerEntry, assemblerEntries, setAssemblerValue } from '../../
 import { onBlockMetadataChange } from '../../blockly/authoring'
 import { speak, speechAvailable } from '../../core/deviceSpeech'
 
+function ArtThumbnail({ load }: { load: () => Promise<string> }) {
+  const [src, setSrc] = useState<string>()
+  useEffect(() => {
+    let active = true
+    void load().then(
+      (url) => {
+        if (active) setSrc(url)
+      },
+      () => {
+        if (active) setSrc(undefined)
+      },
+    )
+    return () => {
+      active = false
+    }
+  }, [load])
+  return <img src={src} alt="" className="h-14 w-14 object-contain" />
+}
+
 /**
  * MONTADOR POR CARTÕES (atividade guiada): para cada campo que a professora marcou ("Mostrar no
  * montador"), cartões grandes para escolher sem arrastar bloco. Tocar no cartão muda o campo do
@@ -66,9 +85,7 @@ function ChoiceCards({ entry, strip, readOnly, onChoose }: CardProps): JSX.Eleme
               onClick={() => onChoose(entry, option.value)}
               className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-center font-bold text-sm text-sz-fg focus-visible:outline-2 focus-visible:outline-sz-focus"
             >
-              {option.thumb ? (
-                <img src={option.thumb} alt="" className="h-14 w-14 object-contain" />
-              ) : null}
+              {option.thumb ? <ArtThumbnail load={option.thumb} /> : null}
               <span>{option.label}</span>
             </button>
             <ListenButton

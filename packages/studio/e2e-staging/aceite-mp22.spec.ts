@@ -5,10 +5,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { type Browser, expect, type Locator, type Page, test } from '@playwright/test'
 import {
+  ATIVA,
   abrirEstudio,
   abrirQuatroJogadores,
   abrirSalaDaEquipe,
   bloqueiosVistos,
+  botaoDoProjeto,
   CORES_DAS_VAGAS,
   caso,
   codigosDaRodada,
@@ -32,6 +34,7 @@ import {
   instalar,
   irParaPonte,
   type Json,
+  janelaNovoProjeto,
   limpar,
   lugarDaCrianca,
   ms,
@@ -50,7 +53,7 @@ import {
   ultimoGravado,
   WORKER,
 } from './estudio'
-import { bff, borda, controles, mascarar, type Pessoa, RAIZ } from './staging'
+import { bff, borda, controles, entrarNaBorda, mascarar, type Pessoa, RAIZ } from './staging'
 
 /**
  * Aceite da release Python Multiplayer na staging (MP-22 e MP-30/31/36-44), PELA TELA, com as contas
@@ -199,10 +202,7 @@ async function salaPython(
         timeout: 60_000,
       })
       await equipe.page.waitForTimeout(5_000)
-      await equipe.page
-        .getByRole('button', { name: `Abrir: ${nome}` })
-        .first()
-        .click()
+      await botaoDoProjeto(equipe.page, nome).click()
       await expect(editorAberto(equipe.page)).toBeVisible({ timeout: 90_000 })
       return ateGuardado
     })
@@ -584,12 +584,13 @@ test.describe.configure({ mode: 'default' })
 
 test('0. o Worker serve as releases e o Members autoriza a execução Python em cada uma', async () => {
   test.setTimeout(5 * 60_000)
-  const { contas, admin } = await entrar()
+  const { contas, staff } = await entrar()
   const worker: Json = {}
   const execucao: Json = {}
   await caso('0-worker-e-members', { worker, execucao }, async () => {
     for (const [nome, caminho] of [
       ['healthz', '/healthz'],
+      ['ativa', `/v1/runtime-deployments/${ATIVA.manifestSha256}`],
       ['nova', `/v1/runtime-deployments/${NOVA.manifestSha256}`],
       ['antiga', `/v1/runtime-deployments/${ANTIGA.manifestSha256}`],
       ['escola', `/v1/runtime-deployments/${ESCOLA.manifestSha256}`],
@@ -604,6 +605,7 @@ test('0. o Worker serve as releases e o Members autoriza a execução Python em 
       }
     }
     for (const [nome, release] of [
+      ['ativa', ATIVA],
       ['nova', NOVA],
       ['antiga-24-12', ANTIGA],
       ['salva-25-10', null],
@@ -621,7 +623,7 @@ test('0. o Worker serve as releases e o Members autoriza a execução Python em 
           revision: createHash('sha256').update(JSON.stringify(sujeito)).digest('hex'),
           context: { kind: 'free', audience: 'kids', projectId: sujeito.id },
         },
-        admin,
+        staff,
       )
       const decisao = r.dados
       const frame = objeto(decisao?.frame) ? String(decisao.frame.url) : null
@@ -636,9 +638,10 @@ test('0. o Worker serve as releases e o Members autoriza a execução Python em 
         frameStatus,
       }
     }
-    for (const nome of ['nova', 'antiga', 'escola'])
+    for (const nome of ['ativa', 'nova', 'antiga', 'escola'])
       expect((worker[nome] as Json).status, `Worker ${nome}`).toBe(200)
     for (const [nome, release] of [
+      ['ativa', ATIVA.releaseId],
       ['nova', NOVA.releaseId],
       ['antiga-24-12', ANTIGA.releaseId],
       ['escola', ESCOLA.releaseId],
@@ -687,24 +690,34 @@ test('1. a criança comum não vê o Python nem a extensão Multiplayer que não
         (p) => p.status === 'active',
       )
       evidencia.ativa = ativa
-      expect(ativa.map((p) => p.manifest)).toEqual([ESCOLA.manifestSha256])
+      expect(ativa.map((p) => p.manifest)).toEqual([ATIVA.manifestSha256])
 
       // O "Novo projeto" da convidada: sem Python.
       await convidada.page.getByRole('button', { name: 'Novo projeto' }).click()
-      const janela = convidada.page.getByRole('dialog')
+      const janela = janelaNovoProjeto(convidada.page)
       await expect(janela).toBeVisible()
-      evidencia.novoProjeto = (await controles(convidada.page, '[role="dialog"]')).map(limpar)
+      evidencia.novoProjeto = (await controles(convidada.page, janela)).map(limpar)
       await foto(convidada.page, '1-convidada-novo-projeto')
       await expect(janela.getByRole('radio', { name: /^Python/ })).toHaveCount(0)
       await expect(janela.getByText(/Python/)).toHaveCount(0)
 
       // Um projeto dela (o mesmo a cada run): "Mais blocos" sem o Multiplayer.
       const nome = 'Aceite sem Multiplayer'
-      const abrir = convidada.page.getByRole('button', { name: `Abrir: ${nome}` })
+      const abrir = botaoDoProjeto(convidada.page, nome)
       await janela.getByRole('button', { name: 'Agora não' }).click()
-      if (await abrir.isVisible().catch(() => false)) await abrir.click()
+      await expect(janela).toBeHidden()
+      if (
+        await abrir
+          .waitFor({ state: 'visible', timeout: 8_000 })
+          .then(() => true)
+          .catch(() => false)
+      )
+        await abrir.click()
       else {
         await convidada.page.getByRole('button', { name: 'Novo projeto' }).click()
+        await expect(janela).toBeVisible()
+        const js = janela.getByRole('radio', { name: /^JavaScript/ })
+        if (await js.isVisible()) await js.click()
         await janela.locator('input[name="new-project-name"]').fill(nome)
         await janela.getByRole('button', { name: 'Criar e abrir', exact: true }).click()
       }
@@ -725,9 +738,9 @@ test('1. a criança comum não vê o Python nem a extensão Multiplayer que não
       }
       if (await maisBlocos.isVisible().catch(() => false)) {
         await maisBlocos.click()
-        const extensoes = convidada.page.getByRole('dialog')
+        const extensoes = convidada.page.getByRole('dialog', { name: 'Mais blocos', exact: true })
         await expect(extensoes).toBeVisible({ timeout: 30_000 })
-        evidencia.extensoes = (await controles(convidada.page, '[role="dialog"]')).map(limpar)
+        evidencia.extensoes = (await controles(convidada.page, extensoes)).map(limpar)
         await foto(convidada.page, '1-convidada-mais-blocos')
         await expect(extensoes.getByText('Multiplayer', { exact: true })).toHaveCount(0)
         await expect(extensoes.getByRole('button', { name: /Multiplayer/ })).toHaveCount(0)
@@ -1319,7 +1332,8 @@ test('6. laboratório "Quatro jogadores": o Mundo 3D, o Mundo 3D do Pro, o cená
 
 test('7. objetivos Python de uma aula publicada que a equipe alcança', async () => {
   test.setTimeout(12 * 60_000)
-  const { contas, admin } = await entrar()
+  const { contas } = await entrar()
+  const admin = await entrarNaBorda(contas, contas.admin, 'admin')
   const evidencia: Json = {}
   await caso('7-objetivos-python-de-aula', evidencia, async () => {
     const cursos: Json[] = []
@@ -1515,7 +1529,10 @@ test('8. sala de duas pessoas do Jogo 2D (prova de sala da staging)', async ({ b
     const convidada = await convidadaNoKids(browser)
     try {
       await abrirEstudio(equipe.page, contas.kids)
-      const abrir = equipe.page.getByRole('button', { name: /^Abrir:? Coleta da família$/ }).first()
+      const abrir = botaoDoProjeto(equipe.page, 'Coleta da família')
+      const busca = equipe.page.getByRole('searchbox', { name: /^Procurar/ })
+      if (!(await abrir.isVisible()) && (await busca.isVisible()))
+        await busca.fill('Coleta da família')
       await expect(abrir).toBeVisible({ timeout: 60_000 })
       const inicio = performance.now()
       await abrir.click()

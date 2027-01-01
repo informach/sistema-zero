@@ -15,6 +15,7 @@ export async function servidorPatio(page) {
   )
   const registros = new Map()
   await page.exposeFunction('servicoPatio', (perfil, pedido) => {
+    if (registros.get(perfil) === null) return { status: 200, corpo: null }
     const registro = registros.get(perfil) ?? primeiro()
     const novo = pedido ? aplicar(registro, pedido) : registro
     if (novo) registros.set(perfil, novo)
@@ -29,7 +30,79 @@ export async function verificarPatio(p, seq, f, registros, shot) {
   const planta = JSON.parse(fs.readFileSync('../arquipelago-contracts/src/patio/planta-v4.json'))
   await p.locator('#patio').waitFor({ state: 'attached', timeout: 6000 })
   await p.getByText('Formas', { exact: true }).evaluate((b) => b.click())
+  if (process.env.ROTA === 'patio-mapa') {
+    const alvo = p.locator('.places [data-id="place:16"]')
+    const entrada = p.locator('#patio strong')
+    if (process.env.VIS)
+      await p.locator('.mundo pre').evaluate((el) => {
+        el.parentElement.style.display = 'none'
+      })
+    await seq('map place:7')
+    await shot('pomar')
+    await seq('map mapTab:1')
+    assert.equal(await alvo.count(), 0)
+    await seq('mapTab:0')
+    assert.equal(await p.locator('.places button').count(), 17)
+    assert.match(await alvo.innerText(), /Pátio do Sol/)
+    assert.equal(registros.get(f).progresso.descoberto, false)
+    await shot('mapa')
+    await alvo.click()
+    await entrada.waitFor({ timeout: 30000 })
+    assert.equal(await entrada.innerText(), 'Pátio do Sol')
+    assert.match(await p.locator('#patio p').innerText(), /0 de 9/)
+    await shot('entrada', 1500)
+    assert.equal(registros.get(f).progresso.descoberto, true)
+    await seq('map')
+    assert.match(await alvo.getAttribute('class'), /selected/)
+    await seq('place:7 map')
+    const mapa = p.locator('#atlas canvas')
+    const { width, height } = await mapa.boundingBox()
+    const [x, z] = planta.origemGlobalXZMetros
+    const [a, b] = planta.entrada
+    const pos = (base, n) => (255 + (base + n * planta.unidadeMetros) * 0.82) / 510
+    await mapa.click({ position: { x: width * pos(x, a), y: height * pos(z, b) } })
+    await entrada.waitFor({ timeout: 30000 })
+    assert.equal(await entrada.innerText(), 'Pátio do Sol')
+    assert.equal(registros.get(f).progresso.concluidos, 0)
+    if (process.env.VIS) {
+      await p.waitForFunction(() => !!dados())
+      await p.evaluate((f) => {
+        dados().pos = [-84, -125, 0]
+        return start(f)
+      }, f)
+      await p.locator('#dial button').first().waitFor({ timeout: 180000 })
+      await p.getByText('Formas', { exact: true }).evaluate((b) => b.click())
+      await p.locator('.mundo pre').evaluate((el) => {
+        el.parentElement.style.display = 'none'
+      })
+      await shot('trilha', 1500)
+    }
+    console.log('OK mapa do Pátio • lista, marcador, descoberta e retorno', f)
+    return
+  }
   await seq('map place:7')
+  const mirante = process.env.ROTA === 'patio-mirante'
+  if (mirante) {
+    await p.waitForFunction(() => !!dados())
+    const salvo = registros.get(f)
+    salvo.progresso.descoberto = true
+    salvo.progresso.concluidos = 9
+    await p.evaluate((f) => {
+      dados().pos = [-76.55, -171.95, 0]
+      return start(f)
+    }, f)
+    await p.locator('#dial button').first().waitFor({ timeout: 180000 })
+    await p.getByText('Formas', { exact: true }).evaluate((b) => b.click())
+    if (process.env.VIS) {
+      await seq('book patio-premio')
+      await p.locator('#patio strong').waitFor({ timeout: 30000 })
+      await p.locator('.mundo pre').evaluate((el) => {
+        el.parentElement.style.display = 'none'
+      })
+      await shot('mirante')
+      return
+    }
+  }
   if (process.env.FOTO_PATIO) {
     const n = Number(process.env.FOTO_PATIO)
     const s = planta.salas[n - 1]
@@ -119,6 +192,83 @@ export async function verificarPatio(p, seq, f, registros, shot) {
     return avancar(5)
   })
   const ir = (...a) => p.evaluate((args) => andar(...args), a)
+  const avancar = (n) => p.evaluate((n) => avancar(n), n)
+  if (mirante) {
+    console.log('pé', await p.evaluate(() => lerPose()))
+    const alto = await ir(-76.55, -180.8)
+    console.log('topo', alto)
+    assert.ok(Math.abs(alto[1] - 12.25) < 0.1)
+    await seq('patio-depois')
+    await avancar(3)
+    assert.equal(registros.get(f).progresso.insigniaRecolhida, false)
+    const baixo = await ir(-76.55, -172)
+    console.log('pé', baixo)
+    assert.ok(Math.abs(baixo[1] - 9.25) < 0.1)
+    await ir(-72, -172)
+    const voltar = async () => {
+      await seq('book patio-premio')
+      await avancar(18)
+      assert.ok(
+        (await p.locator('[data-id=patio-resgatar]').isVisible()) ||
+          registros.get(f).progresso.insigniaRecolhida,
+      )
+    }
+    const deslizar = async () => {
+      await ir(-74, -180.8)
+      await ir(-74, -182.5)
+      const topo = await p.evaluate(() => lerPose())
+      console.log('antes', topo)
+      await avancar(30)
+      const parado = await p.evaluate(() => lerPose())
+      assert.ok(Math.hypot(...topo.slice(0, 3).map((v, i) => v - parado[i])) < 0.04)
+      assert.equal(topo[3], parado[3])
+      const curta = await p.locator('[data-id=patio-descer]').getAttribute('aria-label')
+      await seq('patio-descer')
+      await avancar(52)
+      const meio = await p.evaluate(() => lerPose())
+      console.log('meio', meio)
+      if (curta.includes('trilha')) assert.ok(Math.abs(meio[0] + 63.35) < 0.1)
+      else assert.ok(meio[0] > -73 && meio[0] < -64)
+      await avancar(120)
+      const fim = await p.evaluate(() => lerPose())
+      console.log('fim', fim)
+      assert.ok(Math.abs(fim[0] + 63.35) < 0.1 && Math.abs(fim[1] - 9.25) < 0.1)
+    }
+    await voltar()
+    await deslizar()
+    assert.equal(registros.get(f).progresso.insigniaRecolhida, false)
+    await voltar()
+    await seq('patio-resgatar')
+    await avancar(4)
+    await seq('patio-usar')
+    await avancar(4)
+    assert.ok(registros.get(f).progresso.usarNaCapa)
+    await seq('help reduce close')
+    const rev = registros.get(f).revisao
+    await deslizar()
+    await voltar()
+    assert.equal(registros.get(f).revisao, rev)
+    assert.equal(await p.locator('[data-id=patio-resgatar]').isVisible(), false)
+    const premio = registros.get(f)
+    registros.set(f, null)
+    await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+    await avancar(12)
+    const apos = await p.evaluate(() => lerPose())
+    assert.ok(Math.hypot(apos[0] + 87.05, apos[2] + 136.3) < 0.2)
+    await ir(-86, -136.3)
+    assert.equal(await p.locator('#patio').isVisible(), false)
+    registros.set(f, premio)
+    await p.evaluate((f) => start(f), f)
+    await p.locator('#patio').waitFor({ state: 'attached', timeout: 90000 })
+    await p.locator('.mundo #load').waitFor({ state: 'detached', timeout: 90000 })
+    await seq('book patio-premio')
+    assert.equal(registros.get(f).revisao, rev)
+    assert.ok(registros.get(f).progresso.usarNaCapa)
+    console.log(
+      'OK mirante, saída lateral, descida antes e depois do resgate, diário, desativação e retomada',
+    )
+    return
+  }
   console.log('Pomar', await p.evaluate(() => lerPose()))
   for (const [x, z] of [
     [-92, -101],
@@ -227,7 +377,8 @@ export async function verificarPatio(p, seq, f, registros, shot) {
     fs.writeFileSync(resolve(pasta, f + '-salas.json'), JSON.stringify(rotas))
   }
   assert.equal(qtd, 53)
-  await ir(-76.55, -173.5)
+  await ir(-76.55, -171.95)
+  assert.ok((await ir(-76.55, -180.8))[1] > 12.2)
   await seq('patio-resgatar')
   await p.evaluate(() => avancar(3))
   assert.ok(registros.get(f).progresso.insigniaRecolhida)

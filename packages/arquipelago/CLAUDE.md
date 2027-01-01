@@ -2332,8 +2332,8 @@ Não colocar parâmetros livres na URL da porta nem afrouxar a conferência do c
 
 Consulte `PADROES.md` e `src/aventura/README.md`. Mantenha a ordem dos selos e a identificação de versões publicadas. Uma recusa do editor preserva o lote e o histórico. A pose do clássico lê o movimento resolvido. Os gestos da câmera e da Morada precisam soltar seus ouvintes ao encerrar. Execute a verificação das fronteiras com `bun run typecheck` e registre separadamente os casos físicos, os visuais e os aparelhos usados. A divisão preserva os contratos do host e os dados salvos.
 
-## Pátio do Sol v4 · etapas 01 a 06
+## Pátio do Sol v4 · etapas 01 a 09
 
-A planta e as regras em `../arquipelago-contracts/src/patio` servem ao playground, à ilha e à validação na API. A tentativa do playground fica isolada. Em staging, a API autoriza perfis Kids por `ARQUIPELAGO_PATIO_PERFIS`, vazio por padrão. O progresso v1 é independente do V22. Não habilitar gravação em sessões de leitura.
+A planta e as regras em `../arquipelago-contracts/src/patio` servem ao playground, à ilha e à validação na API. A tentativa do playground fica isolada. Em staging, quem entra no Arquipélago já vê o Pátio no mapa e na ilha. Preserve a numeração dos demais destinos. O progresso v1 é independente do V22. Não habilitar gravação em sessões de leitura.
 
 A integração em `src/aventura/patio` compartilha o mundo físico, o relógio, o controlador e o descarte da aventura. Só o bloco correto pode ativar uma placa. Preserve a orientação manual, a continuidade da trilha e as fileiras do Pomar. Veja [referência e ensaios](playground/patio/patio-v4.md).

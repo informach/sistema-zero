@@ -749,8 +749,9 @@ const productionConnections: Record<string, string[]> = {
 const extra: Record<string, Record<string, string[]>> = {
   staging: {
     'arquipelago-api': [
-      // A lista de testes é administrada no Railway. O deploy não deve alterar os perfis.
+      // As listas de testes são administradas no Railway. O deploy não deve alterar os perfis.
       'ARQUIPELAGO_LISTA',
+      'ARQUIPELAGO_PATIO_PERFIS',
       // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
       'AUTH_BASE_URL',
       'AUTH_INTERNAL_TOKEN',

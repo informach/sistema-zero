@@ -22,6 +22,7 @@ import { CurrentActivityGuardian } from '../../../domain/activity-attempts/activ
 import type { CurrentActivityLearner } from '../../../domain/activity-attempts/activity-operation-context'
 import { attemptErrors } from '../../../domain/activity-attempts/attempt'
 import type { ActivityInteractionPayload } from '../../../domain/activity-attempts/interactive-response'
+import { DemoOpenTiming } from '../../../domain/activity-demos/open-timing'
 import {
   ActivityAccessDeniedError,
   ActivityRevisionWithdrawnError,
@@ -478,14 +479,25 @@ export class DrizzleActivityAttemptRepository {
   }
 
   /** Guardian purpose and coverage remain adult capabilities; no synthetic learner context. */
-  private guardianBudget(tx: Tx, guardian: CurrentActivityGuardian) {
+  private guardianBudget(tx: Tx, guardian: CurrentActivityGuardian, opening = false) {
+    let installed = 0
+    const timing = DemoOpenTiming.of(guardian)
     return async () => {
+      timing?.mark('timeout')
       const remaining = Math.max(
         1,
         Math.floor(Date.parse(guardian.validUntil) - guardian.assertCurrent()),
       )
-      await tx.execute(sql`select set_config('statement_timeout', ${`${remaining}ms`}, true),
-        set_config('lock_timeout', ${`${remaining}ms`}, true)`)
+      // SET LOCAL vale até o fim desta transação. Na primeira abertura, reservar
+      // até 5% do prazo para os comandos seguintes. Ainda conferimos a prova antes
+      // de CADA comando e reduzimos os limites assim que ultrapassariam o saldo.
+      if (!opening || installed === 0 || installed > remaining) {
+        const limit = opening ? remaining - Math.floor(remaining / 20) : remaining
+        await tx.execute(sql`select set_config('statement_timeout', ${`${limit}ms`}, true),
+          set_config('lock_timeout', ${`${limit}ms`}, true)`)
+        installed = limit
+      }
+      timing?.mark('work')
       guardian.assertCurrent()
     }
   }
@@ -497,6 +509,8 @@ export class DrizzleActivityAttemptRepository {
   ): Promise<T> {
     if (!(guardian instanceof CurrentActivityGuardian)) throw new ParentAuthorityUnavailableError()
     guardian.assertProfiles([profileId])
+    const timing = DemoOpenTiming.of(guardian)
+    timing?.mark('pool')
     return withPrivateLearningStorage(async () => {
       try {
         const result = await this.db.transaction(
@@ -505,10 +519,12 @@ export class DrizzleActivityAttemptRepository {
             await beforeSql()
             const response = await work(tx, beforeSql)
             await beforeSql()
+            timing?.mark('commit')
             return response
           },
           { isolationLevel: 'repeatable read', accessMode: 'read only' },
         )
+        timing?.mark('app')
         guardian.assertCurrent()
         return result
       } catch (cause) {
@@ -541,10 +557,12 @@ export class DrizzleActivityAttemptRepository {
   ) {
     guardian.assertProfiles(target.profileIds)
     if (operation.actorId !== guardian.actor.userId) throw attemptErrors.sharedNotFound()
+    const timing = DemoOpenTiming.of(guardian)
+    timing?.mark('pool')
     return withPrivateLearningStorage(() =>
       this.db
         .transaction(async (tx) => {
-          const beforeSql = this.guardianBudget(tx, guardian)
+          const beforeSql = this.guardianBudget(tx, guardian, operation.kind === 'demo.open')
           this.budgets.set(tx, beforeSql)
           try {
             // A demo belongs to the adult, unlike the child's shared work or suggestion.
@@ -591,12 +609,14 @@ export class DrizzleActivityAttemptRepository {
             await beforeSql()
             await tx.execute(sql`set constraints all immediate`)
             await beforeSql()
+            timing?.mark('commit')
             return result
           } finally {
             this.budgets.delete(tx)
           }
         })
         .then((result) => {
+          timing?.mark('app')
           guardian.assertCurrent()
           return result
         })

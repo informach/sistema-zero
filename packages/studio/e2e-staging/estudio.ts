@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { type Browser, expect, type Frame, type Locator, type Page } from '@playwright/test'
 import {
+  bff,
   type Contas,
   codigoDeAcesso,
   controles,
@@ -10,6 +11,7 @@ import {
   entrarNoKids,
   lerContas,
   novaPessoa,
+  type Perfil,
   type Pessoa,
   RAIZ,
   registrar,
@@ -24,7 +26,11 @@ import {
  */
 
 export const WORKER = 'https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev'
-/** A release ativa no catálogo do Kids desde 29/12 (política `0b3c18bb`). */
+export const ATIVA = {
+  releaseId: '2026-12-31-multiplayer-pgzero-1',
+  manifestSha256: '3d9d41cc4794112f5a97b37e3efa940a61b984128d95489d4861e16ff9ed5c06',
+}
+/** A release anterior segue disponível para os projetos salvos. */
 export const ESCOLA = {
   releaseId: '2026-12-29-multiplayer-escola-1',
   manifestSha256: '083c08fe76cc89875617b73c1e8f5945f25b8f29af8169454c01eb90cdba782a',
@@ -75,22 +81,34 @@ export async function caso(item: string, evidencia: Json, corpo: () => Promise<v
 
 // ── Sessões.
 
-let acesso: { contas: Contas; familia: string; admin: string } | null = null
+function contasDaEquipe() {
+  const contas = lerContas()
+  if (!contas.staff)
+    throw new Error('Falta a conta staff de QA. Prepare o aceite com --multiplayer.')
+  return { ...contas, staff: contas.staff }
+}
+
+let acesso: { contas: ReturnType<typeof contasDaEquipe>; familia: string; staff: string } | null =
+  null
 // A rodada dura mais que os 15 minutos da sessão na borda. Renovar antes de
 // iniciar outro fluxo, inclusive a aprovação da família na prova de sala.
 let renovarEm = 0
 export async function entrar() {
   const agora = performance.now()
   if (acesso && agora < renovarEm) return acesso
-  const contas = acesso?.contas ?? lerContas()
+  const contas = acesso?.contas ?? contasDaEquipe()
   if (!acesso) {
-    for (const nome of [contas.adminPerfil.name, ...contas.criancas.map((c) => c.name)])
+    for (const nome of [
+      contas.staff.perfil.name,
+      contas.adminPerfil.name,
+      ...contas.criancas.map((c) => c.name),
+    ])
       nomesDosPerfis.push(nome)
   }
   acesso = {
     contas,
     familia: await entrarNaBorda(contas, contas.familia, 'familia'),
-    admin: await entrarNaBorda(contas, contas.admin, 'admin'),
+    staff: await entrarNaBorda(contas, contas.staff, 'staff'),
   }
   renovarEm = agora + 8 * 60_000
   return acesso
@@ -119,7 +137,7 @@ export function limpar(texto: string) {
 export async function codigoComNovaTentativa(
   contas: Contas,
   token: string,
-  perfil: Contas['adminPerfil'],
+  perfil: Perfil,
   quem: string,
 ) {
   try {
@@ -134,21 +152,31 @@ export async function codigoComNovaTentativa(
 
 /** O perfil Kids da equipe (a prévia da equipe na staging), entrando pelo código de acesso. */
 export async function equipeNoKids(browser: Browser, quem = 'equipe') {
-  const { contas, admin } = await entrar()
+  const { contas } = await entrar()
   const pessoa = await novaPessoa(browser, quem)
   await pessoa.contexto.grantPermissions(['clipboard-read', 'clipboard-write'], {
     origin: contas.kids,
   })
   vigiarRede(pessoa)
-  const entrarDeNovo = async () =>
-    entrarNoKids(
+  const entrarDeNovo = async () => {
+    const { staff } = await entrar()
+    await entrarNoKids(
       contas,
       pessoa,
-      await codigoComNovaTentativa(contas, admin, contas.adminPerfil, quem),
+      await codigoComNovaTentativa(contas, staff, contas.staff.perfil, quem),
     )
+    const opcoes = await bff(pessoa.page, '/api/studio/free-options')
+    if (opcoes.status !== 200 || opcoes.dados?.teamPreview !== true)
+      throw new Error('O Members não confirmou a prévia do perfil próprio de staff em staging.')
+  }
   relogar.set(pessoa.page, entrarDeNovo)
-  await entrarDeNovo()
-  return pessoa
+  try {
+    await entrarDeNovo()
+    return pessoa
+  } catch (erro) {
+    await pessoa.contexto.close()
+    throw erro
+  }
 }
 
 /** "Teste Convidada": a criança comum de outra família (faixa Inventor). */
@@ -355,6 +383,19 @@ export async function abrirEstudio(page: Page, kids: string) {
   await expect(novo).toBeVisible({ timeout: 90_000 })
   return ms(inicio)
 }
+/** A galeria Kids usa “Abrir Nome”. A anterior usa “Abrir: Nome”.
+ * Não confundir uma cópia ou outro projeto cujo título começa igual. */
+export function botaoDoProjeto(page: Page, nome: string) {
+  return page
+    .getByRole('button', { name: `Abrir ${nome}`, exact: true })
+    .or(page.getByRole('button', { name: `Abrir: ${nome}`, exact: true }))
+    .first()
+}
+
+export function janelaNovoProjeto(page: Page) {
+  return page.getByRole('dialog').filter({ has: page.locator('input[name="new-project-name"]') })
+}
+
 export const relogar = new WeakMap<Page, () => Promise<void>>()
 /** O nome do projeto aberto no editor desta página (para reabrir depois de recarregar). */
 export const projetoAberto = new WeakMap<Page, string>()
@@ -398,7 +439,7 @@ export async function criarProjetoPython(
   return passo(pessoa, `criar ${pedido.nome}`, async () => {
     const galeria = await abrirEstudio(page, kids)
     await page.getByRole('button', { name: 'Novo projeto' }).click()
-    const janela = page.getByRole('dialog')
+    const janela = janelaNovoProjeto(page)
     await expect(janela).toBeVisible()
     await janela.locator('input[name="new-project-name"]').fill(pedido.nome)
     const python = janela.getByRole('radio', { name: /^Python/ })
@@ -414,7 +455,7 @@ export async function criarProjetoPython(
       else jeito = 'blocos'
     } else if (await blocos.isVisible().catch(() => false)) await blocos.click()
     if (pedido.ponto) await janela.getByRole('button', { name: pedido.ponto }).click()
-    const opcoes = (await controles(page, '[role="dialog"]')).map(limpar)
+    const opcoes = (await controles(page, janela)).map(limpar)
     const criar = janela.getByRole('button', { name: 'Criar e abrir', exact: true })
     await expect(criar).toBeEnabled({ timeout: 30_000 })
     const inicio = performance.now()
@@ -482,7 +523,7 @@ export async function abrirExtensoes(page: Page) {
 
 /** O Worker de staging naquele instante: status, CORS e tempo de cada arquivo que o editor pede. */
 export async function sondarWorker(kids: string) {
-  const sha = ESCOLA.manifestSha256
+  const sha = ATIVA.manifestSha256
   const saida: Json = {}
   for (const [nome, caminho, origem] of [
     ['implantacao', `/v1/runtime-deployments/${sha}`, kids],
@@ -561,7 +602,7 @@ export async function blocosProntos(pessoa: Pessoa) {
       })
       await page.reload()
       const nome = projetoAberto.get(page)
-      const naGaleria = nome ? page.getByRole('button', { name: `Abrir: ${nome}` }).first() : null
+      const naGaleria = nome ? botaoDoProjeto(page, nome) : null
       await expect(naGaleria ? editorAberto(page).or(naGaleria) : editorAberto(page)).toBeVisible({
         timeout: 90_000,
       })
@@ -982,7 +1023,7 @@ export async function trazerEAbrir(pessoa: Pessoa, kids: string, projeto: Json, 
     // A galeria pode abrir o editor direto, perguntar na janela "O jogo chegou!" ou só guardar.
     const abrirNaJanela = page.getByRole('dialog').getByRole('button', { name: /^Abrir/ })
     const depois = page.getByRole('button', { name: 'Ver depois' })
-    const naGaleria = page.getByRole('button', { name: `Abrir: ${nome}` }).first()
+    const naGaleria = botaoDoProjeto(page, nome)
     const caminho: string[] = []
     let trazerAteResposta: number | null = null
     while (performance.now() - inicio < 150_000) {

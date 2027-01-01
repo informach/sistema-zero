@@ -6,6 +6,10 @@
 
 **O plano é só ferramenta** (decisão de 31/12/2026). Ele sai das aulas, fica na página do curso, abre quando a pessoa conclui a aula 10 e continua depois que o curso acaba. A pessoa responde às cinco perguntas na própria ferramenta, com o que já disse nas aulas 1, 2 e 3 preenchido. A atividade da aula 10 passa a ser “Antes de ir”. As telas estão na [proposta](../../../propostas/vilao-em-aliado-2026-12-30/README.md).
 
+**O plano se monta por dia e por uso da tela** (decisão de 01/01/2027). São as cinco perguntas da aula 10, na mesma ordem. Duas são sobre o filho e já vêm respondidas: do que ele gosta e o que vale a pena exercitar. Depois a pessoa escolhe o dia (com tempo, corrido ou o que não para) e responde às outras três: o que o filho vai fazer na tela (assistir, jogar, conversar, pesquisar ou criar), de que jeito dá pra participar e o que ela vai dizer. Cada uso mostra uma ideia pronta com o assunto do filho. O plano começa por um dia só, vira “A semana do Theo” e guarda o que o filho já fez em cada um dos cinco usos, sem nota e sem ordem de importância.
+
+As 425 ideias do curso são convites pra fazer junto e servem ao dia com tempo (`interesses.txt`). O dia corrido tem uma frase curta pra cada uma delas, com onde olhar e me conta depois (`pistas.txt`, de 01/01/2027). A pessoa escolhe a hora de ouvir e pode mudar o resto da frase. Em toda frase, o filho faz sozinho e na tela.
+
 O texto abaixo descreve **o que existe hoje**: um registro em cada aula e o plano dentro da aula 10. Os manifestos só mudam quando a ferramenta estiver programada. Até lá, não publicar esta edição, porque a fala já manda abrir o plano na página do curso.
 
 ## Decisões de implementação

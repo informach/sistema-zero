@@ -192,7 +192,12 @@ const interactiveDemo = (prompt = 'Como você organizaria o começo de uma cria�
 const originalFetch = globalThis.fetch
 type Call = { path: string; method: string; body: unknown; viewer: string | null }
 let calls: Call[] = []
-function install(respond: (call: Call) => Response) {
+let lookups: Call[] = []
+function install(
+  respond: (call: Call) => Response | Promise<Response>,
+  lookup: () => Response | Promise<Response> = () => Response.json({ demo: null }),
+) {
+  lookups = []
   calls = []
   globalThis.fetch = Object.assign(
     mock(async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -201,6 +206,10 @@ function install(respond: (call: Call) => Response) {
         method: init?.method ?? 'GET',
         body: typeof init?.body === 'string' ? JSON.parse(init.body) : null,
         viewer: new Headers(init?.headers).get('x-sz-viewer'),
+      }
+      if (call.method === 'GET' && call.path.includes('/demonstracoes?resume=')) {
+        lookups.push(call)
+        return lookup()
       }
       calls.push(call)
       return respond(call)
@@ -226,11 +235,82 @@ const props = {
 }
 
 describe('a tela de experimentar como adulto', () => {
+  test('reabre a variante existente com uma leitura, sem enviar comando', async () => {
+    install(
+      () => Response.error(),
+      () => Response.json({ demo: demo() }),
+    )
+    render(<DemoClient {...props} variantId={VARIANT} />)
+    expect(await screen.findByRole('heading', { name: 'Jogo de treino' })).toBeTruthy()
+    expect(lookups).toEqual([
+      {
+        path: `${base}/demonstracoes?resume=${REVISION}&variantId=${VARIANT}`,
+        method: 'GET',
+        body: null,
+        viewer: VIEWER,
+      },
+    ])
+    expect(calls).toHaveLength(0)
+  })
+
+  test('a primeira abertura aguarda a confirmação de ausência e só mostra o trabalho gravado', async () => {
+    const lookup = Promise.withResolvers<Response>()
+    const write = Promise.withResolvers<Response>()
+    install(
+      () => write.promise,
+      () => lookup.promise,
+    )
+    render(<DemoClient {...props} variantId={VARIANT} />)
+    await waitFor(() => expect(lookups).toHaveLength(1))
+    expect(calls).toHaveLength(0)
+    lookup.resolve(Response.json({ demo: null }))
+    await waitFor(() => expect(calls).toHaveLength(1))
+    expect(calls[0]?.method).toBe('POST')
+    expect(calls[0]?.body).toMatchObject({ revisionId: REVISION, variantId: VARIANT })
+    expect(screen.queryByRole('heading', { name: 'Jogo de treino' })).toBeNull()
+    write.resolve(Response.json(demo()))
+    expect(await screen.findByRole('heading', { name: 'Jogo de treino' })).toBeTruthy()
+    expect(calls).toHaveLength(1)
+  })
+
+  test('uma resposta de retomada incompleta não autoriza criar um trabalho', async () => {
+    install(
+      () => Response.error(),
+      () => Response.json({}),
+    )
+    render(<DemoClient {...props} />)
+    expect(await screen.findByRole('button', { name: 'Tentar novamente' })).toBeTruthy()
+    expect(calls).toHaveLength(0)
+  })
+
+  test('demo nula com um campo inesperado não autoriza a primeira gravação', async () => {
+    install(
+      () => Response.error(),
+      () => Response.json({ demo: null, error: 'indisponível' }),
+    )
+    render(<DemoClient {...props} />)
+    expect(await screen.findByRole('button', { name: 'Tentar novamente' })).toBeTruthy()
+    expect(calls).toHaveLength(0)
+  })
+
+  test('uma recusa na consulta não inicia uma gravação', async () => {
+    install(
+      () => Response.error(),
+      () =>
+        Response.json({ error: { code: 'FORBIDDEN', message: 'Sem acesso.' } }, { status: 403 }),
+    )
+    render(<DemoClient {...props} />)
+    expect(await screen.findByText('Sem acesso.')).toBeTruthy()
+    expect(lookups).toHaveLength(1)
+    expect(calls).toHaveLength(0)
+  })
+
   test('abre a demonstração, diz que nada conta para a criança e não tem concluir', async () => {
     install(() => Response.json(demo()))
     render(<DemoClient {...props} />)
     expect(await screen.findByRole('heading', { name: 'Jogo de treino' })).toBeTruthy()
     expect(screen.getByText(/Nada daqui conta como trabalho de Theo/)).toBeTruthy()
+    expect(lookups[0]?.path).toBe(`${base}/demonstracoes?resume=${REVISION}`)
     expect(calls[0]).toEqual({
       path: `${base}/demonstracoes`,
       method: 'POST',
@@ -292,6 +372,42 @@ describe('a tela de experimentar como adulto', () => {
     expect(await screen.findByText('Tente mais tarde.', {}, { timeout: 2500 })).toBeTruthy()
     expect(calls).toHaveLength(2)
     expect(screen.getByRole('button', { name: 'Tentar novamente' })).toBeTruthy()
+  })
+
+  test('o navegador não repete o pedido já recuperado pelo servidor', async () => {
+    install(() =>
+      Response.json(
+        { error: { code: 'ACTIVITY_DEMO_UNAVAILABLE', message: 'Tente mais tarde.' } },
+        { status: 503 },
+      ),
+    )
+    render(<DemoClient {...props} />)
+    expect(await screen.findByText('Tente mais tarde.')).toBeTruthy()
+    expect(calls).toHaveLength(1)
+    expect(screen.getByRole('button', { name: 'Tentar novamente' })).toBeTruthy()
+  })
+
+  test('fecha a consulta pendente ao sair da tela ou trocar de sessão', async () => {
+    for (const change of [false, true]) {
+      const signals: (AbortSignal | null | undefined)[] = []
+      globalThis.fetch = Object.assign(
+        mock(async (_: RequestInfo | URL, init?: RequestInit) => {
+          signals.push(init?.signal)
+          return new Promise<Response>((_, reject) =>
+            init?.signal?.addEventListener('abort', () => reject(new Error('cancelada')), {
+              once: true,
+            }),
+          )
+        }),
+        { preconnect: originalFetch.preconnect },
+      )
+      const page = render(<DemoClient {...props} />)
+      await waitFor(() => expect(signals).toHaveLength(1))
+      if (change) act(() => window.dispatchEvent(new Event('sz:session-changed')))
+      else page.unmount()
+      expect(signals[0]?.aborted).toBe(true)
+      if (change) page.unmount()
+    }
   })
 
   test('a troca de sessão cancela a repetição da abertura', async () => {

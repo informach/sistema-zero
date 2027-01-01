@@ -1,0 +1,601 @@
+# A frase do dia corrido, no Plano Telas Aliadas: 85 assuntos, cinco usos da tela em cada um.
+# Linha: uso|onde olhar|me conta depois|repare se|o que a tela permite|habilidade
+# Os dois últimos só aparecem quando mudam em relação à ideia do mesmo uso em interesses.txt.
+# A vírgula no fim de “onde olhar” é da frase inteira. No campo da ferramenta, ela não aparece.
+# {quando} é a hora que a pessoa escolhe na ferramenta: no jantar, no carro, antes de dormir, quando eu acabar, amanhã.
+# ~ antes da palavra diz que aquele “ele” não é o filho.
+
+@gato
+Assistir|Olha só as orelhas do bicho e adivinha se ~ele vai pular|e me conta {quando} se acertou|ele volta o vídeo pra conferir ou imita a orelha pra você.
+Jogar|Acha o bicho mais escondido desse jogo|e me dá uma pista {quando} pra eu achar também|a pista diz onde procurar, como “atrás da árvore”, sem entregar o lugar.
+Comunicar|Pergunta pra alguém da família qual bicho já aprontou mais em casa|e me conta {quando}|ele conta a história com começo e fim.|Ouvir a história de quem mora longe e perguntar o que faltou.
+Pesquisar|Será que gato só ronrona quando tá feliz? Descobre|e me conta {quando} quem explicou|ele sabe dizer quem escreveu o que leu.
+Criar|Inventa o que esse gato ia falar se falasse|e me mostra a tirinha {quando}|a fala muda o jeito de ver a foto.
+
+@dino
+Assistir|Procura na cena uma coisa que mostre o tamanho desse dinossauro|e me conta {quando} o que você usou pra comparar|ele usa uma árvore ou outro bicho como medida.|Parar a cena e voltar pra conferir o tamanho.
+Jogar|Escolhe um dinossauro desse jogo e guarda três pistas|pra eu tentar adivinhar {quando}|as pistas servem só pra aquele dinossauro.
+Comunicar|Manda um áudio pra vó descrevendo um dinossauro sem falar o nome|e me conta {quando} se ela acertou|ele sabe qual pista ajudou a vó.
+Pesquisar|Vê se a medida desse dinossauro é de altura ou de comprimento|e me mostra {quando} onde você achou|ele diz de onde até onde vai a medida.
+Criar|Tira uma foto em que o seu dinossauro de brinquedo pareça gigante|e me conta {quando} o truque que você usou|ele explica que chegou o brinquedo mais perto da câmera.
+
+@oceano
+Assistir|Acha um bicho que se esconde parecendo pedra ou areia|e me mostra {quando} onde ~ele tava|ele volta o vídeo e aponta o contorno do bicho.
+Jogar|Descobre onde fica o peixe mais difícil de achar nesse jogo|e me ensina o caminho {quando}|ele usa um coral ou uma pedra como referência.
+Comunicar|Pergunta pra tia qual bicho do mar ela ia querer ver de perto|e me conta {quando} por quê|ele traz o motivo da tia, e não só o nome do bicho.|Mandar a foto do bicho e receber a resposta de quem tá longe.|Escuta
+Pesquisar|Será que esse peixe mora perto da praia ou lá no fundo? Procura|e me conta {quando} como você soube|ele diz em que página viu e o que tava escrito.
+Criar|Desenha na tela um peixe tão bem escondido que eu demore pra achar,|e eu procuro {quando}|ele escolhe cores parecidas com as do fundo.
+
+@planta
+Assistir|Olha o que sai primeiro da semente, a raiz ou a folha,|e me conta {quando}|ele conta na ordem em que as partes apareceram.
+Jogar|Descobre do que essa planta precisa pra crescer no jogo|e me ensina {quando}|ele liga o que fez ao que aconteceu com a planta.
+Comunicar|Manda pra tia uma foto da planta e um áudio dizendo onde tá a folha nova|e me conta {quando} se ela achou|ele percebe se a explicação foi fácil de seguir.
+Pesquisar|Descobre se essa planta gosta mais de sol ou de sombra|e me mostra {quando} onde você achou|ele confere se a página fala da mesma planta.
+Criar|Tira uma foto dessa planta que mostre o tamanho dela hoje|e me explica {quando} como você fez|ele põe alguma coisa do lado pra servir de medida.
+
+@inseto
+Assistir|Escolhe uma formiga só e segue ela até o fim do vídeo|e me conta {quando} pra onde ela foi|ele conta o caminho e onde quase se perdeu.
+Jogar|Descobre qual bichinho desse jogo se esconde melhor|e me conta {quando} como você achou|ele fala do lugar ou da cor que ajudou.|Tocar em cada canto da cena e ver na hora quem tava escondido.
+Comunicar|Pergunta pra vó que bichinho aparecia na casa dela|e me conta {quando}|ele lembra dos detalhes que a vó contou.|Ouvir a vó de novo quando esquecer um detalhe.|Escuta
+Pesquisar|Conta as pernas de uma aranha e as de uma formiga|e me mostra {quando} onde você viu|ele usa essa conta pra separar aranha de inseto.
+Criar|Desenha na tela a casa desse bichinho por dentro|e me mostra {quando} por onde ~ele entra|ele explica pra que serve cada canto.
+
+@clima
+Assistir|Tenta adivinhar a hora da chuva só olhando as nuvens|e me conta {quando} o que avisou|ele fala da cor ou do tamanho da nuvem.
+Jogar|Escolhe o desenho mais estranho da previsão e dá um palpite do que quer dizer|e me conta {quando} se acertou|ele confere a descrição antes de dizer que acertou.
+Comunicar|Manda pra tia a previsão de amanhã com uma dica de roupa|e me conta {quando} o que ela respondeu|ele pensa no lugar e na hora em que a tia vai sair.
+Pesquisar|Compara a previsão de hoje com o que dá pra ver da janela|e me fala {quando} o que bateu|ele olha o horário da previsão antes de comparar.
+Criar|Inventa na tela um desenho pra um dia de muito vento,|e eu tento adivinhar o que é {quando}|o desenho não se confunde com o de chuva.
+
+@ambiente
+Assistir|No que será que essa garrafa vira depois da coleta? Descobre|e me conta {quando}|ele conta as etapas na ordem.
+Jogar|Descobre qual lixo engana a gente nesse jogo|e me ensina {quando} a lixeira certa|ele explica por que aquele material vai ali.
+Comunicar|Pergunta pra vó o que ela guardava em vez de jogar fora|e me conta {quando}|ele traz uma ideia que dá pra usar em casa.
+Pesquisar|Confere se a coleta do nosso bairro aceita essa embalagem|e me mostra {quando} onde tá escrito|ele procura na página da cidade de vocês.
+Criar|Faz na tela um aviso pra ninguém errar a caixa da reciclagem|e me mostra {quando}|o aviso funciona até pra quem não sabe ler.|Mandar o aviso pra casa toda e trocar a parte que confundiu.
+
+@trofeu
+Assistir|Olha o que aconteceu um pouquinho antes do ponto|e me conta {quando} o que decidiu a jogada|ele fala do que veio antes, e não só do ponto.
+Jogar|Tenta a mesma jogada pro outro lado|e me conta {quando} o que mudou|ele muda uma coisa só e sabe dizer qual foi.
+Comunicar|Narra esse lance num áudio pra quem não viu,|e eu escuto {quando}|dá pra imaginar o lance só ouvindo.
+Pesquisar|Confere na regra se esse ponto valia mesmo|e me mostra {quando} onde tá escrito|ele liga a regra ao que apareceu no vídeo.
+Criar|Desenha na tela essa jogada começando de outro jeito|e me explica {quando}|ele sabe dizer por que a saída nova podia dar certo.
+
+@bola
+Assistir|Olha pra onde corre quem deu o passe|e me conta {quando}|ele acompanha o jogador que ficou sem a bola.
+Jogar|No próximo ataque, olha em volta antes de chutar ou passar|e me conta {quando} o que você escolheu|ele fala de onde o companheiro tava.
+Comunicar|Manda um áudio pro vô contando o gol desde o começo|e me conta {quando} o que ~ele achou|ele começa pelo passe, e não pela bola na rede.
+Pesquisar|Vê dois resumos do mesmo jogo e acha o lance que só aparece em um|e me mostra {quando}|ele percebe que cada resumo escolhe o que mostrar.
+Criar|Inventa na tela uma jogada com uma seta pra cada jogador|e me explica {quando} quem corre pra onde|ele pensa também em quem tá sem a bola.
+
+@futsal
+Assistir|Descobre quem abriu espaço antes do gol|e me conta {quando}|ele aponta alguém que nem tocou na bola.
+Jogar|Descobre como sair quando dois vêm marcar você|e me ensina {quando}|ele solta a bola antes de ficar sem espaço.
+Comunicar|Explica num áudio como funciona a troca de jogador na quadra,|e eu te falo {quando} se entendi|ele conta na ordem quem sai e quem entra.
+Pesquisar|Procura como se cobra o lateral no futsal|e me mostra {quando} a regra|ele confere se a página é de futsal, e não de futebol.
+Criar|Desenha na tela um passe que engane o goleiro|e me mostra {quando} por onde a bola vai|ele pensa pra onde o goleiro ia olhar.|Apagar a seta e testar outro caminho pra bola.|Perceber outro ponto de vista
+
+@quadra
+Assistir|Olha onde cada um tá antes de a bola sair da mão|e me conta {quando} como dava pra adivinhar o passe|ele usa a posição dos jogadores pra explicar.
+Jogar|Descobre de que lugar da quadra você acerta mais|e me conta {quando}|ele testou mais de um lugar antes de responder.
+Comunicar|Me manda um áudio dando a sua decisão de juiz nesse lance,|e eu te falo {quando} se concordo|ele usa uma regra pra defender a decisão.
+Pesquisar|Quanto vale a cesta com o pé em cima da linha? Procura|e me mostra {quando} onde você achou|ele procura no regulamento do basquete.
+Criar|Inventa na tela um placar que dê pra entender sem nenhuma palavra,|e eu tento ler {quando}|os sinais dos dois times são fáceis de separar.
+
+@volei
+Assistir|Repara em quem pula sem bater na bola|e me explica {quando} por que pulou|ele percebe que o pulo era pra enganar o outro time.
+Jogar|Procura o buraco no outro time antes de sacar|e me conta {quando} se deu certo|ele olha a quadra antes de escolher.
+Comunicar|Explica num áudio como as jogadoras trocam de lugar,|e eu te falo {quando} onde me perdi|ele vai devagar e diz quem sai de onde.
+Pesquisar|Tocar no bloqueio conta como um dos três toques? Procura|e me mostra {quando} onde você achou|ele confere se a regra é de quadra ou de praia.
+Criar|Desenha na tela a quadra com setas mostrando a troca de lugar|e me explica {quando}|ele confere se duas setas não batem uma na outra.
+
+@luta
+Assistir|Descobre o que valeu o ponto nessa luta|e me conta {quando}|ele volta pra hora em que o placar mudou.
+Jogar|Experimenta esperar o outro se mexer primeiro|e me conta {quando} o que mudou|ele segura a vontade de avançar logo.
+Comunicar|Manda um áudio pro vô explicando um gesto do árbitro|e me conta {quando} se ~ele entendeu|ele usa palavras que quem nunca viu luta conhece.
+Pesquisar|Confere se a regra do ponto é igual pra criança e pra adulto|e me mostra {quando} onde tá escrito|ele procura a categoria certa.
+Criar|Faz na tela um cartaz com um sinal do árbitro, sem escrever nada,|e eu tento adivinhar {quando}|dá pra entender o sinal só pelo desenho.
+
+@natacao
+Assistir|Olha quem sai melhor da parede depois da virada|e me conta {quando} o que foi diferente|ele fala do empurrão ou do tempo embaixo da água.
+Jogar|Aproxima uma foto até sobrar só o braço do nadador,|que eu tento adivinhar o nado {quando}|ele escolhe um pedaço que dá uma pista justa.
+Comunicar|Narra essa prova num áudio pro tio|e me conta {quando} pra quem ~ele torceu|ele diz quem tava na frente em cada parte.
+Pesquisar|Procura por quanto tempo o primeiro ganhou do segundo|e me mostra {quando} o resultado|ele lê os números depois da vírgula.
+Criar|Desenha na tela a piscina vista de cima com cada nadador no lugar|e me explica {quando} quem ia ganhar|ele compara a distância que falta pra cada um.
+
+@skate
+Assistir|Olha o que se mexe primeiro na manobra, a roda ou o corpo,|e me mostra {quando}|ele passa devagar até achar o comecinho do movimento.
+Jogar|Testa dois caminhos nessa pista|e me conta {quando} qual ficou melhor|ele dá um motivo, e não só o nome da pista.
+Comunicar|Explica num áudio a hora certa de virar nessa pista,|e eu te falo {quando} se consegui imaginar|ele usa um ponto da pista pra avisar da curva.|Ouvir o próprio áudio olhando a pista e gravar de novo.
+Pesquisar|Acha dois vídeos da mesma manobra|e me mostra {quando} o que os dois fazem igual|ele separa o movimento do estilo de cada pessoa.
+Criar|Faz o skate de dedo andar sozinho em cinco fotos|e me mostra {quando}|ele empurra só um pouquinho entre uma foto e outra.
+
+@patins
+Assistir|Olha os pés na hora em que a pessoa começa a ir de costas|e me explica {quando} como ela fez|ele diz qual pé virou primeiro.
+Jogar|Descobre por onde passar sem bater no cone|e me ensina {quando}|ele conta o que mudou depois de bater.
+Comunicar|Descreve essa volta num áudio pra um amigo|e me conta {quando} se ~ele conseguiu imaginar|ele diz pra que lado foi cada virada.
+Pesquisar|Descobre qual tipo de patins é melhor pra quem tá começando|e me conta {quando} por quê|ele compara onde ficam as rodas.
+Criar|Risca o caminho da volta em cima de uma foto da pista|e me mostra {quando} onde começa|o risco termina onde a volta acabou.
+
+@bicicleta
+Assistir|Olha o que se mexe quando o ciclista troca a marcha|e me explica {quando}|ele fala da corrente mudando de lugar.
+Jogar|Compara a subida curta com a comprida nesse jogo|e me conta {quando} qual é melhor|ele pensa na inclinação, e não só no tamanho.
+Comunicar|Pergunta pra alguém da família como foi aprender a andar de bicicleta|e me conta {quando}|ele conta a história na ordem em que aconteceu.|Gravar a história de quem tá longe e ouvir outra vez.|Escuta
+Pesquisar|Por que será que algumas bicicletas têm pneu bem largo? Descobre|e me conta {quando}|ele liga o pneu ao tipo de chão.
+Criar|Inventa um lugar pra garrafa de água nessa bicicleta|e me mostra {quando} se não atrapalha o pedal|ele muda de lugar quando percebe que atrapalha.
+
+@trilha
+Assistir|Escolhe um ponto do caminho que ajudaria a voltar|e me conta {quando} por que escolheu esse|ele escolhe uma coisa que não sai do lugar.
+Jogar|Decide o que deixar pra trás quando a mochila encher|e me conta {quando} por quê|ele pensa no que ainda vai precisar.
+Comunicar|Pergunta pro vô qual foi o passeio mais aventureiro da vida ~dele|e me conta {quando}|ele lembra do lugar e do que aconteceu lá.|Ver no mapa o lugar do passeio enquanto ouve a história.|Escuta
+Pesquisar|Confere se essa trilha fecha quando chove|e me mostra {quando} onde tá o aviso|ele olha se o aviso é recente.
+Criar|Desenha na tela um mapa com dois caminhos pro mesmo tesouro,|e eu escolho um {quando}|os dois caminhos chegam mesmo lá.
+
+@danca
+Assistir|Olha qual pé começa a virada|e me mostra {quando}|ele volta só o pedacinho da troca de pé.
+Jogar|Descobre qual sequência se repete nessa dança|e me ensina {quando}|ele já sabe o passo seguinte antes de o jogo mostrar.
+Comunicar|Me grava um áudio explicando o primeiro passo,|e eu tento fazer {quando}|ele explica um movimento de cada vez.
+Pesquisar|Descobre em que lugar essa dança nasceu|e me conta {quando} quem explicou|ele procura mais de uma pessoa contando.
+Criar|Inventa quatro passos e tira uma foto de cada um,|e eu tento dançar {quando}|as fotos seguem uma ordem que dá pra repetir.
+
+@escalada
+Assistir|Para antes de cada movimento e adivinha pra onde vai a mão|e me conta {quando} quantas você acertou|ele olha a distância entre as peças.
+Jogar|Pensa em dois apoios antes de mexer o personagem|e me conta {quando} se ajudou|ele troca o primeiro apoio pra alcançar o segundo.
+Comunicar|Descreve num áudio um caminho nessa parede usando só as cores,|e eu sigo com o dedo {quando}|ele diz qual das peças da mesma cor é a certa.
+Pesquisar|Descobre o que quer dizer cada cor da parede de escalada|e me ensina {quando}|ele confere no site do próprio lugar.
+Criar|Desenha na tela uma parede de escalada pra um lagarto|e me explica {quando} por onde ~ele sobe|ele pensa no tamanho do bicho pra separar as peças.
+
+@corrida
+Assistir|Acha o momento em que trocou quem tava na frente|e me conta {quando}|ele aponta o lugar da pista.|Voltar a prova até a hora da ultrapassagem.
+Jogar|Guarda um pouco de energia pro final|e me conta {quando} se valeu a pena|ele espera a hora certa de acelerar.
+Comunicar|Narra a chegada num áudio como se fosse no rádio,|e eu escuto {quando}|ele conta o que decidiu a corrida.
+Pesquisar|Por que será que cada um larga de um lugar diferente? Descobre|e me explica {quando}|ele fala do tamanho das curvas.
+Criar|Filma uma corrida de brinquedos com o celular parado na chegada|e me mostra {quando} quem ganhou|ele para o vídeo na hora em que o primeiro cruza a linha.
+
+@musica
+Assistir|Escuta o que acontece logo antes do refrão|e me conta {quando}|ele percebe uma pausa ou um som que avisa.
+Jogar|Vê quantos sons seguidos você consegue guardar|e me conta {quando} o seu truque pra lembrar|ele tem um jeito só dele, como cantar baixinho.
+Comunicar|Escolhe alguém da família e manda uma música que lembra essa pessoa|e me conta {quando} o que ela respondeu|ele explica pra pessoa por que lembrou.
+Pesquisar|Descobre qual versão dessa música foi gravada primeiro|e me mostra {quando} onde você viu|ele procura a data da gravação, e não a do vídeo.
+Criar|Monta uma lista de cinco músicas pro carro|e me conta {quando} por que cada uma entrou|ele muda a ordem das músicas até gostar.
+
+@instrumento
+Assistir|Escuta qual instrumento entra primeiro nessa música|e me conta {quando}|ele liga o som ao gesto de quem toca.
+Jogar|Descobre qual som desse jogo engana mais|e me conta {quando} com qual você confundiu|ele compara dois sons parecidos.
+Comunicar|Imita um instrumento com a boca num áudio pra tia|e me conta {quando} se ela adivinhou|ele escolhe um som que só aquele instrumento faz.||Comunicação
+Pesquisar|Descobre o que treme dentro desse instrumento pra sair o som|e me explica {quando}|ele aponta a peça certa.
+Criar|Grava três sons de coisas da casa e monta uma batida|e me mostra {quando}|ele escolhe qual som marca o começo.
+
+@canto
+Assistir|Escuta a hora em que entra a segunda voz|e me conta {quando}|ele percebe a diferença entre as duas vozes.
+Jogar|Grava o mesmo som bem grosso e bem fininho|e me mostra {quando} até onde você chegou|ele ouve de novo e compara as tentativas.
+Comunicar|Manda um áudio com voz de gigante pra alguém da família|e me conta {quando} se a pessoa reconheceu você|ele muda a voz pensando em quem vai ouvir.|Ouvir a própria voz antes de mandar e gravar outra vez.
+Pesquisar|Descobre como a voz aparece desenhada na tela|e me mostra {quando} a parte mais forte|ele liga o desenho ao volume do som.
+Criar|Grava dois personagens conversando, os dois com a sua voz,|e eu escuto {quando}|dá pra saber quem tá falando sem ninguém avisar.
+
+@palco
+Assistir|Vê a cena sem som e adivinha o que o personagem tá sentindo|e me conta {quando} o que entregou|ele fala do rosto ou do corpo do personagem.
+Jogar|Para o vídeo na cara mais estranha e inventa o que aconteceu antes|e me conta {quando}|ele confere no vídeo e aceita que dava pra pensar outra coisa.
+Comunicar|Faz o seu boneco mandar um recado pra vó|e me conta {quando} o que ela respondeu|a voz combina com o jeito do boneco.
+Pesquisar|Como será que a sombra fica gigante no teatro de sombras? Descobre|e me ensina {quando}|ele fala da distância entre a luz e o boneco.
+Criar|Grava a mesma frase bem brava e depois bem engraçada,|e eu escuto {quando}|só a voz muda, e a frase continua igual.
+
+@som
+Assistir|Fica de olho na pergunta que fez o convidado contar mais coisa|e me fala {quando}|ele lembra da pergunta, e não só da resposta.
+Jogar|Fecha os olhos e descobre onde a história tá acontecendo|e me conta {quando} que barulho ajudou|ele junta mais de um som pra dar o palpite.
+Comunicar|Grava uma entrevista de três perguntas com alguém da família,|e eu escuto {quando}|uma das perguntas nasce da resposta anterior.
+Pesquisar|Procura quem fez a descoberta que contaram nesse episódio|e me conta {quando}|ele separa quem contou de quem descobriu.
+Criar|Inventa um som pra abrir o seu programa|e me mostra {quando}|o som combina com o assunto.
+
+@audiolivro
+Assistir|Presta atenção no que mostra se é dia ou noite nessa história|e me conta {quando}|ele lembra de um som ou de uma frase.
+Jogar|Vê se você reconhece cada personagem só pela voz|e me conta {quando} qual foi o mais fácil|ele explica o que aquela voz tem de diferente.
+Comunicar|Me conta num áudio só o começo da história,|e eu te falo {quando} se deu vontade de ouvir|ele escolhe o que contar e o que guardar.
+Pesquisar|Procura quem faz a voz do seu personagem preferido|e me mostra {quando} onde tá escrito|ele confere nos créditos.
+Criar|Grava um barulho que falta nessa história|e me conta {quando} em que parte ~ele entra|o barulho ajuda a imaginar o lugar.
+
+@magica
+Assistir|Na hora do truque, olha pra outra mão do mágico|e me conta {quando} o que você viu|ele acha um movimento que tinha passado batido.
+Jogar|Procura as diferenças começando pelos cantos da imagem|e me conta {quando} se ficou mais fácil|ele olha uma parte de cada vez.
+Comunicar|Faz um truque pra um primo numa chamada de vídeo|e me conta {quando} em que hora ~ele se espantou|ele repara na reação de quem assiste.
+Pesquisar|Descobre por que essa ilusão engana o olho|e me mostra {quando}|ele tapa uma parte da figura pra conferir.
+Criar|Faz um brinquedo sumir usando só duas fotos|e me mostra {quando}|ele deixa o celular parado no mesmo lugar.
+
+@arte
+Assistir|Descobre em que hora esse desenho começa a parecer de verdade|e me conta {quando} o que a pessoa fez|ele fala da sombra ou da luz.
+Jogar|Monta um bicho usando só três formas|e me mostra {quando}|ele gira e repete as formas até encaixar.
+Comunicar|Me grava um áudio contando a parte mais difícil do seu desenho,|e eu quero ver {quando}|ele explica como resolveu, passo por passo.
+Pesquisar|Descobre um jeito de fazer sombra sem usar preto|e me mostra {quando}|ele testa no desenho antes de te mostrar.
+Criar|Faz uma cópia do seu desenho e muda só a luz|e me mostra {quando} de qual você gostou mais|ele diz o que a luz mudou.
+
+@pintura
+Assistir|Olha quais cores a pessoa misturou pra chegar nessa|e me conta {quando}|ele volta pra hora em que a cor muda.
+Jogar|Acha numa foto a cor mais parecida com a da sua roupa|e me mostra {quando}|ele compara dois tons parecidos antes de escolher.
+Comunicar|Manda a sua pintura pra alguém da família e pergunta que horas são nela|e me conta {quando} a resposta|ele descobre se a cor do céu passou a ideia.
+Pesquisar|Descobre que efeito faz o pincel quase seco|e me mostra {quando}|ele aponta a diferença entre as marcas.
+Criar|Pinta na tela a mesma praia num dia de sol e num dia de chuva|e me explica {quando} o que você mudou|ele fala das cores que escolheu.
+
+@artesanato
+Assistir|Para na hora em que a fita vira um laço|e me mostra {quando} por onde passou a ponta|ele volta um passo quando não entende.
+Jogar|Descobre qual cor vem depois antes de tocar na tela|e me conta {quando} como você sabia|ele fala do que se repete.
+Comunicar|Manda pra vó a foto de uma coisa que você montou e pergunta como ela faria|e me conta {quando}|ele aproveita alguma dica da vó.|Mandar a foto e ouvir a ideia de quem tá longe.|Escuta
+Pesquisar|Procura um enfeite que dê pra fazer só com o que tem aqui em casa|e me mostra {quando}|ele confere a lista de materiais antes de escolher.
+Criar|Inventa uma sequência de cores pra uma pulseira|e me mostra {quando}|ele testa na tela antes de montar.
+
+@dobradura
+Assistir|Para o vídeo na dobra que muda a forma do papel|e me mostra {quando}|ele sabe dizer qual dobra foi.
+Jogar|Tira três fotos de uma dobradura e mistura a ordem,|que eu tento arrumar {quando}|ele sabe por que uma dobra vem antes da outra.
+Comunicar|Grava as suas mãos fazendo uma dobra,|e eu tento repetir {quando}|dá pra ver no vídeo onde o papel dobra.
+Pesquisar|Descobre qual avião de papel voa mais longe|e me conta {quando} o que a dobra tem de diferente|ele compara os dois modelos.
+Criar|Faz um passo a passo da sua dobradura só com fotos,|e eu sigo {quando}|nenhuma dobra ficou de fora.
+
+@foto
+Assistir|Escolhe uma foto sua e repara no que ficou de fora dela|e me conta {quando}|ele percebe que o lugar da câmera muda o que aparece.
+Jogar|Tira uma foto bem de pertinho de alguma coisa da casa,|que eu tento adivinhar {quando}|ele escolhe um detalhe que dá uma pista justa.
+Comunicar|Me explica num áudio como tirar uma foto igual à sua,|e eu tento {quando}|ele diz a distância e a altura da câmera.
+Pesquisar|Acha duas fotos do mesmo lugar, uma de dia e outra de noite,|e me mostra {quando} o que não mudou|ele usa um prédio ou uma árvore pra ter certeza.
+Criar|Faz três fotos da mesma coisa sem tirar ela do lugar|e me mostra {quando} a sua preferida|ele muda o ângulo, e não a coisa.
+
+@moda
+Assistir|Repara no que muda na roupa do personagem durante a história|e me conta {quando} o que isso quer dizer|ele liga a roupa ao lugar ou ao que aconteceu.
+Jogar|Monta dois looks usando a mesma peça|e me mostra {quando} pra onde você iria com cada um|ele muda o resto pensando na ocasião.
+Comunicar|Pergunta pra vó o que tava na moda quando ela tinha a sua idade|e me conta {quando}|ele compara com o que se usa hoje.|Mandar uma foto antiga pra vó e ouvir o que ela lembra.|Escuta
+Pesquisar|Procura uma foto de como era esse tênis quando ~ele surgiu|e me mostra {quando} o que mudou|ele acha também uma coisa que continua igual.
+Criar|Escolhe só três cores pra vestir um personagem|e me mostra {quando}|ele explica a sensação que quis passar.
+
+@modelar
+Assistir|Antes de a peça girar, adivinha como é o lado escondido|e me conta {quando} se acertou|ele imagina a forma inteira.
+Jogar|Pensa pra que lado virar a peça antes de encostar nela|e me conta {quando} se ajudou|ele gira na cabeça primeiro.
+Comunicar|Descreve a sua peça num áudio, sem mandar a foto,|e eu tento desenhar {quando}|ele fala do tamanho e do lado de cada parte.
+Pesquisar|Acha a mesma peça vista de frente e vista de cima|e me mostra {quando} o que só aparece de cima|ele percebe que cada vista esconde uma parte.
+Criar|Monta um bicho só com bolas e cilindros|e me mostra {quando}|ele separa o bicho em formas simples.
+
+@jogar
+Assistir|Repara em que hora a pessoa mudou de plano nessa partida|e me conta {quando} por quê|ele aponta o que apareceu na tela antes da mudança.
+Jogar|Descobre onde você sempre perde nessa fase|e me conta {quando} o que vai tentar de outro jeito|ele muda alguma coisa, em vez de repetir igual.
+Comunicar|Combina com a turma quem faz o quê antes de começar|e me conta {quando} se funcionou|ele fala do que cada um fez.
+Pesquisar|Vê se essa dica ainda vale na versão que você joga|e me mostra {quando} como conferiu|ele olha a data ou a versão do vídeo.
+Criar|Muda uma regra dessa fase|e me conta {quando} o que aconteceu com o jogo|ele testa antes de decidir se ficou melhor.
+
+@blocos
+Assistir|Descobre o que construíram primeiro nesse lugar|e me explica {quando}|ele acha uma parte que segura as outras.
+Jogar|Tenta chegar do outro lado usando só o que você já tem|e me conta {quando} como fez|ele vê o que tem antes de começar.
+Comunicar|Mostra a sua construção pra alguém da família numa chamada|e me conta {quando} o que a pessoa perguntou|ele escolhe por onde começar a visita.|Levar quem tá longe pra dentro do mundo que ele construiu.
+Pesquisar|Descobre que tipo de ponte deixa um barco passar embaixo|e me mostra {quando}|ele pensa na altura, e não só no comprimento.
+Criar|Faz uma passagem secreta na sua construção,|que eu tento achar {quando}|ele deixa uma pista que dá pra perceber.
+
+@robo
+Assistir|Para o vídeo e adivinha o próximo movimento do robô|e me conta {quando} qual você errou|ele volta pra ver o que deixou passar.
+Jogar|Troca a ordem de dois comandos|e me conta {quando} onde o robô foi parar|ele sabe explicar por que o caminho mudou.
+Comunicar|Grava os comandos pra eu ir da sala até a cozinha,|que eu faço igual a um robô {quando}|ele diz quantos passos e pra que lado virar.
+Pesquisar|Descobre por que esse robô errou|e me conta {quando} qual explicação combina|ele descarta a que não bate com o que aconteceu.
+Criar|Faz o personagem virar quando encostar na parede|e me mostra {quando}|ele testa, muda um comando e testa de novo.
+
+@programar
+Assistir|Olha o que faz o personagem começar a andar|e me explica {quando}|ele fala do comando que veio antes.
+Jogar|Troca dois blocos de lugar e vê se ainda dá certo|e me conta {quando} o que mudou|ele dá um palpite antes de testar.
+Comunicar|Me explica num áudio como usar o seu programa,|e eu testo sem ajuda {quando}|ele lembra de dizer o que apertar primeiro.
+Pesquisar|Procura um jeito de repetir um comando sem copiar tudo|e me mostra {quando}|ele muda o número de vezes pra ver o que acontece.
+Criar|Faz o personagem parar na borda da tela|e me mostra {quando} como conseguiu|ele testa nos dois cantos.
+
+@cartas
+Assistir|Para antes da jogada decisiva e escolhe a sua carta|e me conta {quando} se a pessoa jogou igual|ele pensa no que o outro ia responder.
+Jogar|Muda uma regra nas opções e joga de novo|e me conta {quando} quem se deu melhor|ele percebe que precisa jogar de outro jeito.
+Comunicar|Me explica num áudio a carta mais forte desse jogo,|e eu te faço uma pergunta {quando}|ele dá um exemplo de quando usar.
+Pesquisar|Descobre se essa regra é do jogo ou se a gente que inventou|e me mostra {quando} onde tá escrito|ele separa a regra do manual do combinado da casa.
+Criar|Cria uma carta que vire o jogo do avesso|e me mostra {quando} o que ela faz|a carta também tem um limite.
+
+@tabuleiro
+Assistir|Por que será que a pessoa deixou aquela casa livre? Pensa aí|e me explica {quando}|ele pensa duas jogadas pra frente.
+Jogar|Antes de mexer a peça, imagina o que o outro vai responder|e me conta {quando} se acertou|ele muda a jogada quando vê o perigo.
+Comunicar|Pergunta pro vô que jogo de tabuleiro ~ele mais gostava|e me conta {quando} como se ganhava|ele consegue explicar a regra que ouviu.|Achar uma foto do jogo e mandar pro vô contar a história.|Escuta
+Pesquisar|Será que essa peça pode andar pra trás? Confere|e me mostra {quando} a regra|ele acha a exceção.
+Criar|Desenha na tela uma trilha com um atalho|e me explica {quando} como funciona|ele confere se o atalho não acaba com o jogo cedo demais.
+
+@logica
+Assistir|Para antes da resposta e vê qual pista ninguém usou ainda|e me conta {quando}|ele volta pra uma pista do começo.
+Jogar|Acha uma resposta que com certeza tá errada|e me explica {quando} por quê|ele usa uma pista pra descartar.
+Comunicar|Manda um enigma pra alguém da família com uma pista só|e me conta {quando} se a pessoa conseguiu|ele espera antes de dar outra pista.
+Pesquisar|Acha dois jeitos de resolver esse desafio|e me mostra {quando} onde um fica diferente do outro|ele segue os dois até o ponto em que se separam.
+Criar|Monta uma sequência de figuras e esconde uma,|que eu tento descobrir {quando}|só uma resposta serve.
+
+@quadrinhos
+Assistir|Acha nesse episódio uma coisa que você não viu da primeira vez|e me conta {quando}|ele volta a uma cena do começo.
+Jogar|Tira uma foto só do pé ou da sombra de um personagem,|que eu tento adivinhar {quando}|ele escolhe um pedaço que só aquele personagem tem.
+Comunicar|Conta pro vô quem é quem nesse desenho|e me fala {quando} o que ~ele quis saber|ele explica do jeito de quem nunca viu.
+Pesquisar|Procura como era esse personagem no primeiro desenho|e me mostra {quando} o que mudou|ele acha também o que continua igual.
+Criar|Desenha na tela o que acontece depois do fim|e me conta {quando}|a continuação combina com o que o personagem faria.
+
+@filme
+Assistir|Repara no que acontece lá no fundo enquanto alguém fala|e me conta {quando}|ele percebe um detalhe que o filme não explica.
+Jogar|Para no meio do filme e aposta como acaba|e me conta {quando} que pista você usou|ele muda de ideia quando aparece outra pista.
+Comunicar|Indica esse filme pra alguém da família sem contar o final|e me conta {quando} se a pessoa ficou com vontade de ver|ele escolhe o que contar pensando em quem vai ouvir.
+Pesquisar|Separa o que é verdade do que inventaram nesse filme|e me mostra {quando} onde você achou|ele compara a cena com um registro da época.
+Criar|Faz uma capa nova com uma pista do final escondida,|e eu procuro {quando}|a pista só faz sentido pra quem já viu o filme.
+
+@serie
+Assistir|Fica de olho numa coisa que já apareceu em outro episódio|e me conta {quando} onde foi|ele liga as duas cenas.
+Jogar|Tapa o título e tenta adivinhar o episódio pela imagem|e me conta {quando} quantos você acertou|ele usa o cenário como pista.
+Comunicar|Me conta num áudio o que eu perdi no último episódio,|e eu te pergunto uma coisa {quando}|ele separa o principal do detalhe.
+Pesquisar|Vê entre quais episódios entra esse especial|e me mostra {quando} onde você viu|ele usa a data de estreia.
+Criar|Inventa uma abertura de cinco segundos pra essa série|e me mostra {quando}|a imagem já conta do que é a história.
+
+@anime
+Assistir|Descobre o que o personagem sente numa cena sem fala nenhuma|e me conta {quando} como você soube|ele fala do olhar ou do jeito do corpo.
+Jogar|Deixa dois personagens parecidos em preto e branco,|e eu tento descobrir quem é quem {quando}|ele sabe o que separa os dois sem a cor.
+Comunicar|Me explica num áudio como esses dois ficaram amigos,|e eu te falo {quando} o que achei|ele escolhe uma cena como exemplo.
+Pesquisar|Será que esse lugar existe de verdade? Procura|e me mostra {quando} uma foto|ele sabe dizer se é só parecido ou se é o mesmo.
+Criar|Desenha na tela uma cara de surpresa sem escrever nada,|e eu tento adivinhar o que aconteceu {quando}|ele muda os olhos e a boca até dar pra entender.
+
+@humor
+Assistir|Procura no começo o que já avisava da piada|e me conta {quando}|ele liga um detalhe do começo ao fim.
+Jogar|Para antes do final e inventa outro mais engraçado|e me conta {quando}|o final dele combina com o começo.
+Comunicar|Manda pra vó uma coisa engraçada que ela também vá entender|e me conta {quando} se ela riu|ele pensa no que a vó conhece.
+Pesquisar|Será que esse vídeo aconteceu mesmo ou foi montado? Confere|e me mostra {quando} como você soube|ele procura o vídeo inteiro.
+Criar|Tira foto de uma coisa boba aqui da casa e inventa uma legenda|e me mostra {quando}|a graça não é em cima de ninguém.
+
+@criador
+Assistir|Repara se a pessoa mostra a coisa funcionando ou só fala que é boa|e me conta {quando}|ele separa o que viu do que ouviu.
+Jogar|Procura um sinal de propaganda nesse vídeo|e me mostra {quando} onde tava|ele acha um aviso ou uma pista que dá pra conferir.
+Comunicar|Me conta num áudio o que você aprendeu nesse canal,|e eu te falo {quando} se já sabia|ele dá um exemplo, em vez de só dizer que é legal.
+Pesquisar|Procura de onde essa pessoa tirou o que falou|e me mostra {quando}|ele vai atrás de quem disse primeiro.
+Criar|Grava só pra mim um minuto ensinando uma coisa que você sabe,|e eu assisto {quando}|ele escolhe o que mostrar primeiro.
+
+@edicao
+Assistir|Descobre o que aparece logo antes do corte|e me explica {quando} como fizeram o truque|ele para no último quadro antes da troca.
+Jogar|Tenta adivinhar a hora em que a câmera vai mudar|e me conta {quando} o que avisava|ele usa o movimento da cena como pista.
+Comunicar|Manda duas versões do seu vídeo pra alguém da família escolher|e me conta {quando} o que a pessoa falou|ele ouve o motivo, mesmo quando discorda.
+Pesquisar|Acha um passo que um tutorial mostra e o outro pula|e me mostra {quando}|ele confere se dá certo sem aquele passo.
+Criar|Faz um brinquedo andar pra trás usando só fotos|e me mostra {quando}|ele percebe que a ordem das fotos muda a história.
+
+@conto
+Assistir|Acha a pista que já contava o segredo dessa história|e me fala {quando}|ele lembra de uma frase ou de um gesto do começo.
+Jogar|Monta uma história em três fotos com os seus brinquedos,|que eu tento contar {quando}|dá pra entender o começo e o fim só olhando.
+Comunicar|Pede pra vó contar uma história que ela ouvia na infância|e me conta {quando}|ele reconta na ordem certa.|Ouvir a história da vó quantas vezes quiser.|Escuta
+Pesquisar|Acha outro final pra essa mesma história|e me conta {quando} onde ela muda|ele encontra o ponto em que as duas se separam.
+Criar|Grava outro jeito de a personagem escapar,|e eu escuto {quando}|a saída usa uma coisa que já tava na história.
+
+@livro
+Assistir|Vê o que essa pessoa esqueceu de contar sobre o livro|e me fala {quando}|ele escolhe uma parte que faz diferença.
+Jogar|Tira uma foto de um pedacinho da capa,|que eu tento descobrir o livro {quando}|o pedaço tem a ver com a história.
+Comunicar|Indica um livro num áudio pra alguém da família|e me conta {quando} por que escolheu esse pra pessoa|ele pensa no gosto de quem vai ler.
+Pesquisar|Acha uma opinião sobre esse livro bem diferente da sua|e me mostra {quando}|ele sabe dizer em que ponto discorda.
+Criar|Grava uma cena contada por outro personagem,|e eu escuto {quando}|ele só conta o que esse personagem viu.
+
+@escrita
+Assistir|Descobre por que a autora trocou essa palavra|e me conta {quando}|ele percebe o que muda na frase.
+Jogar|Resume uma história em cinco palavras,|que eu tento adivinhar qual é {quando}|as cinco palavras bastam pra reconhecer a história.
+Comunicar|Me manda o pedaço do seu texto em que você quer ajuda,|e eu te respondo {quando}|ele sabe dizer o que quer melhorar.
+Pesquisar|Descobre se essa palavra tem outro sentido|e me conta {quando} qual serve na frase|ele testa o sentido dentro da frase.
+Criar|Inventa dois títulos pro seu texto,|e eu escolho um {quando}|nenhum dos dois entrega o final.
+
+@manga
+Assistir|Descobre por onde a gente começa a ler essa página|e me ensina {quando}|ele mostra o caminho do olho entre os quadros.
+Jogar|Escolhe um personagem e me deixa três pistas numa mensagem,|que eu tento adivinhar {quando}|as pistas separam esse personagem dos outros.
+Comunicar|Me conta num áudio o que separa esses dois personagens parecidos,|e eu testo {quando} se aprendi|ele escolhe o detalhe mais fácil de ver.
+Pesquisar|Descobre por qual volume eu teria que começar|e me mostra {quando} por quê|ele separa a ordem em que saiu da ordem da história.
+Criar|Desenha na tela um personagem com um poder e um ponto fraco|e me mostra {quando}|o ponto fraco muda a história.
+
+@hq
+Assistir|Aponta o quadrinho em que tá a graça|e me mostra {quando}|ele aponta o detalhe que muda tudo.
+Jogar|Tapa um balão e inventa outra fala|e me conta {quando} qual ficou melhor|a fala combina com a cara do personagem.
+Comunicar|Manda uma tirinha pra alguém da família e pergunta o que a pessoa entendeu|e me conta {quando}|ele percebe se a pessoa leu fora de ordem.
+Pesquisar|Junta três jeitos de desenhar um barulho|e me mostra {quando} o mais forte|ele fala do tamanho e da forma da letra.
+Criar|Mostra em dois quadrinhos que o tempo passou, sem escrever nada,|e eu tento entender {quando}|ele muda a luz, a roupa ou a planta da cena.
+
+@fantasia
+Assistir|Para na hora em que o poder falha e pensa no que você faria|e me conta {quando}|ele compara a ideia dele com a do personagem.
+Jogar|Tenta passar sem usar o seu poder preferido|e me conta {quando} como conseguiu|ele testa um caminho que nunca tinha usado.
+Comunicar|Descreve o seu herói num áudio,|que eu tento desenhar {quando}|ele conta o que só aquele herói tem.
+Pesquisar|Procura um bicho de verdade que tenha um poder parecido|e me mostra {quando}|ele separa o que o bicho faz do que é inventado.
+Criar|Grava o começo de uma aventura e para na hora do perigo,|que eu continuo {quando}|ele deixa uma coisa na história que pode ajudar.
+
+@boneca
+Assistir|Escolhe uma ideia desse vídeo pra usar na sua casinha|e me mostra {quando}|ele muda alguma coisa pra ficar do jeito dele.
+Jogar|Descobre como o boneco avisa que precisa de alguma coisa|e me conta {quando}|ele liga o sinal ao cuidado que escolheu.
+Comunicar|Faz o seu boneco ligar pra tia e contar uma novidade|e me conta {quando} o que ela respondeu|o boneco espera a vez de falar.
+Pesquisar|Procura como é a cozinha de uma casa em outro país|e me mostra {quando} o que tem igual à nossa|ele acha uma coisa parecida num lugar bem diferente.
+Criar|Conta uma história da casinha em três fotos|e me mostra {quando}|a história tem começo, surpresa e fim.
+
+@janelas
+Assistir|Repara em quem empurra o avião antes do voo|e me explica {quando}|ele volta o vídeo pra te mostrar o carrinho que empurra o avião.|Voltar o vídeo e ver de novo como o carrinho empurra.|Atenção
+Jogar|Escolhe um avião nesse aeroporto e guarda três pistas,|que eu procuro {quando}|as pistas servem só pra aquele avião.
+Comunicar|Explica num áudio pra vó como reconhecer esse avião|e me conta {quando} se ela achou na foto|ele troca “esse aqui” por um detalhe do avião.
+Pesquisar|Será que todo avião precisa de alguém pra empurrar? Descobre|e me mostra {quando} onde você achou|ele encontra um avião que sai sem ajuda e sabe dizer por quê.|Achar a resposta em mais de uma página e comparar.|Avaliar informações
+Criar|Desenha na tela um avião pra levar uma girafa|e me mostra {quando} por onde ela entra|ele pensa na altura da girafa antes de desenhar a porta.
+
+@carro
+Assistir|Volta o vídeo e vê o que aconteceu antes de o carro sair da pista|e me conta {quando}|ele volta até o comecinho da curva.
+Jogar|Solta o acelerador um pouquinho antes da curva|e me conta {quando} o que mudou|ele compara até onde chegou nas duas vezes.
+Comunicar|Explica num áudio a hora de fazer a curva mais difícil,|e eu tento {quando}|ele usa uma placa ou uma marca da pista.
+Pesquisar|Confere se esses dois carros são do mesmo ano|e me mostra {quando} como você soube|ele confere o ano e a versão.
+Criar|Filma a sua pista na altura do carrinho|e me mostra {quando} qual curva quase não dá pra ver|ele abaixa a câmera até ver como o motorista.
+
+@moto
+Assistir|Fecha os olhos e tenta reconhecer a moto pelo som|e me conta {quando} se acertou|ele descreve o que aquele som tem de diferente.
+Jogar|Testa duas motos no mesmo chão de terra|e me conta {quando} qual foi melhor|ele muda só a moto e repete o resto.
+Comunicar|Me ensina num áudio a separar essas duas motos,|e eu testo {quando}|ele escolhe um detalhe fácil de ver.
+Pesquisar|Descobre pra que serve o desenho do pneu|e me explica {quando}|ele liga os sulcos ao tipo de chão.
+Criar|Inventa uma marca pra eu reconhecer a sua moto de longe|e me mostra {quando}|dá pra ver a marca com o desenho bem pequeno.
+
+@caminhao
+Assistir|Olha por onde passa a parte de trás da carreta na curva|e me explica {quando}|ele percebe que ela não faz o mesmo caminho da frente.
+Jogar|Arruma a carga pensando em quem recebe primeiro|e me conta {quando} como ficou|a primeira entrega tá fácil de pegar.
+Comunicar|Descreve num áudio o que esse caminhão leva, sem dizer o nome,|e eu tento adivinhar {quando}|ele usa a forma do caminhão como pista.
+Pesquisar|Por que será que esse caminhão tem tantas rodas? Descobre|e me explica {quando}|ele fala do peso.
+Criar|Faz caber uma mudança inteira num caminhão desenhado|e me mostra {quando} onde foi a bicicleta|ele vira uma peça pra ganhar espaço.
+
+@trem
+Assistir|Descobre o que avisa que o trem vai parar|e me conta {quando}|ele acha um sinal antes de o trem parar.
+Jogar|Acha o caminho com menos trocas de trem|e me ensina {quando}|ele procura onde as linhas se encontram.
+Comunicar|Explica pro vô num áudio como ir de uma estação até a outra|e me conta {quando} se ~ele se achou no mapa|ele usa os nomes das estações.
+Pesquisar|Será que o caminho com menos paradas é mesmo o mais rápido? Confere|e me mostra {quando}|ele conta também o tempo de espera.
+Criar|Grava o aviso de uma estação inventada,|e eu escuto {quando}|dá pra entender o nome da estação de primeira.
+
+@metro
+Assistir|Conta quantas coisas avisam o nome da estação|e me fala {quando} quais são|ele percebe a placa, o painel e a voz.
+Jogar|Vê se dá pra chegar sem trocar de linha|e me mostra no mapa {quando}|ele segue uma linha com o dedo até o fim.
+Comunicar|Me explica num áudio o que fazer se eu pegar o metrô pro lado errado,|e eu te falo {quando} se entendi|ele dá um passo de cada vez.
+Pesquisar|Descobre por que essa estação tem duas cores|e me explica {quando}|ele confere na legenda do mapa.
+Criar|Desenha no mapa uma linha de metrô que vá até a lua|e me mostra {quando} onde ela para|dá pra trocar de linha em alguma estação.
+
+@onibus
+Assistir|Procura onde o ônibus mostra pra onde vai|e me conta {quando}|ele acha mais de um lugar com o destino.
+Jogar|Descobre qual desses ônibus chega primeiro ao parque|e me mostra {quando}|ele separa a hora de sair da hora de chegar.
+Comunicar|Pergunta pra vó como ela ia pra escola|e me conta {quando}|ele compara com o jeito de hoje.|Achar a rua da escola da vó no mapa e mandar pra ela.|Escuta
+Pesquisar|Confere se todo ônibus dessa cor vai pro mesmo lugar|e me mostra {quando}|ele confere pelo número da linha.
+Criar|Desenha na tela um ônibus feito pra levar bichos|e me explica {quando} como a tartaruga sobe|ele pensa no que cada bicho precisa.
+
+@espaco
+Assistir|Repara no que muda na Lua quando a gente olha de outro lugar|e me conta {quando}|ele fala de uma parte que aparecia e sumiu.
+Jogar|Escolhe um planeta e prepara três pistas sem falar a cor,|que eu tento adivinhar {quando}|cada pista elimina algum planeta.
+Comunicar|Grava um recado de astronauta pra quem ficou na Terra,|e eu escuto {quando}|ele conta uma coisa que só existe naquele planeta.
+Pesquisar|Será que os planetas ficam tão pertinho como no desenho? Confere|e me mostra {quando}|ele compara as distâncias com números.
+Criar|Desenha na tela uma casa pra morar num planeta gelado|e me explica {quando} como ela fica quentinha|cada parte da casa resolve um problema.
+
+@ciencia
+Assistir|Dá o seu palpite antes de a experiência acabar|e me conta {quando} se deu o que você esperava|ele explica o que mudou na ideia dele.
+Jogar|Muda um botão de cada vez nessa simulação|e me conta {quando} qual fez diferença|ele mexe num só e deixa o resto igual.
+Comunicar|Explica essa experiência num desenho pra alguém da família|e me conta {quando} o que a pessoa entendeu|ele usa uma seta pra mostrar o que mudou.
+Pesquisar|Descobre por que nesse outro vídeo deu diferente|e me conta {quando}|ele compara os materiais e a ordem dos passos.
+Criar|Filma dois aviões de papel saindo do mesmo lugar|e me mostra {quando} qual foi mais longe|ele solta os dois do mesmo jeito.
+
+@mapa
+Assistir|Acha nessa cidade uma coisa parecida com a nossa rua|e me mostra {quando}|ele acha uma semelhança que não é óbvia.
+Jogar|Escolhe um lugar secreto no mapa e prepara três pistas,|que eu tento chegar {quando}|as pistas usam direita, esquerda e pontos do caminho.
+Comunicar|Planeja um passeio no mapa e manda pra alguém da família|e me conta {quando} se a pessoa iria|cada parada tem um motivo.
+Pesquisar|Acha no mapa o lugar de onde tiraram essa foto|e me mostra {quando} que pista você usou|ele acha a mesma ponte ou a mesma esquina nos dois.
+Criar|Desenha na tela uma cidade inventada, com três lugares pra visitar,|e me mostra {quando} por onde eu começo|ele sabe o que cada lugar tem de especial.
+
+@viagem
+Assistir|Escolhe o lugar desse vídeo em que você ia parar|e me conta {quando} por quê|ele fala de um detalhe que apareceu no vídeo.
+Jogar|Arruma uma mala com só três coisas pra esse lugar|e me conta {quando} o que você escolheu|ele leva em conta o tempo que faz lá.
+Comunicar|Pergunta pra tia qual viagem ela nunca esqueceu|e me conta {quando}|ele lembra do que a tia mais gostou.|Pedir uma foto da viagem e ouvir a história mesmo de longe.|Escuta
+Pesquisar|Vê em que dias esse lugar abre|e me mostra {quando} onde tá escrito|ele procura na página do próprio lugar.
+Criar|Monta um roteiro de uma tarde com três paradas|e me mostra {quando} se dá tempo|ele tira uma parada ou muda a ordem quando não cabe.
+
+@historia
+Assistir|Escolhe um objeto antigo e pensa pra que ~ele servia antes de explicarem|e me conta {quando} se acertou|ele usa a forma do objeto pra dar o palpite.
+Jogar|Põe três fotos antigas na ordem|e me explica {quando} como você descobriu|ele usa a roupa, o carro ou a rua como pista.
+Comunicar|Pergunta pra vó como era a manhã dela quando era criança|e me conta {quando}|ele acha uma coisa que mudou e uma que continua igual.|Gravar a vó contando e guardar a história.
+Pesquisar|Descobre o que já provaram e o que ainda é palpite sobre isso|e me conta {quando}|ele repara em palavras como “talvez” e “acredita-se”.
+Criar|Faz uma página de museu pro nosso controle remoto|e me mostra {quando}|ele explica pra alguém que nunca viu um.
+
+@tecnica
+Assistir|Segue o movimento da primeira peça até a última|e me explica {quando}|ele conta o que empurra o quê.
+Jogar|Adivinha pra que lado a última engrenagem vai girar|e me conta {quando} se acertou|ele acompanha uma por uma até chegar nela.
+Comunicar|Mostra só com as mãos como uma coisa abre e manda o vídeo pro tio|e me conta {quando} se ~ele entendeu|ele refaz o gesto que confundiu.
+Pesquisar|Acha no desenho a mesma peça que aparece no vídeo|e me mostra {quando}|ele reconhece a peça por dentro e por fora.
+Criar|Desenha na tela uma máquina pra resolver uma chatice aqui de casa|e me explica {quando} o que cada botão faz|cada botão tem uma função.
+
+@geografia
+Assistir|Repara no lugar em que a paisagem muda|e me conta {quando} o que vem depois|ele percebe o que separa uma da outra, como um rio.
+Jogar|Descobre qual país você reconhece mais rápido só pela forma|e me conta {quando} por quê|ele fala de uma ponta ou de uma ilha.
+Comunicar|Explica num áudio onde fica um país no globo, sem falar o nome,|e eu procuro {quando}|ele usa um mar ou um vizinho.
+Pesquisar|Que horas será que são agora no Japão? Descobre|e me mostra {quando} a diferença|ele percebe se lá já é outro dia.
+Criar|Cria na tela a bandeira de uma ilha só sua|e me conta {quando} o que cada cor quer dizer|ele tem um motivo pra cada cor.
+
+@cozinha
+Assistir|Descobre o sinal de que tá na hora do próximo passo dessa receita|e me conta {quando}|ele fala da cor ou do jeito da massa.
+Jogar|Vê o que dá pra adiantar enquanto o prato não fica pronto|e me conta {quando}|ele separa o que espera do que já dá pra fazer.
+Comunicar|Pergunta pra vó qual é o segredo daquela receita dela|e me conta {quando}|ele guarda o detalhe que faz diferença.|Guardar o segredo da receita num áudio e ouvir na hora de fazer.|Escuta
+Pesquisar|Vê pra quantas pessoas dá essa receita|e me fala {quando} se dá pra todo mundo aqui|ele faz a conta com quem mora na casa.|Ver quantas porções a receita dá e refazer a conta.
+Criar|Faz na tela o cardápio de um lanche maluco|e me mostra {quando}|o nome dá uma pista do que tem dentro.
+
+@lar
+Assistir|Acha o móvel que reaproveitaram nessa reforma|e me mostra {quando}|ele reconhece o móvel com outra cor ou em outro lugar.
+Jogar|Põe a cama nesse quarto sem travar a porta|e me mostra {quando} como ficou|ele deixa espaço pra pessoa passar.
+Comunicar|Pergunta pra alguém da família o que mudaria na casa|e me conta {quando} por quê|ele entende o que incomoda a pessoa.
+Pesquisar|Olha a planta da casa e descobre de onde tiraram essa foto|e me mostra {quando}|ele usa a porta e a janela pra se achar.
+Criar|Monta o seu quarto de dois jeitos na tela|e me mostra {quando} de qual você gostou mais|ele pensa por onde dá pra passar.
+
+@amizade
+Assistir|Repara se os dois amigos queriam a mesma coisa nessa cena|e me conta {quando}|ele percebe o que cada um sentiu.
+Jogar|Combina um jeito de ninguém ficar sem jogar|e me conta {quando} se deu certo|ele espera a vez do outro.
+Comunicar|Deixa pronto um convite pra turma, com o dia e o lugar,|e me mostra {quando}|ele relê pensando em quem vai receber.
+Pesquisar|Acha duas coisas pra fazer com a turma numa tarde|e me conta {quando} qual cabe melhor|ele pensa no tempo e no gosto de cada um.
+Criar|Faz uma votação com três brincadeiras|e me conta {quando} qual ganhou|uma das opções é do gosto de outra pessoa.
+
+@profissao
+Assistir|Descobre uma tarefa que você nem imaginava nesse trabalho|e me conta {quando}|ele explica por que aquela tarefa importa.
+Jogar|Decide quem atender primeiro se chegarem dois pedidos|e me conta {quando} por quê|ele tem um motivo pra deixar o outro esperar.
+Comunicar|Manda uma pergunta sobre trabalho pra alguém da família|e me conta {quando} a resposta|ele pergunta uma coisa que só aquela pessoa sabe.
+Pesquisar|Descobre o que muda nesse trabalho de uma cidade pra outra|e me conta {quando}|ele acha também o que é igual em todo lugar.
+Criar|Faz na tela o anúncio de um trabalho que ainda não existe|e me mostra {quando} que problema ~ele resolve|o problema faz sentido.|Trocar a foto e o texto do anúncio até ficar claro.
+
+@idiomas
+Assistir|Descobre o que quer dizer uma palavra nova só pelo gesto da pessoa|e me ensina {quando}|ele usa o gesto ou o tom da voz como pista.
+Jogar|Acha na cena três coisas que apareceram na legenda|e me conta {quando} quais foram|ele liga a palavra à imagem.
+Comunicar|Me manda uma mensagem usando uma palavra nova,|e eu tento responder {quando}|a palavra faz sentido na frase.|Reler a mensagem e trocar a palavra antes de mandar.
+Pesquisar|Vê se essa palavra muda de sentido em outra frase|e me mostra {quando}|ele compara dois exemplos.
+Criar|Faz na tela um desenho pra gente nunca esquecer essa palavra,|e eu tento adivinhar qual é {quando}|o desenho mostra uma situação em que ela é usada.
+
+@noticia
+Assistir|Vê se o título combina com o que a notícia conta|e me fala {quando}|ele separa o que imaginou do que foi contado.
+Jogar|Acha a data, quem escreveu e de onde é essa notícia|e me conta {quando} o que foi mais difícil|ele não confunde a data do texto com a do acontecimento.
+Comunicar|Pergunta pra alguém da família o que achou dessa notícia|e me conta {quando} se vocês concordam|ele conta a opinião da pessoa sem mudar.
+Pesquisar|Confere se isso aconteceu agora ou é coisa antiga|e me mostra {quando} como você soube|ele procura a publicação original.
+Criar|Escreve dois títulos bem diferentes pra mesma foto,|e eu te falo {quando} o que cada um me fez pensar|ele percebe que uma palavra muda a impressão.
+
+@maquiagem
+Assistir|Descobre o que a pessoa fez logo antes de o brilho aparecer|e me conta {quando}|ele volta um passo pra ter certeza.
+Jogar|Compara a mesma cor em duas fotos|e me conta {quando} por que uma parece diferente|ele fala da luz.
+Comunicar|Conta num áudio como a pessoa virou esse personagem,|e eu tento imaginar {quando}|ele conta o antes e o depois.
+Pesquisar|Será que isso é maquiagem ou filtro? Procura|e me mostra {quando} como você soube|ele procura um vídeo que mostre como foi feito.
+Criar|Pinta uma onça num rosto desenhado na tela|e me mostra {quando}|ele testa mais de um tipo de mancha.
+
+@colecao
+Assistir|Descobre como essa pessoa separou a coleção|e me conta {quando} se você faria igual|ele acha o que as peças do grupo têm em comum.
+Jogar|Tira uma foto das suas peças, esconde uma e tira outra foto,|que eu tento descobrir qual sumiu {quando}|ele arruma as peças de um jeito que dá pra comparar.
+Comunicar|Mostra a sua peça preferida pra alguém da família numa chamada|e me conta {quando} o que a pessoa perguntou|ele conta de onde a peça veio.
+Pesquisar|Confere se essas duas são da mesma edição|e me mostra {quando} o detalhe|ele usa um número, uma cor ou uma marca.
+Criar|Escreve uma legenda pra peça que tem a melhor história|e me mostra {quando}|a legenda conta uma coisa que a foto não mostra.
+
+@pecas
+Assistir|Descobre qual peça segura todas as outras|e me explica {quando}|ele separa a que dá apoio da que só enfeita.
+Jogar|Atravessa o vão com o menor número de peças|e me conta {quando} quantas você usou|ele tira uma peça por vez pra testar.
+Comunicar|Me explica num áudio como montar uma igual à sua,|e eu tento {quando}|ele usa “em cima” e “do lado” pra dizer onde encaixa.
+Pesquisar|Descobre que tipo de base deixa a torre mais firme|e me mostra {quando}|ele compara duas torres da mesma altura.
+Criar|Muda uma peça da sua construção e tira foto do antes e do depois|e me mostra {quando} qual ficou melhor|ele sabe dizer o que a mudança resolveu.
+
+@carrinho
+Assistir|Acha o ponto em que o carrinho começou a sair da pista|e me mostra {quando}|ele para antes da queda, e não na queda.
+Jogar|Testa o mesmo carro numa curva aberta e numa fechada|e me conta {quando} o que aconteceu|ele muda só a curva.
+Comunicar|Risca na foto da pista onde entra a peça que sobrou e manda pro vô|e me conta {quando} se ~ele entendeu|ele marca as duas pontas que a peça liga.
+Pesquisar|Descobre como saber se a diferença foi a rampa ou o carrinho|e me explica {quando}|ele deixa uma das duas coisas sempre igual.
+Criar|Tira uma foto da pista de cima e desenha o caminho da corrida|e me mostra {quando} a largada|dá pra ir da largada até a chegada sem parar.
+
+@tesouro
+Assistir|Procura no cenário um canto que ninguém olhou|e me conta {quando} o que tinha lá|ele olha a imagem por partes.
+Jogar|Acha o objeto mais escondido dessa fase|e me conta {quando} como você pensou|ele liga a pista ao lugar.
+Comunicar|Esconde um brinquedo e grava uma pista pra mim,|que eu procuro {quando}|a pista serve pra um lugar só.
+Pesquisar|Descobre o que quer dizer cada desenho desse mapa|e me ensina {quando}|ele procura a legenda em vez de chutar.
+Criar|Tira três fotos de um brinquedo, da mais difícil pra mais fácil,|que eu tento adivinhar {quando}|a primeira foto quase não entrega nada.
+
+@puzzle
+Assistir|Repara por onde a pessoa começa a montar|e me conta {quando} se você faria igual|ele percebe um jeito diferente do dele.
+Jogar|Olha bem a peça e escolhe o lugar antes de arrastar|e me conta {quando} o que ajudou|ele fala da forma ou do desenho da peça.
+Comunicar|Descreve num áudio a peça que tá faltando,|e eu procuro {quando}|ele fala da forma, e não só da cor.
+Pesquisar|Descobre um truque pra montar a parte que é toda da mesma cor|e me ensina {quando}|ele testa o truque antes de contar.
+Criar|Faz um desenho na tela e corta em quatro pedaços,|que eu monto {quando}|cada pedaço tem uma pista.
+
+@argila
+Assistir|Para na hora em que a bolinha vira bicho|e me mostra {quando}|ele aponta a parte que faz a gente reconhecer.
+Jogar|Tira uma foto do seu boneco visto só de cima,|que eu tento adivinhar {quando}|ele sabe o que fica escondido na foto.
+Comunicar|Ensina uma prima a fazer um bicho de massinha numa chamada|e me conta {quando} como ficou o dela|ele espera a prima terminar cada parte.
+Pesquisar|Descobre como uma escultura bem grande fica em pé|e me explica {quando}|ele fala da base ou do que tem por dentro.
+Criar|Conta em três fotos o nascimento de um bicho de massinha|e me mostra {quando}|dá pra entender a ordem só olhando.
+
+@pipa
+Assistir|Segue uma pipa só, sem tirar o olho dela,|e me conta {quando} pra onde ela foi|ele não se perde quando as pipas se cruzam.
+Jogar|Para o vídeo na hora em que a pipa some e aposta por onde ela volta|e me conta {quando} se acertou|ele usa a direção de antes como pista.
+Comunicar|Pergunta pra alguém da família como se fazia pipa antigamente|e me conta {quando}|ele explica os passos na ordem.|Achar um vídeo de pipa antiga e mandar junto com a pergunta.|Escuta
+Pesquisar|Descobre pra que serve a rabiola da pipa|e me explica {quando}|ele fala do que acontece quando ela voa sem rabiola.
+Criar|Desenha na tela uma pipa que dê pra reconhecer bem de longe|e me mostra {quando}|ele diminui o desenho pra testar.
+
+@coracao
+Assistir|Escolhe a melhor parte desse vídeo|e me conta {quando} por que é essa|ele fala de um detalhe, e não só que é legal.|Voltar ao pedacinho preferido até achar o motivo.
+Jogar|Acha um detalhe que quase ninguém percebe aí|e me dá uma pista {quando}|a pista ajuda sem entregar.
+Comunicar|Conta num áudio como você começou a gostar disso,|e eu escuto {quando}|ele lembra do começo e do que veio depois.
+Pesquisar|Descobre uma coisa sobre isso que nem eu sei|e me conta {quando} onde você achou|ele sabe dizer de onde tirou.
+Criar|Faz do seu jeito uma coisa que você viu aí|e me mostra {quando} o que mudou|ele explica por que preferiu assim.

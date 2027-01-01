@@ -374,7 +374,7 @@ export function prepararExecucao(
     correr,
     files,
     mov,
-    poseDoPasseio: () => poseDoPasseio(),
+    poseDoPasseio: () => (patio?.sentada ? 'escorregar' : poseDoPasseio()),
   })
   const { buildHouse } = prepararCasa({
     colisao,
@@ -416,6 +416,7 @@ export function prepararExecucao(
   })
   const { permitido, irDireto, safeLanding, pointWalk, routeTo, place, chegar, visit } =
     prepararCaminhos({
+      patio,
       atividade,
       indicadores,
       lugaresDaIlha,
@@ -598,7 +599,16 @@ export function prepararExecucao(
     descobertas,
     indicadores,
     rotina,
-    regiao: { tokens: trilha.tokens, moradores: visao.pals, inicio: bz, fim: ez, offset },
+    regiao: {
+      get locais() {
+        return patio?.atlas?.locais
+      },
+      tokens: trilha.tokens,
+      moradores: visao.pals,
+      inicio: bz,
+      fim: ez,
+      offset,
+    },
     g,
     island,
     livro,
@@ -743,6 +753,7 @@ export function prepararExecucao(
       for (const etapa of montarTerreno(
         i,
         {
+          ramais: i === 0 ? patio?.ramais : undefined,
           offset,
           put,
           flats,
@@ -764,30 +775,39 @@ export function prepararExecucao(
         },
         trilha,
       )) {
-        if (i === 0 && etapa === 'volumes') patio?.reservar({ batch, shadows }, colisao, navegante)
+        if (i === 0 && etapa === 'volumes')
+          patio?.reservar({ batch, shadows, put }, colisao, navegante)
         yield etapa
       }
     },
     *parque() {
-      patio?.montar({
-        faixa,
-        invalidar: () => {
-          visao.camDirty = true
-        },
-        scene,
-        colisao,
-        land,
-        solid,
-        navegante,
-        mov,
-        user,
-        container,
-        dlg,
-        b,
-        place,
-        toast,
-        livre: () => modoAtual() === 'livre' && !perfil.pausa(),
-      })
+      if (patio)
+        yield* patio.montar({
+          prepararArte: (grupo) => {
+            visao.renderer.compile(grupo, cam, scene)
+          },
+          reduzir: () => opts.reduce,
+          neutro: () =>
+            !entradas.mantida && !comandos.joy[0] && !comandos.joy[1] && !controle.x && !controle.z,
+          livreEm: (x, z) => navegante.openAt(x, z, navegante.obstacles(x, z, 2, true)),
+          faixa,
+          invalidar: () => {
+            visao.camDirty = true
+          },
+          scene,
+          colisao,
+          land,
+          solid,
+          navegante,
+          mov,
+          user,
+          container,
+          dlg,
+          b,
+          place,
+          toast,
+          livre: () => modoAtual() === 'livre' && !perfil.pausa(),
+        })
       Object.assign(
         lugaresDaIlha,
         yield* montarParque(
@@ -932,12 +952,28 @@ export function prepararExecucao(
       lugaresDaIlha.projetos.prepararPisos()
       if (custos) custos.pisos += performance.now() - inicio
     },
-    podeAndar: () => modos[modoAtual()].andar,
+    podeAndar: () => !patio?.bloqueada && modos[modoAtual()].andar,
     integrar,
     simularProjetos(dt) {
       const custos = ciclo.painel?.custosCena.quadro
       const inicio = custos ? performance.now() : 0
-      patio?.passo()
+      const descendo = patio?.bloqueada
+      if (descendo) pose.antes(user)
+      patio?.passo(dt)
+      if (descendo) {
+        pose.depois(user)
+        ciclo.deslocando = false
+        ciclo.painel?.passo(
+          user,
+          mov.velocity,
+          io,
+          [0, 0],
+          false,
+          mov.yaw,
+          false,
+          'descida do mirante',
+        )
+      }
       lugaresDaIlha.projetos.simular(user, dt, mov.onGround)
       if (custos) custos.projetos += performance.now() - inicio
     },

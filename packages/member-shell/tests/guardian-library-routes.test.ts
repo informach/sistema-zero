@@ -449,6 +449,44 @@ const demoPermit = (sha256: string, targetDemo = demoId) => {
 }
 
 describe('"Experimentar como adulto" no BFF do responsável', () => {
+  test('retomar por revisão é uma leitura privada com conta, revisão e variante conferidas', async () => {
+    const { routes, calls } = routesFor(parent, () => ({ demo }))
+    const read = (query: string) =>
+      routes.demoList.GET(
+        parentRequest(`http://fixture/demonstracoes?${query}`),
+        params({ profileId: profile }),
+      )
+    const paramsBusca = `resume=${revision}&variantId=${variant}`
+    const res = await read(paramsBusca)
+    expect(await res.json()).toEqual({ demo })
+    expect(res.headers.get('cache-control')).toBe('private, no-store')
+    expect(calls).toEqual([
+      {
+        path: demoPath,
+        method: 'GET',
+        body: undefined,
+        query: { resume: revision, variantId: variant },
+      },
+    ])
+    expect((await read(`${paramsBusca}&limit=1`)).status).toBe(400)
+    expect((await read(`${paramsBusca}&resume=${revision}`)).status).toBe(400)
+    expect(calls).toHaveLength(1)
+    expect((await read(`resume=${randomUUID()}`)).status).toBe(503)
+    expect((await read(`resume=${revision}&variantId=${randomUUID()}`)).status).toBe(503)
+    const support = routesFor({ ...parent, act: { sub: randomUUID() } } as SessionUser, () => ({
+      demo,
+    }))
+    expect(
+      (
+        await support.routes.demoList.GET(
+          parentRequest(`http://fixture?${paramsBusca}`),
+          params({ profileId: profile }),
+        )
+      ).status,
+    ).toBe(403)
+    expect(support.calls).toHaveLength(0)
+  })
+
   test('abrir: corpo estrito pelo Core, resposta remontada e ids conferidos sem rede', async () => {
     const { routes, calls } = routesFor(parent, () => demo)
     const command = { operationId: randomUUID(), revisionId: revision }
@@ -474,6 +512,84 @@ describe('"Experimentar como adulto" no BFF do responsável', () => {
     )
     expect(badDemo.status).toBe(404)
     expect(calls).toHaveLength(1)
+  })
+
+  test('reabre após um 503 com a mesma operação e uma nova conferência da conta', async () => {
+    let checks = 0
+    const attempts: { body: unknown; timeoutMs: number }[] = []
+    const routes = createGuardianLibraryRoutes({
+      session: {
+        getSession: async () => {
+          checks++
+          return parent
+        },
+      },
+      storage: memoryStorage(),
+      gateway: async (path, options) => {
+        expect(path).toBe(demoPath)
+        attempts.push({ body: options.body, timeoutMs: options.timeoutMs })
+        return attempts.length === 1 ? { status: 503, body: null } : { status: 200, body: demo }
+      },
+    })
+    const command = { operationId: randomUUID(), revisionId: revision }
+    const result = await routes.demoOpen.POST(post(command), params({ profileId: profile }))
+    expect(result.status).toBe(200)
+    expect(await result.json()).toEqual(demo)
+    expect(checks).toBe(2)
+    expect(attempts).toHaveLength(2)
+    expect(attempts[0]?.body).toEqual({ ...command, variantId: null })
+    expect(attempts[1]?.body).toEqual(attempts[0]?.body)
+    expect(attempts[1]!.timeoutMs).toBeLessThan(attempts[0]!.timeoutMs)
+  })
+
+  test('interrompe na troca de sessão, na saída ou numa pausa pedida pelo serviço', async () => {
+    for (const reason of ['session', 'abort', 'pause'] as const) {
+      const controller = new AbortController()
+      let checks = 0
+      let sent = 0
+      const routes = createGuardianLibraryRoutes({
+        session: {
+          getSession: async () =>
+            ++checks === 1 ? parent : { ...parent, regularSessionId: randomUUID() },
+        },
+        storage: memoryStorage(),
+        gateway: async () => {
+          sent++
+          if (reason === 'abort') controller.abort()
+          return { status: 503, body: null, ...(reason === 'pause' ? { retryAfter: '15' } : {}) }
+        },
+      })
+      const req = parentRequest('http://fixture', {
+        method: 'POST',
+        signal: controller.signal,
+        body: JSON.stringify({ operationId: randomUUID(), revisionId: revision }),
+      })
+      const open = routes.demoOpen.POST(req, params({ profileId: profile }))
+      if (reason === 'abort') await expect(open).rejects.toThrow()
+      else {
+        const result = await open
+        expect(result.status).toBe(reason === 'pause' ? 503 : 409)
+        if (reason === 'pause') expect(result.headers.get('retry-after')).toBe('15')
+      }
+      expect(sent).toBe(1)
+    }
+  })
+
+  test('não repete uma recusa nem permite que o cliente duplique uma segunda falha', async () => {
+    for (const status of [403, 429, 503]) {
+      const { routes, calls } = routesFor(
+        parent,
+        () => ({ error: { code: 'BLOQUEADO', message: 'Indisponível' } }),
+        status,
+      )
+      const result = await routes.demoOpen.POST(
+        post({ operationId: randomUUID(), revisionId: revision }),
+        params({ profileId: profile }),
+      )
+      expect(result.status).toBe(status)
+      expect(calls).toHaveLength(status === 503 ? 2 : 1)
+      if (status === 503) expect((await result.json()).error.code).toBe('ACTIVITY_DEMO_UNAVAILABLE')
+    }
   })
 
   test('resposta fora do contrato ou de outra demonstração = indisponível', async () => {

@@ -1,6 +1,9 @@
 import { PROJECT_AREA_SAFE_DELETE_EXTENSION } from '../../blockly/blockExtensionNames'
 import type { BlockDefinition } from '../../blockly/blocks/types'
-import { registerAssetPickerBuiltins } from '../../blockly/fields/assetPickerBuiltins'
+import {
+  assetPickerBuiltins,
+  registerAssetPickerBuiltins,
+} from '../../blockly/fields/assetPickerBuiltins'
 import type { ToolboxBlockInputs } from '../../extensions/toolboxTypes'
 import { buildExtensionPalette } from '../extensionPalette'
 import {
@@ -11,7 +14,6 @@ import {
   TRAINING_AREA_LABELS,
   TRAINING_AREA_TOOLTIPS,
 } from './areas'
-import { readyArtBuiltins } from './art'
 import {
   TRAINING_AREAS,
   TRAINING_METHODS,
@@ -21,11 +23,43 @@ import {
 } from './catalog'
 import { trainingLiteralShadow } from './codec'
 import { TRAINING_GAME_PALETTE } from './palette'
+import artwork from './picker.generated.json' with { type: 'json' }
 
 // As artes prontas no seletor de imagem dos blocos de Aparência (antes dos desenhos do Pinta).
-registerAssetPickerBuiltins('jt-scene', readyArtBuiltins('scene'))
-registerAssetPickerBuiltins('jt-character', readyArtBuiltins('character'))
-registerAssetPickerBuiltins('jt-object', readyArtBuiltins('object'))
+// Apenas nomes e identificadores fazem parte da abertura do Blockly.
+for (const kind of ['scene', 'character', 'object']) {
+  registerAssetPickerBuiltins(
+    'jt-' + kind,
+    artwork
+      .filter((a) => a.kind === kind)
+      .map(({ label, value }) => ({
+        label,
+        value,
+        svg: async () => (await import('./art')).pickup(value),
+      })),
+  )
+}
+
+registerAssetPickerBuiltins('jt-companion', [
+  {
+    label: 'automático',
+    value: 'auto',
+    copyable: false,
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M4 32L23 13M15 9V1M11 5h8M30 24v10M25 29h10" stroke="#245cce" stroke-width="4"/><circle cx="27" cy="10" r="6" fill="#ffbf24"/></svg>',
+  },
+  {
+    label: 'ninguém',
+    value: 'ninguem',
+    copyable: false,
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><g fill="none" stroke="#556680" stroke-width="4"><circle cx="20" cy="20" r="15"/><path d="M9 9l22 22"/></g></svg>',
+  },
+  {
+    label: 'gato adulto',
+    value: 'pronta:gato-adulto',
+    svg: async () => (await import('./art')).adultCat(),
+  },
+  ...assetPickerBuiltins('jt-character'),
+])
 
 /**
  * Jogo de Treino = UMA cor: AZUL-PETRÓLEO. As famílias são tons dela (`categoryShades`).

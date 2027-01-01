@@ -175,6 +175,100 @@ def _fase(miolo,dedo='',barra=False):
 def _batida(x,y):
     return f'<path transform="translate({x} {y})" d="M0 -11L3 -4L10 -7L6 0L12 5L4 5L3 12L-2 6L-9 9L-6 2L-12 -2L-5 -4Z" fill="#ffd45c" stroke="#d9482b" stroke-width="2.200"/>'
 
+# ---- O jogo das tocas: três telas num programa de slides, ligadas uma na outra ----
+def _toca(x,y,e=1):
+    """Uma toca no morrinho. A boca fica em x, y."""
+    return f'<g transform="translate({x} {y}) scale({e})"><path d="M-13 9Q-13 -11 0 -11T13 9Z" fill="#8fd08a" stroke-width="2"/><path d="M-7.500 9Q-7.500 -4 0 -4T7.500 9Z" fill="#3a2a22" stroke-width="1.700"/><path d="M-10 9q2 -4 3.500 0M6.500 9q2 -4 3.500 0" stroke="#3f9a55" stroke-width="1.500"/></g>'
+def _coelho(x,y,e=1):
+    """O coelho com os pés em x, y."""
+    return f'<g transform="translate({x} {y}) scale({e})" stroke-width="{2/e:.2f}"><path d="M-4 -19Q-9 -35 -4.500 -36T-1 -20ZM4 -19Q9 -35 4.500 -36T1 -20Z" fill="#fff"/><path d="M-9 0Q-10 -11 0 -11T9 0Z" fill="#fff"/><path d="M-9 -15Q-9 -23 0 -23T9 -15Q9 -7 0 -7T-9 -15Z" fill="#fff"/><circle cx="-3.500" cy="-16" r="1.400" fill="#142d53" stroke="none"/><circle cx="3.500" cy="-16" r="1.400" fill="#142d53" stroke="none"/><path d="M-1.600 -13H1.600L0 -11.300Z" fill="#ff8fb0" stroke="none"/></g>'
+def _tatu(x,y,e=1):
+    """O tatu bravo, com os pés em x, y."""
+    return f'<g transform="translate({x} {y}) scale({e})" stroke-width="{2/e:.2f}"><path d="M17 -5Q26 -5 29 -1" stroke-width="{3.4/e:.2f}"/><path d="M-12 0V-5H-6V0ZM7 0V-5H13V0Z" fill="#c79a72"/><path d="M-17 -4Q-18 -21 2 -21T20 -4Z" fill="#b98a63"/><path d="M-8 -5Q-9 -14 -5 -19.500M-1 -5V-20.800M6 -5Q7 -14 5 -20.300M13 -5Q13 -12 10 -18" stroke-width="{1.5/e:.2f}"/><path d="M-15 -5Q-21 -3 -29 -6Q-27 -14 -18 -15Z" fill="#d9b08a"/><path d="M-19 -14Q-22 -21 -16 -19Z" fill="#d9b08a"/><circle cx="-22" cy="-9.300" r="1.300" fill="#142d53" stroke="none"/><path d="M-25.500 -12.500L-20 -11.500" stroke-width="{1.8/e:.2f}"/></g>'
+def _campotocas(pegadas=False,meio=''):
+    """A tela em que a pessoa escolhe a toca. O quadro tem 54 x 40."""
+    o='<rect width="54" height="40" fill="#cdeeff" stroke="none"/><path d="M0 22Q14 16 28 20T54 18V40H0Z" fill="#dff3c4" stroke="none"/>'
+    o+=''.join(_toca(x,23,.62) for x in (10,27,44))
+    if pegadas:
+        o+=''.join(f'<g transform="translate({x} {y}) rotate({g})" fill="#8a5a32" stroke="none"><ellipse cx="-1.100" rx=".800" ry="1.500"/><ellipse cx="1.100" rx=".800" ry="1.500"/></g>' for x,y,g in [(4,35,80),(10,34,86),(16,34.500,92),(22,34,88),(28,34.500,92),(34,34,86),(39.500,33,60),(43,29.800,20)])
+    return o+meio
+def _telacoelho():
+    return '<rect width="54" height="40" fill="#cdeeff" stroke="none"/><path d="M0 27Q20 22 54 26V40H0Z" fill="#dff3c4" stroke="none"/>'+_toca(39,28,.95)+'<path d="M39 22Q36 8 25 14" stroke="#ff8a4a" stroke-width="1.700" stroke-dasharray="2.500 2.500"/>'+_coelho(17,31,.82)+'<path d="M6 8v5M3.500 10.500h5M47 6v5M44.500 8.500h5" stroke="#ffb020" stroke-width="1.800"/>'
+def _setavolta(x,y,e=1):
+    return f'<g transform="translate({x} {y}) scale({e})"><circle r="5.500" fill="#ffce3d" stroke-width="1.600"/><path d="M3 0H-2.800M-.500 -2.600L-3.100 0L-.500 2.600" stroke-width="1.700"/></g>'
+def _telatatu(seta=True):
+    return '<rect width="54" height="40" fill="#ffe6cf" stroke="none"/><path d="M0 29H54V40H0Z" fill="#e9c79c" stroke="none"/>'+_tatu(29,33,.92)+(_setavolta(9,8,1) if seta else '')
+def _quadrinho(x,y,e,miolo,cor='#142d53',l=1.8):
+    return f'<svg x="{x}" y="{y}" width="{54*e}" height="{40*e}" viewBox="0 0 54 40">{miolo}</svg><rect x="{x}" y="{y}" width="{54*e}" height="{40*e}" rx="1.500" stroke="{cor}" stroke-width="{l}"/>'
+def _slides(tela,ativa=0,quantas=3,extra='',pegadas=False):
+    """O programa de slides: a fila de telas de um lado e a tela escolhida no meio."""
+    mini=[_campotocas(pegadas),_telacoelho(),_telatatu()][:quantas]
+    fila=''.join(_quadrinho(17.500,12+i*15.500,.265,m,'#3f86f5' if i==ativa else '#a9bbda',2 if i==ativa else 1.200) for i,m in enumerate(mini))
+    return _notebook(fila+_quadrinho(35,14.500,1,tela)+extra,'#e9effa')
+def _tocasfila(pegadas=False):
+    """As três telas do jogo e para onde cada toque leva."""
+    seta=lambda d,p,c: f'<path d="{d}{p}" stroke="{c}" stroke-width="1.900"/>'
+    return _notebook(_quadrinho(39,11.500,.560,_campotocas(pegadas))+_quadrinho(18,39,.520,_telacoelho())+_quadrinho(62,39,.520,_telatatu(False))
+        +seta('M45 35.500L36 37','M38.600 34.300L35.300 37.200L39.400 38.600','#17966b')+seta('M62 34.500L68 37.500','M67 33.800L69.300 38L64.700 38.600','#d9482b')+seta('M84 37.500Q84 23 71.500 23','M74.800 19.800L71.200 23L74.800 26.200','#e0a21b'),'#f7faff')
+def _tocaslink():
+    """A toca escolhida e a lista das telas do próprio jogo, pra dizer qual vai abrir."""
+    marca='<rect x="35.500" y="13.500" width="17" height="17" stroke="#3f86f5" stroke-width="1.500" stroke-dasharray="2.500 2"/>'
+    menu='<rect x="46" y="17" width="31" height="35" rx="3" fill="#fff" stroke-width="1.700"/>'+_texto(61.500,23.700,'Abrir a tela',4.300)
+    menu+=''.join(f'<rect x="49" y="{27+i*8}" width="25" height="6.600" rx="1.800" fill="{"#ffe28a" if i==1 else "#eaf1fd"}" stroke="{"#142d53" if i==1 else "#b9c8e2"}" stroke-width="1.100"/>'+_texto(61.500,31.900+i*8,n,4.200) for i,n in enumerate(['1. Tocas','2. Coelho','3. Tatu']))
+    return _slides(_campotocas(True,marca),0,3,menu,True)+_mao(75,38.500,.8)
+def _tocasachou():
+    """O jogo na tela inteira. A terceira toca foi tocada, e o coelho aparece."""
+    return _notebook('<svg x="15" y="9" width="78" height="53" viewBox="0 0 54 36.700"><g transform="translate(0 -1)">'+_campotocas(True)+_coelho(44,27.500,.420)+'</g></svg><path d="M69 18v5M66.500 20.500h5M88 15v5M85.500 17.500h5" stroke="#ffb020" stroke-width="2"/>')+_mao(82,50,.9)
+def _usos(quantos=5):
+    """O jogo no meio e o que a criança usa pra criar. Cada uso chega na hora da fala e entra no jogo."""
+    def cartao(x,y,nome,miolo,cor):
+        return f'<rect x="{x}" y="{y}" width="29" height="25.500" rx="3.700" fill="{cor}" stroke-width="1.600"/><svg x="{x+1.800}" y="{y+1.800}" width="25.400" height="16.200" viewBox="0 0 29 18.500">{miolo}</svg><rect x="{x+1.800}" y="{y+1.800}" width="25.400" height="16.200" rx="1.600" stroke-width="1.200"/>'+_texto(x+14.500,y+23.200,nome,4.500)
+    def seta(d,p): return f'<path d="{d}{p}" stroke="#ff7b52" stroke-width="2.400"/>'
+    video='<svg width="29" height="18.500" viewBox="0 2.500 54 34.500">'+_telatatu(False)+'</svg><rect y="14.800" width="29" height="4" fill="#243f73" stroke="none"/><path d="M8 16.700H26" stroke="#fff" stroke-width="1.300"/><path d="M8 16.700H16" stroke="#ff7b6a" stroke-width="1.300"/><path d="M3.300 15.200V18.200L6 16.700Z" fill="#fff" stroke="none"/>'
+    fala='<rect width="29" height="18.500" fill="#eaf1fd" stroke="none"/><path d="M5 2.500H15Q17 2.500 17 4.500V7.500Q17 9.500 15 9.500H8L5 11.800V9.300Q3 9 3 7.500V4.500Q3 2.500 5 2.500Z" fill="#fff" stroke-width="1.200"/><path d="M6 6H14" stroke="#9fb4d8" stroke-width="1.400"/><path d="M15 8.500H24Q26 8.500 26 10.500V13.300Q26 15.200 24 15.300V17.500L21 15.300H15Q13 15.300 13 13.300V10.500Q13 8.500 15 8.500Z" fill="#8fd9c2" stroke-width="1.200"/><path d="M16 12H23" stroke="#fff" stroke-width="1.400"/>'
+    pesquisa='<rect width="29" height="18.500" fill="#fff" stroke="none"/><rect x="2.500" y="2" width="24" height="4" rx="2" fill="#eaf1fd" stroke="#9fb4d8" stroke-width=".900"/><path d="M5 4H14" stroke="#9fb4d8" stroke-width="1.200"/><rect x="2.500" y="7.500" width="12" height="10" rx="1" fill="#dff3c4" stroke="#9fb4d8" stroke-width=".900"/><svg x="2.500" y="7.500" width="12" height="10" viewBox="0 0 27 22.500">'+_coelho(13.500,21.500,.560).replace('#fff','#c9a27a')+'</svg><path d="M17 10H26M17 12.800H26M17 15.600H23" stroke="#9fb4d8" stroke-width="1.200"/>'
+    jogar='<rect width="29" height="18.500" fill="#fff6d6" stroke="none"/><circle cx="9" cy="9.300" r="5.800" fill="#35bd79" stroke-width="1.200"/><path d="M7.300 6.300V12.300L12.300 9.300Z" fill="#fff" stroke="none"/><path d="M25.300 7.300A4.600 4.600 0 1 0 25.600 11M25.800 4.300L25.500 7.700L22.200 7.300" stroke-width="1.500"/>'+_mao(10.500,10.500,.4)
+    criar='<rect width="29" height="18.500" fill="#fff" stroke="none"/><rect x="2" y="2" width="14.500" height="14.500" rx="1" fill="#eaf1fd" stroke="#9fb4d8" stroke-width=".900"/><svg x="2" y="2.500" width="13" height="14" viewBox="0 0 30 34">'+_coelho(14,32,.820)+'</svg><path d="M12.300 15.200L13 12.500L17.700 7.800L19.700 9.800L15 14.500Z" fill="#ffca45" stroke-width="1"/><path d="M21.300 13.800V5.500L26 4.300V12.600" stroke-width="1.500"/><circle cx="20" cy="13.900" r="1.600" fill="#8d5cf0" stroke-width="1"/><circle cx="24.700" cy="12.700" r="1.600" fill="#8d5cf0" stroke-width="1"/>'
+    itens=[cartao(1,1,'Assistir',video,'#ffd9a8')+seta('M30.800 25L36.200 31','M31.800 31.200L36.600 31.400L36.300 26.700'),
+        cartao(39.500,1,'Conversar',fala,'#bfeadb')+seta('M54 27.800V33','M50.800 30L54 33.400L57.200 30'),
+        cartao(78,1,'Pesquisar',pesquisa,'#cfe2ff')+seta('M77.200 25L71.800 31','M76.200 31.200L71.400 31.400L71.700 26.700'),
+        cartao(1,60.500,'Criar',criar,'#dccbff')+seta('M31 68L36.800 62','M32.300 61.900L37.100 61.600L36.900 66.400'),
+        cartao(78,60.500,'Jogar',jogar,'#ffe28a')+seta('M77 68L71.200 62','M75.700 61.900L70.900 61.600L71.100 66.400')]
+    jogo='<rect x="30.500" y="34" width="47" height="26" rx="4.200" fill="#315abe" stroke-width="1.900"/><svg x="33.200" y="36.500" width="41.600" height="21" viewBox="3 11 48 24.500">'+_campotocas(True)+('<svg x="36.500" y="11.500" width="15" height="17" viewBox="0 0 30 34">'+_coelho(15,33,.860)+'</svg><path d="M35.500 14v4M33.500 16h4" stroke="#ffb020" stroke-width="1.500"/>' if quantos>4 else '')+'</svg><rect x="33.200" y="36.500" width="41.600" height="21" rx="1.500" stroke-width="1.400"/>'
+    return jogo+''.join(itens[:quantos])
+def _historiatela():
+    """Uma história em que quem joga escolhe o caminho."""
+    return _notebook('<rect x="15" y="9" width="78" height="53" fill="#2b3f6b" stroke="none"/><circle cx="80" cy="18" r="5" fill="#ffe9a8" stroke="none"/><path d="M15 46H93V62H15Z" fill="#3d5a4a" stroke="none"/><path d="M40 46V28L54 17L68 28V46Z" fill="#8d6aa8" stroke-width="1.900"/><rect x="50" y="34" width="8" height="12" fill="#ffcf70" stroke-width="1.500"/><rect x="43.500" y="29" width="5" height="5" fill="#ffcf70" stroke-width="1.300"/><rect x="59.500" y="29" width="5" height="5" fill="#ffcf70" stroke-width="1.300"/><rect x="19" y="49.500" width="32" height="9.500" rx="4.700" fill="#fff" stroke-width="1.500"/><rect x="57" y="49.500" width="32" height="9.500" rx="4.700" fill="#fff" stroke-width="1.500"/>'+_texto(35,56,'Entrar',5)+_texto(73,56,'Ir embora',5))
+
+# ---- A fase do aeroporto: o piloto, a chave, a porta do hangar e o avião ----
+def _chavinha(x,y,e=1,luz=False):
+    halo='<circle r="8.500" fill="#fff6c9" stroke="#e0a21b" stroke-width="1.700"/>' if luz else ''
+    return f'<g transform="translate({x} {y}) scale({e})">{halo}<g stroke-width="1.500"><path d="M-.500 -1.300H6.500V3.200H4.300V1.300H2.800V2.800H.900V1.300H-.500Z" fill="#ffca45"/><circle cx="-3" r="3.300" fill="#ffca45"/><circle cx="-3" r="1" fill="#fff"/></g></g>'
+def _piloto(x,y,e=1):
+    """O piloto com os pés em x, y."""
+    return f'<g transform="translate({x} {y}) scale({e})" stroke-width="1.700"><path d="M-3.800 0V-7H3.800V0H.800V-3H-.800V0Z" fill="#33508c"/><path d="M-4.300 -5Q-4.500 -11.500 0 -11.500T4.300 -5Z" fill="#3f86f5"/><circle cy="-15" r="4.400" fill="#f0b98a"/><path d="M-4.800 -16Q-4.500 -21 0 -21T4.800 -16Z" fill="#243f73"/><path d="M3.500 -16H7" stroke-width="2"/><circle cx="1.800" cy="-14.300" r=".800" fill="#142d53" stroke="none"/></g>'
+def _hangar(aberta=False,aviao=True,chao=60):
+    """O hangar cortado de lado. A porta fica à esquerda, e dá pra ver o que tem lá dentro."""
+    o=f'<path d="M51 {chao}V{chao-22}Q74 {chao-42} 97 {chao-22}V{chao}Z" fill="#f4f7fd" stroke-width="2.200"/><path d="M48.500 {chao-21}Q74 {chao-44} 99.500 {chao-21}" stroke="#d9482b" stroke-width="4"/>'
+    if aviao: o+=_aviaozinho(83,chao-7,0,.52)
+    if aberta: o+=f'<path d="M51 {chao-1}V{chao-15}" stroke="#f4f7fd" stroke-width="3.400"/><rect x="47.500" y="{chao-20}" width="6.500" height="5" rx="1" fill="#c98a4b" stroke-width="1.700"/>'
+    else: o+=f'<rect x="47.500" y="{chao-20}" width="6.500" height="20" rx="1" fill="#c98a4b" stroke-width="1.900"/><circle cx="50.700" cy="{chao-9.500}" r="2.300" fill="#ffe9a8" stroke-width="1.200"/><path d="M50.700 {chao-10}v2" stroke-width="1.300"/>'
+    return o
+def _plataforma(x,y,w=17):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="4.500" rx="1.500" fill="#c98a4b" stroke-width="1.700"/>'
+def _aero(chave=(64,50),piloto=(18,60),aberta=False,luz=False,extra='',dedo='',barra=False,aviao=True):
+    return _fase(_ceu_da_fase()+_hangar(aberta,aviao)+_plataforma(23,38)+(_chavinha(*chave,.95,luz) if chave else '')+(_piloto(*piloto,.92) if piloto else '')+extra,dedo,False)
+def _aeromonta():
+    """A hora de montar a fase: as peças embaixo e o dedo trazendo a chave."""
+    pecas='<rect x="8" y="62.500" width="92" height="15" fill="#fff" stroke="none"/>'+''.join(f'<rect x="{x}" y="64.300" width="17" height="11" rx="2.600" fill="#eaf1fd" stroke="#9fb4d8" stroke-width="1.400"/>' for x in (12,32,52))+_chavinha(19.500,69.800,.9)+'<rect x="37.700" y="65.800" width="5" height="8" rx=".800" fill="#c98a4b" stroke-width="1.300"/>'+_plataforma(54,68.500,13)+'<circle cx="88" cy="69.800" r="5.600" fill="#35bd79" stroke="none"/><path d="M86.200 66.800V72.800L91 69.800Z" fill="#fff" stroke="none"/>'
+    return _fase(_ceu_da_fase()+_hangar()+_plataforma(23,38)+_piloto(18,60,.92)+_chavinha(64,49,.95)+pecas,_mao(66,51,.9))
+def _aeroapaga():
+    botao='<rect x="30" y="17" width="48" height="13" rx="6.500" fill="#d9482b" stroke="#fff" stroke-width="2"/>'+_texto(54,25.700,'Apagar tudo',5.900,'#fff')
+    return _aero(piloto=(43,60),extra='<path d="M8 11H101V62H8Z" fill="#142d53" fill-opacity=".28" stroke="none"/>'+botao,dedo=_mao(68,27,.95))
+CAMINHO='<path d="M22 56H39" stroke="#ff7b52" stroke-width="2.200" stroke-dasharray="3.500 3.500"/>'
+TRAVOU='<g transform="translate(44 33)"><path d="M-3.500 -3.500L3.500 3.500M3.500 -3.500L-3.500 3.500" stroke="#d9482b" stroke-width="3"/></g>'
+SAIU='<path d="M84 53H54Q24 54 17 40Q13 30 21 26" stroke="#ff7b52" stroke-width="2.200" stroke-dasharray="3.500 3.500"/>'
+
 def _dinodesenho(dentes=0):
     """O dinossauro da Debinha, com a boca aberta. Os dentes entram um por um."""
     boca='<path d="M75 31L101 25.500Q104 34 99 40.500Q86 42.500 75 31Z" fill="#c9414b" stroke-width="2.600"/>'
@@ -185,6 +279,30 @@ def _dinotablet(modo):
     if modo=='pronto': return _app(f'<g transform="translate(33 18) scale(.53)" stroke-width="4.200">{_dinodesenho(4)}</g>')
     return _app(f'<g transform="translate(-103 0) scale(1.850)" stroke-width="1.700">{_dinodesenho(2)}</g>',_mao(75,52,.95))
 
+def _cincousos(escolhido=None):
+    """Os cinco usos da tela, com nome. Quando um é escolhido, ele ganha cor forte e os outros ficam claros."""
+    from ilustracoes import D
+    D=dict(D,desenho=_app(_foguetinho(),_mao(72,46,.95)))
+    usos=[('Assistir','filme','#ffd9a8'),('Jogar','jogar','#ffe28a'),('Conversar','fala','#bfeadb'),('Pesquisar','busca','#cfe2ff'),('Criar','desenho','#dccbff')]
+    o=''
+    for i,(nome,icone,cor) in enumerate(usos):
+        x,y=(2+i*35.5,2) if i<3 else (19.8+(i-3)*35.5,46)
+        foco=escolhido==nome; fora=escolhido and not foco
+        o+=f'<g{" opacity=\".38\"" if fora else ""}><rect x="{x}" y="{y}" width="33" height="40" rx="5.500" fill="{cor}" stroke="{"#ff6a3d" if foco else "#142d53"}" stroke-width="{3.400 if foco else 1.900}"/><svg x="{x+4}" y="{y+5}" width="25" height="20.400" viewBox="0 0 108 88"><g stroke-width="5">{D[icone]}</g></svg>'+_texto(x+16.500,y+34.600,nome,5.400)+'</g>'
+    return o
+def _reuniao():
+    """A reunião do Júlio no computador: quatro pessoas, com a câmera e o microfone ligados."""
+    def gente(x,y,fundo,pele,cabelo,roupa): return f'<rect x="{x}" y="{y}" width="35" height="20" rx="2.500" fill="{fundo}" stroke-width="1.300"/><svg x="{x}" y="{y}" width="35" height="20" viewBox="0 0 35 20"><path d="M8 20Q9 14 17.500 14T27 20Z" fill="{roupa}" stroke-width="1.300"/><circle cx="17.500" cy="9.500" r="4.600" fill="{pele}" stroke-width="1.300"/><path d="M12.700 9Q12.500 3.500 17.500 3.500T22.300 9Q17.500 5.500 12.700 9Z" fill="{cabelo}" stroke-width="1.100"/></svg>'
+    return _notebook(gente(17.500,11,'#cfe2ff','#e8b083','#4a2f24','#35bd79')+gente(55.500,11,'#ffe6c2','#a86b45','#21324f','#ff7b6a')+gente(17.500,33,'#e4dbff','#f2c9a0','#a4562a','#ffca45')+gente(55.500,33,'#d6f3e4','#c98a5c','#2b2440','#3f86f5')
+        +'<rect x="15" y="54" width="78" height="9" fill="#243f73" stroke="none"/><circle cx="46" cy="57.800" r="3" fill="#35bd79" stroke="none"/><circle cx="54" cy="57.800" r="3" fill="#35bd79" stroke="none"/><circle cx="62" cy="57.800" r="3" fill="#ff4d4d" stroke="none"/>','#f4f7fd')
+def _planogrupos(linhas=5):
+    """As cinco perguntas em dois grupos: duas sobre o filho, respondidas uma vez, e três que mudam com o dia."""
+    o='<rect x="32" y="9" width="44" height="26" fill="#fff2c4" stroke="none"/><rect x="32" y="35" width="44" height="42" fill="#dcebff" stroke="none"/>'
+    o+='<g transform="translate(35 10.800) scale(.085)" stroke-width="12"><circle cx="54" cy="34" r="25" fill="#e8b083"/><path d="M29 32Q27 5 54 5T79 32Q54 14 29 32Z" fill="#4a2f24"/></g>'+_texto(59.500,16.800,'Meu filho',5)+_texto(54,42.600,'O meu dia',5)
+    for i,(y,x2) in enumerate([(22,69),(29,64),(50,70),(59,65),(68,67)]):
+        ok=i<linhas
+        o+=f'<rect x="36" y="{y-2.600}" width="5.600" height="5.600" rx="1.700" fill="{("#ffb020" if i<2 else "#3f86f5") if ok else "#fff"}" stroke-width="1.400"/><path d="M45.500 {y+.300}H{x2}" stroke="{"#5b7196" if ok else "#b9c8e2"}" stroke-width="2.600"/>'
+    return _celular(o,'#fff')
 def _planocel(linhas=5):
     """O plano na tela do celular: cinco linhas, com quantas já estiverem preenchidas."""
     cores=['#ffd45c','#ff9a8b','#8fd9c2','#b3a6f5','#7cc8f2']
@@ -466,6 +584,32 @@ CAPITULOS={
  'fasenuvem':_fase(_ceu_da_fase()+_pista(82,62,16)+_montanha(57,61)+_nuvem(57,62,1.050,True)+_montanha(57,61,1,True)+'<path d="M14 42H49" stroke="#ff7b52" stroke-width="2.400" stroke-dasharray="4 4"/>'+_batida(50,43)),
  'fasearrasta':_fase(_ceu_da_fase()+_pista(82,62,16)+_montanha(57,61)+_nuvem(30,58,.850),_mao(35,48,.95),True),
  'fasecerta':_fase(_ceu_da_fase()+_pista(82,62,16)+_montanha(57,61)+_nuvem(27,58,.750)+'<path d="M12 34Q50 6 88 56" stroke="#ff7b52" stroke-width="2.400" stroke-dasharray="4 4"/>'+_aviaozinho(73,31,32,.560)),
+ # O jogo das tocas, no programa de slides, e a fase do aeroporto, no tablet.
+ 'slidesvazio':_notebook(_quadrinho(17.500,12,.265,'<rect width="54" height="40" fill="#fff" stroke="none"/>','#3f86f5',2)+_quadrinho(35,14.500,1,'<rect width="54" height="40" fill="#fff" stroke="none"/><path d="M27 13V27M20 20H34" stroke="#a9bbda" stroke-width="3"/>'),'#e9effa'),
+ 'tocas':_slides(_campotocas(),0,1),
+ 'tocacoelho':_slides(_telacoelho(),1,2),
+ 'tocatatu':_slides(_telatatu(False),2),
+ 'tocavolta':_slides(_telatatu(),2),
+ 'tocaspegadas':_slides(_campotocas(True),0,3,'',True),
+ 'tocasfila':_tocasfila(),
+ 'tocaslink':_tocaslink(),
+ 'tocasachou':_tocasachou(),
+ 'historiatela':_historiatela(),
+ 'usosnojogo':_usos(0),
+ 'usosassistir':_usos(1),
+ 'usospesquisar':_usos(3),
+ 'usoscriar':_usos(4),
+ 'usostodos':_usos(),
+ 'aeromonta':_aeromonta(),
+ 'aerofase':_aero(),
+ 'aeroapaga':_aeroapaga(),
+ 'aeroporta':_aero(piloto=(43,60),extra=CAMINHO+TRAVOU),
+ 'aerodentro':_aero(piloto=(43,60),luz=True,extra=CAMINHO),
+ 'aeroperto':_aero(chave=(30,55),dedo=_mao(32,57,.9)),
+ 'aeroalto':_aero(chave=(31.500,32.500),dedo=_mao(34,34,.9)),
+ 'aerocerta':_aero(chave=(31.500,32.500),luz=True),
+ 'aerovoou':_aero(chave=None,piloto=None,aberta=True,aviao=False,extra=SAIU+_aviaozinho(35,22,-16,.66)),
+ 'pao':'<path d="M24 30H84L79 82H29Z" fill="#d9a866"/><path d="M24 30L30 22H78L84 30Z" fill="#c08f4e"/><path d="M36 24Q30 4 42 4T50 24ZM51 24Q48 -1 59 2T65 24ZM66 24Q68 6 77 9T76 25Z" fill="#f0bf7a"/><path d="M39 11l5 2M39.500 17l6 1.500M55 9l5 1.500M55 16l6 1M71 15l4 1.500" stroke-width="2"/><path d="M41 50Q54 42 67 50M44 60Q54 54 64 60" stroke="#a8763a" stroke-width="2.600"/>',
  'pistacurta':_fase(_ceu_da_fase(56)+_pista(18,58,30)+'<path d="M20 57H72" stroke="#ff7b52" stroke-width="2.200" stroke-dasharray="4 4"/>'+_aviaozinho(80,54)+_texto(80,38,'!',18,'#d9482b')),
  'pistaponta':_fase(_ceu_da_fase(56)+_pista(18,58,30)+_aviaozinho(80,54),_mao(49,60,.78)),
  'pistalonga':_fase(_ceu_da_fase(56)+_pista(18,58,74)+_aviaozinho(70,53.500),_mao(91,60,.78)),
@@ -473,7 +617,12 @@ CAPITULOS={
  'dinodentegrande':_dinotablet('grande'),
  'dinodentes':_dinotablet('pronto'),
  'planocel':_planocel(),
- 'planotres':_planocel(3),
+ 'planogrupos':_planogrupos(),
+ 'planodois':_planogrupos(2),
+ 'cincousos':_cincousos(),
+ 'usocriarfoco':_cincousos('Criar'),
+ 'usoassistirfoco':_cincousos('Assistir'),
+ 'reuniao':_reuniao(),
  'planovazio':_planocel(0),
  'frasecel':_frasecel(),
  'perguntascel':_perguntascel(),

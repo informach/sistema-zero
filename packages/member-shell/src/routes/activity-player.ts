@@ -37,6 +37,8 @@ import {
   GuardianActivitySuggestionSchema,
   LearnerActivitySuggestionListSchema,
   OpenGuardianActivityDemoCommandSchema,
+  ResumeGuardianDemoQuerySchema,
+  ResumeGuardianDemoResultSchema,
 } from '@sistemazero/core/activity-guidance'
 import { ACTIVITY_INTERACTION_REQUEST_MAX_BYTES } from '@sistemazero/core/activity-interactions'
 import {
@@ -1403,13 +1405,39 @@ export function createGuardianLibraryRoutes(deps: {
     },
     demoList: {
       async GET(request: Request, { params }: Params<{ profileId: string }>) {
-        const denied = await parent(false, request)
+        const search = new URL(request.url).searchParams
+        const resume = search.has('resume')
+        // A retomada tem as mesmas restrições de sessão da abertura, inclusive em suporte.
+        const denied = await parent(resume, request)
         if (denied) return denied
         const { profileId } = await params
         if (!uuid(profileId)) return notFound()
-        const search = new URL(request.url).searchParams
         if ([...search.keys()].some((key) => search.getAll(key).length !== 1))
           return failure('INVALID_QUERY', 'Página de experimentos inválida.', 400)
+        if (resume) {
+          const input = ResumeGuardianDemoQuerySchema.safeParse(Object.fromEntries(search))
+          if (!input.success) return failure('INVALID_QUERY', 'Retomada inválida.', 400)
+          const { resume: revisionId, variantId } = input.data
+          return guarded(
+            request,
+            async () => {
+              const result = await call(request, `${child(profileId)}/activity-demos`, 'GET', {
+                query: { resume: revisionId, ...(variantId ? { variantId } : {}) },
+              })
+              if (result.status >= 400) return upstreamError(result)
+              const checked = ResumeGuardianDemoResultSchema.safeParse(result.body)
+              if (!checked.success) return UNAVAILABLE()
+              const { demo } = checked.data
+              if (
+                demo &&
+                (demo.revisionId !== revisionId || (variantId && demo.variantId !== variantId))
+              )
+                return UNAVAILABLE()
+              return reply(checked.data)
+            },
+            'libraries.demo_resume_failed',
+          )
+        }
         const parsed = OwnedActivityDemoPageQuerySchema.safeParse(Object.fromEntries(search))
         if (!parsed.success)
           return failure('INVALID_QUERY', 'Página de experimentos inválida.', 400)
@@ -1454,12 +1482,36 @@ export function createGuardianLibraryRoutes(deps: {
         if (!body.success) return failure('INVALID_BODY', 'Pedido inválido.', 400)
         return guarded(
           request,
-          async () =>
-            demoReply(
-              await call(request, `${child(profileId)}/activity-demos`, 'POST', {
-                body: body.data,
-              }),
-            ),
+          async () => {
+            // O recibo de abertura pertence à conta e à operação. Se a autorização
+            // expirar no Members, consultar de novo com o mesmo comando, dentro
+            // do prazo original. Não repetir recusas nem pausas indicadas na borda.
+            const path = `${child(profileId)}/activity-demos`
+            const { signal } = request
+            const deadline = performance.now() + 15_000
+            const send = (timeoutMs: number) =>
+              deps.gateway(path, { method: 'POST', signal, timeoutMs, body: body.data })
+            let result = await send(15_000)
+            if (result.status === 503 && !result.retryAfter && deadline - performance.now() > 450) {
+              await delay(450, undefined, { signal })
+              const changed = await parent(true, request)
+              if (changed) return changed
+              signal.throwIfAborted()
+              const remaining = Math.floor(deadline - performance.now())
+              if (remaining > 0) result = await send(remaining)
+            }
+            const opened = await demoReply(result)
+            if (opened.status !== 503) return opened
+            // O cliente antigo só repete ACTIVITY_UNAVAILABLE. Não multiplicar
+            // as tentativas na troca de versão ou após uma pausa do serviço.
+            const response = failure(
+              'ACTIVITY_DEMO_UNAVAILABLE',
+              'Não deu para abrir a atividade agora. Tente de novo.',
+              503,
+            )
+            if (result.retryAfter) response.headers.set('retry-after', result.retryAfter)
+            return response
+          },
           'libraries.demo_open_failed',
         )
       },

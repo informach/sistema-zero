@@ -22,6 +22,12 @@ export interface ActivityDemoStore<Tx = unknown> {
     after: OwnedActivityDemoCursor | null,
     beforeSql: () => Promise<void>,
   ): Promise<OwnedActivityDemoPage>
+  recordedStarts(
+    tx: Tx,
+    demo: ActivityDemoRecord,
+    profileId: string,
+    beforeSql: () => Promise<void>,
+  ): Promise<ReadonlySet<string>>
   hasOriginal(tx: Tx, demo: ActivityDemoRecord, beforeSql: () => Promise<void>): Promise<boolean>
   findByTarget(
     tx: Tx,

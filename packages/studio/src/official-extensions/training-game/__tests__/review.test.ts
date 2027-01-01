@@ -159,11 +159,53 @@ describe('revisão de continuidade e representação do Jogo de Treino', () => {
     )
     expect(conditional === null).toBe(false)
     conditional?.click()
-    button('Rodar o robô')?.click()
+    button('Andar')?.click()
     await new Promise((resolve) => setTimeout(resolve, 750))
     expect(status()).toContain('O robô chegou')
   })
 
+  test('edita uma seta depois de bater na borda e preserva o trecho que não alcançou o baú', async () => {
+    boot(
+      (api) => {
+        api.malha(3, 3)
+        api.roboInicio(1, 1)
+        api.tesouro(3, 3)
+        api.comandosRobo('se')
+      },
+      (api) => api.responder('caminho', 4),
+    )
+    const cmd = (name: string) => {
+      const b = document.querySelector<HTMLButtonElement>('[aria-label="' + name + '"]')
+      if (!b) throw Error(name)
+      b.click()
+    }
+    const line = () =>
+      Array.from(document.querySelectorAll('.jt-strip button:not(.jt-empty)'), (b) =>
+        b.getAttribute('aria-label'),
+      )
+    cmd('Andar para cima')
+    cmd('Andar para baixo')
+    button('Andar')?.click()
+    expect(status()).toContain('beira')
+    expect(line()[0]).toContain('foi aqui')
+    cmd('Andar para a direita')
+    expect(line()).toEqual(['Seta 1 de 2, para a direita', 'Seta 2 de 2, para baixo'])
+    cmd('Apagar')
+    expect(line()).toEqual(['Seta 1 de 1, para a direita'])
+    cmd('Repetir o último comando')
+    expect(line()[1]).toContain('direita')
+    cmd('Seta 1 de 2, para a direita')
+    cmd('Andar para baixo')
+    button('Andar')?.click()
+    await new Promise((resolve) => setTimeout(resolve, 880))
+    expect(status()).toContain('parou aqui')
+    expect(line()).toHaveLength(2)
+    expect(document.querySelector('.jt-empty[aria-current]')).not.toBeNull()
+    cmd('Apagar')
+    expect(line()).toHaveLength(1)
+    button('Recomeçar')?.click()
+    expect(line()).toHaveLength(0)
+  })
   test('recomeçar o robô cancela a execução anterior sem registrar uma tentativa errada', async () => {
     let misses = 0
     boot(
@@ -180,7 +222,7 @@ describe('revisão de continuidade e representação do Jogo de Treino', () => {
       },
     )
     document.querySelector<HTMLButtonElement>('[aria-label="Andar para a direita"]')?.click()
-    button('Rodar o robô')?.click()
+    button('Andar')?.click()
     button('Recomeçar')?.click()
     await new Promise((resolve) => setTimeout(resolve, 750))
     expect(misses).toBe(0)
@@ -208,10 +250,14 @@ describe('revisão de continuidade e representação do Jogo de Treino', () => {
       },
       (api) => api.responder('montar', 4),
     )
-    button('+0.1')?.click()
-    button('+0.2')?.click()
+    for (const value of ['+0,10', '+0,20']) {
+      const coin = button(value)
+      expect(coin).toBeDefined()
+      coin?.click()
+    }
+    expect(document.querySelectorAll('.jt-coin')).toHaveLength(2)
     button('Conferir')?.click()
-    expect(status()).toContain('Isso!')
+    expect(status()).toBe('Isso! A resposta é R$\u00a00,30.')
   })
 
   test('números negativos continuam com alternativas distintas', () => {
@@ -265,6 +311,30 @@ describe('revisão de continuidade e representação do Jogo de Treino', () => {
     expect(status()).toContain('Boa escolha')
   })
 
+  for (const [text, face, companion, manual = false] of [
+    ['A raiva foi ficando menor.', 'calma', 'ninguem'],
+    ['Perdeu a disputa e ficou brava.', 'brava', 'ninguem'],
+    ['Não ficou com raiva, ficou triste.', 'triste', 'ninguem'],
+    ['Ficou com medo e contou tudo.', 'medo', 'pronta:gata'],
+    ['Não contou, mas conseguiu!', 'alegre', 'ninguem'],
+    ['Conversou e respirou.', 'duvida', 'ninguem', true],
+    ['Perdeu o jogo.', 'festa', 'pronta:coruja', true],
+    ['Uma praça.', 'alegre', 'ninguem'],
+  ] as const) {
+    test('Expressão e companhia na cena ' + text, () => {
+      boot(
+        (api) => {
+          api.cena('inicio', text, manual ? { cara: face, junto: companion } : undefined)
+          api.escolha('Sair', 'fim', 'boa')
+        },
+        (api) => api.responder('historia', 2),
+      )
+      const host = document.querySelector<HTMLElement>('.szt-host')
+      expect(host?.dataset.face, text).toBe(face)
+      expect(host?.dataset.companion, text).toBe(companion)
+    })
+  }
+
   test('a consequência de uma escolha sai da pergunta quando a história segue', () => {
     boot(
       (api) => {
@@ -286,7 +356,7 @@ describe('revisão de continuidade e representação do Jogo de Treino', () => {
     button('Contar pra alguém')?.click()
     expect(tela()).toContain('A raiva foi ficando menor.')
     expect(tela()).not.toContain('O tênis voou longe')
-    expect(tela()).toContain(primeira)
+    expect(tela()).toContain('E agora?')
   })
 
   test('valores além do desenho não são substituídos silenciosamente pelo teto', () => {

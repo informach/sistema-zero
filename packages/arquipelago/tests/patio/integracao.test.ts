@@ -126,7 +126,7 @@ test('todas as casas ficam no patamar sem lacunas entre os vértices de 2 m', ()
   expect(nivelar(-92, -76, 6.76)).toBe(6.76)
 })
 test('malhas do acervo são completas e a paleta acompanha a régua Kids', async () => {
-  expect(Object.keys(dados)).toHaveLength(8)
+  expect(Object.keys(dados)).toHaveLength(9)
   for (const [id, b] of Object.entries(dados)) {
     const { d, rgb, quadros } = await decodificar(id, b)
     expect(d.every((x) => x > 0)).toBeTrue()
@@ -188,4 +188,29 @@ test('a pista acompanha os encaixes nas salas 4 e 8, sem depender da posição d
   expect(objetivo(oito, { ...e, p: a })).toBe(objetivo(oito, e))
   expect(objetivo(oito, { ...e, a })).toContain('triângulo')
   expect(objetivo(oito, { ...e, a, b })).toContain('sol')
+})
+
+test('leitura pode explorar sem enviar comandos nem recuperar ou apagar rascunhos', async () => {
+  const { rede, dados, pedidos } = simular()
+  const chave = 'arquipelago.patio.1.a'
+  const rascunho = JSON.stringify([{ id: crypto.randomUUID(), revisao: 0, operacao: descobrir }])
+  dados.set(chave, rascunho)
+  const fila = filaPatio(
+    primeiro(),
+    rede,
+    new AbortController().signal,
+    'a',
+    {
+      getItem: (k) => dados.get(k) ?? null,
+      setItem: (k, v) => dados.set(k, v),
+      removeItem: (k) => dados.delete(k),
+    },
+    true,
+  )
+  expect(fila.atual.revisao).toBe(0)
+  expect(fila.registrar(descobrir)).toBeTrue()
+  expect(fila.atual.progresso.descoberto).toBeTrue()
+  await fila.confirmar()
+  expect(pedidos).toHaveLength(0)
+  expect(dados.get(chave)).toBe(rascunho)
 })

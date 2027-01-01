@@ -45,7 +45,7 @@ export const trainingPiecesRuntime = `
   PIECE.grupos = function (stage, piece, objectArt, ART) {
     var groups = num(piece.a, NaN), each = num(piece.b, NaN);
     if (!whole(groups, 12) || !whole(each, 12))
-      return summary(stage, String(piece.a) + ' grupos com ' + String(piece.b) + ' em cada · representação numérica');
+      return summary(stage, pt(piece.a) + ' grupos com ' + pt(piece.b) + ' em cada · representação numérica');
     var wrap = labelled(el('div'), groups + ' grupos com ' + each + ' em cada');
     wrap.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%';
     for (var g = 0; g < groups; g++) {
@@ -60,7 +60,7 @@ export const trainingPiecesRuntime = `
   /** Quadro de dez com a fichas (b quadros, se precisar de mais de um). */
   PIECE.quadroDez = function (stage, piece, objectArt, ART) {
     var count = num(piece.a, NaN);
-    if (!whole(count, 40)) return summary(stage, String(piece.a) + ' fichas · representação numérica');
+    if (!whole(count, 40)) return summary(stage, pt(piece.a) + ' fichas · representação numérica');
     var frames = Math.max(1, Math.ceil(count / 10));
     var wrap = labelled(el('div'), count + ' fichas no quadro de dez');
     wrap.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap;justify-content:center';
@@ -84,7 +84,7 @@ export const trainingPiecesRuntime = `
     if (max - min > 20) { min = Math.floor(lo); max = Math.ceil(hi); }
     var span = Math.max(1, max - min);
     var pos = function (v) { return ((v - min) / span) * 100 + '%'; };
-    var line = labelled(el('div', 'szp-line'), 'Reta numérica: começa em ' + start + ' e salta ' + jump);
+    var line = labelled(el('div', 'szp-line'), 'Reta numérica: começa em ' + pt(start) + ' e salta ' + pt(jump));
     line.appendChild(el('i', 'szp-axis'));
     // Intervalo grande (reta de 0 a um milhão): versão resumida, com no máximo 11 marcas, todas
     // com número; senão, uma marca por número, como antes.
@@ -146,7 +146,7 @@ export const trainingPiecesRuntime = `
   /** Contas (rekenrek): a contas em fileiras de dez, cinco vermelhas e cinco brancas. */
   PIECE.contas = function (stage, piece) {
     var count = num(piece.a, NaN);
-    if (!whole(count, 100)) return summary(stage, String(piece.a) + ' contas · representação numérica');
+    if (!whole(count, 100)) return summary(stage, pt(piece.a) + ' contas · representação numérica');
     var rack = labelled(el('div', 'szp-rack'), count + ' contas');
     for (var r = 0; r < Math.max(1, Math.ceil(count / 10)); r++) {
       var row = el('div', 'szp-row');
@@ -165,7 +165,7 @@ export const trainingPiecesRuntime = `
   /** Base dez: placas de cem, barras de dez e cubinhos. */
   PIECE.baseDez = function (stage, piece) {
     var n = num(piece.a, NaN);
-    if (!whole(n, 999)) return summary(stage, String(piece.a) + ' em base dez · representação numérica');
+    if (!whole(n, 999)) return summary(stage, pt(piece.a) + ' em base dez · representação numérica');
     var wrap = labelled(el('div'), n + ' em base dez');
     wrap.style.cssText = 'display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;justify-content:center';
     var add = function (count, cls) { for (var i = 0; i < count; i++) wrap.appendChild(el('i', cls)); };
@@ -226,7 +226,7 @@ export const trainingPiecesRuntime = `
   PIECE.fracao = function (stage, piece) {
     var parts = num(piece.b, NaN), on = num(piece.a, NaN);
     if (!whole(parts, 24) || parts < 1 || !whole(on, parts))
-      return summary(stage, 'Fração: ' + String(piece.a) + '/' + String(piece.b) + ' · representação numérica');
+      return summary(stage, 'Fração: ' + pt(piece.a) + '/' + pt(piece.b) + ' · representação numérica');
     var bar = labelled(el('div', 'szp-bar'), on + ' de ' + parts + ' partes pintadas');
     for (var i = 0; i < parts; i++) bar.appendChild(el('i', i < on ? 'on' : ''));
     stage.appendChild(bar);
@@ -234,8 +234,8 @@ export const trainingPiecesRuntime = `
 
   /** Balança: a de um lado e "?" (ou b) do outro. */
   PIECE.balanca = function (stage, piece) {
-    var right = piece.b === undefined || piece.b === null || piece.b === '' ? '?' : String(piece.b);
-    var scale = labelled(el('div', 'szp-scale'), 'Balança: ' + piece.a + ' de um lado e ' + right + ' do outro');
+    var right = piece.b === undefined || piece.b === null || piece.b === '' ? '?' : pt(piece.b);
+    var scale = labelled(el('div', 'szp-scale'), 'Balança: ' + pt(piece.a) + ' de um lado e ' + right + ' do outro');
     scale.appendChild(el('i', 'szp-beam'));
     var pans = el('div', 'szp-pans');
     pans.appendChild(el('div', 'szp-pan', piece.a));
@@ -248,7 +248,7 @@ export const trainingPiecesRuntime = `
   PIECE.malha = function (stage, piece) {
     var rows = num(piece.a, NaN), cols = num(piece.b, NaN);
     if (!whole(rows, 12) || !whole(cols, 12) || rows < 1 || cols < 1)
-      return summary(stage, String(piece.a) + ' linhas e ' + String(piece.b) + ' colunas · representação numérica');
+      return summary(stage, pt(piece.a) + ' linhas e ' + pt(piece.b) + ' colunas · representação numérica');
     var grid = labelled(el('div', 'szp-frame'), rows + ' linhas e ' + cols + ' colunas');
     grid.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(18px, 40px))';
     for (var i = 0; i < rows * cols; i++) grid.appendChild(el('i', 'szp-cell'));
@@ -259,8 +259,8 @@ export const trainingPiecesRuntime = `
   PIECE.plano = function (stage, piece) {
     var x = num(piece.a, NaN), y = num(piece.b, NaN);
     if (!isFinite(x) || !isFinite(y) || x < 0 || x > 10 || y < 0 || y > 10)
-      return summary(stage, 'Ponto no plano: x ' + String(piece.a) + ', y ' + String(piece.b) + ' · representação numérica');
-    var plane = labelled(el('div', 'szp-plane'), 'Ponto no plano: x ' + x + ', y ' + y);
+      return summary(stage, 'Ponto no plano: x ' + pt(piece.a) + ', y ' + pt(piece.b) + ' · representação numérica');
+    var plane = labelled(el('div', 'szp-plane'), 'Ponto no plano: x ' + pt(x) + ', y ' + pt(y));
     plane.style.backgroundImage = 'linear-gradient(#dfe4f5 1px, transparent 1px), linear-gradient(90deg, #dfe4f5 1px, transparent 1px)';
     plane.style.backgroundSize = '10% 10%';
     var dot = el('i', 'szp-dot');
@@ -272,11 +272,11 @@ export const trainingPiecesRuntime = `
 
   /** Formas: a lista de formas separadas por vírgula (ou a forma de a lados). */
   PIECE.formas = function (stage, piece) {
-    var wrap = labelled(el('div'), 'Formas: ' + piece.a);
+    var wrap = labelled(el('div'), 'Formas: ' + pt(piece.a));
     wrap.style.cssText = 'display:flex;gap:14px;flex-wrap:wrap;justify-content:center';
     var sides = num(piece.a, NaN);
     if (isFinite(sides) && (!whole(sides, 24) || sides < 3))
-      return summary(stage, 'Forma com ' + String(piece.a) + ' lados · representação numérica');
+      return summary(stage, 'Forma com ' + pt(piece.a) + ' lados · representação numérica');
     if (isFinite(sides) && sides >= 3) {
       var pts = [];
       for (var i = 0; i < sides; i++) {
@@ -287,7 +287,7 @@ export const trainingPiecesRuntime = `
       box.style.cssText = 'width:140px;height:140px;display:block';
       box.innerHTML = '<svg viewBox="0 0 100 100"><polygon points="' + pts.join(' ') + '" fill="#4f46e5" stroke="#312e81" stroke-width="3"/></svg>';
       wrap.appendChild(box);
-    } else String(piece.a).split(',').forEach(function (name) { wrap.appendChild(tile(name.trim())); });
+    } else pt(piece.a).split(',').forEach(function (name) { wrap.appendChild(tile(name.trim())); });
     stage.appendChild(wrap);
   };
 
@@ -299,12 +299,12 @@ export const trainingPiecesRuntime = `
     }).filter(function (d) { return d.label; });
     var max = data.reduce(function (m, d) { return Math.max(m, d.value); }, 1);
     var colors = ['#e23b3b', '#f4b400', '#7c3aed', '#22a06b', '#2f6fde', '#ec4899'];
-    var wrap = labelled(el('div'), 'Gráfico: ' + data.map(function (d) { return d.label + ' ' + d.value; }).join(', '));
+    var wrap = labelled(el('div'), 'Gráfico: ' + data.map(function (d) { return d.label + ' ' + pt(d.value); }).join(', '));
     var bars = el('div', 'szp-bars');
     var labels = el('div');
-    labels.style.cssText = 'display:flex;gap:14px;padding:4px 16px 0;font-weight:800;font-size:13px';
+    labels.style.cssText = 'display:flex;gap:14px;padding:4px 16px 0;font-weight:800;font-size:15px';
     data.forEach(function (d, i) {
-      var b = el('div', '', d.value);
+      var b = el('div', '', d.value); b.dataset.raw=String(d.value);
       b.style.height = Math.max(8, (d.value / max) * 160) + 'px';
       b.style.background = colors[i % colors.length];
       bars.appendChild(b);
@@ -319,7 +319,7 @@ export const trainingPiecesRuntime = `
 
   /** Roleta: as cores separadas por vírgula em a (cada cor é uma parte igual). */
   PIECE.roleta = function (stage, piece) {
-    var parts = String(piece.a).split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    var parts = pt(piece.a).split(',').map(function (x) { return x.trim(); }).filter(Boolean);
     if (!parts.length) parts = ['vermelho', 'azul'];
     var step = 100 / parts.length;
     var stops = parts.map(function (name, i) {
@@ -336,7 +336,7 @@ export const trainingPiecesRuntime = `
     var n = num(piece.a, NaN);
     var bits = Math.max(1, Math.min(8, Math.round(num(piece.b, 4))));
     if (!whole(n, Math.pow(2, bits) - 1))
-      return summary(stage, 'Número ' + String(piece.a) + ': não cabe em ' + bits + ' cartões binários.');
+      return summary(stage, 'Número ' + pt(piece.a) + ': não cabe em ' + bits + ' cartões binários.');
     var wrap = labelled(el('div', 'szp-cards'), 'Cartões binários do número ' + n);
     for (var i = bits - 1; i >= 0; i--) {
       var on = (n >> i) & 1;
@@ -348,8 +348,8 @@ export const trainingPiecesRuntime = `
   /** Só o número (ou a conta escrita): o padrão quando a peça não tem desenho. */
   PIECE.numero = function (stage, piece) {
     var text = piece.b === undefined || piece.b === '' || piece.b === null
-      ? String(piece.a)
-      : String(piece.a) + ' e ' + String(piece.b);
+      ? pt(piece.a)
+      : pt(piece.a) + ' e ' + pt(piece.b);
     stage.appendChild(labelled(el('div', 'szp-number', text), text));
   };
 `

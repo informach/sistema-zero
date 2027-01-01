@@ -42,10 +42,10 @@ Pesquisar junto, dar uma pista quando o filho já achou uma resposta e escolher 
 
 Ajudar o filho a criar na tela sem tomar conta da ideia, dar uma pista que manda testar e escolher uma plataforma com aula que ensina a criar. [Abrir aula](transformando-o-vilao-em-aliado-aula-8.md)
 
-### Aula 9. O que a criança descobre quando alguém joga?
+### Aula 9. Quando ele cria o próprio jogo
 
-Jogar na tela o jogo que o filho inventou, dar uma pista contando o que aconteceu com você e escolher uma aula que ensina a criar jogos. [Abrir aula](transformando-o-vilao-em-aliado-aula-9.md)
+Criar um jogo na tela junto com o filho, dar uma pista quando o jogo não funciona e escolher uma aula que ensina a criar jogos. [Abrir aula](transformando-o-vilao-em-aliado-aula-9.md)
 
 ### Aula 10. E na minha casa, por onde eu começo?
 
-Montar um plano pra três tipos de dia, o que tem tempo, o corrido e aquele em que não dá pra parar, e saber o que ajustar depois de tentar. [Abrir aula](transformando-o-vilao-em-aliado-aula-10.md)
+Montar um plano pra três tipos de dia, o que tem tempo, o corrido e aquele em que não dá pra parar, usando os cinco usos da tela, e saber o que ajustar depois de tentar. [Abrir aula](transformando-o-vilao-em-aliado-aula-10.md)

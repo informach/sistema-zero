@@ -79,17 +79,15 @@ export function ConviteDaSala({
       setFase({ tipo: 'recusa', motivo: 'convite-invalido' })
       return
     }
-    let vivo = true
-    void consultarConvite(base, lido, buscar).then((resposta) => {
-      if (!vivo) return
+    const consulta = new AbortController()
+    void consultarConvite(base, lido, buscar, consulta.signal).then((resposta) => {
+      if (consulta.signal.aborted) return
       if (resposta.ok) setFase({ tipo: 'convite', expiresAt: resposta.expiresAt })
       else if (resposta.motivo === 'sessao-mudou') recarregarUmaVez()
       else if (resposta.motivo === 'sem-sessao') setFase({ tipo: 'sem-sessao' })
       else setFase({ tipo: 'recusa', motivo: resposta.motivo })
     })
-    return () => {
-      vivo = false
-    }
+    return () => consulta.abort()
   }, [base, buscar])
 
   async function pedir() {

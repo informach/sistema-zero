@@ -346,31 +346,43 @@
 
 [long pause]
 
-[thoughtful] Pai, joga a fase que eu montei? É rapidinho!
+[thoughtful] Pai, minha fase estragou! O piloto chega na porta e ela não abre!
 
 [long pause]
 
-[thoughtful] Nem viu? Mas a montanha é enorme! E eu sempre passo aqui.
+[thoughtful] Primeiro? A chave, ué! Todo mundo sabe!
 
 [long pause]
 
-[thoughtful] Deixa eu ir por onde ele foi...
+[thoughtful] Ele sai daqui... anda, anda... e a porta tá trancada.
 
 [long pause]
 
-[thoughtful] Ah! A nuvem tapou a montanha! Eu só passo porque sei que ela tá ali!
+[thoughtful] Então ele pega a chave, que tá... Ih! A chave tá lá dentro!
 
 [long pause]
 
-[thoughtful] Vou puxar essa nuvem pra cá!
+[thoughtful] Assim ninguém ia conseguir ganhar! Nem eu!
 
 [long pause]
 
-[thoughtful] Joga de novo, pai! Vê se agora você bate!
+[thoughtful] Vou puxar ela pra cá, do lado do piloto.
 
 [long pause]
 
-[thoughtful] Só a nuvem! Continua difícil, mas agora dá pra ver!
+[thoughtful] Não... Aqui ficou fácil demais. Já sei! Vai ficar lá em cima!
+
+[long pause]
+
+[thoughtful] Pulou, pegou a chave, abriu a porta... Ganhei!
+
+[long pause]
+
+[thoughtful] A chave tava trancada lá dentro! Eu tive que fazer o caminho inteiro pra descobrir!
+
+[long pause]
+
+[thoughtful] Pai, vem ver o que eu descobri!
 
 [long pause]
 

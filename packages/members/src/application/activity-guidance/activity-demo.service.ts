@@ -15,11 +15,14 @@ import {
   type ActivityDemoCapabilities,
   type GuardianActivityDemo,
   GuardianActivityDemoSchema,
+  type OpenGuardianActivityDemoCommand,
   OpenGuardianActivityDemoCommandSchema,
+  ResumeGuardianDemoQuerySchema,
 } from '@sistemazero/core/activity-guidance'
 import { toLearnerActivityContent } from '@sistemazero/core/activity-library'
 import { ValidationError } from '@sistemazero/core/errors'
 import type { ParentProfileActor } from '@sistemazero/core/family-identity'
+import type { Logger } from '@sistemazero/core/logging'
 import { sha256Hex } from '@sistemazero/core/security'
 import { licenseCoverage } from '../../domain/access-rights/access-decision'
 import { CurrentActivityGuardian } from '../../domain/activity-attempts/activity-guardian-context'
@@ -31,11 +34,13 @@ import {
   resolveProjectSource,
 } from '../../domain/activity-attempts/project-source'
 import { type ActivityDemoRecord, demoIdFor, demoNotFound } from '../../domain/activity-demos/demo'
+import { DemoOpenTiming } from '../../domain/activity-demos/open-timing'
 import {
   ActivityAccessDeniedError,
   ActivityAccessUnavailableError,
   ActivityRevisionWithdrawnError,
 } from '../../domain/activity-library/errors'
+import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
 import type { ActivityDemoPrivateObjects } from '../../domain/ports/activity-demo-private.port'
 import type { ActivityDemoStore } from '../../domain/ports/activity-demos.port'
 import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
@@ -73,6 +78,8 @@ export class ActivityDemoService {
 
   constructor(
     private readonly deps: {
+      measureOpen?: boolean
+      logger: Logger
       demos: ActivityDemoStore<Tx>
       repository: Pick<DrizzleActivityAttemptRepository, 'inGuardianOperation' | 'inGuardianRead'>
       library: Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>
@@ -122,94 +129,104 @@ export class ActivityDemoService {
   }
 
   /** Abre (ou reabre) a demonstração da revisão vigente. Sem variante: a primeira para casa. */
-  async open(context: Context, raw: unknown): Promise<GuardianActivityDemo> {
+  async open(context: Context, raw: unknown, signal?: AbortSignal): Promise<GuardianActivityDemo> {
     const parsed = OpenGuardianActivityDemoCommandSchema.safeParse(raw)
     if (!parsed.success) throw new ValidationError('Escolha a atividade para experimentar.')
-    const command = parsed.data
+    return this.authorizedOpening(context, signal, (current) =>
+      this.openAuthorized(context, parsed.data, current, signal),
+    )
+  }
+
+  /** A retomada não cria operação, não associa fontes nem muda o início já registrado. */
+  async resume(context: Context, raw: unknown, signal?: AbortSignal) {
+    const parsed = ResumeGuardianDemoQuerySchema.safeParse(raw)
+    if (!parsed.success) throw new ValidationError('Retomada inválida.')
+    return this.authorizedOpening(context, signal, async (current) => {
+      const target = await this.openingTarget(current, context.profileId, {
+        revisionId: parsed.data.resume,
+        variantId: parsed.data.variantId ?? null,
+      })
+      if (target.kind !== 'existing' || !target.recorded) return { demo: null }
+      const original = await this.existingStart(
+        context.profileId,
+        target.owned,
+        target.canAssociate,
+        target.facts,
+      )
+      // Perfil novo, nova cobertura ou fonte ainda sem recibo: só o POST pode admitir.
+      const recorded = target.recorded
+      if (!original?.rows.every((row) => recorded.has(row.id))) return { demo: null }
+      signal?.throwIfAborted()
+      return { demo: await this.view(current, context.profileId, target.owned) }
+    })
+  }
+
+  private async authorizedOpening<T>(
+    context: Context,
+    signal: AbortSignal | undefined,
+    run: (current: CurrentActivityGuardian) => Promise<T>,
+  ): Promise<T> {
+    signal?.throwIfAborted()
+    const started = performance.now()
     const current = this.current(context)
+    const timing = this.deps.measureOpen ? new DemoOpenTiming(current) : undefined
+    const version = await this.access.organize(current, context.profileId)
+    timing?.mark('app')
+    const deadline = Date.parse(current.validUntil)
+    try {
+      return await run(current)
+    } catch (error) {
+      // Só uma janela do Auth esgotada com a sessão original ainda válida.
+      // Nunca prolongar a prova, repetir uma recusa ou reaproveitar fatos da transação.
+      const now = this.deps.clock().getTime()
+      const elapsed = performance.now() - started
+      if (
+        !(error instanceof ParentAuthorityUnavailableError) ||
+        !(now >= deadline && now < Date.parse(context.sessionExpiresAt ?? '')) ||
+        elapsed >= 5000 ||
+        signal?.aborted
+      )
+        throw error
+      this.deps.logger.info('activity_demo.authorization_window_elapsed', {
+        elapsedMs: Math.round(elapsed),
+      })
+      const fresh = this.current(context)
+      const confirmed = await this.access.organize(fresh, context.profileId)
+      if (confirmed !== version) throw error
+      // A mesma operação consulta primeiro o recibo. Se houve COMMIT, só relê a
+      // demonstração. Se houve rollback, passa novamente pelas travas e licenças.
+      return run(fresh)
+    } finally {
+      if (timing) this.deps.logger.info('activity_demo.open_timing', timing.result())
+    }
+  }
+
+  private async openAuthorized(
+    context: Context,
+    command: OpenGuardianActivityDemoCommand,
+    current: CurrentActivityGuardian,
+    signal?: AbortSignal,
+  ): Promise<GuardianActivityDemo> {
+    signal?.throwIfAborted()
     const actor = current.actor
-    await this.access.organize(current, context.profileId)
     const openingHash = requestHashOf('demo.open', actor.userId, {
       profileId: context.profileId,
       ...command,
     })
-    const replay = await this.deps.repository.inGuardianRead(
-      current,
-      context.profileId,
-      (tx, beforeSql) =>
-        this.deps.demos.opening(tx, actor.userId, command.operationId, openingHash, beforeSql),
-    )
-    if (replay) {
-      const owned = await this.mustOwn(current, context.profileId, replay)
+    const target = await this.openingTarget(current, context.profileId, command, {
+      operationId: command.operationId,
+      openingHash,
+    })
+    if (target.kind === 'replay') {
+      const owned = await this.mustOwn(current, context.profileId, target.demoId)
       const capabilities = await this.capabilities(current, context.profileId, owned)
       this.assertCapability(capabilities, 'read', current)
-      const view = await this.view(current, context.profileId, owned, capabilities)
-      current.assertCurrent()
-      return view
+      return this.view(current, context.profileId, owned)
     }
-    const revision = await this.access.pinned(current, context.profileId, command.revisionId)
-    if (!revision) throw new ActivityAccessDeniedError()
-    const chosenVariant =
-      command.variantId ?? revision.content.variants.find((item) => item.audience === 'home')?.id
-    if (!chosenVariant) throw new ActivityAccessDeniedError()
-    const existing = await this.deps.repository.inGuardianRead(
-      current,
-      context.profileId,
-      (tx, beforeSql) =>
-        this.deps.demos.findByTarget(
-          tx,
-          actor.userId,
-          command.revisionId,
-          chosenVariant,
-          beforeSql,
-        ),
-    )
-    if (existing) {
-      if (existing.accountId !== actor.userId) throw demoNotFound()
-      const owned = await this.mustOwn(current, context.profileId, existing.id)
-      const canAssociate = await this.deps.repository.inGuardianRead(
-        current,
-        context.profileId,
-        (tx, beforeSql) => this.deps.demos.hasOriginal(tx, owned, beforeSql),
-      )
-      const facts = await this.deps.repository.inGuardianRead(
-        current,
-        context.profileId,
-        (tx, beforeSql) =>
-          this.deps.demos.evidence(tx, context.profileId, owned.libraryId, beforeSql),
-      )
-      const covered = licenseCoverage(
-        {
-          profileId: context.profileId,
-          resource: {
-            kind: 'activity_library',
-            libraryId: owned.libraryId,
-            catalogAudience: 'family',
-          },
-          action: 'read',
-        },
-        facts,
-        this.deps.clock(),
-      )
-      const original =
-        canAssociate && covered.state === 'covered' && this.deps.continuity
-          ? await this.deps.continuity.prepareStart(
-              {
-                profileId: context.profileId,
-                owner: { kind: 'adult_account', accountId: actor.userId },
-                admission: 'existing_work',
-                work: { kind: 'activity_demo', demoId: owned.id, accountId: actor.userId },
-                licensedResource: {
-                  kind: 'activity_library',
-                  libraryId: owned.libraryId,
-                  catalogAudience: 'family',
-                },
-              },
-              this.deps.clock(),
-              undefined,
-              { evidence: async () => facts },
-            )
-          : null
+    if (target.kind === 'existing') {
+      const { owned, canAssociate, facts } = target
+      const original = await this.existingStart(context.profileId, owned, canAssociate, facts)
+      signal?.throwIfAborted()
       await this.deps.repository.inGuardianOperation(
         current,
         this.deps.library,
@@ -235,16 +252,14 @@ export class ActivityDemoService {
           return { demoId: owned.id }
         },
       )
-      const capabilities = await this.capabilities(current, context.profileId, owned)
-      this.assertCapability(capabilities, 'read', current)
-      const view = await this.view(current, context.profileId, owned, capabilities)
-      current.assertCurrent()
-      return view
+      // A escrita já conferiu a leitura sob as travas. A resposta volta a conferir
+      // os direitos em uma transação nova, depois de carregar o material.
+      return this.view(current, context.profileId, owned)
     }
-    const { pinned, home } = await this.access.currentHomeRevision(
-      current,
-      context.profileId,
-      command.revisionId,
+    // A consulta inicial já leu a revisão. A transação de escrita volta a
+    // conferir a vigência sob as travas da biblioteca e da atividade.
+    const { pinned, home } = this.access.requireCurrentHomeRevision(
+      target.revision,
       command.variantId,
     )
     await this.access.assertCovered(current, context.profileId, pinned.revision.libraryId)
@@ -284,6 +299,7 @@ export class ActivityDemoService {
       },
     )
     current.assertCurrent()
+    signal?.throwIfAborted()
     const { response } = await this.deps.repository.inGuardianOperation(
       current,
       this.deps.library,
@@ -292,10 +308,7 @@ export class ActivityDemoService {
         actorId: actor.userId,
         operationId: command.operationId,
         kind: 'demo.open',
-        requestHash: requestHashOf('demo.open', actor.userId, {
-          profileId: context.profileId,
-          ...command,
-        }),
+        requestHash: openingHash,
       },
       now,
       async (tx, beforeSql) => {
@@ -307,18 +320,97 @@ export class ActivityDemoService {
         return { demoId: opened.id }
       },
     )
-    const owned = await this.mustOwn(current, context.profileId, String(response.demoId))
-    const capabilities = await this.capabilities(current, context.profileId, owned)
-    const view = await this.view(current, context.profileId, owned, capabilities)
-    current.assertCurrent()
-    return view
+    return this.view(current, context.profileId, String(response.demoId))
+  }
+
+  private existingStart(
+    profileId: string,
+    owned: ActivityDemoRecord,
+    canAssociate: boolean,
+    facts: Awaited<ReturnType<ActivityDemoStore<Tx>['evidence']>>,
+  ) {
+    const covered = licenseCoverage(
+      {
+        profileId,
+        resource: {
+          kind: 'activity_library',
+          libraryId: owned.libraryId,
+          catalogAudience: 'family',
+        },
+        action: 'read',
+      },
+      facts,
+      this.deps.clock(),
+    )
+    return canAssociate && covered.state === 'covered' && this.deps.continuity
+      ? this.deps.continuity.prepareStart(
+          {
+            profileId,
+            owner: { kind: 'adult_account', accountId: owned.accountId },
+            admission: 'existing_work',
+            work: { kind: 'activity_demo', demoId: owned.id, accountId: owned.accountId },
+            licensedResource: {
+              kind: 'activity_library',
+              libraryId: owned.libraryId,
+              catalogAudience: 'family',
+            },
+          },
+          this.deps.clock(),
+          undefined,
+          { evidence: async () => facts },
+        )
+      : null
+  }
+
+  /** Uma única fotografia para decidir o caminho. Sem rede nem escrita nesta transação.
+   * A operação continua travando e revalidando a conta e a revisão por conta própria. */
+  private openingTarget(
+    current: CurrentActivityGuardian,
+    profileId: string,
+    command: Pick<OpenGuardianActivityDemoCommand, 'revisionId' | 'variantId'>,
+    operation?: { operationId: string; openingHash: string },
+  ) {
+    const accountId = current.actor.userId
+    return this.deps.repository.inGuardianRead(current, profileId, async (tx, beforeSql) => {
+      if (operation) {
+        const demoId = await this.deps.demos.opening(
+          tx,
+          accountId,
+          operation.operationId,
+          operation.openingHash,
+          beforeSql,
+        )
+        if (demoId) return { kind: 'replay', demoId } as const
+      }
+      const revision = await this.deps.library.pinnedRevision(command.revisionId, tx, beforeSql)
+      if (!revision) throw new ActivityAccessDeniedError()
+      const variantId =
+        command.variantId ?? revision.content.variants.find((item) => item.audience === 'home')?.id
+      if (!variantId) throw new ActivityAccessDeniedError()
+      const owned = await this.deps.demos.findByTarget(
+        tx,
+        accountId,
+        command.revisionId,
+        variantId,
+        beforeSql,
+      )
+      if (!owned) return { kind: 'new', revision } as const
+      if (owned.accountId !== accountId) throw demoNotFound()
+      await beforeSql()
+      await assertAdultNamespaceOpen(tx, accountId)
+      const canAssociate = await this.deps.demos.hasOriginal(tx, owned, beforeSql)
+      const facts = await this.deps.demos.evidence(tx, profileId, owned.libraryId, beforeSql)
+      if (!operation) await this.deps.privateObjects.assertReady(tx, beforeSql)
+      const recorded = operation
+        ? null
+        : await this.deps.demos.recordedStarts(tx, owned, profileId, beforeSql)
+      return { kind: 'existing', owned, canAssociate, facts, recorded } as const
+    })
   }
 
   async get(context: Context, demoId: string): Promise<GuardianActivityDemo> {
-    const { current, demo, capabilities } = await this.admitted(context, demoId, 'read')
-    const view = await this.view(current, context.profileId, demo, capabilities)
-    current.assertCurrent()
-    return view
+    const { current, demo } = await this.admitted(context, demoId, 'read')
+    return this.view(current, context.profileId, demo)
   }
 
   /** De onde o BFF lê o projeto da etapa: revisão salva do adulto ou o começo da atividade. */
@@ -560,13 +652,17 @@ export class ActivityDemoService {
   }
 
   private mustOwn(current: CurrentActivityGuardian, profileId: string, demoId: string) {
-    return this.deps.repository.inGuardianRead(current, profileId, async (tx, beforeSql) => {
-      await beforeSql()
-      await assertAdultNamespaceOpen(tx, current.actor.userId)
-      const demo = await this.deps.demos.find(tx, demoId, beforeSql)
-      if (!demo || demo.accountId !== current.actor.userId) throw demoNotFound()
-      return demo
-    })
+    return this.deps.repository.inGuardianRead(current, profileId, (tx, beforeSql) =>
+      this.ownedIn(tx, beforeSql, current.actor.userId, demoId),
+    )
+  }
+
+  private async ownedIn(tx: Tx, beforeSql: () => Promise<void>, accountId: string, demoId: string) {
+    await beforeSql()
+    await assertAdultNamespaceOpen(tx, accountId)
+    const demo = await this.deps.demos.find(tx, demoId, beforeSql)
+    if (!demo || demo.accountId !== accountId) throw demoNotFound()
+    return demo
   }
 
   private revisions(current: CurrentActivityGuardian, profileId: string, demoId: string) {
@@ -580,7 +676,10 @@ export class ActivityDemoService {
     profileId: string,
     demo: ActivityDemoRecord,
   ) {
-    const pinned = await this.access.pinned(current, profileId, demo.revisionId)
+    return this.requireExecutable(await this.access.pinned(current, profileId, demo.revisionId))
+  }
+
+  private requireExecutable(pinned: PinnedActivityRevision | null) {
     if (!pinned) throw demoNotFound()
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
     return pinned
@@ -595,16 +694,30 @@ export class ActivityDemoService {
   private async view(
     current: CurrentActivityGuardian,
     profileId: string,
-    demo: ActivityDemoRecord,
-    capabilities: ActivityDemoCapabilities,
+    target: ActivityDemoRecord | string,
   ): Promise<GuardianActivityDemo> {
-    const pinned = await this.executable(current, profileId, demo)
+    const { demo, pinned, revisions } = await this.deps.repository.inGuardianRead(
+      current,
+      profileId,
+      async (tx, beforeSql) => {
+        // Após o commit, conferir a posse e montar a visão na mesma fotografia.
+        const demo =
+          typeof target === 'string'
+            ? await this.ownedIn(tx, beforeSql, current.actor.userId, target)
+            : target
+        const pinned = this.requireExecutable(
+          await this.deps.library.pinnedRevision(demo.revisionId, tx, beforeSql),
+        )
+        const revisions = await this.deps.demos.latest(tx, demo.id, beforeSql)
+        return { demo, pinned, revisions }
+      },
+    )
     const content = toLearnerActivityContent(pinned.content, demo.variantId)
     if (!content) throw new ActivityAccessDeniedError()
-    const revisions = await this.revisions(current, profileId, demo.id)
-    capabilities = await this.capabilities(current, profileId, demo)
+    // Não reutilizar a fotografia anterior para autorizar a saída do conteúdo.
+    const capabilities = await this.capabilities(current, profileId, demo)
     this.assertCapability(capabilities, 'read', current)
-    return GuardianActivityDemoSchema.parse({
+    const result = GuardianActivityDemoSchema.parse({
       demoId: demo.id,
       libraryId: demo.libraryId,
       activityId: demo.activityId,
@@ -622,5 +735,7 @@ export class ActivityDemoService {
           : 0,
       })),
     })
+    current.assertCurrent()
+    return result
   }
 }

@@ -22,6 +22,7 @@ export interface Contas {
   readonly kids: string
   readonly gateway: string
   readonly familia: Conta
+  readonly staff?: Conta & { readonly perfil: Perfil }
   readonly admin: Conta
   readonly criancas: readonly Perfil[]
   readonly adminPerfil: Perfil
@@ -97,6 +98,17 @@ export async function entrarNaBorda(contas: Contas, conta: Conta, quem: string) 
   if (r.status !== 200 || typeof token !== 'string')
     throw new Error(`login ${quem}: ${codigoDoErro(r.dados, r.status)}`)
   mascarar(token)
+  // O diretório inclui a administração. O Estúdio só concede staff-preview ao papel staff.
+  const user = r.dados?.user
+  if (
+    quem === 'staff' &&
+    (user?.role !== 'staff' ||
+      user.status !== 'active' ||
+      user.id !== conta.userId ||
+      typeof user.email !== 'string' ||
+      user.email.toLowerCase() !== conta.email.toLowerCase())
+  )
+    throw new Error('O Auth não confirmou a conta de staff ativa configurada para o aceite.')
   registrar('login-na-borda', { quem, status: r.status })
   return token
 }
@@ -186,9 +198,8 @@ export async function bff(page: Page, caminho: string) {
 }
 
 /** Os nomes acessíveis dos controles visíveis (para saber o que a tela oferece). */
-export async function controles(page: Page, dentro = 'body') {
-  return page.evaluate((seletor) => {
-    const raiz = document.querySelector(seletor) ?? document.body
+export async function controles(page: Page, dentro = page.locator('body')) {
+  return dentro.evaluate((raiz) => {
     const nomes: string[] = []
     for (const el of raiz.querySelectorAll<HTMLElement>(
       'button, a[href], [role="tab"], [role="button"], [role="radio"], [role="menuitem"], input, select',
@@ -207,7 +218,7 @@ export async function controles(page: Page, dentro = 'body') {
       nomes.push(`${el.getAttribute('role') ?? el.tagName.toLowerCase()}: ${nome}`)
     }
     return [...new Set(nomes)].slice(0, 200)
-  }, dentro)
+  })
 }
 
 /** Os hosts (sem caminho) que a página pediu, com a contagem. */

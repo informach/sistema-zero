@@ -26,6 +26,8 @@ assert.ok(
     'nado',
     'livre',
     'patio',
+    'patio-mirante',
+    'patio-mapa',
     'repetir',
     'medir',
     'travessia',
@@ -59,7 +61,8 @@ const bandas = [
       viewport: { width: +(process.env.W || 1120), height: +(process.env.H || 790) },
       reducedMotion: process.env.ANIMAR && !process.env.REDUZIR ? 'no-preference' : 'reduce',
     })
-    const registros = modo === 'patio' ? await servidorPatio(p) : null
+    const medirPatio = modo === 'medir' && !!process.env.MEDIR_PATIO
+    const registros = modo.startsWith('patio') || medirPatio ? await servidorPatio(p) : null
     const vis = !!process.env.VIS
     p.on('pageerror', (e) => {
       console.log('ERROR', e.stack?.slice(0, 450))
@@ -110,6 +113,8 @@ const bandas = [
       'livre',
       'viagens',
       'patio',
+      'patio-mirante',
+      'patio-mapa',
       'repetir',
       'medir',
       'destinos',
@@ -122,7 +127,7 @@ const bandas = [
             (modo === 'medir' && process.env.FIXA ? '&qualidadeFixa' : '') +
             (modo === 'travessia' || (modo === 'progresso' && process.env.SEM_CENA)
               ? '&semCena'
-              : modo === 'repetir' || modo === 'patio'
+              : modo === 'repetir' || modo.startsWith('patio')
                 ? '&registrarCena&seguirModelo=tree:0'
                 : modo === 'poses'
                   ? '&poses'
@@ -130,7 +135,7 @@ const bandas = [
           : ''),
     )
     await p.evaluate(
-      async ({ entrada, vis, semWorker }) => {
+      async ({ entrada, vis, semWorker, publico }) => {
         if (semWorker) window.Worker = undefined
         if (!vis)
           for (const k of [
@@ -180,8 +185,12 @@ const bandas = [
           window.dados = () => saves[faixa]?.salvamento?.aventura
           window.running = modulo.montarArquipelago(document.querySelector('#game'), {
             versaoContrato: modulo.versaoContrato,
-            publico: 'kids',
-            perfil: { id: `qa-${faixa}`, faixa, primeiroNome: 'Sol' },
+            publico,
+            perfil: {
+              id: `qa-${faixa}`,
+              faixa: publico === 'adulto' ? undefined : faixa,
+              primeiroNome: 'Sol',
+            },
             lerJornada: async () => ({ posicao: 1 }),
             lerQuarto: async () => ({}),
             lerAvatar: async () => ({
@@ -199,7 +208,7 @@ const bandas = [
           })
         }
       },
-      { entrada, vis, semWorker: !!process.env.SEM_WORKER },
+      { entrada, vis, semWorker: !!process.env.SEM_WORKER, publico: process.env.PUBLICO || 'kids' },
     )
     const click = async (k) =>
       p.evaluate((keys) => {
@@ -336,7 +345,7 @@ const bandas = [
         })
       }
 
-      if (modo === 'patio') {
+      if (modo.startsWith('patio')) {
         await verificarPatio(p, seq, f, registros, shot)
         continue
       }
@@ -644,6 +653,7 @@ const bandas = [
           a.livro.ponte = true
         })
         const verificarTerrenos = modo === 'controles' ? await observarTerrenos(p) : undefined
+        if (medirPatio) registros.get(f).progresso.descoberto = true
         const inicioQuente = performance.now()
         await p.evaluate((f) => start(f), f)
         await p.locator('#dial button').first().waitFor({ timeout: 225000 })
@@ -850,6 +860,9 @@ const bandas = [
             console.log('OK canoa', f, local)
           }
         } else if (modo === 'destinos') {
+          await seq('map mapTab:0')
+          assert.equal(await p.locator('.places button').count(), 16)
+          await seq('place:0')
           const tamanho = p.viewportSize()
           const alvos = async (seletor) => {
             const pequenos = await p.locator(seletor).evaluateAll((els) =>

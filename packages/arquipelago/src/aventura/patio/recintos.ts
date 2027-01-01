@@ -4,6 +4,7 @@ import type { Progresso } from '@sistemazero/arquipelago-contracts/patio/progres
 import { ativa, type Estado, inicio } from '@sistemazero/arquipelago-contracts/patio/regras'
 import { camada, grupo } from '../fisica/camadas'
 import { RECUO_OBSTACULO } from '../fisica/corpo'
+import * as altoDoPatio from './mirante'
 import { alto, fundo, largura, piso, trilha } from './terreno'
 import type { Colisao, Espaco } from './tipos'
 
@@ -41,8 +42,7 @@ export function recintos(
   const entrada = global(patio.entrada[0], patio.entrada[1])
   for (const lado of [-1, 1]) fixo({ ...entrada, x: entrada.x + lado * 2.27 }, 1.34, 2.1, 3.6)
   fixo(entrada, 5.8, 1.9, 1.4, piso + 3.6)
-  const pedestal = global(14.5, -2)
-  fixo(pedestal, 1, 1, 1.25)
+  const mirante = altoDoPatio.construir(solid)
   const salas = patio.salas.map((r) => {
     const muros: ReturnType<typeof fixo>[] = []
     function barreira(p: { x: number; z: number }, vertical: boolean) {
@@ -93,12 +93,20 @@ export function recintos(
   return {
     salas,
     entrada,
-    pedestal,
+    mirante,
+    versao: 0,
+    movendo: false,
     fechar() {
+      this.versao++
+      salas.at(-1)!.saida.col.setEnabled(true)
+      mirante.trancar(true)
       fixo(entrada, u, 0.32)
       world.sincronizar()
     },
     restaurar(p: Progresso, treino?: Progresso) {
+      this.versao++
+      mirante.raios = p.concluidos
+      mirante.trancar(p.concluidos !== 9)
       for (const s of salas) {
         if (treino && s.r.nivel === treino.concluidos + 1) {
           s.restaurar(treino)

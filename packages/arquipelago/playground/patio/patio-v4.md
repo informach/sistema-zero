@@ -33,11 +33,11 @@ Usar `informach/artes-3d`, revisão `3f9f28ce47ad8220c1f233e22b8c01e6605fac54`, 
 3. Rodar `ROTA=controles LIST=construtor bun run test:aventura` para controles, câmera no castelo e regressão de R10. Repetir `bun run test:patio` com o servidor de QA ativo. Registrar navegador, GPU, resolução, arte, capturas de entrada, dica, ativação e conclusão. Os testes com relógio dirigido verificam lógica e controles. Medição de FPS exige o relógio normal e hardware representativo.
 4. Repetir com paleta alternativa e texto ampliado. Conferir câmera em repouso, falha de modelo, recuperação do contexto WebGL e retorno pela saída nos dois recintos. Este ensaio isolado continua útil para variar os controles sem percorrer a ilha inteira.
 
-## Integração na Ilha Faísca · etapas 04 a 06
+## Integração na Ilha Faísca · etapas 04 a 09
 
-A entrada fica ao norte do Pomar. Siga o corredor entre as fileiras em X −92 até Z −101 e as marcas douradas até o arco. O patamar da ilha usa a mesma altura para terreno e colisão. A reserva é aplicada depois do sorteio, antes das sombras. A cota é 9,25 m. A área plana mede 48 × 54 m e a transição mede 7 m. As nove salas compartilham 239 casas, sem um segundo piso de colisão.
+A entrada fica ao norte do Pomar. Siga o corredor entre as fileiras em X −92 até Z −101 e a estrada de areia até o arco. A saída do escorregador volta pela lateral do Pátio. Os dois trechos usam as curvas, as bordas e a textura do terreno da Faísca, com sorteio independente para preservar a vegetação da ilha. O patamar da ilha usa a mesma altura para terreno e colisão. A reserva é aplicada depois do sorteio, antes das sombras. A cota é 9,25 m. A área plana mede 48 × 54 m e a transição mede 7 m. As nove salas compartilham 239 casas, sem um segundo piso de colisão.
 
-O botão do HUD, E e a ação do controle pedem um único empurrão. Dica marca no chão a face de apoio. Desfazer recupera os mecanismos e conserva os pés quando há espaço. Recomeçar afeta só a sala atual. Jogar de novo é um treino local com saída aberta. O pedestal fica depois da sala 9, em terreno plano até a etapa 07. A coleta é opcional. A capa e o retorno ao arco ficam no diário.
+O botão do HUD, E e a ação do controle pedem um único empurrão. Dica marca no chão a face de apoio. Desfazer recupera os mecanismos e conserva os pés quando há espaço. Recomeçar afeta só a sala atual. Jogar de novo é um treino local com saída aberta. Depois da sala 9, a escada leva ao pedestal no mirante. A coleta é opcional. A capa e o retorno ao arco ficam no diário.
 
 ### Dados e reversão
 
@@ -51,4 +51,15 @@ A fila serial conserva pedidos pendentes na sessão da aba por perfil. A interfa
 - Rode `ROTA=patio LIST=construtor bun run test:aventura`. O navegador usa um perfil sintético, controle simulado, teclado e ações de tela. O serviço local aplica as regras do contrato. A travessia parte do Pomar, confere as vinte árvores, testa a régua Kids das sete faixas, refaz a sala 1 sem premiar e termina com insígnia, capa e retorno. Indique `CHROME_PATH`, `AVATAR_QA_DIR` e `EVIDENCIAS` conforme o ambiente.
 - Para conferir a cena desenhada, acrescente `VIS=1 FOTO_PATIO=8`. Use `MOBILE=1 FOTO_PATIO=4 VIS=1` para retrato. Essas capturas usam um salvamento sintético com as salas anteriores concluídas. Os ensaios sem desenho não medem o desempenho de uma GPU.
 - Para regenerar a adaptação das peças Kids ao Shadow DOM, rode `bun scripts/regua-patio.ts`. A faixa numérica da aventura permanece na raiz. O painel recebe a faixa nominal e segue o controle ampliado do host.
-- Para regenerar a arte, rode `python scripts/converter-patio.py CAMINHO_DA_BIBLIOTECA_AVENTURA` com NumPy e Pillow. O manifesto `scripts/patio-origens.json` fixa as oito fontes, revisão e hashes. Use o acervo autorizado de desenvolvimento. O conversor centraliza a malha em XZ, posiciona o pivô na base e amostra a cor por vértice. O cliente carrega o módulo com hash sem baixar GLBs do repositório.
+- Para regenerar a arte, rode `python scripts/converter-patio.py CAMINHO_DA_BIBLIOTECA_AVENTURA` com NumPy e Pillow. O manifesto `scripts/patio-origens.json` fixa as nove fontes, revisão e hashes. Use o acervo autorizado de desenvolvimento. O conversor centraliza a malha em XZ, posiciona o pivô na base e amostra a cor por vértice. O cliente carrega o módulo com hash sem baixar GLBs do repositório.
+
+### Mirante, desempenho e operação
+
+A plataforma está a 3 m do chão, com centro em (−76,55, −182,50). O recuo para o norte deixa um corredor entre a escada e a última sala. A escadaria de pedra cobre a rampa contínua. O corrimão e as travas laterais evitam entrada pelo escorregador. O medalhão usa o total de vitórias. Descer e retornar pelo diário independe da coleta.
+
+O percurso sentado e as seções do escorregador compartilham a mesma curva do parque. A descida começa por comando ao lado do banco e verifica o pouso duas vezes. Movimento reduzido oferece a transição curta. A perda do contexto devolve o avatar ao patamar. A posição no meio do trajeto não substitui a última posição segura da aventura.
+
+- Rode `ROTA=patio-mirante LIST=construtor bun run test:aventura` para validar escada, saída lateral, recusa, resgate, capa, duas descidas, desativação e reabertura. Com `VIS=1` o roteiro captura a vista do pedestal.
+- A montagem separa colisores, malhas, acabamentos, salas, lotes e preparação de materiais. Só os ladrilhos planos descartam triângulos enterrados. Os quatro setores alternam o detalhe dos frisos com histerese, sem tocar na física ou nos sinais de jogo.
+- Para comparar dois clientes com a chave ligada, rode `MEDIR_PATIO=1 LIST=construtor PARES=5 AQUECER=15 MEDIR=90 node playground/comparar-desempenho.mjs "$BASE" dist/cliente .cache/pares-patio`. Repita com `FIXA=1` em pasta separada. O diário posiciona os dois clientes na entrada. Registre o renderizador e a janela de medição.
+- Em staging, o Pátio faz parte da ilha para todo jogador autorizado no Arquipélago. O destino 17 e a trilha a partir do Pomar aparecem antes da descoberta. A entrada não libera salas adiantadas. Teste com `ROTA=patio-mapa`. Em caso de reversão, preserve a migração 0033 e os registros. Produção continua fora do escopo.

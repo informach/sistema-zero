@@ -9,7 +9,12 @@ import { resolve } from 'node:path'
 import { parentsLessonIssues } from '../../../packages/core/src/course/learner'
 import { isLearningManifest } from '../../../packages/core/src/learning'
 import { isSectionCompletion } from '../../../packages/core/src/learning/section-progression'
-import { comPronome, lerIdeias } from '../recursos/transformando-o-vilao-em-aliado/ideias'
+import {
+  comPronome,
+  fraseDaPista,
+  lerIdeias,
+  lerPistas,
+} from '../recursos/transformando-o-vilao-em-aliado/ideias'
 import { PASTA_CURSOS } from './caminhos'
 
 const PASTA_PAIS = resolve(PASTA_CURSOS, 'pais')
@@ -181,7 +186,7 @@ describe('Aula 10 do Vilão encerra a aprendizagem em família', () => {
       resolve(pasta, 'transformando-o-vilao-em-aliado-aula-9.elevenlabs.txt'),
       'utf8',
     )
-    expect(jogo).toContain('quatro lugares')
+    expect(jogo).toContain('Três tocas')
     expect(jogo).toContain('O esconderijo do filhote')
     expect(jogo).not.toContain('certificado')
     // Desde 31/12/2026 o plano é só ferramenta, na página do curso. A atividade da última aula é “Antes de ir”.
@@ -223,6 +228,52 @@ describe('Banco de ideias do Vilão', () => {
         expect(comPronome(texto, 'ela')).not.toMatch(/~|\bseu filho\b/i)
         expect(texto).not.toMatch(/\ba criança\b/)
       }
+    }
+  })
+})
+
+describe('Frases do dia corrido', () => {
+  const ideias = lerIdeias()
+  const pistas = lerPistas()
+
+  test('há uma frase pra cada ideia, na mesma ordem e sem repetir outra', () => {
+    expect(pistas.map((p) => `${p.assunto}|${p.uso}`)).toEqual(
+      ideias.map((i) => `${i.assunto}|${i.uso}`),
+    )
+    for (const campo of ['olhar', 'sinal'] as const) {
+      expect({ campo, distintas: new Set(pistas.map((p) => p[campo])).size }).toEqual({
+        campo,
+        distintas: 425,
+      })
+    }
+    const habilidades = new Set(ideias.map((i) => i.habilidade))
+    expect(pistas.filter((p) => !p.permite || !habilidades.has(p.habilidade))).toEqual([])
+  })
+
+  test('a frase tem onde olhar e me conta depois, com um lugar só pra hora', () => {
+    for (const p of pistas) {
+      const onde = `${p.assunto} ${p.uso}`
+      expect({ onde, horas: p.depois.split('{quando}').length - 1 }).toEqual({ onde, horas: 1 })
+      expect({ onde, hora: p.olhar.includes('{') }).toEqual({ onde, hora: false })
+      const frase = fraseDaPista(p, 'no jantar')
+      expect({ onde, comprida: frase.length > 135 }).toEqual({ onde, comprida: false })
+      expect(frase).not.toMatch(/[—–{}~|]|\s\s|\bpais\b|\baluno|tempo de tela|\bestá\b/i)
+      // Quando quem fala faz a segunda parte (“e eu tento adivinhar”), a vírgula separa as duas.
+      if (/^(e|que) eu /.test(p.depois)) expect(p.olhar.endsWith(',')).toBe(true)
+    }
+    expect(
+      fraseDaPista(
+        pistas.find((p) => p.assunto === 'janelas' && p.uso === 'Assistir') ?? pistas[0],
+        'no jantar',
+      ),
+    ).toBe('Repara em quem empurra o avião antes do voo e me explica no jantar.')
+  })
+
+  test('a fala não muda com filho ou filha', () => {
+    for (const p of pistas) {
+      for (const texto of [p.olhar, p.depois])
+        expect(comPronome(texto, 'ela')).toBe(comPronome(texto, 'ele'))
+      expect(comPronome(`${p.sinal} ${p.permite}`, 'ela')).not.toMatch(/~|\bseu filho\b/i)
     }
   })
 })
