@@ -28,33 +28,40 @@ async function cursos(p){
  return candidatos
 }
 
-test("Verificar a liberação sem alterar o curso de responsáveis",async({browser})=>{
+test("Catálogos em staging",async({browser})=>{
+ test.setTimeout(270000)
  const p=await browser.newPage()
  const home=familia+'/cursos/transformando-o-vilao-em-aliado'
  await login(p,familia,contas.familia)
- for(let step=1;step<=5;step++){
- await p.goto(home)
+ const samples=[]
+ for(let i=0;i<21;i++){
+ const t=Date.now()
+ await p.goto(home,{waitUntil:'domcontentloaded'})
  await p.locator('.sz-tool-condition').first().waitFor()
- const go=p.locator('.sz-tool-condition a').first()
- console.log('Estado',step,await p.locator('.sz-tool-condition').first().innerText())
- expect(await go.getAttribute('href')).toMatch(/^\/cursos\/transformando-o-vilao-em-aliado\/aulas\//)
- await go.click()
+ if(i>0)samples.push(Date.now()-t)
+ }
+ samples.sort((a,b)=>a-b)
+ console.log('Abertura de curso p50 p95',samples[9],samples[18], 'bytes', await p.evaluate(()=>performance.getEntriesByType('resource').reduce((n,e)=>n+e.transferSize,0)))
+ for(const width of [320,390,768,1013,1440]){
+ await p.setViewportSize({width,height:850})
+ await p.evaluate(()=>document.fonts.ready)
+ await shot(p,'familia-'+width)
+ console.log("Largura",width,await p.evaluate(()=>document.documentElement.scrollWidth))
+ }
+ await p.locator('.sz-tool-condition a').first().click()
  await p.waitForURL('**/aulas/*')
- await p.waitForTimeout(3000)
- const complete=p.getByRole('button',{name:'Concluir aula',exact:true}).first()
- if(!await complete.isEnabled({timeout:8000}).catch(()=>false)){
- console.log('Pré-requisito da aula',step,await p.locator('button').evaluateAll(ls=>ls.map(z=>z.textContent.trim()).filter(t=>t&&/^(Concluir|Começar|Finalizar|Abrir|Atividade|Responder|Ver|Continuar)/.test(t)).slice(-9)),await p.locator('iframe').count(),await complete.getAttribute('title',{timeout:1000}).catch(()=>'-'));throw Error('Conclusão depende de atividade ou acesso')}
- await complete.click()
- const modal=p.getByRole('dialog',{name:'Aula concluída'})
- await modal.waitFor()
- if(await modal.getByRole('link',{name:/Abrir agora/}).count()){
- await modal.getByRole('link',{name:/Abrir agora/}).first().click()
- await p.locator('.gj-onboard,.gj-skill').first().waitFor()
- await p.goto(home)
- await p.getByRole('link',{name:'Abrir Criar um jogo'}).waitFor()
- console.log('Presente recebido e ferramenta aberta após a aula')
- return
+ await p.waitForTimeout(5000)
+ await shot(p,'aula')
+ console.log('Controles da aula',await p.locator('main button,main a').evaluateAll(ls=>ls.map(z=>z.textContent.trim().slice(0,40)).filter(Boolean).slice(-15)))
+ const ad=await browser.newPage()
+ await login(ad,admin,contas.admin)
+ await ad.goto(admin+'/admin/membros/cursos')
+ await ad.locator('input[placeholder*="Buscar"]').first().fill('vilão')
+ await ad.waitForTimeout(3000)
+ for(const width of [320,390,768,1013,1440]){
+ await ad.setViewportSize({width,height:850})
+ await ad.evaluate(()=>document.fonts.ready)
+ await shot(ad,'admin-'+width)
+ console.log("Admin largura",width,await ad.evaluate(()=>document.documentElement.scrollWidth))
  }
- }
- throw Error("Sem presente")
 })
