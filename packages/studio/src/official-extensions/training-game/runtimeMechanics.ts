@@ -309,7 +309,8 @@ export const trainingMechanicsRuntime = `
           if (next[0] < 1 || next[1] < 1 || next[0] > r.rows || next[1] > r.cols || isWall(next[0], next[1])) {
             round.running = false;round.crash=true;round.hitIndex=i-1;
             var edge=!isWall(next[0],next[1]),solo=readyId(S.look.host)==='robo';
-            round.missText=solo?(edge?'Ai! Aqui acaba o chão. Por onde eu passo?':'Ai! Aqui tem pedra. Por onde eu passo?'):(edge?'O robô chegou à beira. Por onde ele passa?':'O robô bateu na pedra. Por onde ele passa?');
+            var setting=V.LUGAR[readyId(S.look.scene)],words=V.NO_CAMINHO[setting?setting[2]:'pedra'];
+            round.missText=solo?(edge?'Ai! Aqui acaba o chão. Por onde eu passo?':'Ai! Aqui tem '+words[0]+'. Por onde eu passo?'):(edge?'O robô chegou à beira. Por onde ele passa?':'O robô '+words[1]+'. Por onde ele passa?');
             soundCue(155,75,.09);
             respond('bateu');
             later(function(){if(S.current===round&&round.robotRunId===runId&&round.crash){round.crash=false;round.robotAt=null;round.trace=[];round.program=[];round.hitIndex=null;render();}},1500);

@@ -58,7 +58,7 @@ MECH.caixas=function(root,c,respond){
  var r=layout(c,'boxes'),m=r.m,win=goalReached(c),returned=c.returned||[],items=c.sortItems||[],names=c.boxes&&c.boxes.length?c.boxes:['A','B'];
  c.placed=c.placed||{};c.delivery=c.delivery||[];
  var pending=items.map(function(t,i){return i;}).filter(function(i){return !c.placed[i];});
- var scene=readyId(S.look.scene),kind=(V.LUGAR[scene]||[])[1]||'carga',basket=kind==='cesto';
+ var scene=readyId(S.look.scene),kind=(V.LUGAR[scene]||[])[1]||'papelao',basket=kind==='cesto';
  if(basket&&!c.feedback&&!c.authored)c.narration=S.view.message.textContent='Me ajuda a separar? Cada coisa tem o seu cesto.';
  else c.narration=S.view.message.textContent;
  var farm=readyId(S.look.host)!=='aviao';

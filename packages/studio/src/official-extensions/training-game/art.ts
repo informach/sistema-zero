@@ -3,8 +3,7 @@ import { illustrations as V } from './visual/illustrations.mjs'
 
 /**
  * Artes prontas do Jogo de Treino: a criança começa um jogo sem depender do Pinta. Guardadas
- * UMA vez, aqui; o bloco guarda só `pronta:<id>`. O desenho é esquemático de propósito (visual
- * simples ajuda a aprender). Um nome sem `pronta:` é um desenho do projeto, vindo do Pinta.
+ * UMA vez, aqui; o bloco guarda só `pronta:<id>`. Um nome sem `pronta:` é um desenho do projeto, vindo do Pinta.
  */
 export type ReadyArtKind = 'scene' | 'character' | 'object'
 
@@ -23,73 +22,22 @@ export interface ReadyArt {
 const svg = (body: string, view = '0 0 40 40') =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}">${body}</svg>`
 
-const sceneSvg = (top: string, bottom: string, extra = '') =>
-  svg(
-    `<rect width="40" height="30" fill="${top}"/><rect y="17" width="40" height="13" fill="${bottom}"/>${extra}`,
-    '0 0 40 30',
-  )
-
+function scene(id: string): ReadyArt {
+  const [label, , , background, , floor, dark] = V.LUGAR[id]
+  return {
+    id,
+    label,
+    kind: 'scene',
+    background,
+    dark: !!dark,
+    get svg() {
+      return svg(V.CENARIO[id](1013, 720, floor), '0 0 1013 720')
+    },
+  }
+}
+const first = ['feira', 'fazenda', 'espaco', 'mar', 'sala', 'floresta']
 export const READY_ART: readonly ReadyArt[] = [
-  {
-    id: 'feira',
-    label: 'Feira',
-    kind: 'scene',
-    background: 'linear-gradient(#cfe8ff 0 58%, #f7e7c6 58%)',
-    svg: sceneSvg(
-      '#cfe8ff',
-      '#f7e7c6',
-      '<path d="M0 0h8v5H0zM16 0h8v5h-8zM32 0h8v5h-8z" fill="#e4572e"/>',
-    ),
-  },
-  {
-    id: 'fazenda',
-    label: 'Fazenda',
-    kind: 'scene',
-    background: 'linear-gradient(#bfe3ff 0 55%, #8fd17a 55%)',
-    svg: sceneSvg('#bfe3ff', '#8fd17a', '<circle cx="32" cy="7" r="4" fill="#ffd34d"/>'),
-  },
-  {
-    id: 'espaco',
-    label: 'Espaço',
-    kind: 'scene',
-    dark: true,
-    background:
-      'radial-gradient(circle at 80% 20%, #ffffff 0 2px, transparent 3px), radial-gradient(circle at 20% 35%, #ffffff 0 1px, transparent 2px), linear-gradient(#1d2b52, #0f1733)',
-    svg: sceneSvg(
-      '#1d2b52',
-      '#0f1733',
-      '<circle cx="8" cy="6" r="1" fill="#fff"/><circle cx="30" cy="10" r="1.4" fill="#fff"/><circle cx="20" cy="4" r="0.8" fill="#fff"/>',
-    ),
-  },
-  {
-    id: 'mar',
-    label: 'Fundo do mar',
-    kind: 'scene',
-    background: 'linear-gradient(#bde6ff 0 30%, #3aa0d8 30%, #1d5f9e)',
-    svg: sceneSvg('#3aa0d8', '#1d5f9e', '<rect width="40" height="8" fill="#bde6ff"/>'),
-  },
-  {
-    id: 'sala',
-    label: 'Sala de aula',
-    kind: 'scene',
-    background: 'linear-gradient(#f4efe3 0 62%, #c79a6b 62%)',
-    svg: sceneSvg(
-      '#f4efe3',
-      '#c79a6b',
-      '<rect x="8" y="4" width="24" height="10" fill="#2f5d50"/>',
-    ),
-  },
-  {
-    id: 'floresta',
-    label: 'Floresta',
-    kind: 'scene',
-    background: 'linear-gradient(#d9f2d0 0 50%, #4f9d5d 50%, #2f6b3c)',
-    svg: sceneSvg(
-      '#d9f2d0',
-      '#4f9d5d',
-      '<path d="M8 17l5-10 5 10zM24 17l5-12 5 12z" fill="#2f6b3c"/>',
-    ),
-  },
+  ...[...first, ...Object.keys(V.LUGAR).filter((key) => !first.includes(key))].map(scene),
   {
     id: 'zappy',
     label: 'Zappy',

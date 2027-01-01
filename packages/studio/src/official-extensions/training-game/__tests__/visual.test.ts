@@ -1,5 +1,7 @@
 import { expect, test } from 'bun:test'
+import { READY_ART } from '../art'
 import { trainingEngine } from '../runtime'
+import { illustrations } from '../visual/illustrations.mjs'
 
 type Lookup = { id?: string; size: number; colour?: string; project?: string }
 test('Nomes inteiros e artes pessoais têm precedência', () => {
@@ -60,4 +62,19 @@ test('Os 24 desenhos comuns são do Estúdio. Nome, cor e tamanho são independe
     'espiga de milho',
   ])
     expect(find(name).id).toBeDefined()
+})
+
+test('Os 30 cenários do bloco, as cópias e os obstáculos usam as ilustrações oficiais', () => {
+  const scenes = READY_ART.filter((a) => a.kind === 'scene')
+  expect(new Set(scenes.map((a) => a.id)).size).toBe(30)
+  expect(Object.keys(illustrations.OBSTACULO)).toHaveLength(17)
+  for (const { id, label, svg } of scenes) {
+    const [name, , , , , floor] = illustrations.LUGAR[id]
+    expect(label).toBe(name)
+    expect(svg.includes(illustrations.CENARIO[id](1013, 720, floor))).toBe(true)
+    expect(illustrations.OBSTACULO[illustrations.LUGAR[id][2]]).toBeTruthy()
+    expect(illustrations.CENARIO[id](390, 640, floor)).not.toMatch(/undefined|NaN/)
+  }
+  for (const art of READY_ART.filter((a) => a.kind === 'character' && a.id !== 'zappy'))
+    expect(art.svg.length).toBeGreaterThan(650)
 })

@@ -6,6 +6,7 @@ function direction(q){
 }
 function drawPath(root,c,r,pos,isWall){
  var b=layout(c,'path'),m=b.m,crash=c.crash,win=goalReached(c),alone=readyId(S.look.host)==='robo';
+ var land=V.LUGAR[readyId(S.look.scene)]||V.LUGAR.sala,obstacle=V.LUGAR[readyId(S.look.scene)]?land[2]:'pedra';
  var grid=layer(root,'jt-map'),gap=m?6:8;
  var tw=Math.min(m?66:128,((m?354:alone?720:660)-(r.cols-1)*gap)/r.cols),th=Math.min(m?58:80,(m?220:302)/r.rows*.78);
  var pass=th*(m?1.31:1.275),s=Math.min(m?.52:1,tw/125,th/78);
@@ -21,9 +22,9 @@ function drawPath(root,c,r,pos,isWall){
  var X=cx(col),Y=cy(row),x=X-tw/2,y=Y-th/2,u=Y+th*.27,active=pos[0]===row&&pos[1]===col;
  var on=crash&&active||trailMap.indexOf(row+','+col)!==-1,target=row===r.goal[0]&&col===r.goal[1];
  var radius=Math.min(m?14:20,th*.24);
- tiles+=V.traco(V.R(x,y+Math.min(th*.18,m?8:14),tw,th,radius,on||target?'#D98A1F':'#B0653F')+V.R(x,y,tw,th,radius,target?'#FFE27A':on?'#FFD88A':'#FBD9B0')+(target?'':V.P('M'+(x+tw*.11)+' '+(y+th*.15)+'h'+tw*.3,'none','stroke="#fff" stroke-width="4" opacity=".8"')),Math.min(4,tw*.045));
+ tiles+=V.traco(V.R(x,y+Math.min(th*.18,m?8:14),tw,th,radius,on||target?'#D98A1F':land[4])+V.R(x,y,tw,th,radius,target?'#FFE27A':on?'#FFD88A':land[3])+(target?'':V.P('M'+(x+tw*.11)+' '+(y+th*.15)+'h'+tw*.3,'none','stroke="#fff" stroke-width="4" opacity=".8"')),Math.min(4,tw*.045));
  if(on&&!active)tiles+=V.em(X,Y+8*s,s,V.E(-13,-9,9,5.5,'#8A4B26','opacity=".55"')+V.E(11,9,9,5.5,'#8A4B26','opacity=".55"'));
- if(isWall(row,col))objects+=proportion(X,u,V.em(X-62*s,u-104*s,s,V.pedra(row+col)));
+ if(isWall(row,col))objects+=proportion(X,u,V.em(X-62*s,u-104*s,s,V.OBSTACULO[obstacle]));
  if(target)objects+=proportion(X,u,win?V.em(X-6*s,u-118*s,s*1.1,V.bau(1)):V.em(X-66*s,u-106*s,s,V.bau(0)));
  }
  grid.innerHTML=svgBox(b.w,b.h,tiles+objects,'none');
