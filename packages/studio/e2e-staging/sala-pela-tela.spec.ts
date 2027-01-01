@@ -7,6 +7,7 @@ import {
   abrirQuatroJogadores,
   abrirSalaDaEquipe,
   bloqueiosVistos,
+  botaoDoProjeto,
   CORES_DAS_VAGAS,
   caso,
   codigosDaRodada,
@@ -339,10 +340,7 @@ async function guardarEReabrir(equipe: Pessoa, nome: string) {
     // o "Tentar de novo" como a criança, registrado (`abrirEstudio`).
     const { contas } = await entrar()
     await abrirEstudio(equipe.page, contas.kids)
-    await equipe.page
-      .getByRole('button', { name: `Abrir: ${nome}` })
-      .first()
-      .click()
+    await botaoDoProjeto(equipe.page, nome).click()
     await expect(editorAberto(equipe.page)).toBeVisible({ timeout: 90_000 })
     return ateGuardado
   })
