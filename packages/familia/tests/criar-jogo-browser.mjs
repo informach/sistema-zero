@@ -67,7 +67,6 @@ await runFamiliaComponentBrowser(
         import.meta.url,
       )
       const lessons = readdirSync(path).filter((name) => name.endsWith('.manifesto.json'))
-      assert.equal(lessons.length, 10)
       let maps = 0
       for (const name of lessons) {
         const lesson = JSON.parse(readFileSync(new URL(name, path), 'utf8'))
@@ -83,6 +82,22 @@ await runFamiliaComponentBrowser(
           )
           if (content.title === 'Mapa de interesses do meu filho') {
             maps++
+            // A edição 4 salva as escolhas na raiz e não alimenta a ficha do jogo.
+            if (content.activity.html.includes('save({ ed: 4, ...s })')) {
+              assert.equal(lessons.length, 8)
+              assert.equal(content.collects, undefined)
+              await page.locator('[data-k="uso"]:visible').first().click()
+              await page.getByRole('button', { name: 'Continuar' }).click()
+              await page.locator('[data-k="tema"]:visible').first().click()
+              await page.getByRole('button', { name: 'Continuar' }).click()
+              const choice = await page.evaluate(() => window.snapshot)
+              assert.equal(choice.ed, 4)
+              assert.equal(choice.passo, 2)
+              assert.equal(choice.uso, 0)
+              assert.equal(choice.tema, 0)
+              continue
+            }
+            assert.equal(lessons.length, 10)
             assert.deepEqual(content.collects, ['assunto'])
             for (const key of ['tema', 'passo', 'uso', 'ver'])
               await page
