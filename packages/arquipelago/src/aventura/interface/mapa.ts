@@ -6,7 +6,7 @@ const { sin, cos, PI, hypot, max, min, abs, atan2 } = Math
 const TAU = PI * 2
 
 import { centroDoRio } from '../aguas'
-import { sites } from '../ilhas/geografia'
+import { locaisDaAventura } from '../ilhas/geografia'
 import { ponteAberta } from '../jornada'
 
 import { atende, type PainelGuia } from '../missoes/paineis'
@@ -94,9 +94,10 @@ export function desenharAtlas({
         12: [0, -13],
         4: [0, 5],
         13: [-4, 2],
-        14: [-1, 4],
+        14: [7, -4],
+        17: [-21, -9],
       }
-  const pins = (atlas?.locais ?? sites)[i]!.map(([_, x, z], j): [number, number] => {
+  const pins = (atlas?.locais ?? locaisDaAventura)[i]!.map(([_, x, z], j): [number, number] => {
     if (
       guia.filtro &&
       !guia.todos.some((o) => o.ilha === i && o.ponto === j && atende(o, guia.filtro))

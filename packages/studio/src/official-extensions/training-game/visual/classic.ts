@@ -33,6 +33,25 @@ function badge(node,text){
  if(art.firstChild){node.classList.add('jt-picture');tag.className='jt-tag';}
  if(String(text).length>4)node.classList.add('jt-word');
 }
+function wholeWords(group){
+ var nodes=Array.from(group.querySelectorAll('.jt-tag,.jt-word:not(.jt-picture)')),scale=1;
+ var sizes=nodes.map(function(node){node.style.overflowWrap='normal';return parseFloat(window.getComputedStyle(node).fontSize);});
+ for(var turn=0;turn<4;turn++){
+ var fit=1;
+ nodes.forEach(function(node){
+ var style=window.getComputedStyle(node),range=document.createRange(),pad=function(side){return parseFloat(style['padding'+side])||0;};
+ range.selectNodeContents(node.querySelector('span:not(.jt-stock):not(.jt-rail)')||node);
+ if(!range.getBoundingClientRect||!node.offsetWidth)return;
+ var box=range.getBoundingClientRect(),zoom=node.getBoundingClientRect().width/node.offsetWidth||1;
+ var wide=node.clientWidth-pad('Left')-pad('Right'),tall=node.clientHeight-pad('Top')-pad('Bottom');
+ if(box.width/zoom>wide+.5)fit=Math.min(fit,wide*zoom/box.width);
+ if(node.classList.contains('szt-ans')&&box.height/zoom>tall+.5)fit=Math.min(fit,Math.max(.85,tall*zoom/box.height));
+ });
+ if(fit===1)return;
+ scale*=fit;
+ nodes.forEach(function(node,i){node.style.fontSize=Math.max(7.5,sizes[i]*scale)+'px';});
+ }
+}
 function stock(parent,art,w,h){
  var s=el('span','jt-stock');s.innerHTML=svgBox(w,h,art);parent.insertBefore(s,parent.firstChild);return s;
 }
@@ -56,7 +75,7 @@ function track(node,c,r,flowY){
  });
  var loco=el('i','jt-loco');loco.innerHTML=svgBox(174,134,V.loco());train.insertBefore(loco,train.firstChild);
  if(n>6){
- if(length<Math.ceil((n+1)/2)){place(train,r,12,flowY-10,366,558-flowY);}
+ if(length<Math.ceil((n+1)/2)){place(train,r,12,flowY-10,366,558-flowY);place(node.querySelector('.szt-answers'),r,12,556,366,160);}
  var cars=Array.from(train.children);
  cars.forEach(function(car,i){
  if(i%length===0){
@@ -271,6 +290,9 @@ function composePlay(root,c,stage){
  if(scene==='espaco'&&!b.classList.contains('jt-word'))stock(b,V.estrela(60,60,56,'#ffcf44','stroke="#142d53" stroke-width="3" stroke-linejoin="round"'),120,120);
  }
  });
+ // A palavra diminui antes de partir no meio, e o grupo inteiro fica do mesmo tamanho.
+ if(train)wholeWords(train);
+ wholeWords(options);
 }
 `
 export const classicCss = String.raw`

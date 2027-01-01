@@ -97,6 +97,51 @@ test('Busca por apelidos, objetos e plurais nas fichas', () => {
   expect(matchingThemes('')).toHaveLength(85)
   expect(themes.find((t) => t.key === 'bola')).toMatchObject({ who: 'Beto', host: 'beto' })
 })
+test('O assunto com o nome procurado vem primeiro, e o adereço de outro assunto não passa na frente', () => {
+  const first = (query: string) => matchingThemes(query)[0]?.key
+  for (const [query, key] of Object.entries({
+    avião: 'janelas',
+    aviões: 'janelas',
+    trem: 'trem',
+    trens: 'trem',
+    bola: 'bola',
+    robô: 'robo',
+    carro: 'carro',
+    barco: 'oceano',
+    arte: 'arte',
+    dinossauro: 'dino',
+    história: 'conto',
+  }))
+    expect([query, first(query)]).toEqual([query, key])
+  const planes = matchingThemes('avião').map((t) => t.key)
+  expect(planes).not.toContain('dino')
+  expect(planes).not.toContain('quadra')
+})
+test('O que a criança chama pelo nome leva a um assunto que existe', () => {
+  for (const [query, key] of Object.entries({
+    Lego: 'pecas',
+    princesa: 'fantasia',
+    'super-herói': 'fantasia',
+    superheróis: 'fantasia',
+    unicórnio: 'fantasia',
+    Pokémon: 'colecao',
+    slime: 'argila',
+    'Hot Wheels': 'carrinho',
+    Barbie: 'boneca',
+    'carro de corrida': 'carro',
+    'boneca da Moana': 'boneca',
+    xadrez: 'tabuleiro',
+    sereia: 'oceano',
+    trator: 'caminhao',
+    cavalo: 'gato',
+  }))
+    expect([
+      query,
+      matchingThemes(query)
+        .slice(0, 4)
+        .map((t) => t.key),
+    ]).toEqual([query, expect.arrayContaining([key])])
+})
 test('A cor está no desenho em todos os assuntos, inclusive nos traços sem preenchimento', () => {
   for (const id of new Set(themes.flatMap((t) => [...t.items, t.hero, t.goal]))) {
     const blue = decodeURIComponent(paintedItem(id, false)),

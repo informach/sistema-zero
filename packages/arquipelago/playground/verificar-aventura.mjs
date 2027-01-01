@@ -27,6 +27,7 @@ assert.ok(
     'missoes',
     'correspondencia',
     'porto',
+    'recanto',
     'parque',
     'projetos',
     'controles',
@@ -126,6 +127,7 @@ const bandas = [
     })
     const diagnostico = [
       'controles',
+      ...(process.env.PERCURSO ? ['recanto'] : []),
       'canoa',
       'travessia',
       'progresso',
@@ -371,6 +373,11 @@ const bandas = [
         })
       }
 
+      if (modo === 'recanto') {
+        const { verificarRecanto } = await import('./verificar-recanto.mjs')
+        await verificarRecanto(p, seq, shot, f)
+        continue
+      }
       if (modo === 'porto') {
         await verificarPorto(p, seq, shot, f)
         continue
@@ -913,7 +920,11 @@ const bandas = [
           }
         } else if (modo === 'destinos') {
           await seq('map mapTab:0')
-          assert.equal(await p.locator('.places button').count(), 16)
+          assert.equal(await p.locator('.places button').count(), 17)
+          await p
+            .locator('.places [data-id="place:17"]')
+            .getByText(/Recanto do Mirante/)
+            .waitFor()
           await seq('place:0')
           const tamanho = p.viewportSize()
           const alvos = async (seletor) => {
@@ -1095,7 +1106,7 @@ const bandas = [
               // A troca deliberada de cenário exige revisar as diferenças antes de mudar o hash.
               assert.equal(
                 createHash('sha256').update(JSON.stringify(dados.referencia)).digest('hex'),
-                'ab50c8fbc54c4d0a3bae10cbe5f176c0b05ff9dc8fdf74d9805984a79ef422f5',
+                '28db42ca9c6c6417b53197d6e9a9b3ca602f0fb54b584e7f2261ae6a5e35df84',
                 'Montagem alterada. Conferir o manifesto por modelo e forma.',
               )
               const nomes = dados.referencia.itens.map((i) => i[0])

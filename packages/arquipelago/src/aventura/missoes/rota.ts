@@ -1,5 +1,6 @@
 import type { Ponto } from '../contratos'
 import { tracks } from '../ilhas/geografia'
+import { ramalDoRecanto, recuo } from '../recanto/planta'
 
 const dist = (p: Ponto, q: Ponto) => Math.hypot(p.x - q.x, p.z - q.z)
 type No = Ponto & { vizinhos: Set<No> }
@@ -31,7 +32,13 @@ export function estradas(ramal?: readonly (readonly [number, number])[]) {
       let ultimo: No | undefined
       for (const [x, z] of pontos) {
         const p = inserir(x, z - 700 * i)
-        if (ultimo) trecho(ultimo, p)
+        if (ultimo?.x === -151 && ultimo.z === -119 && x === -178 && z === -19) {
+          const norte = inserir(...ramalDoRecanto.pontos[0])
+          const sul = inserir(...ramalDoRecanto.pontos[6])
+          trecho(ultimo, norte)
+          trecho(norte, sul)
+          trecho(sul, p)
+        } else if (ultimo) trecho(ultimo, p)
         ultimo = p
       }
     }
@@ -42,6 +49,13 @@ export function estradas(ramal?: readonly (readonly [number, number])[]) {
       const p = inserir(x, z)
       trecho(ultimo, p)
       ultimo = p
+    }
+  }
+  for (const { pontos } of [ramalDoRecanto, recuo]) {
+    for (let j = 1; j < pontos.length; j++) {
+      const [ax, az] = pontos[j - 1]!
+      const [bx, bz] = pontos[j]!
+      trecho(inserir(ax, az), inserir(bx, bz))
     }
   }
   trecho(inserir(0, -205), inserir(0, -437))

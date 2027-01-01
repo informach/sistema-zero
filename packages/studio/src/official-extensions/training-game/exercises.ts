@@ -36,9 +36,21 @@ export const exerciseRuntime = String.raw`
     if(!c.feedback&&kind==='pair'&&e.step)v.message.textContent=e.step===1?'Passe o aparelho.':'Qual é o segredo?';
     bubble(r,m?10:jump?113:176,m?78:82,m?227:604,m?166:46,!m);
     place(row,r,jump?16:m?12:298,jump?452:m?263:208,jump?r.w-32:m?366:681,jump?250:m?448:457);
-    function grid(n){
-      row.classList.add('jt-cards');
-      row.style.setProperty('--cols',Math.min(n,n>9?4:m&&n<5?2:n<7?3:4));
+    // Fica a divisão que deixa o desenho maior com cada palavra inteira no cartão.
+    function grid(texts,head,share){
+      var n=texts.length,mark=kind==='find'?1.7:0,longest=0,best=-1,cols=1,set=row.style;
+      var W=v.w*(m?366/390:681/1013),H=v.h*(share||(m?448/740:457/720))-(head?64:0);
+      texts.join(' ').split(/\s+/).forEach(function(x){longest=Math.max(longest,x.length);});
+      for(var i=1;i<=Math.min(n,m?4:6);i++){
+        var lines=Math.ceil(n/i),w=(W-10*(i-1))/i,h=Math.min(w*1.15,v.h*.34,(H-10*(lines-1))/lines),room=(w-10)/.6;
+        var type=Math.min(m?17:Math.max(16,W*.036),room/(longest+mark)),rows=1;
+        if(type<12)type=Math.max(9,Math.min(12,room/longest));
+        texts.forEach(function(x){rows=Math.max(rows,Math.ceil(x.length*type/room));});
+        var art=Math.max(0,Math.min(w-10,h-14-rows*type*1.15))*Math.min(1,type/(m?13:18));
+        if(art>best){best=art;cols=i;set.setProperty('--high',h+'px');set.setProperty('--type',type+'px');}
+      }
+      row.classList.add('jt-cards');row.dataset.rest=n%cols;
+      set.setProperty('--tracks',cols*2);set.setProperty('--from',cols-n%cols+1);
     }
     root.appendChild(row);
     function figure(parent,text){
@@ -67,7 +79,7 @@ export const exerciseRuntime = String.raw`
         e.target=e.reverse?e.list.slice().reverse():e.list.slice();
         schedule(function(){e.hidden=true;},(e.seconds||5)*1000);
       }
-      grid(e.list.length);
+      grid(e.list,e.hidden,e.hidden?0:.32);
       if(!e.hidden){
         row.classList.add('jt-memo');
         row.style.setProperty('--delay',Math.max(.1,(e.seconds||5)-.45)+'s');
@@ -95,7 +107,7 @@ export const exerciseRuntime = String.raw`
         for(var i=0;i<(e.count||3);i++)e.pool.push(yes,no);
         shuffle(e.pool);
       }
-      grid(e.pool.length);row.classList.add('jt-picked');
+      grid(e.pool,true);row.classList.add('jt-picked');
       show(e.found.length+' de '+e.pool.length/2);row.lastChild.setAttribute('role','status');
       e.pool.forEach(function(x,i){
         var marked=e.found.indexOf(i)!==-1;
@@ -145,7 +157,7 @@ export const exerciseRuntime = String.raw`
         tap('Já tá comigo',function(){e.step=2;render();});
       }else{
         if(!e.pool)e.pool=shuffle([secret].concat(e.other||['Lua','Mar']).filter(function(x,i,a){return a.indexOf(x)===i;}));
-        grid(e.pool.length);e.pool.forEach(function(x){tap(x,function(){if(x===secret)ok();else retry('Peça mais uma pista.');});});
+        grid(e.pool);e.pool.forEach(function(x){tap(x,function(){if(x===secret)ok();else retry('Peça mais uma pista.');});});
       }
     }
   };

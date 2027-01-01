@@ -17,6 +17,7 @@ import {
 import { Balao, Botao, Campo } from '../../../kids'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
 import type { Medida } from './historico'
+import { useRelogio } from './use-relogio'
 
 type Props = {
   ativo: boolean
@@ -27,6 +28,7 @@ type Props = {
   nivel: number
   editar?: boolean
   som: (f: number) => void
+  onInicio?: () => void
   onFim: (medida: Medida) => void
   onVoltar: () => void
   onAvancar: () => void
@@ -46,6 +48,7 @@ export function RodadaPessoal({
   nivel,
   editar,
   som,
+  onInicio,
   onFim,
   onVoltar,
   onAvancar,
@@ -60,25 +63,11 @@ export function RodadaPessoal({
   const [digitado, escrever] = useState(editar ? rascunho(texto) : '')
   const primeiros = useRef(new Map<number, Tentativa>())
   const entradas = useRef(new Set<Tentativa['entrada']>())
-  const medicao = useRef({ inicio: 0, comDica: false, interrompida: false })
+  const comDica = useRef(false)
+  const relogio = useRelogio(ativo && !resultado, onInicio)
   const terminou = useRef(false)
   const compondo = useRef(false)
   const botaoDeAvanco = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    if (!ativo) {
-      if (medicao.current.inicio) medicao.current.interrompida = true
-      return
-    }
-    const verificar = () => {
-      if (medicao.current.inicio && document.hidden) medicao.current.interrompida = true
-    }
-    document.addEventListener('visibilitychange', verificar)
-    return () => {
-      if (medicao.current.inicio) medicao.current.interrompida = true
-      document.removeEventListener('visibilitychange', verificar)
-    }
-  }, [ativo])
 
   useEffect(() => {
     if (!resultado) return
@@ -90,7 +79,8 @@ export function RodadaPessoal({
   function reiniciar(campo = usarCampo) {
     terminou.current = false
     compondo.current = false
-    medicao.current = { inicio: 0, comDica: mostrarDica, interrompida: false }
+    comDica.current = mostrarDica
+    relogio.zerar()
     primeiros.current.clear()
     entradas.current.clear()
     responder('')
@@ -109,7 +99,7 @@ export function RodadaPessoal({
   }
 
   function tentar(tentativa: Tentativa) {
-    if (!medicao.current.inicio) medicao.current.inicio = performance.now()
+    relogio.iniciar()
     if (!primeiros.current.has(tentativa.posicao))
       primeiros.current.set(tentativa.posicao, tentativa)
     entradas.current.add(tentativa.entrada)
@@ -119,6 +109,7 @@ export function RodadaPessoal({
     if (!ativo || terminou.current) return
     escrever(valor)
     if (compondo.current) return
+    relogio.iniciar()
     const normal = valor.normalize('NFC')
     if ((faixa === 'faisca' ? normal.toLowerCase() : normal) !== texto) return
     terminarRodada({
@@ -126,7 +117,8 @@ export function RodadaPessoal({
       alvos: texto.length,
       dePrimeira: null,
       erros: {},
-      comDica: medicao.current.comDica,
+      comDica: comDica.current,
+      ...relogio.medir(),
     })
   }
 
@@ -178,7 +170,7 @@ export function RodadaPessoal({
                 icone={Lightbulb}
                 ligado={mostrarDica}
                 onClick={() => {
-                  if (!mostrarDica) medicao.current.comDica = true
+                  if (!mostrarDica) comDica.current = true
                   ajudar(!mostrarDica)
                 }}
               >
@@ -237,19 +229,21 @@ export function RodadaPessoal({
           onPedido={() => {}}
           onResposta={(fala) => responder(fala?.join(' ') ?? '')}
           onTentativa={tentar}
-          onFim={({ chars, counts }) => {
+          onFim={({ chars, counts, hits, errors }) => {
             const tipo = entradas.current.size === 1 ? [...entradas.current][0]! : 'mista'
-            const segundos = (performance.now() - medicao.current.inicio) / 1000
+            const tempo = relogio.medir()
+            const segundos = tempo.tempoMs / 1000
             const ritmo =
               medirRitmo &&
               texto.length >= 30 &&
               segundos >= 60 &&
-              !medicao.current.interrompida &&
+              !tempo.interrompida &&
               tipo !== 'mista'
                 ? Math.round((chars / 5) * (60 / segundos)) || undefined
                 : undefined
             terminarRodada({
               entrada: tipo,
+              toques: Math.min(10_000, hits + errors),
               alvos: chars,
               dePrimeira: [...primeiros.current.values()].filter((t) => t.acertou).length,
               erros: Object.fromEntries(
@@ -258,7 +252,8 @@ export function RodadaPessoal({
                   .map(([letra, [, trocas]]) => [letra, Math.min(500, trocas)]),
               ),
               ...(ritmo ? { ritmo } : {}),
-              comDica: medicao.current.comDica,
+              comDica: comDica.current,
+              ...relogio.medir(),
             })
           }}
         />

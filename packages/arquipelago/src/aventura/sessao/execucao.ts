@@ -21,6 +21,7 @@ import feliz from '../happy.webp'
 import { historia } from '../historia'
 import glyphs from '../icones.json'
 import { objetosDaIlha } from '../ilhas/objetos'
+import { liberarDecoracao } from '../ilhas/reserva'
 import { sorteio } from '../ilhas/sementes'
 import { modoAventura, modos } from '../interacoes'
 import { receptorDoEditor } from '../interface/acaoEditor'
@@ -33,6 +34,9 @@ import { montarCorrespondencia } from '../missoes/correspondencia/cena'
 import { correspondencia } from '../missoes/correspondencia/sessao'
 import * as A from '../motor'
 import { parametrosDasIlhas } from '../parametros'
+import { comporRecanto, montarLuzes } from '../recanto/cena'
+import { ramalDoRecanto, recuo, reservaDoRecanto } from '../recanto/planta'
+import { prepararRecanto } from '../recanto/sessao'
 import { liberarCena } from '../recursosDaCena'
 import type { PerfilAventura } from '../sessao'
 import { controleAnalogico, poseVisual, relogio } from '../simulacao'
@@ -639,6 +643,7 @@ export function prepararExecucao(
     user,
     atualizarPomar,
     detectarSalto,
+    acaoLocal: () => recanto.acaoPerto(),
     renderHUD: () => renderHUD(),
   })
   const nico = correspondencia({
@@ -660,8 +665,26 @@ export function prepararExecucao(
     reduzir: () => opts.reduce,
     redesenhar: () => renderHUD(),
   })
+  const recanto = prepararRecanto({
+    estado: g,
+    faixa,
+    pessoa: user,
+    dlg,
+    leitura: perfil.somenteLeitura,
+    podeJogar: () =>
+      livre() && !rotina.uso && !indicadores.challenge && !atividade.running && !perfil.pausa(),
+    modal: (...args) => modal(...args),
+    salvar: () => {
+      remember()
+      return save()
+    },
+    toast,
+    redesenhar: () => renderHUD(),
+    reduzir: () => opts.reduce,
+  })
   const { renderHUD, modal, guia } = prepararPaineis({
     nico,
+    recanto,
     orientar: (p) => {
       indicadores.seguindo = !!p
       caminho.definir(p)
@@ -799,7 +822,7 @@ export function prepararExecucao(
       for (const etapa of montarTerreno(
         i,
         {
-          ramais: i === 0 ? patio?.ramais : undefined,
+          ramais: i === 0 ? [...(patio?.ramais ?? []), ramalDoRecanto, recuo] : undefined,
           offset,
           put,
           flats,
@@ -821,12 +844,17 @@ export function prepararExecucao(
         },
         trilha,
       )) {
-        if (i === 0 && etapa === 'volumes')
+        if (i === 0 && etapa === 'volumes') {
           patio?.reservar({ batch, shadows, put }, colisao, navegante)
+          liberarDecoracao({ batch, shadows }, colisao, navegante, reservaDoRecanto)
+          comporRecanto(put)
+        }
         yield etapa
       }
     },
     *parque() {
+      recanto.montar(montarLuzes(scene, land, { shape }, files.recantoLia!.frames))
+      yield 'recanto'
       nico.montar(montarCorrespondencia(scene, land, solid, { boxGeo, paint, shape, cube }))
       yield 'correspondencia'
       if (patio)
@@ -1129,10 +1157,11 @@ export function prepararExecucao(
     opts,
     pose,
     visao,
-    ambienteAnimado: () => nico.animando() || ambienteAnimado(),
+    ambienteAnimado: () => recanto.animando() || nico.animando() || ambienteAnimado(),
     ajustarResolucao,
     exibir: (t, dt, moving) => {
       nico.desenhar(ciclo.time)
+      recanto.desenhar(ciclo.time)
       exibir(t, dt, moving)
     },
   })
@@ -1263,8 +1292,11 @@ export function prepararExecucao(
     }),
   }
   const executarAcao = criarDespacho(receptores, (id, v) => {
-    const resultado = nico.comando(id, v)
-    return resultado === continuar ? guia.comando(id, v) : resultado
+    for (const receptor of [recanto.comando, nico.comando, guia.comando]) {
+      const resultado = receptor(id, v)
+      if (resultado !== continuar) return resultado
+    }
+    return continuar
   })
   ouvir(window, 'resize', () => {
     if (ciclo.loaded && !ciclo.perdido) resize()

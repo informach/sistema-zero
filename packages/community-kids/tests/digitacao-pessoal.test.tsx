@@ -1,7 +1,17 @@
 import { afterEach, expect, test } from 'bun:test'
 import { AGE_BANDS } from '@sistemazero/core/age-bands/vocabulary'
+import { resetPageSessionIdForTests } from '@sistemazero/member-shell/lib/session-fetch'
 import { cabeNoTecladoDaFaixa } from '@sistemazero/ui/kids/computador'
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { Keyboard } from 'lucide-react'
 import {
   concluir,
@@ -15,7 +25,13 @@ import {
   semanas,
   totalDeVisitas,
 } from '../../member-shell/src/components/simulador/pessoal/digitacao/licoes'
+import {
+  guardarFaixa,
+  percursoVazio,
+} from '../../member-shell/src/components/simulador/pessoal/digitacao/percurso'
 import { DigitacaoPessoal } from '../../member-shell/src/components/simulador/pessoal/digitacao/programa'
+import { blocosDeReferencia } from '../../member-shell/src/components/simulador/pessoal/digitacao/ritmo'
+import { usePercurso } from '../../member-shell/src/components/simulador/pessoal/digitacao/use-percurso'
 
 afterEach(() => {
   cleanup()
@@ -33,6 +49,15 @@ test('cada faixa tem doze grupos de cinco lições e todos os alvos servem ao te
       }
     }
   }
+})
+
+test('as amostras usadas para comparar o ritmo cabem no teclado de cada faixa', () => {
+  for (const faixa of AGE_BANDS)
+    for (const conjunto of [blocosDeReferencia(faixa, 0), blocosDeReferencia(faixa, 1)]) {
+      expect(conjunto.join('').length).toBeGreaterThanOrEqual(30)
+      for (const texto of conjunto)
+        expect(cabeNoTecladoDaFaixa(faixa, texto), `${faixa}: ${texto}`).toBe(true)
+    }
 })
 
 const medida: Medida = {
@@ -152,4 +177,111 @@ test('Evolução mostra a rodada mais recente de cada forma de digitar', async (
   const tecladoNaTela = screen.getByRole('heading', { name: /^Teclas na tela$/ })
   expect(within(tecladoFisico.closest('section')!).getByText('10 de 10')).toBeTruthy()
   expect(within(tecladoNaTela.closest('section')!).getByText('9 de 10')).toBeTruthy()
+})
+
+test('a evolução do Inventor mantém a primeira prática da Faísca', async () => {
+  const perfil = 'teste-migracao'
+  const dia = '2021-05-04'
+  localStorage.setItem(
+    `sz:meu-computador:1:faisca:${perfil}:digitacao:2`,
+    JSON.stringify(concluir(vazio, { medida, id: 'faísca:0', dia, visita: 0 })),
+  )
+  render(
+    <DigitacaoPessoal
+      janela={{ programa: { id: 'Digitação', nome: 'Digitação', cor: 'azul', icone: Keyboard } }}
+      faixa="inventor"
+      n={3}
+      perfil={perfil}
+      chave={`sz:meu-computador:1:inventor:${perfil}`}
+      ativo
+    />,
+  )
+  await screen.findByRole('button', { name: 'Começar treino' })
+  fireEvent.click(screen.getByRole('tab', { name: 'Evolução' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Desde o começo' }))
+  expect(screen.getByText(/04\/05\/2021 na faixa Faísca/)).toBeTruthy()
+  expect(screen.getByText(/1 dia de prática · 1 lição concluída/)).toBeTruthy()
+})
+
+test('aplicar o percurso recebido não repete a leitura até o próximo foco', async () => {
+  const { happyDOM } = window as unknown as { happyDOM: { setURL(url: string): void } }
+  const endereco = window.location.href
+  happyDOM.setURL('https://kids.test/meu-computador')
+  const tag = document.createElement('meta')
+  tag.name = 'sz-session'
+  tag.content = '00000000-aaaa-4000-8000-000000000001'
+  document.head.append(tag)
+  const perfil = '00000000-aaaa-4000-8000-000000000003'
+  const remoto = guardarFaixa(percursoVazio, 'construtor', vazio, '2027-01-01')
+  const fetchOriginal = globalThis.fetch
+  const requisicoes: string[] = []
+  globalThis.fetch = Object.assign(
+    async (_input: RequestInfo | URL, init?: RequestInit) => {
+      requisicoes.push(init?.method ?? 'GET')
+      return Response.json(remoto)
+    },
+    { preconnect: fetchOriginal.preconnect },
+  )
+  const { result, unmount } = renderHook(() => usePercurso(perfil, 'construtor', 'qa:sync'))
+  try {
+    await waitFor(() => expect(result.current.situacao).toBe('sincronizado'), { timeout: 2000 })
+    expect(result.current.percurso).toEqual(remoto)
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 430))
+    })
+    expect(requisicoes).toEqual(['GET'])
+    act(() => window.dispatchEvent(new Event('focus')))
+    await waitFor(() => expect(requisicoes).toEqual(['GET', 'GET']))
+  } finally {
+    unmount()
+    tag.remove()
+    happyDOM.setURL(endereco)
+    globalThis.fetch = fetchOriginal
+  }
+})
+
+test('novas rodadas são agrupadas sem cancelar a sincronização em curso', async () => {
+  const anterior = window.location.href
+  const antigoFetch = globalThis.fetch
+  const meta = document.createElement('meta')
+  meta.name = 'sz-session'
+  meta.content = 'pagina-de-teste'
+  document.head.appendChild(meta)
+  resetPageSessionIdForTests()
+  window.location.href = 'https://kids.test/meu-computador'
+  const envios: RequestInit[] = []
+  const primeira = Promise.withResolvers<Response>()
+  globalThis.fetch = (async (_url: RequestInfo | URL, init?: RequestInit) => {
+    if (init?.method !== 'PUT') return Response.json(percursoVazio)
+    envios.push(init)
+    return envios.length === 1 ? primeira.promise : Response.json(JSON.parse(String(init.body)))
+  }) as typeof fetch
+  const { result, unmount } = renderHook(() => usePercurso('teste-fila', 'construtor', 'qa:fila'))
+  try {
+    await waitFor(() => expect(result.current.situacao).toBe('sincronizado'), { timeout: 2500 })
+    const fez = (id: string, visita: number) =>
+      concluir(vazio, { id, visita, medida, dia: '2027-01-04' })
+    act(() => result.current.registrar(fez('qa:1', 0)))
+    await waitFor(() => expect(envios).toHaveLength(1), { timeout: 2500 })
+    act(() => {
+      result.current.registrar(fez('qa:2', 1))
+      result.current.registrar(fez('qa:3', 2))
+    })
+    expect(envios[0]?.signal?.aborted).toBe(false)
+    await act(async () => primeira.resolve(Response.json(JSON.parse(String(envios[0]?.body)))))
+    await waitFor(() => expect(result.current.situacao).toBe('sincronizado'), { timeout: 2500 })
+    expect(envios).toHaveLength(2)
+    expect(Object.keys(JSON.parse(String(envios[1]?.body)).faixas.construtor.visitas)).toEqual([
+      '0',
+      '1',
+      '2',
+    ])
+    expect(envios[0]?.signal?.aborted).toBe(false)
+  } finally {
+    unmount()
+    globalThis.fetch = antigoFetch
+    meta.remove()
+    resetPageSessionIdForTests()
+    window.location.href = anterior
+  }
 })

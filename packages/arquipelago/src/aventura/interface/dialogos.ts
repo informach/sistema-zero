@@ -2,7 +2,7 @@ import { planta } from '../cameraDoLote'
 import type { Casa } from '../construcao/catalogo'
 import { furniture } from '../construcao/catalogo'
 import { menuCuidados } from '../cuidados'
-import { sites } from '../ilhas/geografia'
+import { locaisDaAventura, sites } from '../ilhas/geografia'
 import { animais as animal, ponteAberta } from '../jornada'
 import { menuDoLivro } from '../livro'
 import { diarioDeNico } from '../missoes/correspondencia/painel'
@@ -14,7 +14,7 @@ import { restaurarFoco } from './despacho'
 import { menuAvatar } from './menu-avatar'
 import type { Linha, Menu, Tela } from './tipos'
 export function mostrarDialogo({
-  oficinaNico,
+  atividadeLocal,
   guia,
   b,
   ico,
@@ -55,7 +55,7 @@ export function mostrarDialogo({
   dlg,
   foco,
 }: Tela & {
-  oficinaNico?: Menu
+  atividadeLocal?: Menu
   guia: PainelGuia
   preferencia: Preferencia
   livre: boolean
@@ -100,8 +100,8 @@ export function mostrarDialogo({
   if (id === 'perfil') {
     title = 'Minha aventura'
     html = menuAvatar(b, ico, proposta.nome, local, livre, mission, perfil.somenteLeitura)
-  } else if (oficinaNico) {
-    ;[title, html] = oficinaNico
+  } else if (atividadeLocal) {
+    ;[title, html] = atividadeLocal
   } else if (id === 'correspondenciaDiario') {
     ;[title, html] = diarioDeNico(g.correspondencia, row)
   } else if (painelGuia) {
@@ -139,7 +139,7 @@ export function mostrarDialogo({
             'flag',
           )) +
       '<div id="atlas"><canvas width="510" height="510"></canvas><div class="places">' +
-      (perfil.patio?.atlas?.locais ?? sites)
+      (perfil.patio?.atlas?.locais ?? locaisDaAventura)
         [activeMap]!.map(([n, x, z, ic], i) =>
           guia.filtro &&
           !guia.todos.some((o) => o.ilha === activeMap && o.ponto === i && atende(o, guia.filtro))
@@ -186,6 +186,9 @@ export function mostrarDialogo({
             'Entregas e testes do Moinho e do Porto',
             'book-open',
           )
+        : '') +
+      (!ride && !mission && g.recanto?.entrega
+        ? row('diarioRecanto', 'Luzes do Mirante', 'Sinalização do Recanto do Mirante', 'lamp')
         : '') +
       (!ride && !mission ? (perfil.patio?.pagina(row) ?? '') : '') +
       (!ride && !mission

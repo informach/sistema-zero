@@ -8,13 +8,13 @@ import {
   Programa,
 } from '@sistemazero/ui/kids/computador'
 import { ArrowRight, BookOpen, Keyboard, Play, RotateCcw, Star, TrendingUp } from 'lucide-react'
-import { Activity, type ComponentProps, useEffect, useId, useMemo, useState } from 'react'
+import { Activity, type ComponentProps, useEffect, useId, useRef, useState } from 'react'
 import { tocarNotas } from '../../../../lib/scene-sons'
 import { Abas, Balao, Botao, Cartao, Estrelas, Ladrilho, Progresso } from '../../../kids'
 import { Treinar } from '../treinar'
+import { EvolucaoPessoal } from './evolucao'
 import {
   concluir,
-  datasDePratica,
   hoje,
   ler,
   type Medida,
@@ -24,7 +24,10 @@ import {
   vazio,
 } from './historico'
 import { licao, minutos, semanas, totalDeVisitas, visitasPorSemana } from './licoes'
+import { abrirFaixa } from './percurso'
+import { blocosDeReferencia, resumirReferencia, toquesPorMinuto } from './ritmo'
 import { RodadaPessoal } from './rodada-pessoal'
+import { usePercurso } from './use-percurso'
 
 const abas = [
   { id: 'treino', nome: 'Treino', icone: Keyboard },
@@ -35,17 +38,11 @@ const abas = [
 type Aba = (typeof abas)[number]['id']
 
 const som = (f: number) => tocarNotas([{ f, em: 0, dura: 0.1, vol: 0.035, tipo: 'sine' }])
-const tipoDeEntrada = {
-  teclado: 'Teclado físico',
-  tela: 'Teclas na tela',
-  mista: 'Teclado físico e tela',
-  campo: 'Campo de texto',
-}
-
 type Rodada =
   | { id: string; tipo: 'licao'; visita: number; etapa: 0 | 1 | 2; aquecimento: string }
   | { id: string; tipo: 'classica'; missao: number; etapa: number }
   | { id: string; tipo: 'revisao'; texto: string }
+  | { id: string; tipo: 'referencia'; modo: 'abnt2' | 'tela'; forma: 0 | 1; etapa: number }
 
 export function DigitacaoPessoal({
   ativo,
@@ -63,7 +60,16 @@ export function DigitacaoPessoal({
   janela: Omit<ComponentProps<typeof Programa>, 'children'>
 }) {
   const chaveDoTreino = `${chave}:digitacao:2`
-  const [historico, atualizar] = useState(vazio)
+  const [local, atualizar] = useState(vazio)
+  const {
+    percurso,
+    registrar: registrarPercurso,
+    situacao,
+    invalida,
+  } = usePercurso(perfil, faixa, chaveDoTreino)
+  const historico = abrirFaixa(percurso, faixa, local)
+  const partesDaReferencia = useRef<Medida[]>([])
+  const [resultadoDaReferencia, mostrarResultadoDaReferencia] = useState<string | null>(null)
   const [classicasAntigas, antigas] = useState<string[]>([])
   const [carregado, pronto] = useState(false)
   const [aba, abrir] = useState<Aba>('treino')
@@ -76,14 +82,8 @@ export function DigitacaoPessoal({
   const [guardado, confirmar] = useState(true)
   const id = useId()
   const antigasDaFaixa = treinos[faixa]
-  const dias = datasDePratica(historico).size
   const paraRever = teclasParaRever(historico)
   const feitas = Object.keys(historico.visitas).length
-  const ultimasMedidas = useMemo(
-    () =>
-      new Map<string, Medida>(historico.registros.map((registro) => [registro.entrada, registro])),
-    [historico.registros],
-  )
   const campeas = new Set([...classicasAntigas, ...historico.classicas])
   const pequena = n < 2
 
@@ -125,9 +125,12 @@ export function DigitacaoPessoal({
   function guardar(dados: typeof historico) {
     atualizar(dados)
     confirmar(salvar(chaveDoTreino, dados))
+    registrarPercurso(dados)
   }
 
   function iniciar(nova: Rodada) {
+    partesDaReferencia.current = []
+    mostrarResultadoDaReferencia(null)
     definirRodada(nova)
     retorno(aba)
     abrir('treino')
@@ -162,14 +165,35 @@ export function DigitacaoPessoal({
   }
 
   function registrar(medida: Medida) {
-    if (!rodada) return
-    const atual = (guardado ? ler(chaveDoTreino) : null) ?? historico
+    if (!rodada || invalida) return
+    const atual = abrirFaixa(percurso, faixa, (guardado ? ler(chaveDoTreino) : null) ?? local)
     const data = hoje()
     marcarDia(data)
+    if (rodada.tipo === 'referencia') {
+      partesDaReferencia.current[rodada.etapa] = medida
+      if (rodada.etapa === blocosDeReferencia(faixa, rodada.forma).length - 1) {
+        const resumo = resumirReferencia(partesDaReferencia.current, rodada.modo)
+        guardar(
+          concluir(atual, {
+            id: rodada.id,
+            medida: resumo,
+            dia: data,
+            instante: new Date().toISOString(),
+          }),
+        )
+        mostrarResultadoDaReferencia(
+          toquesPorMinuto(resumo) === null
+            ? 'Tempo registrado. Para comparar o ritmo, use o teclado escolhido e faça a amostra completa sem pausa.'
+            : 'Medição guardada. Você pode comparar as amostras em Evolução.',
+        )
+      }
+      return
+    }
     const registro = concluir(atual, {
       medida,
       id: `${rodada.id}:${rodada.tipo === 'revisao' ? 0 : rodada.etapa}`,
       dia: data,
+      instante: new Date().toISOString(),
       ...(rodada.tipo === 'licao' && rodada.etapa === 2 ? { visita: rodada.visita } : {}),
       ...(rodada.tipo === 'classica' ? { classica: `${rodada.missao}-${rodada.etapa}` } : {}),
     })
@@ -181,7 +205,12 @@ export function DigitacaoPessoal({
   }
 
   function avancar() {
-    if (rodada?.tipo === 'licao' && rodada.etapa < 2) {
+    if (
+      rodada?.tipo === 'referencia' &&
+      rodada.etapa + 1 < blocosDeReferencia(faixa, rodada.forma).length
+    ) {
+      definirRodada({ ...rodada, etapa: rodada.etapa + 1 })
+    } else if (rodada?.tipo === 'licao' && rodada.etapa < 2) {
       definirRodada({ ...rodada, etapa: rodada.etapa === 0 ? 1 : 2 })
     } else if (rodada?.tipo === 'classica' && rodada.etapa < 2) {
       definirRodada({ ...rodada, etapa: rodada.etapa + 1 })
@@ -195,7 +224,11 @@ export function DigitacaoPessoal({
   const classica = rodada?.tipo === 'classica' ? antigasDaFaixa[rodada.missao] : null
   const aquecendo = rodada?.tipo === 'licao' && rodada.etapa === 0
   const aplicando = rodada?.tipo === 'licao' && rodada.etapa === 2
-  const outroPasso = rodada && rodada.tipo !== 'revisao' && rodada.etapa < 2
+  const referencia = rodada?.tipo === 'referencia' ? blocosDeReferencia(faixa, rodada.forma) : null
+  const outroPasso =
+    rodada?.tipo === 'referencia'
+      ? rodada.etapa + 1 < (referencia?.length ?? 0)
+      : rodada && rodada.tipo !== 'revisao' && rodada.etapa < 2
   const texto =
     rodada?.tipo === 'licao'
       ? aquecendo
@@ -205,7 +238,9 @@ export function DigitacaoPessoal({
           : atual!.praticar
       : rodada?.tipo === 'classica'
         ? (classica?.lines[rodada.etapa] ?? '')
-        : (rodada?.texto ?? '')
+        : rodada?.tipo === 'referencia'
+          ? referencia![rodada.etapa]!
+          : (rodada?.texto ?? '')
   const verTreino = aba === 'treino' && emPratica
 
   return (
@@ -221,31 +256,44 @@ export function DigitacaoPessoal({
         />
       }
     >
-      {!carregado ? (
+      {invalida ? (
+        <p role="status">A sessão mudou. Reabra Meu Computador para ver seu treino.</p>
+      ) : !carregado ? (
         <p role="status">Abrindo seu treino…</p>
       ) : (
         <>
           {rodada && (
             <Activity mode={verTreino ? 'visible' : 'hidden'}>
               <RodadaPessoal
+                onInicio={() => registrarPercurso(historico, hoje())}
                 key={`${rodada.id}-${rodada.tipo === 'revisao' ? 0 : rodada.etapa}`}
-                ativo={ativo && verTreino}
+                ativo={ativo && verTreino && !invalida}
                 faixa={faixa}
                 titulo={
-                  aquecendo ? 'Aquecimento' : (atual?.nome ?? classica?.name ?? 'Revisar teclas')
+                  referencia
+                    ? 'Medição de ritmo'
+                    : aquecendo
+                      ? 'Aquecimento'
+                      : (atual?.nome ?? classica?.name ?? 'Revisar teclas')
                 }
                 texto={texto}
                 dica={
-                  atual?.dica ??
+                  (rodada.tipo === 'referencia'
+                    ? rodada.modo === 'abnt2'
+                      ? 'Use o teclado físico e digite com calma.'
+                      : 'Toque nas teclas da tela com calma.'
+                    : atual?.dica) ??
                   classica?.skill ??
                   'Observe onde fica a tecla e tente mais uma vez.'
                 }
                 nivel={
-                  classica && rodada.tipo === 'classica'
-                    ? rodada.missao + 1
-                    : atual?.aplicar && aplicando
-                      ? 4
-                      : 1
+                  referencia
+                    ? 4
+                    : classica && rodada.tipo === 'classica'
+                      ? rodada.missao + 1
+                      : atual?.aplicar && aplicando
+                        ? 4
+                        : 1
                 }
                 editar={
                   !!atual?.aplicar &&
@@ -416,93 +464,39 @@ export function DigitacaoPessoal({
           )}
           {aba === 'evolucao' && (
             <>
-              <Balao
-                largo
-                ouvir={[dias ? 'Veja como seu treino está indo.' : 'Seu treino vai aparecer aqui.']}
-              >
-                {dias ? 'Veja como seu treino está indo.' : 'Seu treino vai aparecer aqui.'}
-              </Balao>
-              <div className="kz-dig-evolucao">
-                <Cartao como="section">
-                  <h2>Seu percurso</h2>
-                  <dl>
-                    <div>
-                      <dt>Dias de prática</dt>
-                      <dd>{dias}</dd>
-                    </div>
-                    <div>
-                      <dt>Lições concluídas</dt>
-                      <dd>
-                        {feitas} de {totalDeVisitas}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Estrelas das primeiras missões</dt>
-                      <dd>{campeas.size} de 12</dd>
-                    </div>
-                  </dl>
-                </Cartao>
-                <Cartao como="section">
-                  <h2>Teclas para revisar</h2>
-                  {paraRever.length ? (
-                    <>
-                      <p className="kz-dig-teclas">
-                        {paraRever.map((tecla) => (
-                          <kbd key={tecla}>{tecla}</kbd>
-                        ))}
-                      </p>
-                      <Botao
-                        papel="outro"
-                        icone={Keyboard}
-                        onClick={() =>
-                          iniciar({
-                            id: crypto.randomUUID(),
-                            tipo: 'revisao',
-                            texto:
-                              faixa === 'faisca'
-                                ? paraRever[0]!.repeat(2)
-                                : paraRever.map((t) => `${t}${t}`).join(' '),
-                          })
-                        }
-                      >
-                        Revisar agora
-                      </Botao>
-                    </>
-                  ) : (
-                    <p>As teclas que pedem mais prática aparecem depois de algumas visitas.</p>
-                  )}
-                </Cartao>
-                {!pequena &&
-                  Object.entries(tipoDeEntrada).map(([entrada, rotulo]) => {
-                    const ultimo = ultimasMedidas.get(entrada)
-                    if (!ultimo) return null
-                    return (
-                      <Cartao como="section" key={entrada}>
-                        <h2>{rotulo}</h2>
-                        <dl>
-                          <div>
-                            <dt>Acertos de primeira</dt>
-                            <dd>
-                              {ultimo.dePrimeira === null
-                                ? 'Texto revisado'
-                                : `${ultimo.dePrimeira} de ${ultimo.alvos}`}
-                            </dd>
-                          </div>
-                          {ultimo.ritmo ? (
-                            <div>
-                              <dt>Ritmo</dt>
-                              <dd>{ultimo.ritmo} palavras por minuto</dd>
-                            </div>
-                          ) : null}
-                          <div>
-                            <dt>Dica solicitada</dt>
-                            <dd>{ultimo.comDica ? 'Sim' : 'Não'}</dd>
-                          </div>
-                        </dl>
-                      </Cartao>
-                    )
-                  })}
-              </div>
+              {resultadoDaReferencia && (
+                <p className="kz-apoio" role="status">
+                  {resultadoDaReferencia}
+                </p>
+              )}
+              <EvolucaoPessoal
+                faixa={faixa}
+                percurso={percurso}
+                historico={historico}
+                estrelas={campeas.size}
+                situacao={situacao}
+                medir={(modo) => {
+                  const feitas = percurso.faixas[faixa]?.referencias[modo]?.length ?? 0
+                  iniciar({
+                    id: crypto.randomUUID(),
+                    tipo: 'referencia',
+                    modo,
+                    forma: feitas % 2 === 0 ? 0 : 1,
+                    etapa: 0,
+                  })
+                }}
+                revisar={() => {
+                  if (!paraRever.length) return
+                  iniciar({
+                    id: crypto.randomUUID(),
+                    tipo: 'revisao',
+                    texto:
+                      faixa === 'faisca'
+                        ? paraRever[0]!.repeat(2)
+                        : paraRever.map((t) => `${t}${t}`).join(' '),
+                  })
+                }}
+              />
             </>
           )}
           <Activity mode={aba === 'livre' ? 'visible' : 'hidden'}>
@@ -511,7 +505,18 @@ export function DigitacaoPessoal({
               n={n}
               chave={chave}
               som={som}
-              ativo={ativo && aba === 'livre'}
+              ativo={ativo && aba === 'livre' && !invalida}
+              onInicio={() => registrarPercurso(historico, hoje())}
+              onResultado={(medida) =>
+                guardar(
+                  concluir(historico, {
+                    medida,
+                    id: crypto.randomUUID(),
+                    dia: hoje(),
+                    instante: new Date().toISOString(),
+                  }),
+                )
+              }
               voltar={() => abrir('treino')}
             />
           </Activity>

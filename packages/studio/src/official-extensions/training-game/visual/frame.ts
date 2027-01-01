@@ -131,8 +131,11 @@ export const frameCss =
 .jt-practice .szm-row .jt-art{width:100%;height:75%;min-height:0}
 .jt-practice .jt-art svg,.jt-store svg{width:100%;height:100%}
 .jt-practice .szm-row button:disabled{background:#b0fbd5}
-.jt-practice .jt-cards{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px}
-.jt-practice .jt-cards>*{height:100%;max-height:245px;min-height:0}
+.jt-practice .jt-cards{display:grid;grid-template-columns:repeat(var(--tracks),minmax(0,1fr));grid-auto-rows:var(--high);align-content:center;gap:10px;padding:0}
+.jt-practice .jt-cards>*{grid-column:span 2;height:100%;min-height:0}
+.jt-practice [data-rest='1']>:last-child,.jt-practice [data-rest='2']>:nth-last-child(2),.jt-practice [data-rest='3']>:nth-last-child(3),.jt-practice [data-rest='4']>:nth-last-child(4),.jt-practice [data-rest='5']>:nth-last-child(5){grid-column:var(--from)/span 2}
+.jt-practice .szm-row.jt-cards:not(.jt-picked)>*,.jt-practice .szm-row.jt-cards>*+*{padding:4px 2px;gap:3px;font-size:var(--type)}
+.jt-practice .szm-row.jt-cards .jt-art{flex:1 1 0;height:auto}
 .jt-practice .jt-picked{grid-template-rows:54px}
 .jt-practice .jt-picked>:first-child{grid-column:1/-1;justify-self:center;padding-inline:20px}
 .jt-practice .jt-memo{height:32%!important;z-index:1}

@@ -1045,6 +1045,47 @@ try {
     await expect(button('Bola')).toBeEnabled()
     await photo('Pratica-dupla-' + width)
   }
+  // Do celular pequeno ao computador, a palavra diminui ou o cartão muda de linha. Ela nunca parte.
+  const broken: string[] = []
+  const words = {
+    trem: ['sequencia', 'g.padrao("borboleta, dinossauro, borboleta")'],
+    resposta: ['tocar', 'g.certa("helicóptero")'],
+    buscaCurta: ['tocar', 'g.espalhar("borboleta");g.parecido("dinossauro");g.quantosAchar(4)'],
+    buscaCheia: ['tocar', 'g.espalhar("borboleta");g.parecido("dinossauro");g.quantosAchar(8)'],
+  } as const
+  for (const [width, height] of [
+    [320, 560],
+    [390, 740],
+    [768, 900],
+    [1013, 720],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    for (const [name, [type, rule]] of Object.entries(words)) {
+      await openGame(type, rule)
+      const split = await page.evaluate(() => {
+        const found: string[] = []
+        for (const box of document.querySelectorAll(
+          '.szm-train .jt-tag,.szt-answers .jt-tag,.szt-answers .jt-word,.jt-cards>*',
+        )) {
+          const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT)
+          while (walk.nextNode()) {
+            const text = walk.currentNode as Text
+            for (const word of text.data.matchAll(/\S+/g)) {
+              const range = document.createRange()
+              range.setStart(text, word.index)
+              range.setEnd(text, word.index + word[0].length)
+              const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top)))
+              if (lines.size > 1) found.push(word[0])
+            }
+          }
+        }
+        return found
+      })
+      if (split.length) broken.push(`${name} ${width}: ${split.join(', ')}`)
+      await photo(`Palavra-${name}-${width}`)
+    }
+  }
+  expect(broken).toEqual([])
   const cuts = Object.entries(matrix).filter(
     ([, [w, h, sw, sh, bad]]) => !w || !h || sw > w + 1 || sh > h + 1 || bad.length,
   )

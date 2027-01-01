@@ -1,0 +1,81 @@
+{
+  "repositorio": "informach/artes-3d",
+  "arvore": "727155d0182f4f3899ece1dddef8bb3e7a198c7f",
+  "modelos": {
+    "recantoCopa": {
+      "arquivo": "cidade/vegetacao/glb/arvore_redonda_grande.glb",
+      "sha256": "4065f32206ee592ac94e29acf25850f3d57446e3a9cf84b81450df54089be5ea",
+      "modeloSha256": "db71959e984e962b9f838e2ab6aea295dbd2a709c7cfc41c2184deeff0e71a6d"
+    },
+    "recantoPinheiro": {
+      "arquivo": "cidade/vegetacao/glb/pinheiro.glb",
+      "sha256": "143d0688f7b29171eddf336bad19c90d5dabfb7e163fc82364b3ccd703dbe3b6",
+      "modeloSha256": "b2f6713ebe1e766ee315d5ed66677551c4e174e48bc31d569ac61e721d9c83c3"
+    },
+    "recantoFloracao": {
+      "arquivo": "cidade/vegetacao/glb/arvore_florida_rosa.glb",
+      "sha256": "bafed09de00b0277cb358167ec890212590009b43c6b88c4e906428a98e6e7b4",
+      "modeloSha256": "417e53c037274abfa4cf251936dd607d25f2b68db29ebc839e5eba244e9c9b89"
+    },
+    "recantoArbusto": {
+      "arquivo": "cidade/vegetacao/glb/arbusto_redondo.glb",
+      "sha256": "13b5588191883cf7a77eebc9dfc980c5c5dc7a29099b50d733fe276d9a5ec8c7",
+      "modeloSha256": "fc80410aca078b2fec784d6874759058d4c274a4e6656d3b8e793815edeb779d"
+    },
+    "recantoRelva": {
+      "arquivo": "cidade/vegetacao/glb/touceira_grama.glb",
+      "sha256": "90b73544c290585a83911abcf2fc3e52a87d7759497aa950f1f4070a7fc04550",
+      "modeloSha256": "bd5ab4c7d85e910034221c7a145bf9f863af221c1585df2fe77e59cae17285d1"
+    },
+    "recantoFlores": {
+      "arquivo": "cidade/vegetacao/glb/touceira_capim_flor.glb",
+      "sha256": "3cfdbdc9e2e767bdab3eb1bba7767f05c40f395de1656f52ebce7981b0e58d7b",
+      "modeloSha256": "59d7e057298fbe513f796d4aa242558cc8c442f4a9ec2e83d66f50e1bcc3db59"
+    },
+    "recantoRocha": {
+      "arquivo": "cidade/vegetacao/glb/pedra_media_musgo.glb",
+      "sha256": "dbb7b718e3d26e960207d39df3b32b4eac2f365626a665ba982627e1a17561c0",
+      "modeloSha256": "038e8191180b3e94cd8ea64067407d150fb85d3c367a016966de7c3b19e70541"
+    },
+    "recantoSeixo": {
+      "arquivo": "cidade/vegetacao/glb/seixo_claro.glb",
+      "sha256": "c64da4df18674ebf756c6d343d5f462632846585d183702617a602b23009217c",
+      "modeloSha256": "8d9e7f25ac8707a8bf624b4365094156f6e10f03ea895f983ee56b7250a1214c"
+    },
+    "recantoBanco": {
+      "arquivo": "cidade/mobiliario_urbano/glb/banco_praca_madeira.glb",
+      "sha256": "9ee57a76d8bfca02cf241724133479fa8a586222470e621c5f995d530e86b74f",
+      "modeloSha256": "680ed2f4584b7eece310453230c92657f0c144402f76f6ce3223a6896fed6338"
+    },
+    "recantoLia": {
+      "arquivo": "bichos/filhote_urso.glb",
+      "sha256": "bf08aa47563de7682b937f5c200198393e79f9b7ad00b56e5d8edce13f323565",
+      "modeloSha256": "e5f78e6c92d6f992557df981a7b608606a6fc1918b8d7b9818663ec5b31d579c"
+    },
+    "recantoMesa": {
+      "arquivo": "cidade/props_lazer/glb/mesa_piquenique_coberta.glb",
+      "sha256": "5fc83407efaf192a8994ab7296921a98747cbfc6181fd9fabbdb64b745441632",
+      "modeloSha256": "332fe9886830d435f1bc9e1c721379b4b14d39af04ae17ba53321dfe27b9e32b"
+    },
+    "recantoLivro": {
+      "arquivo": "moveis/livros/glb/livro_aberto.glb",
+      "sha256": "6c0830b312db1997d69666b8be3440c2915148fcf42758d8df8689a0cf67d033",
+      "modeloSha256": "9d4289a8a74fe98ff298d168181b6cf2890494d64825e7441152923311f2a785"
+    },
+    "recantoGancho": {
+      "arquivo": "cidade/props_camping/glb/poste_amarracao_argola.glb",
+      "sha256": "ec90d44fbea494578099c1356b7961897214b0573d2d1f8e7b2daebb1149c9af",
+      "modeloSha256": "6d9ce609b65a9b65f6fe46259c15ac0a35e8f1f9a533f8295d438da4c9226668"
+    },
+    "recantoLampiao": {
+      "arquivo": "cidade/props_camping/glb/lampiao_camping_azul.glb",
+      "sha256": "9ba2f757e44c78da9c11b522e63a587e98a609468f28c033eb37b4603081e85e",
+      "modeloSha256": "d88508e07c970c6f80fdd0459cfb64e90b78a223f718c1dd83e8b4da692562ed"
+    },
+    "recantoSetas": {
+      "arquivo": "cidade/props_camping/glb/placa_trilha_setas.glb",
+      "sha256": "9d61b27b4c621b2e767c4056d8662921110fa7520d791cb48f271648d4dfe39c",
+      "modeloSha256": "e41ea97e7e7754ebbcbcc5d94897217c656a61ce014f2a4a5413c7573cc42422"
+    }
+  }
+}
