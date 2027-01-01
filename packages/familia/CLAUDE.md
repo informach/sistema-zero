@@ -2807,6 +2807,9 @@ filho usa quase sempre o celular. Antes de entregar uma tela, abra em 320, 360, 
 
 - nada passa da largura, e nenhuma palavra parte no meio. `[overflow-wrap:anywhere]` em título esconde
   coluna estreita demais: a grade encolhe e a palavra quebra. Use `break-words` e dê espaço à coluna;
+- na aula, em celular, o vídeo aparece ao abrir, sem rolar: a barra marinho tem duas linhas (voltar e
+  título; "Texto maior", "Ouvir" e "Aulas") e "Parte 2 de 4" divide a linha com "Ler a transcrição".
+  `mesa-cursos-browser.mjs` reprova quando menos de 70% do vídeo aparece em 360 × 640.
 - de 1024 a 1279 px o menu do lado já aparece, e o meio tem só uns 660 px, menos que no tablet em pé.
   Coluna fixa de 20rem ao lado do conteúdo começa em `xl:`, e não em `lg:`;
 - tabela ou linha com colunas fixas dentro de um cartão mede o cartão, e não a tela (`@container` com
