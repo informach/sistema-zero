@@ -497,6 +497,17 @@ export function isPublicInteractiveBlock(value: unknown): value is PublicInterac
 }
 export type LearningValue = string | number | boolean | null | string[] | Record<string, number>
 export type LearningAnswers = Record<string, LearningValue>
+
+// Participar é opcional. O resumo só existe depois das quatro decisões e frases.
+export function platformCompleted(id: string, answers: LearningAnswers) {
+  if (answers.completed !== true || id !== 'tres-jeitos-de-ajudar') return false
+  return ['method', 'phrase'].every((prefix) =>
+    [0, 1, 2, 3].every((i) => {
+      const value = answers[prefix + i]
+      return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value < 3
+    }),
+  )
+}
 /** Contexto de leitura. Não faz parte da resposta da atividade que o recebe. */
 export interface FamilyInterestMap {
   topics: number[]
@@ -904,13 +915,10 @@ export function evaluateLearning(
       momento: conferido.momento,
     }
   }
-  if (a.type === 'platform' && readyActivities.some((r) => r.id === a.readyId))
-    return {
-      passed: answers.completed === true,
-      participated: answers.completed === true,
-      feedback: '',
-      verifiedBy: 'server',
-    }
+  if (a.type === 'platform') {
+    const completed = platformCompleted(a.readyId, answers)
+    return { passed: completed, participated: completed, feedback: '', verifiedBy: 'server' }
+  }
   if (a.type !== 'html')
     return {
       passed: false,

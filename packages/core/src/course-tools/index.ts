@@ -62,7 +62,7 @@ export const answersSchema = z.strictObject({
   idade: z.int().min(0).max(17),
   assunto: z.array(topicSchema).min(1).max(3).refine(unique),
   exercitar: z.array(z.enum(skills)).min(1).max(9).refine(unique),
-  participar: z.never().optional(),
+  participar: z.enum(['tempo', 'corrido', 'parar']).optional(),
 })
 export type Answers = Partial<z.infer<typeof answersSchema>>
 export interface Tool {
@@ -169,8 +169,16 @@ export interface ReadyActivity {
   title: string
   collects: Info[]
   pair?: string
+  description?: string
 }
-export const readyActivities: readonly ReadyActivity[] = []
+export const readyActivities: readonly ReadyActivity[] = [
+  {
+    id: 'tres-jeitos-de-ajudar',
+    title: 'Três jeitos de ajudar',
+    collects: ['participar'],
+    description: 'Quatro momentos da semana, com o jeito e a frase.',
+  },
+]
 export interface Source {
   optional?: boolean
   lesson: number

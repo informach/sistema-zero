@@ -672,6 +672,7 @@ export function sectionCompletionIssues(
         const atividadeObservavel =
           isInteractiveBlock(content) &&
           ((content.activity.type === 'html' && Boolean(content.collects?.length)) ||
+            content.activity.type === 'platform' ||
             content.activity.type === 'experimentation' ||
             content.activity.type === 'project-play' ||
             content.activity.type === 'faisca-game')
