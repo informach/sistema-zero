@@ -1,6 +1,6 @@
 # Primeira aventura do Arquipélago
 
-O host Kids informa a faixa efetiva do perfil ao montar o cliente. O jogo usa o mundo anterior quando a página não fornece essa informação. Quem já jogava também pode entrar nesse mundo pelo menu da aventura.
+O host Kids informa a faixa efetiva do perfil ao montar o cliente. Na versão 2 do contrato, a página sem faixa (como a Família) abre a aventura com a proposta Realizador. Na versão 1, a ausência de faixa mantém o mundo anterior. Quem já jogava também pode entrar nesse mundo pelo menu da aventura.
 
 - `index.tsx` integra a tela ao contexto do jogo. Usa as mesmas permissões, revisão de salvamento, recuperação de conflitos, pausa e limite de tempo. O campo opcional `aventura` mantém os lotes da aventura independentes da Morada anterior. O diário grava os animais descobertos. As capturas de tela ficam na sessão.
 - `fisica/corpo.ts` seleciona a escala macro e os parâmetros da cápsula. `motor.ts` mantém os atalhos de geografia, pontes, grade e construção para o restante da cena. `ilhas.ts` compõe a tela, a sessão e a carga. O AbortSignal encerra ouvintes, animação e recursos gráficos. A inicialização do WASM pode ser compartilhada. O mundo, a câmera, os comandos e os recursos do avatar pertencem a cada sessão.
@@ -336,3 +336,75 @@ ROTA=progresso LIST=construtor SEM_CENA=1 bun run test:aventura
 ROTA=reversao DIST_ANTERIOR="$BASE" LIST=faisca bun run test:aventura
 ACEITE=.cache/aceite.json node playground/relatorio-aventura.mjs > .cache/relatorio.md
 ```
+
+## HUD de exploração, cuidados e missões · etapas 01 a 03
+
+O retrato abre **Minha aventura**. Mapa e Diário também continuam acessíveis pela bússola e pelos contadores. Missões reúne os roteiros existentes, Construir entra no editor e Apoios guarda a preferência de controle no aparelho. A pausa mantém as ações de saída. O cartão de acompanhamento abaixo dos cuidados leva à missão ativa.
+
+| Referência | O que verificar |
+| --- | --- |
+| Praça vista da Morada | Retrato do personagem, três cuidados, localização, luz, baús, pista e ação da Capi |
+| Pomar e Pátio do Sol | Ações locais, chegada pelo mapa e espaço para o toque |
+| Água e editor | Comando de saída visível e cuidados indisponíveis durante a atividade |
+| Pausa | Volta à ilha, saída e foco de teclado |
+| Bosque e retomada | Mesma posição após abrir o progresso salvo, sem migração |
+
+O jogo usa os tokens Kids gerados por `bun scripts/regua-patio.ts`. O retrato reutiliza o renderizador da ilha, apenas na montagem e na troca do visual. Os medidores consultam as necessidades da sessão e atualizam o DOM quando muda o valor exibido. O alerta usa o valor real até 20 inclusive. A preferência de toque é local ao navegador e a de ritmo segue no progresso do jogo.
+
+Em `packages/arquipelago`, use Chromium em `CHROME_PATH` e, para a aparência personalizada, os arquivos autorizados em `AVATAR_QA_DIR`. Cada ensaio monta perfis sintéticos. O modo visual preserva o desenho WebGL.
+
+```sh
+bun run build
+bun test tests/hud-aventura.test.ts
+ROTA=hud bun run test:aventura
+MOBILE=1 ROTA=hud LIST=construtor bun run test:aventura
+VIS=1 ROTA=hud LIST=construtor bun run test:aventura
+VIS=1 ROTA=hud-cenas LIST=faisca bun run test:aventura
+```
+
+Para comparar versões, rode a última linha com `DIST` apontando para cada pacote compilado e um diretório `PICS` diferente, terminado por barra. O modo sem desenho valida comandos e geometria de tela. Ele não mede desempenho gráfico.
+
+## Missões, Mapa e Diário · etapas 04 a 06
+
+O catálogo de `missoes/catalogo.ts` consulta os registros da aventura, do Livro, dos sinais e do Pátio. Reconstrói o próximo passo ao abrir a partida e compartilha a mesma condição de conclusão entre cartão, Mapa, Missões e Diário. Abrir uma área ou receber uma dica não concede crédito. A escolha do objetivo e os filtros duram só na sessão. Uma coleta de baú não altera a missão. A bússola dos baús pode interromper a seta até a criança retomar a orientação.
+
+**Mostrar caminho** indica um trecho da estrada enquanto o personagem continua sob controle do jogador. **Ir até lá** usa a viagem do mapa. As oficinas têm uma entrada própria e a viagem leva à região. A projeção consulta a navegação local quando o jogador se desloca e não escreve na câmera. A miniatura da Capi usa o renderizador da sessão, guarda até doze ângulos sob demanda e aceita arraste, setas, Home e End. O texto das pistas também pode ser ouvido quando há suporte do navegador.
+
+Após compilar o cliente, verifique as regras e o percurso nos sete perfis. Para conferir o layout, rode também os cenários de HUD da seção anterior.
+
+```sh
+bun test tests/missoes-ilhas.test.ts
+ROTA=missoes bun run test:aventura
+VIS=1 MOBILE=1 ROTA=missoes LIST=faisca bun run test:aventura
+VIS=1 ROTA=missoes LIST=construtor bun run test:aventura
+```
+
+O roteiro aceita o pedido, procura um baú, muda para o Pátio e retoma a história, resolve a trilha da faixa, verifica a confirmação no Farol e repete a missão com a ponte aberta. A verificação de voz compara o texto entregue ao sintetizador em português com a legenda. A qualidade das vozes depende do aparelho.
+
+## Correio do Vento e Sinais do Cais · etapas 07 a 09
+
+As entradas ficam no Moinho e no Porto da Faísca. Passe pela bancada ou use o botão da estação nas ações locais. As placas 3D podem ser tocadas de perto e têm os mesmos comandos no painel. Os testes animam o envelope e o barco no cenário. Em movimento reduzido, cada objeto aparece na posição final. A embarcação de demonstração usa a marina fora da área navegável da canoa.
+
+`arquipelago-contracts/src/correspondencia.ts` valida os resultados, o rascunho e a versão da regra. O serviço e o cliente usam o mesmo contrato. A primeira tentativa e a entrega ficam no Diário. O rascunho da faixa ativa retoma na mesma condição de teste. Mudar de faixa começa um novo exercício e preserva a conquista anterior. Em visitas de leitura, a experiência vale só na sessão.
+
+```sh
+bun run build
+ROTA=correspondencia bun run test:aventura
+VIS=1 ANIMAR=1 LIST=construtor ROTA=correspondencia bun run test:aventura
+MOBILE=1 VIS=1 W=390 H=844 LIST=faisca ROTA=correspondencia bun run test:aventura
+```
+
+Para reverter a interface, preserve a revisão que adiciona o leitor do registro versionado antes da ativação das estações. Compile essa revisão, aponte `DIST_ANTERIOR` para o pacote compatível e rode `ROTA=correspondencia`. O ensaio grava as duas entregas, abre o leitor da revisão anterior, visita o Pomar e confirma que os registros permanecem. Uma versão publicada antes do leitor rejeita o campo novo no contrato estrito.
+
+### Medição e layout no Porto
+
+As placas da margem compartilham geometria e material instanciados. Os alvos de interação e os colisores permanecem nos postes. O mar usa setores com os mesmos vértices, profundidades e triângulos da malha original. A visibilidade usa limites que incluem o deslocamento das ondas. O shader avalia a espuma nos fragmentos em que os efeitos de costa, esteira, queda ou ondulação podem aparecer.
+
+Para comparar dois pacotes compilados, alterne a ordem dos ensaios e registre o tempo de quadro, a resolução efetiva e os triângulos enviados. Este comando repete o roteiro do Porto com a mesma faixa, câmera de chegada e comandos.
+
+```sh
+ROTA=medir LIST=construtor VIS=1 ANIMAR=1 W=780 H=560 DISTRITO=5 AQUECER=2 MEDIR=9 DIST=<cliente> EVIDENCIAS=<pasta> bun run test:aventura
+ROTA=porto LIST=faisca,realizador MOBILE=1 VIS=1 PICS=<pasta>/ bun run test:aventura
+```
+
+O teste de layout percorre seis combinações de tela e tamanho de toque. Verifica texto e ícones dentro dos botões e a margem entre o grupo de placas e o botão de teste.

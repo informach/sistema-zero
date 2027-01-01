@@ -135,7 +135,7 @@ export function ParentsClient({
         photoByProfile={avatarPhotoByProfile}
         studentDestination={studentDestination}
       />
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="flex min-w-0 flex-col gap-6">
           <ParentSection
             title="Seus filhos esta semana"

@@ -1,7 +1,9 @@
 import { parentDirectoryProfileId } from '@sistemazero/core/family-identity/parent-directory'
+import { demoResumeUrl } from '@sistemazero/member-shell/lib/demo-resume'
 import { PageBand, PageBody } from '@/components/community/page'
 import { DemoClient } from '@/components/familia/learn/libraries/demo-client'
 import { libraryChildHref, uuidParam } from '@/lib/activity-libraries'
+import { demoDocumentRead } from '@/lib/demo-document'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { canViewParentArea } from '@/lib/parent-view-session'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
@@ -72,14 +74,27 @@ export default async function ExperimentarPage({
             </a>
           </section>
         ) : (
-          <DemoClient
-            key={`${viewerId}:${child.id}:${revisionId}:${variantId ?? ''}`}
-            viewerId={viewerId}
-            child={child}
-            revisionId={revisionId}
-            variantId={variantId}
-            backHref={back}
-          />
+          <>
+            <script
+              data-sz-demo=""
+              data-viewer={viewerId}
+              data-url={demoResumeUrl(
+                `/api/familia/children/${child.id}/bibliotecas/demonstracoes`,
+                revisionId,
+                variantId,
+              )}
+            >
+              {demoDocumentRead}
+            </script>
+            <DemoClient
+              key={`${viewerId}:${child.id}:${revisionId}:${variantId ?? ''}`}
+              viewerId={viewerId}
+              child={child}
+              revisionId={revisionId}
+              variantId={variantId}
+              backHref={back}
+            />
+          </>
         )}
       </PageBody>
     </>

@@ -101,7 +101,7 @@ export function CommunitySidebar({
           href="/"
           prefetch={false}
           aria-label="Início"
-          className="mx-[10px] mt-1 mb-[22px] flex items-center self-start rounded-[0.6rem]"
+          className="mx-[10px] mt-[-7px] mb-[11px] flex min-h-[44px] items-center self-start rounded-[0.6rem]"
         >
           <SystemLogo system="familia" surface="escuro" priority className="h-[22px] w-auto" />
         </Link>
@@ -264,7 +264,7 @@ export function CommunityTopBar({
             href="/"
             prefetch={false}
             aria-label="Início"
-            className="flex shrink-0 items-center"
+            className="flex min-h-[44px] shrink-0 items-center"
           >
             <SystemLogo
               system="familia"
@@ -345,7 +345,7 @@ export function CommunityTopBar({
               href="/"
               prefetch={false}
               aria-label="Início"
-              className="flex min-w-0 items-center"
+              className="flex min-h-[44px] min-w-0 items-center"
             >
               <SystemLogo
                 system="familia"

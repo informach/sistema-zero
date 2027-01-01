@@ -1,7 +1,7 @@
 import type { criarEditor } from '../construcao/editor'
 import type { teclado } from '../fisica/comandos'
 import type { criarMovimento } from '../fisica/locomocao'
-import { sites } from '../ilhas/geografia'
+import { locaisDaAventura } from '../ilhas/geografia'
 import { type ModoAventura, modos } from '../interacoes'
 import { acaoLocal, encaminhar } from '../interface/acoes'
 import { acionarBotao, receptorDeEntrada } from '../interface/entrada'
@@ -41,7 +41,7 @@ export function conectarAcoes({
     if (perfil.patio?.acao(chave)) return
     const acao = acaoLocal(chave, valor, {
       ilha: comandos.activeMap,
-      distritos: sites,
+      distritos: perfil.patio?.atlas?.locais ?? locaisDaAventura,
       animais: animal.length,
       pistas: lugares.length,
     })

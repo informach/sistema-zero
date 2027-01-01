@@ -193,7 +193,7 @@ export function ChildForm({
             >
               <Minus size={18} />
             </button>
-            <output className="text-2xl font-black">
+            <output className="whitespace-nowrap text-2xl font-black">
               {age} {age === 1 ? 'ano' : 'anos'}
             </output>
             <button
@@ -228,6 +228,7 @@ export function ChildSelector({
   const [error, fail] = useState(false)
   if (!child?.answers.nome) return null
   const { first } = child.answers.nome
+  const label = first + ', ' + child.answers.idade + (child.answers.idade === 1 ? ' ano' : ' anos')
   const close = () => {
     toggle(false)
     change('list')
@@ -240,15 +241,19 @@ export function ChildSelector({
   return (
     <>
       <button
-        className="sz-btn-outline flex min-h-11 items-center gap-2 rounded-full bg-white px-3"
+        className="sz-btn-outline child-pill flex min-h-11 items-center gap-2 rounded-full bg-white px-3"
         type="button"
+        aria-label={label}
         onClick={() => toggle(true)}
       >
-        <span className="grid size-8 place-items-center rounded-full bg-emerald-700 font-bold text-white">
+        <span className="child-pill-face grid size-8 flex-none place-items-center rounded-full bg-emerald-700 font-bold text-white">
           {first[0]}
         </span>
-        {first}, {child.answers.idade} {child.answers.idade === 1 ? 'ano' : 'anos'}
-        <ChevronDown size={18} />
+        <span className="child-pill-name">
+          {first}
+          <span className="child-pill-age">{label.slice(first.length)}</span>
+        </span>
+        <ChevronDown size={18} className="flex-none" />
       </button>
       <Dialog
         open={open}

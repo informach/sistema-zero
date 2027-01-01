@@ -14,6 +14,7 @@ import {
 } from '@sistemazero/core/activity-games/simulador'
 import { Glob } from 'bun'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { DemoInteractionFields } from '../src/components/activity-library/demo-interaction-fields'
 import { faltaNoExplorador } from '../src/components/activity-library/games/explorador/falta-no-jogo'
 import { ehFaiscaFinArt } from '../src/components/activity-library/games/faisca-fin-art'
 import MesaVirtual from '../src/components/simulador'
@@ -425,6 +426,32 @@ test('o arquivo salvo pode ser reaberto, com registro por perfil e faixa', () =>
   expect(chaveLivre('a', 'construtor')).not.toBe(chaveLivre('b', 'construtor'))
   expect(chaveLivre('a', 'construtor')).not.toBe(chaveLivre('a', 'faisca'))
   expect(() => restaurar(c, '[["oficina","sim"]]')).toThrow()
+})
+
+test('o Family mostra as duas práticas da faixa na primeira renderização, sem aguardar outros jogos', () => {
+  for (const band of FAIXAS_DO_COMPUTADOR) {
+    for (const app of ['Oficina de Ideias', 'Digitação'] as const) {
+      const config: SimConfig = {
+        ...ambienteLivre(band).config,
+        title: app,
+        apps: [app],
+        panel: undefined,
+        ...(app === 'Digitação' ? { typing: { level: 1, round: 1 } } : { workshop: { round: 1 } }),
+      }
+      const tela = renderToStaticMarkup(
+        <DemoInteractionFields
+          id="demo-pratica"
+          interaction={{ kind: 'faisca_game', version: 1, config, prompt: 'Pratique.', hints: [] }}
+          disabled={false}
+          onChange={() => {}}
+        />,
+      )
+      expect(tela).toContain(app === 'Digitação' ? 'class="kz-dig"' : 'class="kz-ofi"')
+      expect(tela).toContain(`data-faixa="${band}"`)
+      expect(tela).not.toContain('Abrindo a atividade')
+      expect(tela).not.toContain('kz-computador')
+    }
+  }
 })
 
 test('na aula, as práticas ficam no cartão, sem mesa nem diálogo de tela cheia', () => {

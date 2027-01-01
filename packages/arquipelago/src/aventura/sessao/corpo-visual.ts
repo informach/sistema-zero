@@ -77,7 +77,7 @@ export function prepararCorpoVisual({
           0.27,
         )
       else {
-        visao.hero.position.y += avatar.flutuacao()
+        if (mov.molhado) visao.hero.position.y += avatar.flutuacao()
         // A saída ainda mistura o clipe submerso com a passada em terra.
         // Apoiar as solas no leito também durante a mistura, sem mover a física.
         if (!mov.nadando && (ciclo.time < fimDaSaida || ciclo.time - mov.trocaAgua < 0.6)) {

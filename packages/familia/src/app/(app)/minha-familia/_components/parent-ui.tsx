@@ -92,7 +92,7 @@ export function StatusChip({
   className?: string
 }) {
   return (
-    <span className={cn('sz-chip', CHIP_TONE[tone], className)}>
+    <span className={cn('sz-chip max-w-full whitespace-normal', CHIP_TONE[tone], className)}>
       <Icon className="size-3.5 shrink-0" aria-hidden="true" />
       {children}
     </span>

@@ -17,7 +17,16 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { adapt, backdrop, definition, image, questions } from './definition'
 import { TrainingFrame } from './frame'
 import type { skillInvitation } from './invite'
-import { games, levelFor, themeOf, themes, titleFor, topicOf } from './material'
+import {
+  games,
+  levelFor,
+  matchingThemes,
+  type Theme,
+  themeOf,
+  themes,
+  titleFor,
+  topicOf,
+} from './material'
 export type Words = (text: string) => string
 export type Play = (game: Game, mode: 'play' | 'more' | 'edit' | 'test', id?: string) => void
 
@@ -25,10 +34,12 @@ function ThemeButton({
   topic,
   on,
   select,
+  lazy,
 }: {
   topic: number
   on: boolean
   select: (x: number) => void
+  lazy?: boolean
 }) {
   const t = themeOf(topic)
   return (
@@ -39,7 +50,13 @@ function ThemeButton({
       onClick={() => select(topic)}
     >
       <span style={{ backgroundImage: 'url("' + backdrop(t.scene) + '")' }}>
-        <img alt="" src={image(t.hero)} width={112} height={90} />
+        <img
+          alt=""
+          src={image(t.hero)}
+          width={112}
+          height={90}
+          loading={lazy ? 'lazy' : undefined}
+        />
       </span>
       <strong>
         {t.name}
@@ -48,6 +65,61 @@ function ThemeButton({
     </button>
   )
 }
+
+function TopicPicker({ value, select }: { value?: number; select: (topic: number) => void }) {
+  const [query, search] = useState('')
+  const groups = useMemo(() => {
+    const grouped = new Map<string, Theme[]>()
+    for (const theme of matchingThemes(query)) {
+      const group = grouped.get(theme.group)
+      if (group) group.push(theme)
+      else grouped.set(theme.group, [theme])
+    }
+    return Array.from(grouped)
+  }, [query])
+  const other = topicOf(themes.find((t) => t.key === 'coracao')!)
+
+  return (
+    <>
+      <input
+        type="search"
+        aria-label="Buscar assunto"
+        placeholder="Buscar assunto"
+        className="w-full min-h-12 p-3 border rounded-xl"
+        value={query}
+        onChange={(e) => search(e.target.value)}
+      />
+      <div className="gj-picker">
+        {!groups.length && (
+          <section>
+            <p role="status">Não achei esse. Escolhe um parecido ou usa “Outro assunto”.</p>
+            <ThemeButton topic={other} on={value === other} select={select} />
+          </section>
+        )}
+        {groups.map(([group, topics]) => (
+          <section key={group}>
+            <h3>{group}</h3>
+            <div className="gj-grid gj-two">
+              {topics.map((theme) => {
+                const topic = topicOf(theme)
+                return (
+                  <ThemeButton
+                    key={theme.key}
+                    topic={topic}
+                    on={topic === value}
+                    select={select}
+                    lazy
+                  />
+                )
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+    </>
+  )
+}
+
 export function Topics({
   items,
   value,
@@ -57,14 +129,7 @@ export function Topics({
   value?: number
   select: (x: number) => void
 }) {
-  const [open, show] = useState(false),
-    [query, search] = useState('')
-  const clean = (s: string) =>
-    s
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-  const matches = themes.filter((t) => clean(t.name + ' ' + t.group).includes(clean(query.trim())))
+  const [open, show] = useState(false)
   const visible = value != null && !items.includes(value) ? [value, ...items.slice(0, 2)] : items
   return (
     <>
@@ -73,14 +138,7 @@ export function Topics({
         {visible.map((x) => (
           <ThemeButton key={x} topic={x} on={x === value} select={select} />
         ))}
-        <button
-          type="button"
-          className="gj-choice gj-theme gj-more"
-          onClick={() => {
-            search('')
-            show(true)
-          }}
-        >
+        <button type="button" className="gj-choice gj-theme gj-more" onClick={() => show(true)}>
           <span>
             <Plus size={36} />
           </span>
@@ -88,37 +146,13 @@ export function Topics({
         </button>
       </div>
       <Dialog open={open} onClose={() => show(false)} title="Outro assunto">
-        <input
-          type="search"
-          aria-label="Buscar assunto"
-          placeholder="Buscar assunto"
-          className="w-full min-h-12 p-3 border rounded-xl"
-          value={query}
-          onChange={(e) => search(e.target.value)}
+        <TopicPicker
+          value={value}
+          select={(topic) => {
+            select(topic)
+            show(false)
+          }}
         />
-        <div className="gj-picker">
-          {!matches.length && <p>Nenhum assunto encontrado.</p>}
-          {[...new Set(matches.map((t) => t.group))].map((group) => (
-            <section key={group}>
-              <h3>{group}</h3>
-              <div className="gj-grid gj-two">
-                {matches
-                  .filter((t) => t.group === group)
-                  .map((t) => (
-                    <ThemeButton
-                      key={t.key}
-                      topic={topicOf(t)}
-                      on={topicOf(t) === value}
-                      select={(n) => {
-                        select(n)
-                        show(false)
-                      }}
-                    />
-                  ))}
-              </div>
-            </section>
-          ))}
-        </div>
       </Dialog>
     </>
   )
@@ -301,6 +335,47 @@ export function Ready({
 }
 export function After({ game, play, words }: { game: Game; play: Play; words: Words }) {
   const [choice, set] = useState<number>()
+  if (game.custom)
+    return (
+      <section className="gj-after">
+        <h2>{words('Você jogou o jogo que o Theo fez')}</h2>
+        <div className="gj-facts">
+          <div>
+            <Tablet />
+            <p>
+              <b>A tela permitiu</b>Montar um jogo tocando nos desenhos e ver alguém jogar na mesma
+              hora.
+            </p>
+          </div>
+          <div>
+            <Brain />
+            <p>
+              <b>{words('Ele exercitou')}</b>
+              <strong>Planejamento.</strong>{' '}
+              {words(
+                'Pra montar, ele pensou no que ia ser fácil e no que ia ser difícil pra você.',
+              )}
+            </p>
+          </div>
+          <div>
+            <School />
+            <p>
+              <b>Onde isso ajuda</b>Num trabalho com várias etapas, pra saber por onde começar.
+            </p>
+          </div>
+        </div>
+        <div className="gj-actions">
+          <button type="button" className="sz-btn" onClick={() => play(game, 'test')}>
+            <PlayIcon />
+            Jogar de novo
+          </button>
+          <button type="button" className="sz-btn-outline" onClick={() => play(game, 'edit')}>
+            <Repeat />
+            {words('Passar pra ele mudar')}
+          </button>
+        </div>
+      </section>
+    )
   const item = games[game.game],
     skill = questions.find((x) => x.id === item.skill)!,
     selected = choice == null ? undefined : item.options[choice]

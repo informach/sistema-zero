@@ -2,6 +2,7 @@ import R from '@dimforge/rapier3d-compat'
 import * as T from 'three'
 import { atoresDaMissao } from '../apresentacao/capi'
 import { criarRenderizador } from '../apresentacao/renderizador'
+import { retrato } from '../apresentacao/retrato'
 import { bracoCamera } from '../contato'
 import type * as C from '../contratos'
 import { MundoDasIlhas } from '../fisica/mundo'
@@ -136,8 +137,13 @@ export function prepararCena({
     visao.shadow.rotation.x = -PI / 2
     if (!visao.personalizado) throw Error('Avatar indisponível')
     visao.hero = visao.personalizado.grupo
+    retrato(visao.renderer, visao.hero, $('#retrato'))
     scene.add(visao.hero)
     visao.capi = actor('capi', 1.67)
+    const miniatura = visao.capi.clone(false)
+    miniatura.rotation.y = -0.28
+    const telaCapi = $('#cartaoGuia canvas')
+    if (telaCapi instanceof HTMLCanvasElement) retrato(visao.renderer, miniatura, telaCapi, true)
     visao.pup = actor('dog', 0.8)
     trilha.apresentarMissao = atoresDaMissao(
       visao.capi,

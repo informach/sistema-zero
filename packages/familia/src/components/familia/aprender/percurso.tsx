@@ -46,12 +46,12 @@ import { useInterativo } from '@/lib/use-interativo'
 export function Percurso({ dados, viewerId }: { dados: PercursoDados; viewerId: string | null }) {
   return (
     <div className="flex flex-col gap-5">
-      <div className="grid items-stretch gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+      <div className="grid items-stretch gap-5 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <EstaSemana ritmo={dados.ritmo} readOnly={dados.readOnly} />
         <Cursos cursos={dados.cursos} />
       </div>
       <OndeParei anotacoes={dados.anotacoes} cursos={dados.cursos} readOnly={dados.readOnly} />
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <Conquistas conquistas={dados.conquistas} />
         <RankingELiga ranking={dados.ranking} viewerId={viewerId} readOnly={dados.readOnly} />
       </div>

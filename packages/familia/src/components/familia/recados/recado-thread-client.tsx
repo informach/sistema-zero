@@ -263,7 +263,7 @@ export function RecadoThreadClient({
 
   return (
     <div className="flex flex-col gap-4">
-      {!previa ? <BackLink href={voltar} label="Recados" className="lg:hidden" /> : null}
+      {!previa ? <BackLink href={voltar} label="Recados" className="xl:hidden" /> : null}
       {/* Na prévia, qualquer gesto dentro da conversa (clicar, escrever) é abrir de fato. */}
       <section
         aria-labelledby="recado-titulo"
@@ -363,7 +363,7 @@ export function RecadoThreadClient({
                     {aula && message.id === lastTeam ? (
                       <a
                         href={aula.href}
-                        className="-my-2 inline-flex items-center gap-1.5 self-start py-2 font-bold text-(--link) text-[0.9rem] underline-offset-4 hover:underline"
+                        className="-my-2 inline-flex min-h-11 items-center gap-1.5 self-start font-bold text-(--link) text-[0.9rem] underline-offset-4 hover:underline"
                       >
                         {aula.rotulo}
                         <ExternalLink aria-hidden className="size-4" />

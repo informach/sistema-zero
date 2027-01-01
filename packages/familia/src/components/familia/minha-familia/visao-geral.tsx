@@ -288,7 +288,7 @@ function CartaoDaCrianca({ crianca, visao }: { crianca: VisaoCrianca; visao: Vis
               <Link
                 href={childHref(crianca.id, undefined, visao.aluno)}
                 prefetch={false}
-                className="text-foreground hover:underline"
+                className="relative text-foreground before:absolute before:-inset-x-1 before:-inset-y-2 before:content-[''] hover:underline"
               >
                 {crianca.name}
               </Link>
@@ -371,7 +371,7 @@ function CartaoDaCrianca({ crianca, visao }: { crianca: VisaoCrianca; visao: Vis
                 (ladrilhos.length === 3
                   ? 'md:grid-cols-3'
                   : ladrilhos.length === 4
-                    ? 'lg:grid-cols-4'
+                    ? 'xl:grid-cols-4'
                     : ''),
             )}
           >
@@ -380,9 +380,9 @@ function CartaoDaCrianca({ crianca, visao }: { crianca: VisaoCrianca; visao: Vis
                 <Link
                   href={childHref(crianca.id, ladrilho.aba, visao.aluno)}
                   prefetch={false}
-                  className="flex min-h-16 w-full min-w-0 flex-col gap-0.5 rounded-[14px] border border-border bg-card px-3.5 py-3 text-foreground transition-colors hover:border-(--pen-tinta-suave)"
+                  className="flex min-h-16 w-full min-w-0 flex-col gap-0.5 rounded-[14px] border border-border bg-card px-3.5 py-3 text-foreground max-[359px]:px-2.5 transition-colors hover:border-(--pen-tinta-suave)"
                 >
-                  <b className="[overflow-wrap:anywhere]">{ladrilho.titulo}</b>
+                  <b className="break-words max-[359px]:text-[0.9rem]">{ladrilho.titulo}</b>
                   <span className="text-[0.85rem] text-muted-foreground">{ladrilho.apoio}</span>
                 </Link>
               </li>
@@ -516,7 +516,7 @@ function LinhaDoAdulto({ adulto }: { adulto: AdultoDaCasa }) {
         <Link
           href={RESPONSAVEIS_HREF}
           prefetch={false}
-          className="sz-btn-outline min-h-11 px-4 text-[0.85rem] col-start-2 justify-self-start sm:col-start-3"
+          className="sz-btn-outline min-h-11 px-4 text-[0.85rem] col-start-2 justify-self-start max-[359px]:col-span-2 max-[359px]:col-start-1 sm:col-start-3"
         >
           Mudar o que pode fazer
         </Link>

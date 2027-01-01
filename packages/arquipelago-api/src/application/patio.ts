@@ -12,12 +12,8 @@ export interface ArmazemPatio {
   substituir(perfil: string, base: number, proximo: Registro): Promise<boolean>
 }
 export class ServicoPatio {
-  constructor(
-    private readonly repo: ArmazemPatio,
-    private readonly perfis: ReadonlySet<string>,
-  ) {}
+  constructor(private readonly repo: ArmazemPatio) {}
   async executar(j: Jogador, pedido?: PedidoPatio) {
-    if (j.publico !== 'kids' || !this.perfis.has(j.id)) return null
     if (pedido && j.somenteLeitura) throw new SomenteLeituraError()
     const atual = (await this.repo.ler(j.id)) ?? primeiro()
     if (!pedido) return { ok: true, registro: atual }

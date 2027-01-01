@@ -1,3 +1,4 @@
+import { janelaDaPoseNaAgua } from '../../sistemas/transicao-na-agua'
 import type * as C from '../contratos'
 import { poseEscorregador } from '../escorregador'
 import { fracaoDoQuadro } from '../interacoes'
@@ -14,6 +15,7 @@ export function poseDoAvatar({
   trocaAgua,
   nadando,
   molhado,
+  deslocando,
   velocity,
 }: {
   alpha?: number
@@ -25,6 +27,7 @@ export function poseDoAvatar({
   trocaAgua: number
   nadando: boolean
   molhado: boolean
+  deslocando: boolean
   velocity: C.Ponto
 }) {
   if (uso?.jeito === 'sentar' && (uso.livre || uso.id === 'parasol')) return 'sentado_no_barco'
@@ -38,9 +41,11 @@ export function poseDoAvatar({
     }[uso.jeito]
   if (ride?.type === 'sail') return 'sentado_no_barco'
   if (!ride && !mission && !editing) {
-    if (time - trocaAgua < 0.36 && !nadando) return molhado ? 'entrar_na_agua' : 'sair_da_agua'
-    if (nadando) return hypot(velocity.x, velocity.z) > 0.18 ? 'nadar' : 'boiar'
-    if (molhado) return 'andar_na_agua'
+    const emTransicao = time - trocaAgua < janelaDaPoseNaAgua
+    if (!molhado) return emTransicao ? 'sair_da_agua' : undefined
+    if (nadando) return deslocando && hypot(velocity.x, velocity.z) > 0.18 ? 'nadar' : 'boiar'
+    if (!deslocando) return 'parado_relaxado'
+    return emTransicao ? 'entrar_na_agua' : 'andar_na_agua'
   }
   if (!ride?.tipoParque) return
   if (ride.type === 'escada') return 'subir_escada'

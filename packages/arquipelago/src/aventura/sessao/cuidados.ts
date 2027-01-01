@@ -1,6 +1,6 @@
 import type { Construcao } from '../construcao/casa'
 import type { criarEditor } from '../construcao/editor'
-import { cuidar, folego, lanche, motivos, moveis } from '../cuidados'
+import { alertas, aviso, cuidar, folego, lanche, moveis, nivelCuidado } from '../cuidados'
 import { distribuir } from '../estufaCasa'
 import type { teclado } from '../fisica/comandos'
 import type { criarMovimento } from '../fisica/locomocao'
@@ -19,6 +19,7 @@ import { cos, hypot, PI, sin } from './matematica'
 import type { restaurarProgresso } from './progresso'
 
 interface Dependencias {
+  medir: ReturnType<typeof import('../interface/medidores').criarMedidores>
   atividade: AtividadeAtual
   ciclo: CicloDeQuadros
   comandos: ComandosDaTela
@@ -48,6 +49,7 @@ interface Dependencias {
   renderHUD: () => void
 }
 export function prepararCuidados({
+  medir,
   atividade,
   ciclo,
   comandos,
@@ -173,7 +175,7 @@ export function prepararCuidados({
       ciclo.time - rotina.ultimaAcao > 45
     )
       return
-    const antes = motivos(rotina.cuidados, rotina.ritmo.pausa),
+    const antes = alertas(rotina.cuidados),
       estavaEmPausa = rotina.ritmo.pausa > 0
     const correndo =
       livre() && !rotina.uso && correr() && hypot(mov.velocity.x, mov.velocity.z) > 1.5
@@ -202,10 +204,12 @@ export function prepararCuidados({
       rotina.tempoCuidado = 0
       save()
     }
-    const depois = motivos(rotina.cuidados, rotina.ritmo.pausa)
-    if (antes !== depois && livre() && !rotina.uso) {
+    medir(rotina.cuidados)
+    const depois = alertas(rotina.cuidados)
+    if ((antes !== depois || estavaEmPausa !== rotina.ritmo.pausa > 0) && livre() && !rotina.uso) {
       renderHUD()
-      if (depois && !rotina.ritmo.pausa && !estavaEmPausa) toast(depois)
+      const novos = depois & ~antes
+      if (novos) toast(aviso(novos))
     }
     if (rotina.uso) {
       const k =
@@ -215,7 +219,7 @@ export function prepararCuidados({
             ? 'fome'
             : 'energia'
       const medidor = raiz.querySelector('#medidorUso'),
-        texto = Math.round(rotina.cuidados[k]) + '%'
+        texto = nivelCuidado(rotina.cuidados[k]) + '%'
       if (medidor && medidor.textContent !== texto) medidor.textContent = texto
     }
   }

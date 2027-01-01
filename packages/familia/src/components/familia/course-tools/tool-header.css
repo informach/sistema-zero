@@ -1,0 +1,224 @@
+/* O alto das ferramentas de curso. Três arranjos, decididos pelo espaço do cartão (o menu do lado
+   muda o espaço sem mudar a janela): celular, tablet e computador. */
+.tool-path,
+.tool-top {
+  container-type: inline-size;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.tool-path > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  padding-block: 18px 14px;
+  color: #495771;
+  font-size: 15px;
+  font-weight: 700;
+}
+.tool-path a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--pen-acao, #0065df);
+}
+.tool-path svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+.tool-path a svg {
+  display: none;
+}
+.tool-path-here {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Duas linhas: nome e botões, depois o "Pra quê" e o filho. O ::before é a quebra entre elas; no
+   celular o filho sobe para a primeira linha, na ordem em que está no documento. */
+.tool-top > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tool-top > header::before {
+  content: "";
+  flex: 0 0 100%;
+  order: 3;
+}
+.tool-top .sz-tool-art {
+  width: 78px;
+  height: 70px;
+  border-radius: 20px;
+}
+.tool-top .sz-tool-art svg {
+  width: 50px;
+  height: 50px;
+}
+.tool-name {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 16px;
+}
+.tool-name h1 {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.tool-name p {
+  color: #415175;
+}
+.tool-actions {
+  order: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tool-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.tool-actions svg {
+  flex: none;
+  width: 19px;
+}
+/* As duas metades da segunda linha dividem o mesmo fio em cima e embaixo. */
+.tool-purpose,
+.tool-child {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  margin-top: 18px;
+  padding-block: 10px;
+  border-block: 1px solid #d4dff1;
+}
+.tool-purpose {
+  order: 4;
+  flex: 1 1 0;
+  gap: 12px;
+  min-height: 65px;
+}
+.tool-purpose > svg {
+  flex: none;
+  color: var(--pen-acao, #0065df);
+}
+.tool-child {
+  order: 5;
+  padding-left: 16px;
+}
+
+/* Tablet e notebook: a frase de apresentação sai, e o resto cabe em duas linhas. */
+@container (max-width: 860px) {
+  .tool-name p {
+    display: none;
+  }
+  .tool-top .sz-tool-art {
+    width: 60px;
+    height: 56px;
+    border-radius: 16px;
+  }
+  .tool-top .sz-tool-art svg {
+    width: 40px;
+    height: 40px;
+  }
+  .tool-purpose,
+  .tool-child {
+    margin-top: 14px;
+  }
+}
+
+/* Celular: o filho sobe para a linha do nome, e os botões ficam juntos embaixo. */
+@container (max-width: 560px) {
+  .tool-path > div {
+    padding-block: 6px 4px;
+  }
+  .tool-path a svg {
+    display: block;
+  }
+  .tool-path-here {
+    display: none;
+  }
+  .tool-top .sz-tool-art {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  .tool-top .sz-tool-art svg {
+    width: 32px;
+    height: 32px;
+  }
+  .tool-name {
+    padding-inline: 10px;
+  }
+  .tool-name h1 {
+    font-size: 18px;
+    text-wrap: balance;
+  }
+  .tool-child {
+    order: 2;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    max-width: 48cqw;
+  }
+  .tool-purpose {
+    flex-basis: 100%;
+    margin-top: 8px;
+    padding: 0;
+    border: 0;
+    min-height: 0;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .tool-purpose > svg {
+    display: none;
+  }
+  .tool-actions {
+    order: 5;
+    flex-basis: 100%;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .tool-actions:empty {
+    display: none;
+  }
+  .tool-actions button {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .tool-child .child-pill {
+    gap: 6px;
+    min-width: 0;
+    padding-inline: 8px;
+  }
+  .tool-child .child-pill-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tool-child .child-pill-face {
+    width: 28px;
+    height: 28px;
+  }
+  .tool-child .child-pill-age {
+    display: none;
+  }
+}
+@container (max-width: 290px) {
+  .tool-child .child-pill {
+    padding-inline: 12px 8px;
+  }
+  .tool-child .child-pill-face {
+    display: none;
+  }
+  .tool-actions button {
+    padding-inline: 7px;
+  }
+}

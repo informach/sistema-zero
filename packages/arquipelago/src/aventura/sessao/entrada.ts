@@ -60,11 +60,7 @@ export function prepararEntrada({
 }) {
   let aoPerder: (() => void) | undefined
   function input() {
-    $('[data-id=pause]').innerHTML = ico('arrow-left')
-    $('.mark').innerHTML = ico('compass')
-    $('#help').innerHTML = ico('sliders-horizontal') + '<span>Apoios</span>'
-    $('#full').innerHTML = ico('maximize')
-    $('#full').hidden = !document.fullscreenEnabled
+    $('#perfil button span').innerHTML = ico('menu')
     $('#knob').innerHTML = ico('move')
     $('#pin').onclick = () => {
       if (g.phase < 2) click('quest')
@@ -101,8 +97,11 @@ export function prepararEntrada({
       },
       tocar,
     })
-    comandos.cancelarPonteiro = toque.cancelar
-    const teclasDeGiro = new Map<string, string>()
+    comandos.cancelarPonteiro = () => {
+      toque.cancelar()
+      toque.soltarJoystick()
+    }
+    const teclasPressionadas = new Map<string, string>()
     ouvir(window, 'keydown', (e) => {
       if (perfil.pausa()) return
       if (dlg.open || !ciclo.loaded || e.ctrlKey || e.metaKey || e.altKey) return
@@ -118,8 +117,7 @@ export function prepararEntrada({
         molhado: mov.molhado,
       })
       if (evento && executarEntrada(evento)) {
-        if (evento.tipo === 'andar' && e.code && (tecla === 'q' || tecla === 'r'))
-          teclasDeGiro.set(e.code, tecla)
+        if (evento.tipo === 'andar' && e.code) teclasPressionadas.set(e.code, tecla)
         e.preventDefault()
       }
     })
@@ -129,19 +127,18 @@ export function prepararEntrada({
       window,
       'keyup',
       (e) => {
-        entradas.receber(teclasDeGiro.get(e.code) ?? e.key.toLowerCase(), false)
-        teclasDeGiro.delete(e.code)
+        entradas.receber(teclasPressionadas.get(e.code) ?? e.key.toLowerCase(), false)
+        teclasPressionadas.delete(e.code)
       },
       true,
     )
     function soltar() {
       editor.vista.cancelar()
-      teclasDeGiro.clear()
+      teclasPressionadas.clear()
       entradas.limpar()
       comandos.cancelarPonteiro?.()
       mov.goal = null
       mov.tapJump = false
-      toque.soltarJoystick()
       visao.camDirty = true
     }
     aoPerder = soltar

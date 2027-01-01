@@ -150,7 +150,7 @@ export function FalarComAEquipe({
       <div hidden={!!aberto} className="space-y-6">
         <AjudaBusca {...busca} esperando={prioritarios.length > 0} />
       </div>
-      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 scroll-mt-24 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 scroll-mt-24 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-6">
           <section
             tabIndex={-1}

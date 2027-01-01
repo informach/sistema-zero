@@ -61,7 +61,7 @@ export function ChildWeekSection({
           <div
             className={
               aside
-                ? 'grid items-stretch gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]'
+                ? 'grid items-stretch gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]'
                 : 'grid'
             }
           >

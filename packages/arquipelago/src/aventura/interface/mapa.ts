@@ -6,10 +6,13 @@ const { sin, cos, PI, hypot, max, min, abs, atan2 } = Math
 const TAU = PI * 2
 
 import { centroDoRio } from '../aguas'
-import { sites } from '../ilhas/geografia'
+import { locaisDaAventura } from '../ilhas/geografia'
 import { ponteAberta } from '../jornada'
 
+import { atende, type PainelGuia } from '../missoes/paineis'
 export function desenharAtlas({
+  guia,
+  atlas,
   $,
   activeMap,
   geo,
@@ -22,6 +25,8 @@ export function desenharAtlas({
   g,
   click,
 }: {
+  guia: PainelGuia
+  atlas?: typeof import('../patio/atlas').atlas
   $: (seletor: string) => HTMLElement
   activeMap: number
   geo: (typeof A.ARQUIPELAGO)[number][]
@@ -89,9 +94,15 @@ export function desenharAtlas({
         12: [0, -13],
         4: [0, 5],
         13: [-4, 2],
-        14: [-1, 4],
+        14: [7, -4],
+        17: [-21, -9],
       }
-  const pins = sites[i]!.map(([_, x, z], j): [number, number] => {
+  const pins = (atlas?.locais ?? locaisDaAventura)[i]!.map(([_, x, z], j): [number, number] => {
+    if (
+      guia.filtro &&
+      !guia.todos.some((o) => o.ilha === i && o.ponto === j && atende(o, guia.filtro))
+    )
+      return [Infinity, Infinity]
     const [dx, dz] = deslocamentos[j] ?? [0, 0]
     q.lineWidth = 3
     q.strokeStyle = 'white'
@@ -101,6 +112,15 @@ export function desenharAtlas({
     q.stroke()
     x += dx
     z += dz
+    if (i === guia.foco.ilha && j === guia.foco.ponto) {
+      q.beginPath()
+      q.arc(x, z, 26, 0, TAU)
+      q.fillStyle = '#ffc02e'
+      q.fill()
+      q.strokeStyle = '#002b71'
+      q.stroke()
+      q.strokeStyle = '#ffc02e'
+    }
     q.fillStyle = atSite === i + ':' + j ? '#175bfa' : '#002b71'
     q.beginPath()
     q.arc(x, z, 18, 0, TAU)

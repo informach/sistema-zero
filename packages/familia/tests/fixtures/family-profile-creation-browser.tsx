@@ -7,7 +7,7 @@ function Fixture() {
   const [instance, setInstance] = useState(0)
   return (
     <>
-      <button type="button" onClick={() => setInstance((value) => value + 1)}>
+      <button type="button" className="min-h-11" onClick={() => setInstance((value) => value + 1)}>
         Reabrir a tela da prova
       </button>
       <FamilyProfileCreationClient key={instance} parentId="11111111-1111-4111-8111-111111111111" />

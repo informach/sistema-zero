@@ -1,4 +1,8 @@
 import { juntarMapas, type Salvamento } from '@sistemazero/arquipelago-contracts'
+import {
+  type Correspondencia,
+  oficinasDoNico,
+} from '@sistemazero/arquipelago-contracts/correspondencia'
 import { juntarFilhotes } from './filhote-do-vale'
 
 /** Compara dados JSON, sem depender da ordem das chaves de um inventário. */
@@ -45,7 +49,40 @@ function economia(s: Salvamento) {
     companhia: _companhia,
     ...transacao
   } = s
+  if (transacao.aventura?.correspondencia) {
+    const { correspondencia: _correio, ...aventura } = transacao.aventura
+    return { ...transacao, aventura }
+  }
   return transacao
+}
+
+// Cada estação guarda sua própria primeira tentativa e conclusão. Dois
+// rascunhos concorrentes da mesma estação exigem a escolha normal de revisão.
+function conciliarCorreio(
+  base?: Correspondencia,
+  local?: Correspondencia,
+  remoto?: Correspondencia,
+): Correspondencia | null | undefined {
+  if (!base && !local && !remoto) return
+  const unido: Correspondencia = { versao: 1 }
+  for (const id of oficinasDoNico) {
+    const b = base?.[id],
+      l = local?.[id],
+      r = remoto?.[id]
+    if (!b && !l && !r) continue
+    const lb = mesmosDados(l?.rascunho, b?.rascunho)
+    const rb = mesmosDados(r?.rascunho, b?.rascunho)
+    if (!lb && !rb && !mesmosDados(l?.rascunho, r?.rascunho)) return null
+    const rascunho = lb ? r?.rascunho : l?.rascunho
+    const primeira = b?.primeira ?? r?.primeira ?? l?.primeira
+    const entrega = b?.entrega ?? r?.entrega ?? l?.entrega
+    unido[id] = {
+      ...(primeira ? { primeira } : {}),
+      ...(entrega ? { entrega } : {}),
+      ...(rascunho ? { rascunho } : {}),
+    }
+  }
+  return unido
 }
 
 export function conciliarSalvamento(
@@ -63,6 +100,13 @@ export function conciliarSalvamento(
   const er = economia(remoto)
   const comum = mesmosDados(el, er) || mesmosDados(eb, er) ? el : mesmosDados(eb, el) ? er : null
   if (!comum) return null
+  const correspondencia = conciliarCorreio(
+    base.aventura?.correspondencia,
+    local.aventura?.correspondencia,
+    remoto.aventura?.correspondencia,
+  )
+  if (correspondencia === null) return null
+  if (correspondencia && !comum.aventura) return null
   // A preferência não transfere itens. Mudanças distintas nas duas sessões pedem escolha.
   const clima =
     local.clima === remoto.clima || base.clima === remoto.clima
@@ -106,6 +150,9 @@ export function conciliarSalvamento(
   return {
     ...remoto,
     ...comum,
+    ...(correspondencia && comum.aventura
+      ? { aventura: { ...comum.aventura, correspondencia } }
+      : {}),
     clima,
     casa: { portaNova: local.casa.portaNova || remoto.casa.portaNova },
     pontesVistas: [...new Set([...remoto.pontesVistas, ...local.pontesVistas])],

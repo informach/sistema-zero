@@ -559,7 +559,7 @@ function JogoTirado({
   return (
     <li className="flex min-w-0 flex-wrap items-center gap-3 rounded-[14px] border border-border p-3">
       <Miniatura thumb={jogo.thumb} ferramenta={ferramenta} />
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+      <div className="flex min-w-0 flex-1 basis-32 flex-col gap-0.5">
         <b className="[overflow-wrap:anywhere]">{jogo.name}</b>
         <span className="text-[0.85rem] text-muted-foreground">
           {prazoDoJogoTirado(jogo.removedAt, jogo.expiresAt)}

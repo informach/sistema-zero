@@ -8,6 +8,8 @@
     ".": "./src/index.ts",
     "./patio/*": "./src/patio/*.ts",
     "./patio": "./src/patio.ts",
+    "./correspondencia": "./src/correspondencia.ts",
+    "./recanto": "./src/recanto.ts",
     "./browser": "./src/browser.ts"
   },
   "scripts": {

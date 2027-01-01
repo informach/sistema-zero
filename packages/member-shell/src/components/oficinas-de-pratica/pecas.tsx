@@ -28,12 +28,7 @@ export function Opcoes({
       <legend>{rotulo}</legend>
       <div className="oc-opcoes">
         {itens.map((s, i) => (
-          <Botao
-            papel={valor === i ? 'projeto' : 'outro'}
-            key={s}
-            aria-pressed={valor === i}
-            onClick={() => mudar(i)}
-          >
+          <Botao papel="outro" key={s} aria-pressed={valor === i} onClick={() => mudar(i)}>
             {s}
           </Botao>
         ))}

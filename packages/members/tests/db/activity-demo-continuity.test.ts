@@ -192,12 +192,16 @@ describe.skipIf(!accessRightsDatabaseUrl)('adult demo original source continuity
     h.setNow(new Date(admittedAt))
     await h.grantLibrary(f.published.library.id, b.profileId, 10)
     const bBase = `/members/parents/children/${b.profileId}/activity-demos`
+    const lookup = () =>
+      h.call(h.parentHeaders(f.parent), 'GET', `${bBase}?resume=${f.demo.revisionId}`)
+    expect((await lookup()).body).toEqual({ demo: null })
     const opened = await h.call(h.parentHeaders(f.parent), 'POST', bBase, {
       ...f.command,
       operationId: randomUUID(),
     })
     expect(opened.status).toBe(200)
     expect(GuardianActivityDemoSchema.parse(opened.body).demoId).toBe(f.demo.demoId)
+    expect((await lookup()).body).toEqual({ demo: opened.body })
     const receipts = await h.db
       .select()
       .from(accessWorkStarts)

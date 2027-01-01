@@ -1,12 +1,11 @@
 import type { Construcao } from '../construcao/casa'
 import type * as C from '../contratos'
-
 import { lanche } from '../cuidados'
-
 import type { teclado } from '../fisica/comandos'
 import type { criarMovimento } from '../fisica/locomocao'
 import type { Receptores } from '../interface/despacho'
 import { continuar } from '../interface/despacho'
+import { focoCuidado } from '../interface/medidores'
 import type { CicloDeQuadros, VistaDasIlhas } from './estado-da-cena'
 import type { AtividadeAtual, ComandosDaTela, RotinaDoJogador } from './estado-do-jogador'
 
@@ -75,7 +74,7 @@ export function acaoCuidados({
     }
     if (livre()) {
       if (id === 'cuidados' || (id === 'speed' && rotina.cuidados.fome <= 20))
-        return modal('cuidados')
+        return modal('cuidados', focoCuidado(id === 'speed' ? 'fome' : v))
       if (id === 'irCasa') {
         levar(lotX + 2.5, lotZ(island()) + 3)
         return modal('cuidados')

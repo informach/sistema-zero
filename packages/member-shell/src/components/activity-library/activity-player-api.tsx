@@ -7,7 +7,8 @@ import type {
 import { ActivityAttemptCardSchema } from '@sistemazero/core/activity-attempts/card'
 import type { GuardianActivityDemo } from '@sistemazero/core/activity-guidance'
 import { z } from 'zod'
-import { sessionFetch as fetch } from '../../lib/session-fetch'
+import { demoResumeUrl, takeDocumentRead } from '../../lib/demo-resume'
+import { checkSessionResponse, sessionFetch as fetch } from '../../lib/session-fetch'
 
 /** Falha que a tela mostra como veio do BFF (mensagem já em português). */
 export class ActivityRequestError extends Error {
@@ -26,14 +27,19 @@ async function request<T>(
   url: string,
   init: RequestInit,
   parse: (body: unknown) => T | Promise<T>,
+  early?: Promise<Response | null>,
 ): Promise<T> {
   let response: Response
   try {
-    response = await fetch(url, {
-      ...init,
-      headers: { 'content-type': 'application/json', ...(init.headers ?? {}) },
-      cache: 'no-store',
-    })
+    const read = early ? await early : null
+    init.signal?.throwIfAborted()
+    response = read
+      ? await checkSessionResponse(read)
+      : await fetch(url, {
+          ...init,
+          headers: { 'content-type': 'application/json', ...(init.headers ?? {}) },
+          cache: 'no-store',
+        })
   } catch {
     throw new ActivityRequestError(
       0,
@@ -256,6 +262,11 @@ export function createActivityPlayerApi(base: string) {
 }
 export type ActivityPlayerApi = ReturnType<typeof createActivityPlayerApi>
 
+// A única resposta que permite criar sem carregar o contrato do conteúdo.
+// O objeto é estrito: campo extra, ausência de demo e qualquer valor não nulo
+// passam obrigatoriamente pelo validador completo da retomada.
+const EmptyDemoSchema = z.strictObject({ demo: z.null() })
+
 /**
  * "Experimentar como adulto" no Família (`base`, ex.: `/api/familia/children/<id>/bibliotecas`):
  * a demonstração do responsável, que nunca vira tentativa nem conclusão da criança. Mesmo
@@ -267,20 +278,61 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
   const demo = (id: string) => `${demos}/${id}`
   const viewer = { 'x-sz-viewer': viewerId }
   const parse = async (body: unknown): Promise<GuardianActivityDemo> => {
+    const { SimulatorDemoSchema } = await import('@sistemazero/core/activity-guidance/simulator')
+    const direct = SimulatorDemoSchema.safeParse(body)
+    if (direct.success) return direct.data
     const { GuardianActivityDemoSchema } = await import('@sistemazero/core/activity-guidance')
     return GuardianActivityDemoSchema.parse(body)
   }
   return {
+    // A consulta só informa se há uma demonstração. É a tela ainda ativa que
+    // decide iniciar uma operação quando recebe explicitamente { demo: null }.
+    async resume(
+      revisionId: string,
+      variantId: string | null,
+      signal: AbortSignal,
+      onInteractive?: () => void,
+    ) {
+      const url = demoResumeUrl(demos, revisionId, variantId)
+      const raw = await request(
+        url,
+        { method: 'GET', headers: viewer, signal },
+        (value) => value,
+        takeDocumentRead(url, viewerId, signal),
+      )
+      const empty = EmptyDemoSchema.safeParse(raw)
+      if (empty.success) return empty.data
+      // Só uma pista para baixar os controles. A validação completa continua
+      // obrigatória antes de exibir qualquer dado ou decidir abrir um trabalho.
+      const hint = raw as { demo?: { content?: { modality?: unknown } } } | null
+      if (!signal.aborted && hint?.demo?.content?.modality === 'interactive') onInteractive?.()
+      const { ResumeSimulatorDemoSchema } = await import(
+        '@sistemazero/core/activity-guidance/simulator'
+      )
+      const direct = ResumeSimulatorDemoSchema.safeParse(raw)
+      if (direct.success) return direct.data
+      const { ResumeGuardianDemoResultSchema } = await import('@sistemazero/core/activity-guidance')
+      return ResumeGuardianDemoResultSchema.parse(raw)
+    },
     async open(
       revisionId: string,
       variantId: string | null,
-      isCurrent?: () => boolean,
-      signal?: AbortSignal,
+      isCurrent: () => boolean,
+      signal: AbortSignal,
     ) {
+      signal.throwIfAborted()
+      if (!isCurrent()) throw new ActivityRequestError(409, 'SESSION_CHANGED', FALLBACK)
       // Compatibilidade com o BFF anterior. Repetir a mesma operação
       // permite recuperar a resposta sem criar outro trabalho para o responsável.
       const body = JSON.stringify({ operationId: operationId(), revisionId, variantId })
-      const send = () => request(demos, { method: 'POST', headers: viewer, body, signal }, parse)
+      // O contrato completo só será necessário na resposta. Carregá-lo durante a gravação.
+      const send = async () => {
+        const [raw] = await Promise.all([
+          request(demos, { method: 'POST', headers: viewer, body, signal }, (value) => value),
+          import('@sistemazero/core/activity-guidance/simulator'),
+        ])
+        return parse(raw)
+      }
       try {
         return await send()
       } catch (error) {
@@ -288,7 +340,7 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
           !(error instanceof ActivityRequestError) ||
           error.status !== 503 ||
           error.code !== 'ACTIVITY_UNAVAILABLE' ||
-          !isCurrent?.()
+          !isCurrent()
         )
           throw error
         await new Promise((resolve) => setTimeout(resolve, 450))
@@ -296,7 +348,8 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
         return send()
       }
     },
-    get: (demoId: string) => request(demo(demoId), { method: 'GET', headers: viewer }, parse),
+    get: (demoId: string, signal?: AbortSignal) =>
+      request(demo(demoId), { method: 'GET', headers: viewer, signal }, parse),
     loadProject: (demoId: string, stepId: string) =>
       loadProjectAt(`${demo(demoId)}/projetos/${stepId}`, viewer),
     saveProject: (

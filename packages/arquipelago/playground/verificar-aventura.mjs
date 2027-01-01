@@ -1,3 +1,5 @@
+import { verificarCorrespondencia } from './verificar-correspondencia.mjs'
+import { verificarMissoes } from './verificar-missoes.mjs'
 // Ensaios no cliente compilado. Conta, acesso e progresso sintéticos, sem chamadas para a plataforma.
 // VIS=1 preserva WebGL. O modo funcional sem desenho não serve para medir FPS ou aprovar imagens.
 
@@ -11,6 +13,8 @@ import { poses } from './fotos-aventura.mjs'
 import { medir } from './medir-aventura.mjs'
 import { servidorPatio, verificarPatio } from './patio/ilha.mjs'
 import { observarTerrenos } from './texturas-terreno.mjs'
+import { cenasHud, verificarHud } from './verificar-hud.mjs'
+import { verificarPorto } from './verificar-porto.mjs'
 
 const dist = `${resolve(process.env.DIST || 'dist/cliente')}/`
 const modo = process.env.ROTA ?? 'parque'
@@ -18,6 +22,12 @@ const anterior = process.env.DIST_ANTERIOR && resolve(process.env.DIST_ANTERIOR)
 if (modo === 'reversao') assert.ok(anterior, 'Informe o pacote anterior em DIST_ANTERIOR')
 assert.ok(
   [
+    'hud',
+    'hud-cenas',
+    'missoes',
+    'correspondencia',
+    'porto',
+    'recanto',
     'parque',
     'projetos',
     'controles',
@@ -27,6 +37,7 @@ assert.ok(
     'livre',
     'patio',
     'patio-mirante',
+    'patio-mapa',
     'repetir',
     'medir',
     'travessia',
@@ -57,11 +68,17 @@ const bandas = [
     const p = await browser.newPage({
       isMobile: !!process.env.MOBILE,
       hasTouch: true,
+      userAgent: process.env.MOBILE
+        ? 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/132.0.0.0 Mobile Safari/537.36'
+        : undefined,
       viewport: { width: +(process.env.W || 1120), height: +(process.env.H || 790) },
       reducedMotion: process.env.ANIMAR && !process.env.REDUZIR ? 'no-preference' : 'reduce',
     })
     const medirPatio = modo === 'medir' && !!process.env.MEDIR_PATIO
-    const registros = modo.startsWith('patio') || medirPatio ? await servidorPatio(p) : null
+    const registros =
+      modo.startsWith('patio') || modo === 'hud-cenas' || modo === 'missoes' || medirPatio
+        ? await servidorPatio(p)
+        : null
     const vis = !!process.env.VIS
     p.on('pageerror', (e) => {
       console.log('ERROR', e.stack?.slice(0, 450))
@@ -94,7 +111,12 @@ const bandas = [
         falhar = false
         return r.fulfill({ status: 404 })
       }
-      if (modo === 'reversao' && !fs.existsSync(dist + f) && fs.existsSync(anterior + f))
+      if (
+        (modo === 'reversao' || modo === 'correspondencia') &&
+        anterior &&
+        !fs.existsSync(dist + f) &&
+        fs.existsSync(anterior + f)
+      )
         return r.fulfill({ path: anterior + f })
       if (modo === 'livre' && f.endsWith('.js')) scripts.add(f)
       if (!fs.existsSync(dist + f)) {
@@ -105,6 +127,7 @@ const bandas = [
     })
     const diagnostico = [
       'controles',
+      ...(process.env.PERCURSO ? ['recanto'] : []),
       'canoa',
       'travessia',
       'progresso',
@@ -113,6 +136,7 @@ const bandas = [
       'viagens',
       'patio',
       'patio-mirante',
+      'patio-mapa',
       'repetir',
       'medir',
       'destinos',
@@ -133,7 +157,7 @@ const bandas = [
           : ''),
     )
     await p.evaluate(
-      async ({ entrada, vis, semWorker }) => {
+      async ({ entrada, vis, semWorker, publico }) => {
         if (semWorker) window.Worker = undefined
         if (!vis)
           for (const k of [
@@ -148,7 +172,7 @@ const bandas = [
         await import(`/${entrada}`)
         const saves = {}
         window.saves = saves
-        window.start = async (faixa, arquivo = entrada) => {
+        window.start = async (faixa, arquivo = entrada, id = `qa-${faixa}`) => {
           const modulo = await import('/' + arquivo)
           window.running?.desmontar()
           const empty = { revisao: 0, salvamento: null, atualizadoEm: null }
@@ -183,8 +207,12 @@ const bandas = [
           window.dados = () => saves[faixa]?.salvamento?.aventura
           window.running = modulo.montarArquipelago(document.querySelector('#game'), {
             versaoContrato: modulo.versaoContrato,
-            publico: 'kids',
-            perfil: { id: `qa-${faixa}`, faixa, primeiroNome: 'Sol' },
+            publico,
+            perfil: {
+              id,
+              faixa: publico === 'adulto' ? undefined : faixa,
+              primeiroNome: 'Sol',
+            },
             lerJornada: async () => ({ posicao: 1 }),
             lerQuarto: async () => ({}),
             lerAvatar: async () => ({
@@ -202,7 +230,7 @@ const bandas = [
           })
         }
       },
-      { entrada, vis, semWorker: !!process.env.SEM_WORKER },
+      { entrada, vis, semWorker: !!process.env.SEM_WORKER, publico: process.env.PUBLICO || 'kids' },
     )
     const click = async (k) =>
       p.evaluate((keys) => {
@@ -211,6 +239,12 @@ const bandas = [
           const root =
             Array.from(mundo).find((a) => a.shadowRoot?.querySelector('#dial'))?.shadowRoot ??
             document
+          if (
+            !root.querySelector('dialog[open]') &&
+            ['help', 'build', 'cuidados', 'pause', 'full', 'missoes'].includes(k)
+          ) {
+            root.querySelector('[data-id="perfil"]')?.click()
+          }
           const el = (root.querySelector('dialog[open]') || root).querySelector(`[data-id="${k}"]`)
           if (!el) throw Error(`sem botão ${k}`)
           el.click()
@@ -323,7 +357,7 @@ const bandas = [
       }
       if (modo === 'medir') await p.locator('.mundo #load').waitFor({ state: 'detached' })
       const fria = performance.now() - inicioFrio
-      console.log('open', f, await p.locator('#band').innerText())
+      console.log('open', f, await p.locator('.mundo').getAttribute('data-faixa'))
 
       const shot = async (nome, delay = 330) => {
         if (!vis) return
@@ -339,6 +373,37 @@ const bandas = [
         })
       }
 
+      if (modo === 'recanto') {
+        const { verificarRecanto } = await import('./verificar-recanto.mjs')
+        await verificarRecanto(p, seq, shot, f)
+        continue
+      }
+      if (modo === 'porto') {
+        await verificarPorto(p, seq, shot, f)
+        continue
+      }
+      if (modo === 'correspondencia') {
+        await verificarCorrespondencia(
+          p,
+          seq,
+          shot,
+          f,
+          anterior ? JSON.parse(fs.readFileSync(anterior + 'manifesto.json')).entrada : undefined,
+        )
+        continue
+      }
+      if (modo === 'missoes') {
+        await verificarMissoes(p, seq, shot, f)
+        continue
+      }
+      if (modo === 'hud-cenas') {
+        await cenasHud(p, seq, shot, f)
+        continue
+      }
+      if (modo === 'hud') {
+        await verificarHud(p, seq, shot, f, vis)
+        continue
+      }
       if (modo.startsWith('patio')) {
         await verificarPatio(p, seq, f, registros, shot)
         continue
@@ -854,6 +919,13 @@ const bandas = [
             console.log('OK canoa', f, local)
           }
         } else if (modo === 'destinos') {
+          await seq('map mapTab:0')
+          assert.equal(await p.locator('.places button').count(), 17)
+          await p
+            .locator('.places [data-id="place:17"]')
+            .getByText(/Recanto do Mirante/)
+            .waitFor()
+          await seq('place:0')
           const tamanho = p.viewportSize()
           const alvos = async (seletor) => {
             const pequenos = await p.locator(seletor).evaluateAll((els) =>
@@ -1034,7 +1106,7 @@ const bandas = [
               // A troca deliberada de cenário exige revisar as diferenças antes de mudar o hash.
               assert.equal(
                 createHash('sha256').update(JSON.stringify(dados.referencia)).digest('hex'),
-                '8491a70fff4caa75e2d2b93956605b27569a641bd3c708ab1f9ee6074996615e',
+                '28db42ca9c6c6417b53197d6e9a9b3ca602f0fb54b584e7f2261ae6a5e35df84',
                 'Montagem alterada. Conferir o manifesto por modelo e forma.',
               )
               const nomes = dados.referencia.itens.map((i) => i[0])
@@ -1224,7 +1296,9 @@ const bandas = [
                   await p.setViewportSize(
                     touch ? { width: 412, height: 824 } : { width: 1060, height: 694 },
                   )
-                  await seq(`map mapTab:${ilha} place:0`)
+                  await seq(
+                    `help controles:${touch ? 'toque' : 'pc'} close map mapTab:${ilha} place:0`,
+                  )
                   await quadros()
                   if (touch) {
                     const area = await p.locator('#joystick').boundingBox()

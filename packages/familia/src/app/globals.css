@@ -1361,10 +1361,22 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     color: var(--erro);
   }
   .sz-btn-sm {
+    position: relative;
     min-height: 2rem;
     padding: 0 0.7rem;
     border-radius: 10px;
     font-size: 0.8rem;
+  }
+  /* O dedo precisa de 44 px: a borda invisível completa o botão pequeno e o filtro. */
+  .sz-filtro {
+    position: relative;
+  }
+  :is(.sz-btn-sm, .sz-filtro)::before {
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 44px;
+    transform: translateY(-50%);
+    content: "";
   }
   :is(.sz-btn, .sz-btn-outline, .sz-btn-quiet, .sz-btn-white, .sz-btn-danger):disabled,
   :is(
@@ -1870,6 +1882,15 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
       inset 0 0 0 0.4rem var(--escuro),
       inset 0 0 0 0.5rem color-mix(in oklab, var(--dourado) 35%, transparent);
   }
+}
+
+/* Campo com letra menor que 16 px faz o iPhone aproximar a tela quando a pessoa toca nele. Fora das
+   camadas, para valer sobre o tamanho que vem da peça de `ui`. */
+:is(input, textarea).text-sm {
+  font-size: max(16px, 0.9rem);
+}
+input.h-9 {
+  height: 44px;
 }
 
 /* Foco sempre visível e largo nas peças da pele adulta, na cor de ação (3:1 sobre o claro). Sobre

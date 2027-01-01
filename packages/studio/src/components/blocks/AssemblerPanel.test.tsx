@@ -64,7 +64,7 @@ const field = (workspace: Blockly.Workspace, id: string, name: string) =>
   workspace.getBlockById(id)?.getFieldValue(name)
 
 describe('montador por cartões', () => {
-  it('lista os campos marcados, na ordem dos blocos, com o tipo de cartão certo', () => {
+  it('lista os campos marcados, na ordem dos blocos, com o tipo de cartão certo', async () => {
     const workspace = guidedWorkspace()
     const entries = assemblerEntries(workspace)
     expect(entries.map((entry) => [entry.blockId, entry.fieldName, entry.kind])).toEqual([
@@ -78,9 +78,8 @@ describe('montador por cartões', () => {
     expect(scene?.options?.map((option) => option.value)).toEqual(
       assetPickerBuiltins('jt-scene').map((art) => art.value),
     )
-    expect(scene?.options?.every((option) => option.thumb?.startsWith('data:image/svg+xml'))).toBe(
-      true,
-    )
+    const thumbs = await Promise.all((scene?.options ?? []).map((o) => o.thumb?.()))
+    expect(thumbs.every((url) => url?.startsWith('data:image/svg+xml'))).toBe(true)
     expect(entries[3]?.options?.map((option) => option.label)).toEqual(['×', '+', '−', '÷'])
     workspace.dispose()
   })

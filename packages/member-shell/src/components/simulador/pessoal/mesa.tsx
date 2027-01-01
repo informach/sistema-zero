@@ -13,7 +13,6 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { Campo, Ladrilho } from '../../kids'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import type { Tela } from '../comum'
-import { Digitacao } from '../digitacao'
 import type { AltoDoLivre } from '../index'
 import { chaveLivre } from '../livre'
 import { Oficina } from '../oficina'
@@ -37,8 +36,10 @@ import {
 } from './modelo'
 import { Planilha } from './planilha'
 import { sincronizador } from './sincronizar'
-import { Treinar } from './treinar'
 
+const DigitacaoPessoal = lazy(async () => ({
+  default: (await import('./digitacao/programa')).DigitacaoPessoal,
+}))
 const SuitePessoal = lazy(() => import('../suite/pessoal'))
 export function MesaPessoal({
   config: c,
@@ -178,20 +179,23 @@ export function MesaPessoal({
     if (app === 'Oficina de Ideias') return <Oficina key={app} {...tela} />
     if (app === 'Digitação')
       return (
-        <Digitacao
+        <Suspense
           key={app}
-          {...tela}
-          pessoal={(abrirTreino, som) => (
-            <Treinar
-              faixa={faixa}
-              som={som}
-              n={n}
-              chave={chave}
-              ativo={emUso && !menu}
-              voltar={abrirTreino}
-            />
-          )}
-        />
+          fallback={
+            <Programa programa={programa} {...janela}>
+              <span role="status">Abrindo Digitação…</span>
+            </Programa>
+          }
+        >
+          <DigitacaoPessoal
+            faixa={faixa}
+            n={n}
+            perfil={perfil}
+            chave={chave}
+            ativo={emUso && !menu}
+            janela={{ programa, ...janela }}
+          />
+        </Suspense>
       )
     const id = ativos[app] ?? ''
     const arquivo = arquivos.find((x) => x.id === id) ?? rascunhos.current.get(id)

@@ -73,7 +73,7 @@ export function prepararMissao({
   function goQuest() {
     switch (g.phase) {
       case 0:
-        visit(0, 1)
+        if (indicadores.atSite !== '0:1') visit(0, 1)
         g.phase = 1
         break
       case 1:

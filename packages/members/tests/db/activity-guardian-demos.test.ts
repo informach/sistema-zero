@@ -319,6 +319,176 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(unknown.status).toBe(403)
     })
 
+    test('retoma por revisão sem gravar nem reaproveitar a autorização de outro perfil', async () => {
+      const { kid, parent } = await family()
+      const path = demoPath(kid, `?resume=${revisionId()}`)
+      const read = (url = path) => h.call(h.parentHeaders(parent), 'GET', url)
+      expect((await read()).body).toEqual({ demo: null })
+      const first = await open(parent, kid, { operationId: randomUUID(), revisionId: revisionId() })
+      const options = h.database.connection.sql.options
+      const previous = options.debug
+      const writes: string[] = []
+      try {
+        options.debug = (_, statement) => {
+          if (/^\s*(insert|update|delete)\b/i.test(statement))
+            writes.push(statement.trim().split(' ')[0] ?? '')
+        }
+        const again = await read()
+        expect(again.status).toBe(200)
+        expect(again.body).toEqual({ demo: first.body })
+        expect((await read(`${path}&variantId=${homeVariant}`)).body).toEqual({ demo: first.body })
+        expect((await read(`${path}&variantId=${professionalVariant}`)).body).toEqual({
+          demo: null,
+        })
+        expect((await read(`${path}&limit=1`)).status).toBe(400)
+        expect((await read(`${path}&resume=${revisionId()}`)).status).toBe(400)
+        expect((await h.call(h.parentHeaders(h.parentOf(h.child())), 'GET', path)).status).toBe(404)
+        expect(writes).toEqual([])
+      } finally {
+        options.debug = previous
+      }
+    })
+
+    test('duas aberturas simultâneas guardam o mesmo trabalho nos dois recibos', async () => {
+      const { kid, parent } = await family()
+      const commands = [randomUUID(), randomUUID()].map((operationId) => ({
+        operationId,
+        revisionId: revisionId(),
+        variantId: homeVariant,
+      }))
+      const results = await Promise.all(commands.map((command) => open(parent, kid, command)))
+      const ids = results.map((r) => GuardianActivityDemoSchema.parse(r.body).demoId)
+      expect(ids[0]).toBe(ids[1])
+      for (const command of commands) {
+        const replay = await open(parent, kid, command)
+        expect(GuardianActivityDemoSchema.parse(replay.body).demoId).toBe(ids[0]!)
+      }
+    })
+
+    test('primeira gravação cabe na janela original mesmo com latência por comando SQL', async () => {
+      const { kid, parent } = await family()
+      const command = { operationId: randomUUID(), revisionId: revisionId() }
+      const options = h.database.connection.sql.options
+      const previous = options.debug
+      const started = h.now()
+      // A prova dura 1 s. Contar inclusive as viagens para instalar os timeouts.
+      try {
+        let updates = 0
+        options.debug = (_, statement) => {
+          if (/^update .*activity_attempt_operations/i.test(statement)) updates++
+          h.setNow(new Date(h.now().getTime() + 12))
+        }
+        const first = await open(parent, kid, command)
+        expect(first.status).toBe(200)
+        expect(updates).toBe(0)
+        const demo = GuardianActivityDemoSchema.parse(first.body)
+        expect(h.now().getTime() - started.getTime()).toBeGreaterThan(0)
+        expect(h.now().getTime() - started.getTime()).toBeLessThan(1000)
+        options.debug = previous
+        const read = await h.call(
+          h.parentHeaders(parent),
+          'GET',
+          demoPath(kid, `?resume=${revisionId()}`),
+        )
+        expect(read.body).toEqual({ demo })
+        expect((await open(parent, kid, command)).body).toEqual(demo)
+      } finally {
+        options.debug = previous
+        h.setNow(started)
+      }
+    })
+
+    test('reabertura com latência SQL cabe na autorização original e preserva o recibo', async () => {
+      const { kid, parent } = await family()
+      const first = await open(parent, kid, { operationId: randomUUID(), revisionId: revisionId() })
+      const { demoId } = GuardianActivityDemoSchema.parse(first.body)
+      const command = {
+        operationId: randomUUID(),
+        revisionId: revisionId(),
+        variantId: homeVariant,
+      }
+      // O Auth da fixture concede 1 s. Avançar só o relógio local a cada comando enviado
+      // torna a prova determinística e inclui o custo das transações e dos timeouts SQL.
+      const options = h.database.connection.sql.options
+      const previous = options.debug
+      const started = h.now()
+      try {
+        options.debug = () => h.setNow(new Date(h.now().getTime() + 10))
+        const reopened = await open(parent, kid, command)
+        expect(reopened.status).toBe(200)
+        expect(GuardianActivityDemoSchema.parse(reopened.body).demoId).toBe(demoId)
+        expect(h.now().getTime() - started.getTime()).toBeGreaterThan(0)
+        expect(h.now().getTime() - started.getTime()).toBeLessThan(1000)
+        const replay = await open(parent, kid, command)
+        expect(GuardianActivityDemoSchema.parse(replay.body).demoId).toBe(demoId)
+        const short = await h.call(
+          {
+            ...h.parentHeaders(parent),
+            'x-auth-session-expires-at': new Date(h.now().getTime() + 100).toISOString(),
+          },
+          'POST',
+          demoPath(kid),
+          { ...command, operationId: randomUUID() },
+        )
+        expect(short.status).toBe(503)
+        expect(short.body.error?.code).toBe('PARENT_AUTHORITY_UNAVAILABLE')
+      } finally {
+        options.debug = previous
+        h.setNow(started)
+      }
+    })
+
+    for (const phase of [
+      'antes da escrita',
+      'após o commit',
+      'permissão revogada',
+      'duas expirações',
+    ] as const)
+      test(`abertura com expiração da prova do Auth: ${phase}`, async () => {
+        const { kid, parent } = await family()
+        const command = { operationId: randomUUID(), revisionId: revisionId() }
+        const options = h.database.connection.sql.options
+        const previous = options.debug
+        let expired = 0
+        try {
+          options.debug = (_, statement) => {
+            if (expired && phase !== 'duas expirações') return
+            const match =
+              phase === 'após o commit'
+                ? statement.includes('activity_guardian_demo_revisions')
+                : statement.includes('activity_attempt_operations') && /^select/i.test(statement)
+            if (!match) return
+            expired++
+            h.setNow(new Date(h.now().getTime() + 2100))
+            if (phase === 'permissão revogada') h.state.guardians.delete(parent.userId)
+          }
+          const result = await open(parent, kid, command)
+          expect(expired).toBe(phase === 'duas expirações' ? 2 : 1)
+          if (phase === 'permissão revogada' || phase === 'duas expirações') {
+            expect(result.status).toBe(phase === 'permissão revogada' ? 404 : 503)
+            expect(
+              await h.db
+                .select()
+                .from(activityGuardianDemos)
+                .where(eq(activityGuardianDemos.accountId, parent.userId)),
+            ).toHaveLength(0)
+            return
+          }
+          expect(result.status).toBe(200)
+          const { demoId } = GuardianActivityDemoSchema.parse(result.body)
+          const replay = await open(parent, kid, command)
+          expect(GuardianActivityDemoSchema.parse(replay.body).demoId).toBe(demoId)
+          expect(
+            await h.db
+              .select()
+              .from(activityGuardianDemos)
+              .where(eq(activityGuardianDemos.accountId, parent.userId)),
+          ).toHaveLength(1)
+        } finally {
+          options.debug = previous
+        }
+      })
+
     test('projeto: começo pelo material, salvar, ler, conflito e nenhuma tentativa da criança', async () => {
       const { kid, parent } = await family()
       const demo = GuardianActivityDemoSchema.parse(

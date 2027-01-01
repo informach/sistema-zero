@@ -39,6 +39,7 @@ export class IndicadoresLocais {
   quiet = false
   localAtual = ''
   acaoParque = ''
+  seguindo = false
   hunting = false
   nearToken = -1
   nearPet = -1

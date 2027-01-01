@@ -61,7 +61,7 @@ export function CriacoesAba({ pagina }: { pagina: CriancaPagina }) {
     folha: null,
   }
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
       <div className="flex min-w-0 flex-col gap-5">
         <section className="sz-cartao-parte sz-parte-criar flex flex-col gap-2 p-5">
           <h2 className="sz-h3">Como essa ideia começou?</h2>

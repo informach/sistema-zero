@@ -189,3 +189,28 @@ test('a pista acompanha os encaixes nas salas 4 e 8, sem depender da posição d
   expect(objetivo(oito, { ...e, a })).toContain('triângulo')
   expect(objetivo(oito, { ...e, a, b })).toContain('sol')
 })
+
+test('leitura pode explorar sem enviar comandos nem recuperar ou apagar rascunhos', async () => {
+  const { rede, dados, pedidos } = simular()
+  const chave = 'arquipelago.patio.1.a'
+  const rascunho = JSON.stringify([{ id: crypto.randomUUID(), revisao: 0, operacao: descobrir }])
+  dados.set(chave, rascunho)
+  const fila = filaPatio(
+    primeiro(),
+    rede,
+    new AbortController().signal,
+    'a',
+    {
+      getItem: (k) => dados.get(k) ?? null,
+      setItem: (k, v) => dados.set(k, v),
+      removeItem: (k) => dados.delete(k),
+    },
+    true,
+  )
+  expect(fila.atual.revisao).toBe(0)
+  expect(fila.registrar(descobrir)).toBeTrue()
+  expect(fila.atual.progresso.descoberto).toBeTrue()
+  await fila.confirmar()
+  expect(pedidos).toHaveLength(0)
+  expect(dados.get(chave)).toBe(rascunho)
+})

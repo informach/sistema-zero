@@ -94,6 +94,7 @@ export function prepararPasseios({
       trocaAgua: mov.trocaAgua,
       nadando: mov.nadando,
       molhado: mov.molhado,
+      deslocando: ciclo.deslocando,
       velocity: mov.velocity,
     })
   }

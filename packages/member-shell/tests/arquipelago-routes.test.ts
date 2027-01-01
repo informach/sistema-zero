@@ -401,6 +401,18 @@ describe('repasse do Arquipélago', () => {
     expect((await routes.arquipelagoSessaoTempo.POST(pedido('{invalido'))).status).toBe(400)
     expect(chamadas).toHaveLength(1)
   })
+  test('Pátio acompanha a sessão sem cache e aceita apenas comandos pequenos', async () => {
+    const { routes, chamadas } = montar({ status: 200, body: { revisao: 0 } })
+    const patio = routes.arquipelagoPatio
+    expect((await patio.GET()).headers.get('cache-control')).toBe('private, no-store')
+    expect((await patio.PUT(pedido('{"revisao":0}'))).status).toBe(200)
+    expect((await patio.PUT(pedido(JSON.stringify({ x: 'a'.repeat(2048) })))).status).toBe(400)
+    expect(chamadas).toEqual([
+      { caminho: '/arquipelago/patio', metodo: 'GET', corpo: undefined },
+      { caminho: '/arquipelago/patio', metodo: 'PUT', corpo: { revisao: 0 } },
+    ])
+  })
+
   test('acesso e salvamento vão ao serviço do jogo pelo gateway, com a resposta inteira', async () => {
     const { routes, chamadas } = montar({ status: 409, body: { error: { code: 'X' }, atual: {} } })
     const r = await routes.arquipelagoSalvamento.PUT(pedido('{"revisaoBase":1}'))
