@@ -26,6 +26,7 @@ assert.ok(
     'nado',
     'livre',
     'patio',
+    'patio-mirante',
     'repetir',
     'medir',
     'travessia',
@@ -59,7 +60,8 @@ const bandas = [
       viewport: { width: +(process.env.W || 1120), height: +(process.env.H || 790) },
       reducedMotion: process.env.ANIMAR && !process.env.REDUZIR ? 'no-preference' : 'reduce',
     })
-    const registros = modo === 'patio' ? await servidorPatio(p) : null
+    const medirPatio = modo === 'medir' && !!process.env.MEDIR_PATIO
+    const registros = modo.startsWith('patio') || medirPatio ? await servidorPatio(p) : null
     const vis = !!process.env.VIS
     p.on('pageerror', (e) => {
       console.log('ERROR', e.stack?.slice(0, 450))
@@ -110,6 +112,7 @@ const bandas = [
       'livre',
       'viagens',
       'patio',
+      'patio-mirante',
       'repetir',
       'medir',
       'destinos',
@@ -122,7 +125,7 @@ const bandas = [
             (modo === 'medir' && process.env.FIXA ? '&qualidadeFixa' : '') +
             (modo === 'travessia' || (modo === 'progresso' && process.env.SEM_CENA)
               ? '&semCena'
-              : modo === 'repetir' || modo === 'patio'
+              : modo === 'repetir' || modo.startsWith('patio')
                 ? '&registrarCena&seguirModelo=tree:0'
                 : modo === 'poses'
                   ? '&poses'
@@ -336,7 +339,7 @@ const bandas = [
         })
       }
 
-      if (modo === 'patio') {
+      if (modo.startsWith('patio')) {
         await verificarPatio(p, seq, f, registros, shot)
         continue
       }
@@ -644,6 +647,7 @@ const bandas = [
           a.livro.ponte = true
         })
         const verificarTerrenos = modo === 'controles' ? await observarTerrenos(p) : undefined
+        if (medirPatio) registros.get(f).progresso.descoberto = true
         const inicioQuente = performance.now()
         await p.evaluate((f) => start(f), f)
         await p.locator('#dial button').first().waitFor({ timeout: 225000 })

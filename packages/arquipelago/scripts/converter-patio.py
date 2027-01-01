@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 
 pastas = {
-    'templo/templo': 'entrada_arco plataforma_friso_7x7 muro_friso_7m pilar_glifo_curto',
+    'templo/templo': 'entrada_arco plataforma_friso_7x7 muro_friso_7m pilar_glifo_curto escadaria_pedra_3m',
     'templo/objetos': 'cerca_bambu_3_5m',
     'construcao': 'bloco_01_pacote',
     'doce/interacao': 'placa_pressao',

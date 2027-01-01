@@ -15,6 +15,7 @@ function mediana(serie) {
 function perfil({
   faixa,
   ilha,
+  patio,
   segundos,
   aquecimento,
   navegador,
@@ -31,6 +32,7 @@ function perfil({
   return {
     faixa,
     ilha,
+    patio,
     segundos,
     aquecimento,
     navegador,
