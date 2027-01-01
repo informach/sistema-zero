@@ -15,13 +15,23 @@ import {
 } from '../shared'
 import { days, methods, week } from './content'
 
-const images = ['', 'ponte', 'dragao', 'cidade']
-const descriptions = [
-  '',
-  'Uma ponte de blocos com um pedaço caído no meio',
-  'A asa e o dragão inventado pelo Dedé',
-  'Uma cidade começando a ser montada',
-]
+import { scenes } from './scenes'
+
+function dayScenes(day: number) {
+  return day === 2 ? scenes.sexta : day === 3 ? scenes.sabado : undefined
+}
+function Reaction({ day, option, text }: { day: number; option: number; text: string }) {
+  const result = dayScenes(day)?.[option + 1]
+  if (!result) return <Say text={text} />
+  return (
+    <div className="fa-two fa-result">
+      <div className="fa-tablet">
+        <Art {...result} size={720} />
+      </div>
+      <Say text={text} />
+    </div>
+  )
+}
 const preferences = ['tempo', 'corrido', 'parar'] as const
 function Home({ activity, profile }: { activity: Props; profile: Profile }) {
   const { child, send } = profile
@@ -220,6 +230,7 @@ export default function Week(activity: Props) {
   const method = Number(answers['method' + step])
   const phrase = Number(answers['phrase' + step])
   const choice = item?.choices[phrase]
+  const before = dayScenes(step)?.[0]
   const [others, toggle] = useState(false)
   const heading = useRef<HTMLDivElement>(null)
   function move(next: number) {
@@ -285,7 +296,13 @@ export default function Week(activity: Props) {
                       ))}
                     </div>
                   ) : (
-                    <Art id={images[step] ?? 'ponte'} size={720} alt={descriptions[step]} />
+                    <Art
+                      {...(before ?? {
+                        id: 'ponte',
+                        alt: 'Uma ponte de blocos com um pedaço caído no meio',
+                      })}
+                      size={720}
+                    />
                   )}
                 </div>
                 <div className="fa-stack">
@@ -327,7 +344,7 @@ export default function Week(activity: Props) {
                   {choice && (
                     <Reveal>
                       <div className="fa-response fa-stack">
-                        <Say text={choice.reaction} />
+                        <Reaction day={step} option={phrase} text={choice.reaction} />
                         <Bar parts={choice.parts} />
                       </div>
                       <Outcome texts={item.concepts} adult={!choice.independent} />
@@ -344,15 +361,15 @@ export default function Week(activity: Props) {
                         </button>
                       </div>
                       {others &&
-                        item.choices
-                          .filter((c) => c !== choice)
-                          .map((c) => (
+                        item.choices.map((c, i) =>
+                          c === choice ? null : (
                             <div className="fa-response fa-stack" key={c.phrase}>
                               <b>{c.phrase}</b>
-                              <Say text={c.reaction} />
+                              <Reaction day={step} option={i} text={c.reaction} />
                               <Bar parts={c.parts} />
                             </div>
-                          ))}
+                          ),
+                        )}
                     </Reveal>
                   )}
                 </Reveal>

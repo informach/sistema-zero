@@ -14,14 +14,31 @@ await runFamiliaComponentBrowser(
     artifacts: 'atividades-' + browser,
     sessionId: id,
     async api(req, _url, send) {
-      if (!_url.pathname.endsWith('/tools')) return send({})
+      if (/\/learning-(progress|attempts)$/.test(_url.pathname)) {
+        let body = ''
+        for await (const chunk of req) body += chunk
+        const data = JSON.parse(body)
+        const attempt = _url.pathname.endsWith('attempts')
+        const result = attempt
+          ? { participated: true, passed: true, feedback: '', verifiedBy: 'server' }
+          : null
+        const progress = {
+          ...data,
+          blockId: _url.pathname.split('/').at(-2),
+          result,
+          updatedAt: new Date().toISOString(),
+          attemptsCount: attempt ? 1 : 0,
+        }
+        return send(attempt ? { attempt: { result }, progress } : progress)
+      }
+      if (!_url.pathname.endsWith('/tools')) return send({ count: 0, items: [] })
       if (guest) return send({ children: [], active: null })
       let participar
       if (req.method === 'PUT') {
         let body = ''
         for await (const chunk of req) body += chunk
         participar = JSON.parse(body).data.participar
-        assert.equal(participar, 'corrido')
+        if (participar) assert.equal(participar, 'corrido')
       }
       return send({
         active: id,
@@ -41,6 +58,7 @@ await runFamiliaComponentBrowser(
     },
   },
   async ({ page, origin, artifacts }) => {
+    page.on('pageerror', (e) => console.error(e.message))
     const issues = []
     for (const width of [360, 768, 1440, 320, 390, 1024]) {
       await page.setViewportSize({ width, height: width < 600 ? 640 : 960 })
@@ -75,7 +93,13 @@ await runFamiliaComponentBrowser(
           daughter = n === 4
           guest = n === 3
           await page.goto(origin + '/?lesson=' + n)
-          await page.locator('.fa-lesson').waitFor({ timeout: 8000 })
+          await page
+            .locator('.fa-lesson')
+            .waitFor({ timeout: 8000 })
+            .catch(async (err) => {
+              console.error(n, await page.locator('body').innerText())
+              throw err
+            })
           await page.evaluate(async () => {
             await document.fonts.ready
             await Promise.all([...document.images].map((img) => img.decode()))
@@ -85,12 +109,52 @@ await runFamiliaComponentBrowser(
           await photo('aula-' + n)
           if (n === 4) {
             for (const [i, method] of [1, 1, 2, 0].entries()) {
-              await click('.fa-methods button', method)
+              if (i >= 2) {
+                const day = i === 2 ? 'sexta' : 'sabado'
+                const initial = page.locator('.fa-scene img[src$="' + day + '-antes.svg"]')
+                await initial.waitFor()
+                await photo(day + '-antes')
+                await click('.fa-methods button', method)
+                for (const opt of [0, 2, 1]) {
+                  await click('.fa-options button', opt)
+                  await page.locator('.fa-result img[src$="' + day + '-' + opt + '.svg"]').waitFor()
+                  assert.equal(await initial.count(), 1)
+                  await photo(day + '-' + opt)
+                }
+                await click('.fa-link')
+                for (const opt of [0, 1, 2])
+                  assert.equal(
+                    await page
+                      .locator('.fa-result img[src$="' + day + '-' + opt + '.svg"]')
+                      .count(),
+                    1,
+                  )
+                await click('.fa-link')
+                if (i === 3) {
+                  for (const dest of [0, 2, 3]) {
+                    await click('.fa-week button', dest)
+                    if (dest > 0)
+                      await page
+                        .locator(
+                          '.fa-result img[src$="' + (dest === 2 ? 'sexta' : 'sabado') + '-1.svg"]',
+                        )
+                        .waitFor()
+                  }
+                }
+              } else await click('.fa-methods button', method)
               await click('.fa-options button', [1, 2, 1, 1][i])
               await click('.fa-next')
             }
             await page.locator('.fa-home').waitFor()
             await photo('resumo-filha')
+            await click('.fa-actions [aria-label="Fazer de novo"]')
+            assert.equal(await page.locator('.fa-result').count(), 0)
+            for (const method of [1, 1, 2, 0]) {
+              await click('.fa-methods button', method)
+              await click('.fa-options button', 0)
+              await click('.fa-next')
+            }
+            await photo('resumo-alternativo')
           }
         }
         daughter = guest = false

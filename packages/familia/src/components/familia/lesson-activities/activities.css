@@ -523,3 +523,16 @@
     gap: 12px;
   }
 }
+
+.fa-result {
+  align-items: center;
+}
+.fa-result .fa-tablet {
+  align-self: center;
+}
+.fa-result .fa-say {
+  min-width: 0;
+}
+.fa-tablet > img {
+  display: block;
+}

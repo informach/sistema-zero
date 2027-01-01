@@ -2,15 +2,31 @@ import '../e2e/fixtures/edisvg-process.js'
 import { readyActivities } from '@sistemazero/core/course-tools'
 import type { LearningAnswers } from '@sistemazero/core/learning'
 import { PlatformActivityView } from '@sistemazero/member-shell/components/platform-activity'
+import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
+import {
+  PathnameContext,
+  SearchParamsContext,
+} from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { LessonParityPreview } from '../../../member-shell/tests/browser/lesson-parity-context'
-import { course, lesson, user } from '../../../member-shell/tests/browser/lesson-parity-data'
+
+const router = {
+  bfcacheId: 'atividade',
+  back() {},
+  forward() {},
+  push() {},
+  replace() {},
+  prefetch: async () => {},
+  refresh() {},
+}
+
+import { user } from '../../../member-shell/tests/browser/lesson-parity-data'
 import { LessonPlayer } from '../../src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client'
 import { CommunityFrame } from '../../src/components/community/community-frame'
 import { AdultGamificationProvider } from '../../src/components/community/gamification-provider'
 import { FamilyActivities } from '../../src/components/familia/lesson-activities'
 import { lessons } from '../../src/components/familia/lesson-activities/language'
+import { aulaDeExemplo } from './aprender-cursos-exemplo'
 
 function Fixture() {
   const memory = location.search.includes('memory')
@@ -20,15 +36,31 @@ function Fixture() {
   const ready = readyActivities[n - 2]
   const item = lessons[n]
   if (ready && item) {
+    const { course, lesson } = aulaDeExemplo()
+    const parts = lesson.sections?.slice(0, 3)
+    const last = parts?.[2]
+    if (!last || !lesson.sectionProgress) throw Error('Parte da atividade ausente')
     const model: typeof lesson = {
       ...lesson,
       title: item.title,
-      learningProgress: { sectionId: null, blocks: [] },
+      sections: parts,
+      sectionProgress: {
+        ...lesson.sectionProgress,
+        total: 3,
+        completed: 2,
+        percent: 67,
+        sections: lesson.sectionProgress.sections
+          .slice(0, 3)
+          .map((s, i) => ({ ...s, status: i < 2 ? 'completed' : 'available' })),
+      },
+      learningProgress: { sectionId: last.id, blocks: [] },
       blocks: [
+        ...lesson.blocks.filter((b) => parts?.slice(0, 2).some((s) => s.blockIds.includes(b.id))),
         {
-          id: '11345678-aaaa-4aaa-aaaa-123456789123',
+          id: last.blockIds[0] ?? 'atividade',
           kind: 'interactive',
-          sortOrder: 0,
+          blockRevision: 'r1',
+          sortOrder: 504,
           content: {
             kind: 'interactive',
             required: false,
@@ -42,26 +74,31 @@ function Fixture() {
       ],
     }
     return (
-      <LessonParityPreview>
-        <AdultGamificationProvider initial={null}>
-          <CommunityFrame user={user} banner={null}>
-            <FamilyActivities>
-              <LessonPlayer
-                course={course}
-                lesson={model}
-                nextLessonHref={null}
-                viewerWatermark={null}
-                viewerId={user.id}
-                viewerSessionId={null}
-                lessonDraftsEnabled={false}
-                creationSharingEnabled={false}
-                viewer={user}
-                shareUrl={null}
-              />
-            </FamilyActivities>
-          </CommunityFrame>
-        </AdultGamificationProvider>
-      </LessonParityPreview>
+      <AppRouterContext.Provider value={router}>
+        <PathnameContext.Provider value={'/cursos/' + course.slug + '/aulas/' + model.id}>
+          <SearchParamsContext.Provider value={query}>
+            <AdultGamificationProvider initial={null}>
+              <CommunityFrame user={user} banner={null}>
+                <FamilyActivities>
+                  <LessonPlayer
+                    parents
+                    course={course}
+                    lesson={model}
+                    nextLessonHref={null}
+                    viewerWatermark={null}
+                    viewerId={null}
+                    viewerSessionId={null}
+                    lessonDraftsEnabled={false}
+                    creationSharingEnabled={false}
+                    viewer={user}
+                    shareUrl={null}
+                  />
+                </FamilyActivities>
+              </CommunityFrame>
+            </AdultGamificationProvider>
+          </SearchParamsContext.Provider>
+        </PathnameContext.Provider>
+      </AppRouterContext.Provider>
     )
   }
   return (
