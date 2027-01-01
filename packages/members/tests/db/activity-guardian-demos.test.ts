@@ -319,6 +319,46 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(unknown.status).toBe(403)
     })
 
+    test('reabertura com latência SQL cabe na autorização original e preserva o recibo', async () => {
+      const { kid, parent } = await family()
+      const first = await open(parent, kid, { operationId: randomUUID(), revisionId: revisionId() })
+      const { demoId } = GuardianActivityDemoSchema.parse(first.body)
+      const command = {
+        operationId: randomUUID(),
+        revisionId: revisionId(),
+        variantId: homeVariant,
+      }
+      // O Auth da fixture concede 1 s. Avançar só o relógio local a cada comando enviado
+      // torna a prova determinística e inclui o custo das transações e dos timeouts SQL.
+      const options = h.database.connection.sql.options
+      const previous = options.debug
+      const started = h.now()
+      try {
+        options.debug = () => h.setNow(new Date(h.now().getTime() + 10))
+        const reopened = await open(parent, kid, command)
+        expect(reopened.status).toBe(200)
+        expect(GuardianActivityDemoSchema.parse(reopened.body).demoId).toBe(demoId)
+        expect(h.now().getTime() - started.getTime()).toBeGreaterThan(0)
+        expect(h.now().getTime() - started.getTime()).toBeLessThan(1000)
+        const replay = await open(parent, kid, command)
+        expect(GuardianActivityDemoSchema.parse(replay.body).demoId).toBe(demoId)
+        const short = await h.call(
+          {
+            ...h.parentHeaders(parent),
+            'x-auth-session-expires-at': new Date(h.now().getTime() + 100).toISOString(),
+          },
+          'POST',
+          demoPath(kid),
+          { ...command, operationId: randomUUID() },
+        )
+        expect(short.status).toBe(503)
+        expect(short.body.error?.code).toBe('PARENT_AUTHORITY_UNAVAILABLE')
+      } finally {
+        options.debug = previous
+        h.setNow(started)
+      }
+    })
+
     test('projeto: começo pelo material, salvar, ler, conflito e nenhuma tentativa da criança', async () => {
       const { kid, parent } = await family()
       const demo = GuardianActivityDemoSchema.parse(

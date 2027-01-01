@@ -15,6 +15,7 @@ import {
   type ActivityDemoCapabilities,
   type GuardianActivityDemo,
   GuardianActivityDemoSchema,
+  type OpenGuardianActivityDemoCommand,
   OpenGuardianActivityDemoCommandSchema,
 } from '@sistemazero/core/activity-guidance'
 import { toLearnerActivityContent } from '@sistemazero/core/activity-library'
@@ -133,51 +134,15 @@ export class ActivityDemoService {
       profileId: context.profileId,
       ...command,
     })
-    const replay = await this.deps.repository.inGuardianRead(
-      current,
-      context.profileId,
-      (tx, beforeSql) =>
-        this.deps.demos.opening(tx, actor.userId, command.operationId, openingHash, beforeSql),
-    )
-    if (replay) {
-      const owned = await this.mustOwn(current, context.profileId, replay)
+    const target = await this.openingTarget(current, context.profileId, command, openingHash)
+    if (target.kind === 'replay') {
+      const owned = await this.mustOwn(current, context.profileId, target.demoId)
       const capabilities = await this.capabilities(current, context.profileId, owned)
       this.assertCapability(capabilities, 'read', current)
-      const view = await this.view(current, context.profileId, owned, capabilities)
-      current.assertCurrent()
-      return view
+      return this.view(current, context.profileId, owned)
     }
-    const revision = await this.access.pinned(current, context.profileId, command.revisionId)
-    if (!revision) throw new ActivityAccessDeniedError()
-    const chosenVariant =
-      command.variantId ?? revision.content.variants.find((item) => item.audience === 'home')?.id
-    if (!chosenVariant) throw new ActivityAccessDeniedError()
-    const existing = await this.deps.repository.inGuardianRead(
-      current,
-      context.profileId,
-      (tx, beforeSql) =>
-        this.deps.demos.findByTarget(
-          tx,
-          actor.userId,
-          command.revisionId,
-          chosenVariant,
-          beforeSql,
-        ),
-    )
-    if (existing) {
-      if (existing.accountId !== actor.userId) throw demoNotFound()
-      const owned = await this.mustOwn(current, context.profileId, existing.id)
-      const canAssociate = await this.deps.repository.inGuardianRead(
-        current,
-        context.profileId,
-        (tx, beforeSql) => this.deps.demos.hasOriginal(tx, owned, beforeSql),
-      )
-      const facts = await this.deps.repository.inGuardianRead(
-        current,
-        context.profileId,
-        (tx, beforeSql) =>
-          this.deps.demos.evidence(tx, context.profileId, owned.libraryId, beforeSql),
-      )
+    if (target.kind === 'existing') {
+      const { owned, canAssociate, facts } = target
       const covered = licenseCoverage(
         {
           profileId: context.profileId,
@@ -235,11 +200,9 @@ export class ActivityDemoService {
           return { demoId: owned.id }
         },
       )
-      const capabilities = await this.capabilities(current, context.profileId, owned)
-      this.assertCapability(capabilities, 'read', current)
-      const view = await this.view(current, context.profileId, owned, capabilities)
-      current.assertCurrent()
-      return view
+      // A escrita já conferiu a leitura sob as travas. A resposta volta a conferir
+      // os direitos em uma transação nova, depois de carregar o material.
+      return this.view(current, context.profileId, owned)
     }
     const { pinned, home } = await this.access.currentHomeRevision(
       current,
@@ -308,17 +271,52 @@ export class ActivityDemoService {
       },
     )
     const owned = await this.mustOwn(current, context.profileId, String(response.demoId))
-    const capabilities = await this.capabilities(current, context.profileId, owned)
-    const view = await this.view(current, context.profileId, owned, capabilities)
-    current.assertCurrent()
-    return view
+    return this.view(current, context.profileId, owned)
+  }
+
+  /** Uma única fotografia para decidir o caminho. Sem rede nem escrita nesta transação.
+   * A operação continua travando e revalidando a conta e a revisão por conta própria. */
+  private openingTarget(
+    current: CurrentActivityGuardian,
+    profileId: string,
+    command: OpenGuardianActivityDemoCommand,
+    openingHash: string,
+  ) {
+    const accountId = current.actor.userId
+    return this.deps.repository.inGuardianRead(current, profileId, async (tx, beforeSql) => {
+      const demoId = await this.deps.demos.opening(
+        tx,
+        accountId,
+        command.operationId,
+        openingHash,
+        beforeSql,
+      )
+      if (demoId) return { kind: 'replay', demoId } as const
+      const revision = await this.deps.library.pinnedRevision(command.revisionId, tx, beforeSql)
+      if (!revision) throw new ActivityAccessDeniedError()
+      const variantId =
+        command.variantId ?? revision.content.variants.find((item) => item.audience === 'home')?.id
+      if (!variantId) throw new ActivityAccessDeniedError()
+      const owned = await this.deps.demos.findByTarget(
+        tx,
+        accountId,
+        command.revisionId,
+        variantId,
+        beforeSql,
+      )
+      if (!owned) return { kind: 'new' } as const
+      if (owned.accountId !== accountId) throw demoNotFound()
+      await beforeSql()
+      await assertAdultNamespaceOpen(tx, accountId)
+      const canAssociate = await this.deps.demos.hasOriginal(tx, owned, beforeSql)
+      const facts = await this.deps.demos.evidence(tx, profileId, owned.libraryId, beforeSql)
+      return { kind: 'existing', owned, canAssociate, facts } as const
+    })
   }
 
   async get(context: Context, demoId: string): Promise<GuardianActivityDemo> {
-    const { current, demo, capabilities } = await this.admitted(context, demoId, 'read')
-    const view = await this.view(current, context.profileId, demo, capabilities)
-    current.assertCurrent()
-    return view
+    const { current, demo } = await this.admitted(context, demoId, 'read')
+    return this.view(current, context.profileId, demo)
   }
 
   /** De onde o BFF lê o projeto da etapa: revisão salva do adulto ou o começo da atividade. */
@@ -580,7 +578,10 @@ export class ActivityDemoService {
     profileId: string,
     demo: ActivityDemoRecord,
   ) {
-    const pinned = await this.access.pinned(current, profileId, demo.revisionId)
+    return this.requireExecutable(await this.access.pinned(current, profileId, demo.revisionId))
+  }
+
+  private requireExecutable(pinned: PinnedActivityRevision | null) {
     if (!pinned) throw demoNotFound()
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
     return pinned
@@ -596,15 +597,24 @@ export class ActivityDemoService {
     current: CurrentActivityGuardian,
     profileId: string,
     demo: ActivityDemoRecord,
-    capabilities: ActivityDemoCapabilities,
   ): Promise<GuardianActivityDemo> {
-    const pinned = await this.executable(current, profileId, demo)
+    const { pinned, revisions } = await this.deps.repository.inGuardianRead(
+      current,
+      profileId,
+      async (tx, beforeSql) => {
+        const pinned = this.requireExecutable(
+          await this.deps.library.pinnedRevision(demo.revisionId, tx, beforeSql),
+        )
+        const revisions = await this.deps.demos.latest(tx, demo.id, beforeSql)
+        return { pinned, revisions }
+      },
+    )
     const content = toLearnerActivityContent(pinned.content, demo.variantId)
     if (!content) throw new ActivityAccessDeniedError()
-    const revisions = await this.revisions(current, profileId, demo.id)
-    capabilities = await this.capabilities(current, profileId, demo)
+    // Não reutilizar a fotografia anterior para autorizar a saída do conteúdo.
+    const capabilities = await this.capabilities(current, profileId, demo)
     this.assertCapability(capabilities, 'read', current)
-    return GuardianActivityDemoSchema.parse({
+    const result = GuardianActivityDemoSchema.parse({
       demoId: demo.id,
       libraryId: demo.libraryId,
       activityId: demo.activityId,
@@ -622,5 +632,7 @@ export class ActivityDemoService {
           : 0,
       })),
     })
+    current.assertCurrent()
+    return result
   }
 }
