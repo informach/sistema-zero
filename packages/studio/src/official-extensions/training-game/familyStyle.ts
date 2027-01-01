@@ -158,6 +158,14 @@ export const cssGame = String.raw`
  .home.with-host .body:has(.bag){grid-template-rows:minmax(0,1fr) auto}
  .home.with-host .controls:has(.bag){height:auto}
  .home .controls:has(.steps.dense){max-height:55cqh}
+ .home .family-work .steps:not(.dense) .tile{min-height:clamp(78px,14cqh,118px)}
+ .home.family-ordem .body:has(.steps:not(.dense)){padding-bottom:clamp(15px,5cqh,42px)}
+ .home.family-lista .controls>.family-box{height:min(29cqh,250px);width:min(90%,60cqh,455px)}
+ .home.family-lista .bag .tile img{height:clamp(50px,13cqh,106px);max-height:106px}
+ .home .family-work .slots:not(.packed) .slot img{height:55%;max-height:90px}
+ .home.with-host.family-historia .exit-choice{min-height:clamp(76px,13cqh,116px)}
+ .home.with-host.family-historia .exit-choice .art{height:clamp(58px,10cqh,88px);width:22%}
+ .home.with-host.family-historia .question{margin-top:10cqh}
  .home .body .steps.dense{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  .home.with-host:is(.family-torre,.family-igual,.family-mudou,.family-pista,.family-todos,.family-rota) .body{grid-template-columns:1fr 1fr;grid-template-rows:1fr;gap:14px}
  .home.with-host:is(.family-torre,.family-igual,.family-mudou,.family-pista,.family-todos,.family-rota) .stage:only-child{grid-column:1/-1}
@@ -184,9 +192,12 @@ export const cssGame = String.raw`
  .home .board:not(.square){height:min(94%,calc(var(--rows) * 70px))}
  .home .body:has(.slots){grid-template-rows:minmax(0,1fr) auto;gap:7px}
  .home .slots:not(.packed){max-width:350px;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
- .home .slots:not(.packed) .slot{height:min(100%,16cqh);min-height:50px;font-size:15px;flex-direction:row;line-height:1.05}
+ .home .slots:not(.packed){height:min(100%,36cqh)}
+ .home .slots:not(.packed) .slot{height:100%;min-height:50px;font-size:15px;flex-direction:column;line-height:1.05;padding:5px;gap:1px}
+ .home .slots:not(.packed) .slot img{max-height:52%;object-fit:contain}
+ @container(max-height:630px){.home .slots:not(.packed) .slot{flex-direction:row}}
  .home .slots:not(.packed) .slot img{width:40%;max-height:52px}
- .home .body .steps:not(.dense) .tile{min-height:49px;font-size:15px;padding:3px;gap:4px}
+ .home .body .steps:not(.dense) .tile{min-height:clamp(49px,8.5cqh,70px);font-size:15px;padding:3px;gap:4px}
  .home .body .steps .tile img{width:42px;height:42px}
  .home .body .steps.dense .tile{font-size:14px;padding:2px;gap:3px}
  .home .body .steps.dense .tile img{height:36px;width:35px}

@@ -27,11 +27,17 @@ export const exerciseRuntime = String.raw`
   api.passarAparelho=function(name){exercise('pair','partner',String(name));};
   MECH.exercise=function(root,c,respond,el){
     var e=c.exercise, row=el('div','szm-row');
+    S.root.classList.add('jt-extra');
     root.appendChild(row);
+    function figure(parent,text){
+      var d=pieceName(text);
+      if(d.id||d.project)token(parent,d);
+    }
     function show(text){row.appendChild(el('span','szt-pill',text));}
     function tap(label,fn){
       var b=el('button','szt-btn',label);b.type='button';b.disabled=!!c.done;
       b.onclick=function(){if(!c.done&&!S.paused&&c===S.current&&root.contains(b))fn();};
+      if(e.kind==='find'||e.kind==='tap'||e.kind==='remember'||e.kind==='pair'&&e.step===2)figure(b,label.replace(/^✓ /,''));
       row.appendChild(b);return b;
     }
     function schedule(fn,time){
@@ -49,7 +55,7 @@ export const exerciseRuntime = String.raw`
         e.target=e.reverse?e.list.slice().reverse():e.list.slice();
         schedule(function(){e.hidden=true;},(e.seconds||5)*1000);
       }
-      if(!e.hidden){show(e.list.join(' · '));return;}
+      if(!e.hidden){e.list.forEach(function(x){show(x);figure(row.lastChild,x);});return;}
       show((e.reverse?'De trás pra frente. ':'Na mesma ordem. ')+e.pick.join(' · '));
       e.pool.forEach(function(x){tap(x,function(){
         if(x!==e.target[e.pick.length]){e.pool=null;e.hidden=false;retry('Confira a sequência outra vez.');return;}
@@ -90,7 +96,7 @@ export const exerciseRuntime = String.raw`
     }else{
       var secret=e.secret||'Bola';
       if(!e.step){
-        show(secret);tap('Já dei a pista',function(){e.step=1;render();});
+        show(secret);figure(row.lastChild,secret);tap('Já dei a pista',function(){e.step=1;render();});
       }else if(e.step===1){
         root.textContent='';root.appendChild(row);show('Agora é a vez de '+(e.partner||'outra pessoa')+'.');
         tap('Já tá comigo',function(){e.step=2;render();});

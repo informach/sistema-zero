@@ -127,6 +127,17 @@ export const frameCss =
 .jt-art{display:block}.jt-art svg,.jt-art img{width:100%;height:100%;display:block}.jt-colour{display:inline-block;width:18px;height:18px;border:2px solid #142d53;border-radius:50%}
 .szt button{touch-action:manipulation;min-width:44px;min-height:44px;cursor:pointer}
 .szt button:focus-visible{outline:4px solid #ffbe22;outline-offset:2px;box-shadow:0 0 0 8px #142d53}
+.jt-extra .szt-stage:empty{display:none}
+.jt-extra .szt-q{border:3px solid #142d53;box-shadow:0 5px #142d5340;padding:14px 20px}
+.jt-extra .szt-host{width:clamp(62px,15cqw,115px);height:clamp(80px,18cqh,132px);border-radius:0}
+.jt-extra .szt-host>*{width:100%;height:100%;object-fit:contain}
+.jt-extra .jt-play{justify-content:safe center;padding:15px 0}
+.jt-extra .szm-row{align-items:center}
+.jt-extra .szm-row :is(.szt-btn,.szt-pill){white-space:normal;display:flex;align-items:center;flex-direction:column-reverse;justify-content:center;border-radius:18px;border:3px solid #142d53;box-shadow:0 5px #142d53;padding:10px clamp(9px,2cqw,24px);gap:5px;font-size:clamp(16px,2.3cqw,25px);line-height:1.15;overflow-wrap:anywhere}
+.jt-extra .szm-row .szt-btn:has(.jt-art){background:#fff;color:#142d53}
+.jt-extra .szm-row .jt-art{width:clamp(46px,11cqw,108px);height:clamp(46px,12cqh,108px)}
+.jt-extra .szm-row button:disabled{opacity:.65}
+.jt-extra input[type=range]{width:min(56cqw,350px);height:55px;accent-color:#5145e6}
 .szt .szt-over{z-index:10}.szt .szt-cap{z-index:9}
 .szt.calm *,.home.calm *{animation:none!important;transition:none!important}.jt-frozen *{animation-play-state:paused!important}
 @container(max-width:699px){.szt .szt-top{padding:12px 14px}.szt .szt-pill{padding:7px 12px}.jt-stars:has(i:nth-child(5)){display:none}}
