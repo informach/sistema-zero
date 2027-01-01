@@ -44,7 +44,6 @@ const EnvSchema = z
     ARQUIPELAGO_PUBLICOS: csv.pipe(z.array(z.enum(['kids', 'adulto']))),
     /** Ids de perfil (Kids) ou de conta liberados no modo `lista`. A equipe sempre entra. */
     ARQUIPELAGO_LISTA: csv,
-    ARQUIPELAGO_PATIO_PERFIS: csv,
 
     // ── Cliente do jogo ──────────────────────────────────────────────────────
     ARQUIPELAGO_CLIENTE_DIR: z.string().min(1).default(CLIENTE_PADRAO),

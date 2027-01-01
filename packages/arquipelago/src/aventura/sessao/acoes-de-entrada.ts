@@ -41,7 +41,7 @@ export function conectarAcoes({
     if (perfil.patio?.acao(chave)) return
     const acao = acaoLocal(chave, valor, {
       ilha: comandos.activeMap,
-      distritos: sites,
+      distritos: perfil.patio?.atlas?.locais ?? sites,
       animais: animal.length,
       pistas: lugares.length,
     })

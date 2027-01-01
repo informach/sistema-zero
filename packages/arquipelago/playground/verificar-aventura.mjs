@@ -27,6 +27,7 @@ assert.ok(
     'livre',
     'patio',
     'patio-mirante',
+    'patio-mapa',
     'repetir',
     'medir',
     'travessia',
@@ -113,6 +114,7 @@ const bandas = [
       'viagens',
       'patio',
       'patio-mirante',
+      'patio-mapa',
       'repetir',
       'medir',
       'destinos',
@@ -133,7 +135,7 @@ const bandas = [
           : ''),
     )
     await p.evaluate(
-      async ({ entrada, vis, semWorker }) => {
+      async ({ entrada, vis, semWorker, publico }) => {
         if (semWorker) window.Worker = undefined
         if (!vis)
           for (const k of [
@@ -183,8 +185,12 @@ const bandas = [
           window.dados = () => saves[faixa]?.salvamento?.aventura
           window.running = modulo.montarArquipelago(document.querySelector('#game'), {
             versaoContrato: modulo.versaoContrato,
-            publico: 'kids',
-            perfil: { id: `qa-${faixa}`, faixa, primeiroNome: 'Sol' },
+            publico,
+            perfil: {
+              id: `qa-${faixa}`,
+              faixa: publico === 'adulto' ? undefined : faixa,
+              primeiroNome: 'Sol',
+            },
             lerJornada: async () => ({ posicao: 1 }),
             lerQuarto: async () => ({}),
             lerAvatar: async () => ({
@@ -202,7 +208,7 @@ const bandas = [
           })
         }
       },
-      { entrada, vis, semWorker: !!process.env.SEM_WORKER },
+      { entrada, vis, semWorker: !!process.env.SEM_WORKER, publico: process.env.PUBLICO || 'kids' },
     )
     const click = async (k) =>
       p.evaluate((keys) => {
@@ -854,6 +860,9 @@ const bandas = [
             console.log('OK canoa', f, local)
           }
         } else if (modo === 'destinos') {
+          await seq('map mapTab:0')
+          assert.equal(await p.locator('.places button').count(), 16)
+          await seq('place:0')
           const tamanho = p.viewportSize()
           const alvos = async (seletor) => {
             const pequenos = await p.locator(seletor).evaluateAll((els) =>

@@ -28,8 +28,7 @@ test.skipIf(!url)(
         somenteLeitura: false,
         equipe: false,
       }
-      const perfis = new Set([jogador.id])
-      const servico = new ServicoPatio(new DrizzlePatio(db.db), perfis)
+      let servico = new ServicoPatio(new DrizzlePatio(db.db))
       const inicio = { id: randomUUID(), revisao: 0, operacao: { acao: 'descobrir' as const } }
       const resultados = await Promise.all([
         servico.executar(jogador, inicio),
@@ -54,9 +53,7 @@ test.skipIf(!url)(
           await fazer(acao)
           if (i === 3 && atual.historico.length === 1) {
             expect(atual.progresso.tentativa?.estado.memoria).toBe(true)
-            perfis.clear()
-            expect(await servico.executar(jogador)).toBeNull()
-            perfis.add(jogador.id)
+            servico = new ServicoPatio(new DrizzlePatio(db.db))
             expect((await servico.executar(jogador))!.registro).toEqual(atual)
             await fazer({ acao: 'desfazer' })
             expect(atual.progresso.tentativa?.estado.memoria).toBe(false)
@@ -81,7 +78,10 @@ test.skipIf(!url)(
       ).toBe(false)
       expect((await servico.executar(jogador, inicio))?.registro).toEqual(atual)
       const irmao = randomUUID()
-      perfis.add(irmao)
+      const adulto = { ...jogador, id: jogador.contaId, publico: 'adulto' as const, contaId: null }
+      expect((await servico.executar(adulto, inicio))?.registro.revisao).toBe(1)
+      expect((await servico.executar(adulto))?.registro.progresso.concluidos).toBe(0)
+      expect((await servico.executar(jogador))?.registro).toEqual(atual)
       expect((await servico.executar({ ...jogador, id: irmao }))!.registro).toEqual(primeiro())
       expect(
         (await servico.executar({ ...jogador, somenteLeitura: true }))!.registro.progresso

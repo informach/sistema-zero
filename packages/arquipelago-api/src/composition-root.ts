@@ -87,9 +87,7 @@ export function createApplication(env: Env): Application {
     new RepositorioDeSessoesDeTempo(connection.db),
     (jogador) => galeria.aparenciasPagas(jogador),
     direito,
-    env.APP_ENV === 'staging' && env.ARQUIPELAGO_PATIO_PERFIS.length
-      ? new ServicoPatio(new DrizzlePatio(connection.db), new Set(env.ARQUIPELAGO_PATIO_PERFIS))
-      : undefined,
+    env.APP_ENV === 'staging' ? new ServicoPatio(new DrizzlePatio(connection.db)) : undefined,
   )
   const leituras = new LeiturasDosMembros(membros)
   const cartas = new ServicoDasCartas(politica, leituras)
