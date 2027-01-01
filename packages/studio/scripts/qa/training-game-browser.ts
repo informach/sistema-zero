@@ -116,7 +116,7 @@ try {
     ['azul', 'B'],
   ]) {
     await page.getByRole('button', { name: `Item ${item}`, exact: true }).click()
-    await page.getByRole('button', { name: `Caixa ${box}`, exact: true }).click()
+    await page.getByRole('button', { name: `Cesto ${box}`, exact: true }).click()
   }
   await page.getByRole('button', { name: 'Conferir', exact: true }).click()
   await passed('Caixas por toque')

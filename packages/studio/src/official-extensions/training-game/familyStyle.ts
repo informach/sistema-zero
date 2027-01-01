@@ -9,8 +9,9 @@ export const cssGame = String.raw`
 @media(max-width:699px){.home .board{gap:3px;padding:4px}.home .board .tile{padding:0}.home .board .tile img{width:100%;max-height:44px}.home .board .tile{min-width:0}.home .compact .tile{flex-direction:row;font-size:15px}.home .compact .art{width:24px;max-height:32px}.home .little .tile{min-width:44px}.home .little .tile img{max-height:39px}.home .sheet.little{gap:4px}.home .body{grid-template-columns:minmax(0,1fr)}.home .stage{justify-content:safe center}.home .body:has(.steps){grid-template-rows:auto minmax(0,1fr)}.home .steps{grid-auto-rows:auto;gap:5px}.home .steps .tile{line-height:1.05}.home .steps .tile img{width:20px}.home .steps-tray img{height:34px}.home .steps-tray{padding:4px;width:100%}}
 @media(min-width:700px){.home .stage,.home .controls{max-height:100%}.home .body{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
 .rank{position:absolute;left:0;bottom:0;border-radius:50%;background:#142d53;color:white;padding:2px 5px}
-.top .pill{white-space:nowrap;flex:none}.top .dots{flex:0 1 auto;overflow:hidden}
-@media(max-width:430px){.top .dots:has(i:nth-child(9)),.top .pill+.pill+.dots{display:none}}
+.home .top{container-type:inline-size}.top .pill{white-space:nowrap;flex:none}
+@container(max-width:450px){.top .jt-stars:has(i:nth-child(5)),.top .pill+.pill .jt-stars{display:none}}
+@container(max-width:330px){.top .pill{padding-inline:5px}.top .jt-stars{display:none}}
 .home .question>.art{flex:none}
 .home .question>div{min-width:0}
 .home .body .steps-tray{width:100%}
