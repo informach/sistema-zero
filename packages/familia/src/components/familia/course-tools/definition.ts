@@ -8,6 +8,23 @@ export { questions }
 
 const data = (svg: string) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
 export const image = (id: string) => data((drawings as Record<string, string>)[id]!)
+// Só desenhos do acervo do jogo. Contornos e áreas claras mantêm os detalhes
+// mesmo quando a peça é exibida em miniatura dentro da caixa.
+export function paintedItem(id: string, orange: boolean) {
+  const svg = (drawings as Record<string, string>)[id]!
+  const main = orange ? '#ff8b24' : '#3389ff'
+  const pale = orange ? '#ffd3a1' : '#afdfff'
+  const dark = orange ? '#cd520b' : '#1652ae'
+  return data(
+    svg.replace(/(stroke|fill)="(white|#[a-f0-9]{3,6})"/gi, (attr, prop: string, hex: string) => {
+      if (/^#(142d53|000000|000)$/i.test(hex)) return attr
+      if (hex === 'white' || /^#f{3,6}$/i.test(hex)) return prop + '="' + pale + '"'
+      const channel = (i: number) => Number.parseInt(hex.slice(i, i + 2), 16)
+      const l = (channel(1) + channel(3) * 2 + channel(5)) / 4
+      return prop + '="' + (l < 95 ? dark : main) + '"'
+    }),
+  )
+}
 export const backdrop = (id: string) => (scenes as Record<string, string>)[id]!
 // O padrão pertence à silhueta do objeto, preservando contorno e traços internos.
 export function searchArt(id: string, index: number) {
@@ -76,6 +93,12 @@ export function definition(
     talk: image('fala'),
     help: image('amizade'),
     wait: image('relogio'),
+  }
+  if (game.game === 'regra' || game.game === 'secreta') {
+    for (const id of new Set([t.hero, t.goal, ...kit.rule.items, ...t.items])) {
+      images['blue:' + id] = paintedItem(id, false)
+      images['orange:' + id] = paintedItem(id, true)
+    }
   }
   const names: Record<string, string> = {},
     clues: Record<string, string[]> = {}

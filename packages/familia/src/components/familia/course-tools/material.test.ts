@@ -1,8 +1,17 @@
 import { expect, test } from 'bun:test'
 import { games, topicIds } from '@sistemazero/core/course-tools'
-import { searchArt } from './definition'
+import { paintedItem, searchArt } from './definition'
 import images from './drawings.json'
-import { ages, levelFor, lexicon, material, themes, titleFor, topicOf } from './material'
+import {
+  ages,
+  levelFor,
+  lexicon,
+  matchingThemes,
+  material,
+  themes,
+  titleFor,
+  topicOf,
+} from './material'
 import backgrounds from './scenes.json'
 
 test('Todos os interesses com arte, regra, histórias e escolhas que cabem na tela', () => {
@@ -64,5 +73,36 @@ test('Todos os interesses com arte, regra, histórias e escolhas que cabem na te
         }
       }
     }
+  }
+})
+
+test('Busca por apelidos, objetos e plurais nas fichas', () => {
+  for (const [key, names] of Object.entries({
+    gato: ['GATOS', 'cachorros'],
+    oceano: ['peixes', 'TUBARÕES'],
+    boneca: ['bonecas', 'casinha'],
+    espaco: ['foguetes', 'astronauta'],
+    bola: ['bola', 'gol'],
+    jogar: ['videogame', 'Minecraft', 'Roblox'],
+    criador: ['YouTube', 'vídeo'],
+    serie: ['novela'],
+    pipa: ['pipas'],
+    argila: ['massinha'],
+    cozinha: ['bolo'],
+    maquiagem: ['maquiagem'],
+  })) {
+    for (const name of names) expect(matchingThemes(name).map((t) => t.key)).toContain(key)
+  }
+  expect(matchingThemes('zzzimpossivel')).toHaveLength(0)
+  expect(matchingThemes('')).toHaveLength(85)
+  expect(themes.find((t) => t.key === 'bola')).toMatchObject({ who: 'Beto', host: 'beto' })
+})
+test('A cor está no desenho em todos os assuntos, inclusive nos traços sem preenchimento', () => {
+  for (const id of new Set(themes.flatMap((t) => [...t.items, t.hero, t.goal]))) {
+    const blue = decodeURIComponent(paintedItem(id, false)),
+      orange = decodeURIComponent(paintedItem(id, true))
+    expect(blue).not.toBe(orange)
+    expect(blue).toMatch(/#(3389ff|afdfff|1652ae)/)
+    expect(orange).toMatch(/#(ff8b24|ffd3a1|cd520b)/)
   }
 })

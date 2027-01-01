@@ -65,7 +65,10 @@ familyBoards.caminho=familyBoards.fechou=function(c,a,b){
  if(c.crash){cell.className+=' bump';if(!soft||c.edge)box(cell,'impact','TUM!');}
  }
  else if(n===c.end)art(cell,K.goal,108);
- else if(n===c.via)box(cell,'','⚑');
+ else if(n===c.via){
+ cell.setAttribute('role','img');cell.setAttribute('aria-label','Bandeira');
+ cell.innerHTML=svgBox(108,100,V.traco(V.E(43,89,32,7,'#ffc743')+V.R(26,10,7,79,3,'#fff')+V.P('M33 15Q49 5 65 14T97 12L97 55Q82 63 66 55T33 56Z','#ff584f')+V.C(29,9,6,'#ffd145')+V.estrela(64,34,14,'#fff'),4));
+ }
  else if(c.walls.indexOf(n)>=0){
  if(hazard)art(cell,hazard,94);
  else cell.innerHTML=svgBox(125,115,V.OBSTACULO[block]);
@@ -196,7 +199,12 @@ familyBoards.regra=familyBoards.secreta=function(c,a,b){
  var examples=rule===3?[K.rule.yes[0],K.rule.items.filter(function(k){return K.rule.yes.indexOf(k)<0;})[0]]:rule===2?[K.goal,K.hero]:[K.items[0],K.items[1]];
  S.bins={rule:rule,values:examples.map(function(key,i){return [{id:key,color:rule===0?i:0,big:rule===1?i:0}];})};
  }
- var piece=box(a,'panel');piece.style.background=color?'#ffb05d':'#74afff';art(piece,id,big?125:67);
+ function painted(parent,key,tint,size){
+ var img=art(parent,key,size);
+ var source=K.images[(tint?'orange:':'blue:')+key];
+ if(source)img.src=source;
+ }
+ var piece=box(a,'panel sorting'+(big?' large':''));painted(piece,id,color,big?125:67);
  if(secret&&c.last)box(a,'pill',c.last);
  var row=sheet(b,2);
  ;[0,1].forEach(function(i){
@@ -205,11 +213,11 @@ familyBoards.regra=familyBoards.secreta=function(c,a,b){
  c.last=K.names[id]+' foi pra caixa '+(i?'B':'A')+'.';
  S.bins.values[i].push({id:id,color:color,big:big});if(++c.cursor>=c.n)return done();again(c);
  },'soft');
- entry.className+=' bin';if(!secret&&!rule)entry.style.background=i?'#ffe1c4':'#d9edff';
+ entry.className+=' bin';var title=entry.textContent;entry.textContent='';box(entry,'bin-label',title,'span');
  familyBox(entry);var samples=box(entry,'samples');
- S.bins.values[i].slice(-3).forEach(function(sample){var token=box(samples,'token');token.style.background=sample.color?'#ffb05d':'#74afff';art(token,sample.id,sample.big?46:28);});
+ S.bins.values[i].slice(-3).forEach(function(sample){var token=box(samples,'token');painted(token,sample.id,sample.color,sample.big?46:28);});
  entry.disabled=secret&&L>=7&&!c.spoken;
- if(L===1&&c.index===0&&i===value)art(entry,id,42);
+ if(L===1&&c.index===0&&i===value)painted(entry,id,color,42);
  });
 };
 familyBoards.agora=function(c,a,b){
