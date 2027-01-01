@@ -23,7 +23,6 @@ import { Calculadora } from './calculadora'
 import { type App, atalhos, catalogo, nivel, nome } from './catalogo'
 import { iguais, vazio } from './conciliar'
 import { Desenho } from './desenho'
-import { DigitacaoPessoal } from './digitacao/programa'
 import { Slides, Texto } from './editores'
 import { Matematica } from './matematica'
 import {
@@ -38,6 +37,9 @@ import {
 import { Planilha } from './planilha'
 import { sincronizador } from './sincronizar'
 
+const DigitacaoPessoal = lazy(async () => ({
+  default: (await import('./digitacao/programa')).DigitacaoPessoal,
+}))
 const SuitePessoal = lazy(() => import('../suite/pessoal'))
 export function MesaPessoal({
   config: c,
@@ -177,15 +179,23 @@ export function MesaPessoal({
     if (app === 'Oficina de Ideias') return <Oficina key={app} {...tela} />
     if (app === 'Digitação')
       return (
-        <DigitacaoPessoal
+        <Suspense
           key={app}
-          faixa={faixa}
-          n={n}
-          perfil={perfil}
-          chave={chave}
-          ativo={emUso && !menu}
-          janela={{ programa, ...janela }}
-        />
+          fallback={
+            <Programa programa={programa} {...janela}>
+              <span role="status">Abrindo Digitação…</span>
+            </Programa>
+          }
+        >
+          <DigitacaoPessoal
+            faixa={faixa}
+            n={n}
+            perfil={perfil}
+            chave={chave}
+            ativo={emUso && !menu}
+            janela={{ programa, ...janela }}
+          />
+        </Suspense>
       )
     const id = ativos[app] ?? ''
     const arquivo = arquivos.find((x) => x.id === id) ?? rascunhos.current.get(id)
