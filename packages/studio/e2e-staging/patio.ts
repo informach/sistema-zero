@@ -4,9 +4,11 @@ import {bff,codigoDeAcesso,entrarNaBorda,entrarNoKids,lerContas,novaPessoa,regis
 const contas=lerContas()
 if(!contas.kids.includes('staging') || !contas.gateway.includes('staging')) throw Error('Este ensaio exige staging')
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
-let ok=0
+let ok=0, restrito=false, erros=0
 try{
-for(const [conta,perfil,quem] of [[contas.admin,contas.adminPerfil,'qa-a'],[contas.familia,contas.criancas[0],'qa-b']] as const){
+const perfis=[[contas.admin,contas.adminPerfil,'qa-a'],[contas.familia,contas.criancas[0],'qa-b'],[contas.familia,contas.criancas[1],'qa-c']]
+if(contas.staff)perfis.push([contas.staff,contas.staff.perfil,'qa-d'])
+for(const [conta,perfil,quem] of perfis){
  if(!conta.email.endsWith('@teste.invalid')) throw Error('Somente QA')
  const pessoa=await novaPessoa(browser,quem)
  const {page}=pessoa
@@ -30,6 +32,16 @@ for(const [conta,perfil,quem] of [[contas.admin,contas.adminPerfil,'qa-a'],[cont
     const liberado=acesso.status===200&&acesso.dados?.liberado===true
     const leitura=acesso.dados?.somenteLeitura===true
     registrar('acesso-patio',{quem,ciclo,liberado,leitura,http:r.status,valido,versao:/^[0-9]{14}$/.test(versao)?versao:'invalida'})
+    if(quem==='qa-b' && !liberado && acesso.status===200 && r.status===403 && !valido){
+      restrito=true
+      registrar('restricao-confirmada',{quem})
+      break
+    }
+    if(quem==='qa-c'||quem==='qa-d'){
+      if(valido)throw Error('perfil não estava na lista')
+      registrar('candidato',{quem,liberado,leitura})
+      break
+    }
     if(!valido||!liberado||leitura)throw Error('perfil')
     etapa='montagem'
     await page.locator('#patio').waitFor({state:'attached',timeout:120000})
@@ -41,9 +53,9 @@ for(const [conta,perfil,quem] of [[contas.admin,contas.adminPerfil,'qa-a'],[cont
     if(!gl||!igual||!recurso)throw Error('montagem')
     anterior=JSON.stringify(r.dados)
   }
-  ok++
- }catch{registrar('pendencia',{quem,etapa})}finally{await pessoa.contexto.close()}
+  if(anterior)ok++
+ }catch{erros++;registrar('pendencia',{quem,etapa})}finally{await pessoa.contexto.close()}
 }
 }finally{await browser.close()}
 registrar('perfis-confirmados',{ok})
-if(ok<2)process.exitCode=1
+if(ok<1||(!restrito&&ok!==2)||erros)process.exitCode=1

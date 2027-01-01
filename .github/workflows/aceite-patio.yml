@@ -12,7 +12,7 @@ jobs:
       - name: Aguardar a publicação do cliente
         run: |
           for i in {1..5}; do
-            if curl -fsS --max-time 10 'https://community-kids-staging.up.railway.app/api/arquipelago/cliente/manifesto.json' | grep -q 'entrada-qp21whyt.js'; then exit 0; fi
+            if curl -fsS --max-time 10 'https://community-kids-staging.up.railway.app/api/arquipelago/cliente/manifesto.json' | grep -q 'entrada-[a-z0-9]*.js'; then exit 0; fi
             sleep 20
           done
           exit 1
@@ -29,7 +29,11 @@ jobs:
       - name: Contas mascaradas de staging
         env:
           SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
-        run: node scripts/qa/aceite-staging-contas.mjs "$RUNNER_TEMP/contas-staging.json"
+          SZ_STAGE_TEST_STAFF: ${{ secrets.SZ_STAGE_TEST_STAFF }}
+        run: |
+          args=()
+          if [ -n "$SZ_STAGE_TEST_STAFF" ]; then args+=(--multiplayer); fi
+          node scripts/qa/aceite-staging-contas.mjs "${args[@]}" "$RUNNER_TEMP/contas-staging.json"
       - name: Validar sessão, controle e reabertura
         working-directory: packages/studio
         env:
