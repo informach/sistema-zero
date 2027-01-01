@@ -216,13 +216,16 @@ export const seeds = [
     variables: ['frase', 'sinal', 'link', 'parar'],
     body: emailLayout({
       preheader: 'Você pediu este lembrete no seu plano.',
-      title: 'A frase de hoje',
+      title: 'Plano Telas Aliadas',
       content: [
-        p('Você pediu este lembrete no seu plano.'),
-        p('<strong>{{frase}}</strong>'),
+        p('A frase de hoje'),
+        `<p style="margin:0 0 20px;padding:16px;border-radius:12px;background:#fff1cc;color:#09264d;font:700 19px/26px ${FONT};overflow-wrap:anywhere;">{{frase}}</p>`,
         p('<strong>Repare se</strong> {{sinal}}'),
-        ctaButton('Abrir o plano de hoje', '{{link}}'),
-        p('<a href="{{parar}}">Parar de receber</a>'),
+        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0"><tr><td align="center" bgcolor="#005fcf" style="border-radius:12px"><a href="{{link}}" style="display:block;padding:14px 10px;color:#ffffff;text-decoration:none;font:700 16px/22px ${FONT};">Abrir o plano de hoje →</a></td></tr></table>`,
+        divider,
+        p(
+          'Você pediu este lembrete no seu plano. <a class="lnk" style="color:#005fcf" href="{{parar}}">Parar de receber</a>',
+        ),
       ].join('\n'),
       footerNote: 'Pra mudar a hora, abra A semana no seu plano.',
     }),
