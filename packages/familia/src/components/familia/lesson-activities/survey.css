@@ -6,7 +6,7 @@
   justify-self: center;
   border-radius: 18px;
   overflow: hidden;
-  background: #dcebff url("/plano/sala.svg") center / cover;
+  background: #dcebff center / cover;
 }
 .fa-together img {
   position: absolute;

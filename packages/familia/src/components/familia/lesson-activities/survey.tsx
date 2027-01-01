@@ -160,7 +160,11 @@ function Questions({
   )
   return (
     <div className="fa-survey fa-stack">
-      <div className="fa-together" aria-hidden="true">
+      <div
+        className="fa-together"
+        aria-hidden="true"
+        style={{ backgroundImage: "url('/plano/sala.svg')" }}
+      >
         <img alt="" src="/plano/dede.svg" />
         <img alt="" src="/plano/julio.svg" />
         <span>
