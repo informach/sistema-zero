@@ -96,7 +96,7 @@ const sha256 = (bytes: string | Buffer) => createHash('sha256').update(bytes).di
 const policyFile = (sha: string) =>
   readFileSync(`packages/members/src/infrastructure/config/studio-authoring-catalogs/${sha}.json`)
 
-test('Pygame Zero uses the qualified staging SDK and production stays pinned to the previous image', () => {
+test('Pygame Zero uses the same qualified SDK with distinct staging and production catalogs', () => {
   const releases = JSON.parse(
     readFileSync('scripts/release/objectives-python-releases.json', 'utf8'),
   )
@@ -107,24 +107,24 @@ test('Pygame Zero uses the qualified staging SDK and production stays pinned to 
   )
   const worker = JSON.parse(readFileSync('packages/studio-runtime/wrangler.jsonc', 'utf8'))
   expect(releases.production).toEqual({
-    releaseId: '2026-12-28-multiplayer-raylib-1',
+    releaseId: '2026-12-31-multiplayer-pgzero-prod-1',
     schoolOrigin: 'https://escola-production-05542496.up.railway.app',
     multiplayer: true,
     multiplayerPgzero: true,
     multiplayerPygame: true,
     multiplayerRaylib2d: true,
     multiplayerRaylib3d: true,
-    beforePolicySha256: '1d2224e29fd44e80811c276ba597807017b43b3541d8763a74808719e839c38d',
+    beforePolicySha256: 'ca6e75f0bacc3575370bf3d6481b8170a44b396afe39ef159f05a855f129f989',
   })
   expect(production.environment).toBe('production')
   expect(production.beforePolicySha256).toBe(releases.production.beforePolicySha256)
-  expect(production.qualificationRun).toBe('52366301479')
-  expect(production.qualifiedSource).toBe('85b10e150b80401de9fcf0d11c1266f75ad3c54f')
-  expect(staging.qualificationRun).toBe('53039523687')
-  expect(staging.qualifiedSource).toBe('5db653acf6c39f64a546ef0c32bae6ac9467d135')
+  expect(production.qualificationRun).toBe('53063066684')
+  expect(production.qualifiedSource).toBe('190db4d42666715b48bce0b7adf79d8c3b5d0da0')
+  expect(staging.qualificationRun).toBe('53063066684')
+  expect(staging.qualifiedSource).toBe('190db4d42666715b48bce0b7adf79d8c3b5d0da0')
   expect(production.distributionSha256).toMatch(/^[0-9a-f]{64}$/)
   expect(production.distributionSha256).toBe(
-    'a2885bf484bf86e03b22d97f4d3d71198904ec152d98cc48c7b4245ccf236a08',
+    'dec5ba6b87e1119fececad668f943d63f8697dfe2f23a625fca7358bc8788993',
   )
   expect(staging.distributionSha256).toBe(
     'dec5ba6b87e1119fececad668f943d63f8697dfe2f23a625fca7358bc8788993',

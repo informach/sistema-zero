@@ -113,7 +113,7 @@
     "PUBLICATION_CLEANUP_ADULT_URL": "https://comunidade.sistemazero.com.br/api/internal/studio-publication-cleanup",
     "PUBLICATION_CLEANUP_URL": "https://kids.sistemazero.com.br/api/internal/studio-publication-cleanup",
     "STUDIO_CHECK_WARMING_ENABLED": "1",
-    "STUDIO_PYTHON_DISTRIBUTIONS_SHA256": "95a19925a907bf716f71d685fe61488d23a7199a8c7e56d197517453f8e82f43",
+    "STUDIO_PYTHON_DISTRIBUTIONS_SHA256": "9c00cf1fd9336777394b90c94b731231be70913e5fdb890ad87d50639e3e44e7",
     "STUDIO_PYTHON_PREVIEW_ORIGIN": "https://sistemazero-studio-runtime.helena-bcc.workers.dev"
   },
   "env": {
