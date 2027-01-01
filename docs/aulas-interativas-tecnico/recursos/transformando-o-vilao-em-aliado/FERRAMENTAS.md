@@ -42,9 +42,8 @@ A pessoa compra o curso. **As ferramentas são um bônus de quem faz o curso** (
 
 | Ferramenta | Abre quando a pessoa conclui a |
 |---|---|
-| Ideia pra agora | aula 1 |
+| O que eu digo agora? | aula 3 |
 | Criar um jogo | aula 5 |
-| O que isso exercita? | aula 9 |
 | Plano Telas Aliadas | aula 10 |
 
 - **Uma condição só:** concluir a aula escolhida no admin. As aulas deste curso abrem uma de cada vez, então quem concluiu a aula 5 passou pelas quatro anteriores.
@@ -87,7 +86,7 @@ Toda atividade treina o que o vídeo acabou de ensinar, num caso que não está 
 - **Uso da tela:** Todos
 - **A tela permite:** Partir de um assunto que ele já procura sozinho.
 - **O filho exercita:** Depende do assunto e do uso. O mapa já mostra o primeiro exemplo.
-- **Onde isso ajuda:** As outras atividades e as quatro ferramentas usam o mapa.
+- **Onde isso ajuda:** As outras atividades e as três ferramentas usam o mapa.
 - **O caso:** Em três passos: quem é o filho, do que ele gosta e o que ele faz com isso na tela.
 - **Onde:** Aula 1, na última parte, depois do vídeo. Conta pra concluir a aula.
 - **Deixa no vídeo:** “Agora, abre o mapa e marca os assuntos que interessam ao seu filho e o que ele costuma fazer nas telas.”
@@ -98,7 +97,7 @@ Toda atividade treina o que o vídeo acabou de ensinar, num caso que não está 
   2. Escolha até três assuntos. “Ainda não sei dizer” também serve.
   3. Marque o que ele faz com cada assunto e veja o que a tela permite.
 - **O que fica guardado:** O nome, a idade, os assuntos e os usos.
-- **Pra onde vai:** Aulas 4 a 10 e as quatro ferramentas.
+- **Pra onde vai:** Aulas 4 a 10 e as três ferramentas.
 
 ### Aula 2. O que entrou em ação?
 
@@ -177,7 +176,7 @@ Toda atividade treina o que o vídeo acabou de ensinar, num caso que não está 
   3. Diga que tipo de jogo seu filho mais escolhe e veja as três coisas pra olhar nele.
   4. Leve uma frase pra próxima partida.
 - **O que fica guardado:** O tipo de jogo preferido.
-- **Pra onde vai:** “O que isso exercita?” e “Criar um jogo”.
+- **Pra onde vai:** “Criar um jogo”.
 
 ### Aula 6. Quem tá do outro lado?
 
@@ -256,7 +255,7 @@ Toda atividade treina o que o vídeo acabou de ensinar, num caso que não está 
   3. Conserte e veja as habilidades que você acabou de usar.
   4. Passe o aparelho pro seu filho. Ele joga, muda uma tela e devolve pra você jogar.
 - **O que fica guardado:** Nada. O jogo fica aberto pra jogar de novo.
-- **Pra onde vai:** “O que isso exercita?”, que usa os quatro sinais.
+- **Pra onde vai:** Nada. Os quatro sinais ajudam a escolher o que deixar pronto no plano..
 
 ### Aula 10. Antes de ir
 
@@ -277,34 +276,33 @@ Toda atividade treina o que o vídeo acabou de ensinar, num caso que não está 
 - **O que fica guardado:** As respostas do começo e do fim.
 - **Pra onde vai:** O Plano Telas Aliadas, na página do curso.
 
-## As quatro ferramentas para usar com o filho
+## As três ferramentas para usar com o filho
 
 Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prática do curso de finanças. **Não entram em nenhuma aula.** Depois de liberada, a pessoa abre em qualquer dia, com o filho do lado. Quem comprou só o curso libera todas. “Aconteceu algo estranho” fica ao lado das aulas: é o texto de segurança que o curso já tem, não uma ferramenta.
 
 | Quando | Ferramenta |
 |---|---|
-| Ele tá assistindo, jogando ou criando, e você tem um minutinho. | Ideia pra agora |
+| Aconteceu alguma coisa na tela, e você não sabe o que falar: ele travou, ficou bravo, pediu “faz pra mim”. | O que eu digo agora? |
 | Vocês têm cinco minutos, e ele topa um desafio. | Criar um jogo |
-| Ele adora um jogo que você não conhece, ou apareceu um novo. | O que isso exercita? |
 | Uma vez por semana, pra marcar os dias. E no dia, na hora em que ele pega a tela: é abrir e ler a frase. | Plano Telas Aliadas |
 | Um desconhecido pediu foto, contato, dinheiro ou segredo | Aconteceu algo estranho |
 | Tenho uma dúvida que o curso não respondeu | Travou em algum ponto? |
 
-### Ideia pra agora
+### O que eu digo agora?
 
-- **Pra quê:** Transformar o que ele tá fazendo na tela em exercício pra cabeça.
-- **A tela permite:** Usar o vídeo, o jogo ou o desenho que já tá aberto.
-- **O filho exercita:** A pessoa escolhe entre as habilidades que o assunto dele permite.
-- **Onde isso ajuda:** Cada ideia diz onde a habilidade é usada.
-- **Onde:** Página do curso, acima das aulas. Abre quando a pessoa conclui a aula 1.
-- **Quando:** Ele tá assistindo, jogando ou criando, e você tem um minutinho.
-- **Quando não usar:** Quando ele pediu silêncio ou tá no melhor da história. Espere a pausa.
+- **Pra quê:** Ajudar seu filho na hora, sem dar a resposta pronta.
+- **A tela permite:** Depende da situação: voltar o vídeo, repetir a fase, reler a mensagem, trocar a busca ou desfazer.
+- **O filho exercita:** Sai da situação. Travou no jogo, é flexibilidade. Quer copiar tudo, é interpretação.
+- **Onde isso ajuda:** Cada situação diz onde isso ajuda, na escola e em casa.
+- **Onde:** Página do curso, acima das aulas. Abre quando a pessoa conclui a aula 3, que ensina os três jeitos de ajudar.
+- **Quando:** Aconteceu alguma coisa na tela, e você não sabe o que falar: ele travou, ficou bravo, pediu “faz pra mim”.
+- **Quando não usar:** Pra ler a frase na frente dele, olhando pro celular. Leia antes e fale do seu jeito.
 - **Como:**
-  1. Toque no que ele tá fazendo.
-  2. Escolha o que você quer que ele exercite.
-  3. Use a frase do seu jeito. Se não combinar, peça outra.
-- **O que fica guardado:** A ideia que você marcou “Vou tentar”.
-- **Do que é feita:** As 425 ideias por assunto e uso, que o curso já tem.
+  1. Toque no que ele tá fazendo e no que aconteceu.
+  2. Diga se dá pra sentar ou se é só um minutinho.
+  3. Leia a frase e fale do seu jeito. Embaixo tem o que fazer depois e o que dizer se não funcionar.
+- **O que fica guardado:** Nada. É só abrir de novo quando precisar.
+- **Do que é feita:** As 26 situações, escritas em três idades. Elas saem do que as aulas 4 a 9 ensinam.
 
 ### Criar um jogo
 
@@ -321,22 +319,6 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
   3. Diga como ele resolveu. Depois deixe que ele mude o jogo.
 - **O que fica guardado:** Os jogos que você criou.
 - **Do que é feita:** O motor do Jogo de Treino, com cinco peças novas.
-
-### O que isso exercita?
-
-- **Pra quê:** Descobrir o que um jogo, vídeo ou aplicativo ajuda seu filho a desenvolver.
-- **A tela permite:** Decidir, ver na hora, tentar de outro jeito e receber pista. A ferramenta confere um por um.
-- **O filho exercita:** Sai do que ele mais faz ali: construir, escolher caminhos, procurar, contar.
-- **Onde isso ajuda:** O resultado diz onde a habilidade aparece na escola.
-- **Onde:** Página do curso, acima das aulas. Abre quando a pessoa conclui a aula 9. As perguntas são os quatro sinais da aula 9, mais “Dá pra tentar de outro jeito?”, da aula 5.
-- **Quando:** Ele adora um jogo que você não conhece, ou apareceu um novo.
-- **Quando não usar:** No meio da partida. Primeiro olhe uma rodada.
-- **Como:**
-  1. Diga o que é e o que ele mais faz ali.
-  2. Olhe uma rodada e responda cinco perguntas.
-  3. Veja o que aquilo exercita e onde você entra. No fim, confira três cuidados de segurança.
-- **O que fica guardado:** O que aquele jogo exercita, pra consultar depois.
-- **Do que é feita:** Os quatro sinais da aula 9, o “tentar de outro jeito” da aula 5 e os cuidados de segurança, que o curso já tem.
 
 ### Plano Telas Aliadas
 
@@ -371,18 +353,17 @@ Cada ferramenta diz do que precisa, e cada atividade diz o que recolhe. O verifi
 
 | Informação | Quem recolhe neste curso | Quem usa |
 |---|---|---|
-| **Nome do filho, menino ou menina.** O texto fala do Theo ou da Lara, com “ele” ou “ela”. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, Criar um jogo, O que isso exercita?, Plano Telas Aliadas |
-| **Idade do filho.** O desafio e a frase saem do tamanho certo. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, Criar um jogo, O que isso exercita?, Plano Telas Aliadas |
-| **Assuntos que ele adora.** A ideia, o jogo e o plano usam os interesses dele. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, Criar um jogo, Plano Telas Aliadas |
+| **Nome do filho, menino ou menina.** O texto fala do Theo ou da Lara, com “ele” ou “ela”. | Aula 1, Mapa de interesses do meu filho | O que eu digo agora?, Criar um jogo, Plano Telas Aliadas |
+| **Idade do filho.** O desafio e a frase saem do tamanho certo. | Aula 1, Mapa de interesses do meu filho | O que eu digo agora?, Criar um jogo, Plano Telas Aliadas |
+| **Assuntos que ele adora.** A ideia, o jogo e o plano usam os interesses dele. | Aula 1, Mapa de interesses do meu filho | O que eu digo agora?, Criar um jogo, Plano Telas Aliadas |
 | **O que vale a pena ele exercitar.** O que a pessoa marcou aparece primeiro. | Aula 2, O que entrou em ação? | Criar um jogo, Plano Telas Aliadas |
 | **Como costuma ser um dia comum.** O plano já marca cada dia do jeito que costuma ser. A pessoa troca com um toque. | Aula 3, Três jeitos de ajudar | Plano Telas Aliadas |
 
-- **Ideia pra agora** tem tudo a partir da aula 1 e abre na aula 1.
+- **O que eu digo agora?** tem tudo a partir da aula 1 e abre na aula 3.
 - **Criar um jogo** tem tudo a partir da aula 2 e abre na aula 5.
-- **O que isso exercita?** tem tudo a partir da aula 1 e abre na aula 9.
 - **Plano Telas Aliadas** tem tudo a partir da aula 3 e abre na aula 10.
 
-As quatro trazem a frase “Feita para cursos de quem tem filho”. Quem monta outro curso lê essa frase e decide se a ferramenta combina com ele.
+As três trazem a frase “Feita para cursos de quem tem filho”. Quem monta outro curso lê essa frase e decide se a ferramenta combina com ele.
 
 ### Quando falta uma informação
 
@@ -404,10 +385,9 @@ As quatro trazem a frase “Feita para cursos de quem tem filho”. Quem monta o
 | O que já existe | Onde entra | O que falta fazer |
 |---|---|---|
 | Jogo de Treino, do Estúdio | “Criar um jogo”, na página do curso | Rodar o motor dentro da ferramenta. Dos 18 jogos, seis já rodam, dois pedem um ajuste e dez pedem cinco peças novas: mostrar e esconder, procurar na cena, tocar na hora certa, ajustar e tentar de novo, e dois no mesmo aparelho. |
-| As 425 ideias por assunto | As frases do fim de cada atividade, “Ideia pra agora” e o plano | Levar o mapa, o nome e a idade pra todas as atividades. O texto tá pronto em três idades: cada ideia diz o que a tela permite, tem uma frase curta pro dia corrido e sai com “ele” ou com “ela”. |
+| As 425 ideias por assunto | As frases do fim de cada atividade e o plano | Levar o mapa, o nome e a idade pra todas as atividades. O texto tá pronto em três idades: cada ideia diz o que a tela permite, tem uma frase curta pro dia corrido e sai com “ele” ou com “ela”. |
 | Plano Telas Aliadas | A ferramenta de mesmo nome, na página do curso | Montar a semana pelos dias que a pessoa marca, revezar os interesses e os cinco usos, e abrir direto no dia de hoje. Guardar a frase que a pessoa mudou, ajustar com o “como foi” e lembrar por e-mail. Os textos já estão escritos em três idades. As partes do plano que hoje aparecem em cada aula saem. |
-| Os quatro sinais e os cuidados | “O que isso exercita?” | Juntar tudo num resultado só: o que desenvolve, onde a pessoa entra e, no fim, a segurança. |
-| O lugar da prática no curso de finanças | As quatro ferramentas na página do curso | Usar o mesmo espaço, entre o cabeçalho e as aulas. |
+| O lugar da prática no curso de finanças | As três ferramentas na página do curso | Usar o mesmo espaço, entre o cabeçalho e as aulas. |
 | A tela do curso e o editor de aula, no admin | O cadastro das ferramentas | Uma aba “Ferramentas” no curso, com ligar, ordem, título, a aula que libera e o verificador. Na atividade, o campo “O que esta atividade recolhe”. As telas estão na página 9. |
 | Filhos de “Minha família” | O primeiro passo do mapa | Trazer o nome e a idade de quem já tá cadastrado e perguntar só se é menino ou menina. Quem comprou só o curso preenche os três. |
 | Falar em vez de escrever | O começo, o fim e o plano | Usar nas telas da plataforma. O microfone não funciona dentro do bloco de aula. |
@@ -476,7 +456,7 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 - **Como a semana sai pronta:** cada dia recebe um uso, um interesse e uma frase. O primeiro dia usa o que o filho mais faz na tela, marcado no mapa da aula 1. Os outros passam pelos cinco usos sem repetir antes da hora, e os interesses se revezam. Entre as ideias que cabem, vem primeiro a que treina o que a pessoa marcou na aula 2. A lista `@treina` liga a habilidade da ideia à habilidade da aula 2.
 - **Nada se repete** antes de acabar: o plano guarda as frases usadas e mostra as novas primeiro. Cada interesse tem dez ideias por idade. Quando as de um interesse acabam, ele usa “Outra frase” e convida a acrescentar outro assunto.
 - **Tudo se troca com um toque:** o tipo do dia, o uso, o interesse e a frase. Trocar um não apaga os outros dias. “Mudar do meu jeito” abre a frase inteira num campo, com a hora de contar. A frase mudada fica guardada e não é trocada sozinha.
-- **Dia sem poder parar:** primeiro as atividades que a pessoa já olhou em “O que isso exercita?” ou criou em “Criar um jogo”. Depois, a sugestão da idade. Se ela responde “Ainda não” em “Ele já faz sem ajuda?”, o plano sugere fazer a primeira vez num dia com tempo e escolhe outra para este.
+- **Dia sem poder parar:** primeiro o que a pessoa já usou num dia assim ou criou em “Criar um jogo”. Depois, a sugestão da idade. Se ela responde “Ainda não” em “Ele já faz sem ajuda?”, o plano sugere fazer a primeira vez num dia com tempo e escolhe outra para este.
 - **“Como foi?” ajusta a semana seguinte.** Deu certo: continua o uso e troca o interesse. Ele não quis: a pessoa escolhe o que muda, a hora, o uso ou o interesse, e o resto fica. Não deu tempo: a frase vai para outro dia. Dia sem resposta não conta como falha e não gera cobrança.
 - **Sem mapa**, o plano pergunta idade e interesse na própria tela e usa as frases que servem para qualquer coisa enquanto a pessoa não escolhe.
 - A partir dos 12 anos, no dia corrido, o botão principal é “Copiar a mensagem”. No celular, ele vira “Mandar a mensagem” e abre os aplicativos de conversa do aparelho. Antes dos 12, é “Ouvir”.
@@ -487,7 +467,7 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 
 **Funcionar bem nos três é requisito permanente da Família, de toda ferramenta e de toda atividade (decisão de 01/01/2027).** Vale pra tela nova, pra ajuste e pra pedido feito ao Codex. A maioria das pessoas vai fazer tudo pelo celular, então cada tela começa por ele.
 
-- **O alto da tela é baixo e igual nas quatro ferramentas:** uma linha para voltar ao curso, o nome, o filho e o “Pra quê”. Sem outra frase de apresentação. A primeira pergunta ou a frase do dia aparece sem rolar num celular de 360 × 640.
+- **O alto da tela é baixo e igual nas três ferramentas:** uma linha para voltar ao curso, o nome, o filho e o “Pra quê”. Sem outra frase de apresentação. A primeira pergunta ou a frase do dia aparece sem rolar num celular de 360 × 640.
 - **No plano, a tela de hoje começa pela frase.** Logo embaixo vêm trocar o dia e contar como foi. “Como fazer” fica fechado, já diz a parte da pessoa e abre com um toque.
 - **No tablet em pé**, a Família usa a barra de cima e as abas de baixo do celular, com o meio largo: dois dias ou dois cartões por linha. **De 1024 px em diante**, o menu do lado aparece e o meio estreita, então a tela se arruma pelo espaço dela, e não pelo da janela.
 - Nada passa da largura da tela, a partir de 320 px. Botão e opção têm 44 px ou mais. Campo de texto tem letra de 16 px ou mais. Nenhuma palavra quebra no meio, e nada depende de passar o mouse.
@@ -520,7 +500,7 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 
 ## Para quem atende
 
-- “Não sei por onde começar”: aula 1, até o mapa. Depois de concluir a aula, “Ideia pra agora”.
+- “Não sei por onde começar”: aula 1, até o mapa. Depois da aula 3, “O que eu digo agora?”.
 - “Tenho dois filhos”: toque no nome do filho, no alto da atividade, e em “Acrescentar outro filho”. Cada um tem o próprio mapa e o próprio plano.
 - “A ferramenta tá com cadeado”: ela abre quando a pessoa conclui a aula escrita no cartão. Confira se ela tocou em “Concluir aula”.
 - “Ele não quis”: “Plano Telas Aliadas”, na página do curso, botão “Ele não quis”. A pessoa escolhe o que muda na próxima: a hora, o uso da tela ou o interesse.

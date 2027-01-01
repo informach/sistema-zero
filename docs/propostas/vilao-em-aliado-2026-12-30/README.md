@@ -36,12 +36,13 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
   escolhe o que diria, e a criança reage. As das aulas 4, 5, 6, 8 e 9 foram refeitas. No fim, sai uma frase pra casa na idade do filho, e a atividade seguinte pergunta como foi (`gen/t1-comeco.mjs`,
   `gen/t2-aulas-4-7.mjs`, `gen/t3-aulas-8-9.mjs` e `gen/arte-atividades.mjs`). Nenhuma fala mudou. A da aula 10 é “Antes de ir”: as perguntas do começo do curso, com as duas respostas
   lado a lado.
-- **Quatro ferramentas**, só na página do curso, acima das aulas: Ideia pra agora, O que isso exercita?, Criar um jogo e Plano Telas Aliadas. Nenhuma entra dentro de uma aula (decisão de
+- **Três ferramentas**, só na página do curso, acima das aulas: O que eu digo agora?, Criar um jogo e Plano Telas Aliadas. Nenhuma entra dentro de uma aula (decisão de
   31/12/2026). No plano, a semana já vem pronta (decisão de 01/01/2027): a pessoa marca os dias e diz como
   vai estar em cada um. O plano reveza os interesses e os cinco usos da tela, põe primeiro o que treina as habilidades marcadas e dá a frase de cada dia, no
   tamanho da idade (`interesses.txt`, `pistas.txt`, `idades.txt` e `plano-geral.txt`).
-- **A ferramenta é bônus de quem faz o curso** (decisão de 31/12/2026). Cada uma abre quando a pessoa conclui uma aula, escolhida no admin em “Libera ao concluir”: Ideia pra agora na 1,
-  Criar um jogo na 5, O que isso exercita? na 9 e Plano Telas Aliadas na 10. Antes disso, ela aparece com cadeado e o nome da aula que libera. Na hora em que abre, a comemoração de fim de
+- **A ferramenta é bônus de quem faz o curso** (decisão de 31/12/2026). Cada uma abre quando a pessoa conclui uma aula, escolhida no admin em “Libera ao concluir”: O que eu digo agora? na 3,
+  Criar um jogo na 5 e Plano Telas Aliadas na 10. Em 01/01/2027 a Helena tirou “O que isso exercita?” e trocou “Ideia pra agora” por “O que eu digo agora?”,
+  com 26 situações (`situacoes.txt`, página de leitura em `gen/situacoes.mjs`). As telas dela entram no canvas depois das frases aprovadas. Antes disso, ela aparece com cadeado e o nome da aula que libera. Na hora em que abre, a comemoração de fim de
   aula mostra “Você liberou uma ferramenta”. Depois de aberta, não fecha mais. O mapa da aula 1 e a pergunta “onde ele mais precisa” da aula 2 contam para concluir a aula. O recado ao
   Codex é [`RECADO-CODEX-liberar-ferramentas.md`](RECADO-CODEX-liberar-ferramentas.md).
 - **Criar um jogo**, refeito em 31/12/2026: a pessoa responde três perguntas (o assunto, o que vale a pena exercitar e como ele tá hoje) e o jogo sai pronto. Ele muda com

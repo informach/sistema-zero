@@ -1,0 +1,244 @@
+# As 26 situações da ferramenta “O que eu digo agora?”.
+# Cada situação começa com “## id|uso|o que aconteceu”.
+# 7, 8 e 12 são as idades (até 7, de 8 a 11, 12 ou mais): frase de quando dá pra sentar|frase de um minutinho.
+# depois: o que fazer com tempo|o que fazer no minutinho.
+# senao: o que pode acontecer|o que dizer. cuidado: aviso que aparece junto (só em algumas).
+# permite, exercita (habilidade|onde isso ajuda).
+# {o/a} muda com filho ou filha. ~ele e ~ela não são o filho. {assunto} é um interesse do mapa, em minúsculas.
+
+## chamou|Assistir|Me chamou pra ver
+7|Deixa eu sentar aqui. O que você quer que eu veja?|Mostra o pedacinho mais legal, que eu quero ver!
+8|Me mostra! Em que parte eu tenho que prestar atenção?|Tenho um minuto. Qual pedaço eu não posso perder?
+12|Bora ver. Só me conta antes o que tá acontecendo.|Agora eu só consigo ver um pedaço. Escolhe o melhor?
+depois|Conte o que você viu, mesmo sem entender. “Eu não percebi nada. Volta um pouquinho?”|Veja o pedaço que ele escolheu. Mais tarde, pergunte como terminou.
+senao|Se ele falar “deixa pra lá”|Tudo bem. Quando tiver outra parte boa, me chama que eu venho.
+permite|Voltar o vídeo e parar bem na parte que ele quer mostrar.
+exercita|Comunicação|Apresentar um trabalho começando pelo que importa.
+
+## nunca-chama|Assistir|Nunca me chama pra ver
+7|Posso ver um pouquinho com você? Quem é esse aí?|Aposto que esse aí vai aprontar! Depois me conta?
+8|Posso ver um pedaço com você? Só me fala quem é quem.|Eu não confio nesse aí, não. Depois me conta se eu acertei!
+12|Posso ver um pedaço com você? Não precisa parar por minha causa.|Acho que esse aí tá escondendo alguma coisa. Depois você me fala se eu acertei.
+depois|Veja uns minutos sem perguntar nada. Se ele comentar alguma coisa, continue a conversa dali.|Dê o palpite e volte pro que você tava fazendo. Mais tarde, pergunte: “E aí, acertei?”
+senao|Se ele não quiser companhia|Tá bom! Se aparecer uma parte legal, me conta depois.
+permite|Voltar a cena pra provar se o seu palpite tava certo.
+exercita|Interpretação|Juntar as pistas de um texto e explicar o que entendeu.
+
+## nao-entendeu|Assistir|Viu e não entendeu
+7|Vamos voltar juntos? Me mostra onde ficou esquisito.|Volta até a parte que você entendeu e vê de novo. Depois me conta!
+8|Até onde você entendeu? Vamos voltar dali.|Volta até a última parte que você entendeu. Depois me conta o que faltava.
+12|Me explica até onde fez sentido. A gente continua dali.|Explica em voz alta a parte que você entendeu. Aí você acha onde se perdeu.
+depois|Pare o vídeo logo depois da parte difícil e deixe ele explicar primeiro. Se você também não entendeu, fale.|Quando der, pergunte só do pedaço que faltava.
+senao|Se ele continuar sem entender|Esse vídeo não explicou bem. Vamos procurar outro que mostre de outro jeito?
+permite|Voltar bem no pedaço que faltou, quantas vezes precisar.
+exercita|Interpretação|Reler a parte difícil de um texto em vez de desistir.
+
+## sempre-a-mesma|Assistir|Só quer ver a mesma coisa
+7|Você já sabe esse de cor! Para aí e me conta: o que vem agora?|Acha uma coisa que você nunca tinha visto aí. Depois me mostra!
+8|Você já viu esse tantas vezes! Me mostra uma coisa que só quem viu muito percebe.|Procura um detalhe que você ainda não tinha visto e me conta depois.
+12|Você conhece isso muito bem. Se fosse você fazendo, o que ia mudar?|Se eu fosse ver só um, qual seria? Depois me fala por quê.
+depois|Deixe ele parar na hora certa e contar o que vem. Soltem o vídeo e confiram.|Mais tarde, pergunte do detalhe. Ver de novo procurando uma coisa já é diferente de só repetir.
+senao|Se ele só quiser ver, e pronto|Tá bom, aproveita aí. Outro dia você me mostra.
+permite|Parar a cena, voltar e conferir.
+exercita|Atenção|Achar num enunciado o detalhe que muda a resposta.
+
+## nao-quis|Assistir|Não quis conversar
+7|Tá bom! Vou ficar aqui vendo com você.|Tá bom! Depois você me conta só uma coisinha?
+8|Sem problema. Vou só ficar aqui um pouco com você.|Sem problema. Se lembrar de uma parte legal, me conta depois.
+12|Sem problema. Posso ficar aqui do lado?|Tranquilo. Se der vontade, depois você me conta.
+depois|Fique por perto sem perguntar nada. A sua companhia já abre a porta pra próxima conversa.|Não insista nem cobre mais tarde. Em outro dia, comece pelo que ele falar primeiro.
+senao|Se ele pedir pra você sair|Tá bom. Tô por aqui se você quiser me mostrar alguma coisa.
+permite|Guardar o vídeo pra vocês voltarem nele outro dia.
+exercita|Comunicação|Dizer o que quer com respeito, mesmo quando a resposta é não.
+
+## travou|Jogar|Travou na mesma parte
+7|Tenta mais uma vez, que eu fico olhando. O que acontece antes de dar errado?|Olha bem o que acontece logo antes de você perder!
+8|Joga mais uma, que eu só olho. Depois me conta o que você viu.|Em que lugar você sempre perde? Olha só pra esse lugar na próxima.
+12|Me mostra como você tá fazendo. Qual é a sua ideia?|O que você já tentou? Agora muda uma coisa só.
+depois|Espere a rodada acabar pra falar. Se você viu o erro, mostre onde olhar, sem dizer o que fazer.|Volte pro que você tava fazendo. Mais tarde, pergunte: “O que você mudou?”
+senao|Se ele já tentou muitas vezes e nada|Para um pouquinho e vai beber água. Na volta, você tenta de outro jeito.
+permite|Repetir a mesma parte e ver na hora se a mudança deu certo.
+exercita|Flexibilidade|Voltar numa conta que não bateu e tentar de outro jeito.
+
+## perdeu-bravo|Jogar|Perdeu e ficou brav{o/a}
+7|Você queria muito conseguir, né? Vem cá comigo.|Que chato perder assim! Vem cá me dar um abraço.
+8|Poxa, tava quase! Dá raiva mesmo. Vem sentar aqui comigo um pouquinho?|Poxa, tava quase! Deixa o jogo aí um pouquinho e vem cá.
+12|Essa foi de dar raiva, né? Quer me contar ou quer ficar um pouco na sua?|Que raiva, né? Dá uma volta e depois vê se quer tentar de novo.
+depois|Não ensine nada agora. Quando a raiva passar, pergunte: “Quer tentar de novo ou quer deixar pra amanhã?”|Guarde a pista pra depois. Primeiro ele se acalma, com você por perto.
+senao|Se ele gritar ou jogar alguma coisa|Eu sei que você ficou com raiva. Jogar as coisas não pode. Vem comigo pra outro lugar.
+permite|Parar ali e começar outra vez quando a raiva passar.
+exercita|Regulação emocional|Lidar com uma nota baixa ou um jogo perdido na escola sem desistir.
+
+## desistir|Jogar|Quer desistir
+7|Qual parte você já consegue? Me mostra essa primeiro!|Me mostra a parte que você já sabe! Depois você resolve se para.
+8|Até onde você já chegou? Me mostra, que eu quero ver.|Você pode parar, sim. Antes me conta: o que ficou difícil?
+12|Tudo bem parar. Qual foi a parte que te fez querer largar?|Pode deixar por hoje. Amanhã você vê se ainda quer.
+depois|Fale do que ele já consegue. Depois ele escolhe: continuar, pedir ajuda ou parar.|Aceite a resposta. Parar hoje e voltar amanhã também é um jeito de resolver.
+senao|Se ele falar “eu sou ruim nisso”|Essa parte ainda tá difícil. Mas teve um dia em que você também não sabia chegar até aí.
+permite|Parar hoje e voltar na mesma parte outro dia.
+exercita|Tomada de decisão|Perceber a hora de insistir e a hora de descansar numa lição difícil.
+
+## passa-pra-mim|Jogar|Pediu pra eu passar a fase
+7|Eu fico do seu lado, e você aperta. Pra onde a gente vai primeiro?|Me mostra onde tá difícil. O que você ainda não tentou?
+8|Vamos juntos? Eu olho o caminho, e você joga.|Me conta o que você já tentou. O que dá pra fazer diferente?
+12|Se eu pegar, a gente perde na hora! Me explica a fase, que eu te ajudo a pensar.|Eu não passo nem da primeira! Qual foi a sua última ideia?
+depois|Escolha uma parte pequena pra você, como olhar o mapa ou contar os pontos. As decisões ficam com ele.|Se o jogo tiver treino ou dica, lembre ele de abrir. Mais tarde, pergunte até onde deu pra chegar.
+senao|Se ele insistir|Eu faço uma vez, e você olha o que eu faço. Depois é a sua vez.
+permite|Tentar de novo e ver na hora o que mudou.
+exercita|Planejamento|Começar uma tarefa difícil por um pedaço que ele dá conta.
+
+## nao-entendo-o-jogo|Jogar|Não entendo nada desse jogo
+7|Me ensina? O que eu faço primeiro?|O que você tem que fazer aí pra ganhar?
+8|Eu nunca joguei isso. Me ensina do começo?|Me explica esse jogo numa frase só?
+12|Me dá uma aula desse jogo? Só vai devagar comigo.|Qual é a parte mais difícil desse jogo?
+depois|Pode errar à vontade. Quando você erra, ele precisa achar outro jeito de explicar.|Escute a resposta e pergunte uma coisa sobre ela. Outro dia, peça pra ver uma rodada.
+senao|Se ele perder a paciência com você|Vou só olhar, então. Por que você foi por ali?
+permite|Mostrar na hora o que ele tá explicando.
+exercita|Organização da fala|Explicar uma matéria pra um colega, um passo de cada vez.
+
+## vergonha|Comunicar|Ficou com vergonha na chamada
+7|Vó, tem uma coisa aqui pra você ver! Mostra pra ~ela, filh{o/a}?|Dá um tchauzinho pra vó! Se quiser, mostra uma coisa sua.
+8|Eu começo, e você mostra. O que a gente conta primeiro?|Escolhe uma coisa pra mostrar. Nem precisa falar muito.
+12|Quer que eu comece? Você entra quando quiser.|Se não quiser aparecer, pode falar sem a câmera.
+depois|Segure o celular do lado dele. Se ele ficar em silêncio, espere um pouquinho antes de responder por ele.|Combine uma coisa só pra ele mostrar ou perguntar. O resto da conversa é seu.
+senao|Se ele não quiser de jeito nenhum|Tudo bem. Quer gravar um recado? Dá pra ouvir antes de mandar.
+permite|Mostrar uma coisa em vez de falar. No recado, gravar de novo.
+exercita|Comunicação|Falar na frente da turma, começando por uma coisa que ele conhece.
+
+## foi-boa|Comunicar|Só responde “foi boa”
+7|Conta pra vó do recreio! Do que você brincou?|Faz uma pergunta pra vó! O que você quer saber ~dela?
+8|Conta pra vó a parte mais engraçada do seu dia!|Pergunta pra vó se deu certo aquilo que ~ela contou da outra vez!
+12|Conta pro seu avô só a melhor parte da semana.|Pergunta pro seu avô uma coisa que você quer saber de verdade.
+depois|Pergunte de uma coisa pequena. “Como foi a escola?” é o dia inteiro de uma vez.|Diga a frase antes da ligação, enquanto o telefone chama.
+senao|Se a conversa parar de novo|Quer mostrar pra vó uma coisa que você fez?
+permite|Mostrar pra quem tá longe aquilo que ele tá contando.
+exercita|Organização da fala|Contar ou escrever uma história com começo, meio e fim.
+
+## vai-dar-briga|Comunicar|Escreveu uma mensagem que pode dar briga
+7|Vamos ouvir o seu recado juntos? Faz de conta que foi você que recebeu.|Antes de mandar, escuta de novo. Você ia gostar de receber?
+8|Lê em voz alta pra mim, como se você fosse quem vai receber.|Antes de mandar, lê de novo como se você fosse quem vai receber.
+12|Quer ler pra mim antes de mandar? Eu só escuto.|Espera dez minutos antes de mandar. Se ainda quiser dizer isso, você manda.
+depois|Pergunte: “O que você quer que aconteça depois dessa mensagem?” Quem escreve de novo é ele.|Não dite outra mensagem. Mais tarde, pergunte: “E aí, o que responderam?”
+senao|Se ele já mandou e deu briga|Vamos olhar juntos? O que você queria dizer de verdade?
+permite|Reler antes de enviar. Quando a gente fala, não dá.
+exercita|Controle do impulso|Pensar antes de responder numa discussão.
+
+## mensagem-chateou|Comunicar|Ficou chatead{o/a} com uma mensagem
+7|Isso te deixou triste, né? Vamos ouvir de novo juntos?|Vem cá. Me conta o que te deixou triste?
+8|Que chato receber isso. Me mostra? Será que tem outro jeito de entender?|Pode ser brincadeira e pode ser sério. O que dá pra perguntar pra saber?
+12|Quer me mostrar? Por mensagem, às vezes fica difícil saber o tom.|E se você perguntar o que a pessoa quis dizer, antes de responder?
+depois|Primeiro, escute como ele se sentiu. Depois, pensem em duas explicações pra mesma mensagem.|Deixe ele perguntar pra pessoa. Mais tarde, queira saber: “O que era, afinal?”
+senao|Se for ofensa, ameaça ou acontecer toda hora|Você fez bem em me mostrar. A culpa não é sua, e eu vou resolver isso com você.
+cuidado|Ofensa e ameaça não são pra ele resolver sem você. Guarde as mensagens e abra “Aconteceu algo estranho”.
+permite|Voltar na mensagem e ler com calma.
+exercita|Perceber outro ponto de vista|Entender por que um colega agiu daquele jeito.
+
+## quer-mandar-foto|Comunicar|Quer mandar uma foto
+7|Vamos olhar a foto juntos? O que dá pra ver atrás de você?|Espera eu olhar com você antes de mandar, tá?
+8|Me mostra? Vamos ver tudo o que aparece nela além de você.|Antes de mandar, olha os cantos da foto. O que ~ela conta sobre você? Já vou aí ver.
+12|Pra quem vai? Se essa pessoa repassar, tudo bem pra você?|Se essa foto parar no grupo da escola, tudo bem pra você?
+depois|Procurem juntos uniforme, placa, endereço e outras pessoas. Aí ele corta ou tira outra.|Combine que a foto espera você ver. Quando der, olhem juntos.
+senao|Se foi um desconhecido que pediu, ou se é uma foto sem roupa|Não manda nada agora. Você fez bem em me contar, e eu vou cuidar disso com você.
+cuidado|Nesses dois casos, a foto não vai. Abra “Aconteceu algo estranho”.
+permite|Aumentar a foto, olhar os cantos e cortar antes de mandar.
+exercita|Tomada de decisão|Pensar no que pode acontecer antes de postar.
+
+## nao-acha|Pesquisar|Não acha nada
+7|O que você quer saber? Você fala, e eu escrevo.|Me conta como é essa coisa que você quer achar!
+8|Que palavras você usou? Qual tá faltando?|Troca uma palavra da busca e vê o que muda.
+12|Me mostra o que você digitou. Como alguém que entende disso ia escrever?|Como alguém que entende disso ia escrever? Tenta com essa palavra.
+depois|Leiam os resultados juntos. Se vier coisa demais, pergunte: “O que ainda não falamos pra busca?”|Deixe ele trocar as palavras. Mais tarde, pergunte qual funcionou.
+senao|Se continuar não aparecendo|Também não achei. Quem será que estuda isso?
+permite|Trocar uma palavra e ver outras respostas na hora.
+exercita|Vocabulário|Escolher a palavra certa num texto e entender o que a pergunta pede.
+
+## primeira-resposta|Pesquisar|Acreditou na primeira resposta
+7|Nossa! Quem foi que falou isso? Vamos ver juntos?|Nossa! E quem foi que mostrou isso?
+8|Será que mais alguém fala a mesma coisa? Vamos ver?|Quem tá dizendo isso? Dá uma olhada e me conta.
+12|O que será que essa página não contou? Vamos procurar?|Como dá pra saber se isso é verdade? Me fala o que você achar.
+depois|Não diga se é verdade ou mentira. Ajude a achar quem escreveu e uma segunda página.|Faça uma pergunta só e volte pro que você tava fazendo. Quando der, pergunte onde ele conferiu.
+senao|Se ele falar “mas tá na internet!”|Tá mesmo. E o que a pessoa mostrou pra provar?
+permite|Abrir outra página e comparar na mesma hora.
+exercita|Avaliar informações|Escolher boas fontes pra um trabalho e não cair em golpe.
+
+## copiar-tudo|Pesquisar|Quer copiar tudo
+7|Me conta com as suas palavras, que eu escrevo!|Desenha o que você descobriu e me mostra!
+8|Fecha a página um pouquinho e me conta. O que você lembra?|Lê uma vez, tampa a tela e escreve o que você lembrar.
+12|Me explica como se eu nunca tivesse ouvido falar disso. A gente anota o que você disser.|Qual é a parte mais importante daí? Escreve essa do seu jeito.
+depois|Anote o que ele falar. Depois ele volta na página só pra ver o que faltou.|Mais tarde, peça pra ver uma frase com as palavras dele.
+senao|Se ele falar “mas já tá bom assim”|O texto tá bom. Só que eu quero saber o que você entendeu.
+permite|Deixar a página aberta pra voltar e conferir.
+exercita|Interpretação|Responder com as próprias palavras numa prova.
+
+## ia-fez|Pesquisar|Pediu pra inteligência artificial fazer
+7|Eu leio, e você me fala se tá certo?|Me conta você primeiro! Como você ia fazer?
+8|Vamos ler juntos? Qual parte você faria diferente?|E do seu jeito, como você ia contar isso pra vó?
+12|Com qual parte você não concorda? Vamos ver se tá certo mesmo?|Pede uma pista em vez da resposta pronta. E confere em outro lugar.
+depois|Mudem o pedido. Em vez de “Faz pra mim”, ele pede “Me explica com um exemplo”.|Deixe ele tentar com as palavras dele. Mais tarde, comparem com o que a máquina escreveu.
+senao|Se ele falar “mas ficou melhor que o meu”|Ficou bem escrito. Só que eu quero saber o que você pensa.
+cuidado|Olhe a idade mínima do aplicativo. Com os menores, quem usa é você, com ele do lado.
+permite|Pedir outro exemplo e comparar com o que ele pensou.
+exercita|Avaliar informações|Usar a inteligência artificial pra estudar, e não pra pensar no lugar dele.
+
+## me-perguntou|Pesquisar|Me perguntou, e eu não sei
+7|Não sei! O que você acha que é? Vamos ver juntos?|Que pergunta boa! Pensa num palpite, que depois a gente procura.
+8|Não sei, vamos ver? Cada um dá um palpite primeiro.|Não sei! Dá um palpite, procura e me conta o que achou.
+12|Não faço ideia. Dá o seu palpite, que eu dou o meu. Vamos ver quem chega mais perto?|Também não sei. Descobre e me manda?
+depois|Ouça o palpite dele antes do seu. Depois, procurem quem estuda aquilo.|Anote a pergunta pra não esquecer. Mais tarde, queira saber se o palpite tava certo.
+senao|Se ele quiser a resposta na hora|Fala um palpite rapidinho, e a gente já olha.
+permite|Descobrir o que ninguém da casa sabe.
+exercita|Levantar hipóteses|Pensar no que pode acontecer antes de uma experiência de Ciências.
+
+## por-onde-comecar|Criar|Não sabe por onde começar
+7|Vamos começar com {assunto}? O que a gente põe primeiro?|Faz uma bolinha bem grande. O que ~ela pode virar?
+8|E se tivesse {assunto} na sua ideia? O que ia acontecer?|Faz três rabiscos bem rápidos e escolhe um.
+12|Me conta a ideia, mesmo que esteja confusa. A gente acha um começo.|Começa pela parte mais fácil. O resto você resolve depois.
+depois|Espere um pouco. Se nada vier, dê duas ideias e deixe ele escolher ou inventar outra.|Mais tarde, queira saber que ideia apareceu.
+senao|Se ele falar “não tenho ideia nenhuma”|Então pega uma coisa que já existe e muda uma parte só.
+permite|Testar um começo e apagar sem gastar nada.
+exercita|Criatividade|Começar uma redação quando a página ainda tá em branco.
+
+## faz-pra-mim|Criar|Pediu “faz pra mim”
+7|Eu te mostro num cantinho, e você faz o seu. Pode ser?|Faz o pedaço que você sabe e me chama pra ver!
+8|Que parte tá difícil? Eu te ajudo só nessa.|Faz do seu jeito primeiro. Depois me mostra onde não deu.
+12|Qual parte tá pegando? Eu te mostro uma vez, e depois é com você.|Procura um vídeo que ensine só essa parte. Depois me mostra como ficou.
+depois|Mostre num canto separado, e não no trabalho dele. Aí apague o seu e deixe ele fazer.|Quando der, veja o pedaço que ele fez. Fale do que já deu certo antes de ajudar no resto.
+senao|Se ele falar “o meu fica feio”|O seu tem uma ideia que é só sua. Qual parte você quer melhorar?
+permite|Aumentar o desenho, desfazer e tentar de novo.
+exercita|Ordenar etapas|Dizer em que parte da lição travou, em vez de pedir a resposta.
+
+## ficou-bom|Criar|Perguntou se ficou bom
+7|Me conta tudo desse aqui! O que tá acontecendo?|Que legal! Qual parte você mais gostou de fazer?
+8|Ficou do jeito que você pensou? O que você mudaria?|Mostra pra alguém e vê o que a pessoa entende!
+12|Me apresenta? Depois eu te falo o que entendi.|De qual parte você mais gostou? E qual você ainda mudaria?
+depois|Fale de uma coisa de que você gostou de verdade. Depois conte o que entendeu, sem dar nota.|Mais tarde, pergunte o que ele mudou ou o que a pessoa entendeu.
+senao|Se ele insistir “mas tá bom ou não tá?”|Eu gostei. E quero saber se você gostou também.
+permite|Mudar uma parte e comparar as duas versões.
+exercita|Revisar uma ideia|Reler o próprio texto e achar o que dá pra melhorar.
+
+## so-copia|Criar|Só faz igual ao dos outros
+7|Ficou igualzinho! Vamos pôr uma coisa que só você ia inventar?|Faz mais um e muda uma coisinha! Depois eu adivinho o que mudou.
+8|Como você fez pra ficar tão parecido? Agora, o que dá pra mudar?|Faz outro e muda três coisas. Depois eu procuro!
+12|Do que você mais gosta nesse aí? E como ia ficar do seu jeito?|Pega essa ideia e faz a sua versão. Quero ver as duas.
+depois|Fazer igual também ensina a olhar. Fale do que ele reparou e depois chame pra mudar uma parte.|Mais tarde, tente achar o que ele mudou.
+senao|Se ele quiser fazer igual mesmo|Pode, sim! Qual foi a parte mais difícil?
+permite|Fazer uma cópia e mexer nela, sem perder a primeira.
+exercita|Criatividade|Usar um exemplo da aula pra resolver um problema diferente.
+
+## jogo-nao-funciona|Criar|O jogo que ele criou não funciona
+7|Vamos jogar juntos, bem devagar. Onde parou de funcionar?|Joga do começo e vê até onde vai. Depois me mostra!
+8|Faz de conta que eu nunca vi esse jogo. O que a pessoa faz primeiro?|O que você mudou por último? Olha aí primeiro.
+12|Me explica do começo. O que era pra acontecer?|Testa um pedaço de cada vez. Qual é o último que funciona?
+depois|Espere enquanto ele explica. Se você viu o erro, pergunte daquela parte em vez de contar.|Mais tarde, jogue a fase e pergunte: “O que era que tinha de errado?”
+senao|Se ele tá travad{o/a} faz tempo|Vai beber uma água e volta daqui a pouco. Às vezes, a resposta aparece no caminho.
+permite|Mudar uma coisa e testar na mesma hora.
+exercita|Raciocínio lógico|Refazer uma conta passo a passo até achar onde errou.
+
+## apagar-tudo|Criar|Quer apagar tudo
+7|Não apaga ainda! Me mostra a parte que você não gostou.|Guarda esse e faz outro! Depois eu quero ver os dois.
+8|Espera um pouquinho! O que já ficou do jeito que você queria?|Guarda esse e mexe numa cópia. Depois você escolhe.
+12|O que te incomodou? Me mostra antes de apagar.|Salva com outro nome antes de recomeçar. Amanhã você olha de novo.
+depois|Se ele tiver com raiva, primeiro acolha. Depois, achem juntos uma parte que vale guardar.|Mais tarde, pergunte com qual ele ficou.
+senao|Se ele já apagou|Vamos ver se dá pra desfazer? Se não der, você já sabe como começar.
+permite|Desfazer, guardar uma cópia e comparar as duas.
+exercita|Regulação emocional|Corrigir um trabalho sem jogar tudo fora.

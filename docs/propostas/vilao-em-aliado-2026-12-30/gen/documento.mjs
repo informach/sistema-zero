@@ -83,7 +83,7 @@ Toda atividade treina o que o vídeo acabou de ensinar, num caso que não está 
 - **A atividade seguinte começa perguntando como foi:** “Deu certo”, “Ele não quis” ou “Não deu tempo”. É um toque só, e dá pra seguir sem responder. Aparece da aula 2 à 9, e só pra quem tocou em “Vou tentar”.
 
 ${ATIV.map((f) => ficha(f, `Aula ${f.n}. ${f.nome}`)).join('\n')}
-## As quatro ferramentas para usar com o filho
+## As três ferramentas para usar com o filho
 
 Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prática do curso de finanças. **Não entram em nenhuma aula.** Depois de liberada, a pessoa abre em qualquer dia, com o filho do lado. Quem comprou só o curso libera todas. “Aconteceu algo estranho” fica ao lado das aulas: é o texto de segurança que o curso já tem, não uma ferramenta.
 
@@ -114,7 +114,7 @@ ${Object.entries(INFO).map(([k, [t, n, s]]) => `| **${t}.** ${s} | Aula ${n}, ${
 
 ${CASA.map((f) => `- **${f.nome}** tem tudo a partir da aula ${DESDE(f.id)} e abre na aula ${f.abre}.`).join('\n')}
 
-As quatro trazem a frase “${FEITA}”. Quem monta outro curso lê essa frase e decide se a ferramenta combina com ele.
+As três trazem a frase “${FEITA}”. Quem monta outro curso lê essa frase e decide se a ferramenta combina com ele.
 
 ### Quando falta uma informação
 
@@ -183,7 +183,7 @@ ${ATIV.map((f) => `| ${f.n}. ${f.nome} | ${aulas[f.n - 1].texto} | ${f.texto} |`
 - **Como a semana sai pronta:** cada dia recebe um uso, um interesse e uma frase. O primeiro dia usa o que o filho mais faz na tela, marcado no mapa da aula 1. Os outros passam pelos cinco usos sem repetir antes da hora, e os interesses se revezam. Entre as ideias que cabem, vem primeiro a que treina o que a pessoa marcou na aula 2. A lista \`@treina\` liga a habilidade da ideia à habilidade da aula 2.
 - **Nada se repete** antes de acabar: o plano guarda as frases usadas e mostra as novas primeiro. Cada interesse tem dez ideias por idade. Quando as de um interesse acabam, ele usa “Outra frase” e convida a acrescentar outro assunto.
 - **Tudo se troca com um toque:** o tipo do dia, o uso, o interesse e a frase. Trocar um não apaga os outros dias. “Mudar do meu jeito” abre a frase inteira num campo, com a hora de contar. A frase mudada fica guardada e não é trocada sozinha.
-- **Dia sem poder parar:** primeiro as atividades que a pessoa já olhou em “O que isso exercita?” ou criou em “Criar um jogo”. Depois, a sugestão da idade. Se ela responde “Ainda não” em “Ele já faz sem ajuda?”, o plano sugere fazer a primeira vez num dia com tempo e escolhe outra para este.
+- **Dia sem poder parar:** primeiro o que a pessoa já usou num dia assim ou criou em “Criar um jogo”. Depois, a sugestão da idade. Se ela responde “Ainda não” em “Ele já faz sem ajuda?”, o plano sugere fazer a primeira vez num dia com tempo e escolhe outra para este.
 - **“Como foi?” ajusta a semana seguinte.** Deu certo: continua o uso e troca o interesse. Ele não quis: a pessoa escolhe o que muda, a hora, o uso ou o interesse, e o resto fica. Não deu tempo: a frase vai para outro dia. Dia sem resposta não conta como falha e não gera cobrança.
 - **Sem mapa**, o plano pergunta idade e interesse na própria tela e usa as frases que servem para qualquer coisa enquanto a pessoa não escolhe.
 - A partir dos 12 anos, no dia corrido, o botão principal é “Copiar a mensagem”. No celular, ele vira “Mandar a mensagem” e abre os aplicativos de conversa do aparelho. Antes dos 12, é “Ouvir”.
@@ -194,7 +194,7 @@ ${ATIV.map((f) => `| ${f.n}. ${f.nome} | ${aulas[f.n - 1].texto} | ${f.texto} |`
 
 **Funcionar bem nos três é requisito permanente da Família, de toda ferramenta e de toda atividade (decisão de 01/01/2027).** Vale pra tela nova, pra ajuste e pra pedido feito ao Codex. A maioria das pessoas vai fazer tudo pelo celular, então cada tela começa por ele.
 
-- **O alto da tela é baixo e igual nas quatro ferramentas:** uma linha para voltar ao curso, o nome, o filho e o “Pra quê”. Sem outra frase de apresentação. A primeira pergunta ou a frase do dia aparece sem rolar num celular de 360 × 640.
+- **O alto da tela é baixo e igual nas três ferramentas:** uma linha para voltar ao curso, o nome, o filho e o “Pra quê”. Sem outra frase de apresentação. A primeira pergunta ou a frase do dia aparece sem rolar num celular de 360 × 640.
 - **No plano, a tela de hoje começa pela frase.** Logo embaixo vêm trocar o dia e contar como foi. “Como fazer” fica fechado, já diz a parte da pessoa e abre com um toque.
 - **No tablet em pé**, a Família usa a barra de cima e as abas de baixo do celular, com o meio largo: dois dias ou dois cartões por linha. **De 1024 px em diante**, o menu do lado aparece e o meio estreita, então a tela se arruma pelo espaço dela, e não pelo da janela.
 - Nada passa da largura da tela, a partir de 320 px. Botão e opção têm 44 px ou mais. Campo de texto tem letra de 16 px ou mais. Nenhuma palavra quebra no meio, e nada depende de passar o mouse.
@@ -227,7 +227,7 @@ ${ATIV.map((f) => `| ${f.n}. ${f.nome} | ${aulas[f.n - 1].texto} | ${f.texto} |`
 
 ## Para quem atende
 
-- “Não sei por onde começar”: aula 1, até o mapa. Depois de concluir a aula, “Ideia pra agora”.
+- “Não sei por onde começar”: aula 1, até o mapa. Depois da aula 3, “O que eu digo agora?”.
 - “Tenho dois filhos”: toque no nome do filho, no alto da atividade, e em “Acrescentar outro filho”. Cada um tem o próprio mapa e o próprio plano.
 - “A ferramenta tá com cadeado”: ela abre quando a pessoa conclui a aula escrita no cartão. Confira se ela tocou em “Concluir aula”.
 - “Ele não quis”: “Plano Telas Aliadas”, na página do curso, botão “Ele não quis”. A pessoa escolhe o que muda na próxima: a hora, o uso da tela ou o interesse.
