@@ -37,6 +37,14 @@ try {
         if (!['GET', 'HEAD'].includes(request.method())) return r.abort()
         return r.continue()
       })
+      const state = await page.evaluate(async () => {
+        const r = await fetch('/api/members/courses/transformando-o-vilao-em-aliado/tools',
+          { cache: 'no-store', redirect: 'manual' })
+        const b = await r.json().catch(() => null)
+        const code = b?.error?.code
+        return [r.status, typeof code === 'string' && /^[A-Z_]+$/.test(code) ? code : null]
+      })
+      console.log(profile, 'API da ferramenta', ...state)
       const details = await page.goto(origin + course, { waitUntil: 'domcontentloaded' })
       console.log(profile, 'curso', details?.status() ?? 'sem resposta',
           'atalho', await page.locator('a[href$="/ferramentas/criar-um-jogo"]').count())
@@ -58,6 +66,10 @@ try {
         }
         if (await missing.isVisible()) {
           console.log(profile, 'a rota não foi disponibilizada para esta conta')
+          break
+        }
+        if (!(await heading.count()) && state[0] === 404) {
+          console.log(profile, 'o curso está acessível, mas o serviço retornou ausência da ferramenta')
           break
         }
         await heading.waitFor({ timeout: 12000 })
