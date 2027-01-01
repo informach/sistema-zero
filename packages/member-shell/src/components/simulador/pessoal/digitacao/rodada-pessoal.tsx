@@ -1,5 +1,10 @@
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
-import { Comando, cabeNoTecladoDaFaixa, RodadaDeDigitacao } from '@sistemazero/ui/kids/computador'
+import {
+  Comando,
+  cabeNoTecladoDaFaixa,
+  enterDaDigitacao,
+  RodadaDeDigitacao,
+} from '@sistemazero/ui/kids/computador'
 import { ArrowLeft, ArrowRight, Keyboard, Lightbulb, RotateCcw, Timer, Type } from 'lucide-react'
 import {
   type ChangeEvent,
@@ -76,7 +81,10 @@ export function RodadaPessoal({
   }, [ativo])
 
   useEffect(() => {
-    if (resultado) botaoDeAvanco.current?.focus({ preventScroll: true })
+    if (!resultado) return
+    const botao = botaoDeAvanco.current
+    botao?.focus({ preventScroll: true })
+    botao?.scrollIntoView({ block: 'nearest' })
   }, [resultado])
 
   function reiniciar(campo = usarCampo) {
@@ -256,7 +264,7 @@ export function RodadaPessoal({
         />
       )}
       {resultado && (
-        <div className="kz-pc-linha">
+        <div className="kz-pe-no-programa">
           {!pequeno && precisao !== null && (
             <span role="status">
               {precisao}% de primeira
@@ -266,7 +274,13 @@ export function RodadaPessoal({
           <Botao papel="denovo" icone={RotateCcw} onClick={() => reiniciar()}>
             Fazer de novo
           </Botao>
-          <Botao ref={botaoDeAvanco} papel="seguir" icone={ArrowRight} onClick={onAvancar}>
+          <Botao
+            {...enterDaDigitacao}
+            ref={botaoDeAvanco}
+            papel="seguir"
+            icone={ArrowRight}
+            onClick={onAvancar}
+          >
             {avancar}
           </Botao>
         </div>

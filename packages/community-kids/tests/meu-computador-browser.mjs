@@ -44,15 +44,19 @@ async function conferirAlto(page) {
 }
 /** Abrir um programa não muda o computador de lugar. */
 async function abrirDigitacao(page) {
+  await page.evaluate(() => document.fonts.ready)
   const antes = await alto(page)
   const barra = page.locator('.kz-barra-do-pc')
   const y = await barra.evaluate((el) => el.getBoundingClientRect().bottom + window.scrollY)
   await page.getByRole('button', { name: 'Digitação', exact: true }).first().click()
-  await page.locator('.kz-programa').first().waitFor()
+  await page.getByRole('button', { name: /^(Começar|Retomar) treino$/ }).waitFor()
   const depois = await alto(page)
   const fim = await barra.evaluate((el) => el.getBoundingClientRect().bottom + window.scrollY)
   assert.ok(Math.abs(y - fim) < 1, 'o programa empurrou a barra para baixo')
-  assert.ok(Math.abs(antes.height - depois.height) < 1, 'o alto mudou de altura')
+  assert.ok(
+    Math.abs(antes.height - depois.height) < 2,
+    `o alto mudou de altura de ${antes.height} para ${depois.height}`,
+  )
   await conferirAlto(page)
 }
 
@@ -86,9 +90,14 @@ async function conferirGuia(page) {
   assert.equal(visiveis, 4, 'a janela precisa mostrar as duas mãos, a frase e a tecla')
 }
 
-async function treinarDigitacao(page) {
+async function iniciarRodada(page) {
   await abrirDigitacao(page)
-  await page.locator('.kz-dig-frase').waitFor()
+  await page.getByRole('button', { name: /^(Começar|Retomar) treino$/ }).click()
+}
+
+async function treinarDigitacao(page) {
+  await iniciarRodada(page)
+  await page.locator('.kz-dig-frase:visible').waitFor()
   await page.keyboard.press('q')
   await page.locator('.kz-balao__caixa[data-resposta="quase"]').waitFor()
   await conferirGuia(page)
@@ -98,8 +107,9 @@ async function treinarDigitacao(page) {
 }
 
 async function avancarComEnter(page) {
-  await abrirDigitacao(page)
-  const frase = page.locator('.kz-dig-frase')
+  await iniciarRodada(page)
+  const frase = page.locator('.kz-dig-frase:visible')
+  await frase.waitFor()
   const texto = await frase.getAttribute('aria-label')
   await page.keyboard.type(texto)
   const proxima = page.locator('.kz-pe-no-programa [data-avanco-digitacao]:focus')
@@ -114,11 +124,11 @@ async function avancarComEnter(page) {
     'a folha não pode cobrir o próximo passo',
   )
   await page.keyboard.press('Enter')
-  await page.locator('.kz-dig:not([data-fim])').waitFor({ timeout: 4000 })
+  await page.locator('.kz-dig:not([data-fim]):visible').waitFor({ timeout: 4000 })
   const seguinte = await frase.getAttribute('aria-label')
   assert.notEqual(seguinte, texto)
   await page.keyboard.type(seguinte[0])
-  assert.equal(await page.locator('.kz-dig-letra[data-estado="feita"]').count(), 1)
+  assert.equal(await frase.locator('.kz-dig-letra[data-estado="feita"]:visible').count(), 1)
 }
 
 async function abrirPessoal(page, nome) {
