@@ -849,20 +849,21 @@ export function prepararExecucao(
         trilha,
       )) {
         if (etapa === 'volumes') {
+          const publicar = perfil.composicao?.aplicar(put) ?? put
           implantarCenarios(
             i,
             offset(i),
             scene,
             land,
             solid,
-            { batch, shadows, put },
+            { batch, shadows, put: publicar },
             colisao,
             navegante,
           )
           if (i === 0) {
             patio?.reservar({ batch, shadows, put }, colisao, navegante)
             liberarDecoracao({ batch, shadows }, colisao, navegante, reservaDoRecanto)
-            comporRecanto(put)
+            comporRecanto(publicar)
           }
         }
         yield etapa

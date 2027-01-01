@@ -674,6 +674,7 @@ export async function createApplication(env: Env): Promise<Application> {
   )
   const cenariosRepo = new DrizzleCenariosRepository(db)
   const cenariosService = new CenariosService(cenariosRepo, clock, {
+    staging: process.env.RAILWAY_ENVIRONMENT_NAME === 'staging',
     modo: env.CENARIOS_MODO,
     regioes: env.CENARIOS_REGIOES,
     lista: new Set(

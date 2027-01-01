@@ -20,12 +20,15 @@ export type Vista = {
   arte: Record<string, string>
   volumes: number[][]
   pontos: Ponto[]
+  teste?: { modelo: string; volumes: number[][] }
   realce?: string
 }
 export async function montarVista(canvas: HTMLCanvasElement, v: Vista, sinal: AbortSignal) {
   const { centro, pecas, arte, alturas } = v
   const modelos = await Promise.all(
-    [...new Set(pecas.map((p) => p.modelo))].map((id) => decodificar(id, arte[id]!)),
+    [...new Set([...pecas.map((p) => p.modelo), ...(v.teste ? [v.teste.modelo] : [])])].map((id) =>
+      decodificar(id, arte[id]!),
+    ),
   )
   sinal.throwIfAborted()
   const renderer = new T.WebGLRenderer({ canvas, antialias: true })
@@ -34,7 +37,10 @@ export async function montarVista(canvas: HTMLCanvasElement, v: Vista, sinal: Ab
   const controles = new OrbitControls(camera, canvas)
   const geos = new Map<string, T.BufferGeometry>()
   let textura: T.CanvasTexture | undefined
+  let limpo = false
   const limpar = () => {
+    if (limpo) return
+    limpo = true
     textura?.dispose()
     observer.disconnect()
     controles.dispose()
@@ -127,18 +133,34 @@ export async function montarVista(canvas: HTMLCanvasElement, v: Vista, sinal: Ab
       linha.rotation.y = a[4]!
       cena.add(linha)
     }
-    for (const { x, z } of v.pontos) {
-      const h = alturas[(Math.round(z - centro.z) + 25) * 51 + Math.round(x - centro.x) + 25]
-      if (h == null || Math.max(Math.abs(z - centro.z), Math.abs(x - centro.x)) > 25) continue
-      const pin = new T.Mesh(
-        new T.ConeGeometry(0.48, 1.25, 12),
-        new T.MeshBasicMaterial({ color: 0xffbd24, depthTest: false }),
-      )
-      pin.rotation.x = Math.PI
-      pin.position.set(x, h + 3.1, z)
-      pin.renderOrder = 5
-      cena.add(pin)
+    const pinos: T.Mesh<T.ConeGeometry, T.MeshBasicMaterial>[] = []
+    let exibidos: Ponto[] | undefined
+    function marcar(pontos: Ponto[]) {
+      if (exibidos === pontos) return
+      exibidos = pontos
+      let i = 0
+      for (const { x, z } of pontos) {
+        const h = alturas[(Math.round(z - centro.z) + 25) * 51 + Math.round(x - centro.x) + 25]
+        if (h == null || Math.max(Math.abs(z - centro.z), Math.abs(x - centro.x)) > 25) continue
+        const pin =
+          pinos[i] ??
+          new T.Mesh(
+            new T.ConeGeometry(0.48, 1.25, 12),
+            new T.MeshBasicMaterial({ color: 0xffbd24, depthTest: false }),
+          )
+        pin.rotation.x = Math.PI
+        pin.position.set(x, h + 3.1, z)
+        pin.renderOrder = 5
+        if (!pinos[i]) {
+          cena.add(pin)
+          pinos.push(pin)
+        }
+        pin.visible = true
+        i++
+      }
+      for (; i < pinos.length; i++) pinos[i]!.visible = false
     }
+    marcar(v.pontos)
     const y = alturas[1300]!
     camera.position.set(centro.x + 16, y + 27, centro.z + 29)
     controles.target.set(centro.x, y, centro.z)
@@ -148,8 +170,89 @@ export async function montarVista(canvas: HTMLCanvasElement, v: Vista, sinal: Ab
     controles.update()
     controles.addEventListener('change', desenhar)
     observer.observe(canvas)
+    if (v.teste) {
+      const { percurso } = await import('./percurso')
+      const passo = await percurso(centro, alturas[1300]!, v.teste.volumes, sinal)
+      const ator = new T.Mesh(geos.get(v.teste.modelo)!, material)
+      const altura = modelos.find((m) => m.id === v.teste!.modelo)!.d[1]!
+      ator.scale.setScalar(1.75 / altura)
+      cena.add(ator)
+      const teclas = new Set<string>()
+      const eixos: Record<string, [number, number]> = {
+        ArrowUp: [0, -1],
+        ArrowDown: [0, 1],
+        ArrowRight: [1, 0],
+        ArrowLeft: [-1, 0],
+        w: [0, -1],
+        s: [0, 1],
+        a: [-1, 0],
+        d: [1, 0],
+      }
+      let quadro = 0,
+        anterior = 0,
+        resto = 0
+      const mover = (x: number, z: number) => {
+        const p = passo(x, z)
+        ator.position.set(p.x, p.y - 0.9, p.z)
+        if (x || z) ator.rotation.y = Math.atan2(x, z)
+        const dx = p.x - controles.target.x,
+          dz = p.z - controles.target.z
+        controles.target.x = p.x
+        controles.target.z = p.z
+        camera.position.x += dx
+        camera.position.z += dz
+        controles.update()
+      }
+      const animar = (t: number) => {
+        quadro = 0
+        if (!teclas.size || sinal.aborted) return
+        resto += Math.min(0.1, (t - anterior) / 1000)
+        anterior = t
+        let x = 0,
+          z = 0
+        for (const k of teclas) {
+          x += eixos[k]![0]
+          z += eixos[k]![1]
+        }
+        while (resto >= 1 / 60) {
+          mover(x, z)
+          resto -= 1 / 60
+        }
+        desenhar()
+        quadro = requestAnimationFrame(animar)
+      }
+      const parar = () => {
+        teclas.clear()
+        cancelAnimationFrame(quadro)
+        quadro = 0
+      }
+      sinal.addEventListener('abort', parar, { once: true })
+      canvas.addEventListener('blur', parar, { signal: sinal })
+      window.addEventListener('blur', parar, { signal: sinal })
+      canvas.addEventListener(
+        'keydown',
+        (e) => {
+          if (!Object.hasOwn(eixos, e.key)) return
+          e.preventDefault()
+          teclas.add(e.key)
+          if (!quadro) {
+            anterior = performance.now()
+            quadro = requestAnimationFrame(animar)
+          }
+        },
+        { signal: sinal },
+      )
+      canvas.addEventListener('keyup', (e) => teclas.delete(e.key), { signal: sinal })
+      camera.position.set(centro.x, alturas[1300]! + 7, centro.z + 13)
+      mover(0, 0)
+    }
     let destaque: T.BoxHelper | undefined
-    return (movimentos: Record<string, { x: number; z: number }>, id?: string) => {
+    return (
+      movimentos: Record<string, { x: number; z: number }>,
+      id?: string,
+      pontos = v.pontos,
+    ) => {
+      marcar(pontos)
       for (const p of pecas) {
         const m = objetos.get(p.id)!
         m.matrix.fromArray(p.matriz)

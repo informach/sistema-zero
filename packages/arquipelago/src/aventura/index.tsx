@@ -105,10 +105,18 @@ export function Aventura({
       plataforma.relatarErro(erro, 'aventura')
       falhou(true)
     }
-    void Promise.all([carregarIlhas(), preparar()])
-      .then(async ([{ montarIlhas }]) => {
+    const leitura = import('./cenarios/publicada')
+      .then((m) => m.lerComposicao(plataforma.cenarios, signal))
+      .catch((e) => {
+        if (!signal.aborted) plataforma.relatarErro(e, 'aventura')
+        return undefined
+      })
+    void Promise.all([carregarIlhas(), preparar(), leitura])
+      .then(async ([{ montarIlhas }, , composicao]) => {
         if (signal.aborted) return
+        el.dataset.composicao = String(composicao?.revisao ?? 0)
         await montarIlhas(el, {
+          composicao,
           patio,
           necessidades: loja.getState().salvamento.necessidades,
           faixa,

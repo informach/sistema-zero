@@ -1,3 +1,4 @@
+import type { Ativa, Publicar } from '@sistemazero/molda-cenarios-core/composicao'
 import type {
   ComandoDeCenario,
   DocumentoDeCenario,
@@ -142,6 +143,10 @@ export interface ConjuntosRepository {
  * duas importações simultâneas de passarem da cota juntas.
  */
 export interface CenariosRepository extends ConjuntosRepository {
+  aventura?: {
+    recentes(limite: number): Promise<Ativa[]>
+    gravar(autor: string, pedido: Publicar, ativa: Ativa): Promise<Ativa>
+  }
   /** O espaço da conta, criado na primeira vez. */
   espacoDaConta(contaId: string, limiteBytes: number, agora: Date): Promise<Espaco>
   /** O espaço único da equipe, criado na primeira vez. */

@@ -1,6 +1,7 @@
 import 'server-only'
 import { AcessoSchema } from '@sistemazero/arquipelago-contracts'
 import { ArquivoCompiladoSchema } from '@sistemazero/molda-cenarios-core/compilar'
+import { Ativa } from '@sistemazero/molda-cenarios-core/composicao'
 import {
   MIME_DO_MANIFESTO,
   PerfilDePublicacaoSchema,
@@ -45,10 +46,11 @@ export function criarLeituraDeCenariosDoJogo(deps: {
   erro(status: number, code: string, mensagem: string): NextResponse
 }) {
   return async (metodo: string, caminho: string, req: Request, user: SessionUser | null) => {
+    const aventura = caminho === 'jogo/aventura'
     const perfil = /^jogo\/perfis\/([^/]+)$/.exec(caminho)
     const recurso = /^jogo\/publicacoes\/([a-f0-9-]{36})\/arquivos\/([a-f0-9]{64})$/.exec(caminho)
     const lote = /^jogo\/publicacoes\/([a-f0-9-]{36})\/arquivos$/.exec(caminho)
-    if (metodo !== 'GET' || (!perfil && !recurso && !lote)) return null
+    if (metodo !== 'GET' || (!aventura && !perfil && !recurso && !lote)) return null
     if (!user) return deps.erro(401, 'UNAUTHENTICATED', 'Entre de novo para continuar.')
     const destino =
       perfil && PerfilDePublicacaoSchema.safeParse({ tipo: 'arquipelago-v2', ilha: perfil[1] })
@@ -71,6 +73,16 @@ export function criarLeituraDeCenariosDoJogo(deps: {
       return deps.erro(502, 'ARQUIPELAGO_INDISPONIVEL', 'O jogo não respondeu agora.')
     if (!decisao.data.liberado)
       return deps.erro(403, 'ARQUIPELAGO_BLOQUEADO', 'O jogo não está liberado para esta conta.')
+    if (aventura) {
+      const r = await deps.gateway.gatewayFetchHmac('/members/internal/cenarios/aventura', {
+        method: 'POST',
+        body: { ator: deps.ator(user) },
+        signal: req.signal,
+      })
+      if (r.status === 200 && !Ativa.nullable().safeParse(r.body).success)
+        return deps.erro(502, 'ARQUIPELAGO_INDISPONIVEL', 'Versão inválida')
+      return deps.responder(r)
+    }
     const ator = deps.ator(user)
     if (destino?.success) {
       const r = await deps.gateway.gatewayFetchHmac(
