@@ -8,17 +8,15 @@ import {
   type ToolCommand,
 } from '@sistemazero/core/course-tools'
 import { useSceneVoice } from '@sistemazero/member-shell/components/use-scene-voice'
-import { ToolArt } from '@sistemazero/ui/course-tools'
-import { ChevronRight, Play, RotateCcw, Target, Volume2, X } from 'lucide-react'
-import Link from 'next/link'
+import { Play, RotateCcw, Volume2, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { cursoHref } from '@/lib/familia-routes'
 import { After, Answer, BoardPreview, Ready, Skills, type Play as Start, Topics } from './cards'
 import { adapt, definition, questions } from './definition'
 import { TrainingFrame } from './frame'
 import { skillInvitation } from './invite'
 import { games, levelFor, themeOf, themes, titleFor, topicOf } from './material'
 import { ChildForm, ChildSelector, type Suggestion, useProfiles } from './profiles'
+import { ToolHeader, ToolPath } from './tool-header'
 import './game.css'
 
 interface Props {
@@ -203,48 +201,39 @@ function Workspace({
   )
   return (
     <div className="sz-page gj">
-      <div className="gj-crumb">
-        <Link href={cursoHref(slug)}>{title}</Link>
-        <ChevronRight size={17} /> Criar um jogo
-      </div>
+      <ToolPath slug={slug} course={title} name="Criar um jogo" />
       <div ref={page} className="sz-card gj-main">
-        <header className="gj-header">
-          <ToolArt art="jogo" />
-          <div className="grow">
-            <h1>Criar um jogo</h1>
-            <p>{words('Responda três perguntas. O jogo sai pronto, do jeito do seu filho.')}</p>
-          </div>
-          <div className="gj-actions">
-            {voice.temVoz && (
-              <button
-                type="button"
-                className="sz-btn-outline"
-                onClick={() =>
-                  voice.falando
-                    ? voice.parar()
-                    : voice.falar((page.current?.innerText ?? '').split('\n').filter(Boolean))
-                }
-              >
-                <Volume2 />
-                {voice.falando ? 'Parar' : 'Ouvir'}
-              </button>
-            )}
-            {complete && (
-              <button type="button" className="sz-btn-outline" onClick={reset}>
-                <RotateCcw />
-                Começar de novo
-              </button>
-            )}
-          </div>
-        </header>
-        <div className="gj-purpose">
-          <Target />
-          <p className="grow">
-            <strong>Pra quê: </strong>
-            {words('Usar o assunto que ele adora pra exercitar uma coisa que ele precisa.')}
-          </p>
-          <ChildSelector profile={profile} suggestions={suggestions} />
-        </div>
+        <ToolHeader
+          art="jogo"
+          name="Criar um jogo"
+          intro={words('Responda três perguntas. O jogo sai pronto, do jeito do seu filho.')}
+          purpose={words('Usar o assunto que ele adora pra exercitar uma coisa que ele precisa.')}
+          child={complete ? <ChildSelector profile={profile} suggestions={suggestions} /> : null}
+          actions={
+            <>
+              {voice.temVoz && (
+                <button
+                  type="button"
+                  className="sz-btn-outline"
+                  onClick={() =>
+                    voice.falando
+                      ? voice.parar()
+                      : voice.falar((page.current?.innerText ?? '').split('\n').filter(Boolean))
+                  }
+                >
+                  <Volume2 />
+                  {voice.falando ? 'Parar' : 'Ouvir'}
+                </button>
+              )}
+              {complete && (
+                <button type="button" className="sz-btn-outline" onClick={reset}>
+                  <RotateCcw />
+                  Começar de novo
+                </button>
+              )}
+            </>
+          }
+        />
         {error}
         {paused && (!ready || session.game !== ready) && (
           <button type="button" className="sz-btn mt-4" onClick={reopen}>

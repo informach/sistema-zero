@@ -2800,6 +2800,21 @@ O BFF adulto lesson-* passa pela fachada privada atual; não usa fallback JWT.
 Histórico não classificado fica em hold. V1 não implementa30/90 de novos cursos
 adultos: esse encadeamento permanece gate comercial, não usar perfil infantil falso.
 
+## Celular, tablet e computador (regra de 01/01/2027)
+
+Funcionar bem nos três é requisito de toda página, ferramenta e atividade, e não acabamento. Quem tem
+filho usa quase sempre o celular. Antes de entregar uma tela, abra em 320, 360, 390, 768, 1024 e 1440:
+
+- nada passa da largura, e nenhuma palavra parte no meio. `[overflow-wrap:anywhere]` em título esconde
+  coluna estreita demais: a grade encolhe e a palavra quebra. Use `break-words` e dê espaço à coluna;
+- de 1024 a 1279 px o menu do lado já aparece, e o meio tem só uns 660 px, menos que no tablet em pé.
+  Coluna fixa de 20rem ao lado do conteúdo começa em `xl:`, e não em `lg:`;
+- alvo de toque com 44 px, campo com letra de 16 px e nada que dependa de passar o mouse;
+- em 360 × 640, o principal da tela aparece sem rolar.
+
+O alto das ferramentas de curso é uma peça só: `ToolPath` e `ToolHeader`, em
+`components/familia/course-tools/tool-header.tsx`. Ferramenta nova usa as duas.
+
 ## Ferramentas de curso na Família
 
 A área abaixo do cabeçalho usa CourseTools somente quando há chaves habilitadas. Acrescente a tela em cursos/[slug]/ferramentas com a chave do registro de core e o mesmo controle de acesso da página criar-um-jogo. Reutilize useProfiles, ChildSelector e ChildForm. Mudar preserva a ficha e acrescentar gera outra. O mapa antigo pertence à primeira. Para revisar as histórias, na raiz execute bun --no-env-file packages/familia/scripts/revisao-jogos.ts revisao.html. A prévia é local e não habilita o curso.

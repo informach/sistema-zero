@@ -88,10 +88,10 @@ export function CursoView({
       <header
         className={cn(
           'sz-card grid overflow-hidden p-0',
-          foto && 'lg:grid-cols-[minmax(0,1fr)_20rem]',
+          foto && 'md:grid-cols-[minmax(0,1fr)_13rem] xl:grid-cols-[minmax(0,1fr)_20rem]',
         )}
       >
-        <div className="flex flex-col justify-between gap-4 bg-(--escuro) p-8 text-(--texto-claro) max-md:p-5">
+        <div className="flex min-w-0 flex-col justify-between gap-4 bg-(--escuro) p-8 text-(--texto-claro) max-md:p-5">
           <div className="flex flex-wrap gap-2">
             <span className="sz-tag bg-(--pen-cartao) text-(--escuro)">
               {entrada
@@ -103,7 +103,7 @@ export function CursoView({
             </span>
           </div>
           <div className="flex flex-col gap-2">
-            <h1 className="sz-h1 text-[2.33rem] text-(--texto-claro) [overflow-wrap:anywhere] max-md:text-[1.75rem]">
+            <h1 className="sz-h1 text-[2.33rem] text-(--texto-claro) max-md:text-[clamp(1.5rem,8.4vw,1.75rem)]">
               {course.title}
             </h1>
             {entrada && <p>{entrada.chamada}</p>}
@@ -142,7 +142,7 @@ export function CursoView({
               <Link
                 href={cursoHref(course.slug, next.lesson.id)}
                 prefetch={false}
-                className="sz-btn bg-(--pen-cartao) text-(--escuro) hover:bg-(--chao-2)"
+                className="sz-btn bg-(--pen-cartao) text-(--escuro) hover:bg-(--chao-2) max-sm:w-full max-sm:px-3"
               >
                 <Play className="fill-current" aria-hidden />
                 {concluido
@@ -166,7 +166,13 @@ export function CursoView({
           </div>
         </div>
         {foto ? (
-          <div className="relative min-h-80 bg-(--parte-aprender-suave) max-lg:min-h-56">
+          <div
+            className={cn(
+              'relative min-h-80 bg-(--parte-aprender-suave) max-md:min-h-56',
+              // No celular, a foto de quem apresenta sai: as ferramentas e as aulas sobem.
+              !entrada && 'max-md:hidden',
+            )}
+          >
             <img
               src={foto}
               alt={fotoAlt}
@@ -183,7 +189,7 @@ export function CursoView({
         <CourseTools slug={course.slug} config={course.courseTools} />
       )}
       {pratica}
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <section
           aria-labelledby="aulas"
           className="sz-card flex min-w-0 flex-col gap-2 p-6 max-md:p-4"
