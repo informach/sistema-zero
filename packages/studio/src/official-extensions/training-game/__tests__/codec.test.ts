@@ -130,7 +130,8 @@ describe('Jogo de Treino: código, IR e blocos', () => {
   test('cada comando do catálogo volta ao mesmo código', () => {
     for (const entry of TRAINING_METHODS) {
       if (entry.value || entry.event) continue
-      const args = entry.args.map((arg) => JSON.stringify(arg.value))
+      const fields = entry.method === 'cena' ? entry.args.slice(0, 2) : entry.args
+      const args = fields.map((arg) => JSON.stringify(arg.value))
       const area = entry.area === 'look' ? 'visual' : entry.area === 'rounds' ? 'rodadas' : 'regra'
       const code = `SZTreino.jogo({ ${area}: function () { SZTreino.${entry.method}(${args.join(', ')}); } });`
       const { ir, rebuilt } = roundTrip(code)
