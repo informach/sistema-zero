@@ -50,7 +50,8 @@ jobs:
       - name: Contas de teste da staging (mascaradas)
         env:
           SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
-        run: node scripts/qa/aceite-staging-contas.mjs "$RUNNER_TEMP/contas-staging.json"
+          SZ_STAGE_TEST_STAFF: ${{ secrets.SZ_STAGE_TEST_STAFF }}
+        run: node scripts/qa/aceite-staging-contas.mjs --multiplayer "$RUNNER_TEMP/contas-staging.json"
 
       - name: Aceite na staging
         working-directory: packages/studio
