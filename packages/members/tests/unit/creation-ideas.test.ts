@@ -13,7 +13,7 @@ const sql = await Bun.file(
     import.meta.url,
   ),
 ).text()
-const items = Array.from(sql.matchAll(/\('([^']+)', '(.+)'::jsonb\)/g), ([, id, data]) =>
+const originals = Array.from(sql.matchAll(/\('([^']+)', '(.+)'::jsonb\)/g), ([, id, data]) =>
   adminIdeaSchema.parse({
     id,
     versao: 1,
@@ -21,18 +21,25 @@ const items = Array.from(sql.matchAll(/\('([^']+)', '(.+)'::jsonb\)/g), ([, id, 
     ...JSON.parse(data!),
   }),
 )
+const items = [
+  ...originals,
+  ...Array.from({ length: 3 }, () =>
+    adminIdeaSchema.parse({ ...originals[0], id: crypto.randomUUID(), estado: 'rascunho' }),
+  ),
+]
 const monday = Date.parse('2027-01-04T03:00:00.000Z')
-test('sete originais e três rascunhos, com destaque semanal estável em Brasília', () => {
-  expect(items).toHaveLength(10)
+test('seis originais e três rascunhos de teste, com destaque semanal estável em Brasília', () => {
+  expect(originals).toHaveLength(6)
+  expect(items).toHaveLength(9)
   const list = activeIdeas(items, monday)
-  expect(list).toHaveLength(7)
+  expect(list).toHaveLength(6)
   expect(list).toEqual(activeIdeas([...items].reverse(), monday + 86400000))
   expect(list[0]?.id).not.toBe(activeIdeas(items, monday - 1)[0]?.id)
   expect(list.every((x) => !('estado' in x || 'versao' in x))).toBe(true)
 })
 test('agenda, expiração, prioridade da novidade, arquivo e rejeição de conteúdo fora do contrato', () => {
   const nova: AdminIdea = {
-    ...items[7]!,
+    ...items[6]!,
     estado: 'publicada',
     inicio: new Date(monday).toISOString(),
     fim: new Date(monday + 60000).toISOString(),
@@ -87,8 +94,8 @@ test('sessão própria, permissão, isolamento de rascunhos e edição concorren
       }),
     )
   }
-  expect(await (await call('admin')).json()).toHaveLength(10)
-  expect(await (await call('parents')).json()).toHaveLength(7)
+  expect(await (await call('admin')).json()).toHaveLength(9)
+  expect(await (await call('parents')).json()).toHaveLength(6)
   expect(scopes).toEqual(['all', 'published'])
   for (const extra of [
     { 'x-auth-app': '' },
