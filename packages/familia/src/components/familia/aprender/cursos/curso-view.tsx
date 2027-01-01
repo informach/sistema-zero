@@ -1,7 +1,7 @@
 'use client'
 
 import { COURSE_HELP_BODY_MAX } from '@sistemazero/core/learning/course-help'
-import { Award, Check, Download, FileText, Lock, Play, Star } from 'lucide-react'
+import { Award, Check, Download, FileText, Lock, Play, ShieldCheck, Star } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 import { CourseAccessNote } from '@/components/community/course-access-note'
@@ -321,6 +321,19 @@ export function CursoView({
           <div id="duvidas">
             <DuvidaDoCurso courseSlug={course.slug} />
           </div>
+          {course.courseTools?.enabled.includes('dizer') && (
+            <Link
+              className="sz-card flex items-center gap-3 p-5"
+              href={cursoHref(course.slug) + '/aconteceu-algo-estranho'}
+              prefetch={false}
+            >
+              <ShieldCheck className="shrink-0" aria-hidden />
+              <span>
+                <strong className="block">Aconteceu algo estranho</strong>O que fazer se alguém
+                pediu foto, contato ou segredo
+              </span>
+            </Link>
+          )}
           <section aria-labelledby="avaliar" className="sz-card flex flex-col gap-2.5 p-5">
             <h3 id="avaliar" className="sz-h3">
               Avaliar o curso
@@ -486,6 +499,7 @@ function DuvidaDoCurso({ courseSlug }: { courseSlug: string }) {
   const [text, setText] = useState('')
   // A pessoa pode começar a escrever no HTML inicial, antes do primeiro onChange.
   useEffect(() => {
+    if (window.location.hash === '#duvidas') campo.current?.focus()
     const rascunho = campo.current?.value
     if (rascunho) setText(rascunho)
   }, [])

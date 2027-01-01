@@ -50,6 +50,10 @@ jobs:
       - name: Preparar o Chromium
         working-directory: packages/studio
         run: bun node_modules/@playwright/test/cli.js install --with-deps chromium
+      - name: Preparar WebKit para Dizer
+        if: matrix.provas == 'dizer'
+        working-directory: packages/studio
+        run: bun node_modules/@playwright/test/cli.js install --with-deps webkit
       - name: Copiar os desenhos dos personagens
         working-directory: packages/familia
         run: bun --no-env-file ../edisvg/scripts/sync-assets.ts public
@@ -65,6 +69,9 @@ jobs:
             echo "== $prova"
             node "packages/familia/tests/${prova}-browser.mjs" || falhou=1
           done
+          if [ "${{ matrix.provas }}" = dizer ]; then
+            TRAINING_BROWSER=webkit node packages/familia/tests/dizer-browser.mjs || falhou=1
+          fi
           exit $falhou
       - uses: actions/upload-artifact@v4
         if: failure()

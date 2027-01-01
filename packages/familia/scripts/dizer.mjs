@@ -45,7 +45,7 @@ const themes = JSON.parse(
   readFileSync(file('src/components/familia/course-tools/themes.json'), 'utf8'),
 )
 const topics = topicIds.map((key) => {
-  if (!key) return null
+  if (!key || key === 'coracao') return null
   const theme = themes.find((t) => t.key === key)
   if (!theme) throw Error(key)
   return theme.name[0].toLowerCase() + theme.name.slice(1)

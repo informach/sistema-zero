@@ -4,7 +4,7 @@ import { items, topics } from './situacoes.json'
 
 test('26 situações nas três faixas, dois tempos e dois pronomes, com e sem assunto', () => {
   expect(items).toHaveLength(26)
-  expect(topics.filter(Boolean)).toHaveLength(85)
+  expect(topics.filter(Boolean)).toHaveLength(84)
   for (const item of items)
     for (const age of [7, 8, 11, 12])
       for (const girl of [true, false])
@@ -32,4 +32,14 @@ test('dois avisos com acesso à segurança e um sem', () => {
     ['quer-mandar-foto', true],
     ['ia-fez', false],
   ])
+})
+
+test('Outro assunto e a escolha em aberto usam a frase sem interesse', () => {
+  const start = items.find((s) => s.id === 'por-onde-comecar')!
+  for (const index of [7, 8]) {
+    expect(topics[index]).toBeNull()
+    expect(resposta(start, 8, true, false, topics[index]).phrase).toBe(
+      'E se tivesse uma coisa que você adora na sua ideia? O que ia acontecer?',
+    )
+  }
 })

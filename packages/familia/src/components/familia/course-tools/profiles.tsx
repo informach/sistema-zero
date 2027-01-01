@@ -218,8 +218,10 @@ export function ChildForm({
 export function ChildSelector({
   profile,
   suggestions,
+  question = 'Pra quem é o jogo?',
 }: {
   profile: Profiles
+  question?: string
   suggestions?: Suggestion[]
 }) {
   const { child, state, send } = profile
@@ -255,11 +257,7 @@ export function ChildSelector({
         </span>
         <ChevronDown size={18} className="flex-none" />
       </button>
-      <Dialog
-        open={open}
-        onClose={close}
-        title={mode === 'remove' ? 'Apagar a ficha?' : 'Pra quem é o jogo?'}
-      >
+      <Dialog open={open} onClose={close} title={mode === 'remove' ? 'Apagar a ficha?' : question}>
         {mode === 'list' ? (
           <div className="flex flex-col gap-3">
             {state?.children.map((x) => (
@@ -337,7 +335,7 @@ export function CourseTools({
             Tentar de novo
           </button>
         ) : (
-          <ChildSelector profile={profile} />
+          <ChildSelector profile={profile} question="Pra quem é?" />
         )
       }
       base={cursoHref(slug) + '/ferramentas'}

@@ -13,12 +13,14 @@ import {
   Tablet,
   Volume2,
 } from 'lucide-react'
-import { type CSSProperties, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { cursoHref } from '@/lib/familia-routes'
 import { ChildForm, ChildSelector, type Suggestion, useProfiles } from '../profiles'
 import { ToolHeader, ToolPath } from '../tool-header'
 import { type Item, type Material, pronome, resposta } from './frase'
+import { linkedLesson } from './lesson'
 import { Protecao } from './protecao'
+import { useScenes } from './scenes'
 import '../game.css'
 import './dizer.css'
 
@@ -36,6 +38,7 @@ type Props = {
   material: Material
   preview?: boolean
   suggestions?: Suggestion[]
+  outline?: { id: string; completed: boolean }[]
   lessons?: Record<string, { number: number; id: string; completed: boolean }>
 }
 const title = 'O que eu digo agora?'
@@ -45,7 +48,15 @@ function localVoice() {
   return window.speechSynthesis?.getVoices().find((v) => v.lang.toLowerCase().startsWith('pt'))
     ?.localService
 }
-export function Dizer({ slug, course, material, preview, suggestions, lessons }: Props) {
+export function Dizer({
+  slug,
+  course,
+  material,
+  preview,
+  suggestions,
+  lessons,
+  outline = [],
+}: Props) {
   const profile = useProfiles(slug, preview)
   const { child, state, error, load } = profile
   const voice = useSceneVoice()
@@ -66,7 +77,10 @@ export function Dizer({ slug, course, material, preview, suggestions, lessons }:
     item && age
       ? resposta(item, age, girl, short, topic === undefined ? null : material.topics[topic])
       : undefined
-  const lesson = useChoice && lessons?.[useChoice[0]]
+  const images = useScenes(uses)
+  const lesson =
+    useChoice &&
+    (lessons?.[useChoice[0]] ?? linkedLesson(useChoice[0], outline, state?.activityLessons))
   const step = help ? 3 : item ? 2 : useChoice ? 1 : 0
   const focus = useRef(false)
   useEffect(() => {
@@ -77,6 +91,7 @@ export function Dizer({ slug, course, material, preview, suggestions, lessons }:
   }, [])
   useEffect(() => {
     const back = (event: PopStateEvent) => {
+      parar()
       const next = event.state?.dizer ?? 0
       focus.current = true
       protect(next === 3)
@@ -85,7 +100,7 @@ export function Dizer({ slug, course, material, preview, suggestions, lessons }:
     }
     window.addEventListener('popstate', back)
     return () => window.removeEventListener('popstate', back)
-  }, [])
+  }, [parar])
   useEffect(() => {
     if (!focus.current) return
     focus.current = false
@@ -119,12 +134,8 @@ export function Dizer({ slug, course, material, preview, suggestions, lessons }:
     ) : null
   }
   function picture(s: Item) {
-    const href = '/dizer/grupo-' + s.uso + '.svg#' + (girl ? 'ela' : 'ele') + options.indexOf(s)
-    return (
-      <svg className="dz-scene" aria-hidden="true" viewBox="0 0 122 88">
-        <use href={href} />
-      </svg>
-    )
+    const src = images[s.uso + (girl ? 'ela' : 'ele') + options.indexOf(s)]
+    return <img className="dz-scene" src={src} alt="" width="122" height="88" />
   }
   const ready = !!first && !!age
   return (
@@ -134,7 +145,6 @@ export function Dizer({ slug, course, material, preview, suggestions, lessons }:
       ) : (
         <div
           className="gj dizer"
-          style={{ '--dz-fala': 'url(/dizer/fala.svg)' } as CSSProperties}
           data-step={step}
           onClickCapture={(e) => {
             if ((e.target as Element).closest('.tool-child')) parar()
@@ -151,7 +161,15 @@ export function Dizer({ slug, course, material, preview, suggestions, lessons }:
                 (girl ? 'sua filha' : 'seu filho') +
                 ' na hora, sem dar a resposta pronta.'
               }
-              child={ready ? <ChildSelector profile={profile} suggestions={suggestions} /> : null}
+              child={
+                ready ? (
+                  <ChildSelector
+                    question="Pra quem é a frase?"
+                    profile={profile}
+                    suggestions={suggestions}
+                  />
+                ) : null
+              }
               actions={
                 ready ? (
                   <>
@@ -268,19 +286,21 @@ export function Dizer({ slug, course, material, preview, suggestions, lessons }:
                             </button>
                           </header>
                           <div className="dz-time" style={{ background: useChoice[3] }}>
-                            {['Só um minutinho', 'Dá pra sentar'].map((label, i) => (
-                              <button
-                                key={label}
-                                type="button"
-                                aria-pressed={short === (i === 0)}
-                                onClick={() => {
-                                  parar()
-                                  time(i === 0)
-                                }}
-                              >
-                                {label}
-                              </button>
-                            ))}
+                            <div>
+                              {['Só um minutinho', 'Dá pra sentar'].map((label, i) => (
+                                <button
+                                  key={label}
+                                  type="button"
+                                  aria-pressed={short === (i === 0)}
+                                  onClick={() => {
+                                    parar()
+                                    time(i === 0)
+                                  }}
+                                >
+                                  {label}
+                                </button>
+                              ))}
+                            </div>
                           </div>
                           <div className="dz-say">
                             <strong>Fale do seu jeito</strong>

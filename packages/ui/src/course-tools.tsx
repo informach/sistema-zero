@@ -13,7 +13,27 @@ export function ToolArt({ art }: { art: string }) {
         strokeWidth="1.4"
         strokeLinejoin="round"
       >
-        {art === 'jogo' ? (
+        {art === 'fala' ? (
+          <g
+            transform="translate(0 3) scale(.333)"
+            stroke="#142d53"
+            strokeWidth="3.4"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path
+              fill="#4279f5"
+              d="M8 26Q8 12 23 12h34q13 0 13 13v13q0 14-13 14H33L18 64V52Q8 52 8 41Z"
+            />
+            <path stroke="white" d="M22 27h32M22 36h15" />
+            <path
+              fill="#ffd15d"
+              d="M45 46q0-10 10-10h34q11 0 11 11v12q0 9-10 9v11L74 68H56q-11 0-11-11z"
+            />
+            <path d="M59 52h2m10 0h2m10 0h2" strokeWidth="5" />
+          </g>
+        ) : art === 'jogo' ? (
           <>
             <path fill="#72daca" d="M2 5h12a4 4 0 1 0 8 0h12v26H2Z" />
             <path fill="#b5a9ff" d="M2 18h12a4 4 0 1 0 8 0h12v13H2Z" />

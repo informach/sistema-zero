@@ -3,12 +3,6 @@
   --navy: #002a73;
   --gold: #fff1cd;
 }
-.dizer .sz-tool-art {
-  background: #e6efff var(--dz-fala) center / 80% auto no-repeat;
-}
-.dizer .sz-tool-art svg {
-  visibility: hidden;
-}
 .dizer :is(h1, h2, h3) {
   font-weight: 900;
   line-height: 1.2;
@@ -192,12 +186,12 @@
   justify-self: start;
 }
 .dz-time {
-  grid-template-columns: 1fr 1fr;
-  padding: 5px 14px 14px;
-  gap: 0;
+  padding: 5px 12px 14px;
 }
 .dz-time button {
-  background: #ffffffc9;
+  background: transparent;
+  padding: 6px;
+  color: var(--navy);
   font-size: 0.9375rem;
   border-radius: 12px;
 }
@@ -294,7 +288,35 @@
 .dz-help a.sz-btn-outline {
   color: inherit;
 }
+.dz-time > div {
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  background: #fffaf0;
+  border-radius: 15px;
+  grid-template-columns: 1fr 1fr;
+}
+.dizer .dz-scene {
+  aspect-ratio: 122 / 88;
+}
 @container dizer (width < 600px) {
+  .dizer .dz-card header h3 {
+    font-size: max(17px, 0.95rem);
+  }
+  .dizer .dz-card header .dz-scene {
+    max-width: 22%;
+  }
+  .dizer .dz-card header button {
+    padding-inline: 8px;
+  }
+  .dizer .dz-card header {
+    gap: 7px;
+    padding-inline: 9px;
+  }
+  .dizer .dz-time button {
+    font-size: max(15px, 0.84rem);
+    padding: 7px 5px;
+  }
   .dizer:not([data-step="0"]) :is(.dz-start, .tool-purpose, .tool-actions),
   .dizer[data-step="2"] .dz-list,
   .dz-result > h2 {

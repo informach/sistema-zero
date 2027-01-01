@@ -2,6 +2,30 @@ import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 
+import { medirLargura } from './fixtures/larguras.mjs'
+
+const browser = process.env.TRAINING_BROWSER ?? 'chromium'
+async function checkScenes(page) {
+  const scenes = page.locator('.dz-scene:visible')
+  if (!(await scenes.count())) return
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('.dz-scene')].every(
+      (img) => img.complete && img.naturalWidth > 0,
+    ),
+  )
+  await scenes.evaluateAll(async (images) => {
+    for (const image of images) {
+      await image.decode()
+      const canvas = document.createElement('canvas')
+      canvas.width = 122
+      canvas.height = 88
+      const ctx = canvas.getContext('2d')
+      ctx.drawImage(image, 0, 0)
+      const rgba = ctx.getImageData(0, 0, 122, 88).data
+      if (rgba.filter((v, i) => i % 4 === 3 && v > 80).length < 300) throw Error('Desenho vazio')
+    }
+  })
+}
 const id = '66666666-aaaa-4666-8666-666666666666'
 const children = ['Theo', 'Lara', 'Lucas'].map((first, i) => ({
   id: first,
@@ -14,7 +38,8 @@ await runFamiliaComponentBrowser(
   {
     entry: 'tests/fixtures/dizer.tsx',
     cache: 'familia-mesa',
-    artifacts: 'dizer',
+    browser,
+    artifacts: 'dizer/' + browser,
     sessionId: id,
     async api(req, url, send) {
       if (url.pathname.endsWith('/tools')) {
@@ -39,7 +64,39 @@ await runFamiliaComponentBrowser(
     page.setDefaultTimeout(8000)
     const open = () => page.goto(origin + '/cursos/curso-teste/ferramentas/o-que-eu-digo-agora')
     const click = (name) => page.getByRole('button', { name }).first().click()
+    // Reproduz o caminho antigo sob rede lenta. A espera por document.images
+    // termina antes do símbolo externo, que ainda não tem geometria.
+    await open()
+    await page.locator('.dz-uses').waitFor()
+    let release
+    const pending = new Promise((ok) => {
+      release = ok
+    })
+    await page.route('**/prova-antiga.svg', async (route) => {
+      await pending
+      await route.fulfill({
+        path: new URL('../public/dizer/grupo-Jogar.svg', import.meta.url).pathname,
+        contentType: 'image/svg+xml',
+      })
+    })
+    const empty = await page.evaluate(async () => {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+      svg.id = 'antiga'
+      svg.innerHTML = '<use href="/prova-antiga.svg#ele0"/>'
+      document.body.append(svg)
+      await Promise.all([...document.images].map((i) => i.decode().catch(() => {})))
+      return svg.getBBox().width === 0
+    })
+    release()
+    assert(empty)
+    await page.waitForFunction(() => document.querySelector('#antiga').getBBox().width > 0)
+    console.log(browser, 'símbolo vazio antes da resposta e visível depois')
+    await page.unroute('**/prova-antiga.svg')
     for (const [width, height] of [
+      [320, 640],
+      [390, 844],
+      [640, 360],
+      [1024, 768],
       [360, 640],
       [768, 1024],
       [1440, 940],
@@ -51,6 +108,26 @@ await runFamiliaComponentBrowser(
           await Promise.all([...document.images].map((img) => img.decode().catch(() => {})))
           window.scrollTo(0, 0)
         })
+        await checkScenes(page)
+        const defects = await page.evaluate(medirLargura)
+        if (defects.length) console.log(browser, width, key, defects)
+        assert.deepEqual(defects, [])
+        await page.evaluate(() => window.scrollTo(0, 0))
+        if (width === 360 && ['raiva', 'minuto', 'cuidado'].includes(key)) {
+          assert(
+            await page
+              .locator('blockquote')
+              .evaluate((el) => el.getBoundingClientRect().bottom <= 570),
+          )
+          if (key === 'raiva')
+            assert(
+              await page
+                .locator('.dz-card h3')
+                .evaluate(
+                  (el) => el.clientHeight <= parseFloat(getComputedStyle(el).lineHeight) * 2 + 1,
+                ),
+            )
+        }
         // Foto inteira com a barra fixa no rodapé, sem encobrir o meio do texto.
         if (fullPage && width < 1024) {
           const extent = await page.evaluate(() =>
@@ -76,6 +153,7 @@ await runFamiliaComponentBrowser(
             .evaluateAll((buttons) => buttons.map((b) => b.getBoundingClientRect().bottom)),
         )
       await click('Jogando')
+      await page.locator('.dz-options button').first().waitFor()
       await photo('lista')
       await click('Perdeu e ficou bravo')
       await photo('minuto')
@@ -109,6 +187,12 @@ await runFamiliaComponentBrowser(
       await photo('seguranca')
       await page.goBack()
       await page.locator('.dz-warning').waitFor()
+      if (width < 600) await click('Ver outra situação')
+      await click(/Ficou chateada/)
+      await checkScenes(page)
+      await page.goBack()
+      await page.goBack()
+      await page.locator('.dz-uses').waitFor()
       state = { children: [] }
       await open()
       await page.locator('.dz-form').waitFor()
