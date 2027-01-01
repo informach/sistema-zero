@@ -4,12 +4,103 @@ import { join } from 'node:path'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 import { medirLargura } from './fixtures/larguras.mjs'
 
+// Executada no documento da foto. O canvas converte também cores CSS em oklch e display-p3.
+function checkButtons() {
+  const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+  const errors = []
+  const colors = new Map()
+  function read(color) {
+    if (!colors.has(color)) {
+      context.clearRect(0, 0, 1, 1)
+      context.fillStyle = color
+      context.fillRect(0, 0, 1, 1)
+      colors.set(
+        color,
+        [...context.getImageData(0, 0, 1, 1).data].map((n) => n / 255),
+      )
+    }
+    return colors.get(color)
+  }
+  function over(top, bottom, opacity = 1) {
+    const alpha = (top[3] ?? 1) * opacity
+    return bottom.slice(0, 3).map((v, i) => top[i] * alpha + v * (1 - alpha))
+  }
+  function luminance(rgb) {
+    const [r, g, b] = rgb.map((n) => (n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  const notice = document.querySelector('.pl-notice')?.getBoundingClientRect()
+  const seen = []
+  for (const btn of document.querySelectorAll(
+    'button,[role="button"],input[type="submit"],input[type="button"]',
+  )) {
+    const rect = btn.getBoundingClientRect()
+    if (!rect.width || !rect.height || getComputedStyle(btn).visibility !== 'visible') continue
+    if (
+      notice?.width &&
+      notice.bottom > rect.top &&
+      notice.top < rect.bottom &&
+      notice.left < rect.right &&
+      notice.right > rect.left
+    )
+      errors.push('Aviso sobre ' + btn.innerText)
+    const labels = new Set()
+    const walker = document.createTreeWalker(btn, NodeFilter.SHOW_TEXT)
+    while (walker.nextNode()) {
+      const node = walker.currentNode
+      if (!node.textContent.trim() || node.parentElement.closest('svg, .sr-only')) continue
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      if (
+        range.getBoundingClientRect().width > 0 &&
+        getComputedStyle(node.parentElement).visibility === 'visible'
+      )
+        labels.add(node.parentElement)
+    }
+    if (!labels.size) labels.add(btn.querySelector('svg') ?? btn)
+    for (const label of labels) {
+      const layers = []
+      for (let node = label; node; node = node.parentElement) layers.unshift(getComputedStyle(node))
+      let background = [1, 1, 1]
+      const below = []
+      for (const layer of layers) {
+        below.push(background)
+        background = over(read(layer.backgroundColor), background)
+      }
+      let ink = over(read(getComputedStyle(label).color), background)
+      for (let i = layers.length - 1; i >= 0; i--) {
+        const alpha = Number(layers[i].opacity)
+        ink = over(ink, below[i], alpha)
+        background = over(background, below[i], alpha)
+      }
+      const a = luminance(ink) + 0.05,
+        b = luminance(background) + 0.05
+      const ratio = Math.max(a, b) / Math.min(a, b)
+      seen.push(ratio)
+      if (ratio < 4.5)
+        errors.push(
+          'Contraste ' +
+            ratio.toFixed(3) +
+            ' em ' +
+            (btn.innerText || btn.ariaLabel || btn.className) +
+            ' (' +
+            getComputedStyle(label).color +
+            ' sobre ' +
+            background.map((n) => Math.round(n * 255)).join(',') +
+            ')',
+        )
+    }
+  }
+  return { errors, count: seen.length, min: seen.length ? Math.min(...seen) : null }
+}
+
 const { state, fixtures, girls } = JSON.parse(
   execFileSync('bun', ['--no-env-file', 'packages/familia/tests/fixtures/plano-server.ts'], {
     encoding: 'utf8',
   }),
 )
 const browser = process.env.PLAN_BROWSER ?? 'chromium'
+let emptyHistory = false
 let current
 const demo = state.children[0]
 const defects = []
@@ -37,9 +128,10 @@ await runFamiliaComponentBrowser(
             'settings',
             'change',
             'reminder',
-          ].includes(cmd.operation)
+          ].includes(cmd.operation) ||
+          cmd.ideas
         ) {
-          current = JSON.parse(
+          const result = JSON.parse(
             execFileSync(
               'bun',
               ['--no-env-file', 'packages/familia/tests/fixtures/plano-server.ts', '--operation'],
@@ -50,9 +142,18 @@ await runFamiliaComponentBrowser(
               },
             ),
           )
+          if (cmd.ideas) return send(result)
+          current = result
         }
         if (cmd.operation === 'preview') current = fixtures.semana
-        if (cmd.operation === 'read' && cmd.archive) return send(fixtures.historico)
+        if (cmd.operation === 'read' && cmd.archive) {
+          const history = {
+            ...fixtures.historico,
+            settings: current.settings,
+            revision: current.revision,
+          }
+          current = emptyHistory ? { ...history, days: [], archive: [] } : history
+        }
         if (cmd.operation === 'saveWeek') current = fixtures.corrido
         return send(current)
       }
@@ -62,16 +163,23 @@ await runFamiliaComponentBrowser(
   },
   async ({ page, origin, artifacts }) => {
     // A imagem do Linux pode vir sem vozes. Exercite a mesma detecção do aparelho com uma voz pt-BR de teste.
-    if (browser === 'chromium')
-      await page.addInitScript(() => {
-        if (!('speechSynthesis' in window))
-          Object.defineProperty(window, 'speechSynthesis', { value: new EventTarget() })
-        if (!window.SpeechSynthesisUtterance)
-          Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: class {} })
-        Object.defineProperty(window.speechSynthesis, 'getVoices', {
-          value: () => [{ lang: 'pt-BR' }],
+    await page.addInitScript(() => {
+      if (!navigator.mediaDevices) Object.defineProperty(navigator, 'mediaDevices', { value: {} })
+      if (!navigator.mediaDevices.getUserMedia)
+        Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+          value: async () => {
+            throw new Error('A prova não grava áudio')
+          },
         })
+      if (!window.MediaRecorder) Object.defineProperty(window, 'MediaRecorder', { value: class {} })
+      if (!('speechSynthesis' in window))
+        Object.defineProperty(window, 'speechSynthesis', { value: new EventTarget() })
+      if (!window.SpeechSynthesisUtterance)
+        Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: class {} })
+      Object.defineProperty(window.speechSynthesis, 'getVoices', {
+        value: () => [{ lang: 'pt-BR' }],
       })
+    })
     await page.route(/\/ferramentas\/plano-telas-aliadas\/parte\?/, (route) => {
       const values = new URL(route.request().url()).searchParams
       assert.match(values.get('aula') ?? '', /^aula-[4-8]$/)
@@ -110,12 +218,21 @@ await runFamiliaComponentBrowser(
       await page.setViewportSize(size)
       await paint()
     }
+    let samples = 0,
+      minimum = Infinity
+    const inspect = async () => {
+      const errors = await page.evaluate(medirLargura)
+      const result = await page.evaluate(checkButtons)
+      samples += result.count
+      if (result.min !== null) minimum = Math.min(minimum, result.min)
+      return errors.concat(result.errors)
+    }
     const capture = async (label, width) => {
       await page.evaluate(async () => {
         await Promise.all([...document.images].map((img) => img.decode().catch(() => null)))
         window.scrollTo(0, 0)
       })
-      const errors = await page.evaluate(medirLargura)
+      const errors = await inspect()
       if (errors.length) defects.push({ photo: label + '-' + width, issues: errors })
       await paint()
       await page.screenshot({ path: join(artifacts, label + '-' + width + '.png'), fullPage: true })
@@ -139,6 +256,8 @@ await runFamiliaComponentBrowser(
         const photo = `${screen}-${width}`
         if (width >= 768 && browser === 'chromium')
           await page.locator('.tool-actions button').first().waitFor({ timeout: 4500 })
+        if (screen === 'dias')
+          await page.locator('.tool-actions button').first().waitFor({ timeout: 6000 })
         if (screen === 'menina13') {
           await page.evaluate((desktop) => {
             if (desktop)
@@ -175,7 +294,7 @@ await runFamiliaComponentBrowser(
           await Promise.all([...document.images].map((img) => img.decode().catch(() => null)))
           window.scrollTo(0, 0)
         })
-        const issues = await page.evaluate(medirLargura)
+        const issues = await inspect()
         issues.push(
           ...(await page.evaluate(() => {
             const errors = []
@@ -260,7 +379,22 @@ await runFamiliaComponentBrowser(
         .first()
         .click()
       await page.locator('[data-screen=frase]').waitFor()
+      const voice = page
+        .locator(
+          '.pl-form [data-sz-voice-input],.pl-form [data-sz-voice-input-button],.pl-form button:has-text("Falar")',
+        )
+        .first()
+      await voice.waitFor({ timeout: 6500 })
+      assert.equal(await page.locator('.pl-today,.pl-week,.pl-tabs').count(), 0)
       await capture('editar', width)
+      await page.locator('.pl-form header button').first().click()
+      await page.locator('.pl-today').waitFor({ timeout: 6500 })
+      await page
+        .locator('.pl-phrase')
+        .getByRole('button', { name: /Mudar do meu jeito/ })
+        .first()
+        .click()
+      await voice.waitFor({ timeout: 6500 })
       const sentence = 'Me conta no jantar de quem era o avião e como você descobriu.'
       await page.locator('.pl-form textarea').fill(sentence)
       await page.locator('.pl-form button').last().click()
@@ -268,25 +402,78 @@ await runFamiliaComponentBrowser(
         .locator('.pl-phrase [data-first]')
         .filter({ hasText: sentence })
         .waitFor({ timeout: 7500 })
+      await page
+        .locator('.pl-notice')
+        .filter({ hasText: /Guardad/ })
+        .waitFor({ state: 'hidden', timeout: 4600 })
       for (const [i, code] of ['yes', 'no', 'later'].entries()) {
         await page.locator('.pl-invite .pl-story button').nth(i).click()
+        assert.ok(!(await page.locator('.pl-notice').textContent({ timeout: 2000 })))
         const panel = page.locator(`[data-screen="${code}"]`)
         await panel.waitFor({ timeout: 6000 })
         if (i === 0) {
           await panel.locator('.pl-actions button').first().click()
           await panel.locator('textarea').fill('Ele me explicou como reconheceu o avião pela asa.')
         }
+        if (i === 0) {
+          await panel.locator('[data-preview]').waitFor({ timeout: 12000 })
+          const quote = panel.locator('[data-preview]')
+          const old = await quote.textContent()
+          await panel.locator('[data-topics] button[aria-pressed="false"]').first().click()
+          await page.waitForFunction(
+            (before) => {
+              const el = document.querySelector('[data-preview]')
+              return el && el.textContent !== before
+            },
+            old,
+            { timeout: 12000 },
+          )
+          const other = panel.getByRole('button', { name: 'Outra frase', exact: true })
+          await other.click({ timeout: 6000 })
+          assert.notEqual(await quote.textContent(), old)
+        }
         await capture(code, width)
+        const shown =
+          i === 0 ? (await panel.locator('[data-preview]').textContent()).slice(1, -1) : undefined
+        const chosenDate =
+          i === 0 ? await panel.locator('[data-preview]').getAttribute('data-preview') : undefined
         await panel.locator('button').last().click()
-        await page.locator('.pl-invite').waitFor({ timeout: 7000 })
+        await page.locator('.pl-invite').waitFor({ timeout: 9000 })
+        if (i === 0) {
+          const planned = current.days.find((d) => d.date === chosenDate)
+          assert.equal(planned?.pergunta ?? planned?.frase, shown)
+        }
       }
+      await open('corrido')
+      emptyHistory = true
+      await page.locator('.pl-tabs button').last().click()
+      await page.locator('[data-screen=historico]').waitFor({ timeout: 8000 })
+      await capture('sem-historico', width)
+      emptyHistory = false
       await open('corrido')
       await page.locator('.pl-tabs button').last().click()
       await page.locator('[data-screen=historico]').waitFor({ timeout: 7000 })
-      await page.locator('.pl-record summary').first().click()
+      await capture('historico-fechado', width)
+      await page.locator('.pl-cards button').first().click()
+      await page.locator('.pl-all').waitFor({ timeout: 7500 })
       await capture('historico', width)
-      await page.locator('.pl-record summary').first().click()
+      await page.locator('.pl-cards button').first().click()
+      await page.locator('.pl-all').waitFor({ state: 'detached', timeout: 3000 })
       await capture('usos', width)
+      assert.equal(await page.locator('.pl-cards button:enabled').count(), 5)
+      const suggested = page.locator('[data-screen=historico] button.pl-topic')
+      assert.equal(await suggested.count(), 4)
+      const topicsBefore = current.settings.topics.length
+      const firstTopic = await suggested.first().innerText()
+      await suggested.first().click()
+      await page.waitForFunction(
+        (before) =>
+          document.querySelector('[data-screen=historico] button.pl-topic')?.innerText !== before &&
+          !!document.querySelector('[data-screen=historico] button.pl-topic:enabled'),
+        firstTopic,
+        { timeout: 10000 },
+      )
+      assert.equal(current.settings.topics.length, topicsBefore + 1)
       await page.getByRole('button', { name: 'Apagar o plano', exact: true }).click()
       await capture('apagar', width)
       if (width === 360) {
@@ -302,6 +489,17 @@ await runFamiliaComponentBrowser(
         const { writeFile } = await import('node:fs/promises')
         await writeFile(join(artifacts, 'usos.pdf'), Buffer.from(bytes))
       }
+      await open('semana')
+      await page.locator('.pl-week').waitFor({ timeout: 7000 })
+      const weekEdit = page
+        .locator('.pl-week-day .pl-edit button:visible')
+        .filter({ hasText: /Mudar do meu jeito/ })
+        .first()
+      await weekEdit.click({ timeout: 6000 })
+      await voice.waitFor({ timeout: 6000 })
+      await capture('editar-semana', width)
+      await page.locator('.pl-form header button').first().click()
+      await weekEdit.waitFor({ timeout: 6000 })
       await open('resumo')
       await page.locator('[data-screen=resumo] button').last().click()
       await page.locator('[data-screen=semana] .pl-week').waitFor({ timeout: 7000 })
@@ -326,11 +524,12 @@ await runFamiliaComponentBrowser(
       await page.getByRole('button', { name: 'Mudar a hora' }).click()
       await page.getByRole('button', { name: 'Outra hora' }).click()
       const picker = page.locator('[data-screen=lembrete]')
-      await picker.getByLabel('Hora', { exact: true }).selectOption('18')
-      await picker.getByLabel('Minutos', { exact: true }).selectOption('35')
+      await picker.locator('select').first().selectOption('18', { timeout: 6000 })
+      await picker.locator('select').last().selectOption('35', { timeout: 6000 })
       await capture('lembrete', width)
       await page.getByRole('button', { name: 'Ligar o lembrete' }).click()
       await page.locator('.pl-reminder [aria-checked=true]').waitFor({ timeout: 7000 })
+      await capture('ligado', width)
       await page.locator('.pl-reminder [role=switch]').click()
       await page.locator('.pl-reminder [aria-checked=false]').waitFor({ timeout: 7000 })
     }
@@ -351,7 +550,7 @@ await runFamiliaComponentBrowser(
           document.documentElement.style.fontSize = percent + '%'
         }, scale)
         await page.evaluate(() => document.fonts.ready)
-        const issues = await page.evaluate(medirLargura)
+        const issues = await inspect()
         if (issues.length) defects.push({ photo: screen + '-' + width + '-' + scale, issues })
         await page.screenshot({
           path: join(artifacts, screen + '-' + width + '-' + scale + '.png'),
@@ -462,6 +661,8 @@ await runFamiliaComponentBrowser(
       await letter.screenshot({ path: join(artifacts, 'email-' + width + '.png'), fullPage: true })
     }
     await letter.close()
+    console.log('Medições de contraste', samples, 'mínimo', minimum)
+    assert.ok(samples > 0)
     console.log(JSON.stringify(defects))
     assert.deepEqual(defects, [])
   },

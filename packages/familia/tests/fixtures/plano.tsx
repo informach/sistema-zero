@@ -57,6 +57,7 @@ function Fixture() {
               />
             ) : (
               <ScreenPlan
+                viewerId={MARIANA}
                 title="Transformando o vilão em aliado"
                 slug="curso-teste"
                 suggestions={[]}

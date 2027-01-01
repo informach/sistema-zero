@@ -1,3 +1,4 @@
+import { appendFileSync } from 'node:fs'
 import { borda, entrarNaBorda, lerContas } from '../../packages/studio/e2e-staging/staging'
 import { chromium } from '../../packages/studio/node_modules/@playwright/test'
 
@@ -53,22 +54,30 @@ try {
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 })
     const coursePath = '/cursos/' + slug
     const planPath = coursePath + '/ferramentas/plano-telas-aliadas'
+    if (status !== 200 || !course)
+      throw new Error('A conta da Família precisa abrir o curso na staging para medir três vezes.')
     const paths = [coursePath]
-    if (course?.courseTools?.gates?.plano?.open) paths.push(planPath)
+    const available =
+      course.courseTools?.enabled?.includes('plano') && course.courseTools?.gates?.plano?.open
+    if (available) paths.push(planPath)
+    else {
+      const reason =
+        'Frase de hoje: não medida. O plano ainda está indisponível para a conta de teste na staging.'
+      console.log(reason)
+      if (process.env.GITHUB_STEP_SUMMARY)
+        appendFileSync(process.env.GITHUB_STEP_SUMMARY, reason + '\n')
+    }
     for (const path of paths) {
       const target = path === coursePath ? 'main h1' : '.pl-today [data-first]'
       const samples = []
       for (let i = 0; i < 3; i++) {
         const nav = await page.goto(origin + path, { waitUntil: 'commit', timeout: 40000 })
         if (!nav?.ok() || new URL(page.url()).pathname.replace(/\/$/, '') !== path) {
-          console.log(
-            'Página indisponível para esta conta',
-            nav?.status(),
-            new URL(page.url()).origin === origin
-              ? new URL(page.url()).pathname.split('/')[1]
-              : 'redirecionamento da staging',
+          throw new Error(
+            'A página não abriu para a conta de teste. Faltam medidas de ' +
+              (path === coursePath ? 'curso' : 'frase') +
+              '.',
           )
-          break
         }
         const el = page.locator(target).first()
         if (
@@ -77,12 +86,13 @@ try {
             () => false,
           ))
         ) {
-          console.log('Sem curso acessível ou sem semana salva')
-          break
+          throw new Error('O conteúdo esperado não apareceu para a conta de teste.')
         }
-        if (path === coursePath && !(await el.innerText()).toLowerCase().includes('aliado')) {
-          console.log('Título do curso indisponível')
-          break
+        if (
+          path === coursePath &&
+          !(await el.innerText()).toLocaleLowerCase('pt-BR').includes('vilão em aliado')
+        ) {
+          throw new Error('O título que apareceu não é o do curso indicado.')
         }
         const sample = await el.evaluate(async (n) => {
           await new Promise((resolve) =>
@@ -101,15 +111,18 @@ try {
                 .reduce((n, r) => n + (r as PerformanceResourceTiming).transferSize, 0),
           }
         })
+        if (!Number.isFinite(sample.ms) || sample.ms <= 0 || (path === planPath && !sample.visible))
+          throw new Error('A tela não ficou visível para a medida.')
         samples.push(sample.ms)
         console.log('Abertura', path === coursePath ? 'curso' : 'frase', sample)
       }
-      if (samples.length === 3)
-        console.log(
-          'Mediana',
-          path === coursePath ? 'curso' : 'frase',
-          samples.sort((a, b) => a - b)[1],
-        )
+      if (samples.length !== 3) throw new Error('A medição precisa de três aberturas válidas.')
+      const median = [...samples].sort((a, b) => a - b)[1]
+      if (median === undefined) throw new Error('Faltou a abertura central.')
+      if (path === planPath && median > 2500)
+        throw new Error('A frase ultrapassou 2,5 segundos na staging.')
+
+      console.log('Mediana', path === coursePath ? 'curso' : 'frase', median)
     }
   }
 } finally {

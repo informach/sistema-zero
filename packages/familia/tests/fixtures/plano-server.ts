@@ -1,8 +1,13 @@
 // O processo Node do navegador usa o mesmo gerador de dias do Members, com dados fictícios.
 import type { Child } from '@sistemazero/core/course-tools'
-import { type Kind, kinds } from '@sistemazero/core/course-tools/plan'
+import { type Kind, kinds, uses } from '@sistemazero/core/course-tools/plan'
 import { planCommandSchema } from '@sistemazero/core/course-tools/plan-commands'
-import { initialPlan, runPlan } from '../../../members/src/application/learning/plan'
+import {
+  initialPlan,
+  plusDays,
+  runPlan,
+  weekday,
+} from '../../../members/src/application/learning/plan'
 
 const child: Child = {
   id: '44444444-aaaa-4444-8444-444444444444',
@@ -169,14 +174,78 @@ const next = runPlan(
   '2027-01-11',
   0,
 )
-fixtures.historico = { ...past, archive: [], revision: crypto.randomUUID() }
-fixtures.resumo = { ...next, revision: crypto.randomUUID() }
+const archive = Array.from({ length: 8 }, (_, index) => {
+  const use = uses[index % uses.length] ?? uses[0]
+  const date = plusDays(today, -(index + 3))
+  const preview = runPlan(
+    initialPlan(child),
+    planCommandSchema.parse({
+      ...base,
+      operation: 'preview',
+      days: [{ weekday: weekday(date), kind: 'corrido' }],
+      topics: [6, 0, 51],
+      skills: child.answers.exercitar,
+    }),
+    child,
+    date,
+    0,
+  )
+  const saved = runPlan(preview, { ...base, operation: 'saveWeek' }, child, date, 0)
+  const changed = runPlan(
+    saved,
+    { ...base, operation: 'change', date, change: { use } },
+    child,
+    date,
+    0,
+  )
+  const day = changed.days.find((d) => d.date === date)
+  if (!day) throw new Error('Uso ausente')
+  return {
+    ...day,
+    result: {
+      answer: 'yes' as const,
+      observed: [0, 1],
+      note: [
+        'Reconheceu a asa e me mostrou o detalhe.',
+        'Pensou antes de fazer a jogada.',
+        'Mandou um áudio contando como foi.',
+        'Mostrou a foto que ajudou na busca.',
+        'Desenhou um avião com duas hélices.',
+      ][index],
+    },
+  }
+})
+fixtures.historico = { ...past, archive, revision: crypto.randomUUID() }
+fixtures.resumo = {
+  ...next,
+  review: next.review?.map((d, index) => {
+    if (index === 1)
+      return {
+        ...d,
+        result: { answer: 'no', change: 'uso', use: uses[1] },
+        changeText: 'Nesta semana ele prefere jogar. O interesse continua avião.',
+      }
+    if (index === 2)
+      return {
+        ...d,
+        result: { answer: 'later', target: next.today },
+        changeText: 'A frase volta na segunda.',
+      }
+    return d
+  }),
+  revision: crypto.randomUUID(),
+}
 if (process.argv.includes('--operation')) {
   const { cmd, view } = JSON.parse(await Bun.stdin.text())
   const command = planCommandSchema.parse(cmd)
   const response = runPlan(view, command, child, view.today, 2)
   // A consulta separa as datas da semana passada do que vai para os cartões.
   if (view.today === '2027-01-11') response.days = response.days.filter((d) => d.date >= view.today)
-  console.log(JSON.stringify({ ...response, revision: crypto.randomUUID() }))
+  console.log(
+    JSON.stringify({
+      ...response,
+      revision: command.operation === 'read' ? view.revision : crypto.randomUUID(),
+    }),
+  )
 } else
   console.log(JSON.stringify({ girls, state: { active: child.id, children: [child] }, fixtures }))
