@@ -555,6 +555,29 @@ async function trilha(p: Page, app: App, faixa: string) {
             if (!ficha) await go(p, item)
             registrar('abrindo atividade', { faixa, app, nivel, j, onde })
             try {
+              if (faixa === 'faisca' && avulsa && nivel === 0 && j === 0) {
+                const botao = p.getByRole('button', { name: 'Para o adulto', exact: true }).first()
+                await botao.waitFor()
+                const consulta = p
+                  .waitForResponse(
+                    (r) =>
+                      r.request().method() === 'GET' &&
+                      new URL(r.url()).pathname.startsWith('/api/bibliotecas/tentativas/'),
+                    { timeout: 11500 },
+                  )
+                  .catch(() => null)
+                await botao.click()
+                const modal = p.getByRole('dialog', { name: 'Para o adulto' })
+                const resposta = await consulta
+                await modal
+                  .getByText(/\d+ de \d+ rodadas feitas/i)
+                  .first()
+                  .waitFor({ state: 'attached', timeout: 3000 })
+                registrar('rodadas do adulto', { faixa, app, status: resposta?.status() })
+                await modal.getByRole('button', { name: 'Voltar ao jogo' }).click()
+                await modal.waitFor({ state: 'hidden' })
+                if (!resposta?.ok()) erros++
+              }
               await abrirJogo(p, app, onde)
             } catch (e) {
               registrar('repetir atividade', {
