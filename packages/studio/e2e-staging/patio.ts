@@ -35,7 +35,7 @@ for(const [conta,perfil,quem] of [[contas.admin,contas.adminPerfil,'qa-a'],[cont
     await page.locator('#patio').waitFor({state:'attached',timeout:120000})
     await page.locator('.mundo #load').waitFor({state:'detached',timeout:90000})
     const gl=await page.locator('#view').evaluate((el:HTMLCanvasElement)=>el.width>0&&!el.getContext('webgl2')?.isContextLost())
-    const recurso=await page.evaluate(()=>performance.getEntriesByType('resource').some(e=>e.name.includes('parte-neepq3vg.js')))
+    const recurso=await page.evaluate(()=>performance.getEntriesByType('resource').some(e=>e.name.includes('parte-d02fv3wh.js')))
     const igual=!ciclo||anterior===JSON.stringify(r.dados)
     registrar('montagem',{quem,ciclo,gl,recurso,igual})
     if(!gl||!igual||!recurso)throw Error('montagem')

@@ -11,8 +11,8 @@ jobs:
     steps:
       - name: Aguardar a publicação do cliente
         run: |
-          for i in {1..80}; do
-            if curl -fsS --max-time 10 'https://community-kids-staging.up.railway.app/api/arquipelago/cliente/manifesto.json' | grep -q 'entrada-efdh4gqx.js'; then exit 0; fi
+          for i in {1..5}; do
+            if curl -fsS --max-time 10 'https://community-kids-staging.up.railway.app/api/arquipelago/cliente/manifesto.json' | grep -q 'entrada-qp21whyt.js'; then exit 0; fi
             sleep 20
           done
           exit 1
