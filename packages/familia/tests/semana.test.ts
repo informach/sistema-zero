@@ -258,7 +258,7 @@ test('o combinado é por filho e uma resposta antiga não apaga o último', () =
   expect(state.children[0]?.takeaway).toBeUndefined()
 })
 
-import { lessons, readyActivities } from '../../core/src/course-tools'
+import { readyActivities } from '../../core/src/course-tools'
 import { isLearningManifest } from '../../core/src/learning'
 import { advice } from '../src/components/familia/lesson-activities/survey-copy'
 

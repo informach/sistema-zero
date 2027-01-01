@@ -1,7 +1,8 @@
 import type { Survey } from '@sistemazero/core/course-tools'
+import { uses } from '@sistemazero/core/course-tools/plan'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { Play } from 'lucide-react'
-import { useContext, useId, useRef, useState } from 'react'
+import { useContext, useEffect, useId, useRef, useState } from 'react'
 import { cursoHref } from '@/lib/familia-routes'
 import { activityPage, childInfo } from './flow'
 import { useCatalog } from './home'
@@ -87,11 +88,30 @@ function Questions({
   const [status, mark] = useState<'busy' | 'error' | 'saved' | 'idle'>('idle')
   const sequence = useRef(0)
   const current = useRef(data)
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const pending = useRef<(() => void) | undefined>(undefined)
+  function flush() {
+    clearTimeout(timer.current)
+    pending.current?.()
+    pending.current = undefined
+  }
+  useEffect(() => flush, [])
+  function type(change: Survey) {
+    clearTimeout(timer.current)
+    current.current = { ...current.current, ...change }
+    set(current.current)
+    mark('busy')
+    sequence.current++
+    pending.current = () => void save({})
+    timer.current = setTimeout(flush, 300)
+  }
   const { who, of, girl } = end
     ? childInfo(profile)
     : { who: 'seu filho', of: 'do seu filho', girl: false }
   const pronoun = girl ? 'ela' : 'ele'
   async function save(change: Survey, finished = false) {
+    clearTimeout(timer.current)
+    pending.current = undefined
     const value = { ...current.current, ...change }
     if (value.recognize !== 2) delete value.example
     current.current = value
@@ -162,7 +182,7 @@ function Questions({
           pronoun +
           ' a se desenvolver?',
       )}
-      <Text label="Escreva aqui" value={data.idea ?? ''} set={(idea) => save({ idea })} />
+      <Text label="Escreva aqui" value={data.idea ?? ''} set={(idea) => type({ idea })} />
       {heading(
         3,
         'Quando ' + who + ' assiste ou joga, você sabe dizer o que ' + pronoun + ' tá exercitando?',
@@ -178,7 +198,7 @@ function Questions({
           <Text
             label="Conte um exemplo"
             value={data.example ?? ''}
-            set={(example) => save({ example })}
+            set={(example) => type({ example })}
           />
         </>
       )}
@@ -256,7 +276,7 @@ function Comparison({
   const tip = advice(data, who, girl)
   const { data: catalog } = useCatalog(activity, profile)
   const subject = catalog?.topics[profile.child?.answers.assunto?.[0] ?? -1]
-  const items = Object.values(subject?.ideas ?? {}).map((i) => i.tempo)
+  const items = subject ? uses.map((u) => subject.ideas[u].tempo) : []
   const match = items.find((i) =>
     profile.child?.answers.exercitar?.some((s) => catalog?.trains[i.habilidade ?? '']?.includes(s)),
   )
