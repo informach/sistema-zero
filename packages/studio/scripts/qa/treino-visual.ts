@@ -523,10 +523,16 @@ try {
           await tap('Andar')
           await expect(page.getByRole('status')).toContainText('pedra')
           await take(2)
-          await tap('Recomeçar')
-          await right()
-          await right()
+          await expect(page.locator('.jt-strip .jt-hit')).toHaveAccessibleName(
+            'Seta 3 de 3, para a direita, foi aqui que ele bateu.',
+          )
+          await expect(page.locator('.jt-map')).toHaveAccessibleName(/linha 1 coluna 1/, {
+            timeout: 3500,
+          })
+          await expect(page.locator('.jt-strip button:not(.jt-empty)')).toHaveCount(3)
           await down()
+          await expect(page.locator('.jt-strip button:not(.jt-empty)')).toHaveCount(3)
+          await photo('Conserto-' + width)
           await down()
           await right()
           await tap('Andar')

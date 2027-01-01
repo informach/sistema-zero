@@ -261,14 +261,14 @@ export const trainingMechanicsRuntime = `
       var b = el('button', 'szm-cmd', c);
       b.type = 'button';
       b.setAttribute('aria-label', 'Andar ' + names[c]);
-      b.onclick = function () { if (!round.running) { round.program.push(c); render(); } };
+      b.onclick = function () { editRoute(round,'write',c,render); };
       cmds.appendChild(b);
     });
     if (r.set !== 'setas') {
       var rep = el('button', 'szm-cmd', '×2');
       rep.type = 'button';
       rep.setAttribute('aria-label', 'Repetir o último comando');
-      rep.onclick = function () { var last = round.program[round.program.length - 1]; if (last && !round.running) { round.program.push(last); render(); } };
+      rep.onclick = function () { editRoute(round,'repeat',null,render); };
       cmds.appendChild(rep);
     }
     if (r.set === 'se') {
@@ -277,7 +277,7 @@ export const trainingMechanicsRuntime = `
       conditional.style.cssText = 'height:auto;min-height:48px;padding:8px;font-size:16px';
       conditional.setAttribute('aria-label', 'Se houver parede à direita, andar para baixo');
       conditional.onclick = function () {
-        if (!round.running && !round.done) { round.program.push('se-parede-direita'); render(); }
+        editRoute(round,'write','se-parede-direita',render);
       };
       cmds.appendChild(conditional);
     }
@@ -285,7 +285,7 @@ export const trainingMechanicsRuntime = `
     if (!round.done)
       root.appendChild(confirmRow('Andar', function () {
         if (round.running || !round.program.length) return;
-        round.running = true;round.trace=[];round.feedback=null;round.crash=false;round.hitIndex=null;
+        round.running = true;round.robotAt=null;round.trace=[];round.feedback=null;round.crash=false;round.hitIndex=null;
         var runId = round.robotRunId = (round.robotRunId || 0) + 1;
         var at = r.start.slice(), i = 0;
         var moves = { '↑': [-1, 0], '↓': [1, 0], '←': [0, -1], '→': [0, 1] };
@@ -294,7 +294,11 @@ export const trainingMechanicsRuntime = `
           if (i >= round.program.length) {
             round.running = false;
             var ok = at[0] === r.goal[0] && at[1] === r.goal[1];
-            if (!ok) { round.robotAt = null; round.program = [];round.trace=[];round.missText='Parei aqui. O que falta para chegar no baú?'; }
+            if (!ok) {
+ round.cursor=round.program.length;
+ round.missText=readyId(S.look.host)==='robo'?'Parei aqui. O que falta para chegar no baú?':'O robô parou aqui. O que falta para chegar no baú?';
+ later(function(){if(S.current===round&&round.robotRunId===runId&&!round.done){round.robotAt=null;round.trace=[];render();}},1050);
+ }
             else soundCue(450,1080,.22);
             respond(ok ? 'chegou' : 'nao-chegou');
             return;
@@ -307,23 +311,23 @@ export const trainingMechanicsRuntime = `
           var m = command === 'se-parede-direita' ? moves['↓'] : moves[command];
           var next = [at[0] + m[0], at[1] + m[1]];
           if (next[0] < 1 || next[1] < 1 || next[0] > r.rows || next[1] > r.cols || isWall(next[0], next[1])) {
-            round.running = false;round.crash=true;round.hitIndex=i-1;
+            round.running = false;round.crash=true;round.cursor=round.hitIndex=i-1;
             var edge=!isWall(next[0],next[1]),solo=readyId(S.look.host)==='robo';
             var setting=V.LUGAR[readyId(S.look.scene)],words=V.NO_CAMINHO[setting?setting[2]:'pedra'];
             round.missText=solo?(edge?'Ai! Aqui acaba o chão. Por onde eu passo?':'Ai! Aqui tem '+words[0]+'. Por onde eu passo?'):(edge?'O robô chegou à beira. Por onde ele passa?':'O robô '+words[1]+'. Por onde ele passa?');
             soundCue(155,75,.09);
             respond('bateu');
-            later(function(){if(S.current===round&&round.robotRunId===runId&&round.crash){round.crash=false;round.robotAt=null;round.trace=[];round.program=[];round.hitIndex=null;render();}},1500);
+            later(function(){if(S.current===round&&round.robotRunId===runId&&round.crash){round.crash=false;round.robotAt=null;round.trace=[];render();}},1500);
             return;
           }
           round.trace.push(at.join(','));soundCue(420,270,.07);at = next; round.robotAt = at.slice(); render();
           later(step, S.calm ? 120 : 320);
         };
-        step();
+        render();step();
       }, function () {
         round.robotRunId = (round.robotRunId || 0) + 1;
         round.running = false;
-        round.program = []; round.robotAt = null;round.trace=[];round.feedback=null;round.crash=false;round.hitIndex=null; render();
+        round.program = [];round.cursor=0; round.robotAt = null;round.trace=[];round.feedback=null;round.crash=false;round.hitIndex=null; render();
       }));
     pathBar(root,round,cmds);
   };

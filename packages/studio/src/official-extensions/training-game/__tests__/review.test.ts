@@ -164,6 +164,48 @@ describe('revisão de continuidade e representação do Jogo de Treino', () => {
     expect(status()).toContain('O robô chegou')
   })
 
+  test('edita uma seta depois de bater na borda e preserva o trecho que não alcançou o baú', async () => {
+    boot(
+      (api) => {
+        api.malha(3, 3)
+        api.roboInicio(1, 1)
+        api.tesouro(3, 3)
+        api.comandosRobo('se')
+      },
+      (api) => api.responder('caminho', 4),
+    )
+    const cmd = (name: string) => {
+      const b = document.querySelector<HTMLButtonElement>('[aria-label="' + name + '"]')
+      if (!b) throw Error(name)
+      b.click()
+    }
+    const line = () =>
+      Array.from(document.querySelectorAll('.jt-strip button:not(.jt-empty)'), (b) =>
+        b.getAttribute('aria-label'),
+      )
+    cmd('Andar para cima')
+    cmd('Andar para baixo')
+    button('Andar')?.click()
+    expect(status()).toContain('beira')
+    expect(line()[0]).toContain('foi aqui')
+    cmd('Andar para a direita')
+    expect(line()).toEqual(['Seta 1 de 2, para a direita', 'Seta 2 de 2, para baixo'])
+    cmd('Apagar')
+    expect(line()).toEqual(['Seta 1 de 1, para a direita'])
+    cmd('Repetir o último comando')
+    expect(line()[1]).toContain('direita')
+    cmd('Seta 1 de 2, para a direita')
+    cmd('Andar para baixo')
+    button('Andar')?.click()
+    await new Promise((resolve) => setTimeout(resolve, 880))
+    expect(status()).toContain('parou aqui')
+    expect(line()).toHaveLength(2)
+    expect(document.querySelector('.jt-empty[aria-current]')).not.toBeNull()
+    cmd('Apagar')
+    expect(line()).toHaveLength(1)
+    button('Recomeçar')?.click()
+    expect(line()).toHaveLength(0)
+  })
   test('recomeçar o robô cancela a execução anterior sem registrar uma tentativa errada', async () => {
     let misses = 0
     boot(
