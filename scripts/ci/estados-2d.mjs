@@ -13,7 +13,7 @@ await tx.unsafe("SET LOCAL statement_timeout='6s'")
 return tx.unsafe(`with owner as (select id from auth.users where role in ('admin','superadmin') and encode(sha256(convert_to(email,'UTF8')),'hex')='d47db2887e002de19a8ef92864e856af97a5d989fc01488c894de24cf730238a')
 select c.item_id,c.storage_ref,c.revision,c.synced_at,c.canonical,owner.id
 from owner join (
-select user_id,account_id,item_id,storage_ref,revision,synced_at,true canonical from members.learning_creations where audience='adult' and tool='studio' and kind='classic' and deleted_at is null
+select subject_id user_id,subject_id account_id,item_id,storage_ref,revision,synced_at,true canonical from members.learning_creations where subject_kind='adult_account' and audience='adult' and tool='studio' and kind='classic' and deleted_at is null
 union all
 select user_id,account_id,item_id,storage_ref,revision,synced_at,false canonical from members.creations where audience='adult' and tool='studio' and kind='classic' and deleted_at is null
 ) c on c.user_id=owner.id and c.account_id=owner.id where storage_ref is not null order by synced_at desc limit 15`)
@@ -28,7 +28,7 @@ const key=row.storage_ref
 if(!key.startsWith(prefix)&&!key.startsWith('subject-creations/v1/adult_account/'+prefix)){result.push({prefix:false});continue}
 const path=row.canonical&&key.startsWith(prefix)?'subject-creations/v1/adult_account/'+key:key
 stage='leitura'
-const blob=new Uint8Array(await client.file(path).arrayBuffer())
+const blob=new Uint8Array(await client.file(path).arrayBuffer().catch(()=>null));if(!blob.length){result.push({missing:row.canonical});continue}
 stage='abrir'
 const str=new TextDecoder().decode(blob[0]===31?Bun.gunzipSync(blob):blob)
 if(!/setStateAnim|set_state_anim|autoAnimate|auto_animate|stateAnimation/i.test(str))continue
@@ -58,7 +58,7 @@ result.push({revision:row.revision,canonical:row.canonical,date:row.synced_at,sh
 if(out.some(x=>/setStateAnim|set_state_anim/.test(x[1])))break
 }
 stage='ok'
-}catch(err){stage+='-'+String(err.code??err.name).replace(/[^A-Z0-9_]/gi,'').slice(0,36)}
+}catch(err){stage+='-'+String(err.errno??err.code??err.name).replace(/[^A-Z0-9_]/gi,'').slice(0,36)}
 console.log('REVIEW2D '+JSON.stringify({stage,result}))
 }
 const ssh=prepareSsh(process.env)
