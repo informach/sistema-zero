@@ -32,22 +32,27 @@ for(const [conta,perfil,quem] of perfis){
     const liberado=acesso.status===200&&acesso.dados?.liberado===true
     const leitura=acesso.dados?.somenteLeitura===true
     registrar('acesso-patio',{quem,ciclo,liberado,leitura,http:r.status,valido,versao:/^[0-9]{14}$/.test(versao)?versao:'invalida'})
-    if(quem==='qa-b' && !liberado && acesso.status===200 && r.status===403 && !valido){
+    if(!liberado && acesso.status===200 && r.status===403 && !valido){
       restrito=true
-      registrar('restricao-confirmada',{quem})
+      registrar('restricao-jogo-confirmada',{quem})
       break
     }
-    if(quem==='qa-c'||quem==='qa-d'){
-      if(valido)throw Error('perfil não estava na lista')
-      registrar('candidato',{quem,liberado,leitura})
-      break
-    }
-    if(!valido||!liberado||leitura)throw Error('perfil')
+    if(!valido||!liberado||leitura||versao<='20270101053228')throw Error('perfil ou cliente anterior')
     etapa='montagem'
     await page.locator('#patio').waitFor({state:'attached',timeout:120000})
     await page.locator('.mundo #load').waitFor({state:'detached',timeout:90000})
     const gl=await page.locator('#view').evaluate((el:HTMLCanvasElement)=>el.width>0&&!el.getContext('webgl2')?.isContextLost())
-    const recurso=await page.evaluate(()=>performance.getEntriesByType('resource').some(e=>e.name.includes('parte-d02fv3wh.js')))
+    etapa='mapa'
+    const aberto = page.locator('dialog[open]')
+    if (await aberto.count()) {
+      const fechar = aberto.locator('[data-id="close"]')
+      if (await fechar.isVisible()) await fechar.click({timeout:5000})
+    }
+    await page.keyboard.press('m')
+    await page.locator('[data-id="mapTab:0"]').click({timeout:15000})
+    const local = page.locator('.places [data-id="place:16"]')
+    await local.waitFor({state:'visible',timeout:10000})
+    const recurso = (await local.innerText()).includes('Pátio do Sol')
     const igual=!ciclo||anterior===JSON.stringify(r.dados)
     registrar('montagem',{quem,ciclo,gl,recurso,igual})
     if(!gl||!igual||!recurso)throw Error('montagem')
@@ -58,4 +63,4 @@ for(const [conta,perfil,quem] of perfis){
 }
 }finally{await browser.close()}
 registrar('perfis-confirmados',{ok})
-if(ok<1||(!restrito&&ok!==2)||erros)process.exitCode=1
+if(ok<1||(!restrito&&ok!==perfis.length)||erros)process.exitCode=1
