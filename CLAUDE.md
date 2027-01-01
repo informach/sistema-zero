@@ -131,6 +131,11 @@ bun scripts/multiplayer/release-artifacts.ts --python <CPython 3.14.2>   # MP-53
   incluindo editor/livro utilizáveis e tempo até liberar a próxima ação. Regressão sem resolução
   bloqueia promoção. Seguir "Desempenho como critério de entrega" em `docs/ambientes-e-fluxo.md`;
   perfis e testes pesados somente no GitHub ou nos serviços remotos.
+- **Responsividade (decisão de 01/01/2027):** na Família, em todas as ferramentas e em todas as
+  atividades de aula, funcionar bem no celular, no tablet e no computador é requisito, e não acabamento.
+  Quem tem filho usa quase sempre o celular. Conferir em 320, 360, 390, 768, 1024 e 1440 px: nada
+  passa da largura, palavra não quebra no meio, alvo de toque tem 44 px e o principal da tela aparece
+  sem rolar em 360 × 640. Proposta e pedido para outra frente levam as telas dos três tamanhos.
 - **Cursos:** publicar um curso (Kids de staging com vídeo provisório → vídeos finais com capa e
   base do Zappy → adulto → produção) e trocar vídeos: `docs/operations/cursos-passo-a-passo.md`.
   A troca de vídeos é `bun scripts/cursos/trocar-videos.ts` e a base do Zappy (caderno do aluno,

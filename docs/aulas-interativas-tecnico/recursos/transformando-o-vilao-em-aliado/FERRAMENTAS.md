@@ -455,7 +455,7 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 
 ### O Plano Telas Aliadas
 
-- **Abre sempre em “Hoje”** quando já existe uma semana guardada. Sem nada marcado hoje, mostra o próximo dia e o botão “Quero uma ideia pra hoje”. Na primeira vez, abre em “Em quais dias você quer usar o plano?”.
+- **Abre sempre em “Hoje”** quando já existe uma semana guardada. Sem nada marcado hoje, mostra os próximos dias e pergunta como a pessoa está. Um toque traz a ideia, e a semana não muda. Na primeira vez, abre em “Em quais dias você quer usar o plano?”.
 - **A pessoa marca de um a sete dias** e diz como vai estar em cada um: com tempo, corrido ou sem poder parar. Os tipos podem se repetir. Cada dia já vem marcado pelo que ela respondeu na aula 3; quem não respondeu começa em “Corrido”.
 - **O dia responde de que jeito ela ajuda.** Com tempo é fazer junto, corrido é dar uma pista e sem poder parar é uma atividade que orienta. O plano não pergunta isso de novo.
 - **Como a semana sai pronta:** cada dia recebe um uso, um interesse e uma frase. O primeiro dia usa o que o filho mais faz na tela, marcado no mapa da aula 1. Os outros passam pelos cinco usos sem repetir antes da hora, e os interesses se revezam. Entre as ideias que cabem, vem primeiro a que treina o que a pessoa marcou na aula 2. A lista `@treina` liga a habilidade da ideia à habilidade da aula 2.
@@ -464,14 +464,25 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 - **Dia sem poder parar:** primeiro as atividades que a pessoa já olhou em “O que isso exercita?” ou criou em “Criar um jogo”. Depois, a sugestão da idade. Se ela responde “Ainda não” em “Ele já faz sem ajuda?”, o plano sugere fazer a primeira vez num dia com tempo e escolhe outra para este.
 - **“Como foi?” ajusta a semana seguinte.** Deu certo: continua o uso e troca o interesse. Ele não quis: a pessoa escolhe o que muda, a hora, o uso ou o interesse, e o resto fica. Não deu tempo: a frase vai para outro dia. Dia sem resposta não conta como falha e não gera cobrança.
 - **Sem mapa**, o plano pergunta idade e interesse na própria tela e usa as frases que servem para qualquer coisa enquanto a pessoa não escolhe.
-- A partir dos 12 anos, no dia corrido, o botão principal é “Copiar a mensagem”. Antes disso, é “Ouvir”.
+- A partir dos 12 anos, no dia corrido, o botão principal é “Copiar a mensagem”. No celular, ele vira “Mandar a mensagem” e abre os aplicativos de conversa do aparelho. Antes dos 12, é “Ouvir”.
 - “Como fazer” sai do fechamento do vídeo certo: as aulas 4 a 8 são os cinco usos, e os vídeos 1, 2 e 3 de cada uma são os três tipos de dia. “Rever esse pedaço” leva a esse vídeo.
 - O lembrete manda a frase do dia por e-mail, na hora que a pessoa escolheu, só nos dias marcados.
+
+### No celular, no tablet e no computador
+
+**Funcionar bem nos três é requisito permanente da Família, de toda ferramenta e de toda atividade (decisão de 01/01/2027).** Vale pra tela nova, pra ajuste e pra pedido feito ao Codex. A maioria das pessoas vai fazer tudo pelo celular, então cada tela começa por ele.
+
+- **O alto da tela é baixo e igual nas quatro ferramentas:** uma linha para voltar ao curso, o nome, o filho e o “Pra quê”. Sem outra frase de apresentação. A primeira pergunta ou a frase do dia aparece sem rolar num celular de 360 × 640.
+- **No plano, a tela de hoje começa pela frase.** Logo embaixo vêm trocar o dia e contar como foi. “Como fazer” fica fechado, já diz a parte da pessoa e abre com um toque.
+- **No tablet em pé**, a Família usa a barra de cima e as abas de baixo do celular, com o meio largo: dois dias ou dois cartões por linha. **De 1024 px em diante**, o menu do lado aparece e o meio estreita, então a tela se arruma pelo espaço dela, e não pelo da janela.
+- Nada passa da largura da tela, a partir de 320 px. Botão e opção têm 44 px ou mais. Campo de texto tem letra de 16 px ou mais. Nenhuma palavra quebra no meio, e nada depende de passar o mouse.
+- **A atividade dentro da aula segue a mesma regra.** Ela fica num espaço mais estreito que a tela, e é esse espaço que conta.
+- As telas do desenho são conferidas em 320, 360, 390, 412, 768, 1024, 1280 e 1440 com `node gen/monta.mjs <telas> --larguras 320,360,768,1024`. No aplicativo, a prova roda no navegador nas mesmas larguras.
 
 ### O resto
 
 - A aula 1 ganha uma parte antes do primeiro vídeo (“Antes de começar”). “Antes de ir” fica na última parte da aula 10, depois do vídeo, como nas outras aulas.
-- O Plano Telas Aliadas sai de dentro das aulas. Hoje ele é um bloco que se repete nas dez, e as respostas já guardadas passam para a ferramenta.
+- O Plano Telas Aliadas sai de dentro das aulas. Hoje ele é um bloco que se repete nas dez, e o que a pessoa marcou no mapa passa para a ferramenta.
 - As atividades rodam dentro da aula, sem internet e sem microfone. “Antes de começar”, “Antes de ir” e o plano ficam em telas da plataforma, por causa da voz, do texto guardado e do lembrete.
 - Texto escrito pela pessoa precisa de campo próprio, de botão para apagar e de entrar na exclusão da conta.
 - “Criar um jogo” usa o motor do Jogo de Treino, gerado por script com conferência, para não virar uma cópia que envelhece.
