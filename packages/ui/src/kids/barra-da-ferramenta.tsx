@@ -6,7 +6,7 @@ import { type ComponentPropsWithoutRef, type MouseEvent, type ReactNode, useStat
 import { createPortal } from 'react-dom'
 import { Botao, BotaoComFigura } from './botao'
 import { AvisoDaBarra, BarraDoEditor, BotaoDePainel } from './editor'
-import { LARGURA_DO_CELULAR, useLargura } from './largura'
+import { LARGURA_APERTADA, LARGURA_DO_CELULAR, useLargura } from './largura'
 import { useLugarDoFim } from './lugar-do-painel'
 import { Opcao, Opcoes } from './painel'
 import {
@@ -122,7 +122,7 @@ function SoODesenho({
 /**
  * A barra do alto do Pinta, do Molda e do Pensa com uma criação aberta, na ordem das quatro
  * ferramentas. Sem espaço, os botões entram no painel "Mais opções": primeiro os painéis, os Apoios
- * e a ajuda; no celular, também o Refazer. O que é da criação e o último botão vão, no celular, para
+ * e a ajuda; na barra apertada, também o Refazer. O que é da criação e o último botão vão, no celular, para
  * o `LugarDoFim` da ferramenta; se ela não marcou um, "Carinhas" entra em "Mais opções". No
  * Realizador, com lugar, Desfazer, Refazer e Mais têm a palavra ao lado do desenho.
  */
@@ -185,11 +185,11 @@ export function BarraDaFerramenta({
 }) {
   const [caixa, largura] = useLargura()
   const [mais, setMais] = useState(false)
-  const celular = largura < LARGURA_DO_CELULAR
+  const apertada = largura < LARGURA_APERTADA
   const comPalavras = faixa === 'realizador'
   // Cada painel ocupa o lugar dele: com muitos, a barra só cabe inteira numa tela maior.
   const estreita =
-    celular ||
+    apertada ||
     largura <
       Math.max(
         TABLET,
@@ -201,7 +201,7 @@ export function BarraDaFerramenta({
   const temMais = estreita || sempreEmMais.length > 0
   const jovem = desde(faixa, 'construtor')
   const lugarDoFim = useLugarDoFim()
-  const embaixo = celular ? lugarDoFim : null
+  const embaixo = largura < LARGURA_DO_CELULAR ? lugarDoFim : null
   const botoesDaCriacao = comandos.map((comando) => (
     <BotaoComFigura
       key={comando.id}
@@ -271,7 +271,7 @@ export function BarraDaFerramenta({
         nome={nome}
         onAbrirNome={onMudarNome}
         guardado={<EstadoDaCriacao estado={estado} conta={conta} />}
-        meio={comandos.length && !celular ? botoesDaCriacao : undefined}
+        meio={comandos.length && !apertada ? botoesDaCriacao : undefined}
         fim={embaixo ? null : ultimo}
         aviso={
           estado === 'falhou' && naoGuardou ? (
@@ -351,7 +351,7 @@ export function BarraDaFerramenta({
             onClick={desfazer.onClick}
           />
         )}
-        {refazer && !celular ? (
+        {refazer && !apertada ? (
           <SoODesenho
             nome="Refazer"
             icone={Redo2}
@@ -384,7 +384,7 @@ export function BarraDaFerramenta({
       {mais && temMais ? (
         <PainelDaFerramenta titulo="Mais opções" onFechar={() => setMais(false)}>
           <Opcoes nome="Nesta criação">
-            {celular && !embaixo
+            {apertada && !embaixo
               ? comandos.map((comando) => (
                   <Opcao
                     key={comando.id}
@@ -395,7 +395,7 @@ export function BarraDaFerramenta({
                   />
                 ))
               : null}
-            {refazer && celular ? (
+            {refazer && apertada ? (
               <Opcao
                 icone={Redo2}
                 nome="Refazer"

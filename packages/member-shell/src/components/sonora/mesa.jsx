@@ -6,7 +6,7 @@ import {
   Botao,
   BotaoDeDesenho,
   desde,
-  LARGURA_DO_CELULAR,
+  LARGURA_APERTADA,
   LugarDoFim,
   useLargura,
 } from '@sistemazero/ui/kids'
@@ -55,7 +55,18 @@ import {
   tipos,
   wav,
 } from './motor.js'
-import { Brinquedo, Detalhe, Grade, ICONES, Mixagem, TECLAS, Trilho } from './pistas'
+import {
+  Brinquedo,
+  Detalhe,
+  Grade,
+  ICONES,
+  iconeDoSom,
+  Mixagem,
+  sonsDoCanal,
+  TECLAS,
+  Trilho,
+} from './pistas'
+import { Ponte } from './ponte'
 import { useControleDeTempo, VOLUME } from './tempo'
 
 /** Abaixo disto, dezesseis passos não cabem com casas do tamanho do dedo: vão de oito em oito. */
@@ -195,10 +206,16 @@ function surpresa(q, canal, parte) {
  * livre e dentro da aula (`livre` é `null`), nas sete faixas. Quem guarda é quem chama: `aoMudar`
  * recebe a música inteira e `atual` traz a de agora, mesmo entre dois toques seguidos.
  */
-export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMudar, livre }) {
+import { Estudio } from './avancado'
+
+export function Mesa(props) {
+  return SONORA[props.p.band].partes > 1 ? <Estudio {...props} /> : <MesaInicial {...props} />
+}
+
+function MesaInicial({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMudar, livre }) {
   const [caixa, largura] = useLargura()
   const apoios = useContext(ApoiosDaGaleriaContexto)
-  const [canal, escolher] = useState(p.partes.length > 1 ? 4 : 0)
+  const [canal, escolher] = useState(0)
   const [escolha, selecionar] = useState(null)
   const [solo, setSolo] = useState(-1)
   const [fx, setFx] = useState(0)
@@ -212,7 +229,7 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
   const futuro = useRef([])
   const { sequencia, partes, baixo, mixagem } = SONORA[p.band]
   const parte = Math.min(aberta, p.partes.length - 1)
-  const celular = largura < LARGURA_DO_CELULAR
+  const celular = largura < LARGURA_APERTADA
   const compacto = largura < OITO_PASSOS
   const jovem = desde(faixa, 'construtor')
   const ativo = temSom(p)
@@ -235,6 +252,7 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
     sumir.current = setTimeout(() => avisar(''), 3500)
   }
   function mostrar(nome) {
+    comparar(null)
     play.parar()
     avisar('')
     abrir(nome)
@@ -302,7 +320,39 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
       })
     pag(t)
   }
-  function adicionar(c, n) {
+  const [teste, comparar] = useState(null)
+  const [flash, acender] = useState(null)
+  const instante = useRef()
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ao trocar de casa, música ou canal, descartar a prévia.
+  useEffect(() => {
+    comparar(null)
+  }, [p, escolha, canal])
+  useEffect(() => () => clearTimeout(instante.current), [])
+  function destacar(n) {
+    acender(n)
+    clearTimeout(instante.current)
+    instante.current = setTimeout(() => acender(null), 900)
+  }
+  function compararTrecho(obj) {
+    play.parar()
+    const ctx = audio.iniciar(),
+      inicio = Math.max(0, alvo - 1)
+    audio.mix(obj)
+    const a = emPistas(obj)
+    for (let i = 0; i < 3; i++)
+      for (const x of a[tipos[i]]) {
+        const t = x >> 3
+        if (t >= inicio && t <= alvo + 1)
+          audio.nota(
+            obj,
+            i,
+            x % 8,
+            ctx.currentTime + 0.05 + ((t - inicio) * 60) / p.bpm,
+            segundos(obj, a, i, x),
+          )
+      }
+  }
+  function adicionar(c, n, confirmado = false) {
     play.parar()
     if (alvo === undefined) {
       ouvir(c, n)
@@ -311,7 +361,7 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
     }
     const x = alvo * 8 + n
     const d = casa === undefined ? 1 : duracao(b, c, casa)
-    editar((q) => {
+    const inserir = (q) => {
       const parte = preparar(q)
       const k = tipos[c]
       parte[k] = parte[k].filter((y) => y >> 3 !== alvo)
@@ -320,8 +370,23 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
         if (casa !== undefined) mudarDuracao(parte, c, casa)
         mudarDuracao(parte, c, x, d)
       }
-      audio.nota(q, c, n, undefined, segundos(q, parte, c, x))
+    }
+    if (p.band === 'explorador' && !confirmado && casa !== undefined && casa !== x) {
+      const q = structuredClone(p)
+      inserir(q)
+      comparar({ n, q })
+      destacar(n)
+      compararTrecho(q)
+      return
+    }
+    comparar(null)
+    editar((q) => {
+      inserir(q)
+      audio.nota(q, c, n, undefined, segundos(q, q.partes[0], c, x))
     })
+    if (faixa === 'faisca' && casa !== undefined && casa !== x)
+      contar('Para voltar ao som de antes, toque em Desfazer.')
+    destacar(n)
     pag(escolha ?? livres[1] ?? alvo)
   }
   function limpar() {
@@ -345,8 +410,36 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
     })
     if (!d && !sequencia) selecionar(null)
   }
+  const [demo, destacarPasso] = useState(null)
   const detalhe =
-    casa === undefined ? null : (
+    teste && casa !== undefined ? (
+      <section className="kz-carta son-cartao comparar" aria-label="Comparar sons">
+        <h2 className="kz-nome">Casa {alvo + 1} · Qual fica?</h2>
+        <Botao icone={Play} papel="outro" onClick={() => compararTrecho(p)}>
+          Antes · {sonsDoCanal(canal)[casa % 8]}
+        </Botao>
+        <Botao icone={Play} papel="outro" onClick={() => compararTrecho(teste.q)}>
+          Depois · {sonsDoCanal(canal)[teste.n]}
+        </Botao>
+        <Botao
+          icone={iconeDoSom(canal, teste.n)}
+          papel="seguir"
+          onClick={() => adicionar(canal, teste.n, true)}
+        >
+          Usar {sonsDoCanal(canal)[teste.n]}
+          {canal === 0 && teste.n === 7 ? ' agudo' : ''}
+        </Botao>
+        <Botao
+          papel="outro"
+          onClick={() => {
+            play.parar()
+            comparar(null)
+          }}
+        >
+          Voltar
+        </Botao>
+      </section>
+    ) : casa === undefined ? null : (
       <Detalhe
         {...{ p, canal, b, casa, ajustarNota }}
         ouvir={() => audio.nota(p, canal, casa % 8, undefined, segundos(p, b, canal, casa))}
@@ -395,6 +488,7 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
     const tecla = (e) => {
       if (
         bloqueado ||
+        document.querySelector('dialog[open]') ||
         janela ||
         e.repeat ||
         !caixa.current?.contains(e.target) ||
@@ -434,7 +528,13 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
   const dica =
     canal === 4 && !mixagem
       ? 'Use o fone para ouvir só uma pista. Toque em uma parte para editar.'
-      : dicaDoCanal(sequencia > 0, canal)
+      : sequencia && canal === 2
+        ? faixa === 'faisca'
+          ? casa !== undefined
+            ? 'Escolha outro som no palco para trocar.'
+            : 'Ouça no alto-falante. Toque no palco para pôr o som!'
+          : 'Escolha uma casa com som e toque em outro no palco para comparar.'
+        : dicaDoCanal(sequencia > 0, canal)
   const janelas = {
     ajuda: () => <ComoUsar p={p} dica={dica} completa aoFechar={fechar} />,
     dica: () => <ComoUsar p={p} dica={dica} completa={false} aoFechar={fechar} />,
@@ -543,7 +643,13 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
       {livre ? (
         <BarraDaFerramenta
           faixa={faixa}
-          voltar={{ rotulo: 'Voltar para Minhas músicas', onClick: livre.sair }}
+          voltar={{
+            rotulo: 'Voltar para Minhas músicas',
+            onClick: () => {
+              play.parar()
+              livre.sair()
+            },
+          }}
           miniatura={<Capa musica={p} />}
           nome={p.nome}
           onMudarNome={faixa === 'faisca' ? undefined : () => mostrar('nome')}
@@ -629,7 +735,7 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
       <div className="son-mesa">
         <div className="son-lado">
           <Sons
-            {...{ p, faixa, canal, editar, ouvir, fx, audio, resumo }}
+            {...{ p, faixa, canal, editar, ouvir, fx, audio, resumo, flash, destacar }}
             baixarEfeito={() => baixar(fx)}
           />
           {largura >= AO_LADO && detalhe}
@@ -716,6 +822,7 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
                 adicionar,
                 b,
                 visitar,
+                flash,
                 alvo,
                 escolha,
 
@@ -734,22 +841,30 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
               }}
             />
           ) : (
-            <Grade
-              {...{
-                p,
-                canal,
-                parte,
-                play,
-                editar,
-                ouvir,
-                fx,
-                pagina,
-                compacto,
-                casa,
-                escolher: selecionar,
-              }}
-              selecionar={setFx}
-            />
+            <>
+              <Ponte
+                chave={livre?.chave}
+                {...{ p, audio, play, compacto, pag, canal }}
+                destacar={destacarPasso}
+              />
+              <Grade
+                demo={demo}
+                {...{
+                  p,
+                  canal,
+                  parte,
+                  play,
+                  editar,
+                  ouvir,
+                  fx,
+                  pagina,
+                  compacto,
+                  casa,
+                  escolher: selecionar,
+                }}
+                selecionar={setFx}
+              />
+            </>
           )}
           {!sequencia && largura < AO_LADO && detalhe}
           <div className="son-transporte">

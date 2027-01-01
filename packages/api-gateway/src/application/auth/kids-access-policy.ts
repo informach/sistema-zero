@@ -15,7 +15,7 @@ export function kidsMayAccess(
   subject: string,
 ): boolean {
   const pathname = normalizePolicyPath(rawPath)
-  if (!pathname) return false
+  if (!pathname || /^\/members\/courses\/[^/]+\/tools\/?$/i.test(pathname)) return false
   // E5: a sessão do crachá da escola só alcança as rotas do aluno daquela escola (a escola vem da
   // claim, nunca da URL). Nada de área dos pais, compra, Hub, Arquipélago ou outra escola; do Members,
   // só o player comum da aula pela vaga da escola, caminho por caminho (C2).
@@ -78,6 +78,8 @@ export function kidsMayAccess(
     pathname.toLowerCase() === '/auth/profile-session/exit'
   )
     return false
+  if (pathname === '/auth/kids/access-help')
+    return claim.kind === 'student' && (method === 'GET' || method === 'POST')
   if (pathname === '/auth/kids/profile/details')
     return claim.kind === 'student' && (method === 'GET' || method === 'PATCH')
   if (pathname.toLowerCase().startsWith('/members/parents/')) return false

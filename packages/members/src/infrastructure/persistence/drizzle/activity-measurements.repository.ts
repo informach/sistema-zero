@@ -6,7 +6,14 @@ import { ValidationError } from '@sistemazero/core/errors'
 import { and, asc, eq, gte, sql } from 'drizzle-orm'
 import { CurrentActivityLearner } from '../../../domain/activity-attempts/activity-operation-context'
 import { attemptErrors } from '../../../domain/activity-attempts/attempt'
-import { ActivityRevisionWithdrawnError } from '../../../domain/activity-library/errors'
+import {
+  ActivityAccessDeniedError,
+  ActivityRevisionWithdrawnError,
+} from '../../../domain/activity-library/errors'
+import {
+  MeasurementConfirmationExpiredError,
+  MeasurementPreparationExpiredError,
+} from '../../../domain/activity-measurements/confirmation'
 import type {
   ActivityMeasurementCounter,
   ActivityMeasurementView,
@@ -14,7 +21,7 @@ import type {
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
 import type { ActivityMeasurementRepository } from '../../../domain/ports/activity-measurement-repository.port'
 import type { DrizzleActivityLibraryRepository } from './activity-library.repository'
-import { lockActivityExecution } from './activity-revision-execution-lock'
+import { lockRevisionParents } from './activity-revision-execution-lock'
 import type { Database } from './db'
 import { withLearningStorageWrite } from './learning-storage-context'
 import { withPrivateLearningStorage } from './private-learning-storage'
@@ -36,7 +43,7 @@ const count = (value: string) => {
 export class DrizzleActivityMeasurementRepository implements ActivityMeasurementRepository {
   constructor(
     private readonly db: Database,
-    private readonly library: Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>,
+    private readonly library: Pick<DrizzleActivityLibraryRepository, 'revisionExecution'>,
     private readonly clock: () => Date,
   ) {}
 
@@ -48,6 +55,8 @@ export class DrizzleActivityMeasurementRepository implements ActivityMeasurement
     if (!(learner instanceof CurrentActivityLearner)) throw new LearningIdentityUnavailableError()
     learner.assertCurrent()
     if (counters.length === 0) return
+    let insertStarted = false
+    const deadline = Date.parse(learner.validUntil)
     await withPrivateLearningStorage(() =>
       withLearningStorageWrite(
         this.db,
@@ -59,14 +68,11 @@ export class DrizzleActivityMeasurementRepository implements ActivityMeasurement
             await budget(learner.validUntil)
             learner.assertCurrent()
           }
-          const pinned = await lockActivityExecution(
-            tx,
-            this.library,
-            view.attempt.revisionId,
-            beforeSql,
-          )
-          if (pinned.revision.withdrawal?.blocksExecution)
-            throw new ActivityRevisionWithdrawnError()
+          const revisionId = view.attempt.revisionId
+          await lockRevisionParents(tx, revisionId, beforeSql)
+          const execution = await this.library.revisionExecution(revisionId, tx, beforeSql)
+          if (!execution) throw new ActivityAccessDeniedError()
+          if (execution.blocksExecution) throw new ActivityRevisionWithdrawnError()
           if (view.attempt.sharedSessionId) {
             await beforeSql()
             await tx
@@ -77,7 +83,15 @@ export class DrizzleActivityMeasurementRepository implements ActivityMeasurement
           }
           await beforeSql()
           const [attempt] = await tx
-            .select()
+            .select({
+              profileId: activityAttempts.profileId,
+              creatorAccountId: activityAttempts.creatorAccountId,
+              revisionId: activityAttempts.revisionId,
+              variantId: activityAttempts.variantId,
+              activityId: activityAttempts.activityId,
+              libraryId: activityAttempts.libraryId,
+              state: activityAttempts.state,
+            })
             .from(activityAttempts)
             .where(eq(activityAttempts.id, view.attempt.id))
             .for('update')
@@ -108,6 +122,7 @@ export class DrizzleActivityMeasurementRepository implements ActivityMeasurement
               a.stepId.localeCompare(b.stepId) ||
               Number(a.afterCompletion) - Number(b.afterCompletion),
           )
+          insertStarted = true
           await tx
             .insert(m)
             .values(ordered.map((counter) => ({ ...counter })))
@@ -130,9 +145,18 @@ export class DrizzleActivityMeasurementRepository implements ActivityMeasurement
           if (!window?.current) throw new LearningIdentityUnavailableError()
           learner.assertCurrent()
         },
+        () => new MeasurementConfirmationExpiredError(),
       ),
-    )
-    learner.assertCurrent()
+    ).catch((error: unknown) => {
+      // Depois de enviar a soma nem um timeout prova que ela não foi gravada.
+      if (
+        !insertStarted &&
+        error instanceof LearningIdentityUnavailableError &&
+        this.clock().getTime() >= deadline
+      )
+        throw new MeasurementPreparationExpiredError(error)
+      throw error
+    })
   }
 
   async report(activityId: string, since: string): Promise<readonly ActivityMeasurementRow[]> {

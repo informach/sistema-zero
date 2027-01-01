@@ -1,4 +1,5 @@
 import { AgeBandSchema } from '@sistemazero/core/age-bands'
+import { createWallListing } from '../server/wall-publications'
 import 'server-only'
 import { randomUUID } from 'node:crypto'
 import { isInstitutionGrade } from '@sistemazero/core/institutions'
@@ -223,6 +224,12 @@ export function createHubRoutes(deps: {
       ok(await hub.listChannels((await ctx.params).slug)),
   }
 
+  const wallListing = createWallListing(async (playId, signal) => {
+    const { callStudioPublication } = await import('../server/studio-publication')
+    const status = await callStudioPublication({ operation: 'resolve-status', playId }, signal)
+    return Boolean(status && 'exists' in status && status.exists && status.disabled)
+  })
+
   const hubChannelThreads = {
     GET: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
       const id = await idFrom(ctx)
@@ -247,9 +254,10 @@ export function createHubRoutes(deps: {
       if (rawTurma !== null && (rawTurma !== '1' || audience !== 'kids')) return invalid()
       // "Minha turma": os autores da turma da oficina ao vivo vão ao hub, que filtra ANTES de
       // paginar. Sem turma (ou sem resposta), lista vazia: a tela oferece "Toda a faixa".
+      const viewer = viewerId()
       const turma =
         rawTurma === '1'
-          ? await Promise.all([members.getMyClass().catch(() => null), viewerId()]).then(
+          ? await Promise.all([members.getMyClass().catch(() => null), viewer]).then(
               ([read, me]) => {
                 const classroom = read?.status === 200 ? read.body?.classroom : null
                 return classroom && me
@@ -277,8 +285,12 @@ export function createHubRoutes(deps: {
           // "Sem resposta" (Comunidade do Família, lote 5): só o pedido exato liga.
           ...(url.searchParams.get('semResposta') === '1' ? { semResposta: true } : {}),
         }),
-        viewerId(),
+        viewer,
       ])
+      if (audience === 'kids' && r.status === 200 && r.body && Array.isArray(r.body.items)) {
+        const body = await wallListing(r.body)
+        return okRedactedWithAvatars({ ...r, body }, vid)
+      }
       return okRedactedWithAvatars(r, vid)
     },
     POST: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {

@@ -88,6 +88,7 @@ import type { Env } from '../../infrastructure/config/env'
 import { buildErrorResponse } from './error-handler'
 import { PayloadTooLargeError } from './errors'
 import { isOversizeBody, markOversizeBody } from './raw-body'
+import { accessHelpRoutes } from './routes/access-help.routes'
 import { accessIdentityRoutes } from './routes/access-identity.routes'
 import { activityDemoNoticeRecipientRoutes } from './routes/activity-demo-notice-recipient.routes'
 import { adminRoutes } from './routes/admin.routes'
@@ -245,6 +246,7 @@ export interface HttpDeps {
   studyAccess?: StudyAccessService
   /** E5 (Sistema Zero Escola): o aluno da escola, o bilhete, o tablet e o crachá. */
   schoolAccess?: SchoolAccessService
+  accessHelp?: Parameters<typeof accessHelpRoutes>[0]
   learnerProfileDetails: LearnerProfileDetailsService
   /** Vínculos com instituições (rotas internas, lote 10). Ausente: as rotas não existem. */
   institutionLinks?: InstitutionLinksService
@@ -870,6 +872,11 @@ export function createServer(deps: HttpDeps) {
         : new Elysia(),
     )
     .use(profilesRoutes(deps.profiles))
+    .use(
+      deps.accessHelp
+        ? accessHelpRoutes(deps.accessHelp, deps.tokenIssuer, deps.env.AUTH_INTERNAL_TOKEN)
+        : new Elysia(),
+    )
     .use(
       learnerProfileDetailsRoutes({
         service: deps.learnerProfileDetails,

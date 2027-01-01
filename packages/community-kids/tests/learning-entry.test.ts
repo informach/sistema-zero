@@ -3,6 +3,7 @@ import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import { createLearningEntry } from '@sistemazero/member-shell/components/learning-entry'
 
 import { adiantar, lerMapa, oQueJaFez, pedir } from '../src/components/kids/bibliotecas/adiantado'
+import { lerRodadas } from '../src/components/kids/jogos/leitura-da-partida'
 
 const oldFetch = globalThis.fetch
 const id = '11111111-1111-4111-8111-111111111111'
@@ -288,6 +289,16 @@ test('o documento do React entrega os dados mesmo quando then não retorna outra
   expect(calls).toHaveLength(0)
 })
 
+test('a recusa no documento abre o aviso de acesso sem novo pedido de mapa ou progresso', async () => {
+  setup()
+  const documento = Promise.resolve({ status: 403 as const })
+  const mapa = lerMapa(libraryId, new AbortController().signal, documento, true)
+  expect((await mapa.data).status).toBe(403)
+  expect((await mapa.history).status).toBe(403)
+  expect(await mapa.simulados()).toBe(false)
+  expect(calls).toHaveLength(0)
+})
+
 test('se o documento esgotar o catálogo, a aba recupera acervo e progresso em um único GET', async () => {
   setup()
   const documento = Promise.resolve({
@@ -384,4 +395,54 @@ test('só a rota antiga sem o indicador repete a leitura simples, sem insistir n
       expect([acervo.status, historico.status, provas]).toEqual([status, status, false])
     }
   }
+})
+
+test('Continuar transfere a leitura em curso uma única vez, sem abortar ao sair da ficha', async () => {
+  const entry = setup()
+  const tela = new AbortController()
+  const view = { attempt: { id } } as ActivityPlayerView
+  const pedido = lerRodadas(id, async (tentativa, signal) => {
+    calls.push({ url: tentativa, signal })
+    return view
+  })
+  expect(pedido.retomar(revisionId, tela.signal)).toBeUndefined()
+  expect(pedido.retomar(id, AbortSignal.abort())).toBeUndefined()
+  entry.startAttempt(id, (signal) => pedido.retomar(id, signal)!)
+  pedido.sair()
+  expect(pedido.retomar(id, tela.signal)).toBeUndefined()
+  expect(calls).toHaveLength(1)
+  expect(calls[0]?.signal?.aborted).toBe(false)
+  expect(await entry.attempt(id, 'perfil', tela.signal)).toBe(view)
+  tela.abort()
+  expect(calls[0]?.signal?.aborted).toBe(true)
+})
+
+test('sair sem jogar ou trocar de perfil ainda cancela a leitura das rodadas', async () => {
+  const entry = setup()
+  const ler = async (tentativa: string, signal: AbortSignal) => {
+    calls.push({ url: tentativa, signal })
+    return { attempt: { id } } as ActivityPlayerView
+  }
+  const { signal } = new AbortController()
+  const ficha = lerRodadas(id, ler)
+  ficha.sair()
+  expect(ficha.retomar(id, signal)).toBeUndefined()
+  expect(calls[0]?.signal?.aborted).toBe(true)
+  const outra = lerRodadas(id, ler)
+  entry.startAttempt(id, (s) => outra.retomar(id, s)!)
+  expect(entry.attempt(id, 'outro', signal)).toBeUndefined()
+  expect(calls[1]?.signal?.aborted).toBe(true)
+  await Promise.all([ficha.leitura, outra.leitura])
+})
+
+test('nem a resposta já exibida nem uma falha anterior servem de cache ao continuar', async () => {
+  const { signal } = new AbortController()
+  const ficha = lerRodadas(id, async () => ({ attempt: { id } }) as ActivityPlayerView)
+  await ficha.leitura
+  expect(ficha.retomar(id, signal)).toBeUndefined()
+  const falha = lerRodadas(id, async () => {
+    throw new Error('Falha')
+  })
+  await expect(falha.leitura).rejects.toThrow('Falha')
+  expect(falha.retomar(id, signal)).toBeUndefined()
 })

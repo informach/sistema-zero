@@ -117,7 +117,7 @@ const ativa = (name: string): boolean =>
   screen.getByRole('button', { name }).getAttribute('aria-pressed') === 'true'
 const espera = (): Promise<void> => act(async () => Bun.sleep(0))
 /** O salvamento demora um instante: quem diz a verdade é o disco, relido até refletir a edição. */
-const noDisco = (check: () => Promise<void>): Promise<void> => waitFor(check, { timeout: 5000 })
+const noDisco = <T,>(check: () => Promise<T>): Promise<T> => waitFor(check, { timeout: 5000 })
 
 async function mapaDoDisco(): Promise<TilemapAsset> {
   const conferir = createGalleryStore()
@@ -1244,6 +1244,7 @@ describe('pincel de espalhar objetos', () => {
     })
     return { ...view, canvas: grade() }
   }
+  // São três gravações reais com espera própria: gesto, desfazer e refazer.
   it('prévia não grava; o gesto interpolado grava exatamente os objetos mostrados e um desfazer', async () => {
     const { container, canvas } = await prepareScatter()
     const baseline = objetos(await mapaDoDisco())
@@ -1274,7 +1275,7 @@ describe('pincel de espalhar objetos', () => {
     expect(desfazer().disabled).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: COPY.editor.redo }))
     await noDisco(async () => expect(objetos(await mapaDoDisco())).toEqual(final))
-  })
+  }, 15000)
   for (const way of [
     'escape',
     'pointercancel',

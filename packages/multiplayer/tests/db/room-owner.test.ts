@@ -19,6 +19,8 @@ import {
 } from '../helpers/room-service'
 import { ManifestPublications, manifestFor } from '../helpers/rooms-app'
 
+import { sqlRejection } from '../helpers/sql-error'
+
 const rigs: MultiplayerRig[] = []
 const pools: KernelProcessPool[] = []
 afterEach(async () => {
@@ -46,7 +48,7 @@ async function setup(options: { isolatedDatabase?: boolean } = {}) {
     origin: publicationRequest(binding),
     idempotencyKey: key(),
   })
-  return { rig, kernel, rooms, store, created }
+  return { rig, kernel, rooms, store, created, processId }
 }
 
 async function status(rig: MultiplayerRig, roomId: string) {
@@ -81,10 +83,17 @@ dbTest(
 )
 
 dbTest(
-  'sala que já abriu não reabre na mesma geração (só a recuperação, com geração nova)',
+  'sala que já abriu não reabre na mesma geração: a recusa é passageira, só a retomada a reabre',
   async () => {
-    const { store, created } = await setup()
+    const { rig, store, created } = await setup()
     await store.open(created.roomId)
+    // Aberta no banco e fora do Colyseus de quem pede: a sala está passando de processo (posse
+    // perdida, eleição). Até 31/12/2026 a recusa era `STALE_GENERATION`, e a tela de quem voltava
+    // encerrava a sessão (docs/qa/multiplayer/SALA-REDEPLOY-20261231.md).
+    expect(await refusalCode(store.open(created.roomId))).toBe('SERVICE_UNAVAILABLE')
+    expect(await status(rig, created.roomId)).toEqual({ status: 'lobby', close_reason: null })
+    // Fechada, a recusa segue terminal.
+    expect(await store.close(created.roomId, created.generation, 'host-closed')).toBe(true)
     expect(await refusalCode(store.open(created.roomId))).toBe('STALE_GENERATION')
   },
   30_000,
@@ -110,6 +119,39 @@ dbTest(
       status: 'closed',
       close_reason: 'create-failed',
     })
+  },
+  30_000,
+)
+
+dbTest(
+  'só a renovação de staging tolera a gravação lenta do autor, sem renovar outra geração',
+  async () => {
+    const { rig, store, created, processId } = await setup()
+    const { roomId, generation } = created
+    await store.open(roomId)
+    const staging = new RoomRuntimeStore({
+      db: rig.db.orm,
+      clock: rig.clock.now,
+      processId,
+      stagingRenewal: true,
+    })
+    const locked = Promise.withResolvers<void>()
+    const holder = rig.db.sql.begin(async (tx) => {
+      await tx`select pg_advisory_xact_lock(hashtextextended(
+        'mp.author:' || audience || ':' || author_profile_id, 0))
+        from multiplayer.rooms where id = ${roomId}`
+      locked.resolve()
+      await tx`select pg_sleep(2.5)`
+    })
+    await locked.promise
+    const [normal, renewed] = await Promise.all([
+      sqlRejection(store.renew(roomId, generation)),
+      staging.renew(roomId, generation),
+      holder,
+    ])
+    expect(normal.code).toBe('55P03')
+    expect(renewed).toBe(true)
+    expect(await staging.renew(roomId, generation + 1)).toBe(false)
   },
   30_000,
 )

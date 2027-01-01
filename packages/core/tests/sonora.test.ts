@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { createFaiscaGameState, parseFaiscaGameState } from '../src/activity-games'
-import { SONORA } from '../src/activity-games/sonora'
+import { arranjoSchema, cabeNaFaixa, novoArranjo, SONORA } from '../src/activity-games/sonora'
 import {
   atividadeSonora,
   blocoSonora,
@@ -68,3 +68,84 @@ for (const band of AGE_BANDS)
       parseFaiscaGameState(atividade.config, { ...estado, play: { ...play, arranjo: extra } }),
     ).toThrow()
   })
+
+test('O servidor avalia o piano por ataques audíveis, inclusive na segunda parte', () => {
+  const pedido: PedidoSonora = {
+    id: 'dueto',
+    band: 'inventor',
+    titulo: 'Combine batidas',
+    objetivo: 'ritmo',
+    minimo: 2,
+    pedido: 'Use dois passos.',
+    dica: 'Toque o bumbo.',
+    retorno: 'Muito bem!',
+  }
+  const atividade = atividadeSonora(pedido)
+  const estado = createFaiscaGameState(atividade.config)
+  if (estado.play.mechanic !== 'sonora') throw Error()
+  const a = estado.play.arranjo
+  const nota = { id: 'a', track: 1, pitch: 0, start: 120, duration: 240, velocity: 96 }
+  const b = {
+    mel: [],
+    bat: [],
+    fx: [],
+    bass: [],
+    piano: { bars: 1, notes: [nota, { ...nota, id: 'b', pitch: 1 }] },
+  }
+  a.partes = [b]
+  const passou = () =>
+    evaluateLearningNoServidor(blocoSonora(pedido), { momento: 0, estado0: JSON.stringify(estado) })
+      .passed
+  expect(passou()).toBe(false)
+  a.partes.push({ ...b, piano: { bars: 1, notes: [{ ...nota, id: 'c' }] } })
+  expect(passou()).toBe(true)
+  for (const invalida of [
+    { duration: 3840 },
+    { id: 'c' },
+    { track: 3, pitch: 36 },
+    { track: 2, pitch: 7 },
+    { velocity: 0 },
+  ]) {
+    b.piano.notes[0] = { ...nota, ...invalida }
+    expect(() => parseFaiscaGameState(atividade.config, estado)).toThrow()
+  }
+})
+
+test('Somente uma cópia de um dos seis efeitos antigos pode conservar o motor original', () => {
+  const base = novoArranjo('inventor')
+  const camada = {
+    onda: 'Seno',
+    modo: 'Linear',
+    forma: 'Linear',
+    frequencia: [
+      [0, 440],
+      [1, 220],
+    ],
+    amplitude: [
+      [0, 100],
+      [1, 0],
+    ],
+    volume: 80,
+    muda: false,
+    duracao: 410,
+    filtro: 85,
+    eco: 0,
+    distorcao: 0,
+  }
+  const copia = { nome: 'Laser 1', uid: 'copia', origem: 2, legado: base.fx[2], camadas: [camada] }
+  function aceita(indice: number, som: typeof copia) {
+    const laboratorio = [...Array(7).fill(null)]
+    laboratorio[indice] = som
+    const arranjo = arranjoSchema.parse({
+      ...base,
+      partes: [{ ...base.partes[0], piano: { bars: 1, notes: [] } }],
+      laboratorio,
+    })
+    return cabeNaFaixa('realizador', arranjo)
+  }
+  expect(aceita(7, copia)).toBe(true)
+  expect(aceita(2, copia)).toBe(false)
+  expect(aceita(7, { ...copia, origem: 6 })).toBe(false)
+  expect(aceita(7, { ...copia, origem: -1 })).toBe(false)
+  expect(aceita(7, { ...copia, camadas: [camada, camada] })).toBe(false)
+})

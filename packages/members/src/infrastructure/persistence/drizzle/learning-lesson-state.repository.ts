@@ -1,3 +1,4 @@
+import { lessonTools } from '@sistemazero/core/course-tools'
 import { ValidationError } from '@sistemazero/core/errors'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { eq } from 'drizzle-orm'
@@ -55,7 +56,14 @@ export class DrizzleLearningLessonStateRepository implements LearningLessonState
         this.clock,
         async (tx, owner, at, course, identity) => {
           await assertLearningLessonPublication(tx, lessonId, course, expected)
-          const firstCompletion = await recordLessonCompletion(tx, owner, lessonId, course.id, at),
+          const firstCompletion = await recordLessonCompletion(
+              tx,
+              owner,
+              lessonId,
+              course.id,
+              at,
+              course.courseTools,
+            ),
             progress = await readQualifiedLearningCourseProgress(tx, identity, course.id),
             [lesson] = await tx
               .select({ moduleId: lessons.moduleId })
@@ -83,7 +91,14 @@ export class DrizzleLearningLessonStateRepository implements LearningLessonState
               }),
               at,
             )
-          return { firstCompletion, unitCompleted, award }
+          const releasedTools =
+            owner.subjectKind === 'adult_account' ? lessonTools(course.courseTools, lessonId) : []
+          return {
+            firstCompletion,
+            unitCompleted,
+            award,
+            ...(releasedTools.length ? { releasedTools } : {}),
+          }
         },
       ),
     )

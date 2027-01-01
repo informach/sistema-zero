@@ -7,6 +7,7 @@ import {
   PerfisDaFamiliaSchema,
   RegistrarTempoSchema,
 } from '@sistemazero/arquipelago-contracts'
+import { PedidoPatioSchema } from '@sistemazero/arquipelago-contracts/patio/registro'
 import { Elysia } from 'elysia'
 import type { ServicoDasCartas } from '../../application/servico-das-cartas'
 import type { ServicoDoJogo } from '../../application/servico-do-jogo'
@@ -40,6 +41,20 @@ export function rotasDoJogo(deps: {
   return new Elysia({ prefix: '/arquipelago' })
     .onBeforeHandle(({ headers }) => exigirGateway(headers['x-internal-token'], deps.tokenInterno))
     .get('/acesso', ({ headers }) => servico.acesso(lerJogador(headers)))
+    .get('/patio', async ({ headers, set }) => {
+      set.headers['cache-control'] = 'private, no-store'
+      const r = await servico.patioDoSol(lerJogador(headers))
+      return r?.registro ?? null
+    })
+    .put('/patio', async ({ headers, set, body }) => {
+      const r = await servico.patioDoSol(lerJogador(headers), validar(PedidoPatioSchema, body))
+      if (!r) {
+        set.status = 403
+        return null
+      }
+      if (!r.ok) set.status = 409
+      return r.registro
+    })
     .get('/salvamento', ({ headers }) => servico.lerSalvamento(lerJogador(headers)))
     .get('/cartas', ({ headers }) => deps.cartas.cartas(lerJogador(headers)))
     .put('/salvamento', async ({ headers, body, set }) => {

@@ -16,6 +16,7 @@ import {
 } from '@/app/(app)/minha-familia/parent-routes'
 import { BandLabel, ChildAvatar, ChildTone, useChildTone } from '@/components/familia/child-tone'
 import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
+import { ContinuarNoKids, PedidosKids } from '@/components/familia/home/acesso-kids'
 import { PrecisaDeVoce } from '@/components/familia/home/precisa-de-voce'
 import { ConvidadosParaJogar } from '@/components/familia/multiplayer/convidados'
 import { KidsHandoffButton } from '@/components/familia/parents/kids-handoff-button'
@@ -54,6 +55,8 @@ export function VisaoGeralFamilia({ visao }: { visao: VisaoGeral }) {
   return (
     <div className="sz-page flex flex-col gap-7 pt-6 pb-16 md:pt-8 max-md:gap-5">
       <Cabecalho criancas={criancas} adicionar={adicionar} />
+      <PedidosKids compact />
+      <ContinuarNoKids />
       <ChipsDasCriancas criancas={criancas} adicionar={adicionar} aluno={visao.aluno} />
       <Decisoes visao={visao} />
       <section aria-labelledby="criancas-da-casa" className="flex flex-col gap-3.5">
@@ -219,7 +222,10 @@ function Decisoes({ visao }: { visao: VisaoGeral }) {
     )
   if (!decisoes.value.length)
     return (
-      <p className="sz-linha-ok px-4 py-3 font-bold" role="status">
+      <p
+        className="[body:has(#pedidos-kids)_&]:hidden [body:has([data-escolha-kids])_&]:hidden sz-linha-ok px-4 py-3 font-bold"
+        role="status"
+      >
         Nenhuma decisão esperando por você.
       </p>
     )

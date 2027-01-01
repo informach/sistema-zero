@@ -50,6 +50,9 @@ export function proximaFracao(p: Passeio, dt: number) {
   return f > 1 - 1e-10 ? 1 : f
 }
 
+export const patamarDaTorre = { x: 122, z: -106.6, altura: 9.06 } as const
+export const inicioDaSubida = 0.16
+export const fimDaSubida = 0.84
 export function progressoTorre(segundos: number, cansado: boolean, reduzir: boolean) {
   const pausa = cansado ? Math.max(0, Math.min(1.45, segundos - 1.65)) : 0
   return reduzir ? 1 : Math.max(0, Math.min(1, (segundos - pausa) / 3.3))
@@ -63,4 +66,11 @@ export function registrarPasseio(g: Pick<AventuraDasIlhas, 'rides' | 'brinquedos
   if (g.brinquedos.includes(i)) return false
   g.brinquedos.push(i)
   return true
+}
+
+// O veículo, o passageiro e a câmera leem o mesmo instante entre passos.
+export function fracaoDoQuadro(p: { fracaoAnterior?: number; fracao?: number }, alpha: number) {
+  const atual = p.fracao ?? 0
+  const anterior = p.fracaoAnterior ?? atual
+  return anterior + (atual - anterior) * alpha
 }

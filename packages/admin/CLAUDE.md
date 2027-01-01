@@ -3025,3 +3025,7 @@ na nova tentativa (`operationKeeper`). Testes: `tests/scholarship-model.test.ts`
 conclusão; viaja no manifesto; a lista da parte mostra um aviso amarelo (`conhecaParteIssue`) quando a
 parte não tem o que o tema ensina. ⚠️ A descrição do catálogo não cita outro bloco: a busca lê a
 descrição e "estúdio" passaria a achar dois cartões.
+
+## Ferramentas de curso na Família
+
+A aba ?aba=ferramentas usa o registro do core, os rascunhos e a prévia ToolCards. Salvar ferramentas atualiza o curso diretamente. Revisar e publicar avisa sobre informações ausentes e pares incompletos. Uma exploração interativa pode declarar collects. Para uma atividade pronta, use readyActivities e registre a tela em member-shell. Confira o manifesto de ida e volta e a permissão de leitura.

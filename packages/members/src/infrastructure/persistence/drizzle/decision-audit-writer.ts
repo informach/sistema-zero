@@ -27,7 +27,25 @@ const BACKLOG_MS = 55
 const BACKLOG_WINDOW_MS = 60
 // Na listagem e nos clientes que pedem leitura e início em paralelo, as conferências
 // podem terminar alguns milissegundos à parte. O mapa combinado não tem esse par.
-const LIBRARY_WINDOW_MS = 20
+const PAGE_WINDOW_MS = 20
+
+// Ao abrir uma aula o Kids lê curso e aula em paralelo. Cada autorização mantém sua
+// própria linha, mesmo quando ambas consultam a mesma licença do curso ou da jornada.
+function courseRead(row: Row) {
+  return (
+    row.action === 'read' &&
+    (row.resource.kind === 'course' ||
+      (row.resource.kind === 'journey' && row.resource.audience === 'kids'))
+  )
+}
+
+function coursePair(rows: Row[]) {
+  const [a, b] = rows
+  if (rows.length !== 2 || !a || !b || !courseRead(a) || !courseRead(b)) return false
+  return a.resource.kind === 'course' && b.resource.kind === 'course'
+    ? a.resource.courseId === b.resource.courseId
+    : a.resource.kind === 'journey' && b.resource.kind === 'journey'
+}
 
 /** No mapa, não gastar o restante da janela depois que as duas decisões chegaram.
  * Nas listagens as leituras são de bibliotecas distintas e podem completar o lote. */
@@ -56,6 +74,8 @@ export class DecisionAuditWriter {
   private writes = 0
   private slow = 0
   private peak = 0
+  private courseReads = 0
+  private courseInserts = 0
   private libraryReads = 0
   private slowLibraryReads = 0
   private peakLibraryRead = 0
@@ -89,8 +109,8 @@ export class DecisionAuditWriter {
       // Reusar a janela curta das bibliotecas e liberá-la se um INSERT terminar.
       const wait = backlog
         ? BACKLOG_WINDOW_MS
-        : busy || (!map && row.resource.kind === 'activity_library')
-          ? LIBRARY_WINDOW_MS
+        : busy || (!map && (row.resource.kind === 'activity_library' || courseRead(row)))
+          ? PAGE_WINDOW_MS
           : WINDOW_MS
       batch = {
         busy,
@@ -102,7 +122,12 @@ export class DecisionAuditWriter {
       this.pending.set(key, batch)
     }
     batch.rows.push(row)
-    if (batch.rows.length === batch.limit || mapPair(batch.rows)) this.flush(key, map)
+    if (
+      batch.rows.length === batch.limit ||
+      // Sob pressão, os pares também aproveitam a janela até o próximo commit.
+      (!batch.busy && (mapPair(batch.rows) || coursePair(batch.rows)))
+    )
+      this.flush(key, map)
     return batch.done.promise
   }
 
@@ -147,6 +172,11 @@ export class DecisionAuditWriter {
     this.writes++
     if (elapsed >= 500) this.slow++
     this.peak = Math.max(this.peak, elapsed)
+    const reads = rows.filter(courseRead).length
+    if (reads) {
+      this.courseReads += reads
+      this.courseInserts++
+    }
     // Distinguir o custo da leitura de bibliotecas dos demais INSERTs do serviço.
     // Se o lote esperar pelo disco, a espera é a mesma para todas as suas decisões.
     for (const row of rows) {
@@ -161,6 +191,8 @@ export class DecisionAuditWriter {
       inserts: this.writes,
       slowInserts: this.slow,
       peakMs: Math.round(this.peak),
+      courseReads: this.courseReads,
+      courseInserts: this.courseInserts,
       libraryReads: this.libraryReads,
       slowLibraryReads: this.slowLibraryReads,
       peakLibraryReadMs: Math.round(this.peakLibraryRead),
@@ -170,6 +202,7 @@ export class DecisionAuditWriter {
       peakMapReadMs: Math.round(this.peakMapRead),
     })
     this.rows = this.writes = this.slow = this.peak = 0
+    this.courseReads = this.courseInserts = 0
     this.libraryReads = this.slowLibraryReads = this.peakLibraryRead = 0
     this.mapInserts = this.mapReads = this.slowMapReads = this.peakMapRead = 0
     this.since = end

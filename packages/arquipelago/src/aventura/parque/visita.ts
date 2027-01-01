@@ -107,6 +107,7 @@ export function abrirVisita({
     entradas.limpar()
     mov.velocity = { x: 0, z: 0 }
     mov.goal = null
+    if (tipo === 'escada') passeio.inicioEscada = { x: user.x, z: user.z }
     trocarPasseio(passeio)
     if (atracao) {
       const novo = registrarPasseio(g, atracao.id)

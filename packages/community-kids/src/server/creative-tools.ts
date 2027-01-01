@@ -34,7 +34,9 @@ export interface KidsCreativeTool {
 export const getCreativeTools = cache(async () => {
   const [access, gamification, session] = await Promise.all([
     checkCreativeToolsAccessReadonly().catch(() => null),
-    getGamificationReadonly({ withRanking: true }).catch(() => null),
+    // A faixa e as capacidades são obrigatórias. O placar mensal é opcional
+    // e só é consultado ao abrir o menu, nunca para decidir acesso.
+    getGamificationReadonly({ purpose: 'required' }).catch(() => null),
     getSession(),
   ])
   const body = gamification?.status === 200 ? gamification.body : null
@@ -44,14 +46,14 @@ export const getCreativeTools = cache(async () => {
   const tools: KidsCreativeTool[] = toolIds.map((tool) => {
     const value = access?.body?.access?.[tool]
     const owned = access?.status === 200 && typeof value === 'boolean' ? value : null
+    const toolsForAge = tool === 'estudio-completo' ? studioTools : learner
+    const ageGate = creativeToolState({ tool, owned: true, tools: toolsForAge })
     return {
       id: tool,
       owned,
-      ...creativeToolState({
-        tool,
-        owned,
-        tools: tool === 'estudio-completo' ? studioTools : learner,
-      }),
+      ...(ageGate.state === 'band-locked'
+        ? ageGate
+        : creativeToolState({ tool, owned, tools: toolsForAge })),
     }
   })
   const studio = tools.find((tool) => tool.id === 'estudio-completo')!

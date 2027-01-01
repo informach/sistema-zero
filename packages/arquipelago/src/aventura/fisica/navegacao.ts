@@ -1,7 +1,7 @@
 import type * as T from 'three'
 import { sobrePassarela } from '../aguas'
 import type * as C from '../contratos'
-import * as A from '../motor'
+import * as A from './corpo'
 import { intercepta, protegerHabitat } from './fauna'
 import { indiceDeFormas } from './indice'
 
@@ -153,6 +153,7 @@ export function navegacao({
     chegada,
     destinoLivre,
     inserir: indice.inserir,
+    remover: indice.remover,
     mover,
     atualizarLote,
   }

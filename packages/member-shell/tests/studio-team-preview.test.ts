@@ -9,7 +9,8 @@ import { learnerToolsFixture, staffToolsFixture } from './fixtures/learner-tools
 
 test('o laboratório é o catálogo inteiro com papel de equipe', () => {
   expect(studioTeamLab(staffToolsFixture(), 'staff')).toBe(true)
-  expect(studioTeamLab(staffToolsFixture(), 'admin')).toBe(true)
+  expect(studioTeamLab(staffToolsFixture(), 'admin')).toBe(false)
+  expect(studioTeamLab(staffToolsFixture(), 'superadmin')).toBe(false)
   expect(studioTeamLab(staffToolsFixture(), 'user')).toBe(false)
   expect(studioTeamLab(staffToolsFixture(), undefined)).toBe(false)
   expect(studioTeamLab(learnerToolsFixture(['studio', 'ai']), 'staff')).toBe(false)

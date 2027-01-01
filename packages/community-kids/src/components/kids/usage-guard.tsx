@@ -7,8 +7,10 @@ import {
   type UsageBeatAction,
   type UsageStatus,
 } from '@sistemazero/core/usage-time'
+import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { studyDocumentEnded } from '@/lib/study-document'
 import { FaixaDaAula } from './moldura/faixa'
 import { type OndeContinua, TempoAcabando, TempoAcabou } from './moldura/tempo'
 
@@ -97,6 +99,10 @@ export function UsageGuard({
   // Uma pausa ou retomada pode chegar antes da resposta do batimento anterior.
   const sequence = useRef(0)
   const applied = useRef(0)
+  const ended = useRef(false)
+  useLearningRequestInstance(`usage:${profileId}`, () => {
+    ended.current = true
+  })
   useEffect(
     () => () => {
       applied.current = ++sequence.current
@@ -104,6 +110,7 @@ export function UsageGuard({
     [],
   )
   const send = useCallback((action: UsageBeatAction) => {
+    if (ended.current || studyDocumentEnded()) return
     const request = ++sequence.current
     // Uma pausa invalida os batimentos anteriores. Entre batimentos lentos, vale
     // o mais novo já respondido, mesmo se outro ainda estiver na rede.
@@ -112,11 +119,17 @@ export function UsageGuard({
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ action, tabId: tabId.current }),
-      // A pausa sai também quando a aba está fechando.
-      keepalive: action === 'pause',
+      // Em navegação rápida a entrada ainda pode estar em voo quando a pausa sai.
+      // Preservar os dois pedidos pequenos sem reenviar nem trocar a sessão.
+      keepalive: true,
     })
-      .then(async (res) => (res.ok ? ((await res.json()) as unknown) : null))
+      .then(async (res) => {
+        // A página pública de jogar também pode montar o relógio sem a janela de sessão.
+        if (res.status === 401) ended.current = true
+        return res.ok ? ((await res.json()) as unknown) : null
+      })
       .then((body) => {
+        if (ended.current || studyDocumentEnded()) return
         if (request <= applied.current || !isUsageStatus(body)) return
         applied.current = request
         applyRef.current(body)

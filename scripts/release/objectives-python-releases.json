@@ -1,22 +1,22 @@
 {
   "staging": {
-    "releaseId": "2026-12-29-multiplayer-escola-1",
+    "releaseId": "2026-12-31-multiplayer-pgzero-1",
     "multiplayer": true,
     "multiplayerPgzero": true,
-    "beforePolicySha256": "d03d85039b6e6402f6ef2dbf1ccbabffaf7a4c90a8ae9b8e85d974197cb78665",
+    "beforePolicySha256": "0b3c18bbeba54fb0d53ac0f3ee5750bfa68dd7532003e8cd01337a4c708fe572",
     "multiplayerPygame": true,
     "multiplayerRaylib2d": true,
     "multiplayerRaylib3d": true,
     "schoolOrigin": "https://escola-staging.up.railway.app"
   },
   "production": {
-    "releaseId": "2026-12-28-multiplayer-raylib-1",
+    "releaseId": "2026-12-31-multiplayer-pgzero-prod-1",
     "schoolOrigin": "https://escola-production-05542496.up.railway.app",
     "multiplayer": true,
     "multiplayerPgzero": true,
     "multiplayerPygame": true,
     "multiplayerRaylib2d": true,
     "multiplayerRaylib3d": true,
-    "beforePolicySha256": "1d2224e29fd44e80811c276ba597807017b43b3541d8763a74808719e839c38d"
+    "beforePolicySha256": "ca6e75f0bacc3575370bf3d6481b8170a44b396afe39ef159f05a855f129f989"
   }
 }

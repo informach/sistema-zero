@@ -21,6 +21,28 @@ Recibo: `docs/qa/multiplayer/PONTE-E-PUBLICACOES-20261230.md`. O que não pode r
   aula de verdade). O happy-dom não monta o Blockly (`FocusManager` do Blockly 12 quebra no
   `addEventListener`): a prova no editor é o e2e `e2e-python-editor/extension-removal.spec.ts`.
 
+## A remoção de extensão e o retrato da autoridade (31/12/2026)
+
+Recibo: `docs/qa/multiplayer/PONTE-CI-E-CUSTO-20261231.md`. O retrato `environment.authority`
+segue o ÚLTIMO recibo instalado, e as capacidades dependem da operação: o recibo de uma execução
+traz `execute`, `pause`, `publish` e `python-repl`; o de uma análise só `edit`, `export-source` e
+`assist` (`members/src/domain/studio/runtime-policy.ts`). Por isso o retrato troca a cada análise
+depois de uma execução, de propósito (quem assina vê a execução instalada,
+`runtime/lessonEnvironment.test.ts`).
+
+- **Quem pergunta "a autorização mudou?" durante uma operação de edição compara
+  `studioRuntimeEditingAuthorityKey` (`runtime/authority.ts`), nunca o retrato inteiro.** O painel
+  "Extensões Python" (dependência do efeito, a conferência do controlador e o `assertCurrent`) e o
+  `changePythonExtension` comparavam o retrato: a análise da própria remoção instalava um recibo sem
+  `execute` e o painel cancelava a operação CALADO (o botão "Remover" não fazia nada). Visto no Pro
+  (o programa pronto para rodar deixa o recibo de execução por último) e, numa rodada, no Clássico
+  com a prévia rodando (diagnóstico do run 52964038473).
+- Teste: `python/extensions/operations.test.ts` ("the removal analysis receipt without execution
+  capabilities…"); o caso Pro do `extension-removal.spec.ts` (parte 2 do `studio-e2e-chromium`).
+- O `extension-removal.spec.ts` roda no CI desde 31/12 (Chrome e Edge do runner, servidor de provas
+  `experiments/studio-python-runtime/server.ts` e o Pyodide da revisão vindo do `ci-sandbox`). Os
+  outros specs de `e2e-python-editor` ainda não rodam em nenhum workflow automático.
+
 ## MP-38 e MP-44: o cenário do Molda no Mundo 3D e o Mundo 3D do Pro (29/12/2026)
 
 Recibo: `docs/qa/multiplayer/MP-38-44-MUNDO-MOLDA-PRO-20261229.md`. O que não pode regredir:
@@ -47,23 +69,37 @@ Recibo: `docs/qa/multiplayer/MP-38-44-MUNDO-MOLDA-PRO-20261229.md`. O que não p
   Core dos cenários no grafo do Estúdio puxava a consulta da água para o pacote do modo Ponte); o
   Worker do editor (`moldaScene.worker.ts`) PRECISA repassar os três (sem eles o hash da sala e o do
   laboratório divergem; `savedProjectRules.test.ts` confere).
-- **Variantes Multiplayer do Mundo 3D:** a sem o cenário e a completa (`''`); o Pro usa
-  `world3DMultiplayerRuntimeWithoutSceneFor` (a tabela das cópias não muda; o carregador da
-  variante completa entra na tabela acumulada dos carregadores do Core).
+- **Variantes Multiplayer do Mundo 3D:** a sem o cenário e a completa (`''`), no Clássico e, desde
+  31/12/2026, no Pro (`world3DMultiplayerRuntimeFor` na tabela das cópias: a cópia `completo` do
+  código com `loadScene` é qualificada). O Mundo 3D do Pro com o cenário monta o jogo e a foto pelo
+  compilador (a execução leve não leva o cenário; `multiplayerBuildWorldMolda.test.ts`).
 - **O Mundo 3D do Pro abre as quatro telas e a sala** (sem `pro-world`). A foto do mundo sai da
   ÁRVORE do Pro (`buildProWorldCapture`, `modes/pro/multiplayerBuild.ts`): a cópia do Multiplayer
   vira o `mp` local sem partida (`PRO_WORLD_CAPTURE_SDK`) e os scripts da foto rodam logo depois do
   módulo do motor conferido: na execução leve, em TEXTO no documento (`afterEngine`; o studio-runtime
   confere o nonce no texto do documento: nunca os ponha dentro do mapa de módulos em JSON); no
-  compilador do editor, no fim da cópia do motor (`inEngine`). O laboratório pede com
-  `worldCapture: true` e o quadro escondido abre `srcdoc` ou `src`.
+  compilador (o do editor e o Vite do studio-runtime), num módulo próprio
+  (`PRO_WORLD_CAPTURE_PATH`, `src/converted/sz-world-photo.js`) logo depois da tag do módulo da cópia
+  do motor, que fica INTACTA (`hosted`, 31/12/2026). Nunca ponha os scripts dentro da cópia: ela sai
+  da tabela da plataforma e, com mais de 256 mil caracteres, o compilador a recusa como arquivo do
+  autor grande demais. O laboratório pede com `worldCapture: true` e o quadro escondido abre
+  `srcdoc` ou `src`.
 - **Execução leve do Mundo 3D do Pro** (só ele; os outros 3D do Pro seguem no compilador): o
   `three` e `three/addons/` OFICIAIS da mesma versão do `package.json` (`PRO_WORLD_OFFICIAL_*`,
   com a origem na CSP), o script.js com `defer` como o mesmo texto num script comum na vez do adiado
   (`deferredScripts`) e os materiais pelo `sz-assets.js` da plataforma (sem região do Pinta e sem
   cenário). Sem DOM (o serviço de salas), o `index.html` é lido pelo parse5 (`lightProHtml.ts`) e o
-  documento sai igual ao do navegador (`multiplayerBuildWorld.test.ts`). O que a foto do servidor não
-  monta volta com a dica `pro-host` (estúdio, serviço de salas, BFF e playground).
+  documento sai igual ao do navegador (`multiplayerBuildWorld.test.ts`). O que a execução leve não
+  monta (bibliotecas além do `three`) vai ao serviço de salas como a ÁRVORE do Pro da foto
+  (`buildWorld3dCaptureDocument` devolve `proBuild`, o JSON em texto no contrato do `/v1/build`, com
+  os materiais do `buildProAssetBundle`), e o studio-runtime a compila com o Vite no contêiner da
+  foto (31/12/2026). Só a região do Pinta (os materiais regionais passam pela admissão do BFF) volta
+  com a dica `pro-host`.
+- **O jogo Pro na página da SALA vem sempre do compilador** (`roomProRuntime`, `hostedOnly`;
+  31/12/2026). A execução leve monta módulos em `blob:`, e a CSP estrita das páginas da sala
+  (`/sala` e `/jogar/<id>/sala` do Kids, do Família e da Escola, herdada pelo quadro `srcdoc`) os
+  recusa: a convidada ficava sem o jogo ("mp is not defined"). No editor (`/estudio/pro`, com
+  `blob:`) a execução leve continua. Teste: `roomPlayer/roomProRuntime.test.ts`.
 - Testes: `adapters/world3dMoldaSceneParity.test.ts` (o runtime REAL do Mundo 3D com o cenário,
   1 cm), `adapters/world3dSceneWaterKernel.test.ts`, `compiler/moldaScene.test.ts`,
   `server/savedProjectRules.test.ts`, `runtime/javascript/multiplayerDocument.test.ts`,
@@ -1317,7 +1353,25 @@ esperam com `polling: 'raf'` nela dependem disso. Recibo: `docs/qa/multiplayer/M
   imagem dele pelo id do registro; atrasada, vale a aparência da definição. A pose confirmada é
   escrita direto no rect por `multiplayer/pgzero_native.py` (pixels a partir do centro, y para
   baixo); `Actor.__setattr__` trava `pos`/`x`/`y`/`angle`/`anchor` e o rect do Actor vinculado.
-- Mexer em `pgzero/py/pgzero/actor.py` ou `_sz.py` muda o Python da distribuição: rode
+- **O laço redesenha com o que a sala muda** (31/12/2026, recibo
+  `docs/qa/multiplayer/PGZERO-REDESENHO-20261231.md`). O Pygame Zero só chama o `draw()` com
+  `update`, evento com tratador, relógio ou tela nova; um programa sem `update` (o exemplo de
+  referência) deixava parado o que desenhava na pose do Actor. Na partida, a sala também é mudança:
+  `_sz.request_redraw()` marca e o `game.py` consome (`_sz.take_redraw()`) no mesmo quadro. Pedem o
+  vínculo novo e a pose confirmada que MEXE o Actor (`pgzero_native.py`, `claim`/`apply_pose`; a
+  mesma pose não pede, e a comparação só olha números exatos) e, no ponto seguro de cada quadro
+  (`interpreter.py`, `_checkpoint`), o aviso do dono da execução de que a sala mudou o que as
+  consultas leem (jogadores, vez, fim, valores, equipes, rodada e vencedor; o tick sozinho não) ou
+  entregou eventos ao programa: `takeChange()` da sessão do `backend.ts`, exposto como
+  `native.changed()` pelo `turtleWorkerOwner.ts`, que só o `install_pgzero` liga
+  (`_multiplayer_room_changed`/`_multiplayer_redraw`). O `poll` e o `authoring.py` NÃO mudaram: o
+  `autoria.py` do pacote local é cópia exata dele (`gerar.ts --check`). Fora da partida, nada muda.
+  Não ponha `update` vazio em programa de teste para esconder isso. Provas: `pgzero_native_test.py`
+  e `pgzero_installer_test.py` (o laço sem `update`), `module_test.py`, `interpreter_owner_test.py`,
+  `backend.test.ts`, `scripts/tests/python-pgzero-worker-owner.test.ts` e o `circuloNaPose` de
+  `e2e-runtime/python-multiplayer-reference-examples.spec.ts`.
+- Mexer em `pgzero/py/pgzero/actor.py`, `_sz.py`, `game.py`, nos `.py` de `multiplayer/`, no
+  `backend.ts` ou no `turtleWorkerOwner.ts` muda a distribuição Python (release nova): rode
   `pgzero/__tests__/module_test.py` e `multiplayer/__tests__/pgzero_*_test.py` (CPython 3.14.2).
 - A distribuição declara `python-multiplayer-pgzero-v1`; a release só abre o Pygame Zero na partida
   quando a entrada revisada pede `multiplayerPgzero` (`studio-runtime/scripts/python-promotion-plan.ts`).
@@ -7421,3 +7475,7 @@ Lumis do Arquipélago, que mora no member-shell (`components/arquipelago-rotina/
 morar aqui como `./lumi-editor` e saiu no mesmo dia: o Estúdio não depende de pacote de jogo
 (`@sistemazero/arquipelago-contracts` saiu das dependências). Ferramenta de jogo que precisar de
 Blockly fica na plataforma e pede só o visual por esta entrada.
+
+## Ferramentas de curso na Família
+
+A extensão training-game mantém o conjunto essencial de 16 blocos. As opções extras ficam no catálogo, paleta e exemplos. Para atualizar o motor isolado da Família, rode bun --no-env-file run --cwd packages/studio gen:family-training na raiz. Verifique check:family-training e __tests__/familia.test.js. Conserve a leitura das partidas anteriores ao evoluir a definição. Nenhum projeto comum deve receber arte ou mudanças de regra da Família.

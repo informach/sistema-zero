@@ -56,8 +56,13 @@ async function request<T>(
 // A tela do mapa só lê cartões. Ao abrir uma partida, carregar o validador
 // completo em paralelo ao primeiro pedido, inclusive na retomada.
 async function requestView(url: string, init: RequestInit): Promise<ActivityPlayerView> {
+  return parseActivityView(request(url, init, (value) => value))
+}
+
+/** A abertura já devolve a visão atual. Validar como na retomada, sem uma segunda leitura. */
+export async function parseActivityView(response: Promise<unknown>): Promise<ActivityPlayerView> {
   const [body, { ActivityPlayerViewSchema }] = await Promise.all([
-    request(url, init, (value) => value),
+    response,
     import('@sistemazero/core/activity-attempts'),
   ])
   return ActivityPlayerViewSchema.parse(body)
@@ -266,16 +271,26 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
     return GuardianActivityDemoSchema.parse(body)
   }
   return {
-    open: (revisionId: string, variantId: string | null) =>
-      request(
-        demos,
-        {
-          method: 'POST',
-          headers: viewer,
-          body: JSON.stringify({ operationId: operationId(), revisionId, variantId }),
-        },
-        parse,
-      ),
+    async open(revisionId: string, variantId: string | null, isCurrent?: () => boolean) {
+      // O Members pode ter criado a demonstração antes do 503. Repetir a mesma operação
+      // permite recuperar a resposta sem criar outro trabalho para o responsável.
+      const body = JSON.stringify({ operationId: operationId(), revisionId, variantId })
+      const send = () => request(demos, { method: 'POST', headers: viewer, body }, parse)
+      try {
+        return await send()
+      } catch (error) {
+        if (
+          !(error instanceof ActivityRequestError) ||
+          error.status !== 503 ||
+          error.code !== 'ACTIVITY_UNAVAILABLE' ||
+          !isCurrent?.()
+        )
+          throw error
+        await new Promise((resolve) => setTimeout(resolve, 450))
+        if (!isCurrent()) throw error
+        return send()
+      }
+    },
     get: (demoId: string) => request(demo(demoId), { method: 'GET', headers: viewer }, parse),
     loadProject: (demoId: string, stepId: string) =>
       loadProjectAt(`${demo(demoId)}/projetos/${stepId}`, viewer),

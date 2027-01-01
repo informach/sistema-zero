@@ -36,7 +36,9 @@ export type RoomProGame = (
 
 /**
  * O compilador do jogo Pro da sala: ignora a árvore que o navegador projetou e pede o build da
- * revisão da sala ao app, conferindo que o BFF montou a MESMA revisão projetada.
+ * revisão da sala ao app, conferindo que o BFF montou a MESMA revisão projetada. É o único caminho
+ * do jogo Pro na página da sala (`hostedOnly`): a execução leve monta módulos em `blob:`, que a
+ * CSP estrita dessas páginas recusa (aceite de 31/12/2026, o Mundo 3D do Pro).
  */
 export function roomProRuntime(
   room: () => { readonly roomId: string; readonly generation: number } | null,
@@ -44,6 +46,7 @@ export function roomProRuntime(
 ): StudioProRuntimeAdapter | null {
   if (!request) return null
   return {
+    hostedOnly: true,
     async build({ project, signal }) {
       const target = room()
       if (!target) throw new OnlineRoomRefusal('screen')

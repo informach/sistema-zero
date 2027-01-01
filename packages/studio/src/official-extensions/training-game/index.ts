@@ -15,7 +15,7 @@ validateManifest(trainingGameManifest)
 export const trainingGameExtension: ExtensionDefinition = {
   manifest: trainingGameManifest,
   examples: defineExtensionExamples(
-    6,
+    11,
     async () => (await import('./examples')).trainingGameExamples,
   ),
   conflictsWith: fullscreenConflictsFor('jogo-de-treino'),

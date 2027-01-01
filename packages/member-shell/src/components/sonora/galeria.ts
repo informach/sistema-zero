@@ -6,10 +6,26 @@ import {
 } from '@sistemazero/core/activity-games/sonora'
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import type { StudioSonoraItem } from '@sistemazero/studio'
-import { efeitos, wav } from './motor'
+import { iniciais, modelo } from './efeitos'
+import { criar, efeitos, novoCompasso, wav } from './motor'
+import { somDoPiano } from './musica'
 
 export const chaveSonora = (perfil: string, faixa: AgeBand) => `sz-sonora-v1:${perfil}:${faixa}`
 export type Musica = Arranjo & { id: string; nome: string; band: AgeBand }
+// Somente na criação. Nas músicas antigas, posições vazias significam o motor original.
+export function modelosDoPiano() {
+  return Array.from({ length: iniciais }, (_, i) => modelo(i))
+}
+export function criarMusica(band: AgeBand, nome: string): Musica {
+  const musica = criar(band, nome)
+  if (SONORA[band].partes === 1) return musica
+  return {
+    ...musica,
+    partes: [{ ...novoCompasso(), piano: { bars: 1, notes: [] } }],
+    laboratorio: modelosDoPiano(),
+  }
+}
+
 export interface Galeria {
   // Sem marca = projeto da primeira versão local. Nunca presumir que já subiu.
   // `em` = quando a música mudou pela última vez, em milissegundos.
@@ -37,7 +53,9 @@ export const faixaDaMusica = (band: AgeBand, b: AgeBand): AgeBand =>
 /** Dá para ouvir alguma coisa? */
 export const temSom = (p: Arranjo) =>
   p.seq.length > 0 ||
-  p.partes.some((a) => a.mel.length || a.bat.length || a.bass.length || a.fx.length)
+  p.partes.some(
+    (a) => a.piano?.notes.length || a.mel.length || a.bat.length || a.bass.length || a.fx.length,
+  )
 
 /**
  * A galeria com a música mudada no começo, que é a que o editor guarda. Quando ela passa para a faixa
@@ -112,10 +130,21 @@ export function sonsDoPerfil(
         project: p.nome,
         role: fx === undefined ? 'music' : 'sound',
         audio: () =>
-          new Blob([wav(p, fx === undefined ? null : [2, fx], true)], { type: 'audio/wav' }),
+          new Blob(
+            [
+              p.partes[0]?.piano
+                ? somDoPiano(p, fx)
+                : wav(p, fx === undefined ? null : [2, fx], true),
+            ],
+            { type: 'audio/wav' },
+          ),
       }
     }
-    const items = efeitos.map((nome, i) => item(nome, i))
+    const modelos = p.partes[0]?.piano ? [...efeitos, 'Impacto'] : efeitos
+    const items = modelos.map((nome, i) => item(nome, i))
+    p.laboratorio?.forEach((som, i) => {
+      if (som && i >= modelos.length) items.push(item(som.nome, i))
+    })
     if (temSom(p)) items.unshift(item(p.nome))
     return items
   })

@@ -31,7 +31,10 @@ function Chegando({ caminho, origem }: { caminho: string; origem?: Volta | null 
       tone="creme"
       innerClassName="flex min-h-[calc(100dvh-var(--kids-barra))] flex-col gap-(--fx-vao)"
     >
+      {/* O painel de Apoios vive no cabeçalho da página. Uma cópia aqui
+          descartaria o pedido da criança assim que a página chegasse. */}
       <AltoDaPagina
+        semApoios
         titulo={titulo}
         frase={caminho === CREATORS_WALL_HREF ? FRASE_DO_MURAL : undefined}
         fala={titulo ? [titulo] : null}

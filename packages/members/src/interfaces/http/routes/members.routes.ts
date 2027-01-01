@@ -1,4 +1,5 @@
 import { InstantSchema } from '@sistemazero/core/contracts'
+import { toolCommandSchema } from '@sistemazero/core/course-tools'
 import { creativeToolAccessRef } from '@sistemazero/core/creations'
 import { ValidationError } from '@sistemazero/core/errors'
 import { CourseHelpRequestSchema } from '@sistemazero/core/learning/course-help'
@@ -214,6 +215,7 @@ export interface MembersRoutesDeps {
     /** "Minha lista" (Família 1.8): marcador privado, sem acesso nem progresso. */
     saved: Pick<LearningCourseExecution['saved'], 'list' | 'save' | 'remove'>
     /** O próximo passo do adulto num curso (redesenho do Família, 12/12/2026). */
+    tools?: Pick<LearningCourseExecution['tools'], 'access'>
     nextStep?: Partial<Pick<LearningCourseExecution['nextStep'], 'list' | 'markIdeaDone'>> &
       Pick<LearningCourseExecution['nextStep'], 'get' | 'put'>
     materialActors: Pick<LearningCourseExecution['materialActors'], 'resolve'>
@@ -995,14 +997,21 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // Liga semanal: tier (resolvido lazy) + board da coorte por XP da semana.
       .get(
         '/gamification/league/me',
-        async ({ headers, query }) => {
+        async ({ headers, query, set }) => {
           if (!deps.currentRanking) throw new LearningIdentityUnavailableError()
-          return deps.currentRanking.league(
+          set.headers['cache-control'] = 'private, no-store'
+          const league = await deps.currentRanking.league(
             gamificationActor(headers, query.audience),
             query.audience,
+            query.view,
           )
+          return query.view === 'position'
+            ? { tier: league.tier, myPosition: league.myPosition }
+            : league
         },
-        { query: AudienceQuery },
+        {
+          query: t.Object({ ...AudienceQuery.properties, view: t.Optional(t.Literal('position')) }),
+        },
       )
       .get(
         '/gamification/ranking',
@@ -1419,6 +1428,27 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       )
       // O próximo passo do adulto (Realizador, 12/12/2026): "Parar e anotar onde parei" e "Leve
       // uma ideia para casa". Só a conta adulta; texto vazio apaga.
+
+      .get(
+        '/courses/:slug/tools',
+        ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.courseExecution.tools) throw new LearningIdentityUnavailableError()
+          return deps.courseExecution.tools.access(courseRequest(headers), params.slug)
+        },
+        { params: SlugParams },
+      )
+      .put(
+        '/courses/:slug/tools',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.courseExecution.tools) throw new LearningIdentityUnavailableError()
+          const cmd = toolCommandSchema.safeParse(body)
+          if (!cmd.success) throw new ValidationError('Confira a ficha.')
+          return deps.courseExecution.tools.access(courseRequest(headers), params.slug, cmd.data)
+        },
+        { params: SlugParams, body: t.Unknown() },
+      )
       .get(
         '/courses/:slug/next-step',
         ({ headers, params, set }) => {

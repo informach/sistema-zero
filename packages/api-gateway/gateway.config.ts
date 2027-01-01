@@ -1121,6 +1121,18 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30_000, windowMs: 60_000, by: 'principal' },
     },
+    ...(['kids', 'family'] as const).map((scope) => ({
+      id: `auth-${scope}-access-help`,
+      methods: ['GET', 'POST'] as ('GET' | 'POST')[],
+      pathPattern: `/auth/${scope}/access-help`,
+      service: 'auth',
+      auth: { required: true as const, mode: 'any' as const, strategies: ['jwt' as const] },
+      authorize: { statuses: ['active' as const] },
+      upstreamAuth: 'passthrough' as const,
+      transforms: authInternalTransforms,
+      maxBodyBytes: 1024,
+      rateLimit: { max: 30, windowMs: 60000, by: 'principal' as const },
+    })),
     // Autoedição do aluno: JWT na borda, Bearer original e sessão/escopo atuais no Auth.
     ...(['GET', 'PATCH'] as const).map((method) => ({
       id: `auth-kids-profile-${method.toLowerCase()}`,
@@ -2010,6 +2022,16 @@ const config: GatewayConfigInput = {
     ...lessonCurriculumRefsGatewayRoutes(membersInternalTransforms),
     ...supportRoutingGatewayRoutes(membersInternalTransforms),
     ...editorialGatewayRoutes(membersInternalTransforms),
+    {
+      id: 'members-adult-creation-ideas',
+      methods: ['GET'],
+      pathPattern: '/members/parents/creation-ideas',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
     // Trilhas por faixa (T5): faixas, áreas e marcações dos cursos.
     ...bandAuthoringGatewayRoutes(membersInternalTransforms),
     ...earlyExitAuthorityGatewayRoutes(authInternalTransforms, FUNNEL_INTERNAL_TOKEN),
@@ -3758,8 +3780,9 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: membersInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
-      // Um batimento a cada 15 s por aba (4/min); a folga cobre várias abas e a volta da pausa.
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      // Além dos batimentos a cada 15 s, cada navegação completa gera uma pausa na
+      // saída e uma entrada na página seguinte. Até 60 pares/min, somando todas as abas.
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
       id: 'members-usage-today',
@@ -3960,6 +3983,27 @@ const config: GatewayConfigInput = {
       maxBodyBytes: 1024,
     },
     // O próximo passo do adulto num curso (redesenho do Família pelo perfil Realizador, 12/12/2026).
+    {
+      id: 'members-course-tools-get',
+      methods: ['GET'],
+      pathPattern: '/members/courses/:slug/tools',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-course-tools-put',
+      methods: ['PUT'],
+      pathPattern: '/members/courses/:slug/tools',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 4096,
+    },
     {
       id: 'members-course-next-step-get',
       methods: ['GET'],

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
 import { muralExigePedido } from '@sistemazero/core/mural/pedidos'
+import { saoPauloDayKey } from '@sistemazero/core/time'
 import { createEmptyProject } from '@sistemazero/studio/project'
 
 // No Mural dos Criadores o pedido por projeto é obrigatório antes de completar 13 anos.
@@ -67,7 +68,9 @@ function publicacao(opts: {
         body: {
           profile: {
             id: opts.perfil ?? PERFIL,
-            birthDate: opts.idade ? `${new Date().getUTCFullYear() - opts.idade}-01-01` : null,
+            birthDate: opts.idade
+              ? `${Number(saoPauloDayKey().slice(0, 4)) - opts.idade}-01-01`
+              : null,
           },
         },
       }

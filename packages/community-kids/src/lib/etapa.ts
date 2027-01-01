@@ -37,8 +37,8 @@ const PLAQUINHA = {
 
 const NAO_ABRE: Partial<Record<AgeBand, string>> = {
   faisca: 'Vamos para outra?',
-  explorador: 'Esta etapa ainda não abre para você. As outras continuam abertas.',
-  construtor: 'O acesso a esta etapa está sendo preparado. As outras continuam abertas.',
+  explorador: 'Esta etapa ainda não abre. Vamos tentar outra?',
+  construtor: 'Esta etapa não abriu agora. Você pode escolher outra.',
 }
 
 const UM_MAPA: Partial<Record<AgeBand, string>> = {

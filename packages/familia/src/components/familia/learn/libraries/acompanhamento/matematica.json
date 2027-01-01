@@ -1,0 +1,592 @@
+{
+  "algoritmos": [
+    "Organizar um algoritmo",
+    "Uma sequência precisa de instruções permite repetir um procedimento.",
+    "Escrevam instruções para ordenar cinco cartas. O que fazer se houver empate?"
+  ],
+  "analitica3d": [
+    "Localizar pontos no espaço",
+    "Três coordenadas indicam uma posição em relação a uma origem.",
+    "Escolham um canto do quarto e indiquem a posição de uma prateleira com três medidas."
+  ],
+  "angulos": [
+    "Comparar ângulos",
+    "A abertura entre duas direções determina o ângulo.",
+    "Movam os ponteiros de um relógio de papel. Quando formam um ângulo reto?"
+  ],
+  "area": [
+    "Medir áreas",
+    "A área indica quanta superfície uma figura ocupa.",
+    "Cubram um retângulo com quadradinhos iguais. Quantos cabem sem sobreposição?"
+  ],
+  "argumentacao-em": [
+    "Justificar uma conclusão",
+    "Provar uma afirmação exige mostrar por que vale em todos os casos previstos.",
+    "Expliquem por que a soma de dois ímpares é par usando pares de tampinhas."
+  ],
+  "balancas": [
+    "Equilibrar quantidades",
+    "Manter os dois lados iguais ajuda a descobrir um valor desconhecido.",
+    "Desenhem uma balança com um pacote e duas peças de um lado e sete peças do outro. Quanto vale o pacote?"
+  ],
+  "calendario": [
+    "Contar dias no calendário",
+    "Datas e intervalos exigem distinguir o dia inicial dos dias que passaram.",
+    "Marquem uma quarta-feira e avancem dez dias. Em que dia da semana vão parar?"
+  ],
+  "caminhos": [
+    "Planejar caminhos",
+    "As regras de movimento determinam os trajetos possíveis.",
+    "Façam um mapa em quadradinhos. Como chegar ao canto oposto sem atravessar uma casa bloqueada?"
+  ],
+  "cenarios": [
+    "Comparar cenários",
+    "Mudar uma hipótese permite descobrir que partes de um plano dependem dela.",
+    "Planejem um passeio fictício e mudem só o preço do transporte. O que ainda cabe no orçamento?"
+  ],
+  "ciclo": [
+    "Reconhecer ciclos",
+    "Um ciclo volta ao início depois de um número fixo de etapas.",
+    "Repitam três cores em fila. Qual cor ocupará a posição 20?"
+  ],
+  "circulo": [
+    "Explorar o círculo",
+    "O raio liga o centro à borda e o diâmetro atravessa o centro.",
+    "Contornem uma tampa em papel e dobrem o círculo para localizar o centro."
+  ],
+  "combinacoes": [
+    "Formar combinações",
+    "Quando a ordem não importa, trocar os integrantes de lugar não cria outro grupo.",
+    "Escolham duas de quatro frutas. Quantas duplas diferentes podem montar?"
+  ],
+  "combinatoria": [
+    "Contar possibilidades",
+    "Separar uma escolha em etapas ajuda a contar as combinações possíveis.",
+    "Com três camisetas e duas calças, quantos conjuntos diferentes é possível montar?"
+  ],
+  "composicao-de-figuras": [
+    "Montar figuras",
+    "Peças menores podem formar contornos diferentes sem mudar a área total.",
+    "Cortem um quadrado de papel na diagonal. Quantas figuras diferentes os dois triângulos formam?"
+  ],
+  "condicional": [
+    "Calcular chances com novas informações",
+    "Saber que uma condição ocorreu muda os casos que ainda precisam ser considerados.",
+    "Usem cartões de 1 a 10. Se o número sorteado é par, qual a chance de ser maior que 6?"
+  ],
+  "conjuntos": [
+    "Comparar conjuntos",
+    "Um elemento pode pertencer a vários grupos ao mesmo tempo.",
+    "Façam listas de objetos vermelhos e de objetos redondos. O que aparece nas duas?"
+  ],
+  "contagem": [
+    "Contar sem repetir",
+    "Organizar a enumeração evita esquecer ou contar duas vezes a mesma opção.",
+    "Listem todas as duplas possíveis entre cinco personagens e confiram por quem aparece primeiro."
+  ],
+  "contagem-casos": [
+    "Separar a contagem em casos",
+    "Dividir as opções em grupos sem sobreposição facilita somar possibilidades.",
+    "Listem os números de dois algarismos feitos com 1, 2 e 3 agrupando pela dezena."
+  ],
+  "contagem-inicial": [
+    "Organizar uma contagem",
+    "Mover cada item contado ajuda a acompanhar o total.",
+    "Contem tampinhas espalhadas e depois em fileiras. Qual jeito facilita conferir?"
+  ],
+  "contar-e-comparar": [
+    "Contar e comparar",
+    "Relacionar os itens de dois grupos revela se falta ou sobra algo.",
+    "Ponham uma colher ao lado de cada prato. Quantas ficaram sem par?"
+  ],
+  "coordenadas": [
+    "Localizar pontos no plano",
+    "Um par ordenado indica deslocamentos em duas direções.",
+    "Marquem os pontos (2, 3) e (3, 2) em uma grade. O que muda ao inverter a ordem?"
+  ],
+  "coordenadas-em": [
+    "Investigar a geometria com coordenadas",
+    "As coordenadas permitem calcular distâncias e verificar relações entre figuras.",
+    "Marquem os cantos de um retângulo e calculem o ponto médio das diagonais."
+  ],
+  "cubos": [
+    "Contar cubos por camadas",
+    "Uma construção pode ter cubos escondidos atrás de outros.",
+    "Montem um bloco de duas camadas e contem as peças sem desmontar. Como conferir?"
+  ],
+  "dados": [
+    "Interpretar dados",
+    "Ler os títulos, as unidades e os grupos ajuda a entender os números.",
+    "Comparem duas colunas de uma tabela de temperaturas. O que cada linha representa?"
+  ],
+  "decimal": [
+    "Entender números decimais",
+    "A posição depois da vírgula indica décimos, centésimos e outras partes.",
+    "Ordenem cartões com 0,5, 0,05 e 0,50. Quais têm o mesmo valor?"
+  ],
+  "divisao-euclidiana": [
+    "Dividir e interpretar o resto",
+    "A divisão inteira revela quantos grupos completos cabem e quanto sobra.",
+    "Separem 17 peças em grupos de cinco. Como conferir o resultado por multiplicação?"
+  ],
+  "divisibilidade": [
+    "Reconhecer divisibilidade",
+    "Um número é divisível por outro quando a divisão inteira não deixa resto.",
+    "Tentem distribuir 24 peças igualmente entre três, quatro e cinco potes."
+  ],
+  "equacao": [
+    "Resolver uma equação",
+    "Encontrar o valor desconhecido permite tornar verdadeira uma igualdade.",
+    "Pensem num número que dobra e vira 18. Como conferir o número original?"
+  ],
+  "equacoes": [
+    "Traduzir relações em equações",
+    "Uma igualdade pode representar uma história com valores desconhecidos.",
+    "Dois cadernos iguais e uma caneta de três custam 17. Quanto custa cada caderno?"
+  ],
+  "equacoes-em": [
+    "Conferir soluções de equações",
+    "Uma solução só vale se respeitar as condições originais.",
+    "Dois números têm soma 11 e produto 24. Como verificar as possibilidades?"
+  ],
+  "equivalencia-temporal": [
+    "Comparar valores no tempo",
+    "Para comparar quantias em datas diferentes é preciso escolher uma data de referência.",
+    "Simulem uma taxa mensal de 1%. Quanto valeriam hoje e no próximo mês cem fichas?"
+  ],
+  "espacial": [
+    "Imaginar diferentes vistas",
+    "Um mesmo objeto mostra faces diferentes conforme o ponto de observação.",
+    "Desenhem uma caixa vista de cima e de lado. Quais medidas aparecem em cada vista?"
+  ],
+  "espaco": [
+    "Explorar sólidos",
+    "Faces, arestas e vértices ajudam a descrever objetos tridimensionais.",
+    "Comparem uma caixa e uma lata. Quais partes são planas e quais são curvas?"
+  ],
+  "estruturas-numericas": [
+    "Descobrir relações numéricas",
+    "Propriedades das operações ajudam a reorganizar cálculos.",
+    "Calculem 25 vezes 16 agrupando fatores de duas maneiras. Qual é mais prática?"
+  ],
+  "extremos": [
+    "Justificar a melhor escolha",
+    "Para provar que um valor é máximo ou mínimo é preciso excluir opções melhores.",
+    "Montem o maior número com 2, 7 e 4 sem repetir. Por que o primeiro lugar importa?"
+  ],
+  "f-caminho": [
+    "Seguir caminhos",
+    "Direções e pontos de referência ajudam a chegar ao destino.",
+    "Criem um trajeto entre dois brinquedos. Quantas vezes é preciso virar?"
+  ],
+  "f-chance": [
+    "Comparar chances",
+    "A quantidade de cada tipo de objeto influencia o que é mais provável sortear.",
+    "Ponham três meias azuis e uma branca em uma sacola. Qual cor tem mais chance de sair?"
+  ],
+  "f-contar": [
+    "Contar e comparar quantidades",
+    "A quantidade permanece a mesma quando só muda o espaço entre os objetos.",
+    "Façam duas filas de cinco peças e afastem as de uma fila. Qual fila tem mais peças?"
+  ],
+  "f-forma": [
+    "Reconhecer formas",
+    "Lados e cantos ajudam a reconhecer uma figura mesmo quando ela gira.",
+    "Procurem dois objetos com faces retangulares. O que eles têm em comum?"
+  ],
+  "f-medida": [
+    "Comparar medidas",
+    "Alinhar as extremidades permite comparar comprimentos.",
+    "Alinhem dois lápis e depois desloquem um. Ele cresceu ou só mudou de lugar?"
+  ],
+  "f-montagem": [
+    "Montar com formas",
+    "Juntar e girar peças permite construir novas figuras.",
+    "Montem uma casa com formas de papel. Que peça pode virar o telhado?"
+  ],
+  "f-operar": [
+    "Calcular e comparar quantidades",
+    "Juntar ou retirar peças muda o total de um grupo.",
+    "Separem cinco tampinhas de um lado e três do outro. Tirem duas do grupo maior. E agora?"
+  ],
+  "f-padrao": [
+    "Reconhecer padrões",
+    "Descobrir o trecho que se repete permite continuar uma sequência.",
+    "Alternem duas palmas e um toque na mesa. Qual é o próximo som?"
+  ],
+  "f-pistas": [
+    "Resolver com pistas",
+    "Cada pista elimina algumas possibilidades.",
+    "Escolham três objetos e descrevam um sem dizer o nome. Que pista ajudou mais?"
+  ],
+  "f-tempo": [
+    "Perceber a passagem do tempo",
+    "A ordem e a duração ajudam a comparar acontecimentos.",
+    "Antes de guardar brinquedos, estimem o tempo necessário. Depois confiram com um relógio."
+  ],
+  "fila": [
+    "Identificar posições em uma fila",
+    "A posição depende de onde começamos a contar.",
+    "Façam uma fila de brinquedos. Quem é o segundo se a fila virar ao contrário?"
+  ],
+  "fluxograma": [
+    "Ler um fluxograma",
+    "Setas e perguntas organizam os caminhos de uma decisão.",
+    "Desenhem um plano para sair com ou sem guarda-chuva. Onde o caminho se divide?"
+  ],
+  "formas-e-posicoes": [
+    "Relacionar formas e posições",
+    "A posição de um objeto pode ser descrita em relação a outro.",
+    "Escondam um quadrado atrás de um copo. Como orientar alguém a encontrá-lo?"
+  ],
+  "fracoes": [
+    "Entender frações",
+    "Uma fração compara uma parte com um inteiro de referência.",
+    "Dobrem duas folhas de tamanhos diferentes ao meio. As metades têm o mesmo tamanho?"
+  ],
+  "funcao": [
+    "Relacionar duas grandezas",
+    "Uma função associa a cada entrada um único resultado.",
+    "Criem uma máquina que dobra o número e soma um. Qual saída corresponde a cinco?"
+  ],
+  "funcional": [
+    "Descobrir regras de funções",
+    "Escolher entradas estratégicas ajuda a descobrir relações entre valores de uma função.",
+    "Se a soma das entradas vira soma das saídas, o que precisa acontecer com a entrada zero?"
+  ],
+  "funcoes": [
+    "Ler funções em gráficos",
+    "Uma tabela e um gráfico podem descrever a mesma relação.",
+    "Desenhem o custo de uma viagem com taxa inicial e valor por quilômetro. Onde a linha começa?"
+  ],
+  "gavetas": [
+    "Garantir uma repetição",
+    "Se há mais objetos do que grupos, algum grupo terá pelo menos dois.",
+    "Tentem guardar sete meias em seis caixas sem repetir caixa. Por que não dá?"
+  ],
+  "geometria-plana": [
+    "Relacionar figuras planas",
+    "Ângulos, lados e decomposições revelam propriedades das figuras.",
+    "Tracem uma diagonal num retângulo. Como comparar os dois triângulos formados?"
+  ],
+  "igualdade": [
+    "Preservar uma igualdade",
+    "Somar ou retirar o mesmo valor dos dois lados mantém a igualdade.",
+    "Montem duas pilhas iguais e acrescentem três peças a cada uma. O que permaneceu igual?"
+  ],
+  "inducao": [
+    "Demonstrar por indução",
+    "Uma prova por indução verifica o início e mostra como passar de um caso ao seguinte.",
+    "Montem uma fila de dominós. O que é preciso garantir sobre a primeira peça e cada par de vizinhas?"
+  ],
+  "inflacao": [
+    "Comparar preços ao longo do tempo",
+    "A mudança no custo de uma cesta ajuda a interpretar o poder de compra.",
+    "Simulem dois meses de preços para uma mesma cesta. Quanto mudou o gasto total?"
+  ],
+  "invariante": [
+    "Encontrar o que não muda",
+    "Alguma propriedade pode permanecer igual mesmo quando as peças se movem.",
+    "Troquem a posição de dois copos várias vezes. Quais características da coleção permanecem?"
+  ],
+  "invariantes": [
+    "Investigar invariantes",
+    "Uma propriedade preservada por cada movimento ajuda a provar que um resultado é impossível.",
+    "Comecem com seis fichas e acrescentem sempre duas. Por que o total nunca será nove?"
+  ],
+  "investimentos": [
+    "Relacionar investimento e risco",
+    "Prazo e incerteza influenciam a adequação de uma aplicação a uma meta.",
+    "Criem dois investimentos fictícios e comparem as datas de resgate com a data de uma viagem."
+  ],
+  "juros": [
+    "Entender juros e parcelas",
+    "O tempo e a taxa influenciam a diferença entre o valor recebido e o total pago.",
+    "Comparem pagar 100 hoje com quatro parcelas de 28. Quanto se paga a mais?"
+  ],
+  "logica": [
+    "Construir um argumento",
+    "Pistas e regras permitem distinguir certeza de possibilidade.",
+    "Uma peça é vermelha ou azul e não é azul. Que conclusão é possível tirar?"
+  ],
+  "logica-em": [
+    "Verificar argumentos lógicos",
+    "Um contraexemplo basta para derrubar uma afirmação universal.",
+    "Testem a frase “todo múltiplo de três é ímpar”. Qual número resolve a dúvida?"
+  ],
+  "logica-n2": [
+    "Encadear deduções",
+    "Combinar pistas permite chegar a uma conclusão que nenhuma delas fornece sozinha.",
+    "Ana chegou antes de Beto e Beto antes de Carla. Quem chegou primeiro?"
+  ],
+  "ma-dados-graficos": [
+    "Ler tabelas e gráficos",
+    "Escalas e categorias mostram o que os valores representam.",
+    "Façam um gráfico de votos para três sabores. Qual foi a diferença entre os dois primeiros?"
+  ],
+  "ma-formas-transformacoes": [
+    "Transformar figuras",
+    "Uma figura pode mudar de posição ou orientação mantendo suas medidas.",
+    "Recortem um triângulo e girem a peça. O que continua com o mesmo tamanho?"
+  ],
+  "ma-tempo-dinheiro": [
+    "Relacionar tempo e dinheiro",
+    "Custos que se repetem dependem do tempo de uso.",
+    "Comparem pagar por hora e por dia em um aluguel fictício. Quando compensa mudar?"
+  ],
+  "mdc": [
+    "Encontrar o maior divisor comum",
+    "O maior divisor comum permite formar o maior número de grupos idênticos sem sobras.",
+    "Distribuam 12 lápis e 18 canetas em kits iguais. Quantos kits completos são possíveis?"
+  ],
+  "medidas": [
+    "Comparar área e perímetro",
+    "Cobrir uma superfície e contornar sua borda são medições diferentes.",
+    "Montem dois retângulos com doze quadradinhos. Qual tem a volta maior?"
+  ],
+  "medidas-unidades": [
+    "Escolher unidades de medida",
+    "A unidade correta depende da grandeza medida.",
+    "Escolham entre litro, quilo e metro para descrever uma garrafa, uma fruta e uma fita."
+  ],
+  "medir-e-comparar": [
+    "Medir e comparar",
+    "Usar a mesma unidade permite fazer uma comparação justa.",
+    "Meçam duas mesas com o mesmo lápis. Por que trocar de lápis poderia confundir?"
+  ],
+  "modelos-financeiros": [
+    "Simular decisões financeiras",
+    "Um modelo relaciona hipóteses, prazos e valores possíveis.",
+    "Façam uma planilha fictícia de poupança. O que muda se um depósito for pulado?"
+  ],
+  "multiplicar-decompor": [
+    "Multiplicar por partes",
+    "Separar um fator em parcelas menores facilita o cálculo mental.",
+    "Calculem 7 vezes 13 como 7 vezes 10 mais 7 vezes 3. Como desenhar os dois grupos?"
+  ],
+  "operacoes": [
+    "Escolher uma operação",
+    "O que o problema pede orienta a escolha entre juntar, retirar, repetir ou repartir.",
+    "Inventem uma história com oito e quatro que peça divisão e outra que peça soma."
+  ],
+  "orcamento": [
+    "Planejar um orçamento",
+    "Comparar entradas e despesas permite reservar uma parte para cada objetivo.",
+    "Distribuam 20 fichas entre três categorias. Qual delas ainda tem margem?"
+  ],
+  "orcamento-n2": [
+    "Rever um orçamento",
+    "Uma despesa imprevista pode exigir ajustar outras escolhas.",
+    "Acrescentem um gasto de cinco a um orçamento fictício já fechado. Que soluções preservam o essencial?"
+  ],
+  "orientacao-espacial": [
+    "Orientar-se no espaço",
+    "A posição de quem observa muda a interpretação de direita e esquerda.",
+    "Fiquem frente a frente e levantem a mão direita. O que cada pessoa vê?"
+  ],
+  "padroes": [
+    "Generalizar padrões",
+    "Uma regra ajuda a prever posições que ainda não desenhamos.",
+    "Façam fileiras com 2, 5 e 8 peças. Quantas teria a décima mantendo o mesmo aumento?"
+  ],
+  "padroes-iniciais": [
+    "Descobrir repetições",
+    "Reconhecer o grupo que se repete ajuda a completar uma sequência.",
+    "Coloquem uma colher e dois garfos em sequência. O que vem depois do segundo garfo?"
+  ],
+  "paridade": [
+    "Distinguir pares e ímpares",
+    "Formar duplas revela se uma quantidade é par ou ímpar.",
+    "Juntem dois grupos ímpares de fichas. As duas peças soltas formam um par?"
+  ],
+  "pc-codigos-maquinas": [
+    "Ligar sinais a comandos",
+    "Teclas, símbolos e comandos representam ações que uma máquina interpreta.",
+    "Inventem setas para mover um personagem e testem uma sequência curta."
+  ],
+  "pc-dados-organizados": [
+    "Organizar informações em dados",
+    "Usar campos com o mesmo significado facilita comparar registros.",
+    "Façam fichas de três livros com título e páginas. Como descobrir o mais longo?"
+  ],
+  "perimetro": [
+    "Calcular o perímetro",
+    "O perímetro é a soma dos comprimentos da borda.",
+    "Contornem um livro com barbante e comparem com a soma das medidas dos quatro lados."
+  ],
+  "pitagoras": [
+    "Relacionar lados de um triângulo retângulo",
+    "O quadrado do lado maior é a soma dos quadrados dos outros dois em um triângulo retângulo.",
+    "Desenhem um canto com lados de três e quatro quadrados. Quanto mede a diagonal?"
+  ],
+  "planilha": [
+    "Usar fórmulas em planilhas",
+    "Uma fórmula conecta o resultado aos dados de outras células.",
+    "Montem uma tabela de preço e quantidade. Qual fórmula atualiza o total automaticamente?"
+  ],
+  "poligonos": [
+    "Identificar polígonos",
+    "Lados retos e vértices caracterizam figuras poligonais fechadas.",
+    "Desenhem dois pentágonos com formatos diferentes. O que garante que ambos têm cinco lados?"
+  ],
+  "polinomio": [
+    "Calcular o valor de um polinômio",
+    "Substituir uma letra por um número permite avaliar a expressão.",
+    "Calculem o quadrado de um número mais o dobro dele para 2 e para 3. O que mudou?"
+  ],
+  "polinomios": [
+    "Comparar expressões polinomiais",
+    "Expressões com formas diferentes podem representar a mesma relação.",
+    "Desenhem um quadrado de lado x mais 1 e separem as partes. Qual é a soma das áreas?"
+  ],
+  "porcentagem": [
+    "Interpretar porcentagens",
+    "Uma porcentagem indica uma proporção em cada cem partes.",
+    "Pintem 25 casas de uma grade de cem. Que fração foi pintada?"
+  ],
+  "porcentagem-n2": [
+    "Identificar a base percentual",
+    "O mesmo percentual produz quantidades diferentes quando muda o total de referência.",
+    "Comparem 10% de 50 e 10% de 80. Qual é a diferença?"
+  ],
+  "potencias": [
+    "Usar potências",
+    "Uma potência de expoente inteiro positivo resume a multiplicação de fatores iguais.",
+    "Dobrem uma quantidade a cada rodada começando em um. Quantas peças haverá após cinco rodadas?"
+  ],
+  "precos": [
+    "Comparar preços",
+    "O tamanho da embalagem afeta a comparação entre preços.",
+    "Comparem dois pacotes pelo custo de cem gramas. Qual custa menos por essa medida?"
+  ],
+  "probabilidade": [
+    "Estimar probabilidades",
+    "Relacionar resultados favoráveis e possíveis ajuda a calcular chances em sorteios equilibrados.",
+    "Em um dado comum, há mais chance de sair um par ou um número maior que quatro?"
+  ],
+  "probabilidade-em": [
+    "Analisar probabilidades",
+    "A chance de um resultado pode depender do que ocorreu antes.",
+    "Comparem tirar duas fichas de um saco com e sem reposição. O que muda no segundo sorteio?"
+  ],
+  "problemas-com-desenho": [
+    "Representar problemas com desenhos",
+    "Um esquema ajuda a visualizar partes conhecidas e o que falta descobrir.",
+    "Desenhem uma barra de dez partes com quatro cobertas. Quantas ficam visíveis?"
+  ],
+  "programa": [
+    "Descrever um programa",
+    "Instruções precisas transformam uma regra em ações executáveis.",
+    "Escrevam um programa em palavras que dobra um número e depois soma três. Testem com zero."
+  ],
+  "projecoes": [
+    "Imaginar projeções",
+    "Um desenho plano pode representar um objeto visto de uma direção.",
+    "Comparem a sombra de uma caixa em duas posições. Quais faces aparecem?"
+  ],
+  "proporcao": [
+    "Reconhecer proporções",
+    "Duas quantidades proporcionais mudam pelo mesmo fator.",
+    "Se uma receita para dois leva três ovos, quantos são necessários para seis?"
+  ],
+  "quadrados-magicos": [
+    "Completar quadrados mágicos",
+    "As linhas, colunas e diagonais precisam atingir a mesma soma.",
+    "Desenhem três casas de uma linha que deve somar 15. Se duas têm 8 e 1, quanto falta?"
+  ],
+  "radicais": [
+    "Estimar raízes",
+    "Quadrados conhecidos ajudam a localizar uma raiz entre dois números.",
+    "Entre quais inteiros está a raiz quadrada de 30? Confiram pelos quadrados vizinhos."
+  ],
+  "recorrencia": [
+    "Construir sequências por recorrência",
+    "Cada termo é calculado a partir de valores anteriores.",
+    "Comecem em 2, dobrem e somem 1 a cada rodada. Quais são os três termos seguintes?"
+  ],
+  "recorrencias": [
+    "Comparar recorrências",
+    "As condições iniciais influenciam o comportamento de uma sequência.",
+    "Somem sempre os dois últimos termos começando por 1 e 1 e depois por 1 e 2. O que muda?"
+  ],
+  "regua": [
+    "Medir com a régua",
+    "O comprimento é a diferença entre as posições das pontas.",
+    "Alinhem um lápis na marca de dois centímetros. Como descobrir o tamanho sem começar no zero?"
+  ],
+  "relogio": [
+    "Ler o relógio",
+    "Horas e minutos juntos indicam um instante do dia.",
+    "Marquem 8h45 e avancem meia hora. O que acontece com o ponteiro das horas?"
+  ],
+  "renda-fixa": [
+    "Interpretar renda fixa",
+    "Uma regra de remuneração conhecida pode depender de um indicador que varia.",
+    "Comparem uma taxa fixa com uma vinculada a um índice fictício. O que se conhece de antemão?"
+  ],
+  "renda-variavel": [
+    "Entender renda variável",
+    "O resultado depende das mudanças de preço e de possíveis distribuições.",
+    "Simulem comprar uma cota por 20 e vender por 18 depois de receber 1. Qual foi o resultado?"
+  ],
+  "repeticao-combinatoria": [
+    "Contar arranjos com repetições",
+    "Trocar objetos idênticos entre si não produz uma ordem nova.",
+    "Organizem as letras de OVO em todas as ordens distintas. Quantas existem?"
+  ],
+  "restos": [
+    "Relacionar restos e ciclos",
+    "O resto de uma divisão indica uma posição em um ciclo.",
+    "Se hoje é segunda, que dia será daqui a 23 dias? Usem o resto da divisão por sete."
+  ],
+  "semelhanca": [
+    "Reconhecer semelhança",
+    "Figuras semelhantes mantêm os ângulos e a proporção entre lados correspondentes.",
+    "Dobrem a largura e a altura de um retângulo. O que acontece com a área?"
+  ],
+  "sequencias-iniciais": [
+    "Continuar sequências",
+    "Observar as mudanças ajuda a prever o próximo elemento.",
+    "Montem filas com uma, três e cinco peças. Como seria a próxima mantendo o mesmo crescimento?"
+  ],
+  "simetria": [
+    "Identificar simetria",
+    "Uma reflexão leva cada ponto à mesma distância do outro lado de um eixo.",
+    "Dobrem uma folha e desenhem metade de um coração. Como completar o outro lado?"
+  ],
+  "sistemas": [
+    "Resolver sistemas de equações",
+    "Duas condições precisam valer para o mesmo par de valores.",
+    "Dois números somam dez e a diferença é quatro. Qual par atende às duas condições?"
+  ],
+  "tabelas": [
+    "Ler tabelas",
+    "Cruzar linha e coluna permite localizar um valor específico.",
+    "Façam uma tabela de horários da semana. Como achar o compromisso de terça à tarde?"
+  ],
+  "tempo-e-medidas": [
+    "Comparar durações",
+    "Converter os tempos para a mesma unidade facilita comparar intervalos.",
+    "Qual dura mais, 90 minutos ou uma hora e vinte? Confiram no relógio."
+  ],
+  "transformacoes": [
+    "Combinar transformações",
+    "Girar, refletir e deslocar uma figura pode produzir resultados diferentes conforme a ordem.",
+    "Movam uma seta para a direita e depois girem o papel. E se inverterem as etapas?"
+  ],
+  "trigonometria": [
+    "Relacionar ângulos e distâncias",
+    "Razões entre lados de triângulos retângulos permitem estimar medidas.",
+    "Desenhem duas rampas com a mesma inclinação. O que acontece com a altura quando a base dobra?"
+  ],
+  "trocas-posicionais": [
+    "Trocar unidades por dezenas",
+    "Agrupar dez unidades permite representar um valor na casa seguinte.",
+    "Representem 27 com duas dezenas e sete unidades. Como tirar nove trocando uma dezena?"
+  ],
+  "vistas": [
+    "Comparar vistas de um objeto",
+    "Desenhos de frente, de lado e de cima mostram informações complementares.",
+    "Montem uma escada de blocos e desenhem duas vistas. Qual mostra melhor a altura?"
+  ]
+}

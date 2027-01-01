@@ -5178,3 +5178,7 @@ Em **Como fazer**, procure por **Como aprender nesta trilha**. A dica
 `kidsLearningGuidance` da faixa. A busca considera as dicas mesmo sem tutoriais publicados.
 O texto fica na ajuda. O caminho da trilha e a liberdade de escolher etapas permanecem iguais.
 A cobertura fica em `tests/como-fazer.test.tsx` e `tests/trilha.test.tsx`.
+
+## Meus blocos e Jogo de Treino
+
+Para cada bloco novo do catálogo training-game, inclua ícone e nome em src/server/rotulos-dos-blocos.ts. O teste de Meus blocos em tests/meu-espaco.test.tsx confere todos os IDs. Os 15 blocos extras dependem das concessões do curso. O conjunto essencial continua com 16.

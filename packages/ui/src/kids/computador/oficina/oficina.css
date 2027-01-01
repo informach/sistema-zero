@@ -249,6 +249,21 @@
     }
   }
 
+  .kz-ofi-vinheta {
+    flex: none;
+    width: clamp(3.75rem, 12cqi, 6rem);
+    height: auto;
+  }
+  .kz-ofi-titulo:has(> .kz-ofi-vinheta) {
+    align-items: center;
+    gap: 0.25rem var(--ofi-vao);
+    > :is(h3, div) {
+      min-width: 0;
+      flex: 1 1 9em;
+      overflow-wrap: anywhere;
+    }
+  }
+
   /* ── O combinado ── */
   .kz-ofi-combinado {
     ul {
@@ -985,9 +1000,45 @@
     }
   }
 
-  /* ── As rodadas, no pé da janela ── */
+  /* Na ficha estreita, manter o protótipo e o gráfico dentro do cartão sem reduzir a letra. */
+  @container kz-ofi (width < 20rem) {
+    .kz-ofi-ideia {
+      --lado: min(32cqi, calc(6.5rem * var(--ofi-ideia, 1)));
+      column-gap: 12cqi;
+    }
+    .kz-ofi-grupo > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kz-ofi-opcao.kz-ofi-opcao {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.5rem;
+      min-height: 3rem;
+      overflow-wrap: anywhere;
+    }
+    .kz-ofi-opcao > .kz-ofi-figura {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+    .kz-ofi .kz-ofi-caixa dl > div:not(:last-child) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
+    }
+  }
+
+  /* O andamento da partida acompanha o título da janela. */
+  .kz-programa__nome:has(.kz-ofi-rodadas) {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    > span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
   /* Na janela do tablet, as estrelas já contam a rodada: o nome dela fica para o leitor de tela. */
-  @container kz-janela (32rem <= width < 45rem) {
+  @container kz-janela (width < 45rem) {
     .kz-ofi-rodadas > span:first-child {
       position: absolute;
       width: 1px;
@@ -1005,9 +1056,6 @@
     font-weight: 800;
     font-size: var(--fx-apoio);
     white-space: nowrap;
-    + .kz-botao.kz-botao {
-      margin-inline-start: 0;
-    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

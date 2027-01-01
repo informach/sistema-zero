@@ -157,17 +157,24 @@ describe('MP-56: Multiplayer → Members (cliente real, rota real, HTTP de verda
 
   test('MP-24: a prévia Kids da própria conta reconfirma a equipe na retomada pelo contrato real', async () => {
     const { policy: hosting } = policy()
-    const actor = actorFromGateway(
-      new Headers({
-        'x-auth-user-id': ADULT,
-        'x-auth-user-role': 'admin',
-        'x-auth-user-status': 'active',
-        'x-auth-regular-session-id': SESSION,
-      }),
-    )
+    const ownAccount = (role: 'admin' | 'staff') =>
+      actorFromGateway(
+        new Headers({
+          'x-auth-user-id': ADULT,
+          'x-auth-user-role': role,
+          'x-auth-user-status': 'active',
+          'x-auth-regular-session-id': SESSION,
+        }),
+      )
     const origin = { ...savedOf(ADULT), audience: 'kids' as const }
     const input = { origin, language: 'javascript' as const, now: NOW }
-    expect(await hosting.authorizeRoom({ ...input, actor })).toMatchObject({
+    // A licença do editor comum não vira prévia Kids pelo papel de admin no Família.
+    expect(await hosting.authorizeRoom({ ...input, actor: ownAccount('admin') })).toMatchObject({
+      allowed: true,
+      accessEnd: COVERAGE_END,
+      policyVersion: 2,
+    })
+    expect(await hosting.authorizeRoom({ ...input, actor: ownAccount('staff') })).toMatchObject({
       allowed: true,
       policyVersion: 3,
     })

@@ -1,4 +1,5 @@
 import { type Ilha, ilhasDoAnel } from '@sistemazero/arquipelago-contracts'
+import { PASSO_SEGUNDOS } from '../engine/tempo'
 import { CONTORNO_DO_MERGULHO, MERGULHO } from '../sistemas/mergulho'
 import { MUNDO } from './mundo-escolhido'
 
@@ -12,7 +13,7 @@ export const NIVEL_DA_AGUA = 0
  * (`<Physics timeStep interpolate>`): o mesmo comportamento a 30, 60 ou 144 quadros por segundo.
  * O movimento do personagem e do bicho é calculado em cada passo (`useBeforePhysicsStep`).
  */
-export const PASSO_DA_FISICA = 1 / 60
+export const PASSO_DA_FISICA = PASSO_SEGUNDOS
 export const PRIORIDADE_DA_FISICA = -1
 /** A gravidade do jogo (m/s², para baixo): mais forte que a de verdade, para o pulo ser ágil. */
 export const GRAVIDADE = MUNDO.gravidade

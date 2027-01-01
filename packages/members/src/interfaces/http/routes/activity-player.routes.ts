@@ -13,6 +13,8 @@ import type { RealizadorSummaryService } from '../../../application/activity-att
 import type { ActivityLearnerService } from '../../../application/activity-library/activity-learner.service'
 import type { JourneyExecutionService } from '../../../application/journey-executions/journey-execution.service'
 import type { SharedLearningService } from '../../../application/shared-learning/shared-learning.service'
+import { ActivityAttemptError } from '../../../domain/activity-attempts/attempt'
+import { ActivityAccessDeniedError } from '../../../domain/activity-library/errors'
 import { assertInternalCaller, resolveUserId } from '../auth'
 import type { LearnerSubjectFactory } from '../learner-subject'
 import { resolveParentActor } from '../parent-actor'
@@ -124,6 +126,24 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
             params.revisionId,
             query.variantId ?? null,
             (id) => deps.attempts.supplementalLibraryKey(who, id),
+            query.withAccess
+              ? {
+                  activityId: params.activityId,
+                  start: async (libraryId) => {
+                    try {
+                      return await deps.attempts.libraryAccess(input, libraryId)
+                    } catch (error) {
+                      if (
+                        error instanceof ActivityAccessDeniedError ||
+                        (error instanceof ActivityAttemptError &&
+                          error.code === 'ATTEMPT_NOT_FOUND')
+                      )
+                        return null
+                      throw error
+                    }
+                  },
+                }
+              : undefined,
           )
           if (revision.activityId !== params.activityId)
             throw new ValidationError('Atividade e versão não combinam.')
@@ -132,7 +152,10 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
         },
         {
           params: t.Object({ activityId: Uuid, revisionId: Uuid }),
-          query: t.Object({ variantId: t.Optional(Uuid) }, { additionalProperties: false }),
+          query: t.Object(
+            { variantId: t.Optional(Uuid), withAccess: t.Optional(t.Literal('true')) },
+            { additionalProperties: false },
+          ),
         },
       )
       // ── Tentativas ────────────────────────────────────────────────────────────────────
@@ -182,7 +205,7 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
             case 'complete':
               return deps.attempts.complete(input, params.attemptId, body)
             case 'measurements':
-              return deps.measurements.record(input, params.attemptId, body)
+              return deps.measurements.record(input, params.attemptId, body, request.signal)
             case 'assessment-plan':
               if (!deps.assessmentPlans) throw new ValidationError('Ação desconhecida.')
               return deps.assessmentPlans.write(input, params.attemptId, body)

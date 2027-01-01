@@ -229,6 +229,7 @@ export class DrizzleStudioBuilderRepository implements StudioProBuilderRepositor
         accountId: row.accountId,
         userId: row.userId,
         privileged: row.execution.privileged,
+        ...(row.execution.studioGrant ? { studioGrant: row.execution.studioGrant } : {}),
         ...(row.audience === 'adult' ? { audience: 'adult' as const } : {}),
       },
     }))
@@ -394,6 +395,7 @@ export class DrizzleStudioBuilderRepository implements StudioProBuilderRepositor
             existing.base.hash !== command.base.hash ||
             existing.execution.parentOrigin !== command.parentOrigin ||
             existing.execution.privileged !== actor.privileged ||
+            existing.execution.studioGrant !== actor.studioGrant ||
             requestIdentity(existing.assistance?.request) !== requestIdentity(command.request)
           )
             throw new StudioBuilderConflictError()
@@ -467,7 +469,11 @@ export class DrizzleStudioBuilderRepository implements StudioProBuilderRepositor
           .insert(jobs)
           .values({
             id: command.id,
-            execution: { parentOrigin: command.parentOrigin, privileged: actor.privileged },
+            execution: {
+              parentOrigin: command.parentOrigin,
+              privileged: actor.privileged,
+              studioGrant: actor.studioGrant,
+            },
             accountId: actor.accountId,
             userId: actor.userId,
             audience: actor.audience ?? 'kids',

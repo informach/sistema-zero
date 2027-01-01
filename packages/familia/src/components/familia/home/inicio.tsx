@@ -3,6 +3,7 @@ import { saudacaoDoInicio } from '@sistemazero/member-shell/lib/zappy-greeting'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
+import { PedidosKids } from '@/components/familia/home/acesso-kids'
 import { ChildWeekSection } from '@/components/familia/home/child-week'
 import { ComunidadeCard } from '@/components/familia/home/comunidade-card'
 import { ContinueCard } from '@/components/familia/home/continue-card'
@@ -120,6 +121,7 @@ export function Inicio({
         ) : null}
       </PageBand>
       <PageBody className="gap-6 max-md:gap-4 max-md:pt-5">
+        {home.temCrianca && viewerId ? <PedidosKids compact /> : null}
         {home.temCrianca && home.decisions.state === 'falhou' ? (
           <FalhaParcial parte="as decisões da sua família" />
         ) : null}

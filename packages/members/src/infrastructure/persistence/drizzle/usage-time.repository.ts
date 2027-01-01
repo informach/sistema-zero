@@ -109,10 +109,75 @@ export class DrizzleUsageTimeRepository implements UsageTimeRepository {
     )
   }
 
+  // null pede a primeira abertura autenticada. undefined exige recalcular sob trava.
+  private async singleBeat(
+    tx: Transaction,
+    { userId, accountId, now, action, tabId }: UsageBeatInput,
+  ) {
+    // FOR UPDATE gera WAL até quando uma pausa repetida não muda nada.
+    // Para um evento isolado leia relógio e saldo no mesmo snapshot. A própria
+    // atualização condicional trava o relógio até o commit. Se outra réplica
+    // o mudou, recalcule sob trava antes de somar qualquer segundo.
+
+    const day = saoPauloDayKey(now)
+    const [current] = await tx
+      .select({
+        lastBeatAt: usageTimeClocks.lastBeatAt,
+        lastTabId: usageTimeClocks.lastTabId,
+        revision: sql<string>`${usageTimeClocks}.xmin::text`,
+        seconds: usageTimeDays.seconds,
+      })
+      .from(usageTimeClocks)
+      .leftJoin(
+        usageTimeDays,
+        and(eq(usageTimeDays.userId, usageTimeClocks.userId), eq(usageTimeDays.day, day)),
+      )
+      .where(eq(usageTimeClocks.userId, userId))
+    if (!current) return null
+    const { next, parcels } = advanceUsageClock(current, now, action, tabId)
+    if (
+      !parcels.length &&
+      current.lastTabId === next.lastTabId &&
+      current.lastBeatAt?.getTime() === next.lastBeatAt?.getTime()
+    )
+      return [current.seconds ?? 0]
+    // A virada de dia usa a mesma soma por data do lote.
+    if (!parcels.length || (parcels.length === 1 && parcels[0]!.day === day)) {
+      const [won] = await tx
+        .update(usageTimeClocks)
+        .set({ ...next, updatedAt: now })
+        .where(and(eq(usageTimeClocks.userId, userId), sql`xmin::text = ${current.revision}`))
+        .returning({ id: usageTimeClocks.userId })
+
+      if (!won) return undefined
+      if (!parcels.length) return [current.seconds ?? 0]
+      const seconds = parcels[0]!.seconds
+      // No dia já iniciado, UPDATE evita a trava extra de ON CONFLICT.
+      if (current.seconds !== null) {
+        const [updated] = await tx
+          .update(usageTimeDays)
+          .set({
+            seconds: sql`least(86400, ${usageTimeDays.seconds} + ${seconds})`,
+            updatedAt: now,
+          })
+          .where(and(eq(usageTimeDays.userId, userId), eq(usageTimeDays.day, day)))
+          .returning({ seconds: usageTimeDays.seconds })
+        if (updated) return [updated.seconds]
+      }
+      // O relógio já está travado. Uma falha desfaz o avanço junto com a soma.
+      await tx.insert(usageTimeDays).values({ userId, accountId, day, seconds, updatedAt: now })
+      return [seconds]
+    }
+    return undefined
+  }
+
   private async applyBeats(tx: Transaction, batch: PendingBeat[], admitted = false) {
     const { userId, accountId, now, action, tabId } = batch[0]!.input
-    // No fluxo normal o relógio já existe. Trave a linha antes de calcular a
-    // parcela. Na primeira abertura, só quem criou a linha é dono do instante inicial.
+    if (!admitted && batch.length === 1) {
+      const result = await this.singleBeat(tx, batch[0]!.input)
+      if (result !== undefined) return result
+    }
+    // Primeira abertura, concorrência entre réplicas ou vários eventos.
     const lockClock = () =>
       tx
         .select({ lastBeatAt: usageTimeClocks.lastBeatAt, lastTabId: usageTimeClocks.lastTabId })

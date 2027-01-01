@@ -29,25 +29,37 @@ function hojeNaSemana(): number {
   return Math.max(0, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(dia))
 }
 
-/** Os dias seguidos, as missões e a liga. A Faísca não tem o quadro; as maiores, também não. */
+/** Os dias seguidos e as missões. A Faísca não tem o quadro; as maiores, também não. */
 export async function lerDiaDoInicio(faixa: AgeBand): Promise<DiaDoInicio> {
   if (faixa === 'faisca' || desde(faixa, 'visionario')) return SEM_DIA
-  const [gamificacao, missoes, liga] = await Promise.all([
-    getGamificationReadonly({ withRanking: true }).catch(() => null),
+  const [gamificacao, missoes] = await Promise.all([
+    getGamificationReadonly({ purpose: 'required' }).catch(() => null),
     getMissionsReadonly().catch(() => null),
-    getLeagueReadonly().catch(() => null),
   ])
   const g = gamificacao?.status === 200 ? (gamificacao.body ?? null) : null
-  const l = liga?.status === 200 ? (liga.body ?? null) : null
   return {
     dias:
       g && parentShowsStreak(g)
         ? { seguidos: g.streak.current, semana: g.streak.weekDays, hoje: hojeNaSemana() }
         : null,
     meta: g ? metaDoDia(g.streak.xpToday) : null,
-    xpNaSemana: l?.entries.find((entry) => entry.isMe)?.weeklyXp ?? null,
+    xpNaSemana: null,
     missoes: missoes?.status === 200 ? (missoes.body?.daily ?? []).slice(0, 3) : [],
-    liga: l && rankingShownFor(g) && knownTier(l.tier) ? l : null,
+    liga: null,
+  }
+}
+
+/** Só o quadro visível pede a liga. O perfil já foi lido nesta requisição. */
+export async function completarDiaComLiga(dia: DiaDoInicio): Promise<DiaDoInicio> {
+  const perfil = await getGamificationReadonly({ purpose: 'required' }).catch(() => null)
+  if (perfil?.status !== 200 || !perfil.body || !rankingShownFor(perfil.body)) return dia
+  const resposta = await getLeagueReadonly().catch(() => null)
+  const liga = resposta?.status === 200 ? resposta.body : null
+  if (!liga || !knownTier(liga.tier)) return dia
+  return {
+    ...dia,
+    liga,
+    xpNaSemana: liga.entries.find((entry) => entry.isMe)?.weeklyXp ?? null,
   }
 }
 

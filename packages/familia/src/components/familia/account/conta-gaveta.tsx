@@ -51,7 +51,9 @@ export function ContaGaveta({
           className="size-5 flex-none transition-transform group-open:rotate-90"
         />
       </summary>
-      <div className="flex flex-col gap-5 px-3.5 pt-2 pb-5">{children}</div>
+      <div id={`conteudo-${id}`} className="flex scroll-mt-36 flex-col gap-5 px-3.5 pt-2 pb-5">
+        {children}
+      </div>
     </details>
   )
 }

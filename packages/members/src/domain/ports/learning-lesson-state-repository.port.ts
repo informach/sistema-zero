@@ -3,6 +3,7 @@ import type { LearningLessonPublication } from '../learning/lesson-publication'
 import type { AwardResult } from './gamification-repository.port'
 
 export interface LearningLessonCompletion {
+  releasedTools?: string[]
   firstCompletion: boolean
   unitCompleted: boolean
   award: AwardResult | null

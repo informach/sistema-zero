@@ -1,0 +1,120 @@
+#patio {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: max-content;
+  max-width: calc(100% - 295px);
+  padding: 12px 15px 16px;
+  background: var(--sz-card, white);
+  border: var(--fx-contorno) solid var(--sz-line, #d6deea);
+  border-radius: var(--fx-raio);
+  box-shadow: 0 var(--fx-relevo) var(--sz-card-step, #b9c6d9);
+  text-align: center;
+  color: var(--sz-ink, var(--kz-noite));
+}
+#patio:not([hidden]) ~ #dial {
+  display: none;
+}
+#patio strong {
+  display: block;
+  font:
+    800 var(--fx-cartao) / 1.12 var(--font-display, "Baloo 2", var(--font-nunito, Nunito)),
+    sans-serif;
+}
+#patio p {
+  max-width: 38em;
+  font-size: var(--fx-apoio);
+  margin: 3px auto 10px;
+}
+#patio nav {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#patio button.kz-botao {
+  padding: 5px 10px;
+  min-width: var(--fx-toque);
+  outline-offset: 3px;
+}
+#patio .kz-botao.primary {
+  min-height: var(--fx-toque-g);
+  min-width: var(--fx-toque-g);
+}
+#patio small {
+  display: block;
+}
+@media (max-width: 1170px), (max-height: 560px) {
+  #patio button:not([data-id="patio-resgatar"]) span {
+    display: none;
+  }
+  #patio button.kz-botao {
+    padding: 5px;
+  }
+  #patio {
+    font-size: 16px;
+    max-width: calc(100% - 282px);
+    padding: 7px 10px 11px;
+  }
+  #patio p {
+    font-size: var(--fx-apoio);
+    margin: 2px auto 5px;
+  }
+}
+@media (max-width: 660px) {
+  #patio {
+    max-width: 95%;
+    bottom: calc(135px + env(safe-area-inset-bottom));
+  }
+  #patio nav {
+    gap: 6px;
+  }
+}
+@media (max-height: 460px) {
+  #patio p {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  #patio {
+    bottom: 9px;
+  }
+}
+
+#patio small:empty {
+  display: none;
+}
+#patio button:focus-visible {
+  outline: 3px solid var(--sz-action, var(--kz-azul));
+}
+#patio:not([hidden]) ~ #dial {
+  pointer-events: none;
+}
+#patio [aria-live] {
+  color: var(--sz-ink, var(--kz-noite));
+}
+@media (max-width: 1380px) {
+  #patio:is([data-band="faisca"], [data-band="explorador"], [data-sz-large-controls="true"])
+    button:not([data-id="patio-resgatar"])
+    span {
+    display: none;
+  }
+}
+@media (width < 430px) {
+  #patio {
+    bottom: 12px;
+  }
+  main:has(#patio:not([hidden])) :is(#motion, #joystick) {
+    bottom: calc(210px + env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #patio button.kz-botao {
+    transition: none;
+  }
+}
+
+#patio button:is([data-id="patio-descer"], [data-id="patio-depois"], [data-id="patio-usar"]) span {
+  display: inline;
+}

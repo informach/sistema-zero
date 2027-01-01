@@ -6,6 +6,8 @@
   "private": true,
   "exports": {
     ".": "./src/index.ts",
+    "./patio/*": "./src/patio/*.ts",
+    "./patio": "./src/patio.ts",
     "./browser": "./src/browser.ts"
   },
   "scripts": {

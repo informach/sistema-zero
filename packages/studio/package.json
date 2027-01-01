@@ -104,6 +104,8 @@
     "check:multiplayer-bootstrap": "bun scripts/gen-multiplayer-bootstrap.ts --check",
     "gen:scene3d-runtime": "bun scripts/generate-scene3d-runtime.ts",
     "check:scene3d-runtime": "bun scripts/generate-scene3d-runtime.ts --check",
+    "gen:family-training": "bun scripts/gen-family-training.ts",
+    "check:family-training": "bun scripts/gen-family-training.ts --check",
     "gen:pinta-region-runtime": "bun scripts/gen-pinta-region-runtime.ts",
     "check:pinta-region-runtime": "bun scripts/gen-pinta-region-runtime.ts --check",
     "gen:pro-engine-copies": "bun scripts/gen-project-run-context.ts && bun scripts/gen-pro-engine-copies.ts",

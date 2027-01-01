@@ -93,3 +93,24 @@ test('retrocesso do relógio fecha o período em vez de recuperar tempo fictíci
   now = 10000
   expect(timer.stop()).toBeNull()
 })
+
+test('em um minuto o tempo usa dois lotes e a primeira rodada sai na próxima amostra', () => {
+  const sent: ActivityMeasurement[][] = []
+  const queue = createMeasurementQueue(async (items) => {
+    sent.push([...items])
+  })
+  const slice = { kind: 'time', stepId: step, afterCompletion: false, seconds: 10 } as const
+  for (let i = 0; i < 6; i++) queue.sample(slice)
+  expect(sent).toEqual([
+    [slice, slice, slice],
+    [slice, slice, slice],
+  ])
+  queue.push(round())
+  queue.sample(slice)
+  expect(sent[2]).toEqual([round(), slice])
+  queue.sample(slice)
+  queue.flush(true)
+  expect(sent[3]).toEqual([slice])
+  queue.sample(null)
+  expect(sent).toHaveLength(4)
+})

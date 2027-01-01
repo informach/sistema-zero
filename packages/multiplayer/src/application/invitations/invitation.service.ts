@@ -54,8 +54,7 @@ import { SeatRepository } from '../../infrastructure/persistence/drizzle/seat.re
 import {
   type MultiplayerDatabase,
   type RoomTransaction,
-  roomAuthorScope,
-  withRoomTransaction,
+  withCurrentRoomScope,
 } from '../../infrastructure/persistence/drizzle/transaction'
 import type { SchoolHostingPolicy } from '../../infrastructure/policy/school-hosting.policy'
 import { correlationId } from '../observability/request-context'
@@ -1438,28 +1437,18 @@ export class InvitationService {
     return parsed.data.toLowerCase()
   }
 
+  /**
+   * A sala travada no escopo de agora: o pedido e as decisões que começam enquanto a vez de
+   * anfitrião passa adiante não veem a sala como sumida (`withCurrentRoomScope`). A troca que
+   * continua a cada tentativa é passageira, como nas outras salas travadas do serviço.
+   */
   private async inRoom<T>(
     roomId: string,
     work: (context: RoomTransaction, room: Room) => Promise<T>,
   ): Promise<T> {
-    const [known] = await this.deps.db
-      .select({
-        audience: rooms.audience,
-        authorProfileId: rooms.authorProfileId,
-        hostProfileId: rooms.hostProfileId,
-      })
-      .from(rooms)
-      .where(eq(rooms.id, roomId))
-    if (!known) return refuse('INVITE_INVALID')
-    return withRoomTransaction(
-      this.deps.db,
-      roomAuthorScope(known, [known.hostProfileId]),
-      async (context) => {
-        const room = await context.lockRoom(roomId)
-        if (!room) return refuse('INVITE_INVALID')
-        return work(context, room)
-      },
-    )
+    const result = await withCurrentRoomScope(this.deps.db, roomId, work)
+    if (result.kind === 'locked') return result.value
+    return refuse(result.kind === 'moving' ? 'STALE_GENERATION' : 'INVITE_INVALID')
   }
 }
 

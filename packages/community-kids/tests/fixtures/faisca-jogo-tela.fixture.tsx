@@ -530,3 +530,26 @@ test('o desafio retoma a história pendente e só recomeça com confirmação e 
     }),
   ])
 })
+
+test('a abertura comum da Faísca só lê o progresso ao abrir Para o adulto e não inventa zero', async () => {
+  const { AberturaDoJogoDaTrilha } = await import('../../src/components/kids/jogos/abertura')
+  const view = gameView(2)
+  const leitura = Promise.withResolvers<Response>()
+  const calls = network(() => leitura.promise)
+  render(
+    <AberturaDoJogoDaTrilha
+      mecanica="barquinho"
+      content={view.content}
+      recado={null}
+      voltar={{ href: '/trilhas', label: 'Voltar ao mapa' }}
+      acao={{ tipo: 'continuar', tentativa: PLAYER_IDS.attempt, onClick: () => {} }}
+    />,
+  )
+  expect(calls).toHaveLength(0)
+  fireEvent.click(screen.getByRole('button', { name: 'Para o adulto' }))
+  const adulto = screen.getByRole('dialog', { name: 'Para o adulto' })
+  expect(adulto.textContent).not.toContain('0 de 3 rodadas feitas')
+  leitura.resolve(Response.json(view))
+  await waitFor(() => expect(adulto.textContent).toContain('2 de 3 rodadas feitas'))
+  expect(calls.map((c) => c.url)).toEqual([attemptUrl])
+})

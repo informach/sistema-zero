@@ -1,3 +1,4 @@
+import { type CourseToolView, releaseView } from '@sistemazero/core/course-tools'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { CourseAudience, ModuleWithLessons } from '../../domain/course/course'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
@@ -17,6 +18,7 @@ import {
   toCourseRatingView,
 } from '../mappers/views'
 import type { SchoolLessonAuthorization } from '../school-access/school-lesson-authorization'
+import type { ToolStore } from './course-tools'
 import type {
   AuthorizedLearningCourse,
   LearningCourseAuthorization,
@@ -27,6 +29,7 @@ import type { SchoolLearningExecutionRequest } from './learning-execution-reques
 const COURSE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 export interface CourseContentPreviewView {
+  courseTools?: CourseToolView
   viewMode: 'content_preview'
   id: string
   slug: string
@@ -61,6 +64,7 @@ export class LearnerCourseService {
     private readonly deps: {
       authorization: Pick<LearningCourseAuthorization, 'course'>
       schoolAuthorization?: Pick<SchoolLessonAuthorization, 'course'>
+      toolStore?: Pick<ToolStore, 'unlocked'>
       state: LearningCourseStateReader
       catalogue: Pick<CourseRepository, 'findOutline' | 'findCourseById'> &
         Partial<Pick<CourseRepository, 'findCourseBySlug'>>
@@ -81,6 +85,18 @@ export class LearnerCourseService {
       scope.assertCurrent()
       return {
         viewMode: 'content_preview',
+        ...(course.courseTools?.enabled.length
+          ? {
+              courseTools: releaseView(
+                course.courseTools,
+                [],
+                new Set(),
+                course.courseTools.enabled,
+                false,
+                null,
+              ),
+            }
+          : {}),
         id: course.id,
         slug: course.slug,
         title: course.title,
@@ -143,9 +159,24 @@ export class LearnerCourseService {
         locked,
         state.claimedUnitIds,
       )
+    const config = course.courseTools
+    const courseTools =
+      config?.enabled.length && scope.context.kind === 'adult_account'
+        ? releaseView(
+            config,
+            state.modules.flatMap((m) => m.lessons),
+            completed,
+            'accessReason' in scope && scope.accessReason === 'staff'
+              ? config.enabled
+              : ((await this.deps.toolStore?.unlocked(scope.context, course.id)) ?? []),
+            course.sequentialLock,
+            view.continueLessonId,
+          )
+        : undefined
     scope.assertCurrent()
     return {
       ...view,
+      ...(courseTools ? { courseTools } : {}),
       viewMode: 'study',
       accessPeriod: scope.period,
       ...('familyCatalogEndsAt' in scope && scope.familyCatalogEndsAt

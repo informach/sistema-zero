@@ -163,6 +163,46 @@ const EXAMPLE_SOURCES: readonly {
   },
 });`,
   },
+  {
+    name: 'A lista sumiu',
+    description: 'Memorize a ordem e repita depois que a lista sumir.',
+    difficulty: 'beginner',
+    concepts: ['Mostrar e esconder'],
+    source:
+      'SZTreino.jogo({\n visual: function () { SZTreino.nome("A lista sumiu"); },\n regra: function () {\n SZTreino.perguntar("Memorize a ordem e repita depois que a lista sumir.");\n SZTreino.lembrarLista("sol, lua, mar");\n SZTreino.esconderDepois(5);\n SZTreino.ordemDaLista("normal");\n },\n rodadas: function () { SZTreino.rodadas(3); }\n});',
+  },
+  {
+    name: 'O céu de noite',
+    description: 'Toque em todas as luas.',
+    difficulty: 'beginner',
+    concepts: ['Procurar na cena'],
+    source:
+      'SZTreino.jogo({\n visual: function () { SZTreino.nome("O céu de noite"); },\n regra: function () {\n SZTreino.perguntar("Toque em todas as luas.");\n SZTreino.espalhar("Lua");\n SZTreino.parecido("Sol");\n SZTreino.quantosAchar(3);\n },\n rodadas: function () { SZTreino.rodadas(3); }\n});',
+  },
+  {
+    name: 'Quando passar',
+    description: 'Toque quando passar o barco. Espere o resto passar.',
+    difficulty: 'beginner',
+    concepts: ['Tocar na hora certa'],
+    source:
+      'SZTreino.jogo({\n visual: function () { SZTreino.nome("Quando passar"); },\n regra: function () {\n SZTreino.perguntar("Toque quando passar o barco. Espere o resto passar.");\n SZTreino.valeTocar("Barco");\n SZTreino.deixarPassar("Pedra");\n SZTreino.ritmoDoToque(3);\n },\n rodadas: function () { SZTreino.rodadas(3); }\n});',
+  },
+  {
+    name: 'O salto',
+    description: 'Ajuste a força para chegar à marca.',
+    difficulty: 'beginner',
+    concepts: ['Ajustar e tentar de novo'],
+    source:
+      'SZTreino.jogo({\n visual: function () { SZTreino.nome("O salto"); },\n regra: function () {\n SZTreino.perguntar("Ajuste a força para chegar à marca.");\n SZTreino.alvoDoSalto(7);\n SZTreino.forcaDoSalto(3);\n SZTreino.margemDoSalto(0);\n },\n rodadas: function () { SZTreino.rodadas(3); }\n});',
+  },
+  {
+    name: 'Qual é a pista?',
+    description: 'Leia a palavra em segredo e dê uma pista antes de passar o aparelho.',
+    difficulty: 'beginner',
+    concepts: ['Dois no mesmo aparelho'],
+    source:
+      'SZTreino.jogo({\n visual: function () { SZTreino.nome("Qual é a pista?"); },\n regra: function () {\n SZTreino.perguntar("Leia a palavra em segredo e dê uma pista antes de passar o aparelho.");\n SZTreino.segredoDaDupla("Bola");\n SZTreino.opcoesDaDupla("Copo, Chave, Sol");\n SZTreino.passarAparelho("a outra pessoa");\n },\n rodadas: function () { SZTreino.rodadas(3); }\n});',
+  },
 ]
 
 export const TRAINING_EXAMPLE_SOURCES = EXAMPLE_SOURCES

@@ -1,0 +1,1838 @@
+.sonora-piano {
+  background: var(--sz-ground);
+  color: var(--sz-ink);
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.35;
+  min-width: 0;
+  min-height: 100%;
+  container: piano / inline-size;
+}
+@layer base {
+  .sonora-piano button,
+  .sonora-piano input,
+  .sonora-piano select {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  .sonora-piano button,
+  .sonora-piano select {
+    border: 0;
+    background: transparent;
+    min-height: 44px;
+    border-radius: 11px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+  .sonora-piano button:hover:not(:disabled),
+  .sonora-piano select:hover {
+    background-color: var(--sz-surface-2);
+  }
+  .sonora-piano button:disabled {
+    opacity: 0.34;
+    cursor: default;
+  }
+  .sonora-piano button[aria-pressed="true"] {
+    background: var(--sz-over-action);
+    color: var(--sz-action);
+  }
+}
+.sonora-piano svg {
+  flex: none;
+}
+.sonora-piano .wrap {
+  width: min(1320px, 96%);
+  margin: auto;
+}
+.sonora-piano .line,
+.sonora-piano .picker,
+.sonora-piano label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sonora-piano .grow {
+  flex: 1;
+}
+.sonora-piano .sep {
+  height: 24px;
+  width: 1px;
+  background: var(--sz-line);
+  margin: 0 8px;
+}
+.sonora-piano .family {
+  background: var(--sz-familia-chao);
+  min-height: 100%;
+}
+.sonora-piano .family .kz-editor {
+  background: var(--sz-familia-marinho);
+  color: white;
+}
+.sonora-piano .family .kz-editor .kz-editor__nome:hover {
+  background: #ffffff24;
+}
+.sonora-piano main {
+  display: grid;
+  grid-template-columns: 254px minmax(0, 1fr);
+  gap: 20px;
+  padding: 24px 0;
+}
+.sonora-piano section:where(.kz-carta) {
+  background: white;
+  border: 1px solid var(--sz-line);
+  box-shadow: 0 4px 0 var(--sz-card-step);
+  padding: 18px;
+}
+.sonora-piano main > aside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.sonora-piano h2 {
+  font-size: 20px;
+  margin: 0;
+  font-weight: 950;
+  letter-spacing: -0.4px;
+}
+.sonora-piano .instruments,
+.sonora-piano .letters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+.sonora-piano .instruments button,
+.sonora-piano .parts button,
+.sonora-piano .picker,
+.sonora-piano footer button:not(.kz-botao),
+.sonora-piano .dialog button,
+.sonora-piano .dialog select,
+.sonora-piano .under select,
+.sonora-piano .mix button {
+  border: 1.5px solid var(--sz-line);
+  box-shadow: 0 2px var(--sz-line);
+}
+.sonora-piano .instruments button {
+  position: relative;
+  flex-direction: column;
+  padding: 8px 1px;
+  font-size: 14px;
+  gap: 3px;
+  border-radius: 14px;
+  min-height: 90px;
+}
+.sonora-piano .instruments button[aria-pressed="true"],
+.sonora-piano .parts button[aria-pressed="true"] {
+  border: 2px solid var(--sz-action);
+  box-shadow: 0 2px var(--sz-action);
+  background: #eef4ff;
+}
+.sonora-piano .son-instrumento {
+  width: 72px;
+  height: 58px;
+}
+.sonora-piano .tick {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  background: var(--sz-action);
+  color: white;
+  border-radius: 100%;
+  padding: 2px;
+  stroke-width: 4;
+}
+.sonora-piano .letters {
+  grid-template-columns: repeat(4, 1fr);
+  margin: 12px 0 18px;
+}
+.sonora-piano .letters button {
+  font-size: 18px;
+  height: 44px;
+}
+.sonora-piano .mix button:first-child {
+  width: 135px;
+}
+.sonora-piano .parts .line:last-child button:first-child {
+  flex: 1;
+  font-size: 15px;
+}
+.sonora-piano .tip {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--sz-ink-muted);
+}
+.sonora-piano .tip b {
+  display: block;
+  color: var(--sz-purple);
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+.sonora-piano .tip .son-zappy-piano {
+  flex: none;
+  width: 88px;
+}
+.sonora-piano .desk {
+  align-self: start;
+  padding: 0 20px;
+}
+.sonora-piano .letters button[aria-pressed="true"] {
+  color: white;
+  background: var(--sz-action);
+  box-shadow: 0 3px var(--sz-action-step);
+}
+.sonora-piano .letters button[aria-pressed="true"]:hover {
+  background: var(--sz-action-hover);
+}
+.sonora-piano .tools {
+  padding: 16px 0;
+  font-size: 14px;
+}
+.sonora-piano .picker {
+  border-radius: 11px;
+  padding-left: 12px;
+  gap: 5px;
+}
+.sonora-piano .picker select {
+  padding: 0 4px;
+}
+.sonora-piano .grid {
+  overflow: auto;
+  border: 1.5px solid var(--sz-card-step);
+  border-radius: 14px;
+  scrollbar-width: thin;
+  position: relative;
+  user-select: none;
+  isolation: isolate;
+}
+.sonora-piano .ruler,
+.sonora-piano .body,
+.sonora-piano .time {
+  display: flex;
+}
+.sonora-piano .ruler {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  height: 44px;
+  background: #f2f5fb;
+  border-bottom: 1px solid var(--sz-card-step);
+  font-size: 14px;
+}
+.sonora-piano .corner,
+.sonora-piano .keys {
+  width: var(--key);
+  position: sticky;
+  left: 0;
+  background: #dfe6f3;
+  z-index: 4;
+}
+.sonora-piano .corner {
+  display: grid;
+  place-items: center;
+}
+.sonora-piano .time,
+.sonora-piano .sheet {
+  flex: 1;
+  position: relative;
+  cursor: crosshair;
+}
+.sonora-piano .time span {
+  flex: 1 1 0;
+  min-width: 0;
+  border-left: 1px solid var(--sz-line);
+  color: var(--sz-ink-muted);
+  padding: 9px 0 0 9px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.sonora-piano .time b {
+  color: var(--sz-action);
+  font-weight: 950;
+}
+.sonora-piano .time i,
+.sonora-piano .head {
+  position: absolute;
+  z-index: 3;
+  background: var(--sz-action);
+  pointer-events: none;
+}
+.sonora-piano .time i {
+  bottom: -2px;
+  width: 14px;
+  height: 12px;
+  transform: translateX(-50%);
+  clip-path: polygon(0 0, 100% 0, 100% 40%, 50% 100%, 0 40%);
+}
+.sonora-piano .head {
+  top: 0;
+  bottom: 0;
+  width: 2px;
+}
+.sonora-piano .sheet {
+  background: repeating-linear-gradient(
+    90deg,
+    #f7faff 0 var(--bar),
+    #faf7ff var(--bar) calc(2 * var(--bar))
+  );
+}
+.sonora-piano .sheet:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(to right, #9caccc 0 2px, transparent 2px var(--bar)),
+    repeating-linear-gradient(to right, #bccae0 0 1.4px, transparent 1.4px var(--beat)),
+    repeating-linear-gradient(to right, #d5dded 0 1px, transparent 1px var(--division));
+}
+.sonora-piano .sheet > div:not(.head) {
+  border-bottom: 1px solid #dce3ef;
+  pointer-events: none;
+}
+.sonora-piano .tinted {
+  background: #8899c61a;
+}
+.sonora-piano .keys button,
+.sonora-piano .block {
+  position: absolute;
+  min-height: 0;
+  padding: 0;
+  touch-action: none;
+  transition:
+    filter 0.1s,
+    box-shadow 0.1s;
+  overflow: hidden;
+}
+.sonora-piano .keys button {
+  width: 100%;
+  background: linear-gradient(#fff, #f9faff);
+  box-shadow: inset 0 -3px #e4e9f3;
+  border: 1px solid #b6c1d4;
+  border-top: 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 14px;
+}
+.sonora-piano .keys span {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  right: 9px;
+}
+.sonora-piano .keys .dark {
+  background: linear-gradient(#354563, #17243e);
+  color: white;
+  z-index: 1;
+  width: 60%;
+  box-shadow:
+    inset 0 -4px #0d152a,
+    2px 2px 3px #16223d42;
+  border-color: #101c32;
+  font-size: 13px;
+}
+.sonora-piano .keys button:is(.pressed, .lit) {
+  background: var(--color);
+  box-shadow: inset 0 3px 4px #17224138;
+}
+.sonora-piano .block {
+  background: linear-gradient(#ffffff21, transparent), var(--color);
+  box-shadow:
+    inset 0 -3px #18264430,
+    inset 0 0 0 1px #12244418;
+  border-radius: 8px;
+  cursor: grab;
+  font-size: 13px;
+  font-weight: 1000;
+  container-type: inline-size;
+}
+.sonora-piano .block span {
+  pointer-events: none;
+}
+.sonora-piano .block i {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 18px;
+  height: 100%;
+  cursor: ew-resize;
+  display: grid;
+  place-items: center;
+}
+.sonora-piano .block i:after {
+  content: "";
+  width: 3px;
+  height: 55%;
+  border-radius: 3px;
+  background: #ffffffa6;
+}
+.sonora-piano .block:is(.chosen, :hover, :focus-visible) i:after {
+  height: 70%;
+  background: var(--sz-ink);
+  opacity: 0.75;
+}
+@container (width < 44px) {
+  .sonora-piano .block span {
+    display: none;
+  }
+  .sonora-piano .block i {
+    width: 40%;
+  }
+}
+.sonora-piano .block:hover,
+.sonora-piano .keys button:hover {
+  filter: brightness(0.94);
+}
+.sonora-piano .block.chosen {
+  outline: 2px solid var(--sz-ink);
+  outline-offset: 1px;
+  z-index: 2;
+}
+.sonora-piano .block.lit {
+  filter: brightness(1.18);
+  outline: 2px solid var(--sz-action);
+}
+.sonora-piano .under {
+  min-height: 60px;
+  color: var(--sz-ink-muted);
+  font-size: 14px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+.sonora-piano .zoom {
+  gap: 2px;
+}
+.sonora-piano .zoom button {
+  padding: 6px;
+}
+.sonora-piano footer {
+  padding: 18px 0 22px;
+  border-top: 1px solid var(--sz-line);
+}
+.sonora-piano footer button {
+  min-height: 44px;
+}
+.sonora-piano footer .kz-botao {
+  min-width: 125px;
+}
+.sonora-piano footer .kz-botao svg {
+  fill: currentColor;
+}
+.sonora-piano .bpm {
+  gap: 0;
+}
+.sonora-piano .bpm button:nth-child(2) {
+  border: none;
+  box-shadow: none;
+}
+.sonora-piano input[type="range"] {
+  width: 110px;
+  accent-color: var(--sz-action);
+}
+.sonora-piano .mix > .line {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--sz-line);
+  flex-wrap: wrap;
+}
+.sonora-piano .mix label,
+.sonora-piano .mix > label,
+.sonora-piano aside label {
+  padding: 16px 0;
+  justify-content: space-between;
+  flex: 1;
+}
+.sonora-piano .dialog {
+  display: grid;
+  min-width: 0;
+  gap: 18px;
+}
+.sonora-piano .ruler .time {
+  border-radius: 0;
+  padding: 0;
+  gap: 0;
+  font-size: inherit;
+  min-height: 0;
+  color: inherit;
+}
+.sonora-piano .grid {
+  display: block;
+}
+.sonora-piano .dialog label {
+  justify-content: space-between;
+}
+.sonora-piano .dialog p {
+  margin: 0;
+  color: var(--sz-ink-muted);
+}
+.sonora-piano .dialog input:not([type="range"]) {
+  padding: 10px;
+  border: 1px solid var(--sz-line);
+  border-radius: 10px;
+}
+@media (max-width: 1090px) {
+  .sonora-piano main {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .sonora-piano main > aside section {
+    padding: 10px;
+  }
+  .sonora-piano .desk {
+    padding: 0 12px;
+  }
+  .sonora-piano .tools {
+    gap: 2px;
+  }
+  .sonora-piano .tools button {
+    padding: 7px;
+  }
+}
+@media (max-width: 940px) {
+  .sonora-piano main {
+    display: flex;
+    flex-direction: column;
+  }
+  .sonora-piano main > aside {
+    display: grid;
+    grid-template-columns: 1fr 210px;
+    gap: 10px;
+  }
+  .sonora-piano .tip {
+    display: none;
+  }
+  .sonora-piano .instruments {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sonora-piano .desk {
+    width: 100%;
+  }
+  .sonora-piano .parts .line:last-child button:first-child {
+    font-size: 13px;
+  }
+  .sonora-piano .instruments button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 720px) {
+  .sonora-piano .wrap {
+    width: 96%;
+  }
+  .sonora-piano main {
+    padding: 12px 0;
+  }
+  .sonora-piano main > aside {
+    display: contents;
+  }
+  .sonora-piano .parts {
+    order: 3;
+  }
+  .sonora-piano main > aside section:first-child h2,
+  .sonora-piano .sep,
+  .sonora-piano .under > span {
+    display: none;
+  }
+  .sonora-piano .instruments {
+    margin: 0;
+    gap: 4px;
+  }
+  .sonora-piano .instruments button {
+    min-height: 60px;
+    font-size: 11px;
+    padding: 3px 0;
+  }
+  .sonora-piano .son-instrumento {
+    width: 50px;
+    height: 40px;
+  }
+  .sonora-piano .desk {
+    padding: 0 8px;
+  }
+  .sonora-piano .tools,
+  .sonora-piano footer {
+    flex-wrap: wrap;
+    padding: 10px 0;
+    gap: 5px;
+  }
+  .sonora-piano .tools .grow {
+    flex-basis: 100%;
+  }
+  .sonora-piano .tools button {
+    flex: 1;
+  }
+  .sonora-piano .picker {
+    flex: 1;
+  }
+  .sonora-piano footer .kz-botao {
+    min-width: 96px;
+  }
+  .sonora-piano footer input[type="range"] {
+    width: 72px;
+  }
+  .sonora-piano .bpm {
+    margin: auto;
+  }
+  .sonora-piano .under {
+    min-height: 46px;
+    padding: 3px;
+  }
+  .sonora-piano .under .grow {
+    display: none;
+  }
+  .sonora-piano .zoom {
+    margin: auto;
+  }
+  .sonora-piano .grid {
+    max-height: 60vh;
+  }
+  .sonora-piano .keys button {
+    font-size: 13px;
+  }
+}
+.sonora-piano .time {
+  container-type: inline-size;
+}
+.sonora-piano .time span {
+  container-type: inline-size;
+}
+@container (width < 90px) {
+  .sonora-piano .time b {
+    font-size: 0;
+  }
+  .sonora-piano .time b:after {
+    content: attr(data-short);
+    font-size: 13px;
+  }
+}
+@media (pointer: coarse) {
+  .sonora-piano .tools button,
+  .sonora-piano .zoom button {
+    min-height: 44px;
+    min-width: 43px;
+  }
+  .sonora-piano .block i {
+    width: min(44%, 24px);
+  }
+}
+.sonora-piano .trackRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--sz-line);
+  flex-wrap: wrap;
+}
+.sonora-piano .trackRow .kz-abas {
+  max-width: 100%;
+  min-width: 0;
+}
+.sonora-piano .trackRow .kz-abas button {
+  font-size: var(--fx-texto);
+}
+.sonora-piano .trackRow .kz-abas button:hover:not([aria-selected="true"]) {
+  background: var(--sz-surface-2);
+}
+.sonora-piano .trackRow .kz-abas button[aria-selected="true"]:hover {
+  background: var(--sz-action-hover);
+}
+.sonora-piano .son-ficha[aria-pressed="true"] {
+  color: var(--sz-action);
+}
+.sonora-piano .son-ficha:hover:not([aria-pressed="true"]),
+.sonora-piano .kz-quadrado:hover:not(:disabled) {
+  background: var(--sz-surface-2);
+}
+.sonora-piano .fxbank {
+  margin: 6px 0;
+}
+.sonora-piano .fxbank span,
+.sonora-piano .bank .son-ficha span:last-child,
+.sonora-piano .fxkeys span {
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: block;
+  line-height: 1.5;
+}
+.sonora-piano .fxkeys button[aria-pressed="true"] {
+  background: var(--sz-over-action);
+  color: var(--sz-action);
+}
+.sonora-piano .fxkeys button span {
+  right: 0;
+  width: 100%;
+  line-height: 48px;
+}
+.sonora-piano aside > .son-cartao {
+  flex: none;
+}
+.sonora-piano .lab .son-cartao {
+  padding: 16px;
+  gap: 14px;
+  flex: none;
+}
+.sonora-piano .lab .kz-nome {
+  font-size: var(--fx-cartao);
+}
+.sonora-piano .lab .bank .son-escolhas {
+  gap: 14px;
+}
+.sonora-piano .lab .bank .son-ficha {
+  padding: 7px 4px;
+  gap: 4px;
+  color: var(--sz-ink);
+}
+.sonora-piano .lab .bank .son-ficha .son-bolinha {
+  flex: none;
+}
+.sonora-piano .lab .layer {
+  gap: 12px;
+}
+.sonora-piano .lab .layer .son-ficha {
+  flex: 1;
+  justify-content: start;
+  padding: 0 12px;
+}
+.sonora-piano .lab .son-regua {
+  font-size: var(--fx-apoio);
+  gap: 0;
+}
+.sonora-piano .lab input.son-trilho {
+  width: 100%;
+}
+.sonora-piano .lab .layers [aria-pressed="true"].kz-quadrado {
+  color: var(--sz-action);
+  background: var(--kz-acao-suave);
+}
+.sonora-piano .studio {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fx-vao) * 0.8);
+  padding-bottom: 20px;
+}
+.sonora-piano .studio p {
+  margin: 0;
+}
+.sonora-piano .labtitle {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sonora-piano .renameBtn {
+  font-size: var(--fx-secao);
+  font-weight: 900;
+  white-space: normal;
+  word-break: break-word;
+  padding-inline: 0;
+  gap: 10px;
+}
+.sonora-piano .renameBtn svg {
+  color: var(--sz-ink-muted);
+}
+.sonora-piano .lab input:not([type="range"]),
+.sonora-piano .lab select {
+  font-weight: 850;
+  font-size: 15px;
+  background: var(--sz-card);
+  border: var(--fx-contorno) solid var(--sz-card-step);
+  border-radius: 12px;
+  min-height: 40px;
+  padding: 6px 8px;
+}
+.sonora-piano .lab input[type="number"] {
+  width: 80px;
+  text-align: center;
+  appearance: textfield;
+}
+.sonora-piano .lab input[type="number"]::-webkit-inner-spin-button {
+  appearance: none;
+}
+.sonora-piano .rename {
+  width: 180px;
+}
+.sonora-piano .result {
+  border-radius: var(--fx-raio);
+  background: var(--kz-acao-suave);
+  color: var(--sz-ink);
+  padding: 10px 16px 12px;
+  font-size: var(--fx-apoio);
+}
+.sonora-piano .wave {
+  position: relative;
+  margin-top: 4px;
+}
+.sonora-piano .wave .son-onda {
+  background: none;
+  height: 74px;
+  stroke-width: 1.8;
+}
+.sonora-piano .wave i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--sz-ink);
+  animation: sonora-sweep linear forwards;
+}
+@keyframes sonora-sweep {
+  to {
+    left: 100%;
+  }
+}
+.sonora-piano .lab h3 {
+  margin: 0;
+  font-size: var(--fx-letra);
+  font-weight: 900;
+}
+.sonora-piano .lab small,
+.sonora-piano .finish span {
+  color: var(--sz-ink-muted);
+  font-size: 14px;
+}
+.sonora-piano .source {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 26px;
+  padding-bottom: 5px;
+}
+.sonora-piano .source h3 {
+  margin-bottom: 10px;
+}
+.sonora-piano .source .line {
+  height: 58px;
+}
+.sonora-piano .waveTypes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+.sonora-piano .lab .waveTypes .son-ficha {
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 1px;
+  min-height: 58px;
+  font-size: 15px;
+}
+.sonora-piano .waveTypes .son-ficha svg {
+  width: 30px;
+  height: 25px;
+}
+.sonora-piano .curves,
+.sonora-piano .processors {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sonora-piano .curve {
+  --ink: var(--sz-action);
+  border: var(--fx-contorno) solid var(--sz-line);
+  border-radius: var(--fx-raio);
+  padding: 10px 15px 14px;
+}
+.sonora-piano .amp {
+  --ink: var(--kz-teal);
+}
+.sonora-piano .curve h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sonora-piano .curve h3:before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.sonora-piano .curve select {
+  min-height: 36px;
+  padding: 4px;
+  font-size: 14px;
+}
+.sonora-piano .plot {
+  color: var(--ink);
+  position: relative;
+  height: 122px;
+  margin: 18px 18px 34px 42px;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+.sonora-piano .plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sonora-piano .plot span {
+  position: absolute;
+  color: var(--sz-ink-muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+.sonora-piano .axis {
+  width: 100%;
+  border-top: 1px solid var(--sz-line);
+  height: 0;
+  line-height: 0;
+  text-indent: -42px;
+}
+.sonora-piano .moment {
+  height: 100%;
+  border-left: 1px solid var(--sz-line);
+  padding-top: 130px;
+  width: 0;
+  display: flex;
+  justify-content: center;
+}
+.sonora-piano .moment:last-of-type:after {
+  content: "ms";
+  padding-left: 1px;
+}
+.sonora-piano .plot .node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+.sonora-piano .node:before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: var(--sz-card);
+  box-sizing: border-box;
+}
+.sonora-piano .node[aria-pressed="true"]:before,
+.sonora-piano .node:hover:before {
+  background: var(--ink);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.sonora-piano .node:active {
+  cursor: grabbing;
+}
+.sonora-piano .curveTools {
+  font-size: 14px;
+}
+.sonora-piano .curveTools button.kz-botao {
+  font-size: 14px;
+  min-height: 44px;
+  padding: 0 10px;
+}
+.sonora-piano .processors {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.sonora-piano .processors .son-regua {
+  padding: 2px 4px 0;
+}
+.sonora-piano .finish {
+  padding-top: 12px;
+  border-top: 1px solid var(--sz-line);
+}
+@media (max-width: 1180px) {
+  .sonora-piano .trackRow .kz-abas button {
+    font-size: 14px;
+    padding-inline: 8px;
+  }
+  .sonora-piano .trackRow .kz-abas button > svg {
+    width: 18px;
+  }
+  .sonora-piano .curve {
+    padding-inline: 10px;
+  }
+  .sonora-piano .waveTypes {
+    gap: 9px;
+  }
+  .sonora-piano .lab .waveTypes .son-ficha {
+    font-size: 13px;
+  }
+  .sonora-piano .lab .son-cartao {
+    padding: 12px;
+  }
+  .sonora-piano .curveTools {
+    gap: 4px;
+  }
+}
+@media (max-width: 940px) {
+  .sonora-piano .lab aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 225px;
+  }
+  .sonora-piano .lab .bank .son-escolhas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sonora-piano .lab .bank .son-ficha {
+    min-height: 65px;
+  }
+  .sonora-piano .son-escolhas[data-instrumentos] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sonora-piano .fxbank {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sonora-piano .son-escolhas[data-instrumentos] > .son-ficha {
+    font-size: 14px;
+  }
+}
+@media (max-width: 720px) {
+  .sonora-piano .lab aside {
+    display: contents;
+  }
+  .sonora-piano .lab .bank .son-escolhas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .sonora-piano .lab .bank .son-ficha {
+    min-height: 52px;
+    font-size: 12px;
+    padding: 4px 0;
+  }
+  .sonora-piano .lab .bank .son-ficha .son-bolinha {
+    width: 23px;
+    height: 23px;
+    border-radius: 8px;
+  }
+  .sonora-piano .lab .bank h2 {
+    display: block;
+    font-size: 16px;
+  }
+  .sonora-piano .lab .son-cartao {
+    gap: 10px;
+  }
+  .sonora-piano .lab .layers {
+    order: 3;
+  }
+  .sonora-piano .studio {
+    padding: 0 12px 14px;
+    gap: 14px;
+  }
+  .sonora-piano .trackRow {
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .sonora-piano .trackRow .kz-abas {
+    width: 100%;
+  }
+  .sonora-piano .trackRow .kz-abas button {
+    flex: 1;
+    flex-direction: column;
+    font-size: clamp(10px, 2.9vw, 14px);
+    padding: 0;
+    gap: 2px;
+  }
+  .sonora-piano .trackRow .kz-abas button > svg {
+    height: 18px;
+  }
+  .sonora-piano .trackRow > .kz-botao {
+    font-size: 14px;
+    min-height: 44px;
+    margin-left: auto;
+  }
+  .sonora-piano .labtitle {
+    gap: 8px;
+  }
+  .sonora-piano .labtitle .kz-ladrilho {
+    width: 26px;
+    height: 26px;
+  }
+  .sonora-piano .labtitle .renameBtn,
+  .sonora-piano .labtitle .rename {
+    width: calc(100% - 42px);
+    justify-content: start;
+    font-size: 19px;
+  }
+  .sonora-piano .labtitle .grow {
+    display: none;
+  }
+  .sonora-piano .labtitle .kz-botao {
+    font-size: 14px;
+    flex: 1;
+    padding-inline: 4px;
+    gap: 4px;
+  }
+  .sonora-piano .result {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+  .sonora-piano .curves,
+  .sonora-piano .source,
+  .sonora-piano .processors {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .sonora-piano .lab .waveTypes .son-ficha {
+    font-size: clamp(10px, 2.65vw, 13px);
+  }
+  .sonora-piano .source > div:last-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sonora-piano .source > div:last-child h3 {
+    margin: 0;
+  }
+  .sonora-piano .source .line {
+    height: 44px;
+  }
+  .sonora-piano .source {
+    padding: 0;
+  }
+  .sonora-piano .finish {
+    flex-wrap: wrap;
+  }
+  .sonora-piano .finish .kz-botao {
+    width: 100%;
+  }
+  .sonora-piano .son-escolhas[data-instrumentos] > .son-ficha {
+    min-height: 60px;
+    font-size: 11px;
+    padding: 3px 0;
+    gap: 3px;
+  }
+  .sonora-piano .son-escolhas[data-instrumentos] {
+    gap: 8px;
+  }
+  .sonora-piano .son-escolhas[data-instrumentos] svg {
+    height: 40px;
+  }
+}
+.sonora-piano .kids .kz-editor .kz-barra {
+  background: var(--sz-card);
+}
+.sonora-piano .family .kz-editor .kz-barra {
+  background: var(--sz-familia-marinho);
+}
+.sonora-piano .family .kz-editor__nome {
+  color: white;
+}
+.sonora-piano .kids,
+.sonora-piano .family {
+  min-height: 100%;
+}
+.sonora-piano .son-cartao .son-escolhas[data-instrumentos] button {
+  padding: 8px;
+}
+.sonora-piano .studio .labtitle {
+  position: sticky;
+  top: 0;
+  background: var(--sz-card);
+  z-index: 2;
+  padding: 6px 0;
+  margin-block: -6px;
+}
+@media (max-width: 720px) {
+  .sonora-piano .lab .layers {
+    order: 0;
+  }
+  .sonora-piano .lab aside {
+    display: contents;
+  }
+  .sonora-piano .lab .layers {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 16px;
+  }
+  .sonora-piano .layers > .line:first-child,
+  .sonora-piano .layers .son-regua {
+    grid-column: 1;
+  }
+  .sonora-piano .layers > .layer {
+    grid-column: 1 / -1;
+  }
+  .sonora-piano .layers > .line:last-child {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .sonora-piano .layers .son-regua {
+    grid-column: 1 / -1;
+  }
+  .sonora-piano .layers > .line:first-child h2 {
+    display: block;
+    font-size: 16px;
+  }
+  .sonora-piano .studio .labtitle {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  .sonora-piano .kz-lugar-do-painel--preso {
+    width: 100vw;
+  }
+}
+.sonora-piano .kz-painel button {
+  white-space: normal;
+}
+.sonora-piano .kz-painel :where(h2, p) {
+  margin: 0;
+}
+.sonora-piano .block span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sonora-piano .lab .layer .son-ficha {
+  white-space: normal;
+}
+@media (max-width: 370px) {
+  .sonora-piano .lab .layers {
+    gap: 8px;
+  }
+  .sonora-piano .lab .layers .line {
+    gap: 4px;
+  }
+  .sonora-piano .lab .layers .kz-quadrado {
+    width: 39px;
+  }
+  .sonora-piano .lab .layers .kz-nome {
+    font-size: 14px;
+  }
+  .sonora-piano .lab .result {
+    font-size: 12px;
+  }
+}
+.sonora-piano .lab .startHint,
+.sonora-piano .lab .copyHint {
+  margin: 0;
+  color: var(--sz-ink-muted);
+  font-size: var(--fx-apoio);
+  font-weight: 800;
+}
+.sonora-piano .lab .startHint {
+  margin-top: -8px;
+}
+.sonora-piano .lab .copyHint {
+  margin-block: -6px;
+}
+.sonora-piano .lab .bank .son-ficha.blank {
+  color: var(--sz-ink);
+  background: var(--kz-amarelo);
+  box-shadow: 0 var(--fx-relevo) 0 var(--kz-amarelo-degrau);
+}
+.sonora-piano .lab .bank .son-ficha.blank:hover {
+  background: color-mix(in srgb, var(--kz-amarelo) 85%, var(--sz-card));
+}
+.sonora-piano .lab .bank .son-ficha.blank:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--kz-amarelo-degrau);
+}
+.sonora-piano .personalList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 208px;
+  overflow: auto;
+  padding: 5px 5px 9px;
+  margin: -4px;
+  scrollbar-width: thin;
+}
+.sonora-piano .lab .personalList .son-ficha {
+  flex: none;
+  justify-content: flex-start;
+  padding-inline: 10px;
+  gap: 10px;
+}
+.sonora-piano .personalList .son-ficha span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sonora-piano .lab .personalList .son-ficha .son-bolinha {
+  flex: none;
+}
+.sonora-piano .fxbank {
+  max-height: 320px;
+  overflow: auto;
+  padding: 5px 5px 9px;
+}
+@media (max-width: 940px) {
+  .sonora-piano .lab .mine {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .sonora-piano .personalList {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .sonora-piano .lab .personalList .son-ficha {
+    max-width: 220px;
+  }
+}
+@media (max-width: 720px) {
+  .sonora-piano .lab .mine h2 {
+    display: block;
+    font-size: 16px;
+  }
+  .sonora-piano .lab .startHint {
+    font-size: 13px;
+    margin-top: -6px;
+  }
+  .sonora-piano .lab .copyHint {
+    font-size: 13px;
+  }
+}
+
+.sonora-piano .mine .personalList {
+  flex-direction: column;
+  max-height: 190px;
+  overflow: auto;
+}
+.sonora-piano .personalRow {
+  gap: 10px;
+}
+.sonora-piano .lab .personalRow .son-ficha {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  gap: 6px;
+  padding-inline: 6px;
+}
+.sonora-piano .lab .personalRow .kz-quadrado {
+  flex: none;
+}
+.sonora-piano .insertHint {
+  max-width: 62ch;
+  overflow-wrap: anywhere;
+}
+.sonora-piano .insertHint b {
+  color: var(--sz-ink);
+}
+.sonora-piano .dialog .danger {
+  color: var(--kz-vermelho);
+}
+.sonora-piano .dialog .songChoice {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  justify-content: flex-start;
+  text-align: left;
+}
+.sonora-piano .dialog .line h2 {
+  overflow-wrap: anywhere;
+}
+.sonora-piano .renameForm {
+  display: grid;
+  gap: 14px;
+}
+.sonora-piano .renameForm input {
+  width: 100%;
+  min-width: 0;
+}
+.sonora-piano .renameForm [role="alert"] {
+  color: var(--kz-vermelho);
+}
+.sonora-piano .lab .mine,
+.sonora-piano .lab .bank {
+  gap: 12px;
+}
+.sonora-piano .lab .bank .son-ficha {
+  padding: 5px 4px;
+}
+@media (min-width: 721px) and (max-width: 940px) {
+  .sonora-piano .lab .mine {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .sonora-piano .lab .bank {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .sonora-piano .lab .layers {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    align-self: start;
+  }
+  .sonora-piano .lab .personalList .son-ficha {
+    max-width: none;
+  }
+}
+@media (max-width: 720px) {
+  .sonora-piano .lab .personalList .son-ficha {
+    max-width: none;
+  }
+  .sonora-piano .insertHint {
+    max-width: 100%;
+  }
+}
+.sonora-piano .kids .parts .line {
+  flex-wrap: wrap;
+}
+.sonora-piano .kids .parts small {
+  color: var(--sz-ink-muted);
+  font-weight: 900;
+}
+.sonora-piano .kids .parts .line button {
+  padding-inline: 7px;
+}
+.sonora-piano .kids .instruments button {
+  flex-wrap: wrap;
+  white-space: normal;
+}
+.sonora-piano .keys button[data-quiet] {
+  opacity: 0.68;
+}
+.sonora-piano .variacoes {
+  flex: none;
+  gap: 10px;
+  min-width: 0;
+}
+.sonora-piano .variacoes h2 {
+  overflow-wrap: anywhere;
+  margin-right: auto;
+}
+.sonora-piano .variacoes p,
+.sonora-piano .arranjo p {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--sz-ink-muted);
+}
+.sonora-piano .variacoes select,
+.sonora-piano .compareBase {
+  border: 2px solid var(--sz-line);
+  border-radius: 12px;
+  min-height: 42px;
+  background: var(--sz-surface-2);
+  padding: 5px;
+  min-width: 0;
+  font-weight: 900;
+}
+.sonora-piano .variacoes .kz-botao {
+  font-size: 16px;
+  min-height: 46px;
+}
+.sonora-piano .emUso {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #087454;
+}
+.sonora-piano .arranjo {
+  margin: 18px 0;
+}
+.sonora-piano .arranjo p {
+  margin: 10px 0;
+}
+.sonora-piano .mapa {
+  display: grid;
+  grid-template-columns: minmax(110px, 150px) repeat(var(--quantidade), minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+  margin-top: 16px;
+}
+.sonora-piano .mapa > button {
+  min-height: 48px;
+  border: 2px solid var(--sz-line);
+  white-space: normal;
+}
+.sonora-piano .mapa > button.pattern {
+  height: 86px;
+  background: var(--sz-surface-2);
+  padding: 3px;
+  min-width: 0;
+}
+.sonora-piano .pattern svg {
+  width: 100%;
+  height: 100%;
+}
+.sonora-piano .mapa .line {
+  gap: 4px;
+}
+.sonora-piano .mapa .line button {
+  padding: 4px;
+  min-width: 37px;
+}
+.sonora-piano .processStart {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.sonora-piano .reveal {
+  flex-wrap: wrap;
+}
+.sonora-piano .reveal button {
+  min-height: 44px;
+  white-space: normal;
+  color: var(--sz-action-hover);
+  background: var(--sz-surface-2);
+  font-size: 15px;
+  font-weight: 900;
+  padding-inline: 14px;
+}
+.sonora-piano .reveal button[aria-expanded="true"] {
+  background: var(--sz-over-action);
+}
+.sonora-piano .oneCurve {
+  grid-template-columns: 1fr;
+}
+@media (max-width: 720px) {
+  .sonora-piano .processStart {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .sonora-piano .mapa {
+    grid-template-columns: 84px repeat(var(--quantidade), minmax(0, 1fr));
+    font-size: 12px;
+    gap: 3px;
+  }
+  .sonora-piano .mapa .line {
+    flex-direction: column;
+  }
+  .sonora-piano .mapa > button {
+    padding: 2px;
+  }
+  .sonora-piano .variacoes {
+    width: 100%;
+  }
+  .sonora-piano .kids .variacoes {
+    display: flex;
+  }
+  .sonora-piano .nudge {
+    flex-wrap: wrap;
+  }
+}
+.sonora-piano .kids .variacoes .son-trilho {
+  width: 100%;
+}
+.sonora-piano .kids .variacoes h2 {
+  display: block;
+  font-size: 19px;
+}
+.sonora-piano .variacoes .result .line {
+  font-size: 13px;
+}
+.sonora-piano .variacoes .result {
+  padding: 10px;
+}
+.sonora-piano .variacoes .result .line svg {
+  display: none;
+}
+.sonora-piano .kids .variacoes {
+  gap: 8px;
+}
+.sonora-piano .kids .variacoes p {
+  margin: 0;
+}
+.sonora-piano .variacoes .son-regua {
+  font-size: 16px;
+}
+.sonora-piano .kids .variacoes .kz-botao {
+  font-size: 15px;
+  line-height: 1.2;
+}
+.sonora-piano .kids .variacoes .emUso {
+  color: var(--sz-action-hover);
+}
+.sonora-piano .kids .arranjo .mapa button[aria-pressed="true"] {
+  border-color: var(--sz-action);
+}
+.sonora-piano .kids .tools {
+  flex-wrap: wrap;
+}
+.sonora-piano .kids .desk footer {
+  background: var(--sz-card);
+  border-radius: 0 0 16px 16px;
+}
+.sonora-piano .kids .keys.fxkeys button:not(.dark) span {
+  font-size: 14px;
+}
+.sonora-piano .kids .sheet .block {
+  cursor: grab;
+}
+.sonora-piano .kids .sheet .block:active {
+  cursor: grabbing;
+}
+@media (min-width: 941px) and (max-height: 935px) {
+  .sonora-piano :is(.kids, .family) main:not(.lab) {
+    padding-block: 10px;
+  }
+  .sonora-piano :is(.kids, .family) .desk:not(.studio) .trackRow {
+    padding-block: 8px;
+  }
+  .sonora-piano :is(.kids, .family) .tools,
+  .sonora-piano :is(.kids, .family) footer {
+    padding-block: 8px;
+  }
+  .sonora-piano :is(.kids, .family) .desk .under {
+    min-height: 42px;
+    padding-block: 4px;
+  }
+  .sonora-piano :is(.kids, .family) .desk footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+  }
+  .sonora-piano :is(.kids, .family) .grid {
+    max-height: max(246px, calc(100dvh - 356px));
+  }
+  .sonora-piano :is(.kids, .family) .desk {
+    min-width: 0;
+  }
+  .sonora-piano :is(.kids, .family) .son-cartao.variacoes {
+    gap: 6px;
+  }
+  .sonora-piano :is(.kids, .family) .parts {
+    padding: 14px;
+  }
+}
+@media (max-width: 940px) {
+  .sonora-piano :is(.kids, .family) .wrap:not(.lab) .son-cartao.variacoes {
+    min-width: 0;
+  }
+  .sonora-piano :is(.kids, .family) .variacoes .son-regua {
+    margin-top: 2px;
+  }
+  .sonora-piano :is(.kids, .family) .tools {
+    gap: 6px;
+  }
+}
+.sonora-piano .nesta {
+  display: grid;
+  gap: 6px;
+}
+.sonora-piano .nesta button {
+  border: 1px solid var(--sz-line);
+  font-size: 15px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.sonora-piano .variacoes .line h2 {
+  max-width: calc(100% - 98px);
+}
+.sonora-piano .variacoes select {
+  width: 100%;
+}
+.sonora-piano .rapido {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+  gap: 18px;
+}
+.sonora-piano .rapido small {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--sz-ink-muted);
+}
+.sonora-piano .mixAjuda,
+.sonora-piano .guiaParte {
+  font-size: var(--fx-texto);
+  color: var(--sz-ink-muted);
+  line-height: 1.4;
+}
+.sonora-piano .mixAjuda button {
+  width: auto;
+}
+.sonora-piano .passosNota button {
+  min-width: 42px;
+}
+.sonora-piano .kids .under .dicaNota {
+  display: inline;
+  line-height: 1.4;
+}
+:is(.sonora-piano, .sonora) dialog.decisao {
+  margin: auto;
+  color: var(--sz-ink);
+  background: var(--sz-card);
+  border: 1px solid var(--sz-line);
+  border-radius: var(--fx-raio-carta);
+  padding: clamp(14px, 3vw, 26px);
+  width: min(92vw, 450px);
+  max-height: 90dvh;
+  box-shadow: 0 4px var(--sz-card-step);
+  font-size: var(--fx-texto);
+}
+:is(.sonora-piano, .sonora) .decisao[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+:is(.sonora-piano, .sonora) .decisao::backdrop {
+  background: #0f1a3380;
+}
+:is(.sonora-piano, .sonora) .decisao .topDec {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+}
+:is(.sonora-piano, .sonora) .decisao .topDec button {
+  border: none;
+  color: var(--sz-ink);
+  display: grid;
+  place-items: center;
+  background: var(--sz-surface-2);
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+:is(.sonora-piano, .sonora) .decisao h2,
+:is(.sonora-piano, .sonora) .decisao p {
+  margin: 0;
+  line-height: 1.36;
+  overflow-wrap: anywhere;
+}
+:is(.sonora-piano, .sonora) .decisao h2 {
+  font-size: 1.28em;
+  font-weight: 950;
+}
+:is(.sonora-piano, .sonora) .decisao .kz-botao {
+  white-space: normal;
+  min-height: 46px;
+  height: auto;
+  padding-block: 10px;
+}
+:is(.sonora-piano, .sonora) .nudge {
+  gap: 2px;
+}
+:is(.sonora-piano, .sonora) .nudge button {
+  padding: 6px;
+  min-width: 36px;
+  border: 1px solid var(--sz-line);
+}
+:is(.sonora-piano, .sonora) .versionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sz-line);
+  font-size: 14px;
+}
+:is(.sonora-piano, .sonora) .versionRow span {
+  margin-right: auto;
+}
+:is(.sonora-piano, .sonora) .parts .copiar {
+  font-size: 14px;
+  width: 100%;
+  margin-top: 12px;
+}
+:is(.sonora-piano, .sonora) .kids .under .nudge button {
+  min-width: 40px;
+  min-height: 42px;
+}
+:is(.sonora-piano, .sonora) .trocarParte {
+  display: grid;
+  gap: 10px;
+  padding-block: 12px;
+  border-top: 1px solid var(--sz-line);
+  font-size: var(--fx-texto);
+}
+:is(.sonora-piano, .sonora) .trocarParte > .line,
+:is(.sonora-piano, .sonora) .kids .tools,
+:is(.sonora-piano, .sonora) .family .tools {
+  flex-wrap: wrap;
+}
+:is(.sonora-piano, .sonora) .trocarParte .kz-botao {
+  min-width: 0;
+  white-space: normal;
+}
+:is(.sonora-piano, .sonora)
+  html:is(
+    [data-band="inventor"],
+    [data-band="arquiteto"],
+    [data-band="visionario"],
+    [data-band="realizador"]
+  ) {
+  overflow-anchor: none;
+}
+:is(.sonora-piano, .sonora) .under .passosNota {
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+:is(.sonora-piano, .sonora) .under .passosNota button {
+  width: 42px;
+  min-height: 42px;
+  border: 1px solid var(--sz-line);
+  padding: 6px;
+}
+:is(.sonora-piano, .sonora) .under .passosNota b {
+  font-variant-numeric: tabular-nums;
+  min-width: 64px;
+  text-align: center;
+}
+:is(.sonora-piano, .sonora) .vinculo,
+:is(.sonora-piano, .sonora) .ondeSom {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--sz-ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:is(.sonora-piano, .sonora) .vinculo {
+  padding: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border: 1px solid var(--sz-line);
+  background: var(--sz-surface-2);
+  border-radius: var(--fx-raio-carta);
+}
+:is(.sonora-piano, .sonora) .vinculo > div {
+  flex: 1 1 205px;
+}
+:is(.sonora-piano, .sonora) .vinculo b {
+  font-weight: 950;
+}
+:is(.sonora-piano, .sonora) .vinculo > div > p {
+  margin: 3px 0 0;
+  line-height: 1.35;
+  color: var(--sz-ink-muted);
+}
+:is(.sonora-piano, .sonora) .vinculo > .kz-botao {
+  font-size: 14px;
+  white-space: normal;
+  height: auto;
+  min-height: 44px;
+  padding: 10px;
+  max-width: 100%;
+  line-height: 1.25;
+}
+:is(.sonora-piano, .sonora) .variacoes .vinculo > .kz-botao {
+  width: 100%;
+  font-size: 14px;
+}
+:is(.sonora-piano, .sonora) .variacoes .vinculo > .kz-botao svg {
+  flex: none;
+}
+:is(.sonora-piano, .sonora) .ondeSom {
+  color: var(--sz-ink-muted);
+}
+:is(.sonora-piano, .sonora) .trocarParte > b {
+  overflow-wrap: anywhere;
+}
+
+.sonora-piano :is(.wrap, .dialog, .son-da-aula) :is(button, select) {
+  min-height: 44px;
+}
+.sonora-piano .parts > .line,
+.sonora-piano .tools,
+.sonora-piano footer {
+  flex-wrap: wrap;
+}
+.sonora-piano .ruler {
+  height: 46px;
+}
+.sonora-piano .family footer .kz-botao--seguir {
+  background: var(--sz-action);
+  color: var(--sz-on-action, white);
+  box-shadow: 0 3px var(--sz-action-step);
+}
+@media (min-width: 941px) and (max-height: 740px) {
+  .sonora-piano .family .grid {
+    max-height: max(216px, calc(100dvh - 432px));
+  }
+}

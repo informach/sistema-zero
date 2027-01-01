@@ -2799,3 +2799,7 @@ confere também o SID documental. Preview/suporte seguem política própria.
 O BFF adulto lesson-* passa pela fachada privada atual; não usa fallback JWT.
 Histórico não classificado fica em hold. V1 não implementa30/90 de novos cursos
 adultos: esse encadeamento permanece gate comercial, não usar perfil infantil falso.
+
+## Ferramentas de curso na Família
+
+A área abaixo do cabeçalho usa CourseTools somente quando há chaves habilitadas. Acrescente a tela em cursos/[slug]/ferramentas com a chave do registro de core e o mesmo controle de acesso da página criar-um-jogo. Reutilize useProfiles, ChildSelector e ChildForm. Mudar preserva a ficha e acrescentar gera outra. O mapa antigo pertence à primeira. Para revisar as histórias, na raiz execute bun --no-env-file packages/familia/scripts/revisao-jogos.ts revisao.html. A prévia é local e não habilita o curso.

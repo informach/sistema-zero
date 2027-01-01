@@ -188,11 +188,21 @@ describe('catálogos lazy das extensões oficiais', () => {
     for (const extension of OFFICIAL_CATALOG) {
       const golden = goldenCatalogs[extension.manifest.id as keyof typeof goldenCatalogs]
       const sceneExample = ['game-2d', 'game-2d-advanced'].includes(extension.manifest.id)
-      expect(extension.examples.count).toBe(golden.count + (sceneExample ? 1 : 0))
+      const training = extension.manifest.id === 'jogo-de-treino'
+      const added = training ? 5 : sceneExample ? 1 : 0
+      expect(extension.examples.count).toBe(golden.count + added)
       expect('examples' in extension.manifest).toBe(false)
 
       const examples = await loadExtensionExamples(extension)
-      expect(examples).toHaveLength(golden.count + (sceneExample ? 1 : 0))
+      expect(examples).toHaveLength(golden.count + added)
+      if (training)
+        expect(examples.slice(golden.count).map((e) => e.name)).toEqual([
+          'A lista sumiu',
+          'O céu de noite',
+          'Quando passar',
+          'O salto',
+          'Qual é a pista?',
+        ])
       if (extension.manifest.id === 'cena-viva') {
         const cenaViva = goldenCatalogs['cena-viva']
         expect(examples.map((example) => example.name)).toEqual([...cenaViva.names])
@@ -204,7 +214,9 @@ describe('catálogos lazy das extensões oficiais', () => {
       // A adição da cena não pode alterar nenhum exemplo publicado nem sua ordem.
       const previous = sceneExample
         ? examples.filter((e) => !e.name.startsWith('A Vila e a Floresta'))
-        : examples
+        : training
+          ? examples.slice(0, golden.count)
+          : examples
       expect(previous).toHaveLength(golden.count)
       const sha256 = createHash('sha256').update(JSON.stringify(previous)).digest('hex')
       expect(sha256).toBe(golden.sha256)

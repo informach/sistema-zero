@@ -20,6 +20,11 @@ await runFamiliaComponentBrowser(
     sessionId,
     api: async (request, url, send) => {
       assert.equal(request.headers['x-sz-session'], sessionId)
+      if (url.pathname === '/api/familia/experimentar') {
+        assert.equal(request.method, 'GET')
+        assert.equal(url.searchParams.get('status'), '1')
+        return send({ state: 'hidden' })
+      }
       let raw = ''
       for await (const chunk of request) raw += chunk
       const body = raw ? JSON.parse(raw) : null
@@ -95,7 +100,7 @@ await runFamiliaComponentBrowser(
     const radio = page.getByRole('radio')
     await radio.waitFor()
     await assertFonts()
-    const assign = page.getByRole('button', { name: 'Atribuir a Lia', exact: true })
+    const assign = page.getByRole('button', { name: 'Confirmar acesso de Lia', exact: true })
     assert.equal(await assign.isDisabled(), true)
     await radio.check()
     await assign.click()
@@ -104,7 +109,7 @@ await runFamiliaComponentBrowser(
     assert.equal(await radio.isDisabled(), true)
     assert.equal(await assign.isDisabled(), true)
     await retry.click()
-    await page.getByRole('button', { name: 'Liberar esta vaga', exact: true }).waitFor()
+    await page.getByRole('button', { name: 'Retirar este acesso', exact: true }).waitFor()
     assert.deepEqual(commands[0], commands[1])
     assert.equal(await radio.isDisabled(), true)
     for (const width of [390, 768, 1280]) {
@@ -115,13 +120,13 @@ await runFamiliaComponentBrowser(
       )
       await page.screenshot({ path: join(artifacts, `vagas-${width}.png`), fullPage: true })
     }
-    await page.getByRole('button', { name: 'Liberar esta vaga', exact: true }).click()
+    await page.getByRole('button', { name: 'Retirar este acesso', exact: true }).click()
     await page.getByRole('button', { name: 'Cancelar', exact: true }).click()
     assert.equal(commands.length, 2)
-    await page.getByRole('button', { name: 'Liberar esta vaga', exact: true }).click()
-    await page.getByRole('button', { name: 'Confirmar liberação', exact: true }).click()
+    await page.getByRole('button', { name: 'Retirar este acesso', exact: true }).click()
+    await page.getByRole('button', { name: 'Confirmar retirada', exact: true }).click()
     await page
-      .getByText('Nenhuma vaga desta família está atribuída a este perfil.', { exact: true })
+      .getByText('Este perfil ainda não usa nenhum acesso desta família.', { exact: true })
       .waitFor()
     assert.equal(await radio.isEnabled(), true)
     unavailable = true

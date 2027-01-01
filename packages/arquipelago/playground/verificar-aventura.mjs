@@ -6,7 +6,11 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import { basename, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
+import { cameraNoCastelo } from './camera-castelo.mjs'
 import { poses } from './fotos-aventura.mjs'
+import { medir } from './medir-aventura.mjs'
+import { servidorPatio, verificarPatio } from './patio/ilha.mjs'
+import { observarTerrenos } from './texturas-terreno.mjs'
 
 const dist = `${resolve(process.env.DIST || 'dist/cliente')}/`
 const modo = process.env.ROTA ?? 'parque'
@@ -21,15 +25,20 @@ assert.ok(
     'canoa',
     'nado',
     'livre',
+    'patio',
+    'patio-mirante',
     'repetir',
+    'medir',
     'travessia',
+    'progresso',
     'recuperar',
+    'contexto',
     'reversao',
     'destinos',
     'poses',
   ].includes(modo),
 )
-const { entrada } = JSON.parse(fs.readFileSync(`${dist}manifesto.json`))
+const { entrada, versao } = JSON.parse(fs.readFileSync(`${dist}manifesto.json`))
 const bandas = [
   'faisca',
   'explorador',
@@ -42,15 +51,17 @@ const bandas = [
 ;(async () => {
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_PATH,
-    args: ['--enable-unsafe-swiftshader'],
+    args: process.env.GPU_NATIVA ? [] : ['--enable-unsafe-swiftshader'],
   })
   try {
     const p = await browser.newPage({
       isMobile: !!process.env.MOBILE,
       hasTouch: true,
       viewport: { width: +(process.env.W || 1120), height: +(process.env.H || 790) },
-      reducedMotion: process.env.ANIMAR ? 'no-preference' : 'reduce',
+      reducedMotion: process.env.ANIMAR && !process.env.REDUZIR ? 'no-preference' : 'reduce',
     })
+    const medirPatio = modo === 'medir' && !!process.env.MEDIR_PATIO
+    const registros = modo.startsWith('patio') || medirPatio ? await servidorPatio(p) : null
     const vis = !!process.env.VIS
     p.on('pageerror', (e) => {
       console.log('ERROR', e.stack?.slice(0, 450))
@@ -96,10 +107,14 @@ const bandas = [
       'controles',
       'canoa',
       'travessia',
+      'progresso',
       'nado',
       'livre',
       'viagens',
+      'patio',
+      'patio-mirante',
       'repetir',
+      'medir',
       'destinos',
       'poses',
     ].includes(modo)
@@ -107,9 +122,10 @@ const bandas = [
       'http://localhost/' +
         (diagnostico
           ? '?depurarIlhas=1' +
-            (modo === 'travessia'
+            (modo === 'medir' && process.env.FIXA ? '&qualidadeFixa' : '') +
+            (modo === 'travessia' || (modo === 'progresso' && process.env.SEM_CENA)
               ? '&semCena'
-              : modo === 'repetir'
+              : modo === 'repetir' || modo.startsWith('patio')
                 ? '&registrarCena&seguirModelo=tree:0'
                 : modo === 'poses'
                   ? '&poses'
@@ -138,6 +154,8 @@ const bandas = [
           const empty = { revisao: 0, salvamento: null, atualizadoEm: null }
           const servico = {
             buscar: async (path, init = {}) => {
+              if (path === '/patio' && window.servicoPatio)
+                return window.servicoPatio(faixa, init.corpo)
               let corpo = {
                 '/acesso': {
                   liberado: true,
@@ -255,7 +273,39 @@ const bandas = [
         console.log('OK cancelamento', f)
         falhar = true
       }
-      await p.evaluate((f) => start(f), f)
+      if (modo === 'contexto') {
+        // Perder o dispositivo na primeira cessão da montagem. O jogo pode
+        // retomar o JS, mas não pode abrir os controles antes da restauração.
+        await p.evaluate(() => {
+          const ceder = scheduler.yield.bind(scheduler)
+          scheduler.yield = async () => {
+            const host = [...document.querySelectorAll('#game *')].find((a) =>
+              a.shadowRoot?.querySelector('#view'),
+            )
+            const canvas = host?.shadowRoot.querySelector('#view')
+            if (!canvas) return ceder()
+            scheduler.yield = ceder
+            const ext = canvas.getContext('webgl2').getExtension('WEBGL_lose_context')
+            await new Promise((resolve) => {
+              canvas.addEventListener(
+                'webglcontextlost',
+                () => {
+                  window.restaurarMontagem = () => ext.restoreContext()
+                  resolve()
+                },
+                { once: true },
+              )
+              ext.loseContext()
+            })
+          }
+        })
+        await p.evaluate((f) => start(f), f)
+        await p.waitForFunction(() => !!window.restaurarMontagem)
+        assert.equal(await p.locator('#dial button').count(), 0)
+        await p.evaluate(() => window.restaurarMontagem())
+      }
+      const inicioFrio = performance.now()
+      if (modo !== 'contexto') await p.evaluate((f) => start(f), f)
       if (modo === 'recuperar') {
         const tentar = p.getByRole('button', { name: 'Tentar de novo', exact: true })
         await tentar.waitFor({ timeout: 120000 })
@@ -264,13 +314,15 @@ const bandas = [
         assert.equal(falhar, false)
       }
       await p.locator('#dial button').first().waitFor({ timeout: 180000 })
-      if (modo === 'recuperar') {
+      if (modo === 'recuperar' || modo === 'contexto') {
         assert.equal(await p.locator('#view').count(), 1)
         await seq('map place:2 parque estacao:roda embarcar exitride')
         await p.waitForFunction(() => dados()?.brinquedos?.length === 1, null, { timeout: 50000 })
-        console.log('OK recuperação', f)
+        console.log('OK recuperação', modo, f)
         continue
       }
+      if (modo === 'medir') await p.locator('.mundo #load').waitFor({ state: 'detached' })
+      const fria = performance.now() - inicioFrio
       console.log('open', f, await p.locator('#band').innerText())
 
       const shot = async (nome, delay = 330) => {
@@ -287,6 +339,10 @@ const bandas = [
         })
       }
 
+      if (modo.startsWith('patio')) {
+        await verificarPatio(p, seq, f, registros, shot)
+        continue
+      }
       if (modo === 'travessia') {
         assert.equal(f, 'faisca')
         await seq('quest quest quest go:l')
@@ -328,11 +384,22 @@ const bandas = [
           await seq('ritmo exitride')
         }
         await seq('map place:9')
-        await seq(
-          'map place:9 sala:patio castelo sala:real sentar exitride castelo sala:escada subir',
-        )
+        await seq('map place:9 sala:patio')
+        await shot('sala')
+        await seq('castelo sala:real sentar exitride castelo sala:escada')
+        await shot('escada')
+        await click('subir')
         await p.locator('[data-id=descer]').first().waitFor({ timeout: 51000 })
-        await seq('descer castelo sala:biblioteca castelo sala:saida')
+        await shot('patamar')
+        await p.keyboard.down('a')
+        try {
+          await p.locator('#dial [data-id=olhar]').waitFor({ timeout: 150000 })
+        } finally {
+          await p.keyboard.up('a')
+        }
+        await click('olhar')
+        await shot('luneta')
+        await seq('exitride descer castelo sala:biblioteca castelo sala:saida')
         await p.waitForFunction(() => dados()?.brinquedos?.length === 9, null, { timeout: 50000 })
         console.log('OK', f)
       } else if (modo === 'projetos') {
@@ -579,8 +646,13 @@ const bandas = [
           a.phase = 6
           a.livro.ponte = true
         })
+        const verificarTerrenos = modo === 'controles' ? await observarTerrenos(p) : undefined
+        if (medirPatio) registros.get(f).progresso.descoberto = true
+        const inicioQuente = performance.now()
         await p.evaluate((f) => start(f), f)
         await p.locator('#dial button').first().waitFor({ timeout: 225000 })
+        if (modo === 'medir') await p.locator('.mundo #load').waitFor({ state: 'detached' })
+        const quente = performance.now() - inicioQuente
 
         await p.getByText('Formas', { exact: true }).evaluate((b) => b.click())
         await p.waitForTimeout(300)
@@ -601,7 +673,38 @@ const bandas = [
             replay = JSON.parse(fs.readFileSync(await d.path()))
           return replay
         }
-        if (modo === 'livre') {
+        if (modo === 'progresso') {
+          // Cada pouso deve chegar ao serviço, mesmo se nenhum quadro for submetido.
+          for (const ilha of [0, 1]) {
+            await seq(`map mapTab:${ilha} place:12 retomarPista`)
+            for (let j = 1; j <= 6; j++) {
+              await p.locator('#dial [data-id="saltar"]:enabled').waitFor()
+              await click('saltar')
+              await p.waitForFunction(
+                ([i, passo]) => dados().livro.saltos[i] === passo,
+                [ilha, j],
+                { timeout: 15000 },
+              )
+            }
+            await p.locator('dialog[open]').waitFor()
+            await click('close')
+            assert.deepEqual(await p.evaluate(() => dados().livro.paginas), ilha ? [0, 3] : [0])
+          }
+          await p.evaluate((faixa) => start(faixa), f)
+          await p.locator('#dial button').first().waitFor({ timeout: 90000 })
+          for (const ilha of [0, 1]) {
+            await seq(`map mapTab:${ilha} place:12`)
+            await p.locator(`#dial [data-id="ler:${3 * ilha}"]`).waitFor()
+          }
+          console.log(
+            'OK dois percursos e reabertura',
+            f,
+            process.env.SEM_CENA ? 'sem cena' : 'com cena',
+          )
+        } else if (modo === 'medir') {
+          assert.ok(vis && process.env.ANIMAR)
+          await medir({ p, c, seq, coletar, faixa: f, versao, fria, quente })
+        } else if (modo === 'livre') {
           // Conferir as requisições reais, independentemente da divisão dos módulos pelo Bun.
           for (const arquivo of scripts) {
             const mapa = dist + arquivo + '.map'
@@ -853,12 +956,15 @@ const bandas = [
               const passo = [...raiz.querySelectorAll('button')].find(
                 (b) => b.textContent === '+1 passo',
               )
-              const pad = { axes: [0, 0, -1, 0], buttons: [] }
+              const pad = { axes: [0, 0, 0, 0], buttons: [] }
               Object.defineProperty(navigator, 'getGamepads', {
                 configurable: true,
                 value: () => [pad],
               })
               try {
+                passo.click()
+                await new Promise((ok) => requestAnimationFrame(ok))
+                pad.axes[2] = -1
                 for (let k = 0; k < 192; k++) {
                   if (k === 191) delete navigator.getGamepads
                   passo.click()
@@ -928,7 +1034,7 @@ const bandas = [
               // A troca deliberada de cenário exige revisar as diferenças antes de mudar o hash.
               assert.equal(
                 createHash('sha256').update(JSON.stringify(dados.referencia)).digest('hex'),
-                '639adb0b41e2cb2b012ff462b6fcbb1980e8dd7132e9ae3d074e5c06e30f3b29',
+                '8491a70fff4caa75e2d2b93956605b27569a641bd3c708ab1f9ee6074996615e',
                 'Montagem alterada. Conferir o manifesto por modelo e forma.',
               )
               const nomes = dados.referencia.itens.map((i) => i[0])
@@ -1160,6 +1266,8 @@ const bandas = [
             const replay = await coletar()
             console.log('OK', f, qualidade, replay.registros.length, JSON.stringify(replay.carga))
           }
+          await verificarTerrenos()
+          await cameraNoCastelo(p, seq, coletar)
         }
         await c.detach()
       }

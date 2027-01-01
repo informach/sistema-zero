@@ -3,6 +3,7 @@
 import {
   Balao,
   Botao,
+  BotaoDeAbertura,
   Cartao,
   Conquista,
   desde,
@@ -155,7 +156,12 @@ export function Conquistas({
           ouvir={frases(faixa, 'Para descobrir', 'Veja o que fazer para ganhar cada uma.')}
           lado={
             faltam.length > PRIMEIRAS && !todas ? (
-              <Botao papel="outro" icone={ChevronDown} onClick={() => setTodas(true)}>
+              <Botao
+                papel="outro"
+                icone={ChevronDown}
+                como={BotaoDeAbertura}
+                onAbrir={() => setTodas(true)}
+              >
                 Ver todas
               </Botao>
             ) : null
@@ -211,7 +217,12 @@ export function ConquistasNaFaisca({
         ouvir={['Minhas conquistas', ...ganhas.map(({ nome }) => nome)]}
         lado={
           itens.length > 5 && !todas ? (
-            <Botao papel="outro" icone={ChevronDown} onClick={() => setTodas(true)}>
+            <Botao
+              papel="outro"
+              icone={ChevronDown}
+              como={BotaoDeAbertura}
+              onAbrir={() => setTodas(true)}
+            >
               Ver mais
             </Botao>
           ) : null

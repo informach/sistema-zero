@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { SessionUserWithAvatar } from '@/lib/types'
+import { useInterativo } from '@/lib/use-interativo'
 import { getUserDisplayName, getUserInitials } from '@/lib/user-display'
 import { useAdultGamification } from './gamification-provider'
 import { FOOTER_ITEMS, type NavItem, PROFILE_LINKS, visibleCommunityNav } from './nav'
@@ -80,6 +81,7 @@ export function UserMenu({
    *  pessoa no pé do menu lateral (foto, nome e etapa), o painel abre para cima. */
   variant?: 'avatar' | 'card'
 }) {
+  const pronto = useInterativo()
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -137,10 +139,12 @@ export function UserMenu({
         if (open && next && !ref.current?.contains(next)) setOpen(false)
       }}
     >
+      {!pronto && <form id={`${panelId}-atalho`} action="/mais" method="get" />}
       {variant === 'card' ? (
         <button
           ref={trigger}
-          type="button"
+          form={pronto ? undefined : `${panelId}-atalho`}
+          type={pronto ? 'button' : 'submit'}
           onClick={() => setOpen((value) => !value)}
           aria-label={`Menu do perfil de ${name}`}
           aria-expanded={open}
@@ -170,7 +174,8 @@ export function UserMenu({
       ) : (
         <button
           ref={trigger}
-          type="button"
+          form={pronto ? undefined : `${panelId}-atalho`}
+          type={pronto ? 'button' : 'submit'}
           onClick={() => setOpen((value) => !value)}
           aria-label={`Menu do perfil de ${name}${unread > 0 ? `, ${unreadLabel(unread)}` : ''}`}
           aria-expanded={open}

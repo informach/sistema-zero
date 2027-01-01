@@ -96,18 +96,18 @@ export function PerfilAba({ pagina }: { pagina: CriancaPagina }) {
               className="sz-card flex min-w-0 flex-col gap-2.5 p-5 max-md:p-4"
             >
               <h2 id="perfil-vaga" className="sz-h3 [overflow-wrap:anywhere]">
-                De onde vem a vaga de {crianca.name}
+                Como {crianca.name} acessa o Kids
               </h2>
               <p className="text-[0.9rem] text-muted-foreground">
-                Cada criança ocupa uma vaga: do pacote da família, de uma compra avulsa ou da
-                escola.
+                Confira os acessos disponíveis e até quando valem. Se o acesso mudar, o perfil e as
+                criações continuam aqui.
               </p>
               <Link
                 href={`/minha-familia/crianca/${encodeURIComponent(crianca.id)}/acessos`}
                 prefetch={false}
                 className="sz-btn-outline sz-btn-sm min-h-11 text-[0.85rem] self-start"
               >
-                Ver as vagas
+                Consultar acessos
               </Link>
             </section>
           ) : null}

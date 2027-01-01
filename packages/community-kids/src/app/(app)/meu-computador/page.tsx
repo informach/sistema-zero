@@ -17,7 +17,7 @@ export default async function MeuComputadorPage() {
   const session = await getSession()
   if (!session) redirect('/login/aluno')
   if (!session.activeProfile || isReadonlyImpersonation(session)) redirect('/perfis')
-  const gam = await getGamificationReadonly().catch(() => null)
+  const gam = await getGamificationReadonly({ purpose: 'required' }).catch(() => null)
   const faixa = gam?.status === 200 ? learnerToolsForSession(gam.body, session)?.band : null
   if (!faixa) return <ToolRouteRecado screen={<MeuComputadorNaoAbriu />} />
   return (

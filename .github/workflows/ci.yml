@@ -332,6 +332,14 @@ jobs:
           bun run check:game-2d-advanced-recipes
           bun run check:multiplayer-examples
 
+      - name: Validar a ferramenta de jogos e o catálogo da família
+        run: |
+          (cd packages/studio && bun --no-env-file run check:family-training && bun --no-env-file scripts/gen-training-art.ts --check && bun --no-env-file test ./src/official-extensions/training-game/__tests__/familia.test.js)
+          bun --no-env-file test ./packages/core/tests/course-tools.test.ts ./packages/members/tests/unit/course-tools.test.ts
+          (cd packages/familia && bun --no-env-file test ./src/components/familia/course-tools)
+          (cd packages/admin && bun --no-env-file test ./tests/course-tools.test.tsx ./tests/lesson-manifest-export.test.ts)
+          bun --no-env-file run --cwd packages/studio-runtime check:validation-profile
+
       - name: Verificar fontes, regras e exports dos kits de jogos
         working-directory: packages/studio
         run: |
@@ -1072,6 +1080,14 @@ jobs:
         env:
           ROTA: destinos
           LIST: explorador
+      - name: Progresso e retomada sem a cena 3D
+        id: progresso
+        working-directory: packages/arquipelago
+        run: bun run test:aventura
+        env:
+          ROTA: progresso
+          LIST: construtor
+          SEM_CENA: '1'
       - name: Relatório de engenharia da aventura
         if: always()
         working-directory: packages/arquipelago
@@ -1082,6 +1098,7 @@ jobs:
           PARQUE: ${{ steps.parque.outcome }}
           REPETICAO: ${{ steps.repeticao.outcome }}
           DESTINOS: ${{ steps.destinos.outcome }}
+          PROGRESSO: ${{ steps.progresso.outcome }}
       - name: Recuperação de tempo no navegador
         working-directory: packages/arquipelago
         run: bun run test:tempo-browser
@@ -2164,7 +2181,7 @@ jobs:
         run: bunx playwright test --project=chromium --shard=${{ matrix.shard }}/${{ matrix.shardCount }}
 
       - name: Reutilizar o Pyodide verificado nesta execução
-        if: matrix.shard == 1 && needs.ci-sandbox.result == 'success'
+        if: (matrix.shard == 1 || matrix.shard == 2) && needs.ci-sandbox.result == 'success'
         uses: actions/download-artifact@v4
         with:
           name: studio-python-vendor-${{ github.sha }}
@@ -2176,6 +2193,17 @@ jobs:
         env:
           PYTHON_PROBE_OUTPUT_DIR: ../../.cache/studio-pinta-play-button
         run: bunx playwright test --config playwright.lg04.config.ts --project=chromium
+
+      # A Ponte do editor Python e as extensões (Clássico e Pro) no Chrome e no Edge do runner, com
+      # o servidor de provas e o CPython do navegador: instalar o Turtle libera a caixa de blocos
+      # mesmo quando o ambiente descarta a análise por uma execução mais nova, e a remoção confere
+      # os imports de verdade antes de mudar o documento. A parte 2 é a mais curta das quatro
+      # (19 de 50 min no run 52886409408); docs/qa/multiplayer/PONTE-CI-E-CUSTO-20261231.md.
+      - name: Ponte e extensões do editor Python (Chrome e Edge)
+        if: matrix.shard == 2
+        working-directory: packages/studio
+        timeout-minutes: 12
+        run: bunx playwright test --config playwright.python-bridge.config.ts e2e-python-editor/extension-removal.spec.ts
 
       - name: Publicar diagnóstico Playwright
         if: failure()
@@ -2190,6 +2218,7 @@ jobs:
             packages/studio/.cache/pinta-minimap-results
             packages/studio/.cache/pinta-projected-results
             .cache/studio-pinta-play-button
+            .cache/studio-python-bridge-results
           retention-days: 7
           include-hidden-files: true
 
@@ -2449,6 +2478,20 @@ jobs:
           path: .cache/multiplayer-sim
       - name: Conferir o kernel recebido para a sala
         run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+
+      # MP-44: o driver da foto do Mundo 3D num Chromium de verdade (o documento e o jogo compilado,
+      # modo `pro`) e a foto do Mundo 3D do Pro compilada pelo Vite da imagem, de ponta a ponta, com
+      # o executor instalado acima.
+      - name: Driver da foto do Mundo 3D num Chromium de verdade
+        working-directory: packages/studio-runtime
+        run: |
+          export SZ_CHECK_CHROMIUM="$(cd ../studio && node -e "process.stdout.write(require('playwright-core').chromium.executablePath())")"
+          bun test tests/world3d-map-driver.test.ts
+      - name: Foto do Mundo 3D do Pro compilada pelo Vite da imagem
+        working-directory: packages/multiplayer
+        env:
+          SZ_WORLD3D_PRO_VITE: '1'
+        run: bun --no-env-file test tests/e2e/world3d-pro-vite.test.ts
 
       - name: Compilar o playground de produção antes da prontidão do servidor
         working-directory: packages/studio

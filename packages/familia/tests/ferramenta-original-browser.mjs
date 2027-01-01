@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 
@@ -120,15 +121,21 @@ await runFamiliaComponentBrowser(
       // Mesma mesa do Realizador, dentro do desenho e da conta do Família.
       const botao = (name) => page.getByRole('button', { name, exact: true })
       await page.getByRole('tab', { name: 'Mixagem' }).click()
-      await botao('Editar Baixo, parte A').click()
-      await botao('Dó, passo 1').click()
+      await page.getByRole('slider', { name: 'Volume Baixo' }).waitFor()
+      await page.getByRole('tab', { name: 'Baixo' }).click()
+      const nota = page.locator('.sheet .block').first()
+      const larguraNota = () => nota.evaluate((el) => el.getBoundingClientRect().width)
+      const antes = await larguraNota()
+      await nota.click()
       await botao('Alongar nota').click()
-      assert.equal(await botao('Dó, passo 2').getAttribute('aria-pressed'), 'true')
+      const depois = await larguraNota()
+      assert.ok(depois > antes)
       await botao('Nova parte').click()
-      assert.equal(await botao('Parte B').getAttribute('aria-pressed'), 'true')
-      await botao('Parte A').click()
-      await botao('Copiar Baixo para B').click()
-      assert.equal(await botao('Dó, passo 2').getAttribute('aria-pressed'), 'true')
+      assert.equal(await botao('B').getAttribute('aria-pressed'), 'true')
+      await botao('A').click()
+      await botao('Copiar pista').click()
+      await botao('Copiar para a parte B').click()
+      assert.equal(await larguraNota(), depois)
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       // O Meu Computador com um programa aberto.
       await page.goto(`${origin}/?ferramenta=meu-computador`)
@@ -136,6 +143,19 @@ await runFamiliaComponentBrowser(
       await page.waitForTimeout(500)
       await page.screenshot({ path: join(artifacts, `meu-computador-programa-${largura}.png`) })
     }
+    // Uma música nova usa o Laser do Realizador, com o eco completo inclusive no WAV.
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`${origin}/?ferramenta=sonora`)
+    await page.getByRole('button', { name: 'Nova música', exact: true }).first().click()
+    await page.getByRole('textbox', { name: 'Nome da música' }).fill('Efeitos')
+    await page.getByRole('button', { name: 'Criar', exact: true }).click()
+    await page.getByRole('tab', { name: 'Efeitos', exact: true }).click()
+    assert.equal(await page.getByRole('slider', { name: 'Eco', exact: true }).inputValue(), '15')
+    const [laser] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: 'Baixar efeito WAV' }).click(),
+    ])
+    assert.equal((await stat(await laser.path())).size, 44 + 55566 * 4)
     // Com o Estúdio, a conta guarda. Esta é a foto do cartão do Sonora em Criar.
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`${origin}/?ferramenta=sonora&musica=musica-0&conta=guarda`)

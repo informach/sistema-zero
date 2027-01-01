@@ -26,7 +26,9 @@ import {
 import { SeatRepository } from '../../infrastructure/persistence/drizzle/seat.repository'
 import {
   type MultiplayerDatabase,
+  type RoomTransaction,
   roomAuthorScope,
+  withCurrentRoomScope,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
 import { CLOCK_SKEW_LIMIT_MS } from '../operations/clock-skew'
@@ -118,6 +120,14 @@ const blobColumns = (row: {
 })
 
 type Room = typeof rooms.$inferSelect
+type RoomWork<T> = (context: RoomTransaction, room: Room) => Promise<T>
+
+/**
+ * A sala que já abriu e segue aberta no banco: se não está no Colyseus de quem pede, ela está
+ * passando de processo (posse perdida, eleição, retomada) ou já está em outro. Fechada,
+ * `draining` (a varredura não a retoma) ou só reservada, não.
+ */
+const PASSING_TO_ANOTHER_PROCESS = new Set<Room['status']>(['lobby', 'running', 'recovering'])
 
 export interface OpenedRoom {
   readonly teamPreview?: true
@@ -162,8 +172,36 @@ export class RoomRuntimeStore implements JournalStore {
       db: MultiplayerDatabase
       clock: () => Date
       processId: string
+      stagingRenewal?: boolean
     },
   ) {}
+
+  // O commit local pode estar à espera do WAL ainda com a trava do autor.
+  // Em staging, o próximo lote/ponteiro da mesma sala aguarda fora do pool.
+  // A renovação entra de imediato (tem prazo próprio). Nenhuma chamada ao R2,
+  // captura do kernel ou solicitação da tela entra nesta espera.
+  readonly #writing = new Map<string, Promise<void>>()
+
+  private writeRoom<T>(roomId: string, work: RoomWork<T>, renewal?: 'staging-renewal'): Promise<T> {
+    if (!this.deps.stagingRenewal) return this.inRoom(roomId, work)
+    const key = roomId.toLowerCase()
+    const previous = this.#writing.get(key)
+    const run = () => this.inRoom(roomId, work, renewal)
+    const result = previous && !renewal ? previous.then(run) : run()
+    // Só a barreira absorve a falha. O chamador recebe o resultado da própria
+    // transação e a próxima confere posse, geração e posição no banco de novo.
+    const finished = result.then(
+      () => undefined,
+      () => undefined,
+    )
+    const barrier =
+      previous && renewal ? Promise.all([previous, finished]).then(() => undefined) : finished
+    this.#writing.set(key, barrier)
+    void barrier.then(() => {
+      if (this.#writing.get(key) === barrier) this.#writing.delete(key)
+    })
+    return result
+  }
 
   private async scope(roomId: string) {
     const [room] = await this.deps.db
@@ -177,24 +215,20 @@ export class RoomRuntimeStore implements JournalStore {
     return room ?? null
   }
 
+  /**
+   * A sala travada no escopo de agora: a vez de anfitrião que passa no meio (`transferHost`) não faz
+   * a sala parecer sumida para a escrita do processo dono (`withCurrentRoomScope`). A troca que
+   * continua a cada tentativa é passageira: `SERVICE_UNAVAILABLE`, que a posse trata como falha de
+   * renovação (não como posse perdida).
+   */
   private async inRoom<T>(
     roomId: string,
-    work: (
-      context: Parameters<Parameters<typeof withRoomTransaction>[2]>[0],
-      room: Room,
-    ) => Promise<T>,
+    work: RoomWork<T>,
+    renewal?: 'staging-renewal',
   ): Promise<T> {
-    const known = await this.scope(roomId)
-    if (!known) return refuse('INVITE_INVALID')
-    return withRoomTransaction(
-      this.deps.db,
-      roomAuthorScope(known, [known.hostProfileId]),
-      async (context) => {
-        const room = await context.lockRoom(roomId)
-        if (!room) return refuse('INVITE_INVALID')
-        return work(context, room)
-      },
-    )
+    const result = await withCurrentRoomScope(this.deps.db, roomId, work, renewal)
+    if (result.kind === 'locked') return result.value
+    return refuse(result.kind === 'moving' ? 'SERVICE_UNAVAILABLE' : 'INVITE_INVALID')
   }
 
   /** De quem é a reserva ainda válida desta sala e geração (leitura, sem consumir). */
@@ -224,9 +258,15 @@ export class RoomRuntimeStore implements JournalStore {
   open(roomId: string): Promise<OpenedRoom> {
     return this.inRoom(roomId, async (context, room) => {
       const now = this.deps.clock()
+      // Só a reserva nova abre. Sala que já abriu e não está no Colyseus deste processo (cercada
+      // pela posse que não renovou, ou já de outro processo) volta só pela retomada, com geração
+      // nova: nunca revive na mesma geração. Até a eleição, a recusa é passageira, e a admissão
+      // seguinte descobre a geração nova (ou que a sala acabou). Na staging de 31/12/2026, o
+      // processo vivo que tinha perdido a posse respondia `STALE_GENERATION` à volta de quem
+      // jogava, a tela encerrava a sessão e a sala retomada fechava vazia
+      // (`docs/qa/multiplayer/SALA-REDEPLOY-20261231.md`).
+      if (PASSING_TO_ANOTHER_PROCESS.has(room.status)) return refuse('SERVICE_UNAVAILABLE')
       if (room.processId !== this.deps.processId) return refuse('STALE_GENERATION')
-      // Só a reserva nova abre. Sala que já abriu (e foi cercada ou caiu) volta só pela
-      // recuperação, com geração nova: nunca revive na mesma geração.
       if (room.status !== 'reserved' || room.leaseUntil <= now) return refuse('STALE_GENERATION')
       const opened = await new RoomRepository(context).transition({
         roomId: room.id,
@@ -261,19 +301,24 @@ export class RoomRuntimeStore implements JournalStore {
 
   /** Renova a posse. `false`: a sala não é mais deste processo nesta geração. */
   renew(roomId: string, generation: number): Promise<boolean> {
-    return this.inRoom(roomId, async (context, room) => {
-      const now = this.deps.clock()
-      if (room.generation !== generation || room.processId !== this.deps.processId) return false
-      const renewed = await new RoomRepository(context).renewLease({
-        roomId: room.id,
-        generation,
-        processId: this.deps.processId,
-        now,
-        leaseUntil: new Date(now.getTime() + MULTIPLAYER_LIMITS_V1.processLeaseMs),
-      })
-      return renewed !== null
-    }).catch((error) => {
-      if (error instanceof RoomRefusal) return false
+    return this.writeRoom(
+      roomId,
+      async (context, room) => {
+        const now = this.deps.clock()
+        if (room.generation !== generation || room.processId !== this.deps.processId) return false
+        const renewed = await new RoomRepository(context).renewLease({
+          roomId: room.id,
+          generation,
+          processId: this.deps.processId,
+          now,
+          leaseUntil: new Date(now.getTime() + MULTIPLAYER_LIMITS_V1.processLeaseMs),
+        })
+        return renewed !== null
+      },
+      'staging-renewal',
+    ).catch((error) => {
+      // A vez de anfitrião passando a cada tentativa não diz nada da posse: falha passageira.
+      if (error instanceof RoomRefusal && error.code !== 'SERVICE_UNAVAILABLE') return false
       throw error
     })
   }
@@ -451,7 +496,7 @@ export class RoomRuntimeStore implements JournalStore {
     blob: JournalBlobRow
     commands: JournalCommandRow[]
   }): Promise<void> {
-    return this.inRoom(input.roomId, async (context, room) => {
+    return this.writeRoom(input.roomId, async (context, room) => {
       const now = this.deps.clock()
       if (!this.#owned(room, input.generation, now)) return refuse('STALE_GENERATION')
       if (input.firstSeq <= room.durableTick) throw new RecoveryRefusal('journal-repeated')
@@ -508,7 +553,7 @@ export class RoomRuntimeStore implements JournalStore {
     seq: number
     blob: SealedBlobRow
   }): Promise<void> {
-    return this.inRoom(input.roomId, async (context, room) => {
+    return this.writeRoom(input.roomId, async (context, room) => {
       const now = this.deps.clock()
       if (!this.#owned(room, input.generation, now)) return refuse('STALE_GENERATION')
       const [latest] = await context.db

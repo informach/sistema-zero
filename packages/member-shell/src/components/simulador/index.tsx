@@ -130,6 +130,13 @@ function Mesa({
   livre,
 }: Props & { livre?: { perfil: string; aviso: string; paineis: Paineis } & AltoDoLivre }) {
   const faixa = c.band
+  // A mesa mantém os recursos visuais ao fechar e reabrir um programa na mesma
+  // tentativa. A troca de rodada ou o reinício descarta essa memória.
+  const sessao = useMemo(() => ({ id: c.id, documentos: new Map() }), [c.id])
+  const temAcoes = play.steps.length > 0
+  useEffect(() => {
+    if (!temAcoes) sessao.documentos.clear()
+  }, [temAcoes, sessao])
   const programas = useMemo(() => c.apps.map((app) => programaDe(faixa, app)), [c.apps, faixa])
   // A prática fica sempre no menu. Os ícones da mesa e a abertura automática seguem a missão.
   const naAula = useContext(DentroDoBloco) !== null
@@ -417,6 +424,7 @@ function Mesa({
                       '')
                     : '')
                 }
+                memoriaDaMissao={sessao.documentos}
                 historico={play.steps}
                 c={exemplo || c}
                 perfilLivre={livre?.perfil}
@@ -437,7 +445,7 @@ function Mesa({
                 janela={{
                   emUso: app === emUso,
                   escondida: !aVista.includes(app),
-                  cheia: cheia === app,
+                  cheia: cheia === app && (faixa !== 'realizador' || app === emUso),
                   solta: !emPratica && soltas && !comCalculadora,
                   lado:
                     soltas && !comCalculadora && lados.length > 1 && lados[1] === app

@@ -1,16 +1,30 @@
 'use client'
 
 import { watchCreationGallery } from '@sistemazero/ui/kids/galeria/caixa'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { CopyNotice } from '../creator/copy-notice'
+import { EmbeddedAppLoadingBody } from '../creator/embedded-app-loading'
 import { ContaSonora, chaveDaConta } from './conta'
 import { faixaDaMusica, lerGaleria, trocarMusica } from './galeria'
 import { useMarcasDasMusicas } from './marcas'
-import { Mesa } from './mesa'
 import { criar } from './motor.js'
 import { useControleDeTempo, useSom, VOLUME } from './tempo'
 
+// As aulas usam a Mesa diretamente. Na galeria livre só precisamos dela ao abrir uma música.
+const Mesa = lazy(() => import('./mesa').then(({ Mesa }) => ({ default: Mesa })))
+
+const SEM_MUSICAS = { lista: [], versoes: {} }
 function inicial(conta, b) {
+  if (typeof window === 'undefined') return SEM_MUSICAS
   try {
     return lerGaleria(chaveDaConta(conta, b), b) ?? { lista: [], versoes: {} }
   } catch {
@@ -37,7 +51,16 @@ function naFaixa(musica, faixa) {
  * O Sonora livre por dentro: guarda as músicas (neste aparelho e na conta), mostra a galeria e abre
  * uma de cada vez na mesa. `Galeria` vem de fora para a aula não carregar "Minhas músicas".
  */
-export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Galeria }) {
+export function Editor({
+  faixa,
+  conta,
+  musica,
+  ajuda,
+  semVoltar,
+  aoAbrirMesa,
+  Galeria,
+  inicializando = false,
+}) {
   const som = useSom()
   const { audio, volume, ajustar } = som
   const [db, guardar] = useState(() => naFrente(inicial(conta, faixa), musica))
@@ -50,6 +73,7 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
   const atual = useRef(p)
   const [naMesa, irParaMesa] = useState(() => Boolean(musica) && p.id === musica)
   /** Cada visita à mesa começa do zero: a pista, a parte e o Desfazer. */
+  const [efeito, selecionarEfeito] = useState(null)
   const [visita, setVisita] = useState(0)
 
   const [local, setLocal] = useState('guardado')
@@ -58,7 +82,7 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
   const [pronta, setPronta] = useState(false)
   const [falhou, setFalhou] = useState(false)
   const [conflito, informarCopia] = useState(null)
-  const [sumiu, setSumiu] = useState(false)
+  const [ausente, setAusente] = useState(null)
   const sincronizador = useRef(null)
   const editando = useRef(false)
   const falhaLocal = useRef(false)
@@ -112,7 +136,9 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
         if (sincronizador.current !== sync) return
         setPronta(true)
         setFalhou(!ok)
-        if (ok && pedida.current) setSumiu(true)
+        // A primeira lista pode chegar antes do envio de outro aparelho. Só a
+        // primeira leitura abre a mesa. Depois disso, quem decide é a criança.
+        if (ok && pedida.current) setAusente(pedida.current)
         pedida.current = undefined
       })
     }
@@ -182,7 +208,9 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
     renomear: (id, nome) => sincronizador.current.renomearPelaFamilia(id, nome),
   })
 
-  function entrar(base, nova = null) {
+  function entrar(base, nova = null, uid = null) {
+    setAusente(null)
+    selecionarEfeito(uid)
     informarCopia(null)
     previa.parar()
     rascunhar(nova)
@@ -209,12 +237,13 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
     return (
       <Galeria
         faixa={faixa}
-        db={db}
+        db={inicializando ? SEM_MUSICAS : db}
         pronta={pronta}
+        aguardandoMusica={Boolean(pedida.current)}
         falhou={falhou}
-        situacao={db.bloqueada ? 'aqui' : estado}
+        situacao={!inicializando && db.bloqueada ? 'aqui' : estado}
         conflito={!!conflito}
-        sumiu={sumiu ? { aoEsquecer: () => setSumiu(false) } : null}
+        sumiu={ausente ? { id: ausente, aoEsquecer: () => setAusente(null) } : null}
         semVoltar={semVoltar}
         marcas={marcas}
         ouvida={ouvindo}
@@ -232,43 +261,55 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
   return (
     <>
       {conflito && <CopyNotice tool="sonora" name={conflito} close={() => informarCopia(null)} />}
-      <Mesa
-        {...som}
-        key={visita}
-        p={p}
-        atual={atual}
-        faixa={faixa}
-        bloqueado={false}
-        aoMudar={(obj) => {
-          atual.current = obj
-          rascunhar(null)
-          guardar((antes) => trocarMusica(antes, obj))
-        }}
-        livre={{
-          ajuda,
-          estado,
-          sair,
-          tentar,
-          ouvir,
-          ouvindo,
-          pararDeOuvir: () => previa.parar(),
-          versoes: db.versoes[p.id] ?? [],
-          nomesEmUso: db.lista.map((m) => m.nome),
-          guardarVersao: () => {
-            const base = trocarMusica(db, p)
-            const proxima = {
-              ...base,
-              versoes: {
-                ...base.versoes,
-                [p.id]: [{ data: Date.now(), p }, ...(base.versoes[p.id] ?? [])].slice(0, 12),
-              },
-            }
-            if (!gravar(proxima)) return false
-            guardar(proxima)
-            return true
-          },
-        }}
-      />
+      <Suspense
+        fallback={<EmbeddedAppLoadingBody label="Carregando o Sonora…" ferramenta="sonora" />}
+      >
+        <Mesa
+          key={`${visita}:${p.id}`}
+          {...som}
+          p={p}
+          atual={atual}
+          faixa={faixa}
+          bloqueado={false}
+          aoMudar={(obj) => {
+            atual.current = obj
+            rascunhar(null)
+            guardar((antes) => trocarMusica(antes, obj))
+          }}
+          livre={{
+            chave: chaveDaConta(conta, faixa),
+            familia: conta.audience === 'adult',
+            musicas: db.lista.map((m) => naFaixa(m, faixa)).filter((m) => m.band === faixa),
+            efeito,
+            abrirMusica: (obj, uid) => {
+              if (falhaLocal.current && !tentar()) return
+              entrar(trocarMusica(db, obj), null, uid)
+            },
+            ajuda,
+            estado,
+            sair,
+            tentar,
+            ouvir,
+            ouvindo,
+            pararDeOuvir: () => previa.parar(),
+            versoes: db.versoes[p.id] ?? [],
+            nomesEmUso: db.lista.map((m) => m.nome),
+            guardarVersao: () => {
+              const base = trocarMusica(db, p)
+              const proxima = {
+                ...base,
+                versoes: {
+                  ...base.versoes,
+                  [p.id]: [{ data: Date.now(), p }, ...(base.versoes[p.id] ?? [])].slice(0, 12),
+                },
+              }
+              if (!gravar(proxima)) return false
+              guardar(proxima)
+              return true
+            },
+          }}
+        />
+      </Suspense>
     </>
   )
 }

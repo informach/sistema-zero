@@ -147,3 +147,15 @@ export function fileirasDa(faixa: AgeBand, frase: string): TeclaDaRodada[][] {
 }
 /** Do Arquiteto em diante, um pontinho com a cor do dedo; antes, uma faixa embaixo da letra. */
 export const teclaSobria = (faixa: AgeBand) => desde(faixa, 'arquiteto')
+
+/** Um texto livre pode conter emoji, sinais ou letras que o ABNT2 da tela não escreve. */
+export function cabeNoTeclado(frase: string) {
+  return [...frase].every((c) => {
+    const { tecla, shift } = alvoDe(c)
+    if (!lugarDaTecla(tecla)) return false
+    const primeira = virtualKey(tecla, shift, false)
+    if (!marks[primeira]) return primeira === c
+    const base = alvoDe(c, primeira)
+    return (virtualKey(base.tecla, base.shift, false) + marks[primeira]).normalize('NFC') === c
+  })
+}

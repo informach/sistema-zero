@@ -24,6 +24,7 @@ import {
 } from 'lucide-react'
 import { memo, useEffect, useRef, useState } from 'react'
 import { Espaco } from './arte'
+import { EscolherSom } from './escolha'
 import {
   canais,
   duracao,
@@ -65,6 +66,7 @@ const dito = (canal, n) =>
 
 /** As notas ou os sons na altura e o tempo na largura. Cada casa tem o tamanho do dedo. */
 export function Grade({
+  demo,
   p,
   canal,
   parte,
@@ -81,6 +83,7 @@ export function Grade({
   const ehNota = canal === 0 || canal === 3
   const sons = sonsDoCanal(canal)
   const valores = p.partes[parte][tipos[canal]]
+  const [pedido, pedir] = useState(null)
   const gesto = useRef(null)
   const mouse = useRef(false)
   const hoje = play.pos >= 0 && Math.floor(play.pos / 16) === parte ? play.pos % 16 : -1
@@ -100,6 +103,27 @@ export function Grade({
     if (ehNota && anterior !== undefined) {
       if (!arrasta) escolher(anterior)
       return
+    }
+    if (canal === 2 && colocar && !arrasta && anterior === undefined) {
+      const mesmos = valores.filter((v) => v >> 3 === t)
+      if (mesmos.length) {
+        gesto.current = null
+        play.parar()
+        ouvir(canal, n)
+        pedir({
+          onde: `no passo ${t + 1}`,
+          novo: sons[n],
+          antes: mesmos.map((v) => ({ id: v, nome: sons[v % 8] })),
+          aplicar: (antigo) => {
+            selecionar(n)
+            editar((q) => {
+              const a = q.partes[parte]
+              a.fx = [...a.fx.filter((v) => v !== antigo), x]
+            })
+          },
+        })
+        return
+      }
     }
     if (canal === 2) selecionar(n)
     if (!arrasta) escolher(ehNota ? x : null)
@@ -178,12 +202,14 @@ export function Grade({
       data-canal={tipos[canal]}
       style={{ '--son-passos': vezes, '--son-linhas': sons.length }}
     >
+      <EscolherSom pedido={pedido} fechar={() => pedir(null)} />
       <span className="son-grade__titulo">{ehNota ? 'Notas' : 'Sons'}</span>
       {passos.map((t) => (
         <button
           type="button"
           key={t}
           className="son-passo"
+          data-demo={demo === t || undefined}
           data-agora={t === hoje || undefined}
           aria-label={`Tocar a partir do passo ${t + 1}`}
           onClick={() => play.comecar(parte * 16 + t)}
@@ -204,7 +230,8 @@ export function Grade({
             <button
               type="button"
               className="son-nome"
-              data-soando={valores.includes(hoje * 8 + n) || undefined}
+              data-soando={inicio.has(hoje * 8 + n) || undefined}
+              data-escolhida={(casa !== undefined && casa % 8 === n) || undefined}
               aria-pressed={canal === 2 ? fx === n : undefined}
               onClick={() => {
                 if (canal === 2) selecionar(n)
@@ -235,7 +262,10 @@ export function Grade({
                   onPointerMove={(e) => redimensionar(e, false)}
                   onPointerUp={(e) => redimensionar(e, true)}
                   onPointerCancel={() => arrastar(null)}
+                  data-demo={demo === t || undefined}
                   data-agora={t === hoje || undefined}
+                  data-tocando={(ativa && inicio.get(hoje * 8 + n) === dono) || undefined}
+                  data-linha={(casa !== undefined && casa % 8 === n) || undefined}
                   data-par={Math.floor(t / 4) % 2 ? '' : undefined}
                   onClick={(e) => {
                     if (!e.detail || !mouse.current) marca(n, t, !ativa)
@@ -286,6 +316,7 @@ export function Brinquedo({
   adicionar,
   b,
   visitar,
+  flash,
   alvo,
   escolha,
   pagina,
@@ -311,6 +342,7 @@ export function Brinquedo({
                 type="button"
                 key={paleta[i]}
                 className="son-barra"
+                data-flash={flash === i || undefined}
                 data-soando={b[tipos[canal]].includes(play.pos * 8 + i) || undefined}
                 style={{ '--cor': comLetra(paleta[i]), '--son-lugar': i }}
                 onClick={() => adicionar(canal, i)}
@@ -318,6 +350,11 @@ export function Brinquedo({
               >
                 <Icone aria-hidden="true" strokeWidth={2.8} />
                 {comSeta(canal, i)}
+                {canal !== 0 && (
+                  <i className="maisPalco">
+                    <Plus size={15} strokeWidth={3} />
+                  </i>
+                )}
               </button>
             )
           })}
@@ -334,7 +371,7 @@ export function Brinquedo({
             ]}
             rotulo="Ouvir como editar"
           />
-          <span className="kz-apoio kz-solto">
+          <span className="kz-apoio kz-solto destino" aria-live="polite">
             {alvo === undefined
               ? 'Escolha uma casa'
               : (escolha !== null && b[tipos[canal]].some((x) => x >> 3 === alvo)

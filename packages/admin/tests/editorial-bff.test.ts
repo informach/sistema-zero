@@ -46,3 +46,16 @@ describe('Publicação no BFF', () => {
     expect(calls).toEqual([])
   })
 })
+
+test('ideias do Família passam pelo contrato e não aceitam imagens de fora do acervo', async () => {
+  const { readIdeas, writeIdea } = await import('../src/server/editorial')
+  expect(
+    (await writeIdea({ id: null, versao: 0, ideia: { imagem: 'https://example.com' } })).status,
+  ).toBe(400)
+  expect(calls).toHaveLength(0)
+  reply = { status: 200, body: [] }
+  expect((await readIdeas()).status).toBe(200)
+  expect(calls).toEqual(['/members/admin/creation-ideas'])
+  reply = { status: 200, body: [{ id: 'desconhecido' }] }
+  expect((await readIdeas()).status).toBe(502)
+})

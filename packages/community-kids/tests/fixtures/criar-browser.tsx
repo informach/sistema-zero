@@ -166,26 +166,29 @@ const PROXIMA: Partial<Record<AgeBand, { faixa: AgeBand; titulo: string; frase: 
     frase: 'O Estúdio Pro, com código, e o Molda profissional.',
   },
 }
+const originalFetch = window.fetch.bind(window)
 window.fetch = Object.assign(
-  async (pedido: RequestInfo | URL) =>
-    String(pedido).includes('/api/live/workspaces')
-      ? Response.json({
-          workspaces: [
-            {
-              id: 'a',
-              title: 'Chuva de estrelas',
-              updatedAt: CRIACOES[2]?.updatedAt,
-              canEdit: true,
-            },
-            {
-              id: 'b',
-              title: 'Voo do passarinho',
-              updatedAt: '2026-12-02T12:00:00Z',
-              canEdit: false,
-            },
-          ],
-        })
-      : new Response('{}', { status: 404 }),
+  async (pedido: RequestInfo | URL, init?: RequestInit) =>
+    String(pedido).includes('/api/ajuda-acesso')
+      ? originalFetch(pedido, init)
+      : String(pedido).includes('/api/live/workspaces')
+        ? Response.json({
+            workspaces: [
+              {
+                id: 'a',
+                title: 'Chuva de estrelas',
+                updatedAt: CRIACOES[2]?.updatedAt,
+                canEdit: true,
+              },
+              {
+                id: 'b',
+                title: 'Voo do passarinho',
+                updatedAt: '2026-12-02T12:00:00Z',
+                canEdit: false,
+              },
+            ],
+          })
+        : new Response('{}', { status: 404 }),
   { preconnect() {} },
 ) as typeof fetch
 
@@ -225,7 +228,7 @@ const TELAS: Record<string, () => ReactNode> = {
         ) : undefined
       }
     >
-      {lugar > 1 ? <CriacoesDasOficinas comunidade="/oferta" /> : null}
+      {lugar > 1 ? <CriacoesDasOficinas /> : null}
     </Criar>
   ),
   todas: () => (
