@@ -91,8 +91,23 @@ await runFamiliaComponentBrowser(
         )
         .waitFor({ timeout: 12000 })
       await page.evaluate(() => document.fonts.ready)
+      await paint()
     }
 
+    // WebKit termina a entrega de mudanças da barra no quadro seguinte ao redimensionamento.
+    // Espere o desenho terminar antes de redimensionar de novo ou abrir outra tela.
+    const paint = () =>
+      page.evaluate(
+        () =>
+          new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))),
+          ),
+      )
+    const viewport = async (size) => {
+      await paint()
+      await page.setViewportSize(size)
+      await paint()
+    }
     const capture = async (label, width) => {
       await page.evaluate(async () => {
         await Promise.all([...document.images].map((img) => img.decode().catch(() => null)))
@@ -101,13 +116,13 @@ await runFamiliaComponentBrowser(
       const errors = await page.evaluate(medirLargura)
       if (errors.length) defects.push({ photo: label + '-' + width, issues: errors })
       const height = await page.evaluate(() => document.documentElement.scrollHeight)
-      await page.setViewportSize({ width, height: Math.max(650, height) })
+      await viewport({ width, height: Math.max(650, height) })
       await page.screenshot({ path: join(artifacts, label + '-' + width + '.png'), fullPage: true })
-      await page.setViewportSize({ width, height: width === 360 ? 640 : width < 600 ? 800 : 1000 })
+      await viewport({ width, height: width === 360 ? 640 : width < 600 ? 800 : 1000 })
     }
     for (const width of sizes) {
       const height = width === 360 ? 640 : width < 600 ? 800 : 1000
-      await page.setViewportSize({ width, height })
+      await viewport({ width, height })
       for (const screen of [
         'dias',
         'semana',
@@ -211,9 +226,9 @@ await runFamiliaComponentBrowser(
         // A barra fixa precisa aparecer no rodapé da captura inteira. A medida acima é sempre
         // feita na altura original do aparelho, inclusive a navegação.
         const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight)
-        await page.setViewportSize({ width, height: Math.max(height, pageHeight) })
+        await viewport({ width, height: Math.max(height, pageHeight) })
         await page.screenshot({ path: join(artifacts, photo + '.png'), fullPage: true })
-        await page.setViewportSize({ width, height })
+        await viewport({ width, height })
         if (screen === 'corrido') {
           await page.getByRole('button', { name: /Como fazer/ }).click()
           await page.getByText('Treino de hoje').first().waitFor()
@@ -224,12 +239,9 @@ await runFamiliaComponentBrowser(
     }
 
     for (const width of sizes) {
-      await page.setViewportSize({ width, height: width === 360 ? 640 : width < 600 ? 800 : 1000 })
+      await viewport({ width, height: width === 360 ? 640 : width < 600 ? 800 : 1000 })
       await page.goto(origin + '/cursos/curso-teste/ferramentas/plano-telas-aliadas?fechado')
-      await page
-        .locator('h1')
-        .filter({ hasText: /Plano Telas/ })
-        .waitFor({ timeout: 7000 })
+      await page.locator('.plan, h1').filter({ hasText: /ainda/ }).waitFor({ timeout: 7000 })
       await capture('fechado', width)
       state.children[0] = { ...demo, answers: {} }
       await page.goto(origin + '/cursos/curso-teste/ferramentas/plano-telas-aliadas')
@@ -324,7 +336,7 @@ await runFamiliaComponentBrowser(
       await page.locator('.pl-reminder [role=switch]').click()
       await page.locator('.pl-reminder [aria-checked=false]').waitFor({ timeout: 7000 })
     }
-    await page.setViewportSize({ width: 360, height: 640 })
+    await viewport({ width: 360, height: 640 })
     await open('dias')
     await page.getByRole('button', { name: /Montar a semana/ }).click()
     await page.locator('[data-screen=semana]').waitFor()
@@ -334,7 +346,7 @@ await runFamiliaComponentBrowser(
       [640, 360, 100],
       [360, 640, 200],
     ]) {
-      await page.setViewportSize({ width, height })
+      await viewport({ width, height })
       for (const screen of ['dias', 'semana', 'corrido', 'parar', 'resumo']) {
         await open(screen)
         await page.evaluate((percent) => {

@@ -72,17 +72,9 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
 ## O que o sistema ainda não tem
 
 - Guardar as respostas do começo e do fim, com botão para apagar, e o resumo somado para a equipe.
-- O filho com nome e menino ou menina (o Kids também não guarda essa informação), mais de um filho no mapa e o mapa chegando em todas as
-  atividades. Hoje só o plano e o banco de ideias recebem.
-- Mostrar, na ferramenta, o que a tela permite em cada ideia. O texto das 425 já está pronto em `interesses.txt`, com a versão “ela” em
-  `ideias.ts`.
 - “Criar um jogo” fora do Estúdio. Dos 18 jogos, seis já rodam no motor do Jogo de Treino, dois pedem um ajuste pequeno e dez pedem cinco peças novas (quadro
   “O que já roda e o que falta”). Cada um dos 85 assuntos precisa do seu conjunto: personagem, oito objetos, cenário, destino, obstáculo e três histórias. As artes nascem no Pinta.
-- A frase da semana, o “Como foi?” e o lembrete por e-mail.
-- A liberação da ferramenta pela conclusão da aula: o campo no admin, o cartão fechado, o “Você liberou uma ferramenta” na comemoração e a trava no servidor.
-- O campo das ferramentas no curso, com a aba do admin. Hoje a prática do curso de finanças é fixa no código, pelo endereço do curso.
-- A lista única de informações, o campo “O que esta atividade recolhe” (no admin e no arquivo da aula), o verificador e a ferramenta que pergunta o que falta. Hoje as respostas ficam guardadas por
-  pessoa e por curso, só que o plano reconhece o mapa deste curso pelo endereço e por uma marca no HTML (`packages/members/src/domain/learning/family-interest-map.ts`).
+- Usar o plano também em cursos de teste com as habilidades e os três tipos de dia recolhidos nas aulas. A primeira escolha na ferramenta preenche o que estiver em branco na ficha.
 - O tipo “Atividade pronta da plataforma”, para “Antes de começar” e “Antes de ir”.
 - Para vender o curso próprio a quem não assina: o Estúdio aberto na conta do adulto que comprou e o bloco do Estúdio aceito em curso para adulto
   (`packages/core/src/course/learner.ts` recusa hoje).

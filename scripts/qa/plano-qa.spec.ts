@@ -18,9 +18,12 @@ try {
         : '/members/catalog?audience=kids&learner=parents'
     const { status, dados } = await borda(accounts, 'GET', path, undefined, token)
     const rows = [dados?.items, dados?.courses, dados?.data, dados].find(Array.isArray) ?? []
+    for (const value of rows) {
+      value.slug = value.courseSlug ?? value.slug
+    }
     const candidates = rows.filter(
       (row) =>
-        /^(?:qa-|teste-|sandbox-)[a-z\d-]+$/.test(row.slug) &&
+        /^(?:qa-|teste-|sandbox-|e2e-|staging-)[a-z\d-]+$/.test(row.slug) &&
         (row.learner === 'parents' || row.audience === 'adult' || role === 'familia'),
     )
     console.log(
@@ -28,7 +31,13 @@ try {
       role,
       status,
       rows.length,
-      candidates.map((row) => [row.slug, row.status, row.learner, row.hasAccess]),
+      candidates.map((row) => [
+        row.slug,
+        row.status,
+        row.learner,
+        row.hasAccess,
+        row.courseTools?.enabled,
+      ]),
       rows.filter((row) => !row.slug).length,
       'sem slug',
       rows.filter((row) => row.learner === 'parents').length,
@@ -36,7 +45,10 @@ try {
     )
     if (role !== 'familia') continue
     const course = candidates.find((row) => row.hasAccess)
-    if (!course) continue
+    if (!course) {
+      console.log('Sem curso de teste publicado e com acesso para esta conta.')
+      continue
+    }
     await page.context().addCookies([
       {
         name: '__Host-sz_member_access',
