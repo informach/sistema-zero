@@ -1,12 +1,13 @@
 import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { chromium } from 'playwright-core'
+import { createRequire } from 'node:module'
+const { chromium } = createRequire(process.env.PLAYWRIGHT_LOCAL + '/package.json')('playwright-core')
 
 const origin = 'https://community-staging-66f2.up.railway.app'
 const course = '/cursos/transformando-o-vilao-em-aliado'
 const tool = course + '/ferramentas/criar-um-jogo'
 const accounts = JSON.parse(readFileSync(process.env.ACEITE_CONTAS, 'utf8'))
-const browser = await chromium.launch({ headless: true })
+const browser = await chromium.launch({ headless: true, executablePath: process.env.QA_CHROMIUM_PATH || undefined })
 const adminOrigin = 'https://admin-staging-f8fe.up.railway.app'
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -138,6 +139,21 @@ try {
       console.log(profile, 'API da ferramenta', state.status, state.code)
       canAdd = profile === 'admin' && state.status === 200 && !state.children.length
       try {
+      if (canAdd) {
+        const response = await page.evaluate(async ({ path, first }) => {
+          const r = await fetch(path, {
+            method: 'PUT', redirect: 'error',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ action: 'add', data: { nome: { first, pronoun: 'ele' }, idade: 8 } }),
+          })
+          return r.status
+        }, { path: toolsEndpoint, first: fixture })
+        if (response !== 200) throw new Error('Ficha fictícia recusada: HTTP ' + response)
+        fixtureId = (await toolsState()).children.find((c) => c.first === fixture)?.id
+        if (!uuid.test(fixtureId ?? '')) throw new Error('Ficha fictícia não encontrada.')
+        canAdd = false
+        console.log(profile, 'ficha temporária criada pela API oficial')
+      }
       const details = await page.goto(origin + course, { waitUntil: 'domcontentloaded' })
       console.log(profile, 'curso', details?.status() ?? 'sem resposta',
           'atalho', await page.locator('a[href$="/ferramentas/criar-um-jogo"]').count())
@@ -153,6 +169,7 @@ try {
         const heading = page.getByRole('heading', { name: 'Criar um jogo', exact: true })
         const locked = page.getByRole('heading', { name: /ainda não abriu/i })
         const missing = page.getByText(/não encontramos esta página|página não encontrada/i).first()
+        await heading.or(locked).or(missing).first().waitFor({ timeout: 12000 })
         if (await locked.isVisible()) {
           console.log(profile, 'bloqueio por conclusão de aula confirmado')
           break
@@ -165,29 +182,13 @@ try {
           console.log(profile, 'o curso está acessível, mas o serviço retornou ausência da ferramenta')
           break
         }
-        await heading.waitFor({ timeout: 12000 })
         if (!(await heading.count()) || !(await page.locator('.gj-main').count())) {
           console.log(profile, 'regra de acesso apresentou a tela fechada')
           break
         }
-        const name = page.getByLabel('Primeiro nome', { exact: false }).first()
         const topic = page.getByRole('button', { name: 'Outro assunto' }).first()
-        await name.or(topic).first().waitFor({ timeout: 12000 })
-        if (await name.isVisible()) {
-          if (!canAdd) throw new Error('O teste não pode incluir uma ficha neste estado.')
-          const added = page.waitForResponse((r) =>
-            r.url() === origin + toolsEndpoint && r.request().method() === 'PUT')
-          await name.fill(fixture)
-          await page.getByRole('button', { name: 'Menino', exact: true }).click()
-          await page.locator('form').filter({ has: name }).locator('button[type=submit]').click()
-          const response = await added
-          if (!response.ok()) throw new Error('Ficha fictícia recusada: HTTP ' + response.status())
-          fixtureId = (await toolsState()).children.find((c) => c.first === fixture)?.id
-          if (!uuid.test(fixtureId ?? '')) throw new Error('Ficha fictícia não encontrada.')
-          canAdd = false
-          console.log(profile, 'ficha temporária criada pela interface')
-        }
-        await topic.waitFor({ timeout: 12000 })
+        await topic.waitFor({ timeout: 10000 })
+        console.log(profile, width, 'escolha do assunto disponível')
         await topic.click()
         const search = page.getByRole('searchbox', { name: 'Buscar assunto' })
         await search.fill('tubarões')
@@ -231,7 +232,8 @@ try {
         }
       }
     } catch (error) {
-      console.log(profile, 'aceite incompleto', error.name === 'TimeoutError' ? 'tempo excedido' : 'fluxo não confirmado')
+      console.log(profile, 'aceite incompleto', error.name === 'TimeoutError' ? 'tempo excedido' :
+        /^Ficha fictícia recusada: HTTP [0-9]+$/.test(error.message) ? error.message : 'fluxo não confirmado')
     } finally {
       await context.close()
     }
