@@ -244,128 +244,142 @@ async function verificar(p: Page, site: string, faixa: Faixa) {
   const esperadas = faisca ? ['1', 'e'] : alvos
   const btn = (nome: string) => p.getByRole('button', { name: nome, exact: true })
   const aba = (nome: string) => p.getByRole('tab', { name: nome, exact: true }).click()
-  const raiz = p.locator('.kz-dig:visible')
+  let raiz = p.locator('.kz-dig:visible')
   const frase = () => raiz.locator('.kz-dig-frase').getAttribute('aria-label')
-  const lista = p.locator('.kz-dig-teclas kbd')
+  let lista = p.locator('.kz-dig-teclas kbd')
   const salvo = () =>
     expect(p.getByText('Histórico guardado na conta.', { exact: true })).toBeVisible({
       timeout: 25000,
     })
-  const cdp = await p.context().newCDPSession(p)
-  async function dia(fuso: string) {
-    await cdp.send('Emulation.setTimezoneOverride', { timezoneId: fuso })
-    return p.evaluate(() => new Date().toLocaleDateString('sv-SE'))
-  }
-  async function evolucao() {
-    await aba('Evolução')
-    await salvo()
-  }
-  async function digitar(falhas: string[]) {
-    const texto = (await frase())!
-    const faltam = new Set(falhas)
-    let entrada = ''
-    for (const letra of texto) {
-      if (faltam.delete(letra)) entrada += 'xx'
-      entrada += letra
-    }
-    confere(!faltam.size, 'alvos da rodada')
-    await raiz.focus()
-    teclas(entrada)
-    await expect(raiz).toHaveAttribute('data-fim', 'true', { timeout: 6000 })
-  }
-  async function livre() {
-    await aba('Livre')
-    if ((await raiz.getAttribute('data-fim')) === 'true')
-      await btn(faisca ? 'Outra letra' : 'Recomeçar').click()
-    if (faisca) {
-      for (let i = 0; i < 5 && (await frase()) !== 'e'; i++) await btn('Outra letra').click()
-    } else if (faixas.indexOf(faixa) >= 3) {
-      await p.getByRole('textbox', { name: 'Seu texto para praticar' }).fill('vê çá')
-    }
-    await digitar(alvos)
-    await evolucao()
-  }
-  async function numero() {
-    await aba('Missões')
-    const card = p.locator('.kz-dig-missoes > li').filter({ hasText: 'Conte e toque' })
-    if (await card.getByRole('button', { name: 'Ver lições' }).isVisible())
-      await card.getByRole('button', { name: 'Ver lições' }).click()
-    await card.getByRole('button', { name: /^(Repetir l|L)ição 1$/i }).click()
-    await digitar(['1'])
-    await evolucao()
-  }
-  async function checarBlocos() {
-    const blocos = faisca
-      ? ['ee', '11']
-      : [(await lista.allTextContents()).map((t) => t.repeat(2)).join(' ')]
-    await btn('Revisar agora').click()
-    for (const [i, bloco] of blocos.entries()) {
-      expect(await frase()).toBe(bloco)
-      if (faisca) {
-        const numeros = await raiz.locator('button[data-tecla="1"]').count()
-        expect(numeros).toBe(i)
-      }
-      await digitar([])
-      await btn(i === blocos.length - 1 ? 'Terminar treino' : 'Próxima rodada').click()
-    }
-  }
-  const ontem = await dia('Pacific/Pago_Pago')
-  await abrirApp(p, faixa)
-  await evolucao()
-  const ja = await lista.allTextContents()
-  const completo = esperadas.every((t) => ja.includes(t))
-  if (!completo) {
-    if (faisca) await numero()
-    await livre()
-    await livre()
-    expect((await lista.allTextContents()).filter((t) => esperadas.includes(t))).toHaveLength(0)
-    registrar('mesmo dia', { sistema, faixa, ontem })
-    const hoje = await dia('Pacific/Kiritimati')
-    expect(hoje).not.toBe(ontem)
-    if (faisca) await numero()
-    await livre()
-    registrar('outro dia', { sistema, faixa, hoje, teclas: await lista.allTextContents() })
-  }
-  expect((await lista.allTextContents()).sort()).toEqual([...esperadas].sort())
-  await checarBlocos()
-  await salvo()
-  const cookies = (await p.context().storageState()).cookies
-  const novo = await p
+  const dia = () => p.evaluate(() => new Date().toLocaleDateString('sv-SE'))
+  const cookiesIniciais = (await p.context().storageState()).cookies
+  const segundo = await p
     .context()
     .browser()!
-    .newContext({ storageState: { cookies, origins: [] }, timezoneId: 'Pacific/Kiritimati' })
+    .newContext({
+      storageState: { cookies: cookiesIniciais, origins: [] },
+      timezoneId: 'Pacific/Kiritimati',
+    })
   try {
-    const q = await novo.newPage()
-    await q.goto(site + '/meu-computador')
-    await abrirApp(q, faixa)
-    await q.getByRole('tab', { name: 'Evolução' }).click()
-    await expect(q.getByText('Histórico guardado na conta.', { exact: true })).toBeVisible({
-      timeout: 25000,
-    })
-    const remotas = await q.locator('.kz-dig-teclas kbd').allTextContents()
-    expect([...remotas].sort()).toEqual([...esperadas].sort())
-    await q.getByRole('tab', { name: 'Treino' }).click()
-    await q.getByRole('button', { name: /^(Começar treino|Praticar mais)$/ }).click()
-    const blocos = faisca ? ['ee', '11'] : [remotas.map((t) => t.repeat(2)).join(' ')]
-    for (const bloco of blocos) {
-      const teclado = q.locator('.kz-dig:visible')
-      await expect(teclado.locator('.kz-dig-frase')).toHaveAttribute('aria-label', bloco)
-      await teclado.focus()
-      teclas(bloco)
-      await q.getByRole('button', { name: 'Próxima rodada' }).click()
+    async function evolucao() {
+      await aba('Evolução')
+      await salvo()
     }
-    const pratica = await q.locator('.kz-dig-frase:visible').getAttribute('aria-label')
-    confere(!!pratica && !blocos.includes(pratica), 'retomada da lição')
-    registrar('revisão confirmada', {
-      sistema,
-      faixa,
-      teclas: remotas,
-      manual: true,
-      novoNavegador: true,
-      aquecimento: blocos,
-      pratica: true,
-    })
+    async function digitar(falhas: string[]) {
+      const texto = (await frase())!
+      const faltam = new Set(falhas)
+      let entrada = ''
+      for (const letra of texto) {
+        if (faltam.delete(letra)) entrada += 'xx'
+        entrada += letra
+      }
+      confere(!faltam.size, 'alvos da rodada')
+      await raiz.focus()
+      teclas(entrada)
+      await expect(raiz).toHaveAttribute('data-fim', 'true', { timeout: 6000 })
+    }
+    async function livre() {
+      await aba('Livre')
+      if ((await raiz.getAttribute('data-fim')) === 'true')
+        await btn(faisca ? 'Outra letra' : 'Recomeçar').click()
+      if (faisca) {
+        for (let i = 0; i < 5 && (await frase()) !== 'e'; i++) await btn('Outra letra').click()
+      } else if (faixas.indexOf(faixa) >= 3) {
+        await p.getByRole('textbox', { name: 'Seu texto para praticar' }).fill('vê çá')
+      }
+      await digitar(alvos)
+      await evolucao()
+    }
+    async function numero() {
+      await aba('Missões')
+      const card = p.locator('.kz-dig-missoes > li').filter({ hasText: 'Conte e toque' })
+      if (await card.getByRole('button', { name: 'Ver lições' }).isVisible())
+        await card.getByRole('button', { name: 'Ver lições' }).click()
+      await card.getByRole('button', { name: /^(Repetir l|L)ição 1$/i }).click()
+      await digitar(['1'])
+      await evolucao()
+    }
+    async function checarBlocos() {
+      const blocos = faisca
+        ? ['ee', '11']
+        : [(await lista.allTextContents()).map((t) => t.repeat(2)).join(' ')]
+      await btn('Revisar agora').click()
+      for (const [i, bloco] of blocos.entries()) {
+        expect(await frase()).toBe(bloco)
+        if (faisca) {
+          const numeros = await raiz.locator('button[data-tecla="1"]').count()
+          expect(numeros).toBe(i)
+        }
+        await digitar([])
+        await btn(i === blocos.length - 1 ? 'Terminar treino' : 'Próxima rodada').click()
+      }
+    }
+    const ontem = await dia()
+    await abrirApp(p, faixa)
+    await evolucao()
+    const ja = await lista.allTextContents()
+    const completo = esperadas.every((t) => ja.includes(t))
+    if (!completo) {
+      if (faisca) await numero()
+      await livre()
+      await livre()
+      expect((await lista.allTextContents()).filter((t) => esperadas.includes(t))).toHaveLength(0)
+      registrar('mesmo dia', { sistema, faixa, ontem })
+      p = await segundo.newPage()
+      await p.goto(site + '/meu-computador')
+      await abrirApp(p, faixa)
+      raiz = p.locator('.kz-dig:visible')
+      lista = p.locator('.kz-dig-teclas kbd')
+      await evolucao()
+      const hoje = await dia()
+      expect(hoje).not.toBe(ontem)
+      if (faisca) await numero()
+      await livre()
+      registrar('outro dia', { sistema, faixa, hoje, teclas: await lista.allTextContents() })
+    }
+    expect((await lista.allTextContents()).sort()).toEqual([...esperadas].sort())
+    await checarBlocos()
+    await salvo()
+    const cookies = (await p.context().storageState()).cookies
+    const novo = await p
+      .context()
+      .browser()!
+      .newContext({ storageState: { cookies, origins: [] }, timezoneId: 'Pacific/Kiritimati' })
+    try {
+      const q = await novo.newPage()
+      await q.goto(site + '/meu-computador')
+      await abrirApp(q, faixa)
+      await q.getByRole('tab', { name: 'Evolução' }).click()
+      await expect(q.getByText('Histórico guardado na conta.', { exact: true })).toBeVisible({
+        timeout: 25000,
+      })
+      const remotas = await q.locator('.kz-dig-teclas kbd').allTextContents()
+      expect([...remotas].sort()).toEqual([...esperadas].sort())
+      await q.getByRole('tab', { name: 'Treino' }).click()
+      await q.getByRole('button', { name: /^(Começar treino|Praticar mais)$/ }).click()
+      const blocos = faisca ? ['ee', '11'] : [remotas.map((t) => t.repeat(2)).join(' ')]
+      for (const bloco of blocos) {
+        const teclado = q.locator('.kz-dig:visible')
+        await expect(teclado.locator('.kz-dig-frase')).toHaveAttribute('aria-label', bloco)
+        await teclado.focus()
+        teclas(bloco)
+        await q.getByRole('button', { name: 'Próxima rodada' }).click()
+      }
+      const pratica = await q.locator('.kz-dig-frase:visible').getAttribute('aria-label')
+      confere(!!pratica && !blocos.includes(pratica), 'retomada da lição')
+      registrar('revisão confirmada', {
+        sistema,
+        faixa,
+        teclas: remotas,
+        manual: true,
+        novoNavegador: true,
+        aquecimento: blocos,
+        pratica: true,
+      })
+    } finally {
+      await novo.close()
+    }
   } finally {
-    await novo.close()
+    await segundo.close()
   }
 }
