@@ -8,47 +8,20 @@ try {
   const accounts = lerContas()
   if (!/^https:\/\/api-gateway-staging-[\da-z]+\.up\.railway\.app$/.test(accounts.gateway))
     throw Error('Ambiente diferente da staging')
-  for (const role of ['familia', 'admin'] as const) {
+  for (const role of ['familia'] as const) {
     const account = accounts[role]
     if (!account.email.endsWith('@teste.invalid')) throw Error('Use somente a conta de teste.')
     const token = await entrarNaBorda(accounts, account, role)
-    const path =
-      role === 'admin'
-        ? '/members/admin/courses?q=qa&limit=100'
-        : '/members/catalog?audience=kids&learner=parents'
-    const { status, dados } = await borda(accounts, 'GET', path, undefined, token)
-    const rows = [dados?.items, dados?.courses, dados?.data, dados].find(Array.isArray) ?? []
-    for (const value of rows) {
-      value.slug = value.courseSlug ?? value.slug
-    }
-    const candidates = rows.filter(
-      (row) =>
-        /^(?:qa-|teste-|sandbox-|e2e-|staging-)[a-z\d-]+$/.test(row.slug) &&
-        (row.learner === 'parents' || row.audience === 'adult' || role === 'familia'),
+    const slug = 'transformando-o-vilao-em-aliado'
+    const { status, dados } = await borda(
+      accounts,
+      'GET',
+      '/members/courses/' + slug,
+      undefined,
+      token,
     )
-    console.log(
-      'Cursos de teste',
-      role,
-      status,
-      rows.length,
-      candidates.map((row) => [
-        row.slug,
-        row.status,
-        row.learner,
-        row.hasAccess,
-        row.courseTools?.enabled,
-      ]),
-      rows.filter((row) => !row.slug).length,
-      'sem slug',
-      rows.filter((row) => row.learner === 'parents').length,
-      'para pais',
-    )
-    if (role !== 'familia') continue
-    const course = candidates.find((row) => row.hasAccess)
-    if (!course) {
-      console.log('Sem curso de teste publicado e com acesso para esta conta.')
-      continue
-    }
+    const course = dados?.course ?? dados
+    console.log('Curso indicado, leitura da Família', status, course?.courseTools?.enabled ?? [])
     await page.context().addCookies([
       {
         name: '__Host-sz_member_access',
@@ -71,19 +44,59 @@ try {
       connectionType: 'cellular4g',
     })
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 })
-    for (let i = 0; i < 3; i++) {
-      await page.goto(origin + '/cursos/' + course.slug, { waitUntil: 'commit' })
-      await page.getByText(course.title, { exact: true }).first().waitFor({ timeout: 18000 })
-      console.log(
-        'Curso de teste',
-        course.slug,
-        await page.evaluate(() => ({
-          ms: Math.round(performance.now()),
-          bytes: performance
-            .getEntriesByType('resource')
-            .reduce((n, r) => n + (r as PerformanceResourceTiming).transferSize, 0),
-        })),
-      )
+    const coursePath = '/cursos/' + slug
+    const planPath = coursePath + '/ferramentas/plano-telas-aliadas'
+    const paths = [coursePath]
+    if (course?.courseTools?.gates?.plano?.open) paths.push(planPath)
+    for (const path of paths) {
+      const target = path === coursePath ? 'h1' : '.pl-today [data-first]'
+      const samples = []
+      for (let i = 0; i < 3; i++) {
+        const nav = await page.goto(origin + path, { waitUntil: 'commit', timeout: 25000 })
+        if (!nav?.ok() || new URL(page.url()).pathname !== path) {
+          console.log('Página indisponível para esta conta', nav?.status())
+          break
+        }
+        const el = page.locator(target).first()
+        if (
+          !(await el.waitFor({ timeout: 18000 }).then(
+            () => true,
+            () => false,
+          ))
+        ) {
+          console.log('Sem curso acessível ou sem semana salva')
+          break
+        }
+        if (path === coursePath && !/vil[aã]o em aliado/i.test(await el.innerText())) {
+          console.log('Título do curso indisponível')
+          break
+        }
+        const sample = await el.evaluate(async (n) => {
+          await new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          )
+          const rect = n.getBoundingClientRect()
+          const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming
+          return {
+            ms: Math.round(performance.now()),
+            ttfb: Math.round(nav.responseStart),
+            visible: rect.top >= 0 && rect.bottom <= innerHeight,
+            bytes:
+              nav.transferSize +
+              performance
+                .getEntriesByType('resource')
+                .reduce((n, r) => n + (r as PerformanceResourceTiming).transferSize, 0),
+          }
+        })
+        samples.push(sample.ms)
+        console.log('Abertura', path === coursePath ? 'curso' : 'frase', sample)
+      }
+      if (samples.length === 3)
+        console.log(
+          'Mediana',
+          path === coursePath ? 'curso' : 'frase',
+          samples.sort((a, b) => a - b)[1],
+        )
     }
   }
 } finally {

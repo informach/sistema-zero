@@ -104,7 +104,9 @@ await runFamiliaComponentBrowser(
           ),
       )
     const viewport = async (size) => {
-      await paint()
+      const before = page.viewportSize()
+      if (before.width === size.width && before.height === size.height) return
+      await page.goto('about:blank')
       await page.setViewportSize(size)
       await paint()
     }
@@ -115,10 +117,8 @@ await runFamiliaComponentBrowser(
       })
       const errors = await page.evaluate(medirLargura)
       if (errors.length) defects.push({ photo: label + '-' + width, issues: errors })
-      const height = await page.evaluate(() => document.documentElement.scrollHeight)
-      await viewport({ width, height: Math.max(650, height) })
+      await paint()
       await page.screenshot({ path: join(artifacts, label + '-' + width + '.png'), fullPage: true })
-      await viewport({ width, height: width === 360 ? 640 : width < 600 ? 800 : 1000 })
     }
     for (const width of sizes) {
       const height = width === 360 ? 640 : width < 600 ? 800 : 1000
@@ -223,12 +223,8 @@ await runFamiliaComponentBrowser(
         if (width === 360)
           await page.screenshot({ path: join(artifacts, `primeira-${screen}.png`) })
         if (issues.length) defects.push({ photo, issues })
-        // A barra fixa precisa aparecer no rodapé da captura inteira. A medida acima é sempre
-        // feita na altura original do aparelho, inclusive a navegação.
-        const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight)
-        await viewport({ width, height: Math.max(height, pageHeight) })
+        await paint()
         await page.screenshot({ path: join(artifacts, photo + '.png'), fullPage: true })
-        await viewport({ width, height })
         if (screen === 'corrido') {
           await page.getByRole('button', { name: /Como fazer/ }).click()
           await page.getByText('Treino de hoje').first().waitFor()
@@ -361,6 +357,44 @@ await runFamiliaComponentBrowser(
         })
       }
     }
+    if (browser === 'chromium') {
+      await viewport({ width: 360, height: 640 })
+      const cdp = await page.context().newCDPSession(page)
+      await cdp.send('Network.enable')
+      await cdp.send('Network.emulateNetworkConditions', {
+        offline: false,
+        latency: 150,
+        downloadThroughput: 200000,
+        uploadThroughput: 93750,
+        connectionType: 'cellular4g',
+      })
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 })
+      const times = []
+      for (let n = 0; n < 4; n++) {
+        await open('corrido')
+        const measure = await page
+          .locator('.pl-today [data-first]')
+          .first()
+          .evaluate(async (el) => {
+            await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+            const box = el.getBoundingClientRect()
+            return {
+              ms: Math.round(performance.now()),
+              visible: box.top >= 0 && box.bottom <= innerHeight,
+              bytes: performance
+                .getEntriesByType('resource')
+                .reduce((sum, r) => sum + r.transferSize, 0),
+            }
+          })
+        assert.equal(measure.visible, true)
+        times.push(measure)
+      }
+      console.log(
+        'Frase em curso fictício, servidor de componentes, 4G, CPU 4x',
+        JSON.stringify(times),
+      )
+      await cdp.detach()
+    }
     const email = execFileSync(
       'bun',
       [
@@ -370,15 +404,25 @@ await runFamiliaComponentBrowser(
       ],
       { encoding: 'utf8' },
     )
+    const { readFile } = await import('node:fs/promises')
+    let rendered = email
+    for (const scheme of ['light', 'dark']) {
+      const bytes = await readFile('packages/messaging/assets/logo-sistema-zero-' + scheme + '.png')
+      rendered = rendered.replaceAll(
+        'cid:logo-sz-' + scheme,
+        'data:image/png;base64,' + bytes.toString('base64'),
+      )
+    }
     const letter = await page.context().newPage()
     await letter.route('**/*', (route) => route.abort())
     await letter.setContent(
-      email
+      rendered
         .replaceAll('{{frase}}', 'Theo, me mostra como você descobriu de quem era o avião?')
         .replaceAll('{{sinal}}', 'ele volta ao vídeo pra conferir uma pista.')
         .replaceAll('{{link}}', 'https://example.invalid/hoje')
         .replaceAll('{{parar}}', 'https://example.invalid/parar'),
     )
+    await letter.evaluate(() => Promise.all([...document.images].map((i) => i.decode())))
     for (const width of sizes) {
       await letter.setViewportSize({ width, height: 800 })
       assert.ok(await letter.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))

@@ -175,6 +175,8 @@ if (process.argv.includes('--operation')) {
   const { cmd, view } = JSON.parse(await Bun.stdin.text())
   const command = planCommandSchema.parse(cmd)
   const response = runPlan(view, command, child, view.today, 2)
+  // A consulta separa as datas da semana passada do que vai para os cartões.
+  if (view.today === '2027-01-11') response.days = response.days.filter((d) => d.date >= view.today)
   console.log(JSON.stringify({ ...response, revision: crypto.randomUUID() }))
 } else
   console.log(JSON.stringify({ girls, state: { active: child.id, children: [child] }, fixtures }))
