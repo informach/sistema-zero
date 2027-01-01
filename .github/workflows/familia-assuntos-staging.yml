@@ -1,0 +1,30 @@
+name: Conferir busca do Jogo de Treino no Família de staging
+on:
+  push:
+    branches: [verify/familia-assuntos-staging]
+permissions:
+  contents: read
+jobs:
+  staging-read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+      - name: Preparar navegador isolado
+        run: |
+          npm install --prefix "$RUNNER_TEMP/playwright" --no-audit --no-fund playwright-core@1.65.1
+          echo "PLAYWRIGHT_LOCAL=$RUNNER_TEMP/playwright" >> "$GITHUB_ENV"
+          if command -v google-chrome >/dev/null; then
+            echo "QA_CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            node "$RUNNER_TEMP/playwright/node_modules/playwright-core/cli.js" install chromium
+          fi
+      - name: Conferir o Família publicado com as contas fictícias oficiais
+        env:
+          SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
+        run: |
+          node scripts/qa/aceite-staging-contas.mjs "$RUNNER_TEMP/contas-staging.json"
+          ACEITE_CONTAS="$RUNNER_TEMP/contas-staging.json" node scripts/qa/familia-assuntos-staging.mjs
+      - name: Remover arquivo de credenciais
+        if: always()
+        run: rm -f "$RUNNER_TEMP/contas-staging.json"
