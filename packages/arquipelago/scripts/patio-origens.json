@@ -1,0 +1,14 @@
+{
+  "repositorio": "informach/artes-3d",
+  "revisao": "3f9f28ce47ad8220c1f233e22b8c01e6605fac54",
+  "sha256": {
+    "templo/templo/glb/entrada_arco.glb": "badcfb9c30cbd2de0f8470a26b8c016f2b3ad968b0ce2cbaf657883fd24a7d32",
+    "templo/templo/glb/plataforma_friso_7x7.glb": "c07bbf9d4e31a7a8d8674db7fc4207ce9942ea14844e0c8d271517b42757ef0c",
+    "templo/templo/glb/muro_friso_7m.glb": "79f7f1a3145266af4c65b42e8cd9ffefd1bba9ca7e18895928daa371d8af413f",
+    "templo/templo/glb/pilar_glifo_curto.glb": "fe9e8de1b406629de78bc570a7303772c02876f3ed147122cdc4841ec784e4d6",
+    "templo/objetos/glb/cerca_bambu_3_5m.glb": "b2ae4bf183b7bce77c36fadbb38c3dcab0c97f5bfa8771367358bd238af4fe19",
+    "construcao/glb/bloco_01_pacote.glb": "da2c6f9655fbec980d4cd59a5ee8f13ded0ddad45d7e35b586c9e27cec39fbad",
+    "doce/interacao/glb/placa_pressao.glb": "64af25d61440503821b3b0c3304c082a6492a7497e322b2c7b3c11f494bc7f5c",
+    "mecanismos/glb/portao_01_pacote.glb": "b1689a241b7170f135b97399ccf2d280229eb71ef35146e2d8f18bb9f79d96c9"
+  }
+}

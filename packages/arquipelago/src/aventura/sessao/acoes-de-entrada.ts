@@ -14,7 +14,7 @@ type Tela = ReturnType<typeof montarTela>
 interface Acoes {
   raiz: ShadowRoot
   ouvir: Tela['ouvir']
-  perfil: { pausa(): boolean }
+  perfil: { pausa(): boolean; patio?: import('../sessao').PerfilAventura['patio'] }
   comandos: Pick<ComandosDaTela, 'activeMap'>
   atividade: Pick<AtividadeAtual, 'ride' | 'naTorre'>
   visao: { camDirty: boolean }
@@ -38,6 +38,7 @@ export function conectarAcoes({
   despachar,
 }: Acoes) {
   function click(chave: string, valor?: string) {
+    if (perfil.patio?.acao(chave)) return
     const acao = acaoLocal(chave, valor, {
       ilha: comandos.activeMap,
       distritos: sites,
@@ -53,7 +54,11 @@ export function conectarAcoes({
 
   const executarEntrada = receptorDeEntrada({
     botao: click,
-    interagir: () => raiz.querySelector<HTMLElement>('#dial button:not(:disabled)')?.click(),
+    interagir: () => {
+      const painel = raiz.querySelector('#patio:not([hidden])')
+      if (painel) painel.querySelector<HTMLElement>('button.primary:not(:disabled)')?.click()
+      else raiz.querySelector<HTMLElement>('#dial button:not(:disabled)')?.click()
+    },
     camera(tecla) {
       if (!editor.vista.acao(tecla)) return false
       visao.camDirty = true

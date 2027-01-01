@@ -1,6 +1,7 @@
 import type { AvatarDoJogo, AventuraDasIlhas, Plataforma } from '@sistemazero/arquipelago-contracts'
 import type { Faixa } from './faixas'
 export interface PerfilAventura {
+  patio?: Awaited<ReturnType<typeof import('./patio/montagem').prepararPatio>>
   faixa: Faixa
   signal: AbortSignal
   lerAparencia?: Plataforma['lerAparencia']
