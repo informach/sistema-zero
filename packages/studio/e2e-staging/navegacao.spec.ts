@@ -665,6 +665,14 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
     const t = await entrarNaBorda(c, c.admin, 'teste Kids')
     const r = await borda(c, 'GET', '/auth/me', undefined, t)
     const u = r.dados?.user
+    registrar('identidade', {
+      status: r.status,
+      presente: !!u,
+      conta: !!u && u.id === c.admin.userId,
+      emailCorreto: !!u && u.email === c.admin.email,
+      equipe: !!u && ['admin', 'superadmin'].includes(u.role),
+      responsavel: !!u && ['parent', 'user', 'guardian', 'member'].includes(u.role),
+    })
     if (
       !u ||
       u.id !== c.admin.userId ||
