@@ -516,7 +516,7 @@ function LinhaDoAdulto({ adulto }: { adulto: AdultoDaCasa }) {
         <Link
           href={RESPONSAVEIS_HREF}
           prefetch={false}
-          className="sz-btn-outline min-h-11 px-4 text-[0.85rem] col-start-2 justify-self-start sm:col-start-3"
+          className="sz-btn-outline min-h-11 px-4 text-[0.85rem] col-start-2 justify-self-start max-[359px]:col-span-2 max-[359px]:col-start-1 sm:col-start-3"
         >
           Mudar o que pode fazer
         </Link>
