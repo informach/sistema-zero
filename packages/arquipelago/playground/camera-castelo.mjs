@@ -82,4 +82,29 @@ export async function cameraNoCastelo(p, seq, coletar) {
   assert.equal(arco(perdida.slice(-90)), 0)
   assert.ok(arco(mantida) > 4.6)
   assert.equal(arco(fim), 0)
+
+  const distancia = (a, b) => Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2])
+  await seq('map mapTab:0 place:9')
+  const origem = (await avancar(3)).at(-1)
+  const alvoX = x - 140
+  const alvoY = y + 115
+  await p.mouse.click(alvoX, alvoY, { button: 'right' })
+  assert.ok(distancia(origem, (await avancar(30)).at(-1)) < 0.005)
+  await p.mouse.click(alvoX, alvoY)
+  assert.ok(distancia(origem, (await avancar(30)).at(-1)) > 0.1)
+
+  await seq('map mapTab:0 place:9')
+  await p.keyboard.down('w')
+  const passos = await avancar(10)
+  assert.ok(distancia(passos[0], passos.at(-1)) > 0.1)
+  // Uma mudança de layout pode alterar o caractere, mas não a tecla física.
+  await tela.evaluate((el) =>
+    el.dispatchEvent(
+      new KeyboardEvent('keyup', { key: 'z', code: 'KeyW', bubbles: true, composed: true }),
+    ),
+  )
+  const descanso = await avancar(40)
+  assert.ok(distancia(descanso.at(-8), descanso.at(-1)) < 0.005)
+  await p.keyboard.up('w')
+  console.log('OK clique intencional e soltura do movimento no castelo')
 }

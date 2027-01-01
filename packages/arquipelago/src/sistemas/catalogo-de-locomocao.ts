@@ -15,6 +15,7 @@
  */
 import { AVATAR_CATALOG, type AvatarGameClip } from '@sistemazero/avatar-quarto/avatar/pack-catalog'
 import { MUNDO } from '../mundo/mundo-escolhido'
+import { faseErguendoDaAgua } from '../personagem/transicao-na-agua'
 import { CORPO } from './corpo'
 /** Os clipes que o jogo usa (os do GLB `game.file`): os de movimento do pack e os que a arte fez. */
 export const CLIPES_DO_JOGO = [
@@ -175,7 +176,6 @@ const AGACHADO_PARADO = 0.25
  * Sair da água: a arte fez a saída inteira por um barranco (boiar, apoiar as mãos, subir e ficar de
  * pé). Nas praias do jogo quem sai já está andando: fica só o fim, o corpo se erguendo.
  */
-const ERGUENDO_DA_AGUA = 0.6
 
 /** Os clipes que o catálogo de agora tem (um catálogo novo pode chegar sem algum). */
 const NO_CATALOGO = new Set(AVATAR_CATALOG.base.skeleton.game.clips.map((c) => c.id))
@@ -254,7 +254,7 @@ const DA_ARTE: Record<Estado, PoseDoEstado> = {
   Deitar: inteiro('deitado'),
   // Entrar na água uma vez, antes de nadar; ao sair, o fim de quem se ergue.
   EntrandoNaAgua: inteiro('entrar_na_agua'),
-  SaindoDaAgua: { clipe: 'sair_da_agua', de: ERGUENDO_DA_AGUA, ate: 1 },
+  SaindoDaAgua: { clipe: 'sair_da_agua', de: faseErguendoDaAgua, ate: 1 },
   // Na viagem de barco, sentada no piso dele. Parada perto de um morador que acena, acena de volta.
   NoBarco: inteiro('sentado_no_barco'),
   Acenar: inteiro('acenar'),

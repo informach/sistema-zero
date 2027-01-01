@@ -15,6 +15,8 @@ export const atracoes = [
 ] as const
 export type Brinquedo = (typeof atracoes)[number]['id']
 
+export const escadaDoCastelo = { x: 122, z: -105, largura: 2.2, profundidade: 0.57 } as const
+
 export const visitas = {
   faisca: {
     pista: 'Toque no sol para abrir a passagem.',
@@ -73,7 +75,11 @@ export function pontoDeVisita(x: number, z: number, aberta: boolean) {
   // A parede da biblioteca separa as duas interações, mesmo junto à estante.
   if (z > -106 && perto(102, -103, 4.1)) return 'livros'
   if (perto(102, -111, 4.1) && aberta) return 'tesouro'
-  if (perto(122, -102, 4.3)) return 'torre'
+  if (
+    z > escadaDoCastelo.z + escadaDoCastelo.profundidade / 2 &&
+    perto(escadaDoCastelo.x, -102, 4.3)
+  )
+    return 'torre'
   if (perto(112, -106, 4.8)) return 'trono'
   if (x >= 96 && x <= 128 && z <= -89 && z >= -116) return 'sala'
   if (perto(112, -86, 10)) return 'castelo'

@@ -22,8 +22,15 @@ interface Controles {
 export function ligarPonteiros(s: Controles) {
   const { $, editor, projetos, mov } = s,
     { max, hypot } = Math
-  let pointer: { id: number; x: number; y: number; a: number; p: number; moved: boolean } | null =
-    null
+  let pointer: {
+    id: number
+    x: number
+    y: number
+    a: number
+    p: number
+    moved: boolean
+    toque: boolean
+  } | null = null
   const joypad = $('#joystick'),
     view = $('#view')
   let dedo: number | undefined
@@ -38,13 +45,16 @@ export function ligarPonteiros(s: Controles) {
     $('#knob').style.transform = 'translate(' + joy[0] * 32 + 'px,' + joy[1] * 32 + 'px)'
   }
   joypad.onpointerdown = (e) => {
-    if (dedo !== undefined || !joypad.clientWidth || s.pausa()) return
+    if (e.button !== 0 || dedo !== undefined || !joypad.clientWidth || s.pausa()) return
+    if (pointer) pointer.toque = false
     dedo = e.pointerId
     joypad.setPointerCapture(e.pointerId)
     stick(e)
   }
   joypad.onpointermove = (e) => {
-    if (e.pointerId === dedo && joypad.hasPointerCapture(e.pointerId)) stick(e)
+    if (e.pointerId !== dedo) return
+    if (e.buttons !== 1 || !joypad.hasPointerCapture(e.pointerId)) soltarJoystick()
+    else stick(e)
   }
   const soltarJoystick = () => {
     const id = dedo
@@ -71,7 +81,7 @@ export function ligarPonteiros(s: Controles) {
       view.setPointerCapture(e.pointerId)
       return
     }
-    if (pointer) return
+    if (pointer || s.pausa()) return
     pointer = {
       id: e.pointerId,
       x: e.clientX,
@@ -79,6 +89,7 @@ export function ligarPonteiros(s: Controles) {
       a: mov.yaw,
       p: s.inclinacao(),
       moved: false,
+      toque: e.button === 0 && e.isPrimary && dedo === undefined,
     }
     view.setPointerCapture(e.pointerId)
   }
@@ -90,15 +101,16 @@ export function ligarPonteiros(s: Controles) {
       } else if (!editor.showRoof && !editor.cameraAberta) editor.preview(e)
       return
     }
-    if (!pointer || pointer.id !== e.pointerId || s.emMissao() || s.pausa()) return
+    if (!pointer || pointer.id !== e.pointerId) return
     if (!e.buttons || !view.hasPointerCapture(e.pointerId)) {
       pointer = null
       return
     }
     const dx = e.clientX - pointer.x,
       dy = e.clientY - pointer.y
+    if (e.buttons !== 1) pointer.toque = false
     if (hypot(dx, dy) > 5) pointer.moved = true
-    if (pointer.moved) {
+    if (pointer.moved && !s.emMissao() && !s.pausa()) {
       if (s.emViagem()) {
         s.olharPasseio?.(dx, dy)
         pointer.x = e.clientX
@@ -131,7 +143,14 @@ export function ligarPonteiros(s: Controles) {
     }
     const p = pointer
     pointer = null
-    if (p.moved || s.emViagem()) return
+    if (
+      !p.toque ||
+      e.button !== 0 ||
+      p.moved ||
+      hypot(e.clientX - p.x, e.clientY - p.y) > 5 ||
+      s.emViagem()
+    )
+      return
 
     s.tocar(e)
   }

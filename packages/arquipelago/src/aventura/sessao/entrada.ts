@@ -101,7 +101,7 @@ export function prepararEntrada({
       toque.cancelar()
       toque.soltarJoystick()
     }
-    const teclasDeGiro = new Map<string, string>()
+    const teclasPressionadas = new Map<string, string>()
     ouvir(window, 'keydown', (e) => {
       if (perfil.pausa()) return
       if (dlg.open || !ciclo.loaded || e.ctrlKey || e.metaKey || e.altKey) return
@@ -117,8 +117,7 @@ export function prepararEntrada({
         molhado: mov.molhado,
       })
       if (evento && executarEntrada(evento)) {
-        if (evento.tipo === 'andar' && e.code && (tecla === 'q' || tecla === 'r'))
-          teclasDeGiro.set(e.code, tecla)
+        if (evento.tipo === 'andar' && e.code) teclasPressionadas.set(e.code, tecla)
         e.preventDefault()
       }
     })
@@ -128,14 +127,14 @@ export function prepararEntrada({
       window,
       'keyup',
       (e) => {
-        entradas.receber(teclasDeGiro.get(e.code) ?? e.key.toLowerCase(), false)
-        teclasDeGiro.delete(e.code)
+        entradas.receber(teclasPressionadas.get(e.code) ?? e.key.toLowerCase(), false)
+        teclasPressionadas.delete(e.code)
       },
       true,
     )
     function soltar() {
       editor.vista.cancelar()
-      teclasDeGiro.clear()
+      teclasPressionadas.clear()
       entradas.limpar()
       comandos.cancelarPonteiro?.()
       mov.goal = null
