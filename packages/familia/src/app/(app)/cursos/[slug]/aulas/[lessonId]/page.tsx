@@ -8,6 +8,7 @@ import { entradaCurso } from '@/lib/entrada-curso'
 import { getEnv } from '@/lib/env'
 import type { LessonOutlineView } from '@/lib/types'
 import { readAnotacoesDaAula } from '@/server/aprender-curso'
+import { suggestions } from '@/server/course-child-suggestions'
 import { courseReads } from '@/server/course-reads'
 import { getAvatarReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
@@ -117,7 +118,17 @@ export default async function LessonPage({
   const nextLessonHref = href(nextOutline)
 
   return (
-    <FamilyActivities>
+    <FamilyActivities
+      suggestions={
+        lesson.blocks.some(
+          (b) =>
+            b.kind === 'interactive' &&
+            (b.content as { activity?: { type?: string } } | null)?.activity?.type === 'platform',
+        )
+          ? await suggestions(session)
+          : []
+      }
+    >
       <LessonPlayer
         key={`${session?.id ?? 'anonymous'}:${session?.regularSessionId ?? 'no-session'}:${lesson.id}`}
         course={course}

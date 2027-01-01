@@ -11,13 +11,20 @@ await runFamiliaComponentBrowser(
     cache: 'familia-mesa',
     artifacts: 'atividades-' + browser,
     sessionId: id,
-    api(_req, _url, send) {
+    async api(req, _url, send) {
+      let participar
+      if (req.method === 'PUT') {
+        let body = ''
+        for await (const chunk of req) body += chunk
+        participar = JSON.parse(body).data.participar
+        assert.equal(participar, 'corrido')
+      }
       return send({
         active: id,
         children: [
           {
             id,
-            answers: { nome: { first: 'Theo', pronoun: 'ele' }, idade: 8 },
+            answers: { nome: { first: 'Theo', pronoun: 'ele' }, idade: 8, participar },
             source: {},
             games: [],
           },

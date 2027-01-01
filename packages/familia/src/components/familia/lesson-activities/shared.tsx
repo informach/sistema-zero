@@ -1,7 +1,8 @@
 import type { PlatformActivityProps } from '@sistemazero/member-shell/components/platform-activity'
 import { ArrowRight, Brain, Check, RotateCcw, School, Tablet, Target, Volume2 } from 'lucide-react'
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { type ReactNode, useContext, useEffect, useRef, useState } from 'react'
 import { ChildForm, ChildSelector, useProfiles } from '../course-tools/profiles'
+import { ChildSuggestions } from './suggestions'
 import './activities.css'
 
 export type Props = PlatformActivityProps
@@ -52,6 +53,7 @@ export function Frame({
   activity: Props
   children: (profile: Profile) => ReactNode
 }) {
+  const suggestions = useContext(ChildSuggestions)
   const profile = useProfiles(activity.courseSlug, activity.preview)
   const [form, toggle] = useState(false)
   const root = useRef<HTMLElement>(null)
@@ -94,7 +96,7 @@ export function Frame({
         </p>
         <div className="fa-child">
           {profile.child ? (
-            <ChildSelector profile={profile} />
+            <ChildSelector suggestions={suggestions} profile={profile} />
           ) : (
             <button
               className="sz-btn-outline"
@@ -115,7 +117,9 @@ export function Frame({
           </button>
         </p>
       )}
-      {form && !profile.child && <ChildForm profile={profile} done={() => toggle(false)} />}
+      {form && !profile.child && (
+        <ChildForm suggestions={suggestions} profile={profile} done={() => toggle(false)} />
+      )}
       {children(profile)}
     </section>
   )
@@ -196,7 +200,7 @@ export function Say({ text }: { text: string }) {
   return (
     <div className="fa-say">
       <span>
-        <Art id="dede" size={130} />
+        <Art id="dede" size={119} />
       </span>
       <p>
         <b>Dedé</b>

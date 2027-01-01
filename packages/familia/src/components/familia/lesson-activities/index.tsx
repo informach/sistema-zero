@@ -5,6 +5,8 @@ import {
   PlatformScreens,
 } from '@sistemazero/member-shell/components/platform-activity'
 import { Component, type ComponentType, lazy, type ReactNode, Suspense, useState } from 'react'
+import type { Suggestion } from '../course-tools/profiles'
+import { ChildSuggestions } from './suggestions'
 
 class Boundary extends Component<{ children: ReactNode; retry: () => void }> {
   state = { failed: false }
@@ -49,6 +51,16 @@ const screens: PlatformActivityScreens = {
   'tres-jeitos-de-ajudar': screen(() => import('./tres-jeitos-de-ajudar')),
   'o-que-entrou-em-acao': screen(() => import('./o-que-entrou-em-acao')),
 }
-export function FamilyActivities({ children }: { children: ReactNode }) {
-  return <PlatformScreens.Provider value={screens}>{children}</PlatformScreens.Provider>
+export function FamilyActivities({
+  children,
+  suggestions = [],
+}: {
+  children: ReactNode
+  suggestions?: Suggestion[]
+}) {
+  return (
+    <ChildSuggestions.Provider value={suggestions}>
+      <PlatformScreens.Provider value={screens}>{children}</PlatformScreens.Provider>
+    </ChildSuggestions.Provider>
+  )
 }

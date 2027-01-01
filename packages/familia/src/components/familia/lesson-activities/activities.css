@@ -1,10 +1,10 @@
 .fa-lesson {
   container: fa / inline-size;
-  --blue: var(--sz-blue-600, #0061da);
-  --light: #e5efff;
+  --blue: var(--sz-familia-action, #0061da);
+  --light: var(--sz-familia-action-light, #e5efff);
   --paper: #eef3fa;
-  --ink: #0e1b3d;
-  --line: #c0cee5;
+  --ink: var(--sz-familia-ink, #0e1b3d);
+  --line: var(--sz-familia-line-strong, #c0cee5);
   color: var(--ink);
   font:
     600 1.0625rem / 1.45 Nunito,
@@ -201,6 +201,9 @@
   padding: 8px 0;
   font-size: 0.95rem;
 }
+.fa-week b {
+  display: block;
+}
 .fa-week svg {
   display: inline;
   vertical-align: middle;
@@ -384,7 +387,7 @@
     width: 100%;
   }
   .fa-child .child-pill-name {
-    overflow-wrap: anywhere;
+    white-space: nowrap;
   }
 }
 @container fa (width < 345px) {
@@ -402,9 +405,7 @@
   .fa-actions button {
     padding: 6px;
   }
-  .fa-child .child-pill-face {
-    display: none;
-  }
+
   .fa-response,
   .fa-bar,
   .fa-home {
@@ -448,5 +449,40 @@
     content: "";
     grid-column: 1 / -1;
     border-bottom: 1px solid var(--line);
+  }
+}
+
+.fa-summary .fa-bar {
+  background: transparent;
+  padding: 0;
+}
+.fa-summary .fa-strip {
+  margin: 0;
+}
+.fa-summary .fa-paper b {
+  color: var(--blue);
+}
+.fa-say img {
+  margin-top: -3px;
+}
+.fa-lesson .fa-home .fa-line button {
+  font-size: 0.94rem;
+  padding-inline: 10px;
+  gap: 5px;
+}
+.fa-child:has(.child-pill-name) {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 110px;
+}
+@container fa (min-width: 640px) {
+  .fa-child:has(.child-pill-name) {
+    width: auto;
+    container-type: normal;
+  }
+}
+@container fa (width < 290px) {
+  .fa-child .child-pill-face {
+    display: none;
   }
 }

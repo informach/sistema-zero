@@ -67,7 +67,7 @@ function Home({ activity, profile }: { activity: Props; profile: Profile }) {
   return (
     <div className="fa-home fa-stack">
       <div className="fa-line">
-        <Art id="casa" />
+        <Art id="lar" />
         <div>
           <h3>Leve pra casa</h3>Pra próxima vez que {who} travar num jogo ou num desenho.
         </div>
@@ -82,7 +82,7 @@ function Home({ activity, profile }: { activity: Props; profile: Profile }) {
             aria-pressed={selected === i}
             onClick={() => pick(i)}
           >
-            <Art id={['coracao', 'jogar', 'estrela'][i] ?? 'estrela'} size={28} />
+            <Art id={['coracao', 'fala', 'estrela'][i] ?? 'estrela'} size={28} />
             {d.label}
             {selected === i && <Check size={16} />}
           </button>
@@ -158,7 +158,8 @@ function Summary({ activity, profile }: { activity: Props; profile: Profile }) {
       <div className="fa-two">
         {week.map((item, i) => {
           const r = results[i] ?? item.choices[0]
-          const [art, label] = methods[item.method]
+          const method = Number(activity.answers['method' + i])
+          const [art, label] = methods[method] ?? methods[item.method]
           return (
             <article className="fa-summary fa-stack" key={item.day}>
               <b>{item.day}</b>
@@ -166,7 +167,7 @@ function Summary({ activity, profile }: { activity: Props; profile: Profile }) {
               <div className="fa-line">
                 <Art id={art} />
                 <div>
-                  <b>{item.method === 2 ? 'Atividade que orienta' : label}</b>
+                  <b>{method === 2 ? 'Atividade que orienta' : label}</b>
                   {r.line}
                 </div>
               </div>
