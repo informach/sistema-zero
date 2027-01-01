@@ -73,7 +73,7 @@ export function Propriedades({
       return
     }
     if (chavesDaEquipe && mudaChaveDaEquipe(valor, dados.valor, chavesDaEquipe)) {
-      setErro(`Os campos que começam com "${chavesDaEquipe}" são só da equipe.`)
+      setErro(`Campo reservado. Escolha outro nome.`)
       return
     }
     try {

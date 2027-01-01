@@ -1,7 +1,10 @@
 import {
   alteracoesDaCamera,
+  type ComandoDeCenario,
   cameraDoMarcador,
+  comEvento,
   type DocumentoDeCenario,
+  eventoDoMarcador,
   type FonteDeAlturas,
   indiceDaOrganizacao,
   medidasDoMarcador,
@@ -47,6 +50,7 @@ export const FERRAMENTAS_LUZ = [
 
 export function Jogo({
   jogo: t,
+  executar,
   documento,
   selecao,
   indisponivel,
@@ -58,6 +62,7 @@ export function Jogo({
   apenasLuzes = false,
   chavesDaEquipe,
 }: {
+  executar?: (comandos: ComandoDeCenario[]) => boolean
   jogo: ReturnType<typeof useJogo>
   documento: DocumentoDeCenario
   selecao: readonly string[]
@@ -134,6 +139,34 @@ export function Jogo({
           {escolhido ? (
             <section className="mcn-grupo" aria-label="Marcador escolhido">
               <h3>{escolhido.nome}</h3>
+              {executar && !apenasLuzes ? (
+                <label className="mcn-grupo">
+                  Objetivo do jogo
+                  <select
+                    className="sz-tool-select"
+                    disabled={indisponivel || indice.flags.get(escolhido.id)?.bloqueado}
+                    value={eventoDoMarcador(escolhido) ?? ''}
+                    onChange={(e) => {
+                      const valor = e.currentTarget.value
+                      const evento = valor === 'usar' || valor === 'chegar' ? valor : null
+                      if (
+                        !executar([
+                          { tipo: 'marcador.definir', marcador: comEvento(escolhido, evento) },
+                        ])
+                      )
+                        t.informarErro('Não foi possível alterar o objetivo.')
+                    }}
+                  >
+                    <option value="">Sem objetivo</option>
+                    <option value="chegar">Chegar ao marcador</option>
+                    <option value="usar">Usar o marcador</option>
+                  </select>
+                  <span className="text-sm text-mld-muted">
+                    O cenário guarda a regra. O jogo precisa informar quando o personagem chega ou
+                    interage.
+                  </span>
+                </label>
+              ) : null}
               <p className="text-sm text-mld-muted">
                 {NOMES_JOGO[tipoDoMarcador(escolhido)]} · use Mover e Girar no palco, ou abra os
                 parâmetros.

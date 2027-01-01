@@ -7,7 +7,13 @@ import { digestDosBytes } from '@sistemazero/molda-cenarios-core/v2'
 import { buildApp } from '../helpers'
 
 const EQUIPE = '11111111-1111-4111-8111-111111111111'
-const ator = { usuarioId: EQUIPE, contaId: EQUIPE, equipe: true, suporte: false }
+const ator = {
+  usuarioId: EQUIPE,
+  contaId: EQUIPE,
+  equipe: true,
+  administrador: true,
+  suporte: false,
+}
 const admin = {
   'x-auth-user-id': EQUIPE,
   'x-auth-user-role': 'admin',
@@ -37,7 +43,7 @@ async function fonte() {
     id: string
     tipo: string
   }[]
-  const espaco = espacos.find((e) => e.tipo === 'equipe')!
+  const espaco = espacos.find((e) => e.tipo === 'oficial')!
   const mundo = (await (
     await pedir(ctx, 'POST', `/members/cenarios/espacos/${espaco.id}/mundos`, { nome: 'Faísca' })
   ).json()) as { id: string }

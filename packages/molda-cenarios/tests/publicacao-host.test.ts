@@ -123,8 +123,8 @@ test('cancelamento anterior à publicação não faz pedido nem envio', async ()
 })
 
 test('host de ensaio publica no espaço da equipe, conserva revisão e recusa fonte pessoal', async () => {
-  const host = criarHostEmMemoria({ equipe: true })
-  const mundo = await host.criarMundo('equipe', 'Faísca'),
+  const host = criarHostEmMemoria({ equipe: true, administrador: true })
+  const mundo = await host.criarMundo('oficial', 'Faísca'),
     c = await host.criarCenario(mundo.id, 'Praça')
   const p = await host.prepararExportacao(c.id, 0),
     alvo = destino(),
@@ -139,13 +139,13 @@ test('host de ensaio publica no espaço da equipe, conserva revisão e recusa fo
   const pp = await host.prepararExportacao(privada.id, 0)
   await expect(
     host.publicacoes!.publicar(pacote({ ...pp.fonte, digest: pp.digest }), destino()),
-  ).rejects.toThrow(/equipe/i)
+  ).rejects.toThrow(/oficial/i)
   expect(criarHostEmMemoria().publicacoes).toBeUndefined()
 })
 
 test('duas publicações de ensaio concorrentes não sobrescrevem a versão e a repetição resiste à exclusão da fonte', async () => {
-  const host = criarHostEmMemoria({ equipe: true }),
-    mundo = await host.criarMundo('equipe', 'Faísca')
+  const host = criarHostEmMemoria({ equipe: true, administrador: true }),
+    mundo = await host.criarMundo('oficial', 'Faísca')
   const c = await host.criarCenario(mundo.id, 'Praça'),
     p = await host.prepararExportacao(c.id, 0)
   const conteudo = pacote({ ...p.fonte, digest: p.digest }),
@@ -162,16 +162,16 @@ test('duas publicações de ensaio concorrentes não sobrescrevem a versão e a 
   expect(atual).not.toBeNull()
   await host.apagarCenario(c.id)
   expect((await host.publicacoes!.publicar(conteudo, vencedor)).publicacao).toEqual(atual!)
-  expect((await host.espacos()).find((e) => e.tipo === 'equipe')!.usadoBytes).toBeGreaterThan(0)
+  expect((await host.espacos()).find((e) => e.tipo === 'oficial')!.usadoBytes).toBeGreaterThan(0)
 })
 
 /** Uma cena guardada no espaço da equipe, publicada na v1 (meio-dia) e na v2 (fim de tarde). */
 async function duasVersoes(
   publicacoes?: (host: ReturnType<typeof criarHostEmMemoria>) => PublicacoesDeCenariosHost,
 ) {
-  const host = criarHostEmMemoria({ equipe: true })
+  const host = criarHostEmMemoria({ equipe: true, administrador: true })
   const porta = publicacoes ? publicacoes(host) : host.publicacoes!
-  const mundo = await host.criarMundo('equipe', 'Faísca'),
+  const mundo = await host.criarMundo('oficial', 'Faísca'),
     c = await host.criarCenario(mundo.id, 'Praça')
   const p = await host.prepararExportacao(c.id, 0),
     fonte = { ...p.fonte, digest: p.digest }
@@ -368,4 +368,10 @@ test('host HTTP lista e volta pelo BFF, conferindo a resposta e o conflito do se
     )
   await expect(host.publicacoes!.voltarParaVersao(volta)).rejects.toThrow(/já saíram do espaço/)
   expect(pedidos.every((p) => p.caminho.startsWith('/api/cenarios/publicacoes/'))).toBe(true)
+})
+
+test('equipe comum mantém ferramentas e não recebe publicação ou espaço oficial', async () => {
+  const host = criarHostEmMemoria({ equipe: true })
+  expect((await host.espacos()).map((e) => e.tipo)).toEqual(['conta', 'equipe'])
+  expect(host.publicacoes).toBeUndefined()
 })

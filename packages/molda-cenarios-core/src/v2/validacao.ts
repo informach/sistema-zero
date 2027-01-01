@@ -15,6 +15,7 @@ import { volumeDaReferencia } from './fontes'
 import { planoDeAmostragemDaRota } from './marcadores'
 import { comMemoriaDaValidacao } from './memoria-da-validacao'
 import { errosDasRegioes } from './regioes'
+import { eventoDoMarcador } from './regras-de-jogo'
 import { errosDaTopologiaDaAgua } from './topologia-de-agua'
 import { curvaDoCaminho, errosDaTopologiaDoCaminho } from './topologia-de-caminho'
 
@@ -55,6 +56,13 @@ function validarDocumentoInterno(
   if (new TextEncoder().encode(JSON.stringify(d)).length > LIMITES_CENARIO_V2.bytes)
     throw new CenarioInvalido(['Documento excede o orçamento de bytes'])
 
+  for (const marcador of d.marcadores) {
+    try {
+      eventoDoMarcador(marcador)
+    } catch {
+      erros.push(`Evento inválido em ${marcador.id}`)
+    }
+  }
   for (const m of d.modelos) {
     if (modelos.has(m.id)) erros.push(`Modelo duplicado: ${m.id}`)
     modelos.add(m.id)

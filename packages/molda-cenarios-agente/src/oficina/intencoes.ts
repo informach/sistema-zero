@@ -812,12 +812,16 @@ export function criarIntencoes(host: CenariosHost) {
               `Um modelo passa de ${LIMITES_DA_EXPORTACAO.studio.bytesPorModelo / MIB} MiB.`,
           ]),
           // A publicação no jogo leva o pacote Three: os mesmos tetos.
-          arquipelago: destino([
-            bytesDosModelos > LIMITES_DA_EXPORTACAO.bytesDoPacote &&
-              `Os modelos passam de ${LIMITES_DA_EXPORTACAO.bytesDoPacote / MIB} MiB.`,
-            arquivos > LIMITES_DA_EXPORTACAO.arquivos &&
-              `Passa de ${LIMITES_DA_EXPORTACAO.arquivos} arquivos.`,
-          ]),
+          ...((await host.espacos()).some((e) => e.tipo === 'oficial' && e.id === mundo.espacoId)
+            ? {
+                arquipelago: destino([
+                  bytesDosModelos > LIMITES_DA_EXPORTACAO.bytesDoPacote &&
+                    `Os modelos passam de ${LIMITES_DA_EXPORTACAO.bytesDoPacote / MIB} MiB.`,
+                  arquivos > LIMITES_DA_EXPORTACAO.arquivos &&
+                    `Passa de ${LIMITES_DA_EXPORTACAO.arquivos} arquivos.`,
+                ]),
+              }
+            : {}),
         },
       }
     },
