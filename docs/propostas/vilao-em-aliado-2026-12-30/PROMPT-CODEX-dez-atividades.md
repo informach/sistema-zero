@@ -89,6 +89,7 @@ O código em `gen/` é maquete: serve para copiar textos, medidas, cores e desen
 | 82 a 88 | Celular pequeno (320 px) | 82 Antes de começar · 83 Cena 1 · 84 Quarta · 85 Aula 5, passo 2 · 86 Aula 7, a pista · 87 Aula 8, passo 3 · 88 As respostas |
 | 89 a 92 | Tablet deitado (1024 px) | 89 O mapa · 90 Quarta · 91 Aula 7, a pista · 92 Aula 9, o fim |
 | 93 a 94 | Admin, no computador | 93 Escolher o mapa · 94 Escolher “Antes de ir” |
+| 95 a 98 | Aula 3, desenho novo | 95 Sexta, antes de escolher · 96 Sábado, antes de escolher · 97 Os oito desenhos · 98 Sexta, no computador |
 
 **Quando o print e a plataforma discordarem:** o print manda na organização da tela e nos textos. A plataforma manda no comportamento das peças que
 já existem (botão, campo, foco, menu, moldura da aula). **Quando o print e este arquivo discordarem num texto, vale este arquivo.**
@@ -563,7 +564,8 @@ explicar por que uma coisa aconteceu."
 | “Tenta de novo, vai!” ◆ | Já tentei! Caiu igual! | Você 1: animou e voltou pra panela. Dedé 1: montou do mesmo jeito | Você animou, e ele ainda não sabia o que mudar. |
 | “Olha embaixo do pedaço que caiu. O que tava segurando ele?” | Nada! Faltou um pé aqui. Deixa que eu ponho! | Você 1: mostrou onde olhar e voltou pra panela. Dedé 4: viu o que faltava, decidiu o conserto e testou | Você mostrou onde olhar e voltou pra panela. |
 
-**Sexta, 16h.** Cabe a atividade. Textos no print 12. Próximo: "Ir pra sábado".
+**Sexta, 16h.** Cabe a atividade. Textos no print 12. Próximo: "Ir pra sábado". Cena: o aplicativo de desenho com a folha em branco (print 95). O dragão só aparece depois
+da escolha, junto da resposta do Dedé, com um desenho para cada opção (print 97, `gen/arte-jeitos.mjs`).
 
 - Fazer junto: "Da reunião, não dá pra sentar com ele. Uma atividade que orienta cuida dessa parte, e depois você vê."
 - Dar uma pista: "Pra dar uma pista, você precisa ver onde ele parou. Da reunião, fica difícil. Uma atividade que orienta já traz as pistas."
@@ -574,7 +576,8 @@ explicar por que uma coisa aconteceu."
 | Uma aula que ensina a asa e deixa o resto com ele | Olha o meu dragão! Ele solta fogo pelo nariz! | Você 1: escolheu a atividade e quis ver depois. A atividade 1: ensinou a asa, uma parte de cada vez. Dedé 3: aprendeu a asa e inventou o resto do dragão | Uma aula ensinou a asa. O dragão foi ele que inventou. |
 | Um dragão já desenhado, pra ele pintar ◆ | Pintei de verde! Agora eu queria aprender a fazer o meu. | Você 1: escolheu a atividade. A atividade 3: trouxe o dragão desenhado. Dedé 1: escolheu as cores | O desenho já veio pronto, e ele escolheu as cores. |
 
-**Sábado, 10h.** Cabe fazer junto. Textos no print 43. Próximo: "Ver a semana inteira".
+**Sábado, 10h.** Cabe fazer junto. Textos no print 43. Próximo: "Ver a semana inteira". Cena: o terreno vazio com o rio (print 96). O que aconteceu aparece junto da resposta,
+como na sexta.
 
 - Dar uma pista: "Uma pista também serve. Só que hoje tem tempo de sobra, e ele ainda nem começou. Dá pra sentar e dividir o desafio."
 - Atividade: "Também dá. Hoje você tem tempo, e ele quer começar agora. Aproveite pra fazer junto."
