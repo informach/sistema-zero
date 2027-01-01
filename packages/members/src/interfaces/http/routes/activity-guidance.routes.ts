@@ -142,7 +142,8 @@ export function activityGuidanceRoutes(deps: ActivityGuidanceRoutesDeps) {
       // ── Experimentar como adulto ─────────────────────────────────────────────────────────
       .post(
         `${child}/activity-demos`,
-        ({ headers, params, body }) => deps.demos.open(context(headers, params.profileId), body),
+        ({ headers, params, body, request }) =>
+          deps.demos.open(context(headers, params.profileId), body, request.signal),
         { params: t.Object({ profileId: Uuid }), body: Body },
       )
       .get(

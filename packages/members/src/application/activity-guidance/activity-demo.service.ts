@@ -21,6 +21,7 @@ import {
 import { toLearnerActivityContent } from '@sistemazero/core/activity-library'
 import { ValidationError } from '@sistemazero/core/errors'
 import type { ParentProfileActor } from '@sistemazero/core/family-identity'
+import type { Logger } from '@sistemazero/core/logging'
 import { sha256Hex } from '@sistemazero/core/security'
 import { licenseCoverage } from '../../domain/access-rights/access-decision'
 import { CurrentActivityGuardian } from '../../domain/activity-attempts/activity-guardian-context'
@@ -37,6 +38,7 @@ import {
   ActivityAccessUnavailableError,
   ActivityRevisionWithdrawnError,
 } from '../../domain/activity-library/errors'
+import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
 import type { ActivityDemoPrivateObjects } from '../../domain/ports/activity-demo-private.port'
 import type { ActivityDemoStore } from '../../domain/ports/activity-demos.port'
 import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
@@ -74,6 +76,7 @@ export class ActivityDemoService {
 
   constructor(
     private readonly deps: {
+      logger: Logger
       demos: ActivityDemoStore<Tx>
       repository: Pick<DrizzleActivityAttemptRepository, 'inGuardianOperation' | 'inGuardianRead'>
       library: Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>
@@ -123,13 +126,48 @@ export class ActivityDemoService {
   }
 
   /** Abre (ou reabre) a demonstração da revisão vigente. Sem variante: a primeira para casa. */
-  async open(context: Context, raw: unknown): Promise<GuardianActivityDemo> {
+  async open(context: Context, raw: unknown, signal?: AbortSignal): Promise<GuardianActivityDemo> {
     const parsed = OpenGuardianActivityDemoCommandSchema.safeParse(raw)
     if (!parsed.success) throw new ValidationError('Escolha a atividade para experimentar.')
-    const command = parsed.data
+    signal?.throwIfAborted()
+    const started = performance.now()
     const current = this.current(context)
+    const version = await this.access.organize(current, context.profileId)
+    const deadline = Date.parse(current.validUntil)
+    try {
+      return await this.openAuthorized(context, parsed.data, current, signal)
+    } catch (error) {
+      // Só uma janela do Auth esgotada com a sessão original ainda válida.
+      // Nunca prolongar a prova, repetir uma recusa ou reaproveitar fatos da transação.
+      const now = this.deps.clock().getTime()
+      const elapsed = performance.now() - started
+      if (
+        !(error instanceof ParentAuthorityUnavailableError) ||
+        !(now >= deadline && now < Date.parse(context.sessionExpiresAt ?? '')) ||
+        elapsed >= 5000 ||
+        signal?.aborted
+      )
+        throw error
+      this.deps.logger.info('activity_demo.authorization_window_elapsed', {
+        elapsedMs: Math.round(elapsed),
+      })
+      const fresh = this.current(context)
+      const confirmed = await this.access.organize(fresh, context.profileId)
+      if (confirmed !== version) throw error
+      // A mesma operação consulta primeiro o recibo. Se houve COMMIT, só relê a
+      // demonstração. Se houve rollback, passa novamente pelas travas e licenças.
+      return this.openAuthorized(context, parsed.data, fresh, signal)
+    }
+  }
+
+  private async openAuthorized(
+    context: Context,
+    command: OpenGuardianActivityDemoCommand,
+    current: CurrentActivityGuardian,
+    signal?: AbortSignal,
+  ): Promise<GuardianActivityDemo> {
+    signal?.throwIfAborted()
     const actor = current.actor
-    await this.access.organize(current, context.profileId)
     const openingHash = requestHashOf('demo.open', actor.userId, {
       profileId: context.profileId,
       ...command,
@@ -175,6 +213,7 @@ export class ActivityDemoService {
               { evidence: async () => facts },
             )
           : null
+      signal?.throwIfAborted()
       await this.deps.repository.inGuardianOperation(
         current,
         this.deps.library,
@@ -247,6 +286,7 @@ export class ActivityDemoService {
       },
     )
     current.assertCurrent()
+    signal?.throwIfAborted()
     const { response } = await this.deps.repository.inGuardianOperation(
       current,
       this.deps.library,
