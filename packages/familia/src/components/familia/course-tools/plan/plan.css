@@ -783,6 +783,15 @@
   .pl-ready svg {
     width: 17px;
   }
+  .pl-today-top .pl-scene .pl-item {
+    left: auto;
+    right: 5px;
+    bottom: 4px;
+  }
+  .pl-today-top .pl-scene.parar .pl-item {
+    right: auto;
+    left: 3px;
+  }
   .pl-content .pl-phrase {
     gap: 11px;
   }

@@ -36,6 +36,7 @@ await runFamiliaComponentBrowser(
     },
   },
   async ({ page, origin, artifacts }) => {
+    page.on('pageerror', (error) => console.error(error.stack))
     const wide = [360, 768, 1440]
     const sizes = process.env.PLAN_MATRIX ? [320, 360, 390, 768, 1024, 1440] : wide
     const open = async (screen) => {

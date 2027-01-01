@@ -294,7 +294,7 @@ function Phrase(props: Props) {
   )
 }
 
-function Guide({ day, child, slug, outline }: Props & { slug: string; outline: string[] }) {
+function Guide({ day, child, slug, outline, view }: Props & { slug: string; outline: string[] }) {
   const { guide } = day
   const name = child.answers.nome
   const [opened, expand] = useState(false)
@@ -338,8 +338,8 @@ function Guide({ day, child, slug, outline }: Props & { slug: string; outline: s
         <p>
           <b>
             Treino de hoje
-            {day.skill && props.view.choices[day.skill]
-              ? `: ${lower(props.view.choices[day.skill] ?? '')}`
+            {day.skill && view.choices[day.skill]
+              ? `: ${lower(view.choices[day.skill] ?? '')}`
               : ''}
           </b>
           {day.exercise ?? guide.sinal}
