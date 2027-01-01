@@ -79,57 +79,6 @@ const tema =
 const faixa = 'visionario'
 const familia = 'https://community-staging-66f2.up.railway.app'
 const pausa = (ms: number) => new Promise((r) => setTimeout(r, ms))
-async function preparar(admin: string, child: string) {
-  const token = admin
-  let after = null
-  const libs: any[] = []
-  for (let n = 0; n < 25; n++) {
-    const q = new URLSearchParams({ limit: '20' })
-    if (after) q.set('after', JSON.stringify(after))
-    const r = await api(token, '/members/admin/activity-libraries?' + q)
-    if (r.status !== 200 || !Array.isArray(r.dados?.items)) {
-      registrar('falha lista', { status: r.status, codigo: seg(codigoDoErro(r.dados, r.status)) })
-      break
-    }
-    libs.push(...r.dados.items)
-    if (!r.dados.hasMore) break
-    after = r.dados.nextCursor
-    if (!after) break
-  }
-  const base = '/members/admin/access-rights/'
-  const st = await api(admin, base + 'profiles/' + child)
-  confere(st.status === 200 && st.dados.profileId === child)
-  const endsAt = new Date(Date.now() + 86400000).toISOString()
-  for (const area of areas)
-    for (const nivel of niveis) {
-      const lib = libs.find(
-        (l) => l.slug === area + '-' + faixa + '-' + nivel && (l.status ?? l.state) === 'published',
-      )
-      confere(lib && uuid(lib.id))
-      if (
-        st.dados.grants.some((g: any) => g.resource?.libraryId === lib.id && g.status === 'active')
-      )
-        continue
-      const r = await borda(
-        c,
-        'POST',
-        base + 'manual-grants',
-        {
-          operationId: crypto.randomUUID(),
-          profileId: child,
-          resource: { kind: 'activity_library', libraryId: lib.id, catalogAudience: 'family' },
-          actions: ['read', 'start', 'continue', 'execute', 'edit', 'mediate'],
-          endsAt,
-          reason:
-            'Staging — primeira abertura no Family com conta fictícia por 24h, Digitação e Oficina.',
-        },
-        admin,
-      )
-      registrar('acesso temporário', { area, nivel, faixa, status: r.status })
-      confere(r.status >= 200 && r.status < 300)
-      await pausa(800)
-    }
-}
 test('Primeiras aberturas reais no Family', async ({ browser }) => {
   const pessoa = await novaPessoa(browser, 'Family')
   const p = pessoa.page
@@ -166,76 +115,155 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
     })
     await p.locator('button').filter({ hasText: 'Digitação' }).first().waitFor()
     const ids = new Set<string>()
+    let posts = 0
+    p.on('request', (r) => {
+      if (r.method() === 'POST' && new URL(r.url()).pathname.endsWith('/demonstracoes')) posts++
+    })
+    const persistidos: any[] = []
     let falhas = 0
     let rede: number[] = []
     p.on('response', (r) => {
       if (r.status() >= 400) rede.push(r.status())
     })
-    const chunks = new Set<string>()
-    p.on('response', (r) => {
-      const u = new URL(r.url())
-      if (
-        u.origin === familia &&
-        /^\/_next\/static\/chunks\/[a-zA-Z0-9_~.-]+\.js$/.test(u.pathname)
-      )
-        chunks.add(u.pathname)
-    })
-    const href =
-      familia +
-      '/aprender/bibliotecas/experimentar?' +
-      new URLSearchParams({ crianca: child, revisao: seen[0].revisionId })
-    await p.goto(href)
-    await p.locator('.kz-dig:visible,.kz-ofi:visible').first().waitFor()
-    await pausa(2200)
-    registrar('pilha', {
-      chunks: chunks.size,
-      versao: await p.locator('html').getAttribute('data-dpl-id'),
-      frames: pessoa.erros[0]
-        ?.match(/chunks\/[a-zA-Z0-9_~.-]+\.js(?:\?dpl=[a-z0-9]+)?:[0-9]+:[0-9]+/gi)
-        ?.slice(0, 6),
-    })
-    const alvos = items.filter((_, i) => i % 2 === 0)
-    for (const [i, x] of alvos.entries()) {
-      await pausa(2700)
-      const path = familia + '/api/familia/children/' + child + '/bibliotecas/demonstracoes'
-      const headers = {
-        'x-sz-session': (await p.locator('meta[name=sz-session]').getAttribute('content'))!,
-        'x-sz-viewer': conta.userId,
-        origin: familia,
-        referer: href,
-      }
-      const g = await p.request.get(path + '?resume=' + x.rev, { headers })
-      confere(g.status() === 200 && (await g.json()).demo === null)
+    for (const [i, x] of items.entries()) {
+      await pausa(2400)
       const inicio = Date.now()
-      const w = await p.request.post(path, {
-        headers,
-        data: { operationId: crypto.randomUUID(), revisionId: x.rev, variantId: null },
-      })
-      const b = await w.json()
-      const ok =
-        w.status() === 200 && uuid(b.demoId) && b.revisionId === x.rev && b.variantId === x.v
-      registrar('gravacao', {
-        i,
-        app: x.app,
-        status: w.status(),
-        ms: Date.now() - inicio,
-        ok,
-        codigo: seg(b.error?.code),
-      })
-      confere(ok)
-      ids.add(b.demoId)
+      const href =
+        familia +
+        '/aprender/bibliotecas/experimentar?' +
+        new URLSearchParams({ crianca: child, revisao: x.rev })
+      const medir = async (m: string) => {
+        const r = await p.waitForResponse(
+          (r) => new URL(r.url()).pathname.endsWith('/demonstracoes') && r.request().method() === m,
+          { timeout: 11000 },
+        )
+        const b = await r.json()
+        if (i < 2) registrar('leitura', { m, status: r.status(), vazio: b.demo === null })
+        const t = r.request().timing()
+        return { ms: Math.round(t.responseEnd), status: r.status(), b: b.data ?? b }
+      }
+      try {
+        const get = medir('GET'),
+          post = medir('POST')
+        const [g, w] = await Promise.all([
+          get,
+          post,
+          p.goto(href, { waitUntil: 'domcontentloaded' }),
+        ])
+        const fim = Date.now() - inicio
+        const el = p.locator('.kz-dig:visible,.kz-ofi:visible').first()
+        await el.waitFor({ timeout: 16000 })
+        const tela = Date.now() - inicio
+        const dados = await el.evaluate((e) => ({
+          app: e.matches('.kz-dig') ? 'digitacao' : 'empreendedorismo',
+          faixa: e.getAttribute('data-faixa'),
+        }))
+        const dpl = await p.locator('html').getAttribute('data-dpl-id')
+        const ok =
+          g.status === 200 &&
+          g.b.demo === null &&
+          w.status === 200 &&
+          uuid(w.b.demoId) &&
+          w.b.revisionId === x.rev &&
+          w.b.variantId === x.v &&
+          dados.app === x.app
+        registrar('abertura', {
+          i,
+          app: x.app,
+          deploy: dpl?.slice(0, 10),
+          faixa: seg(dados.faixa),
+          get: g.ms,
+          post: w.ms,
+          fim,
+          tela,
+          ok,
+        })
+        confere(ok)
+        ids.add(w.b.demoId)
+        persistidos.push({ href, id: w.b.demoId, app: x.app })
+        if (x.app === 'digitacao') {
+          const frase = await el
+            .locator('.kz-dig-frase')
+            .first()
+            .getAttribute('aria-label', { timeout: 3500 })
+          if (frase && /^[a-z0-9]$/i.test(frase[0]!)) {
+            await el.focus()
+            await p.keyboard.type(frase[0]!)
+            await el.locator('.kz-dig-letra[data-estado=feita]').first().waitFor({ timeout: 3500 })
+            registrar('interacao', { i, app: x.app })
+          }
+        } else {
+          const opcao = el.locator('button[aria-pressed=false]:visible').first()
+          if (await opcao.isVisible()) {
+            await opcao.click()
+            await el.locator('button[aria-pressed=true]').first().waitFor({ timeout: 3500 })
+            registrar('interacao', { i, app: x.app })
+          }
+        }
+      } catch (err) {
+        const txt = await p.locator('body').innerText()
+        registrar('falhou', {
+          msgs: pessoa.erros
+            .slice(-5)
+            .map((s) =>
+              s.slice(0, 135).replace(/https?:[^ ]+|[\w-]{16,}|[^ ]*@[^ ]*|[0-9]{5,}/g, '*'),
+            ),
+          tela: [
+            'Tentar',
+            'Carregando',
+            'novamente',
+            'conexão',
+            'disponível',
+            'sessão',
+            'experimento',
+            'Não foi',
+            'erro',
+          ].filter((x) => txt.includes(x)),
+          i,
+          linha: String((err as Error).stack).match(/navegacao.spec.ts:(\d+)/)?.[1],
+        })
+        if (++falhas >= 2) break
+      }
+    }
+    let retomadas = 0
+    for (const x of persistidos) {
+      await pausa(2100)
+      const leitura = p.waitForResponse(
+        (r) =>
+          new URL(r.url()).pathname.endsWith('/demonstracoes') && r.request().method() === 'GET',
+        { timeout: 14000 },
+      )
+      const [r] = await Promise.all([leitura, p.goto(x.href, { waitUntil: 'domcontentloaded' })])
+      const b = await r.json()
+      confere(r.status() === 200 && b.demo?.demoId === x.id)
+      await p
+        .locator(x.app === 'digitacao' ? '.kz-dig:visible' : '.kz-ofi:visible')
+        .first()
+        .waitFor({ timeout: 12000 })
+      retomadas++
     }
     const atuais = await list(await entrarNaBorda(c, conta, 'Família'), child, 'activity-demos')
     const confirmados = atuais.filter((x) => ids.has(x.demoId)).length
     registrar('persistencia', {
       confirmados,
-      esperados: alvos.length,
+      retomadas,
+      posts,
+      falhas,
+      esperados: items.length,
       antes: seen.length,
       depois: atuais.length,
       erros: pessoa.erros.length,
       rede: rede.slice(0, 10),
     })
-    confere(confirmados === alvos.length && atuais.length === seen.length + alvos.length)
+    confere(
+      posts === items.length &&
+        retomadas === items.length &&
+        !falhas &&
+        !pessoa.erros.length &&
+        !rede.length &&
+        confirmados === items.length &&
+        atuais.length === seen.length + items.length,
+    )
   } catch (err) {
     registrar('erro', { linha: String((err as Error).stack).match(/navegacao.spec.ts:(\d+)/)?.[1] })
     throw Error('Falha na verificação')
