@@ -159,7 +159,7 @@ Dar uma pista rápida enquanto o filho assiste, voltar pro que estava fazendo e 
 
 ## video-a4-conferir · Agora me explica
 
-Escolher um vídeo que ensina, pedir pro filho explicar o que entendeu e reconhecer uma aula que já faz isso com a criança. Cerca de 375 s com as pausas. Cenário `sala`. Grupo de objetos `celular`. Elenco helena, julio, dede-inventor, debinha-crianca.
+Escolher um vídeo que ensina, pedir pro filho explicar o que entendeu e reconhecer uma aula que já faz isso com a criança. Cerca de 387 s com as pausas. Cenário `sala`. Grupo de objetos `celular`. Elenco helena, julio, dede-inventor, debinha-crianca.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
@@ -190,11 +190,11 @@ Escolher um vídeo que ensina, pedir pro filho explicar o que entendeu e reconhe
 | 25 | “E, se faltar uma parte, vocês voltam no vídeo e procuram juntos.” | medio-da-professora | O filho volta o vídeo. O adulto acompanha. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
 | 26 | “Com os menores, fica por perto enquanto eles assistem.” | medio-da-professora | Uma criança pequena estica os braços e depois se encolhe. Manter Helena como narradora. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
 | 27 | “Com um filho adolescente, pede ajuda de verdade.” | medio-da-professora | Adulto e filho mais velho à mesa. O filho explica com as mãos. Sem atribuir a Dedé a idade do exemplo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 28 | “E no dia em que você não consegue perguntar?” | medio-da-professora | Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da aula. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Exemplo |
-| 29 | “O vídeo é curtinho.” | detalhe | Trecho real do vídeo da aula, com o quadrado girado e os quatro lados contados. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
-| 30 | “E, logo em seguida, vem a atividade sobre o que ela acabou de ver.” | detalhe | Tela real da atividade. O triângulo virado e as opções dois, três e quatro. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
-| 31 | “Três! Ele só virou de lado!” | proximo | Debinha toca no três. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
-| 32 | “Olha que legal. Repetir o vídeo não resolve, porque a figura mudou.” | detalhe | Tela real. Ao lado, o quadrado do vídeo e o triângulo da atividade. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
+| 28 | “E no dia em que você não consegue perguntar?” | medio-da-professora | Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a videoaula. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Exemplo |
+| 29 | “Ela conta como um desenho viaja de um aparelho pro outro.” | detalhe | Trecho real da videoaula. O desenho ganha a grade, e os números 1 e 0 aparecem embaixo dos quadradinhos. Gravar só quando o vídeo dessa aula estiver pronto no aplicativo. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
+| 30 | “E, logo em seguida, vem a atividade.” | detalhe | Tela real da atividade. O coração montado, o toque em Transmitir desenho e os números que chegam. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
+| 31 | “Um, zero, um... É o meu coração! Chegou igualzinho!” | proximo | Debinha lê os números e pinta os quadradinhos, um por um. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
+| 32 | “Olha que legal. Só repetir o vídeo não resolve, porque agora o desenho é outro.” | detalhe | Tela real. O desenho enviado e o recebido, lado a lado, iguais. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
 | 33 | “E vale o que a gente combinou na aula passada.” | medio-da-professora | Adulto ao lado na primeira vez. Depois, o filho explica com o aparelho guardado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Exemplo |
 | 34 | “Então, guarda assim. Escolher um bom vídeo é a primeira metade.” | medio-da-professora | Rever o vídeo do polvo e o Dedé explicando na cozinha. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
 | 35 | “A sua parte é escolher e querer entender.” | medio-da-professora | Júlio escuta. Dedé explica. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
@@ -214,7 +214,7 @@ Escolher um vídeo que ensina, pedir pro filho explicar o que entendeu e reconhe
 - Linha 26. “Faz pra mim como é que o polvo faz?”
 - Linha 27. “Eu nunca entendi direito o que é inflação. Você me explica?”
 - Linha 32. “Agora me explica”
-- Linha 33. “Por que o quadrado virou e continuou quadrado?”
+- Linha 33. “Como é que o desenho chegou do outro lado?”
 - Linha 36. “Peraí, deixa eu ver essa parte de novo!”
 - Linha 38. “Olhei pro motor dessa vez, hein?”
 - Linha 39. “Assiste comigo?”
@@ -239,6 +239,6 @@ Escolher um vídeo que ensina, pedir pro filho explicar o que entendeu e reconhe
 
 **Dedé** “Esticou o saquinho, a cor aparece. Encolheu, ela some!”
 
-**Debinha** “Três! Ele só virou de lado!”
+**Debinha** “Um, zero, um... É o meu coração! Chegou igualzinho!”
 
 **Último quadro.** Encerrar no acesso à prática.

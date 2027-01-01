@@ -194,17 +194,17 @@
 
 [warmly] Com um filho adolescente, pede ajuda de verdade. Eu nunca entendi direito o que é inflação. Você me explica? Ensinar alguma coisa pro pai ou pra mãe costuma dar um orgulho danado.
 
-[engaging, energetic, conversational voice] E no dia em que você não consegue perguntar? Existem plataformas que já fazem essa parte com a criança. Olha essa aula aqui.
+[engaging, energetic, conversational voice] E no dia em que você não consegue perguntar? Existem plataformas que já fazem essa parte com a criança. Olha essa videoaula aqui, feita pra quem tem nove ou dez anos.
 
-[interested, animated voice] O vídeo é curtinho. Ele mostra um quadrado de papel que vai virar pipa. Quando o papel gira, parece outra forma. Aí a criança conta os lados e vê que continua sendo um quadrado.
+[interested, animated voice] Ela conta como um desenho viaja de um aparelho pro outro. O aparelho não manda desenho, ele manda número. Então o desenho vira um monte de quadradinhos. Pintado vale um. Vazio vale zero. É desse jeito que uma foto sai do seu celular e chega no da sua mãe.
 
-[interested, animated voice] E, logo em seguida, vem a atividade sobre o que ela acabou de ver. Só que agora com um triângulo. Ele gira, e a tela pergunta quantos lados ainda tem.
+[interested, animated voice] E, logo em seguida, vem a atividade. Agora é a vez da criança. Ela monta um desenho, manda, e do outro lado só chegam os números.
 
-[excited] Três! Ele só virou de lado!
+[excited] Um, zero, um... É o meu coração! Chegou igualzinho!
 
-[confident, clear, unhurried voice] Olha que legal. Repetir o vídeo não resolve, porque a figura mudou. Ela precisa usar o que entendeu. É como se a atividade fizesse o Agora me explica no seu lugar.
+[confident, clear, unhurried voice] Olha que legal. Só repetir o vídeo não resolve, porque agora o desenho é outro. Ela precisa usar o que entendeu pra montar tudo de novo, na ordem certa. É como se a atividade fizesse o Agora me explica no seu lugar.
 
-[warmly] E vale o que a gente combinou na aula passada. Na primeira vez, você assiste com ele. Se ele ainda não dá conta, continua junto. Se já dá, deixa seguir sozinho e, no fim do dia, pede pra ele te explicar uma coisa da aula. Por que o quadrado virou e continuou quadrado?
+[warmly] E vale o que a gente combinou na aula passada. Na primeira vez, você assiste com ele. Se ele ainda não dá conta, continua junto. Se já dá, deixa seguir sozinho e, no fim do dia, pede pra ele te explicar uma coisa da aula. Como é que o desenho chegou do outro lado?
 
 [pleased, lively voice] Então, guarda assim. Escolher um bom vídeo é a primeira metade. A outra metade é pedir pro seu filho explicar o que entendeu.
 

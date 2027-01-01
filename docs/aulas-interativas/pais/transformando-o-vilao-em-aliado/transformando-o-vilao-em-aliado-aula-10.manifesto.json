@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-a10-rotina",
-      "plannedVideo": "Título: O dia com tempo\n\nEntender por que cada tipo de dia pede um jeito de ajudar e montar um plano com cinco perguntas pro dia em que dá pra sentar com o filho. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 1."
+      "plannedVideo": "Título: O dia com tempo\n\nEntender por que cada tipo de dia pede um jeito de ajudar e montar, passo a passo, o plano de um dia em que dá pra sentar com o filho. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 1."
     },
     {
       "key": "video-a10-convite",
@@ -95,7 +95,7 @@
     {
       "key": "rotina",
       "title": "O dia com tempo",
-      "objective": "Entender por que cada tipo de dia pede um jeito de ajudar e montar um plano com cinco perguntas pro dia em que dá pra sentar com o filho.",
+      "objective": "Entender por que cada tipo de dia pede um jeito de ajudar e montar, passo a passo, o plano de um dia em que dá pra sentar com o filho.",
       "intent": "explanation",
       "blockKeys": ["video-a10-rotina"],
       "workspaceKey": null,

@@ -910,17 +910,17 @@ Com um filho adolescente, pede ajuda de verdade. “Eu nunca entendi direito o q
 
 #### A pergunta logo depois do vídeo
 
-E no dia em que você não consegue perguntar? Existem plataformas que já fazem essa parte com a criança. Olha essa aula aqui.
+E no dia em que você não consegue perguntar? Existem plataformas que já fazem essa parte com a criança. Olha essa videoaula aqui, feita pra quem tem nove ou dez anos.
 
-O vídeo é curtinho. Ele mostra um quadrado de papel que vai virar pipa. Quando o papel gira, parece outra forma. Aí a criança conta os lados e vê que continua sendo um quadrado.
+Ela conta como um desenho viaja de um aparelho pro outro. O aparelho não manda desenho, ele manda número. Então o desenho vira um monte de quadradinhos. Pintado vale um. Vazio vale zero. É desse jeito que uma foto sai do seu celular e chega no da sua mãe.
 
-E, logo em seguida, vem a atividade sobre o que ela acabou de ver. Só que agora com um triângulo. Ele gira, e a tela pergunta quantos lados ainda tem.
+E, logo em seguida, vem a atividade. Agora é a vez da criança. Ela monta um desenho, manda, e do outro lado só chegam os números.
 
-Debinha diz “Três! Ele só virou de lado!”
+Debinha diz “Um, zero, um... É o meu coração! Chegou igualzinho!”
 
-Olha que legal. Repetir o vídeo não resolve, porque a figura mudou. Ela precisa usar o que entendeu. É como se a atividade fizesse o “Agora me explica” no seu lugar.
+Olha que legal. Só repetir o vídeo não resolve, porque agora o desenho é outro. Ela precisa usar o que entendeu pra montar tudo de novo, na ordem certa. É como se a atividade fizesse o “Agora me explica” no seu lugar.
 
-E vale o que a gente combinou na aula passada. Na primeira vez, você assiste com ele. Se ele ainda não dá conta, continua junto. Se já dá, deixa seguir sozinho e, no fim do dia, pede pra ele te explicar uma coisa da aula. “Por que o quadrado virou e continuou quadrado?”
+E vale o que a gente combinou na aula passada. Na primeira vez, você assiste com ele. Se ele ainda não dá conta, continua junto. Se já dá, deixa seguir sozinho e, no fim do dia, pede pra ele te explicar uma coisa da aula. “Como é que o desenho chegou do outro lado?”
 
 #### Pedir a explicação, em poucas palavras
 
@@ -2474,13 +2474,13 @@ Esta aula tem três vídeos, um para cada parte.
 
 ### Parte 1 de 3 · Vídeo 1 · O dia com tempo
 
-Cerca de 7 min
+Cerca de 8 min
 
 #### A pergunta que a gente trocou
 
 Na primeira aula, a gente trocou uma pergunta. Em vez de “Como é que eu tiro meu filho dessa tela?”, a gente passou a pensar “Como é que eu posso usar as telas pra ajudar meu filho a se desenvolver?” Hoje você vai responder isso do seu jeito, pra sua casa.
 
-E olha quanta coisa você já tem pra responder. Você viu o que dá pra fazer quando seu filho assiste, joga, conversa, pesquisa e cria na tela. E sabe três jeitos de ajudar. Fazer junto, dar uma pista ou escolher quem orienta.
+E você já tem quase tudo pra responder. Viu o que dá pra fazer quando seu filho assiste, joga, conversa, pesquisa e cria na tela. E sabe três jeitos de ajudar.
 
 #### O mesmo pedido, três vezes
 
@@ -2510,35 +2510,71 @@ E, nos três, quem pensou foi o filho. Por isso, nenhum jeito vale menos que o o
 
 Então a gente junta as duas coisas. No dia com tempo, vocês fazem junto. No dia corrido, você deixa uma pista. E, no dia em que não dá pra parar, quem orienta é uma atividade que você já escolheu.
 
-Claro que, mesmo com tempo de sobra, tem hora em que ele só precisa de uma pista. Isso você já sabe perceber. O dia só mostra até onde dá pra você ir.
-
 #### O que é um plano aqui?
 
 E o plano? Não é uma tabela na geladeira com horário pra tudo. É decidir, antes, uma coisa pequena pro dia que você tem. Porque, na correria, ninguém lembra de nada disso na hora.
 
-São cinco perguntas. Duas são sobre o seu filho, e você responde uma vez só. As outras três mudam com o dia.
+São cinco passos, e cada passo é uma pergunta. Primeiro eu te mostro a resposta do Júlio. Depois, você responde a sua. No fim deste vídeo, o seu primeiro dia já vai estar montado.
+
+#### 1. Do que ele gosta?
+
+Passo um. Do que ele gosta? Essa o Júlio respondeu na hora. Avião.
+
+Na sua casa, pode ser um bicho, um jogo, uma música, um personagem. Vale tudo o que faz o seu filho te chamar pra ver.
+
+E o seu filho? Do que ele gosta hoje?
+
+Lembrou de três ou quatro coisas? Melhor ainda. Você vai variando, e cada dia fica com uma.
+
+#### 2. O que vale a pena exercitar?
+
+Passo dois. O que vale a pena exercitar? Na escola, o Dedé acerta a conta e trava na hora de explicar como chegou nela. Então o Júlio escolheu a explicação.
+
+Pra achar a sua resposta, lembra que toda criança trava em alguma coisa. Tem a que desiste no primeiro erro. Tem a que começa sem pensar no que vai precisar. Tem a que acredita em tudo o que aparece.
+
+E o seu filho? O que ajudaria mais, agora?
+
+Guarda bem essas duas respostas. Elas são sobre o seu filho, e você responde uma vez só. Os outros três passos são sobre o dia. Mudou o dia, muda a resposta.
+
+#### 3. Como vai ser o meu dia?
+
+Passo três. Como vai ser o meu dia? É sábado, e o Júlio tem tempo. Dá pra sentar do lado e fazer junto.
+
+E ele não inventa um horário novo. O Dedé sempre pega o tablet depois do café, então o Júlio aproveita esse.
+
+Na sua casa, pode ser no sábado de manhã, pode ser depois do banho. Meia hora já vale muito.
+
+Em que dia você tem um tempinho e a tela já aparece?
+
+#### 4. O que ele vai fazer na tela?
+
+Passo quatro. O que ele vai fazer na tela? Assistir, jogar, conversar, pesquisar ou criar? Nesse sábado, o Dedé quer criar mais uma fase de avião.
+
+No dia com tempo, cabe qualquer um dos cinco usos. Se ele assiste, vocês param na parte que ninguém entendeu e voltam. Se ele joga, você vira o copiloto.
+
+Se ele conversa, vocês ligam juntos pra alguém da família. Se ele pesquisa, vocês escolhem juntos as palavras da busca. E, se ele cria, você é o ajudante.
+
+E o seu filho? O que ele vai fazer nesse dia?
+
+#### 5. O que eu vou dizer?
+
+Passo cinco. O que eu vou dizer? É uma frase só, pra começar. A do Júlio ficou assim. “Me ensina a montar uma fase dessas? Eu mexo e você me explica.”
+
+Repara que um passo puxa o outro. A fase é de avião, que é do que ele gosta. E o “você me explica” é o que o Júlio quer que ele pratique.
+
+Com os pequenos, pode ser “Vamos achar onde o cachorro se escondeu?” Com um adolescente, “Me ensina a jogar isso? Só vai devagar comigo.” E, se o assunto dele não tem graça nenhuma pra você, “Me mostra o melhor pedaço.”
+
+E você? Com que frase você vai começar?
+
+Pronto. Cinco respostas, e o seu dia com tempo já tá montado.
 
 #### O sábado do Júlio
 
-Vamos montar o do Dedé. A primeira. Do que ele gosta? Essa você já sabe. Avião.
-
-Se o seu filho gosta de três ou quatro coisas, melhor ainda. Você vai variando, e cada dia fica com uma.
-
-A segunda. O que vale a pena exercitar? Na escola, o Dedé acerta a conta e trava na hora de explicar como chegou nela. Então o Júlio quer que ele pratique a explicação.
-
-Essas duas valem pra semana inteira. Agora vem o dia. A terceira. Como vai ser o dia do Júlio? É sábado, e ele tem tempo. Então dá pra sentar do lado e fazer junto.
-
-O Dedé sempre pega o tablet depois do café. O Júlio não inventa um horário novo. Aproveita esse.
-
-A quarta. O que ele vai fazer na tela? Assistir, jogar, conversar, pesquisar ou criar? Nesse sábado, o Dedé quer criar mais uma fase de avião.
-
-E a quinta. O que o Júlio vai dizer?
+E como foi o sábado do Júlio? Depois do café, ele sentou no sofá e falou a frase.
 
 Júlio diz “Filho, hoje eu tenho tempo. Me ensina a montar uma fase dessas? Eu mexo e você me explica.”
 
 Dedé diz “Senta aqui, pai! Primeiro você puxa a pista!”
-
-#### Meia hora no sofá
 
 Júlio diz “Puxei! Ih, meu avião passou direto!”
 
@@ -2566,30 +2602,6 @@ Debinha diz “Aumenta, que eu vou tentar!”
 
 Ela sabia o que queria desenhar. A boca é que tava pequena demais pro dedo dela. Quando você não souber quanto ajudar, pergunta. Muitas vezes seu filho sabe.
 
-#### E nos outros usos?
-
-E se o seu filho nem gosta de criar fase? No dia com tempo, cabe qualquer um dos cinco usos.
-
-Se ele assiste, vocês param na parte que ninguém entendeu e voltam. Se ele joga, você vira o copiloto.
-
-Se ele conversa, vocês ligam juntos pra alguém da família. Se ele pesquisa, vocês escolhem juntos as palavras da busca. E, se ele cria, você é o ajudante.
-
-#### E se eu não gosto do que ele gosta?
-
-E se o assunto dele não tem graça nenhuma pra você? Senta do lado mesmo assim e pede uma coisa só. “Me mostra o melhor pedaço.” Você não precisa virar fã. Dez minutos de curiosidade já valem muito.
-
-#### Cada idade, um convite
-
-Com os pequenos, o convite pode ser “Vamos achar onde o cachorro se escondeu?” Com um adolescente, “Me ensina a jogar isso? Só vai devagar comigo.” O caminho é o mesmo. O que muda é o convite.
-
-#### O seu dia com tempo
-
-Agora é a sua vez. Pensa num momento da semana em que a tela já aparece e você tem um tempinho. Pode ser sábado de manhã. Pode ser depois do banho.
-
-Nessa hora, o que o seu filho gosta de fazer na tela?
-
-Achou? Então junta com o assunto que ele ama e escolhe uma frase pra começar. “Me ensina?” “Posso jogar com você?” “Vamos fazer um?”
-
 #### O dia com tempo, em poucas palavras
 
 Então, guarda assim. No dia com tempo, você entra na brincadeira dele.
@@ -2600,7 +2612,7 @@ E sabe como você percebe que deu certo? Quando ele pergunta “Pai, sábado que
 
 ### Parte 2 de 3 · Vídeo 2 · O dia corrido
 
-Cerca de 4 min
+Cerca de 5 min
 
 #### Uma terça-feira de verdade
 
@@ -2608,11 +2620,15 @@ Agora, o dia corrido. Vamos voltar pra terça-feira do Júlio. Ele chegou tarde,
 
 Nesse dia, o plano é uma frase. Você dá uma pista, volta pra panela e escuta depois. Cabe até no pior dia da semana.
 
-#### Só três perguntas mudam
+#### Só três passos mudam
 
-As duas perguntas sobre o Dedé já têm resposta. Ele gosta de avião, e o que vale a pena exercitar é a explicação. Então só faltam as três do dia.
+O plano do Dedé continua o mesmo. O passo um é avião, e o passo dois é a explicação. Então só faltam os três do dia.
 
-Como vai ser o dia do Júlio? Corrido. Com a panela no fogo, dá pra deixar uma pista. O que o Dedé vai fazer na tela? Assistir. É o vídeo que ele já vê na hora da janta. E o que o Júlio vai dizer?
+Passo três. Como vai ser o meu dia? Corrido. Com a panela no fogo, dá pra deixar uma pista.
+
+Passo quatro. O que ele vai fazer na tela? Assistir. É o vídeo que o Dedé já vê na hora da janta.
+
+E o passo cinco? O que o Júlio vai dizer?
 
 Júlio pergunta “Filho, repara no que o avião faz antes de pousar e depois me explica?”
 
@@ -2654,11 +2670,17 @@ Júlio pergunta “Aquela que vocês ficaram tentando? Como é que ele fez?”
 
 O não de ontem não estragou nada. O Júlio não insistiu nem ficou chateado. Guardou o assunto e, quando o filho voltou, tinha o que perguntar.
 
-#### Como montar a sua frase?
+#### O seu dia corrido
 
-Primeiro, escolhe a hora da correria em que a tela já aparece. A janta, o carro, a espera no médico.
+Agora é a sua vez. Os passos um e dois você já respondeu. No passo três, pensa na hora da correria em que a tela já aparece. A janta, o carro, a espera no médico.
 
-Depois, junta as duas partes. Onde olhar e me conta depois. Onde olhar muda com o que ele tá fazendo na tela.
+Qual é a sua hora da correria?
+
+No passo quatro, não precisa inventar nada. Vale o que ele já faz na tela nessa hora.
+
+O que o seu filho costuma fazer?
+
+E, no passo cinco, a frase tem sempre aquelas duas partes. O fim é igual, me conta depois. O que muda é onde olhar.
 
 #### Uma pista pra cada uso
 
@@ -2666,9 +2688,11 @@ Se ele assiste, “Repara em quem tá mentindo nessa história e me conta no jan
 
 Se ele conversa com a avó, “Pergunta do que ela brincava e depois me conta.” Se ele pesquisa, “Descobre qual é o bicho mais rápido e me mostra onde você achou.”
 
-E, se ele cria, “Escolhe a parte que deu mais trabalho e me mostra quando eu acabar aqui.”
+E, se ele cria, “Escolhe a parte que deu mais trabalho e me mostra quando eu acabar aqui.” Aí você deixa com a sua cara. Mais curta, mais engraçada, do jeito que vocês falam em casa.
 
-Reparou? A frase é sempre a mesma. Só muda onde olhar. Aí você deixa com a sua cara. Mais curta, mais engraçada, do jeito que vocês falam em casa.
+Como vai ficar a sua frase?
+
+Prontinho. Mais um dia montado.
 
 #### E se todo dia for corrido?
 
@@ -2694,7 +2718,7 @@ E sabe como você percebe que deu certo? Quando quem faz o convite é ele.
 
 ### Parte 3 de 3 · Vídeo 3 · O dia em que você não pode parar
 
-Cerca de 6 min
+Cerca de 7 min
 
 #### Quando não dá nem pra uma frase
 
@@ -2702,11 +2726,19 @@ E chegou a quinta-feira. O Júlio tá naquela reunião, de câmera ligada. Na su
 
 Nesse dia, quem ajuda é uma atividade que orienta. E o segredo é deixar ela escolhida antes, num dia mais calmo.
 
+#### A quinta-feira do Júlio
+
+O plano do Dedé continua com os mesmos passos. Passo três. Como vai ser o meu dia? Sem poder parar.
+
+Passo quatro. O que ele vai fazer na tela? Criar um jogo, numa aula que ensina um pedacinho de cada vez. O Júlio deixou essa aula escolhida no domingo.
+
+E o passo cinco fica pra mais tarde, quando o Júlio sair da reunião. Daqui a pouco a gente volta nele.
+
 #### A ajuda que já vem dentro
 
-Lembra das atividades que você viu aqui no curso? Tem uma pra cada uso.
+E que atividade pode ser essa? Lembra das que você viu aqui no curso? Tem uma pra cada uso.
 
-Pra quem assiste, a aula da pipa perguntou quantos lados o triângulo tinha.
+Pra quem assiste, aquela videoaula de como um desenho viaja de um aparelho pro outro. Ele assiste e, logo depois, é a vez dele de montar um desenho e mandar.
 
 Pra quem joga, o trem dos carimbos mostrou o vagão que ficou vazio.
 
@@ -2720,7 +2752,11 @@ Em todas elas, a criança tenta, vê o que aconteceu e continua. A ajuda já vem
 
 #### Como deixar tudo pronto?
 
-Num domingo tranquilo, escolhe uma atividade com aqueles quatro sinais. Ela deixa seu filho decidir, mostra o que aconteceu, ajuda quando ele pede e ensina um pedacinho de cada vez.
+Agora é a sua vez. Os passos um e dois você já tem, e o passo três é aquele dia em que não dá pra parar.
+
+Que dia é esse na sua casa?
+
+O passo quatro você resolve antes, num domingo tranquilo. Escolhe uma atividade com aqueles quatro sinais. Ela deixa seu filho decidir, mostra o que aconteceu, ajuda quando ele pede e ensina um pedacinho de cada vez.
 
 Faz a primeira vez com ele, pra ele saber como funciona e onde pede uma dica. E já combina onde vai usar e a hora de guardar.
 
@@ -2728,19 +2764,27 @@ Se ele é pequeno ou ainda não dá conta, deixa essa pra uma hora em que você 
 
 #### Me mostra o que você fez?
 
-E a última pergunta do plano, o que eu vou dizer? Nesse dia, ela fica pra mais tarde. O Júlio só conseguiu parar depois do jantar.
+E o passo cinco? O Júlio só conseguiu parar depois do jantar. Aí, sim, ele falou a frase dele.
 
-Júlio pergunta “Filha, me mostra uma coisa que você fez hoje?”
+Júlio pergunta “Filho, me mostra uma coisa que você fez hoje?”
 
-Debinha diz “O passarinho! Agora ele volta em outro lugar!”
+Dedé diz “Olha! Agora o piloto acende as luzes, e o avião acha a pista no escuro!”
 
-Júlio pergunta “Em outro lugar? Como é que você fez isso?”
+Júlio pergunta “E sem a luz, ele não acha?”
 
-Essa conversa pode ser no fim do dia ou no fim de semana, do tamanho que couber. É assim que seu filho sente que você se interessa, mesmo quando não tava ali.
+Dedé diz “Não! De noite, lá de cima, é tudo preto! Ele precisa enxergar a pista!”
+
+Olha a explicação aí de novo. E essa conversa pode ser no fim do dia ou no fim de semana, do tamanho que couber. É assim que seu filho sente que você se interessa, mesmo quando não tava ali.
+
+#### Três dias, um do lado do outro
+
+Agora olha os três dias do Júlio, um do lado do outro. Os passos um e dois são iguais nos três. O Dedé gosta de avião, e o Júlio quer que ele pratique a explicação.
+
+O que muda é do passo três pra baixo. No sábado, com tempo, eles montam uma fase juntos. Na terça, corrida, o Dedé assiste, e o Júlio deixa uma pista. Na quinta, o Júlio não pode parar, e quem orienta é a aula que já tava escolhida.
+
+São três dias bem diferentes. E, nos três, quem pensou e explicou foi o Dedé.
 
 #### A sua primeira semana
-
-Então, a sua primeira semana pode ser assim. No dia com tempo, vocês fazem uma coisa juntos. No dia corrido, você deixa uma frase. E, no dia em que não dá pra parar, entra a atividade que já tá escolhida.
 
 Essa é a semana do Júlio. Na sua, pode ter dois dias com tempo. Pode ser tudo corrido. Quem manda é a sua rotina.
 
@@ -2748,9 +2792,13 @@ E não precisa marcar a semana inteira logo de cara. Quem resolve mudar tudo na 
 
 Qual dia você vai experimentar primeiro?
 
-Pra te ajudar nisso, tem o Plano Telas Aliadas. Ele abre na página do curso quando você concluir esta aula. E já conhece o seu filho, porque usa a idade dele, os assuntos de que ele gosta e o que você escolheu exercitar.
+#### O plano que já vem montado
 
-Você marca os dias e diz como vai estar em cada um. A semana já vem montada, com uma ideia e uma frase pra cada dia. Não combinou com a sua casa? Você troca o assunto, o que ele vai fazer na tela ou a própria frase.
+E você não precisa montar isso tudo de cabeça. Pra te ajudar, tem o Plano Telas Aliadas. Ele abre na página do curso quando você concluir esta aula, e segue esses mesmos cinco passos.
+
+O um e o dois ele já sabe, porque usa o que você contou durante o curso, até a idade do seu filho. O três é com você. Você marca os dias e diz como vai estar em cada um.
+
+Aí o quatro e o cinco já vêm prontos, com uma ideia e uma frase pra cada dia. Não combinou com a sua casa? Você troca o assunto, o que ele vai fazer na tela ou a própria frase.
 
 E, na hora da correria, é só abrir e ler a frase de hoje. O sábado calmo virou uma confusão? Você troca ali mesmo. Depois, conta como foi, e a semana seguinte já vem ajustada.
 
