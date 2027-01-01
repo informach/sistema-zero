@@ -474,6 +474,20 @@ await runFamiliaComponentBrowser(
             )
             assert.deepEqual(cortes, [])
             await page.screenshot({ path: join(artifacts, 'aula-320.png') })
+            // No celular pequeno o vídeo aparece ao abrir, sem rolar: o alto da aula não o empurra
+            // para trás da barra de baixo.
+            await page.setViewportSize({ width: 360, height: 640 })
+            const visivel = await page.evaluate(() => {
+              window.scrollTo(0, 0)
+              const video = document.querySelector('video').getBoundingClientRect()
+              const barra = document.querySelector('.sz-lesson-nav-inner').getBoundingClientRect()
+              return (Math.min(video.bottom, barra.top) - video.top) / video.height
+            })
+            await page.screenshot({ path: join(artifacts, 'aula-360.png') })
+            assert.ok(
+              visivel > 0.7,
+              `só ${Math.round(visivel * 100)}% do vídeo aparece em 360 × 640`,
+            )
             await page.setViewportSize({ width: 390, height: 844 })
             await lista.click()
             const painel = page.getByRole('complementary', { name: 'Aulas do curso' })

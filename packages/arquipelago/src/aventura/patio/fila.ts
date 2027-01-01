@@ -13,7 +13,10 @@ export function filaPatio(
   signal: AbortSignal,
   perfil: string,
   armazenamento?: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>,
+  somenteLeitura = false,
 ) {
+  // Suporte pode experimentar a ilha sem tocar na fila nem no progresso da pessoa.
+  if (somenteLeitura) armazenamento = undefined
   const chave = 'arquipelago.patio.1.' + perfil
   const fila: PedidoPatio[] = []
   let atual = inicial,
@@ -122,9 +125,11 @@ export function filaPatio(
         ? 'Pátio indisponível'
         : falhou
           ? 'Sem conexão. Vou tentar de novo.'
-          : fila.length
-            ? 'Salvando…'
-            : ''
+          : somenteLeitura
+            ? 'Somente leitura • sem salvar'
+            : fila.length
+              ? 'Salvando…'
+              : ''
     },
     confirmar,
     atualizar,
@@ -137,6 +142,7 @@ export function filaPatio(
       const r = aplicar(atual, pedido)
       if (!r) return false
       atual = r
+      if (somenteLeitura) return true
       fila.push(pedido)
       guardar()
       void confirmar()

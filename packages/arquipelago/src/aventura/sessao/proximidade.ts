@@ -1,6 +1,7 @@
 import type { Jogador } from '../contratos'
 import type { criarMovimento } from '../fisica/locomocao'
 import type { Livro } from '../jornada'
+import { oficinaPerto } from '../missoes/correspondencia/locais'
 import { avaliarEntorno, chegouAoBosque } from '../regras/entorno'
 import type { Sinais } from '../sinais'
 import type {
@@ -28,6 +29,7 @@ interface Dependencias {
   user: Jogador
   atualizarPomar: () => void
   detectarSalto: (i: number) => boolean
+  acaoLocal?: () => string | undefined
   renderHUD: () => void
 }
 export function prepararProximidade({
@@ -47,9 +49,12 @@ export function prepararProximidade({
   user,
   atualizarPomar,
   detectarSalto,
+  acaoLocal,
   renderHUD,
 }: Dependencias) {
   let desafioAnterior = 0
+  let ultimaAcao: string | undefined
+  let oficinaAnterior: ReturnType<typeof oficinaPerto>
   function proximity(force = false) {
     const i = island()
     const { site, label, tok, pet, animal, folha, frutaPerto, local, acao } = avaliarEntorno(
@@ -67,13 +72,19 @@ export function prepararProximidade({
         castelo: !!g.castelo,
       },
     )
+    const oficina = oficinaPerto(user)
+    const recanto = acaoLocal?.()
     force ||=
+      oficina !== oficinaAnterior ||
+      recanto !== ultimaAcao ||
       mov.mudouAgua ||
       animal !== descobertas.lembrancaPerto ||
       folha !== descobertas.paginaPerto ||
       frutaPerto !== indicadores.frutaPerto ||
       local !== indicadores.localAtual ||
       acao !== indicadores.acaoParque
+    oficinaAnterior = oficina
+    ultimaAcao = recanto
     mov.mudouAgua = false
     descobertas.lembrancaPerto = animal
     descobertas.paginaPerto = folha

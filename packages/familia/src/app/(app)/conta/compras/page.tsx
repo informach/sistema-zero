@@ -142,7 +142,7 @@ async function VagasDoPacote({ read }: { read: ReturnType<typeof lerVagasDoPacot
       <Link
         href={FAMILIA_ROUTES.minhaFamilia}
         prefetch={false}
-        className="sz-link font-bold self-start"
+        className="sz-link inline-flex min-h-11 items-center self-start"
       >
         Ir para Minha família
       </Link>

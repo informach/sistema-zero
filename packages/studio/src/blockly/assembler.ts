@@ -22,7 +22,7 @@ export interface AssemblerOption {
   value: string
   label: string
   /** Miniatura (arte pronta), como endereço de imagem. */
-  thumb?: string
+  thumb?: () => Promise<string>
 }
 
 export interface AssemblerEntry {
@@ -141,7 +141,7 @@ function entryFor(block: Blockly.Block, field: Blockly.Field): AssemblerEntry | 
         value: art.value,
         label: art.label,
         fixa: true,
-        thumb: builtinDataUrl(art.svg),
+        thumb: () => builtinDataUrl(art.svg),
       })),
     }
   }

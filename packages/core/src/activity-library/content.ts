@@ -3,34 +3,32 @@ import { ActivityInteractionDefinitionSchema } from '../activity-interactions'
 import { ContentRefSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
 import { TrailBadgeSchema } from '../trail-badge'
+import {
+  ActivityModalitySchema,
+  stepFields,
+  title,
+  variantFields,
+  workspaceFor,
+} from './content-shape'
 import { ActivityCriterionSchema, INTERACTIVE_CRITERION_RULE_REF } from './criteria'
+import { ActivityLearningSchema, ActivityStepLearningSchema } from './learning'
 import {
-  ActivityInteractionPolicySchema,
-  ActivityLearningSchema,
-  ActivityStepLearningSchema,
-} from './learning'
-import {
-  ActivityAssetRefSchema,
-  ActivityDeviceSchema,
-  ActivityFormatSchema,
   ActivityProjectRefSchema,
-  ActivityToolSchema,
   HomeActivityGuideRefSchema,
-  LearnerDocumentRefSchema,
   ProfessionalActivityGuideRefSchema,
 } from './materials'
 import { ActivityCurricularPracticeSchema, ActivityRecordSchema } from './record'
 import { ActivityVariantStudioSchema } from './studio-config'
 import { ActivityStudioObjectivesSchema } from './studio-objectives'
 
-const title = z.string().trim().min(1).max(160)
-/** Frases do Contar: poucas e curtas (a criança lê cada uma num cartão). */
-export const ACTIVITY_REFLECTION_STATEMENTS_MAX = 6
-export const ACTIVITY_REFLECTION_STATEMENT_MAX = 160
+export {
+  ACTIVITY_REFLECTION_STATEMENT_MAX,
+  ACTIVITY_REFLECTION_STATEMENTS_MAX,
+  ActivityModalitySchema,
+} from './content-shape'
+
 const description = z.string().trim().min(1).max(4_000)
 const notes = z.array(description).max(40).readonly()
-/** Ausente nas revisões anteriores: equivale a projeto sem mudar o JSON publicado. */
-export const ActivityModalitySchema = z.enum(['project', 'interactive'])
 export const ActivityObjectiveSchema = z
   .strictObject({
     id: IdentityUuidSchema,
@@ -43,57 +41,16 @@ export const ActivityObjectiveSchema = z
       .readonly(),
   })
   .readonly()
-const workspace = z
-  .discriminatedUnion('kind', [
-    z.strictObject({
-      kind: z.literal('project'),
-      tool: ActivityToolSchema,
-      start: z
-        .discriminatedUnion('kind', [
-          z.strictObject({ kind: z.literal('material'), project: ActivityProjectRefSchema }),
-          z.strictObject({ kind: z.literal('previous_step'), stepId: IdentityUuidSchema }),
-        ])
-        .readonly(),
-      importFromSteps: z
-        .array(IdentityUuidSchema)
-        .max(12)
-        .refine((ids) => new Set(ids).size === ids.length)
-        .readonly(),
-    }),
-    z.strictObject({ kind: z.literal('playtest'), projectStepId: IdentityUuidSchema }),
-    z.strictObject({
-      kind: z.literal('interactive'),
-      interaction: ActivityInteractionDefinitionSchema,
-    }),
-    z.strictObject({
-      kind: z.literal('reflection'),
-      /**
-       * Frases de autoria que a criança pode escolher no Contar ("Escolha o que vale para você"),
-       * além das próprias palavras. Ausente = só o texto livre.
-       */
-      statements: z
-        .array(z.string().trim().min(1).max(ACTIVITY_REFLECTION_STATEMENT_MAX))
-        .min(1)
-        .max(ACTIVITY_REFLECTION_STATEMENTS_MAX)
-        .refine((items) => new Set(items).size === items.length)
-        .readonly()
-        .optional(),
-    }),
-  ])
-  .readonly()
+const workspace = workspaceFor(ActivityInteractionDefinitionSchema)
 export const ActivityStepSchema = z
   .strictObject({
-    id: IdentityUuidSchema,
-    title,
-    learnerDocument: LearnerDocumentRefSchema.nullable(),
+    id: stepFields.id,
+    title: stepFields.title,
+    learnerDocument: stepFields.learnerDocument,
     workspace,
     learning: ActivityStepLearningSchema.optional(),
-    criterionIds: z
-      .array(IdentityUuidSchema)
-      .max(40)
-      .refine((ids) => new Set(ids).size === ids.length)
-      .readonly(),
-    assets: z.array(ActivityAssetRefSchema).max(100).readonly(),
+    criterionIds: stepFields.criterionIds,
+    assets: stepFields.assets,
   })
   .readonly()
 export type ActivityStep = z.infer<typeof ActivityStepSchema>
@@ -101,22 +58,17 @@ export type ActivityStep = z.infer<typeof ActivityStepSchema>
 export const ActivityVariantSchema = z
   .strictObject({
     id: IdentityUuidSchema,
-    title,
+    title: variantFields.title,
     modality: ActivityModalitySchema.optional(),
-    interactionPolicy: ActivityInteractionPolicySchema.optional(),
+    interactionPolicy: variantFields.interactionPolicy,
     audience: z.enum(['home', 'professional']),
-    devices: z
-      .array(ActivityDeviceSchema)
-      .min(1)
-      .max(3)
-      .refine((values) => new Set(values).size === values.length)
-      .readonly(),
-    format: ActivityFormatSchema,
+    devices: variantFields.devices,
+    format: variantFields.format,
     authorialContribution: description,
     requiredChanges: z.array(description).max(30).readonly(),
     baseline: ActivityProjectRefSchema.nullable(),
     solution: ActivityProjectRefSchema.nullable(),
-    estimatedMinutes: z.number().int().min(1).max(240),
+    estimatedMinutes: variantFields.estimatedMinutes,
     prerequisites: notes,
     supports: notes,
     alternatives: z.array(description).min(1).max(20).readonly(),

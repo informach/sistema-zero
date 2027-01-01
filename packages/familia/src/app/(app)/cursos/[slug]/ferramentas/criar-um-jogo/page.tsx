@@ -5,12 +5,12 @@ import { CreateGame } from '@/components/familia/course-tools/create-game'
 import { LockedGame } from '@/components/familia/course-tools/locked-game'
 import { canViewParentArea } from '@/lib/parent-view-session'
 import { profileAgeOn } from '@/lib/profile-age'
-import { readCurso } from '@/server/aprender-curso'
+import { readCursoBase } from '@/server/aprender-curso'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { getSession } from '@/server/session'
 
-async function suggestions() {
-  if (!canViewParentArea(await getSession())) return []
+async function suggestions(session: Awaited<ReturnType<typeof getSession>>) {
+  if (!canViewParentArea(session)) return []
   const dir = await readParentLearnerDirectory().catch(() => null)
   if (dir?.kind !== 'ok') return []
   const { legacy, guarded } = parentDirectoryGroups(dir.value)
@@ -29,7 +29,7 @@ async function suggestions() {
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const result = await readCurso(slug)
+  const [result, session] = await Promise.all([readCursoBase(slug), getSession()])
   if (result.kind === 'previa' && result.course.courseTools?.gates.jogo?.open)
     return (
       <CreateGame
@@ -42,9 +42,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         suggestions={[]}
       />
     )
-  if (result.kind !== 'curso' || !result.data.course.courseTools?.enabled.includes('jogo'))
-    notFound()
-  const { course, viewer } = result.data
+  if (result.kind !== 'curso' || !result.course.courseTools?.enabled.includes('jogo')) notFound()
+  const { course } = result
   const gate = course.courseTools?.gates.jogo
   if (!gate) notFound()
   if (!gate.open) return <LockedGame title={course.title} slug={slug} gate={gate} />
@@ -53,9 +52,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       key={slug}
       slug={slug}
       title={course.title}
-      adult={viewer.firstName || 'quem começou'}
+      adult={session?.firstName || 'quem começou'}
       outline={course.modules.flatMap((m) => m.lessons.map((l) => l.id))}
-      suggestions={await suggestions()}
+      suggestions={await suggestions(session)}
     />
   )
 }

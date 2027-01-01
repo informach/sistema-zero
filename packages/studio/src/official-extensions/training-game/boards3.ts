@@ -80,7 +80,7 @@ familyBoards.historia=function(c,a,b){
  var story=K.stories[(c.index+D.story)%3];
  c.q=story.text;
  var panel=box(a,'panel');
- art(panel,D.custom?K.items[chosen(0,0)%8]:'emotion'+((c.index+D.story)%3),119);
+ if(D.custom)art(panel,K.items[chosen(0,0)%8],119);
  if(c.exit!==undefined){
  box(panel,'',D.custom?'Conte como a história continua.':story.outcomes[c.exit]);
  if(D.age>=10)box(b,'pill','Por que essa?');
@@ -96,9 +96,9 @@ familyBoards.historia=function(c,a,b){
  if(D.answer===2){box(b,'panel','O que acontece depois?');click(b,'Continuar',advance);return;}
  story.options.slice(0,D.answer===0?2:3).forEach(function(x,i){
  var btn=click(b,D.age<5?'':x,function(){c.exit=i;again(c);},'soft',x);
- if(D.age<=6){btn.className+=' row';art(btn,story.art[i],58,x);}
+ btn.className+=' row exit-choice';art(btn,story.art[i],64,x);
  });
- if(D.age<=6)c.q+=' '+story.options.slice(0,D.answer===0?2:3).join(' ');
+ if(D.age<=6)c.spokenQuestion=c.q+' '+story.options.slice(0,D.answer===0?2:3).join(' ');
 };
 var editPrompts={
  lista:['Escolhe o que vai dentro.','Confere a lista e fecha.'],

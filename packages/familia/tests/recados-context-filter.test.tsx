@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import {
@@ -25,7 +25,14 @@ import {
  * O cancelamento e a conversa da criança estão em `support-routing.test.tsx`.
  */
 const originalFetch = globalThis.fetch
+type JanelaDeTeste = { happyDOM: { setViewport(tamanho: { width: number }): void } }
+const abrirEm = (width: number) =>
+  (window as unknown as JanelaDeTeste).happyDOM.setViewport({ width })
+
+// A lista e a conversa lado a lado existem a partir de 1280 px.
+beforeEach(() => abrirEm(1440))
 afterEach(() => {
+  abrirEm(1024)
   cleanup()
   globalThis.fetch = originalFetch
   window.history.replaceState(null, '', '/')
@@ -127,7 +134,7 @@ describe('a lista única', () => {
     expect(screen.queryByText('Escolha uma conversa para ler') === null).toBe(true)
     await screen.findByLabelText('Sua resposta')
     const farol = lista().getByRole('link', { name: /Sobre a aula do farol/ })
-    expect(farol.className.includes('lg:bg-(--parte-conta-suave)')).toBe(true)
+    expect(farol.className.includes('xl:bg-(--parte-conta-suave)')).toBe(true)
     expect(farol.getAttribute('aria-current')).toBe(null)
     expect(marcas.map(({ url, method }) => `${method} ${url.pathname}`)).toEqual([
       `GET /api/members/teacher-threads/${FAROL}`,

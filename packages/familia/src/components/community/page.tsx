@@ -147,7 +147,7 @@ export function BackLink({
       href={href}
       prefetch={false}
       className={cn(
-        'inline-flex min-h-[2.4rem] items-center gap-2 self-start font-bold text-foreground hover:text-(--link)',
+        'inline-flex min-h-11 items-center gap-2 self-start font-bold text-foreground hover:text-(--link)',
         className,
       )}
     >

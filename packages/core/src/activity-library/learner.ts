@@ -15,98 +15,13 @@ import {
   LearnerActivityInteractionSchema,
   toLearnerActivityInteraction,
 } from '../activity-interactions'
-import { AgeBandSchema } from '../age-bands'
 import { IdentityUuidSchema } from '../identity'
-import {
-  LearnerPedagogicalClassificationsSchema,
-  toLearnerPedagogicalClassifications,
-} from '../learning-difficulty'
-import {
-  ActivityModalitySchema,
-  ActivityPublicationContentSchema,
-  ActivityStepSchema,
-  ActivityVariantSchema,
-} from './content'
-import { ActivityProjectRefSchema } from './materials'
-import { ActivityLevelRangeSchema } from './record'
-import { ActivityVariantStudioSchema } from './studio-config'
-
-const variant = ActivityVariantSchema.unwrap().shape
-const step = ActivityStepSchema.unwrap().shape
-const workspaces = step.workspace.unwrap().options
-/** Explicit allowlist: the editorial interaction contains a private solution. */
-export const LearnerActivityWorkspaceSchema = z
-  .discriminatedUnion('kind', [
-    workspaces[0],
-    workspaces[1],
-    z.strictObject({
-      kind: z.literal('interactive'),
-      interaction: LearnerActivityInteractionSchema,
-    }),
-    workspaces[3],
-  ])
-  .readonly()
-
-/** The student response is a separate allowlist, not an editorial document with fields hidden in CSS. */
-export const LearnerActivityContentSchema = z
-  .strictObject({
-    title: z.string().trim().min(1).max(160),
-    variantId: IdentityUuidSchema,
-    variantTitle: variant.title,
-    modality: ActivityModalitySchema.optional(),
-    interactionPolicy: variant.interactionPolicy,
-    assessmentSubject: z.literal('computacao').optional(),
-    devices: variant.devices,
-    format: variant.format,
-    estimatedMinutes: variant.estimatedMinutes,
-    /** Referência curricular histórica, mantida para clientes anteriores; não é dificuldade. */
-    levels: ActivityLevelRangeSchema.nullable(),
-    /** A faixa de referência do conteúdo; não descreve a faixa ou a capacidade da pessoa. */
-    ageBand: AgeBandSchema.nullable().optional(),
-    pedagogicalClassifications: LearnerPedagogicalClassificationsSchema.optional(),
-    startingInstructions: z.string().trim().min(1).max(4_000),
-    objectives: z
-      .array(
-        z
-          .strictObject({
-            id: IdentityUuidSchema,
-            observableResult: z.string().trim().min(1).max(4_000),
-          })
-          .readonly(),
-      )
-      .min(1)
-      .max(20)
-      .readonly(),
-    criteria: z
-      .array(
-        z
-          .strictObject({ id: IdentityUuidSchema, statement: z.string().trim().min(1).max(4_000) })
-          .readonly(),
-      )
-      .min(1)
-      .max(40)
-      .readonly(),
-    baseline: ActivityProjectRefSchema.nullable(),
-    /** O Estúdio da variante (paleta, extensões, montador); ausente = o Estúdio de sempre. */
-    studio: ActivityVariantStudioSchema.optional(),
-    steps: z
-      .array(
-        z
-          .strictObject({
-            id: step.id,
-            title: step.title,
-            learnerDocument: step.learnerDocument,
-            workspace: LearnerActivityWorkspaceSchema,
-            criterionIds: step.criterionIds,
-            assets: step.assets,
-          })
-          .readonly(),
-      )
-      .min(1)
-      .max(64)
-      .readonly(),
-  })
-  .readonly()
+import { toLearnerPedagogicalClassifications } from '../learning-difficulty'
+import { ActivityPublicationContentSchema } from './content'
+import { workspaceFor } from './content-shape'
+import { learnerContentFor } from './learner-schema'
+export const LearnerActivityWorkspaceSchema = workspaceFor(LearnerActivityInteractionSchema)
+export const LearnerActivityContentSchema = learnerContentFor(LearnerActivityWorkspaceSchema)
 export type LearnerActivityContent = z.infer<typeof LearnerActivityContentSchema>
 
 /** Caller must first resolve publication, license, audience, variant and current learner policy. */

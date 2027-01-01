@@ -74,7 +74,7 @@ export default async function AdultHelpTutorialPage({
         title={tutorial.title}
       />
       <PageBody>
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
+        <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_19rem]">
           <div className="flex min-w-0 max-w-[48rem] flex-col gap-6">
             {volta ? (
               <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[color-mix(in_oklab,var(--primary)_25%,white)] bg-(--acao-tint) px-5 py-4">

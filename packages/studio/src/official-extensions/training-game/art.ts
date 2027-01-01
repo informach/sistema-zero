@@ -1,10 +1,9 @@
-import type { AssetPickerBuiltin } from '../../blockly/fields/assetPickerBuiltins'
 import zappyArt from './art.generated.json' with { type: 'json' }
+import { illustrations as V } from './visual/illustrations.mjs'
 
 /**
  * Artes prontas do Jogo de Treino: a criança começa um jogo sem depender do Pinta. Guardadas
- * UMA vez, aqui; o bloco guarda só `pronta:<id>`. O desenho é esquemático de propósito (visual
- * simples ajuda a aprender). Um nome sem `pronta:` é um desenho do projeto, vindo do Pinta.
+ * UMA vez, aqui; o bloco guarda só `pronta:<id>`. Um nome sem `pronta:` é um desenho do projeto, vindo do Pinta.
  */
 export type ReadyArtKind = 'scene' | 'character' | 'object'
 
@@ -23,73 +22,41 @@ export interface ReadyArt {
 const svg = (body: string, view = '0 0 40 40') =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}">${body}</svg>`
 
-const sceneSvg = (top: string, bottom: string, extra = '') =>
-  svg(
-    `<rect width="40" height="30" fill="${top}"/><rect y="17" width="40" height="13" fill="${bottom}"/>${extra}`,
-    '0 0 40 30',
+export function adultCat() {
+  return svg(
+    V.gato({
+      cara: 'calma',
+      num: '',
+      cor: '#B4C0D8',
+      som: '#8393B6',
+      roupa: '#3F78E8',
+      short: '#4A5578',
+      tenis: '#FF9150',
+      grande: 1,
+    }),
+    '0 0 300 452',
   )
+}
 
+function scene(id: string): ReadyArt {
+  const location = V.LUGAR[id]
+  const draw = V.CENARIO[id]
+  if (!location || !draw) throw new Error('Cenário incompleto no seletor de treino: ' + id)
+  const [label, , , background, , floor, dark] = location
+  return {
+    id,
+    label,
+    kind: 'scene',
+    background,
+    dark: !!dark,
+    get svg() {
+      return svg(draw(1013, 720, floor), '0 0 1013 720')
+    },
+  }
+}
+const first = ['feira', 'fazenda', 'espaco', 'mar', 'sala', 'floresta']
 export const READY_ART: readonly ReadyArt[] = [
-  {
-    id: 'feira',
-    label: 'Feira',
-    kind: 'scene',
-    background: 'linear-gradient(#cfe8ff 0 58%, #f7e7c6 58%)',
-    svg: sceneSvg(
-      '#cfe8ff',
-      '#f7e7c6',
-      '<path d="M0 0h8v5H0zM16 0h8v5h-8zM32 0h8v5h-8z" fill="#e4572e"/>',
-    ),
-  },
-  {
-    id: 'fazenda',
-    label: 'Fazenda',
-    kind: 'scene',
-    background: 'linear-gradient(#bfe3ff 0 55%, #8fd17a 55%)',
-    svg: sceneSvg('#bfe3ff', '#8fd17a', '<circle cx="32" cy="7" r="4" fill="#ffd34d"/>'),
-  },
-  {
-    id: 'espaco',
-    label: 'Espaço',
-    kind: 'scene',
-    dark: true,
-    background:
-      'radial-gradient(circle at 80% 20%, #ffffff 0 2px, transparent 3px), radial-gradient(circle at 20% 35%, #ffffff 0 1px, transparent 2px), linear-gradient(#1d2b52, #0f1733)',
-    svg: sceneSvg(
-      '#1d2b52',
-      '#0f1733',
-      '<circle cx="8" cy="6" r="1" fill="#fff"/><circle cx="30" cy="10" r="1.4" fill="#fff"/><circle cx="20" cy="4" r="0.8" fill="#fff"/>',
-    ),
-  },
-  {
-    id: 'mar',
-    label: 'Fundo do mar',
-    kind: 'scene',
-    background: 'linear-gradient(#bde6ff 0 30%, #3aa0d8 30%, #1d5f9e)',
-    svg: sceneSvg('#3aa0d8', '#1d5f9e', '<rect width="40" height="8" fill="#bde6ff"/>'),
-  },
-  {
-    id: 'sala',
-    label: 'Sala de aula',
-    kind: 'scene',
-    background: 'linear-gradient(#f4efe3 0 62%, #c79a6b 62%)',
-    svg: sceneSvg(
-      '#f4efe3',
-      '#c79a6b',
-      '<rect x="8" y="4" width="24" height="10" fill="#2f5d50"/>',
-    ),
-  },
-  {
-    id: 'floresta',
-    label: 'Floresta',
-    kind: 'scene',
-    background: 'linear-gradient(#d9f2d0 0 50%, #4f9d5d 50%, #2f6b3c)',
-    svg: sceneSvg(
-      '#d9f2d0',
-      '#4f9d5d',
-      '<path d="M8 17l5-10 5 10zM24 17l5-12 5 12z" fill="#2f6b3c"/>',
-    ),
-  },
+  ...[...first, ...Object.keys(V.LUGAR).filter((key) => !first.includes(key))].map(scene),
   {
     id: 'zappy',
     label: 'Zappy',
@@ -102,25 +69,19 @@ export const READY_ART: readonly ReadyArt[] = [
     id: 'robo',
     label: 'Robô',
     kind: 'character',
-    svg: svg(
-      '<rect x="6" y="9" width="28" height="24" rx="7" fill="#55607f"/><circle cx="15" cy="20" r="3.5" fill="#fff"/><circle cx="25" cy="20" r="3.5" fill="#fff"/><path d="M20 3v6" stroke="#55607f" stroke-width="3"/>',
-    ),
+    svg: svg(V.em(25, 10, 1, V.robo('normal')), '0 0 180 184'),
   },
   {
     id: 'gata',
     label: 'Gata',
     kind: 'character',
-    svg: svg(
-      '<path d="M8 14l4-10 6 7h4l6-7 4 10v12a12 12 0 0 1-24 0z" fill="#f4b400"/><circle cx="15" cy="21" r="2.5" fill="#1b2340"/><circle cx="25" cy="21" r="2.5" fill="#1b2340"/>',
-    ),
+    svg: svg(V.gato({ cara: 'alegre', num: '' }), '0 0 300 452'),
   },
   {
     id: 'coruja',
     label: 'Coruja',
     kind: 'character',
-    svg: svg(
-      '<ellipse cx="20" cy="22" rx="15" ry="16" fill="#8d5a2b"/><circle cx="14" cy="18" r="6" fill="#fff"/><circle cx="26" cy="18" r="6" fill="#fff"/><circle cx="14" cy="18" r="2.5" fill="#1b2340"/><circle cx="26" cy="18" r="2.5" fill="#1b2340"/>',
-    ),
+    svg: svg(V.em(20, 0, 1, V.coruja('normal')), '0 0 280 314'),
   },
   {
     id: 'maca',
@@ -180,11 +141,6 @@ export const READY_ART: readonly ReadyArt[] = [
 
 export const readyArtValue = (art: Pick<ReadyArt, 'id'>): string => `pronta:${art.id}`
 
-/** As artes prontas de um tipo, no formato do seletor de imagem. */
-export function readyArtBuiltins(kind: ReadyArtKind): AssetPickerBuiltin[] {
-  return READY_ART.filter((art) => art.kind === kind).map((art) => ({
-    value: readyArtValue(art),
-    label: art.label,
-    svg: art.svg,
-  }))
+export function pickup(value: string) {
+  return READY_ART.find((art) => readyArtValue(art) === value)?.svg ?? ''
 }

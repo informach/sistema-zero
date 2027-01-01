@@ -19,9 +19,9 @@
       "São 3 coisas, e a lista some em 12 segundos.",
       "São 5 coisas, e a lista some em 8 segundos.",
       "São 6 coisas, e a lista some em 5 segundos.",
-      "São 6 coisas, de trás pra frente. (8 segundos)",
-      "São 8 coisas, de trás pra frente. (10 segundos)",
-      "São 8 coisas, de trás pra frente, e a lista some mais rápido. (7 segundos)"
+      "São 6 coisas, de trás pra frente.",
+      "São 8 coisas, de trás pra frente.",
+      "São 8 coisas, de trás pra frente, e a lista some mais rápido."
     ],
     "ask": "Como o Theo fez pra lembrar?",
     "options": [
@@ -157,7 +157,7 @@
     "levels": [
       "São 4 coisas, e só 1 vale.",
       "São 6 coisas, bem diferentes.",
-      "São poucas coisas, bem diferentes. (9)",
+      "São poucas coisas, bem diferentes.",
       "São 16 coisas, algumas parecidas.",
       "São 24 coisas, quase iguais.",
       "São 24 coisas, e valem duas ao mesmo tempo.",
@@ -392,8 +392,8 @@
     "levels": [
       "São 2 passos, e o primeiro já vem.",
       "São 2 passos.",
-      "O caminho é curto, e o primeiro passo já vem. (4 passos)",
-      "Tem três coisas atrapalhando o caminho. (7 passos)",
+      "O caminho é curto, e o primeiro passo já vem.",
+      "Tem três coisas atrapalhando o caminho.",
       "O caminho é longo, e os comandos são contados.",
       "O caminho é longo, com mais coisas atrapalhando e comandos contados.",
       "Pra caber, ele precisa repetir comandos.",

@@ -41,10 +41,27 @@ export function lanche(n: Necessidades, mesa = false) {
     comida: { fome: mesa ? 55 : 26, energia: mesa ? 12 : 4, diversao: mesa ? 5 : 1 },
   })
 }
+// Cada bit representa uma necessidade em atenção. Só anunciar novas entradas.
+export function alertas(n: Necessidades) {
+  return (n.fome <= 20 ? 1 : 0) | (n.energia <= 20 ? 2 : 0) | (n.diversao <= 20 ? 4 : 0)
+}
+
+export function aviso(novos: number) {
+  if (novos & 1) return 'Com fome? Coma uma fruta para voltar a correr.'
+  if (novos & 2) return 'Pouca energia? Sente um pouco para recuperar o fôlego.'
+  if (novos & 4) return 'Vamos dançar para recuperar a diversão?'
+  return ''
+}
+
+export function nivelCuidado(valor: number) {
+  // O arredondamento não deve sugerir que a corrida está bloqueada acima de 20.
+  return valor > 20 ? Math.max(21, Math.round(valor)) : Math.round(valor)
+}
+
 export function indicadores(n: Necessidades) {
   return Object.entries({ fome: 'Alimentação', energia: 'Energia', diversao: 'Diversão' })
     .map(([k, label]) => {
-      const v = Math.round(n[k as keyof Necessidades])
+      const v = nivelCuidado(n[k as keyof Necessidades])
       return (
         '<label class="nivelCuidado">' +
         label +

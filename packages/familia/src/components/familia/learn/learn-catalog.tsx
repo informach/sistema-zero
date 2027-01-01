@@ -128,7 +128,7 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
                 onChange={(event) => setFilter('q', event.target.value)}
                 placeholder="Tema ou nome"
                 aria-description="Busque pelo curso, pelo tema ou por quem apresenta."
-                className="min-h-11 min-w-0 flex-1 self-stretch bg-transparent font-semibold text-[0.85rem] text-foreground outline-none placeholder:text-muted-foreground"
+                className="min-h-11 min-w-0 flex-1 self-stretch bg-transparent font-semibold text-[0.9rem] text-foreground outline-none placeholder:text-muted-foreground"
               />
             </div>
           </div>
@@ -314,7 +314,7 @@ function TodosOsCursos({
             disabled={!pronto}
             value={ordem}
             onChange={(event) => setFilter('ordem', event.target.value)}
-            className="min-h-11 rounded-[12px] border-[1.5px] border-(--linha-forte) bg-card px-3 font-semibold text-[0.85rem]"
+            className="min-h-11 rounded-[12px] border-[1.5px] border-(--linha-forte) bg-card px-3 font-semibold text-[0.9rem]"
           >
             <option value="recentes">{cartoes ? 'Por prioridade' : 'Mais recentes'}</option>
             <option value="az">A a Z</option>
@@ -361,8 +361,8 @@ function TodosOsCursos({
           ) : cartoes ? (
             <CursosEmCartoes cursos={linhas} dados={cartoes} />
           ) : (
-            <table className="sz-tabela max-md:block">
-              <thead className="max-md:hidden">
+            <table className="sz-tabela max-xl:block">
+              <thead className="max-xl:hidden">
                 <tr>
                   <th scope="col">Curso</th>
                   {algumApresentador ? <th scope="col">Quem apresenta</th> : null}
@@ -373,18 +373,18 @@ function TodosOsCursos({
                   </th>
                 </tr>
               </thead>
-              <tbody className="max-md:flex max-md:flex-col">
+              <tbody className="max-xl:flex max-xl:flex-col">
                 {linhas.map((course) => {
                   const total = aulasDoCurso(course)
                   return (
                     <tr
                       key={course.courseId}
                       className={cn(
-                        'text-[0.85rem] max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-3 max-md:gap-y-1.5 max-md:border-border max-md:border-b max-md:py-3.5 max-md:[&>td]:border-0 max-md:[&>td]:p-0',
+                        'text-[0.85rem] max-xl:flex max-xl:flex-wrap max-xl:items-center max-xl:gap-x-3 max-xl:gap-y-1.5 max-xl:border-border max-xl:border-b max-xl:py-3.5 max-xl:[&>td]:border-0 max-xl:[&>td]:p-0',
                         !course.hasAccess && 'bg-background',
                       )}
                     >
-                      <td className="max-md:w-full">
+                      <td className="max-xl:w-full">
                         <span className="flex items-center gap-2.5">
                           {course.hasAccess ? (
                             <PontoDoCurso tom={tons.get(course.courseId) ?? 'conta'} />
@@ -397,27 +397,27 @@ function TodosOsCursos({
                         </span>
                       </td>
                       {algumApresentador ? (
-                        <td className="text-muted-foreground max-md:order-1">
+                        <td className="text-muted-foreground max-xl:order-1">
                           {course.presenterName ? (
                             <>
-                              <span className="md:hidden">com </span>
+                              <span className="xl:hidden">com </span>
                               {course.presenterName}
                             </>
                           ) : null}
                         </td>
                       ) : null}
-                      <td className="max-md:order-1 max-md:text-muted-foreground">
+                      <td className="max-xl:order-1 max-xl:text-muted-foreground">
                         {total ? (
                           <>
                             {total}
-                            <span className="md:hidden"> {total === 1 ? 'aula' : 'aulas'}</span>
+                            <span className="xl:hidden"> {total === 1 ? 'aula' : 'aulas'}</span>
                           </>
                         ) : null}
                       </td>
-                      <td className="max-md:order-2 max-md:w-full">
+                      <td className="max-xl:order-2 max-xl:flex-1 max-md:basis-full">
                         <AndamentoNaTabela course={course} />
                       </td>
-                      <td className="text-right max-md:order-3 max-md:w-full max-md:text-left">
+                      <td className="text-right max-xl:order-3 max-md:w-full max-md:text-left">
                         <AcaoDoCurso
                           course={course}
                           primario={course.courseId === primeiro}

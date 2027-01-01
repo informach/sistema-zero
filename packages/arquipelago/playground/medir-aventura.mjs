@@ -11,22 +11,26 @@ export function percentis(valores) {
 export async function medir({ p, c, seq, coletar, faixa, versao, fria, quente }) {
   const destino = process.env.EVIDENCIAS
   const ilha = Number(process.env.ILHA ?? 0)
+  const distrito = Number(process.env.DISTRITO ?? 0)
   const aquecimento = Number(process.env.AQUECER ?? 15)
   const segundos = Number(process.env.MEDIR ?? 90)
   assert.ok(
     destino &&
       [0, 1].includes(ilha) &&
+      Number.isInteger(distrito) &&
+      distrito >= 0 &&
+      distrito <= 16 &&
       Number.isFinite(aquecimento) &&
       aquecimento >= 0 &&
       Number.isFinite(segundos) &&
       segundos > 0,
   )
-  await seq(process.env.MEDIR_PATIO ? 'book patio-voltar' : `map mapTab:${ilha} place:0`)
+  await seq(process.env.MEDIR_PATIO ? 'book patio-voltar' : `map mapTab:${ilha} place:${distrito}`)
   await p.getByText('Formas', { exact: true }).evaluate((b) => b.click())
   await p.keyboard.down('a')
   await p.waitForTimeout(aquecimento * 1000)
   await p.keyboard.up('a')
-  await seq(process.env.MEDIR_PATIO ? 'book patio-voltar' : `map mapTab:${ilha} place:0`)
+  await seq(process.env.MEDIR_PATIO ? 'book patio-voltar' : `map mapTab:${ilha} place:${distrito}`)
   const antes = await coletar()
   const escala = await p.evaluate(() => devicePixelRatio)
   assert.ok(antes.registros.length)
@@ -178,6 +182,7 @@ export async function medir({ p, c, seq, coletar, faixa, versao, fria, quente })
     versao,
     faixa,
     ilha,
+    distrito,
     segundos,
     aquecimento,
     navegador: p.context().browser().version(),

@@ -1,13 +1,14 @@
 name: Fotografias do Jogo de Treino
 on:
   push:
-    branches: [qa/visual-dos-jogos]
+    branches: [qa/visual-dos-jogos, 'qa/treino-**']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   fotos:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2

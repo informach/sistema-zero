@@ -1,11 +1,12 @@
 import * as T from 'three'
 import type * as C from '../contratos'
+import { escadaDoCastelo } from '../passeios'
 import type { Montagem } from './montagem'
 import { azul, coral, cores, grupo, mar, mel, roxo } from './primitivas'
 
 const { PI, cos, sin } = Math
 export function* montarCastelo(
-  { formas }: Montagem,
+  { formas }: Pick<Montagem, 'formas'>,
   scene: T.Scene,
   land: C.Terreno,
   solid: C.Solido,
@@ -18,6 +19,7 @@ export function* montarCastelo(
     alas = grupo(castelo)
   const pedra = 0xffdcaa,
     sombra = 0xd6906a
+  const frente = { z: -89, espessura: 1.4 }
   function muro(p: T.Group, x: number, z: number, w: number, d: number, h: number) {
     caixa(p, x, h / 2, z, w, h, d, pedra)
     caixa(p, x, h - 0.38, z, w + 0.15, 0.28, d + 0.15, sombra)
@@ -47,18 +49,21 @@ export function* montarCastelo(
     solid(x, z, 5.6, 5.6, 0, false, piso, h)
   }
   for (const k of [-1, 1]) {
-    muro(fachada, 112 + 9 * k, -89, 12, 1.4, 6)
+    muro(fachada, 112 + 9 * k, frente.z, 12, frente.espessura, 6)
     torre(fachada, 112 + 15 * k, -89, 10)
     torre(castelo, 112 + 15 * k, -115, 13)
     muro(alas, 112 + 15 * k, -102, 1.2, 26, 6)
     muro(alas, 112 + 5.5 * k, -108, 1, 13, 3.8)
-    muro(alas, 112 + 5.5 * k, -94, 1, 6, 3.8)
+    const fimDaAla = -97
+    const encontro = frente.z - frente.espessura / 2 + 0.01
+    muro(alas, 112 + 5.5 * k, (fimDaAla + encontro) / 2, 1, encontro - fimDaAla, 3.8)
     caixa(fachada, 112 + k * 4, 5, -88.25, 1.4, 3, 0.2, coral)
     bola(fachada, 112 + k * 4, 5, -88, 0.46, mel)
     caixa(fachada, 112 + k * 2.94, 2.35, -89, 0.49, 4.7, 1.7, sombra)
   }
   muro(castelo, 112, -115, 30, 1.4, 9)
   caixa(fachada, 112, 6, -89, 6, 3.1, 1.45, pedra)
+  solid(112, -89, 6, 1.45, 0, false, piso + 4.45, 3.1)
   for (let j = -2; j <= 2; j++) caixa(fachada, 112 + j, 8, -89, 0.59, 0.92, 1.34, pedra)
   anel(fachada, 112, 6, -88.23, 1, 0.19, mel)
   bola(fachada, 112, 6, -88, 0.62, azul)
@@ -126,8 +131,22 @@ export function* montarCastelo(
   caixa(cofre, 0, 0.74, 0.78, 0.48, 0.55, 0.14, mar)
   solid(102, -112, 2.4, 1.44)
   // Escada da torre nascente, duas torres ligadas por uma passarela elevada.
-  for (let i = 0; i < 20; i++) caixa(castelo, 122, i * 0.42 + 0.35, -105, 1.8, 0.16, 0.57, mel)
-  for (const x of [121, 123]) caixa(castelo, x, 4.5, -105, 0.2, 9, 0.34, 0x803e37)
+  const escada = escadaDoCastelo
+  for (let i = 0; i < 20; i++)
+    caixa(
+      castelo,
+      escada.x,
+      i * 0.42 + 0.35,
+      escada.z,
+      escada.largura - 0.4,
+      0.16,
+      escada.profundidade,
+      mel,
+    )
+  for (const x of [escada.x - 1, escada.x + 1])
+    caixa(castelo, x, 4.5, escada.z, 0.2, 9, 0.34, 0x803e37)
+  // O passeio guiado sobe pela frente e passa para a passarela acima da escada.
+  solid(escada.x, escada.z, escada.largura, escada.profundidade, 0, false, piso, 9)
   const adarve = grupo(castelo)
   caixa(adarve, 112, 8.68, -108, 25, 0.64, 5, 0xdb8646)
   for (let k = 0; k <= 24; k++) caixa(adarve, 100 + k, 9, -108, 0.94, 0.1, 5, 0xffcc75)

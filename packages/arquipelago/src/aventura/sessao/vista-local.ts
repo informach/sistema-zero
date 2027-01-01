@@ -128,6 +128,8 @@ export function prepararVistaLocal({
       !atividade.mission &&
         !editor.editing &&
         !atividade.ride &&
+        !indicadores.hunting &&
+        !indicadores.seguindo &&
         !indicadores.quiet &&
         !indicadores.localAtual &&
         g.phase < 2 &&

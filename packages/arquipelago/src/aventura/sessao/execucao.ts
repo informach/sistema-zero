@@ -3,8 +3,10 @@ import { perfilDoAparelho } from '../../sistemas/qualidade'
 import { efeitosLocais } from '../apresentacao/audio'
 import { instancias } from '../apresentacao/instancias'
 import { marcadores } from '../apresentacao/marcadores'
+import { orientacao } from '../apresentacao/orientacao'
 import { cadenciaDeDesenho } from '../apresentacao/quadro'
 import { perfisGraficos as perfis } from '../apresentacao/resolucao'
+import { retrato } from '../apresentacao/retrato'
 import type { vestirReserva } from '../avatar'
 import celebrando from '../celebrating.webp'
 import type { Construcao } from '../construcao/casa'
@@ -19,14 +21,22 @@ import feliz from '../happy.webp'
 import { historia } from '../historia'
 import glyphs from '../icones.json'
 import { objetosDaIlha } from '../ilhas/objetos'
+import { liberarDecoracao } from '../ilhas/reserva'
 import { sorteio } from '../ilhas/sementes'
 import { modoAventura, modos } from '../interacoes'
 import { receptorDoEditor } from '../interface/acaoEditor'
-import { criarDespacho } from '../interface/despacho'
+import { criarControles } from '../interface/aparelho'
+import { continuar, criarDespacho } from '../interface/despacho'
+import { criarMedidores } from '../interface/medidores'
 import type { montarTela } from '../interface/tela'
 import { abrirLivro, ponteAberta } from '../jornada'
+import { montarCorrespondencia } from '../missoes/correspondencia/cena'
+import { correspondencia } from '../missoes/correspondencia/sessao'
 import * as A from '../motor'
 import { parametrosDasIlhas } from '../parametros'
+import { comporRecanto, montarLuzes } from '../recanto/cena'
+import { ramalDoRecanto, recuo, reservaDoRecanto } from '../recanto/planta'
+import { prepararRecanto } from '../recanto/sessao'
 import { liberarCena } from '../recursosDaCena'
 import type { PerfilAventura } from '../sessao'
 import { controleAnalogico, poseVisual, relogio } from '../simulacao'
@@ -173,7 +183,15 @@ export function prepararExecucao(
     lotZ,
     island,
   )
-  const marcacao = marcadores($, land)
+  const caminho = orientacao($('#setaGuia'), navegante, land, patio?.ramais[0]?.pontos)
+  const marcacao = marcadores($, land, (cam) => {
+    caminho.desenhar(
+      cam,
+      user,
+      mov.yaw,
+      livre() && !indicadores.hunting && !rotina.uso && !indicadores.challenge,
+    )
+  })
   const perfilGrafico = () => perfis[ciclo.qualidade] ?? perfis[1]
   const limite = () =>
     min(
@@ -199,6 +217,7 @@ export function prepararExecucao(
   ouvir(window, 'keydown', anotarAcao)
   const pertoDaCasa = () => Math.abs(user.x - lotX) < 23 && Math.abs(user.z - lotZ(island())) < 23
   const livre = () =>
+    !patio?.bloqueada &&
     !atividade.mission &&
     !atividade.ride &&
     !editor.editing &&
@@ -238,6 +257,9 @@ export function prepararExecucao(
       t +
       '</button>',
     go = (id: string, t: string, ic = 'arrow-right') => b(id, t + ico(ic), '', 'primary')
+  container.dataset.faixa = faixa
+  const controles = criarControles(container)
+  const medir = criarMedidores($('#medidores'), b, ico, band === 0)
   const dlg = $('dialog')
   registrarRecurso(() => {
     if (dlg.open) dlg.close()
@@ -416,6 +438,7 @@ export function prepararExecucao(
   })
   const { permitido, irDireto, safeLanding, pointWalk, routeTo, place, chegar, visit } =
     prepararCaminhos({
+      patio,
       atividade,
       indicadores,
       lugaresDaIlha,
@@ -445,6 +468,7 @@ export function prepararExecucao(
       sincronizar,
     })
   const { cultivarEmCasa, usarMovel, atualizarCuidados } = prepararCuidados({
+    medir,
     atividade,
     ciclo,
     comandos,
@@ -598,7 +622,16 @@ export function prepararExecucao(
     descobertas,
     indicadores,
     rotina,
-    regiao: { tokens: trilha.tokens, moradores: visao.pals, inicio: bz, fim: ez, offset },
+    regiao: {
+      get locais() {
+        return patio?.atlas?.locais
+      },
+      tokens: trilha.tokens,
+      moradores: visao.pals,
+      inicio: bz,
+      fim: ez,
+      offset,
+    },
     g,
     island,
     livro,
@@ -610,9 +643,54 @@ export function prepararExecucao(
     user,
     atualizarPomar,
     detectarSalto,
+    acaoLocal: () => recanto.acaoPerto(),
     renderHUD: () => renderHUD(),
   })
-  const { renderHUD, modal } = prepararPaineis({
+  const nico = correspondencia({
+    estado: g,
+    faixa,
+    pessoa: user,
+    leitura: perfil.somenteLeitura,
+    dlg,
+    signal,
+    podeJogar: () =>
+      livre() && !rotina.uso && !indicadores.challenge && !atividade.running && !perfil.pausa(),
+    modal: (...args) => modal(...args),
+    salvar: () => {
+      remember()
+      return save()
+    },
+    toast,
+    tempo: () => ciclo.time,
+    reduzir: () => opts.reduce,
+    redesenhar: () => renderHUD(),
+  })
+  const recanto = prepararRecanto({
+    estado: g,
+    faixa,
+    pessoa: user,
+    dlg,
+    leitura: perfil.somenteLeitura,
+    podeJogar: () =>
+      livre() && !rotina.uso && !indicadores.challenge && !atividade.running && !perfil.pausa(),
+    modal: (...args) => modal(...args),
+    salvar: () => {
+      remember()
+      return save()
+    },
+    toast,
+    redesenhar: () => renderHUD(),
+    reduzir: () => opts.reduce,
+  })
+  const { renderHUD, modal, guia } = prepararPaineis({
+    nico,
+    recanto,
+    orientar: (p) => {
+      indicadores.seguindo = !!p
+      caminho.definir(p)
+    },
+    controles,
+    medir,
     atividade,
     ciclo,
     comandos,
@@ -655,6 +733,7 @@ export function prepararExecucao(
     missionUI,
   })
   const tocar = resolverToque({
+    tocarEstacao: () => nico.toque(caster),
     atividade,
     colisao,
     rotina,
@@ -743,6 +822,7 @@ export function prepararExecucao(
       for (const etapa of montarTerreno(
         i,
         {
+          ramais: i === 0 ? [...(patio?.ramais ?? []), ramalDoRecanto, recuo] : undefined,
           offset,
           put,
           flats,
@@ -764,11 +844,19 @@ export function prepararExecucao(
         },
         trilha,
       )) {
-        if (i === 0 && etapa === 'volumes') patio?.reservar({ batch, shadows }, colisao, navegante)
+        if (i === 0 && etapa === 'volumes') {
+          patio?.reservar({ batch, shadows, put }, colisao, navegante)
+          liberarDecoracao({ batch, shadows }, colisao, navegante, reservaDoRecanto)
+          comporRecanto(put)
+        }
         yield etapa
       }
     },
     *parque() {
+      recanto.montar(montarLuzes(scene, land, { shape }, files.recantoLia!.frames))
+      yield 'recanto'
+      nico.montar(montarCorrespondencia(scene, land, solid, { boxGeo, paint, shape, cube }))
+      yield 'correspondencia'
       if (patio)
         yield* patio.montar({
           prepararArte: (grupo) => {
@@ -874,6 +962,7 @@ export function prepararExecucao(
     ajustarVista,
     renderizar,
   } = comporVista({
+    atualizarGuia: guia.atualizar,
     patio,
     atividade,
     ciclo,
@@ -1068,9 +1157,13 @@ export function prepararExecucao(
     opts,
     pose,
     visao,
-    ambienteAnimado,
+    ambienteAnimado: () => recanto.animando() || nico.animando() || ambienteAnimado(),
     ajustarResolucao,
-    exibir,
+    exibir: (t, dt, moving) => {
+      nico.desenhar(ciclo.time)
+      recanto.desenhar(ciclo.time)
+      exibir(t, dt, moving)
+    },
   })
   const { tick } = criarQuadro({
     ciclo,
@@ -1086,7 +1179,7 @@ export function prepararExecucao(
     entregarEfeitos,
     apresentar,
   })
-  const executarAcao = criarDespacho({
+  const receptores = {
     edicao: receptorDoEditor(editor, mov, dlg, el, toast, () => {
       visao.camDirty = true
     }),
@@ -1163,6 +1256,8 @@ export function prepararExecucao(
       visit,
     }),
     ...comandosDeApoio({
+      controles,
+      soltar,
       atividade,
       ciclo,
       comandos,
@@ -1195,6 +1290,13 @@ export function prepararExecucao(
       usarMovel,
       visit,
     }),
+  }
+  const executarAcao = criarDespacho(receptores, (id, v) => {
+    for (const receptor of [recanto.comando, nico.comando, guia.comando]) {
+      const resultado = receptor(id, v)
+      if (resultado !== continuar) return resultado
+    }
+    return continuar
   })
   ouvir(window, 'resize', () => {
     if (ciclo.loaded && !ciclo.perdido) resize()
@@ -1217,6 +1319,7 @@ export function prepararExecucao(
       if (!visao.hero) return
       visao.hero.removeFromParent()
       visao.hero = avatar.grupo
+      retrato(visao.renderer, visao.hero, $('#retrato'))
       visao.hero.visible = !editor.editing
       scene.add(visao.hero)
       visao.camDirty = true

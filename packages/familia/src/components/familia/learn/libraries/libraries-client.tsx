@@ -368,7 +368,7 @@ function ViewerLibrariesClient({
     ) : null
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)]">
+    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,25rem)]">
       <div className="flex min-w-0 flex-col gap-5">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="font-extrabold text-[0.9rem] text-muted-foreground">Olhando para</span>

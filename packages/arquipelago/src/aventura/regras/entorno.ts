@@ -1,6 +1,6 @@
 import { nomes, trecho } from '../aguas'
 import type { Ponto, Posicao } from '../contratos'
-import { sites } from '../ilhas/geografia'
+import { locaisDaAventura, type sites } from '../ilhas/geografia'
 import { esconderijos, type Livro, percursos } from '../jornada'
 import { embarqueProximo } from '../parque/exploracao'
 import { atracoes, pontoDeVisita } from '../passeios'
@@ -17,6 +17,7 @@ export const pomar = [
 ] as const
 
 interface Regiao {
+  readonly locais?: typeof sites
   tokens: readonly Ponto[]
   moradores: readonly Ponto[]
   inicio: number
@@ -46,10 +47,12 @@ export function avaliarEntorno(regiao: Regiao, u: Posicao, ilha: number, estado:
     label = '',
     tok = -1,
     pet = -1
-  const pontos = sites[ilha]!
+  const pontos = (regiao.locais ?? locaisDaAventura)[ilha]!
   const zLocal = u.z - regiao.offset(ilha)
   for (let j = 0; j < pontos.length; j++) {
-    const [nome, x, z] = pontos[j]!
+    const ponto = pontos[j]
+    if (!ponto) continue
+    const [nome, x, z] = ponto
     const d = Math.hypot(u.x - x, zLocal - z)
     if (d < distancia) {
       distancia = d

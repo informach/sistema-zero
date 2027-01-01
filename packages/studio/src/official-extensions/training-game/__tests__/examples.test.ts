@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 import * as Blockly from 'blockly/core'
+import { loadExtensionExamples } from '#extensions'
 import { registerExtensionBlocks } from '../../../blockly/blocks'
 import { buildIRFromWorkspace } from '../../../blockly/buildIR'
 import { HTMLConnectionChecker } from '../../../blockly/htmlConnectionChecker'
@@ -18,9 +19,11 @@ beforeAll(() => {
 
 describe('exemplos do Jogo de Treino', () => {
   test('a contagem declarada bate com a lista carregada', async () => {
-    const loaded = await trainingGameExtension.examples.load()
+    const loaded = await loadExtensionExamples(trainingGameExtension)
     expect(loaded).toHaveLength(trainingGameExtension.examples.count)
     expect(loaded.length).toBeGreaterThanOrEqual(6)
+    expect(new Set(loaded.map((x) => x.cover)).size).toBe(loaded.length)
+    for (const item of loaded) expect(item.cover).toMatch(/^data:image\/webp;base64,UklGR/)
   })
 
   for (const example of trainingGameExamples) {

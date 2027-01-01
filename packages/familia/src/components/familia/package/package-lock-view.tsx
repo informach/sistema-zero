@@ -153,7 +153,7 @@ export function PackageLockView({
       <div
         className={
           comCurso
-            ? 'grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]'
+            ? 'grid items-start gap-7 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]'
             : 'mx-auto flex w-full max-w-[44rem] flex-col gap-7'
         }
       >

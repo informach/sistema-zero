@@ -516,7 +516,7 @@ function ConsentCard({
           {review.policy && review.canAllow && !needsLogin ? (
             <label
               htmlFor={`${id}-review`}
-              className="flex cursor-pointer items-start gap-3 text-sm"
+              className="flex min-h-11 cursor-pointer items-start gap-3 py-2 text-sm"
             >
               <input
                 id={`${id}-review`}

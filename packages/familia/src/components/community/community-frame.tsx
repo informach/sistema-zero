@@ -147,7 +147,7 @@ export function CommunityFrame({
           label={menuCollapsed ? 'Mostrar menu' : 'Esconder menu'}
           controlsId={COMMUNITY_SIDEBAR_ID}
           onToggle={() => setMenuOpenOn(menuCollapsed ? pathname : null)}
-          className={`sz-community-chrome hidden border-(--linha-escura) bg-(--topo) text-(--texto-claro) ${lesson ? 'md:flex' : 'lg:flex'}`}
+          className={`sz-community-chrome before:-inset-x-1 before:absolute before:inset-y-0 before:content-[''] hidden border-(--linha-escura) bg-(--topo) text-(--texto-claro) ${lesson ? 'md:flex' : 'lg:flex'}`}
         />
       ) : null}
     </div>

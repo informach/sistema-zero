@@ -172,6 +172,7 @@ export function createArquipelagoRoutes(deps: {
       .then((r) => {
         const resposta = repasse(r)
         if (
+          caminho === '/patio' ||
           caminho.startsWith('/minijogos') ||
           caminho.startsWith('/profissoes/') ||
           caminho.startsWith('/insumos/') ||

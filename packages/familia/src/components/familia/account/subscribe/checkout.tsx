@@ -67,6 +67,7 @@ export function Section({
   step?: number
   children: ReactNode
 }) {
+  // Os campos em duas colunas seguem o espaço do cartão, que na tela de Compras divide a página.
   if (step !== undefined)
     return (
       <section className="sz-card grid grid-cols-[2rem_minmax(0,1fr)] gap-3.5 p-6 max-md:gap-3 max-md:p-4">
@@ -76,7 +77,7 @@ export function Section({
         >
           {step}
         </span>
-        <div className="flex min-w-0 flex-col gap-3.5">
+        <div className="@container flex min-w-0 flex-col gap-3.5">
           <h2 id={id} className="sz-h2">
             {title}
           </h2>
@@ -85,7 +86,7 @@ export function Section({
       </section>
     )
   return (
-    <section className="sz-card flex flex-col gap-4 p-6 md:p-8">
+    <section className="sz-card @container flex flex-col gap-4 p-6 md:p-8">
       <h2 id={id} className="sz-h3">
         {title}
       </h2>
@@ -153,12 +154,12 @@ export function PayerSection({
         O e-mail é o da sua conta: a compra aparece em Compras. Os dados vão para a cobrança e a
         nota fiscal.
       </p>
-      <div className="grid gap-4 sm:grid-cols-2 [&_label]:font-bold">
+      <div className="grid gap-4 @min-[420px]:grid-cols-2 [&_label]:font-bold">
         <Field
           label="Nome completo"
           htmlFor={`${id}-name`}
           error={issue('name')}
-          className="sm:col-span-2"
+          className="@min-[420px]:col-span-2"
         >
           <Input
             className={CAMPO}
@@ -366,7 +367,11 @@ export function PaymentSection({
           ))}
         </div>
       ) : methods.length > 1 ? (
-        <div role="radiogroup" aria-labelledby={`${id}-meio`} className="grid grid-cols-2 gap-3">
+        <div
+          role="radiogroup"
+          aria-labelledby={`${id}-meio`}
+          className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-3"
+        >
           <Choice
             checked={chosen === 'pix'}
             disabled={locked || sending}
@@ -396,8 +401,12 @@ export function PaymentSection({
       ) : locked ? (
         <p className="text-muted-foreground">Os dados do cartão já foram enviados neste pedido.</p>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 [&_label]:font-bold">
-          <Field label="Número do cartão" htmlFor={`${id}-card`} className="sm:col-span-2">
+        <div className="grid gap-4 @min-[420px]:grid-cols-2 [&_label]:font-bold">
+          <Field
+            label="Número do cartão"
+            htmlFor={`${id}-card`}
+            className="@min-[420px]:col-span-2"
+          >
             <Input
               className={CAMPO}
               id={`${id}-card`}
@@ -415,7 +424,7 @@ export function PaymentSection({
           <Field
             label="Nome impresso no cartão"
             htmlFor={`${id}-card-name`}
-            className="sm:col-span-2"
+            className="@min-[420px]:col-span-2"
           >
             <Input
               className={CAMPO}
@@ -454,7 +463,7 @@ export function PaymentSection({
               }
             />
           </Field>
-          <p className="flex items-center gap-2 text-muted-foreground text-sm sm:col-span-2">
+          <p className="flex items-center gap-2 text-muted-foreground text-sm @min-[420px]:col-span-2">
             <Lock className="size-4 shrink-0" aria-hidden="true" />
             Os dados do cartão não ficam com a gente.
           </p>

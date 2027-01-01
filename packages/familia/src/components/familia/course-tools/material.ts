@@ -4,6 +4,7 @@ import games from './games.json'
 import rawLexicon from './lexicon.json'
 import themes from './themes.json'
 
+export { matchingThemes } from './theme-search'
 export { games, themes }
 export type Theme = (typeof themes)[number]
 export const lexicon: Record<string, { name: string; clues: string[]; traits: string[] }> =

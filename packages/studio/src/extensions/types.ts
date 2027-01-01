@@ -123,6 +123,8 @@ export interface ExtensionManifest {
 export type ExtensionExampleDifficulty = 'beginner' | 'intermediate' | 'advanced'
 
 export interface ExtensionExample {
+  /** Miniatura opcional carregada com a galeria da extensão. */
+  cover?: string
   name: string
   experience: ExampleExperience
   description?: string

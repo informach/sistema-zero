@@ -23,9 +23,12 @@ import type { CourseDetailView, LessonDetailView } from '@/lib/types'
  * `rem` não cresce com ela: a letra mínima de 15 px é `text-[0.9375rem]`.
  */
 
-/** O botão claro da barra marinho (fundo de vidro, letra clara). */
+/**
+ * O botão claro da barra marinho (fundo de vidro, letra clara). No celular os três ajustes ficam numa
+ * linha só: abaixo de 375 px sai o desenho e fica a palavra.
+ */
 const BOTAO_DA_BARRA =
-  'inline-flex min-h-11 items-center gap-2 rounded-[0.75rem] border-0 bg-(--topo-vidro) px-4 font-bold text-(--texto-claro) text-[0.9375rem] hover:bg-white/20'
+  'inline-flex min-h-11 items-center gap-2 rounded-[0.75rem] border-0 bg-(--topo-vidro) px-4 font-bold text-(--texto-claro) text-[0.9375rem] hover:bg-white/20 max-md:gap-1.5 max-md:px-3 max-[374px]:[&>svg]:hidden'
 
 export function BarraDaAula({
   course,
@@ -46,19 +49,30 @@ export function BarraDaAula({
   onLista: () => void
 }) {
   return (
-    <header className="sz-community-chrome flex flex-wrap items-center gap-x-4 gap-y-3 bg-(--escuro) px-6 py-3 text-(--texto-claro) max-md:px-4">
-      <Link href={cursoHref(course.slug)} prefetch={false} className={BOTAO_DA_BARRA}>
+    <header className="sz-community-chrome flex flex-wrap items-center gap-x-4 gap-y-3 bg-(--escuro) px-6 py-3 text-(--texto-claro) max-md:gap-x-3 max-md:gap-y-2.5 max-md:px-4 max-md:py-2.5">
+      <Link
+        href={cursoHref(course.slug)}
+        prefetch={false}
+        className={cn(
+          BOTAO_DA_BARRA,
+          'max-md:size-11 max-md:flex-none max-md:justify-center max-md:px-0 max-[374px]:[&>svg]:block',
+        )}
+      >
         <ArrowLeft className="size-[1.1em]" aria-hidden />
-        Voltar ao curso
+        <span className="max-md:sr-only">Voltar ao curso</span>
       </Link>
-      <div className="flex min-w-[15rem] flex-1 flex-col max-md:order-first max-md:basis-full">
+      <div className="flex min-w-0 flex-1 flex-col md:min-w-[15rem]">
         <span className="font-extrabold text-(--texto-claro-2) text-[0.9375rem]">
-          {course.title}
-          {numero ? ` · Aula ${numero} de ${total}` : ''}
+          {/* No celular fica só "Aula 5 de 7": o nome do curso tomava uma linha acima do vídeo. */}
+          <span className={numero ? 'max-md:sr-only' : undefined}>
+            {course.title}
+            {numero ? ' · ' : ''}
+          </span>
+          {numero ? `Aula ${numero} de ${total}` : ''}
         </span>
         <b className="text-[1rem] [overflow-wrap:anywhere]">{lessonTitle}</b>
       </div>
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-center gap-2.5 max-md:basis-full max-md:gap-2">
         <TextoMaiorButton
           className={cn(
             BOTAO_DA_BARRA,
@@ -85,7 +99,9 @@ export function BarraDaAula({
           )}
         >
           <ListOrdered className="size-[1.1em]" aria-hidden />
-          Aulas do curso
+          <span>
+            Aulas<span className="max-md:sr-only"> do curso</span>
+          </span>
         </button>
       </div>
     </header>
@@ -96,16 +112,16 @@ export function BarraDaAula({
 export function GomosDaAula({ gomos, aberta }: { gomos: EstadoDaParte[]; aberta: number }) {
   if (gomos.length < 2) return null
   return (
-    <nav aria-label="Partes da aula" className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
+    <nav aria-label="Partes da aula" className="flex flex-col gap-2 max-md:contents">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 max-md:self-center">
         <span className="sz-kicker">
           Parte {aberta + 1} de {gomos.length}
         </span>
-        <span className="text-[0.9375rem] text-muted-foreground">
+        <span className="text-[0.9375rem] text-muted-foreground max-md:sr-only">
           Você pode voltar a qualquer parte
         </span>
       </div>
-      <ol className="m-0 flex list-none gap-2.5 p-0">
+      <ol className="m-0 flex list-none gap-2.5 p-0 max-md:relative max-md:col-span-2">
         {gomos.map((estado, index) => (
           <li
             // biome-ignore lint/suspicious/noArrayIndexKey: a parte é a posição dela na aula.
@@ -126,7 +142,7 @@ export function GomosDaAula({ gomos, aberta }: { gomos: EstadoDaParte[]; aberta:
             />
             <span
               className={cn(
-                'truncate font-extrabold text-[0.9375rem]',
+                'truncate font-extrabold text-[0.9375rem] max-md:sr-only',
                 estado === 'feita'
                   ? 'text-(--ok)'
                   : estado === 'aqui'
@@ -194,9 +210,9 @@ export function TranscricaoDaParte({
 
   const aberta = estado.state !== 'fechada'
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="sz-tag sz-tag-ok">
+    <div className="flex flex-col gap-3 max-md:contents max-md:*:col-span-2">
+      <div className="flex flex-wrap items-center gap-3 max-md:col-span-1! max-md:col-start-2! max-md:row-start-1">
+        <span className="sz-tag sz-tag-ok max-md:sr-only">
           <Check aria-hidden />
           Com legendas
         </span>

@@ -13,6 +13,7 @@ import type { Botao, Jogador, Terreno } from '../contratos'
 import type { Movimento } from '../fisica/estado'
 import type { Linha } from '../interface/tipos'
 import { carregar, desenharPatio } from './arte'
+import { atlas, ramais } from './atlas'
 import { type FilaPatio, filaPatio } from './fila'
 import { manobra } from './manobra'
 import { descida, x as mx, z as mz, naEstrutura, pe, pouso, topo } from './mirante'
@@ -42,7 +43,12 @@ interface Contexto extends Espaco {
   place: (x: number, z: number, vista?: number) => void
   toast: (s: string) => void
 }
-export async function prepararPatio(p: Plataforma, raw: unknown, signal: AbortSignal) {
+export async function prepararPatio(
+  p: Plataforma,
+  raw: unknown,
+  signal: AbortSignal,
+  somenteLeitura: boolean,
+) {
   const registro = lerRegistro(raw)
   const modelos = await carregar(signal)
   let armazenamento: Storage | undefined
@@ -51,7 +57,7 @@ export async function prepararPatio(p: Plataforma, raw: unknown, signal: AbortSi
   } catch {
     /* Armazenamento desativado. */
   }
-  const fila = filaPatio(registro, p.servico, signal, p.perfil.id, armazenamento)
+  const fila = filaPatio(registro, p.servico, signal, p.perfil.id, armazenamento, somenteLeitura)
   document.addEventListener(
     'visibilitychange',
     () => {
@@ -61,6 +67,10 @@ export async function prepararPatio(p: Plataforma, raw: unknown, signal: AbortSi
   )
   let jogo: ReturnType<typeof montar> extends Generator<string, infer V> ? V | undefined : never
   return {
+    get atlas() {
+      return fila.desativado ? undefined : atlas
+    },
+    ramais,
     nivelar,
     reservar,
     confirmar: fila.confirmar,
@@ -85,6 +95,9 @@ export async function prepararPatio(p: Plataforma, raw: unknown, signal: AbortSi
       const vista = Math.max(Math.abs(x - mx - 4) - 9, Math.abs(z - mz) - 4)
       const t = Math.max(0, Math.min(1, Math.max(1 - d / 7, 0.68 - vista / 8)))
       return t * t * (3 - 2 * t)
+    },
+    get progresso() {
+      return fila.desativado ? undefined : fila.atual.progresso
     },
     get capa() {
       return !fila.desativado && fila.atual.progresso.usarNaCapa

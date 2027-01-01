@@ -85,7 +85,7 @@ export function validTrainingArgs(
         : !entry.value && !entry.event
   return (
     kindFits &&
-    args.length === entry.args.length &&
+    (args.length === entry.args.length || (method === 'cena' && args.length === 2)) &&
     args.every((expr, index) => literalFits(entry, index, expr))
   )
 }

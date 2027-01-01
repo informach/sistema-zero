@@ -34,7 +34,7 @@ import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { Arquivos, Lixeira } from './arquivos'
 import { Ajustes, Calculadora, Mensagens } from './avulsos'
 import { EmDemonstracao, semInternet, type Tela, useAtalhos } from './comum'
-import { Digitacao, RodadaDaDigitacao } from './digitacao'
+import { Digitacao } from './digitacao'
 import { Banco, Investimentos, Jornal, Mercado } from './dinheiro'
 import { Desenho, Slides, Texto } from './editores'
 import { EstudoNaMesa } from './estudos'
@@ -45,17 +45,11 @@ import { Laboratorio } from './laboratorios'
 import { chaveLivre, exemploLivre, naMesa, type Paineis, restaurar } from './livre'
 import { DentroDoBloco } from './na-aula'
 import { Navegador } from './navegador'
-import { Oficina, RodadaDaOficinaNoJogo } from './oficina'
+import { Oficina } from './oficina'
 import { PerguntasDaMissao } from './perguntas'
 import { Planilha } from './planilha'
-import {
-  convitePara,
-  OFICINA,
-  pratica,
-  praticaDireta,
-  programaDe,
-  programasDoMenu,
-} from './programas'
+import { rodadaDePratica } from './pratica-direta'
+import { convitePara, OFICINA, pratica, programaDe, programasDoMenu } from './programas'
 import { cabe, comMaisUma, type JogadaDoComputador, pedidoDoPasso, semAUltima } from './registro'
 
 const PROGRAMAS: Record<AppDoComputador, ComponentType<Tela>> = {
@@ -106,14 +100,12 @@ type Props = Pick<
 
 /** O computador das atividades: os programas da missão, com as peças do design system. */
 export default function MesaVirtual(props: Props & { id?: string }) {
-  const c = props.config
-  const direta = praticaDireta(c)
-  if (direta === 'Digitação') return <RodadaDaDigitacao key={c.id} {...props} />
-  if (direta) return <RodadaDaOficinaNoJogo key={c.id} {...props} />
   return (
-    <EmDemonstracao.Provider value={props.id === 'demonstracao'}>
-      <Mesa {...props} />
-    </EmDemonstracao.Provider>
+    rodadaDePratica(props) ?? (
+      <EmDemonstracao.Provider value={props.id === 'demonstracao'}>
+        <Mesa {...props} />
+      </EmDemonstracao.Provider>
+    )
   )
 }
 

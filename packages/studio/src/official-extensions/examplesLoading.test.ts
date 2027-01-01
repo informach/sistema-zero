@@ -159,10 +159,11 @@ const goldenCatalogs = {
     sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945',
   },
   'jogo-de-treino': {
-    count: 6,
+    count: 11,
     // 04/12/2026: Grupos iguais, Dá dez, Trem dos padrões, Caixas que decidem, Caminho do robô e
     // Conto ou não conto? (um por jeito de montar: conta, padrão, decisão, caminho e história).
-    sha256: '4ade54953c92688d1ef610205c086b1eecd884d0e4aa73fdaa1be8ff2c97ab17',
+    // 01/01/2027: a assinatura inclui os onze exemplos com as capas WebP, a estação e as novas cenas da Gata.
+    sha256: '3548efe3475155660b462f1bbfe0fa0b85f319912e2899ecfbf20c66fc898677',
   },
   'cena-viva': {
     count: 8,
@@ -189,14 +190,20 @@ describe('catálogos lazy das extensões oficiais', () => {
       const golden = goldenCatalogs[extension.manifest.id as keyof typeof goldenCatalogs]
       const sceneExample = ['game-2d', 'game-2d-advanced'].includes(extension.manifest.id)
       const training = extension.manifest.id === 'jogo-de-treino'
-      const added = training ? 5 : sceneExample ? 1 : 0
+      const added = sceneExample ? 1 : 0
       expect(extension.examples.count).toBe(golden.count + added)
       expect('examples' in extension.manifest).toBe(false)
 
       const examples = await loadExtensionExamples(extension)
       expect(examples).toHaveLength(golden.count + added)
       if (training)
-        expect(examples.slice(golden.count).map((e) => e.name)).toEqual([
+        expect(examples.map((e) => e.name)).toEqual([
+          'Grupos iguais',
+          'Dá dez',
+          'Trem dos padrões',
+          'Caixas que decidem',
+          'Caminho do robô',
+          'Conto ou não conto?',
           'A lista sumiu',
           'O céu de noite',
           'Quando passar',
@@ -214,9 +221,7 @@ describe('catálogos lazy das extensões oficiais', () => {
       // A adição da cena não pode alterar nenhum exemplo publicado nem sua ordem.
       const previous = sceneExample
         ? examples.filter((e) => !e.name.startsWith('A Vila e a Floresta'))
-        : training
-          ? examples.slice(0, golden.count)
-          : examples
+        : examples
       expect(previous).toHaveLength(golden.count)
       const sha256 = createHash('sha256').update(JSON.stringify(previous)).digest('hex')
       expect(sha256).toBe(golden.sha256)

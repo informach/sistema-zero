@@ -1,9 +1,11 @@
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
-import { Comando, cabeNoTeclado, RodadaDeDigitacao } from '@sistemazero/ui/kids/computador'
+import { Comando, cabeNoTecladoDaFaixa, RodadaDeDigitacao } from '@sistemazero/ui/kids/computador'
 import { ArrowLeft, RotateCcw, Timer } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Balao, Campo } from '../../kids'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
+import type { Medida } from './digitacao/historico'
+import { useRelogio } from './digitacao/use-relogio'
 
 const modelos = [
   'A',
@@ -21,6 +23,8 @@ export function Treinar({
   chave,
   ativo,
   voltar,
+  onInicio,
+  onResultado,
 }: {
   n: number
   faixa: AgeBand
@@ -28,6 +32,8 @@ export function Treinar({
   chave: string
   ativo: boolean
   voltar: () => void
+  onInicio?: () => void
+  onResultado?: (medida: Medida) => void
 }) {
   const [frase, definir] = useState(modelos[n]!),
     [digitado, escrever] = useState(''),
@@ -38,8 +44,7 @@ export function Treinar({
   const metaValida = Number.isInteger(+meta) && +meta >= 1 && +meta <= 100
   const comMetaDeRitmo = comTempo && velocidade !== ''
   const ritmoValido = !comMetaDeRitmo || (Number.isInteger(+velocidade) && +velocidade > 0)
-  const [inicio, iniciar] = useState(0)
-  const chaveRecorde = chave + ':precisao'
+  const chaveRecorde = `${chave}:precisao`
   const [melhor, guardar] = useState(() => {
     try {
       return Number(localStorage.getItem(chaveRecorde)) || 0
@@ -47,40 +52,65 @@ export function Treinar({
       return 0
     }
   })
+  const relogio = useRelogio(ativo, onInicio)
+  const primeiras = useRef(new Map<number, boolean>())
+  const entradas = useRef(new Set<'teclado' | 'tela'>())
   const [vez, reiniciar] = useState(0)
   const [troca, avisar] = useState('')
   const texto = n === 0 ? frase.toLowerCase() : frase
   const fim = !!frase && digitado === frase
   const pedido =
     troca || (fim ? 'Conseguiu!' : n === 0 ? 'Toque na letra igual.' : 'Digite o texto da folha.')
-  const teclado = !!texto && cabeNoTeclado(texto)
+  const teclado = !!texto && cabeNoTecladoDaFaixa(faixa, texto)
   const precisao = Math.round((100 * digitado.length) / Math.max(1, digitado.length + erros.length))
   const [ppm, ritmo] = useState(0)
   function repetir(f: string) {
+    relogio.zerar()
+    primeiras.current.clear()
+    entradas.current.clear()
     reiniciar((v) => v + 1)
     avisar('')
     definir(f)
     escrever('')
     registrar('')
-    iniciar(0)
     ritmo(0)
   }
   function tentar(s: string) {
     if (fim || !ativo || !frase) return
-    const agora = Date.now()
-    if (!inicio) iniciar(agora)
+    relogio.iniciar()
     if (!frase.startsWith(s)) {
       registrar(erros + (frase[digitado.length] ?? ''))
       return
     }
     escrever(s)
-    if (s === frase) concluir(erros, agora - (inicio || agora))
+    if (s === frase) concluir(erros)
   }
-  function concluir(falhas: string, tempo: number) {
+  function concluir(falhas: string, toques?: number) {
     escrever(frase)
     registrar(falhas)
     const atual = Math.round((100 * frase.length) / (frase.length + falhas.length))
-    ritmo(Math.round((12000 * frase.length) / Math.max(1000, tempo)))
+    const tempo = relogio.medir()
+    const modo = !teclado
+      ? 'campo'
+      : entradas.current.size === 1
+        ? [...entradas.current][0]!
+        : 'mista'
+    const velocidade =
+      frase.length >= 30 && tempo.tempoMs >= 15000 && !tempo.interrompida && modo !== 'mista'
+        ? Math.round((12000 * frase.length) / tempo.tempoMs)
+        : 0
+    ritmo(velocidade)
+    // O texto escrito em Livre pertence à pessoa. Guardar somente as contagens.
+    onResultado?.({
+      ...tempo,
+      entrada: modo,
+      alvos: frase.length,
+      dePrimeira: teclado ? [...primeiras.current.values()].filter(Boolean).length : null,
+      ...(toques === undefined ? {} : { toques: Math.min(10000, toques) }),
+      ...(comTempo && velocidade ? { ritmo: velocidade } : {}),
+      erros: {},
+      comDica: false,
+    })
     if (atual > melhor) {
       guardar(atual)
       try {
@@ -153,16 +183,21 @@ export function Treinar({
             nivel={1}
             ativo={ativo}
             noPrograma
-            mostrarRitmo={comTempo}
+            mostrarRitmo={false}
             som={som}
             onPedido={() => {}}
             onResposta={(fala) => avisar(fala ? fala.join(' ') : '')}
-            onFim={({ counts, elapsed }) =>
+            onTentativa={({ entrada, posicao, acertou }) => {
+              relogio.iniciar()
+              entradas.current.add(entrada)
+              if (!primeiras.current.has(posicao)) primeiras.current.set(posicao, acertou)
+            }}
+            onFim={({ counts, hits, errors }) =>
               concluir(
                 Object.entries(counts)
                   .map(([c, [, erros]]) => c.repeat(erros))
                   .join(''),
-                elapsed,
+                hits + errors,
               )
             }
           />
@@ -190,11 +225,16 @@ export function Treinar({
         {n && digitado.length > 0
           ? `Precisão ${precisao}%. Melhor marca nesta faixa ${melhor}%.`
           : ''}
-        {fim && comTempo && ` ${ppm} palavras por minuto.`}
+        {fim &&
+          comTempo &&
+          (ppm
+            ? ` ${ppm} palavras por minuto.`
+            : ' Use uma cópia de pelo menos 30 caracteres e 15 segundos para medir o ritmo.')}
         {n >= 5 &&
           fim &&
           metaValida &&
           ritmoValido &&
+          (!comMetaDeRitmo || ppm > 0) &&
           (precisao >= +meta && (!comMetaDeRitmo || ppm >= +velocidade)
             ? ' Meta alcançada!'
             : ' Tente novamente no seu ritmo.')}

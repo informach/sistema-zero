@@ -37,7 +37,7 @@ export interface TrainingArgument {
   value: string | number | boolean
   options?: readonly TrainingOption[]
   /** Para `art`: que tipo de arte o seletor lista primeiro. */
-  art?: 'scene' | 'character' | 'object'
+  art?: 'companion' | 'scene' | 'character' | 'object'
 }
 
 export interface TrainingMethod {
@@ -569,21 +569,34 @@ export const TRAINING_METHODS: readonly TrainingMethod[] = [
     ],
     family: 'robot',
     area: 'rule',
-    tooltip: 'Que comandos a criança usa para levar o robô.',
+    tooltip:
+      'Escolha os comandos disponíveis. Se o robô bater, a seta fica marcada para trocar ou apagar.',
   },
 
   // 🎭 Situações (escolhas no mundo digital)
   {
     method: 'cena',
     block: 'scene_step',
-    message: 'Cena %1 : %2',
+    message: 'Cena %1 : %2 A cara %3 Quem aparece junto %4',
     args: [
       { name: 'ID', kind: 'text', value: '1' },
       { name: 'TEXT', kind: 'text', value: 'Um site pede o endereço da sua casa.' },
+      select('FACE', [
+        ['automático', 'auto'],
+        ['alegre', 'alegre'],
+        ['calma', 'calma'],
+        ['triste', 'triste'],
+        ['brava', 'brava'],
+        ['com medo', 'medo'],
+        ['em dúvida', 'duvida'],
+        ['festejando', 'festa'],
+      ]),
+      { name: 'WITH', kind: 'art', art: 'companion', value: 'auto' },
     ],
     family: 'story',
     area: 'rule',
-    tooltip: 'Um momento da história.',
+    tooltip:
+      'Escolha a expressão e quem aparece junto. No automático, o jogo usa as palavras da cena.',
   },
   {
     method: 'escolha',

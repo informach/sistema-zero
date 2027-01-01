@@ -1,26 +1,31 @@
-import { boxesCss, boxesRuntime } from './boxes'
+import { boxesCss } from './boxes'
 import celebration from './celebration.generated.json' with { type: 'json' }
-import { classicCss, classicRuntime } from './classic'
+import { classicCss } from './classic'
 import illustrations from './illustrations.generated.json' with { type: 'json' }
 import { dictionarySource } from './names'
-import { pathCss, pathRuntime } from './path'
-import { questionCss, questionRuntime } from './question'
-import { stageCss, stageRuntime } from './stage'
-import { storyCss, storyRuntime } from './story'
+import { pathCss } from './path'
+import { questionCss } from './question'
+import { stageCss } from './stage'
+import { storyCss } from './story'
+import view from './view.generated.json' with { type: 'json' }
 export function visualRuntime(family: boolean) {
   return (
-    'var celebrateZappy=' +
-    JSON.stringify(family ? '' : celebration.dataUrl) +
+    'var zappyFaces=' +
+    JSON.stringify(
+      family
+        ? {}
+        : {
+            festa: celebration.celebrating.dataUrl,
+            alegre: celebration.happy.dataUrl,
+            duvida: celebration.thinking.dataUrl,
+          },
+    ) +
     ', V=' +
     illustrations +
     ';' +
     dictionarySource(family) +
-    stageRuntime +
-    classicRuntime +
-    questionRuntime +
-    storyRuntime +
-    boxesRuntime +
-    pathRuntime +
+    view +
+    '\n' +
     String.raw`
 function layer(parent,cls){var node=el('div',cls);parent.appendChild(node);return node;}
 function svgBox(w,h,inside,fit){
@@ -43,7 +48,7 @@ function repaintScene(){
  view.w=w;view.h=h;view.art=S.look.scene;
  var f=Object.prototype.hasOwnProperty.call(V.CENARIO,id)&&V.CENARIO[id];
  if(f){
- var ratio=crowded?.30:id==='pista'?(w<700?.41:.515):id==='planeta'?.36:id==='fazenda'&&w<700?.319:V.LUGAR[id]?V.LUGAR[id][5]/720:.455;
+ var ratio=Math.max(.4,Math.min(.55,(V.LUGAR[key]||V.LUGAR.feira)[5]/720));
  view.back.innerHTML=svgBox(w,h,f(w,h,h*ratio),'none');
  }else ART.paintScene(view.back,S.look.scene);
 }
@@ -119,6 +124,37 @@ export const frameCss =
 .jt-art{display:block}.jt-art svg,.jt-art img{width:100%;height:100%;display:block}.jt-colour{display:inline-block;width:18px;height:18px;border:2px solid #142d53;border-radius:50%}
 .szt button{touch-action:manipulation;min-width:44px;min-height:44px;cursor:pointer}
 .szt button:focus-visible{outline:4px solid #ffbe22;outline-offset:2px;box-shadow:0 0 0 8px #142d53}
+
+.jt-practice .szm-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2%;pointer-events:auto;container-type:size}
+.jt-practice .szm-row :is(.szt-btn,.szt-pill){white-space:normal;display:flex;align-items:center;flex-direction:column-reverse;justify-content:center;border-radius:18px;border:3px solid #142d53;box-shadow:0 5px #142d53;padding:8px;gap:5px;font-size:clamp(16px,4cqw,27px);line-height:1.15;overflow-wrap:anywhere;min-width:0}
+.jt-practice .szm-row .szt-pill,.jt-practice .jt-cards button{background:#fff;color:#142d53}
+.jt-practice .szm-row .jt-art{width:100%;height:75%;min-height:0}
+.jt-practice .jt-art svg,.jt-store svg{width:100%;height:100%}
+.jt-practice .szm-row button:disabled{background:#b0fbd5}
+.jt-practice .jt-cards{display:grid;grid-template-columns:repeat(var(--tracks),minmax(0,1fr));grid-auto-rows:var(--high);align-content:center;gap:10px;padding:0}
+.jt-practice .jt-cards>*{grid-column:span 2;height:100%;min-height:0}
+.jt-practice [data-rest='1']>:last-child,.jt-practice [data-rest='2']>:nth-last-child(2),.jt-practice [data-rest='3']>:nth-last-child(3),.jt-practice [data-rest='4']>:nth-last-child(4),.jt-practice [data-rest='5']>:nth-last-child(5){grid-column:var(--from)/span 2}
+.jt-practice .szm-row.jt-cards:not(.jt-picked)>*,.jt-practice .szm-row.jt-cards>*+*{padding:4px 2px;gap:3px;font-size:var(--type)}
+.jt-practice .szm-row.jt-cards .jt-art{flex:1 1 0;height:auto}
+.jt-practice .jt-picked{grid-template-rows:54px}
+.jt-practice .jt-picked>:first-child{grid-column:1/-1;justify-self:center;padding-inline:20px}
+.jt-practice .jt-memo{height:32%!important;z-index:1}
+.jt-practice .jt-memo>*{animation:jt-stow .45s var(--delay) ease-in both}
+@keyframes jt-stow{to{transform:translate(var(--drop-x),var(--drop-y)) scale(.08);opacity:0}}
+.jt-practice [data-task=tap] .szm-row,.jt-practice [data-task=pair] .szm-row:not(.jt-cards){flex-direction:column;gap:7%}
+.jt-practice :is([data-task=tap],[data-task=pair]) .szm-row:not(.jt-cards)>*{width:72%;min-height:17%}
+.jt-practice :is([data-task=tap],[data-task=pair]) .szm-row:not(.jt-cards) .szt-pill{height:62%;padding:18px}
+.jt-practice [data-task=tap] .szm-row:not(.jt-cards) .szt-pill{width:46%;padding:3px;animation:jt-fly linear both;background:transparent;box-shadow:none;border:0;text-shadow:0 0 6px white}
+@keyframes jt-fly{from{transform:translateX(-50%)}to{transform:translateX(50%)}}
+.jt-run{display:flex;border-radius:16px;border:4px solid #142d53;width:100%;background:#fff6d8;color:#142d53}
+.jt-run div{flex:1;text-align:center;position:relative;font-size:clamp(17px,4cqw,34px);padding-block:9px;font-weight:800}
+.jt-run .jt-goal{background:#ffce47;outline:4px solid #142d53;border-radius:10px}
+.jt-goal:before{content:'';position:absolute;width:90%;aspect-ratio:1;bottom:107%;left:5%;border-radius:100%;background:radial-gradient(#ed4d53 22%,white 23% 46%,#ed4d53 47%);border:3px solid #142d53}
+.jt-run i{position:absolute;bottom:2px;transform:translateX(-50%);width:7px;height:7px;background:#5046e4;border-radius:50%}
+.jt-practice input{width:50%;height:55px;accent-color:#5145e6}
+.jt-practice .jt-jumper{overflow:visible;animation:none}.jt-practice .jt-jumper>*{animation:jt-bound .7s ease-in-out both}
+@keyframes jt-bound{25%{transform:translateX(calc(.18 * var(--land)))}58%{transform:translate(calc(.6 * var(--land)),-12cqh)}to{transform:translateX(var(--land))}}
+@media(prefers-reduced-motion:reduce){.jt-practice *{animation:none!important}}
 .szt .szt-over{z-index:10}.szt .szt-cap{z-index:9}
 .szt.calm *,.home.calm *{animation:none!important;transition:none!important}.jt-frozen *{animation-play-state:paused!important}
 @container(max-width:699px){.szt .szt-top{padding:12px 14px}.szt .szt-pill{padding:7px 12px}.jt-stars:has(i:nth-child(5)){display:none}}

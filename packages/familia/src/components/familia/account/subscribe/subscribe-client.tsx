@@ -302,7 +302,7 @@ function AccountSubscribeClient({
   const resumo = (
     <aside
       aria-labelledby={`${id}-resumo`}
-      className="sz-card flex flex-col gap-1.5 p-6 max-md:p-5 lg:sticky lg:top-6"
+      className="sz-card flex flex-col gap-1.5 p-6 max-md:p-5 xl:sticky xl:top-6"
     >
       <h2 id={`${id}-resumo`} className="sz-h2 mb-1.5">
         Resumo
@@ -388,7 +388,7 @@ function AccountSubscribeClient({
     <form
       onSubmit={submit}
       noValidate
-      className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.6fr)_minmax(20rem,1fr)]"
+      className="grid items-start gap-7 xl:grid-cols-[minmax(0,1.6fr)_minmax(20rem,1fr)]"
     >
       <div className="flex min-w-0 flex-col gap-5">
         <Section title="Escolha a condição" id={`${id}-plano`} step={1}>

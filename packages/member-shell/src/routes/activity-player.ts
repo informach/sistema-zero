@@ -37,6 +37,8 @@ import {
   GuardianActivitySuggestionSchema,
   LearnerActivitySuggestionListSchema,
   OpenGuardianActivityDemoCommandSchema,
+  ResumeGuardianDemoQuerySchema,
+  ResumeGuardianDemoResultSchema,
 } from '@sistemazero/core/activity-guidance'
 import { ACTIVITY_INTERACTION_REQUEST_MAX_BYTES } from '@sistemazero/core/activity-interactions'
 import {
@@ -1403,13 +1405,39 @@ export function createGuardianLibraryRoutes(deps: {
     },
     demoList: {
       async GET(request: Request, { params }: Params<{ profileId: string }>) {
-        const denied = await parent(false, request)
+        const search = new URL(request.url).searchParams
+        const resume = search.has('resume')
+        // A retomada tem as mesmas restrições de sessão da abertura, inclusive em suporte.
+        const denied = await parent(resume, request)
         if (denied) return denied
         const { profileId } = await params
         if (!uuid(profileId)) return notFound()
-        const search = new URL(request.url).searchParams
         if ([...search.keys()].some((key) => search.getAll(key).length !== 1))
           return failure('INVALID_QUERY', 'Página de experimentos inválida.', 400)
+        if (resume) {
+          const input = ResumeGuardianDemoQuerySchema.safeParse(Object.fromEntries(search))
+          if (!input.success) return failure('INVALID_QUERY', 'Retomada inválida.', 400)
+          const { resume: revisionId, variantId } = input.data
+          return guarded(
+            request,
+            async () => {
+              const result = await call(request, `${child(profileId)}/activity-demos`, 'GET', {
+                query: { resume: revisionId, ...(variantId ? { variantId } : {}) },
+              })
+              if (result.status >= 400) return upstreamError(result)
+              const checked = ResumeGuardianDemoResultSchema.safeParse(result.body)
+              if (!checked.success) return UNAVAILABLE()
+              const { demo } = checked.data
+              if (
+                demo &&
+                (demo.revisionId !== revisionId || (variantId && demo.variantId !== variantId))
+              )
+                return UNAVAILABLE()
+              return reply(checked.data)
+            },
+            'libraries.demo_resume_failed',
+          )
+        }
         const parsed = OwnedActivityDemoPageQuerySchema.safeParse(Object.fromEntries(search))
         if (!parsed.success)
           return failure('INVALID_QUERY', 'Página de experimentos inválida.', 400)

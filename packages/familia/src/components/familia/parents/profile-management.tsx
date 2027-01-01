@@ -369,7 +369,7 @@ function BandFromBirthDate({ birthDate, today }: { birthDate: string; today: str
     <p role="status" className="mt-1.5 flex items-center gap-2 text-sm">
       <span
         aria-hidden
-        className="inline-block size-2.5 rounded-full"
+        className="inline-block size-2.5 shrink-0 rounded-full"
         style={{ backgroundColor: names.color(band) }}
       />
       <span>

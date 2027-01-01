@@ -33,11 +33,11 @@ export function CursoFamilia({
     retomar && item.continueLessonId ? cursoHref(capa.courseSlug, item.continueLessonId) : capa.href
   return (
     <article
-      className={`sz-card sz-parte-aprender flex min-w-0 flex-col gap-4 p-5 max-md:p-4 ${unico ? 'lg:flex-row lg:items-center lg:gap-6' : ''}`}
+      className={`sz-card sz-parte-aprender flex min-w-0 flex-col gap-4 p-5 max-md:p-4 ${unico ? 'xl:flex-row xl:items-center xl:gap-6' : ''}`}
     >
       {curso ? (
         <div
-          className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-(--parte-suave) ${unico ? 'lg:w-[32%]' : ''}`}
+          className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-(--parte-suave) ${unico ? 'xl:w-[32%]' : ''}`}
         >
           <img src={curso.cover} alt="" className="h-36 w-full object-contain p-2 sm:h-40" />
           <div className="absolute top-2 right-2">
