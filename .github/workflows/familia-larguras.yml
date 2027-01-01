@@ -84,6 +84,6 @@ jobs:
         if: always() && matrix.provas == 'dizer'
         with:
           name: dizer
-          path: .cache/familia-mesa/dizer/
+          path: .cache/familia-mesa/dizer-*/
           include-hidden-files: true
           retention-days: 10

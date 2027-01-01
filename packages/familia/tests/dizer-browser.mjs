@@ -39,7 +39,7 @@ await runFamiliaComponentBrowser(
     entry: 'tests/fixtures/dizer.tsx',
     cache: 'familia-mesa',
     browser,
-    artifacts: 'dizer/' + browser,
+    artifacts: 'dizer-' + browser,
     sessionId: id,
     async api(req, url, send) {
       if (url.pathname.endsWith('/tools')) {
@@ -108,6 +108,7 @@ await runFamiliaComponentBrowser(
           await Promise.all([...document.images].map((img) => img.decode().catch(() => {})))
           window.scrollTo(0, 0)
         })
+        if (key === 'lista') assert.equal(await page.locator('.dz-options img:visible').count(), 5)
         await checkScenes(page)
         const defects = await page.evaluate(medirLargura)
         if (defects.length) console.log(browser, width, key, defects)
@@ -187,7 +188,7 @@ await runFamiliaComponentBrowser(
       await photo('seguranca')
       await page.goBack()
       await page.locator('.dz-warning').waitFor()
-      if (width < 600) await click('Ver outra situação')
+      if (await page.locator('.dz-another').isVisible()) await click('Ver outra situação')
       await click(/Ficou chateada/)
       await checkScenes(page)
       await page.goBack()
@@ -197,6 +198,50 @@ await runFamiliaComponentBrowser(
       await open()
       await page.locator('.dz-form').waitFor()
       await photo('cadastro')
+      if (width === 360) {
+        for (const active of ['Theo', 'Lara']) {
+          state = { children: children.slice(0, 2), active }
+          await open()
+          await page.locator('.dz-uses').waitFor()
+          await page.waitForFunction(
+            () =>
+              performance
+                .getEntriesByType('resource')
+                .filter((e) => e.name.includes('/dizer/grupo-')).length === 5,
+          )
+          await page.context().setOffline(true)
+          for (const label of ['Assistindo', 'Jogando', 'Conversando', 'Pesquisando', 'Criando']) {
+            await click(label)
+            const options = page.locator('.dz-options button')
+            await options.first().waitFor()
+            assert.equal(
+              await page.locator('.dz-options img:visible').count(),
+              label === 'Criando' ? 6 : 5,
+            )
+            await checkScenes(page)
+            for (let i = 0; i < (await options.count()); i++) {
+              await options.nth(i).click()
+              await page.locator('blockquote').waitFor()
+              await checkScenes(page)
+              for (const button of ['Dá pra sentar', 'Só um minutinho']) {
+                await click(button)
+                await page.evaluate(() => window.scrollTo(0, 0))
+                assert(
+                  await page
+                    .locator('blockquote')
+                    .evaluate((el) => el.getBoundingClientRect().bottom <= 570),
+                  label + ' ' + i + ' ' + button,
+                )
+              }
+              await click('Ver outra situação')
+              await options.first().waitFor()
+            }
+            await page.goBack()
+            await page.locator('.dz-uses').waitFor()
+          }
+          await page.context().setOffline(false)
+        }
+      }
     }
   },
 )
