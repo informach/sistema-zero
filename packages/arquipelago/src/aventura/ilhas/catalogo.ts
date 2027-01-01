@@ -11,6 +11,11 @@ export const geografiaAtiva = registros.map((r) => {
   if (!geo) throw Error('Geografia não encontrada')
   return geo
 })
-export const setorEm = (z: number) => registros.find((r) => z >= r.limite)!.indice
+export function setorEm(z: number) {
+  // A última zona cobre o restante do mar. A consulta ocorre durante a simulação.
+  let i = 0
+  while (i < registros.length - 1 && z < registros[i]!.limite) i++
+  return registros[i]!.indice
+}
 export const origemZ = (i: number) => geografiaAtiva[i]!.centro.z
 export const centroDoLote = (i: number) => origemZ(i) + registros[i]!.lote

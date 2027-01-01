@@ -1,5 +1,7 @@
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { gunzipSync, gzipSync } from 'node:zlib'
 import { tarefaDoRecanto } from '@sistemazero/arquipelago-contracts/recanto'
 import { decorativa } from '@sistemazero/molda-cenarios-core/composicao'
@@ -362,6 +364,19 @@ const arquivo = new URL(
   '../../molda-cenarios-core/src/base-aventura.generated.json',
   import.meta.url,
 )
+// O formato do arquivo pode mudar sem mudar as coordenadas ou o contrato.
+function conferirOuGravar(caminho: URL, dados: string, erro: string) {
+  if (process.argv.includes('--check')) {
+    if (JSON.stringify(JSON.parse(readFileSync(caminho, 'utf8'))) !== dados.trim())
+      throw Error(erro)
+    return
+  }
+  const biome = fileURLToPath(new URL('../../../node_modules/.bin/biome', import.meta.url))
+  const formatado = execFileSync(biome, ['format', '--stdin-file-path', fileURLToPath(caminho)], {
+    input: dados,
+  })
+  writeFileSync(caminho, formatado)
+}
 const base =
   JSON.stringify({
     digest,
@@ -380,10 +395,7 @@ const base =
       ),
     ),
   }) + '\n'
-if (process.argv.includes('--check')) {
-  if (readFileSync(arquivo, 'utf8') !== base)
-    throw Error('O contrato de publicação diverge das ilhas.')
-} else writeFileSync(arquivo, base)
+conferirOuGravar(arquivo, base, 'Base da Aventura divergente.')
 const expansao = new URL(
   '../../members/src/application/cenarios/ensaio.generated.json',
   import.meta.url,
@@ -468,6 +480,4 @@ const destinos = {
   altura: 2,
 }
 const texto = JSON.stringify(destinos) + '\n'
-if (process.argv.includes('--check')) {
-  if (readFileSync(expansao, 'utf8') !== texto) throw Error('Ligações de ensaio divergentes.')
-} else writeFileSync(expansao, texto)
+conferirOuGravar(expansao, texto, 'Ligações de ensaio divergentes.')
