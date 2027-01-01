@@ -285,8 +285,8 @@ export function ChildSelector({
         ) : mode === 'remove' ? (
           <div className="space-y-3">
             <p>
-              As respostas e os jogos de {first} também vão ser apagados. Isso não muda o cadastro
-              em Minha família.
+              As respostas, os jogos e o plano de {first} também vão ser apagados. Isso não muda o
+              cadastro em Minha família.
             </p>
             <button className="sz-btn-outline" type="button" onClick={close}>
               Cancelar
@@ -296,7 +296,7 @@ export function ChildSelector({
               className="sz-btn"
               onClick={() => apply({ action: 'remove', child: child.id })}
             >
-              Apagar ficha e jogos
+              Apagar ficha, jogos e plano
             </button>
           </div>
         ) : (

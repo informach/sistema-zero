@@ -12,6 +12,7 @@
       "!**/dist",
       "!**/migrations",
       "!bun.lock",
+      "!packages/members/src/domain/learning/plan-data/*.json",
       "!packages/core/src/bncc/catalog.generated.ts",
       "!packages/core/src/activity-games/regras-financas.generated.json",
       "!packages/core/src/activity-games/regras-vila.generated.json",

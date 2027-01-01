@@ -243,7 +243,9 @@ describe('o menu do Família na Mesa da família (15/12/2026)', () => {
     const proxy = source('src/proxy.ts')
     expect(proxy).not.toContain('/instituicao')
     expect(proxy).not.toContain('loginReturnPrefixes')
-    expect(proxy).toContain("publicPaths: ['/ajuda/entrar']")
+    expect(proxy).toContain(
+      "publicPaths: ['/ajuda/entrar', '/lembrete-do-plano', '/lembrete-do-plano/parar']",
+    )
     const login = source('src/app/(auth)/login/page.tsx')
     expect(login).not.toContain('voltar')
     expect(source('src/app/(app)/layout.tsx')).not.toContain('institution')

@@ -8,6 +8,8 @@ import { CourseToolsRepository } from '../../src/infrastructure/persistence/driz
 import { DrizzleLearningSavedCourseRepository } from '../../src/infrastructure/persistence/drizzle/learning-saved-course.repository'
 import {
   adultCourseHomeIdeas,
+  adultCoursePlans,
+  adultPlanDays,
   courses,
   entitlements,
   learningSavedCourses,
@@ -58,7 +60,30 @@ describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujei
     updatedAt: clock(),
   })
   beforeAll(async () => {
-    database = await openAccessRightsDatabase()
+    database = await openAccessRightsDatabase(undefined, {
+      beforeTag: '0363_adult_course_plans',
+      run: async ({ sql }) => {
+        // Este caminho precisa começar com a 0362 já confirmada no Postgres.
+        const [base] = await sql`select max(created_at)::text as stamp,
+      to_regclass('members.cenario_espacos_oficial_uq') is not null as cenario,
+      to_regclass('members.cenario_aventura') is not null as aventura,
+      to_regclass('members.adult_course_plans') is null as before_plan,
+      to_regclass('members.adult_plan_days') is null as before_days
+      from drizzle.members_migrations`
+        expect(base).toMatchObject({
+          stamp: '1798851000000',
+          cenario: true,
+          aventura: true,
+          before_plan: true,
+          before_days: true,
+        })
+        console.log(
+          'Antes do plano: 0362_cenarios_aventura, when',
+          base?.stamp,
+          'sem as tabelas do plano.',
+        )
+      },
+    })
     await database.connection.db
       .insert(courses)
       .values([
@@ -69,6 +94,29 @@ describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujei
   }, 60_000)
   afterAll(async () => {
     await database?.close()
+  })
+
+  test('0361 e 0362 aplicadas recebem a 0363 do plano uma única vez', async () => {
+    const [proof] = await database.connection.sql`
+     select count(*)::int as copies,
+       to_regclass('members.cenario_espacos_oficial_uq') is not null as cenario,
+      to_regclass('members.cenario_aventura') is not null as aventura,
+       to_regclass('members.adult_course_plans') is not null as plans,
+       to_regclass('members.adult_plan_days') is not null as days,
+       to_regclass('members.adult_course_plan_reminders') is not null as reminder
+       from drizzle.members_migrations where created_at=1798851000001`
+    expect(proof).toMatchObject({
+      copies: 1,
+      cenario: true,
+      aventura: true,
+      plans: true,
+      days: true,
+      reminder: true,
+    })
+    console.log(
+      'Depois de duas passagens pelo Drizzle: 0363_adult_course_plans, when 1798851000001.',
+      proof,
+    )
   })
 
   test('ferramentas isolam conta, curso e ficha, inclusive na exclusão', async () => {
@@ -98,7 +146,58 @@ describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujei
       .where(eq(courses.id, adultCourse))
     const saved = await save()
     expect(saved.children.find((c) => c.id === id)?.games).toHaveLength(1)
+    const read = { action: 'plan', operation: 'read', child: id } as const
+    await expect(repo.plan(adult, adultCourse, read, false)).rejects.toBeInstanceOf(
+      CourseNotFoundError,
+    )
+    // Catálogo temporário no banco descartável, antes da inclusão no registro público.
+    const db = database.connection.db
+    await db
+      .update(courses)
+      .set({
+        courseTools: {
+          title: 'Bônus',
+          enabled: ['jogo', 'plano'],
+          release: { jogo: null, plano: null },
+        },
+      })
+      .where(eq(courses.id, adultCourse))
+    await expect(repo.plan(other, adultCourse, read, false)).rejects.toThrow()
+    await expect(repo.plan(adult, otherCourse, read, false)).rejects.toThrow()
+    await expect(repo.plan(learner, adultCourse, read, false)).rejects.toThrow()
+    const preview = await repo.plan(
+      adult,
+      adultCourse,
+      {
+        ...read,
+        operation: 'preview',
+        revision: null,
+        topics: [1, 2, 3, 4],
+        skills: [],
+        days: [{ weekday: 1 }],
+      },
+      false,
+    )
+    expect(preview.days).toHaveLength(1)
+    const confirm = () =>
+      repo.plan(
+        adult,
+        adultCourse,
+        { ...read, operation: 'saveWeek', revision: preview.revision },
+        false,
+      )
+    const writes = await Promise.allSettled([confirm(), confirm()])
+    expect(writes.filter((r) => r.status === 'fulfilled')).toHaveLength(1)
+    const restored = await repo.plan(adult, adultCourse, read, false)
+    expect(restored.days).toEqual(preview.days)
+    expect(restored.settings.saved).toBe(true)
     const end = await repo.access(adult, adultCourse, { action: 'remove', child: id })
+    expect(
+      await db.select().from(adultCoursePlans).where(eq(adultCoursePlans.childId, id)),
+    ).toHaveLength(0)
+    expect(await db.select().from(adultPlanDays).where(eq(adultPlanDays.childId, id))).toHaveLength(
+      0,
+    )
     expect(end.children.map((c) => [c.id, c.games.length])).toEqual([[second, 0]])
   })
   test('idempotente com o primeiro saved_at; ordem mais novo primeiro; não cria matrícula', async () => {

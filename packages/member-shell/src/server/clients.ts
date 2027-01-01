@@ -13,6 +13,7 @@ import type {
   CommunityAgreementState,
 } from '@sistemazero/core/community-agreements'
 import type { ToolCommand, ToolState } from '@sistemazero/core/course-tools'
+import type { PlanCommand, PlanView } from '@sistemazero/core/course-tools/plan-commands'
 import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { FamilyShowcaseQuery, FamilyShowcaseView } from '@sistemazero/core/family-membership'
@@ -1622,7 +1623,10 @@ export function createMembersClient(
     getCourseTools(slug: string): Promise<GatewayResponse<ToolState>> {
       return gw.gatewayFetch(`/members/courses/${enc(slug)}/tools`)
     },
-    putCourseTools(slug: string, body: ToolCommand): Promise<GatewayResponse<ToolState>> {
+    putCourseTools(
+      slug: string,
+      body: ToolCommand | PlanCommand,
+    ): Promise<GatewayResponse<ToolState | PlanView>> {
       return gw.gatewayFetch(`/members/courses/${enc(slug)}/tools`, { method: 'PUT', body })
     },
     putCourseNextStep(

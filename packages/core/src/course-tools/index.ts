@@ -7,7 +7,7 @@ export const infoNames = {
   idade: 'Idade do filho',
   assunto: 'Assunto que ele adora',
   exercitar: 'O que vale a pena ele exercitar',
-  participar: 'Jeito de participar',
+  participar: 'Como costuma ser um dia comum',
 }
 export type Info = keyof typeof infoNames
 export const infos = Object.keys(infoNames) as Info[]
@@ -85,6 +85,16 @@ export const gameTool: Tool = {
   audience: 'Feita para cursos de quem tem filho',
   requires: ['nome', 'idade', 'assunto', 'exercitar'],
 }
+export const planTool: Tool = {
+  id: 'plano',
+  slug: 'plano-telas-aliadas',
+  title: 'Plano Telas Aliadas',
+  description: 'A semana pronta, com a frase de cada dia e os cinco usos da tela.',
+  art: 'plano',
+  duration: '3 minutos',
+  audience: 'Feita para cursos de quem tem filho',
+  requires: ['nome', 'idade', 'assunto', 'exercitar', 'participar'],
+}
 export const dizerTool: Tool = {
   id: 'dizer',
   slug: 'o-que-eu-digo-agora',
@@ -95,7 +105,7 @@ export const dizerTool: Tool = {
   audience: 'Feita para cursos de quem tem filho',
   requires: ['nome', 'idade', 'assunto'],
 }
-export const tools: readonly Tool[] = [dizerTool, gameTool]
+export const tools: readonly Tool[] = [dizerTool, gameTool, planTool]
 export const defaultTitle = 'Use a tela a favor do seu filho'
 export const configSchema = (catalog: readonly Tool[] = tools) =>
   z

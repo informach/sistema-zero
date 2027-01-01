@@ -51,6 +51,8 @@ jobs:
           bun-version: '1.3.11'
       - name: Instalar dependências (lockfile congelado)
         run: bun install --frozen-lockfile
+      - name: Conferir os textos do Plano Telas Aliadas
+        run: bun --no-env-file scripts/cursos/gerar-plano.ts --check
       - name: Lint (biome ci)
         run: bun run ci --diagnostic-level=error --max-diagnostics=none
 

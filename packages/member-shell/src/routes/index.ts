@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { EXIT_REASONS } from '@sistemazero/core/business-metrics'
 import { ConversationReceiptSchema } from '@sistemazero/core/conversations'
 import { toolCommandSchema } from '@sistemazero/core/course-tools'
+import { planCommandSchema } from '@sistemazero/core/course-tools/plan-commands'
 import {
   RequestBodyTooLargeError,
   readJsonBodyWithLimit,
@@ -1164,7 +1165,9 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       const readonly = await requireWritableSession()
       if (readonly) return readonly
       const { slug } = await ctx.params
-      const parsed = toolCommandSchema.safeParse(await req.json().catch(() => null))
+      const parsed = toolCommandSchema
+        .or(planCommandSchema)
+        .safeParse(await req.json().catch(() => null))
       if (!parsed.success)
         return NextResponse.json(
           { error: { code: 'VALIDATION_ERROR', message: 'Confira a ficha.' } },

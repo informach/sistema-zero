@@ -52,7 +52,7 @@ const proteger = createMemberProxy({
   ],
   isRootProtected: true,
   // A ajuda de quem não consegue entrar mora debaixo do `/ajuda` logado e é pública.
-  publicPaths: ['/ajuda/entrar'],
+  publicPaths: ['/ajuda/entrar', '/lembrete-do-plano', '/lembrete-do-plano/parar'],
   // A mesma lista fechada na borda e no login, inclusive nos links antigos do Kids.
   loginNext: safeLoginNext,
 })

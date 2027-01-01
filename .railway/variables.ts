@@ -354,6 +354,8 @@ const common: Record<string, string[]> = {
   ],
   members: [
     'COURSE_PUBLICATION_ENVIRONMENT',
+    // Na staging, só o endereço autorizado recebe o lembrete do Plano.
+    'PLAN_REMINDER_TEST_EMAIL',
     'COURSE_PUBLICATION_ADMIN_URL',
     'COURSE_PUBLICATION_MEDIA_TOKEN',
     'COURSE_PUBLICATION_PEER_TOKEN',

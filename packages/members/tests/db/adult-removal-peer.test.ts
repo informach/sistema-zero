@@ -369,7 +369,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         },
         receipt = await peer.purge(command)
       expect(receipt.state).toBe('peer_purged')
-      expect(receipt.policy).toBe('members-adult-namespace-v11')
+      expect(receipt.policy).toBe('members-adult-namespace-v12')
       expect(receipt.privateCleanup).toMatchObject({
         state: 'confirmed',
         operationId: receipt.operationId,
@@ -1119,7 +1119,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         target: { kind: 'adult_account', accountId },
         expectedPurposeHash: '1'.repeat(64),
       })
-      expect(receipt.policy).toBe('members-adult-namespace-v11')
+      expect(receipt.policy).toBe('members-adult-namespace-v12')
       expect(receipt.deleted).toMatchObject({
         teacher_threads: 1,
         teacher_messages: 2,
