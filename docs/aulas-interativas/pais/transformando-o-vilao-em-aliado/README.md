@@ -73,7 +73,7 @@ A [apostila para celular](apostila.html) permite baixar anotações e recuperá-
 
 A carga cadastrada de **duas horas** vem do [registro de 30/11](../../../qa/certificados-2026-11-30/vilao-producao.json). O manifesto conserva o fundo e as referências de assinatura de Júlio Felipe pela Informach e de Helena Oliveira, ministrante e engenheira de software. A prévia usa os nomes e o fundo local, sem imagens de assinatura, emissão ou código de validação. Conferir o [histórico da configuração](../../../plans/2026-11-30-certificados-producao.md) se o ambiente divergir.
 
-[Modelo de conferência](certificado-modelo.pdf). Os 29 vídeos somam cerca de 144 minutos previstos com as pausas para pensar. Só eles já cobrem as duas horas cadastradas, sem contar as atividades. Estimativa a conferir com a voz gravada. A participação nas práticas é opcional. Quando as ferramentas entrarem no ar, o Mapa de Interesses passa a contar para concluir a aula 1.
+[Modelo de conferência](certificado-modelo.pdf). Os 29 vídeos somam cerca de 145 minutos previstos com as pausas para pensar. Só eles já cobrem as duas horas cadastradas, sem contar as atividades. Estimativa a conferir com a voz gravada. A participação nas práticas é opcional. Quando as ferramentas entrarem no ar, o Mapa de Interesses passa a contar para concluir a aula 1.
 
 ## Para a equipe
 

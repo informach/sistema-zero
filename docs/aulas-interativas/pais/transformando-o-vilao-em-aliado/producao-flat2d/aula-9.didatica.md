@@ -556,7 +556,23 @@ Com o Dedé, teve regulação emocional, porque ele ficou bravo e não apagou tu
 
 **Helena**
 
-Assistir, jogar, conversar e pesquisar também ajudam, cada um do seu jeito, e continuam valendo. Mas criar um jogo junta tudo. Por isso, pra mim, é a melhor coisa que seu filho pode fazer numa tela. E, se hoje ele só joga, já tem metade do caminho andado. Ele já sabe do que gosta num jogo.
+E sabe o que eu acho mais bonito? Quando seu filho cria um jogo, ele acaba usando tudo o que a gente viu até aqui.
+
+**Helena**
+
+O que ele assiste vira inspiração. Pode ser um desenho, um filme, um vídeo de bicho. De qualquer um pode sair uma ideia pro jogo dele.
+
+**Helena**
+
+Ele conversa com você ou com um amigo pra decidir uma regra. Pesquisa como é um coelho de verdade pra fazer o dele.
+
+**Helena**
+
+E joga o próprio jogo um monte de vezes, pra ver se funciona.
+
+**Helena**
+
+Uma coisa puxa a outra. Por isso, pra mim, criar um jogo é uma atividade tão completa. E, pra começar, ele pode partir do que já gosta de ver e de jogar hoje.
 
 **Helena**
 

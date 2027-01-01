@@ -223,7 +223,7 @@ IMAGENS={
  'Como acompanhar de longe?':{1:ver('calendario fala'),2:perto('jogosimples')},
  'Escolher uma aula de criar jogos, em poucas palavras':{1:ver('aulajogo esconde'),2:perto('aulajogo'),3:perto('comando')},
  'Os três jeitos de ajudar a criar um jogo':{1:ver('tocasachou aerocerta esconde')},
- 'Tudo o que cabe num jogo':{1:ver('tocatatu tocasfila tocaspegadas'),2:ver('aeroapaga aeroporta aeroalto'),3:perto('jogosimples'),4:ver('tocaspegadas calendario')},
+ 'Tudo o que cabe num jogo':{1:ver('tocatatu tocasfila tocaspegadas'),2:ver('aeroapaga aeroporta aeroalto'),3:ver('usosnojogo'),4:ver('usosassistir'),5:ver('usospesquisar'),6:ver('usostodos'),7:perto('tocasachou'),8:ver('tocaspegadas calendario')},
 },
 10:{
  'A pergunta que a gente trocou':{1:perto('busca'),2:ver('coracao duaspartes estrela')},

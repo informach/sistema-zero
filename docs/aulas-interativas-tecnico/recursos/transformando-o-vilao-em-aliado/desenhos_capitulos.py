@@ -219,6 +219,21 @@ def _tocaslink():
 def _tocasachou():
     """O jogo na tela inteira. A terceira toca foi tocada, e o coelho aparece."""
     return _notebook('<svg x="15" y="9" width="78" height="53" viewBox="0 0 54 36.700"><g transform="translate(0 -1)">'+_campotocas(True)+_coelho(44,27.500,.420)+'</g></svg><path d="M69 18v5M66.500 20.500h5M88 15v5M85.500 17.500h5" stroke="#ffb020" stroke-width="2"/>')+_mao(82,50,.9)
+def _usos(quantos=4):
+    """O jogo no meio e o que a criança usa pra criar. Cada uso chega na hora da fala e entra no jogo."""
+    def cartao(x,y,nome,miolo,cor):
+        return f'<rect x="{x}" y="{y}" width="33" height="29" rx="4" fill="{cor}" stroke-width="1.700"/><svg x="{x+2}" y="{y+2}" width="29" height="18.500" viewBox="0 0 29 18.500">{miolo}</svg><rect x="{x+2}" y="{y+2}" width="29" height="18.500" rx="1.800" stroke-width="1.300"/>'+_texto(x+16.500,y+26.300,nome,4.900)
+    def seta(d,p): return f'<path d="{d}{p}" stroke="#ff7b52" stroke-width="2.400"/>'
+    video='<svg width="29" height="18.500" viewBox="0 2.500 54 34.500">'+_telatatu(False)+'</svg><rect y="14.800" width="29" height="4" fill="#243f73" stroke="none"/><path d="M8 16.700H26" stroke="#fff" stroke-width="1.300"/><path d="M8 16.700H16" stroke="#ff7b6a" stroke-width="1.300"/><path d="M3.300 15.200V18.200L6 16.700Z" fill="#fff" stroke="none"/>'
+    fala='<rect width="29" height="18.500" fill="#eaf1fd" stroke="none"/><path d="M5 2.500H15Q17 2.500 17 4.500V7.500Q17 9.500 15 9.500H8L5 11.800V9.300Q3 9 3 7.500V4.500Q3 2.500 5 2.500Z" fill="#fff" stroke-width="1.200"/><path d="M6 6H14" stroke="#9fb4d8" stroke-width="1.400"/><path d="M15 8.500H24Q26 8.500 26 10.500V13.300Q26 15.200 24 15.300V17.500L21 15.300H15Q13 15.300 13 13.300V10.500Q13 8.500 15 8.500Z" fill="#8fd9c2" stroke-width="1.200"/><path d="M16 12H23" stroke="#fff" stroke-width="1.400"/>'
+    pesquisa='<rect width="29" height="18.500" fill="#fff" stroke="none"/><rect x="2.500" y="2" width="24" height="4" rx="2" fill="#eaf1fd" stroke="#9fb4d8" stroke-width=".900"/><path d="M5 4H14" stroke="#9fb4d8" stroke-width="1.200"/><rect x="2.500" y="7.500" width="12" height="10" rx="1" fill="#dff3c4" stroke="#9fb4d8" stroke-width=".900"/><svg x="2.500" y="7.500" width="12" height="10" viewBox="0 0 27 22.500">'+_coelho(13.500,21.500,.560).replace('#fff','#c9a27a')+'</svg><path d="M17 10H26M17 12.800H26M17 15.600H23" stroke="#9fb4d8" stroke-width="1.200"/>'
+    jogar='<rect width="29" height="18.500" fill="#fff6d6" stroke="none"/><circle cx="9" cy="9.300" r="5.800" fill="#35bd79" stroke-width="1.200"/><path d="M7.300 6.300V12.300L12.300 9.300Z" fill="#fff" stroke="none"/><path d="M25.300 7.300A4.600 4.600 0 1 0 25.600 11M25.800 4.300L25.500 7.700L22.200 7.300" stroke-width="1.500"/>'+_mao(10.500,10.500,.4)
+    itens=[cartao(1,1,'Assistir',video,'#ffd9a8')+seta('M34.500 23L40.500 28.500','M36.300 28.800L41 29L40.600 24.300'),
+        cartao(74,1,'Conversar',fala,'#bfeadb')+seta('M73.500 23L67.500 28.500','M71.700 28.800L67 29L67.400 24.300'),
+        cartao(1,57,'Pesquisar',pesquisa,'#cfe2ff')+seta('M34.500 64.500L40.500 59','M36.300 58.700L41 58.500L40.600 63.200'),
+        cartao(74,57,'Jogar',jogar,'#ffe28a')+seta('M73.500 64.500L67.500 59','M71.700 58.700L67 58.500L67.400 63.200')]
+    jogo='<rect x="28.500" y="29.500" width="51" height="28.500" rx="4.500" fill="#315abe" stroke-width="2"/><svg x="31.500" y="32.300" width="45" height="23" viewBox="3 11 48 24.500">'+_campotocas(True)+('<svg x="36.500" y="11.500" width="15" height="17" viewBox="0 0 30 34">'+_coelho(15,33,.860)+'</svg><path d="M35.500 14v4M33.500 16h4" stroke="#ffb020" stroke-width="1.500"/>' if quantos>3 else '')+'</svg><rect x="31.500" y="32.300" width="45" height="23" rx="1.500" stroke-width="1.500"/>'
+    return jogo+''.join(itens[:quantos])
 def _historiatela():
     """Uma história em que quem joga escolhe o caminho."""
     return _notebook('<rect x="15" y="9" width="78" height="53" fill="#2b3f6b" stroke="none"/><circle cx="80" cy="18" r="5" fill="#ffe9a8" stroke="none"/><path d="M15 46H93V62H15Z" fill="#3d5a4a" stroke="none"/><path d="M40 46V28L54 17L68 28V46Z" fill="#8d6aa8" stroke-width="1.900"/><rect x="50" y="34" width="8" height="12" fill="#ffcf70" stroke-width="1.500"/><rect x="43.500" y="29" width="5" height="5" fill="#ffcf70" stroke-width="1.300"/><rect x="59.500" y="29" width="5" height="5" fill="#ffcf70" stroke-width="1.300"/><rect x="19" y="49.500" width="32" height="9.500" rx="4.700" fill="#fff" stroke-width="1.500"/><rect x="57" y="49.500" width="32" height="9.500" rx="4.700" fill="#fff" stroke-width="1.500"/>'+_texto(35,56,'Entrar',5)+_texto(73,56,'Ir embora',5))
@@ -554,6 +569,10 @@ CAPITULOS={
  'tocaslink':_tocaslink(),
  'tocasachou':_tocasachou(),
  'historiatela':_historiatela(),
+ 'usosnojogo':_usos(0),
+ 'usosassistir':_usos(1),
+ 'usospesquisar':_usos(3),
+ 'usostodos':_usos(),
  'aeromonta':_aeromonta(),
  'aerofase':_aero(),
  'aeroapaga':_aeroapaga(),
