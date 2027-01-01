@@ -21,12 +21,12 @@ export async function medir({ p, c, seq, coletar, faixa, versao, fria, quente })
       Number.isFinite(segundos) &&
       segundos > 0,
   )
-  await seq(`map mapTab:${ilha} place:0`)
+  await seq(process.env.MEDIR_PATIO ? 'book patio-voltar' : `map mapTab:${ilha} place:0`)
   await p.getByText('Formas', { exact: true }).evaluate((b) => b.click())
   await p.keyboard.down('a')
   await p.waitForTimeout(aquecimento * 1000)
   await p.keyboard.up('a')
-  await seq(`map mapTab:${ilha} place:0`)
+  await seq(process.env.MEDIR_PATIO ? 'book patio-voltar' : `map mapTab:${ilha} place:0`)
   const antes = await coletar()
   const escala = await p.evaluate(() => devicePixelRatio)
   assert.ok(antes.registros.length)
@@ -157,6 +157,7 @@ export async function medir({ p, c, seq, coletar, faixa, versao, fria, quente })
   })
   const relatorio = {
     dispositivo,
+    patio: !!process.env.MEDIR_PATIO,
     alocacoes,
     mutacoes: dados.mutacoes,
     variacaoHeap: fim.JSHeapUsedSize - inicio.JSHeapUsedSize,

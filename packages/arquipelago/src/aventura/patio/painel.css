@@ -114,3 +114,7 @@
     transition: none;
   }
 }
+
+#patio button:is([data-id="patio-descer"], [data-id="patio-depois"], [data-id="patio-usar"]) span {
+  display: inline;
+}
