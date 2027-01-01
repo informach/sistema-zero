@@ -4,13 +4,13 @@
 
 ## O que muda com a proposta
 
-**O plano é só ferramenta** (decisão de 31/12/2026). Ele sai das aulas, fica na página do curso e continua depois que o curso acaba. A pessoa responde às cinco perguntas na própria ferramenta, com o que já disse nas aulas 1, 2 e 3 preenchido. A atividade da aula 10 passa a ser “Antes de ir”. As telas estão na [proposta](../../../propostas/vilao-em-aliado-2026-12-30/README.md).
+**O plano é só ferramenta** (decisão de 31/12/2026). Ele sai das aulas, fica na página do curso, abre quando a pessoa conclui a aula 10 e continua depois que o curso acaba. A pessoa responde às cinco perguntas na própria ferramenta, com o que já disse nas aulas 1, 2 e 3 preenchido. A atividade da aula 10 passa a ser “Antes de ir”. As telas estão na [proposta](../../../propostas/vilao-em-aliado-2026-12-30/README.md).
 
 O texto abaixo descreve **o que existe hoje**: um registro em cada aula e o plano dentro da aula 10. Os manifestos só mudam quando a ferramenta estiver programada. Até lá, não publicar esta edição, porque a fala já manda abrir o plano na página do curso.
 
 ## Decisões de implementação
 
-Cada manifesto traz um registro opcional `plano-aN`. Na segunda aula, a prática de identificação continua no fim da primeira parte e o registro aparece depois da parte sobre raciocínio. Na décima, o plano vem antes do ensaio opcional. Os critérios de conclusão de vídeo e certificado permanecem independentes.
+Cada manifesto traz um registro opcional `plano-aN`. Na segunda aula, a prática de identificação continua no fim da primeira parte e o registro aparece depois da parte sobre raciocínio. Na décima, o plano vem antes do ensaio opcional. Os critérios de conclusão de vídeo e certificado permanecem independentes. O Mapa de Interesses vai contar para concluir a aula 1, porque o “Criar um jogo” usa essas respostas (decisão de 31/12/2026). Isso entra junto com a liberação das ferramentas: hoje a plataforma recusa uma atividade deste formato como condição da aula.
 
 `plano.py` monta o mesmo conteúdo para a sala e a prévia, com fontes e SVG incorporados. A prévia abre um registro por vez. `plano-dados.js` contém perguntas e orientações. `plano-motor.js` combina temas e usos com situações da família. `plano.js` apresenta uma pergunta por vez, exporta uma página estática independente e prepara a impressão. O mapa fornece 84 assuntos e cinco linhas por assunto. O fluxo não chama um serviço externo de IA, não depende de uma chave e não tem custo de inferência. A escolha é reproduzível e as falas são editáveis na fonte.
 

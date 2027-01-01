@@ -41,14 +41,24 @@ function testeCurva() {
 // Durante a leitura do convidado o desenho não traz o destino, a resposta nem os comandos do autor.
 let recebendo = false,
   leituraPortao = null
+// O mapa mora num tablet. Quem fez vê o programa de desenho em volta. Quem recebe vê só o mapa.
+const FERRAMENTAS =
+  '<g stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="24" width="34" height="34" rx="9" fill="#e2762b"/><path d="M31 49L47 33" stroke="#fff" stroke-width="7"/><rect x="22" y="68" width="34" height="34" rx="9" fill="#7c4df0"/><circle cx="39" cy="85" r="8" fill="#fff"/><rect x="22" y="112" width="34" height="34" rx="9" fill="#17936a"/><path d="M39 120L48 137H30Z" fill="#fff"/><rect x="22" y="156" width="34" height="34" rx="9" fill="#dbe5f7"/><path d="M33 167L27 173L33 179M28 173H43Q50 173 50 181" fill="none" stroke="#5d7296" stroke-width="4"/></g>' +
+  ['#ff5e5e', '#ffca45', '#33b978', '#3f86f5', '#8d5cf0', '#f48fbb']
+    .map((c, i) => '<circle cx="' + (92 + i * 34) + '" cy="228" r="11" fill="' + c + '"/>')
+    .join('')
 function portoes() {
   const x = [102, 187, 270][s.seta ?? 1]
   return (
-    '<div class="tabuleiro"><svg viewBox="0 0 370 193" role="img" aria-label="Portão laranja à esquerda e azul à direita junto à árvore. Seta ' +
+    '<div class="tabuleiro"><svg viewBox="0 0 466 264" role="img" aria-label="Tablet com um mapa. Portão laranja à esquerda e azul à direita junto à árvore. Seta ' +
     ['na esquerda', 'no meio', 'na direita'][s.seta ?? 1] +
-    '."><rect width="370" height="193" fill="#cef0ff" rx="17"/><path d="M0 111H370V193H0Z" fill="#a0e3c8"/><g stroke="#1c335b" stroke-width="4"><rect x="48" y="78" width="273" height="95" rx="7" fill="#ffe6bf"/><rect x="64" y="90" width="77" height="82" rx="4" fill="#ff9a3d"/><rect x="230" y="90" width="78" height="82" rx="4" fill="#478afa"/><path d="M337 171V73" stroke-width="10"/><circle cx="337" cy="70" r="28" fill="#21b581"/><path transform="translate(' +
+    '."><rect x="3" y="3" width="460" height="258" rx="30" fill="#2f5bc4" stroke="#1c335b" stroke-width="6"/><rect x="14" y="14" width="438" height="236" rx="16" fill="#e9effb"/>' +
+    (recebendo ? '' : FERRAMENTAS) +
+    '<g transform="translate(' +
+    (recebendo ? '34 28) scale(1.075)' : '70 22)') +
+    '"><rect width="370" height="193" fill="#cef0ff" rx="17"/><path d="M0 111H370V193H0Z" fill="#a0e3c8"/><g stroke="#1c335b" stroke-width="4"><rect x="48" y="78" width="273" height="95" rx="7" fill="#ffe6bf"/><rect x="64" y="90" width="77" height="82" rx="4" fill="#ff9a3d"/><rect x="230" y="90" width="78" height="82" rx="4" fill="#478afa"/><path d="M337 171V73" stroke-width="10"/><circle cx="337" cy="70" r="28" fill="#21b581"/><path transform="translate(' +
     x +
-    ' 12)" d="M-9 0H9V31H23L0 57L-23 31H-9Z" fill="#ffcc3f"/></g></svg></div>'
+    ' 12)" d="M-9 0H9V31H23L0 57L-23 31H-9Z" fill="#ffcc3f"/></g></g></svg></div>'
   )
 }
 function testarMapa() {

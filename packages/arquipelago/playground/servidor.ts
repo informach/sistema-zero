@@ -3,6 +3,7 @@ import { isMoradaFile } from '@sistemazero/avatar-quarto/morada/catalog'
 import { arteDaAventura } from '../scripts/arte-da-aventura'
 import { conferirPortosDaArte } from '../scripts/gerar-portos'
 import { ARTE_DA_FAISCA } from '../src/mundo/faisca/arte.generated'
+import { arquivoPatio, compilarPatio } from './patio/arquivos'
 import { publicacoesDoEnsaio } from './publicacoes-do-ensaio'
 
 await conferirPortosDaArte()
@@ -44,7 +45,11 @@ async function compilar(entrada: string): Promise<Response> {
   const r = await Bun.build({
     entrypoints: [resolve(import.meta.dir, entrada)],
     target: 'browser',
-    define: { ...arte.define, 'process.env.NODE_ENV': '"development"' },
+    define: {
+      ...arte.define,
+      ...(entrada === 'patio/jogo.ts' ? { __PATIO_V4__: compilarPatio() } : {}),
+      'process.env.NODE_ENV': '"development"',
+    },
   })
   if (!r.success) return new Response(r.logs.join('\n'), { status: 500 })
   for (const o of r.outputs) if (o.kind === 'asset') arquivosDoJogo.set(basename(o.path), o)
@@ -102,6 +107,15 @@ Bun.serve({
       if (!css.success) return new Response(css.logs.join('\n'), { status: 500 })
       return new Response(css.outputs[0], { headers: { 'content-type': 'text/css' } })
     }
+    if (pathname === '/patio-do-sol') {
+      const html = pagina('Pátio do Sol · Arquipélago', '/patio-do-sol/jogo.js')
+        .replace('</head>', '<link rel="stylesheet" href="/patio-do-sol/tela.css"></head>')
+        .replace('<body>', `<body data-pack="${!!PACK}" data-arte="${!!process.env.PATIO_QA_DIR}">`)
+      return new Response(html, { headers: { 'content-type': 'text/html;charset=utf-8' } })
+    }
+    if (pathname === '/patio-do-sol/jogo.js') return compilar('patio/jogo.ts')
+    if (pathname.startsWith('/patio-do-sol/'))
+      return arquivoPatio(pathname.slice('/patio-do-sol/'.length))
     if (pathname === '/arte.js') return compilar('arte.tsx')
     if (pathname === '/arte')
       return new Response(pagina('Arquipélago · conferência da arte', '/arte.js'), {

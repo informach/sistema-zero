@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { afterAll, beforeAll, describe, expect, spyOn, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { learnerRemovalPeerReceiptHash } from '@sistemazero/core/account-removal/learner'
 import {
@@ -12,6 +12,7 @@ import { eq } from 'drizzle-orm'
 import { attemptIdFor } from '../../src/domain/activity-attempts/attempt'
 import { activityAttemptObjects } from '../../src/infrastructure/persistence/drizzle/activity-attempt-objects.schema'
 import { DrizzleActivityAttemptRepository } from '../../src/infrastructure/persistence/drizzle/activity-attempts.repository'
+import { DrizzleActivityLibraryRepository } from '../../src/infrastructure/persistence/drizzle/activity-library.repository'
 import { canonicalLearnerProfiles } from '../../src/infrastructure/persistence/drizzle/canonical-learner-profile.schema'
 import { DrizzleLearnerRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.repository'
 import { learnerRemovalPeerProgress } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.schema'
@@ -403,9 +404,19 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
       })),
     )
     const headers = h.studentHeaders(kid)
-    const recent = await h.call(headers, 'GET', '/members/activity-attempts')
-    expect(recent.body).toHaveLength(50)
-    expect(recent.body).not.toContainEqual(expect.objectContaining({ attemptId: completedId }))
+    const pinned = await h.libraryRepo.pinnedRevision(row.revisionId)
+    const full = spyOn(DrizzleActivityLibraryRepository.prototype, 'pinnedRevision')
+    try {
+      const recent = await h.call(headers, 'GET', '/members/activity-attempts')
+      const cards = ActivityAttemptCardSchema.array().parse(recent.body)
+      expect(cards).toHaveLength(50)
+      expect(cards[0]?.updatedAt).toBe(new Date(row.updatedAt.getTime() + 50).toISOString())
+      expect(cards.every((card) => card.activityTitle === pinned?.content.title)).toBe(true)
+      expect(cards).not.toContainEqual(expect.objectContaining({ attemptId: completedId }))
+      expect(full).not.toHaveBeenCalled()
+    } finally {
+      full.mockRestore()
+    }
     const path = `/members/activity-libraries/${libraryId()}/progress`
     const result = await h.call(headers, 'GET', path)
     expect(result.status).toBe(200)

@@ -96,7 +96,7 @@ export function prepararExecucao(
   registrarRecurso: import('../recursos/escopo').Escopo['registrar'],
 ) {
   const { raiz, container, ouvir, $ } = tela
-  const { signal, faixa } = perfil
+  const { signal, faixa, patio } = perfil
   const visao = new VistaDasIlhas()
   const colisao = new ColisaoDasIlhas()
   const rotina = new RotinaDoJogador(perfil)
@@ -163,7 +163,7 @@ export function prepararExecucao(
     dry,
     navegante,
     solid,
-  } = definirEspaco(user, visao, colisao, () => ponteAberta(g))
+  } = definirEspaco(user, visao, colisao, () => ponteAberta(g), patio?.nivelar)
   const { common, boxGeo, paint, mesh, cube, shape, actor, put, batch, shadows } = objetosDaIlha(
     scene,
     files,
@@ -699,6 +699,7 @@ export function prepararExecucao(
     tocar,
   })
   const { loadProfile, remember } = prepararRetomada({
+    patio,
     atividade,
     ciclo,
     indicadores,
@@ -738,8 +739,8 @@ export function prepararExecucao(
         falhar: perfil.falhar,
       })
     },
-    terreno: (i) =>
-      montarTerreno(
+    *terreno(i) {
+      for (const etapa of montarTerreno(
         i,
         {
           offset,
@@ -762,8 +763,31 @@ export function prepararExecucao(
           world: colisao.world,
         },
         trilha,
-      ),
+      )) {
+        if (i === 0 && etapa === 'volumes') patio?.reservar({ batch, shadows }, colisao, navegante)
+        yield etapa
+      }
+    },
     *parque() {
+      patio?.montar({
+        faixa,
+        invalidar: () => {
+          visao.camDirty = true
+        },
+        scene,
+        colisao,
+        land,
+        solid,
+        navegante,
+        mov,
+        user,
+        container,
+        dlg,
+        b,
+        place,
+        toast,
+        livre: () => modoAtual() === 'livre' && !perfil.pausa(),
+      })
       Object.assign(
         lugaresDaIlha,
         yield* montarParque(
@@ -842,6 +866,7 @@ export function prepararExecucao(
     ajustarVista,
     renderizar,
   } = comporVista({
+    patio,
     atividade,
     ciclo,
     colisao,
@@ -912,6 +937,7 @@ export function prepararExecucao(
     simularProjetos(dt) {
       const custos = ciclo.painel?.custosCena.quadro
       const inicio = custos ? performance.now() : 0
+      patio?.passo()
       lugaresDaIlha.projetos.simular(user, dt, mov.onGround)
       if (custos) custos.projetos += performance.now() - inicio
     },

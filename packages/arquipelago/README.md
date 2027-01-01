@@ -54,3 +54,13 @@ bun playground/medir-progresso.ts
 No clássico, procure o passo em `personagem/personagem.tsx`, a integração em `integracao-cinematica.ts` e a pose em `pose-classica.ts`. A câmera normal coordena os gestos em `entrada-da-camera.ts` e as transições de chegada, farol e luneta em `camera-especial.ts`. O tutorial delega a leitura, o fluxo, os cartões e o menu a `interface/passos-*`. O editor da Morada isola a bandeja, os ajustes, a colocação e o ciclo de gestos e gravação em `interface/morada-*`.
 
 Execute `bun run typecheck`, `bun run check`, `bun test tests` e `bun run build`. Confira os limites de importação antes de mover uma dependência. Para reproduzir os roteiros de navegador e registrar o aceite individual, consulte o [guia das ilhas](src/aventura/README.md#registro-de-aceite). As decisões sobre autoridade física e ciclo da sessão ficam nos [padrões do jogo](PADROES.md).
+
+## Pátio do Sol · ensaio v4 das etapas 01 a 03
+
+Com `bun run dev`, abra `/patio-do-sol?sala=4` ou `/patio-do-sol?sala=8` no playground. O ensaio fica fora da distribuição das ilhas. A tentativa validada é local à aba e não concede progresso na conta. A escolha livre entre essas duas salas serve para QA.
+
+- WASD ou setas para andar, Shift para correr, espaço para pular, E para empurrar e Z para desfazer. Clique no chão para caminhar, arraste para olhar, use a roda para aproximar ou Q e R para girar. No toque, use o direcional e os botões. No controle padrão, os analógicos andam e giram, A pula, B empurra e X desfaz.
+- Na 4, só o sol memoriza a abertura. Dê a volta pelo sul e procure o apoio tracejado. Na 8, encaixe o losango azul, depois o triângulo roxo. Traga o sol pelo vão roxo. A dica usa a busca reversa, inclusive depois de uma solução alternativa.
+- `faixa=faisca|explorador|construtor|inventor|arquiteto|visionario|realizador`, `paleta=teal`, `ampliar` e `noite` permitem conferir a régua Kids. O padrão é Construtor. O parâmetro `ensaio` reserva o relógio para o teste automatizado.
+- Para a prova com arte, forneça `AVATAR_QA_DIR` do playground e `PATIO_QA_DIR` com os cinco GLB descritos em [patio-v4.md](playground/patio/patio-v4.md). Sem as pastas, use o avatar de reserva e volumes de referência. Não adicione os pacotes binários ao Git.
+- No servidor ativo rode `CHROME_PATH=/usr/bin/chromium bun run test:patio`. Ajuste a localização do Chromium, `PORTA` e `EVIDENCIAS` se preciso. Rode `bun test tests/patio` para as provas de regras e do controlador sem navegador.

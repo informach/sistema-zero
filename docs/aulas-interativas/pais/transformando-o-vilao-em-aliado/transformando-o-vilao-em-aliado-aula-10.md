@@ -6,7 +6,7 @@ Montar um plano pra três tipos de dia, o que tem tempo, o corrido e aquele em q
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. O dia com tempo | Montar um plano com cinco perguntas e entrar na brincadeira do filho num dia em que dá pra sentar com ele. |
+| 1. O dia com tempo | Montar um plano com cinco perguntas e deixar o filho te ensinar alguma coisa na tela, num dia em que dá pra sentar com ele. |
 | 2. O dia corrido | Montar uma frase que dá uma pista e pede pra ouvir depois, e saber o que fazer quando a resposta é não. |
 | 3. O dia em que você não pode parar | Deixar uma atividade que orienta escolhida antes, conversar no fim do dia e fechar o plano da primeira semana. |
 

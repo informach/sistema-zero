@@ -65,7 +65,7 @@ Uma pessoa sozinha consegue testar o mapa pela leitura simulada. No modo com con
 
 ## Conferência local
 
-As verificações desta edição cobrem dez roteiros, 29 partes, dez práticas, a ordem de falas e âncoras, a separação de vozes, as pausas, a retomada no player e o certificado no fim da aula 10. O ensaio e as práticas têm verificações nas larguras de 320, 390, 768 e 1280 px. O PDF tem 120 páginas, 30 campos e 117 links no índice. O caderno digital reconhece a edição anterior das anotações e mantém as fichas novas vazias ao importar.
+As verificações desta edição cobrem dez roteiros, 29 partes, dez práticas, a ordem de falas e âncoras, a separação de vozes, as pausas, a retomada no player e o certificado no fim da aula 10. O ensaio e as práticas têm verificações nas larguras de 320, 390, 768 e 1280 px. O PDF tem 121 páginas, 30 campos e 118 links no índice. O caderno digital reconhece a edição anterior das anotações e mantém as fichas novas vazias ao importar.
 
 ## Dois resultados a verificar com as famílias
 

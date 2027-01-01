@@ -290,7 +290,11 @@ export class CurrentRankingService {
       return null
     }
   }
-  async league(actor: LearningDeliveryActor, presentation?: CourseAudience): Promise<LeagueMeView> {
+  async league(
+    actor: LearningDeliveryActor,
+    presentation?: CourseAudience,
+    view?: 'position',
+  ): Promise<LeagueMeView> {
     const { viewer, audience } = await this.viewer(actor, presentation),
       weekKey = weeklyPeriodKey(localDateSaoPaulo(new Date(viewer.assertCurrent())))
     const state = await this.deps.store.ownLeagueState(viewer, weekKey)
@@ -314,6 +318,18 @@ export class CurrentRankingService {
     }
     const board = await this.deps.store.league(prepared.evidence, prepared.ages)
     prepared.evidence.assertCurrent()
+    // A festa da aula precisa só da colocação. Verificar a coorte inteira como na
+    // liga, sem ir ao Auth buscar nomes nem montar a lista de colegas.
+    const summary = {
+      ...(audience === 'adult' ? { audience: 'adult' as const } : {}),
+      tier,
+      weekKey,
+      band: prepared.ages.viewerBand,
+      promotionCount: promotionCount(board.rows.length),
+      relegationCount: relegationCount(board.rows.length),
+      myPosition: board.myPosition,
+    }
+    if (view === 'position') return { ...summary, entries: [] }
     const identities = await this.names(
       prepared.evidence,
       board.rows.map((row) => row.userId),
@@ -331,12 +347,7 @@ export class CurrentRankingService {
     )
     prepared.evidence.assertCurrent()
     return {
-      ...(audience === 'adult' ? { audience: 'adult' as const } : {}),
-      tier,
-      weekKey,
-      band: prepared.ages.viewerBand,
-      promotionCount: promotionCount(board.rows.length),
-      relegationCount: relegationCount(board.rows.length),
+      ...summary,
       entries: board.rows.map((row) =>
         anonymizeSelfOnly(
           {
@@ -369,7 +380,6 @@ export class CurrentRankingService {
           hidden.has(row.userId),
         ),
       ),
-      myPosition: board.myPosition,
     }
   }
 }

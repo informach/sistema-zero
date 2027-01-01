@@ -668,49 +668,53 @@ Parte 4 · Explicação · [Ensaiar](ensaio.html#5-38)
 
 O jogo não resolve a raiva de ninguém, e nem é pra isso. Só que, às vezes, é mais fácil falar da Nina do que falar da gente. E, falando dela, o Dedé falou dele.
 
-## 39. Por onde eu começo?
+**Helena**
 
-Parte 4 · Passo a passo · [Ensaiar](ensaio.html#5-39)
+É por isso que é tão legal você mesmo criar um jogo pro seu filho. O jogo nasce do que ele adora, do que ele precisa exercitar e até do que aconteceu com ele naquela semana. Fica do jeitinho dele.
+
+## 39. Dá pra inventar de tudo?
+
+Parte 4 · Impasse · [Ensaiar](ensaio.html#5-39)
 
 **Helena**
 
-Começa pelo mais simples. Na página do curso, em cima das aulas, tem o “Criar um jogo”.
+Montando peça por peça, como o Júlio fez, dá pra inventar de tudo. Só que, pra fazer desse jeito, você precisa aprender a mexer, e isso leva um tempinho.
+
+## 40. Por onde eu começo?
+
+Parte 4 · Passo a passo · [Ensaiar](ensaio.html#5-40)
+
+**Helena**
+
+Então, pra você já começar, eu tenho um presente. Quando você concluir esta aula, vai liberar uma ferramenta na página do curso, em cima das aulas. É o “Criar um jogo”.
 
 **Helena**
 
 Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje. E o jogo sai pronto. Não precisa aprender a montar nada.
 
-## 40. E se eu quiser inventar o meu?
+## 41. E depois, se eu gostar?
 
-Parte 4 · Impasse · [Ensaiar](ensaio.html#5-40)
-
-**Helena**
-
-Aí você faz como o Júlio e monta peça por peça. Dá pra inventar tudo, só que você precisa aprender a mexer, e isso leva um tempinho. Deixa pra depois que vocês jogarem uns prontos.
+Parte 4 · Explicação · [Ensaiar](ensaio.html#5-41)
 
 **Helena**
 
-E, se não quiser montar nenhum, tá tudo certo. Escolher um jogo que já existe ajuda do mesmo jeito.
+Se você gostar dessa ideia de criar jogo, aí sim. Depois você se dedica um pouquinho mais e aprende a montar com os blocos, igual o Júlio.
 
-## 41. Agora é a vez dele
+**Helena**
 
-Parte 4 · Aplicação · [Ensaiar](ensaio.html#5-41)
+E, se não quiser montar nenhum, tá tudo certo também. Escolher um jogo que já existe ajuda do mesmo jeito.
+
+## 42. E na hora de jogar?
+
+Parte 4 · Aplicação · [Ensaiar](ensaio.html#5-42)
 
 **Helena**
 
 Na primeira vez, vocês jogam juntos. Depois, ele joga sozinho e você acompanha de longe, como a gente viu com o trem.
 
-**Dedé**
+## 43. Montar um jogo pro seu filho, em poucas palavras
 
-Pai, agora eu vou fazer um pra você! E vai ser bem difícil!
-
-**Helena**
-
-E deixa ele fazer. Pra montar um jogo pra outra pessoa, ele precisa pensar no que ela já sabe, no que vai achar difícil e em como ajudar. Com um filho adolescente, você já pode começar por aqui. Ele monta, e quem joga é você.
-
-## 42. Montar um jogo pro seu filho, em poucas palavras
-
-Parte 4 · Fechamento · [Ensaiar](ensaio.html#5-42)
+Parte 4 · Fechamento · [Ensaiar](ensaio.html#5-43)
 
 **Helena**
 
@@ -718,7 +722,7 @@ Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá d
 
 **Helena**
 
-A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio. A parte dele é jogar, errar, descobrir e, se quiser, mudar o jogo todo.
+A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio. A parte dele é jogar, errar e descobrir.
 
 **Helena**
 

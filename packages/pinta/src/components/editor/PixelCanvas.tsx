@@ -21,6 +21,7 @@
  * happy-dom não tem canvas 2D: `createScaledPainter` devolve null e o
  * componente simplesmente não pinta (a lógica de gesto continua testável).
  */
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX, MutableRefObject, PointerEvent } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -68,7 +69,7 @@ import {
   toolPointerMove,
   toolPointerUp,
 } from '../../pixel/tools'
-import { isMapObjectTool } from '../../state/sessionStore'
+import { isMapObjectTool, ZOOM_LEVELS } from '../../state/sessionStore'
 import { usePintaApp } from '../appContext'
 import { ToolButton } from '../ui/Button'
 import { Copy, FlipHorizontal2, FlipVertical2, Trash2 } from '../ui/icons'
@@ -76,6 +77,7 @@ import { useToast } from '../ui/Toast'
 import { useEditor, useEditorStores, useSession, useToolCuration } from './editorContext'
 import { FaceLayer } from './FaceLayer'
 import { isPintaModalOpen } from './useActionShortcuts'
+import { useFolhaInteira } from './useFolhaInteira'
 import { useWheelZoom } from './useWheelZoom'
 
 const ONION_ALPHA = 0.3
@@ -149,7 +151,8 @@ export interface PixelCanvasProps {
 
 export function PixelCanvas({ control, onSelectionChange }: PixelCanvasProps = {}): JSX.Element {
   const { editor, session } = useEditorStores()
-  const { clipboard } = usePintaApp()
+  const { clipboard, lesson } = usePintaApp()
+  const kids = usePecasDoKids()
   const { showToast } = useToast()
   // Curadoria da aula: sem a ferramenta "Selecionar e mover" na caixa, colar/duplicar/
   // selecionar tudo não fazem nada (a ferramenta voltaria pelo fallback e o pedaço
@@ -469,6 +472,16 @@ export function PixelCanvas({ control, onSelectionChange }: PixelCanvasProps = {
   // Rolagem do mouse = aproximar/afastar (depois do efeito que pinta: o canvas
   // só muda de tamanho ali, e a âncora do cursor precisa do tamanho novo).
   useWheelZoom(stageRef, canvasRef)
+  // A tela das faixas (a que passa o `control`) já ajusta a folha por conta própria.
+  useFolhaInteira({
+    ligado: kids && Boolean(lesson) && !control,
+    palco: stageRef,
+    session,
+    largura: bitmap?.width ?? 0,
+    altura: bitmap?.height ?? 0,
+    folga: 32,
+    niveis: ZOOM_LEVELS,
+  })
 
   if (!bitmap) return <div className="flex-1" />
 

@@ -717,7 +717,9 @@ test('um 503 temporário ao abrir ou salvar repete o mesmo pedido, sem duplicar 
   const ctrl = new AbortController()
   const api = {
     ...createActivityPlayerApi('/api/bibliotecas'),
-    get: async () => view,
+    get: async () => {
+      throw Error('A abertura já devolveu a partida.')
+    },
   }
   const session = await conectar(ids.library, [item], ctrl.signal, api, async (url, init) => {
     expect(String(url)).not.toContain('/acesso/')

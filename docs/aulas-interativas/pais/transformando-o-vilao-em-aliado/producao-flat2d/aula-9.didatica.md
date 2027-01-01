@@ -1,6 +1,6 @@
 # Aula 9 · O que a criança descobre quando alguém joga?
 
-Jogar o jogo que o filho inventou, dar uma pista contando a própria dúvida e escolher uma aula que ensina a criar jogos.
+Jogar na tela o jogo que o filho inventou, dar uma pista contando o que aconteceu com você e escolher uma aula que ensina a criar jogos.
 
 [Ensaiar a aula](ensaio.html#9)
 
@@ -22,6 +22,10 @@ Quem joga procura a resposta. Quem inventa o jogo precisa imaginar uma regra, ex
 
 **Helena**
 
+E, na tela, isso acontece rapidinho. Ele inventa, você joga, ele muda uma coisa com o dedo e vocês jogam de novo.
+
+**Helena**
+
 O primeiro jeito é fazer junto. E aqui a sua parte é a mais gostosa. Um jogo só existe quando alguém joga, e esse alguém é você.
 
 ## 3. Quatro lugares pra procurar
@@ -30,7 +34,7 @@ Parte 1 · Situação · [Ensaiar](ensaio.html#9-3)
 
 **Helena narra**
 
-A Debinha desenhou um jogo no tablet. São quatro lugares. Duas árvores e duas pedras. Uma árvore e uma pedra ficam perto da água. O filhote tá escondido em um deles.
+A Debinha inventou um jogo no tablet. Ela desenhou quatro lugares com o dedo. Duas árvores e duas pedras. Uma árvore e uma pedra ficam perto da água. Aí ela puxou um filhote de dinossauro pra trás de um deles, e ele sumiu.
 
 **Debinha**
 
@@ -76,7 +80,7 @@ Parte 1 · Situação · [Ensaiar](ensaio.html#9-5)
 
 **Júlio**
 
-Escondi! Ele tá atrás de uma pedra.
+Fecha o olho! Pronto, escondi. Ele tá atrás de uma pedra.
 
 **Debinha**
 
@@ -104,7 +108,7 @@ E, quando ela esconde, precisa imaginar o que o pai vai entender. Foi vendo ele 
 
 **Helena**
 
-E a tela fez a parte dela. Deu pra desenhar os lugares, mudar uma pedra de posição e jogar de novo, sem começar tudo outra vez.
+E a tela fez a parte dela. O filhote ficou escondido de verdade, atrás do desenho. E, pra virar um jogo novo, foi só arrastar uma pedra pra outro canto. Ninguém precisou desenhar tudo outra vez.
 
 ## 7. Avisar ou jogar?
 
@@ -124,7 +128,7 @@ Parte 1 · Passo a passo · [Ensaiar](ensaio.html#9-8)
 
 **Helena**
 
-Na sua casa, joga do jeito que ele explicar, mesmo que a regra esteja esquisita. Se ele nunca inventou um jogo, começa por esse. São quatro cartas e uma pista, na tela ou no papel.
+Na sua casa, joga do jeito que ele explicar, mesmo que a regra esteja esquisita. E, se ele nunca inventou um jogo, começa por esse. Abre no tablet ou no computador um programa de desenho ou daqueles de fazer slides. Desenhem quatro lugares e escondam um bichinho atrás de um deles.
 
 **Helena**
 
@@ -140,7 +144,7 @@ Parte 1 · Aplicação · [Ensaiar](ensaio.html#9-9)
 
 **Helena**
 
-E se você não gosta de jogar nem jogo de carta? Então vira o juiz. Chama o irmão, a prima ou a avó pra jogar, senta do lado e vai perguntando sobre as decisões dele. “Por que você escondeu aí?” “E se ela achar de primeira, ganha o quê?” Pra responder, ele também precisa pensar na regra.
+E se você não gosta de jogar nem um pouquinho? Então vira o juiz. Chama o irmão, a prima ou a avó pra jogar, senta do lado e vai perguntando sobre as decisões dele. “Por que você escondeu aí?” “E se ela achar de primeira, ganha o quê?” Pra responder, ele também precisa pensar na regra.
 
 ## 10. E com um filho adolescente?
 
@@ -160,23 +164,23 @@ Então, guarda assim. Quando seu filho inventa um jogo, fazer junto é jogar de 
 
 **Helena**
 
-A sua parte é jogar e contar a sua dúvida. A parte dele é perceber o que faltou na regra.
+A sua parte é jogar e contar a sua dúvida. A parte dele é perceber o que faltou na regra. E a tela deixa mudar e jogar de novo na hora.
 
 **Helena**
 
 E sabe como você percebe que deu certo? Quando ele fala “Peraí, vou mudar uma coisa” e te chama pra jogar de novo.
 
-## 12. A sua dúvida é a pista
+## 12. O que aconteceu com você é a pista
 
 Parte 2 · Explicação · [Ensaiar](ensaio.html#9-12)
 
 **Helena**
 
-O segundo jeito é dar uma pista e esperar. Quando seu filho inventa um jogo, ele serve praquela hora em que ele te chama pra testar e você só tem um minutinho.
+O segundo jeito é dar uma pista e esperar. Ele serve praquela hora em que seu filho fez um jogo na tela, te chama pra testar e você só tem um minutinho.
 
 **Helena**
 
-E a melhor pista é a sua dúvida. Você joga uma vez, conta onde ficou na dúvida e volta pro que tava fazendo. O motivo, ele descobre.
+E a melhor pista é o que aconteceu com você. Você joga uma vez, conta onde se perdeu e volta pro que tava fazendo. O motivo, ele descobre.
 
 ## 13. Joga rapidinho, pai?
 
@@ -184,15 +188,15 @@ Parte 2 · Situação · [Ensaiar](ensaio.html#9-13)
 
 **Helena narra**
 
-O Dedé gostou da ideia da irmã e fez um jogo com avião. São quatro ilhas. Em segredo, ele escolheu onde o avião pousou.
+O Dedé tem um jogo de avião no tablet que deixa montar a própria fase. Ele puxou com o dedo uma montanha, as nuvens e a pista de pouso. Pronto, já dava pra jogar.
 
 **Dedé**
 
-Joga rapidinho, pai? O avião pousou numa ilha que tem coqueiro!
+Pai, joga a fase que eu montei? É rapidinho!
 
 **Helena narra**
 
-O Júlio tá com o saco de lixo na mão, e o caminhão já entrou na rua. Ele olha pras ilhas e vê coqueiro em duas.
+O Júlio tá com o saco de lixo na mão, e o caminhão já entrou na rua. Ele joga uma vez. O avião entra numa nuvem e, lá dentro, bate numa montanha.
 
 **Helena narra**
 
@@ -200,13 +204,13 @@ O que você diria, sem consertar o jogo por ele?
 
 Esperar 5 segundos em silêncio.
 
-## 14. Uma coisa que só ela tem
+## 14. Mas eu sempre passo aqui
 
 Parte 2 · Resposta · [Ensaiar](ensaio.html#9-14)
 
 **Júlio**
 
-Filho, com essa pista eu posso ir em duas ilhas.
+Bati, filho! E eu nem vi no quê!
 
 **Helena narra**
 
@@ -214,15 +218,19 @@ E desceu com o lixo.
 
 **Dedé**
 
-Duas? Ih, essa aqui também tem coqueiro!
+Nem viu? Mas a montanha é enorme! E eu sempre passo aqui.
 
 **Dedé**
 
-Se eu falar que é a grande... Não, as duas são grandes.
+Deixa eu ir por onde ele foi...
 
 **Dedé**
 
-Já sei! Só a do avião tem farol!
+Ah! A nuvem tapou a montanha! Eu só passo porque sei que ela tá ali!
+
+**Dedé**
+
+Vou puxar essa nuvem pra cá!
 
 ## 15. De novo, pai!
 
@@ -230,43 +238,43 @@ Parte 2 · Situação · [Ensaiar](ensaio.html#9-15)
 
 **Dedé**
 
-Joga de novo, pai! Tem coqueiro e tem farol!
+Joga de novo, pai! Vê se agora você bate!
 
 **Júlio**
 
-Então só pode ser essa! Como você consertou?
+Opa, montanha! Desviei! O que foi que você mudou?
 
 **Dedé**
 
-Procurei uma coisa que só ela tem!
+Só a nuvem! Continua difícil, mas agora dá pra ver!
 
-## 16. O que essa dúvida ensinou?
+## 16. O que essa batida ensinou?
 
 Parte 2 · Explicação · [Ensaiar](ensaio.html#9-16)
 
 **Helena**
 
-O Júlio jogou uma vez e contou a dúvida dele. Não falou que a pista tava errada nem deu outra no lugar.
+O Júlio jogou uma vez e contou o que aconteceu com ele. Não falou que a fase tava errada nem mostrou onde mexer.
 
 **Helena**
 
-O resto foi com o Dedé. Ele olhou as ilhas de novo, experimentou uma pista na cabeça, viu que não resolvia e procurou outra. É o que ele precisa fazer na escola quando confere uma conta ou relê um texto antes de entregar.
+O resto foi com o Dedé. Ele refez o caminho do pai, achou o motivo e mudou uma coisa só. É o que ele precisa fazer na escola quando a conta não bate. Voltar pelo caminho até achar onde foi.
 
 **Helena**
 
-E a tela fez a parte dela. Deixou as quatro ilhas ali, lado a lado, até ele achar a diferença.
+E a tela fez a parte dela. Ele passou pela mesma nuvem de novo, puxou com o dedo e testou na mesma hora. Num jogo que já vem pronto, ele só podia reclamar. Nesse, ele conserta.
 
-## 17. Fala do farol, filho
+## 17. Tira essa nuvem daí, filho
 
 Parte 2 · Comparação · [Ensaiar](ensaio.html#9-17)
 
 **Helena**
 
-Se o Júlio diz “Fala que tem farol, filho”, o jogo fica pronto na hora, e o Dedé não aprende a achar uma pista boa. E, se ele só diz “Que legal!” e sai, o Dedé nem fica sabendo que tem um problema.
+Se o Júlio diz “Tira essa nuvem daí, filho”, o jogo fica pronto na hora, e o Dedé não aprende a procurar o que deu errado. E, se ele só diz “Que legal!” e sai, o Dedé nem fica sabendo que tem um problema.
 
 **Helena**
 
-Contar a sua dúvida, com carinho, ajuda muito mais. Não é crítica. É o que aconteceu quando você jogou.
+Contar o que aconteceu com você, com carinho, ajuda muito mais. Não é crítica. É só o que você viu quando jogou.
 
 ## 18. Como dar essa pista na sua casa?
 
@@ -274,7 +282,11 @@ Parte 2 · Passo a passo · [Ensaiar](ensaio.html#9-18)
 
 **Helena**
 
-Joga uma vez, do jeito que ele explicou. Depois, conta só o que aconteceu com você. “Eu fiquei na dúvida aqui.” “Eu perdi e não entendi por quê.” “Eu achei rápido demais.” Escolhe uma e deixa com ele.
+Se seu filho ainda não inventa jogo, procura com ele um que deixe montar a própria fase. Tem de corrida, de labirinto, de blocos.
+
+**Helena**
+
+Quando ele te chamar, joga uma vez, do jeito que ele explicou. Depois, conta só o que aconteceu com você. “Eu fiquei na dúvida aqui.” “Eu perdi e não entendi por quê.” “Eu achei rápido demais.” Escolhe uma e deixa com ele.
 
 **Helena**
 
@@ -302,11 +314,11 @@ Parte 2 · Fechamento · [Ensaiar](ensaio.html#9-21)
 
 **Helena**
 
-Então, guarda assim. Quando seu filho inventa um jogo, a sua dúvida é a melhor pista.
+Então, guarda assim. No jogo que seu filho inventou, a melhor pista é contar o que aconteceu com você.
 
 **Helena**
 
-A sua parte é jogar uma vez e contar onde ficou na dúvida. A parte dele é procurar o motivo e consertar.
+A sua parte é jogar uma vez e contar onde se perdeu. A parte dele é procurar o motivo e consertar. E a tela deixa testar na hora.
 
 **Helena**
 
@@ -322,7 +334,7 @@ E quando seu filho quer fazer um jogo de verdade, daqueles de computador? “Mas
 
 **Helena**
 
-Você não precisa ensinar. É pra isso que serve o terceiro jeito. Você escolhe uma aula que orienta, e ele aprende enquanto faz o próprio jogo.
+Você não precisa ensinar. É pra isso que serve o terceiro jeito. Tem plataforma em que a aula fica de um lado da tela e o jogo do seu filho fica do outro. Ele aprende uma parte, já faz e já vê funcionando.
 
 ## 23. O que é programar?
 
@@ -330,7 +342,7 @@ Parte 3 · Explicação · [Ensaiar](ensaio.html#9-23)
 
 **Helena**
 
-Programar é dizer pro computador o que fazer, na ordem certa. E ele não adivinha o que a gente quis dizer. Faz exatamente o que tá escrito. Por isso é um treino tão bom. A criança precisa pensar direitinho no que quer.
+Programar é dizer pro computador o que fazer, na ordem certa. E ele não adivinha o que a gente quis dizer. Faz exatamente o que a gente mandou. Por isso é um treino tão bom. A criança precisa pensar direitinho no que quer.
 
 ## 24. Cadê o passarinho?
 
@@ -338,11 +350,11 @@ Parte 3 · Exemplo · [Ensaiar](ensaio.html#9-24)
 
 **Helena**
 
-Existem plataformas com aulas assim. Olha essa aqui.
+Olha uma plataforma que tem aulas assim.
 
 **Helena narra**
 
-A Debinha tá fazendo um esconde-esconde. O passarinho some e depois aparece. A aula ensina uma parte de cada vez, e quem monta os comandos é ela.
+De um lado, a professora ensina uma parte de cada vez. Do outro, a Debinha vai montando o jogo dela. É um esconde-esconde. O passarinho some e depois aparece.
 
 **Debinha**
 
@@ -360,7 +372,7 @@ Esperar 4 segundos em silêncio.
 
 **Helena narra**
 
-O computador fez exatamente o que ela mandou. Quando ela pede pra conferir, o aplicativo mostra o que já deu certo e o que ainda falta, com uma dica de onde mexer.
+O computador fez exatamente o que ela mandou. Quando ela pede pra conferir, a aula mostra o que já deu certo e o que ainda falta, com uma dica de onde mexer.
 
 **Debinha**
 
@@ -380,7 +392,11 @@ Parte 3 · Explicação · [Ensaiar](ensaio.html#9-25)
 
 **Helena**
 
-O Júlio só entrou na hora de jogar. Antes disso, a Debinha planejou, testou, viu que o passarinho não voltava e foi atrás do motivo. Quem orientou foi a aula.
+O Júlio só entrou na hora de jogar. Quem ensinou foi a aula. Já o plano, o teste e o conserto foram da Debinha. Ela viu que o passarinho não voltava e foi atrás do motivo.
+
+**Helena**
+
+E a tela fez a parte dela. Mostrou na hora o que aconteceu, sem bronca e sem nota. Ninguém precisou falar que tava errado.
 
 ## 26. Quatro sinais de uma boa aula
 
@@ -394,17 +410,25 @@ Na hora de escolher, procura quatro sinais. A aula deixa seu filho decidir. Most
 
 Os três primeiros você já conhece. O quarto faz muita diferença aqui, porque programar é novidade pra ele e, muitas vezes, pra você também. Se faltar algum sinal, ele vai precisar mais de você do lado.
 
-## 27. A primeira vez e as outras
+## 27. E se ele travar e me chamar?
 
 Parte 3 · Aplicação · [Ensaiar](ensaio.html#9-27)
 
 **Helena**
 
+E se ele travar bem no meio e vier te perguntar? Você continua sem precisar saber a resposta. Pergunta “O que você queria que acontecesse? E o que foi que aconteceu?” Muitas vezes, só de te contar, ele mesmo descobre o que faltou. Se não descobrir, voltem juntos naquele pedacinho da aula.
+
+## 28. A primeira vez e as outras
+
+Parte 3 · Aplicação · [Ensaiar](ensaio.html#9-28)
+
+**Helena**
+
 Na primeira aula, faz com ele, pra ele entender como funciona. Se ele é pequeno ou ainda se perde, continua por perto. Quando já der conta, deixa seguir sozinho. Um filho adolescente pode querer um jogo inteiro, com fases e placar.
 
-## 28. Como acompanhar de longe?
+## 29. Como acompanhar de longe?
 
-Parte 3 · Passo a passo · [Ensaiar](ensaio.html#9-28)
+Parte 3 · Passo a passo · [Ensaiar](ensaio.html#9-29)
 
 **Helena**
 
@@ -414,9 +438,9 @@ Daí em diante, você acompanha de longe. E tem uma hora em que ele vai fazer qu
 
 No fim do dia ou no fim de semana, joga o que ele fez. “Ué, eu nem vi o passarinho sumir!” “Qual parte deu mais trabalho?” “O que mais vai ter nesse jogo?” Ele te explica tudinho, com um orgulho danado.
 
-## 29. Escolher uma aula de criar jogos, em poucas palavras
+## 30. Escolher uma aula de criar jogos, em poucas palavras
 
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#9-29)
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#9-30)
 
 **Helena**
 
@@ -430,17 +454,17 @@ A sua parte é escolher bem, acompanhar de longe e ser o primeiro a jogar. A par
 
 E sabe como você percebe que deu certo? Quando o jogo não faz o que ele queria e ele vai atrás do motivo.
 
-## 30. Os três jeitos num jogo inventado
+## 31. Os três jeitos num jogo inventado
 
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#9-30)
-
-**Helena**
-
-Agora olha os três jeitos juntos. No jogo do filhote, o Júlio sentou e jogou. No jogo das ilhas, ele contou uma dúvida e desceu com o lixo. No do passarinho, quem orientou foi a aula, e ele veio jogar no fim.
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#9-31)
 
 **Helena**
 
-Nos três, quem inventou e quem consertou foi o filho.
+Agora olha os três jeitos juntos. No jogo do filhote, o Júlio sentou e jogou. No jogo do avião, ele contou que bateu e desceu com o lixo. No do passarinho, quem ensinou foi a aula, e ele veio jogar no fim.
+
+**Helena**
+
+Nos três, quem inventou e quem consertou foi o filho. E a tela deixou ele testar na hora, quantas vezes quis.
 
 **Helena**
 

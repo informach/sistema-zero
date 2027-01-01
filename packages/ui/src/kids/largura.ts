@@ -2,8 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-/** Abaixo disto, em px, a ferramenta tem a tela do celular (os 40rem do `kz-ferramenta`). */
-export const LARGURA_DO_CELULAR = 640
+/** Abaixo disto, em px, a ferramenta tem a tela do celular (os 34rem do `kz-ferramenta`). */
+export const LARGURA_DO_CELULAR = 544
+
+/** Abaixo disto, em px, a barra só leva o que se usa toda hora; o resto vai para "Mais opções". */
+export const LARGURA_APERTADA = 640
 
 /**
  * A largura que um pedaço da tela tem de verdade: a ferramenta também abre dentro da aula, onde a

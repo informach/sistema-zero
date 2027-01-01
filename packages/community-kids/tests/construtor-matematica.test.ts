@@ -151,9 +151,9 @@ test('a licença e a revisão vêm do catálogo. Um erro e um acerto usam a mesm
     if (path.endsWith(`/tentativas?libraryId=${ids.library}`)) return Response.json([])
     if (path.endsWith('/tentativas')) {
       commands.push(JSON.parse(String(init?.body)))
-      return Response.json({ attempt: view.attempt })
+      return Response.json(view)
     }
-    if (path.endsWith('/' + ids.attempt)) return Response.json(view)
+    if (path.endsWith('/' + ids.attempt)) throw Error('A partida já veio na abertura.')
     if (!path.endsWith('/interactions')) throw Error('Rota inesperada')
     const command = RecordActivityInteractionCommandSchema.parse(JSON.parse(String(init?.body)))
     commands.push(command)

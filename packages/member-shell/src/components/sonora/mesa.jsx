@@ -6,7 +6,7 @@ import {
   Botao,
   BotaoDeDesenho,
   desde,
-  LARGURA_DO_CELULAR,
+  LARGURA_APERTADA,
   LugarDoFim,
   useLargura,
 } from '@sistemazero/ui/kids'
@@ -229,7 +229,7 @@ function MesaInicial({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
   const futuro = useRef([])
   const { sequencia, partes, baixo, mixagem } = SONORA[p.band]
   const parte = Math.min(aberta, p.partes.length - 1)
-  const celular = largura < LARGURA_DO_CELULAR
+  const celular = largura < LARGURA_APERTADA
   const compacto = largura < OITO_PASSOS
   const jovem = desde(faixa, 'construtor')
   const ativo = temSom(p)

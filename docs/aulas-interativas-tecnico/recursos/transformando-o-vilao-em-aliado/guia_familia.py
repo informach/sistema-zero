@@ -19,8 +19,8 @@ fone|Quer resolver por mensagem|“Quer que eu escute ou quer ajuda pra escrever
 busca|Perguntou sobre um animal|Escolha duas imagens com ele num livro ou site de um museu. O que dá pra ver? O que falta descobrir?|Apontar já é uma maneira de mostrar o que descobriu.
 dobras|O vídeo mostrou só um teste|“Se a gente tentar de novo, será que vai dar igual?” Marquem onde cada avião caiu.|Mudem uma coisa por vez.
 robo|A resposta veio pronta|“Vamos abrir a fonte?” Procurem juntos autor, data e o trecho que confirma a resposta. Se não acharem, busquem outra fonte.|Repetir a pergunta à mesma ferramenta não confirma a informação.
-desenho|Desenha criaturas|“Pra que serve essa asa?” Se ela quiser testar uma cor, use outro papel ou pinte uma cópia digital com ela. Se faltar firmeza, segure a folha e deixe o traço com ela.|Deixe a explicação vir de quem desenhou. Evite consertar o que parece estranho.
-modelo|Monta casas e abrigos|Ofereça um boneco para testar a entrada da caverna. No papel, contorne o boneco. Em três dimensões, olhe de lado e por cima.|Pergunte o que ficou pequeno. Deixe a criança decidir se muda a entrada ou o boneco.
+desenho|Desenha criaturas|“Pra que serve essa asa?” Se ela quiser testar uma cor, copiem o desenho no tablet e pintem a cópia. Se faltar firmeza no dedo, aumente o desenho na tela e deixe o traço com ela.|Deixe a explicação vir de quem desenhou. Evite consertar o que parece estranho.
+modelo|Monta casas e abrigos|No programa de blocos, ponham um boneco na porta da caverna. Ele passa? Girem o modelo e olhem de lado e por cima.|Pergunte o que ficou pequeno. Deixe a criança decidir se muda a entrada ou o boneco.
 filme|Edita vídeos|“Quer que eu assista uma vez e te diga em que parte eu entendi o truque?” Assista até o fim sem narrar ajustes.|Revisem o enquadramento antes de guardar ou compartilhar. Uma versão privada já vale como projeto."""
 tipos=['Rotina','Pensamento','Assistir','Jogar','Comunicar','Pesquisar','Criar']
 idades=['5 a 7','8 a 11','12 a 17']

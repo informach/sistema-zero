@@ -319,6 +319,7 @@ export function inspecao({
       apoio: boolean,
       modoAtual: string,
     ) {
+      if (pausado) dados.dataset.pose = JSON.stringify([u.x, u.y, u.z, yaw, sim.tick])
       contatos.length = 0
       const formas: (number | null)[] = []
       for (let i = 0; i < controller.numComputedCollisions(); i++) {

@@ -21,6 +21,7 @@ import type {
 import { max, min, mix, PI, smooth } from './matematica'
 
 interface Dependencias {
+  patio?: import('../sessao').PerfilAventura['patio']
   atividade: AtividadeAtual
   ciclo: CicloDeQuadros
   colisao: ColisaoDasIlhas
@@ -48,6 +49,7 @@ interface Dependencias {
   quadroLocal: () => void
 }
 export function prepararCamera({
+  patio,
   atividade,
   ciclo,
   colisao,
@@ -88,13 +90,15 @@ export function prepararCamera({
       atividade.naTorre || atividade.ride?.type === 'escada',
       lugaresDaIlha.projetos.aerea,
     )
+    // A aproximação pela trilha é contínua e não altera o giro escolhido pelo jogador.
+    const peso = patio && !atividade.ride && !editor.editing ? patio.proximidade(u.x, u.z) : 0
     enquadrar({
       dentroCastelo,
       naTorre: atividade.naTorre,
       inHome,
-      zoom: visao.zoom,
+      zoom: visao.zoom * (1 + 0.56 * peso),
       cam,
-      pitch: visao.pitch,
+      pitch: mix(visao.pitch, max(1.12, visao.pitch), peso),
       nadando: mov.nadando,
       localAtual: indicadores.localAtual,
       u,
@@ -120,6 +124,7 @@ export function prepararCamera({
       buildings,
       time: ciclo.time,
     })
+    patio?.desenhar(cam, dt)
     if (atividade.mission) {
       const w = innerWidth,
         h = visao.renderer.domElement.clientHeight,

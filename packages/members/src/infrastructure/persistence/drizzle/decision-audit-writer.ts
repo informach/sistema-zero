@@ -124,8 +124,8 @@ export class DecisionAuditWriter {
     batch.rows.push(row)
     if (
       batch.rows.length === batch.limit ||
-      mapPair(batch.rows) ||
-      (!batch.busy && coursePair(batch.rows))
+      // Sob pressão, os pares também aproveitam a janela até o próximo commit.
+      (!batch.busy && (mapPair(batch.rows) || coursePair(batch.rows)))
     )
       this.flush(key, map)
     return batch.done.promise

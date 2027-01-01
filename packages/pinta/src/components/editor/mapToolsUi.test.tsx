@@ -1244,6 +1244,7 @@ describe('pincel de espalhar objetos', () => {
     })
     return { ...view, canvas: grade() }
   }
+  // São três gravações reais com espera própria: gesto, desfazer e refazer.
   it('prévia não grava; o gesto interpolado grava exatamente os objetos mostrados e um desfazer', async () => {
     const { container, canvas } = await prepareScatter()
     const baseline = objetos(await mapaDoDisco())
@@ -1274,7 +1275,7 @@ describe('pincel de espalhar objetos', () => {
     expect(desfazer().disabled).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: COPY.editor.redo }))
     await noDisco(async () => expect(objetos(await mapaDoDisco())).toEqual(final))
-  })
+  }, 15000)
   for (const way of [
     'escape',
     'pointercancel',

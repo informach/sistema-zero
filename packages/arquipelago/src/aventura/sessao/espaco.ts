@@ -12,6 +12,7 @@ export function definirEspaco(
   visao: Pick<VistaDasIlhas, 'aguas'>,
   colisao: Pick<ColisaoDasIlhas, 'world' | 'solids' | 'homeSolids'>,
   aberta: () => boolean,
+  ajustar?: (x: number, z: number, h: number) => number,
 ) {
   const flats: Patamar[] = []
   const bridge = A.conexaoDaIlha('bosque'),
@@ -27,7 +28,8 @@ export function definirEspaco(
       return mix(bridge.origem.y, bridge.destino.y, (bz - z) / bridge.comprimento) + 0.09
     return land(x, z)
   }
-  const land = relevoDasIlhas(flats, geo, island, offset)
+  const original = relevoDasIlhas(flats, geo, island, offset)
+  const land = ajustar ? (x: number, z: number) => ajustar(x, z, original(x, z)) : original
   function onDeck(x: number, z: number) {
     return aberta() && z < bz && z > ez && abs(x) <= 2.17
   }

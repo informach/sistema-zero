@@ -997,14 +997,21 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // Liga semanal: tier (resolvido lazy) + board da coorte por XP da semana.
       .get(
         '/gamification/league/me',
-        async ({ headers, query }) => {
+        async ({ headers, query, set }) => {
           if (!deps.currentRanking) throw new LearningIdentityUnavailableError()
-          return deps.currentRanking.league(
+          set.headers['cache-control'] = 'private, no-store'
+          const league = await deps.currentRanking.league(
             gamificationActor(headers, query.audience),
             query.audience,
+            query.view,
           )
+          return query.view === 'position'
+            ? { tier: league.tier, myPosition: league.myPosition }
+            : league
         },
-        { query: AudienceQuery },
+        {
+          query: t.Object({ ...AudienceQuery.properties, view: t.Optional(t.Literal('position')) }),
+        },
       )
       .get(
         '/gamification/ranking',

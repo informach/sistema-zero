@@ -8,6 +8,7 @@ import { poseDasCelulas } from '@sistemazero/core/activity-pieces/montagem'
 import {
   ActivityRequestError,
   createActivityPlayerApi,
+  parseActivityView,
 } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { oQueJaFez, pedir } from '../../bibliotecas/adiantado'
@@ -304,7 +305,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
       const attempt = opened.get(item.activityId)
       if (!attempt) return
       // Uma partida retirada não impede que o restante do mapa abra.
-      const view = await api.get(attempt).catch((erro: unknown) => {
+      const view = await api.get(attempt, signal).catch((erro: unknown) => {
         if (impedimentoDoJogo(erro)) return null
         throw erro
       })
@@ -323,6 +324,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
     const current = views.get(item.activityId)
     if (current) return current
     let attempt = opened.get(item.activityId)
+    let view: View
     if (!attempt) {
       const variantId = item.variants[0]?.id
       if (!variantId) throw Error()
@@ -347,11 +349,12 @@ export async function connect(library: string, items: readonly Item[], signal: A
           'Não deu para abrir o jogo.',
         )
       }
-      const body = await response.json()
-      attempt = String(body.attempt.id)
+      view = await parseActivityView(response.json())
+      attempt = view.attempt.id
       opened.set(item.activityId, attempt)
+    } else {
+      view = await api.get(attempt, signal)
     }
-    let view = await api.get(attempt)
     // A atividade ganhou uma edição nova com esta partida aberta. O servidor só começa outra pelo
     // "Recomeçar", que abre na edição de agora; sem isso a criança ficaria presa num aviso de erro.
     if (view.attempt.revisionId !== item.revisionId && !view.attempt.sharedSessionId) {
