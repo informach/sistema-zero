@@ -117,15 +117,19 @@ function seguranca() {
   )
 }
 
+const revisoes = new Set([
+  'd98c45124133085c4f37d5b9f92842fe349c7bef',
+  'fb9741a3f12b0a310674015a506b389d18609c97',
+])
 async function versaoDoSite(p: Page, site: string) {
   const r = await p.goto(site + '/meu-computador')
   const dpl = (await r?.text())?.match(/data-dpl-id="([a-f0-9]{40})"/)?.[1]
   registrar('versão', {
     sistema: site === kids ? 'Kids' : 'Family',
     versao: dpl?.slice(0, 10),
-    certa: dpl === '1410681b338df2ff801fa4c2ff3dc4621f8d4bc9',
+    certa: !!dpl && revisoes.has(dpl),
   })
-  confere(dpl === '1410681b338df2ff801fa4c2ff3dc4621f8d4bc9', 'versão da implantação')
+  confere(!!dpl && revisoes.has(dpl), 'versão da implantação')
 }
 
 async function abrirApp(p: Page, faixa: Faixa) {
@@ -167,7 +171,7 @@ async function entraKids(browser: Browser, faixa: Faixa) {
       )?.[1]
       if (!motivo) throw e
       registrar('aguardar acesso', { faixa, motivo })
-      await new Promise((r) => setTimeout(r, motivo === 'TOO_MANY_REQUESTS' ? 60000 : 10000))
+      await new Promise((r) => setTimeout(r, motivo === 'TOO_MANY_REQUESTS' ? 600_000 : 10_000))
       return pedir()
     })
     await entrarNoKids(c, pessoa, codigo, '/meu-computador')
@@ -338,6 +342,24 @@ async function verificar(p: Page, site: string, faixa: Faixa) {
       registrar('outro dia', { sistema, faixa, hoje, teclas: await lista.allTextContents() })
     }
     expect((await lista.allTextContents()).sort()).toEqual([...esperadas].sort())
+    for (const largura of [1366, 320]) {
+      await p.setViewportSize({ width: largura, height: 850 })
+      await expect(p.locator('.kz-dig-evolucao').first()).toHaveCSS('display', 'grid')
+      await expect(p.locator('.kz-dig-teclas')).toHaveCSS('display', 'flex')
+      await expect(lista.first()).toHaveCSS('display', 'grid')
+      await expect(lista.first()).toHaveCSS('font-weight', '900')
+      await aba('Missões')
+      const missoes = p.locator('.kz-dig-missoes').first()
+      await expect(missoes).toHaveCSS('display', 'grid')
+      const cartas = missoes.locator(':scope > li.kz-carta')
+      await expect(cartas).toHaveCount(12)
+      await expect(cartas.first()).toHaveCSS('display', 'grid')
+      await expect(cartas.first()).not.toHaveCSS('box-shadow', 'none')
+      await expect(missoes.locator('.kz-carta--branca')).toHaveCount(0)
+      await evolucao()
+      registrar('visual', { sistema, faixa, largura, cartoes: 12 })
+    }
+    await p.setViewportSize({ width: 1366, height: 900 })
     await checarBlocos()
     await salvo()
     const cookies = (await p.context().storageState()).cookies
