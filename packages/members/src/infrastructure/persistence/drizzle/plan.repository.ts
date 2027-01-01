@@ -10,6 +10,7 @@ import {
   plusDays,
   runPlan,
 } from '../../../application/learning/plan'
+import { nextReminder } from '../../../application/learning/plan-reminder'
 import type { Database } from './db'
 import { readFamilyInterests } from './learning-activity-store'
 import {
@@ -62,7 +63,7 @@ export async function executePlan(
   await budget()
   const today = localDay(at)
   const [plan] = await tx
-    .select({ revision: plans.revision, settings: plans.settings })
+    .select({ revision: plans.revision, settings: plans.settings, lastSentAt: plans.lastSentAt })
     .from(plans)
     .where(scope)
     .for('update')
@@ -144,7 +145,13 @@ export async function executePlan(
       }
     }
     const revision = crypto.randomUUID()
-    const values = { revision, settings: view.settings, updatedAt: at }
+    const values = {
+      revision,
+      settings: view.settings,
+      updatedAt: at,
+      reminderMinute: view.settings.reminder ?? null,
+      nextReminderAt: nextReminder(view.settings, at, plan?.lastSentAt ?? null, view.days),
+    }
     await tx
       .insert(plans)
       .values({ ...owner, ...values })

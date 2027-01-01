@@ -208,6 +208,25 @@ const adultGiftOrigin = (campaign: boolean) =>
 // ── Templates ─────────────────────────────────────────────────────────────────
 
 export const seeds = [
+  {
+    key: 'plano-telas-aliadas',
+    channel: 'email' as const,
+    name: 'Plano Telas Aliadas, lembrete do dia',
+    subject: 'A frase de hoje do seu plano',
+    variables: ['frase', 'sinal', 'link', 'parar'],
+    body: emailLayout({
+      preheader: 'Você pediu este lembrete no seu plano.',
+      title: 'A frase de hoje',
+      content: [
+        p('Você pediu este lembrete no seu plano.'),
+        p('<strong>{{frase}}</strong>'),
+        p('<strong>Repare se</strong> {{sinal}}'),
+        ctaButton('Abrir o plano de hoje', '{{link}}'),
+        p('<a href="{{parar}}">Parar de receber</a>'),
+      ].join('\n'),
+      footerNote: 'Pra mudar a hora, abra A semana no seu plano.',
+    }),
+  },
   ...subscriptionRecoveryTemplates({ emailLayout, p, ctaButton, fallbackLink }),
   ...familyPauseTemplates({ emailLayout, p, ctaButton, fallbackLink }),
   ...familySubscriptionNoticeTemplates({ emailLayout, p, ctaButton, fallbackLink }),

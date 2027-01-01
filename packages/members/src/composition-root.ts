@@ -122,6 +122,7 @@ import { LessonTranscriptsService } from './application/learning/lesson-transcri
 import { PintaLessonModelAuthoringService } from './application/learning/pinta-lesson-model-authoring.service'
 import { PintaLessonModelSourceService } from './application/learning/pinta-lesson-model-source.service'
 import { PintaLessonSourceService } from './application/learning/pinta-lesson-source.service'
+import { checkStop, planReminders } from './application/learning/plan-reminder'
 import { SectionProgressionService } from './application/learning/section-progression.service'
 import { LessonCurriculumRefsService } from './application/lesson-curriculum/lesson-curriculum-refs.service'
 import { LessonEvidenceService } from './application/lesson-sets/lesson-evidence.service'
@@ -354,6 +355,7 @@ import { DrizzlePensaProjectRepository } from './infrastructure/persistence/driz
 import { DrizzlePensaRewardsRepository } from './infrastructure/persistence/drizzle/pensa-rewards.repository'
 import { DrizzlePensaTeamRepository } from './infrastructure/persistence/drizzle/pensa-team.repository'
 import { DrizzlePintaCausalRepository } from './infrastructure/persistence/drizzle/pinta-causal-units.repository'
+import { reminderQueue } from './infrastructure/persistence/drizzle/plan-reminders.repository'
 import { DrizzleProcessedWebhookRepository } from './infrastructure/persistence/drizzle/processed-webhook.repository'
 import { DrizzleProfileCapacityRepository } from './infrastructure/persistence/drizzle/profile-capacity.repository'
 import { DrizzleProfileMergeRepository } from './infrastructure/persistence/drizzle/profile-merge.repository'
@@ -2302,7 +2304,56 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     rule: hostedPlayRuleMode(process.env),
   })
+  const noticeQueue = reminderQueue(db)
+  const noticeSecret = env.MEMBERS_HMAC_SECRET ?? env.GATEWAY_HMAC_SECRET
+  const sendNotices =
+    authGateway &&
+    env.GATEWAY_URL &&
+    env.MEMBERS_HMAC_SECRET &&
+    env.COMMUNITY_URL &&
+    (env.PLAN_REMINDER_TEST_EMAIL || env.COURSE_PUBLICATION_ENVIRONMENT === 'production')
+      ? planReminders(
+          noticeQueue,
+          authGateway,
+          createGatewayMessagingClient({
+            gatewayUrl: env.GATEWAY_URL,
+            consumerId: 'members',
+            hmacSecret: env.MEMBERS_HMAC_SECRET,
+          }),
+          checkAccess,
+          clock,
+          {
+            root: env.COMMUNITY_URL,
+            secret: noticeSecret,
+            production:
+              env.COURSE_PUBLICATION_ENVIRONMENT === 'production' && env.NODE_ENV === 'production',
+            test: env.PLAN_REMINDER_TEST_EMAIL,
+          },
+        )
+      : null
+  let noticeTimer: ReturnType<typeof setInterval> | undefined
+  let notifying: Promise<void> | undefined
+  function runPlanCycle() {
+    if (!sendNotices || notifying) return
+    const send = sendNotices
+    notifying = withSessionAdvisoryLock(connection.sql, '30792292938119391', async () => {
+      const failed = await send()
+      if (failed) logger.warn('plan.reminder.retry', { failed })
+    })
+      .then(() => {})
+      .catch(() => {
+        logger.warn('plan.reminder.unavailable')
+      })
+      .finally(() => {
+        notifying = undefined
+      })
+  }
   const server = createServer({
+    async stopPlanReminder(token: string) {
+      const grant = checkStop(token, noticeSecret, clock())
+      if (grant) await noticeQueue.unsubscribe(grant)
+      return !!grant
+    },
     ...accessRightsHttpDeps(accessRights, env),
     multiplayerHosting: {
       service: new MultiplayerHostingService({
@@ -3232,6 +3283,10 @@ export async function createApplication(env: Env): Promise<Application> {
           env.PARENT_REPORT_INTERVAL_MS,
         )
       }
+      if (sendNotices) {
+        runPlanCycle()
+        noticeTimer = setInterval(runPlanCycle, 60_000)
+      }
       if (hasLifecycleSenders) {
         renewalReminderTimer = setInterval(
           () => void renewalReminderSafely(),
@@ -3267,6 +3322,7 @@ export async function createApplication(env: Env): Promise<Application> {
       if (broadcastTimer) clearInterval(broadcastTimer)
       if (cleanupTimer) clearInterval(cleanupTimer)
       if (parentReportTimer) clearInterval(parentReportTimer)
+      if (noticeTimer) clearInterval(noticeTimer)
       if (renewalReminderTimer) clearInterval(renewalReminderTimer)
       if (bootCycleTimer) clearTimeout(bootCycleTimer)
       await accessRights.stop()
@@ -3280,6 +3336,7 @@ export async function createApplication(env: Env): Promise<Application> {
       if (bootCycle) await bootCycle
       if (retentionCycle) await retentionCycle
       if (parentReportCycle) await parentReportCycle
+      if (notifying) await notifying
       if (renewalReminderCycle) await renewalReminderCycle
       await server.stop()
       await connection.close()

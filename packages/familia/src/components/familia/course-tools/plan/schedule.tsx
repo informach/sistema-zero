@@ -3,7 +3,6 @@ import type { PlanDay, PlanResult } from '@sistemazero/core/course-tools/plan-co
 import { useSceneVoice } from '@sistemazero/member-shell/components/use-scene-voice'
 import {
   ArrowRight,
-  Bell,
   Brain,
   Check,
   ChevronDown,
@@ -23,7 +22,9 @@ import { themeOf, titleFor } from '../material'
 import { dayName, KindPicker, labels, Scene, TopicButton } from './first-days'
 import { Review } from './history'
 import { EditPhrase, Reflection } from './reflection'
+import { Reminder } from './reminder'
 import type { Content } from './screen-plan'
+import { ExportPlan, SendMessage } from './send'
 
 export const icons = {
   Assistir: 'filme',
@@ -189,7 +190,7 @@ function WeekCard(props: Props & { open: boolean; expand: () => void }) {
             </p>
           )}
           <div className="pl-actions">
-            {passed ? <Reflection {...props} key={view.revision} /> : <Swaps {...props} />}
+            {passed ? <Reflection key={view.revision} {...props} /> : <Swaps {...props} />}
           </div>
         </div>
       </div>
@@ -221,6 +222,7 @@ export function Week(props: Content & { edit: () => void }) {
           Mudar os dias
         </button>
       </header>
+      <ExportPlan view={view} child={child} />
       <div className="pl-week">
         {view.days.map((day) => (
           <WeekCard
@@ -232,25 +234,7 @@ export function Week(props: Content & { edit: () => void }) {
           />
         ))}
       </div>
-      <div className="pl-row pl-reminder">
-        <Bell />
-        <div>
-          <h3>Me lembrar nesses dias</h3>
-          <p>Um e-mail com a frase do dia, às 17h.</p>
-        </div>
-        <button type="button" className="sz-btn-outline" disabled>
-          Mudar a hora
-        </button>
-        <button
-          type="button"
-          role="switch"
-          aria-label="Lembrete por e-mail"
-          aria-checked={false}
-          disabled
-        >
-          <span />
-        </button>
-      </div>
+      <Reminder key={view.revision} {...props} />
       {!view.settings.saved && (
         <div className="pl-save">
           <button type="button" className="sz-btn" onClick={() => act({ operation: 'saveWeek' })}>
@@ -324,22 +308,16 @@ function Phrase(props: Props) {
         </p>
       )}
       <div className="pl-actions">
-        {msg ? (
-          <button type="button" disabled className="sz-btn">
-            <span className="pl-mobile">Mandar a mensagem</span>
-            <span className="pl-desktop">Copiar a mensagem</span>
+        {msg && <SendMessage text={text} />}
+        {voice.temVoz && (
+          <button
+            type="button"
+            className="sz-btn-outline"
+            onClick={() => (voice.falando ? voice.parar() : voice.falar([text]))}
+          >
+            <Volume2 />
+            {voice.falando ? 'Parar' : 'Ouvir'}
           </button>
-        ) : (
-          voice.temVoz && (
-            <button
-              type="button"
-              className="sz-btn-outline"
-              onClick={() => (voice.falando ? voice.parar() : voice.falar([text]))}
-            >
-              <Volume2 />
-              {voice.falando ? 'Parar' : 'Ouvir'}
-            </button>
-          )
         )}
         <Swaps {...props} />
       </div>

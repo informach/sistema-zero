@@ -43,7 +43,16 @@ export const planCommandSchema = z.discriminatedUnion('operation', [
     before: date.optional(),
   }),
   z.strictObject({ ...edit, operation: z.literal('preview'), ...settings, days: schedule }),
-  z.strictObject({ ...edit, operation: z.literal('saveWeek') }),
+  z.strictObject({
+    ...edit,
+    operation: z.literal('reminder'),
+    minute: z.int().min(0).max(1439).nullable(),
+  }),
+  z.strictObject({
+    ...edit,
+    operation: z.literal('saveWeek'),
+    minute: z.int().min(0).max(1439).nullable().optional(),
+  }),
   z.strictObject({ ...edit, operation: z.literal('settings'), ...settings }),
   z.strictObject({ ...edit, operation: z.literal('today'), kind: z.enum(kinds) }),
   z.strictObject({ ...edit, operation: z.literal('alone'), date, can: z.boolean() }),
@@ -84,6 +93,8 @@ export type PlanSettings = {
   skills: (typeof skills)[number][]
   days: { weekday: number; kind: (typeof kinds)[number] }[]
   saved: boolean
+  reminder?: number
+  consent?: string
   made?: string
   reviewed?: string
 }

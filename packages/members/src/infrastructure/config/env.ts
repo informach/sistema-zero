@@ -40,6 +40,7 @@ const EnvSchema = z
     // para o private networking do Railway (`members.railway.internal` resolve
     // IPv6; um bind `0.0.0.0` fica inalcançável). Espelha o payments.
     HOST: z.string().min(1).default('::'),
+    PLAN_REMINDER_TEST_EMAIL: z.email().optional(),
     COURSE_PUBLICATION_ENVIRONMENT: z.enum(['local', 'staging', 'production']).optional(),
     COURSE_PUBLICATION_ADMIN_URL: z.string().url().optional(),
     COURSE_PUBLICATION_MEDIA_TOKEN: z.string().min(32).optional(),

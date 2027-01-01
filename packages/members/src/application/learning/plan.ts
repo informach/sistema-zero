@@ -84,6 +84,11 @@ export function runPlan(
     for (const date of days.keys())
       if (!settings.saved || (date >= today && date < plusDays(first, 7))) days.delete(date)
   }
+  if (cmd.operation === 'reminder' || (cmd.operation === 'saveWeek' && cmd.minute !== undefined)) {
+    if (!settings.saved && cmd.operation !== 'saveWeek') invalid()
+    settings.reminder = cmd.minute ?? undefined
+    settings.consent = cmd.minute == null ? undefined : crypto.randomUUID()
+  }
   if (cmd.operation === 'closeReview') settings.reviewed = first
   if (cmd.operation === 'saveWeek') {
     if (!settings.days.length) invalid()
