@@ -1,5 +1,5 @@
 import { test } from '@playwright/test'
-import { lerContas, entrarNaBorda, borda, registrar, codigoDoErro } from './staging'
+import { novaPessoa, lerContas, entrarNaBorda, borda, registrar, codigoDoErro } from './staging'
 const c = lerContas()
 const gateway = 'https://api-gateway-staging-9fa3.up.railway.app'
 const kids = 'https://community-kids-staging.up.railway.app'
@@ -76,45 +76,176 @@ async function list(token: string, child: string, kind: string, lib = '') {
 }
 const tema =
   /^(digitacao|empreendedorismo)-(faisca|explorador|construtor|inventor|arquiteto|visionario|realizador)-(basico|intermediario|avancado|desafio-final)$/
-test('Inventário sem escrita', async () => {
-  const todos = await identidades()
-  for (const a of todos) {
-    confere(a.mesmo && a.ok)
-    const perfis = (await api(a.token, '/auth/profiles')).dados.profiles.filter(
-      (p: any) =>
-        a.esperado.some((x) => x.profileId === p.id) ||
-        (a.equipe &&
-          /^Visual (Brisa|Rubi|Kiwi|Tuca|Gota|Solar|Maré)$/.test(p.publicNickname) &&
-          p.publicProfileEnabled === false),
-    )
-    const seen = await list(a.token, a.esperado[0].profileId, 'activity-demos')
-    registrar('trabalhos', { equipe: a.equipe, quantos: seen.length })
-    const feitos = new Set(seen.map((x) => x.revisionId + ':' + x.variantId))
-    const usados = new Set()
-    for (const [i, p] of perfis.entries()) {
-      const libs = await list(a.token, p.id, 'activity-libraries')
-      const candidatas = libs.filter((x) => tema.test(x.slug))
-      registrar('acervo', {
-        equipe: a.equipe,
-        i,
-        total: libs.length,
-        alvo: candidatas.length,
-        faixas: [...new Set(candidatas.map((x) => x.slug.split('-')[1]))],
-      })
-      const grupos: Record<string, number[]> = {}
-      for (const l of candidatas) {
-        if (usados.has(l.libraryId)) continue
-        usados.add(l.libraryId)
-        const items = await list(a.token, p.id, 'activity-libraries', l.libraryId)
-        const g = (grupos[l.slug.split('-')[1]] ??= [0, 0, 0])
-        g[0] += items.length
-        for (const x of items)
-          for (const v of x.variants) {
-            g[1]++
-            if (!feitos.has(x.revisionId + ':' + v.id)) g[2]++
-          }
-      }
-      registrar('atividades variantes novas', { i, grupos })
+const faixa = 'visionario'
+const familia = 'https://community-staging-66f2.up.railway.app'
+const pausa = (ms: number) => new Promise((r) => setTimeout(r, ms))
+async function preparar(admin: string, child: string) {
+  const token = admin
+  let after = null
+  const libs: any[] = []
+  for (let n = 0; n < 25; n++) {
+    const q = new URLSearchParams({ limit: '20' })
+    if (after) q.set('after', JSON.stringify(after))
+    const r = await api(token, '/members/admin/activity-libraries?' + q)
+    if (r.status !== 200 || !Array.isArray(r.dados?.items)) {
+      registrar('falha lista', { status: r.status, codigo: seg(codigoDoErro(r.dados, r.status)) })
+      break
     }
+    libs.push(...r.dados.items)
+    if (!r.dados.hasMore) break
+    after = r.dados.nextCursor
+    if (!after) break
+  }
+  const base = '/members/admin/access-rights/'
+  const st = await api(admin, base + 'profiles/' + child)
+  confere(st.status === 200 && st.dados.profileId === child)
+  const endsAt = new Date(Date.now() + 86400000).toISOString()
+  for (const area of areas)
+    for (const nivel of niveis) {
+      const lib = libs.find(
+        (l) => l.slug === area + '-' + faixa + '-' + nivel && (l.status ?? l.state) === 'published',
+      )
+      confere(lib && uuid(lib.id))
+      if (
+        st.dados.grants.some((g: any) => g.resource?.libraryId === lib.id && g.status === 'active')
+      )
+        continue
+      const r = await borda(
+        c,
+        'POST',
+        base + 'manual-grants',
+        {
+          operationId: crypto.randomUUID(),
+          profileId: child,
+          resource: { kind: 'activity_library', libraryId: lib.id, catalogAudience: 'family' },
+          actions: ['read', 'start', 'continue', 'execute', 'edit', 'mediate'],
+          endsAt,
+          reason:
+            'Staging — primeira abertura no Family com conta fictícia por 24h, Digitação e Oficina.',
+        },
+        admin,
+      )
+      registrar('acesso temporário', { area, nivel, faixa, status: r.status })
+      confere(r.status >= 200 && r.status < 300)
+      await pausa(800)
+    }
+}
+test('Primeiras aberturas reais no Family', async ({ browser }) => {
+  const pessoa = await novaPessoa(browser, 'Family')
+  const p = pessoa.page
+  try {
+    const [adm, a] = await identidades()
+    confere(adm.admin && adm.ok && adm.mesmo && a.ok && a.mesmo && !a.admin)
+    const child = a.esperado[0].profileId
+    await preparar(adm.token, child)
+    const seen = await list(a.token, child, 'activity-demos')
+    const feitos = new Set(seen.map((x) => x.revisionId + ':' + x.variantId))
+    const libs = (await list(a.token, child, 'activity-libraries')).filter(
+      (l) => tema.test(l.slug) && l.slug.split('-')[1] === faixa,
+    )
+    registrar('acervo', { n: libs.length, feitos: seen.length })
+    const items: any[] = []
+    for (const l of libs) {
+      await pausa(1050)
+      for (const x of await list(a.token, child, 'activity-libraries', l.libraryId)) {
+        confere(uuid(x.revisionId) && x.variants.length === 1 && uuid(x.variants[0].id))
+        if (!feitos.has(x.revisionId + ':' + x.variants[0].id))
+          items.push({ app: l.slug.split('-')[0], rev: x.revisionId, v: x.variants[0].id })
+      }
+    }
+    registrar('inéditas', { n: items.length })
+    confere(items.length)
+    const conta = a.conta
+    await p.goto(familia + '/meu-computador')
+    confere(new URL(p.url()).origin === familia && new URL(p.url()).pathname === '/login')
+    await p.locator('input[type=email]').fill(conta.email)
+    await p.locator('input[type=password]').fill(conta.password)
+    await p.getByRole('button', { name: 'Entrar', exact: true }).click()
+    await p.waitForURL((u) => u.origin === familia && u.pathname === '/meu-computador', {
+      timeout: 32000,
+    })
+    await p.locator('button').filter({ hasText: 'Digitação' }).first().waitFor()
+    const ids = new Set<string>()
+    let falhas = 0
+    let rede: number[] = []
+    p.on('response', (r) => {
+      if (r.status() >= 400) rede.push(r.status())
+    })
+    for (const [i, x] of items.entries()) {
+      await pausa(2400)
+      const inicio = Date.now()
+      const href =
+        familia +
+        '/aprender/bibliotecas/experimentar?' +
+        new URLSearchParams({ crianca: child, revisao: x.rev })
+      const medir = async (m: string) => {
+        const r = await p.waitForResponse(
+          (r) => new URL(r.url()).pathname.endsWith('/demonstracoes') && r.request().method() === m,
+          { timeout: 18000 },
+        )
+        const b = await r.json()
+        const t = r.request().timing()
+        return { ms: Math.round(t.responseEnd), status: r.status, b: b.data ?? b }
+      }
+      try {
+        const get = medir('GET'),
+          post = medir('POST')
+        const [g, w] = await Promise.all([
+          get,
+          post,
+          p.goto(href, { waitUntil: 'domcontentloaded' }),
+        ])
+        const fim = Date.now() - inicio
+        const el = p.locator('.kz-dig:visible,.kz-ofi:visible').first()
+        await el.waitFor({ timeout: 16000 })
+        const tela = Date.now() - inicio
+        const dados = await el.evaluate((e) => ({
+          app: e.matches('.kz-dig') ? 'digitacao' : 'empreendedorismo',
+          faixa: e.getAttribute('data-faixa'),
+        }))
+        const ok =
+          g.status === 200 &&
+          g.b.demo === null &&
+          w.status === 200 &&
+          uuid(w.b.demoId) &&
+          w.b.revisionId === x.rev &&
+          w.b.variantId === x.v &&
+          dados.app === x.app
+        registrar('abertura', {
+          i,
+          app: x.app,
+          faixa: seg(dados.faixa),
+          get: g.ms,
+          post: w.ms,
+          fim,
+          tela,
+          ok,
+        })
+        confere(ok)
+        ids.add(w.b.demoId)
+      } catch (err) {
+        registrar('falhou', {
+          i,
+          linha: String((err as Error).stack).match(/navegacao.spec.ts:(\d+)/)?.[1],
+        })
+        if (++falhas >= 2) break
+      }
+    }
+    const atuais = await list(await entrarNaBorda(c, conta, 'Família'), child, 'activity-demos')
+    const confirmados = atuais.filter((x) => ids.has(x.demoId)).length
+    registrar('persistencia', {
+      confirmados,
+      esperados: items.length,
+      antes: seen.length,
+      depois: atuais.length,
+      erros: pessoa.erros.length,
+      rede: rede.slice(0, 10),
+    })
+    confere(confirmados === items.length && atuais.length === seen.length + items.length)
+  } catch (err) {
+    registrar('erro', { linha: String((err as Error).stack).match(/navegacao.spec.ts:(\d+)/)?.[1] })
+    throw Error('Falha na verificação')
+  } finally {
+    await pessoa.contexto.close()
   }
 })
