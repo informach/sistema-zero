@@ -23,8 +23,8 @@ const originals = Array.from(sql.matchAll(/\('([^']+)', '(.+)'::jsonb\)/g), ([, 
 )
 const items = [
   ...originals,
-  ...Array.from({ length: 3 }, () =>
-    adminIdeaSchema.parse({ ...originals[0], id: crypto.randomUUID(), estado: 'rascunho' }),
+  ...[4, 2, 0].map((i) =>
+    adminIdeaSchema.parse({ ...originals[i], id: crypto.randomUUID(), estado: 'rascunho' }),
   ),
 ]
 const monday = Date.parse('2027-01-04T03:00:00.000Z')
