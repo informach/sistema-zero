@@ -6,14 +6,13 @@
     "scene": "quintal",
     "who": "Nina",
     "pronoun": "ela",
-    "host": "ninaFeliz",
+    "host": "nina",
     "hero": "gatoFora",
     "goal": "almofada",
     "wall": "agua",
     "confuse": "cachorro",
     "items": ["novelo", "oceano", "pote", "almofada", "ratinho", "bola", "caixa", "tenis"],
     "bag": "caixa",
-    "emotion": "ninaBrava",
     "event": "a corrida dos bichos",
     "find": "gatoFora",
     "stories": [
@@ -80,7 +79,9 @@
         ],
         "art": ["pegada", "amizade", "ratinho"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "agua"
   },
   {
     "key": "dino",
@@ -89,14 +90,13 @@
     "scene": "dinos",
     "who": "Tito",
     "pronoun": "ele",
-    "host": "guia5",
+    "host": "tito",
     "hero": "dino",
     "goal": "ninho",
     "wall": "pedra",
     "confuse": "borboleta",
     "items": ["ovo", "osso", "pegada", "mapa", "busca", "garrafa", "planta", "pedra"],
     "bag": "mochila",
-    "emotion": "dino",
     "event": "a busca pelo ninho",
     "find": "ovo",
     "stories": [
@@ -163,23 +163,24 @@
         ],
         "art": ["ovo", "amizade", "modelo"]
       }
-    ]
+    ],
+    "obstacle": "pedra",
+    "hazard": ""
   },
   {
     "key": "oceano",
     "name": "Fundo do mar",
     "group": "Bichos e natureza",
-    "scene": "quintal",
+    "scene": "mar",
     "who": "Bia",
     "pronoun": "ela",
-    "host": "guia0",
+    "host": "bia",
     "hero": "oceano",
     "goal": "farol",
     "wall": "pedra",
     "confuse": "barco",
     "items": ["barco", "farol", "mar", "oceano", "chuva", "vento", "mapa", "foto"],
     "bag": "mochila",
-    "emotion": "guia0",
     "event": "o passeio de barco",
     "find": "oceano",
     "stories": [
@@ -246,7 +247,9 @@
         ],
         "art": ["barco", "amizade", "filme"]
       }
-    ]
+    ],
+    "obstacle": "coral",
+    "hazard": ""
   },
   {
     "key": "planta",
@@ -255,14 +258,13 @@
     "scene": "quintal",
     "who": "Lia",
     "pronoun": "ela",
-    "host": "guia3",
+    "host": "lia",
     "hero": "borboleta",
     "goal": "planta",
     "wall": "pedra",
     "confuse": "inseto",
     "items": ["planta", "agua", "folhaverde", "vaso", "inseto", "borboleta", "chuva", "ambiente"],
     "bag": "mochila",
-    "emotion": "guia3",
     "event": "o plantio de girassóis",
     "find": "borboleta",
     "stories": [
@@ -329,16 +331,18 @@
         ],
         "art": ["vaso", "amizade", "filme"]
       }
-    ]
+    ],
+    "obstacle": "pedra",
+    "hazard": ""
   },
   {
     "key": "inseto",
     "name": "Insetos e pequenos bichos",
     "group": "Bichos e natureza",
-    "scene": "quintal",
+    "scene": "floresta",
     "who": "Beto",
     "pronoun": "ele",
-    "host": "guia1",
+    "host": "beto",
     "hero": "inseto",
     "goal": "folhaverde",
     "wall": "pedra",
@@ -354,7 +358,6 @@
       "passarinho"
     ],
     "bag": "mochila",
-    "emotion": "guia1",
     "event": "a visita ao jardim",
     "find": "borboleta",
     "stories": [
@@ -421,23 +424,24 @@
         ],
         "art": ["foto", "amizade", "inseto"]
       }
-    ]
+    ],
+    "obstacle": "pedra",
+    "hazard": ""
   },
   {
     "key": "clima",
     "name": "Clima e fenômenos",
     "group": "Bichos e natureza",
-    "scene": "quintal",
+    "scene": "colina",
     "who": "Luna",
     "pronoun": "ela",
-    "host": "guia4",
+    "host": "luna",
     "hero": "nuvem",
     "goal": "planta",
     "wall": "tempestade",
     "confuse": "guardachuva",
     "items": ["lua", "nuvem", "chuva", "tempestade", "guardachuva", "vento", "copo", "agua"],
     "bag": "mochila",
-    "emotion": "guia4",
     "event": "a medição da chuva",
     "find": "nuvem",
     "stories": [
@@ -504,23 +508,24 @@
         ],
         "art": ["mapa", "amizade", "som"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "tempestade"
   },
   {
     "key": "ambiente",
     "name": "Meio ambiente",
     "group": "Bichos e natureza",
-    "scene": "quintal",
+    "scene": "floresta",
     "who": "Bento",
     "pronoun": "ele",
-    "host": "bentoFeliz",
+    "host": "bento",
     "hero": "garrafa",
-    "goal": "caixa",
+    "goal": "recicla",
     "wall": "tempestade",
     "confuse": "folhaverde",
     "items": ["ambiente", "garrafa", "planta", "caixa", "folhaverde", "agua", "mapa", "borboleta"],
     "bag": "mochila",
-    "emotion": "bentoFeliz",
     "event": "a limpeza do parque",
     "find": "garrafa",
     "stories": [
@@ -583,23 +588,24 @@
         ],
         "art": ["trilha", "amizade", "mapa"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "tempestade"
   },
   {
     "key": "trofeu",
     "name": "Esportes",
     "group": "Esportes",
-    "scene": "campo",
+    "scene": "pista",
     "who": "Nina",
     "pronoun": "ela",
-    "host": "ninaFeliz",
+    "host": "nina",
     "hero": "tenis",
     "goal": "trofeu",
     "wall": "caixa",
     "confuse": "bola",
     "items": ["trofeu", "tenis", "bola", "corrida", "volei", "quadra", "garrafa", "apito"],
     "bag": "caixa",
-    "emotion": "ninaFeliz",
     "event": "o torneio de esportes",
     "find": "tenis",
     "stories": [
@@ -666,7 +672,9 @@
         ],
         "art": ["pegada", "amizade", "corrida"]
       }
-    ]
+    ],
+    "obstacle": "cone",
+    "hazard": ""
   },
   {
     "key": "bola",
@@ -675,14 +683,13 @@
     "scene": "campo",
     "who": "Bento",
     "pronoun": "ele",
-    "host": "bentoFeliz",
+    "host": "bento",
     "hero": "bola",
     "goal": "trofeu",
     "wall": "chuva",
     "confuse": "goleiro",
     "items": ["chuteira", "apito", "trofeu", "garrafa", "moda", "bola", "relogio", "meias"],
     "bag": "mochila",
-    "emotion": "bola",
     "event": "o treino de chutes",
     "find": "bola",
     "stories": [
@@ -749,23 +756,24 @@
         ],
         "art": ["bola", "amizade", "escrita"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "chuva"
   },
   {
     "key": "futsal",
     "name": "Futsal",
     "group": "Esportes",
-    "scene": "campo",
+    "scene": "quadra",
     "who": "Léo",
     "pronoun": "ele",
-    "host": "guia2",
+    "host": "leo",
     "hero": "futsal",
     "goal": "trofeu",
     "wall": "garrafa",
     "confuse": "bola",
     "items": ["futsal", "bola", "chuteira", "apito", "meias", "trofeu", "relogio", "garrafa"],
     "bag": "caixa",
-    "emotion": "guia2",
     "event": "o jogo de futsal",
     "find": "futsal",
     "stories": [
@@ -832,23 +840,24 @@
         ],
         "art": ["goleiro", "amizade", "apito"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "garrafa"
   },
   {
     "key": "quadra",
     "name": "Basquete",
     "group": "Esportes",
-    "scene": "campo",
+    "scene": "quadra",
     "who": "Bia",
     "pronoun": "ela",
-    "host": "guia0",
+    "host": "bia",
     "hero": "quadra",
     "goal": "cesta",
     "wall": "chuva",
     "confuse": "apito",
     "items": ["quadra", "tenis", "bola", "garrafa", "moda", "relogio", "apito", "trofeu"],
     "bag": "caixa",
-    "emotion": "guia0",
     "event": "o treino de arremessos",
     "find": "quadra",
     "stories": [
@@ -915,23 +924,24 @@
         ],
         "art": ["cesta", "amizade", "quadra"]
       }
-    ]
+    ],
+    "obstacle": "cone",
+    "hazard": ""
   },
   {
     "key": "volei",
     "name": "Vôlei",
     "group": "Esportes",
-    "scene": "campo",
+    "scene": "quadra",
     "who": "Lia",
     "pronoun": "ela",
-    "host": "guia3",
+    "host": "lia",
     "hero": "volei",
     "goal": "trofeu",
     "wall": "caixa",
     "confuse": "bola",
     "items": ["volei", "bola", "apito", "trofeu", "tenis", "garrafa", "meias", "moda"],
     "bag": "caixa",
-    "emotion": "guia3",
     "event": "a partida de vôlei",
     "find": "volei",
     "stories": [
@@ -998,23 +1008,24 @@
         ],
         "art": ["tenis", "amizade", "volei"]
       }
-    ]
+    ],
+    "obstacle": "cone",
+    "hazard": ""
   },
   {
     "key": "luta",
     "name": "Lutas e artes marciais",
     "group": "Esportes",
-    "scene": "campo",
+    "scene": "quadra",
     "who": "Tito",
     "pronoun": "ele",
-    "host": "guia5",
+    "host": "tito",
     "hero": "faixa",
     "goal": "trofeu",
     "wall": "garrafa",
     "confuse": "mochila",
     "items": ["luta", "meias", "moda", "garrafa", "relogio", "mochila", "trofeu", "apito"],
     "bag": "caixa",
-    "emotion": "guia5",
     "event": "o treino de judô",
     "find": "faixa",
     "stories": [
@@ -1077,23 +1088,24 @@
         ],
         "art": ["amizade", "poucas", "relogio"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "garrafa"
   },
   {
     "key": "natacao",
     "name": "Natação",
     "group": "Esportes",
-    "scene": "campo",
+    "scene": "piscina",
     "who": "Luna",
     "pronoun": "ela",
-    "host": "guia4",
+    "host": "luna",
     "hero": "bolaMar",
     "goal": "trofeu",
     "wall": "pedra",
     "confuse": "chinelos",
     "items": ["natacao", "agua", "chinelos", "garrafa", "mochila", "relogio", "moda", "toalha"],
     "bag": "caixa",
-    "emotion": "guia4",
     "event": "a aula na piscina",
     "find": "bolaMar",
     "stories": [
@@ -1160,23 +1172,24 @@
         ],
         "art": ["natacao", "amizade", "agua"]
       }
-    ]
+    ],
+    "obstacle": "cone",
+    "hazard": ""
   },
   {
     "key": "skate",
     "name": "Skate",
     "group": "Movimento e aventura",
-    "scene": "colina",
+    "scene": "praca",
     "who": "Léo",
     "pronoun": "ele",
-    "host": "guia2",
+    "host": "leo",
     "hero": "skate",
     "goal": "trofeu",
     "wall": "pedra",
     "confuse": "tenis",
     "items": ["skate", "tenis", "mochila", "garrafa", "meias", "relogio", "foto", "trofeu"],
     "bag": "malaAzul",
-    "emotion": "guia2",
     "event": "a volta de skate",
     "find": "skate",
     "stories": [
@@ -1243,23 +1256,24 @@
         ],
         "art": ["trilha", "amizade", "skate"]
       }
-    ]
+    ],
+    "obstacle": "pedra",
+    "hazard": ""
   },
   {
     "key": "patins",
     "name": "Patins",
     "group": "Movimento e aventura",
-    "scene": "colina",
+    "scene": "praca",
     "who": "Lia",
     "pronoun": "ela",
-    "host": "guia3",
+    "host": "lia",
     "hero": "patins",
     "goal": "trofeu",
     "wall": "caixa",
     "confuse": "skate",
     "items": ["patins", "meias", "garrafa", "mochila", "relogio", "moda", "foto", "trofeu"],
     "bag": "malaAzul",
-    "emotion": "guia3",
     "event": "a tarde de patins",
     "find": "patins",
     "stories": [
@@ -1326,23 +1340,24 @@
         ],
         "art": ["amizade", "poucas", "apito"]
       }
-    ]
+    ],
+    "obstacle": "arbusto",
+    "hazard": ""
   },
   {
     "key": "bicicleta",
     "name": "Bicicletas",
     "group": "Movimento e aventura",
-    "scene": "colina",
+    "scene": "praca",
     "who": "Bento",
     "pronoun": "ele",
-    "host": "bentoFeliz",
+    "host": "bento",
     "hero": "bicicleta",
-    "goal": "cabana",
+    "goal": "tenda",
     "wall": "pedra",
     "confuse": "carro",
     "items": ["bicicleta", "mapa", "garrafa", "trilha", "relogio", "tenis", "mochila", "foto"],
     "bag": "malaAzul",
-    "emotion": "bentoFeliz",
     "event": "o passeio de bicicleta",
     "find": "bicicleta",
     "stories": [
@@ -1409,23 +1424,24 @@
         ],
         "art": ["volta", "amizade", "casa"]
       }
-    ]
+    ],
+    "obstacle": "pedra",
+    "hazard": ""
   },
   {
     "key": "trilha",
     "name": "Aventuras ao ar livre",
     "group": "Movimento e aventura",
-    "scene": "colina",
+    "scene": "floresta",
     "who": "Nina",
     "pronoun": "ela",
-    "host": "ninaFeliz",
+    "host": "nina",
     "hero": "bota",
-    "goal": "cabana",
+    "goal": "tenda",
     "wall": "pedra",
     "confuse": "passarinho",
     "items": ["trilha", "mochila", "mapa", "garrafa", "tenis", "cabana", "planta", "passarinho"],
     "bag": "malaAzul",
-    "emotion": "ninaFeliz",
     "event": "a caminhada na mata",
     "find": "bota",
     "stories": [
@@ -1492,23 +1508,24 @@
         ],
         "art": ["porta", "amizade", "planta"]
       }
-    ]
+    ],
+    "obstacle": "pedra",
+    "hazard": ""
   },
   {
     "key": "danca",
     "name": "Dança e coreografias",
     "group": "Movimento e aventura",
-    "scene": "colina",
+    "scene": "teatro",
     "who": "Bia",
     "pronoun": "ela",
-    "host": "guia0",
+    "host": "bia",
     "hero": "tenis",
     "goal": "palco",
     "wall": "caixa",
     "confuse": "fone",
     "items": ["danca", "musica", "palco", "tenis", "moda", "fone", "foto", "relogio"],
     "bag": "malaAzul",
-    "emotion": "guia0",
     "event": "o ensaio de dança",
     "find": "tenis",
     "stories": [
@@ -1575,23 +1592,24 @@
         ],
         "art": ["tenis", "poucas", "amizade"]
       }
-    ]
+    ],
+    "obstacle": "caixasom",
+    "hazard": ""
   },
   {
     "key": "escalada",
     "name": "Escalada",
     "group": "Movimento e aventura",
-    "scene": "colina",
+    "scene": "montanha",
     "who": "Tito",
     "pronoun": "ele",
-    "host": "guia5",
+    "host": "tito",
     "hero": "capacete",
     "goal": "estrela",
     "wall": "pedra",
     "confuse": "mochila",
     "items": ["escalada", "pedra", "tenis", "garrafa", "mochila", "mapa", "foto", "relogio"],
     "bag": "malaAzul",
-    "emotion": "guia5",
     "event": "a subida na parede de escalada",
     "find": "capacete",
     "stories": [
@@ -1658,23 +1676,24 @@
         ],
         "art": ["mapa", "amizade", "pedra"]
       }
-    ]
+    ],
+    "obstacle": "pedra",
+    "hazard": ""
   },
   {
     "key": "corrida",
     "name": "Corrida a pé",
     "group": "Movimento e aventura",
-    "scene": "colina",
+    "scene": "pista",
     "who": "Beto",
     "pronoun": "ele",
-    "host": "guia1",
+    "host": "beto",
     "hero": "tenis",
     "goal": "trofeu",
     "wall": "pedra",
     "confuse": "bicicleta",
     "items": ["corrida", "tenis", "relogio", "garrafa", "trofeu", "apito", "moda", "meias"],
     "bag": "malaAzul",
-    "emotion": "guia1",
     "event": "a corrida no parque",
     "find": "tenis",
     "stories": [
@@ -1741,7 +1760,9 @@
         ],
         "art": ["volta", "amizade", "corrida"]
       }
-    ]
+    ],
+    "obstacle": "cone",
+    "hazard": ""
   },
   {
     "key": "musica",
@@ -1750,14 +1771,13 @@
     "scene": "teatro",
     "who": "Luna",
     "pronoun": "ela",
-    "host": "guia4",
+    "host": "luna",
     "hero": "instrumento",
     "goal": "palco",
     "wall": "caixa",
     "confuse": "fone",
     "items": ["musica", "instrumento", "fone", "canto", "palco", "som", "telefone", "foto"],
     "bag": "mochila",
-    "emotion": "guia4",
     "event": "o ensaio da banda",
     "find": "instrumento",
     "stories": [
@@ -1824,7 +1844,9 @@
         ],
         "art": ["canto", "amizade", "instrumento"]
       }
-    ]
+    ],
+    "obstacle": "caixasom",
+    "hazard": ""
   },
   {
     "key": "instrumento",
@@ -1833,14 +1855,13 @@
     "scene": "teatro",
     "who": "Bento",
     "pronoun": "ele",
-    "host": "bentoFeliz",
+    "host": "bento",
     "hero": "instrumento",
-    "goal": "caixa",
+    "goal": "palco",
     "wall": "chuva",
     "confuse": "som",
     "items": ["instrumento", "musica", "fone", "palco", "som", "relogio", "livro", "caixa"],
     "bag": "mochila",
-    "emotion": "bentoFeliz",
     "event": "o solo de violão",
     "find": "instrumento",
     "stories": [
@@ -1905,9 +1926,11 @@
           "O professor confere as cordas.",
           "Um amigo sorri na frente."
         ],
-        "art": ["instrumento", "amizade", "guia1"]
+        "art": ["instrumento", "amizade", "retratoBeto"]
       }
-    ]
+    ],
+    "obstacle": "caixasom",
+    "hazard": ""
   },
   {
     "key": "canto",
@@ -1916,14 +1939,13 @@
     "scene": "teatro",
     "who": "Bia",
     "pronoun": "ela",
-    "host": "guia0",
+    "host": "bia",
     "hero": "som",
     "goal": "palco",
     "wall": "chuva",
     "confuse": "fone",
     "items": ["canto", "musica", "palco", "som", "garrafa", "instrumento", "fone", "chamada"],
     "bag": "mochila",
-    "emotion": "guia0",
     "event": "o ensaio de canto",
     "find": "som",
     "stories": [
@@ -1990,7 +2012,9 @@
         ],
         "art": ["musica", "amizade", "canto"]
       }
-    ]
+    ],
+    "obstacle": "caixasom",
+    "hazard": ""
   },
   {
     "key": "palco",
@@ -1999,14 +2023,13 @@
     "scene": "teatro",
     "who": "Léo",
     "pronoun": "ele",
-    "host": "guia2",
+    "host": "leo",
     "hero": "fantasia",
     "goal": "palco",
     "wall": "caixa",
     "confuse": "som",
     "items": ["palco", "fantasia", "convite", "maquiagem", "musica", "canto", "livro", "foto"],
     "bag": "mochila",
-    "emotion": "guia2",
     "event": "a peça de teatro",
     "find": "fantasia",
     "stories": [
@@ -2073,23 +2096,24 @@
         ],
         "art": ["escrita", "amizade", "som"]
       }
-    ]
+    ],
+    "obstacle": "caixasom",
+    "hazard": ""
   },
   {
     "key": "som",
     "name": "Podcasts",
     "group": "Música, palco e som",
-    "scene": "teatro",
+    "scene": "estudio",
     "who": "Nina",
     "pronoun": "ela",
-    "host": "ninaFeliz",
+    "host": "nina",
     "hero": "som",
     "goal": "fone",
     "wall": "chuva",
     "confuse": "telefone",
     "items": ["som", "telefone", "fone", "chamada", "edicao", "musica", "relogio", "noticia"],
     "bag": "mochila",
-    "emotion": "ninaFeliz",
     "event": "a entrevista do podcast",
     "find": "som",
     "stories": [
@@ -2156,23 +2180,24 @@
         ],
         "art": ["escrita", "amizade", "relogio"]
       }
-    ]
+    ],
+    "obstacle": "caixasom",
+    "hazard": ""
   },
   {
     "key": "audiolivro",
     "name": "Histórias em áudio",
     "group": "Música, palco e som",
-    "scene": "teatro",
+    "scene": "quarto",
     "who": "Beto",
     "pronoun": "ele",
-    "host": "guia1",
+    "host": "beto",
     "hero": "livro",
     "goal": "fone",
     "wall": "caixa",
     "confuse": "som",
     "items": ["audiolivro", "livro", "fone", "som", "canto", "conto", "edicao", "escrita"],
     "bag": "mochila",
-    "emotion": "guia1",
     "event": "a gravação do conto",
     "find": "livro",
     "stories": [
@@ -2239,7 +2264,9 @@
         ],
         "art": ["fala", "amizade", "som"]
       }
-    ]
+    ],
+    "obstacle": "blocos",
+    "hazard": ""
   },
   {
     "key": "magica",
@@ -2248,14 +2275,13 @@
     "scene": "teatro",
     "who": "Lia",
     "pronoun": "ela",
-    "host": "guia3",
+    "host": "lia",
     "hero": "cartas",
-    "goal": "caixa",
+    "goal": "cartola",
     "wall": "pedra",
     "confuse": "convite",
     "items": ["magica", "cartas", "palco", "fantasia", "caixa", "convite", "fala", "foto"],
     "bag": "mochila",
-    "emotion": "guia3",
     "event": "o truque das cartas",
     "find": "cartas",
     "stories": [
@@ -2318,7 +2344,9 @@
         ],
         "art": ["convite", "amizade", "magica"]
       }
-    ]
+    ],
+    "obstacle": "caixasom",
+    "hazard": ""
   },
   {
     "key": "arte",
@@ -2327,14 +2355,13 @@
     "scene": "atelier",
     "who": "Tito",
     "pronoun": "ele",
-    "host": "guia5",
+    "host": "tito",
     "hero": "desenho",
     "goal": "quadrodez",
     "wall": "chuva",
     "confuse": "pintura",
     "items": ["arte", "desenho", "pintura", "folha", "risco", "planta", "foto", "caixa"],
     "bag": "caixa",
-    "emotion": "guia5",
     "event": "o desenho do parque",
     "find": "desenho",
     "stories": [
@@ -2401,7 +2428,9 @@
         ],
         "art": ["busca", "amizade", "desenho"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "agua"
   },
   {
     "key": "pintura",
@@ -2410,14 +2439,13 @@
     "scene": "atelier",
     "who": "Bia",
     "pronoun": "ela",
-    "host": "guia0",
+    "host": "bia",
     "hero": "pintura",
     "goal": "quadrodez",
     "wall": "chuva",
     "confuse": "copo",
     "items": ["pintura", "copo", "agua", "desenho", "arte", "folha", "tinta", "caixa"],
     "bag": "caixa",
-    "emotion": "guia0",
     "event": "o ateliê de pintura",
     "find": "pintura",
     "stories": [
@@ -2484,7 +2512,9 @@
         ],
         "art": ["risco", "amizade", "pintura"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "agua"
   },
   {
     "key": "artesanato",
@@ -2493,14 +2523,13 @@
     "scene": "atelier",
     "who": "Lia",
     "pronoun": "ela",
-    "host": "guia3",
+    "host": "lia",
     "hero": "novelo",
-    "goal": "caixa",
+    "goal": "cestinha",
     "wall": "pedra",
     "confuse": "moda",
     "items": ["artesanato", "novelo", "caixa", "moda", "desenho", "convite", "colecao", "foto"],
     "bag": "caixa",
-    "emotion": "guia3",
     "event": "a oficina de pulseiras",
     "find": "novelo",
     "stories": [
@@ -2563,23 +2592,24 @@
         ],
         "art": ["novelo", "amizade", "artesanato"]
       }
-    ]
+    ],
+    "obstacle": "latas",
+    "hazard": ""
   },
   {
     "key": "dobradura",
     "name": "Dobraduras",
     "group": "Artes e estilo",
-    "scene": "atelier",
+    "scene": "quintal",
     "who": "Léo",
     "pronoun": "ele",
-    "host": "guia2",
-    "hero": "aviao",
-    "goal": "caixa",
+    "host": "leo",
+    "hero": "aviaopapel",
+    "goal": "casa",
     "wall": "vento",
     "confuse": "barco",
     "items": ["dobradura", "dobras", "folha", "barco", "aviao", "desenho", "modelo", "caixa"],
     "bag": "caixa",
-    "emotion": "guia2",
     "event": "a oficina de origami",
     "find": "aviao",
     "stories": [
@@ -2646,23 +2676,24 @@
         ],
         "art": ["mapa", "amizade", "folha"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "vento"
   },
   {
     "key": "foto",
     "name": "Fotografia",
     "group": "Artes e estilo",
-    "scene": "atelier",
+    "scene": "colina",
     "who": "Luna",
     "pronoun": "ela",
-    "host": "guia4",
+    "host": "luna",
     "hero": "foto",
     "goal": "quadrodez",
     "wall": "chuva",
     "confuse": "passarinho",
     "items": ["foto", "telefone", "planta", "edicao", "mapa", "mochila", "passarinho", "quadrodez"],
     "bag": "caixa",
-    "emotion": "guia4",
     "event": "a sessão de fotos",
     "find": "foto",
     "stories": [
@@ -2725,23 +2756,24 @@
         ],
         "art": ["relogio", "poucas", "amizade"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "chuva"
   },
   {
     "key": "moda",
     "name": "Moda",
     "group": "Artes e estilo",
-    "scene": "atelier",
+    "scene": "teatro",
     "who": "Nina",
     "pronoun": "ela",
-    "host": "ninaFeliz",
+    "host": "nina",
     "hero": "moda",
     "goal": "palco",
     "wall": "chuva",
     "confuse": "viagem",
     "items": ["moda", "meias", "tenis", "maquiagem", "palco", "desenho", "foto", "viagem"],
     "bag": "caixa",
-    "emotion": "ninaFeliz",
     "event": "o desfile de roupas",
     "find": "moda",
     "stories": [
@@ -2808,23 +2840,24 @@
         ],
         "art": ["fala", "amizade", "desenho"]
       }
-    ]
+    ],
+    "obstacle": "caixasom",
+    "hazard": ""
   },
   {
     "key": "modelar",
     "name": "Modelagem 3D",
     "group": "Artes e estilo",
-    "scene": "atelier",
+    "scene": "oficina",
     "who": "Bento",
     "pronoun": "ele",
-    "host": "bentoFeliz",
+    "host": "bento",
     "hero": "robo",
     "goal": "modelo",
     "wall": "caixa",
     "confuse": "tecnica",
     "items": ["volta", "modelo", "blocos", "desenho", "tablet", "tecnica", "pecas", "robo"],
     "bag": "caixa",
-    "emotion": "bentoFeliz",
     "event": "a mostra de modelos 3D",
     "find": "robo",
     "stories": [
@@ -2891,23 +2924,24 @@
         ],
         "art": ["bola", "amizade", "humor"]
       }
-    ]
+    ],
+    "obstacle": "pneus",
+    "hazard": ""
   },
   {
     "key": "jogar",
     "name": "Jogos digitais",
     "group": "Jogos e tecnologia",
-    "scene": "oficina",
+    "scene": "quarto",
     "who": "Tito",
     "pronoun": "ele",
-    "host": "guia5",
+    "host": "tito",
     "hero": "jogar",
     "goal": "trofeu",
     "wall": "pedra",
     "confuse": "robo",
     "items": ["jogar", "tablet", "fone", "trofeu", "robo", "logica", "mapa", "telefone"],
     "bag": "malaAzul",
-    "emotion": "guia5",
     "event": "a partida em dupla",
     "find": "jogar",
     "stories": [
@@ -2974,23 +3008,24 @@
         ],
         "art": ["busca", "amizade", "robo"]
       }
-    ]
+    ],
+    "obstacle": "blocos",
+    "hazard": ""
   },
   {
     "key": "blocos",
     "name": "Mundos e construções virtuais",
     "group": "Jogos e tecnologia",
-    "scene": "oficina",
+    "scene": "colina",
     "who": "Beto",
     "pronoun": "ele",
-    "host": "guia1",
+    "host": "beto",
     "hero": "caminhao",
     "goal": "casa",
     "wall": "pedra",
     "confuse": "trem",
     "items": ["blocos", "pecas", "casa", "caminhao", "modelo", "carro", "robo", "trem"],
     "bag": "malaAzul",
-    "emotion": "guia1",
     "event": "a construção da cidade",
     "find": "caminhao",
     "stories": [
@@ -3053,7 +3088,9 @@
         ],
         "art": ["risco", "amizade", "caminhao"]
       }
-    ]
+    ],
+    "obstacle": "pedra",
+    "hazard": ""
   },
   {
     "key": "robo",
@@ -3062,14 +3099,13 @@
     "scene": "oficina",
     "who": "Bia",
     "pronoun": "ela",
-    "host": "guia0",
+    "host": "bia",
     "hero": "robo",
     "goal": "estrela",
     "wall": "pedra",
     "confuse": "tecnica",
     "items": ["robo", "tecnica", "pecas", "blocos", "programar", "modelo", "tablet", "mapa"],
     "bag": "malaAzul",
-    "emotion": "guia0",
     "event": "o teste do robô",
     "find": "robo",
     "stories": [
@@ -3132,7 +3168,9 @@
         ],
         "art": ["mapa", "amizade", "robo"]
       }
-    ]
+    ],
+    "obstacle": "pneus",
+    "hazard": ""
   },
   {
     "key": "programar",
@@ -3141,14 +3179,13 @@
     "scene": "oficina",
     "who": "Luna",
     "pronoun": "ela",
-    "host": "guia4",
+    "host": "luna",
     "hero": "robo",
     "goal": "trofeu",
     "wall": "pedra",
     "confuse": "jogar",
     "items": ["programar", "tablet", "robo", "blocos", "logica", "jogar", "modelo", "tecnica"],
     "bag": "malaAzul",
-    "emotion": "guia4",
     "event": "a oficina de programação",
     "find": "robo",
     "stories": [
@@ -3215,23 +3252,24 @@
         ],
         "art": ["tablet", "amizade", "fala"]
       }
-    ]
+    ],
+    "obstacle": "pneus",
+    "hazard": ""
   },
   {
     "key": "cartas",
     "name": "Jogos de cartas",
     "group": "Jogos e tecnologia",
-    "scene": "oficina",
+    "scene": "quarto",
     "who": "Tito",
     "pronoun": "ele",
-    "host": "guia5",
+    "host": "tito",
     "hero": "cartas",
-    "goal": "caixa",
+    "goal": "mesa",
     "wall": "agua",
     "confuse": "tabuleiro",
     "items": ["cartas", "tabuleiro", "logica", "trofeu", "caixa", "volta", "relogio", "colecao"],
     "bag": "malaAzul",
-    "emotion": "guia5",
     "event": "a rodada de cartas",
     "find": "cartas",
     "stories": [
@@ -3298,23 +3336,24 @@
         ],
         "art": ["livro", "amizade", "fala"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "agua"
   },
   {
     "key": "tabuleiro",
     "name": "Jogos de tabuleiro",
     "group": "Jogos e tecnologia",
-    "scene": "oficina",
+    "scene": "quarto",
     "who": "Lia",
     "pronoun": "ela",
-    "host": "guia3",
+    "host": "lia",
     "hero": "peao",
     "goal": "trofeu",
     "wall": "pedra",
     "confuse": "cartas",
     "items": ["tabuleiro", "cartas", "pecas", "caixa", "logica", "relogio", "trofeu", "mapa"],
     "bag": "malaAzul",
-    "emotion": "guia3",
     "event": "a partida de tabuleiro",
     "find": "peao",
     "stories": [
@@ -3381,23 +3420,24 @@
         ],
         "art": ["peao", "amizade", "trofeu"]
       }
-    ]
+    ],
+    "obstacle": "blocos",
+    "hazard": ""
   },
   {
     "key": "logica",
     "name": "Enigmas e desafios",
     "group": "Jogos e tecnologia",
-    "scene": "oficina",
+    "scene": "castelo",
     "who": "Nina",
     "pronoun": "ela",
-    "host": "ninaFeliz",
+    "host": "nina",
     "hero": "chave",
     "goal": "porta",
     "wall": "pedra",
     "confuse": "mapa",
     "items": ["logica", "chave", "mapa", "busca", "tesouro", "porta", "puzzle", "livro"],
     "bag": "malaAzul",
-    "emotion": "ninaFeliz",
     "event": "a caça às pistas",
     "find": "chave",
     "stories": [
@@ -3460,7 +3500,9 @@
         ],
         "art": ["livro", "amizade", "fala"]
       }
-    ]
+    ],
+    "obstacle": "barril",
+    "hazard": ""
   },
   {
     "key": "quadrinhos",
@@ -3469,14 +3511,13 @@
     "scene": "cinema",
     "who": "Nina",
     "pronoun": "ela",
-    "host": "ninaFeliz",
+    "host": "nina",
     "hero": "desenho",
     "goal": "filme",
     "wall": "caixa",
     "confuse": "som",
     "items": ["quadrinhos", "desenho", "arte", "tablet", "edicao", "som", "filme", "fone"],
     "bag": "mochila",
-    "emotion": "ninaFeliz",
     "event": "a sessão de desenhos",
     "find": "desenho",
     "stories": [
@@ -3543,7 +3584,9 @@
         ],
         "art": ["corrida", "amizade", "canto"]
       }
-    ]
+    ],
+    "obstacle": "poltrona",
+    "hazard": ""
   },
   {
     "key": "filme",
@@ -3552,14 +3595,13 @@
     "scene": "cinema",
     "who": "Bento",
     "pronoun": "ele",
-    "host": "bentoFeliz",
+    "host": "bento",
     "hero": "convite",
     "goal": "palco",
     "wall": "caixa",
     "confuse": "som",
     "items": ["filme", "convite", "copo", "som", "foto", "telefone", "relogio", "musica"],
     "bag": "mochila",
-    "emotion": "bentoFeliz",
     "event": "a sessão de cinema",
     "find": "convite",
     "stories": [
@@ -3626,23 +3668,24 @@
         ],
         "art": ["fala", "poucas", "amizade"]
       }
-    ]
+    ],
+    "obstacle": "poltrona",
+    "hazard": ""
   },
   {
     "key": "serie",
     "name": "Séries",
     "group": "Na tela",
-    "scene": "cinema",
+    "scene": "quarto",
     "who": "Léo",
     "pronoun": "ele",
-    "host": "guia2",
+    "host": "leo",
     "hero": "fone",
     "goal": "tablet",
     "wall": "chuva",
     "confuse": "relogio",
     "items": ["serie", "filme", "tablet", "fone", "relogio", "convite", "som", "telefone"],
     "bag": "mochila",
-    "emotion": "guia2",
     "event": "a estreia da série",
     "find": "fone",
     "stories": [
@@ -3709,7 +3752,9 @@
         ],
         "art": ["livro", "amizade", "foto"]
       }
-    ]
+    ],
+    "obstacle": "blocos",
+    "hazard": ""
   },
   {
     "key": "anime",
@@ -3718,14 +3763,13 @@
     "scene": "cinema",
     "who": "Bia",
     "pronoun": "ela",
-    "host": "guia0",
+    "host": "bia",
     "hero": "desenho",
     "goal": "tablet",
     "wall": "chuva",
     "confuse": "manga",
     "items": ["anime", "manga", "arte", "desenho", "escrita", "musica", "edicao", "tablet"],
     "bag": "mochila",
-    "emotion": "guia0",
     "event": "a oficina de animação",
     "find": "desenho",
     "stories": [
@@ -3792,23 +3836,24 @@
         ],
         "art": ["desenho", "amizade", "anime"]
       }
-    ]
+    ],
+    "obstacle": "poltrona",
+    "hazard": ""
   },
   {
     "key": "humor",
     "name": "Humor e memes",
     "group": "Na tela",
-    "scene": "cinema",
+    "scene": "teatro",
     "who": "Tito",
     "pronoun": "ele",
-    "host": "guia5",
+    "host": "tito",
     "hero": "som",
     "goal": "palco",
     "wall": "chuva",
     "confuse": "foto",
     "items": ["humor", "fala", "palco", "livro", "convite", "foto", "som", "quadrinhos"],
     "bag": "mochila",
-    "emotion": "guia5",
     "event": "a roda de piadas",
     "find": "som",
     "stories": [
@@ -3875,23 +3920,24 @@
         ],
         "art": ["fala", "amizade", "humor"]
       }
-    ]
+    ],
+    "obstacle": "caixasom",
+    "hazard": ""
   },
   {
     "key": "criador",
     "name": "Canais e influenciadores",
     "group": "Na tela",
-    "scene": "cinema",
+    "scene": "estudio",
     "who": "Lia",
     "pronoun": "ela",
-    "host": "guia3",
+    "host": "lia",
     "hero": "foto",
     "goal": "telefone",
     "wall": "caixa",
     "confuse": "fone",
     "items": ["criador", "foto", "telefone", "som", "fone", "edicao", "musica", "escrita"],
     "bag": "mochila",
-    "emotion": "guia3",
     "event": "a gravação do canal",
     "find": "foto",
     "stories": [
@@ -3958,23 +4004,24 @@
         ],
         "art": ["foto", "amizade", "fala"]
       }
-    ]
+    ],
+    "obstacle": "caixasom",
+    "hazard": ""
   },
   {
     "key": "edicao",
     "name": "Edição de vídeos",
     "group": "Na tela",
-    "scene": "cinema",
+    "scene": "estudio",
     "who": "Luna",
     "pronoun": "ela",
-    "host": "guia4",
+    "host": "luna",
     "hero": "foto",
     "goal": "filme",
     "wall": "caixa",
     "confuse": "tablet",
     "items": ["edicao", "filme", "foto", "musica", "fone", "tablet", "som", "criador"],
     "bag": "mochila",
-    "emotion": "guia4",
     "event": "a montagem do vídeo",
     "find": "foto",
     "stories": [
@@ -4041,23 +4088,24 @@
         ],
         "art": ["relogio", "amizade", "filme"]
       }
-    ]
+    ],
+    "obstacle": "caixasom",
+    "hazard": ""
   },
   {
     "key": "conto",
     "name": "Histórias",
     "group": "Livros e imaginação",
-    "scene": "biblioteca",
+    "scene": "castelo",
     "who": "Beto",
     "pronoun": "ele",
-    "host": "guia1",
+    "host": "beto",
     "hero": "boneca",
     "goal": "livro",
     "wall": "chuva",
     "confuse": "fantasia",
     "items": ["conto", "livro", "fantasia", "desenho", "escrita", "convite", "fala", "boneca"],
     "bag": "caixa",
-    "emotion": "guia1",
     "event": "a roda de histórias",
     "find": "boneca",
     "stories": [
@@ -4124,7 +4172,9 @@
         ],
         "art": ["boneca", "amizade", "fala"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "chuva"
   },
   {
     "key": "livro",
@@ -4133,14 +4183,13 @@
     "scene": "biblioteca",
     "who": "Nina",
     "pronoun": "ela",
-    "host": "ninaFeliz",
+    "host": "nina",
     "hero": "livro",
     "goal": "mochila",
     "wall": "agua",
     "confuse": "fone",
     "items": ["livro", "conto", "escrita", "mochila", "hq", "manga", "audiolivro", "busca"],
     "bag": "caixa",
-    "emotion": "ninaFeliz",
     "event": "a visita à biblioteca",
     "find": "livro",
     "stories": [
@@ -4207,7 +4256,9 @@
         ],
         "art": ["escrita", "amizade", "conto"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "agua"
   },
   {
     "key": "escrita",
@@ -4216,14 +4267,13 @@
     "scene": "biblioteca",
     "who": "Bia",
     "pronoun": "ela",
-    "host": "guia0",
+    "host": "bia",
     "hero": "convite",
-    "goal": "caixa",
+    "goal": "correio",
     "wall": "agua",
     "confuse": "livro",
     "items": ["escrita", "livro", "folha", "desenho", "convite", "conto", "fala", "hq"],
     "bag": "caixa",
-    "emotion": "guia0",
     "event": "a oficina de escrita",
     "find": "convite",
     "stories": [
@@ -4290,7 +4340,9 @@
         ],
         "art": ["risco", "amizade", "livro"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "agua"
   },
   {
     "key": "manga",
@@ -4299,14 +4351,13 @@
     "scene": "biblioteca",
     "who": "Léo",
     "pronoun": "ele",
-    "host": "guia2",
+    "host": "leo",
     "hero": "manga",
     "goal": "mochila",
     "wall": "chuva",
     "confuse": "anime",
     "items": ["manga", "anime", "hq", "livro", "escrita", "arte", "desenho", "colecao"],
     "bag": "caixa",
-    "emotion": "guia2",
     "event": "a feira de mangás",
     "find": "manga",
     "stories": [
@@ -4373,7 +4424,9 @@
         ],
         "art": ["mapa", "amizade", "fala"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "agua"
   },
   {
     "key": "hq",
@@ -4382,14 +4435,13 @@
     "scene": "biblioteca",
     "who": "Tito",
     "pronoun": "ele",
-    "host": "guia5",
+    "host": "tito",
     "hero": "hq",
-    "goal": "caixa",
+    "goal": "estante",
     "wall": "chuva",
     "confuse": "livro",
     "items": ["hq", "fala", "desenho", "arte", "escrita", "humor", "livro", "folha"],
     "bag": "caixa",
-    "emotion": "guia5",
     "event": "a criação de uma tirinha",
     "find": "hq",
     "stories": [
@@ -4456,23 +4508,24 @@
         ],
         "art": ["escudo", "amizade", "fala"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "agua"
   },
   {
     "key": "fantasia",
     "name": "Fantasia e superpoderes",
     "group": "Livros e imaginação",
-    "scene": "biblioteca",
+    "scene": "castelo",
     "who": "Lia",
     "pronoun": "ela",
-    "host": "guia3",
+    "host": "lia",
     "hero": "escudo",
     "goal": "casa",
     "wall": "tempestade",
     "confuse": "estrela",
     "items": ["fantasia", "convite", "escudo", "maquiagem", "palco", "magica", "foto", "moda"],
     "bag": "caixa",
-    "emotion": "guia3",
     "event": "a festa à fantasia",
     "find": "escudo",
     "stories": [
@@ -4539,23 +4592,24 @@
         ],
         "art": ["magica", "amizade", "som"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "tempestade"
   },
   {
     "key": "boneca",
     "name": "Bonecos e casinha",
     "group": "Livros e imaginação",
-    "scene": "biblioteca",
+    "scene": "quarto",
     "who": "Luna",
     "pronoun": "ela",
-    "host": "guia4",
+    "host": "luna",
     "hero": "boneca",
     "goal": "casa",
     "wall": "caixa",
     "confuse": "cachorro",
     "items": ["boneca", "casa", "panela", "copo", "almofada", "pote", "moda", "caixa"],
     "bag": "caixa",
-    "emotion": "guia4",
     "event": "a brincadeira de casinha",
     "find": "boneca",
     "stories": [
@@ -4622,7 +4676,9 @@
         ],
         "art": ["som", "amizade", "cara3"]
       }
-    ]
+    ],
+    "obstacle": "blocos",
+    "hazard": ""
   },
   {
     "key": "janelas",
@@ -4631,14 +4687,13 @@
     "scene": "aeroporto",
     "who": "Bento",
     "pronoun": "ele",
-    "host": "bentoFeliz",
+    "host": "bento",
     "hero": "aviao",
     "goal": "hangar",
     "wall": "tempestade",
     "confuse": "passarinho",
     "items": ["fone", "livro", "foto", "chinelos", "garrafa", "moda", "mapa", "relogio"],
     "bag": "malaAzul",
-    "emotion": "bentoBravo",
     "event": "o embarque no avião",
     "find": "aviao",
     "stories": [
@@ -4705,23 +4760,24 @@
         ],
         "art": ["janelas", "amizade", "mapa"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "tempestade"
   },
   {
     "key": "carro",
     "name": "Carros",
     "group": "Transportes",
-    "scene": "aeroporto",
+    "scene": "cidade",
     "who": "Bento",
     "pronoun": "ele",
-    "host": "bentoFeliz",
+    "host": "bento",
     "hero": "carro",
     "goal": "casa",
     "wall": "pedra",
     "confuse": "caminhao",
     "items": ["carro", "chave", "mapa", "viagem", "garrafa", "foto", "relogio", "mochila"],
     "bag": "malaAzul",
-    "emotion": "bentoFeliz",
     "event": "o passeio de carro",
     "find": "carro",
     "stories": [
@@ -4788,23 +4844,24 @@
         ],
         "art": ["carro", "amizade", "volta"]
       }
-    ]
+    ],
+    "obstacle": "cone",
+    "hazard": ""
   },
   {
     "key": "moto",
     "name": "Motos",
     "group": "Transportes",
-    "scene": "aeroporto",
+    "scene": "cidade",
     "who": "Bia",
     "pronoun": "ela",
-    "host": "guia0",
+    "host": "bia",
     "hero": "moto",
     "goal": "trofeu",
     "wall": "pedra",
     "confuse": "carro",
     "items": ["moto", "foto", "tecnica", "tenis", "moda", "mapa", "relogio", "mochila"],
     "bag": "malaAzul",
-    "emotion": "guia0",
     "event": "a exposição de motos",
     "find": "moto",
     "stories": [
@@ -4871,23 +4928,24 @@
         ],
         "art": ["jogar", "amizade", "risco"]
       }
-    ]
+    ],
+    "obstacle": "cone",
+    "hazard": ""
   },
   {
     "key": "caminhao",
     "name": "Caminhões",
     "group": "Transportes",
-    "scene": "aeroporto",
+    "scene": "cidade",
     "who": "Léo",
     "pronoun": "ele",
-    "host": "guia2",
+    "host": "leo",
     "hero": "caminhao",
     "goal": "loja",
     "wall": "pedra",
     "confuse": "carro",
     "items": ["caminhao", "caixa", "mapa", "chave", "casa", "relogio", "loja", "garrafa"],
     "bag": "malaAzul",
-    "emotion": "guia2",
     "event": "a entrega das caixas",
     "find": "caminhao",
     "stories": [
@@ -4954,23 +5012,24 @@
         ],
         "art": ["busca", "amizade", "caminhao"]
       }
-    ]
+    ],
+    "obstacle": "cone",
+    "hazard": ""
   },
   {
     "key": "trem",
     "name": "Trens",
     "group": "Transportes",
-    "scene": "aeroporto",
+    "scene": "estacao",
     "who": "Luna",
     "pronoun": "ela",
-    "host": "guia4",
+    "host": "luna",
     "hero": "trem",
     "goal": "estacao",
     "wall": "pedra",
     "confuse": "onibus",
     "items": ["trem", "viagem", "mapa", "relogio", "mochila", "garrafa", "foto", "livro"],
     "bag": "malaAzul",
-    "emotion": "guia4",
     "event": "a viagem de trem",
     "find": "trem",
     "stories": [
@@ -5037,23 +5096,24 @@
         ],
         "art": ["fala", "amizade", "trem"]
       }
-    ]
+    ],
+    "obstacle": "pedra",
+    "hazard": ""
   },
   {
     "key": "metro",
     "name": "Metrô",
     "group": "Transportes",
-    "scene": "aeroporto",
+    "scene": "estacao",
     "who": "Tito",
     "pronoun": "ele",
-    "host": "guia5",
+    "host": "tito",
     "hero": "metro",
     "goal": "estacao",
     "wall": "caixa",
     "confuse": "onibus",
     "items": ["metro", "trem", "mapa", "relogio", "telefone", "mochila", "livro", "fone"],
     "bag": "malaAzul",
-    "emotion": "guia5",
     "event": "o passeio de metrô",
     "find": "metro",
     "stories": [
@@ -5120,23 +5180,24 @@
         ],
         "art": ["arte", "amizade", "escrita"]
       }
-    ]
+    ],
+    "obstacle": "cone",
+    "hazard": ""
   },
   {
     "key": "onibus",
     "name": "Ônibus",
     "group": "Transportes",
-    "scene": "aeroporto",
+    "scene": "cidade",
     "who": "Nina",
     "pronoun": "ela",
-    "host": "ninaFeliz",
+    "host": "nina",
     "hero": "onibus",
     "goal": "casa",
     "wall": "chuva",
     "confuse": "carro",
     "items": ["onibus", "viagem", "mapa", "mochila", "relogio", "garrafa", "fone", "telefone"],
     "bag": "malaAzul",
-    "emotion": "ninaFeliz",
     "event": "a viagem de ônibus",
     "find": "onibus",
     "stories": [
@@ -5203,7 +5264,9 @@
         ],
         "art": ["casa", "amizade", "mapa"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "chuva"
   },
   {
     "key": "espaco",
@@ -5212,14 +5275,13 @@
     "scene": "espaco",
     "who": "Lia",
     "pronoun": "ela",
-    "host": "guia3",
+    "host": "lia",
     "hero": "foguete",
     "goal": "lua",
     "wall": "pedra",
     "confuse": "satelite",
     "items": ["lua", "satelite", "estrela", "espaco", "foguete", "mapa", "busca", "relogio"],
     "bag": "viagem",
-    "emotion": "foguete",
     "event": "a missão na Lua",
     "find": "foguete",
     "stories": [
@@ -5282,23 +5344,24 @@
         ],
         "art": ["tablet", "amizade", "lua"]
       }
-    ]
+    ],
+    "obstacle": "pedra",
+    "hazard": ""
   },
   {
     "key": "ciencia",
     "name": "Ciência e experiências",
     "group": "Ciência e lugares",
-    "scene": "espaco",
+    "scene": "laboratorio",
     "who": "Beto",
     "pronoun": "ele",
-    "host": "guia1",
+    "host": "beto",
     "hero": "busca",
     "goal": "pedra",
     "wall": "caixa",
     "confuse": "garrafa",
     "items": ["ciencia", "copo", "garrafa", "agua", "pedra", "folhaverde", "busca", "relogio"],
     "bag": "mochila",
-    "emotion": "guia1",
     "event": "o experimento com água",
     "find": "busca",
     "stories": [
@@ -5365,23 +5428,24 @@
         ],
         "art": ["ciencia", "amizade", "fala"]
       }
-    ]
+    ],
+    "obstacle": "barril",
+    "hazard": ""
   },
   {
     "key": "mapa",
     "name": "Mapas",
     "group": "Ciência e lugares",
-    "scene": "espaco",
+    "scene": "montanha",
     "who": "Bia",
     "pronoun": "ela",
-    "host": "guia0",
+    "host": "bia",
     "hero": "bota",
     "goal": "tesouro",
     "wall": "pedra",
     "confuse": "planta",
     "items": ["mapa", "geografia", "busca", "trilha", "tesouro", "chave", "casa", "estrela"],
     "bag": "mochila",
-    "emotion": "guia0",
     "event": "a missão com o mapa",
     "find": "bota",
     "stories": [
@@ -5448,23 +5512,24 @@
         ],
         "art": ["estrela", "amizade", "trilha"]
       }
-    ]
+    ],
+    "obstacle": "pedra",
+    "hazard": ""
   },
   {
     "key": "viagem",
     "name": "Viagens",
     "group": "Ciência e lugares",
-    "scene": "espaco",
+    "scene": "praia",
     "who": "Léo",
     "pronoun": "ele",
-    "host": "guia2",
+    "host": "leo",
     "hero": "viagem",
     "goal": "casa",
     "wall": "caixa",
     "confuse": "mochila",
     "items": ["viagem", "mapa", "foto", "janelas", "onibus", "garrafa", "mochila", "chinelos"],
     "bag": "mochila",
-    "emotion": "guia2",
     "event": "a viagem nas férias",
     "find": "viagem",
     "stories": [
@@ -5531,23 +5596,24 @@
         ],
         "art": ["geografia", "amizade", "mapa"]
       }
-    ]
+    ],
+    "obstacle": "areia",
+    "hazard": ""
   },
   {
     "key": "historia",
     "name": "História e mistérios do passado",
     "group": "Ciência e lugares",
-    "scene": "espaco",
+    "scene": "museu",
     "who": "Luna",
     "pronoun": "ela",
-    "host": "guia4",
+    "host": "luna",
     "hero": "moedas",
     "goal": "tesouro",
     "wall": "pedra",
     "confuse": "busca",
     "items": ["historia", "livro", "busca", "moedas", "foto", "mapa", "chave", "tesouro"],
     "bag": "mochila",
-    "emotion": "guia4",
     "event": "a visita ao museu",
     "find": "moedas",
     "stories": [
@@ -5614,23 +5680,24 @@
         ],
         "art": ["livro", "amizade", "fala"]
       }
-    ]
+    ],
+    "obstacle": "vaso",
+    "hazard": ""
   },
   {
     "key": "tecnica",
     "name": "Máquinas e invenções",
     "group": "Ciência e lugares",
-    "scene": "espaco",
+    "scene": "oficina",
     "who": "Bento",
     "pronoun": "ele",
-    "host": "bentoFeliz",
+    "host": "bento",
     "hero": "tecnica",
     "goal": "robo",
     "wall": "pedra",
     "confuse": "caixa",
     "items": ["tecnica", "robo", "pecas", "modelo", "blocos", "programar", "carro", "desenho"],
     "bag": "mochila",
-    "emotion": "bentoFeliz",
     "event": "a feira de invenções",
     "find": "tecnica",
     "stories": [
@@ -5697,23 +5764,24 @@
         ],
         "art": ["desenho", "amizade", "volta"]
       }
-    ]
+    ],
+    "obstacle": "pneus",
+    "hazard": ""
   },
   {
     "key": "geografia",
     "name": "Geografia",
     "group": "Ciência e lugares",
-    "scene": "espaco",
+    "scene": "sala",
     "who": "Tito",
     "pronoun": "ele",
-    "host": "guia5",
+    "host": "tito",
     "hero": "mapa",
     "goal": "geografia",
     "wall": "chuva",
     "confuse": "nuvem",
     "items": ["geografia", "mapa", "espaco", "lua", "estrela", "mar", "planta", "clima"],
     "bag": "mochila",
-    "emotion": "guia5",
     "event": "a visita ao planetário",
     "find": "mapa",
     "stories": [
@@ -5780,23 +5848,24 @@
         ],
         "art": ["casa", "amizade", "arte"]
       }
-    ]
+    ],
+    "obstacle": "livros",
+    "hazard": ""
   },
   {
     "key": "cozinha",
     "name": "Culinária e receitas",
     "group": "Vida e convivência",
-    "scene": "quarto",
+    "scene": "cozinha",
     "who": "Lia",
     "pronoun": "ela",
-    "host": "guia3",
+    "host": "lia",
     "hero": "ovo",
     "goal": "panela",
     "wall": "caixa",
     "confuse": "garrafa",
     "items": ["cozinha", "panela", "pote", "copo", "garrafa", "ovo", "agua", "livro"],
     "bag": "caixa",
-    "emotion": "guia3",
     "event": "a oficina de receitas",
     "find": "ovo",
     "stories": [
@@ -5863,7 +5932,9 @@
         ],
         "art": ["panela", "amizade", "busca"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "agua"
   },
   {
     "key": "lar",
@@ -5872,14 +5943,13 @@
     "scene": "quarto",
     "who": "Nina",
     "pronoun": "ela",
-    "host": "ninaFeliz",
+    "host": "nina",
     "hero": "almofada",
     "goal": "casa",
     "wall": "caixa",
     "confuse": "planta",
     "items": ["lar", "casa", "caixa", "almofada", "livro", "planta", "chave", "porta"],
     "bag": "caixa",
-    "emotion": "ninaFeliz",
     "event": "a mudança do quarto",
     "find": "almofada",
     "stories": [
@@ -5942,23 +6012,24 @@
         ],
         "art": ["livro", "amizade", "fone"]
       }
-    ]
+    ],
+    "obstacle": "blocos",
+    "hazard": ""
   },
   {
     "key": "amizade",
     "name": "Amigos e convivência",
     "group": "Vida e convivência",
-    "scene": "quarto",
+    "scene": "praca",
     "who": "Bia",
     "pronoun": "ela",
-    "host": "guia0",
+    "host": "bia",
     "hero": "bola",
     "goal": "poucas",
     "wall": "pedra",
     "confuse": "tabuleiro",
     "items": ["amizade", "convite", "fala", "coracao", "bola", "telefone", "foto", "tabuleiro"],
     "bag": "caixa",
-    "emotion": "guia0",
     "event": "o encontro da turma",
     "find": "bola",
     "stories": [
@@ -6025,23 +6096,24 @@
         ],
         "art": ["chamada", "amizade", "estrela"]
       }
-    ]
+    ],
+    "obstacle": "arbusto",
+    "hazard": ""
   },
   {
     "key": "profissao",
     "name": "Profissões e futuro",
     "group": "Vida e convivência",
-    "scene": "quarto",
+    "scene": "cidade",
     "who": "Beto",
     "pronoun": "ele",
-    "host": "guia1",
+    "host": "beto",
     "hero": "mochila",
     "goal": "loja",
     "wall": "chuva",
     "confuse": "livro",
     "items": ["profissao", "loja", "ciencia", "cozinha", "foto", "desenho", "programar", "livro"],
     "bag": "caixa",
-    "emotion": "guia1",
     "event": "a feira de profissões",
     "find": "mochila",
     "stories": [
@@ -6108,23 +6180,24 @@
         ],
         "art": ["fala", "amizade", "busca"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "chuva"
   },
   {
     "key": "idiomas",
     "name": "Idiomas",
     "group": "Vida e convivência",
-    "scene": "quarto",
+    "scene": "sala",
     "who": "Luna",
     "pronoun": "ela",
-    "host": "guia4",
+    "host": "luna",
     "hero": "livro",
     "goal": "geografia",
     "wall": "caixa",
     "confuse": "fone",
     "items": ["idiomas", "geografia", "fala", "livro", "escrita", "fone", "chamada", "mapa"],
     "bag": "caixa",
-    "emotion": "guia4",
     "event": "a roda de idiomas",
     "find": "livro",
     "stories": [
@@ -6191,23 +6264,24 @@
         ],
         "art": ["fala", "poucas", "amizade"]
       }
-    ]
+    ],
+    "obstacle": "blocos",
+    "hazard": ""
   },
   {
     "key": "noticia",
     "name": "Notícias e atualidades",
     "group": "Vida e convivência",
-    "scene": "quarto",
+    "scene": "estudio",
     "who": "Léo",
     "pronoun": "ele",
-    "host": "guia2",
+    "host": "leo",
     "hero": "som",
     "goal": "tablet",
     "wall": "chuva",
     "confuse": "foto",
     "items": ["noticia", "escrita", "som", "telefone", "foto", "chamada", "livro", "tablet"],
     "bag": "caixa",
-    "emotion": "guia2",
     "event": "a reunião do jornal",
     "find": "som",
     "stories": [
@@ -6274,23 +6348,24 @@
         ],
         "art": ["som", "amizade", "vento"]
       }
-    ]
+    ],
+    "obstacle": "caixasom",
+    "hazard": ""
   },
   {
     "key": "maquiagem",
     "name": "Maquiagem",
     "group": "Vida e convivência",
-    "scene": "quarto",
+    "scene": "teatro",
     "who": "Lia",
     "pronoun": "ela",
-    "host": "guia3",
+    "host": "lia",
     "hero": "maquiagem",
     "goal": "palco",
     "wall": "caixa",
     "confuse": "foto",
     "items": ["maquiagem", "moda", "foto", "palco", "caixa", "fantasia", "desenho", "copo"],
     "bag": "caixa",
-    "emotion": "guia3",
     "event": "a oficina de maquiagem",
     "find": "maquiagem",
     "stories": [
@@ -6357,7 +6432,9 @@
         ],
         "art": ["desenho", "amizade", "humor"]
       }
-    ]
+    ],
+    "obstacle": "caixasom",
+    "hazard": ""
   },
   {
     "key": "colecao",
@@ -6366,14 +6443,13 @@
     "scene": "quarto",
     "who": "Bia",
     "pronoun": "ela",
-    "host": "guia0",
+    "host": "bia",
     "hero": "cartas",
     "goal": "livro",
     "wall": "agua",
     "confuse": "bola",
     "items": ["colecao", "caixa", "cartas", "livro", "foto", "bola", "dino", "estrela"],
     "bag": "malaAzul",
-    "emotion": "guia0",
     "event": "a troca de figurinhas",
     "find": "cartas",
     "stories": [
@@ -6440,7 +6516,9 @@
         ],
         "art": ["fala", "amizade", "cartas"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "agua"
   },
   {
     "key": "pecas",
@@ -6449,14 +6527,13 @@
     "scene": "quarto",
     "who": "Tito",
     "pronoun": "ele",
-    "host": "guia5",
+    "host": "tito",
     "hero": "robo",
     "goal": "casainteira",
     "wall": "pedra",
     "confuse": "bola",
     "items": ["pecas", "blocos", "puzzle", "robo", "carro", "casainteira", "modelo", "trem"],
     "bag": "caixa",
-    "emotion": "robo",
     "event": "a construção da torre",
     "find": "robo",
     "stories": [
@@ -6523,7 +6600,9 @@
         ],
         "art": ["modelo", "amizade", "blocos"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "almofada"
   },
   {
     "key": "carrinho",
@@ -6532,14 +6611,13 @@
     "scene": "quarto",
     "who": "Beto",
     "pronoun": "ele",
-    "host": "guia1",
+    "host": "beto",
     "hero": "carrinho",
     "goal": "trofeu",
     "wall": "caixa",
     "confuse": "caminhao",
     "items": ["carrinho", "carro", "caminhao", "blocos", "pecas", "trofeu", "relogio", "caixa"],
     "bag": "malaAzul",
-    "emotion": "guia1",
     "event": "a corrida de carrinhos",
     "find": "carrinho",
     "stories": [
@@ -6602,23 +6680,24 @@
         ],
         "art": ["carrinho", "amizade", "blocos"]
       }
-    ]
+    ],
+    "obstacle": "blocos",
+    "hazard": ""
   },
   {
     "key": "tesouro",
     "name": "Caça ao tesouro",
     "group": "Brincar e montar",
-    "scene": "quarto",
+    "scene": "praia",
     "who": "Nina",
     "pronoun": "ela",
-    "host": "ninaFeliz",
+    "host": "nina",
     "hero": "chave",
     "goal": "tesouro",
     "wall": "pedra",
     "confuse": "barco",
     "items": ["tesouro", "chave", "mapa", "busca", "moedas", "pedra", "trilha", "barco"],
     "bag": "malaAzul",
-    "emotion": "ninaFeliz",
     "event": "a busca pelo baú",
     "find": "chave",
     "stories": [
@@ -6685,7 +6764,9 @@
         ],
         "art": ["escrita", "amizade", "chave"]
       }
-    ]
+    ],
+    "obstacle": "areia",
+    "hazard": ""
   },
   {
     "key": "puzzle",
@@ -6694,14 +6775,13 @@
     "scene": "quarto",
     "who": "Léo",
     "pronoun": "ele",
-    "host": "guia2",
+    "host": "leo",
     "hero": "pecas",
     "goal": "puzzle",
     "wall": "caixa",
     "confuse": "relogio",
     "items": ["puzzle", "pecas", "caixa", "modelo", "logica", "relogio", "desenho", "busca"],
     "bag": "malaAzul",
-    "emotion": "guia2",
     "event": "a montagem do quebra-cabeça",
     "find": "pecas",
     "stories": [
@@ -6768,23 +6848,24 @@
         ],
         "art": ["arte", "amizade", "risco"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "almofada"
   },
   {
     "key": "argila",
     "name": "Escultura e massinha",
     "group": "Brincar e montar",
-    "scene": "quarto",
+    "scene": "atelier",
     "who": "Lia",
     "pronoun": "ela",
-    "host": "guia3",
+    "host": "lia",
     "hero": "argila",
     "goal": "vaso",
     "wall": "pedra",
     "confuse": "caixa",
     "items": ["argila", "vaso", "agua", "modelo", "desenho", "caixa", "planta", "boneca"],
     "bag": "malaAzul",
-    "emotion": "guia3",
     "event": "a oficina de massinha",
     "find": "argila",
     "stories": [
@@ -6851,23 +6932,24 @@
         ],
         "art": ["filme", "amizade", "vaso"]
       }
-    ]
+    ],
+    "obstacle": "latas",
+    "hazard": ""
   },
   {
     "key": "pipa",
     "name": "Pipas",
     "group": "Brincar e montar",
-    "scene": "quarto",
+    "scene": "colina",
     "who": "Bento",
     "pronoun": "ele",
-    "host": "bentoFeliz",
+    "host": "bento",
     "hero": "pipa",
     "goal": "estrela",
     "wall": "nuvem",
     "confuse": "passarinho",
     "items": ["pipa", "vento", "nuvem", "clima", "novelo", "desenho", "folha", "foto"],
     "bag": "malaAzul",
-    "emotion": "bentoFeliz",
     "event": "o festival de pipas",
     "find": "pipa",
     "stories": [
@@ -6934,23 +7016,24 @@
         ],
         "art": ["pecas", "amizade", "trilha"]
       }
-    ]
+    ],
+    "obstacle": "",
+    "hazard": "nuvem"
   },
   {
     "key": "coracao",
     "name": "Outro assunto",
     "group": "Brincar e montar",
-    "scene": "quarto",
+    "scene": "praia",
     "who": "Luna",
     "pronoun": "ela",
-    "host": "guia4",
+    "host": "luna",
     "hero": "barco",
     "goal": "tesouro",
     "wall": "pedra",
     "confuse": "mochila",
     "items": ["mapa", "mochila", "barco", "chave", "tesouro", "busca", "foto", "garrafa"],
     "bag": "malaAzul",
-    "emotion": "guia4",
     "event": "a aventura na ilha",
     "find": "barco",
     "stories": [
@@ -7017,6 +7100,8 @@
         ],
         "art": ["barco", "amizade", "estrela"]
       }
-    ]
+    ],
+    "obstacle": "pedra",
+    "hazard": ""
   }
 ]

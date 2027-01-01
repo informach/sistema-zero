@@ -2,8 +2,11 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 import { chromium, expect } from '@playwright/test'
 import sharp from 'sharp'
+import { generateProjectFiles } from '../../src/generators/project'
 import { FONTE } from '../../src/official-extensions/gameUiFonts/baloo2'
+import { trainingGameExamples } from '../../src/official-extensions/training-game/examples'
 import { trainingGameRuntime } from '../../src/official-extensions/training-game/runtime'
+import { illustrations } from '../../src/official-extensions/training-game/visual/illustrations.mjs'
 
 const dir = 'fotos-treino'
 await mkdir(dir, { recursive: true })
@@ -64,7 +67,7 @@ async function openGame(
   )
   await page.addScriptTag({
     content: `window.speechSynthesis.speak=u=>{document.documentElement.dataset.spoken=u.text};Math.random=()=>${type === 'vf' ? 0.25 : 0.999};window.SZGameUIFont={family:'"Baloo 2",sans-serif'};performance.mark('engine');${trainingGameRuntime}
-SZTreino.runProject(function(){var g=SZTreino;g.jogo({visual:function(){g.cenario('pronta:${farm ? 'fazenda' : scenes[type] || 'feira'}');g.objeto('pronta:${type === 'tocar' ? 'peixe' : 'maca'}');g.personagem('pronta:${narrator || (zappy ? 'zappy' : farm ? 'gata' : people[type] || 'robo')}')},regra:function(){${rule}},rodadas:function(){g.responder('${type}',${full ? 8 : 4});g.rodadas(${zappy ? 1 : type === 'historia' ? 2 : farm || ['caixas', 'caminho'].includes(type) ? 3 : 5})}})})`,
+SZTreino.runProject(function(){var g=SZTreino;g.jogo({visual:function(){g.cenario('pronta:${farm ? 'fazenda' : scenes[type] || 'feira'}');g.objeto('pronta:${scenes[type] === 'dinos' ? 'ovo' : type === 'tocar' ? 'peixe' : 'maca'}');g.personagem('pronta:${narrator || (zappy ? 'zappy' : farm ? 'gata' : people[type] || 'robo')}')},regra:function(){${rule}},rodadas:function(){g.responder('${type}',${full ? 8 : 4});g.rodadas(${zappy ? 1 : type === 'historia' ? 2 : farm || ['caixas', 'caminho'].includes(type) ? 3 : 5})}})})`,
   })
   times[type] = await page.evaluate(async () => {
     await document.fonts.ready
@@ -82,6 +85,7 @@ try {
     await openGame(type)
     await photo(type)
   }
+  const measured = { ...times }
   const pieces: Record<string, (number | string)[]> = {
     grupos: [3, 4],
     quadroDez: [7, 10],
@@ -870,17 +874,64 @@ try {
   }
   if (Object.keys(measurements).length !== 90) errors.push('Faltou medir um dos 90 estados')
   if (Object.keys(inkChecks).length !== 5) errors.push('Comparação do bico incompleta')
+  await session.send('Emulation.setCPUThrottlingRate', { rate: 1 })
+  await page.setViewportSize({ width: 1013, height: 720 })
+  const originalScene = scenes.tocar
+  scenes.tocar = 'dinos'
+  await openGame(
+    'tocar',
+    'g.perguntar("São 2 ninhos com 3 ovos em cada um. Quantos ovos tem?");g.certa(6);g.mostrar("grupos",2,3)',
+    false,
+    false,
+    false,
+    'dino',
+  )
+  await photo('JtOvos')
+  if (originalScene) scenes.tocar = originalScene
+  else delete scenes.tocar
+  const allScenes = Object.keys(illustrations.LUGAR)
+  expect(allScenes).toHaveLength(30)
+  for (const type of Object.keys(rules)) {
+    const saved = scenes[type]
+    for (const scene of allScenes) {
+      scenes[type] = scene
+      await openGame(type)
+      await photo('cenario-' + scene + '-' + type)
+    }
+    if (saved) scenes[type] = saved
+    else delete scenes[type]
+  }
   const metrics = {
     inkChecks,
     measurements,
     bytes: Buffer.byteLength(trainingGameRuntime),
     gzip: gzipSync(trainingGameRuntime).length,
-    ms4x: times,
+    ms4x: measured,
     touch,
     errors,
   }
   console.log(metrics)
   await writeFile(dir + '/medidas.json', JSON.stringify(metrics, null, 2))
+  await page.setViewportSize({ width: 1013, height: 720 })
+  for (const [index, example] of trainingGameExamples.entries()) {
+    await page.goto('about:blank')
+    await page.setContent(
+      '<!doctype html><style>@font-face{font-family:"Baloo 2";font-weight:400 800;src:url(data:font/woff2;base64,' +
+        FONTE.base64 +
+        ')}</style><body></body>',
+    )
+    await page.addScriptTag({
+      content: 'Math.random=()=>.41;window.SZGameUIFont={family:"Baloo 2"};' + trainingGameRuntime,
+    })
+    await page.addScriptTag({
+      content: generateProjectFiles({ ir: example.ir, projectName: example.name })['script.js'],
+    })
+    await expect(page.locator('.szt')).toBeVisible()
+    await page.evaluate(async () => {
+      await document.fonts.ready
+    })
+    await photo('exemplo-' + index)
+  }
   expect(errors).toEqual([])
 } finally {
   await browser.close()

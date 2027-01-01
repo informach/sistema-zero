@@ -173,6 +173,81 @@ await runFamiliaComponentBrowser(
               await page.screenshot({ path: join(artifacts, key + width + '.png') })
             }
           }
+      for (const [topic, id, print] of [
+        ['oceano', 'caminho', 'Mar'],
+        ['trem', 'ordem', 'Trem'],
+        ['cozinha', 'lista', 'Cozinha'],
+        ['skate', 'historia', 'Skate'],
+      ]) {
+        for (const [width, height] of [
+          [1013, 720],
+          [390, 740],
+        ]) {
+          await page.setViewportSize({ width, height })
+          await page.goto(origin + '/?board=' + id + '&age=8&topic=' + topic)
+          const root = page.frameLocator('iframe').locator('.home')
+          await root.waitFor()
+          if (id === 'caminho')
+            for (const dir of ['baixo', 'baixo', 'direita'])
+              await root.getByRole('button', { name: dir, exact: true }).click()
+          if (id === 'ordem')
+            for (const title of JSON.parse(
+              readFileSync(
+                new URL('../src/components/familia/course-tools/themes.json', import.meta.url),
+                'utf8',
+              ),
+            )
+              .find((t) => t.key === topic)
+              .steps.slice(0, 2))
+              await root.locator('.steps button').filter({ hasText: title }).first().click()
+          await root.evaluate(async (el) => {
+            await document.fonts.ready
+            await Promise.all([...el.querySelectorAll('img')].map((img) => img.decode()))
+          })
+          await page.screenshot({
+            path: join(artifacts, 'Jt' + print + (width === 390 ? 'C' : '') + '.png'),
+          })
+        }
+      }
+      const themes = JSON.parse(
+        readFileSync(
+          new URL('../src/components/familia/course-tools/themes.json', import.meta.url),
+          'utf8',
+        ),
+      )
+      assert.equal(themes.length, 85)
+      await page.setViewportSize({ width: 390, height: 740 })
+      for (const theme of themes)
+        for (const id of ['lista', 'caminho']) {
+          await page.goto(origin + '/?board=' + id + '&age=8&topic=' + theme.key)
+          const root = page.frameLocator('iframe').locator('.home')
+          await root.waitFor()
+          const problems = await root.evaluate(async (el) => {
+            await document.fonts.ready
+            await Promise.all([...el.querySelectorAll('img')].map((img) => img.decode()))
+            return [
+              ...el.querySelectorAll(
+                '.family-host,.jt-back,.question,.item-label,.path-stone,button',
+              ),
+            ]
+              .filter((node) => {
+                const r = node.getBoundingClientRect()
+                return (
+                  !r.width ||
+                  !r.height ||
+                  r.left < -1 ||
+                  r.right > innerWidth + 1 ||
+                  r.bottom > innerHeight + 1 ||
+                  r.top < -1
+                )
+              })
+              .map((n) => n.className)
+          })
+          if (problems.length) cuts.push([id, theme.key, ...problems])
+          await page.screenshot({
+            path: join(artifacts, 'assunto-' + theme.key + '-' + id + '.png'),
+          })
+        }
       assert.deepEqual(cuts, [], 'Há tabuleiros cortados ou alvos pequenos')
     }
     for (const width of [1440, 1024, 390, 320]) {

@@ -9,7 +9,7 @@ test('Todos os interesses com arte, regra, histórias e escolhas que cabem na te
   expect(themes.map(topicOf).sort((a, b) => a - b)).toEqual(
     topicIds.flatMap((id, i) => (id ? [i] : [])),
   )
-  expect(new Set(themes.map((t) => t.scene)).size).toBe(12)
+  expect(new Set(themes.map((t) => t.scene)).size).toBe(28)
   expect(ages.map((age) => levelFor(age, 1))).toEqual([2, 3, 4, 6, 7])
   for (const [id, d] of Object.entries(lexicon)) {
     expect(id in images).toBe(true)
@@ -31,11 +31,16 @@ test('Todos os interesses com arte, regra, histórias e escolhas que cabem na te
     for (const variant of variants) expect(variant).toMatch(/,<svg [\s\S]+<\/svg>$/)
     expect(new Set(variants).size).toBe(4)
     for (const svg of variants) if (svg.includes('<pattern')) expect(svg).toContain('url(#print)')
+    expect(['nina', 'bento', 'tito', 'bia', 'lia', 'luna', 'leo', 'beto']).toContain(t.host)
+    expect(Boolean(t.obstacle)).not.toBe(Boolean(t.hazard))
+    if (t.hazard) expect(t.hazard in images).toBe(true)
+    expect(new Set([t.hero, t.goal, t.hazard || t.obstacle]).size).toBe(3)
+    expect(drawing(t.goal)).not.toBe(drawing(t.bag))
     expect(t.scene in backgrounds).toBe(true)
     expect(new Set(t.items).size).toBe(8)
     expect(new Set([t.hero, t.goal, t.wall]).size).toBe(3)
     expect(t.hero).not.toBe(t.confuse)
-    for (const id of [...t.items, t.hero, t.wall, t.goal, t.bag, t.confuse, t.host, t.emotion])
+    for (const id of [...t.items, t.hero, t.wall, t.goal, t.bag, t.confuse])
       expect(id in images).toBe(true)
     for (const g of games) expect(titleFor(g, t).length).toBeGreaterThan(3)
     for (const age of ages) {

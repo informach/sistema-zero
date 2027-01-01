@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { games } from '@sistemazero/core/course-tools'
 import drawings from '../src/components/familia/course-tools/drawings.json'
 import {
@@ -27,13 +27,25 @@ const section = themes
       '</small><h2>' +
       t.name +
       '</h2><div class="scene">' +
-      (scenes as Record<string, string>)[t.scene] +
+      readFileSync(
+        new URL('../public' + (scenes as Record<string, string>)[t.scene], import.meta.url),
+        'utf8',
+      ) +
       '</div><h3>' +
       t.who +
       ' · ' +
       t.pronoun +
       '</h3><div>' +
-      [t.host, t.hero, t.goal, t.wall, t.confuse, t.bag].map(art).join('') +
+      [
+        'retrato' + t.host[0]!.toUpperCase() + t.host.slice(1),
+        t.hero,
+        t.goal,
+        t.hazard || t.wall,
+        t.confuse,
+        t.bag,
+      ]
+        .map(art)
+        .join('') +
       '</div><p>Quem conta · personagem · destino · obstáculo · distração · bagagem</p><div>' +
       t.items.map(art).join('') +
       '</div><details><summary>Partidas e pistas</summary>' +

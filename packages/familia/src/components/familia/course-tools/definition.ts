@@ -8,7 +8,7 @@ export { questions }
 
 const data = (svg: string) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
 export const image = (id: string) => data((drawings as Record<string, string>)[id]!)
-export const backdrop = (id: string) => data((scenes as Record<string, string>)[id]!)
+export const backdrop = (id: string) => (scenes as Record<string, string>)[id]!
 // O padrão pertence à silhueta do objeto, preservando contorno e traços internos.
 export function searchArt(id: string, index: number) {
   if (id === 'ovo' && index < 3) return image(['ovo', 'ovolistra', 'ovoliso'][index]!)
@@ -32,19 +32,6 @@ export function searchArt(id: string, index: number) {
       .replace(/fill="(?!#142d53|#183458|#ade6da)(?:#[0-9a-f]+|white)"/gi, 'fill="url(#print)"')
       .replace(/<svg[^>]*>/, (root) => root + pattern),
   )
-}
-
-function expression(host: string, i: number) {
-  if (host.startsWith('bento') && i !== 2) return image('bentoBravo')
-  if (host.startsWith('nina') && i !== 2) return image('ninaBrava')
-  if (!host.startsWith('guia')) return image(['cara4', 'cara3', 'cara2'][i]!)
-  const face = (drawings as Record<string, string>)[host]!
-  const paths = [
-    'M45 58Q54 51 63 58M35 34l11 4m16 0 11-4',
-    'M46 59Q54 50 62 59M36 38l9-5m18 0 9 5',
-    'M49 57a5 6 0 1 0 10 0a5 6 0 1 0-10 0M35 36q5-7 11-3m16 0q6-4 11 3',
-  ]
-  return data(face.replace('M45 55Q54 63 63 55', paths[i]!))
 }
 
 export function definition(
@@ -71,10 +58,10 @@ export function definition(
         : count
   const ids = new Set([
     t.hero,
-    t.host,
+    ...(t.hazard ? [t.hazard] : []),
     t.wall,
     t.goal,
-    t.emotion,
+
     t.bag,
     t.find,
     t.confuse,
@@ -93,8 +80,6 @@ export function definition(
   const names: Record<string, string> = {},
     clues: Record<string, string[]> = {}
   if (game.game === 'todos') for (let i = 0; i < 4; i++) images['find' + i] = searchArt(t.find, i)
-  if (game.game === 'historia')
-    for (let i = 0; i < 3; i++) images['emotion' + i] = expression(t.host, i)
   for (const id of ids) {
     images[id] = image(id)
     names[id] = lexicon[id]!.name
@@ -106,7 +91,7 @@ export function definition(
   }
   return {
     ...game,
-    kit: { ...kit, scene: backdrop(t.scene), names, images, clues },
+    kit: { ...kit, names, images, clues },
     mode,
     preview: mode === 'preview',
     level,
