@@ -1106,7 +1106,7 @@ const bandas = [
               // A troca deliberada de cenário exige revisar as diferenças antes de mudar o hash.
               assert.equal(
                 createHash('sha256').update(JSON.stringify(dados.referencia)).digest('hex'),
-                '28db42ca9c6c6417b53197d6e9a9b3ca602f0fb54b584e7f2261ae6a5e35df84',
+                '7dadcf43c32af6fda96da7542bdf107bb13f55228396891a9d858df4476a71ce',
                 'Montagem alterada. Conferir o manifesto por modelo e forma.',
               )
               const nomes = dados.referencia.itens.map((i) => i[0])

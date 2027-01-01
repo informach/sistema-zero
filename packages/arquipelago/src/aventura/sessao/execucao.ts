@@ -9,6 +9,7 @@ import { perfisGraficos as perfis } from '../apresentacao/resolucao'
 import { retrato } from '../apresentacao/retrato'
 import type { vestirReserva } from '../avatar'
 import celebrando from '../celebrating.webp'
+import { implantarCenarios, ramaisDosCenarios } from '../cenarios/montagem'
 import type { Construcao } from '../construcao/casa'
 import { criarEditor } from '../construcao/editor'
 import { validacaoDoLote } from '../construcao/validar'
@@ -506,7 +507,7 @@ export function prepararExecucao(
     trilha,
     visao,
     band,
-    boxGeo,
+    files,
     bridge,
     brilho,
     bz,
@@ -822,7 +823,10 @@ export function prepararExecucao(
       for (const etapa of montarTerreno(
         i,
         {
-          ramais: i === 0 ? [...(patio?.ramais ?? []), ramalDoRecanto, recuo] : undefined,
+          ramais:
+            i === 0
+              ? [...(patio?.ramais ?? []), ramalDoRecanto, recuo, ...ramaisDosCenarios]
+              : undefined,
           offset,
           put,
           flats,
@@ -844,10 +848,22 @@ export function prepararExecucao(
         },
         trilha,
       )) {
-        if (i === 0 && etapa === 'volumes') {
-          patio?.reservar({ batch, shadows, put }, colisao, navegante)
-          liberarDecoracao({ batch, shadows }, colisao, navegante, reservaDoRecanto)
-          comporRecanto(put)
+        if (etapa === 'volumes') {
+          implantarCenarios(
+            i,
+            offset(i),
+            scene,
+            land,
+            solid,
+            { batch, shadows, put },
+            colisao,
+            navegante,
+          )
+          if (i === 0) {
+            patio?.reservar({ batch, shadows, put }, colisao, navegante)
+            liberarDecoracao({ batch, shadows }, colisao, navegante, reservaDoRecanto)
+            comporRecanto(put)
+          }
         }
         yield etapa
       }

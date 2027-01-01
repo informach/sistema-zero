@@ -77,15 +77,15 @@ export function objetosDaIlha(
     return o
   }
   const mtx = new T.Object3D()
-  function put(id: string, x: number, z: number, h: number, a = 0, block = 0, off = 0, idist = 0) {
+  const put: C.Adicionar = (id, x, z, h, a = 0, block = 0, off = 0, idist = 0, implantacao) => {
     const f = files[id]!,
       k = h / f.d[1]!,
       y = land(x, z) + off,
-      w = f.d[0]! * k,
-      d = f.d[2]! * k
+      w = implantacao?.largura ?? f.d[0]! * k,
+      d = implantacao?.profundidade ?? f.d[2]! * k
     mtx.position.set(x, y, z)
-    mtx.scale.setScalar(k)
-    mtx.rotation.set(0, a, 0)
+    mtx.scale.set(w / f.d[0]!, k, d / f.d[2]!)
+    mtx.rotation.set(implantacao?.inclinacao ?? 0, a, 0, implantacao?.ordem ?? 'YXZ')
     mtx.updateMatrix()
     const item: C.Instancia = {
       id,
@@ -95,31 +95,36 @@ export function objetosDaIlha(
       h,
       w,
       d,
-      copa: ['tree', 'oak', 'pine', 'pine2', 'palm', 'sakura', 'orchard', 'bush'].includes(id),
+      copa:
+        implantacao?.copa ??
+        ['tree', 'oak', 'pine', 'pine2', 'palm', 'sakura', 'orchard', 'bush'].includes(id),
       m: mtx.matrix.clone(),
       dist: idist || clamp(max(h, w) * 8, 12, 136),
       visible: true,
     }
-    const lz = z - lotZ(island(z))
+    const i = island(z)
+    const lz = z - lotZ(i)
     if (abs(x - lotX) < 16 && lz > -16 && lz < 12) return item
     if (
-      [
-        'tree',
-        'oak',
-        'orchard',
-        'sakura',
-        'pine',
-        'pine2',
-        'palm',
-        'bush',
-        'rock',
-        'pink',
-        'red',
-        'flowers',
-        'post',
-        'fence',
-        'stone',
-      ].includes(id) &&
+      !implantacao?.cercaDoLote &&
+      (!i ||
+        [
+          'tree',
+          'oak',
+          'orchard',
+          'sakura',
+          'pine',
+          'pine2',
+          'palm',
+          'bush',
+          'rock',
+          'pink',
+          'red',
+          'flowers',
+          'post',
+          'fence',
+          'stone',
+        ].includes(id)) &&
       invadeLote(x - lotX, lz, w, d, a, 0.16)
     )
       return item

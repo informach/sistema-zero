@@ -1,15 +1,16 @@
 import R from '@dimforge/rapier3d-compat'
 import * as T from 'three'
 import { criarCanoa } from '../canoa'
+import { farolDaFaisca, montarTabuleiroDaPonte } from '../cenarios/montagem'
 import { montarSinais } from '../cenariosSinais'
-import { consolidate } from '../construcao/casa'
 import { camada, grupo as grupos } from '../contato'
 import type * as C from '../contratos'
 import { gems } from '../ilhas/geografia'
 import type { objetosDaIlha } from '../ilhas/objetos'
 import { type abrirLivro, ponteAberta } from '../jornada'
-import * as A from '../motor'
+import type * as A from '../motor'
 import { montarRecantos } from '../recantos'
+import type { montarGeometrias } from '../recursos/acervo'
 import { pincel2D, texturaDeCor } from '../recursos/canvas'
 import { pomar } from '../regras/entorno'
 import type { abrirSinais } from '../sinais'
@@ -34,7 +35,7 @@ interface Dependencias {
   trilha: TrilhaDaMissao
   visao: VistaDasIlhas
   band: 0 | 2 | 1
-  boxGeo: ReturnType<typeof objetosDaIlha>['boxGeo']
+  files: Record<string, ReturnType<typeof montarGeometrias>>
   bridge: ReturnType<typeof A.conexaoDaIlha>
   brilho: (a: number, b: number) => number
   bz: number
@@ -62,7 +63,7 @@ export function prepararTrilha({
   trilha,
   visao,
   band,
-  boxGeo,
+  files,
   bridge,
   brilho,
   bz,
@@ -126,37 +127,17 @@ export function prepararTrilha({
     scene.add(visao.stars)
 
     yield 'agua'
-    for (const p of A.modulosDaPonte(bridge)) {
-      const o = new T.Group()
-      o.position.set(p.x, p.y, p.z)
-      o.rotation.x = -p.inclinacao
-      scene.add(o)
+    for (const o of montarTabuleiroDaPonte(scene, files, common)) {
       trilha.spans.push(o)
-      for (let j = 0; j < 9; j++)
-        cube(
-          o,
-          0,
-          -0.12,
-          ((j - 4) * p.comprimento) / 9,
-          5,
-          0.4,
-          p.comprimento / 9 - 0.012,
-          j % 2 ? '#d98947' : '#eba764',
-        )
-      for (const k of [-2.4, 2.4]) {
-        cube(o, k, 0.64, 0, 0.24, 1.68, 0.24, '#743a1c')
-        cube(o, k, 1.37, 0, 0.35, 0.15, 0.35, '#ffe8a2')
-        for (const y of [0.5, 1.1]) cube(o, k, y, 0, 0.1, 0.13, p.comprimento + 0.03, '#ffe3a1')
-      }
-      consolidate(o, boxGeo, mesh, common)
       yield 'ponte'
     }
+    const farol = farolDaFaisca
     trilha.beam = mesh(
-      new T.SphereGeometry(1.56, 16, 12),
+      new T.SphereGeometry(farol.raio, 16, 12),
       new T.MeshBasicMaterial({ color: 0xfff487 }),
-      10,
-      land(10, -23) + 19.7,
-      -23,
+      farol.x,
+      land(farol.x, farol.z) + farol.altura,
+      farol.z,
     )
     for (const [x, z] of gems) {
       const y = land(x, z)
