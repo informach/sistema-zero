@@ -27,7 +27,7 @@ import {
   Vector3,
 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { faseErguendoDaAgua, janelaDaPoseNaAgua } from '../personagem/transicao-na-agua'
+import { faseErguendoDaAgua, janelaDaPoseNaAgua } from '../sistemas/transicao-na-agua'
 import clipes from './apresentacao/clipes.json'
 import { maosDaCanoa } from './apresentacao/remada'
 import { medirSola } from './apresentacao/sola'
