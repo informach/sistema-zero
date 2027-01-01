@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from 'bun:test'
 import { AGE_BANDS } from '@sistemazero/core/age-bands/vocabulary'
-import { cabeNoTeclado } from '@sistemazero/ui/kids/computador'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cabeNoTecladoDaFaixa } from '@sistemazero/ui/kids/computador'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { Keyboard } from 'lucide-react'
 import {
   concluir,
@@ -28,7 +28,7 @@ test('cada faixa tem doze grupos de cinco lições e todos os alvos servem ao te
     for (let i = 0; i < totalDeVisitas; i++) {
       const { aquecer, praticar, texto } = licao(faixa, i)
       for (const frase of [aquecer, praticar, texto]) {
-        expect(cabeNoTeclado(frase), `${faixa}: ${frase}`).toBe(true)
+        expect(cabeNoTecladoDaFaixa(faixa, frase), `${faixa}: ${frase}`).toBe(true)
         if (faixa === 'faisca') expect(frase).toMatch(/^(?:[aeiou]+|[123]+)$/)
       }
     }
@@ -93,4 +93,32 @@ test('pausa no fim do aquecimento, retoma na próxima rodada e guarda a lição 
   render(<DigitacaoPessoal {...props} perfil="teste-b" chave="qa:b" />)
   expect(await screen.findByRole('button', { name: 'Começar treino' })).toBeTruthy()
   expect(localStorage.getItem('qa:b:digitacao:2')).toBe(null)
+})
+
+test('Faísca pode digitar 1, 2 e 3 no teclado da rodada numérica sem trocar para um campo', async () => {
+  const janela = {
+    programa: { id: 'Digitação', nome: 'Digitação', cor: 'azul', icone: Keyboard },
+  } as const
+  render(
+    <DigitacaoPessoal
+      janela={janela}
+      faixa="faisca"
+      n={0}
+      perfil="numeros"
+      chave="qa:numeros"
+      ativo
+    />,
+  )
+  await screen.findByRole('button', { name: 'Começar treino' })
+  fireEvent.click(screen.getByRole('tab', { name: 'Missões' }))
+  const cartao = screen.getByText('Conte e toque').closest('li')!
+  fireEvent.click(within(cartao as HTMLLIElement).getByRole('button', { name: 'Ver lições' }))
+  fireEvent.click(within(cartao as HTMLLIElement).getByRole('button', { name: 'Lição 3' }))
+  const teclado = await screen.findByRole('group', { name: 'Teclado' })
+  expect(
+    [...teclado.querySelectorAll('button[data-tecla]')].map((b) => b.getAttribute('data-tecla')),
+  ).toEqual(['1', '2', '3'])
+  const alvo = teclado.querySelector<HTMLButtonElement>('button[data-da-vez]')!
+  fireEvent.click(alvo)
+  expect(await screen.findByRole('button', { name: 'Próxima rodada' })).toBeTruthy()
 })

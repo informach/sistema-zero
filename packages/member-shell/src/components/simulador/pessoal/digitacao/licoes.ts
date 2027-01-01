@@ -780,19 +780,25 @@ export function licao(faixa: AgeBand, visita: number) {
   if (!grupo) throw new RangeError('Lição fora do percurso')
   const dia = visita % visitasPorSemana
   const texto = grupo.praticas[dia]!
-  // As quatro primeiras visitas combinam um gesto já apresentado com um novo.
-  // A última aplica em texto inédito e usa a penúltima rodada apenas como aquecimento.
+  const anterior = dia
+    ? grupo.praticas[dia - 1]!
+    : visita
+      ? semanas[faixa][visita / visitasPorSemana - 1]!.praticas[4]
+      : faixa === 'faisca'
+        ? 'a'
+        : 'f j'
+  // Na Faísca o teclado numérico ocupa o lugar das vogais. Comece a visita
+  // no mesmo conjunto que será usado na última rodada, sem misturar os dois.
+  const usaNumeros = /^[123]+$/.test(texto)
+  const mesmoTeclado = (alvo: string) => faixa !== 'faisca' || /^[123]+$/.test(alvo) === usaNumeros
   return {
     nome: grupo.nome,
     dica: grupo.dica,
-    aquecer: dia
-      ? grupo.praticas[dia - 1]!
-      : visita
-        ? semanas[faixa][visita / visitasPorSemana - 1]!.praticas[4]
-        : faixa === 'faisca'
-          ? 'a'
-          : 'f j',
-    praticar: construirPratica(faixa, dia === 4 ? grupo.praticas[3] : texto),
+    aquecer: mesmoTeclado(anterior) ? anterior : texto[0]!,
+    praticar: construirPratica(
+      faixa,
+      dia === 4 && mesmoTeclado(grupo.praticas[3]) ? grupo.praticas[3] : texto,
+    ),
     texto,
     aplicar: dia === 4,
   }

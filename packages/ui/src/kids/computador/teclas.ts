@@ -159,3 +159,26 @@ export function cabeNoTeclado(frase: string) {
     return (virtualKey(base.tecla, base.shift, false) + marks[primeira]).normalize('NFC') === c
   })
 }
+
+/** O teclado da rodada é mais restrito que o ABNT2 completo. Use as teclas que
+ * ficam visíveis também no celular, incluindo Shift e a sequência de acento. */
+export function cabeNoTecladoDaFaixa(faixa: AgeBand, frase: string) {
+  if (!frase || !cabeNoTeclado(frase)) return false
+  const visiveis = new Set(
+    fileirasDa(faixa, frase)
+      .flat()
+      .filter((tecla) => !tecla[3])
+      .map(([tecla]) => tecla),
+  )
+  return [...frase].every((letra) => {
+    const [, marca] = [...letra.normalize('NFD')]
+    const acento =
+      letra.toLowerCase() === 'ç'
+        ? undefined
+        : Object.keys(marks).find((sinal) => marks[sinal] === marca)
+    const alvos = acento ? [alvoDe(letra), alvoDe(letra, acento)] : [alvoDe(letra)]
+    return alvos.every(
+      ({ tecla, shift }) => visiveis.has(tecla) && (!shift || visiveis.has('Shift')),
+    )
+  })
+}

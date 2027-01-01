@@ -2,7 +2,11 @@
 
 import { treinos } from '@sistemazero/core/activity-games/simulador'
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
-import { cabeNoTeclado, lerHistoricoDaDigitacao, Programa } from '@sistemazero/ui/kids/computador'
+import {
+  cabeNoTecladoDaFaixa,
+  lerHistoricoDaDigitacao,
+  Programa,
+} from '@sistemazero/ui/kids/computador'
 import { ArrowRight, BookOpen, Keyboard, Play, RotateCcw, Star, TrendingUp } from 'lucide-react'
 import { Activity, type ComponentProps, useEffect, useId, useState } from 'react'
 import { tocarNotas } from '../../../../lib/scene-sons'
@@ -131,7 +135,7 @@ export function DigitacaoPessoal({
       (tecla) =>
         [...atual.texto, ...(atual.aquecer ?? '')].includes(tecla) &&
         (faixa !== 'faisca' || /^[aeiou123]$/.test(tecla)) &&
-        cabeNoTeclado(tecla),
+        cabeNoTecladoDaFaixa(faixa, tecla),
     )
     const aquecimento = revisar
       ? faixa === 'faisca'

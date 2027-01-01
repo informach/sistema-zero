@@ -1,5 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
-import { Comando, cabeNoTeclado, RodadaDeDigitacao } from '@sistemazero/ui/kids/computador'
+import { Comando, cabeNoTecladoDaFaixa, RodadaDeDigitacao } from '@sistemazero/ui/kids/computador'
 import { ArrowLeft, ArrowRight, Keyboard, Lightbulb, RotateCcw, Timer, Type } from 'lucide-react'
 import {
   type ChangeEvent,
@@ -46,7 +46,7 @@ export function RodadaPessoal({
   onAvancar,
   avancar,
 }: Props) {
-  const [usarCampo, mudarEntrada] = useState(!!editar || !cabeNoTeclado(texto))
+  const [usarCampo, mudarEntrada] = useState(!!editar || !cabeNoTecladoDaFaixa(faixa, texto))
   const [mostrarDica, ajudar] = useState(false)
   const [medirRitmo, medir] = useState(false)
   const [troca, responder] = useState('')
@@ -122,16 +122,20 @@ export function RodadaPessoal({
     })
   }
 
+  const numerosDaFaisca = faixa === 'faisca' && /^[123]+$/.test(texto)
   const pequeno = faixa === 'faisca' || faixa === 'explorador'
+  const instrucoes = editar
+    ? 'Ajuste o texto no campo até ficar igual ao modelo.'
+    : numerosDaFaisca
+      ? 'Agora apareceram os números. Toque no número igual ao da folha.'
+      : pequeno
+        ? 'Toque na tecla que aparece na folha.'
+        : 'Digite o texto da folha.'
   const pedido = resultado
     ? pequeno
       ? 'Conseguiu! Vamos para a próxima?'
       : 'Rodada completa.'
-    : editar
-      ? 'Ajuste o texto no campo até ficar igual ao modelo.'
-      : pequeno
-        ? 'Toque na tecla que aparece na folha.'
-        : 'Digite o texto da folha.'
+    : instrucoes
   const precisao =
     resultado && resultado.dePrimeira !== null && resultado.alvos
       ? Math.round((100 * resultado.dePrimeira) / resultado.alvos)
@@ -177,7 +181,7 @@ export function RodadaPessoal({
                   Medir ritmo
                 </Comando>
               )}
-              {!editar && cabeNoTeclado(texto) && (
+              {!editar && cabeNoTecladoDaFaixa(faixa, texto) && (
                 <Comando icone={usarCampo ? Keyboard : Type} onClick={() => reiniciar(!usarCampo)}>
                   {usarCampo ? 'Usar teclado da atividade' : 'Usar campo de texto'}
                 </Comando>
