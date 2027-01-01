@@ -1,7 +1,16 @@
 import { afterEach, expect, test } from 'bun:test'
 import { AGE_BANDS } from '@sistemazero/core/age-bands/vocabulary'
 import { cabeNoTecladoDaFaixa } from '@sistemazero/ui/kids/computador'
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { Keyboard } from 'lucide-react'
 import {
   concluir,
@@ -15,8 +24,13 @@ import {
   semanas,
   totalDeVisitas,
 } from '../../member-shell/src/components/simulador/pessoal/digitacao/licoes'
+import {
+  guardarFaixa,
+  percursoVazio,
+} from '../../member-shell/src/components/simulador/pessoal/digitacao/percurso'
 import { DigitacaoPessoal } from '../../member-shell/src/components/simulador/pessoal/digitacao/programa'
 import { blocosDeReferencia } from '../../member-shell/src/components/simulador/pessoal/digitacao/ritmo'
+import { usePercurso } from '../../member-shell/src/components/simulador/pessoal/digitacao/use-percurso'
 
 afterEach(() => {
   cleanup()
@@ -186,4 +200,41 @@ test('a evolução do Inventor mantém a primeira prática da Faísca', async ()
   fireEvent.click(screen.getByRole('button', { name: 'Desde o começo' }))
   expect(screen.getByText(/04\/05\/2021 na faixa Faísca/)).toBeTruthy()
   expect(screen.getByText(/1 dia de prática · 1 lição concluída/)).toBeTruthy()
+})
+
+test('aplicar o percurso recebido não repete a leitura até o próximo foco', async () => {
+  const { happyDOM } = window as unknown as { happyDOM: { setURL(url: string): void } }
+  const endereco = window.location.href
+  happyDOM.setURL('https://kids.test/meu-computador')
+  const tag = document.createElement('meta')
+  tag.name = 'sz-session'
+  tag.content = '00000000-aaaa-4000-8000-000000000001'
+  document.head.append(tag)
+  const perfil = '00000000-aaaa-4000-8000-000000000003'
+  const remoto = guardarFaixa(percursoVazio, 'construtor', vazio, '2027-01-01')
+  const fetchOriginal = globalThis.fetch
+  const requisicoes: string[] = []
+  globalThis.fetch = Object.assign(
+    async (_input: RequestInfo | URL, init?: RequestInit) => {
+      requisicoes.push(init?.method ?? 'GET')
+      return Response.json(remoto)
+    },
+    { preconnect: fetchOriginal.preconnect },
+  )
+  const { result, unmount } = renderHook(() => usePercurso(perfil, 'construtor', 'qa:sync'))
+  try {
+    await waitFor(() => expect(result.current.situacao).toBe('sincronizado'), { timeout: 2000 })
+    expect(result.current.percurso).toEqual(remoto)
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 430))
+    })
+    expect(requisicoes).toEqual(['GET'])
+    act(() => window.dispatchEvent(new Event('focus')))
+    await waitFor(() => expect(requisicoes).toEqual(['GET', 'GET']))
+  } finally {
+    unmount()
+    tag.remove()
+    happyDOM.setURL(endereco)
+    globalThis.fetch = fetchOriginal
+  }
 })
