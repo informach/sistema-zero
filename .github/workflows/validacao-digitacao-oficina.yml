@@ -25,7 +25,7 @@ jobs:
       - name: Preparar o Chromium com a versão de testes do Estúdio
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb xauth x11-xkb-utils libxtst6
+          sudo apt-get install -y -qq xvfb xauth x11-xkb-utils libxtst6 openbox
           mkdir "$RUNNER_TEMP/qa"
           cp -r packages/studio/{e2e-staging,playwright.aceite-staging.config.ts} "$RUNNER_TEMP/qa/"
           cd "$RUNNER_TEMP/qa"
@@ -45,6 +45,7 @@ jobs:
           xvfb-run -a -s "-screen 0 1600x1000x24 -noreset" bash -ec '
             setxkbmap -model abnt2 -layout br -variant abnt2
             setxkbmap -query
+            openbox > /dev/null 2>&1 &
             ./node_modules/.bin/playwright test --headed --config playwright.aceite-staging.config.ts
           '
       - name: Limpar os dados de acesso

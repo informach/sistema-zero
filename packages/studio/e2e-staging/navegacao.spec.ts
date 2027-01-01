@@ -54,7 +54,8 @@ x.XCloseDisplay(d)
 }
 test('Layout de teclado ABNT2 no Chromium', async ({ page }) => {
   await page.setContent('<main tabindex="0">Teste</main>')
-  await page.locator('main').focus()
+  await page.bringToFront()
+  await page.locator('main').click()
   await page.evaluate(() => {
     window.addEventListener('keydown', (e) => {
       document.body.dataset.teclas =
@@ -308,13 +309,14 @@ async function verificar(p: Page, site: string, faixa: Faixa) {
       if (i === 0) {
         if (pausa) {
           await p.waitForTimeout(450)
-          await aba('Evolução')
+          await botao('Pausar').click()
           const inicio = await p.evaluate(() => performance.now())
           await p.waitForTimeout(3000)
           intervalo = (await p.evaluate(() => performance.now())) - inicio
           await aba('Treino')
+          await botao('Retomar treino').click()
           await raiz.focus()
-          await p.waitForTimeout(450)
+          await p.waitForTimeout(15100)
         } else await p.waitForTimeout(problema ? 15300 : 16600)
       }
       let resto = frase.slice(1)
@@ -371,6 +373,12 @@ async function verificar(p: Page, site: string, faixa: Faixa) {
         Math.round((100 * primeira) / alvos),
       ])
     expect(total).toBe(Math.min(20, inicial.total + previstos.length))
+
+    if (pausa) {
+      expect(r.tempoMs).toBeGreaterThanOrEqual(15000)
+      await expect(p.getByText(/Tempo registrado. Para comparar o ritmo/)).toBeVisible()
+    }
+    if (problema && !pequena) confere(trocouAcento, 'erro de acentuação')
   }
   return
   const dados = await linhas.allTextContents()
