@@ -42,11 +42,24 @@ export class ActivityMeasurementService {
     // confirmação, reservando tempo para o banco dentro dos 15 s da borda.
     const started = performance.now()
     let retries = 0
-    const read = async () => {
+    const read = async (phase: 'write' | 'confirm') => {
       for (;;) {
         signal?.throwIfAborted()
         try {
-          return await this.deps.attempts.readForMeasurement(input, attemptId)
+          const current = await this.deps.attempts.readForMeasurement(input, attemptId)
+          // A auditoria pode deixar só alguns milissegundos para as travas e a soma.
+          // Usar a primeira repetição disponível para uma autorização nova, antes de
+          // abrir a transação. Nunca estender a anterior nem repetir repository.add.
+          if (
+            phase === 'write' &&
+            retries === 0 &&
+            performance.now() - started < 10000 &&
+            Date.parse(current.learner.validUntil) - this.deps.clock().getTime() < 350
+          ) {
+            retries++
+            continue
+          }
+          return current
         } catch (error) {
           if (
             !(
@@ -67,7 +80,7 @@ export class ActivityMeasurementService {
         }
       }
     }
-    const current = await read()
+    const current = await read('write')
     signal?.throwIfAborted()
     const counters = measurementCounters(current.view, parsed.data, this.deps.clock())
     const deadline = Date.parse(current.learner.validUntil)
@@ -89,7 +102,7 @@ export class ActivityMeasurementService {
       )
         throw error
       signal?.throwIfAborted()
-      const fresh = await read()
+      const fresh = await read('confirm')
       const original = current.learner.context.scope
       const next = fresh.learner.context.scope
       if (
