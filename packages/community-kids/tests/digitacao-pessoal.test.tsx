@@ -122,3 +122,34 @@ test('Faísca pode digitar 1, 2 e 3 no teclado da rodada numérica sem trocar pa
   fireEvent.click(alvo)
   expect(await screen.findByRole('button', { name: 'Próxima rodada' })).toBeTruthy()
 })
+
+test('Evolução mostra a rodada mais recente de cada forma de digitar', async () => {
+  const primeira = concluir(vazio, { id: 'a', dia: '2027-01-01', medida })
+  const naTela = concluir(primeira, {
+    id: 'b',
+    dia: '2027-01-02',
+    medida: { ...medida, entrada: 'tela', dePrimeira: 9 },
+  })
+  const historico = concluir(naTela, {
+    id: 'c',
+    dia: '2027-01-03',
+    medida: { ...medida, dePrimeira: 10 },
+  })
+  localStorage.setItem('qa:evolucao:digitacao:2', JSON.stringify(historico))
+  render(
+    <DigitacaoPessoal
+      janela={{ programa: { id: 'Digitação', nome: 'Digitação', cor: 'azul', icone: Keyboard } }}
+      faixa="construtor"
+      n={2}
+      perfil="evolucao"
+      chave="qa:evolucao"
+      ativo
+    />,
+  )
+  await screen.findByRole('button', { name: 'Começar treino' })
+  fireEvent.click(screen.getByRole('tab', { name: 'Evolução' }))
+  const tecladoFisico = screen.getByRole('heading', { name: /^Teclado físico$/ })
+  const tecladoNaTela = screen.getByRole('heading', { name: /^Teclas na tela$/ })
+  expect(within(tecladoFisico.closest('section')!).getByText('10 de 10')).toBeTruthy()
+  expect(within(tecladoNaTela.closest('section')!).getByText('9 de 10')).toBeTruthy()
+})
