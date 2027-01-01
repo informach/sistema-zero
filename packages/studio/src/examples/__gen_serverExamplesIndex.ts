@@ -11422,7 +11422,7 @@ export const SERVER_EXAMPLES_INDEX: readonly ServerExampleIndexEntry[] = [
     extension: 'jogo-de-treino',
     name: 'Caminho do robô',
     description:
-      'Monte os comandos para o robô chegar ao tesouro sem bater nas paredes. Mude as paredes na regra e faça um labirinto novo para alguém.',
+      'Leve o robô até o tesouro. Se ele bater, troque a seta marcada e teste o caminho de novo. Depois, mude as paredes e desafie alguém.',
     difficulty: 'beginner',
     concepts: ['algoritmo', 'sequência de passos', 'malha'],
     genre: 'jogo educativo',
@@ -11450,7 +11450,7 @@ export const SERVER_EXAMPLES_INDEX: readonly ServerExampleIndexEntry[] = [
     extension: 'jogo-de-treino',
     name: 'Conto ou não conto?',
     description:
-      'Uma história com escolhas no mundo digital. Cada escolha leva a uma cena: algumas são boas e outras pedem para pensar de novo.',
+      'Um site promete um prêmio. Ajude a Gata a decidir o que fazer. Mude a expressão dela e escolha quem aparece junto em cada cena.',
     difficulty: 'beginner',
     concepts: ['dados pessoais', 'segurança', 'escolhas'],
     genre: 'jogo educativo',
@@ -11536,6 +11536,7 @@ export const SERVER_EXAMPLES_INDEX: readonly ServerExampleIndexEntry[] = [
       'sz_jt_deixar_passar',
       'sz_jt_ritmo_do_toque',
       'sz_jt_rounds',
+      'sz_jt_scene',
       'sz_jt_title',
       'sz_jt_vale_tocar',
       'sz_val_text',

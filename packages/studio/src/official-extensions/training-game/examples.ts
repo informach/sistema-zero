@@ -76,7 +76,7 @@ const EXAMPLE_SOURCES: readonly {
     concepts: ['padrão', 'sequência', 'repetição'],
     source: `SZTreino.jogo({
   visual: function () {
-    SZTreino.cenario("pronta:fazenda");
+    SZTreino.cenario("pronta:estacao");
     SZTreino.personagem("pronta:zappy");
     SZTreino.nome("Trem dos padrões");
   },
@@ -114,7 +114,7 @@ const EXAMPLE_SOURCES: readonly {
   {
     name: 'Caminho do robô',
     description:
-      'Monte os comandos para o robô chegar ao tesouro sem bater nas paredes. Mude as paredes na regra e faça um labirinto novo para alguém.',
+      'Leve o robô até o tesouro. Se ele bater, troque a seta marcada e teste o caminho de novo. Depois, mude as paredes e desafie alguém.',
     difficulty: 'beginner',
     concepts: ['algoritmo', 'sequência de passos', 'malha'],
     source: `SZTreino.jogo({
@@ -140,7 +140,7 @@ const EXAMPLE_SOURCES: readonly {
   {
     name: 'Conto ou não conto?',
     description:
-      'Uma história com escolhas no mundo digital. Cada escolha leva a uma cena: algumas são boas e outras pedem para pensar de novo.',
+      'Um site promete um prêmio. Ajude a Gata a decidir o que fazer. Mude a expressão dela e escolha quem aparece junto em cada cena.',
     difficulty: 'beginner',
     concepts: ['dados pessoais', 'segurança', 'escolhas'],
     source: `SZTreino.jogo({
@@ -150,11 +150,11 @@ const EXAMPLE_SOURCES: readonly {
     SZTreino.nome("Conto ou não conto?");
   },
   regra: function () {
-    SZTreino.cena("1", "Um site pede o endereço da sua casa para mandar um prêmio.");
+    SZTreino.cena("1", "Um site pede o endereço da sua casa para mandar um prêmio.", { cara: "duvida", junto: "ninguem" });
     SZTreino.escolha("Escrevo o endereço", "2", "repensar");
     SZTreino.escolha("Pergunto a um adulto antes", "3", "boa");
-    SZTreino.cena("2", "Chegam mensagens estranhas pedindo mais dados. Vamos voltar e pensar de novo?");
-    SZTreino.cena("3", "Boa! Endereço é dado pessoal. O adulto ajuda a ver se o site é de confiança.");
+    SZTreino.cena("2", "Chegam mensagens estranhas pedindo mais dados. Vamos voltar e pensar de novo?", { cara: "medo", junto: "ninguem" });
+    SZTreino.cena("3", "Boa! Endereço é dado pessoal. O adulto ajuda a ver se o site é de confiança.", { cara: "calma", junto: "pronta:gato-adulto" });
     SZTreino.escolha("Combino de sempre perguntar antes", "1", "boa");
   },
   rodadas: function () {
@@ -185,7 +185,7 @@ const EXAMPLE_SOURCES: readonly {
     difficulty: 'beginner',
     concepts: ['Tocar na hora certa'],
     source:
-      'SZTreino.jogo({\n visual: function () { SZTreino.nome("Quando passar"); },\n regra: function () {\n SZTreino.perguntar("Toque quando passar o barco. Espere o resto passar.");\n SZTreino.valeTocar("Barco");\n SZTreino.deixarPassar("Pedra");\n SZTreino.ritmoDoToque(3);\n },\n rodadas: function () { SZTreino.rodadas(3); }\n});',
+      'SZTreino.jogo({\n visual: function () { SZTreino.cenario("pronta:mar"); SZTreino.nome("Quando passar"); },\n regra: function () {\n SZTreino.perguntar("Toque quando passar o barco. Espere o resto passar.");\n SZTreino.valeTocar("Barco");\n SZTreino.deixarPassar("Pedra");\n SZTreino.ritmoDoToque(3);\n },\n rodadas: function () { SZTreino.rodadas(3); }\n});',
   },
   {
     name: 'O salto',

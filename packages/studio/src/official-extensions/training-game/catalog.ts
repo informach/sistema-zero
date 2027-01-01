@@ -569,7 +569,8 @@ export const TRAINING_METHODS: readonly TrainingMethod[] = [
     ],
     family: 'robot',
     area: 'rule',
-    tooltip: 'Que comandos a criança usa para levar o robô.',
+    tooltip:
+      'Escolha os comandos disponíveis. Se o robô bater, a seta fica marcada para trocar ou apagar.',
   },
 
   // 🎭 Situações (escolhas no mundo digital)
@@ -594,7 +595,8 @@ export const TRAINING_METHODS: readonly TrainingMethod[] = [
     ],
     family: 'story',
     area: 'rule',
-    tooltip: 'No automático, as palavras da cena indicam a expressão e se alguém aparece junto.',
+    tooltip:
+      'Escolha a expressão e quem aparece junto. No automático, o jogo usa as palavras da cena.',
   },
   {
     method: 'escolha',
