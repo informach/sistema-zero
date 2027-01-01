@@ -140,6 +140,10 @@ export function prepararCena({
     retrato(visao.renderer, visao.hero, $('#retrato'))
     scene.add(visao.hero)
     visao.capi = actor('capi', 1.67)
+    const miniatura = visao.capi.clone(false)
+    miniatura.rotation.y = -0.28
+    const telaCapi = $('#cartaoGuia canvas')
+    if (telaCapi instanceof HTMLCanvasElement) retrato(visao.renderer, miniatura, telaCapi, true)
     visao.pup = actor('dog', 0.8)
     trilha.apresentarMissao = atoresDaMissao(
       visao.capi,

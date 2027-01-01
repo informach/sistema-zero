@@ -3,6 +3,7 @@ import { perfilDoAparelho } from '../../sistemas/qualidade'
 import { efeitosLocais } from '../apresentacao/audio'
 import { instancias } from '../apresentacao/instancias'
 import { marcadores } from '../apresentacao/marcadores'
+import { orientacao } from '../apresentacao/orientacao'
 import { cadenciaDeDesenho } from '../apresentacao/quadro'
 import { perfisGraficos as perfis } from '../apresentacao/resolucao'
 import { retrato } from '../apresentacao/retrato'
@@ -176,7 +177,15 @@ export function prepararExecucao(
     lotZ,
     island,
   )
-  const marcacao = marcadores($, land)
+  const caminho = orientacao($('#setaGuia'), navegante, land, patio?.ramais[0]?.pontos)
+  const marcacao = marcadores($, land, (cam) => {
+    caminho.desenhar(
+      cam,
+      user,
+      mov.yaw,
+      livre() && !indicadores.hunting && !rotina.uso && !indicadores.challenge,
+    )
+  })
   const perfilGrafico = () => perfis[ciclo.qualidade] ?? perfis[1]
   const limite = () =>
     min(
@@ -630,7 +639,11 @@ export function prepararExecucao(
     detectarSalto,
     renderHUD: () => renderHUD(),
   })
-  const { renderHUD, modal } = prepararPaineis({
+  const { renderHUD, modal, guia } = prepararPaineis({
+    orientar: (p) => {
+      indicadores.seguindo = !!p
+      caminho.definir(p)
+    },
     controles,
     medir,
     atividade,
@@ -896,6 +909,7 @@ export function prepararExecucao(
     ajustarVista,
     renderizar,
   } = comporVista({
+    atualizarGuia: guia.atualizar,
     patio,
     atividade,
     ciclo,
@@ -1108,7 +1122,7 @@ export function prepararExecucao(
     entregarEfeitos,
     apresentar,
   })
-  const executarAcao = criarDespacho({
+  const receptores = {
     edicao: receptorDoEditor(editor, mov, dlg, el, toast, () => {
       visao.camDirty = true
     }),
@@ -1219,7 +1233,8 @@ export function prepararExecucao(
       usarMovel,
       visit,
     }),
-  })
+  }
+  const executarAcao = criarDespacho(receptores, guia.comando)
   ouvir(window, 'resize', () => {
     if (ciclo.loaded && !ciclo.perdido) resize()
   })

@@ -518,6 +518,7 @@ export function abrirSegundoMapa({
     apresentar,
     proximidade,
     camera,
+    oficinas: locais,
     get ocupado() {
       return !!ativo || area >= 0
     },

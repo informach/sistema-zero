@@ -115,6 +115,7 @@ export function acaoApoios({
     }
     if (id === 'hunt') {
       indicadores.hunting = !indicadores.hunting
+      renderHUD()
       return
     }
     if (id === 'center') {

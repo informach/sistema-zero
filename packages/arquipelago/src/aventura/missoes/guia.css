@@ -1,0 +1,427 @@
+/* A área transparente entre o cartão e a bússola continua sendo mundo 3D. */
+#cartaoGuia {
+  position: absolute;
+  left: 0;
+  top: calc(var(--rosto) + 18px);
+  width: min(418px, 48vw);
+  color: var(--kz-noite);
+  background: white;
+  border: 2px solid #dae6fb;
+  border-radius: 21px;
+  box-shadow:
+    0 4px #a6bfdf,
+    0 7px 14px #19386626;
+}
+#cartaoGuia canvas {
+  position: absolute;
+  bottom: 7px;
+  left: 0;
+  width: 74px;
+  height: 74px;
+}
+#cartaoGuia .cabecalhoGuia {
+  width: 100%;
+  border-radius: 19px 19px 0 0;
+  box-shadow: none;
+  border: none;
+  border-bottom: 2px solid #dce8fb;
+  background: #edf4ff;
+  color: var(--navy);
+  padding: 5px 13px;
+  gap: 8px;
+  min-height: var(--fx-toque);
+  font-size: 15px;
+}
+.cabecalhoGuia svg {
+  color: var(--kz-azul);
+  width: 22px;
+}
+.cabecalhoGuia small {
+  margin: 0 0 0 auto;
+  background: white;
+  border-radius: 18px;
+  padding: 4px 10px;
+  color: var(--navy);
+  font-weight: 900;
+}
+.corpoGuia {
+  padding: 10px 12px;
+  min-height: 88px;
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+#cartaoGuia canvas:not([hidden]) + .resumoGuia .corpoGuia {
+  padding-left: 74px;
+}
+.corpoGuia > svg,
+.historiaGuia > svg {
+  color: var(--kz-azul);
+  flex: none;
+  background: #e9f3ff;
+  padding: 10px;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+}
+.corpoGuia strong {
+  font-size: 18px;
+  line-height: 1.13;
+  font-weight: 1000;
+  display: block;
+}
+.corpoGuia span {
+  font-size: 14px;
+  display: block;
+  line-height: 1.2;
+  margin-top: 5px;
+  color: #435576;
+}
+#cartaoGuia .seguirGuia {
+  background: var(--kz-amarelo);
+  box-shadow: 0 4px var(--kz-amarelo-degrau);
+  border: 0;
+  border-radius: 16px;
+  flex: none;
+  width: 108px;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 4px auto;
+  min-height: max(58px, var(--fx-toque));
+  font-size: 14px;
+  padding: 4px 9px;
+}
+.seguirGuia svg {
+  width: 20px;
+  height: 20px;
+}
+.historiaGuia {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 20px;
+  background: #edf4ff;
+  color: var(--navy);
+}
+.historiaGuia p {
+  margin: 4px 0;
+}
+.capiGuia {
+  width: 76px;
+  height: 76px;
+}
+.etapasGuia {
+  line-height: 1.6;
+  font-size: 16px;
+}
+.etapasGuia [aria-current] {
+  color: var(--kz-azul);
+  font-weight: 950;
+}
+.legendaGuia {
+  padding: 13px;
+  border-radius: 16px;
+  background: #fff4cc;
+}
+.passeios summary {
+  line-height: var(--fx-toque);
+  font-weight: 900;
+  color: var(--kz-azul);
+  cursor: pointer;
+}
+.filtros,
+.linhaGuia {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px 18px;
+}
+.filtros button,
+.linhaGuia button {
+  flex: 1;
+  font-size: 15px;
+  padding: 5px 10px;
+  min-width: var(--fx-toque);
+}
+dialog:is([data-painel="missoes"], [data-painel="objetivo"], [data-painel="explorarMissoes"])
+  button,
+.filtros button {
+  min-height: var(--fx-toque);
+}
+dialog[data-painel="explorarMissoes"] h3 {
+  background: var(--navy);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 14px;
+}
+dialog[data-painel="explorarMissoes"] h4 {
+  margin: 14px 0 9px;
+  font-size: 16px;
+  color: var(--navy);
+}
+.places button.seguido {
+  border-color: #ab6400;
+  background: #fff1bf;
+  color: var(--navy);
+}
+#atlas .seguido svg:last-child {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+}
+.mundo:has(#finder:not([hidden])) #cartaoGuia.buscando .corpoGuia > div {
+  visibility: hidden;
+}
+.mundo:has(.buscando:not([hidden])) #finder {
+  top: calc(var(--topo) + var(--rosto) + var(--fx-toque) + 33px);
+  left: calc(var(--lado) + 12px);
+  z-index: 3;
+}
+.mundo:has(#finder:not([hidden])) #cartaoGuia.buscando canvas,
+.mundo:has(#finder:not([hidden])) #cartaoGuia.buscando .corpoGuia > svg {
+  visibility: hidden;
+}
+#setaGuia:not([hidden]) {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  top: 47%;
+  right: var(--direita);
+  color: var(--navy);
+  border: 3px solid white;
+  border-radius: 28px;
+  background: #ffc02e;
+  box-shadow:
+    0 3px #9b6500,
+    0 6px 14px #00143135;
+  padding: 4px 10px;
+  pointer-events: none;
+}
+#setaGuia.naEstrada {
+  transform: translate(-50%, -50%);
+  right: auto;
+}
+#setaGuia b {
+  font: 900 26px / 1 system-ui;
+}
+#setaGuia small {
+  margin: 0;
+  color: inherit;
+  font-size: 15px;
+}
+.mundo:has(#patio:not([hidden])) :is(#cartaoGuia, #setaGuia),
+.mundo:is(.usando, .editor, .emProjeto, .visitandoObra, .busy) #setaGuia {
+  display: none;
+}
+@media (max-width: 900px) {
+  #cartaoGuia {
+    width: min(350px, 52vw);
+  }
+  .corpoGuia strong {
+    font-size: 16px;
+  }
+  .corpoGuia span {
+    font-size: 13px;
+  }
+  #cartaoGuia .seguirGuia {
+    font-size: 13px;
+    width: 91px;
+  }
+  #cartaoGuia canvas {
+    width: 60px;
+    height: 60px;
+    bottom: 12px;
+  }
+  #cartaoGuia canvas:not([hidden]) + .resumoGuia .corpoGuia {
+    padding-left: 60px;
+  }
+  #cartaoGuia .cabecalhoGuia {
+    font-size: 14px;
+    gap: 4px;
+  }
+}
+@media (max-width: 620px), (max-height: 540px) {
+  #cartaoGuia {
+    position: relative;
+    top: auto;
+    width: 100%;
+    max-width: 360px;
+    border-radius: 18px;
+  }
+  #cartaoGuia .resumoGuia {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px;
+  }
+  #cartaoGuia .cabecalhoGuia {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(100% - 108px);
+    height: 100%;
+    min-height: 0;
+    background: transparent;
+    border: none;
+    justify-content: start;
+  }
+  #cartaoGuia .cabecalhoGuia > * {
+    display: none;
+  }
+  #cartaoGuia .corpoGuia {
+    width: 100%;
+    min-height: var(--fx-toque);
+    padding: 0 2px;
+    gap: 6px;
+  }
+  #cartaoGuia canvas:not([hidden]) + .resumoGuia .corpoGuia {
+    padding-left: 50px;
+  }
+  #cartaoGuia canvas {
+    width: 50px;
+    height: 50px;
+    bottom: 50%;
+    transform: translateY(50%);
+  }
+  #cartaoGuia .seguirGuia {
+    min-height: var(--fx-toque);
+    width: 95px;
+    font-size: 13px;
+    gap: 4px;
+    flex-direction: row;
+    padding: 5px 4px;
+  }
+  .seguirGuia svg {
+    display: none;
+  }
+  .corpoGuia > svg {
+    width: 42px;
+    height: 42px;
+  }
+  .corpoGuia strong {
+    font-size: 15px;
+  }
+  .corpoGuia span {
+    margin-top: 2px;
+    font-size: 12px;
+  }
+  .mundo:has(.buscando:not([hidden])) #finder {
+    top: calc(var(--topo) + var(--rosto) + 24px);
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .mundo:has(#cartaoGuia:not([hidden])) #note {
+    top: 46%;
+    bottom: auto;
+    pointer-events: none;
+  }
+}
+@media (max-height: 540px) and (min-width: 621px) {
+  #cartaoGuia {
+    position: absolute;
+    top: calc(var(--rosto) + 14px);
+    width: 43vw;
+  }
+}
+@media (max-width: 620px) {
+  #hud #local {
+    order: 1;
+  }
+  #cartaoGuia {
+    max-width: none;
+  }
+  .mundo:has(#cartaoGuia:not([hidden])) #pistaIris {
+    top: calc(var(--topo) + var(--rosto) + 2 * var(--fx-toque) + 66px);
+  }
+
+  dialog:is([data-painel="missoes"], [data-painel="objetivo"], [data-painel="explorarMissoes"]) {
+    padding: 14px;
+  }
+  .filtros button {
+    flex-basis: 42%;
+  }
+}
+@media (max-width: 385px) {
+  .mundo[data-faixa="faisca"][data-sz-large-controls="true"]:has(#cartaoGuia:not([hidden])) {
+    #local {
+      position: absolute;
+      inset: 5px 0 auto calc(var(--rosto) + 6px);
+      width: auto;
+      gap: 4px;
+    }
+    #local button {
+      padding-inline: 3px;
+      gap: 3px;
+    }
+    #local button[data-id="map"] {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    #pistaIris {
+      top: calc(var(--topo) + var(--rosto) + 2 * var(--fx-toque) + 66px);
+    }
+    #finder {
+      top: calc(var(--topo) + var(--rosto) + var(--fx-toque) + 45px);
+    }
+  }
+}
+#atlas .places:empty::after {
+  content: "Nenhum destino neste filtro.";
+  display: block;
+  padding: 12px;
+}
+@media (forced-colors: active) {
+  #cartaoGuia .cabecalhoGuia,
+  .places button.seguido {
+    outline: 2px solid Highlight;
+  }
+}
+.capiGuia[role="slider"] {
+  touch-action: none;
+  cursor: grab;
+  flex: none;
+  border-radius: 16px;
+  background: white;
+  border: 2px solid #bdd5ff;
+}
+.capiGuia[role="slider"]:focus-visible {
+  outline: 3px solid var(--kz-azul);
+}
+.capiGuia[role="slider"]:active {
+  cursor: grabbing;
+}
+.corpoGuia em,
+#setaGuia:not(.naEstrada) svg,
+#setaGuia.naEstrada b {
+  display: none;
+}
+#setaGuia svg {
+  width: 22px;
+  height: 22px;
+}
+@media (max-width: 620px), (max-height: 540px) {
+  .corpoGuia em {
+    display: inline;
+    font-style: normal;
+    font-weight: 900;
+    color: var(--navy);
+  }
+  .mundo:has(#cartaoGuia:not([hidden])) #pin {
+    display: none;
+  }
+}
+@media (max-width: 385px) {
+  .mundo[data-faixa="faisca"][data-sz-large-controls="true"]:has(#cartaoGuia:not([hidden]))
+    #pistaIris {
+    max-width: 31%;
+  }
+  .mundo[data-faixa="faisca"][data-sz-large-controls="true"] #pistaIris button {
+    width: 100%;
+    padding-inline: 4px;
+    font-size: 12px;
+    gap: 3px;
+  }
+}

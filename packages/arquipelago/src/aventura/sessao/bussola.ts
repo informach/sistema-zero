@@ -8,6 +8,7 @@ import { atan2, hypot } from './matematica'
 import type { restaurarProgresso } from './progresso'
 
 interface Dependencias {
+  atualizarGuia(): void
   atividade: AtividadeAtual
   indicadores: IndicadoresLocais
   trilha: TrilhaDaMissao
@@ -22,6 +23,7 @@ interface Dependencias {
   toast: (t: string) => void
 }
 export function prepararBussola({
+  atualizarGuia,
   atividade,
   indicadores,
   trilha,
@@ -59,6 +61,7 @@ export function prepararBussola({
       }
       if (!isFinite(dst)) {
         indicadores.hunting = false
+        atualizarGuia()
         toast('Você já encontrou todos os baús desta ilha!')
       } else {
         rumoBau = heading

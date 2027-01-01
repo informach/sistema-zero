@@ -5,6 +5,7 @@ import { menuCuidados } from '../cuidados'
 import { sites } from '../ilhas/geografia'
 import { animais as animal, ponteAberta } from '../jornada'
 import { menuDoLivro } from '../livro'
+import { atende, filtrar, menuGuia, type PainelGuia } from '../missoes/paineis'
 import { atracoes } from '../passeios'
 import { opcoes, type Preferencia } from './aparelho'
 import { atualizarTrecho } from './conteudo'
@@ -12,6 +13,7 @@ import { restaurarFoco } from './despacho'
 import { menuAvatar } from './menu-avatar'
 import type { Linha, Menu, Tela } from './tipos'
 export function mostrarDialogo({
+  guia,
   b,
   ico,
   preferencia,
@@ -51,6 +53,7 @@ export function mostrarDialogo({
   dlg,
   foco,
 }: Tela & {
+  guia: PainelGuia
   preferencia: Preferencia
   livre: boolean
   local: string
@@ -90,37 +93,12 @@ export function mostrarDialogo({
     projetos?.menu(id, row, indice) ??
     roteiro.menu(id, indice ?? (id === 'lembranca' ? lembrancaPerto : localSinal), row) ??
     menuDoLivro(id, { g, livro, faixa, row, b, go, recado, pagina, dica })
+  const painelGuia = menuGuia(id, guia, b, ico, row, atSite, island())
   if (id === 'perfil') {
     title = 'Minha aventura'
     html = menuAvatar(b, ico, proposta.nome, local, livre, mission, perfil.somenteLeitura)
-  } else if (id === 'missoes') {
-    title = 'Missões'
-    html =
-      row(
-        g.phase >= 5 && !ride ? 'caminho' : 'mission',
-        'O caminho da Capi',
-        ponteAberta(g)
-          ? 'Ponte aberta'
-          : g.phase === 4
-            ? 'Leve a primeira luz ao Farol'
-            : 'Ajude o filhote para abrir a ponte',
-        'flag',
-      ) +
-      (!mission && !ride
-        ? row(
-            'jornada',
-            'O Piquenique da Capi',
-            livro.piquenique
-              ? 'Festa preparada'
-              : ponteAberta(g)
-                ? 'Ver o próximo passo'
-                : 'Depois de abrir a ponte',
-            'apple',
-          ) +
-          row('sinais', 'Os sinais da Íris', sinais.acesos.length + ' de 4 sinais', 'sparkles') +
-          row('segundoMapa', 'O segundo mapa da Íris', 'Aventuras e criações', 'map-pinned')
-        : '') +
-      row('book', 'Abrir Diário', 'Ver todas as descobertas', 'book-open')
+  } else if (painelGuia) {
+    ;[title, html] = painelGuia
   } else if (id === 'cuidados') {
     ;[title, html] = menuCuidados(
       row,
@@ -143,17 +121,35 @@ export function mostrarDialogo({
         )
         .join('') +
       (!mission && !ride ? b('vooMapa:' + activeMap, 'Vista aérea', 'eye') : '') +
-      '</div><div id="atlas"><canvas width="510" height="510"></canvas><div class="places">' +
+      '</div>' +
+      filtrar(b, guia.filtro) +
+      (activeMap && !ponteAberta(g)
+        ? row('objetivo:capi', 'Abra a ponte com a Capi', 'Veja como chegar ao Bosque.', 'flag')
+        : row(
+            'objetivo:' + guia.foco.id,
+            'Acompanhando · ' + guia.foco.titulo,
+            guia.foco.texto,
+            'flag',
+          )) +
+      '<div id="atlas"><canvas width="510" height="510"></canvas><div class="places">' +
       (perfil.patio?.atlas?.locais ?? sites)
         [activeMap]!.map(([n, x, z, ic], i) =>
-          b(
-            'place:' + i,
-            '<strong>' + (i + 1) + '</strong> ' + n,
-            ic,
-            (atSite === activeMap + ':' + i ? 'selected' : '') +
-              (!activeMap && i >= sites[0]!.length ? ' ramal' : ''),
-            activeMap && !ponteAberta(g) ? 'disabled' : '',
-          ),
+          guia.filtro &&
+          !guia.todos.some((o) => o.ilha === activeMap && o.ponto === i && atende(o, guia.filtro))
+            ? ''
+            : b(
+                'place:' + i,
+                '<strong>' +
+                  (i + 1) +
+                  '</strong> ' +
+                  n +
+                  (guia.foco.ilha === activeMap && guia.foco.ponto === i ? ico('flag') : ''),
+                ic,
+                (atSite === activeMap + ':' + i ? 'selected' : '') +
+                  (guia.foco.ilha === activeMap && guia.foco.ponto === i ? ' seguido' : '') +
+                  (!activeMap && i >= sites[0]!.length ? ' ramal' : ''),
+                activeMap && !ponteAberta(g) ? 'disabled' : '',
+              ),
         )
         .join('') +
       '</div></div><p>' +
@@ -164,6 +160,18 @@ export function mostrarDialogo({
   } else if (id === 'book') {
     title = perfil.patio?.capa ? '☀ Meu diário' : 'Meu diário'
     html =
+      (!ride && !mission
+        ? row('objetivo:' + guia.foco.id, 'Missão · ' + guia.foco.titulo, guia.foco.texto, 'flag') +
+          row(
+            'explorarMissoes',
+            'Explorar',
+            livro.paginas.length +
+              ' de 6 páginas · ' +
+              sinais.lembrancas.length +
+              ' de 4 lembranças',
+            'compass',
+          )
+        : '') +
       (!ride && !mission ? (perfil.patio?.pagina(row) ?? '') : '') +
       (!ride && !mission
         ? row(
