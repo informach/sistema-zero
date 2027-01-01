@@ -38,6 +38,7 @@ export function criarDespacho(r: Receptores, guia?: Receptor) {
 
 const manter = new Set<AcaoLocal['id']>([
   'filtrar',
+  'oficinaNico',
   'ouvirObjetivo',
   'pistaObjetivo',
   'controles',

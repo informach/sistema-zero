@@ -1,3 +1,4 @@
+import { oficinasDoNico } from '@sistemazero/arquipelago-contracts/correspondencia'
 import type { Estado, Faixa } from '../contratos'
 import { propostas } from '../faixas'
 import { sites } from '../ilhas/geografia'
@@ -12,6 +13,7 @@ import {
   tarefa,
 } from '../jornada'
 import { lugares, proximo, type Sinais } from '../sinais'
+import { oficinas as correio } from './correspondencia/locais'
 
 export const situacoes = ['A fazer', 'Em andamento', 'Pronta para concluir', 'Concluída'] as const
 export type Situacao = 0 | 1 | 2 | 3
@@ -45,6 +47,7 @@ export type Dados = {
   g: Pick<
     Estado,
     | 'phase'
+    | 'correspondencia'
     | 'dirs'
     | 'mode'
     | 'signal'
@@ -387,6 +390,31 @@ export function catalogo(d: Dados) {
       estado: p?.atual ? 3 : rascunho ? 1 : 0,
       repetir: true,
       alvo: { x: l.x, z: l.z },
+    })
+  }
+  for (const id of oficinasDoNico) {
+    const local = correio[id],
+      f = g.correspondencia?.[id]
+    lista.push({
+      id,
+      titulo: local.titulo,
+      grupo: 'O correio da Faísca',
+      ilha: 0,
+      ponto: local.ponto,
+      icone: local.icone,
+      texto: f?.entrega
+        ? 'Conquista no Diário.'
+        : f?.rascunho?.faixa === d.faixa
+          ? 'Continue o teste.'
+          : local.convite,
+      dica:
+        id === 'vento'
+          ? 'Procure a bancada e as três guias ao lado do Moinho.'
+          : 'Procure as placas de formas e o barco a leste da praia da canoa.',
+      estado: f?.entrega ? 3 : f?.rascunho ? 1 : 0,
+      repetir: true,
+      alvo: local.entrada,
+      acao: 'oficinaNico:' + id,
     })
   }
   for (const o of lista) if (o.ilha && !ponteAberta(g)) o.bloqueio = 'Abra a ponte com a Capi.'

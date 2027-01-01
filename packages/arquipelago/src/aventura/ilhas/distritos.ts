@@ -27,6 +27,7 @@ const chegadas: Record<string, Vista> = {
   '0:1': { x: 11, z: 30, rumo: 0.18 },
   '0:2': { z: 28, zoom: 15, inclinacao: 0.33 },
   '0:3': { zoom: 9, inclinacao: 0.5 },
+  '0:4': { rumo: -0.48, zoom: 13.2, curto: [0.75, 16], inclinacao: 0.31 },
   '0:5': { rumo: rumoPorto, olhar: rumoPorto + 0.23, zoom: 13, inclinacao: 0.32 },
   '0:8': { z: -13, zoom: 14 },
   '0:9': { zoom: 25, inclinacao: 0.21 },

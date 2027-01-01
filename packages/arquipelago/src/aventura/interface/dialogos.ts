@@ -5,6 +5,7 @@ import { menuCuidados } from '../cuidados'
 import { sites } from '../ilhas/geografia'
 import { animais as animal, ponteAberta } from '../jornada'
 import { menuDoLivro } from '../livro'
+import { diarioDeNico } from '../missoes/correspondencia/painel'
 import { atende, filtrar, menuGuia, type PainelGuia } from '../missoes/paineis'
 import { atracoes } from '../passeios'
 import { opcoes, type Preferencia } from './aparelho'
@@ -13,6 +14,7 @@ import { restaurarFoco } from './despacho'
 import { menuAvatar } from './menu-avatar'
 import type { Linha, Menu, Tela } from './tipos'
 export function mostrarDialogo({
+  oficinaNico,
   guia,
   b,
   ico,
@@ -53,6 +55,7 @@ export function mostrarDialogo({
   dlg,
   foco,
 }: Tela & {
+  oficinaNico?: Menu
   guia: PainelGuia
   preferencia: Preferencia
   livre: boolean
@@ -97,6 +100,10 @@ export function mostrarDialogo({
   if (id === 'perfil') {
     title = 'Minha aventura'
     html = menuAvatar(b, ico, proposta.nome, local, livre, mission, perfil.somenteLeitura)
+  } else if (oficinaNico) {
+    ;[title, html] = oficinaNico
+  } else if (id === 'correspondenciaDiario') {
+    ;[title, html] = diarioDeNico(g.correspondencia, row)
   } else if (painelGuia) {
     ;[title, html] = painelGuia
   } else if (id === 'cuidados') {
@@ -170,6 +177,14 @@ export function mostrarDialogo({
               sinais.lembrancas.length +
               ' de 4 lembranças',
             'compass',
+          )
+        : '') +
+      (!ride && !mission
+        ? row(
+            'correspondenciaDiario',
+            'O correio da Faísca',
+            'Entregas e testes do Moinho e do Porto',
+            'book-open',
           )
         : '') +
       (!ride && !mission ? (perfil.patio?.pagina(row) ?? '') : '') +
