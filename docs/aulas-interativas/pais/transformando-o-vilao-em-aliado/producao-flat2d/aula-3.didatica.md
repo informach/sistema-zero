@@ -532,6 +532,10 @@ Nas próximas aulas, a gente vai conversar sobre como usar esses três jeitos qu
 
 **Helena**
 
+E você já pode começar a praticar. Quando concluir esta aula, vai liberar a “O que eu digo agora?”, uma ferramenta que fica na página do curso. Seu filho travou, ficou bravo ou pediu “faz pra mim”? Você toca no que aconteceu, e ela te dá uma frase pra falar na hora.
+
+**Helena**
+
 Agora, faça a atividade “Três jeitos de ajudar”.
 
 [Prática · Três jeitos de ajudar](../index.html#3)

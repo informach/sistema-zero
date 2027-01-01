@@ -3,7 +3,7 @@ import { BarrasDoPc, Comando } from '@sistemazero/ui/kids/computador'
 import { CalendarDays, Check, Clock3, Keyboard, LineChart, Play, TrendingUp } from 'lucide-react'
 import { type ChangeEvent, useState } from 'react'
 import { Balao, Botao, CampoDeLista, Cartao, Progresso } from '../../../kids'
-import { type Historico, teclasParaRever } from './historico'
+import type { Historico } from './historico'
 import { totalDeVisitas } from './licoes'
 import { inicioDoPercurso, type Percurso } from './percurso'
 import { tempoLegivel, toquesPorMinuto } from './ritmo'
@@ -40,6 +40,7 @@ export function EvolucaoPessoal({
   faixa,
   percurso,
   historico,
+  paraRever,
   estrelas,
   situacao,
   medir,
@@ -48,6 +49,7 @@ export function EvolucaoPessoal({
   faixa: AgeBand
   percurso: Percurso
   historico: Historico
+  paraRever: readonly string[]
   estrelas: number
   situacao: string
   medir: (modo: Modo) => void
@@ -73,7 +75,6 @@ export function EvolucaoPessoal({
   const selecionada = percurso.faixas[selecionadaFaixa]
   const dias = daFaixa?.dias.length ?? 0
   const feitas = Object.keys(historico.visitas).length
-  const paraRever = teclasParaRever(historico)
   const ultimas = new Map(historico.registros.map((r) => [r.entrada, r]))
   const medidas = daFaixa?.referencias[modo] ?? []
   const inicio = medidas[0]

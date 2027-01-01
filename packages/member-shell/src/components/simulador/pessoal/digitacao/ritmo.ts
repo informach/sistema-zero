@@ -77,7 +77,10 @@ export function resumirReferencia(
       10_000,
       partes.reduce((n, p) => n + (p.toques ?? 0), 0),
     ),
-    tempoMs: partes.reduce((n, p) => n + (p.tempoMs ?? 0), 0),
+    tempoMs: Math.min(
+      86_400_000,
+      partes.reduce((n, p) => n + (p.tempoMs ?? 0), 0),
+    ),
     erros,
     interrompida: partes.some((p) => p.interrompida),
     comDica: partes.some((p) => p.comDica),

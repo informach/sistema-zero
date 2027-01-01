@@ -3341,7 +3341,7 @@
       "clipe": "video-a3-escolhas",
       "aula": 3,
       "titulo": "Escolher uma atividade que orienta",
-      "duracaoEstimadaS": 469,
+      "duracaoEstimadaS": 489,
       "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["controle"],
@@ -3962,6 +3962,18 @@
           "detalhe": "Mostrar um uso de cada vez, sem cartela de texto."
         },
         {
+          "ancora": "E você já pode começar a praticar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E você já pode começar a praticar.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Tela real da comemoração de fim de aula, com “Você liberou uma ferramenta”. Depois, a página do curso, com a ferramenta em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo."
+        },
+        {
           "ancora": "Agora, faça a atividade Três jeitos de ajudar.",
           "alvo": "helena",
           "pose": "apresentar",
@@ -4059,7 +4071,7 @@
         }
       ],
       "origem": "docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/transformando-o-vilao-em-aliado-aula-3.roteiro.md",
-      "hashFala": "187f3cb550a7ff79c9835bce59093a6e81470ba5afefbaf4b34568999f01dd87",
+      "hashFala": "c772a74e89d34fd065a8880198827743258ceb43a563ae0d53704794497aa18b",
       "locutor": "helena",
       "direcao": "Encerrar no convite à prática da aula três. Sem demonstrar a interface."
     },

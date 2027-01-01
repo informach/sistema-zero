@@ -134,7 +134,7 @@ Entender a diferença entre pista e resposta, descobrir onde o filho travou, ofe
 
 ## video-a3-escolhas · Escolher uma atividade que orienta
 
-Entender como uma atividade pode orientar a criança, reconhecer uma boa escolha e saber o que continua sendo a parte do adulto. Cerca de 469 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor, debinha-crianca.
+Entender como uma atividade pode orientar a criança, reconhecer uma boa escolha e saber o que continua sendo a parte do adulto. Cerca de 489 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor, debinha-crianca.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
@@ -182,7 +182,8 @@ Entender como uma atividade pode orientar a criança, reconhecer uma boa escolha
 | 42 | “E dá pra mudar até no meio da brincadeira.” | medio-da-professora | Mostrar Júlio recuando a mão. Dedé escolhe e testa a peça no celular. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 | 43 | “Nos três, uma coisa não muda.” | medio-da-professora | Helena olha para quem assiste. Rever a curva escolhida por Dedé e a seta trocada por Debinha. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
 | 44 | “Nas próximas aulas, a gente vai conversar sobre como usar esses três jeitos quando seu filho tá assistindo, jogando, se comunicando, pesquisando ou criando.” | medio-da-professora | Mostrar um uso de cada vez, sem cartela de texto. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
-| 45 | “Agora, faça a atividade Três jeitos de ajudar.” | medio-da-professora | Encerrar no convite à prática da aula três. Sem demonstrar a interface. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 45 | “E você já pode começar a praticar.” | medio-da-professora | Tela real da comemoração de fim de aula, com “Você liberou uma ferramenta”. Depois, a página do curso, com a ferramenta em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 46 | “Agora, faça a atividade Três jeitos de ajudar.” | medio-da-professora | Encerrar no convite à prática da aula três. Sem demonstrar a interface. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
@@ -192,7 +193,9 @@ Entender como uma atividade pode orientar a criança, reconhecer uma boa escolha
 - Linha 33. “O que você mudou da primeira versão pra essa?”
 - Linha 36. “Me mostra como você fez?”
 - Linha 42. “Agora deixa comigo”
-- Linha 45. “Três jeitos de ajudar”
+- Linha 45. “O que eu digo agora?”
+- Linha 45. “faz pra mim”
+- Linha 46. “Três jeitos de ajudar”
 
 **Dedé** “Ih, foi parar na grama! Peraí, tem uma dica aqui.”
 
