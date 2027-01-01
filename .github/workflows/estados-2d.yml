@@ -1,0 +1,28 @@
+name: Estúdio · diagnóstico de animação 2D em staging
+
+on:
+  push:
+    branches: [qa/estudio-estados-2d-1410681]
+
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    name: railway-staging-readonly-preflight
+    if: github.ref == 'refs/heads/qa/estudio-estados-2d-1410681'
+    runs-on: ubuntu-latest
+    # Railway pode pedir espera de mais de 17 minutos em leituras limitadas.
+    timeout-minutes: 30
+    env:
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      RAILWAY_PROJECT_ID: 415d5a1c-5f75-432c-8445-b395d0977ce3
+      STAGING_ENV_ID: f634cff6-aafb-4804-8b69-172fad4e946e
+      RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+      RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup-railway
+      - name: Verificar somente instruções do projeto 2D da conta indicada
+        run: node scripts/ci/estados-2d.mjs
