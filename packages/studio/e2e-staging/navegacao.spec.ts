@@ -115,6 +115,15 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
     })
     await p.locator('button').filter({ hasText: 'Digitação' }).first().waitFor()
     const ids = new Set<string>()
+    const chunks = new Set<string>()
+    p.on('response', (r) => {
+      const u = new URL(r.url())
+      if (
+        u.origin === familia &&
+        /^\/_next\/static\/chunks\/[a-zA-Z0-9_~.-]+\.js$/.test(u.pathname)
+      )
+        chunks.add(u.pathname)
+    })
     let posts = 0
     p.on('request', (r) => {
       if (r.method() === 'POST' && new URL(r.url()).pathname.endsWith('/demonstracoes')) posts++
@@ -138,6 +147,23 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
           { timeout: 11000 },
         )
         const b = await r.json()
+        if (i < 2) {
+          const u = new URL(r.url())
+          registrar('arquivos', { paths: [...chunks].join(' ') })
+          registrar('query', {
+            params: [...u.searchParams.entries()].map(([k, v]) => [
+              seg(k),
+              v?.length,
+              v === x.rev,
+              v === x.v,
+            ]),
+            erro: seg(b.error?.code),
+            raw: seg(b.code),
+            msg: ['Retomada', 'Página', 'inválida', 'consulta', 'parâmetros'].filter((t) =>
+              b.error?.message?.includes(t),
+            ),
+          })
+        }
         if (i < 2) registrar('leitura', { m, status: r.status(), vazio: b.demo === null })
         const t = r.request().timing()
         return { ms: Math.round(t.responseEnd), status: r.status(), b: b.data ?? b }
@@ -222,7 +248,7 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
           i,
           linha: String((err as Error).stack).match(/navegacao.spec.ts:(\d+)/)?.[1],
         })
-        if (++falhas >= 2) break
+        if (++falhas >= 1) break
       }
     }
     let retomadas = 0
