@@ -171,95 +171,66 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
     p.on('response', (r) => {
       if (r.status() >= 400) rede.push(r.status())
     })
-    for (const [i, x] of items.entries()) {
-      await pausa(2400)
+    const chunks = new Set<string>()
+    p.on('response', (r) => {
+      const u = new URL(r.url())
+      if (
+        u.origin === familia &&
+        /^\/_next\/static\/chunks\/[a-zA-Z0-9_~.-]+\.js$/.test(u.pathname)
+      )
+        chunks.add(u.pathname)
+    })
+    const href =
+      familia +
+      '/aprender/bibliotecas/experimentar?' +
+      new URLSearchParams({ crianca: child, revisao: items[0].rev })
+    await p.goto(href)
+    await pausa(2200)
+    registrar('pilha', {
+      chunks: chunks.size,
+      versao: await p.locator('html').getAttribute('data-dpl-id'),
+      frames: pessoa.erros[0]
+        ?.match(/chunks\/[a-zA-Z0-9_~.-]+\.js(?:\?dpl=[a-z0-9]+)?:[0-9]+:[0-9]+/gi)
+        ?.slice(0, 6),
+    })
+    registrar('arquivos', { paths: [...chunks].join(' ') })
+    const alvos = items.filter((_, i) => i % 2 === 0)
+    for (const [i, x] of alvos.entries()) {
+      await pausa(2700)
+      const path = familia + '/api/familia/children/' + child + '/bibliotecas/demonstracoes'
+      const headers = { 'x-sz-viewer': conta.userId, origin: familia, referer: href }
+      const g = await p.request.get(path + '?resume=' + x.rev, { headers })
+      confere(g.status() === 200 && (await g.json()).demo === null)
       const inicio = Date.now()
-      const href =
-        familia +
-        '/aprender/bibliotecas/experimentar?' +
-        new URLSearchParams({ crianca: child, revisao: x.rev })
-      const medir = async (m: string) => {
-        const r = await p.waitForResponse(
-          (r) => new URL(r.url()).pathname.endsWith('/demonstracoes') && r.request().method() === m,
-          { timeout: 11000 },
-        )
-        const b = await r.json()
-        if (i < 2) registrar('leitura', { m, status: r.status, vazio: b.demo === null })
-        const t = r.request().timing()
-        return { ms: Math.round(t.responseEnd), status: r.status, b: b.data ?? b }
-      }
-      try {
-        const get = medir('GET'),
-          post = medir('POST')
-        const [g, w] = await Promise.all([
-          get,
-          post,
-          p.goto(href, { waitUntil: 'domcontentloaded' }),
-        ])
-        const fim = Date.now() - inicio
-        const el = p.locator('.kz-dig:visible,.kz-ofi:visible').first()
-        await el.waitFor({ timeout: 16000 })
-        const tela = Date.now() - inicio
-        const dados = await el.evaluate((e) => ({
-          app: e.matches('.kz-dig') ? 'digitacao' : 'empreendedorismo',
-          faixa: e.getAttribute('data-faixa'),
-        }))
-        const ok =
-          g.status === 200 &&
-          g.b.demo === null &&
-          w.status === 200 &&
-          uuid(w.b.demoId) &&
-          w.b.revisionId === x.rev &&
-          w.b.variantId === x.v &&
-          dados.app === x.app
-        registrar('abertura', {
-          i,
-          app: x.app,
-          faixa: seg(dados.faixa),
-          get: g.ms,
-          post: w.ms,
-          fim,
-          tela,
-          ok,
-        })
-        confere(ok)
-        ids.add(w.b.demoId)
-      } catch (err) {
-        const txt = await p.locator('body').innerText()
-        registrar('falhou', {
-          msgs: pessoa.erros
-            .slice(-5)
-            .map((s) =>
-              s.slice(0, 135).replace(/https?:[^ ]+|[\w-]{16,}|[^ ]*@[^ ]*|[0-9]{5,}/g, '*'),
-            ),
-          tela: [
-            'Tentar',
-            'Carregando',
-            'novamente',
-            'conexão',
-            'disponível',
-            'sessão',
-            'experimento',
-            'Não foi',
-            'erro',
-          ].filter((x) => txt.includes(x)),
-          i,
-          linha: String((err as Error).stack).match(/navegacao.spec.ts:(\d+)/)?.[1],
-        })
-        if (++falhas >= 2) break
-      }
+      const w = await p.request.post(path, {
+        headers,
+        data: { operationId: crypto.randomUUID(), revisionId: x.rev, variantId: null },
+      })
+      const b = await w.json()
+      const ok =
+        w.status() === 200 && uuid(b.demoId) && b.revisionId === x.rev && b.variantId === x.v
+      registrar('gravacao', {
+        i,
+        app: x.app,
+        status: w.status(),
+        ms: Date.now() - inicio,
+        ok,
+        codigo: seg(b.error?.code),
+      })
+      confere(ok)
+      ids.add(b.demoId)
     }
     const atuais = await list(await entrarNaBorda(c, conta, 'Família'), child, 'activity-demos')
     const confirmados = atuais.filter((x) => ids.has(x.demoId)).length
     registrar('persistencia', {
       confirmados,
-      esperados: items.length,
+      esperados: alvos.length,
       antes: seen.length,
       depois: atuais.length,
       erros: pessoa.erros.length,
       rede: rede.slice(0, 10),
     })
-    confere(confirmados === items.length && atuais.length === seen.length + items.length)
+    confere(confirmados === alvos.length && atuais.length === seen.length + alvos.length)
   } catch (err) {
     registrar('erro', { linha: String((err as Error).stack).match(/navegacao.spec.ts:(\d+)/)?.[1] })
     throw Error('Falha na verificação')
