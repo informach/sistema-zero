@@ -386,7 +386,7 @@
   line-height: 1.12;
 }
 .pl-kinds img,
-.pl-desktop,
+.pl-guide .pl-desktop,
 .pl-edit,
 .pl-guide .pl-steps[data-open="false"] {
   display: none;
@@ -618,6 +618,12 @@
   height: 34px;
   border-radius: 50px;
   background: #607297;
+}
+.pl-reminder [aria-checked="true"]::before {
+  background: var(--blue, #0056b4);
+}
+.pl-reminder [role="switch"][aria-checked="true"] span {
+  left: 28px;
 }
 .pl-reminder [role="switch"] span {
   position: absolute;

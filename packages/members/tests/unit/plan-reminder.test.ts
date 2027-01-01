@@ -4,9 +4,14 @@ import {
   checkStop,
   dedupe,
   nextReminder,
+  planReminders,
+  type ReminderQueue,
+  SkipReminder,
   shouldSend,
   signStop,
 } from '../../src/application/learning/plan-reminder'
+import { CourseNotFoundError } from '../../src/domain/course/course.errors'
+import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 
 const grant = {
   accountId: crypto.randomUUID(),
@@ -67,4 +72,73 @@ test('uma vez por filho, só no dia certo, sem resposta e com atraso de até dua
   ).toBe(false)
   expect(dedupe(grant, date)).toBe(dedupe({ ...grant }, date))
   expect(dedupe(grant, date)).not.toBe(dedupe({ ...grant, childId: crypto.randomUUID() }, date))
+})
+test('a fila confere conta de teste, acesso e ferramenta antes de enviar, e repete só após indisponibilidade', async () => {
+  const due = { ...grant, due: now }
+  const queue: ReminderQueue = {
+    due: async () => [due],
+    attempt: async (_candidate, _clock, submit) => {
+      try {
+        await submit({ date, frase: 'Teste', sinal: 'Uma pista' } as PlanDay, grant.consent)
+      } catch (e) {
+        if (!(e instanceof SkipReminder)) throw e
+      }
+    },
+    unsubscribe: async () => {},
+  }
+  const identity = {
+    id: grant.accountId,
+    email: 'plano@teste.invalid',
+    firstName: 'Teste',
+    activated: true,
+  }
+  const auth = { getAccountIdentities: async () => [identity] }
+  const access = {
+    requireById: async () => ({
+      course: { slug: 'qa-plano', audience: 'adult', courseTools: { enabled: ['plano'] } },
+    }),
+  } as unknown as Parameters<typeof planReminders>[3]
+  const options = {
+    root: 'https://example.invalid',
+    secret: crypto.randomUUID(),
+    production: false,
+  }
+  const sent: Parameters<Parameters<typeof planReminders>[2]['sendEmail']>[0][] = []
+  const mail = {
+    sendEmail: async (message: (typeof sent)[number]) => {
+      sent.push(message)
+    },
+  }
+  const run = (allowed = access, test: string | undefined = identity.email) =>
+    planReminders(queue, auth, mail, allowed, () => now, { ...options, test })()
+  expect(await run(access, 'outra@teste.invalid')).toBe(0)
+  expect(
+    await run({
+      requireById: async () => {
+        throw new CourseNotFoundError()
+      },
+    }),
+  ).toBe(0)
+  expect(
+    await run({
+      requireById: async () => {
+        throw new AccessDeniedError()
+      },
+    }),
+  ).toBe(0)
+  expect(
+    await run({
+      requireById: async () => {
+        throw new Error('Indisponível')
+      },
+    }),
+  ).toBe(1)
+  expect(sent).toHaveLength(0)
+  expect(await run()).toBe(0)
+  expect(sent).toHaveLength(1)
+  expect(sent[0]?.recipient.email).toBe(identity.email)
+  expect(sent[0]?.idempotencyKey).toBe(dedupe(grant, date))
+  expect(
+    checkStop(new URL(sent[0]?.variables.parar ?? '').hash.slice(1), options.secret, now),
+  ).toEqual(grant)
 })

@@ -140,8 +140,7 @@ await runFamiliaComponentBrowser(
             })
           })
           await page
-            .locator('.pl-phrase button')
-            .filter({ hasText: /mensagem/ })
+            .getByRole('button', { name: /a mensagem$/ })
             .first()
             .click()
           if (width >= 1024)

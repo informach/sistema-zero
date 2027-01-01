@@ -1,5 +1,7 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import type { PlanDay, PlanSettings } from '@sistemazero/core/course-tools/plan-commands'
+import { CourseNotFoundError } from '../../domain/course/course.errors'
+import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { localDay, plusDays, weekday } from './plan'
 export type Owner = { accountId: string; courseId: string; childId: string }
 export const zoneMinutes = (at: Date) => {
@@ -158,6 +160,7 @@ export function planReminders(
           const [identity] = await auth.getAccountIdentities([accountId])
           const allowed =
             identity &&
+            identity.id === accountId &&
             (opts.production || identity.email.toLowerCase() === opts.test?.toLowerCase())
           let slug = ''
           if (allowed) {
@@ -175,13 +178,7 @@ export function planReminders(
               )
                 slug = check.course.slug
             } catch (e) {
-              if (
-                !(e instanceof Error) ||
-                !/AccessDenied|CourseNotFound|PermissionDenied|Forbidden/.test(
-                  e.name + ' ' + e.constructor.name,
-                )
-              )
-                throw e
+              if (!(e instanceof AccessDeniedError || e instanceof CourseNotFoundError)) throw e
             }
           }
           const selected = owner
