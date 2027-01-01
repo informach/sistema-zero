@@ -1,3 +1,4 @@
+import { planTool } from '@sistemazero/core/course-tools'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import {
   PathnameContext,
@@ -5,6 +6,7 @@ import {
 } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
 import { CommunityFrame } from '../../src/components/community/community-frame'
+import { LockedGame } from '../../src/components/familia/course-tools/locked-game'
 import { ScreenPlan } from '../../src/components/familia/course-tools/plan/screen-plan'
 
 const MARIANA = '66666666-aaaa-4666-8666-666666666666'
@@ -37,12 +39,29 @@ function Fixture() {
             ]}
             nickname="Lua Criadora"
           >
-            <ScreenPlan
-              title="Transformando o vilão em aliado"
-              slug="curso-teste"
-              suggestions={[]}
-              outline={Array.from({ length: 10 }, (_, i) => 'aula-' + (i + 1))}
-            />
+            {window.location.search === '?fechado' ? (
+              <LockedGame
+                tool={planTool}
+                title="Transformando o vilão em aliado"
+                slug="curso-teste"
+                gate={{
+                  open: false,
+                  lessonId: 'aula-10',
+                  number: 10,
+                  remaining: 2,
+                  started: true,
+                  nextId: 'aula-9',
+                  lessonTitle: 'Antes de ir',
+                }}
+              />
+            ) : (
+              <ScreenPlan
+                title="Transformando o vilão em aliado"
+                slug="curso-teste"
+                suggestions={[]}
+                outline={Array.from({ length: 10 }, (_, i) => 'aula-' + (i + 1))}
+              />
+            )}
           </CommunityFrame>
         </SearchParamsContext.Provider>
       </PathnameContext.Provider>

@@ -125,11 +125,14 @@ await runFamiliaComponentBrowser(
         if (width >= 768 && browser === 'chromium')
           await page.locator('.tool-actions button').first().waitFor({ timeout: 4500 })
         if (screen === 'menina13') {
-          await page.evaluate(() => {
-            Object.defineProperty(navigator, 'share', {
-              configurable: true,
-              value: () => Promise.reject(new DOMException('Cancelado', 'AbortError')),
-            })
+          await page.evaluate((desktop) => {
+            if (desktop)
+              Object.defineProperty(navigator, 'share', { configurable: true, value: undefined })
+            else
+              Object.defineProperty(navigator, 'share', {
+                configurable: true,
+                value: () => Promise.reject(new DOMException('Cancelado', 'AbortError')),
+              })
             Object.defineProperty(navigator, 'clipboard', {
               configurable: true,
               value: {
@@ -138,7 +141,12 @@ await runFamiliaComponentBrowser(
                 },
               },
             })
-          })
+            document.execCommand = (command) => {
+              if (command !== 'copy') return false
+              window.copiedMessage = document.querySelector('textarea[readonly]')?.value
+              return !!window.copiedMessage
+            }
+          }, width >= 1024)
           await page
             .getByRole('button', { name: /a mensagem$/ })
             .first()
@@ -217,7 +225,27 @@ await runFamiliaComponentBrowser(
 
     for (const width of sizes) {
       await page.setViewportSize({ width, height: width === 360 ? 640 : width < 600 ? 800 : 1000 })
+      await page.goto(origin + '/cursos/curso-teste/ferramentas/plano-telas-aliadas?fechado')
+      await page
+        .locator('h1')
+        .filter({ hasText: /Plano Telas/ })
+        .waitFor({ timeout: 7000 })
+      await capture('fechado', width)
+      state.children[0] = { ...demo, answers: {} }
+      await page.goto(origin + '/cursos/curso-teste/ferramentas/plano-telas-aliadas')
+      await page
+        .getByLabel(/Primeiro nome/)
+        .first()
+        .waitFor({ timeout: 7000 })
+      await capture('ficha', width)
       await open('corrido')
+      await page.evaluate(() => window.dispatchEvent(new Event('offline')))
+      await page
+        .getByText(/Sem internet/)
+        .first()
+        .waitFor({ timeout: 5000 })
+      await capture('offline', width)
+      await page.evaluate(() => window.dispatchEvent(new Event('online')))
       await page
         .locator('.pl-phrase')
         .getByRole('button', { name: /Mudar do meu jeito/ })
@@ -251,6 +279,21 @@ await runFamiliaComponentBrowser(
       await capture('historico', width)
       await page.locator('.pl-record summary').first().click()
       await capture('usos', width)
+      await page.getByRole('button', { name: 'Apagar o plano', exact: true }).click()
+      await capture('apagar', width)
+      if (width === 360) {
+        await page
+          .getByRole('button', { name: /Baixar em PDF/ })
+          .first()
+          .click()
+        const file = page.getByRole('link', { name: 'Abrir PDF' }).first()
+        await file.waitFor({ timeout: 12000 })
+        const bytes = await file.evaluate(async (a) =>
+          Array.from(new Uint8Array(await (await fetch(a.href)).arrayBuffer())),
+        )
+        const { writeFile } = await import('node:fs/promises')
+        await writeFile(join(artifacts, 'usos.pdf'), Buffer.from(bytes))
+      }
       await open('resumo')
       await page.locator('[data-screen=resumo] button').last().click()
       await page.locator('[data-screen=semana] .pl-week').waitFor({ timeout: 7000 })

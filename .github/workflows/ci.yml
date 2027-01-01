@@ -343,7 +343,7 @@ jobs:
           (cd packages/studio && bun --no-env-file run check:family-training && bun --no-env-file scripts/gen-training-art.ts --check && bun --no-env-file test ./src/official-extensions/training-game/__tests__/familia.test.js)
           bun --no-env-file scripts/cursos/gerar-plano.ts --check
           bun --no-env-file test ./packages/core/tests/course-tools.test.ts ./packages/members/tests/unit/course-tools.test.ts
-          bun --no-env-file test ./packages/members/tests/unit/plan.test.ts ./packages/members/tests/unit/plan-week.test.ts ./packages/members/tests/unit/plan-reminder.test.ts ./packages/familia/tests/plano-pdf.test.ts
+          bun --no-env-file test ./packages/members/tests/unit/plan.test.ts ./packages/core/tests/plan-tools.test.ts ./packages/members/tests/unit/plan-week.test.ts ./packages/members/tests/unit/plan-reminder.test.ts ./packages/familia/tests/plano-pdf.test.ts
           (cd packages/familia && bun --no-env-file test ./src/components/familia/course-tools ./tests/jogo-treino-cenario.test.ts)
           (cd packages/admin && bun --no-env-file test ./tests/course-tools.test.tsx ./tests/lesson-manifest-export.test.ts)
           bun --no-env-file run --cwd packages/studio-runtime check:validation-profile
