@@ -1,0 +1,96 @@
+import { afterEach, expect, test } from 'bun:test'
+import { AGE_BANDS } from '@sistemazero/core/age-bands/vocabulary'
+import { cabeNoTeclado } from '@sistemazero/ui/kids/computador'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { Keyboard } from 'lucide-react'
+import {
+  concluir,
+  type Medida,
+  proximaVisita,
+  teclasParaRever,
+  vazio,
+} from '../../member-shell/src/components/simulador/pessoal/digitacao/historico'
+import {
+  licao,
+  semanas,
+  totalDeVisitas,
+} from '../../member-shell/src/components/simulador/pessoal/digitacao/licoes'
+import { DigitacaoPessoal } from '../../member-shell/src/components/simulador/pessoal/digitacao/programa'
+
+afterEach(() => {
+  cleanup()
+  localStorage.clear()
+})
+
+test('cada faixa tem doze grupos de cinco lições e todos os alvos servem ao teclado da prática', () => {
+  for (const faixa of AGE_BANDS) {
+    expect(semanas[faixa]).toHaveLength(12)
+    for (let i = 0; i < totalDeVisitas; i++) {
+      const { aquecer, praticar, texto } = licao(faixa, i)
+      for (const frase of [aquecer, praticar, texto]) {
+        expect(cabeNoTeclado(frase), `${faixa}: ${frase}`).toBe(true)
+        if (faixa === 'faisca') expect(frase).toMatch(/^(?:[aeiou]+|[123]+)$/)
+      }
+    }
+  }
+})
+
+const medida: Medida = {
+  entrada: 'teclado',
+  alvos: 10,
+  dePrimeira: 8,
+  erros: { f: 2 },
+  comDica: false,
+}
+
+test('a mesma sessão não conta duas vezes e só recomenda revisão após trocas em dias distintos', () => {
+  const primeira = concluir(vazio, { id: '1', dia: '2027-01-02', medida, visita: 0 })
+  const repetida = concluir(primeira, { id: '1', dia: '2027-01-02', medida, visita: 0 })
+  expect(repetida.registros).toHaveLength(1)
+  expect(proximaVisita(repetida)).toBe(1)
+  expect(teclasParaRever(repetida)).toEqual([])
+  const nova = concluir(repetida, { id: '2', dia: '2027-01-03', medida, visita: 2 })
+  expect(teclasParaRever(nova)).toEqual(['f'])
+  expect(proximaVisita(nova)).toBe(1)
+})
+
+test('pausa no fim do aquecimento, retoma na próxima rodada e guarda a lição no perfil correto', async () => {
+  const janela = {
+    programa: { id: 'Digitação', nome: 'Digitação', cor: 'azul', icone: Keyboard },
+  } as const
+  const props = {
+    janela,
+    faixa: 'faisca',
+    n: 0,
+    perfil: 'teste-a',
+    chave: 'qa:a',
+    ativo: true,
+  } as const
+  const tela = render(<DigitacaoPessoal {...props} />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Começar treino' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Usar campo de texto' }))
+  fireEvent.change(screen.getByRole('textbox', { name: 'Digite o texto da folha' }), {
+    target: { value: 'a' },
+  })
+  expect(await screen.findByRole('button', { name: 'Próxima rodada' })).toBeTruthy()
+  expect(JSON.parse(localStorage.getItem('qa:a:digitacao:2') ?? '{}').sessao.etapa).toBe(1)
+  tela.unmount()
+
+  const retomada = render(<DigitacaoPessoal {...props} />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Retomar treino' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Usar campo de texto' }))
+  fireEvent.change(screen.getByRole('textbox', { name: 'Digite o texto da folha' }), {
+    target: { value: 'aa' },
+  })
+  fireEvent.click(await screen.findByRole('button', { name: 'Próxima rodada' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Usar campo de texto' }))
+  fireEvent.change(screen.getByRole('textbox', { name: 'Digite o texto da folha' }), {
+    target: { value: 'a' },
+  })
+  fireEvent.click(await screen.findByRole('button', { name: 'Terminar treino' }))
+  expect(await screen.findByRole('button', { name: 'Praticar mais' })).toBeTruthy()
+  retomada.unmount()
+  render(<DigitacaoPessoal {...props} perfil="teste-b" chave="qa:b" />)
+  expect(await screen.findByRole('button', { name: 'Começar treino' })).toBeTruthy()
+  expect(localStorage.getItem('qa:b:digitacao:2')).toBe(null)
+})

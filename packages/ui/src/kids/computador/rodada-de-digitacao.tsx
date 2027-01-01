@@ -135,6 +135,7 @@ export function RodadaDeDigitacao({
   som,
   onPedido,
   onResposta,
+  onTentativa,
   onFim,
 }: {
   faixa: AgeBand
@@ -160,6 +161,13 @@ export function RodadaDeDigitacao({
   onPedido: (fala: Fala) => void
   /** A tecla trocada; `null` no toque seguinte. */
   onResposta: (fala: Fala | null) => void
+  /** A prática pessoal observa a posição esperada, sem receber o texto que a pessoa digitou. */
+  onTentativa?: (tentativa: {
+    posicao: number
+    esperada: string
+    acertou: boolean
+    entrada: 'teclado' | 'tela'
+  }) => void
   onFim: (resultado: Resultado) => void
 }) {
   const raiz = useRef<HTMLDivElement>(null)
@@ -220,9 +228,9 @@ export function RodadaDeDigitacao({
   const pedido =
     (!fim && aSeguir(faixa, frase, r.pos)) || outroPedido || pedidoDaRodada(faixa, frase, pista)
   const [titulo, apoio] = pedido
-  const contar = useRef({ onPedido, onResposta, onFim, som })
+  const contar = useRef({ onPedido, onResposta, onTentativa, onFim, som })
   useLayoutEffect(() => {
-    contar.current = { onPedido, onResposta, onFim, som }
+    contar.current = { onPedido, onResposta, onTentativa, onFim, som }
   })
   useLayoutEffect(() => {
     contar.current.onPedido([titulo, apoio])
@@ -265,7 +273,7 @@ export function RodadaDeDigitacao({
   }, [tocada])
 
   /** Uma tecla que escreve: a da tela ou a do teclado de verdade. */
-  function escrever(escrito: string, tecla: string) {
+  function escrever(escrito: string, tecla: string, entrada: 'teclado' | 'tela') {
     const s = agora.current
     const certa = frase[s.pos]
     if (certa === undefined) return
@@ -292,6 +300,7 @@ export function RodadaDeDigitacao({
       if (s.acento && !c.normalize('NFD')[1]) c = (c + marks[s.acento]).normalize('NFC')
     }
     const ok = (pequeno ? c.toLowerCase() : c) === certa
+    contar.current.onTentativa?.({ posicao: s.pos, esperada: certa, acertou: ok, entrada })
     const [certas, trocas] = s.counts[certa] ?? [0, 0]
     const novo = {
       elapsed,
@@ -336,7 +345,7 @@ export function RodadaDeDigitacao({
     const { shift, caps } = agora.current
     if (k === 'Shift') return mudar({ shift: !shift })
     mudar({ shift: false })
-    escrever(virtualKey(k, shift, caps), k)
+    escrever(virtualKey(k, shift, caps), k, 'tela')
   }
 
   /** O teclado de verdade vale em qualquer lugar da página que não seja um campo de escrever. */
@@ -385,7 +394,7 @@ export function RodadaDeDigitacao({
     if (lugar?.closest('button')) raiz.current.focus({ preventScroll: true })
     if (!morta) {
       const tecla = alvoDe(e.key).tecla
-      return escrever(e.key, tecla)
+      return escrever(e.key, tecla, 'teclado')
     }
     const doTeclado: Record<string, string> = {
       Quote: e.shiftKey ? '^' : '~',
@@ -393,7 +402,7 @@ export function RodadaDeDigitacao({
     }
     const { tecla, shift } = alvoDe(frase[agora.current.pos] ?? '')
     const acento = doTeclado[e.code] ?? virtualKey(tecla, shift, false)
-    escrever(marks[acento] ? acento : '´', marks[acento] ? tecla : '´')
+    escrever(marks[acento] ? acento : '´', marks[acento] ? tecla : '´', 'teclado')
   }
   const ouvirTecla = useRef(deVerdade)
   useLayoutEffect(() => {
