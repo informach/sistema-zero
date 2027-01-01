@@ -13,8 +13,8 @@ import {
   Recado,
   Voltar,
 } from '@sistemazero/member-shell/components/kids'
+import { useLearningEntry } from '@sistemazero/member-shell/components/learning-entry'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import {
   AberturaDoJogo,
   BarraDoJogo,
@@ -32,6 +32,7 @@ import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { AdultoDoJogo } from './adulto-do-jogo'
 
 import { roteiroDaDemonstracao } from './demonstracoes'
+import { lerRodadas, type RetomarPartida } from './leitura-da-partida'
 import { ComAsCores, jogoNaTrilha } from './na-trilha'
 
 const DemonstracaoDoJogo = dynamic(
@@ -51,7 +52,7 @@ export type AcaoDaAbertura =
   | {
       tipo: 'continuar'
       tentativa: string
-      onClick: () => void
+      onClick: (retomar?: RetomarPartida) => void
       aoRecomecar?: (id: string) => void
     }
   /** O jogo foi trocado por um novo, e quem não tinha começado encontra o novo no mapa. */
@@ -74,20 +75,15 @@ function useRodadasFeitas(tentativa: string | null) {
     versao: number
     feitas: boolean[]
   } | null>(null)
+  const entrada = useLearningEntry()
+  const atual = useRef<{ entrada: typeof entrada; retomar: RetomarPartida } | null>(null)
   useEffect(() => {
     if (!tentativa) return
-    const pedido = new AbortController()
-    void Promise.all([
-      import('@sistemazero/core/activity-attempts'),
-      sessionFetch(`/api/bibliotecas/tentativas/${tentativa}`, {
-        cache: 'no-store',
-        signal: pedido.signal,
-      }),
-    ])
-      .then(async ([{ ActivityPlayerViewSchema }, resposta]) => {
-        if (!resposta.ok) return
-        const view = ActivityPlayerViewSchema.parse(await resposta.json())
-        if (pedido.signal.aborted) return
+    const pedido = lerRodadas(tentativa)
+    atual.current = { entrada, retomar: pedido.retomar }
+    void pedido.leitura
+      .then((view) => {
+        if (atual.current?.retomar !== pedido.retomar) return
         setRegistro({
           id: tentativa,
           versao: view.attempt.version,
@@ -98,9 +94,15 @@ function useRodadasFeitas(tentativa: string | null) {
       })
       // Sem o andamento, a abertura continua: só não diz a rodada.
       .catch(() => undefined)
-    return () => pedido.abort()
-  }, [tentativa])
-  return registro?.id === tentativa ? registro : null
+    return () => {
+      atual.current = null
+      pedido.sair()
+    }
+  }, [tentativa, entrada])
+  return {
+    registro: registro?.id === tentativa ? registro : null,
+    pendente: () => (atual.current?.entrada === entrada ? atual.current.retomar : undefined),
+  }
 }
 
 function VoltaDoDesafio({
@@ -239,7 +241,10 @@ export function AberturaDoJogoDaTrilha({
   const faisca = jogo.faixa === 'faisca'
   const total = content.steps.length
   const [dispensada, dispensar] = useState<string | null>(null)
-  const registro = useRodadasFeitas(acao.tipo === 'continuar' ? acao.tentativa : null)
+  // Na Faísca só o desafio mostra a história em que a criança parou.
+  const { registro, pendente } = useRodadasFeitas(
+    acao.tipo === 'continuar' && (!faisca || jogo.desafio) ? acao.tentativa : null,
+  )
   const feitas =
     acao.tipo === 'deNovo'
       ? content.steps.map(() => true)
@@ -345,7 +350,7 @@ export function AberturaDoJogoDaTrilha({
                 cheio
                 icone={acao.tipo === 'deNovo' ? RotateCcw : undefined}
                 ocupado={acao.tipo !== 'continuar' && acao.ocupado && 'Abrindo'}
-                onClick={acao.onClick}
+                onClick={acao.tipo === 'continuar' ? () => acao.onClick(pendente()) : acao.onClick}
               >
                 {BOTAO[acao.tipo]}
               </Botao>
@@ -379,7 +384,7 @@ export function AberturaDoJogoDaTrilha({
           key={registro.id}
           feitas={feitas}
           parou={parou}
-          continuar={acao.onClick}
+          continuar={() => acao.onClick(pendente())}
           fechar={() => dispensar(registro.id)}
           recomecar={async () => {
             const { createActivityPlayerApi } = await import(
