@@ -133,7 +133,7 @@ export function RecadosView({
       setDesktop(true)
       return
     }
-    const media = window.matchMedia('(min-width: 64rem)')
+    const media = window.matchMedia('(min-width: 80rem)')
     function atualizar() {
       setDesktop(media.matches)
     }
@@ -331,8 +331,8 @@ export function RecadosView({
   const vazia = !itens.length && !algumaFalha && !visiveis.temMais && !filtrado && !selecionado
   return (
     <CaixaContext.Provider value={contexto}>
-      {selecionado ? <h1 className="sr-only lg:hidden">Recados</h1> : null}
-      <div className={selecionado ? 'max-lg:hidden' : undefined}>
+      {selecionado ? <h1 className="sr-only xl:hidden">Recados</h1> : null}
+      <div className={selecionado ? 'max-xl:hidden' : undefined}>
         <PageBand
           tone="conta"
           icon={Mail}
@@ -398,7 +398,7 @@ export function RecadosView({
           </div>
         ) : (
           <>
-            <div className={cn('flex flex-col gap-3', selecionado && 'max-lg:hidden')}>
+            <div className={cn('flex flex-col gap-3', selecionado && 'max-xl:hidden')}>
               {criancas.length ? (
                 <LinhaDeFiltro rotulo="De quem">
                   <Filtro
@@ -426,7 +426,7 @@ export function RecadosView({
                   ))}
                 </LinhaDeFiltro>
               ) : null}
-              <div className="lg:hidden flex items-center gap-3">
+              <div className="xl:hidden flex items-center gap-3">
                 <label className="font-bold" htmlFor="assunto-recados">
                   Assunto
                 </label>
@@ -449,7 +449,7 @@ export function RecadosView({
                   ))}
                 </select>
               </div>
-              <div className="max-lg:hidden">
+              <div className="max-xl:hidden">
                 <LinhaDeFiltro rotulo="Assunto">
                   <Filtro
                     ativo={filtro.assunto === null}
@@ -476,10 +476,10 @@ export function RecadosView({
               </p>
             ) : null}
 
-            <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(19rem,23.75rem)_minmax(0,1fr)]">
+            <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 xl:grid-cols-[minmax(19rem,23.75rem)_minmax(0,1fr)]">
               <section
                 aria-label="Conversas"
-                className={cn('sz-card overflow-hidden p-0', selecionado && 'max-lg:hidden')}
+                className={cn('sz-card overflow-hidden p-0', selecionado && 'max-xl:hidden')}
               >
                 {falhas.diretorio ? (
                   <div className="border-border border-b px-4 py-3.5">
@@ -577,7 +577,7 @@ export function RecadosView({
 
               <div className="flex min-w-0 flex-col gap-5">
                 {previa ? (
-                  <div className="max-lg:hidden">
+                  <div className="max-xl:hidden">
                     <RecadoThreadClient
                       key={previa.thread.id}
                       threadId={previa.thread.id}
@@ -589,7 +589,7 @@ export function RecadosView({
                   children
                 ) : null}
                 {cartoes.length ? (
-                  <div className="hidden lg:grid grid-cols-[repeat(auto-fit,minmax(min(16rem,100%),1fr))] gap-5">
+                  <div className="hidden xl:grid grid-cols-[repeat(auto-fit,minmax(min(16rem,100%),1fr))] gap-5">
                     {cartoes.map(({ crianca, item }) => (
                       <CartaoDaCrianca
                         key={crianca.id}
@@ -630,7 +630,7 @@ function LinhaDeFiltro({ rotulo, children }: { rotulo: string; children: ReactNo
     <div role="group" aria-label={rotulo} className="flex flex-wrap items-center gap-2">
       <span
         aria-hidden
-        className="max-lg:sr-only w-[4.5rem] flex-none font-extrabold text-[0.85rem] text-muted-foreground"
+        className="max-xl:sr-only w-[4.5rem] flex-none font-extrabold text-[0.85rem] text-muted-foreground"
       >
         {rotulo}
       </span>
@@ -657,7 +657,7 @@ function Filtro({
       aria-pressed={ativo}
       onClick={onClick}
       style={tom}
-      className="sz-filtro min-h-11 max-w-full whitespace-normal! [overflow-wrap:anywhere] max-lg:px-3! text-[0.85rem]"
+      className="sz-filtro min-h-11 max-w-full whitespace-normal! [overflow-wrap:anywhere] max-xl:px-3! text-[0.85rem]"
     >
       {crianca ? (
         <span
@@ -760,7 +760,7 @@ function LinhaDoRecado({
     'grid grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-3 max-sm:gap-2 border-border border-b px-4 py-3.5 max-sm:px-3 [overflow-wrap:anywhere] text-foreground no-underline',
     atual
       ? 'bg-(--parte-conta-suave)'
-      : cn(href && 'hover:bg-(--chao)', emPrevia && 'lg:bg-(--parte-conta-suave)'),
+      : cn(href && 'hover:bg-(--chao)', emPrevia && 'xl:bg-(--parte-conta-suave)'),
   )
   return (
     <li>

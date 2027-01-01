@@ -101,7 +101,9 @@ export function medirLargura() {
       (el.matches('input') && !marcador && !/^(range|file|color|hidden)$/.test(el.type))
     if (escreve && Number.parseFloat(estilo.fontSize) < 16)
       defeitos.add(`campo com letra de ${estilo.fontSize}: ${nome(el)}`)
-    if (escreve && el.matches('input') && el.scrollWidth > el.clientWidth + 1)
+    // A frase comprida que a pessoa escreveu rola no campo; a dica, o telefone e o CPF cabem.
+    const cabe = el.value ? el.value.length <= 18 : true
+    if (escreve && cabe && el.matches('input') && el.scrollWidth > el.clientWidth + 1)
       defeitos.add(`texto cortado no campo: ${(el.value || el.placeholder).slice(0, 44)}`)
   }
 

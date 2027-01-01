@@ -90,7 +90,7 @@ export function AjudaBusca({
               aria-controls={resultsId}
               autoComplete="off"
               placeholder="Curso, cobrança, jogo…"
-              className="min-h-11 min-w-0 flex-1 border-0 bg-transparent font-bold text-(--pen-tinta) text-[1.05rem] outline-none placeholder:font-semibold placeholder:text-(--pen-tinta-suave)"
+              className="min-h-11 min-w-0 flex-1 border-0 bg-transparent font-bold text-(--pen-tinta) text-[1.05rem] outline-none max-[359px]:text-[0.9rem] placeholder:font-semibold placeholder:text-(--pen-tinta-suave)"
             />
             <span
               aria-live="polite"

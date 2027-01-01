@@ -263,7 +263,7 @@ export function RecadoThreadClient({
 
   return (
     <div className="flex flex-col gap-4">
-      {!previa ? <BackLink href={voltar} label="Recados" className="lg:hidden" /> : null}
+      {!previa ? <BackLink href={voltar} label="Recados" className="xl:hidden" /> : null}
       {/* Na prévia, qualquer gesto dentro da conversa (clicar, escrever) é abrir de fato. */}
       <section
         aria-labelledby="recado-titulo"

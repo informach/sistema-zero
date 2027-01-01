@@ -122,7 +122,7 @@ export function ConversaDaCrianca({
       <BackLink
         href={caixa?.lista ?? FAMILIA_ROUTES.recados}
         label="Recados"
-        className="lg:hidden"
+        className="xl:hidden"
       />
       <ChildTone
         as="section"
