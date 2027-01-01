@@ -773,6 +773,25 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
     // Anotar só instante e ação na própria aba de teste, sem alterar o envio.
     await p.addInitScript((rota) => {
       if (window !== window.top || location.origin !== new URL(rota).origin) return
+      // Relacionar os 499 do servidor à saída efetiva do documento.
+      // Registrar somente o instante UTC e a categoria da tela antiga.
+      window.addEventListener('pagehide', () => {
+        const log = JSON.parse(sessionStorage.getItem('qa-trocas') ?? '[]')
+        const path = location.pathname
+        const via = path.startsWith('/bibliotecas/atividade/')
+          ? 'abertura'
+          : path.startsWith('/bibliotecas/tentativa/')
+            ? 'jogo'
+            : path.startsWith('/bibliotecas/')
+              ? 'mapa'
+              : path.startsWith('/trilhas')
+                ? 'trilha'
+                : path.startsWith('/meu-computador')
+                  ? 'computador'
+                  : 'outra'
+        log.push([Date.now(), via])
+        sessionStorage.setItem('qa-trocas', JSON.stringify(log))
+      })
       const original = window.fetch
       window.fetch = function (resource, options) {
         const resposta = original.call(window, resource, options)
@@ -987,6 +1006,10 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
         while (janela.length && janela[0] <= agora - 60_000) janela.shift()
         relogio.picoMinuto = Math.max(relogio.picoMinuto, janela.length)
       }
+      const trocas = await p
+        .evaluate(() => JSON.parse(sessionStorage.getItem('qa-trocas') ?? '[]'))
+        .catch(() => [])
+      registrar('saidas das telas', { faixa, trocas })
       leituras()
       registrar('relogio', { faixa, ...relogio })
       if (
