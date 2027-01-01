@@ -170,11 +170,12 @@ c@m E o plano? Não é uma tabela na geladeira com horário pra tudo. É decidir
 i@m São cinco perguntas. Duas são sobre o seu filho, e você responde uma vez só. As outras três mudam com o dia.|O plano na tela do celular. As duas linhas de cima ganham uma cor. As três de baixo, outra.
 >Situação|O sábado do Júlio|aviao|Dedé
 i@c Vamos montar o do Dedé. A primeira. Do que ele gosta? Essa você já sabe. Avião.|A primeira linha do plano se completa com um avião.
+w@m Se o seu filho gosta de três ou quatro coisas, melhor ainda. Você vai variando, e cada dia fica com uma.|Três assuntos na primeira linha. Cada um vai pra um dia diferente da semana.
 c@c A segunda. O que vale a pena exercitar? Na escola, o Dedé acerta a conta e trava na hora de explicar como chegou nela. Então o Júlio quer que ele pratique a explicação.|Um caderno com a conta certa e a explicação em branco.
-i@c Essas duas valem pra semana inteira. Agora vem o dia. É sábado, e o Júlio tem tempo. O Dedé sempre pega o tablet depois do café. O Júlio não inventa um horário novo. Aproveita esse.|A mesa do café e o tablet no sofá.
-i@c A terceira. O que ele vai fazer na tela? Assistir, jogar, conversar, pesquisar ou criar? Nesse sábado, o Dedé quer criar mais uma fase de avião.|Os cinco usos na tela, um por vez, no tempo da fala. No fim, fica o Criar em destaque.
-c@c A quarta. De que jeito dá pra participar? Hoje dá pra sentar do lado e fazer junto.|Os dois no sofá.
-i@c E a quinta. O que ele vai dizer?|A última linha do plano, em branco.
+i@c Essas duas valem pra semana inteira. Agora vem o dia. A terceira. Como vai ser o dia do Júlio? É sábado, e ele tem tempo. Então dá pra sentar do lado e fazer junto.|A terceira linha ganha um sofá.
+c@c O Dedé sempre pega o tablet depois do café. O Júlio não inventa um horário novo. Aproveita esse.|A mesa do café e o tablet no sofá.
+i@c A quarta. O que ele vai fazer na tela? Assistir, jogar, conversar, pesquisar ou criar? Nesse sábado, o Dedé quer criar mais uma fase de avião.|Os cinco usos na tela, um por vez, no tempo da fala. No fim, fica o Criar em destaque.
+i@c E a quinta. O que o Júlio vai dizer?|A última linha do plano, em branco.
 j@p Filho, hoje eu tenho tempo. Me ensina a montar uma fase dessas? Eu mexo e você me explica.|Júlio senta no sofá e fica com o tablet na mão.
 d@p Senta aqui, pai! Primeiro você puxa a pista!|Dedé abre espaço no sofá e aponta pra tela, sem pegar o tablet.
 >Situação|Meia hora no sofá|aviao|Dedé
@@ -213,7 +214,7 @@ w@m Agora, o dia corrido. Vamos voltar pra terça-feira do Júlio. Ele chegou ta
 c@m Nesse dia, o plano é uma frase. Você dá uma pista, volta pra panela e escuta depois. Cabe até no pior dia da semana.|O plano na tela do celular, com uma frase só.
 >Situação|Só três perguntas mudam|panela|Dedé
 i@c As duas perguntas sobre o Dedé já têm resposta. Ele gosta de avião, e o que vale a pena exercitar é a explicação. Então só faltam as três do dia.|O plano do sábado na tela do celular. As duas linhas de cima continuam. As três de baixo ficam em branco.
-i@c O que ele vai fazer na tela? Assistir. É o vídeo que ele já vê na hora da janta. De que jeito dá pra participar? Com a panela no fogo, dá pra deixar uma pista. E o que o Júlio vai dizer?|A terceira linha ganha um vídeo. A quarta ganha uma pista. A quinta espera.
+i@c Como vai ser o dia do Júlio? Corrido. Com a panela no fogo, dá pra deixar uma pista. O que o Dedé vai fazer na tela? Assistir. É o vídeo que ele já vê na hora da janta. E o que o Júlio vai dizer?|A terceira linha ganha uma panela. A quarta ganha um vídeo. A quinta espera.
 j@p Filho, repara no que o avião faz antes de pousar e depois me explica?|Júlio fala da cozinha, mexendo a panela.
 d@p Deixa comigo, pai! Vou ver de novo, só essa parte!|Dedé responde da sala, com o celular na mão. O vídeo volta um pedaço.
 >Situação|Na hora do jantar|garfo|Dedé
@@ -242,6 +243,9 @@ i@m Se ele assiste, “Repara em quem tá mentindo nessa história e me conta no
 i@m Se ele conversa com a avó, “Pergunta do que ela brincava e depois me conta.” Se ele pesquisa, “Descobre qual é o bicho mais rápido e me mostra onde você achou.”|Uma chamada e uma busca, uma por vez.
 i@m E, se ele cria, “Escolhe a parte que deu mais trabalho e me mostra quando eu acabar aqui.”|Um desenho na tela do tablet, com a frase ao lado.
 c@m Reparou? A frase é sempre a mesma. Só muda onde olhar. Aí você deixa com a sua cara. Mais curta, mais engraçada, do jeito que vocês falam em casa.|A frase anotada na tela do celular, com o jeito de falar da casa.
+>Aplicação|E se todo dia for corrido?|calendario|Helena
+w@m E se, na sua casa, a semana inteira é uma terça-feira? Tudo bem. Se são quatro dias corridos, são quatro frases. Num dia ele assiste, no outro ele joga, e a pista muda junto.|Uma semana com quatro dias marcados. Em cada um, um uso da tela e uma frase curta.
+c@m Uma semana toda corrida também ajuda seu filho. São quatro conversas que talvez nem fossem acontecer.|As quatro frases na tela do celular.
 >Aplicação|E se eu não sei nada do assunto?|busca|Helena
 w@m E se você não faz ideia do que ele tá vendo? Tem uma frase que serve pra tudo. “Depois me conta uma coisa que eu não sei.” Só com essa, ele já vai procurar, escolher e explicar.|A frase coringa na tela do celular.
 >Aplicação|Cada idade, uma frase|telefone|Helena
@@ -274,10 +278,12 @@ j@p Em outro lugar? Como é que você fez isso?|Júlio olha com curiosidade.
 w@m Essa conversa pode ser no fim do dia ou no fim de semana, do tamanho que couber. É assim que seu filho sente que você se interessa, mesmo quando não tava ali.|Os dois no sofá, com o tablet no meio.
 >Passo a passo|A sua primeira semana|calendario|Helena
 i@m Então, a sua primeira semana pode ser assim. No dia com tempo, vocês fazem uma coisa juntos. No dia corrido, você deixa uma frase. E, no dia em que não dá pra parar, entra a atividade que já tá escolhida.|Uma semana com três dias marcados.
-t@m Não precisa fazer os três logo de cara. Quem resolve mudar tudo na segunda-feira costuma desistir na quarta. Escolhe um e começa por ele.|Só um dos dias continua marcado.
-?6@m Qual dos três dias você vai experimentar primeiro?|A semana com os três dias. Nenhum marcado.
-i@m Pra te ajudar nisso, tem o Plano Telas Aliadas. Ele abre na página do curso quando você concluir esta aula, e já vem com o que você respondeu nas outras.|Tela real da ferramenta. As duas perguntas sobre o filho já respondidas. Gravar só quando ela estiver pronta no aplicativo.
-i@m Você escolhe o dia e o que seu filho vai fazer na tela. O plano te dá uma ideia com o assunto que ele adora e a frase pra começar. E, depois que você tentar, ele te pergunta como foi.|Tela real. Os três dias, os cinco usos e a frase, um por vez. Gravar só quando a ferramenta estiver pronta no aplicativo.
+c@m Essa é a semana do Júlio. Na sua, pode ter dois dias com tempo. Pode ser tudo corrido. Quem manda é a sua rotina.|Os dias marcados mudam de lugar. Depois, a semana fica toda com dias corridos.
+t@m E não precisa marcar a semana inteira logo de cara. Quem resolve mudar tudo na segunda-feira costuma desistir na quarta. Escolhe um dia e começa por ele.|Só um dos dias continua marcado.
+?6@m Qual dia você vai experimentar primeiro?|Uma semana em branco, de segunda a domingo. Nenhum dia marcado.
+i@m Pra te ajudar nisso, tem o Plano Telas Aliadas. Ele abre na página do curso quando você concluir esta aula. E já conhece o seu filho, porque usa a idade dele, os assuntos de que ele gosta e o que você escolheu exercitar.|Tela real da ferramenta. O que o filho gosta e o que vale a pena exercitar já vêm marcados. Gravar só quando ela estiver pronta no aplicativo.
+i@m Você marca os dias e diz como vai estar em cada um. A semana já vem montada, com uma ideia e uma frase pra cada dia. Não combinou com a sua casa? Você troca o assunto, o que ele vai fazer na tela ou a própria frase.|Tela real. Os dias marcados e a semana pronta. Um toque troca o uso, e a frase muda. Gravar só quando a ferramenta estiver pronta no aplicativo.
+c@m E, na hora da correria, é só abrir e ler a frase de hoje. O sábado calmo virou uma confusão? Você troca ali mesmo. Depois, conta como foi, e a semana seguinte já vem ajustada.|Tela real. A frase de hoje, grande, e os três botões de como foi. Gravar só quando a ferramenta estiver pronta no aplicativo.
 >Explicação|O que aconteceu de verdade?|livro|Helena
 i@m No domingo, para um minutinho e pensa em duas coisas. O que ele fez? O que eu mudo na próxima? Se você perguntou bem na hora do pouso e ele pediu silêncio, da próxima vez espera o vídeo terminar.|As duas perguntas na tela do celular.
 c@m É o mesmo caminho que o Dedé fez com a chave e a Debinha fez com o passarinho. Tentar, olhar, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.|A chave no lugar novo, o passarinho de volta e as duas perguntas no celular.
@@ -298,4 +304,4 @@ c@m Lembra da pergunta que eu te fiz sobre o fogo? Vilão ou aliado? Com a tela 
 >Fechamento|Uma aliada na sua casa|coracao|Helena
 c@m Lá no começo, talvez você visse só a tela. Agora você consegue olhar o que seu filho tá fazendo com ela, reconhecer o que ele tá exercitando e escolher a hora de entrar, de dar uma pista ou de deixar uma boa atividade orientar.|Os três jeitos, um por vez.
 p@m Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor do seu filho. Obrigada por me acompanhar até aqui.|Helena fala de perto, com calma. Dar um tempo depois do agradecimento.
-i@m Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade “Antes de ir” e veja o que mudou. Depois, conclua a aula, abra o seu plano e escolha por onde começar.|Helena em quadro. Encerrar no convite à atividade e ao plano.
+i@m Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade “Antes de ir” e veja o que mudou. Depois, conclua a aula, abra o seu plano e marque o seu primeiro dia.|Helena em quadro. Encerrar no convite à atividade e ao plano.

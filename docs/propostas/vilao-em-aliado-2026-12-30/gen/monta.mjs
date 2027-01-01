@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'; import { writeFileSync, readFileSyn
 import { TELAS, ARQ, RAIZ, REPO, doc } from './base.mjs'; import { carrega } from './carrega.mjs'; import { ATIV, CASA } from './ferramentas.mjs'
 await carrega()
 /* o foco do curso: toda atividade e toda ferramenta fecha dizendo o que a tela permitiu, e nenhuma fala de tempo de tela */
-const TEM_REGUA = /A tela (permit|ajuda)/, FECHA = new Set('Mapa1 MapaC A2Cena A2Fim A2Precisa A2C A3Momento A3Fim A3C A4Fim A5Rodadas A5Olhar A5C JogoDepois JogoNinaDepois A6Fim A7Fim A8Meu A9Fim Mudou MudouC PlanoPronto Ideia IdeiaC Exercita ExercitaC Plano PlanoC'.split(' ')), DE_TEMPO = /tempo de tela|tempo demais|mais um pouquinho|deslig\w+|antes de liberar|hora de parar|horário de|limite de/i
+const TEM_REGUA = /A tela (permit|ajuda)/, FECHA = new Set('Mapa1 MapaC A2Cena A2Fim A2Precisa A2C A3Momento A3Fim A3C A4Fim A5Rodadas A5Olhar A5C JogoDepois JogoNinaDepois A6Fim A7Fim A8Meu A9Fim Mudou MudouC PlanoHoje PlanoHojeTempo PlanoHojeParar PlanoFoi Ideia IdeiaC Exercita ExercitaC'.split(' ')), DE_TEMPO = /tempo de tela|tempo demais|mais um pouquinho|deslig\w+|antes de liberar|hora de parar|horário de|limite de/i
 for (const f of [...ATIV, ...CASA]) for (const k of ['tela', 'exercita', 'serve', 'pra']) if (!f[k]) { console.error('sem régua:', f.nome, k); process.exit(1) }
 const SUP = [process.env.DC_SUPPORT, ...['docs/propostas/', '.claude/worktrees/fin-faisca-3/docs/propostas/'].map((d) => `${REPO}${d}faisca-uniformizacao-2026-12-24/project/support.js`)].find((f) => f && existsSync(f))
 const a = process.argv.slice(2), i = a.indexOf('--abas'), ABAS = i < 0 ? 2 : +a.splice(i, 2)[1]

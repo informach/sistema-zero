@@ -107,8 +107,8 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
   1. Veja a cena e escolha o que a criança precisou fazer com a cabeça.
   2. Leia o nome da habilidade, o que a tela permitiu e onde ela faz falta na escola.
   3. Depois do segundo vídeo, marque uma ou duas situações da sua casa.
-- **O que fica guardado:** A situação em que ele mais precisa de ajuda.
-- **Pra onde vai:** Pergunta 3 do plano.
+- **O que fica guardado:** Uma ou duas situações em que ele mais precisa de ajuda.
+- **Pra onde vai:** “Criar um jogo” e o plano.
 
 ### Aula 3. Três jeitos de ajudar
 
@@ -126,8 +126,8 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
   1. Leia o momento e escolha como você entraria.
   2. Veja o que o Dedé faz e quanto da ideia foi dele.
   3. No fim da semana, diga quanto tempo cabe pra você num dia comum.
-- **O que fica guardado:** O tempo que cabe e o jeito de participar.
-- **Pra onde vai:** Pergunta 4 do plano.
+- **O que fica guardado:** O tempo que cabe num dia comum.
+- **Pra onde vai:** O plano, que já marca como cada dia costuma ser.
 
 ### Aula 4. Assiste comigo?
 
@@ -252,13 +252,13 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 - **Onde isso ajuda:** O lugar da escola ou da vida em que essa habilidade faz falta.
 - **O caso:** As mesmas perguntas do começo do curso, agora com o que ela aprendeu.
 - **Onde:** Aula 10, na última parte, depois do vídeo. É a única atividade da aula.
-- **Deixa no vídeo:** “Agora, faça a atividade ‘Antes de ir’ e veja o que mudou. Depois, conclua a aula, abra o seu plano e escolha por onde começar.”
+- **Deixa no vídeo:** “Agora, faça a atividade ‘Antes de ir’ e veja o que mudou. Depois, conclua a aula, abra o seu plano e marque o seu primeiro dia.”
 - **Quando:** Logo depois do último vídeo, antes de abrir o plano.
 - **Quando voltar:** Sete dias depois. A quarta pergunta aparece no plano, na página do curso.
 - **Como:**
   1. Responda sem ver o que marcou no começo.
   2. Veja as duas respostas lado a lado: a da primeira aula e a de hoje.
-  3. Abra o seu plano e escolha por onde começar.
+  3. Abra o seu plano e marque o primeiro dia.
 - **O que fica guardado:** As respostas do começo e do fim.
 - **Pra onde vai:** O Plano Telas Aliadas, na página do curso.
 
@@ -271,7 +271,7 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 | Ele tá assistindo, jogando ou criando, e você tem um minutinho. | Ideia pra agora |
 | Vocês têm cinco minutos, e ele topa um desafio. | Criar um jogo |
 | Ele adora um jogo que você não conhece, ou apareceu um novo. | O que isso exercita? |
-| Num dia calmo, pra deixar a semana pensada. E logo depois de tentar, pra contar como foi. | Plano Telas Aliadas |
+| Uma vez por semana, pra marcar os dias. E no dia, na hora em que ele pega a tela: é abrir e ler a frase. | Plano Telas Aliadas |
 | Um desconhecido pediu foto, contato, dinheiro ou segredo | Aconteceu algo estranho |
 | Tenho uma dúvida que o curso não respondeu | Travou em algum ponto? |
 
@@ -327,18 +327,18 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 
 - **Pra quê:** Usar a tela a favor dele no dia que você tem, e ajustar com o que aconteceu.
 - **A tela permite:** O que aquele uso tem de bom, como voltar o vídeo ou mudar o desenho sem começar do zero.
-- **O filho exercita:** A habilidade que a pessoa marcou na aula 2. Ela pode trocar.
-- **Onde isso ajuda:** O resultado diz onde ela aparece na escola.
+- **O filho exercita:** O que a pessoa marcou na aula 2. Entram todas, e cada dia mostra o que treina.
+- **Onde isso ajuda:** Cada dia diz onde essa habilidade ajuda, na escola e em casa.
 - **Onde:** Página do curso, acima das aulas, e no lembrete por e-mail. Abre quando a pessoa conclui a aula 10, que apresenta a ferramenta no último vídeo.
-- **Quando:** Num dia calmo, pra deixar a semana pensada. E logo depois de tentar, pra contar como foi.
+- **Quando:** Uma vez por semana, pra marcar os dias. E no dia, na hora em que ele pega a tela: é abrir e ler a frase.
 - **Quando não usar:** Na frente dele, como se fosse uma avaliação.
 - **Como:**
-  1. Escolha o dia: com tempo, corrido ou o que não para. O assunto e a habilidade já vêm das aulas.
-  2. Escolha o que ele vai fazer na tela: assistir, jogar, conversar, pesquisar ou criar. Cada uso já mostra uma ideia.
-  3. Mude a frase até ela ficar com a sua cara e guarde. Comece por um dia só.
-  4. Depois de tentar, conte o que ele fez e mude uma coisa só. “Não quis agora” também vale.
-- **O que fica guardado:** Um plano pra cada dia, a frase da pessoa e o que o filho já fez em cada um dos cinco usos.
-- **Do que é feita:** As 425 ideias por assunto e uso, e as respostas de “como foi”, que o curso já tem.
+  1. Marque os dias e diga como você vai estar em cada um: com tempo, corrido ou sem poder parar. Pode ser um dia só, e podem ser todos corridos.
+  2. A semana já vem pronta, com um uso da tela, um interesse e uma frase pra cada dia. Troque o que não combinar com a sua casa.
+  3. No dia, abra e leia a frase. Se o dia mudou ou ele tá em outra coisa, um toque troca.
+  4. Depois, toque em como foi. A semana seguinte já vem ajustada.
+- **O que fica guardado:** Os dias marcados, as frases que a pessoa mudou e o que o filho já fez em cada um dos cinco usos.
+- **Do que é feita:** As 425 ideias e frases, em três idades, e os três jeitos de ajudar que o curso ensina.
 
 ## Como entram no admin
 
@@ -357,10 +357,10 @@ Cada ferramenta diz do que precisa, e cada atividade diz o que recolhe. O verifi
 | Informação | Quem recolhe neste curso | Quem usa |
 |---|---|---|
 | **Nome do filho, menino ou menina.** O texto fala do Theo ou da Lara, com “ele” ou “ela”. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, Criar um jogo, O que isso exercita?, Plano Telas Aliadas |
-| **Idade do filho.** O desafio sai do tamanho certo. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, Criar um jogo, O que isso exercita?, Plano Telas Aliadas |
-| **Assunto que ele adora.** A ideia, o jogo e o plano usam o interesse dele. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, Criar um jogo, Plano Telas Aliadas |
-| **O que vale a pena ele exercitar.** A habilidade que a pessoa marcou aparece primeiro. | Aula 2, O que entrou em ação? | Criar um jogo, Plano Telas Aliadas |
-| **Jeito de participar.** O plano já abre no dia que combina com o tempo da pessoa. | Aula 3, Três jeitos de ajudar | Plano Telas Aliadas |
+| **Idade do filho.** O desafio e a frase saem do tamanho certo. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, Criar um jogo, O que isso exercita?, Plano Telas Aliadas |
+| **Assuntos que ele adora.** A ideia, o jogo e o plano usam os interesses dele. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, Criar um jogo, Plano Telas Aliadas |
+| **O que vale a pena ele exercitar.** O que a pessoa marcou aparece primeiro. | Aula 2, O que entrou em ação? | Criar um jogo, Plano Telas Aliadas |
+| **Como costuma ser um dia comum.** O plano já marca cada dia do jeito que costuma ser. A pessoa troca com um toque. | Aula 3, Três jeitos de ajudar | Plano Telas Aliadas |
 
 - **Ideia pra agora** tem tudo a partir da aula 1 e abre na aula 1.
 - **Criar um jogo** tem tudo a partir da aula 2 e abre na aula 5.
@@ -389,8 +389,8 @@ As quatro trazem a frase “Feita para cursos de quem tem filho”. Quem monta o
 | O que já existe | Onde entra | O que falta fazer |
 |---|---|---|
 | Jogo de Treino, do Estúdio | “Criar um jogo”, na página do curso | Rodar o motor dentro da ferramenta. Dos 18 jogos, seis já rodam, dois pedem um ajuste e dez pedem cinco peças novas: mostrar e esconder, procurar na cena, tocar na hora certa, ajustar e tentar de novo, e dois no mesmo aparelho. |
-| As 425 ideias por assunto | As frases do fim de cada atividade, “Ideia pra agora” e o plano | Levar o mapa, o nome e a idade pra todas as atividades. O texto tá pronto: cada ideia diz o que a tela permite, tem uma frase curta pro dia corrido e sai com “ele” ou com “ela”. |
-| Plano Telas Aliadas | A ferramenta de mesmo nome, na página do curso | Montar o plano pelos três dias e pelos cinco usos da tela. Guardar o que a pessoa escreve, mostrar o que o filho já fez e lembrar por e-mail. As 425 frases curtas do dia corrido já estão escritas. As partes do plano que hoje aparecem em cada aula saem. |
+| As 425 ideias por assunto | As frases do fim de cada atividade, “Ideia pra agora” e o plano | Levar o mapa, o nome e a idade pra todas as atividades. O texto tá pronto em três idades: cada ideia diz o que a tela permite, tem uma frase curta pro dia corrido e sai com “ele” ou com “ela”. |
+| Plano Telas Aliadas | A ferramenta de mesmo nome, na página do curso | Montar a semana pelos dias que a pessoa marca, revezar os interesses e os cinco usos, e abrir direto no dia de hoje. Guardar a frase que a pessoa mudou, ajustar com o “como foi” e lembrar por e-mail. Os textos já estão escritos em três idades. As partes do plano que hoje aparecem em cada aula saem. |
 | As cinco perguntas, os quatro sinais e os cuidados | “O que isso exercita?” | Juntar tudo num resultado só: o que desenvolve, onde a pessoa entra e, no fim, a segurança. |
 | O lugar da prática no curso de finanças | As quatro ferramentas na página do curso | Usar o mesmo espaço, entre o cabeçalho e as aulas. |
 | A tela do curso e o editor de aula, no admin | O cadastro das ferramentas | Uma aba “Ferramentas” no curso, com ligar, ordem, título, a aula que libera e o verificador. Na atividade, o campo “O que esta atividade recolhe”. As telas estão na página 9. |
@@ -450,14 +450,33 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 - Todo texto que fala do filho tem a versão com “ele” e a versão com “ela”.
 - As 425 ideias já estão revisadas em `interesses.txt`: o último campo diz o que a tela permite. `ideias.ts` lê o arquivo e faz a versão com “ela”; o sinal ~ marca o “ele” que não é o filho. “Onde isso ajuda” vem do texto por habilidade que já existe em `mapa-interesses.js`.
 - As 425 frases do dia corrido estão em `pistas.txt`, uma para cada ideia. Cada linha traz o uso, “onde olhar”, “me conta depois” e o que reparar. `lerPistas` e `fraseDaPista`, em `ideias.ts`, leem o arquivo e montam a frase. A marca `{quando}` é a hora que a pessoa escolhe na ferramenta (no jantar, no carro, antes de dormir, quando eu acabar). A vírgula no fim de “onde olhar” é da frase inteira e não aparece no campo.
-- No dia com tempo, o plano usa a ideia de `interesses.txt`. No dia corrido, usa a frase de `pistas.txt` do mesmo assunto e do mesmo uso. A pessoa pode mudar qualquer pedaço da frase, por exemplo quando ela fala da vó e a ligação vai ser com outra pessoa da família.
+- **As ideias têm três idades.** `interesses.txt` e `pistas.txt` valem dos 8 aos 11 anos. `idades.txt` traz as mesmas 425, no dia com tempo e no dia corrido, para até 7 anos e para 12 ou mais. `lerIdades` e `ideiaDoDia`, em `ideias.ts`, escolhem a linha certa pela idade. As três ferramentas que usam ideia seguem a mesma regra.
+- `plano-geral.txt` guarda o que é só do plano: as outras frases que servem para qualquer vídeo ou jogo, o que deixar pronto no dia sem poder parar, a dica de cada habilidade da aula 2 e a dica de cada idade.
+
+### O Plano Telas Aliadas
+
+- **Abre sempre em “Hoje”** quando já existe uma semana guardada. Sem nada marcado hoje, mostra o próximo dia e o botão “Quero uma ideia pra hoje”. Na primeira vez, abre em “Em quais dias você quer usar o plano?”.
+- **A pessoa marca de um a sete dias** e diz como vai estar em cada um: com tempo, corrido ou sem poder parar. Os tipos podem se repetir. Cada dia já vem marcado pelo que ela respondeu na aula 3; quem não respondeu começa em “Corrido”.
+- **O dia responde de que jeito ela ajuda.** Com tempo é fazer junto, corrido é dar uma pista e sem poder parar é uma atividade que orienta. O plano não pergunta isso de novo.
+- **Como a semana sai pronta:** cada dia recebe um uso, um interesse e uma frase. O primeiro dia usa o que o filho mais faz na tela, marcado no mapa da aula 1. Os outros passam pelos cinco usos sem repetir antes da hora, e os interesses se revezam. Entre as ideias que cabem, vem primeiro a que treina o que a pessoa marcou na aula 2. A lista `@treina` liga a habilidade da ideia à habilidade da aula 2.
+- **Nada se repete** antes de acabar: o plano guarda as frases usadas e mostra as novas primeiro. Cada interesse tem dez ideias por idade. Quando as de um interesse acabam, ele usa “Outra frase” e convida a acrescentar outro assunto.
+- **Tudo se troca com um toque:** o tipo do dia, o uso, o interesse e a frase. Trocar um não apaga os outros dias. “Mudar do meu jeito” abre a frase inteira num campo, com a hora de contar. A frase mudada fica guardada e não é trocada sozinha.
+- **Dia sem poder parar:** primeiro as atividades que a pessoa já olhou em “O que isso exercita?” ou criou em “Criar um jogo”. Depois, a sugestão da idade. Se ela responde “Ainda não” em “Ele já faz sem ajuda?”, o plano sugere fazer a primeira vez num dia com tempo e escolhe outra para este.
+- **“Como foi?” ajusta a semana seguinte.** Deu certo: continua o uso e troca o interesse. Ele não quis: a pessoa escolhe o que muda, a hora, o uso ou o interesse, e o resto fica. Não deu tempo: a frase vai para outro dia. Dia sem resposta não conta como falha e não gera cobrança.
+- **Sem mapa**, o plano pergunta idade e interesse na própria tela e usa as frases que servem para qualquer coisa enquanto a pessoa não escolhe.
+- A partir dos 12 anos, no dia corrido, o botão principal é “Copiar a mensagem”. Antes disso, é “Ouvir”.
+- “Como fazer” sai do fechamento do vídeo certo: as aulas 4 a 8 são os cinco usos, e os vídeos 1, 2 e 3 de cada uma são os três tipos de dia. “Rever esse pedaço” leva a esse vídeo.
+- O lembrete manda a frase do dia por e-mail, na hora que a pessoa escolheu, só nos dias marcados.
+
+### O resto
+
 - A aula 1 ganha uma parte antes do primeiro vídeo (“Antes de começar”). “Antes de ir” fica na última parte da aula 10, depois do vídeo, como nas outras aulas.
 - O Plano Telas Aliadas sai de dentro das aulas. Hoje ele é um bloco que se repete nas dez, e as respostas já guardadas passam para a ferramenta.
 - As atividades rodam dentro da aula, sem internet e sem microfone. “Antes de começar”, “Antes de ir” e o plano ficam em telas da plataforma, por causa da voz, do texto guardado e do lembrete.
 - Texto escrito pela pessoa precisa de campo próprio, de botão para apagar e de entrar na exclusão da conta.
 - “Criar um jogo” usa o motor do Jogo de Treino, gerado por script com conferência, para não virar uma cópia que envelhece.
 - As ferramentas do curso ficam num campo do curso (quais, em que ordem e o título), com uma lista fechada das que a plataforma tem. Serve para qualquer curso. Não há bloco de ferramenta dentro da aula.
-- **A lista de informações é uma só**, no código da plataforma: nome do filho, menino ou menina; idade do filho; assunto que ele adora; o que vale a pena ele exercitar; jeito de participar. A ferramenta declara as que precisa, e a atividade declara as que recolhe. Informação nova entra na lista antes de ser usada.
+- **A lista de informações é uma só**, no código da plataforma: nome do filho, menino ou menina; idade do filho; assuntos que ele adora; o que vale a pena ele exercitar; como costuma ser um dia comum. A ferramenta declara as que precisa, e a atividade declara as que recolhe. Informação nova entra na lista antes de ser usada.
 - Na atividade, a declaração é um campo do bloco “Exploração interativa”. O arquivo da aula leva o campo, e a importação aceita. A atividade guarda a resposta com o nome da lista. Um teste abre cada atividade do curso e confere se ela guarda mesmo o que declara.
 - A resposta fica guardada por pessoa e por curso, e por filho quando há mais de um. Ferramenta e aula leem pelo nome da informação. Hoje o plano só reconhece o mapa deste curso, pelo endereço do curso e por uma marca dentro do HTML (`family-interest-map.ts`), e isso não serve para outro curso.
 - O verificador cruza as duas listas com a ordem das aulas. Ele roda na aba “Ferramentas” e em “Revisar e publicar”, junto dos avisos que a aula já tem. **Avisa e nunca impede de publicar.**
@@ -473,6 +492,7 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 - “Não sei por onde começar”: aula 1, até o mapa. Depois de concluir a aula, “Ideia pra agora”.
 - “Tenho dois filhos”: toque no nome do filho, no alto da atividade, e em “Acrescentar outro filho”. Cada um tem o próprio mapa e o próprio plano.
 - “A ferramenta tá com cadeado”: ela abre quando a pessoa conclui a aula escrita no cartão. Confira se ela tocou em “Concluir aula”.
-- “Ele não quis”: “Plano Telas Aliadas”, na página do curso, opção “Não quis agora”. A resposta sugere outra hora ou outro assunto.
+- “Ele não quis”: “Plano Telas Aliadas”, na página do curso, botão “Ele não quis”. A pessoa escolhe o que muda na próxima: a hora, o uso da tela ou o interesse.
+- “Minha semana é toda corrida”: no plano, marque os dias como “Corrido”. Cada um recebe uma frase diferente.
 - “Mudei de ideia sobre o que marquei”: “Fazer de novo” na atividade da aula. O plano acompanha.
 - Relato de perigo com a criança: mande abrir “Aconteceu algo estranho” na hora.

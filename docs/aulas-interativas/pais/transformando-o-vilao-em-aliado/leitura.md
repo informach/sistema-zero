@@ -2522,15 +2522,17 @@ São cinco perguntas. Duas são sobre o seu filho, e você responde uma vez só.
 
 Vamos montar o do Dedé. A primeira. Do que ele gosta? Essa você já sabe. Avião.
 
+Se o seu filho gosta de três ou quatro coisas, melhor ainda. Você vai variando, e cada dia fica com uma.
+
 A segunda. O que vale a pena exercitar? Na escola, o Dedé acerta a conta e trava na hora de explicar como chegou nela. Então o Júlio quer que ele pratique a explicação.
 
-Essas duas valem pra semana inteira. Agora vem o dia. É sábado, e o Júlio tem tempo. O Dedé sempre pega o tablet depois do café. O Júlio não inventa um horário novo. Aproveita esse.
+Essas duas valem pra semana inteira. Agora vem o dia. A terceira. Como vai ser o dia do Júlio? É sábado, e ele tem tempo. Então dá pra sentar do lado e fazer junto.
 
-A terceira. O que ele vai fazer na tela? Assistir, jogar, conversar, pesquisar ou criar? Nesse sábado, o Dedé quer criar mais uma fase de avião.
+O Dedé sempre pega o tablet depois do café. O Júlio não inventa um horário novo. Aproveita esse.
 
-A quarta. De que jeito dá pra participar? Hoje dá pra sentar do lado e fazer junto.
+A quarta. O que ele vai fazer na tela? Assistir, jogar, conversar, pesquisar ou criar? Nesse sábado, o Dedé quer criar mais uma fase de avião.
 
-E a quinta. O que ele vai dizer?
+E a quinta. O que o Júlio vai dizer?
 
 Júlio diz “Filho, hoje eu tenho tempo. Me ensina a montar uma fase dessas? Eu mexo e você me explica.”
 
@@ -2610,7 +2612,7 @@ Nesse dia, o plano é uma frase. Você dá uma pista, volta pra panela e escuta 
 
 As duas perguntas sobre o Dedé já têm resposta. Ele gosta de avião, e o que vale a pena exercitar é a explicação. Então só faltam as três do dia.
 
-O que ele vai fazer na tela? Assistir. É o vídeo que ele já vê na hora da janta. De que jeito dá pra participar? Com a panela no fogo, dá pra deixar uma pista. E o que o Júlio vai dizer?
+Como vai ser o dia do Júlio? Corrido. Com a panela no fogo, dá pra deixar uma pista. O que o Dedé vai fazer na tela? Assistir. É o vídeo que ele já vê na hora da janta. E o que o Júlio vai dizer?
 
 Júlio pergunta “Filho, repara no que o avião faz antes de pousar e depois me explica?”
 
@@ -2668,6 +2670,12 @@ E, se ele cria, “Escolhe a parte que deu mais trabalho e me mostra quando eu a
 
 Reparou? A frase é sempre a mesma. Só muda onde olhar. Aí você deixa com a sua cara. Mais curta, mais engraçada, do jeito que vocês falam em casa.
 
+#### E se todo dia for corrido?
+
+E se, na sua casa, a semana inteira é uma terça-feira? Tudo bem. Se são quatro dias corridos, são quatro frases. Num dia ele assiste, no outro ele joga, e a pista muda junto.
+
+Uma semana toda corrida também ajuda seu filho. São quatro conversas que talvez nem fossem acontecer.
+
 #### E se eu não sei nada do assunto?
 
 E se você não faz ideia do que ele tá vendo? Tem uma frase que serve pra tudo. “Depois me conta uma coisa que eu não sei.” Só com essa, ele já vai procurar, escolher e explicar.
@@ -2686,7 +2694,7 @@ E sabe como você percebe que deu certo? Quando quem faz o convite é ele.
 
 ### Parte 3 de 3 · Vídeo 3 · O dia em que você não pode parar
 
-Cerca de 5 min
+Cerca de 6 min
 
 #### Quando não dá nem pra uma frase
 
@@ -2734,13 +2742,17 @@ Essa conversa pode ser no fim do dia ou no fim de semana, do tamanho que couber.
 
 Então, a sua primeira semana pode ser assim. No dia com tempo, vocês fazem uma coisa juntos. No dia corrido, você deixa uma frase. E, no dia em que não dá pra parar, entra a atividade que já tá escolhida.
 
-Não precisa fazer os três logo de cara. Quem resolve mudar tudo na segunda-feira costuma desistir na quarta. Escolhe um e começa por ele.
+Essa é a semana do Júlio. Na sua, pode ter dois dias com tempo. Pode ser tudo corrido. Quem manda é a sua rotina.
 
-Qual dos três dias você vai experimentar primeiro?
+E não precisa marcar a semana inteira logo de cara. Quem resolve mudar tudo na segunda-feira costuma desistir na quarta. Escolhe um dia e começa por ele.
 
-Pra te ajudar nisso, tem o Plano Telas Aliadas. Ele abre na página do curso quando você concluir esta aula, e já vem com o que você respondeu nas outras.
+Qual dia você vai experimentar primeiro?
 
-Você escolhe o dia e o que seu filho vai fazer na tela. O plano te dá uma ideia com o assunto que ele adora e a frase pra começar. E, depois que você tentar, ele te pergunta como foi.
+Pra te ajudar nisso, tem o Plano Telas Aliadas. Ele abre na página do curso quando você concluir esta aula. E já conhece o seu filho, porque usa a idade dele, os assuntos de que ele gosta e o que você escolheu exercitar.
+
+Você marca os dias e diz como vai estar em cada um. A semana já vem montada, com uma ideia e uma frase pra cada dia. Não combinou com a sua casa? Você troca o assunto, o que ele vai fazer na tela ou a própria frase.
+
+E, na hora da correria, é só abrir e ler a frase de hoje. O sábado calmo virou uma confusão? Você troca ali mesmo. Depois, conta como foi, e a semana seguinte já vem ajustada.
 
 #### O que aconteceu de verdade?
 
@@ -2782,7 +2794,7 @@ Lá no começo, talvez você visse só a tela. Agora você consegue olhar o que 
 
 Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor do seu filho. Obrigada por me acompanhar até aqui.
 
-Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade “Antes de ir” e veja o que mudou. Depois, conclua a aula, abra o seu plano e escolha por onde começar.
+Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade “Antes de ir” e veja o que mudou. Depois, conclua a aula, abra o seu plano e marque o seu primeiro dia.
 
 A atividade “Antes de ir” repete as quatro perguntas do começo do curso. Ela e as ferramentas da página do curso já têm as telas desenhadas e ainda vão ser programadas.
 
