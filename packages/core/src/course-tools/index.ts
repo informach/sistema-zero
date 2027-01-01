@@ -215,7 +215,7 @@ export const readyActivities: readonly ReadyActivity[] = [
     collects: [],
   },
   {
-    id: 'o-esconderijo-do-filhote',
+    id: 'esconderijo-do-filhote',
     title: 'O esconderijo do filhote',
     description: 'Montar, testar e ajustar um jogo com dois caminhos.',
     collects: [],
