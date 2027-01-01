@@ -21,6 +21,23 @@ Monte um jogo de perguntas para treinar o que você aprendeu e jogue com quem qu
   é a resposta certa. É aqui que está o que o jogo ensina.
 - **🏁 Rodadas**: o jeito de responder, quantas rodadas e o que acontece ao acertar e ao errar.
 
-Errar nunca tira pontos: a pergunta continua até a resposta certa.
+Errar nunca tira pontos. Tente de novo quando quiser.
+
+### Como mudar o visual
+
+Em **Cenário**, escolha uma das 30 miniaturas. Experimente a estação para um trem ou o fundo do mar para um peixe. Você também pode usar um desenho seu do Pinta.
+
+### Como acertar o caminho do robô
+
+1. Escolha as setas na ordem em que o robô deve andar. Aperte **Andar**.
+2. Bateu? Veja onde ele parou. Quando ele voltar, a seta que causou a batida estará marcada. Aperte outra direção para trocar só aquele passo.
+3. Toque em outra seta para corrigi-la ou use **Apagar** para tirá-la. No fim da fila, **Apagar** tira o último passo.
+4. Faltou andar mais? Complete o caminho e aperte **Andar** de novo. **Recomeçar** limpa a fila.
+
+### Como contar uma história
+
+No bloco **Cena**, escreva o que acontece. Em **A cara**, escolha como o personagem se sente. Em **Quem aparece junto**, escolha uma companhia ou deixe o personagem sozinho. No automático, o jogo usa as palavras do texto.
+
+Experimente **Conto ou não conto?**. Primeiro a Gata fica em dúvida. Quando ela pede ajuda, o gato adulto aparece e ela fica calma. Crie outra escolha e ligue-a ao número da cena que mostra a consequência.
 `,
 }

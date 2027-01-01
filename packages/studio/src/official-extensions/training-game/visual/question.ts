@@ -13,6 +13,22 @@ function drawGroup(group,i){
  if(art==='peixe')group.classList.add('jt-sea');
  if(art==='ovo')group.classList.add('jt-nest');
 }
+// Só redimensiona a ilustração. Rótulos continuam com no mínimo 15 pixels.
+function fitQuestion(stage){
+ var node=stage.firstElementChild,w=stage.clientWidth,h=stage.clientHeight;
+ if(!node||!w||!h)return;
+ var k=stage.dataset.kind;
+ if(k==='plano'||k==='grafico')return;
+ var scale=1;
+ for(var i=0;i<3;i++){
+ var rect=node.getBoundingClientRect(),space=k==='relogio'?32:k==='roleta'?29:0;
+ var factor=Math.min(1,(w-8)/(rect.width+space*scale),(h-8)/(rect.height+space*scale));
+ if(factor>=.995)break;
+ scale*=factor;
+ node.style.zoom=scale;
+ node.style.setProperty('--read',15.2/scale+'px');
+ }
+}
 function stylePiece(stage,p){
  var node=stage.firstElementChild;if(!node||node.classList.contains('szp-summary'))return;
  var a=Number(p.a),b=Number(p.b);
@@ -47,7 +63,7 @@ function stylePiece(stage,p){
  if(p.kind==='plano'){
  for(var k=0;k<=10;k++){
  var x=el('b','',k);x.style.left=k*10+'%';x.style.top='calc(100% + 15px)';node.appendChild(x);
- if(k){var y=el('b','',k);y.style.left='-17px';y.style.top=100-k*10+'%';node.appendChild(y);}
+ if(k){var y=el('b','',k);y.style.left=stage.clientHeight<209&&k%2?'-29px':'-12px';y.style.top=100-k*10+'%';node.appendChild(y);}
  }
  }
  if(p.kind==='grafico'){
@@ -100,7 +116,7 @@ export const questionCss = String.raw`
 .jt-classic [data-kind=malha] .szp-frame{background:none;gap:1px;border:0;grid-template-columns:repeat(5,1fr)}
 .jt-classic .szp-number{padding:17px 34px;font-size:max(32px,calc(74 * var(--u)));max-width:98%;overflow-wrap:anywhere}
 .jt-classic .szp-number.jt-equation,.jt-classic .szp-summary{font-size:max(17px,calc(24 * var(--u)));line-height:1.25}
-.jt-digitar .szp-number{box-shadow:none;border:0;background:none;color:#9ce8ff;padding:0;font-size:max(24px,calc(48 * var(--u)))}
+.jt-digitar .szp-number{padding:10px;font-size:max(24px,calc(48 * var(--u)))}
 .jt-classic .szp-line{background:linear-gradient(#142d53,#142d53) 0 70px/100% 4px no-repeat,#fff1bc;border:3px solid #142d53;height:115px}
 .jt-classic .szp-num{background:white;border:2px solid;border-radius:18px;min-width:28px;top:73px;text-align:center}
 .jt-classic .szp-mark{height:72px;width:62px;top:-9px}
@@ -133,8 +149,8 @@ export const questionCss = String.raw`
 .jt-classic .szp-pan:before{content:'';position:absolute;height:72px;width:60%;bottom:100%;border-inline:4px solid}
 .jt-classic .szp-plane{background-color:#ffe9b3;background-image:linear-gradient(#b58b59 1px,transparent 1px),linear-gradient(90deg,#b58b59 1px,transparent 1px)!important;width:calc(244 * var(--u));height:calc(174 * var(--u));margin:26px;border:3px solid}
 .jt-classic .szp-plane b{font-size:15px}
-.jt-classic .szt-stage[data-kind=plano] .szp-plane{height:calc(100% - 60px);width:min(calc(100% - 65px),calc(235 * var(--u)));margin:19px 26px 36px 34px}
-.jt-classic .szt-stage[data-kind=plano] b{font-size:14px;line-height:1;color:#142d53}
+.jt-classic .szt-stage[data-kind=plano] .szp-plane{height:calc(100% - 60px);width:min(calc(100% - 72px),calc(235 * var(--u)));margin:19px 26px 36px 43px}
+.jt-classic .szt-stage[data-kind=plano] b{font-size:15px;line-height:1;color:#142d53}
 
 .jt-classic .szp-dot{background:#ed5d57;outline:2px solid #142d53}
 .jt-classic .szp-bars{gap:14px;height:159px;border-bottom:4px solid}
@@ -149,5 +165,9 @@ export const questionCss = String.raw`
 .jt-classic .szp-card i{background:#fc9155;border:2px solid #142d53;border-radius:50%;width:min(80%,22px);aspect-ratio:1;max-height:100%}
 .jt-classic .szp-card span{font-size:clamp(15px,3cqw,25px);grid-column:span 2}
 .jt-classic .jt-shape{width:calc(110 * var(--u));aspect-ratio:1}
+.jt-classic .szt-stage :is(.szp-num,.szp-clock b,.szp-card b,.szp-pan b,.szp-coin,.szp-note){font-size:max(var(--read,15px),18px);line-height:1.1}
+.jt-classic .szp-line{width:min(calc(100% - 38px),640px)}
+.jt-classic .szp-num{font-size:15px}
+.jt-classic .szp-plane b{white-space:nowrap}
 .jt-shape svg{width:100%;height:100%}
 `

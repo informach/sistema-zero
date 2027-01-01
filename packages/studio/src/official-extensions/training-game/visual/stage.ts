@@ -45,7 +45,10 @@ function bubble(r,x,y,w,tail,left){
  var b=place(S.view.message,r,x,y,w);
  S.view.readback=b.textContent;
  b.textContent=displayText(S.view.readback);
- b.classList.add('jt-talk');b.style.setProperty('--tip',tail/w*100+'%');
+ tailFor(b,tail/w*100,left);
+}
+function tailFor(b,percent,left){
+ b.classList.add('jt-talk');b.style.setProperty('--tip',percent+'%');
  var svg=el('span','jt-tail');
  svg.innerHTML='<svg viewBox="0 0 44 34"><path d="'+(left?'M6 0Q8 18-4 30 26 26 38 0':'M6 0Q18 26 48 30 36 18 38 0')+'" fill="white" stroke="#142d53" stroke-width="4" stroke-linejoin="round"/><path d="M4-4h36v5H4z" fill="#fff"/></svg>';
  b.appendChild(svg);

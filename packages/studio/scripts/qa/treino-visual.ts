@@ -2,8 +2,12 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 import { chromium, expect } from '@playwright/test'
 import sharp from 'sharp'
+import { generateProjectFiles } from '../../src/generators/project'
 import { FONTE } from '../../src/official-extensions/gameUiFonts/baloo2'
+import { GAME_UI_FONTS } from '../../src/official-extensions/gameUiFonts/catalog'
+import { trainingGameExamples } from '../../src/official-extensions/training-game/examples'
 import { trainingGameRuntime } from '../../src/official-extensions/training-game/runtime'
+import { illustrations } from '../../src/official-extensions/training-game/visual/illustrations.mjs'
 
 const dir = 'fotos-treino'
 await mkdir(dir, { recursive: true })
@@ -64,7 +68,7 @@ async function openGame(
   )
   await page.addScriptTag({
     content: `window.speechSynthesis.speak=u=>{document.documentElement.dataset.spoken=u.text};Math.random=()=>${type === 'vf' ? 0.25 : 0.999};window.SZGameUIFont={family:'"Baloo 2",sans-serif'};performance.mark('engine');${trainingGameRuntime}
-SZTreino.runProject(function(){var g=SZTreino;g.jogo({visual:function(){g.cenario('pronta:${farm ? 'fazenda' : scenes[type] || 'feira'}');g.objeto('pronta:${type === 'tocar' ? 'peixe' : 'maca'}');g.personagem('pronta:${narrator || (zappy ? 'zappy' : farm ? 'gata' : people[type] || 'robo')}')},regra:function(){${rule}},rodadas:function(){g.responder('${type}',${full ? 8 : 4});g.rodadas(${zappy ? 1 : type === 'historia' ? 2 : farm || ['caixas', 'caminho'].includes(type) ? 3 : 5})}})})`,
+SZTreino.runProject(function(){var g=SZTreino;g.jogo({visual:function(){g.cenario('pronta:${farm ? 'fazenda' : scenes[type] || 'feira'}');g.objeto('pronta:${narrator === 'dino' ? 'ovo' : type === 'tocar' ? 'peixe' : 'maca'}');g.personagem('pronta:${narrator || (zappy ? 'zappy' : farm ? 'gata' : people[type] || 'robo')}')},regra:function(){${rule}},rodadas:function(){g.responder('${type}',${full ? 8 : 4});g.rodadas(${zappy ? 1 : type === 'historia' ? 2 : farm || ['caixas', 'caminho'].includes(type) ? 3 : 5})}})})`,
   })
   times[type] = await page.evaluate(async () => {
     await document.fonts.ready
@@ -82,6 +86,7 @@ try {
     await openGame(type)
     await photo(type)
   }
+  const measured = { ...times }
   const pieces: Record<string, (number | string)[]> = {
     grupos: [3, 4],
     quadroDez: [7, 10],
@@ -870,17 +875,182 @@ try {
   }
   if (Object.keys(measurements).length !== 90) errors.push('Faltou medir um dos 90 estados')
   if (Object.keys(inkChecks).length !== 5) errors.push('Comparação do bico incompleta')
+  await session.send('Emulation.setCPUThrottlingRate', { rate: 1 })
+  await page.setViewportSize({ width: 1013, height: 720 })
+  const allScenes = Object.keys(illustrations.LUGAR)
+  expect(allScenes).toHaveLength(30)
+  for (const type of Object.keys(rules)) {
+    const saved = scenes[type]
+    for (const scene of allScenes) {
+      scenes[type] = scene
+      if (scene === 'dinos' && type === 'tocar') {
+        await openGame(
+          type,
+          'g.perguntar("São 2 ninhos com 3 ovos em cada um. Quantos ovos tem?");g.certa(6);g.mostrar("grupos",2,3)',
+          false,
+          false,
+          false,
+          'dino',
+        )
+        await photo('JtOvos')
+      } else await openGame(type)
+      await photo('cenario-' + scene + '-' + type)
+    }
+    if (saved) scenes[type] = saved
+    else delete scenes[type]
+  }
+
+  const matrix: Record<string, [number, number, number, number, unknown[]]> = {}
+  for (const [width, height] of [
+    [390, 700],
+    [1013, 720],
+    [1440, 860],
+  ]) {
+    await page.setViewportSize({ width, height })
+    for (const type of ['digitar', 'reta', 'sequencia', 'montar', 'vf', 'tocar']) {
+      for (const [name, args] of Object.entries(pieces)) {
+        const extra =
+          type === 'sequencia' ? rules.sequencia : type === 'montar' ? rules.montar : 'g.certa(12)'
+        await openGame(
+          type,
+          extra +
+            ';g.perguntar("Observe as peças.");g.mostrar(' +
+            [name, ...args].map((x) => JSON.stringify(x)).join(',') +
+            ')',
+        )
+        const key = ['Desenho', type, name, width].join('-')
+        await photo(key)
+        matrix[key] = await page
+          .locator('.szt-stage')
+          .evaluate((el): [number, number, number, number, unknown[]] => {
+            const r = el.getBoundingClientRect(),
+              bad: unknown[] = []
+            for (const child of el.querySelectorAll('*')) {
+              const b = child.getBoundingClientRect()
+              if (
+                child.matches(
+                  '.szp-num,.szp-card b,.szp-clock b,.szp-plane b,.szp-pan b,.szp-coin,.szp-note,.szp-number,.szp-bars+div span',
+                )
+              ) {
+                const zoom = Number.parseFloat(getComputedStyle(el.firstElementChild!).zoom) || 1
+                const printed = zoom * Number.parseFloat(getComputedStyle(child).fontSize)
+                if (printed < 14.99) bad.push(['número pequeno', printed])
+              }
+              if (
+                b.width <= 1 ||
+                b.height <= 1 ||
+                (child.closest('svg') !== null && child.nodeName !== 'svg')
+              )
+                continue
+              if (
+                b.left < r.left - 1 ||
+                b.right > r.right + 1 ||
+                b.top < r.top - 1 ||
+                b.bottom > r.bottom + 1
+              )
+                bad.push([
+                  child.nodeName,
+                  child.getAttribute('class'),
+                  Math.round(b.width),
+                  Math.round(b.height),
+                ])
+            }
+            return [
+              el.clientWidth,
+              el.clientHeight,
+              el.scrollWidth,
+              el.scrollHeight,
+              bad.slice(0, 3),
+            ]
+          })
+      }
+    }
+  }
+  await writeFile(dir + '/matriz.json', JSON.stringify(matrix))
   const metrics = {
     inkChecks,
     measurements,
     bytes: Buffer.byteLength(trainingGameRuntime),
     gzip: gzipSync(trainingGameRuntime).length,
-    ms4x: times,
+    ms4x: measured,
     touch,
     errors,
   }
   console.log(metrics)
   await writeFile(dir + '/medidas.json', JSON.stringify(metrics, null, 2))
+  await page.setViewportSize({ width: 1013, height: 720 })
+  for (const [index, example] of trainingGameExamples.entries()) {
+    await page.goto('about:blank')
+    await page.setContent(
+      '<!doctype html><style>@font-face{font-family:"Baloo 2";font-weight:400 800;src:url(data:font/woff2;base64,' +
+        FONTE.base64 +
+        ')}</style><body></body>',
+    )
+    await page.addScriptTag({
+      content:
+        'Math.random=()=>.41;window.SZGameUIFont={family:' +
+        JSON.stringify(GAME_UI_FONTS.baloo2.family) +
+        '};' +
+        trainingGameRuntime,
+    })
+    await page.addScriptTag({
+      content: generateProjectFiles({ ir: example.ir, projectName: example.name })['script.js'],
+    })
+    await expect(page.locator('.szt')).toBeVisible()
+    await page.evaluate(async () => {
+      await document.fonts.ready
+    })
+
+    for (const [width, height] of [
+      [390, 700],
+      [1440, 860],
+      [1013, 720],
+    ]) {
+      await page.setViewportSize({ width, height })
+      await page.evaluate(
+        () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+      )
+      await photo('exemplo-' + index + '-' + width)
+    }
+    await photo('exemplo-' + index)
+  }
+
+  for (const [width, height] of [
+    [390, 700],
+    [1013, 720],
+    [1440, 860],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await openGame('tocar', 'g.lembrarLista("Sol,Lua,Mar");g.esconderDepois(1)')
+    await expect(button('Sol')).toBeVisible()
+    await button('Sol').press('Enter')
+    await photo('Pratica-lista-' + width)
+    await openGame('tocar', 'g.espalhar("Lua");g.parecido("Sol");g.quantosAchar(4)')
+    for (let n = 0; n < 2; n++) await button('Lua').first().click()
+    await expect(page.getByText('2 de 4', { exact: true })).toBeVisible()
+    await photo('Pratica-busca-' + width)
+    await openGame('tocar', 'g.valeTocar("Barco");g.deixarPassar("Pedra")')
+    await expect(button('Agora!')).toBeEnabled()
+    await openGame('tocar', 'g.alvoDoSalto(7);g.forcaDoSalto(4)')
+    await tap('Tentar')
+    await page.getByRole('slider').press('ArrowRight')
+    await tap('Tentar')
+    await expect(page.locator('.jt-run i')).toHaveCount(2)
+    await photo('Pratica-marcas-' + width)
+    await openGame('tocar', 'g.segredoDaDupla("Bola");g.opcoesDaDupla("Copo,Chave,Sol")')
+    await tap('Já dei a pista')
+    await expect(page.getByText('Bola', { exact: true })).toHaveCount(0)
+    await photo('Pratica-vez-' + width)
+    await tap('Já tá comigo')
+    await expect(button('Bola')).toBeEnabled()
+    await photo('Pratica-dupla-' + width)
+  }
+  const cuts = Object.entries(matrix).filter(
+    ([, [w, h, sw, sh, bad]]) => !w || !h || sw > w + 1 || sh > h + 1 || bad.length,
+  )
+  expect(metrics.gzip).toBeLessThanOrEqual(42_432 + 90_000)
+  expect(Object.keys(matrix)).toHaveLength(288)
+  expect(cuts).toEqual([])
   expect(errors).toEqual([])
 } finally {
   await browser.close()

@@ -96,6 +96,18 @@ test('o card de um exemplo grande mostra a capa tirada do jogo, decorativa', {
   expect(capa.getAttribute('src')).toMatch(/^data:image\/png;base64,/)
   // O nome do botão continua sendo o texto do card (a imagem não entra nele).
   expect(capa.getAttribute('alt')).toBe('')
-  // Os outros cards seguem só com o emoji: a única capa da lista é a do jogo D.
-  expect(document.querySelectorAll('img[data-sz-kit-cover]')).toHaveLength(1)
+  // O catálogo de treino carrega separadamente. Confirme cada capa no cartão correto.
+  const { trainingGameExamples } = await import('../official-extensions/training-game/examples')
+  await waitFor(
+    () => expect(document.querySelectorAll('img[data-sz-kit-cover]')).toHaveLength(12),
+    { timeout: 4000 },
+  )
+  for (const example of trainingGameExamples) {
+    const picture = screen
+      .getByText(example.name)
+      .closest('button')
+      ?.querySelector('img[data-sz-kit-cover]')
+    expect(picture?.getAttribute('src')).toBe(example.cover!)
+    expect(picture?.getAttribute('alt')).toBe('')
+  }
 })

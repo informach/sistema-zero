@@ -32,6 +32,9 @@ SZTreino.jogo({
 - Artes: 'pronta:<id>' são as prontas da extensão; outro nome é um desenho do projeto (Pinta).
 - Mecânicas: tocar, digitar, vf (verdadeiro ou falso), sequencia, ordenar, caixas, reta, montar,
   caminho, historia. Peças: grupos, quadroDez, reta, numero e as outras da paleta.
+- Cenário oferece 30 miniaturas. Para o trem, experimente SZTreino.cenario('pronta:estacao').
+- Em caminho, a criança escolhe as setas e aperta Andar. Na batida, o robô volta e a seta que bateu fica marcada. Ela troca essa seta escolhendo outra direção. Apagar tira a marcada ou, no fim da fila, a última. Se faltar caminho, basta continuar. Recomeçar limpa a fila.
+- Em historia, o bloco Cena tem A cara e Quem aparece junto. Exemplo com a Gata em cena: SZTreino.cena("3", "Ela contou ao pai.", { cara: "calma", junto: "pronta:gato-adulto" }). Cara aceita auto, alegre, calma, triste, brava, medo, duvida ou festa. Junto aceita auto, ninguem, personagem pronto ou desenho do Pinta. Com ambos em automático, use só os dois primeiros argumentos. A expressão e a companhia seguem o texto. Ligue cada escolha à cena que mostra a consequência.
 - Peças com resposta própria na regra, uma família de cada vez. Não precisam do bloco certa.
 ${TRAINING_METHODS.filter((entry) => entry.family === 'pieces' && entry.method !== 'mostrar')
   .map((entry) => entry.method + ' · ' + entry.message + ' · ' + entry.tooltip)
