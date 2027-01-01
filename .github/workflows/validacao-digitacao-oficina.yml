@@ -24,6 +24,8 @@ jobs:
       - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
       - name: Preparar o Chromium com a versão de testes do Estúdio
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth x11-xkb-utils libxtst6
           mkdir "$RUNNER_TEMP/qa"
           cp -r packages/studio/{e2e-staging,playwright.aceite-staging.config.ts} "$RUNNER_TEMP/qa/"
           cd "$RUNNER_TEMP/qa"
@@ -34,12 +36,17 @@ jobs:
         env:
           SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
         run: node scripts/qa/aceite-staging-contas.mjs "$RUNNER_TEMP/contas-staging.json"
-      - name: Conferir o Family com a conta fictícia
+      - name: Conferir ABNT2 no Kids e Family de staging
         working-directory: ${{ runner.temp }}/qa
         env:
           ACEITE_CONTAS: ${{ runner.temp }}/contas-staging.json
           ACEITE_SPEC: navegacao.spec.ts
-        run: ./node_modules/.bin/playwright test --config playwright.aceite-staging.config.ts
+        run: |
+          xvfb-run -a -s "-screen 0 1600x1000x24 -noreset" bash -ec '
+            setxkbmap -model abnt2 -layout br -variant abnt2
+            setxkbmap -query
+            ./node_modules/.bin/playwright test --headed --config playwright.aceite-staging.config.ts
+          '
       - name: Limpar os dados de acesso
         if: always()
         run: rm -f "$RUNNER_TEMP/contas-staging.json"
