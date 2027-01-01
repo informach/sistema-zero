@@ -107,7 +107,7 @@ export const cssGame = String.raw`
 .home.with-host .body{margin-left:30%;grid-template-columns:minmax(0,1fr);gap:clamp(6px,1.7cqh,16px);grid-template-rows:minmax(0,1fr) auto}
 .home.with-host .controls{max-width:100%;width:100%;min-width:0}
 .home.with-host .question{position:absolute;left:2%;top:max(66px,11%);width:28%;max-height:35%;padding:clamp(10px,1.4cqw,20px);font-size:clamp(16px,2.25cqw,24px);text-wrap:pretty}
-.home.with-host:has(.question:not([hidden])) .family-host{height:65%}
+.home.with-host .family-host{height:69%}
 .home.with-host:is(.family-historia,.family-agora,.family-quanto,.family-pista) .question{position:relative;left:auto;top:auto;width:62%;margin:5% 4% 10px auto;max-height:none}
 .home.with-host:is(.family-agora,.family-quanto,.family-pista) .jt-tail{display:none}
 .home.with-host.family-historia .family-host{width:38%;height:84%}
@@ -116,8 +116,8 @@ export const cssGame = String.raw`
 .home.family-historia .exit-choice{display:flex;flex-wrap:nowrap;justify-content:flex-start;text-align:left;gap:clamp(8px,2cqw,20px);padding:6px 14px;min-height:clamp(56px,12cqh,104px)}
 .home.family-historia .exit-choice .art{order:-1;width:clamp(45px,15cqw,89px);height:clamp(43px,8.5cqh,72px);flex:none}
 .home.family-historia .exit-choice:has(.art:only-child){justify-content:start}
-.home .body:has(.board){grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);gap:8px}
-.home .board{width:min(100%,calc(var(--cols) * 125px));height:min(85%,calc(var(--rows) * 103px));grid-template-rows:repeat(var(--rows),minmax(0,1fr));max-width:none;background:transparent;padding:0;gap:clamp(5px,1.1cqh,12px);filter:drop-shadow(0 6px 2px #142d5335)}
+.home .body:has(.board:not(.square)){grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);gap:8px}
+.home .board:not(.square){width:min(100%,calc(var(--cols) * 125px));height:min(85%,calc(var(--rows) * 103px));grid-template-rows:repeat(var(--rows),minmax(0,1fr));max-width:none;background:transparent;padding:0;gap:clamp(5px,1.1cqh,12px);filter:drop-shadow(0 6px 2px #142d5335)}
 .home .path-stone{position:relative;background:linear-gradient(#fff7de 4%,#ffe9ba 16% 86%,#e5b070 88%);box-shadow:0 3px var(--ink);border-radius:clamp(8px,1.55cqw,19px);border:clamp(2px,.34cqw,4px) solid var(--ink);display:grid;place-items:center;min-height:0}
 .home .path-stone :is(img,svg){position:absolute;bottom:6%;width:96%;height:118%;max-height:none}
 .home .path-stone.trail:empty:before{content:"";width:24%;height:14%;background:#c18855;border-radius:50%;transform:rotate(22deg);box-shadow:7px -10px #c18855}
@@ -167,7 +167,12 @@ export const cssGame = String.raw`
  .home .jt-talk .jt-tail{width:27px;height:19px;bottom:-16px}
  .home.with-host:not(.editing) .family-host,.home.jt-final .family-host{position:absolute;width:30%;height:clamp(103px,21cqh,164px);bottom:auto;top:3% ;left:auto;right:0}
  .home.with-host .body,.home.with-host.family-historia .body{margin-left:0;padding:10px 10px 14px;gap:8px}
- .home.with-host .body{margin-top:max(0px,calc(21cqh - 136px))}
+ .home.with-host .body{margin-top:clamp(0px,calc(22cqh - 114px),58px)}
+ .home.with-host .body:has(.landscape),.home.with-host .body:has(.controls .square){grid-template-rows:repeat(2,minmax(0,1fr))}
+ .home .body:has(.landscape) .controls{height:100%}
+ .home.with-host .body:has(.square) .square{max-height:100%;flex-shrink:0}
+ .home .square .tile{min-height:0}
+ .home .body:has(.landscape) .landscape{max-height:100%}
  .home .top{height:56px;padding:6px 9px}
  .home.with-host .top{max-width:72%}
  .home.with-host .top .pill{font-size:15px;min-height:39px}
@@ -176,7 +181,7 @@ export const cssGame = String.raw`
  .home .jt-strip.program{max-height:113px}
  .home .controls:has(.program){grid-template-columns:1fr;gap:7px}
  .home :is(.directions,.route-actions) button{min-height:44px;font-size:15px}
- .home .board{height:min(94%,calc(var(--rows) * 70px))}
+ .home .board:not(.square){height:min(94%,calc(var(--rows) * 70px))}
  .home .body:has(.slots){grid-template-rows:minmax(0,1fr) auto;gap:7px}
  .home .slots:not(.packed){max-width:350px;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
  .home .slots:not(.packed) .slot{height:min(100%,16cqh);min-height:50px;font-size:15px;flex-direction:row;line-height:1.05}

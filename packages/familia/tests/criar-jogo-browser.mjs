@@ -184,7 +184,15 @@ await runFamiliaComponentBrowser(
           [390, 740],
         ]) {
           await page.setViewportSize({ width, height })
-          await page.goto(origin + '/?board=' + id + '&age=8&topic=' + topic)
+          await page.goto(
+            origin +
+              '/?board=' +
+              id +
+              '&age=8&topic=' +
+              topic +
+              (['caminho', 'ordem'].includes(id) ? '&play' : '') +
+              (id === 'historia' ? '&seed=17' : ''),
+          )
           const root = page.frameLocator('iframe').locator('.home')
           await root.waitFor()
           if (id === 'caminho')

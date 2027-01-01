@@ -63,7 +63,11 @@ if (!check) mkdirSync(directory, { recursive: true })
 const scenes: Record<string, string> = {}
 for (const [key, place] of Object.entries(V.LUGAR)) {
   scenes[key] = '/treino/' + key + '.svg'
-  const scene = V.CENARIO[key]!(406, 278, (place[5] * 278) / 720)
+  // A última casa de Math.sin varia entre plataformas. Não grave essa diferença na miniatura.
+  const scene = V.CENARIO[key]!(406, 278, (place[5] * 278) / 720).replace(
+    /-?\d+\.\d{5,}(?:e[-+]?\d+)?/gi,
+    (value) => String(Number(Number(value).toFixed(4))),
+  )
   deliver(
     new URL(key + '.svg', directory),
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 406 278">' +
