@@ -9,6 +9,7 @@ import { chromium } from 'playwright-core'
 import { cameraNoCastelo } from './camera-castelo.mjs'
 import { poses } from './fotos-aventura.mjs'
 import { medir } from './medir-aventura.mjs'
+import { servidorPatio, verificarPatio } from './patio/ilha.mjs'
 import { observarTerrenos } from './texturas-terreno.mjs'
 
 const dist = `${resolve(process.env.DIST || 'dist/cliente')}/`
@@ -24,6 +25,7 @@ assert.ok(
     'canoa',
     'nado',
     'livre',
+    'patio',
     'repetir',
     'medir',
     'travessia',
@@ -57,6 +59,7 @@ const bandas = [
       viewport: { width: +(process.env.W || 1120), height: +(process.env.H || 790) },
       reducedMotion: process.env.ANIMAR && !process.env.REDUZIR ? 'no-preference' : 'reduce',
     })
+    const registros = modo === 'patio' ? await servidorPatio(p) : null
     const vis = !!process.env.VIS
     p.on('pageerror', (e) => {
       console.log('ERROR', e.stack?.slice(0, 450))
@@ -106,6 +109,7 @@ const bandas = [
       'nado',
       'livre',
       'viagens',
+      'patio',
       'repetir',
       'medir',
       'destinos',
@@ -118,7 +122,7 @@ const bandas = [
             (modo === 'medir' && process.env.FIXA ? '&qualidadeFixa' : '') +
             (modo === 'travessia' || (modo === 'progresso' && process.env.SEM_CENA)
               ? '&semCena'
-              : modo === 'repetir'
+              : modo === 'repetir' || modo === 'patio'
                 ? '&registrarCena&seguirModelo=tree:0'
                 : modo === 'poses'
                   ? '&poses'
@@ -147,6 +151,8 @@ const bandas = [
           const empty = { revisao: 0, salvamento: null, atualizadoEm: null }
           const servico = {
             buscar: async (path, init = {}) => {
+              if (path === '/patio' && window.servicoPatio)
+                return window.servicoPatio(faixa, init.corpo)
               let corpo = {
                 '/acesso': {
                   liberado: true,
@@ -330,6 +336,10 @@ const bandas = [
         })
       }
 
+      if (modo === 'patio') {
+        await verificarPatio(p, seq, f, registros, shot)
+        continue
+      }
       if (modo === 'travessia') {
         assert.equal(f, 'faisca')
         await seq('quest quest quest go:l')

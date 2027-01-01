@@ -153,6 +153,7 @@ export function navegacao({
     chegada,
     destinoLivre,
     inserir: indice.inserir,
+    remover: indice.remover,
     mover,
     atualizarLote,
   }
