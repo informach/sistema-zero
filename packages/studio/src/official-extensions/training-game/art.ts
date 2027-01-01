@@ -22,6 +22,22 @@ export interface ReadyArt {
 const svg = (body: string, view = '0 0 40 40') =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}">${body}</svg>`
 
+export function adultCat() {
+  return svg(
+    V.gato({
+      cara: 'calma',
+      num: '',
+      cor: '#B4C0D8',
+      som: '#8393B6',
+      roupa: '#3F78E8',
+      short: '#4A5578',
+      tenis: '#FF9150',
+      grande: 1,
+    }),
+    '0 0 300 452',
+  )
+}
+
 function scene(id: string): ReadyArt {
   const [label, , , background, , floor, dark] = V.LUGAR[id]
   return {

@@ -212,6 +212,23 @@ try {
     const mobile = width < 700
     await page.setViewportSize({ width, height: width === 320 ? 640 : mobile ? 740 : 720 })
     const suffix = width === 320 ? '320' : mobile ? 'C' : ''
+    for (const [face, companion] of [
+      ['medo', 'pronta:gata'],
+      ['duvida', 'ninguem'],
+      ['festa', 'pronta:coruja'],
+    ] as const) {
+      await openGame(
+        'historia',
+        'g.cena("1","O que há no caminho?",' +
+          JSON.stringify({ cara: face, junto: companion }) +
+          ');g.escolha("Olhar de novo","fim","boa")',
+        false,
+        false,
+        false,
+        'robo',
+      )
+      await photo('Cena-' + face + '-' + width)
+    }
     for (const narrator of ['robo', 'gata', 'coruja', 'zappy']) {
       for (const type of Object.keys(rules)) {
         await openGame(type, rules[type], false, false, false, narrator)

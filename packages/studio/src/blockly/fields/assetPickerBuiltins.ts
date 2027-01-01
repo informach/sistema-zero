@@ -12,6 +12,7 @@ export interface AssetPickerBuiltin {
   /** O nome que a criança vê. */
   label: string
   /** O desenho, como SVG completo (vira a miniatura e a cópia, se a criança quiser mudar). */
+  copyable?: boolean
   svg: string | (() => Promise<string>)
 }
 

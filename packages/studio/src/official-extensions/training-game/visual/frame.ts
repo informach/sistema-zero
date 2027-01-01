@@ -9,8 +9,16 @@ import { stageCss, stageRuntime } from './stage'
 import { storyCss, storyRuntime } from './story'
 export function visualRuntime(family: boolean) {
   return (
-    'var celebrateZappy=' +
-    JSON.stringify(family ? '' : celebration.dataUrl) +
+    'var zappyFaces=' +
+    JSON.stringify(
+      family
+        ? {}
+        : {
+            festa: celebration.celebrating.dataUrl,
+            alegre: celebration.happy.dataUrl,
+            duvida: celebration.thinking.dataUrl,
+          },
+    ) +
     ', V=' +
     illustrations +
     ';' +

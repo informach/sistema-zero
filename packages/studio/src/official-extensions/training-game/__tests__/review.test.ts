@@ -311,6 +311,31 @@ describe('revisão de continuidade e representação do Jogo de Treino', () => {
     expect(status()).toContain('Boa escolha')
   })
 
+  test('Cena interpreta negação e prioridade e respeita as escolhas manuais', () => {
+    for (const [text, face, companion, manual] of [
+      ['A raiva foi ficando menor.', 'calma', 'ninguem'],
+      ['Perdeu a disputa e ficou brava.', 'brava', 'ninguem'],
+      ['Não ficou com raiva, ficou triste.', 'triste', 'ninguem'],
+      ['Ficou com medo e contou tudo.', 'medo', 'pronta:gata'],
+      ['Não contou, mas conseguiu!', 'alegre', 'ninguem'],
+      ['Conversou e respirou.', 'duvida', 'ninguem', true],
+      ['Perdeu o jogo.', 'festa', 'pronta:coruja', true],
+      ['Uma praça.', 'alegre', 'ninguem'],
+    ] as const) {
+      const game = boot(
+        (api) => {
+          api.cena('inicio', text, manual ? { cara: face, junto: companion } : undefined)
+          api.escolha('Sair', 'fim', 'boa')
+        },
+        (api) => api.responder('historia', 2),
+      )
+      const host = document.querySelector<HTMLElement>('.szt-host')
+      expect(host?.dataset.face, text).toBe(face)
+      expect(host?.dataset.companion, text).toBe(companion)
+      game.disposeAll()
+    }
+  })
+
   test('a consequência de uma escolha sai da pergunta quando a história segue', () => {
     boot(
       (api) => {

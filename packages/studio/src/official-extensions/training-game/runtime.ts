@@ -676,11 +676,12 @@ const trainingEngineSource = `
   api.comandosRobo = function (set) { if (S.current && !S.current.classifying) robot().set = String(set); };
 
   // Situações: a história é declarada a cada rodada; a rodada mostra a cena da vez.
-  api.cena = function (id, text) {
+  api.cena = function (id, text, options) {
     if (!S.current || S.current.classifying) return;
-    var st = S.current.story || (S.current.story = { order: [], scenes: Object.create(null), choices: Object.create(null) });
+    var st = S.current.story || (S.current.story = { order: [], settings: Object.create(null), scenes: Object.create(null), choices: Object.create(null) });
     st.order.push(String(id));
     st.scenes[String(id)] = String(text);
+    st.settings[String(id)] = options || {};
     st.last = String(id);
     S.current.answer = 'boa';
     setDefaultQuestion(S.current, 'O que você faz?');

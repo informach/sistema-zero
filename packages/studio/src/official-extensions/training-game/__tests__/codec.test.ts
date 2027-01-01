@@ -78,6 +78,21 @@ describe('Jogo de Treino: código, IR e blocos', () => {
     expect(tops).not.toContain('sz_frame_start')
   })
 
+  test('Cena conserva as duas formas entre código e blocos', () => {
+    for (const suffix of [
+      '',
+      ', { cara: "medo", junto: "pronta:coruja" }',
+      ', { cara: "auto", junto: "minha-imagem" }',
+      ', { cara: "calma", junto: "ninguem" }',
+    ]) {
+      const scene = 'SZTreino.cena("1", "O passeio"' + suffix + ');'
+      const { rebuilt, saved } = roundTrip(
+        'SZTreino.jogo({ regra: function () { ' + scene + ' } });',
+      )
+      expect(JSON.stringify(saved)).toContain('sz_jt_scene_step')
+      expect(compileStatements(behaviorStatements(rebuilt), 0)).toContain(scene)
+    }
+  })
   test('código → blocos → código é estável', () => {
     const { ir, rebuilt } = roundTrip(GROUPS_GAME)
     const before = compileStatements(behaviorStatements(ir), 0)

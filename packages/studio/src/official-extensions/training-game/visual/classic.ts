@@ -2,11 +2,12 @@
 export const classicRuntime = String.raw`
 function mascot(target,pose,art){
  art=art||S.look.host;var id=readyId(art),happy=pose==='festa',body;
- if(id==='zappy'&&happy)body=svgBox(300,300,'<image width="300" height="300" href="'+celebrateZappy+'"/>');
- if(id==='robo')body=svgBox(180,184,V.em(25,10,1,V.robo(happy?'festa':'normal')));
- if(id==='gata')body=svgBox(300,452,V.gato({cara:happy?'festa':pose==='duvida'?'duvida':'alegre',num:/^pronta:(pista|campo)$/.test(S.look.scene)?'7':''}));
+ if(id==='zappy'&&Object.prototype.hasOwnProperty.call(zappyFaces,pose))body=svgBox(300,300,'<image width="300" height="300" href="'+zappyFaces[pose]+'"/>');
+ if(id==='robo')body=svgBox(180,184,V.em(25,10,1,V.robo(pose)));
+ if(id==='gata')body=svgBox(300,452,V.gato({cara:pose==='normal'?'alegre':pose,num:/^pronta:(pista|campo)$/.test(S.look.scene)?'7':''}));
+ if(id==='gato-adulto')body=svgBox(300,452,V.gato({cara:'calma',num:'',cor:'#B4C0D8',som:'#8393B6',roupa:'#3F78E8',short:'#4A5578',tenis:'#FF9150',grande:1}));
  if(id==='aviao')body=svgBox(625,290,V.aviao({voa:happy,id:'pilot'}));
- if(id==='coruja')body=svgBox(280,314,V.em(20,0,1,V.coruja(happy?'festa':pose==='duvida'?'pensa':'normal')));
+ if(id==='coruja')body=svgBox(280,314,V.em(20,0,1,V.coruja(pose==='duvida'?'pensa':pose)));
  if(id==='dino')body=svgBox(330,440,V.dino());
  if(body)target.innerHTML=body;else ART.paintHost(target,art);
 }

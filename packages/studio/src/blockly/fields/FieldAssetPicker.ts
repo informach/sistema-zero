@@ -546,7 +546,7 @@ export class FieldAssetPicker extends Blockly.FieldTextInput {
     wrap.appendChild(grid)
     // Mudar uma arte pronta no Pinta: a cópia vai para o projeto e o bloco passa a usá-la.
     const current = builtins.find((art) => art.value === this.getValue())
-    if (current && ws?.__szAddAsset) {
+    if (current && current.copyable !== false && ws?.__szAddAsset) {
       const copy = document.createElement('button')
       copy.type = 'button'
       copy.className = 'sz-field-picker__button'
