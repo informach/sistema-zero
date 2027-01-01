@@ -81,7 +81,7 @@ export async function verificarHud(p, seq, shot, faixa, vis) {
     const problemas = await p.locator('.mundo').evaluate((m) => {
       const caixas = [
         ...m.querySelectorAll(
-          '#perfil button,#local button,#joystick,#motion button,#dial,#pistaIris button',
+          '#perfil button,#local button,#joystick,#motion button,#dial,#pistaIris button,#cartaoGuia button',
         ),
       ].filter((e) => e.offsetWidth)
       const falhas = []

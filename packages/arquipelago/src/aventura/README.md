@@ -339,7 +339,7 @@ ACEITE=.cache/aceite.json node playground/relatorio-aventura.mjs > .cache/relato
 
 ## HUD de exploração, cuidados e missões · etapas 01 a 03
 
-O retrato abre **Minha aventura**. Mapa e Diário também continuam acessíveis pela bússola e pelos contadores. Missões reúne os roteiros existentes, Construir entra no editor e Apoios guarda a preferência de controle no aparelho. A pausa mantém as ações de saída. Acompanhar uma missão na tela é uma etapa posterior.
+O retrato abre **Minha aventura**. Mapa e Diário também continuam acessíveis pela bússola e pelos contadores. Missões reúne os roteiros existentes, Construir entra no editor e Apoios guarda a preferência de controle no aparelho. A pausa mantém as ações de saída. O cartão de acompanhamento abaixo dos cuidados leva à missão ativa.
 
 | Referência | O que verificar |
 | --- | --- |
@@ -363,3 +363,20 @@ VIS=1 ROTA=hud-cenas LIST=faisca bun run test:aventura
 ```
 
 Para comparar versões, rode a última linha com `DIST` apontando para cada pacote compilado e um diretório `PICS` diferente, terminado por barra. O modo sem desenho valida comandos e geometria de tela. Ele não mede desempenho gráfico.
+
+## Missões, Mapa e Diário · etapas 04 a 06
+
+O catálogo de `missoes/catalogo.ts` consulta os registros da aventura, do Livro, dos sinais e do Pátio. Reconstrói o próximo passo ao abrir a partida e compartilha a mesma condição de conclusão entre cartão, Mapa, Missões e Diário. Abrir uma área ou receber uma dica não concede crédito. A escolha do objetivo e os filtros duram só na sessão. Uma coleta de baú não altera a missão. A bússola dos baús pode interromper a seta até a criança retomar a orientação.
+
+**Mostrar caminho** indica um trecho da estrada enquanto o personagem continua sob controle do jogador. **Ir até lá** usa a viagem do mapa. As oficinas têm uma entrada própria e a viagem leva à região. A projeção consulta a navegação local quando o jogador se desloca e não escreve na câmera. A miniatura da Capi usa o renderizador da sessão, guarda até doze ângulos sob demanda e aceita arraste, setas, Home e End. O texto das pistas também pode ser ouvido quando há suporte do navegador.
+
+Após compilar o cliente, verifique as regras e o percurso nos sete perfis. Para conferir o layout, rode também os cenários de HUD da seção anterior.
+
+```sh
+bun test tests/missoes-ilhas.test.ts
+ROTA=missoes bun run test:aventura
+VIS=1 MOBILE=1 ROTA=missoes LIST=faisca bun run test:aventura
+VIS=1 ROTA=missoes LIST=construtor bun run test:aventura
+```
+
+O roteiro aceita o pedido, procura um baú, muda para o Pátio e retoma a história, resolve a trilha da faixa, verifica a confirmação no Farol e repete a missão com a ponte aberta. A verificação de voz compara o texto entregue ao sintetizador em português com a legenda. A qualidade das vozes depende do aparelho.

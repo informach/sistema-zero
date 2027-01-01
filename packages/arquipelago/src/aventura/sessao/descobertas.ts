@@ -14,6 +14,7 @@ import {
   ponteAberta,
   tarefa,
 } from '../jornada'
+import { regioesPaginas } from '../missoes/catalogo'
 import * as A from '../motor'
 import { pomar, registrarPouso } from '../regras/entorno'
 import type { PerfilAventura } from '../sessao'
@@ -129,15 +130,8 @@ export function prepararDescobertas({
     else if (id === 'irFoto') visit(1, locaisDosBichos[2]!)
     else if (id === 'irSaltos' && percursos[+v]) visit(+v, 12)
     else if (id === 'pistaPagina' && paginas[+v]) {
-      const destinos: [number, number][] = [
-        [0, 12],
-        [0, 6],
-        [0, 11],
-        [1, 12],
-        [1, 1],
-        [1, 3],
-      ]
-      visit(...destinos[+v]!)
+      const [ilha, ponto] = regioesPaginas[+v]!
+      visit(ilha, ponto)
       if (+v < 3 || ponteAberta(g)) toast(paginas[+v]![1])
     } else if (id === 'ler' && livro.paginas.includes(+v)) {
       descobertas.pagina = +v

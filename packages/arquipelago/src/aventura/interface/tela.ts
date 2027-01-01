@@ -1,11 +1,12 @@
 import css from '../estilos.css' with { type: 'text' }
+import missoes from '../missoes/guia.css' with { type: 'text' }
 import tela from '../tela.html' with { type: 'text' }
 import hud from './hud.css' with { type: 'text' }
 import regua from './regua.json'
 export function montarTela(el: HTMLElement, signal: AbortSignal) {
   const raiz = el.shadowRoot ?? el.attachShadow({ mode: 'open' })
   const estilo = document.createElement('style')
-  estilo.textContent = css + regua.css + hud
+  estilo.textContent = css + regua.css + hud + missoes
   const tamanho = () => {
     container.dataset.szLargeControls = document.documentElement.dataset.szLargeControls ?? 'false'
   }

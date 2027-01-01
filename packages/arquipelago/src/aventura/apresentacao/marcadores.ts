@@ -2,7 +2,7 @@ import { type Camera, Vector3 } from 'three'
 import type { Consulta, Terreno } from '../contratos'
 
 /** Os elementos vivem tanto quanto a sessão. Projeções não retêm a posição do avatar. */
-export function marcadores(buscar: Consulta, land: Terreno) {
+export function marcadores(buscar: Consulta, land: Terreno, orientar?: (cam: Camera) => void) {
   const pin = buscar('#pin'),
     indicador = buscar('#passageiro'),
     compass = buscar('#finder')
@@ -29,6 +29,7 @@ export function marcadores(buscar: Consulta, land: Terreno) {
       posicionar(indicador)
     },
     destino(ativo: boolean, cam: Camera) {
+      orientar?.(cam)
       if (ativo) ponto.set(10, land(10, 26) + 3.8, 26).project(cam)
       const visivel = ativo && ponto.z < 1 && Math.abs(ponto.x) < 0.96 && Math.abs(ponto.y) < 0.76
       mostrar(pin, visivel)

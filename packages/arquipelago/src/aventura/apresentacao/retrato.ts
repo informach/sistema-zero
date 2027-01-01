@@ -1,7 +1,7 @@
 import {
   DirectionalLight,
-  type Group,
   HemisphereLight,
+  type Object3D,
   OrthographicCamera,
   Scene,
   SRGBColorSpace,
@@ -12,7 +12,12 @@ import { ALTURA_AVATAR } from '../motor'
 
 // Uma captura por troca de visual, antes do primeiro passo do avatar.
 // O grupo ainda não pertence à cena da ilha. Usa o mesmo contexto WebGL.
-export function retrato(renderer: WebGLRenderer, grupo: Group, tela: HTMLCanvasElement) {
+export function retrato(
+  renderer: WebGLRenderer,
+  grupo: Object3D,
+  tela: HTMLCanvasElement,
+  corpoInteiro = false,
+) {
   const tamanho = 192
   const ctx = tela.getContext('2d')
   if (!ctx || renderer.getContext().isContextLost()) return
@@ -20,11 +25,11 @@ export function retrato(renderer: WebGLRenderer, grupo: Group, tela: HTMLCanvasE
   const anterior = renderer.getRenderTarget()
   const alvo = new WebGLRenderTarget(tamanho, tamanho, { colorSpace: SRGBColorSpace })
   const cena = new Scene()
-  const h = ALTURA_AVATAR,
-    r = h * 0.38
+  const h = corpoInteiro ? 1.67 : ALTURA_AVATAR,
+    r = h * (corpoInteiro ? 0.55 : 0.38)
   cena.background = null
   const camera = new OrthographicCamera(-r, r, r, -r, 0.01, 10 * h)
-  camera.position.set(0, h * 0.69, 3 * h)
+  camera.position.set(0, h * (corpoInteiro ? 0.5 : 0.69), 3 * h)
   const luz = new DirectionalLight(0xfffae4, 2.2)
   luz.position.set(-3, 5, 4)
   const recorte = new DirectionalLight(0xfff3ce, 2.4)

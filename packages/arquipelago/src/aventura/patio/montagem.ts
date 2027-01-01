@@ -96,6 +96,9 @@ export async function prepararPatio(
       const t = Math.max(0, Math.min(1, Math.max(1 - d / 7, 0.68 - vista / 8)))
       return t * t * (3 - 2 * t)
     },
+    get progresso() {
+      return fila.desativado ? undefined : fila.atual.progresso
+    },
     get capa() {
       return !fila.desativado && fila.atual.progresso.usarNaCapa
     },

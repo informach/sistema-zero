@@ -1,3 +1,4 @@
+import { verificarMissoes } from './verificar-missoes.mjs'
 // Ensaios no cliente compilado. Conta, acesso e progresso sintéticos, sem chamadas para a plataforma.
 // VIS=1 preserva WebGL. O modo funcional sem desenho não serve para medir FPS ou aprovar imagens.
 
@@ -21,6 +22,7 @@ assert.ok(
   [
     'hud',
     'hud-cenas',
+    'missoes',
     'parque',
     'projetos',
     'controles',
@@ -69,7 +71,9 @@ const bandas = [
     })
     const medirPatio = modo === 'medir' && !!process.env.MEDIR_PATIO
     const registros =
-      modo.startsWith('patio') || modo === 'hud-cenas' || medirPatio ? await servidorPatio(p) : null
+      modo.startsWith('patio') || modo === 'hud-cenas' || modo === 'missoes' || medirPatio
+        ? await servidorPatio(p)
+        : null
     const vis = !!process.env.VIS
     p.on('pageerror', (e) => {
       console.log('ERROR', e.stack?.slice(0, 450))
@@ -358,6 +362,10 @@ const bandas = [
         })
       }
 
+      if (modo === 'missoes') {
+        await verificarMissoes(p, seq, shot, f)
+        continue
+      }
       if (modo === 'hud-cenas') {
         await cenasHud(p, seq, shot, f)
         continue

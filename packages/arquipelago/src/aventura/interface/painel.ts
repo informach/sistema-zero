@@ -287,9 +287,10 @@ export function atualizarPainel({
       : 'Procure baús, visite o parque e conheça os bichos.'
     a = b('quest', 'Aventura', 'flag')
   } else if (g.phase === 0) {
-    h = 'Vamos ajudar a Capi?'
-    d = 'Ela deixou um pedido na praça.'
-    a = go('quest', 'Ir à praça')
+    const naPraca = atSite === '0:1'
+    h = naPraca ? 'Vamos ajudar a Capi?' : 'Minha aventura'
+    d = naPraca ? 'Ela está aqui na praça.' : 'Toque no seu retrato para abrir o Mapa e o Diário.'
+    a = go('quest', naPraca ? 'Falar com a Capi' : 'Ir à praça')
   } else if (g.phase === 1) {
     h = 'Um filhote perdido'
     d = 'O Cinza apagou as placas. Ajude a Capi a levar o filhote ao abrigo.'
