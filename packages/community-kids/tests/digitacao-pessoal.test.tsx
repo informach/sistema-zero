@@ -1,5 +1,6 @@
 import { afterEach, expect, test } from 'bun:test'
 import { AGE_BANDS } from '@sistemazero/core/age-bands/vocabulary'
+import { resetPageSessionIdForTests } from '@sistemazero/member-shell/lib/session-fetch'
 import { cabeNoTecladoDaFaixa } from '@sistemazero/ui/kids/computador'
 import {
   act,
@@ -236,5 +237,51 @@ test('aplicar o percurso recebido não repete a leitura até o próximo foco', a
     tag.remove()
     happyDOM.setURL(endereco)
     globalThis.fetch = fetchOriginal
+  }
+})
+
+test('novas rodadas são agrupadas sem cancelar a sincronização em curso', async () => {
+  const anterior = window.location.href
+  const antigoFetch = globalThis.fetch
+  const meta = document.createElement('meta')
+  meta.name = 'sz-session'
+  meta.content = 'pagina-de-teste'
+  document.head.appendChild(meta)
+  resetPageSessionIdForTests()
+  window.location.href = 'https://kids.test/meu-computador'
+  const envios: RequestInit[] = []
+  const primeira = Promise.withResolvers<Response>()
+  globalThis.fetch = (async (_url: RequestInfo | URL, init?: RequestInit) => {
+    if (init?.method !== 'PUT') return Response.json(percursoVazio)
+    envios.push(init)
+    return envios.length === 1 ? primeira.promise : Response.json(JSON.parse(String(init.body)))
+  }) as typeof fetch
+  const { result, unmount } = renderHook(() => usePercurso('teste-fila', 'construtor', 'qa:fila'))
+  try {
+    await waitFor(() => expect(result.current.situacao).toBe('sincronizado'), { timeout: 2500 })
+    const fez = (id: string, visita: number) =>
+      concluir(vazio, { id, visita, medida, dia: '2027-01-04' })
+    act(() => result.current.registrar(fez('qa:1', 0)))
+    await waitFor(() => expect(envios).toHaveLength(1), { timeout: 2500 })
+    act(() => {
+      result.current.registrar(fez('qa:2', 1))
+      result.current.registrar(fez('qa:3', 2))
+    })
+    expect(envios[0]?.signal?.aborted).toBe(false)
+    await act(async () => primeira.resolve(Response.json(JSON.parse(String(envios[0]?.body)))))
+    await waitFor(() => expect(result.current.situacao).toBe('sincronizado'), { timeout: 2500 })
+    expect(envios).toHaveLength(2)
+    expect(Object.keys(JSON.parse(String(envios[1]?.body)).faixas.construtor.visitas)).toEqual([
+      '0',
+      '1',
+      '2',
+    ])
+    expect(envios[0]?.signal?.aborted).toBe(false)
+  } finally {
+    unmount()
+    globalThis.fetch = antigoFetch
+    meta.remove()
+    resetPageSessionIdForTests()
+    window.location.href = anterior
   }
 })

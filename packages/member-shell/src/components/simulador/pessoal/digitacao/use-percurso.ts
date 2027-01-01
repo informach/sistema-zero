@@ -44,10 +44,8 @@ export function usePercurso(perfil: string, faixa: AgeBand, chaveAtual: string) 
   const [percurso, exibir] = useState(percursoVazio)
   const [situacao, avisar] = useState<Situacao>('carregando')
   const [invalida, fechar] = useState(false)
-  const [pulso, acordar] = useState(0)
   const atual = useRef(percurso)
-  const confirmado = useRef<string | null>(null)
-  const ultimoPulso = useRef(0)
+  const agendar = useRef<(() => void) | null>(null)
   const fechou = useRef(false)
   const captura = useLearningRequestInstance(
     chave,
@@ -60,7 +58,7 @@ export function usePercurso(perfil: string, faixa: AgeBand, chaveAtual: string) 
     perfil.startsWith('adult:') ? 'sz:familia:session-change' : 'sz:kids:session-change',
   )
   const atualizar = useCallback(
-    (novo: Percurso) => {
+    (novo: Percurso, enviar = true) => {
       if (fechou.current) return
       const limpo = percursoSchema.safeParse(novo)
       if (!limpo.success) {
@@ -71,6 +69,7 @@ export function usePercurso(perfil: string, faixa: AgeBand, chaveAtual: string) 
       atual.current = limpo.data
       exibir(limpo.data)
       avisar(salvarPercurso(chave, limpo.data) ? 'local' : 'sem-copia')
+      if (enviar) agendar.current?.()
     },
     [chave],
   )
@@ -80,36 +79,40 @@ export function usePercurso(perfil: string, faixa: AgeBand, chaveAtual: string) 
     atual.current = dados
     exibir(dados)
     avisar(salvarPercurso(chave, dados) ? 'local' : 'sem-copia')
-    const despertar = () => acordar((n) => n + 1)
     const daOutraAba = (e: StorageEvent) => {
       if (e.key === chave) atualizar(unirPercursos(atual.current, lerPercurso(chave)))
     }
-    window.addEventListener('focus', despertar)
-    window.addEventListener('online', despertar)
     window.addEventListener('storage', daOutraAba)
     return () => {
-      window.removeEventListener('focus', despertar)
-      window.removeEventListener('online', despertar)
       window.removeEventListener('storage', daOutraAba)
     }
   }, [chave, chaveAtual, faixa, perfil, atualizar])
 
   useEffect(() => {
-    if (invalida || !pageSessionId() || !navigator.onLine) return
-    const reconferir = pulso !== ultimoPulso.current
-    const snapshot = JSON.stringify(percurso)
-    // Aplicar a resposta remota muda o estado da tela, mas já confirmou este histórico.
-    if (!reconferir && snapshot === confirmado.current) return
-    const prazo = reconferir ? 0 : 350
-    ultimoPulso.current = pulso
+    if (invalida || !pageSessionId()) return
     const controller = new AbortController()
     const vigente = captura()
-    let timer: ReturnType<typeof setTimeout>
-    async function sincronizar(tentativas = 0) {
-      if (controller.signal.aborted || fechou.current || !vigente()) return
-      const original = tentativas ? atual.current : percurso
-      const json = tentativas ? JSON.stringify(original) : snapshot
-      const enviar = Object.keys(original.faixas).length > 0 && json !== confirmado.current
+    let timer: ReturnType<typeof setTimeout> | undefined
+    let confirmado: string | null = null
+    let ocupada = false
+    let leituraPendente = true
+    let falhas = 0
+
+    function programar(prazo = 350) {
+      if (ocupada || controller.signal.aborted || !navigator.onLine) return
+      clearTimeout(timer)
+      timer = setTimeout(() => void sincronizar(), prazo)
+    }
+
+    async function sincronizar() {
+      if (ocupada || controller.signal.aborted || fechou.current || !vigente() || !navigator.onLine)
+        return
+      const original = atual.current
+      const json = JSON.stringify(original)
+      const enviar = Object.keys(original.faixas).length > 0 && json !== confirmado
+      if (!enviar && !leituraPendente) return
+      ocupada = true
+      leituraPendente = false
       avisar('sincronizando')
       try {
         const r = await sessionFetch(rota, {
@@ -126,23 +129,43 @@ export function usePercurso(perfil: string, faixa: AgeBand, chaveAtual: string) 
         const remoto = percursoSchema.parse(await r.json())
         if (controller.signal.aborted || fechou.current || !vigente()) return
         const reunido = percursoSchema.parse(unirPercursos(remoto, atual.current))
-        confirmado.current = JSON.stringify(remoto)
-        atualizar(reunido)
-        avisar(JSON.stringify(reunido) === confirmado.current ? 'sincronizado' : 'local')
+        confirmado = JSON.stringify(remoto)
+        atualizar(reunido, false)
+        const faltaEnviar = JSON.stringify(reunido) !== confirmado
+        avisar(faltaEnviar ? 'local' : 'sincronizado')
+        falhas = 0
+        ocupada = false
+        // Completa o envio atual antes de ler ou escrever o agregado mais novo.
+        if (faltaEnviar || leituraPendente) programar()
       } catch {
         if (controller.signal.aborted || fechou.current || !vigente()) return
+        ocupada = false
+        leituraPendente = true
         avisar('local')
-        if (tentativas < 2)
-          timer = setTimeout(() => void sincronizar(tentativas + 1), (tentativas + 1) * 5000)
+        if (++falhas <= 2) programar(falhas * 5000)
       }
     }
-    // A primeira sincronização também busca o histórico de outro aparelho.
-    timer = setTimeout(() => void sincronizar(), prazo)
+
+    const reconferir = () => {
+      leituraPendente = true
+      falhas = 0
+      programar(0)
+    }
+    agendar.current = () => {
+      falhas = 0
+      programar()
+    }
+    window.addEventListener('focus', reconferir)
+    window.addEventListener('online', reconferir)
+    programar()
     return () => {
+      agendar.current = null
+      window.removeEventListener('focus', reconferir)
+      window.removeEventListener('online', reconferir)
       clearTimeout(timer)
       controller.abort()
     }
-  }, [atualizar, captura, invalida, perfil, percurso, pulso])
+  }, [atualizar, captura, invalida, perfil])
 
   function registrar(h: Historico, inicio?: string) {
     const local = unirPercursos(atual.current, lerPercurso(chave))
