@@ -85,7 +85,7 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
   try {
     const [adm, a] = await identidades()
     confere(adm.admin && adm.ok && adm.mesmo && a.ok && a.mesmo && !a.admin)
-    const child = a.esperado[0].profileId
+    const child = a.esperado[1].profileId
 
     const seen = await list(a.token, child, 'activity-demos')
     const items = seen.slice(0, 6)
@@ -147,7 +147,9 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
       )
       await p.goto(href, { waitUntil: 'domcontentloaded' })
       const r = await get
-      confere(r.status() === 200 && (await r.json()).demo?.demoId === x.demoId)
+      const b = await r.json()
+      registrar('retomada', { status: r.status(), ativa: !!b.demo })
+      confere(r.status() === 200 && b.demo?.demoId === x.demoId)
       await p.waitForFunction(() => !!(window as any).__ready, null, { timeout: 10000 })
       const tempos = await p.evaluate(() => {
         const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming
