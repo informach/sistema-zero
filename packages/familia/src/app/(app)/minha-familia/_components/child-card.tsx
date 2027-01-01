@@ -138,13 +138,14 @@ export function ChildCard({
               <ChildBandChip view={child.band} />
             </div>
           ) : null}
-          <SchoolBadge enrollment={school} className="mt-2" />
         </div>
         <OptionsMenu
           label={`Mais opções de ${profile.name}`}
           items={[{ label: 'Editar perfil', href: childEditHref(profile.id), icon: Pencil }]}
         />
       </div>
+      {/* Fora da linha da foto: no celular, o nome da escola precisa da largura do cartão. */}
+      <SchoolBadge enrollment={school} className="self-start" />
       <ChildAccessStatus grants={grants} />
       <Numbers child={child} stats={stats} />
       {stats.state === 'ready' && child ? (

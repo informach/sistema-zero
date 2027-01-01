@@ -38,7 +38,7 @@ export function ChildrenSchoolAccess({ view }: { view: ChildrenSchoolAccessView 
               <Link
                 href={`/minha-familia/crianca/${encodeURIComponent(child.id)}/acessos`}
                 prefetch={false}
-                className="sz-link"
+                className="sz-link inline-flex min-h-11 items-center"
               >
                 Ver as vagas da família de {child.name}
               </Link>

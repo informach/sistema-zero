@@ -367,7 +367,11 @@ export function PaymentSection({
           ))}
         </div>
       ) : methods.length > 1 ? (
-        <div role="radiogroup" aria-labelledby={`${id}-meio`} className="grid grid-cols-2 gap-3">
+        <div
+          role="radiogroup"
+          aria-labelledby={`${id}-meio`}
+          className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-3"
+        >
           <Choice
             checked={chosen === 'pix'}
             disabled={locked || sending}

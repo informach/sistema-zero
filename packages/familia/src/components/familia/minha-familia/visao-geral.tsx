@@ -288,7 +288,7 @@ function CartaoDaCrianca({ crianca, visao }: { crianca: VisaoCrianca; visao: Vis
               <Link
                 href={childHref(crianca.id, undefined, visao.aluno)}
                 prefetch={false}
-                className="text-foreground hover:underline"
+                className="relative text-foreground before:absolute before:-inset-x-1 before:-inset-y-2 before:content-[''] hover:underline"
               >
                 {crianca.name}
               </Link>

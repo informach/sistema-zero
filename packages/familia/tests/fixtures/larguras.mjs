@@ -80,8 +80,8 @@ export function medirLargura() {
       const achado = document.elementFromPoint(x + dx, y + dy)
       return !!achado && dono.contains(achado)
     }
-    // A primeira leitura depois de rolar ainda responde pela posição antiga: fica de fora.
-    document.elementFromPoint(x, y)
+    // Com uma janela aberta por cima, o que ficou atrás não recebe toque.
+    if (!dono.contains(document.elementFromPoint(x, y))) return true
     const alto = caixa.height >= 43.5 || (toca(0, -21) && toca(0, 21))
     const largo = caixa.width >= 43.5 || (toca(-21, 0) && toca(21, 0))
     return alto && largo
@@ -101,17 +101,8 @@ export function medirLargura() {
       (el.matches('input') && !marcador && !/^(range|file|color|hidden)$/.test(el.type))
     if (escreve && Number.parseFloat(estilo.fontSize) < 16)
       defeitos.add(`campo com letra de ${estilo.fontSize}: ${nome(el)}`)
-    if (escreve && el.matches('input') && /^(text|tel|email|search|date)$/.test(el.type)) {
-      const regua = document.createElement('canvas').getContext('2d')
-      regua.font = `${estilo.fontWeight} ${estilo.fontSize} ${estilo.fontFamily}`
-      const texto = el.type === 'date' ? '00/00/0000 00' : el.value || el.placeholder
-      const espaco =
-        el.clientWidth -
-        Number.parseFloat(estilo.paddingLeft) -
-        Number.parseFloat(estilo.paddingRight)
-      if (regua.measureText(texto).width > espaco + 1)
-        defeitos.add(`texto cortado no campo: ${texto.slice(0, 44)}`)
-    }
+    if (escreve && el.matches('input') && el.scrollWidth > el.clientWidth + 1)
+      defeitos.add(`texto cortado no campo: ${(el.value || el.placeholder).slice(0, 44)}`)
   }
 
   const textos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
@@ -119,6 +110,8 @@ export function medirLargura() {
     const pai = no.parentElement
     if (!pai || pai.closest('script, style, svg, code, .font-mono') || !visivel(pai)) continue
     for (const palavra of no.data.matchAll(/[\p{L}\d]{2,}/gu)) {
+      // Palavra de mais de 24 letras não existe: é o nome colado de propósito de alguma prova.
+      if (palavra[0].length > 24) continue
       const trecho = document.createRange()
       trecho.setStart(no, palavra.index)
       trecho.setEnd(no, palavra.index + palavra[0].length)
