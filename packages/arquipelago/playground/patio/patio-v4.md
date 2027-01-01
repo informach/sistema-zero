@@ -1,6 +1,6 @@
 # Referência do Pátio do Sol v4
 
-O ensaio parte de `informach/sistema-zero` em `5567c9198` e foi atualizado para `38f40384b` sem alteração no Arquipélago. A planta em `src/sistemas/patio/planta-v4.json` conserva o conteúdo do estudo v4, incluindo os roteiros de teste. As coordenadas da simulação são locais, com +X a leste, +Z ao sul e 2,10 m por casa. O piso dos dois recintos de teste fica em Y = 9,25 m. O sol é a peça s, o losango é a e o triângulo é b. Somente a peça indicada, em repouso, aciona sua placa.
+O ensaio parte de `informach/sistema-zero` em `5567c9198` e foi atualizado para `38f40384b` sem alteração no Arquipélago. A planta em `../arquipelago-contracts/src/patio/planta-v4.json` conserva o conteúdo do estudo v4, incluindo os roteiros de teste. As coordenadas da simulação são locais, com +X a leste, +Z ao sul e 2,10 m por casa. O piso dos dois recintos de teste fica em Y = 9,25 m. O sol é a peça s, o losango é a e o triângulo é b. Somente a peça indicada, em repouso, aciona sua placa.
 
 | Sala | Grade | Empurrões mínimos | Passos até a saída | Estados | Com solução |
 |---|---|---|---|---|---|

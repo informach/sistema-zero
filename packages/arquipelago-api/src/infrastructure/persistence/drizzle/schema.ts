@@ -754,7 +754,15 @@ export const recibosDaExclusaoDaCrianca = arquipelagoSchema.table(
   ],
 )
 
+export const patios = arquipelagoSchema.table('patios', {
+  perfilId: uuid().primaryKey(),
+  revisao: integer().notNull(),
+  dados: jsonb().notNull(),
+  atualizadoEm: timestamp({ withTimezone: true }).notNull(),
+})
+
 export const schema = {
+  patios,
   recibosDaExclusaoDaCrianca,
   mudancasDeAparencia,
   convitesAdultos,

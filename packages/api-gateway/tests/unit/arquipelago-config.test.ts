@@ -103,6 +103,13 @@ describe('Arquipélago Vagalume no gateway', () => {
       })
       expect(registry.resolve('GET', `/arquipelago/profissoes/${acao}`, 'v1')).toBeUndefined()
     }
+    for (const metodo of ['GET', 'PUT'] as const)
+      expect(registry.resolve(metodo, '/arquipelago/patio', 'v1')?.route).toMatchObject({
+        auth: { required: true, strategies: ['jwt'] },
+        maxBodyBytes: 2048,
+        rateLimit: { by: 'principal' },
+      })
+    expect(registry.resolve('POST', '/arquipelago/patio', 'v1')).toBeUndefined()
     const salvar = registry.resolve('PUT', '/arquipelago/salvamento', 'v1')?.route
     expect(registry.resolve('PUT', '/arquipelago/fantasmas', 'v1')?.route).toMatchObject({
       maxBodyBytes: 129 * 1024,
