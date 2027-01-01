@@ -22,7 +22,7 @@ function Scene({ i }: { i: number }) {
     <div className="fa-tablet">
       {i === 5 ? (
         <div
-          className="fa-stack"
+          className="fa-stack fa-over"
           style={{ justifyItems: 'center', background: '#dbf3ff', padding: 24 }}
         >
           <Art id="trofeu" size={90} />
@@ -64,7 +64,7 @@ export default function Memory(activity: Props) {
         <>
           <h3 data-step="">Seis cenas na tela, seis habilidades</h3>
           {summary.map(([art, label, title, allow, help], i) => (
-            <article className="fa-recap" key={art}>
+            <article className="fa-recap fa-scene-card" key={art}>
               <button type="button" onClick={() => go(i)}>
                 <Art id={art} />
                 <span>
@@ -86,7 +86,10 @@ export default function Memory(activity: Props) {
             </article>
           ))}
           <div className="fa-home fa-stack">
-            <h3>Leve pra casa</h3>
+            <h3 className="fa-line">
+              <Art id="mochila" size={55} />
+              Leve pra casa
+            </h3>
             <p>Pra próxima vez que {who} jogar.</p>
             <div className="fa-paper fa-stack">
               <h3>{text[0]}</h3>

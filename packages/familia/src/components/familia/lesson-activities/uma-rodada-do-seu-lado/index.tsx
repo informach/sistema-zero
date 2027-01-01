@@ -1,6 +1,7 @@
+import { Check, RotateCcw } from 'lucide-react'
 import { useContext, useEffect, useState } from 'react'
 import { cursoHref } from '@/lib/familia-routes'
-import { activityPage, Conversation, childInfo, flow, Steps } from '../flow'
+import { Again, activityPage, Context, Conversation, childInfo, flow, Steps } from '../flow'
 import { feminine } from '../language'
 import { Picture, useFilm } from '../motion'
 import { Art, Next, Options, Outcome, type Props, Reveal, Say } from '../shared'
@@ -81,11 +82,13 @@ export default function Basketball(activity: Props) {
                 <button
                   type="button"
                   className="sz-btn-outline"
+                  style={{ justifySelf: 'start' }}
                   onClick={() => {
                     setWatched(false)
                     replay(key + 1)
                   }}
                 >
+                  <RotateCcw size={18} />
                   Ver a rodada de novo
                 </button>
               </div>
@@ -112,39 +115,65 @@ export default function Basketball(activity: Props) {
           </>
         )}
         {step === 1 && (
-          <Conversation
-            rows={phrases}
-            question="O Dedé vai tentar outra vez. Escolha a hora e a frase."
-            value={answers.reply}
-            choose={(reply) => update({ reply })}
-            after={(i) =>
-              i === 1 ? (
-                <div className="fa-two">
-                  <figure>
-                    <Shot shot={2} />
-                    <figcaption>
-                      Passou da cesta. Ele mesmo achou o motivo: “Puxei demais!”
-                    </figcaption>
-                  </figure>
-                  <figure>
-                    <Shot shot={3} delay={2.2} />
-                    <figcaption>Entrou! Ele ajustou a força.</figcaption>
-                  </figure>
+          <>
+            <Context kind={1} text="" />
+            <Conversation
+              renderOption={(s) => (
+                <div>
+                  <small style={{ display: 'block' }}>{s.slice(0, s.indexOf(':'))}</small>
+                  {s.slice(s.indexOf(':') + 2)}
                 </div>
-              ) : (
-                <div key={i}>
-                  <Shot shot={i === 0 ? 1 : 3} short={i === 0} />
-                  <p>
-                    {i === 0
-                      ? 'Ele tentou ouvir e jogar ao mesmo tempo.'
-                      : 'Entrou. Quem jogou foi você.'}
-                  </p>
-                </div>
-              )
-            }
-            next={'Agora, o jogo ' + of}
-            go={() => go(2)}
-          />
+              )}
+              summary={(i) => (
+                <Outcome
+                  adult={!phrases[i]?.independent}
+                  skill="Flexibilidade."
+                  texts={[
+                    'Errar, ver na hora onde a bola caiu e tentar outra vez.',
+                    'Flexibilidade. Mudou uma coisa de cada vez, até dar.',
+                    'Quando a conta não bate e ele precisa achar onde errou.',
+                  ]}
+                />
+              )}
+              rows={phrases}
+              question="O Dedé vai tentar outra vez. Escolha a hora e a frase."
+              value={answers.reply}
+              choose={(reply) => update({ reply })}
+              after={(i) =>
+                i === 1 ? (
+                  <div className="fa-two">
+                    <figure>
+                      <div className="fa-tablet">
+                        <Shot shot={2} />
+                      </div>
+                      <figcaption>
+                        Passou da cesta. Ele mesmo achou o motivo: “Puxei demais!”
+                      </figcaption>
+                    </figure>
+                    <figure>
+                      <div className="fa-tablet">
+                        <Shot shot={3} delay={2.2} />
+                      </div>
+                      <figcaption>Nem pouco, nem muito. “Entrou!”</figcaption>
+                    </figure>
+                  </div>
+                ) : (
+                  <div key={i}>
+                    <div className="fa-tablet">
+                      <Shot shot={i === 0 ? 1 : 3} short={i === 0} />
+                    </div>
+                    <p>
+                      {i === 0
+                        ? 'Ele tentou ouvir e jogar ao mesmo tempo.'
+                        : 'Entrou. Quem jogou foi você.'}
+                    </p>
+                  </div>
+                )
+              }
+              next={'Agora, o jogo ' + of}
+              go={() => go(2)}
+            />{' '}
+          </>
         )}
         {step === 2 && (
           <>
@@ -165,25 +194,40 @@ export default function Basketball(activity: Props) {
                     }
                   />
                   {text(g.label)}
-                  {g === genre ? ' ✓' : ''}
+                  {g === genre && <Check size={18} style={{ flexShrink: 0 }} />}
                 </button>
               ))}
             </div>
             {genre && (
               <Reveal>
-                <h3>Três coisas pra olhar</h3>
+                <h3>
+                  As três coisas pra olhar{' '}
+                  {
+                    [
+                      'num jogo de construção',
+                      'num jogo de corrida ou esporte',
+                      'num quebra-cabeça',
+                      'num jogo de fases',
+                      'numa partida com outras pessoas',
+                      'num desafio na tela',
+                    ][Number(answers.genre)]
+                  }
+                </h3>
                 {genre.answers.map((s, i) => (
-                  <div className="fa-summary" key={s}>
-                    <h4>
-                      {text(
-                        [
-                          'O que ele precisa descobrir?',
-                          'O que acontece quando ele erra?',
-                          'O que aparece quando ele pede ajuda?',
-                        ][i] ?? '',
-                      )}
-                    </h4>
-                    <p>{text(s)}</p>
+                  <div className="fa-summary fa-numbered" key={s}>
+                    <span>{i + 1}</span>
+                    <div>
+                      <strong>
+                        {text(
+                          [
+                            'O que ele precisa descobrir?',
+                            'O que acontece quando ele erra?',
+                            'O que aparece quando ele pede ajuda?',
+                          ][i] ?? '',
+                        )}
+                      </strong>
+                      <p>{text(s)}</p>
+                    </div>
                   </div>
                 ))}
                 <p>
@@ -209,6 +253,16 @@ export default function Basketball(activity: Props) {
                   </div>
                 )}
                 <Outcome
+                  skill={
+                    [
+                      'Planejamento.',
+                      'Controle do impulso.',
+                      'Raciocínio.',
+                      'Persistência.',
+                      'Flexibilidade.',
+                      'Raciocínio.',
+                    ][Number(answers.genre)]
+                  }
                   labels={[
                     'A tela permite',
                     girl ? 'Ela exercita' : 'Ele exercita',
@@ -237,6 +291,7 @@ export default function Basketball(activity: Props) {
                     )}
                   </div>
                 )}
+                <Again activity={activity} />
               </Reveal>
             )}
           </>

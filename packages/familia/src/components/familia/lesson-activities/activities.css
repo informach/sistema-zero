@@ -323,6 +323,7 @@
 .fa-lesson [data-person="Você"] {
   background: #ffb100;
 }
+.fa-lesson [data-person="Debinha"],
 .fa-lesson [data-person="Dedé"] {
   background: var(--blue);
 }

@@ -1,5 +1,5 @@
 import { Check, Circle } from 'lucide-react'
-import { activityPage, Context, Conversation, flow, Recap, Steps } from '../flow'
+import { Again, activityPage, Context, Conversation, flow, Recap, Steps } from '../flow'
 import { Art, Outcome, type Props, Say } from '../shared'
 import { conversations } from './content'
 
@@ -27,8 +27,18 @@ export default function Messages(activity: Props) {
             ? 'Três conversas, e quem pensou no outro lado foi a criança'
             : 'Três conversas, e o que a criança respondeu'}
         </h3>
-        <Recap items={results} methods={[0, 1, 2]} girls={[true, false, false]} />
+        <Recap
+          short={[
+            'Não, vó! Foi a minha pipa!',
+            'Faltou dizer até quando.',
+            'O nome da escola! Aí eu cortei.',
+          ]}
+          items={results}
+          methods={[0, 1, 2]}
+          girls={[true, false, false]}
+        />
         <Outcome
+          skill="Organizar as ideias"
           labels={['A tela permitiu', 'Eles exercitaram', 'Onde isso ajuda']}
           texts={[
             'Ver a cara da avó, reler a mensagem e cortar a foto antes de mandar.',
@@ -36,6 +46,7 @@ export default function Messages(activity: Props) {
             'Quando explica pro médico onde dói ou escreve um texto pra professora.',
           ]}
         />
+        <Again activity={activity} />
       </>
     ) : (
       <>
@@ -47,11 +58,13 @@ export default function Messages(activity: Props) {
               <Say girl text="Vó, ela ficou presa lá em cima!" />
               <div className="fa-call">
                 <Art id="avo" size={700} alt="Avó na chamada" />
-                <Art id="debinha" size={120} />
+                <span>
+                  <Art id="debinha" size={120} />
+                </span>
                 <p>Presa? Quem, minha filha? Tá todo mundo bem aí?</p>
               </div>
             </div>
-            <div className="fa-summary fa-stack">
+            <div className="fa-summary fa-stack fa-known">
               <h3>O que a avó já sabe</h3>
               {[
                 'Alguma coisa ficou presa.',
@@ -59,7 +72,7 @@ export default function Messages(activity: Props) {
                 'Ela prendeu na árvore.',
                 'Vocês já tiraram de lá.',
               ].map((line, i) => (
-                <div className="fa-line" key={line}>
+                <div className="fa-line" data-known={i < count} key={line}>
                   {i < count ? (
                     <Check aria-label="Contou" />
                   ) : (
@@ -77,10 +90,15 @@ export default function Messages(activity: Props) {
         {step === 1 && (
           <div className="fa-two">
             <div className="fa-messages">
-              <b>Tito</b>
-              <p>Ih, esqueci de devolver sua bola!</p>
-              <p>Pode ficar</p>
-              <p>SÉRIO??? Valeu! Melhor presente!</p>
+              <p data-from="tito">
+                <b>Tito</b>Ih, esqueci de devolver sua bola!
+              </p>
+              <p data-from="dede">
+                <b>Dedé</b>Pode ficar
+              </p>
+              <p data-from="tito">
+                <b>Tito</b>SÉRIO??? Valeu! Melhor presente!
+              </p>
             </div>
             <Say text="Ih! O Tito acha que eu dei a minha bola pra ele!" />
           </div>
@@ -106,8 +124,14 @@ export default function Messages(activity: Props) {
                   <figcaption>Como ele deixou</figcaption>
                 </figure>
               )}
-              {step === 1 && i !== 2 && <b>O que ele mandou depois</b>}
-              <p>{rows[i]?.line.split('"').at(1) ?? rows[i]?.line}</p>
+              {step === 1 && i !== 2 ? (
+                <div className="fa-sent">
+                  <b>O que ele mandou depois</b>
+                  <p>{rows[i]?.line}</p>
+                </div>
+              ) : (
+                <p>{rows[i]?.line.split('"').at(-2) ?? rows[i]?.line}</p>
+              )}
             </>
           )}
           next={step === 2 ? 'Ver as três conversas' : 'Próxima conversa'}

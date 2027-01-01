@@ -1,5 +1,6 @@
+import { Pause, Play, RotateCcw } from 'lucide-react'
 import { useState } from 'react'
-import { activityPage, Context, Conversation, flow, Recap, Steps } from '../flow'
+import { Again, activityPage, Context, Conversation, flow, Recap, Steps } from '../flow'
 import { Picture, useFilm } from '../motion'
 import { Art, Outcome, type Props, Say } from '../shared'
 import { moments } from './content'
@@ -78,17 +79,22 @@ function Movie({ activity }: { activity: Props }) {
       <Steps labels={labels} at={step} go={go} />
       <div className="fa-two">
         <div>
-          <div className="fa-media">
-            {reduced ? (
-              <Art
-                size={720}
-                id={time < 22 ? 'cinco' : time < 38 ? 'tres' : time < 56 ? 'pulo' : 'uma'}
-                alt="O caminhão das melancias"
-              />
-            ) : (
-              <Truck t={time} />
-            )}
-            <progress aria-label="O caminhão das melancias" max={60} value={time} />
+          <div className="fa-media fa-movie">
+            <div className="fa-film">
+              <b>O caminhão das melancias</b>
+              {reduced ? (
+                <Art
+                  size={720}
+                  id={time < 22 ? 'cinco' : time < 38 ? 'tres' : time < 56 ? 'pulo' : 'uma'}
+                  alt="O caminhão das melancias"
+                />
+              ) : (
+                <Truck t={time} />
+              )}
+            </div>
+            <div className="fa-track">
+              <span style={{ left: (time / 60) * 100 + '%' }} />
+            </div>
             <div className="fa-line">
               {!done &&
                 (reduced ? (
@@ -100,6 +106,7 @@ function Movie({ activity }: { activity: Props }) {
                   </button>
                 ) : (
                   <button type="button" onClick={() => run(!play)}>
+                    {play ? <Pause size={17} /> : <Play size={17} />}
                     {play ? 'Pausar' : 'Continuar'}
                   </button>
                 ))}
@@ -111,7 +118,7 @@ function Movie({ activity }: { activity: Props }) {
                   run(true)
                 }}
               >
-                Voltar um pouco
+                <RotateCcw size={17} /> Voltar um pouco
               </button>
             </div>
           </div>
@@ -129,21 +136,24 @@ function Movie({ activity }: { activity: Props }) {
           rows={rows}
           value={current}
           choose={(i) => update({ ['pick' + step]: i })}
-          after={(i) => (
+          before={(i) => (
             <>
               {step === 0 && i === 1 && (
-                <div className="fa-pair">
-                  {['cinco', 'tres'].map((id, n) => (
-                    <figure key={id}>
-                      <Art id={id} size={720} />
-                      <figcaption>{n ? 'Depois' : 'Antes'}</figcaption>
-                    </figure>
-                  ))}
-                </div>
+                <>
+                  <b>A Debinha voltou o desenho e comparou</b>
+                  <div className="fa-pair">
+                    {['cinco', 'tres'].map((id, n) => (
+                      <figure key={id}>
+                        <Art id={id} size={720} />
+                        <figcaption>{n ? 'Depois: três' : 'Antes: cinco'}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </>
               )}
-              {rows[i]?.line && <p>{rows[i]?.line}</p>}
             </>
           )}
+          after={(i) => rows[i]?.line && <p>{rows[i]?.line}</p>}
           next={next[step]}
           go={() => go(step + 1, step === 2)}
         />
@@ -161,7 +171,12 @@ export default function Watch(activity: Props) {
     ) : (
       <>
         <h3 data-step="">O mesmo desenho, três conversas</h3>
-        <Recap items={items} methods={[0, 1, 3]} girls={[true, true, true]} />
+        <Recap
+          short={['Peraí que eu volto!', 'A tampa tá aberta!', 'Pulava na lombada e caía uma!']}
+          items={items}
+          methods={[0, 1, 3]}
+          girls={[true, true, true]}
+        />
         <p>
           {n === 3
             ? 'Nas três, você falou pouco. Quem reparou, descobriu e explicou foi ela.'
@@ -170,6 +185,7 @@ export default function Watch(activity: Props) {
               : 'Ela respondeu pouquinho nas três. Toque em “Fazer de novo” e experimente outra frase.'}
         </p>
         <Outcome
+          skill="Interpretação."
           female
           texts={[
             'Voltar a cena e comparar o antes com o depois.',
@@ -177,6 +193,7 @@ export default function Watch(activity: Props) {
             'Num texto da escola, quando a resposta não tá escrita.',
           ]}
         />
+        <Again activity={activity} />
       </>
     ),
   )

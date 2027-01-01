@@ -147,10 +147,12 @@ export function Frame({
 }
 export function Options({
   options,
+  renderOption,
   value,
   choose,
 }: {
   options: readonly string[]
+  renderOption?: (text: string) => ReactNode
   value: unknown
   choose: (i: number) => void
 }) {
@@ -159,7 +161,7 @@ export function Options({
       {options.map((text, i) => (
         <button type="button" aria-pressed={value === i} key={text} onClick={() => choose(i)}>
           <span>{value === i && <Check size={17} />}</span>
-          {text}
+          {renderOption ? renderOption(text) : text}
         </button>
       ))}
     </div>
@@ -180,10 +182,12 @@ export function Reveal({ children }: { children: ReactNode }) {
 }
 export function Outcome({
   texts,
+  skill,
   female = false,
   adult = false,
   labels,
 }: {
+  skill?: string
   texts: readonly string[]
   female?: boolean
   adult?: boolean
@@ -204,10 +208,10 @@ export function Outcome({
           </span>
           <div>
             <b>{titles[i]}</b>
-            {i === 1 && texts[i]?.includes('. ') ? (
+            {i === 1 && skill && texts[i]?.startsWith(skill) ? (
               <>
-                <strong>{texts[i].split('. ')[0]}.</strong>{' '}
-                {texts[i].slice(texts[i].indexOf('. ') + 2)}
+                <strong>{skill}</strong>
+                {texts[i].slice(skill.length)}
               </>
             ) : (
               texts[i]
@@ -226,14 +230,22 @@ export function Next({ label, go }: { label: string; go: () => void }) {
     </button>
   )
 }
-export function Say({ text, girl = false }: { text: string; girl?: boolean }) {
+export function Say({
+  text,
+  girl = false,
+  short,
+}: {
+  text: string
+  short?: boolean
+  girl?: boolean
+}) {
   return (
     <div className="fa-say">
       <span>
         <Art id={girl ? 'debinha' : 'dede'} size={119} />
       </span>
       <p>
-        <b>{girl ? 'Debinha' : 'Dedé'}</b>
+        {!short && <b>{girl ? 'Debinha' : 'Dedé'}</b>}
         {text}
       </p>
     </div>

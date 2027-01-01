@@ -81,7 +81,7 @@ test('Pra quê acompanha a filha em todas as atividades', () => {
   )
 })
 
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { moments } from '../src/components/familia/lesson-activities/assiste-comigo/content'
 import {
   clues,
@@ -136,7 +136,8 @@ import { scenes as illustrations } from '../src/components/familia/lesson-activi
 
 test('sexta e sábado têm cenas iniciais distintas das três consequências, com descrição', () => {
   for (const [day, rows] of Object.entries(illustrations)) {
-    expect(rows.map((r) => r.id)).toEqual(['antes', 0, 1, 2].map((i) => day + '-' + i))
+    const ids: string[] = rows.map((r) => r.id)
+    expect(ids).toEqual(['antes', 0, 1, 2].map((i) => day + '-' + i))
     for (const { id, alt } of rows) {
       const svg = new URL('../public/atividades/' + id + '.svg', import.meta.url)
       expect(readFileSync(svg, 'utf8')).toContain('aria-label="' + alt + '"')
@@ -168,4 +169,50 @@ test('cada fala tem reação, linha e barra com uma participação de cada lado'
         expect(s.trim().length).toBeGreaterThan(0)
     }
   }
+})
+
+test('a arte de cada cena funciona em img sem referências externas', () => {
+  const dir = new URL('../public/atividades/', import.meta.url)
+  for (const file of readdirSync(dir).filter((file) => file.endsWith('.svg'))) {
+    const svg = readFileSync(new URL(file, dir), 'utf8')
+    for (const match of svg.matchAll(/\bhref\s*=\s*["']([^"']*)["']/gi)) {
+      expect(file + ':' + match[1]).toContain(':#')
+    }
+  }
+})
+
+import {
+  game,
+  places,
+  togglePath,
+} from '../src/components/familia/lesson-activities/o-esconderijo-do-filhote/game'
+
+test('os 216 jogos têm dois caminhos diferentes e só terminam com a seta', () => {
+  let count = 0
+  for (const x of places.keys())
+    for (const y of places.keys()) {
+      if (x === y) continue
+      const paths = togglePath([String(x)], String(y))
+      for (const good of paths)
+        for (const ending of [0, 1, 2])
+          for (const other of [0, 1, 2]) {
+            const answers = { paths, good, ending, other, fix: 1, completed: true }
+            const model = game(answers)
+            expect(model.home).not.toEqual(model.away)
+            expect(model.other?.[1]).toBeTruthy()
+            expect(model.prize?.[1]).toBeTruthy()
+            const id = 'o-esconderijo-do-filhote'
+            expect(platformCompleted(id, answers)).toBe(true)
+            for (const invalid of [
+              { paths: [good, good] },
+              { good: '4' },
+              { fix: 0 },
+              { other: 3 },
+              { ending: -1 },
+            ])
+              expect(platformCompleted(id, { ...answers, ...invalid })).toBe(false)
+            count++
+          }
+    }
+  expect(count).toBe(216)
 })

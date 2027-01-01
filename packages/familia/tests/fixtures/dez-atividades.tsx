@@ -1,6 +1,6 @@
 import '../e2e/fixtures/edisvg-process.js'
 import { readyActivities } from '@sistemazero/core/course-tools'
-import type { LearningAnswers } from '@sistemazero/core/learning'
+import { type LearningAnswers, platformCompleted } from '@sistemazero/core/learning'
 import { PlatformActivityView } from '@sistemazero/member-shell/components/platform-activity'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import {
@@ -28,6 +28,14 @@ import { FamilyActivities } from '../../src/components/familia/lesson-activities
 import { lessons } from '../../src/components/familia/lesson-activities/language'
 import { aulaDeExemplo } from './aprender-cursos-exemplo'
 
+// Só neste processo de demonstração. O Ateliê ainda não está disponível na autoria.
+const workshop = {
+  id: 'atelie-de-ideias',
+  title: 'Ateliê de ideias',
+  description: 'Três pedidos',
+  collects: [],
+}
+Object.assign(readyActivities, { [readyActivities.length]: workshop })
 const titles = [
   'A tela é mesmo a vilã?',
   'O que meu filho precisa desenvolver?',
@@ -45,7 +53,12 @@ function Fixture() {
   const [answers, onChange] = useState<LearningAnswers>({})
   const query = new URLSearchParams(location.search)
   const n = Number(query.get('lesson'))
-  const ready = readyActivities[n - 2]
+  const ready =
+    n === 9
+      ? workshop
+      : n === 10
+        ? readyActivities.find((a) => a.id === 'o-esconderijo-do-filhote')
+        : readyActivities[n - 2]
   const item = lessons[n]
   if (ready && item) {
     const { course, lesson } = aulaDeExemplo()
@@ -90,7 +103,7 @@ function Fixture() {
           sortOrder: 504,
           content: {
             kind: 'interactive',
-            required: false,
+            required: n === 10,
             hints: [],
             title: item.title,
             instructions: item.instructions,
@@ -100,20 +113,25 @@ function Fixture() {
         },
       ],
     }
+    if (n === 10)
+      Object.assign(window, {
+        model,
+        valid: (answers: LearningAnswers) => platformCompleted(ready.id, answers),
+      })
     return (
       <AppRouterContext.Provider value={router}>
         <PathnameContext.Provider value={'/cursos/' + course.slug + '/aulas/' + model.id}>
           <SearchParamsContext.Provider value={query}>
             <AdultGamificationProvider initial={null}>
               <CommunityFrame user={user} banner={null}>
-                <FamilyActivities>
+                <FamilyActivities gate={{ lessonId: lesson.id, open: query.has('open') }}>
                   <LessonPlayer
                     parents
                     course={course}
                     lesson={model}
                     nextLessonHref={null}
                     viewerWatermark={null}
-                    viewerId={null}
+                    viewerId={n === 10 ? user.id : null}
                     viewerSessionId={null}
                     lessonDraftsEnabled={false}
                     creationSharingEnabled={false}

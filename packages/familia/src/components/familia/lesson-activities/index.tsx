@@ -49,6 +49,8 @@ function screen(load: () => Promise<{ default: ComponentType<PlatformActivityPro
   }
 }
 const screens: PlatformActivityScreens = {
+  'o-esconderijo-do-filhote': screen(() => import('./o-esconderijo-do-filhote')),
+  'atelie-de-ideias': screen(() => import('./atelie-de-ideias')),
   'tres-jeitos-de-ajudar': screen(() => import('./tres-jeitos-de-ajudar')),
   'o-que-treinar': screen(() => import('./o-que-treinar')),
   'assiste-comigo': screen(() => import('./assiste-comigo')),

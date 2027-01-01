@@ -16,6 +16,7 @@ await runFamiliaComponentBrowser(
     artifacts: 'atividades-' + browser,
     sessionId: id,
     async api(req, _url, send) {
+      if (_url.pathname.endsWith('/jogo-destino')) return send([])
       if (/\/learning-(progress|attempts)$/.test(_url.pathname)) {
         let body = ''
         for await (const chunk of req) body += chunk
@@ -73,6 +74,29 @@ await runFamiliaComponentBrowser(
   async ({ page, origin, artifacts }) => {
     page.on('pageerror', (e) => console.error(e.stack ?? e.message))
     const issues = []
+    let passed = false
+    await page.route('**/api/members/courses/*/lessons/*', async (route) => {
+      const model = await page.evaluate(() => window.model)
+      if (!model) return route.continue()
+      if (passed) {
+        const progress = model.sectionProgress
+        progress.completed = progress.total
+        progress.percent = 100
+        progress.sections.at(-1).status = 'completed'
+        progress.sections.at(-1).pending = []
+      }
+      await route.fulfill({ json: model })
+    })
+    await page.route('**/learning-attempts', async (route) => {
+      if (await page.evaluate(() => !!window.valid)) {
+        passed = await page.evaluate(
+          (answers) => window.valid(answers),
+          route.request().postDataJSON().answers,
+        )
+        assert.equal(passed, true)
+      }
+      await route.continue()
+    })
     for (const width of [360, 768, 1440, 320, 390, 1024]) {
       await page.setViewportSize({ width, height: width < 600 ? 640 : 960 })
       async function photo(name) {
@@ -109,7 +133,8 @@ await runFamiliaComponentBrowser(
         if (clipped.length) issues.push({ width, name, clipped })
       }
       const click = (s, i = 0) => page.locator(s).nth(i).click()
-      for (const n of [2, 3, 4, 5, 6, 7, 8]) {
+      for (const n of [2, 3, 4, 5, 6, 7, 8, 9, 10]) {
+        passed = false
         daughter = n === 4
         guest = n === 3
         await page.goto(origin + '/?lesson=' + n)
@@ -161,6 +186,14 @@ await runFamiliaComponentBrowser(
           await click('.fa-next')
           await click('.fa-chip', 4)
           await photo('passo-jogo')
+          await page.goto(origin + '/?lesson=6&open')
+          await click('.fa-options button')
+          await click('.fa-next')
+          await click('.fa-options button', 1)
+          await click('.fa-next')
+          await click('.fa-chip', 0)
+          await page.getByText('Abrir o Criar um jogo').waitFor()
+          await photo('passo-jogo-aberto')
         }
         if (n === 8) {
           for (let i = 0; i < 3; i++) {
@@ -170,6 +203,61 @@ await runFamiliaComponentBrowser(
           }
           await click('.fa-options button', 1)
           await photo('passo-pista')
+        }
+        if (n === 9) {
+          for (const i of [0, 1, 2]) await click('.fa-requests button', i)
+          await photo('passo-pedidos')
+          await click('.fa-next')
+          for (const i of [0, 1, 2]) {
+            await click('.fa-options button', i)
+            await photo('passo-aviao-' + i)
+          }
+        }
+        if (n === 10) {
+          const complete = page.getByRole('button', { name: 'Concluir aula', exact: true }).last()
+          assert.equal(await complete.isDisabled(), true)
+          await click('.fa-chip', 0)
+          await click('.fa-chip', 1)
+          await click('.fa-options button', 1)
+          await photo('passo-caminhos')
+          await click('.fa-next')
+          await click('.fa-options button')
+          await photo('passo-festa')
+          await click('.fa-next')
+          await click('.fa-options button')
+          await photo('passo-urso')
+          await click('.fa-next')
+          await page.getByText('Ir pra ponte', { exact: true }).click()
+          await photo('passo-achou')
+          await click('.fa-next')
+          for (const i of [0, 2, 1]) await click('.fa-options button', i)
+          await photo('passo-seta')
+          assert.equal(await complete.isDisabled(), true)
+          await click('.fa-next')
+          await page
+            .locator('button:enabled')
+            .filter({ hasText: 'Concluir aula' })
+            .last()
+            .waitFor({ timeout: 12000 })
+          assert.equal(passed, true)
+          assert.equal(await complete.isEnabled(), true)
+          await photo('passo-concluir')
+          await click('.fa-next')
+          const game = page.getByRole('dialog')
+          const play = (label) => game.getByRole('button', { name: label, exact: true }).click()
+          await game.waitFor()
+          await photo('passo-filho')
+          await play('Ir pra caverna')
+          await play('Voltar')
+          await play('Ir pra ponte')
+          await play('Outra ideia minha')
+          await game.locator('input').fill('Um tucano de chapéu')
+          await photo('passo-troca')
+          await play('Pronto')
+          await play('Jogar')
+          await play('Ir pra caverna')
+          await game.getByText('Um tucano de chapéu').waitFor()
+          await play('Sair do jogo')
         }
         if (n === 4) {
           for (const [i, method] of [1, 1, 2, 0].entries()) {

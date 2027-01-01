@@ -1,4 +1,4 @@
-import { Check, Eye } from 'lucide-react'
+import { Check, Eye, RotateCcw } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { lessons } from './language'
 import { Art, Bar, Frame, Next, Options, type Profile, type Props, Reveal, Say } from './shared'
@@ -78,16 +78,28 @@ export function Steps({
           <b>{label}</b>
         </button>
       ))}
-      <b className="fa-step-label" aria-hidden="true">
-        {labels[at]}
-      </b>
     </nav>
+  )
+}
+export function Again({ activity }: { activity: Props }) {
+  return (
+    <button
+      type="button"
+      className="fa-link"
+      onClick={(e) => {
+        e.currentTarget.closest('.fa-lesson')?.scrollIntoView({ block: 'start' })
+        activity.onChange({})
+      }}
+    >
+      <RotateCcw size={18} /> Fazer de novo
+    </button>
   )
 }
 export function Context({ kind, text }: { kind: number; text: string }) {
   return (
     <div className="fa-stack">
       <strong className="fa-kind">
+        <Art size={26} id={['amizade', 'busca', 'jogar', 'fala'][kind] ?? 'fala'} />
         {
           [
             'Fazer junto',
@@ -97,7 +109,7 @@ export function Context({ kind, text }: { kind: number; text: string }) {
           ][kind]
         }
       </strong>
-      <p>{text}</p>
+      {text && <p>{text}</p>}
     </div>
   )
 }
@@ -132,6 +144,9 @@ export function Conversation({
   value,
   choose,
   after,
+  before,
+  summary,
+  renderOption,
   next,
   go,
 }: {
@@ -140,6 +155,9 @@ export function Conversation({
   girl?: boolean
   value: unknown
   choose: (i: number) => void
+  before?: (i: number) => ReactNode
+  summary?: (i: number) => ReactNode
+  renderOption?: (text: string) => ReactNode
   after?: (i: number) => ReactNode
   next?: string
   go?: () => void
@@ -149,12 +167,19 @@ export function Conversation({
   return (
     <div className="fa-stack">
       <h3>{question}</h3>
-      <Options options={rows.map((r) => r.phrase)} value={value} choose={choose} />
+      <Options
+        renderOption={renderOption}
+        options={rows.map((r) => r.phrase)}
+        value={value}
+        choose={choose}
+      />
       {current && (
         <Reveal>
+          {before?.(Number(value))}
           <Answer girl={girl} reply={current}>
             {after?.(Number(value))}
           </Answer>
+          {summary?.(Number(value))}
           <div className="fa-line">
             {next && go && <Next label={next} go={go} />}
             <button
@@ -185,9 +210,11 @@ export function Recap({
   items,
   methods,
   girls,
+  short,
 }: {
   items: Reply[]
   methods: number[]
+  short: string[]
   girls: boolean[]
 }) {
   return (
@@ -204,8 +231,8 @@ export function Recap({
               }
             </b>
           </div>
-          <p>{r.phrase}</p>
-          <Say girl={girls[i]} text={r.reaction} />
+          <strong>{r.phrase}</strong>
+          <Say short girl={girls[i]} text={(r.independent && short[i]) || r.reaction} />
         </article>
       ))}
     </div>

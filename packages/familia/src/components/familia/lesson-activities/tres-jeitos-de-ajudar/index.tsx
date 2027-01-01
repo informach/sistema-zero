@@ -347,7 +347,13 @@ export default function Week(activity: Props) {
                         <Reaction day={step} option={phrase} text={choice.reaction} />
                         <Bar parts={choice.parts} />
                       </div>
-                      <Outcome texts={item.concepts} adult={!choice.independent} />
+                      <Outcome
+                        skill={
+                          ['Raciocínio.', 'Flexibilidade.', 'Criatividade.', 'Planejamento.'][step]
+                        }
+                        texts={item.concepts}
+                        adult={!choice.independent}
+                      />
                       <div className="fa-line">
                         <Next label={item.next} go={() => move(step + 1)} />
                         <button
