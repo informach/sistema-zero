@@ -1,0 +1,204 @@
+'use client'
+
+import { type Child, planTool } from '@sistemazero/core/course-tools'
+import type { PlanCommand, PlanEdit, PlanView } from '@sistemazero/core/course-tools/plan-commands'
+import { useSceneVoice } from '@sistemazero/member-shell/components/use-scene-voice'
+import { Volume2 } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { apiSend } from '@/lib/api'
+import { ChildForm, ChildSelector, type Suggestion, useProfiles } from '../profiles'
+import { ToolHeader, ToolPath } from '../tool-header'
+import { FirstDays } from './first-days'
+import { Today, Week } from './schedule'
+import './plan.css'
+
+interface Props {
+  slug: string
+  title: string
+  outline: string[]
+  suggestions: Suggestion[]
+  preview?: boolean
+}
+
+export function ScreenPlan(props: Props) {
+  const { slug, title, preview, suggestions } = props
+  const profile = useProfiles(slug, preview)
+  const { state, error, child, load } = profile
+  const ready = !!child?.answers.nome && child.answers.idade !== undefined
+  const girl = child?.answers.nome?.pronoun === 'ela'
+  const content = useRef<HTMLDivElement>(null)
+  const voice = useSceneVoice()
+  return (
+    <div className="sz-page plan">
+      <ToolPath slug={slug} course={title} name={planTool.title} />
+      <div className="sz-card plan-main">
+        <ToolHeader
+          art={planTool.art}
+          name={planTool.title}
+          intro="Marque os dias que você consegue. O plano monta a semana."
+          purpose={
+            girl
+              ? 'Usar a tela a favor dela no dia que você tem, e ajustar com o que aconteceu.'
+              : 'Usar a tela a favor dele no dia que você tem, e ajustar com o que aconteceu.'
+          }
+          child={ready ? <ChildSelector profile={profile} suggestions={suggestions} /> : null}
+          actions={
+            voice.temVoz && (
+              <button
+                type="button"
+                className="sz-btn-outline"
+                onClick={() =>
+                  voice.falando
+                    ? voice.parar()
+                    : voice.falar((content.current?.innerText ?? '').split('\n').filter(Boolean))
+                }
+              >
+                <Volume2 size={18} />
+                {voice.falando ? 'Parar' : 'Ouvir'}
+              </button>
+            )
+          }
+        />
+        <div ref={content} className="plan-body">
+          {error ? (
+            <button type="button" className="sz-btn-outline" onClick={load}>
+              Tentar de novo
+            </button>
+          ) : !state ? (
+            <p role="status">Buscando a ficha…</p>
+          ) : !ready || !child ? (
+            <ChildForm profile={profile} child={child} suggestions={suggestions} />
+          ) : preview ? (
+            <p>Abra o plano pela página do curso pra escolher os dias.</p>
+          ) : (
+            <Workspace key={child.id} child={child} slug={slug} outline={props.outline} />
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export type PlanAction = (cmd: PlanEdit) => Promise<void>
+export interface Content {
+  view: PlanView
+  child: Child
+  act: PlanAction
+}
+function Workspace({ slug, child, outline }: Pick<Props, 'slug' | 'outline'> & { child: Child }) {
+  const [view, setView] = useState<PlanView>()
+  const [tab, select] = useState<'today' | 'week' | 'start' | 'past'>()
+  const [busy, wait] = useState(false)
+  const [retry, setRetry] = useState<PlanCommand>()
+  const [notice, announce] = useState('')
+  const current = useRef(0)
+  const send = useCallback(
+    async (cmd: PlanCommand) => {
+      const seq = ++current.current
+      wait(true)
+      setRetry(undefined)
+      announce('')
+      try {
+        const data = await apiSend<PlanView>(
+          `/api/members/courses/${encodeURIComponent(slug)}/tools`,
+          'PUT',
+          cmd,
+        )
+        if (seq !== current.current) return
+        setView(data)
+        if (cmd.operation === 'read')
+          select(data.settings.saved ? 'today' : data.days.length ? 'week' : 'start')
+        else if (cmd.operation === 'preview') select('week')
+        else if (cmd.operation === 'saveWeek') select('today')
+        else announce('Guardado')
+        if (['saveWeek', 'preview'].includes(cmd.operation)) window.scrollTo(0, 0)
+      } catch {
+        if (seq === current.current) setRetry(cmd)
+      } finally {
+        if (seq === current.current) wait(false)
+      }
+    },
+    [slug],
+  )
+  const read = useCallback(
+    () => send({ action: 'plan', operation: 'read', child: child.id }),
+    [child.id, send],
+  )
+  useEffect(() => {
+    void read()
+    return () => {
+      current.current++
+    }
+  }, [read])
+  const act: PlanAction = async (cmd) => {
+    if (!view || busy) return
+    await send({ ...cmd, action: 'plan', child: child.id, revision: view.revision })
+  }
+  const tabs = [
+    ['today', 'Hoje'],
+    ['week', 'A semana'],
+    ['past', 'Já fizeram'],
+  ] as const
+  return (
+    <>
+      {retry && (
+        <div role="alert" className="plan-error">
+          {retry.operation === 'read' ? 'Não deu pra abrir.' : 'Não deu pra guardar.'}
+          <button type="button" onClick={() => send(retry)}>
+            Tentar de novo
+          </button>
+          {view && (
+            <button type="button" onClick={read}>
+              Recarregar
+            </button>
+          )}
+        </div>
+      )}
+      {!view ? (
+        !retry && <p role="status">Montando o plano…</p>
+      ) : (
+        <div aria-busy={busy}>
+          {tab !== 'start' && (
+            <nav aria-label="Plano" className="pl-tabs">
+              {tabs.map(([key, text]) => (
+                <button
+                  type="button"
+                  key={key}
+                  aria-current={tab === key ? 'page' : undefined}
+                  onClick={() => {
+                    select(key)
+                    announce('')
+                  }}
+                >
+                  {text}
+                </button>
+              ))}
+            </nav>
+          )}
+          <div className="pl-notice" role="status">
+            {notice}
+          </div>
+          <fieldset className="pl-content" disabled={busy || !!retry}>
+            <legend className="sr-only">Plano Telas Aliadas</legend>
+            {tab === 'start' ? (
+              <FirstDays child={child} view={view} act={act} />
+            ) : tab === 'week' ? (
+              <Week child={child} view={view} act={act} edit={() => select('start')} />
+            ) : tab === 'today' ? (
+              <Today
+                child={child}
+                view={view}
+                act={act}
+                slug={slug}
+                outline={outline}
+                week={() => select('week')}
+              />
+            ) : (
+              <p>Quando você contar como foi, vai aparecer aqui o que vocês já fizeram.</p>
+            )}
+          </fieldset>
+        </div>
+      )}
+    </>
+  )
+}

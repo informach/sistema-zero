@@ -57,6 +57,12 @@ export const planCommandSchema = z.discriminatedUnion('operation', [
   z.strictObject({ ...edit, operation: z.literal('deletePlan') }),
 ])
 export type PlanCommand = z.infer<typeof planCommandSchema>
+export type PlanEdit =
+  Exclude<PlanCommand, { operation: 'read' }> extends infer C
+    ? C extends object
+      ? Omit<C, 'action' | 'child' | 'revision'>
+      : never
+    : never
 export type PlanResult = z.infer<typeof result>
 export type PlanSettings = {
   topics: number[]
@@ -78,6 +84,7 @@ export interface PlanView {
   revision: string | null
   settings: PlanSettings
   names: Record<number, string>
+  defaultKind: (typeof kinds)[number]
   choices: Record<string, string>
   today: string
   days: PlanDay[]

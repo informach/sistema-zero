@@ -18,11 +18,11 @@ const calendar = new Intl.DateTimeFormat('sv-SE', {
 export const localDay = (at: Date) => calendar.format(at)
 // Só a entrada do relógio usa o fuso. Os cálculos seguintes são de datas, sem hora.
 export function plusDays(date: string, offset: number) {
-  const value = new Date(date + 'T12:00:00Z')
+  const value = new Date(`${date}T12:00:00Z`)
   value.setUTCDate(value.getUTCDate() + offset)
   return value.toISOString().slice(0, 10)
 }
-export const weekday = (date: string) => new Date(date + 'T12:00:00Z').getUTCDay()
+export const weekday = (date: string) => new Date(`${date}T12:00:00Z`).getUTCDay()
 export const monday = (date: string) => plusDays(date, -((weekday(date) + 6) % 7))
 function invalid(): never {
   throw new ValidationError('Abra o plano de novo pra ver a última mudança.')
@@ -164,6 +164,7 @@ export function runPlan(
   }
   return {
     revision: current.revision,
+    defaultKind: participar,
     today,
     settings,
     days: [...days.values()].sort((a, b) => a.date.localeCompare(b.date)),
