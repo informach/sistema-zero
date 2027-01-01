@@ -154,13 +154,23 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
     try {
       const active = () =>
         !controller.signal.aborted && currentRequest() && sequence === refreshSequence.current
-      const { demo: existing } = await api.resume(revisionId, variantId, controller.signal)
+      // Na retomada os controles podem baixar durante a validação do conteúdo.
+      let controls: Promise<Fields | null> | undefined
+      const loadControls = () => {
+        if (active()) controls ??= loadFields().catch(() => null)
+      }
+      const { demo: existing } = await api.resume(
+        revisionId,
+        variantId,
+        controller.signal,
+        loadControls,
+      )
       if (!active()) return
       // Na primeira visita, enviar a gravação antes de disputar a thread do
       // navegador com o código dos controles. A resposta continua obrigatória.
       const openingWork =
         existing === null ? api.open(revisionId, variantId, active, controller.signal) : existing
-      const controls = existing === null ? loadFields().catch(() => null) : null
+      if (existing === null) loadControls()
       const opened = await openingWork
       if (!active()) return
       // Na retomada já sabemos se a atividade precisa de controles.
