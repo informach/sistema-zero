@@ -246,6 +246,13 @@ export class CenariosService {
   // ---- espaços ------------------------------------------------------------
 
   /** Os espaços de quem pede: o da conta e, para a equipe, o da equipe. Cria na primeira vez. */
+  async referenciaDasIlhas(ator: Ator, espacoId: string) {
+    await this.exigirAberto(ator)
+    if (!administraCenarios(ator) || (await this.espacoDe(ator, espacoId)).tipo !== 'oficial')
+      throw new CenarioNaoEncontradoError('O espaço')
+    return (await import('./ilhas.generated.json')).default
+  }
+
   async espacos(ator: Ator): Promise<EspacoView[]> {
     await this.exigirAberto(ator)
     const agora = this.clock()

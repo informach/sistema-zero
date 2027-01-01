@@ -321,6 +321,7 @@ export function criarHostHttp(opcoes: OpcoesDoHostHttp = {}): CenariosHost {
 
   const host: CenariosHost = {
     publicacoes: criarPublicacoesHttp({ pedir, subir }),
+    referencia: (id) => pedir('GET', `espacos/${id}/referencia`),
     async espacos() {
       const lista = await pedir<Array<Omit<Espaco, 'nome'> & { nome?: string }>>('GET', 'espacos')
       return lista.map((e) => ({ ...e, nome: e.nome ?? NOMES_DOS_ESPACOS[e.tipo] }))

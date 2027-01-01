@@ -111,6 +111,8 @@ export class PublicacoesDeCenariosService {
     )
     const espaco = await this.autoria.espaco(preparo.espacoId)
     if (espaco?.tipo !== 'oficial') throw new CenarioInvalidoError(['Use o espaço oficial'])
+    if (preparo.documento.marcadores.some((m) => m.propriedades?.['arquipelago.base']))
+      throw new CenarioInvalidoError(['A composição das ilhas é um rascunho protegido.'])
     if (preparo.digest !== pedido.fonte.digest)
       throw new CenarioInvalidoError(['A fonte publicada não corresponde ao documento salvo'])
     return { preparo, espaco }

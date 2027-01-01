@@ -4,7 +4,7 @@ import { cn } from '@sistemazero/member-shell/lib/cn'
 import { Botao, classeDaJanela, MioloDaJanela } from '@sistemazero/ui/kids'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
 import { CircleHelp, LogOut } from 'lucide-react'
-import { type ReactNode, useEffect, useId } from 'react'
+import { type ReactNode, useId, useLayoutEffect } from 'react'
 
 /**
  * As peças comuns das telas da sala de jogo (MP-45 e MP-46, proposta aprovada em 23/12/2026): o topo
@@ -107,7 +107,7 @@ export function JanelaDaSala({
   focar?: boolean
 }) {
   const ref = useModalA11y<HTMLDivElement>({ open: modal, onClose: onEsc ?? (() => {}) })
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (focar && !modal) ref.current?.focus()
   }, [focar, modal, ref])
   const tituloId = useId()

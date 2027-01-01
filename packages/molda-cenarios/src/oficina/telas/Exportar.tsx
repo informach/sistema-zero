@@ -6,6 +6,7 @@ import type { ControladorDaOficina } from '../controlador'
 import { Chegando, Dialogo } from '../pecas'
 import type { CenariosHost } from '../portas'
 import { useExportacao } from '../useExportacao'
+import { Jogo } from './PublicarJogo'
 
 const Publicar = lazy(() => import('./Publicar'))
 
@@ -52,6 +53,22 @@ export default function Exportar({
     restritas = preparo?.contexto.bibliotecas.filter((b) => b.licenca === 'restrita') ?? []
   const [modo, setModo] = useState<'arquivo' | 'publicar'>('arquivo')
   const [oficial, setOficial] = useState<string>()
+  const [pessoal, setPessoal] = useState<string>()
+  useEffect(() => {
+    if (!host.jogos) return
+    let vivo = true
+    void host.espacos().then(
+      (lista) => {
+        if (vivo) setPessoal(lista.find((e) => e.tipo === 'conta')?.id)
+      },
+      () => {
+        if (vivo) setPessoal(undefined)
+      },
+    )
+    return () => {
+      vivo = false
+    }
+  }, [host])
   const espacoDaFonte = preparo?.espacoId,
     equipeDaFonte = preparo?.contexto.equipe
   const podePublicar =
@@ -143,6 +160,9 @@ export default function Exportar({
     <Dialogo titulo="Exportar cenário" aoFechar={aoFechar} className="mcn-dialogo-exportar">
       <div className="mcn-exportar">
         {modos}
+        {host.jogos && pessoal && pessoal === espacoDaFonte && !desabilitado && (
+          <Jogo key={id + revisao} jogos={host.jogos} id={id} revisao={revisao} />
+        )}
         <p className="text-mld-muted text-sm">
           <strong className="text-mld-text">{preparo?.documento.nome ?? nome}</strong>
           {' · '}Revisão {preparo?.fonte.revisao ?? revisao}

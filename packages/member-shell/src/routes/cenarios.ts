@@ -53,6 +53,7 @@ const TETO_DA_CONSULTA: Readonly<Record<string, number>> = { ids: 200 * 37 }
 
 const REPASSES: readonly Repasse[] = [
   { metodo: 'GET', caminho: exato('acesso') },
+  { metodo: 'GET', caminho: exato(`espacos/${U}/referencia`) },
   { metodo: 'GET', caminho: exato('espacos') },
   { metodo: 'POST', caminho: exato('publicacoes/preparar') },
   { metodo: 'GET', caminho: exato(`espacos/${U}/bibliotecas`) },
@@ -606,7 +607,11 @@ export function createCenariosRoutes(deps: {
     const semSessao = () => erro(401, 'UNAUTHENTICATED', 'Entre de novo para continuar.')
     const jogo = await leituraDoJogo(metodo, caminho, req, user)
     if (jogo) return jogo
-    if (caminho.startsWith('publicacoes/') && user && !atorDe(user).administrador)
+    if (
+      (caminho.startsWith('publicacoes/') || caminho.endsWith('/referencia')) &&
+      user &&
+      !atorDe(user).administrador
+    )
       return erro(404, 'NOT_FOUND', 'Recurso não encontrado.')
     const publicada = await publicacoes(metodo, caminho, req, user)
     if (publicada) return publicada

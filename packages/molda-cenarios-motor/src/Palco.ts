@@ -11,6 +11,7 @@ import {
   chaveDaBase,
   clonarEstadoDoTerreno,
   comMemoriaDaValidacao,
+  criarMissoes,
   type DocumentoDeCenario,
   digestDosBytes,
   dominioDoChao,
@@ -1071,7 +1072,17 @@ class PalcoThree implements Palco {
       personagem = new PersonagemDoTeste(modelo, config)
       const escondidosDoTeste = idsEscondidos(this.visual!)
       const pontos = pontosDoTeste(this.documento, escondidosDoTeste, this.fonteDeAlturas())
-      if (pontos.length) atividades = new AtividadesDoTeste(pontos, personagem.altura * 0.17)
+      const missoes = criarMissoes(
+        this.documento.id,
+        this.documento.marcadores.filter((m) => !m.oculto && !escondidosDoTeste.has(m.id)),
+        config.missoes,
+      )
+      if (pontos.length)
+        atividades = new AtividadesDoTeste(
+          pontos,
+          personagem.altura * 0.17,
+          missoes.estado().length ? missoes : undefined,
+        )
       const pacote = this.prepararColisoes()
       try {
         mundo = new MundoDoTeste(
@@ -1080,6 +1091,7 @@ class PalcoThree implements Palco {
       } finally {
         pacote.descartar()
       }
+      atividades?.restaurar(mundo)
       if (
         config.inicio &&
         ![config.inicio.x, config.inicio.y, config.inicio.z].every(

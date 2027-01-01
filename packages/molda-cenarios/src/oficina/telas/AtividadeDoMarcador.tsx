@@ -33,7 +33,7 @@ export function AtividadeDoMarcador({
   const alvo = tipo === 'usar' || tipo === 'chegar' || tipo === 'sequencia'
   const resultado = AtividadeSchema.safeParse({ ...a, tipo })
   const numero = (campo: 'ordem' | 'alcance' | 'raio', texto: string, min: number, max: number) => (
-    <label className="mcn-grupo">
+    <label className="mcn-grupo mcn-campo">
       {texto}
       <input
         className="sz-tool-input"
@@ -48,7 +48,7 @@ export function AtividadeDoMarcador({
   )
   return (
     <fieldset className="mcn-grupo" disabled={bloqueado}>
-      <label className="mcn-grupo">
+      <label className="mcn-grupo mcn-campo">
         Objetivo do jogo
         <select
           className="sz-tool-select"
@@ -77,7 +77,7 @@ export function AtividadeDoMarcador({
               : ajuda[tipo]}
           </p>
           {!['area', 'usar', 'chegar'].includes(tipo) && (
-            <label className="mcn-grupo">
+            <label className="mcn-grupo mcn-campo">
               Vínculo
               <input
                 className="sz-tool-input"
