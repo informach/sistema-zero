@@ -183,8 +183,9 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
     const href =
       familia +
       '/aprender/bibliotecas/experimentar?' +
-      new URLSearchParams({ crianca: child, revisao: items[0].rev })
+      new URLSearchParams({ crianca: child, revisao: seen[0].revisionId })
     await p.goto(href)
+    await p.locator('.kz-dig:visible,.kz-ofi:visible').first().waitFor()
     await pausa(2200)
     registrar('pilha', {
       chunks: chunks.size,
