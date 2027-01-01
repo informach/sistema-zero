@@ -153,6 +153,11 @@ export const MAX_PROMPT_CONTEXT_CHARS = 42_000
 export const MAX_EXTENSION_EXAMPLES = 50
 
 export const ExtensionExampleSchema = z.object({
+  cover: z
+    .string()
+    .max(128_000)
+    .regex(/^data:image\/webp;base64,UklGR[A-Za-z0-9+/]+=*$/)
+    .optional(),
   name: z.string().min(1).max(MAX_NAME_CHARS),
   experience: z.enum(['game', 'demo', 'exploration']),
   description: z.string().max(MAX_DESCRIPTION_CHARS).optional(),
