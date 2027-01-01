@@ -639,7 +639,15 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
     let etapa = 'entrada'
     let ultimos: number[] = []
     const janela: number[] = []
-    const relogio = { beat: 0, pause: 0, picoMinuto: 0, lidos: 0, avancou: false, falhas: 0 }
+    const relogio = {
+      beat: 0,
+      pause: 0,
+      picoMinuto: 0,
+      lidos: 0,
+      avancou: false,
+      falhas: 0,
+      semKeepalive: 0,
+    }
     let inicio: number | null = null
     const rotaTempo = kids + '/api/usage/heartbeat'
     // O Chromium transfere o keepalive para fora da página durante a navegação.
@@ -655,7 +663,7 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
             const action = JSON.parse(options.body).action
             if (action === 'beat' || action === 'pause') {
               const log = JSON.parse(sessionStorage.getItem('qa-uso') ?? '[]')
-              log.push([Date.now(), action])
+              log.push([Date.now(), action, options.keepalive === true])
               sessionStorage.setItem('qa-uso', JSON.stringify(log))
             }
           }
@@ -788,6 +796,49 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
         await conferir(app, 'aula', () => aula(p, app, faixa))
         await conferir(app, 'biblioteca', () => trilha(p, app, faixa))
       }
+      if (faixa === 'arquiteto') {
+        etapa = 'saída com duas abas'
+        // Usar o menu oficial da conta fictícia. A página da primeira aba fica aberta.
+        await go(p, '/meu-computador')
+        const segunda = await p.context().newPage()
+        segunda.setDefaultTimeout(15000)
+        const ativo = segunda.waitForResponse((r) => r.url() === rotaTempo && r.ok())
+        await segunda.goto(kids + '/meu-computador', { waitUntil: 'domcontentloaded' })
+        await ativo
+        await segunda
+          .getByRole('button', { name: /^Menu da conta/ })
+          .filter({ visible: true })
+          .first()
+          .click()
+        const saida = segunda.waitForResponse((r) => r.url() === kids + '/api/study/leave')
+        await segunda
+          .getByRole('button', { name: 'Sair', exact: true })
+          .filter({ visible: true })
+          .first()
+          .click()
+        const saiu = await saida
+        if (!saiu.ok()) throw Error('Falha na saída')
+        await segunda.waitForURL((u) => u.pathname.startsWith('/login'), { timeout: 18000 })
+        await p.bringToFront()
+        await p
+          .getByRole('dialog', { name: /O perfil mudou em outra aba|Entre de novo para continuar/ })
+          .first()
+          .waitFor({ timeout: 15000 })
+        const total = () =>
+          p.evaluate(() => JSON.parse(sessionStorage.getItem('qa-uso') ?? '[]').length as number)
+        const anterior = await total()
+        const visivel = await p.evaluate(() => document.visibilityState === 'visible')
+        await p.waitForTimeout(17500)
+        const depois = await total()
+        registrar('saida', {
+          faixa,
+          status: saiu.status(),
+          visivel,
+          depoisDaSaida: depois - anterior,
+        })
+        if (!visivel || anterior !== depois) throw Error('Emissão em página encerrada')
+        await segunda.close()
+      }
     } catch (e) {
       registrar('falha', {
         faixa,
@@ -801,17 +852,28 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
       const log = await p
         .evaluate(
           () =>
-            JSON.parse(sessionStorage.getItem('qa-uso') ?? '[]') as [number, 'beat' | 'pause'][],
+            JSON.parse(sessionStorage.getItem('qa-uso') ?? '[]') as [
+              number,
+              'beat' | 'pause',
+              boolean,
+            ][],
         )
         .catch(() => [])
-      for (const [agora, acao] of log) {
+      for (const [agora, acao, protegido] of log) {
+        if (!protegido) relogio.semKeepalive++
         relogio[acao]++
         janela.push(agora)
         while (janela.length && janela[0] <= agora - 60_000) janela.shift()
         relogio.picoMinuto = Math.max(relogio.picoMinuto, janela.length)
       }
       registrar('relogio', { faixa, ...relogio })
-      if (!relogio.beat || !relogio.pause || relogio.falhas || !relogio.avancou)
+      if (
+        !relogio.beat ||
+        !relogio.pause ||
+        relogio.falhas ||
+        !relogio.avancou ||
+        relogio.semKeepalive
+      )
         problemas.push(faixa + '/tempo')
       registrar('fim', { faixa, erros, telas: contagem.size })
       if (erros || contagem.size !== 9) problemas.push(faixa + '/cobertura')
