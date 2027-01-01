@@ -27,6 +27,8 @@ import { modeloDoPainel } from './modelo-painel'
 import type { restaurarProgresso } from './progresso'
 
 interface Dependencias {
+  medir: ReturnType<typeof import('../interface/medidores').criarMedidores>
+  controles: ReturnType<typeof import('../interface/aparelho').criarControles>
   atividade: AtividadeAtual
   ciclo: Pick<CicloDeQuadros, 'qualidade'>
   comandos: ComandosDaTela
@@ -69,6 +71,8 @@ interface Dependencias {
   missionUI: () => [string, string, string]
 }
 export function prepararPaineis({
+  controles,
+  medir,
   atividade,
   ciclo,
   comandos,
@@ -113,6 +117,7 @@ export function prepararPaineis({
   function renderHUD() {
     if (editor.editing || editor.visitandoObra || lugaresDaIlha.projetos?.ocupado) return
     visao.camDirty = true
+    medir(rotina.cuidados)
     return atualizarPainel({
       ...modeloDoPainel({ atividade, indicadores, mov, descobertas, rotina }),
       container,
@@ -141,6 +146,9 @@ export function prepararPaineis({
   }
   function modal(id: string, foco?: string | null, indice?: number) {
     mostrarDialogo({
+      preferencia: controles.preferencia,
+      livre: livre() && !rotina.uso,
+      local: indicadores.nearLabel || (island() ? 'Bosque dos Bichos' : 'Ilha Faísca'),
       b,
       ico,
       projetos: lugaresDaIlha.projetos,
@@ -177,6 +185,9 @@ export function prepararPaineis({
       dlg,
       foco,
     })
+    if (id === 'perfil')
+      dlg.querySelector('canvas')?.getContext('2d')?.drawImage($('#retrato'), 0, 0)
+    comandos.cancelarPonteiro?.()
     entradas.limpar()
     mov.goal = null
     mov.tapJump = false
