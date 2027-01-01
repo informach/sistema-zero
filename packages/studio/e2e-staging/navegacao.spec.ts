@@ -734,7 +734,8 @@ test('Family em staging com a conta fictícia comum', async ({ browser }) => {
     registrar('login Family', { ok: true })
     for (const app of apps)
       await etapa('computador ' + app, async () => {
-        await go(p, '/meu-computador')
+        // O login já abriu o Meu Computador. Uma nova navegação aqui interrompe a leitura inicial.
+        if (app !== apps[0]) await go(p, '/meu-computador')
         await p
           .locator('button')
           .filter({ hasText: app === 'digitacao' ? 'Digitação' : 'Oficina de Ideias' })
