@@ -13,7 +13,6 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { Campo, Ladrilho } from '../../kids'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import type { Tela } from '../comum'
-import { Digitacao } from '../digitacao'
 import type { AltoDoLivre } from '../index'
 import { chaveLivre } from '../livre'
 import { Oficina } from '../oficina'
@@ -24,6 +23,7 @@ import { Calculadora } from './calculadora'
 import { type App, atalhos, catalogo, nivel, nome } from './catalogo'
 import { iguais, vazio } from './conciliar'
 import { Desenho } from './desenho'
+import { DigitacaoPessoal } from './digitacao/programa'
 import { Slides, Texto } from './editores'
 import { Matematica } from './matematica'
 import {
@@ -37,7 +37,6 @@ import {
 } from './modelo'
 import { Planilha } from './planilha'
 import { sincronizador } from './sincronizar'
-import { Treinar } from './treinar'
 
 const SuitePessoal = lazy(() => import('../suite/pessoal'))
 export function MesaPessoal({
@@ -178,19 +177,14 @@ export function MesaPessoal({
     if (app === 'Oficina de Ideias') return <Oficina key={app} {...tela} />
     if (app === 'Digitação')
       return (
-        <Digitacao
+        <DigitacaoPessoal
           key={app}
-          {...tela}
-          pessoal={(abrirTreino, som) => (
-            <Treinar
-              faixa={faixa}
-              som={som}
-              n={n}
-              chave={chave}
-              ativo={emUso && !menu}
-              voltar={abrirTreino}
-            />
-          )}
+          faixa={faixa}
+          n={n}
+          perfil={perfil}
+          chave={chave}
+          ativo={emUso && !menu}
+          janela={{ programa, ...janela }}
         />
       )
     const id = ativos[app] ?? ''

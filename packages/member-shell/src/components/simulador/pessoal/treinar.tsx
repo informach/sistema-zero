@@ -1,5 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
-import { Comando, cabeNoTeclado, RodadaDeDigitacao } from '@sistemazero/ui/kids/computador'
+import { Comando, cabeNoTecladoDaFaixa, RodadaDeDigitacao } from '@sistemazero/ui/kids/computador'
 import { ArrowLeft, RotateCcw, Timer } from 'lucide-react'
 import { useState } from 'react'
 import { Balao, Campo } from '../../kids'
@@ -53,7 +53,7 @@ export function Treinar({
   const fim = !!frase && digitado === frase
   const pedido =
     troca || (fim ? 'Conseguiu!' : n === 0 ? 'Toque na letra igual.' : 'Digite o texto da folha.')
-  const teclado = !!texto && cabeNoTeclado(texto)
+  const teclado = !!texto && cabeNoTecladoDaFaixa(faixa, texto)
   const precisao = Math.round((100 * digitado.length) / Math.max(1, digitado.length + erros.length))
   const [ppm, ritmo] = useState(0)
   function repetir(f: string) {

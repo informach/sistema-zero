@@ -19,6 +19,7 @@ import {
   AnimationMixer,
   Box3,
   Group,
+  LoopOnce,
   type Object3D,
   SkinnedMesh,
   SRGBColorSpace,
@@ -26,6 +27,7 @@ import {
   Vector3,
 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { faseErguendoDaAgua, janelaDaPoseNaAgua } from '../sistemas/transicao-na-agua'
 import clipes from './apresentacao/clipes.json'
 import { maosDaCanoa } from './apresentacao/remada'
 import { medirSola } from './apresentacao/sola'
@@ -154,6 +156,11 @@ function animarCorpo(
   }
   const repouso = acoes.get('parado_relaxado')
   if (!repouso) throw Error('Pose inicial ausente')
+  const saidaDaAgua = acoes.get('sair_da_agua')
+  if (saidaDaAgua) {
+    saidaDaAgua.setLoop(LoopOnce, 1)
+    saidaDaAgua.clampWhenFinished = true
+  }
   let atual = repouso.play()
   const pesos = new Map([[atual, 1]])
   mixer.update(0)
@@ -250,9 +257,14 @@ function animarCorpo(
         ) ?? repouso
       if (proxima !== atual) {
         atual = proxima
-        if (!pesos.has(atual)) {
-          pesos.set(atual, 0)
-          atual.reset().setEffectiveWeight(0).play()
+        if (!pesos.has(atual) || atual === saidaDaAgua) {
+          if (!pesos.has(atual)) pesos.set(atual, 0)
+          atual.reset().play()
+          if (atual === saidaDaAgua) {
+            const duracao = atual.getClip().duration
+            atual.time = duracao * faseErguendoDaAgua
+            atual.setEffectiveTimeScale((duracao - atual.time) / janelaDaPoseNaAgua)
+          }
         }
       }
       const peso = 1 - Math.exp(-27 * dt)
