@@ -3,7 +3,9 @@ import { mkdir, readFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 
 const { salas } = JSON.parse(
-  await readFile(new URL('../../src/sistemas/patio/planta-v4.json', import.meta.url)),
+  await readFile(
+    new URL('../../../arquipelago-contracts/src/patio/planta-v4.json', import.meta.url),
+  ),
 )
 const raiz = process.env.EVIDENCIAS ?? '.cache/patio'
 await mkdir(raiz, { recursive: true })

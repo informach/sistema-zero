@@ -1,8 +1,8 @@
 import type R from '@dimforge/rapier3d-compat'
+import { type Peca, patio, pecas, type Sala } from '@sistemazero/arquipelago-contracts/patio/planta'
+import type { Estado } from '@sistemazero/arquipelago-contracts/patio/regras'
 import { RECUO_OBSTACULO } from '../../src/aventura/fisica/corpo'
 import { MundoDasIlhas } from '../../src/aventura/fisica/mundo'
-import { type Peca, patio, pecas, type Sala } from '../../src/sistemas/patio/planta'
-import type { Estado } from '../../src/sistemas/patio/regras'
 
 export const unidade = patio.unidadeMetros,
   piso = 9.25,

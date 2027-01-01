@@ -14,6 +14,7 @@ import {
   type SalvamentoGuardado,
   type TempoRegistrado,
 } from '@sistemazero/arquipelago-contracts'
+import type { PedidoPatio } from '@sistemazero/arquipelago-contracts/patio/registro'
 import {
   algumaCriancaVe,
   type Decisao,
@@ -33,6 +34,7 @@ import {
   SessaoTempoNaoPermitidaError,
   SomenteLeituraError,
 } from './erros'
+import type { ServicoPatio } from './patio'
 
 export type ResultadoDeGravar =
   | { ok: true; guardado: SalvamentoGuardado }
@@ -54,7 +56,13 @@ export class ServicoDoJogo {
      * do jogo passam pela porta da borda HTTP (`exigirDireito`, em `interfaces/http/direito.ts`).
      */
     private readonly direito?: Pick<DireitoAoJogo, 'comDireito' | 'daFamilia'>,
+    private readonly patio?: ServicoPatio,
   ) {}
+
+  async patioDoSol(jogador: Jogador, pedido?: PedidoPatio) {
+    this.exigirLiberado(jogador)
+    return this.patio?.executar(jogador, pedido) ?? null
+  }
 
   async acesso(jogador: Jogador): Promise<Acesso> {
     const decisao = await this.decidirComDireito(jogador)

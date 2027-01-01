@@ -100,6 +100,14 @@ export function arquipelagoGateway(opts: {
       },
       {
         ...jogador,
+        id: 'arquipelago-patio',
+        methods: ['GET', 'PUT'],
+        pathPattern: '/arquipelago/patio',
+        rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+        maxBodyBytes: 2048,
+      },
+      {
+        ...jogador,
         id: 'arquipelago-salvamento-get',
         methods: ['GET'],
         pathPattern: '/arquipelago/salvamento',

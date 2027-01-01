@@ -83,10 +83,17 @@ dbTest(
 )
 
 dbTest(
-  'sala que já abriu não reabre na mesma geração (só a recuperação, com geração nova)',
+  'sala que já abriu não reabre na mesma geração: a recusa é passageira, só a retomada a reabre',
   async () => {
-    const { store, created } = await setup()
+    const { rig, store, created } = await setup()
     await store.open(created.roomId)
+    // Aberta no banco e fora do Colyseus de quem pede: a sala está passando de processo (posse
+    // perdida, eleição). Até 31/12/2026 a recusa era `STALE_GENERATION`, e a tela de quem voltava
+    // encerrava a sessão (docs/qa/multiplayer/SALA-REDEPLOY-20261231.md).
+    expect(await refusalCode(store.open(created.roomId))).toBe('SERVICE_UNAVAILABLE')
+    expect(await status(rig, created.roomId)).toEqual({ status: 'lobby', close_reason: null })
+    // Fechada, a recusa segue terminal.
+    expect(await store.close(created.roomId, created.generation, 'host-closed')).toBe(true)
     expect(await refusalCode(store.open(created.roomId))).toBe('STALE_GENERATION')
   },
   30_000,

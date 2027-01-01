@@ -1,4 +1,4 @@
-import { type Progresso, ProgressoPatioSchema } from '@sistemazero/arquipelago-contracts/patio'
+import { type Progresso, ProgressoPatioSchema } from '../patio'
 
 import { analisar, type Busca, type Custo, consultar } from './busca'
 import { patio, type Sala } from './planta'

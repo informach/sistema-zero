@@ -593,6 +593,18 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   conhecia e recebe a reserva com `generation` nova (o BFF segue com ela no `connect`); sem lugar,
   geração velha continua `STALE_GENERATION`. No cliente, `fenced` não é fim de sessão: o host pede
   admissão nova (se a sala acabou, a admissão diz).
+- ⚠️ **Enquanto a sala passa de processo, toda recusa é passageira (31/12/2026).** O cliente
+  (`multiplayer-client/src/host.ts`) tenta de novo por ~57 s com `SERVICE_UNAVAILABLE` e encerra a
+  sessão com `STALE_GENERATION`. Na staging, a posse da sala não renovou (55P03 seguidos, commit
+  lento) e a sala se cercou no processo que continuava VIVO; a volta das duas pessoas chegou a esse
+  mesmo processo 1 s depois, o `connect` caiu no `RoomGateway.#ensure` → `store.open`, e o "sala
+  aberta não reabre" saía `STALE_GENERATION`: as telas pararam e a sala retomada na geração 2 fechou
+  vazia (`docs/qa/multiplayer/SALA-REDEPLOY-20261231.md`). Agora `open` de sala `lobby`, `running`
+  ou `recovering` responde `SERVICE_UNAVAILABLE` (só a retomada a reabre, com geração nova), e o
+  socket que chega na sala que está saindo sem acabar (cercada ou drenando, `#passing`) também.
+  Fechada, só reservada, ou a sala que acaba de verdade seguem `STALE_GENERATION`. A MP-24 provava
+  a drenagem (o nó que sai não aceita: 503) e o nó morto; o dono vivo sem posse ficava de fora.
+  Prova: `tests/integration/fenced-owner-readmission.test.ts`; o oráculo da MP-56 espelha a regra.
 
 - **Carga, soak e caos (MP-58, `load/`).** `scripts/multiplayer/test-load.ts` (só Linux, workflow
   manual `multiplayer-carga.yml`): Postgres e Redis em contêineres, um S3 local (`load/fake-r2.ts`), nós

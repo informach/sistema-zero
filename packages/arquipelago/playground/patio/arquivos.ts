@@ -1,6 +1,6 @@
 import { resolve } from 'node:path'
-import { analisar } from '../../src/sistemas/patio/busca'
-import { patio } from '../../src/sistemas/patio/planta'
+import { analisar } from '@sistemazero/arquipelago-contracts/patio/busca'
+import { patio } from '@sistemazero/arquipelago-contracts/patio/planta'
 
 const pasta = process.env.PATIO_QA_DIR
 const modelos = [

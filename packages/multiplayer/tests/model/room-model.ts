@@ -154,6 +154,8 @@ function closeRoom(state: ModelState, room: ModelRoom, reason: string) {
 }
 
 const OPEN_FOR_SEATS = new Set<RoomStatus>(['reserved', 'lobby', 'running'])
+/** A sala aberta fora do Colyseus de quem pede está passando de processo (31/12/2026). */
+const PASSING_TO_ANOTHER_PROCESS = new Set<RoomStatus>(['lobby', 'running', 'recovering'])
 
 function apply(state: ModelState, op: Op, now: number): Outcome {
   if (op.kind === 'advance') return 'ok'
@@ -202,6 +204,7 @@ function apply(state: ModelState, op: Op, now: number): Outcome {
   if (!room) return 'skipped'
   switch (op.kind) {
     case 'open': {
+      if (PASSING_TO_ANOTHER_PROCESS.has(room.status)) return refuse('SERVICE_UNAVAILABLE')
       if (room.process !== op.process) return refuse('STALE_GENERATION')
       if (room.status !== 'reserved' || room.leaseUntil <= now) return refuse('STALE_GENERATION')
       room.status = 'lobby'
