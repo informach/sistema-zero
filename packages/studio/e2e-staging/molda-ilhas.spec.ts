@@ -13,15 +13,26 @@ async function entrar(p: Page, conta: Conta) {
 test('isolamento e reversão das ilhas em staging', async ({ browser }) => {
   const { admin, familia } = lerContas()
   const p = await browser.newPage()
+  p.on('response', (r) => {
+    const path = new URL(r.url()).pathname
+    if (path.startsWith('/api/cenarios/') && r.status() >= 400)
+      registrar('falha da oficina', { status: r.status(), metodo: r.request().method })
+  })
   await entrar(p, admin)
+  const resposta = await p.request.get(origem + '/api/cenarios/espacos', {
+    headers: { 'x-sz-viewer': admin.userId },
+  })
+  expect(resposta.status()).toBe(200)
+  const espacos: { tipo: string; id: string }[] = await resposta.json()
+  const id = espacos.find((e) => e.tipo === 'oficial')?.id
+  if (!id || !/^[a-f0-9-]{36}$/.test(id)) throw Error('Espaço administrativo não encontrado')
   const seletor = p
     .locator('select')
-    .filter({ has: p.locator('option', { hasText: 'Projetos oficiais' }) })
+    .filter({ has: p.locator('option[value="' + id + '"]') })
     .first()
   await expect(seletor).toBeVisible({ timeout: 90000 })
-  await seletor.selectOption({ label: 'Projetos oficiais' })
-  const id = await seletor.inputValue()
-  expect(/^[a-f0-9-]{36}$/.test(id)).toBe(true)
+  await seletor.selectOption(id)
+  registrar('espaço administrativo selecionado')
   const outra = await browser.newPage()
   await entrar(outra, familia)
   for (const rota of ['referencia', 'aventura']) {
@@ -45,14 +56,20 @@ test('isolamento e reversão das ilhas em staging', async ({ browser }) => {
   await clicar('Cancelar')
   async function jogo(n: number) {
     const j = await p.context().newPage()
+    j.on('response', (r) => {
+      if (new URL(r.url()).pathname === '/api/cenarios/jogo/aventura')
+        registrar('leitura no jogo', { status: r.status() })
+    })
     await j.goto(origem + '/arquipelago', { waitUntil: 'domcontentloaded' })
     await expect(j.locator('[data-composicao]')).toHaveAttribute('data-composicao', String(n), {
       timeout: 120000,
     })
     await expect(j.locator('#view')).toHaveCount(1, { timeout: 120000 })
+    registrar('cliente carregado', { revisao: n })
     return j
   }
   const antiga = await jogo(anterior)
+  await p.bringToFront()
   await p.getByRole('slider').first().press('ArrowRight')
   await clicar('Guardar rascunho')
   await expect(p.getByText(/R\d+ · 1 alteração$/)).toBeVisible()
@@ -74,6 +91,7 @@ test('isolamento e reversão das ilhas em staging', async ({ browser }) => {
     nova = await jogo(anterior + 1)
     registrar('nova sessão confirmada')
   } finally {
+    await p.bringToFront()
     if (await p.getByRole('button', { name: 'Comparar com staging' }).isVisible())
       await clicar('Comparar com staging')
     await expect(
