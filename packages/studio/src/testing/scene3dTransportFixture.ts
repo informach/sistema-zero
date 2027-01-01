@@ -13,6 +13,7 @@ import { criarFonteDeCenarioDeEnsaio } from './moldaSceneFixture'
 /** Actual authoring commands/compiler, with a physical height field and a real GLB. */
 export async function criarTransporteDeEnsaio({
   comBuraco = false,
+  marcadores,
   origem = { x: -32, z: -32 },
   comPonte = false,
   comApoioPequeno = false,
@@ -29,6 +30,7 @@ export async function criarTransporteDeEnsaio({
   projeto,
 }: {
   comBuraco?: boolean
+  marcadores?: import('@sistemazero/molda-cenarios-core/v2').MarcadorDeCenario[]
   origem?: { x: number; z: number }
   comPonte?: boolean
   comApoioPequeno?: boolean
@@ -172,6 +174,7 @@ export async function criarTransporteDeEnsaio({
           tipo: 'cenario.restaurar',
           documento: {
             ...aberto.documento,
+            ...(marcadores ? { marcadores } : {}),
             instancias: aberto.documento.instancias.map((instancia) =>
               comParedeAlta
                 ? {

@@ -1,5 +1,6 @@
 import { CenarioInvalido } from '../validacao'
 import { transformacaoDoApoioNaAgua } from './apoio-na-agua'
+import { atividadeDe } from './atividades'
 import { transformacaoResolvida } from './chao'
 import { resolverConjuntos } from './conjuntos'
 import {
@@ -14,8 +15,8 @@ import { parteEstruturalExiste } from './estrutura-de-caminho'
 import { volumeDaReferencia } from './fontes'
 import { planoDeAmostragemDaRota } from './marcadores'
 import { comMemoriaDaValidacao } from './memoria-da-validacao'
+import { missaoDe } from './missoes'
 import { errosDasRegioes } from './regioes'
-import { eventoDoMarcador } from './regras-de-jogo'
 import { errosDaTopologiaDaAgua } from './topologia-de-agua'
 import { curvaDoCaminho, errosDaTopologiaDoCaminho } from './topologia-de-caminho'
 
@@ -58,7 +59,8 @@ function validarDocumentoInterno(
 
   for (const marcador of d.marcadores) {
     try {
-      eventoDoMarcador(marcador)
+      atividadeDe(marcador)
+      missaoDe(marcador)
     } catch {
       erros.push(`Evento inválido em ${marcador.id}`)
     }

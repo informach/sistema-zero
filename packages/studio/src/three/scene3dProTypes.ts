@@ -11,6 +11,16 @@ export interface Superficies {
   apoio(x:number,z:number,raio:number,topo:number,fundo:number,normalMinima:number,incluiMinima?:boolean):{y:number;normal:Ponto}|null
 }
 export interface Cena3D {
+  criarMissoes(op?:{modo?:string;progresso?:string}):{
+    registrar(id:string,evento:'usar'|'chegar'|'atravessar'|'sequencia'|'placa'):{id:string;premio:string}[]
+    estado():{id:string;nome:string;modo:string;passo:number;total:number;texto:string;pendentes:string[];todos:boolean;conquistada:boolean;premio:string}[]
+    salvar():string
+    reiniciar():void
+    reiniciadas:string[]
+    visivel(id:string):boolean
+    realizados():string[]
+    aceita(id:string):boolean
+  }
   readonly cena:Scene
   readonly raiz:Group
   readonly dados:unknown
