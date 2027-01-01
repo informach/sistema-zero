@@ -108,6 +108,7 @@ await runFamiliaComponentBrowser(
   {
     browser,
     entry: 'tests/fixtures/plano.tsx',
+    measureNetwork: true,
     cache: 'familia-mesa',
     artifacts: `plano-${browser}`,
     sessionId: '66666666-aaaa-4666-8666-666666666666',

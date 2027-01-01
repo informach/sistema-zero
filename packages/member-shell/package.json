@@ -127,6 +127,7 @@
     "dompurify": "^3.5.3",
     "jose": "^6.1.0",
     "lucide-react": "^0.546.0",
+    "midi-file": "1.2.4",
     "pdfjs-dist": "^6.2.108",
     "qrcode": "^1.5.4",
     "react-resizable-panels": "^2.1.9",

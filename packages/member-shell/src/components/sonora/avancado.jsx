@@ -39,7 +39,16 @@ import {
   WandSparkles,
   X,
 } from 'lucide-react'
-import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  lazy,
+  Suspense,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { Arte } from './arte'
 import { abrirComBiblioteca, duplicarEfeito, excluirSom, identificar, retrato } from './biblioteca'
 import { Capa } from './capa-guardada'
@@ -64,6 +73,7 @@ import {
 } from './musica'
 import { lengths, lerGrade, nomeDuracao, PassosNota } from './passos'
 
+const Midi = lazy(() => import('./janela-midi'))
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)),
   letter = (i) => 'ABCDEFGH'[i]
 const names = 'Dó Dó♯ Ré Ré♯ Mi Fá Fá♯ Sol Sol♯ Lá Lá♯ Si'.split(' '),
@@ -810,6 +820,19 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
                   W('versoes')
                 },
               },
+              ...(realizador && livre
+                ? [
+                    {
+                      id: 'midi',
+                      nome: 'MIDI',
+                      icone: FileMusic,
+                      onClick: () => {
+                        stop()
+                        W('in')
+                      },
+                    },
+                  ]
+                : []),
               {
                 id: 'baixar',
                 nome: 'Baixar',
@@ -1630,7 +1653,19 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
             tentar={livre.tentar}
           />
         )}
-        {modal && !['nome', 'versoes', 'fim'].includes(modal) && (
+        {realizador && livre && ['in', 'out'].includes(modal) && (
+          <Suspense fallback={<Janela titulo="Abrindo MIDI…" onFechar={fechar} />}>
+            <Midi
+              {...{ audio, p, chave }}
+              initial={modal}
+              close={fechar}
+              wav={exportAudio}
+              prepare={(q) => guardarPiano(abrirComBiblioteca(p, identificar(abrirPiano(q)), true))}
+              save={(q) => livre.abrirMusica({ ...q, bibliotecaEm: Date.now() }, null)}
+            />
+          </Suspense>
+        )}
+        {modal && !['in', 'out', 'nome', 'versoes', 'fim'].includes(modal) && (
           <Janela
             key={modal}
             titulo={
@@ -1909,6 +1944,16 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
               {modal === 'erro' && <p>Escolha uma música desta faixa salva em JSON.</p>}
               {modal === 'pronto' && (
                 <>
+                  {realizador && livre && (
+                    <>
+                      <Btn icon={FileMusic} onClick={() => W('out')}>
+                        Baixar música em MIDI
+                      </Btn>
+                      <Btn icon={FolderOpen} onClick={() => W('in')}>
+                        Importar MIDI
+                      </Btn>
+                    </>
+                  )}
                   {livre && (
                     <button
                       type="button"
