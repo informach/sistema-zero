@@ -624,17 +624,17 @@ Ué... Ficaram a mala grande e a mochila pequena. Ah! É o tamanho!
 
 Grande de um lado, pequena do outro. Ele testou uma ideia, viu que não servia e trocou por outra. Isso é raciocínio, e quem puxou foi um jogo que o pai dele fez.
 
-## 36. Três paredes e um tesouro
+## 36. Três pedras e um tesouro
 
 Parte 4 · Exemplo · [Ensaiar](ensaio.html#5-36)
 
 **Helena narra**
 
-Dá pra exercitar outras coisas também. Nesse aqui, o robô precisa chegar no tesouro. Só que tem parede no meio, e a criança monta o caminho inteiro antes de ele andar.
+Dá pra exercitar outras coisas também. Nesse aqui, o robô precisa chegar no tesouro. Só que tem pedra no meio, e a criança monta o caminho inteiro antes de ele andar.
 
 **Helena narra**
 
-Bateu na parede? O robô volta pro começo, e ela pensa de novo por onde ir.
+Bateu na pedra? O robô volta pro começo, e ela pensa de novo por onde ir.
 
 **Helena narra**
 

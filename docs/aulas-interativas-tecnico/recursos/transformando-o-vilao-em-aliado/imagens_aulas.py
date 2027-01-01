@@ -80,7 +80,7 @@ IMAGENS={
  'O jogo pode ter a cara dele?':{1:ver('busca aviao'),2:perto('jogar')},
  'O jogo que o Júlio montou':telas('familia-logo','treino-estudio','treino-blocos','treino-aviao','treino-aviao'),
  'Duas ficaram, duas voltaram':telas('treino-tentou','treino-voltou','treino-voltou','treino-certo'),
- 'Três paredes e um tesouro':telas('treino-robo','treino-robo-parou','treino-robo-chegou'),
+ 'Três pedras e um tesouro':telas('treino-robo','treino-robo-parou','treino-robo-chegou'),
  'A corrida da Nina':telas('treino-nina','treino-nina-tenis')|{3:perto('coracao'),4:('tela','treino-nina-contou')},
  'O jogo resolve a raiva?':{1:perto('coracao'),2:ver('aviao robo coracao')},
  'Por onde eu começo?':{1:perto('tablet'),2:ver('aviao busca coracao')},

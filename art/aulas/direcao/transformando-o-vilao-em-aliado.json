@@ -3971,7 +3971,7 @@
           "ancora": "E você já pode começar a praticar.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da comemoração de fim de aula, com “Você liberou uma ferramenta”. Depois, a página do curso, com a ferramenta em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo."
+          "detalhe": "Tela real da comemoração de fim de aula, com “Você liberou uma ferramenta”. Depois, a página do curso, com a ferramenta em cima da lista de aulas. Gravar com a ferramenta ligada no curso."
         },
         {
           "ancora": "Agora, faça a atividade Três jeitos de ajudar.",
@@ -7951,7 +7951,7 @@
           "ancora": "No jogo, o avião vai levar mala e mochila, grande e pequena.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real do jogo, com as quatro etiquetas e as duas caixas vazias."
+          "detalhe": "Tela real do jogo, com as quatro bagagens e as duas caixas vazias."
         },
         {
           "ancora": "Que regra você testaria primeiro?",
@@ -8013,7 +8013,7 @@
           "ancora": "Grande de um lado, pequena do outro.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real. As quatro etiquetas nas caixas certas."
+          "detalhe": "Tela real. As quatro bagagens nas caixas certas."
         },
         {
           "ancora": "Dá pra exercitar outras coisas também.",
@@ -8028,13 +8028,13 @@
           "detalhe": "Tela real do robô, com três setas escolhidas."
         },
         {
-          "ancora": "Bateu na parede? O robô volta pro começo, e ela pensa de novo por onde ir.",
+          "ancora": "Bateu na pedra? O robô volta pro começo, e ela pensa de novo por onde ir.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Bateu na parede? O robô volta pro começo, e ela pensa de novo por onde ir.",
+          "ancora": "Bateu na pedra? O robô volta pro começo, e ela pensa de novo por onde ir.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
           "detalhe": "Tela real. O robô de volta à largada, com o recado do jogo."
@@ -8145,7 +8145,7 @@
           "ancora": "Então, pra você já começar, eu tenho um presente.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da comemoração de fim de aula, com “Você liberou uma ferramenta”. Depois, a página do curso, com a ferramenta em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo."
+          "detalhe": "Tela real da comemoração de fim de aula, com “Você liberou uma ferramenta”. Depois, a página do curso, com a ferramenta em cima da lista de aulas. Gravar com a ferramenta ligada no curso."
         },
         {
           "ancora": "Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje.",
@@ -8281,7 +8281,7 @@
         },
         {
           "funcao": "Exemplo",
-          "texto": "Três paredes e um tesouro",
+          "texto": "Três pedras e um tesouro",
           "arte": "familia-logo",
           "foco": "Dedé",
           "ancora": "Dá pra exercitar outras coisas também.",
@@ -8345,7 +8345,7 @@
         }
       ],
       "origem": "docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/transformando-o-vilao-em-aliado-aula-5.roteiro.md",
-      "hashFala": "e0bfa4dd25820b33ad9cc42b9b5f04f976c6bb6ed300299f96f9e2c0ad36a144",
+      "hashFala": "587eaf002ca5071a82649af19c9e1e1fe1fa6c534faea07a6fefe26bde203010",
       "locutor": "helena",
       "direcao": "Retomar o bolo e voltar a Helena. Encerrar no convite à prática."
     },
@@ -17444,7 +17444,7 @@
           "ancora": "E você não precisa montar isso tudo de cabeça.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da ferramenta, na página do curso. Gravar só quando ela estiver pronta no aplicativo."
+          "detalhe": "Tela real da ferramenta, na página do curso. Gravar com a ferramenta ligada no curso."
         },
         {
           "ancora": "O um e o dois ele já sabe, porque usa o que você contou durante o curso, até a idade do seu filho.",
@@ -17456,7 +17456,7 @@
           "ancora": "O um e o dois ele já sabe, porque usa o que você contou durante o curso, até a idade do seu filho.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real. O que o filho gosta e o que vale a pena exercitar já vêm marcados. Depois, os dias são marcados, um por vez. Gravar só quando a ferramenta estiver pronta no aplicativo."
+          "detalhe": "Tela real. O que o filho gosta e o que vale a pena exercitar já vêm marcados. Depois, os dias são marcados, um por vez. Gravar com a ferramenta ligada no curso."
         },
         {
           "ancora": "Aí o quatro e o cinco já vêm prontos, com uma ideia e uma frase pra cada dia.",
@@ -17468,7 +17468,7 @@
           "ancora": "Aí o quatro e o cinco já vêm prontos, com uma ideia e uma frase pra cada dia.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real. A semana pronta. Um toque troca o uso, e a frase muda. Gravar só quando a ferramenta estiver pronta no aplicativo."
+          "detalhe": "Tela real. A semana pronta. Um toque troca o uso, e a frase muda. Gravar com a ferramenta ligada no curso."
         },
         {
           "ancora": "E, na hora da correria, é só abrir e ler a frase de hoje.",
@@ -17480,7 +17480,7 @@
           "ancora": "E, na hora da correria, é só abrir e ler a frase de hoje.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real. A frase de hoje, grande, e os três botões de como foi. Gravar só quando a ferramenta estiver pronta no aplicativo."
+          "detalhe": "Tela real. A frase de hoje, grande, e os três botões de como foi. Gravar com a ferramenta ligada no curso."
         },
         {
           "ancora": "No domingo, para um minutinho e pensa em duas coisas.",

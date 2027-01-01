@@ -292,16 +292,16 @@ c@m Aí, se você quiser, dá pra montar um. E continua sendo o terceiro jeito, 
 e@m Existem lugares em que você mesmo monta o jogo. Olha esse aqui.|Mostrar só a marca do aplicativo da família, inteira, por dois segundos. Depois, a tela em que se monta o jogo. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.
 i@d O Júlio nunca tinha feito um jogo na vida. Aqui, ele foi encaixando blocos, como peça de montar.|Tela real em que se monta o jogo. Os blocos de um lado e o jogo pronto do outro.
 i@d Num bloco, ele escolheu o cenário. No outro, pôs o avião que o Dedé desenhou. E, mais embaixo, a regra.|Tela real. Aproximar de cada bloco na ordem da fala.
-i@d No jogo, o avião vai levar mala e mochila, grande e pequena. Tem duas caixas pra separar tudo, e o jogo não conta qual é a regra.|Tela real do jogo, com as quatro etiquetas e as duas caixas vazias.
+i@d No jogo, o avião vai levar mala e mochila, grande e pequena. Tem duas caixas pra separar tudo, e o jogo não conta qual é a regra.|Tela real do jogo, com as quatro bagagens e as duas caixas vazias.
 ?5@d Que regra você testaria primeiro?|Manter as caixas vazias. Não indicar a regra.
 >Resposta|Duas ficaram, duas voltaram|familia-logo|Dedé
 d@p Mala numa caixa, mochila na outra. Fácil!|Tela real. As malas na caixa A e as mochilas na caixa B.
 c@d Olha o que o jogo fez. Duas ficaram e duas voltaram pra ele. E não contou por quê.|Tela real. A mala pequena e a mochila grande de volta, com o recado do jogo.
 d@p Ué... Ficaram a mala grande e a mochila pequena. Ah! É o tamanho!|Tela real. Dedé olha o que ficou em cada caixa.
-p@d Grande de um lado, pequena do outro. Ele testou uma ideia, viu que não servia e trocou por outra. Isso é raciocínio, e quem puxou foi um jogo que o pai dele fez.|Tela real. As quatro etiquetas nas caixas certas.
->Exemplo|Três paredes e um tesouro|familia-logo|Dedé
-i@d Dá pra exercitar outras coisas também. Nesse aqui, o robô precisa chegar no tesouro. Só que tem parede no meio, e a criança monta o caminho inteiro antes de ele andar.|Tela real do robô, com três setas escolhidas.
-c@d Bateu na parede? O robô volta pro começo, e ela pensa de novo por onde ir.|Tela real. O robô de volta à largada, com o recado do jogo.
+p@d Grande de um lado, pequena do outro. Ele testou uma ideia, viu que não servia e trocou por outra. Isso é raciocínio, e quem puxou foi um jogo que o pai dele fez.|Tela real. As quatro bagagens nas caixas certas.
+>Exemplo|Três pedras e um tesouro|familia-logo|Dedé
+i@d Dá pra exercitar outras coisas também. Nesse aqui, o robô precisa chegar no tesouro. Só que tem pedra no meio, e a criança monta o caminho inteiro antes de ele andar.|Tela real do robô, com três setas escolhidas.
+c@d Bateu na pedra? O robô volta pro começo, e ela pensa de novo por onde ir.|Tela real. O robô de volta à largada, com o recado do jogo.
 p@d Aí ele chega. Planejar, testar e corrigir, tudo num jogo que você montou.|Tela real. O robô no tesouro.
 >Exemplo|A corrida da Nina|familia-logo|Dedé
 w@d E esse aqui é o que eu acho mais bonito. Naquela semana, o Dedé perdeu a final do campeonato e chegou em casa com uma raiva enorme. Aí o Júlio montou a história da Nina, uma gatinha que também perdeu.|Tela real da história, com a cena da corrida e as duas escolhas.
@@ -314,7 +314,7 @@ p@m É por isso que é tão legal você mesmo criar um jogo pro seu filho. O jog
 >Impasse|Dá pra inventar de tudo?|blocos|Helena
 i@m Montando peça por peça, como o Júlio fez, dá pra inventar de tudo. Só que, pra fazer desse jeito, você precisa aprender a mexer, e isso leva um tempinho.|Júlio à noite, encaixando os blocos no tablet.
 >Passo a passo|Por onde eu começo?|busca|Helena
-i@m Então, pra você já começar, eu tenho um presente. Quando você concluir esta aula, vai liberar uma ferramenta na página do curso, em cima das aulas. É o “Criar um jogo”.|Tela real da comemoração de fim de aula, com “Você liberou uma ferramenta”. Depois, a página do curso, com a ferramenta em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo.
+i@m Então, pra você já começar, eu tenho um presente. Quando você concluir esta aula, vai liberar uma ferramenta na página do curso, em cima das aulas. É o “Criar um jogo”.|Tela real da comemoração de fim de aula, com “Você liberou uma ferramenta”. Depois, a página do curso, com a ferramenta em cima da lista de aulas. Gravar com a ferramenta ligada no curso.
 i@m Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje. E o jogo sai pronto. Não precisa aprender a montar nada.|Tela real da ferramenta. As três perguntas, uma por vez, e o jogo pronto no fim.
 >Explicação|E depois, se eu gostar?|jogar|Helena
 w@m Se você gostar dessa ideia de criar jogo, aí sim. Depois você se dedica um pouquinho mais e aprende a montar com os blocos, igual o Júlio.|Júlio e o Dedé jogando um jogo pronto no sofá. Depois, Júlio na mesa, com os blocos no tablet.
