@@ -1,7 +1,8 @@
 name: Fotografias do Jogo de Treino
 on:
   push:
-    branches: [qa/visual-dos-jogos]
+    branches: [qa/visual-dos-jogos, 'qa/treino-**']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
