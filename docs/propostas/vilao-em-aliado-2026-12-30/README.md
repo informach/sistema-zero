@@ -1,6 +1,6 @@
 # Transformando o vilão em aliado: atividades e tecnologia, proposta (30/12/2026)
 
-**Criar um jogo** oferece 18 jogos e 85 assuntos. Ela fica desligada até a equipe escolher um curso no Admin, abrir **Ferramentas**, ligar e escolher **Libera ao concluir**. Faça a conferência em um curso de teste. A aula indicada para este curso é a 5. Essa configuração continua pendente no curso real.
+A ferramenta **Criar um jogo** oferece 18 jogos e 85 assuntos. Ela fica desligada até a equipe escolher um curso no Admin, abrir **Ferramentas**, ligar e escolher **Libera ao concluir**. Faça a conferência em um curso de teste. A aula indicada para este curso é a 5. Essa configuração continua pendente no curso real.
 
 ## Plano Telas Aliadas na Família
 
@@ -42,7 +42,9 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
 - **O filho.** Primeiro nome, menino ou menina e idade, no primeiro passo do mapa (aula 1). Os textos falam do Theo ou da Lara.
 - **Atividade ou ferramenta, nunca as duas** (decisão de 31/12/2026). A atividade é pra aprender: fica dentro da aula e tem fim. A ferramenta é pra usar com o filho: fica na página do curso e
   continua depois dele. O Plano Telas Aliadas é só ferramenta.
-- **Dez atividades, uma por aula.** Cada uma mostra o propósito no alto e usa um caso que não está no vídeo. A da aula 10 é “Antes de ir”: as perguntas do começo do curso, com as duas respostas
+- **Dez atividades, uma por aula**, revistas em 01/01/2027 depois que as falas das dez aulas fecharam. Cada uma treina o que o vídeo ensinou, num caso que não está nele. Da aula 3 à 8, a pessoa
+  escolhe o que diria, e a criança reage. As das aulas 4, 5, 6, 8 e 9 foram refeitas. No fim, sai uma frase pra casa na idade do filho, e a atividade seguinte pergunta como foi (`gen/t1-comeco.mjs`,
+  `gen/t2-aulas-4-7.mjs`, `gen/t3-aulas-8-9.mjs` e `gen/arte-atividades.mjs`). Nenhuma fala mudou. A da aula 10 é “Antes de ir”: as perguntas do começo do curso, com as duas respostas
   lado a lado.
 - **Quatro ferramentas**, só na página do curso, acima das aulas: Ideia pra agora, O que isso exercita?, Criar um jogo e Plano Telas Aliadas. Nenhuma entra dentro de uma aula (decisão de
   31/12/2026). No plano, a semana já vem pronta (decisão de 01/01/2027): a pessoa marca os dias e diz como
@@ -75,7 +77,7 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
 - “Criar um jogo” fora do Estúdio. Dos 18 jogos, seis já rodam no motor do Jogo de Treino, dois pedem um ajuste pequeno e dez pedem cinco peças novas (quadro
   “O que já roda e o que falta”). Cada um dos 85 assuntos precisa do seu conjunto: personagem, oito objetos, cenário, destino, obstáculo e três histórias. As artes nascem no Pinta.
 - Usar o plano também em cursos de teste com as habilidades e os três tipos de dia recolhidos nas aulas. A primeira escolha na ferramenta preenche o que estiver em branco na ficha.
-- O tipo “Atividade pronta da plataforma”, para “Antes de começar” e “Antes de ir”.
+- O tipo “Atividade pronta da plataforma”, para as doze telas de atividade. O pedido está em `PROMPT-CODEX-dez-atividades.md` (01/01/2027).
 - Para vender o curso próprio a quem não assina: o Estúdio aberto na conta do adulto que comprou e o bloco do Estúdio aceito em curso para adulto
   (`packages/core/src/course/learner.ts` recusa hoje).
 
@@ -84,8 +86,8 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
 - **Quem comprou só o curso usa tudo.** Nada depende da assinatura.
 - **O Sistema Zero Kids aparece nas aulas 3 a 10 como exemplo**, só pela marca e pelas telas, sem dizer que é nosso. Da aula 5 em diante, só no vídeo 3. O curso vale com qualquer jogo ou vídeo que a criança já usa.
 - **O filho não recebe nota**, e a tela não promete resultado na escola.
-- **Voz, lembrete e texto guardado ficam fora do bloco da aula**, porque o bloco roda sem internet e sem microfone. Por isso “Antes de
-  começar”, “Antes de ir” e o plano são telas da plataforma.
+- **As atividades são telas da plataforma**, e não páginas em HTML dentro de um quadro: o quadro roda sem internet e sem microfone, e elas
+  precisam do filho, das ideias na idade dele, da voz e do que a pessoa combinou de tentar.
 - **Roteiros e apostila já estão no foco.** As aulas 3 e 4 foram refeitas em 30/12/2026 e as aulas 5 a 10, em 31/12/2026, com um jeito de ajudar por vídeo. A apostila acompanhou. A fala só
   chama a atividade pelo nome, sem explicar, então a atividade pode mudar sem nova gravação. Os textos estão no `FERRAMENTAS.md`.
 - **As cenas que mostram as ferramentas** (quarto vídeo da aula 5 e terceiro da aula 10) só são gravadas depois que elas estiverem no aplicativo, com a tela real.
