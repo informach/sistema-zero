@@ -75,8 +75,14 @@ export async function verificarMissoes(p, seq, shot, f) {
   assert.equal(await p.locator('.places button').count(), 0)
   await clicar('filtrar:0')
   assert.equal(await p.locator('.places button').count(), 18)
-  await p.locator('.places [data-id="place:17"]').getByText(/Recanto do Mirante/).waitFor()
-  await p.locator('.places [data-id="place:16"]').getByText(/Pátio do Sol/).waitFor()
+  await p
+    .locator('.places [data-id="place:17"]')
+    .getByText(/Recanto do Mirante/)
+    .waitFor()
+  await p
+    .locator('.places [data-id="place:16"]')
+    .getByText(/Pátio do Sol/)
+    .waitFor()
   await seq('mapTab:1')
   assert.equal(await p.locator('.places button:enabled').count(), 0)
   await seq('mapTab:0 place:7')
