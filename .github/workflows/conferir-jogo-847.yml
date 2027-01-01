@@ -1,0 +1,56 @@
+name: Conferir jogos em staging
+on:
+  push:
+    branches: ['qa/conferencia-treino-847-20270101']
+permissions:
+  contents: read
+jobs:
+  conferencia:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - uses: actions/checkout@v5
+        with:
+          ref: '622ba25c1946958ac4895b3db1492f805646e8bd'
+          path: anterior
+          persist-credentials: false
+          sparse-checkout: |
+            packages/studio/src
+            packages/core
+      - name: Montar o arquivo anterior e os seis jogos de teste
+        run: |
+          ln -s "$GITHUB_WORKSPACE/packages/studio/node_modules" anterior/packages/studio/node_modules
+          cp packages/studio/scripts/gera-antes-847.ts anterior/packages/studio/gera-antes-847.ts
+          bun --no-env-file anterior/packages/studio/gera-antes-847.ts
+          bun --no-env-file packages/studio/gera-seis-847.ts
+      - name: Preparar navegador
+        working-directory: packages/studio
+        run: bunx playwright install chromium
+      - name: Contas de teste mascaradas
+        env:
+          SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
+          SZ_STAGE_TEST_STAFF: ${{ secrets.SZ_STAGE_TEST_STAFF }}
+        run: node scripts/qa/aceite-staging-contas.mjs --multiplayer "$RUNNER_TEMP/contas-staging.json"
+      - name: Jogos e ferramenta em staging
+        working-directory: packages/studio
+        env:
+          ACEITE_CONTAS: ${{ runner.temp }}/contas-staging.json
+          ACEITE_SPEC: 'jogo-final.spec.ts'
+        run: bunx playwright test --config playwright.aceite-staging.config.ts
+      - name: Limpar
+        if: always()
+        run: rm -f "$RUNNER_TEMP/contas-staging.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          path: packages/studio/.cache/aceite-staging/registro/treino-847-*.png
+          name: jogos-em-staging
+          include-hidden-files: true
+          retention-days: 4
