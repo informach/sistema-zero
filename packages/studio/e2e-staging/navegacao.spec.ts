@@ -76,9 +76,60 @@ async function list(token: string, child: string, kind: string, lib = '') {
 }
 const tema =
   /^(digitacao|empreendedorismo)-(faisca|explorador|construtor|inventor|arquiteto|visionario|realizador)-(basico|intermediario|avancado|desafio-final)$/
-const faixa = 'arquiteto'
+const faixa = 'inventor'
 const familia = 'https://community-staging-66f2.up.railway.app'
 const pausa = (ms: number) => new Promise((r) => setTimeout(r, ms))
+async function preparar(admin: string, child: string) {
+  const token = admin
+  let after = null
+  const libs: any[] = []
+  for (let n = 0; n < 25; n++) {
+    const q = new URLSearchParams({ limit: '20' })
+    if (after) q.set('after', JSON.stringify(after))
+    const r = await api(token, '/members/admin/activity-libraries?' + q)
+    if (r.status !== 200 || !Array.isArray(r.dados?.items)) {
+      registrar('falha lista', { status: r.status, codigo: seg(codigoDoErro(r.dados, r.status)) })
+      break
+    }
+    libs.push(...r.dados.items)
+    if (!r.dados.hasMore) break
+    after = r.dados.nextCursor
+    if (!after) break
+  }
+  const base = '/members/admin/access-rights/'
+  const st = await api(admin, base + 'profiles/' + child)
+  confere(st.status === 200 && st.dados.profileId === child)
+  const endsAt = new Date(Date.now() + 86400000).toISOString()
+  for (const area of areas)
+    for (const nivel of niveis) {
+      const lib = libs.find(
+        (l) => l.slug === area + '-' + faixa + '-' + nivel && (l.status ?? l.state) === 'published',
+      )
+      confere(lib && uuid(lib.id))
+      if (
+        st.dados.grants.some((g: any) => g.resource?.libraryId === lib.id && g.status === 'active')
+      )
+        continue
+      const r = await borda(
+        c,
+        'POST',
+        base + 'manual-grants',
+        {
+          operationId: crypto.randomUUID(),
+          profileId: child,
+          resource: { kind: 'activity_library', libraryId: lib.id, catalogAudience: 'family' },
+          actions: ['read', 'start', 'continue', 'execute', 'edit', 'mediate'],
+          endsAt,
+          reason:
+            'Staging — primeira abertura no Family com conta fictícia por 24h, Digitação e Oficina.',
+        },
+        admin,
+      )
+      registrar('acesso temporário', { area, nivel, faixa, status: r.status })
+      confere(r.status >= 200 && r.status < 300)
+      await pausa(800)
+    }
+}
 test('Primeiras aberturas reais no Family', async ({ browser }) => {
   const pessoa = await novaPessoa(browser, 'Family')
   const p = pessoa.page
@@ -87,6 +138,7 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
     confere(adm.admin && adm.ok && adm.mesmo && a.ok && a.mesmo && !a.admin)
     const child = a.esperado[0].profileId
 
+    await preparar(adm.token, child)
     const seen = await list(a.token, child, 'activity-demos')
     const feitos = new Set(seen.map((x) => x.revisionId + ':' + x.variantId))
     const libs = (await list(a.token, child, 'activity-libraries')).filter(
@@ -103,7 +155,8 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
       }
     }
     registrar('inéditas', { n: items.length })
-    confere(items.length)
+    confere(items.length === 20)
+    for (let n = 19; n >= 1; n -= 2) items.splice(n, 1)
     const conta = a.conta
     await p.goto(familia + '/meu-computador')
     confere(new URL(p.url()).origin === familia && new URL(p.url()).pathname === '/login')
@@ -129,6 +182,7 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
       })
       watch.observe(document, { childList: true, subtree: true })
     })
+    const cache = await pessoa.contexto.newCDPSession(p)
     const ids = new Set<string>()
     let posts = 0
     p.on('request', (r) => {
@@ -142,6 +196,7 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
     })
     for (const [i, x] of items.entries()) {
       await pausa(2400)
+      if (i % 2 === 0) await cache.send('Network.clearBrowserCache')
       const inicio = Date.now()
       const href =
         familia +
@@ -285,6 +340,11 @@ test('Primeiras aberturas reais no Family', async ({ browser }) => {
         .locator(x.app === 'digitacao' ? '.kz-dig:visible' : '.kz-ofi:visible')
         .first()
         .waitFor({ timeout: 12000 })
+      await p.waitForFunction(() => !!(window as any).__ready, null, { timeout: 3000 })
+      registrar('reabertura', {
+        app: x.app,
+        pronto: await p.evaluate(() => Math.round((window as any).__ready)),
+      })
       await p.waitForFunction(() => !!(window as any).__ready, null, { timeout: 3000 })
       registrar('reabertura', {
         app: x.app,
