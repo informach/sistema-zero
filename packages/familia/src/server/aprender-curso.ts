@@ -12,23 +12,17 @@ import { getAvatarReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
 
-/**
- * As leituras do curso e da aula (Mesa da família, lote 4), à parte de `server/aprender.ts` para a
- * página do Aprender não carregar a leitura do curso (`course-reads`).
- */
-
-export type CursoRead =
-  | { kind: 'curso'; data: CursoData }
+type CursoBase =
+  | { kind: 'curso'; course: CursoData['course']; parents: boolean }
   | { kind: 'previa'; course: CourseContentPreviewView }
   | { kind: 'mudou'; slug: string }
   | { kind: 'nao-encontrado' }
 
-/**
- * O curso (prancha Curso): o detalhe (obrigatório), e em paralelo a lista (o "Na minha lista"), a
- * anotação do curso e a foto de quem avalia. A prévia da equipe não lê nada da pessoa.
- */
-export async function readCurso(slug: string): Promise<CursoRead> {
-  const [{ result, parents }, session] = await Promise.all([courseReads.course(slug), getSession()])
+export type CursoRead = Exclude<CursoBase, { kind: 'curso' }> | { kind: 'curso'; data: CursoData }
+
+/** Resolve o acesso ao curso para as páginas que não usam a lista, a foto e a anotação. */
+export async function readCursoBase(slug: string): Promise<CursoBase> {
+  const { result, parents } = await courseReads.course(slug)
   if (result.status === 404 || result.status === 403) return { kind: 'nao-encontrado' }
   // Jornada única (J7): a cópia antiga `-adulto` mudou para o curso da Jornada.
   const moved = result.status === 409 ? movedCourseFromBody(result.body) : null
@@ -37,6 +31,14 @@ export async function readCurso(slug: string): Promise<CursoRead> {
   const course = result.body
   if (course.viewMode === 'content_preview') return { kind: 'previa', course }
   if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
+  return { kind: 'curso', course, parents }
+}
+
+/** O detalhe do curso inclui a lista, a anotação e a foto. A prévia da equipe não lê esses dados. */
+export async function readCurso(slug: string): Promise<CursoRead> {
+  const [base, session] = await Promise.all([readCursoBase(slug), getSession()])
+  if (base.kind !== 'curso') return base
+  const { course, parents } = base
 
   const [avatar, saved, nota] = await Promise.all([
     getAvatarReadonly().catch(() => null),
