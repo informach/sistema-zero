@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { abrirBase, livre, type Mudancas } from '../ilhas'
 import { Dialogo } from '../pecas'
 import type { CenariosHost } from '../portas'
+import { PublicarIlhas } from './PublicarIlhas'
 
 type Base = Awaited<ReturnType<typeof abrirBase>>
 export default function Ilhas({
@@ -56,6 +57,7 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
   const [f, trocar] = useState(0)
   const [fase, faseAtual] = useState('festa')
   const [verVolumes, volumes] = useState(false)
+  const [andar, caminhar] = useState(false)
   const [antes, comparar] = useState(false)
   const [id, selecionar] = useState('')
   const [mudancas, mover] = useState<Mudancas>(salvo)
@@ -66,6 +68,9 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
   const atualizarVista = useRef<Awaited<ReturnType<typeof montarVista>> | null>(null)
   const a = d.areas[indice]!,
     perfil = d.perfis[f]!
+  const territorio = base.atlas?.ilha(a.ilha)
+  const passear = andar && territorio?.ensaio
+  const saidas = base.atlas?.saidas(a.id) ?? []
   const missoes = useMemo(
     () =>
       (fase === 'inicio'
@@ -81,12 +86,7 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
   const atual = opcoes.find((p) => p.id === id) ?? opcoes[0]
   const delta = (atual && mudancas[atual.id]) || { x: 0, z: 0 }
   const selecao = atual?.id
-  const [pronto, mostrar] = useState(false)
-  useEffect(() => {
-    const ctrl = new AbortController()
-    avisar('')
-    mostrar(false)
-    const perto = (x: number, z: number) => Math.max(Math.abs(x - a.x), Math.abs(z - a.z)) < 25
+  const alvos = useMemo(() => {
     const pontos = missoes.map((m) => m.alvo ?? a)
     if (recanto)
       pontos.push(
@@ -94,10 +94,21 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
         ...perfil.tarefa.luzes.map((k) => d.mirante.ganchos[k]!),
         ...perfil.tarefa.vistas.map((k) => d.mirante.vistasDoRecanto[k]!),
       )
+    return pontos
+  }, [missoes, recanto, perfil, d, a])
+  const [pronto, mostrar] = useState(false)
+  useEffect(() => {
+    const ctrl = new AbortController()
+    avisar('')
+    mostrar(false)
+    const perto = (x: number, z: number) => Math.max(Math.abs(x - a.x), Math.abs(z - a.z)) < 25
     void montarVista(
       canvas.current!,
       {
         centro: a,
+        teste: passear
+          ? { modelo: 'capi', volumes: d.volumes.filter((v) => perto(v[0]!, v[1]!)) }
+          : undefined,
         caminhos: d.caminhos.filter((c) => c.ilha === a.ilha),
         alturas: d.terreno[indice]!,
         arte: d.arte,
@@ -108,7 +119,7 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
         volumes: verVolumes
           ? d.volumes.filter((v) => (!v[8] || fase === 'festa') && perto(v[0]!, v[1]!))
           : [],
-        pontos,
+        pontos: [],
       },
       ctrl.signal,
     ).then(
@@ -126,10 +137,10 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
       atualizarVista.current = null
       ctrl.abort()
     }
-  }, [a, d, indice, fase, verVolumes, perfil, missoes, recanto])
+  }, [a, d, indice, fase, verVolumes, passear])
   useEffect(() => {
-    if (pronto) atualizarVista.current?.(antes ? {} : mudancas, selecao)
-  }, [pronto, antes, mudancas, selecao])
+    if (pronto) atualizarVista.current?.(antes ? {} : mudancas, selecao, alvos)
+  }, [pronto, antes, mudancas, selecao, alvos])
   async function guardar() {
     aguardar(true)
     dizer('Guardando…')
@@ -156,7 +167,7 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
         >
           {d.areas.map((v, i) => (
             <option key={v.id} value={i}>
-              {v.ilha ? 'Bosque' : 'Faísca'} · {v.nome}
+              {base.atlas?.ilha(v.ilha).nome ?? ['Faísca', 'Bosque'][v.ilha]} · {v.nome}
             </option>
           ))}
         </select>
@@ -193,7 +204,11 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
       </div>
       <div className="mcn-ilhas">
         <div>
-          <canvas aria-label="Composição 3D da área" ref={canvas} />
+          <canvas
+            tabIndex={passear ? 0 : undefined}
+            aria-label="Composição 3D da área"
+            ref={canvas}
+          />
           <p role="status">
             {erro ||
               (pronto
@@ -209,6 +224,37 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
           <h3 className="font-bold">
             {a.nome} · {a.x}, {a.z} m
           </h3>
+          {territorio?.ensaio && (
+            <article>
+              <strong>Ilha de ensaio</strong>
+              <p>Explore as ligações de ida e volta. Esta área fica fora da publicação.</p>
+            </article>
+          )}
+          {territorio?.ensaio && (
+            <>
+              <Button onClick={() => caminhar(!andar)}>
+                {andar ? 'Voltar à vista aérea' : 'Andar com a Capi'}
+              </Button>
+              {andar && <p>Clique na vista e use as setas ou WASD. Arraste para olhar ao redor.</p>}
+            </>
+          )}
+          {saidas.length > 0 && (
+            <fieldset className="grid gap-2">
+              <legend>Testar ligações</legend>
+              {saidas.map(({ area, meio }) => (
+                <Button
+                  variant="ghost"
+                  key={area.id}
+                  onClick={() => {
+                    ir(d.areas.findIndex((v) => v.id === area.id))
+                    selecionar('')
+                  }}
+                >
+                  {area.nome} · {meio}
+                </Button>
+              ))}
+            </fieldset>
+          )}
           {atual ? (
             <fieldset className="grid gap-2" disabled={antes || ocupado || !pronto}>
               <legend>Decoração · até 2 m da origem</legend>
@@ -299,6 +345,12 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
         </Button>
         <span role="status">{texto}</span>
       </div>
+      {base.publicacao &&
+        !territorio?.ensaio &&
+        pronto &&
+        mudancas === salvo &&
+        !ocupado &&
+        !antes && <PublicarIlhas servico={base.publicacao} revisao={base.revisao} />}
     </div>
   )
 }

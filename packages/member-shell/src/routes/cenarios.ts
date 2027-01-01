@@ -54,6 +54,8 @@ const TETO_DA_CONSULTA: Readonly<Record<string, number>> = { ids: 200 * 37 }
 const REPASSES: readonly Repasse[] = [
   { metodo: 'GET', caminho: exato('acesso') },
   { metodo: 'GET', caminho: exato(`espacos/${U}/referencia`) },
+  { metodo: 'GET', caminho: exato(`espacos/${U}/aventura`) },
+  { metodo: 'POST', caminho: exato(`espacos/${U}/aventura`) },
   { metodo: 'GET', caminho: exato('espacos') },
   { metodo: 'POST', caminho: exato('publicacoes/preparar') },
   { metodo: 'GET', caminho: exato(`espacos/${U}/bibliotecas`) },
@@ -608,7 +610,9 @@ export function createCenariosRoutes(deps: {
     const jogo = await leituraDoJogo(metodo, caminho, req, user)
     if (jogo) return jogo
     if (
-      (caminho.startsWith('publicacoes/') || caminho.endsWith('/referencia')) &&
+      (caminho.startsWith('publicacoes/') ||
+        caminho.endsWith('/referencia') ||
+        caminho.endsWith('/aventura')) &&
       user &&
       !atorDe(user).administrador
     )

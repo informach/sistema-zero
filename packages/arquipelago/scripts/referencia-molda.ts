@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { gunzipSync, gzipSync } from 'node:zlib'
 import { tarefaDoRecanto } from '@sistemazero/arquipelago-contracts/recanto'
+import { decorativa } from '@sistemazero/molda-cenarios-core/composicao'
 import { Mesh, Scene } from 'three'
 import arte from '../src/aventura/cenarios/arte.json'
 import fontes from '../src/aventura/cenarios/fontes.json'
@@ -292,6 +293,40 @@ const terreno = areas.map((a) =>
     land(a.x + (j % 51) - 25, a.z + Math.floor(j / 51) - 25),
   ),
 )
+// A expansão existe somente na oficina. Estes dados não participam do
+// manifesto de implantação e não reservam bits no salvamento.
+const ilhas = ARQUIPELAGO.filter((t) => ['sua-ilha', 'bosque', 'vila-doce'].includes(t.id)).map(
+  (t) => ({
+    id: t.id,
+    centro: t.centro,
+    nome: t.nome,
+    indice: ARQUIPELAGO.indexOf(t),
+    ensaio: t.id === 'vila-doce',
+  }),
+)
+const vila = ilhas.find((t) => t.id === 'vila-doce')!
+const ensaio = {
+  ilhas,
+  areas: [
+    {
+      id: 'doce-cais',
+      nome: 'Cais das Cores',
+      ilha: vila.indice,
+      ponto: 0,
+      x: vila.centro.x,
+      z: vila.centro.z + 46,
+    },
+    { id: 'doce-jardim', nome: 'Jardim dos Ecos', ilha: vila.indice, ponto: 1, ...vila.centro },
+  ],
+  ligacoes: [
+    { origem: 'f10', destino: 'b06', meio: 'ponte' },
+    { origem: 'b06', destino: 'b10', meio: 'trilha' },
+    { origem: 'f05', destino: 'f10', meio: 'trilha' },
+    { origem: 'f05', destino: 'doce-cais', meio: 'barco' },
+    { origem: 'doce-cais', destino: 'doce-jardim', meio: 'trilha' },
+    { origem: 'doce-cais', destino: 'b10', meio: 'barco' },
+  ],
+}
 const dados = {
   areas,
   caminhos,
@@ -321,3 +356,118 @@ if (process.argv.includes('--check')) {
     throw Error('Divergência geométrica ou funcional. Refaça a revisão das ilhas antes de ativar.')
 } else writeFileSync(destino, json)
 console.log({ digest, pecas: pecas.length, volumes: volumes.length })
+// Contrato pequeno usado pelo leitor do jogo e pelo serviço. O acervo não entra no cliente.
+const permitidas = pecas.filter(decorativa)
+const arquivo = new URL(
+  '../../molda-cenarios-core/src/base-aventura.generated.json',
+  import.meta.url,
+)
+const base =
+  JSON.stringify({
+    digest,
+    pecas: permitidas.map((p) => ({
+      id: p.id,
+      modelo: p.modelo,
+      x: p.matriz[12],
+      y: p.matriz[13],
+      z: p.matriz[14],
+    })),
+    protegidos: volumes.filter((v) =>
+      permitidas.some(
+        (p) =>
+          Math.hypot(p.matriz[12]! - v[0]!, p.matriz[14]! - v[1]!) <
+          Math.hypot(v[2]!, v[3]!) / 2 + 3,
+      ),
+    ),
+  }) + '\n'
+if (process.argv.includes('--check')) {
+  if (readFileSync(arquivo, 'utf8') !== base)
+    throw Error('O contrato de publicação diverge das ilhas.')
+} else writeFileSync(arquivo, base)
+const expansao = new URL(
+  '../../members/src/application/cenarios/ensaio.generated.json',
+  import.meta.url,
+)
+const montagem: typeof pecas = []
+const obstaculos: number[][] = []
+const caminhosDeTeste: typeof caminhos = []
+function compor(
+  area: string,
+  modelo: string,
+  x: number,
+  z: number,
+  h: number,
+  giro = 0,
+  solido = true,
+) {
+  const destino = ensaio.areas.find((a) => a.id === area)!
+  const nome = 'cenario_' + modelo
+  const f = files[nome]!
+  if (!arte3d[nome]) throw Error(nome)
+  const item = new Mesh()
+  item.position.set(destino.x + x, 2, destino.z + z)
+  item.rotation.y = giro
+  const escala = h / f.d[1]!
+  item.scale.setScalar(escala)
+  item.updateMatrix()
+  montagem.push({
+    area,
+    id: area + '/' + montagem.length,
+    modelo: nome,
+    matriz: item.matrix.toArray(),
+    volume: solido,
+  })
+  if (solido)
+    obstaculos.push([
+      item.position.x,
+      item.position.z,
+      f.d[0]! * escala * 0.75,
+      f.d[2]! * escala * 0.75,
+      giro,
+      0,
+      2,
+      h,
+    ])
+}
+for (const local of ensaio.areas) {
+  const { id, x, z, ilha } = local
+  caminhosDeTeste.push({
+    ilha,
+    pontos: [
+      [x, z - 23],
+      [x, z + 23],
+    ],
+    largura: 4.6,
+    cor: '#ffe2ad',
+  })
+  for (const lado of [-1, 1]) {
+    compor(id, 'banco', lado * 9, 1, 1.1, (-lado * Math.PI) / 2)
+    for (const [dx, dz, h] of [
+      [15, -11, 7],
+      [18, -7, 5],
+      [16, 8, 7],
+      [13, 12, 5],
+    ] as const) {
+      compor(id, 'copa', lado * dx, dz, h, lado * 0.45)
+      compor(id, 'arbusto', lado * (dx - 2), dz + 1, 1.2, lado, false)
+      compor(id, 'flora', lado * (dx - 3), dz + 1.5, 0.64, lado, false)
+    }
+  }
+}
+compor('doce-cais', 'quiosque', -7, -5, 4, 0.42)
+compor('doce-cais', 'mapa', 4, 4, 2.4, -0.4)
+compor('doce-cais', 'guiche', 7, -6, 3.5, -0.42)
+compor('doce-jardim', 'pavilhao', 0, -13, 6)
+for (const lado of [-1, 1]) compor('doce-jardim', 'lanterna', lado * 4, -3, 2)
+compor('doce-jardim', 'lanterna', 0, -6, 2)
+const destinos = {
+  ...ensaio,
+  pecas: montagem,
+  volumes: obstaculos,
+  caminhos: caminhosDeTeste,
+  altura: 2,
+}
+const texto = JSON.stringify(destinos) + '\n'
+if (process.argv.includes('--check')) {
+  if (readFileSync(expansao, 'utf8') !== texto) throw Error('Ligações de ensaio divergentes.')
+} else writeFileSync(expansao, texto)

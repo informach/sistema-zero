@@ -269,6 +269,7 @@ export const MODOS_DOS_CENARIOS = ['desligado', 'equipe', 'lista', 'aberto'] as 
 export type ModoDosCenarios = (typeof MODOS_DOS_CENARIOS)[number]
 
 export interface AberturaDosCenarios {
+  staging?: boolean
   modo: ModoDosCenarios
   /** Contas liberadas no modo `lista`. */
   lista: ReadonlySet<string>

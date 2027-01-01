@@ -57,6 +57,7 @@ function montar(
     },
     gatewayFetchHmac: async (path: string, p: { body: unknown }) => {
       chamadas.push({ path, via: 'hmac', body: p.body })
+      if (path.endsWith('/aventura')) return { status: 200, body: null }
       return path.endsWith('/perfil')
         ? { status: 200, body: o.ausente ? null : publicacao }
         : {
@@ -237,4 +238,18 @@ test('leitura em lote: um acesso ao jogo, uma ida ao serviço e um endereço ass
   ])
     expect((await pedir(consulta)).status).toBe(404)
   expect(chamadas.length).toBe(antes)
+})
+test('o cliente só lê o manifesto após autorização externa, sem abrir a oficina', async () => {
+  const b = montar()
+  expect((await b.pedir('jogo/aventura')).status).toBe(200)
+  expect(b.chamadas.map((c) => c.path)).toEqual([
+    '/arquipelago/acesso',
+    '/members/internal/cenarios/aventura',
+  ])
+  expect((await b.pedir('espacos/' + ESPACO + '/aventura')).status).toBe(404)
+  expect((await b.pedir('espacos/' + ESPACO + '/referencia')).status).toBe(404)
+  expect(b.chamadas).toHaveLength(2)
+  const sem = montar({ bloqueado: true })
+  expect((await sem.pedir('jogo/aventura')).status).toBe(403)
+  expect(sem.chamadas).toHaveLength(1)
 })

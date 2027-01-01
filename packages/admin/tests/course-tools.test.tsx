@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
-import { gameTool } from '@sistemazero/core/course-tools'
+import { checkTools, dizerTool, gameTool, tools } from '@sistemazero/core/course-tools'
 import type { CourseTreeView } from '../src/lib/types'
 
 if (typeof document === 'undefined') GlobalRegistrator.register()
@@ -63,6 +63,56 @@ test('Ferramentas respeita a leitura e salva na ordem da prévia', async () => {
     ])
   } finally {
     globalThis.fetch = original
+    await act(async () => root.unmount())
+    div.remove()
+  }
+})
+
+test('Dizer no Admin e no verificador com uma, duas e três ferramentas', async () => {
+  const plan = tools.find((t) => t.id === 'plano') ?? {
+    ...gameTool,
+    id: 'plano',
+    title: 'Plano Telas Aliadas',
+    slug: 'plano-telas-aliadas',
+    art: 'plano',
+  }
+  const catalog = [dizerTool, gameTool, plan]
+  const div = document.createElement('div')
+  document.body.append(div)
+  const root = createRoot(div)
+  try {
+    for (const count of [1, 2, 3]) {
+      const enabled = catalog.slice(0, count).map((t) => t.id)
+      const course = {
+        id: 'curso',
+        modules: [],
+        version: 2,
+        slug: 'teste',
+        title: 'Teste',
+        status: 'draft',
+        courseTools: {
+          title: 'Teste',
+          enabled,
+          release: Object.fromEntries(enabled.map((id) => [id, null])),
+        },
+      } as unknown as CourseTreeView
+      await act(async () =>
+        root.render(
+          <ToolsTab
+            key={count}
+            course={course}
+            catalog={catalog}
+            canWrite
+            reload={async () => {}}
+          />,
+        ),
+      )
+      expect(div.querySelectorAll('[role=switch][aria-checked=true]')).toHaveLength(count)
+      expect(div.querySelectorAll('.sz-tool-cards article')).toHaveLength(count)
+      expect(div.querySelector('.sz-tool-cards h3')?.textContent).toContain(dizerTool.title)
+      expect(checkTools(enabled, [], catalog).checks).toHaveLength(count)
+    }
+  } finally {
     await act(async () => root.unmount())
     div.remove()
   }

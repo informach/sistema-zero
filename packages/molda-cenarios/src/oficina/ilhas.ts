@@ -1,7 +1,20 @@
+import {
+  atlasDeViagens,
+  type Ligacao,
+  type Territorio,
+} from '@sistemazero/molda-cenarios-core/atlas'
 import type { ComandoDeCenario } from '@sistemazero/molda-cenarios-core/v2'
 import type { Caminho, Item } from '@sistemazero/molda-cenarios-motor/prancha'
 import type { CenarioAberto, CenariosHost } from './portas'
-
+export type Ensaio = {
+  ilhas: Territorio[]
+  areas: Local[]
+  ligacoes: Ligacao[]
+  altura: number
+  pecas: Item[]
+  volumes: number[][]
+  caminhos: Caminho[]
+}
 type Ponto = { x: number; z: number }
 type Local = Ponto & { id: string; nome: string; ilha: number; ponto: number }
 type Missao = {
@@ -39,25 +52,14 @@ export type Ilhas = {
   }
 }
 export type Mudancas = Record<string, Ponto>
-export function livre(p: Item) {
-  return (
-    !p.volume &&
-    ['f03', 'f17', 'b10'].includes(p.area) &&
-    [
-      'cenario_cesta',
-      'cenario_rega',
-      'cenario_caixote',
-      'cenario_colmeia',
-      'cenario_carrinho',
-      'cenario_flora',
-      'cenario_arbusto',
-      'recantoArbusto',
-      'recantoFlores',
-      'recantoRelva',
-      'recantoSeixo',
-    ].includes(p.modelo)
-  )
-}
+export { decorativa as livre } from '@sistemazero/molda-cenarios-core/composicao'
+
+import {
+  assinar,
+  composicao,
+  decorativa as livre,
+  type Publicar,
+} from '@sistemazero/molda-cenarios-core/composicao'
 export async function conferir({ digest, conteudo }: { digest: string; conteudo: string }) {
   const bytes = Uint8Array.from(atob(conteudo), (c) => c.charCodeAt(0))
   const raw = await new Response(
@@ -102,7 +104,18 @@ export function lerMudancas(d: Ilhas, digest: string, c?: CenarioAberto) {
 }
 const nome = 'Arquipélago · Composição'
 export async function abrirBase(host: CenariosHost, espaco: string) {
-  const { d, digest } = await conferir(await host.referencia!(espaco))
+  const ref = await host.referencia!(espaco)
+  const { d, digest } = await conferir(ref)
+  const e = ref.ensaio
+  if (e) {
+    d.areas.push(...e.areas)
+    for (const _ of e.areas) d.terreno.push(Array(51 * 51).fill(e.altura))
+    d.pecas.push(...e.pecas)
+    d.volumes.push(...e.volumes)
+    d.caminhos.push(...e.caminhos)
+  }
+  const atlas = e ? atlasDeViagens(e.ilhas, d.areas, e.ligacoes) : undefined
+  const porta = ref.staging ? host.aventura : undefined
   const mundo = (await host.listarMundos(espaco)).find((m) => m.nome === nome)
   const cena = mundo && (await host.listarCenarios(mundo.id)).find((c) => c.nome === digest)
   const aberto = cena ? await host.abrirCenario(cena.id) : undefined
@@ -111,7 +124,55 @@ export async function abrirBase(host: CenariosHost, espaco: string) {
     d,
     digest,
     salvo,
+    atlas,
     revisao: aberto?.revisao ?? 0,
+    publicacao: porta
+      ? {
+          async conferir() {
+            const painel = await porta.painel(espaco)
+            const conteudo = composicao(digest, salvo)
+            const hash = await assinar(conteudo)
+            const esperada = painel.ativa.revisao
+            return {
+              painel,
+              hash,
+              conteudo,
+              async executar(restaurar?: number) {
+                const operacao = crypto.randomUUID()
+                const retorno = painel.anteriores.find((a) => a.revisao === restaurar)
+                let pedido: Publicar
+                if (retorno)
+                  pedido = {
+                    restaurar: retorno.revisao,
+                    digest: retorno.digest,
+                    esperada,
+                    operacao,
+                  }
+                else {
+                  if (restaurar !== undefined || !aberto || !cena)
+                    throw Error('Guarde o rascunho e compare novamente.')
+                  pedido = {
+                    cenario: cena.id,
+                    revisao: aberto.revisao,
+                    esperada,
+                    digest: hash,
+                    operacao,
+                  }
+                }
+                const resposta = await porta.publicar(espaco, pedido)
+                const atual = (await porta.painel(espaco)).ativa
+                if (
+                  atual.revisao !== resposta.revisao ||
+                  atual.digest !== pedido.digest ||
+                  (await assinar(atual.conteudo)) !== pedido.digest
+                )
+                  throw Error('A versão ativa mudou. Confira novamente.')
+                return atual
+              },
+            }
+          },
+        }
+      : undefined,
     async guardar(mudancas: Mudancas) {
       const comandos: ComandoDeCenario[] = []
       for (const [id, delta] of Object.entries(mudancas)) {

@@ -2,6 +2,7 @@ import { nivel } from '../aguas'
 import type * as C from '../contratos'
 import { camada, grupo as grupos } from '../fisica/camadas'
 import { navegacao } from '../fisica/navegacao'
+import { centroDoLote, geografiaAtiva, origemZ, setorEm } from '../ilhas/catalogo'
 import type { Patamar } from '../ilhas/montagem'
 import { relevoDasIlhas } from '../ilhas/relevo'
 import * as A from '../motor'
@@ -18,11 +19,11 @@ export function definirEspaco(
   const bridge = A.conexaoDaIlha('bosque'),
     bz = bridge.origem.z,
     ez = bridge.destino.z,
-    geo = A.ARQUIPELAGO.slice(0, 2)
-  const island = (z = user.z) => (z < -323 ? 1 : 0),
-    offset = (i: number) => (i ? -700 : 0),
+    geo = geografiaAtiva
+  const island = (z = user.z) => setorEm(z),
+    offset = origemZ,
     lotX = -11,
-    lotZ = (i: number) => (i ? -650 : 40)
+    lotZ = centroDoLote
   function terrain(x: number, z: number) {
     if (z < bz && z > ez && abs(x) < 2.61 && aberta())
       return mix(bridge.origem.y, bridge.destino.y, (bz - z) / bridge.comprimento) + 0.09

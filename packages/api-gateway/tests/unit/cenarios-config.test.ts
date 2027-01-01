@@ -20,6 +20,9 @@ const resolver = (metodo: string, caminho: string) =>
 const DA_OFICINA: ReadonlyArray<readonly [string, string]> = [
   ['GET', '/members/cenarios/acesso'],
   ['GET', '/members/cenarios/espacos'],
+  ['GET', `/members/cenarios/espacos/${ID}/referencia`],
+  ['GET', `/members/cenarios/espacos/${ID}/aventura`],
+  ['POST', `/members/cenarios/espacos/${ID}/aventura`],
   ['GET', '/members/cenarios/publicacoes/perfis/sua-ilha'],
   ['GET', '/members/cenarios/publicacoes/perfis/sua-ilha/versoes'],
   ['POST', '/members/cenarios/publicacoes/preparar'],
@@ -135,6 +138,7 @@ describe('Molda Cenários na borda', () => {
       '/members/internal/cenarios/publicacoes/recursos',
       '/members/internal/cenarios/publicacoes/confirmar',
       '/members/internal/cenarios/publicacoes/voltar',
+      '/members/internal/cenarios/aventura',
       '/members/internal/cenarios/publicacoes/jogo/perfil',
       '/members/internal/cenarios/publicacoes/jogo/arquivo',
       '/members/internal/cenarios/publicacoes/jogo/arquivos',

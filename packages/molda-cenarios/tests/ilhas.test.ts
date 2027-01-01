@@ -47,3 +47,20 @@ test('rascunho recusa sólidos, mudanças excessivas e concorrência, preservand
   expect((await abrir()).salvo[p]).toEqual(delta)
   expect(await h.listarMundos('conta')).toHaveLength(0)
 }, 20000)
+
+test('Vila Doce · cais, jardim, ida e volta sem publicar a terceira ilha', async () => {
+  const h = criarHostEmMemoria({ equipe: true, administrador: true })
+  const ensaio = await Bun.file(
+    new URL('../../members/src/application/cenarios/ensaio.generated.json', import.meta.url),
+  ).json()
+  h.referencia = async () => ({ ...(await pacote()), ensaio })
+  const b = await abrirBase(h, 'oficial')
+  expect(b.publicacao).toBeUndefined()
+  const a = b.atlas!
+  expect(a.rota('f05', 'doce-jardim').map((p) => p.id)).toEqual(['f05', 'doce-cais', 'doce-jardim'])
+  expect(a.rota('doce-jardim', 'b10').map((p) => p.id)).toEqual(['doce-jardim', 'doce-cais', 'b10'])
+  expect(a.local(2, a.buscar('doce-cais'))).toEqual({ x: 0, z: 46 })
+  expect(a.mundo(1, { x: 70, z: 134 })).toEqual({ x: 70, z: -566 })
+  expect(b.d.pecas.filter((p) => p.area.startsWith('doce-')).some(livre)).toBe(false)
+  expect(b.d.pecas.every((p) => b.d.arte[p.modelo])).toBeTrue()
+}, 15000)

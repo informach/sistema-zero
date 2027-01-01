@@ -126,6 +126,7 @@ export interface ServicoDoJogo {
 
 /** Leitura de versões publicadas; nenhuma porta de autoria, biblioteca privada ou upload. */
 export interface CenariosPublicadosDoJogo {
+  aventura?(sinal?: AbortSignal): Promise<RespostaDoServico>
   perfil(ilha: Exclude<IlhaId, 'farol'>, sinal?: AbortSignal): Promise<RespostaDoServico>
   arquivo(publicacaoId: string, digest: string, sinal?: AbortSignal): Promise<RespostaDoServico>
   /** Até 100 arquivos da mesma versão numa ida (`{arquivos: [{digest, url, bytes,
