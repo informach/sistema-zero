@@ -34,7 +34,35 @@ vale para todas. Não precisa parar de novo por causa deles: mostre o resultado 
 10. **O CI completo está vermelho:** `packages/familia/tests/semana.test.ts`, linha 61, erro de tipo TS2769 no `toEqual`, em `typecheck-3`. O CI focado não roda nesta
     branch, porque a mudança alcança 50 pacotes. Use o completo.
 
+## Desenho novo: sexta e sábado da aula 3
+
+Este ponto é mudança no desenho, e não erro seu. A cena de sexta mostrava a asa e o dragão prontos antes da escolha, e isso entregava a resposta. A de sábado
+mostrava a cidade pronta, e o Dedé dizia que não sabia por onde começar.
+
+- **A cena de cima mostra só o começo, e não muda depois da escolha.** Na sexta, o aplicativo de desenho com a folha em branco. No sábado, o terreno vazio com o rio.
+- **O que aconteceu aparece dentro da resposta do Dedé**, no mesmo bloco cinza, antes de "Quem pensou aqui?". No celular, a cena de cima já saiu da tela quando a pessoa escolhe.
+- **Cada escolha tem o seu desenho:**
+
+| Dia | Escolha | O que aparece |
+|---|---|---|
+| Sexta | Um aplicativo que faz o dragão pronto ◆ | Um dragão roxo já feito e o botão "Fazer outro", que é só desenho |
+| Sexta | Uma aula que ensina a asa e deixa o resto com ele | A aula da asa de um lado e o dragão dele, soltando fogo, do outro |
+| Sexta | Um dragão já desenhado, pra ele pintar ◆ | O dragão com o corpo verde e as asas ainda em branco |
+| Sábado | “Deixa que eu começo, e você olha.” ◆ | Uma rua reta longe do rio e três casas em fila |
+| Sábado | “Eu faço a rua. Por onde você quer que ela passe?” | A rua do lado do rio e a ponte |
+| Sábado | “Faz do jeito que você quiser, filho!” ◆ | O terreno continua vazio |
+
+- Trocar de escolha troca o desenho. Ao voltar para um dia já respondido, aparece o desenho da escolha guardada. "Fazer de novo" volta para a folha em branco e o terreno vazio.
+- Em "Ver o que as outras fazem", cada uma das outras duas traz o desenho dela.
+- Com espaço para duas colunas, o desenho fica à esquerda e a fala do Dedé à direita. Sem espaço, o desenho fica em cima e a fala embaixo.
+- Os oito desenhos estão em `gen/arte-jeitos.mjs`, na `staging`: `sexta.antes`, `sexta.depois[0..2]`, `sabado.antes` e `sabado.depois[0..2]`, na ordem das opções, já com a descrição
+  para o leitor de tela. Eles entram no lugar de `dragao.svg` e `cidade.svg`.
+- Segunda e quarta continuam como estão. Nenhum texto mudou.
+- Prints trocados: 12, 43 e 47. Prints novos: 95 (sexta, antes de escolher), 96 (sábado, antes de escolher), 97 (os oito desenhos) e 98 (sexta no computador).
+
 ## Na Parada 2, mande também
+
+- Sexta e sábado da aula 3 em 360, 768 e 1440 px: antes da escolha e depois de cada uma das três.
 
 - Cada atividade **dentro da página da aula**, com o cabeçalho e os botões de baixo. Agora ela apareceu solta. Inclua a primeira tela, sem rolar, em 360 × 640.
 - Uma foto com **filha**, uma **sem filho cadastrado** e uma com o caminho das frases ◆, inclusive o resumo da aula 3.
