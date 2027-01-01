@@ -82,3 +82,10 @@ export function catalogar(ilhas: readonly (readonly Ponto[])[], vistas = chegada
     }
   }
 }
+
+export function catalogarAventura(ilhas: readonly (readonly Ponto[])[]) {
+  return catalogar(ilhas, {
+    ...chegadas,
+    '0:17': { rumo: -Math.PI / 2, zoom: 12.6, curto: [0.75, 15], inclinacao: 0.36 },
+  })
+}

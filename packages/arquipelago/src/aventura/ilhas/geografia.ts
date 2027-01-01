@@ -1,5 +1,6 @@
+import { chegada, nomeDoRecanto, pontoDoRecanto } from '../recanto/planta'
 import { lugares } from '../sinais'
-import { catalogar } from './distritos'
+import { catalogarAventura } from './distritos'
 export const sites: [string, number, number, string][][] = [
   [
     ['Morada', -7, 45, 'house'],
@@ -39,7 +40,11 @@ export const sites: [string, number, number, string][][] = [
       .map((l): [string, number, number, string] => [l.nome, l.x, l.z, l.icone]),
   ],
 ]
-export const destino = catalogar(sites)
+// A vaga do Pátio fica reservada quando seu acervo está indisponível.
+export const locaisDaAventura = [sites[0]!.slice(), sites[1]!]
+locaisDaAventura[0]![pontoDoRecanto] = [nomeDoRecanto, chegada.x, chegada.z, 'lightbulb']
+export const atlasBase = { locais: locaisDaAventura, destino: catalogarAventura(locaisDaAventura) }
+export const destino = atlasBase.destino
 export const tracks: [number, number][][][] = [
   [
     [

@@ -44,6 +44,7 @@ export function atualizarPainel({
   nearToken,
   localAtual,
   oficinaNico,
+  recantoLocal,
   painelLocal,
   destinos,
   quiet,
@@ -73,6 +74,7 @@ export function atualizarPainel({
   nearToken: number
   localAtual: string
   oficinaNico: string
+  recantoLocal?: { titulo: string; texto: string; botao: string }
   painelLocal: () => Painel
   destinos: readonly string[]
   quiet: boolean
@@ -338,6 +340,13 @@ export function atualizarPainel({
   if (!ride && !mission && !molhado && destinos.includes(atSite)) {
     if (!a.includes('data-id="activity"')) a += b('activity', 'Canoa', 'sailboat')
     a += b('nadar', 'Nadar', 'waves')
+  }
+  if (atSite === '0:7' && !ride && !mission && !challenge && !uso)
+    a += b('objetivo:luzesMirante', 'Luzes do Mirante', 'lightbulb')
+  if (recantoLocal && !ride && !mission && !uso && !molhado) {
+    h = recantoLocal.titulo
+    d = recantoLocal.texto
+    a = recantoLocal.botao
   }
   a += oficinaNico
   container.classList.toggle('usando', !!uso)

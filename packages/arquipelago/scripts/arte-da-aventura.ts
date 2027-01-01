@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { basename, join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
+import origensRecanto from '../src/aventura/recanto/origens.json'
 
 import {
   type ManifestoDaAventura,
@@ -31,6 +32,20 @@ export async function arteDaAventura() {
   const dados: Record<string, string> = await Bun.file(
     join(import.meta.dir, '../src/aventura/modelos.json'),
   ).json()
+  const recanto: Record<string, string> = await Bun.file(
+    join(import.meta.dir, '../src/aventura/recanto/arte.json'),
+  ).json()
+  const origem = origensRecanto.modelos as Record<string, { modeloSha256: string }>
+  if (Object.keys(origem).length !== Object.keys(recanto).length)
+    throw Error('Inventário dos modelos do Recanto incompleto')
+  for (const [id, modelo] of Object.entries(recanto)) {
+    if (
+      id in dados ||
+      createHash('sha256').update(modelo).digest('hex') !== origem[id]?.modeloSha256
+    )
+      throw Error('Modelo do Recanto sem origem: ' + id)
+    grupos.faisca[id] = modelo
+  }
   for (const [id, modelo] of Object.entries(dados)) {
     if (id === 'hero' || id === 'reserva') throw Error('Avatar fora do acervo de cenário')
     const { d, v, n } = JSON.parse(gunzipSync(Buffer.from(modelo, 'base64')).toString())

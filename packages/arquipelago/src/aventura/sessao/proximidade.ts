@@ -29,6 +29,7 @@ interface Dependencias {
   user: Jogador
   atualizarPomar: () => void
   detectarSalto: (i: number) => boolean
+  acaoLocal?: () => string | undefined
   renderHUD: () => void
 }
 export function prepararProximidade({
@@ -48,9 +49,11 @@ export function prepararProximidade({
   user,
   atualizarPomar,
   detectarSalto,
+  acaoLocal,
   renderHUD,
 }: Dependencias) {
   let desafioAnterior = 0
+  let ultimaAcao: string | undefined
   let oficinaAnterior: ReturnType<typeof oficinaPerto>
   function proximity(force = false) {
     const i = island()
@@ -70,8 +73,10 @@ export function prepararProximidade({
       },
     )
     const oficina = oficinaPerto(user)
+    const recanto = acaoLocal?.()
     force ||=
       oficina !== oficinaAnterior ||
+      recanto !== ultimaAcao ||
       mov.mudouAgua ||
       animal !== descobertas.lembrancaPerto ||
       folha !== descobertas.paginaPerto ||
@@ -79,6 +84,7 @@ export function prepararProximidade({
       local !== indicadores.localAtual ||
       acao !== indicadores.acaoParque
     oficinaAnterior = oficina
+    ultimaAcao = recanto
     mov.mudouAgua = false
     descobertas.lembrancaPerto = animal
     descobertas.paginaPerto = folha

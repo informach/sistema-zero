@@ -35,7 +35,7 @@ export function acaoLocal(
         animal: c.animais,
         seguirBicho: c.pistas,
       }
-      if (indice >= limites[id]) return
+      if (indice >= limites[id] || (id === 'place' && !c.distritos[c.ilha]?.[indice])) return
       return { tipo: 'destino', id, indice }
     }
     case 'cavalo':

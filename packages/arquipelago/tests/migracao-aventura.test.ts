@@ -9,7 +9,9 @@ import { recursosDoAvatar } from '../src/aventura/recursos/vida-avatar'
 test('a publicação e o playground compartilham os quatro pacotes e o mesmo Worker', async () => {
   const { arquivos, define } = await arteDaAventura()
   const m: ManifestoDaAventura = JSON.parse(define.ARQUIPELAGO_ARTE)
-  const fonte = await Bun.file(new URL('../src/aventura/modelos.json', import.meta.url)).json()
+  const legado = await Bun.file(new URL('../src/aventura/modelos.json', import.meta.url)).json()
+  const recanto = await Bun.file(new URL('../src/aventura/recanto/arte.json', import.meta.url)).json()
+  const fonte = { ...legado, ...recanto }
   const encontrados: Record<string, string> = {}
   expect(arquivos.size).toBe(5)
   expect(m.worker).toMatch(/^parte-[a-z0-9]+\.js$/)
@@ -38,6 +40,9 @@ test('a publicação e o playground compartilham os quatro pacotes e o mesmo Wor
     } else Object.assign(encontrados, modelos)
   }
   expect(Object.keys(encontrados).sort()).toEqual(Object.keys(fonte).sort())
+  expect(m.pacotes.find((p) => p.setor === 'faisca')!.ids).toEqual(
+    expect.arrayContaining(Object.keys(recanto)),
+  )
   for (const id of Object.keys(fonte)) expect(encontrados[id] === fonte[id]).toBe(true)
   m.pacotes.reverse()
   for (const [i, primeiro] of (['faisca', 'bosque'] as const).entries()) {
