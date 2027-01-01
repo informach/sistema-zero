@@ -1,16 +1,48 @@
 import { freeDates, useLabels, uses } from '@sistemazero/core/course-tools/plan'
 import { hours, type PlanDay, type PlanResult } from '@sistemazero/core/course-tools/plan-commands'
+import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { Check, Pencil } from 'lucide-react'
-import { useState } from 'react'
+import { useContext, useId, useState } from 'react'
 import { image } from '../definition'
 import { dayName, TopicButton } from './first-days'
 import { observations } from './observations'
-import type { Content } from './screen-plan'
+import { type Content, PlanViewer } from './screen-plan'
 
 export type RecordProps = Content & { day: PlanDay }
+
+function Speak({
+  value,
+  onChange,
+  limit,
+  field,
+  busy,
+}: {
+  value: string
+  onChange: (s: string) => void
+  limit: number
+  field: string
+  busy: (b: boolean) => void
+}) {
+  const viewerId = useContext(PlanViewer)
+  if (!viewerId) return null
+  return (
+    <VoiceInputButton
+      viewerId={viewerId}
+      value={value}
+      maxLength={limit}
+      onChange={onChange}
+      onBusyChange={busy}
+      onSpoken={() => {}}
+      textareaId={field}
+      label="Falar em vez de escrever"
+    />
+  )
+}
 const dateLabel = (date: string) => dayName(date) + ', ' + date.slice(8) + '/' + date.slice(5, 7)
 const textOf = (d: PlanDay) => d.pergunta ?? d.frase
 export function EditPhrase({ day, act, child }: RecordProps) {
+  const field = useId()
+  const [dictating, record] = useState(false)
   const [open, show] = useState(false)
   const [value, write] = useState(textOf(day))
   const [time, pick] = useState<(typeof hours)[number]>(
@@ -41,7 +73,9 @@ export function EditPhrase({ day, act, child }: RecordProps) {
         Escreva do jeito que vocês falam
         <textarea
           rows={5}
+          id={field}
           maxLength={240}
+          disabled={dictating}
           value={value}
           onChange={(e) => {
             write(e.target.value)
@@ -49,6 +83,16 @@ export function EditPhrase({ day, act, child }: RecordProps) {
           }}
         />
       </label>
+      <Speak
+        value={value}
+        onChange={(v) => {
+          write(v)
+          revert(false)
+        }}
+        field={field}
+        limit={240}
+        busy={record}
+      />
       <small>{value.length} de 240</small>
       {day.kind === 'corrido' && (
         <div>
@@ -100,7 +144,7 @@ export function EditPhrase({ day, act, child }: RecordProps) {
       <button
         type="button"
         className="sz-btn"
-        disabled={!value.trim() || value.length > 240}
+        disabled={dictating || !value.trim() || value.length > 240}
         onClick={() =>
           act({
             operation: 'phrase',
@@ -143,6 +187,8 @@ export function Reflection(
   const { day, child, view, act, initial, exit, details } = props
   const girl = child.answers.nome?.pronoun === 'ela',
     he = girl ? 'ela' : 'ele'
+  const field = useId()
+  const [dictating, record] = useState(false)
   const old = day.result
   const [answer, set] = useState<Answer | undefined>(initial ?? (exit ? old?.answer : undefined))
   const [checked, mark] = useState(old?.answer === 'yes' ? old.observed : [])
@@ -228,6 +274,7 @@ export function Reflection(
             <button
               type="button"
               key={a}
+              disabled={dictating}
               aria-pressed={(answer ?? old?.answer) === a}
               onClick={() => (props.start ? props.start(a) : set(a))}
             >
@@ -281,10 +328,13 @@ export function Reflection(
             <textarea
               rows={3}
               maxLength={300}
+              id={field}
+              disabled={dictating}
               value={note}
               onChange={(e) => type(e.target.value)}
             />
           </label>
+          <Speak value={note} onChange={type} field={field} limit={300} busy={record} />
           {details}
           <section className="pl-box pl-mist pl-stack">
             <h3>Na próxima {dayName(same)?.toLowerCase()}</h3>
@@ -360,7 +410,7 @@ export function Reflection(
         </>
       )}
       {answer && (
-        <button type="button" className="sz-btn" onClick={save}>
+        <button type="button" className="sz-btn" disabled={dictating} onClick={save}>
           <Check />
           {answer === 'yes' ? 'Tá bom assim' : 'Guardar'}
         </button>

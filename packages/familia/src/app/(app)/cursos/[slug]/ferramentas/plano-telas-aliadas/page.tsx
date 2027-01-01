@@ -44,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     )
   if (result.kind !== 'curso' || !result.data.course.courseTools?.enabled.includes('plano'))
     notFound()
-  const { course, viewer } = result.data
+  const { course } = result.data
   const gate = course.courseTools?.gates.plano
   if (!gate) notFound()
   if (!gate.open) return <LockedGame tool={planTool} title={course.title} slug={slug} gate={gate} />
@@ -53,6 +53,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       key={slug}
       slug={slug}
       title={course.title}
+      viewerId={(await getSession())?.id ?? null}
       outline={course.modules.flatMap((m) => m.lessons.map((l) => l.id))}
       suggestions={await suggestions()}
     />

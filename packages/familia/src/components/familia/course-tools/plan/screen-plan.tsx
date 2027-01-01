@@ -4,7 +4,7 @@ import { type Child, planTool } from '@sistemazero/core/course-tools'
 import type { PlanCommand, PlanEdit, PlanView } from '@sistemazero/core/course-tools/plan-commands'
 import { useSceneVoice } from '@sistemazero/member-shell/components/use-scene-voice'
 import { Volume2 } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { createContext, useCallback, useEffect, useRef, useState } from 'react'
 import { apiSend } from '@/lib/api'
 import { ChildForm, ChildSelector, type Suggestion, useProfiles } from '../profiles'
 import { ToolHeader, ToolPath } from '../tool-header'
@@ -13,7 +13,9 @@ import { Past } from './history'
 import { Today, Week } from './schedule'
 import './plan.css'
 
+export const PlanViewer = createContext<string | null>(null)
 interface Props {
+  viewerId?: string | null
   slug: string
   title: string
   outline: string[]
@@ -25,6 +27,25 @@ export function ScreenPlan(props: Props) {
   const { slug, title, preview, suggestions } = props
   const profile = useProfiles(slug, preview)
   const { state, error, child, load } = profile
+  const requested = useRef(false)
+  const [opening, openChild] = useState(false)
+  const [wrong, showWrong] = useState(false)
+  const active = profile.state
+  const choose = profile.send
+  useEffect(() => {
+    const wanted = new URL(location.href).searchParams.get('filho')
+    if (!active || !wanted || requested.current) return
+    requested.current = true
+    if (wanted === child?.id) return
+    if (!active.children.some((c) => c.id === wanted)) {
+      showWrong(true)
+      return
+    }
+    openChild(true)
+    void choose({ action: 'select', child: wanted })
+      .catch(() => showWrong(true))
+      .finally(() => openChild(false))
+  }, [active, choose, child?.id])
   const ready = !!child?.answers.nome && child.answers.idade !== undefined
   const girl = child?.answers.nome?.pronoun === 'ela'
   const [first, showIntro] = useState(true)
@@ -66,25 +87,36 @@ export function ScreenPlan(props: Props) {
           }
         />
         <div ref={content} className="plan-body">
-          {error ? (
-            <button type="button" className="sz-btn-outline" onClick={load}>
-              Tentar de novo
-            </button>
-          ) : !state ? (
-            <p role="status">Buscando a ficha…</p>
-          ) : !ready || !child ? (
-            <ChildForm profile={profile} child={child} suggestions={suggestions} />
-          ) : preview ? (
-            <p>Abra o plano pela página do curso pra escolher os dias.</p>
-          ) : (
-            <Workspace
-              showIntro={showIntro}
-              key={child.id}
-              child={child}
-              slug={slug}
-              outline={props.outline}
-            />
-          )}
+          <PlanViewer.Provider value={props.viewerId ?? null}>
+            {opening ? (
+              <p role="status">Abrindo o plano…</p>
+            ) : wrong ? (
+              <div role="alert">
+                <p>Escolha uma ficha pra abrir o plano.</p>
+                <button type="button" onClick={() => showWrong(false)}>
+                  Ver as fichas
+                </button>
+              </div>
+            ) : error ? (
+              <button type="button" className="sz-btn-outline" onClick={load}>
+                Tentar de novo
+              </button>
+            ) : !state ? (
+              <p role="status">Buscando a ficha…</p>
+            ) : !ready || !child ? (
+              <ChildForm profile={profile} child={child} suggestions={suggestions} />
+            ) : preview ? (
+              <p>Abra o plano pela página do curso pra escolher os dias.</p>
+            ) : (
+              <Workspace
+                showIntro={showIntro}
+                key={child.id}
+                child={child}
+                slug={slug}
+                outline={props.outline}
+              />
+            )}
+          </PlanViewer.Provider>
         </div>
       </div>
     </div>
@@ -170,7 +202,14 @@ function Workspace({
         else if (cmd.operation === 'closeReview') select('week')
         else if (cmd.operation === 'preview') select('week')
         else if (cmd.operation === 'saveWeek') select('today')
-        else announce('Guardado')
+        else
+          announce(
+            cmd.operation === 'reminder'
+              ? cmd.minute === null
+                ? 'Lembrete desligado'
+                : 'Lembrete ligado'
+              : 'Guardado',
+          )
         if (['saveWeek', 'preview'].includes(cmd.operation)) window.scrollTo(0, 0)
       } catch {
         if (seq === current.current) setRetry(cmd)

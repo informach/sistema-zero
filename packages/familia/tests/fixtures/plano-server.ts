@@ -115,7 +115,7 @@ for (const age of [5, 13]) {
       operation: 'preview',
       days: [{ weekday: 2, kind: 'corrido' }],
       topics: [6],
-      skills: daughter.answers.exercitar,
+      skills: daughter.answers.exercitar ?? [],
     },
     daughter,
     today,

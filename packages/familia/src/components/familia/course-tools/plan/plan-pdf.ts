@@ -1,0 +1,105 @@
+import { PDFDocument, type PDFFont, rgb, StandardFonts } from '@cantoo/pdf-lib'
+
+export interface Sheet {
+  title: string
+  first: string
+  rows: { heading: string; text: string; hint?: string }[]
+}
+function lines(font: PDFFont, raw: string, size: number) {
+  const text = Array.from(raw.normalize('NFC').replace(/\s+/gu, ' ').trim())
+    .map((c) => (font.getCharacterSet().includes(c.codePointAt(0) ?? 0) ? c : '?'))
+    .join('')
+  const rows: string[] = []
+  let line = ''
+  for (const word of text.split(' ')) {
+    const next = line ? line + ' ' + word : word
+    if (font.widthOfTextAtSize(next, size) < 511) {
+      line = next
+      continue
+    }
+    if (line) rows.push(line)
+    line = ''
+    for (const ch of word) {
+      if (font.widthOfTextAtSize(line + ch, size) > 510) {
+        rows.push(line)
+        line = ''
+      }
+      line += ch
+    }
+  }
+  if (line) rows.push(line)
+  return rows
+}
+export async function buildSheet(input: Sheet) {
+  const doc = await PDFDocument.create()
+  const page = doc.addPage([595.28, 841.89])
+  const regular = await doc.embedFont(StandardFonts.Helvetica)
+  const bold = await doc.embedFont(StandardFonts.HelveticaBold)
+  const name = input.first.trim().split(/\s+/u)[0] ?? ''
+  const ink = rgb(0.035, 0.135, 0.305),
+    blue = rgb(0, 0.31, 0.74)
+  const heading = lines(bold, input.title + ' · ' + name, 23)[0] ?? input.title
+  doc.setTitle(heading)
+  page.drawRectangle({ x: 0, y: 746, width: 596, height: 96, color: ink })
+  page.drawText('Plano Telas Aliadas', {
+    x: 36,
+    y: 805,
+    font: bold,
+    size: 15,
+    color: rgb(0.64, 0.86, 1),
+  })
+  page.drawText(heading, { x: 36, y: 765, font: bold, size: 23, color: rgb(1, 1, 1) })
+  let size = 16
+  function layout(scale: number, includeHint: boolean) {
+    return input.rows.map((row) => {
+      const header = lines(bold, row.heading, scale)
+      const body = lines(regular, row.text, scale)
+      const hint = includeHint && row.hint ? lines(regular, row.hint, scale - 1) : []
+      return {
+        header,
+        body,
+        hint,
+        height: (header.length + body.length + hint.length) * scale * 1.25 + 20,
+      }
+    })
+  }
+  let cards = layout(size, true)
+  const total = () => cards.reduce((n, c) => n + c.height, 0)
+  while (total() > 690 && size > 12) {
+    size -= 0.5
+    cards = layout(size, true)
+  }
+  if (total() > 690) {
+    size = 15
+    cards = layout(size, false)
+  }
+  while (total() > 690 && size > 9) {
+    size -= 0.5
+    cards = layout(size, false)
+  }
+  let y = 717
+  const step = Math.min(10, Math.max(0, (690 - total()) / Math.max(1, cards.length)))
+  for (const [i, card] of cards.entries()) {
+    page.drawRectangle({
+      x: 24,
+      y: y - card.height + 5,
+      width: 547,
+      height: card.height,
+      borderWidth: 0,
+      color: i % 2 ? rgb(0.94, 0.96, 1) : rgb(1, 0.975, 0.89),
+    })
+    y -= size
+    for (const [rows, font, color] of [
+      [card.header, bold, blue],
+      [card.body, regular, ink],
+      [card.hint, regular, ink],
+    ] as const) {
+      for (const text of rows) {
+        page.drawText(text, { x: 40, y, font, size: rows === card.hint ? size - 1 : size, color })
+        y -= size * 1.25
+      }
+    }
+    y -= 20 + step - size
+  }
+  return await doc.save()
+}

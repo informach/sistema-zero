@@ -2,10 +2,12 @@ import { useLabels, uses } from '@sistemazero/core/course-tools/plan'
 import type { PlanDay } from '@sistemazero/core/course-tools/plan-commands'
 import { ArrowRight, ChevronDown, Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
-import { matchingThemes, themeOf } from '../material'
+import { matchingThemes, themeOf, topicOf } from '../material'
 import { dayName, TopicButton } from './first-days'
 import { Reflection, storyText, summary } from './reflection'
 import type { Content } from './screen-plan'
+
+import { ExportPlan } from './send'
 
 const icons = {
   Assistir: 'filme',
@@ -105,7 +107,9 @@ export function Past(props: Content & { loadMore: () => void }) {
   const [confirm, remove] = useState(false)
   const [selected, choose] = useState<number>()
   const topics = view.settings.topics
-  const matches = matchingThemes(query).filter((id) => !topics.includes(id))
+  const matches = matchingThemes(query)
+    .map(topicOf)
+    .filter((id) => !topics.includes(id))
   const days = [...view.days.filter((d) => d.date <= view.today).reverse(), ...(view.archive ?? [])]
   return (
     <section className="pl-stack" data-screen="historico">
@@ -147,12 +151,13 @@ export function Past(props: Content & { loadMore: () => void }) {
               </summary>
               {entries.length === 0 && <p>Ainda não entrou no plano.</p>}
               {entries.map((day) => (
-                <RecordedDay {...props} key={day.date + '-' + view.revision} day={day} />
+                <RecordedDay key={day.date + '-' + view.revision} {...props} day={day} />
               ))}
             </details>
           )
         })}
       </div>
+      <ExportPlan view={view} child={child} past />
       {view.more && (
         <button type="button" className="sz-btn-outline" onClick={props.loadMore}>
           Ver dias anteriores
