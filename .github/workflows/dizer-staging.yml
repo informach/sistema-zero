@@ -1,0 +1,27 @@
+name: Dizer no aplicativo da staging
+on:
+  push:
+    branches: [verify/dizer-staging]
+permissions:
+  contents: read
+jobs:
+  staging:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            scripts/qa
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --prefix "$RUNNER_TEMP/prova" playwright@1.58.2 && "$RUNNER_TEMP/prova/node_modules/.bin/playwright" install --with-deps chromium
+      - run: node scripts/qa/aceite-staging-contas.mjs "$RUNNER_TEMP/contas.json"
+        env:
+          SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
+      - run: |
+          cp scripts/qa/dizer-staging.mjs "$RUNNER_TEMP/prova/"
+          node "$RUNNER_TEMP/prova/dizer-staging.mjs"
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/contas.json"
