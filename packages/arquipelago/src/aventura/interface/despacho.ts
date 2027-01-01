@@ -17,9 +17,10 @@ export interface Receptores {
   missao: Receptor
 }
 
-export function criarDespacho(r: Receptores) {
+export function criarDespacho(r: Receptores, guia?: Receptor) {
   const ordem = [
     r.edicao,
+    ...(guia ? [guia] : []),
     r.cuidados,
     r.projetos,
     r.jornada,
@@ -36,6 +37,11 @@ export function criarDespacho(r: Receptores) {
 }
 
 const manter = new Set<AcaoLocal['id']>([
+  'filtrar',
+  'ouvirObjetivo',
+  'pistaObjetivo',
+  'controles',
+  'ritmoLivre',
   'qualidade',
   'efeitos',
   'reduce',

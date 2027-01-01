@@ -2,6 +2,22 @@
 // pelos módulos que conhecem a criação em edição.
 export const extensoes = {
   apoios: [
+    'perfil',
+    'missoes',
+    'objetivo',
+    'detalhar',
+    'passear',
+    'acompanhar',
+    'viajarObjetivo',
+    'executarObjetivo',
+    'explorarMissoes',
+    'filtrar',
+    'pistaObjetivo',
+    'ouvirObjetivo',
+    'voltarGuia',
+    'pararGuia',
+    'controles',
+    'ritmoLivre',
     'again',
     'book',
     'center',

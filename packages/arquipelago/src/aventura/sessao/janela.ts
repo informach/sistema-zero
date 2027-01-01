@@ -12,8 +12,8 @@ interface Dependencias {
 }
 export function prepararJanela({ visao, $, cam, container }: Dependencias) {
   function resize() {
-    const w = innerWidth,
-      h = max(1, innerHeight - $('#bar').offsetHeight)
+    const w = max(1, container.clientWidth),
+      h = max(1, container.clientHeight)
     visao.alturaDaCena = h
     visao.renderer.setSize(w, h, false)
     cam.aspect = w / h

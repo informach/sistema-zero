@@ -131,7 +131,9 @@ export function prepararCamera({
         top = 8,
         side = sidePuzzle(),
         pane = side ? $('#dial').offsetLeft - 8 : w,
-        base = side ? h - 8 : $('#dial').getBoundingClientRect().top - $('#bar').offsetHeight - 12
+        base = side
+          ? h - 8
+          : $('#dial').getBoundingClientRect().top - $('#view').getBoundingClientRect().top - 12
       const sc = min(pane / 28, max(100, base - top) / 33),
         mid = (top + base) / 2
       Object.assign(visao.questCam, {

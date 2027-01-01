@@ -234,6 +234,70 @@ const props = {
   backHref: '/aprender/bibliotecas',
 }
 
+test('o contrato rápido da Digitação preserva os campos e as recusas do validador geral', async () => {
+  const { GuardianActivityDemoSchema } = await import('@sistemazero/core/activity-guidance')
+  const { SimulatorDemoSchema, ResumeSimulatorDemoSchema } = await import(
+    '@sistemazero/core/activity-guidance/simulator'
+  )
+  const activity = interactiveDemo()
+  const step = activity.content.steps[0]!
+  const config = {
+    mechanic: 'simulador',
+    version: 1,
+    id: 'teste',
+    band: 'construtor',
+    title: 'Teste',
+    goal: 'Faça a missão.',
+    help: 'Olhe a tela.',
+    apps: ['Digitação'],
+    files: [],
+    pages: [],
+    fields: [],
+    model: 'desktop',
+    data: [],
+    labels: [],
+    typing: { level: 1, round: 1, phrase: 'Ação!' },
+  }
+  const withConfig = (settings: object, extra = {}) => ({
+    ...activity,
+    content: {
+      ...activity.content,
+      steps: [
+        {
+          ...step,
+          workspace: {
+            kind: 'interactive',
+            interaction: {
+              ...step.workspace.interaction,
+              kind: 'faisca_game',
+              config: settings,
+              ...extra,
+            },
+          },
+        },
+        ...activity.content.steps.slice(1),
+      ],
+    },
+  })
+  const valid = withConfig(config)
+  const expected = GuardianActivityDemoSchema.parse(valid)
+  expect(expected).toEqual(SimulatorDemoSchema.parse(valid))
+  expect(expected).toEqual(ResumeSimulatorDemoSchema.parse({ demo: valid }).demo)
+  expect(ResumeSimulatorDemoSchema.safeParse({ demo: valid, secret: true }).success).toBe(false)
+  for (const bad of [
+    withConfig({ ...config, band: 'faisca' }),
+    withConfig({ ...config, apps: ['Arquivos'] }),
+    withConfig(config, { solution: {} }),
+    { ...valid, capabilities: {} },
+    { ...valid, content: { ...valid.content, solution: {} } },
+  ]) {
+    expect(GuardianActivityDemoSchema.safeParse(bad).success).toBe(false)
+    expect(SimulatorDemoSchema.safeParse(bad).success).toBe(false)
+  }
+  expect(SimulatorDemoSchema.safeParse(activity).success).toBe(false)
+  expect(GuardianActivityDemoSchema.safeParse(activity).success).toBe(true)
+})
+
 describe('a tela de experimentar como adulto', () => {
   test('reabre a variante existente com uma leitura, sem enviar comando', async () => {
     install(
@@ -497,6 +561,7 @@ describe('a demonstração de um desafio interativo', () => {
     install(() => Response.json(interactiveDemo()))
     render(<DemoClient {...props} />)
     expect(await screen.findByText('Como você organizaria o começo de uma criação?')).toBeTruthy()
+    await screen.findByRole('button', { name: 'Subir: Planejar' })
     expect(screen.getByText('Uma ajuda para explorar')).toBeTruthy()
     expect(screen.getByText(/suas escolhas ficam apenas nesta tela/)).toBeTruthy()
     expect(screen.queryByTestId('editor') === null).toBe(true)
@@ -846,5 +911,23 @@ test('an editing deadline crossed during JSON parsing requalifies before exposin
     Date.now = clock
     gate.resolve(initial)
     view.unmount()
+  }
+})
+
+test('uma rajada de foco compartilha a leitura pendente da demonstração', async () => {
+  const gate = Promise.withResolvers<Response>()
+  install((call) => (call.method === 'GET' ? gate.promise : Response.json(demo())))
+  const view = render(<DemoClient {...props} />)
+  try {
+    await screen.findByRole('button', { name: '2. Jogar' })
+    act(() => {
+      for (let i = 0; i < 5; i++) window.dispatchEvent(new Event('focus'))
+    })
+    expect(calls.filter((call) => call.method === 'GET' && call.path.endsWith(DEMO))).toHaveLength(
+      1,
+    )
+  } finally {
+    view.unmount()
+    await act(async () => gate.resolve(Response.json(demo())))
   }
 })

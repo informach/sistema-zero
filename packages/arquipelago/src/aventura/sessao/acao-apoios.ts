@@ -8,6 +8,8 @@ import type { CicloDeQuadros, VistaDasIlhas } from './estado-da-cena'
 import type { AtividadeAtual, ComandosDaTela, IndicadoresLocais } from './estado-do-jogador'
 
 interface Dependencias {
+  controles: ReturnType<typeof import('../interface/aparelho').criarControles>
+  soltar(): void
   atividade: AtividadeAtual
   ciclo: CicloDeQuadros
   comandos: ComandosDaTela
@@ -29,6 +31,8 @@ interface Dependencias {
   visit: (i: number, j: number) => true | void
 }
 export function acaoApoios({
+  controles,
+  soltar,
   atividade,
   ciclo,
   comandos,
@@ -62,7 +66,20 @@ export function acaoApoios({
       void perfil.sair(id === 'classico')
       return
     }
-    if (['help', 'hint', 'pause', 'map', 'book', 'reset'].includes(id)) {
+    if (id === 'controles') {
+      soltar()
+      controles.mudar(v)
+      modal('help', 'controles:' + controles.preferencia)
+      return
+    }
+    if (id === 'ritmoLivre') {
+      opts.fast = !opts.fast
+      save()
+      renderHUD()
+      modal('help', 'ritmoLivre')
+      return
+    }
+    if (['perfil', 'missoes', 'help', 'hint', 'pause', 'map', 'book', 'reset'].includes(id)) {
       modal(id)
       return
     }
@@ -98,6 +115,7 @@ export function acaoApoios({
     }
     if (id === 'hunt') {
       indicadores.hunting = !indicadores.hunting
+      renderHUD()
       return
     }
     if (id === 'center') {

@@ -278,6 +278,9 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
   const demo = (id: string) => `${demos}/${id}`
   const viewer = { 'x-sz-viewer': viewerId }
   const parse = async (body: unknown): Promise<GuardianActivityDemo> => {
+    const { SimulatorDemoSchema } = await import('@sistemazero/core/activity-guidance/simulator')
+    const direct = SimulatorDemoSchema.safeParse(body)
+    if (direct.success) return direct.data
     const { GuardianActivityDemoSchema } = await import('@sistemazero/core/activity-guidance')
     return GuardianActivityDemoSchema.parse(body)
   }
@@ -303,6 +306,11 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
       // obrigatória antes de exibir qualquer dado ou decidir abrir um trabalho.
       const hint = raw as { demo?: { content?: { modality?: unknown } } } | null
       if (!signal.aborted && hint?.demo?.content?.modality === 'interactive') onInteractive?.()
+      const { ResumeSimulatorDemoSchema } = await import(
+        '@sistemazero/core/activity-guidance/simulator'
+      )
+      const direct = ResumeSimulatorDemoSchema.safeParse(raw)
+      if (direct.success) return direct.data
       const { ResumeGuardianDemoResultSchema } = await import('@sistemazero/core/activity-guidance')
       return ResumeGuardianDemoResultSchema.parse(raw)
     },
@@ -319,11 +327,11 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
       const body = JSON.stringify({ operationId: operationId(), revisionId, variantId })
       // O contrato completo só será necessário na resposta. Carregá-lo durante a gravação.
       const send = async () => {
-        const [raw, { GuardianActivityDemoSchema }] = await Promise.all([
+        const [raw] = await Promise.all([
           request(demos, { method: 'POST', headers: viewer, body, signal }, (value) => value),
-          import('@sistemazero/core/activity-guidance'),
+          import('@sistemazero/core/activity-guidance/simulator'),
         ])
-        return GuardianActivityDemoSchema.parse(raw)
+        return parse(raw)
       }
       try {
         return await send()
@@ -340,7 +348,8 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
         return send()
       }
     },
-    get: (demoId: string) => request(demo(demoId), { method: 'GET', headers: viewer }, parse),
+    get: (demoId: string, signal?: AbortSignal) =>
+      request(demo(demoId), { method: 'GET', headers: viewer, signal }, parse),
     loadProject: (demoId: string, stepId: string) =>
       loadProjectAt(`${demo(demoId)}/projetos/${stepId}`, viewer),
     saveProject: (

@@ -3,8 +3,10 @@ import { perfilDoAparelho } from '../../sistemas/qualidade'
 import { efeitosLocais } from '../apresentacao/audio'
 import { instancias } from '../apresentacao/instancias'
 import { marcadores } from '../apresentacao/marcadores'
+import { orientacao } from '../apresentacao/orientacao'
 import { cadenciaDeDesenho } from '../apresentacao/quadro'
 import { perfisGraficos as perfis } from '../apresentacao/resolucao'
+import { retrato } from '../apresentacao/retrato'
 import type { vestirReserva } from '../avatar'
 import celebrando from '../celebrating.webp'
 import type { Construcao } from '../construcao/casa'
@@ -22,7 +24,9 @@ import { objetosDaIlha } from '../ilhas/objetos'
 import { sorteio } from '../ilhas/sementes'
 import { modoAventura, modos } from '../interacoes'
 import { receptorDoEditor } from '../interface/acaoEditor'
+import { criarControles } from '../interface/aparelho'
 import { criarDespacho } from '../interface/despacho'
+import { criarMedidores } from '../interface/medidores'
 import type { montarTela } from '../interface/tela'
 import { abrirLivro, ponteAberta } from '../jornada'
 import * as A from '../motor'
@@ -173,7 +177,15 @@ export function prepararExecucao(
     lotZ,
     island,
   )
-  const marcacao = marcadores($, land)
+  const caminho = orientacao($('#setaGuia'), navegante, land, patio?.ramais[0]?.pontos)
+  const marcacao = marcadores($, land, (cam) => {
+    caminho.desenhar(
+      cam,
+      user,
+      mov.yaw,
+      livre() && !indicadores.hunting && !rotina.uso && !indicadores.challenge,
+    )
+  })
   const perfilGrafico = () => perfis[ciclo.qualidade] ?? perfis[1]
   const limite = () =>
     min(
@@ -199,6 +211,7 @@ export function prepararExecucao(
   ouvir(window, 'keydown', anotarAcao)
   const pertoDaCasa = () => Math.abs(user.x - lotX) < 23 && Math.abs(user.z - lotZ(island())) < 23
   const livre = () =>
+    !patio?.bloqueada &&
     !atividade.mission &&
     !atividade.ride &&
     !editor.editing &&
@@ -238,6 +251,9 @@ export function prepararExecucao(
       t +
       '</button>',
     go = (id: string, t: string, ic = 'arrow-right') => b(id, t + ico(ic), '', 'primary')
+  container.dataset.faixa = faixa
+  const controles = criarControles(container)
+  const medir = criarMedidores($('#medidores'), b, ico, band === 0)
   const dlg = $('dialog')
   registrarRecurso(() => {
     if (dlg.open) dlg.close()
@@ -446,6 +462,7 @@ export function prepararExecucao(
       sincronizar,
     })
   const { cultivarEmCasa, usarMovel, atualizarCuidados } = prepararCuidados({
+    medir,
     atividade,
     ciclo,
     comandos,
@@ -622,7 +639,13 @@ export function prepararExecucao(
     detectarSalto,
     renderHUD: () => renderHUD(),
   })
-  const { renderHUD, modal } = prepararPaineis({
+  const { renderHUD, modal, guia } = prepararPaineis({
+    orientar: (p) => {
+      indicadores.seguindo = !!p
+      caminho.definir(p)
+    },
+    controles,
+    medir,
     atividade,
     ciclo,
     comandos,
@@ -886,6 +909,7 @@ export function prepararExecucao(
     ajustarVista,
     renderizar,
   } = comporVista({
+    atualizarGuia: guia.atualizar,
     patio,
     atividade,
     ciclo,
@@ -1098,7 +1122,7 @@ export function prepararExecucao(
     entregarEfeitos,
     apresentar,
   })
-  const executarAcao = criarDespacho({
+  const receptores = {
     edicao: receptorDoEditor(editor, mov, dlg, el, toast, () => {
       visao.camDirty = true
     }),
@@ -1175,6 +1199,8 @@ export function prepararExecucao(
       visit,
     }),
     ...comandosDeApoio({
+      controles,
+      soltar,
       atividade,
       ciclo,
       comandos,
@@ -1207,7 +1233,8 @@ export function prepararExecucao(
       usarMovel,
       visit,
     }),
-  })
+  }
+  const executarAcao = criarDespacho(receptores, guia.comando)
   ouvir(window, 'resize', () => {
     if (ciclo.loaded && !ciclo.perdido) resize()
   })
@@ -1229,6 +1256,7 @@ export function prepararExecucao(
       if (!visao.hero) return
       visao.hero.removeFromParent()
       visao.hero = avatar.grupo
+      retrato(visao.renderer, visao.hero, $('#retrato'))
       visao.hero.visible = !editor.editing
       scene.add(visao.hero)
       visao.camDirty = true
