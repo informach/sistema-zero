@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 
@@ -103,20 +104,40 @@ try {
       console.log(profile, 'login', status)
       if (status !== 200) continue
 
-      // Depois do login, nenhuma alteração persistente pode sair deste navegador.
-      await context.route('**/*', (r) => {
-        const request = r.request()
-        if (!['GET', 'HEAD'].includes(request.method())) return r.abort()
-        return r.continue()
+      const toolsEndpoint = '/api/members/courses/transformando-o-vilao-em-aliado/tools'
+      const fixture = 'Theo QA ' + randomUUID().slice(0, 8)
+      let fixtureId
+      let canAdd = false
+      await context.route('**/*', (route) => {
+        const r = route.request()
+        if (['GET', 'HEAD'].includes(r.method())) return route.continue()
+        if (profile !== 'admin' || r.method() !== 'PUT' || r.url() !== origin + toolsEndpoint)
+          return route.abort()
+        const command = r.postDataJSON()
+        if (canAdd && command.action === 'add' && command.data?.nome?.first === fixture &&
+            command.data.nome.pronoun === 'ele' && command.data.idade === 8)
+          return route.continue()
+        if (fixtureId && command.child === fixtureId && ['first', 'remove'].includes(command.action))
+          return route.continue()
+        return route.abort()
       })
-      const state = await page.evaluate(async () => {
-        const r = await fetch('/api/members/courses/transformando-o-vilao-em-aliado/tools',
-          { cache: 'no-store', redirect: 'manual' })
-        const b = await r.json().catch(() => null)
-        const code = b?.error?.code
-        return [r.status, typeof code === 'string' && /^[A-Z_]+$/.test(code) ? code : null]
-      })
-      console.log(profile, 'API da ferramenta', ...state)
+      async function toolsState() {
+        return page.evaluate(async (path) => {
+          const r = await fetch(path, { cache: 'no-store', redirect: 'manual' })
+          const b = await r.json().catch(() => null)
+          return {
+            status: r.status,
+            code: typeof b?.error?.code === 'string' && /^[A-Z_]+$/.test(b.error.code) ? b.error.code : null,
+            children: Array.isArray(b?.children) ? b.children.map((child) => ({
+              id: child.id, first: child.answers?.nome?.first,
+            })) : [],
+          }
+        }, toolsEndpoint)
+      }
+      const state = await toolsState()
+      console.log(profile, 'API da ferramenta', state.status, state.code)
+      canAdd = profile === 'admin' && state.status === 200 && !state.children.length
+      try {
       const details = await page.goto(origin + course, { waitUntil: 'domcontentloaded' })
       console.log(profile, 'curso', details?.status() ?? 'sem resposta',
           'atalho', await page.locator('a[href$="/ferramentas/criar-um-jogo"]').count())
@@ -140,7 +161,7 @@ try {
           console.log(profile, 'a rota não foi disponibilizada para esta conta')
           break
         }
-        if (!(await heading.count()) && state[0] === 404) {
+        if (!(await heading.count()) && state.status === 404) {
           console.log(profile, 'o curso está acessível, mas o serviço retornou ausência da ferramenta')
           break
         }
@@ -153,9 +174,18 @@ try {
         const topic = page.getByRole('button', { name: 'Outro assunto' }).first()
         await name.or(topic).first().waitFor({ timeout: 12000 })
         if (await name.isVisible()) {
-          await name.fill('Theo QA')
+          if (!canAdd) throw new Error('O teste não pode incluir uma ficha neste estado.')
+          const added = page.waitForResponse((r) =>
+            r.url() === origin + toolsEndpoint && r.request().method() === 'PUT')
+          await name.fill(fixture)
           await page.getByRole('button', { name: 'Menino', exact: true }).click()
           await page.locator('form').filter({ has: name }).locator('button[type=submit]').click()
+          const response = await added
+          if (!response.ok()) throw new Error('Ficha fictícia recusada: HTTP ' + response.status())
+          fixtureId = (await toolsState()).children.find((c) => c.first === fixture)?.id
+          if (!uuid.test(fixtureId ?? '')) throw new Error('Ficha fictícia não encontrada.')
+          canAdd = false
+          console.log(profile, 'ficha temporária criada pela interface')
         }
         await topic.waitFor({ timeout: 12000 })
         await topic.click()
@@ -164,7 +194,7 @@ try {
         await page.getByRole('dialog').getByRole('button', { name: 'Fundo do mar' }).click()
         await page.getByRole('button', { name: /^Memória/ }).first().click()
         await page.getByRole('button', { name: /^Lembra de algumas/ }).first().click()
-        const startGame = page.getByRole('button', { name: /Jogar com|Passar pro/ }).first()
+        const startGame = page.getByRole('button', { name: 'Experimentar antes', exact: true })
         const firstBoard = page.locator('.gj-ready iframe').contentFrame()
         await firstBoard.locator('.home').waitFor({ timeout: 12000 })
         const clickAt = performance.now()
@@ -180,6 +210,25 @@ try {
         console.log(profile, width, 'abertura sem rolagem horizontal')
         await page.getByRole('button', { name: 'Sair', exact: true }).click()
         await page.locator('dialog[open] iframe').waitFor({ state: 'hidden', timeout: 12000 })
+      }
+      } finally {
+        if (profile === 'admin' && state.status === 200 && !state.children.length) {
+          fixtureId = (await toolsState()).children.find((c) => c.first === fixture)?.id
+          if (uuid.test(fixtureId ?? '')) {
+            const removed = await page.evaluate(async ({ path, child }) => {
+              const r = await fetch(path, {
+                method: 'PUT', redirect: 'error',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ action: 'remove', child }),
+              })
+              return r.status
+            }, { path: toolsEndpoint, child: fixtureId })
+            if (removed !== 200 || (await toolsState()).children.some((c) => c.id === fixtureId)) {
+              console.log('Não foi possível remover a ficha fictícia deste teste')
+              process.exitCode = 1
+            } else console.log('Ficha fictícia removida e estado vazio reconferido')
+          }
+        }
       }
     } catch (error) {
       console.log(profile, 'aceite incompleto', error.name === 'TimeoutError' ? 'tempo excedido' : 'fluxo não confirmado')
