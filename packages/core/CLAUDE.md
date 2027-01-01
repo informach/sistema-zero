@@ -3394,6 +3394,11 @@ sete faixas (`config.band`). O estado é um registro de ações (`play.steps: [c
 
 Use o ponto de entrada @sistemazero/core/course-tools. Nova ferramenta entra em tools com chave, endereço, desenho, textos e requires. Para uma informação, defina a chave em infoNames, o formato em answersSchema e um teste de coleta. Os índices do mapa antigo em topics.ts são permanentes. Registre cada atividade pronta em readyActivities com collects e, se houver, pair. O verificador checkTools é compartilhado. A lista vazia mantém o tipo oculto.
 
+
+## Plano Telas Aliadas no catálogo do curso
+
+`course-tools/index.ts` contém a ficha e os requisitos. A chave `participar` aceita tempo, corrido e parar. Os comandos e seus limites ficam em `plan-commands.ts`. A semana de `plan.ts` recebe o catálogo pelo servidor. O mapa usa outra ordem de bits, com dois tipos de vídeo no primeiro uso. A tela chama Comunicar de Conversar. Confira a ordem e os avisos em `tests/plan-tools.test.ts` e `packages/members/tests/unit/plan-week.test.ts`.
+
 ### O que eu digo agora?
 
 Dizer é a primeira opção do catálogo. Use dizerTool e mantenha a ativação explícita por curso. O índice 7 representa Outro assunto e o índice 8 a escolha em aberto. Os dois usam a frase sem assunto.

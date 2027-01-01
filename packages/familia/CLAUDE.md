@@ -2840,6 +2840,13 @@ Para alterar um assunto, edite `themes.json` da ferramenta. Confira lugar, perso
 
 A busca de assunto fica em `course-tools/theme-search.ts`. Ela prioriza o nome do assunto, as palavras da criança (como Lego, princesa e slime), o grupo e, por último, o que aparece no jogo. O adereço de um assunto só entra quando nada mais serve, para "avião" não trazer Dinossauros. Cadastre novas palavras em `theme-search-aliases.json`, no assunto cujo jogo combina com elas, e confira a busca em `material.test.ts`. O seletor monta a lista ao abrir e prepara o índice na primeira busca preenchida.
 
+
+## Plano Telas Aliadas
+
+A entrada é `/cursos/[slug]/ferramentas/plano-telas-aliadas`. O curso fornece a liberação por ferramenta, as aulas e a ficha comum a Criar um jogo. A primeira visita pede os dias. Com uma semana guardada, entra em Hoje e mostra o resumo da semana passada quando houver. A prévia da equipe fica sem gravação.
+
+As telas e as regras de largura ficam em `src/components/familia/course-tools/plan/`. A prova do GitHub usa a moldura da Família, fichas fictícias, duas aulas com jogos guardados e o gerador do Members. Confira as fotos de Chromium e WebKit em `familia-larguras.yml`. A frase precisa caber antes da rolagem em 360 × 640. A voz depende do aparelho. Os dois PDFs carregam o gerador ao tocar. O cancelamento por e-mail usa `/lembrete-do-plano` e só envia a assinatura ao confirmar.
+
 ### O que eu digo agora?
 
 A rota o-que-eu-digo-agora lê os textos no servidor depois de conferir o acesso. A página aconteceu-algo-estranho exige o curso com Dizer habilitado, desde o primeiro dia. Preserve a situação e o tempo apenas na memória. Não os envie em endereços, chamadas de rede, telemetria ou síntese de voz remota. Para gerar o material rode bun packages/familia/scripts/dizer.mjs na raiz e confira com --check. A prova dizer-browser.mjs cobre Chromium e WebKit, incluindo os desenhos sem rede.

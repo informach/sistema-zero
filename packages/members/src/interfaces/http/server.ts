@@ -200,6 +200,7 @@ import { supportRoutingRoutes } from './routes/support-routing.routes'
 import { type WebhooksRoutesDeps, webhooksRoutes } from './routes/webhooks.routes'
 
 export interface HttpDeps {
+  stopPlanReminder?: (token: string) => Promise<boolean>
   parentReportAcceptance?: Parameters<typeof parentReportAcceptanceRoutes>[0]
   guardianProgress?: Parameters<typeof guardianProgressRoutes>[0]
   /** Os pedidos do Mural do Explorador: a criança pede, o responsável decide (11/12/2026). */
@@ -582,6 +583,22 @@ export function createServer(deps: HttpDeps) {
   // Registra a mesma instância e ordem sem acumular o tipo Eden de todos os controladores.
   // Cada factory continua validando integralmente seus próprios handlers e contratos.
   app.use(healthRoutes(deps.readiness))
+  app.post('/members/public/plan-reminders/stop', async ({ body, set }) => {
+    set.headers['cache-control'] = 'no-store'
+    if (
+      !body ||
+      typeof body !== 'object' ||
+      !('token' in body) ||
+      typeof body.token !== 'string' ||
+      body.token.length > 450 ||
+      !deps.stopPlanReminder ||
+      !(await deps.stopPlanReminder(body.token))
+    ) {
+      set.status = 404
+      return { ok: false }
+    }
+    return { ok: true }
+  })
   app.use(
     parentReportAcceptanceRoutes(
       deps.parentReportAcceptance ?? {

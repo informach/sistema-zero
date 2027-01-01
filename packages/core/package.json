@@ -6,6 +6,8 @@
   "private": true,
   "module": "src/index.ts",
   "exports": {
+    "./course-tools/plan-commands": "./src/course-tools/plan-commands.ts",
+    "./course-tools/plan": "./src/course-tools/plan.ts",
     "./course-tools": "./src/course-tools/index.ts",
     "./kids-platform": "./src/kids-platform/index.ts",
     "./pedagogical-events": "./src/pedagogical-events/index.ts",

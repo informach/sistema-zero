@@ -34,9 +34,11 @@ import {
   activityGuardianDemos,
   adultCourseHomeIdeas,
   adultCourseNextSteps,
+  adultCoursePlans,
   adultCourseTools,
   adultJourneyGrants,
   adultJourneyReached,
+  adultPlanDays,
   adultProfiles,
   adultRemovalPeerReceipts,
   adultStudioBuilderProjectDeletions,
@@ -87,7 +89,7 @@ import {
   xpEvents,
 } from './schema'
 
-export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v11'
+export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v12'
 
 type Step = { key: string; table: PgTable; where: (accountId: string) => SQL | undefined }
 
@@ -289,6 +291,16 @@ const DELETE_STEPS: Step[] = [
     where: (a) => eq(adultCourseNextSteps.accountId, a),
   },
   // A ideia para casa do adulto (Mesa da família, lote 4, 16/12/2026): só a conta adulta.
+  {
+    key: 'adult_plan_days',
+    table: adultPlanDays,
+    where: (a) => eq(adultPlanDays.accountId, a),
+  },
+  {
+    key: 'adult_course_plans',
+    table: adultCoursePlans,
+    where: (a) => eq(adultCoursePlans.accountId, a),
+  },
   {
     key: 'adult_course_tools',
     table: adultCourseTools,

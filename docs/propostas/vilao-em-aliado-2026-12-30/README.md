@@ -1,10 +1,20 @@
 # Transformando o vilão em aliado: atividades e tecnologia, proposta (30/12/2026)
 
-A primeira ferramenta implementada é **Criar um jogo**, com 18 jogos e 85 assuntos. Ela fica desligada até a equipe escolher um curso no Admin, abrir **Ferramentas**, ligar e escolher **Libera ao concluir**. Faça a conferência em um curso de teste. A aula indicada para este curso é a 5. Essa configuração continua pendente no curso real.
+A ferramenta **Criar um jogo** oferece 18 jogos e 85 assuntos. Ela fica desligada até a equipe escolher um curso no Admin, abrir **Ferramentas**, ligar e escolher **Libera ao concluir**. Faça a conferência em um curso de teste. A aula indicada para este curso é a 5. Essa configuração continua pendente no curso real.
 
-Na Família, o cartão fechado indica a aula que libera o bônus. A conclusão mostra **Abrir agora** na comemoração. A liberação vale para a conta no curso, mesmo ao corrigir fichas ou trocar a aula no Admin. Escolha **Desde o começo do curso** para acesso imediato. Uma aula arquivada ou fora do ar também dá acesso imediato, com aviso à equipe.
+## Plano Telas Aliadas na Família
 
-O verificador distingue informações ausentes, opcionais e tardias. A participação conta nas atividades de coleta que forem marcadas como critério, inclusive se a pessoa responder “ainda não sei”. O mapa da aula 1 fornece os assuntos apenas para a primeira ficha. O convite da pergunta 2 só aparece se uma aula publicada recolher a habilidade. A aula atual ainda não a recolhe. As demais ferramentas e as telas de atividades prontas abaixo são propostas.
+A pessoa monta a semana com os interesses e as respostas da ficha de cada filho. No dia, abre **Hoje**, lê ou escuta a frase e conta como foi. A semana seguinte leva essas escolhas em conta. Em **Já fizeram**, dá pra rever ou apagar um relato e baixar os cinco usos em PDF. **A semana** tem o outro PDF e o lembrete opcional por e-mail.
+
+Para conferir a liberação, use um curso de teste na staging. No Admin, abra **Ferramentas**, escolha **Plano Telas Aliadas** e marque a aula 10 em **Libera ao concluir**. O aviso sobre as duas respostas que faltam permite salvar. A pessoa pode informar as habilidades no plano e cada dia começa como corrido até ela escolher outro tipo. O curso real depende de configuração pela equipe.
+
+O mapa da aula 1 serve para a primeira ficha. O histórico antigo das aulas continua nas aulas. A pergunta sobre os últimos sete dias e as atividades de entrada e de saída ficam para a próxima etapa.
+
+Os textos das três idades saem dos arquivos do curso. Depois de editar uma fonte, rode `bun --no-env-file scripts/cursos/gerar-plano.ts` na raiz. Acrescente `--check` para conferir as 425 ideias. O GitHub verifica os arquivos e guarda as imagens em seis larguras nos dois navegadores.
+
+Na Família, o cartão fechado indica a aula que libera o bônus. Na aula 10, a comemoração oferece **Abrir o meu plano**. Para o jogo, a conclusão mostra **Abrir agora** na comemoração. A liberação vale para a conta no curso, mesmo ao corrigir fichas ou trocar a aula no Admin. Escolha **Desde o começo do curso** para acesso imediato. Uma aula arquivada ou fora do ar também dá acesso imediato, com aviso à equipe.
+
+O verificador distingue informações ausentes, opcionais e tardias. A participação conta nas atividades de coleta que forem marcadas como critério, inclusive se a pessoa responder “ainda não sei”. O mapa da aula 1 fornece os assuntos apenas para a primeira ficha. O convite da pergunta 2 só aparece se uma aula publicada recolher a habilidade. A aula atual ainda não a recolhe. Ideia pra agora e O que isso exercita? continuam na proposta.
 
 Para revisar os desenhos e as histórias sem abrir o curso, rode na raiz `bun --no-env-file packages/familia/scripts/revisao-jogos.ts revisao.html` e abra o arquivo. O [pedido de implementação](PROMPT-CODEX-criar-um-jogo.md) inclui as quatro regras adicionais na seção 11. O [recado de liberação](RECADO-CODEX-liberar-ferramentas.md) prevalece sobre as orientações anteriores.
 
@@ -65,17 +75,9 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
 ## O que o sistema ainda não tem
 
 - Guardar as respostas do começo e do fim, com botão para apagar, e o resumo somado para a equipe.
-- O filho com nome e menino ou menina (o Kids também não guarda essa informação), mais de um filho no mapa e o mapa chegando em todas as
-  atividades. Hoje só o plano e o banco de ideias recebem.
-- Mostrar, na ferramenta, o que a tela permite em cada ideia. O texto das 425 já está pronto em `interesses.txt`, com a versão “ela” em
-  `ideias.ts`.
 - “Criar um jogo” fora do Estúdio. Dos 18 jogos, seis já rodam no motor do Jogo de Treino, dois pedem um ajuste pequeno e dez pedem cinco peças novas (quadro
   “O que já roda e o que falta”). Cada um dos 85 assuntos precisa do seu conjunto: personagem, oito objetos, cenário, destino, obstáculo e três histórias. As artes nascem no Pinta.
-- A frase da semana, o “Como foi?” e o lembrete por e-mail.
-- A liberação da ferramenta pela conclusão da aula: o campo no admin, o cartão fechado, o “Você liberou uma ferramenta” na comemoração e a trava no servidor.
-- O campo das ferramentas no curso, com a aba do admin. Hoje a prática do curso de finanças é fixa no código, pelo endereço do curso.
-- A lista única de informações, o campo “O que esta atividade recolhe” (no admin e no arquivo da aula), o verificador e a ferramenta que pergunta o que falta. Hoje as respostas ficam guardadas por
-  pessoa e por curso, só que o plano reconhece o mapa deste curso pelo endereço e por uma marca no HTML (`packages/members/src/domain/learning/family-interest-map.ts`).
+- Usar o plano também em cursos de teste com as habilidades e os três tipos de dia recolhidos nas aulas. A primeira escolha na ferramenta preenche o que estiver em branco na ficha.
 - O tipo “Atividade pronta da plataforma”, para as doze telas de atividade. O pedido está em `PROMPT-CODEX-dez-atividades.md` (01/01/2027).
 - “O que eu digo agora?” e a tela “Aconteceu algo estranho”. O pedido está em `PROMPT-CODEX-o-que-eu-digo-agora.md` (01/01/2027), com 24 prints em Downloads.
 - Para vender o curso próprio a quem não assina: o Estúdio aberto na conta do adulto que comprou e o bloco do Estúdio aceito em curso para adulto

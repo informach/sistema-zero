@@ -1,0 +1,51 @@
+name: Medida do plano na staging
+
+on:
+  push:
+    branches: ['qa/plano-telas-aliadas']
+    paths: ['scripts/qa/plano-qa.spec.ts', '.github/workflows/medida-plano-staging.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: medida-plano-staging
+  cancel-in-progress: false
+
+jobs:
+  medida:
+    name: medida-plano-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      - name: Instalar o Chromium do Playwright
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+
+      # O segredo vira um arquivo fora do repositório, com cada valor mascarado no log antes de
+      # qualquer passo usar. Nada do segredo vai para a saída nem para os artefatos.
+      - name: Contas de teste da staging (mascaradas)
+        env:
+          SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
+        run: node scripts/qa/aceite-staging-contas.mjs "$RUNNER_TEMP/contas-staging.json"
+
+      - name: Conferir curso de teste e tempo para abrir
+        env:
+          ACEITE_CONTAS: ${{ runner.temp }}/contas-staging.json
+        run: bun --no-env-file scripts/qa/plano-qa.spec.ts
+
+      - name: Apagar as contas do disco
+        if: always()
+        run: rm -f "$RUNNER_TEMP/contas-staging.json"
