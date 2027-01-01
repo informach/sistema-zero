@@ -136,17 +136,14 @@ test('toda figura pedida pelas missões tem desenho', () => {
 })
 
 test('as telas usam só as peças do design system: nenhuma classe solta, nenhuma sem visual', () => {
+  const pasta = join(PECAS, 'computador')
+  const entrada = readFileSync(join(pasta, 'computador.css'), 'utf8')
+  const folhas = [...entrada.matchAll(/@import\s+["']([^"']+\.css)["']/g)]
   const css = [
-    'computador/moldura.css',
-    'computador/suite.css',
-    'computador/programas.css',
-    'computador/pessoal.css',
-    'computador/oficina.css',
-    'computador/laboratorios.css',
-    'pecas.css',
-  ]
-    .map((a) => readFileSync(join(PECAS, a), 'utf8'))
-    .join('\n')
+    readFileSync(join(PECAS, 'pecas.css'), 'utf8'),
+    entrada,
+    ...folhas.map(([, arquivo]) => readFileSync(join(pasta, arquivo!), 'utf8')),
+  ].join('\n')
   const achados: string[] = []
   for (const item of readdirSync(TELAS, { recursive: true, withFileTypes: true })) {
     if (!item.isFile()) continue
