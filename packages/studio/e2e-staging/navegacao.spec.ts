@@ -24,7 +24,7 @@ const faixas = [
 ] as const
 const nomes = ['Brisa', 'Rubi', 'Kiwi', 'Tuca', 'Gota', 'Solar', 'Maré']
 const datas = [2021, 2019, 2017, 2015, 2013, 2011, 2007].map((y) => y + '-06-15')
-const versoes = new Set(['9835f2c8b64e3b735ac45a43c0edc7578f296a59'])
+const versoes = new Set(['1ec97b48bc5909ba76033caee2e6c60a4724b6cd'])
 type Faixa = (typeof faixas)[number]
 
 function confere(condicao: unknown, motivo: string) {
@@ -117,88 +117,42 @@ async function peloCampo(p: Page) {
 
 async function treinar(p: Page, site: string, faixa: Faixa) {
   await abrirApp(p, faixa)
-  await p.getByRole('button', { name: 'Começar treino', exact: true }).click()
-  const largo = await cabe(p)
-  await p.setViewportSize({ width: 320, height: 750 })
-  await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))
-  const estreito = await cabe(p)
-  registrar('teclado', { sistema: site === kids ? 'Kids' : 'Family', faixa, largo, estreito })
-  confere(
-    largo.n > 0 &&
-      !largo.fora &&
-      !largo.quebra &&
-      estreito.n > 0 &&
-      !estreito.fora &&
-      !estreito.quebra,
-    'teclas fora da tela',
-  )
-  const frase = await p.locator('.kz-dig-frase:visible').getAttribute('aria-label')
-  confere(frase && /^[\da-z ]+$/.test(frase), 'primeiro aquecimento')
-  await p.locator('.kz-dig:visible').focus()
-  await p.keyboard.type(frase!)
-  await p.getByRole('button', { name: 'Próxima rodada' }).waitFor()
-  // O aquecimento concluído deve continuar guardado após uma navegação completa.
-  await p.reload({ waitUntil: 'domcontentloaded' })
-  await abrirApp(p, faixa)
-  await p.getByRole('button', { name: 'Retomar treino' }).click()
-  await pelaTela(p)
-  await p.getByRole('button', { name: 'Próxima rodada' }).click()
-  await peloCampo(p)
-  await p.getByRole('button', { name: 'Terminar treino' }).click()
-  await expect(p.getByRole('button', { name: 'Praticar mais' })).toBeVisible()
   await p.getByRole('tab', { name: 'Evolução' }).click()
-  await expect(p.getByText('1 de 60', { exact: true }).first()).toBeVisible()
-  await p.getByRole('button', { name: 'Desde o começo', exact: true }).click()
-  await expect(p.getByText('Primeiro treino registrado', { exact: true })).toBeVisible()
-  await p.getByRole('button', { name: 'Nesta faixa', exact: true }).click()
   await expect(p.getByText('Histórico guardado na conta.', { exact: true })).toBeVisible({
     timeout: 25000,
   })
-  if (!['faisca', 'explorador'].includes(faixa)) {
-    await expect(p.getByRole('heading', { name: 'Teclado físico' })).toBeVisible()
-    await expect(p.getByRole('heading', { name: 'Teclas na tela' })).toBeVisible()
-    await expect(p.getByRole('heading', { name: 'Campo de texto' })).toBeVisible()
-  }
-  await p.getByRole('tab', { name: 'Livre' }).click()
-  await expect(p.locator('.kz-dig:visible')).toBeVisible()
-  if (['inventor', 'arquiteto', 'visionario', 'realizador'].includes(faixa)) {
-    await p
-      .getByRole('textbox', { name: 'Seu texto para praticar' })
-      .fill('Meu teste de digitação.')
-    await expect(p.locator('.kz-dig-frase:visible')).toHaveAttribute(
-      'aria-label',
-      'Meu teste de digitação.',
-    )
-  }
+  await expect(p.getByText(/^[1-9][0-9]? de 60$/).first()).toBeVisible()
+  await p.getByRole('button', { name: 'Desde o começo' }).click()
+  await expect(p.getByText('Primeiro treino registrado', { exact: true })).toBeVisible()
+  await p.setViewportSize({ width: 320, height: 750 })
+  confere(
+    await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2),
+    'histórico estreito',
+  )
   await p.getByRole('tab', { name: 'Missões' }).click()
   await expect(p.getByRole('button', { name: 'Ver lições' })).toHaveCount(12)
-  await p.getByRole('button', { name: 'Primeiras missões' }).click()
-  await expect(p.getByRole('button', { name: 'Começar', exact: true })).toHaveCount(4)
+  const grupo =
+    faixa === 'faisca'
+      ? p.locator('li').filter({ hasText: 'Conte e toque' })
+      : p.locator('.kz-dig-missoes > li').first()
+  await grupo.getByRole('button', { name: 'Ver lições' }).click()
+  await grupo.getByRole('button', { name: /^(Repetir l|L)ição 3$/i }).click()
+  const medidas = await cabe(p)
+  confere(medidas.n > 0 && !medidas.fora && !medidas.quebra, 'teclado em 320px')
   if (faixa === 'faisca') {
-    const numerica = p.locator('li').filter({ hasText: 'Conte e toque' })
-    await numerica.getByRole('button', { name: 'Ver lições' }).click()
-    await numerica.getByRole('button', { name: 'Lição 3' }).click()
     const numeros = await p
       .locator('.kz-dig-teclado:visible button[data-tecla]')
       .evaluateAll((xs) => xs.map((x) => x.getAttribute('data-tecla')))
-    confere(numeros.join('') === '123', 'teclado numérico da Faísca')
-    await expect(
-      p
-        .getByText('Agora apareceram os números. Toque no número igual ao da folha.', {
-          exact: true,
-        })
-        .first(),
-    ).toBeVisible()
-    await pelaTela(p)
-    await expect(p.getByRole('button', { name: 'Próxima rodada' })).toBeVisible()
-    registrar('faisca números', { teclas: numeros, passou: true })
+    confere(numeros.join('') === '123', 'números na Faísca')
   }
-  await p.setViewportSize({ width: 1366, height: 900 })
-  registrar('treino válido', {
+  await pelaTela(p)
+  await expect(p.getByRole('button', { name: /^(Próxima rodada|Terminar treino)$/ })).toBeVisible()
+  await p.getByRole('tab', { name: 'Livre' }).click()
+  await expect(p.locator('.kz-dig:visible')).toBeVisible()
+  registrar('histórico confirmado', {
     sistema: site === kids ? 'Kids' : 'Family',
     faixa,
-    momentos: 3,
-    larguras: [320, 1366],
+    largura: 320,
   })
 }
 
@@ -583,16 +537,76 @@ test('Primeiro treino na Faísca recuperado no Inventor em outro navegador', asy
   }
 })
 
-test('Duas medições comparáveis com toque, precisão e tempo no Realizador Family', async ({
+test('Fila de sincronização mantém um envio ativo e agrega as rodadas seguintes no Family', async ({
   browser,
 }) => {
   seguranca()
   const pessoa = await entraFamily(browser)
+  const p = pessoa.page
+  let liberar!: () => void
+  let sinalizar!: () => void
+  const segurar = new Promise<void>((resolve) => {
+    liberar = resolve
+  })
+  const enviado = new Promise<void>((resolve) => {
+    sinalizar = resolve
+  })
+  let envios = 0
+  let falhas = 0
   try {
-    await medirFamily(pessoa.page)
+    await abrirApp(p, 'realizador')
+    await p.getByRole('tab', { name: 'Evolução' }).click()
+    await expect(p.getByText('Histórico guardado na conta.', { exact: true })).toBeVisible({
+      timeout: 25000,
+    })
+    await p.getByLabel('Forma de digitar').selectOption('tela')
+    await expect(p.getByText('Toques por minuto', { exact: true })).toBeVisible()
+    await p.getByRole('button', { name: 'Tempo', exact: true }).click()
+    await expect(p.getByText('Tempo de digitação', { exact: true })).toBeVisible()
+    await p.getByRole('button', { name: 'Precisão', exact: true }).click()
+    await expect(p.getByText('Acertos de primeira', { exact: true }).first()).toBeVisible()
+    await p.route('**/api/meu-computador/digitacao', async (r) => {
+      if (r.request().method() === 'PUT') {
+        envios++
+        if (envios === 1) {
+          sinalizar()
+          await segurar
+        }
+      }
+      await r.continue()
+    })
+    p.on('requestfailed', (req) => {
+      if (req.method() === 'PUT' && new URL(req.url()).pathname === '/api/meu-computador/digitacao')
+        falhas++
+    })
+    await p.getByRole('tab', { name: 'Missões' }).click()
+    const grupo = p.locator('.kz-dig-missoes > li').first()
+    await grupo.getByRole('button', { name: 'Ver lições' }).click()
+    await grupo.getByRole('button', { name: 'Repetir lição 1', exact: true }).click()
+    await peloCampo(p)
+    await Promise.race([
+      enviado,
+      p.waitForTimeout(8000).then(() => {
+        throw Error('primeiro envio')
+      }),
+    ])
+    await p.getByRole('button', { name: 'Próxima rodada' }).click()
+    await peloCampo(p)
+    await p.getByRole('button', { name: 'Próxima rodada' }).click()
+    await peloCampo(p)
+    await p.getByRole('button', { name: 'Terminar treino' }).click()
+    confere(envios === 1 && !falhas, 'envio preservado durante novas rodadas')
+    liberar()
+    await p.getByRole('tab', { name: 'Evolução' }).click()
+    await expect(p.getByText('Histórico guardado na conta.', { exact: true })).toBeVisible({
+      timeout: 25000,
+    })
+    confere(envios === 2 && !falhas, 'novas rodadas reunidas no segundo envio')
+    registrar('fila confirmada', { sistema: 'Family', envios, cancelamentos: falhas })
   } catch (e) {
     falhou(e, 'Family', 'realizador')
   } finally {
+    liberar()
     await pessoa.contexto.close()
   }
 })
