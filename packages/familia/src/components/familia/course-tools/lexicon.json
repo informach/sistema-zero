@@ -859,31 +859,6 @@
     "clues": ["malinha", "verde", "guardar", "viagem", "pequena"],
     "traits": []
   },
-  "bentoFeliz": {
-    "name": "o Bento",
-    "clues": ["Bento", "urso", "feliz", "sorriso", "marrom"],
-    "traits": []
-  },
-  "bentoBravo": {
-    "name": "o Bento",
-    "clues": ["Bento", "urso", "bravo", "raiva", "marrom"],
-    "traits": []
-  },
-  "bentoCalmo": {
-    "name": "o Bento",
-    "clues": ["Bento", "urso", "calmo", "respirar", "marrom"],
-    "traits": []
-  },
-  "ninaBrava": {
-    "name": "a Nina",
-    "clues": ["Nina", "gata", "brava", "raiva", "bigode"],
-    "traits": []
-  },
-  "ninaFeliz": {
-    "name": "a Nina",
-    "clues": ["Nina", "gata", "feliz", "sorriso", "bigode"],
-    "traits": ["patas"]
-  },
   "cara0": {
     "name": "o sorriso",
     "clues": ["sorriso", "feliz", "alegre", "contente", "rosto"],
@@ -908,36 +883,6 @@
     "name": "a raiva",
     "clues": ["raiva", "bravo", "muito", "zangado", "rosto"],
     "traits": []
-  },
-  "guia0": {
-    "name": "a Bia",
-    "traits": [],
-    "clues": ["Bia", "rosto", "cabelo", "sorriso", "olhos"]
-  },
-  "guia1": {
-    "name": "o Beto",
-    "traits": [],
-    "clues": ["Beto", "rosto", "cabelo", "sorriso", "olhos"]
-  },
-  "guia2": {
-    "name": "o Léo",
-    "traits": [],
-    "clues": ["Léo", "rosto", "cabelo", "sorriso", "olhos"]
-  },
-  "guia3": {
-    "name": "a Lia",
-    "traits": [],
-    "clues": ["Lia", "rosto", "cabelo", "sorriso", "olhos"]
-  },
-  "guia4": {
-    "name": "a Luna",
-    "traits": [],
-    "clues": ["Luna", "rosto", "cabelo", "sorriso", "olhos"]
-  },
-  "guia5": {
-    "name": "o Tito",
-    "traits": [],
-    "clues": ["Tito", "rosto", "cabelo", "sorriso", "olhos"]
   },
   "goleiro": {
     "name": "o goleiro",
@@ -1048,5 +993,45 @@
     "name": "a barraca de acampar",
     "clues": ["acampamento", "camping", "lona", "acampar", "estacas"],
     "traits": []
+  },
+  "retratoBia": {
+    "name": "a Bia",
+    "traits": [],
+    "clues": ["Bia", "rosto", "sorriso", "olhos", "orelha"]
+  },
+  "retratoBeto": {
+    "name": "o Beto",
+    "traits": [],
+    "clues": ["Beto", "rosto", "sorriso", "olhos", "orelha"]
+  },
+  "retratoLeo": {
+    "name": "o Léo",
+    "traits": [],
+    "clues": ["Léo", "rosto", "sorriso", "olhos", "orelha"]
+  },
+  "retratoLia": {
+    "name": "a Lia",
+    "traits": [],
+    "clues": ["Lia", "rosto", "sorriso", "olhos", "orelha"]
+  },
+  "retratoTito": {
+    "name": "o Tito",
+    "traits": [],
+    "clues": ["Tito", "rosto", "sorriso", "olhos", "orelha"]
+  },
+  "retratoLuna": {
+    "name": "a Luna",
+    "traits": [],
+    "clues": ["Luna", "rosto", "sorriso", "olhos", "orelha"]
+  },
+  "retratoNina": {
+    "name": "a Nina",
+    "traits": [],
+    "clues": ["Nina", "rosto", "sorriso", "olhos", "orelha"]
+  },
+  "retratoBento": {
+    "name": "o Bento",
+    "traits": [],
+    "clues": ["Bento", "rosto", "sorriso", "olhos", "orelha"]
   }
 }

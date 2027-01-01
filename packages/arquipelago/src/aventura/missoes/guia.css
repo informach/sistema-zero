@@ -426,7 +426,6 @@ dialog[data-painel="explorarMissoes"] h4 {
   }
 }
 
-.oficinaNico .referenciaNico,
 .referenciaNico {
   padding: 14px 16px;
   background: #edf4ff;
@@ -477,6 +476,7 @@ dialog[data-painel="explorarMissoes"] h4 {
 }
 .oficinaNico .primary {
   width: 100%;
+  margin-block-start: 14px;
   background: var(--kz-amarelo);
   color: var(--kz-noite);
 }
@@ -489,12 +489,33 @@ dialog[data-painel="explorarMissoes"] h4 {
   #dial .buttons:has(.oficinaNicoLocal) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
   }
   #dial .buttons .oficinaNicoLocal {
     grid-column: 1 / -1;
+  }
+  #dial .buttons:has(.oficinaNicoLocal) > button {
+    min-width: 0;
+    padding-inline: 10px;
     white-space: normal;
+    text-align: center;
+    line-height: 1.2;
   }
-  .oficinaNico .linhaGuia button {
-    flex-basis: 40%;
-  }
+}
+
+/* O painel é estreito mesmo no desktop. Distribuir por espaço interno. */
+.oficinaNico .linhaGuia {
+  gap: 10px;
+}
+.oficinaNico .linhaGuia button {
+  flex: 1 1 max(110px, var(--fx-toque));
+  min-width: 0;
+  padding: 8px 10px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+.oficinaNico button svg,
+#dial .buttons:has(.oficinaNicoLocal) button svg {
+  flex-shrink: 0;
 }

@@ -17,7 +17,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { adapt, backdrop, definition, image, questions } from './definition'
 import { TrainingFrame } from './frame'
 import type { skillInvitation } from './invite'
-import { games, levelFor, themeOf, themes, titleFor, topicOf } from './material'
+import { games, levelFor, matchingThemes, themeOf, themes, titleFor, topicOf } from './material'
 export type Words = (text: string) => string
 export type Play = (game: Game, mode: 'play' | 'more' | 'edit' | 'test', id?: string) => void
 
@@ -59,12 +59,8 @@ export function Topics({
 }) {
   const [open, show] = useState(false),
     [query, search] = useState('')
-  const clean = (s: string) =>
-    s
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-  const matches = themes.filter((t) => clean(t.name + ' ' + t.group).includes(clean(query.trim())))
+  const matches = useMemo(() => matchingThemes(query), [query])
+  const other = topicOf(themes.find((t) => t.key === 'coracao')!)
   const visible = value != null && !items.includes(value) ? [value, ...items.slice(0, 2)] : items
   return (
     <>
@@ -97,7 +93,19 @@ export function Topics({
           onChange={(e) => search(e.target.value)}
         />
         <div className="gj-picker">
-          {!matches.length && <p>Nenhum assunto encontrado.</p>}
+          {!matches.length && (
+            <section>
+              <p role="status">Não achei esse. Escolhe um parecido ou usa “Outro assunto”.</p>
+              <ThemeButton
+                topic={other}
+                on={value === other}
+                select={(topic) => {
+                  select(topic)
+                  show(false)
+                }}
+              />
+            </section>
+          )}
           {[...new Set(matches.map((t) => t.group))].map((group) => (
             <section key={group}>
               <h3>{group}</h3>
@@ -301,6 +309,47 @@ export function Ready({
 }
 export function After({ game, play, words }: { game: Game; play: Play; words: Words }) {
   const [choice, set] = useState<number>()
+  if (game.custom)
+    return (
+      <section className="gj-after">
+        <h2>{words('Você jogou o jogo que o Theo fez')}</h2>
+        <div className="gj-facts">
+          <div>
+            <Tablet />
+            <p>
+              <b>A tela permitiu</b>Montar um jogo tocando nos desenhos e ver alguém jogar na mesma
+              hora.
+            </p>
+          </div>
+          <div>
+            <Brain />
+            <p>
+              <b>{words('Ele exercitou')}</b>
+              <strong>Planejamento.</strong>{' '}
+              {words(
+                'Pra montar, ele pensou no que ia ser fácil e no que ia ser difícil pra você.',
+              )}
+            </p>
+          </div>
+          <div>
+            <School />
+            <p>
+              <b>Onde isso ajuda</b>Num trabalho com várias etapas, pra saber por onde começar.
+            </p>
+          </div>
+        </div>
+        <div className="gj-actions">
+          <button type="button" className="sz-btn" onClick={() => play(game, 'test')}>
+            <PlayIcon />
+            Jogar de novo
+          </button>
+          <button type="button" className="sz-btn-outline" onClick={() => play(game, 'edit')}>
+            <Repeat />
+            {words('Passar pra ele mudar')}
+          </button>
+        </div>
+      </section>
+    )
   const item = games[game.game],
     skill = questions.find((x) => x.id === item.skill)!,
     selected = choice == null ? undefined : item.options[choice]

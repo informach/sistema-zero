@@ -8,7 +8,7 @@
   { "id": "clima", "nome": "Clima e fenômenos", "quem": "luna", "cena": "colina", "heroi": "nuvem", "chegar": "planta", "caminho": "tempestade" },
   { "id": "ambiente", "nome": "Meio ambiente", "quem": "bento", "cena": "floresta", "heroi": "garrafa", "chegar": "recicla", "caminho": "tempestade" },
   { "id": "trofeu", "nome": "Esportes", "quem": "nina", "cena": "pista", "heroi": "tenis", "chegar": "trofeu", "obstaculo": "cone" },
-  { "id": "bola", "nome": "Futebol", "quem": "bento", "cena": "campo", "heroi": "bola", "chegar": "trofeu", "caminho": "chuva" },
+  { "id": "bola", "nome": "Futebol", "quem": "beto", "cena": "campo", "heroi": "bola", "chegar": "trofeu", "caminho": "chuva" },
   { "id": "futsal", "nome": "Futsal", "quem": "leo", "cena": "quadra", "heroi": "futsal", "chegar": "trofeu", "caminho": "garrafa" },
   { "id": "quadra", "nome": "Basquete", "quem": "bia", "cena": "quadra", "heroi": "quadra", "chegar": "cesta", "obstaculo": "cone" },
   { "id": "volei", "nome": "Vôlei", "quem": "lia", "cena": "quadra", "heroi": "volei", "chegar": "trofeu", "obstaculo": "cone" },

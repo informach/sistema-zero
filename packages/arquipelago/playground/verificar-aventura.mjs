@@ -14,6 +14,7 @@ import { medir } from './medir-aventura.mjs'
 import { servidorPatio, verificarPatio } from './patio/ilha.mjs'
 import { observarTerrenos } from './texturas-terreno.mjs'
 import { cenasHud, verificarHud } from './verificar-hud.mjs'
+import { verificarPorto } from './verificar-porto.mjs'
 
 const dist = `${resolve(process.env.DIST || 'dist/cliente')}/`
 const modo = process.env.ROTA ?? 'parque'
@@ -25,6 +26,7 @@ assert.ok(
     'hud-cenas',
     'missoes',
     'correspondencia',
+    'porto',
     'parque',
     'projetos',
     'controles',
@@ -369,6 +371,10 @@ const bandas = [
         })
       }
 
+      if (modo === 'porto') {
+        await verificarPorto(p, seq, shot, f)
+        continue
+      }
       if (modo === 'correspondencia') {
         await verificarCorrespondencia(
           p,
