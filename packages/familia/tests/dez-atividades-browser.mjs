@@ -127,7 +127,11 @@ await runFamiliaComponentBrowser(
         (answers) => window.valid(answers),
         route.request().postDataJSON().answers,
       )
-      assert.equal(passed, true)
+      assert.equal(
+        passed,
+        true,
+        'A tentativa precisa ser válida para ' + route.request().postDataJSON().revision,
+      )
       await route.continue()
     }
     for (const width of [360, 768, 1440, 320, 390, 1024]) {
@@ -190,7 +194,7 @@ await runFamiliaComponentBrowser(
           await page.unroute('**/learning-attempts', gradeGame)
           await page.unroute('**/api/members/courses/*/lessons/*', readLesson)
         }
-        await page.goto(origin + '/?lesson=' + n)
+        await page.goto(origin + '/?lesson=' + n + '&width=' + width)
         await page
           .locator('.fa-lesson')
           .waitFor({ timeout: 8000 })

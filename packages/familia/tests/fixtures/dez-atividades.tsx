@@ -98,7 +98,8 @@ function Fixture() {
         {
           id: last.blockIds[0] ?? 'atividade',
           kind: 'interactive',
-          blockRevision: 'r1',
+          // Cada cenário simula um bloco distinto, inclusive na recuperação de rascunhos.
+          blockRevision: ready.id + '-' + query.get('width'),
           sortOrder: n === 0 ? 501 : 504,
           content: {
             kind: 'interactive',
