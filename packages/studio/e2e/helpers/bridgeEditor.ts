@@ -13,8 +13,14 @@ export async function replaceBridgeScript(page: Page, code: string): Promise<voi
   const editor = page.locator('.monaco-editor').first()
   await editor.waitFor({ state: 'visible', timeout: 15_000 })
   const input = editor.getByRole('textbox', { name: 'Editor content' })
-  // No meio do editor: num programa comprido, a primeira linha fica rolada para trás das abas.
-  await editor.click()
+  // No Chromium, o clique no meio do Monaco pode reposicionar o cursor
+  // depois de Ctrl+A. Foque o campo antes de selecionar o programa.
+  if (page.context().browser()?.browserType().name() === 'chromium') {
+    await input.focus()
+    await expect(input).toBeFocused()
+  } else {
+    await editor.click()
+  }
   // Monaco escolhe o SO pelo user-agent, inclusive no perfil Safari emulado.
   const modifier = await page.evaluate(() =>
     navigator.userAgent.includes('Macintosh') ? 'Meta' : 'Control',

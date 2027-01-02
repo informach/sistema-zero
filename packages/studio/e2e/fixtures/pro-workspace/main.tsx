@@ -220,7 +220,8 @@ const startupProject = createEmptyProject('startup-hostile-browser', 'Primeira e
 startupProject.mode = 'bridge'
 startupProject.bridgeCodeAhead = true
 startupProject.files['script.js'] = [
-  'console.log("startup-first-run");',
+  'window.addEventListener("load", () => window.__szStartup("loaded"));',
+  'window.__szStartup("startup-first-run");',
   'const dados = Array.from({ length: 300000 }, (_, i) => (i * 7919) % 10007);',
   'const fim = Date.now() + 30000;',
   'function gastar() { if (Date.now() < fim) { dados.slice().sort((a, b) => a - b); gastar(); } }',
