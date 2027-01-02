@@ -271,9 +271,21 @@ for (const audience of ['Kids', 'Família'])
         await p.setViewportSize({ width: 1440, height: 960 })
         await p.goto(link)
         await p.locator('.sonora-piano').waitFor()
+        await p.waitForTimeout(6000)
+        const linkBpm = (await snapshot(p))?.bpm
+        registrar('link', {
+          audience,
+          linkBpm,
+          tela115: await b('115 BPM').isVisible(),
+          tela116: await b('116 BPM').isVisible(),
+        })
+        step('reler a galeria de A')
+        await p.goto(link.split('?')[0])
         await expect
           .poll(() => snapshot(p), { timeout: 40000 })
           .toEqual({ ...primeira, bpm: primeira.bpm - 1 })
+        await p.goto(link)
+        await p.locator('.sonora-piano').waitFor()
         await b('115 BPM').waitFor()
         registrar('sincronia', { audience, sentido: 'B-A', bpm: 115 })
       } finally {
