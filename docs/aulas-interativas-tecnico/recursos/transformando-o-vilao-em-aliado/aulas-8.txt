@@ -96,7 +96,7 @@ c@m Mas tem uma coisa pra você reparar. Tem aplicativo que faz tudo no lugar da
 ?5@m Pensa no que seu filho usa hoje pra desenhar ou montar na tela. Ia sair igualzinho?|Helena espera. Os tablets somem.
 >Exemplo|A aula de um lado, o desenho do outro|kids-logo|Debinha
 e@m Olha uma plataforma que tem a aula e a ferramenta juntas.|Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da aula. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.
-i@d De um lado, a professora mostra como coloca uma forma na folha da tela.|Tela real da aula no computador, inteira. O vídeo da professora toca à esquerda. À direita, o programa de desenho, com a folha vazia.
+i@d De um lado, a professora mostra como coloca uma forma na folha da tela.|Tela real da aula no computador, inteira. O vídeo da professora toca à esquerda. À direita, o programa de desenho, com a folha vazia. O vídeo já está pronto: Explorador, “Meu jogo de explorador”, aula 1.
 i@d Do outro, a Debinha já vai colocando a dela, do tamanho que ela quer.|A mesma tela da aula. Agora a forma da Debinha aparece na folha, à direita.
 b@p Vai ser uma bola verde. Com antena!|Tela real do programa de desenho, aberto maior. A bola pintada e as antenas.
 i@d A aula ensina onde ficam as carinhas. Qual vai ser, quem escolhe é a Debinha.|Tela real com a carinha no lugar.
