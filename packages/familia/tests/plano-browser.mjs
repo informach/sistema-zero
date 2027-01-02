@@ -202,7 +202,8 @@ await runFamiliaComponentBrowser(
       assert.ok(values.get('nome'))
       return route.fulfill({ json: 'video-' + values.get('video') })
     })
-    page.on('pageerror', (error) => console.error(error.stack))
+    let pathUnderTest = 'abertura'
+    page.on('pageerror', (error) => console.error(pathUnderTest, error.message, error.stack))
     const wide = [360, 768, 1440]
     const sizes = process.env.PLAN_MATRIX ? [...wide, 320, 390, 1024] : wide
     const open = async (screen) => {
@@ -274,8 +275,12 @@ await runFamiliaComponentBrowser(
     // Uma falha em um caminho não deve apagar a prova dos demais. Todas reprovam no final.
     page.setDefaultTimeout(9000)
     async function prove(step, width, work) {
+      pathUnderTest = step + '-' + width
       try {
         await work()
+        // A última captura pode ter mudado a barra de rolagem. Deixe o navegador
+        // entregar as medições antes de desmontar a tela e iniciar a próxima.
+        await paint()
       } catch (error) {
         const photo = step + '-' + width
         const message = String(error?.stack ?? error).slice(0, 1000)
@@ -291,6 +296,7 @@ await runFamiliaComponentBrowser(
       }
     }
     const capture = async (label, width) => {
+      pathUnderTest = label + '-' + width
       await page.evaluate(async () => {
         await Promise.all([...document.images].map((img) => img.decode().catch(() => null)))
         window.scrollTo(0, 0)
