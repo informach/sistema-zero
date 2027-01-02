@@ -224,6 +224,7 @@ const common: Record<string, string[]> = {
     'RAILWAY_DOCKERFILE_PATH',
     'SENDGRID_API_KEY',
     'SENDGRID_WEBHOOK_PUBLIC_KEY',
+    'SENDGRID_STAGING_RELAY_SECRET',
   ],
   'marketing-app': [
     'ADMIN_APP_URL',
