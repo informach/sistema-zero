@@ -6,11 +6,16 @@ import { CourseNotFoundError, LessonNotFoundError } from '../../src/domain/cours
 import { DrizzleAdultCourseNextStepRepository } from '../../src/infrastructure/persistence/drizzle/adult-course-next-step.repository'
 import { DrizzleAnalyticsRepository } from '../../src/infrastructure/persistence/drizzle/analytics.repository'
 import { CourseToolsRepository } from '../../src/infrastructure/persistence/drizzle/course-tools.repository'
+import { recordInput } from '../../src/infrastructure/persistence/drizzle/crisis-inputs.repository'
 import { DrizzleLearningSavedCourseRepository } from '../../src/infrastructure/persistence/drizzle/learning-saved-course.repository'
 import {
   adultCourseHomeIdeas,
   adultCoursePlans,
   adultCourseTools,
+  adultCrisisEntries,
+  adultCrisisPhotos,
+  adultCrisisProfiles,
+  adultCrisisReminders,
   adultPlanDays,
   courses,
   entitlements,
@@ -122,6 +127,64 @@ describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujei
     )
   })
 
+  test('atividades preservam a primeira anotação, a revisão, a exclusão e o isolamento por ficha', async () => {
+    const db = database.connection.db
+    const repo = new CourseToolsRepository(db, clock)
+    const childId = (
+      await repo.access(adult, otherCourse, {
+        action: 'add',
+        data: { nome: { first: 'Theo', pronoun: 'ele' }, idade: 8 },
+      })
+    ).active
+    if (!childId) throw Error('Ficha ausente')
+    const owner = { accountId: sharedId, courseId: otherCourse, childId }
+    const save = (cmd: Parameters<typeof recordInput>[2]) =>
+      db.transaction((tx) => recordInput(tx, owner, cmd, clock()))
+    const activity = (time: string) =>
+      save({
+        kind: 'activity',
+        lessonId: randomUUID(),
+        answer: {
+          kind: 'firstEntry',
+          date: '2027-01-01',
+          time,
+          before: ['dor'],
+          action: ['grito'],
+          after: ['igual'],
+        },
+      })
+    const read = () =>
+      db.select().from(adultCrisisEntries).where(eq(adultCrisisEntries.childId, childId))
+    const first = await activity('12:00')
+    const [initial] = await read()
+    const revision = await activity('12:15')
+    const [row] = await read()
+    if (!initial || !row || !first || !revision) throw Error('Anotação ausente')
+    expect(row.id).toBe(initial.id)
+    expect(row.entry).toMatchObject({ time: '12:15', body: ['dor'], after: ['nada'] })
+    await expect(
+      save({ kind: 'entry', id: row.id, replacement: null, revision: first }),
+    ).rejects.toThrow()
+    const replacement = { ...row.entry, note: 'Depois do almoço' }
+    const edited = await save({ kind: 'entry', id: row.id, replacement, revision })
+    if (!edited) throw Error('Revisão ausente')
+    await activity('12:20')
+    expect((await read()).map((r) => r.entry)).toEqual([replacement])
+    await save({ kind: 'entry', id: row.id, replacement: null, revision: edited })
+    await activity('12:30')
+    expect(await read()).toHaveLength(0)
+    await db
+      .insert(adultCrisisPhotos)
+      .values({ ...owner, id: randomUUID(), name: 'Casa', webp: Buffer.from([1]) })
+    await db.insert(adultCrisisReminders).values({ ...owner, kind: 'evening', sendAt: clock() })
+    await repo.access(adult, otherCourse, { action: 'remove', child: childId })
+    for (const table of [adultCrisisProfiles, adultCrisisReminders, adultCrisisPhotos]) {
+      expect(
+        await db.select({ child: table.childId }).from(table).where(eq(table.childId, childId)),
+      ).toHaveLength(0)
+    }
+    await expect(activity('13:00')).rejects.toThrow()
+  })
   test('ferramentas isolam conta, curso e ficha, inclusive na exclusão', async () => {
     const repo = new CourseToolsRepository(database.connection.db, clock)
     const add = {
@@ -247,11 +310,33 @@ describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujei
     const fifth = response()
     await database.connection.db.insert(adultCourseTools).values(fifth)
     expect(await analytics.reflectionCounts(adultCourse)).toEqual({ 'start.belief': [0, 5, 0, 0] })
+    const purgedChild = randomUUID()
+    const purgedOwner = { accountId: fifth.accountId, courseId: adultCourse, childId: purgedChild }
+    await db.insert(adultCrisisProfiles).values({
+      ...purgedOwner,
+      settings: {},
+      revision: randomUUID(),
+      updatedAt: clock(),
+      shareDigest: randomUUID(),
+    })
+    await db.insert(adultCrisisReminders).values({ ...purgedOwner, kind: 'trial', sendAt: clock() })
     await new DrizzleUserDataPurgeRepository(db).purgeForUser({
       userIds: [fifth.accountId],
       accountId: fifth.accountId,
       cleanup: { id: randomUUID(), prefixes: [], createdAt: clock(), notBefore: clock() },
     })
+    expect(
+      await db
+        .select()
+        .from(adultCrisisProfiles)
+        .where(eq(adultCrisisProfiles.childId, purgedChild)),
+    ).toHaveLength(0)
+    expect(
+      await db
+        .select()
+        .from(adultCrisisReminders)
+        .where(eq(adultCrisisReminders.childId, purgedChild)),
+    ).toHaveLength(0)
     expect(
       await db
         .select()

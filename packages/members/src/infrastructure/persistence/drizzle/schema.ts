@@ -1,5 +1,6 @@
 import type { LibraryLearnerPresentation } from '@sistemazero/core/activity-library'
 import type { ToolConfig, ToolState } from '@sistemazero/core/course-tools'
+import type { Entry, Inputs, Trial } from '@sistemazero/core/course-tools/crises'
 import type { PlanDay, PlanSettings } from '@sistemazero/core/course-tools/plan-commands'
 import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { activityAttemptObjects } from './activity-attempt-objects.schema'
@@ -1958,6 +1959,81 @@ export const adultCourseTools = members.table(
 )
 
 // O histórico fica fora da ficha compartilhada. A exclusão da ficha remove todas as datas.
+const crisisOwner = () => ({
+  accountId: uuid('account_id').notNull(),
+  courseId: uuid('course_id').notNull(),
+  childId: uuid('child_id').notNull(),
+})
+export const adultCrisisProfiles = members.table(
+  'adult_crisis_profiles',
+  {
+    ...crisisOwner(),
+    revision: uuid('revision').notNull(),
+    person: text('person'),
+    settings: jsonb('settings').$type<Omit<Inputs, 'entries'>>().notNull(),
+    trial: jsonb('trial').$type<Trial>(),
+    routine: jsonb('routine').$type<Record<string, unknown>>(),
+    agreement: jsonb('agreement').$type<Record<string, unknown>>(),
+    shareDigest: text('share_digest').unique(),
+    sharedAt: timestamp('shared_at', { withTimezone: true }),
+    disabledAt: timestamp('disabled_at', { withTimezone: true }),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.accountId, t.courseId, t.childId] }),
+    foreignKey({
+      columns: [t.accountId, t.courseId],
+      foreignColumns: [adultCourseTools.accountId, adultCourseTools.courseId],
+    }).onDelete('cascade'),
+  ],
+)
+const crisisForeign = (t: {
+  accountId: AnyPgColumn
+  courseId: AnyPgColumn
+  childId: AnyPgColumn
+}) =>
+  foreignKey({
+    columns: [t.accountId, t.courseId, t.childId],
+    foreignColumns: [
+      adultCrisisProfiles.accountId,
+      adultCrisisProfiles.courseId,
+      adultCrisisProfiles.childId,
+    ],
+  }).onDelete('cascade')
+export const adultCrisisEntries = members.table(
+  'adult_crisis_entries',
+  {
+    ...crisisOwner(),
+    id: uuid('id').notNull(),
+    entry: jsonb('entry').$type<Entry>().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.accountId, t.courseId, t.childId, t.id] }), crisisForeign(t)],
+)
+const privateWebp = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => 'bytea' })
+export const adultCrisisPhotos = members.table(
+  'adult_crisis_photos',
+  {
+    ...crisisOwner(),
+    id: uuid('id').notNull(),
+    name: text('name').notNull(),
+    webp: privateWebp('webp').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.accountId, t.courseId, t.childId, t.id] }), crisisForeign(t)],
+)
+export const adultCrisisReminders = members.table(
+  'adult_crisis_reminders',
+  {
+    ...crisisOwner(),
+    kind: text('kind').$type<'trial' | 'appointment' | 'evening'>().notNull(),
+    sendAt: timestamp('send_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.accountId, t.courseId, t.childId, t.kind] }),
+    crisisForeign(t),
+    index('adult_crisis_due').on(t.sendAt),
+  ],
+)
+
 export const adultCoursePlans = members.table(
   'adult_course_plans',
   {

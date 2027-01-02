@@ -18,6 +18,7 @@ import { executePlan, lockTools, planScope } from './plan.repository'
 import {
   adultCoursePlans,
   activeLessonBlocks as blocks,
+  adultCrisisProfiles as crises,
   lessons,
   modules,
   adultCourseTools as tools,
@@ -131,8 +132,18 @@ export class CourseToolsRepository implements ToolStore {
       const tool = requiredTool(cmd)
       if (tool && !staff)
         requireToolGrant(tool, await resolveGrants(tx, accountId, courseId, at, tool.id))
-      if (cmd.action === 'remove')
+      if (cmd.action === 'remove') {
+        await tx
+          .delete(crises)
+          .where(
+            and(
+              eq(crises.accountId, accountId),
+              eq(crises.courseId, courseId),
+              eq(crises.childId, cmd.child),
+            ),
+          )
         await tx.delete(adultCoursePlans).where(planScope(accountId, courseId, cmd.child))
+      }
       const previous = await read(tx)
       const active = previous.active
       const state = changeState(previous, cmd, at.toISOString())

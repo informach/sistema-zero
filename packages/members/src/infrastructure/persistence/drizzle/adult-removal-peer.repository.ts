@@ -36,6 +36,10 @@ import {
   adultCourseNextSteps,
   adultCoursePlans,
   adultCourseTools,
+  adultCrisisEntries,
+  adultCrisisPhotos,
+  adultCrisisProfiles,
+  adultCrisisReminders,
   adultJourneyGrants,
   adultJourneyReached,
   adultPlanDays,
@@ -291,6 +295,26 @@ const DELETE_STEPS: Step[] = [
     where: (a) => eq(adultCourseNextSteps.accountId, a),
   },
   // A ideia para casa do adulto (Mesa da família, lote 4, 16/12/2026): só a conta adulta.
+  {
+    key: 'adult_crisis_entries',
+    table: adultCrisisEntries,
+    where: (a) => eq(adultCrisisEntries.accountId, a),
+  },
+  {
+    key: 'adult_crisis_photos',
+    table: adultCrisisPhotos,
+    where: (a) => eq(adultCrisisPhotos.accountId, a),
+  },
+  {
+    key: 'adult_crisis_reminders',
+    table: adultCrisisReminders,
+    where: (a) => eq(adultCrisisReminders.accountId, a),
+  },
+  {
+    key: 'adult_crisis_profiles',
+    table: adultCrisisProfiles,
+    where: (a) => eq(adultCrisisProfiles.accountId, a),
+  },
   {
     key: 'adult_plan_days',
     table: adultPlanDays,

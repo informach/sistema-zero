@@ -264,6 +264,10 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   adult_course_next_steps: notChild('conta adulta'),
   // A ideia para casa do adulto no curso (Mesa da família, lote 4, 16/12/2026).
   adult_plan_days: notChild('histórico privado da conta adulta'),
+  adult_crisis_entries: notChild('ficha privada da conta adulta'),
+  adult_crisis_photos: notChild('ficha privada da conta adulta'),
+  adult_crisis_reminders: notChild('ficha privada da conta adulta'),
+  adult_crisis_profiles: notChild('ficha privada da conta adulta'),
   adult_course_plans: notChild('plano privado da conta adulta'),
   adult_course_tools: notChild(
     'fichas, combinados e respostas privadas do responsável, removidos com a conta adulta',
