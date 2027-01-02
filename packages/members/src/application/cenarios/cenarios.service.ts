@@ -1,4 +1,11 @@
 import { randomUUID } from 'node:crypto'
+import baseAventura from '@sistemazero/molda-cenarios-core/base-aventura'
+import {
+  assinar,
+  type Composicao,
+  composicao,
+  type Publicar,
+} from '@sistemazero/molda-cenarios-core/composicao'
 import {
   arquivosDosComandos,
   CenarioInvalido,
@@ -18,9 +25,11 @@ import {
   LoteDeCenarioSchema,
   TAMANHOS_RECURSO_TERRENO,
 } from '@sistemazero/molda-cenarios-core/v2'
+import { compativel } from '@sistemazero/molda-cenarios-core/validar-aventura'
 import {
   type AberturaDosCenarios,
   type Ator,
+  administraCenarios,
   type Biblioteca,
   type Cenario,
   type ConferenciaDeBlob,
@@ -62,6 +71,7 @@ import { ConjuntosService } from './conjuntos.service'
 import { ExportacaoDeCenariosService } from './exportacao.service'
 
 export interface EspacoView {
+  nome?: string
   id: string
   tipo: Espaco['tipo']
   usadoBytes: number
@@ -122,6 +132,7 @@ const texto = (valor: string, oque: string, max = 120): string => {
   return limpo
 }
 const espacoView = (e: Espaco): EspacoView => ({
+  ...(e.tipo === 'oficial' ? { nome: 'Arquipélago' } : {}),
   id: e.id,
   tipo: e.tipo,
   usadoBytes: e.usadoBytes,
@@ -151,7 +162,7 @@ const resumoView = (c: ResumoDeCenario): ResumoDeCenarioView => ({
 /** `restrita` é o acervo licenciado da equipe: numa conta, a própria pessoa ficaria sem poder
  * exportar os modelos dela. Para "só eu uso" existe `propria`. */
 function exigirLicencaDoEspaco(espaco: Espaco, licenca: Licenca) {
-  if (licenca === 'restrita' && espaco.tipo !== 'equipe')
+  if (licenca === 'restrita' && espaco.tipo === 'conta')
     throw new ValidationError('A licença restrita é só do acervo da equipe. Use "uso próprio".')
 }
 
@@ -243,6 +254,84 @@ export class CenariosService {
   // ---- espaços ------------------------------------------------------------
 
   /** Os espaços de quem pede: o da conta e, para a equipe, o da equipe. Cria na primeira vez. */
+  private repositorioDaAventura() {
+    if (!this.abertura.staging || !this.repo.aventura)
+      throw new CenarioNaoEncontradoError('A publicação')
+    return this.repo.aventura
+  }
+
+  async aventuraDoJogo() {
+    if (!this.abertura.staging || !this.repo.aventura) return null
+    const [ativa] = await this.repo.aventura.recentes(1)
+    return ativa ?? null
+  }
+
+  async painelDaAventura(ator: Ator, espacoId: string) {
+    await this.exigirAberto(ator)
+    if (!administraCenarios(ator) || (await this.espacoDe(ator, espacoId)).tipo !== 'oficial')
+      throw new CenarioNaoEncontradoError('O espaço')
+    const revisoes = await this.repositorioDaAventura().recentes(20)
+    const conteudo = composicao(baseAventura.digest, {})
+    const original = { revisao: 0, conteudo, digest: await assinar(conteudo) }
+    const [ativa, ...anteriores] = [...revisoes, original]
+    return {
+      ativa: ativa!,
+      anteriores: anteriores.filter((a) => a.conteudo.base === baseAventura.digest),
+    }
+  }
+
+  async publicarAventura(ator: Ator, espacoId: string, pedido: Publicar) {
+    const painel = await this.painelDaAventura(ator, espacoId)
+    let conteudo: Composicao
+    if ('restaurar' in pedido) {
+      const versao = painel.anteriores.find((a) => a.revisao === pedido.restaurar)
+      if (!versao) throw new CenarioInvalidoError(['Versão de retorno indisponível'])
+      conteudo = versao.conteudo
+    } else {
+      const { cenario, espaco } = await this.cenarioDe(ator, pedido.cenario)
+      if (espaco.id !== espacoId || cenario.nome !== baseAventura.digest)
+        throw new CenarioNaoEncontradoError('O rascunho')
+      if (cenario.revisao !== pedido.revisao) throw new CenarioDesatualizadoError(cenario.revisao)
+      const mudancas: Record<string, { x: number; z: number }> = {}
+      for (const m of cenario.documento.marcadores) {
+        const p = baseAventura.pecas.find((p) => p.id === m.propriedades?.['arquipelago.peca'])
+        if (
+          !p ||
+          m.propriedades?.['arquipelago.base'] !== baseAventura.digest ||
+          mudancas[p.id] ||
+          m.posicao.y !== p.y
+        )
+          throw new CenarioInvalidoError(['Vínculo protegido ou inválido'])
+        mudancas[p.id] = { x: m.posicao.x - p.x, z: m.posicao.z - p.z }
+      }
+      try {
+        conteudo = composicao(baseAventura.digest, mudancas)
+      } catch {
+        throw new CenarioInvalidoError(['Deslocamento inválido'])
+      }
+    }
+    if (!compativel(conteudo) || (await assinar(conteudo)) !== pedido.digest)
+      throw new CenarioInvalidoError([
+        'A composição diverge da prévia ou invade um espaço protegido',
+      ])
+    return this.repositorioDaAventura().gravar(ator.usuarioId, pedido, {
+      revisao: pedido.esperada + 1,
+      conteudo,
+      digest: pedido.digest,
+    })
+  }
+
+  async referenciaDasIlhas(ator: Ator, espacoId: string) {
+    await this.exigirAberto(ator)
+    if (!administraCenarios(ator) || (await this.espacoDe(ator, espacoId)).tipo !== 'oficial')
+      throw new CenarioNaoEncontradoError('O espaço')
+    return {
+      ...(await import('./ilhas.generated.json')).default,
+      ensaio: (await import('./ensaio.generated.json')).default,
+      staging: this.abertura.staging === true,
+    }
+  }
+
   async espacos(ator: Ator): Promise<EspacoView[]> {
     await this.exigirAberto(ator)
     const agora = this.clock()
@@ -253,6 +342,10 @@ export class CenariosService {
     ]
     if (equipeNaPropriaConta(ator))
       lista.push(await this.repo.espacoDaEquipe(LIMITES_DOS_CENARIOS.bytesDaEquipe, agora))
+    if (administraCenarios(ator))
+      lista.push(
+        await this.repo.espacoDaEquipe(LIMITES_DOS_CENARIOS.bytesDaEquipe, agora, 'oficial'),
+      )
     return lista.map(espacoView)
   }
 
@@ -1048,14 +1141,13 @@ export class CenariosService {
       )
       if (trancadas.length) throw new CenarioFerramentaTrancadaError(trancadas)
     }
-    // O Arquipélago é da equipe: fora do espaço dela, nenhum lote cria ou muda um campo dele
+    // O Arquipélago usa o espaço oficial: fora dele, nenhum lote cria ou muda um campo dele
     // (tirar um campo que já estava lá continua valendo).
     if (
-      autoria &&
-      espaco.tipo !== 'equipe' &&
+      espaco.tipo !== 'oficial' &&
       camposDoArquipelagoMudados(cenario.documento, depois.documento).length
     )
-      throw new CenarioInvalidoError(['Os campos que começam com "arquipelago." são só da equipe'])
+      throw new CenarioInvalidoError(['Campo reservado. Escolha outro nome.'])
     const gravado = await this.repo.gravarLote(
       {
         cenarioId: id,

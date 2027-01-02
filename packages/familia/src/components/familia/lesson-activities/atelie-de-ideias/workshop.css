@@ -1,0 +1,20 @@
+.fa-requests,
+.fa-requests article > div {
+  display: grid;
+  gap: 12px;
+}
+.fa-requests article > div {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.fa-requests article:has([aria-pressed="true"]) {
+  outline: 2px solid var(--blue);
+}
+@container fa (min-width: 760px) {
+  .fa-requests {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .fa-requests article {
+    grid-template-rows: 1fr auto auto;
+  }
+}

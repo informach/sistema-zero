@@ -142,10 +142,10 @@ export function LessonCelebration({
             {lastGift && (
               <Link
                 className="sz-btn mt-4 min-h-12 w-full"
-                aria-label={'Abrir agora · ' + t.title}
+                aria-label={t.art === 'plano' ? 'Abrir o meu plano' : 'Abrir agora · ' + t.title}
                 href={courseHref + '/ferramentas/' + t.slug}
               >
-                Abrir agora <ArrowRight size={18} />
+                {t.art === 'plano' ? 'Abrir o meu plano' : 'Abrir agora'} <ArrowRight size={18} />
               </Link>
             )}
           </div>

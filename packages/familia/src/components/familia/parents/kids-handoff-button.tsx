@@ -43,6 +43,7 @@ export function KidsHandoffButton({
   next,
   className,
   disabled = false,
+  actionLabel,
   shortLabel,
   band = null,
   photoUrl = null,
@@ -56,6 +57,7 @@ export function KidsHandoffButton({
   className?: string
   disabled?: boolean
   /** Rótulo curto para telas estreitas. */
+  actionLabel?: string
   shortLabel?: string
   /** A faixa da criança: a bolinha do diálogo na cor dela (Mesa da família, lote 3). */
   band?: AgeBand | null
@@ -71,7 +73,8 @@ export function KidsHandoffButton({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const tone = useChildTone(band)
-  const label = childName ? `Abrir o Kids de ${childName}` : 'Ir para a área da criança'
+  const label =
+    actionLabel ?? (childName ? `Abrir o Kids de ${childName}` : 'Ir para a área da criança')
   const buttonClass = cn(
     className ?? 'sz-btn-outline min-h-11 gap-2 px-5 text-sm',
     'min-w-0 max-w-full whitespace-normal py-2 [overflow-wrap:anywhere]',

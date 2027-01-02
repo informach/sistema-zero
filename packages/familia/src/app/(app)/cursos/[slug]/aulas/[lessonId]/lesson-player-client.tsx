@@ -1,7 +1,6 @@
 'use client'
 import { tools } from '@sistemazero/core/course-tools'
-
-import { lessonCompletionRequirements } from '@sistemazero/core/learning'
+import { isPublicInteractiveBlock, lessonCompletionRequirements } from '@sistemazero/core/learning'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
 import {
   type LessonPlayerContextValue,
@@ -171,10 +170,19 @@ function ResumedLessonPlayer({
     gamification: GamificationDelta | null
   } | null>(null)
   const [completing, setCompleting] = useState(false)
-  // A lista de aulas: aberta no computador e fechada no celular até medir a janela (`null`).
+  // O CSS escolhe entre coluna e gaveta. Só um toque pode abrir a gaveta.
   const [outlineOpen, setOutlineOpen] = useState<boolean | null>(null)
+  const [desktopList, setDesktopList] = useState<boolean | null>(null)
   useEffect(() => {
-    setOutlineOpen(window.matchMedia?.('(min-width: 1024px)').matches ?? false)
+    const layout = window.matchMedia?.('(min-width: 1024px)')
+    if (!layout) return
+    const reset = () => {
+      setDesktopList(layout.matches)
+      setOutlineOpen(null)
+    }
+    reset()
+    layout.addEventListener('change', reset)
+    return () => layout.removeEventListener('change', reset)
   }, [])
   const [sectionPosition, setSectionPosition] = useState<{ index: number; total: number } | null>(
     () => {
@@ -335,6 +343,15 @@ function ResumedLessonPlayer({
                   : null
 
   const parte = sectionPosition?.index ?? 0
+  const currentPart = lesson.sections?.[parte]
+  const hasTakeaway = lesson.blocks.some(
+    ({ id, kind, content }) =>
+      (!currentPart || currentPart.blockIds.includes(id)) &&
+      kind === 'interactive' &&
+      isPublicInteractiveBlock(content) &&
+      content.activity.type === 'platform' &&
+      takeaways.has(content.activity.readyId),
+  )
   const gomos = gomosDaAula(
     lesson.sectionProgress?.sections ??
       (lesson.sections ?? []).map((section) => ({ id: section.id })),
@@ -360,10 +377,10 @@ function ResumedLessonPlayer({
           numero={numeros.get(lesson.id) ?? null}
           total={course.progress.totalLessons}
           textosParaOuvir={textosDaParte(lesson, parte)}
-          listaAberta={outlineOpen}
+          listaAberta={outlineOpen ?? desktopList}
           onLista={() =>
-            setOutlineOpen((open) =>
-              open === null ? !window.matchMedia?.('(min-width: 1024px)').matches : !open,
+            setOutlineOpen(
+              document.getElementById('kids-lesson-outline')?.getClientRects().length === 0,
             )
           }
         />
@@ -437,7 +454,12 @@ function ResumedLessonPlayer({
           </section>
         )}
         {notas.state === 'ok' ? (
-          <div className="sz-community-chrome mx-auto grid w-full max-w-[860px] gap-4 md:grid-cols-2">
+          <div
+            className={
+              'sz-community-chrome mx-auto grid w-full max-w-[860px] gap-4' +
+              (hasTakeaway ? '' : ' md:grid-cols-2')
+            }
+          >
             <AnotacaoDaAula
               kind="onde-parei"
               courseSlug={course.slug}
@@ -446,13 +468,15 @@ function ResumedLessonPlayer({
               inicial={notas.value.ondeParei}
               onSaved={() => router.push(courseHref)}
             />
-            <AnotacaoDaAula
-              kind="ideia"
-              courseSlug={course.slug}
-              lessonId={lesson.id}
-              viewerId={viewerId}
-              inicial={notas.value.ideia}
-            />
+            {!hasTakeaway && (
+              <AnotacaoDaAula
+                kind="ideia"
+                courseSlug={course.slug}
+                lessonId={lesson.id}
+                viewerId={viewerId}
+                inicial={notas.value.ideia}
+              />
+            )}
           </div>
         ) : (
           <section
@@ -494,3 +518,15 @@ function ResumedLessonPlayer({
     </LessonPlayerProvider>
   )
 }
+
+const takeaways = new Set([
+  'mapa-de-interesses',
+  'o-que-entrou-em-acao',
+  'tres-jeitos-de-ajudar',
+  'assiste-comigo',
+  'uma-rodada-do-seu-lado',
+  'quem-ta-do-outro-lado',
+  'da-pra-concluir-isso',
+  'atelie-de-ideias',
+  'esconderijo-do-filhote',
+])

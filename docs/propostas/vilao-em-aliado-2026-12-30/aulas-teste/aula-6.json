@@ -1,0 +1,41 @@
+{
+  "version": 5,
+  "courseSlug": "teste-atividades-familia",
+  "lessonSlug": "aula-6",
+  "title": "Quem tá do outro lado?",
+  "blocks": [
+    {
+      "key": "quem-ta-do-outro-lado",
+      "content": {
+        "kind": "interactive",
+        "title": "Quem tá do outro lado?",
+        "instructions": "Três conversas que acontecem pela tela. Em cada uma, escolha o que você diz.",
+        "required": false,
+        "collects": [],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "quem-ta-do-outro-lado"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "quem-ta-do-outro-lado",
+      "title": "Quem tá do outro lado?",
+      "objective": "Treinar o que dizer pro seu filho pensar em quem vai receber.",
+      "intent": "application",
+      "blockKeys": [
+        "quem-ta-do-outro-lado"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

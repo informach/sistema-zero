@@ -12,7 +12,10 @@ import {
 } from './guardian-authority-state'
 import { guardianSessionState, verifyGuardianSessionRow } from './parent-session-state'
 import {
+  familyAccounts,
   guardianAuthorities,
+  institutionLearnerProfiles,
+  profileCreationIntents,
   profileGuardians,
   profiles,
   refreshTokenFamilies,
@@ -33,6 +36,15 @@ export class DrizzleGuardianAuthorizationRepository implements GuardianAuthoriza
       .select({
         session: carrier.columns,
         userVersion: users.version,
+        // Mesmo titular da família que o Kids lê. A origem institucional exige alocação própria.
+        activityOwner:
+          request.activityFamily && request.permission === 'read_progress'
+            ? sql<string | null>`(select f.legacy_owner_user_id from ${familyAccounts} f
+             where f.id=${profiles.familyId} and f.state in ('active','recovery_pending')
+             and ${profiles.accountUserId} is not null
+             and not exists(select 1 from ${institutionLearnerProfiles} i where i.provisional_profile_id=${profiles.id})
+             and not exists(select 1 from ${profileCreationIntents} c where c.profile_id=${profiles.id} and c.user_id is distinct from ${profiles.accountUserId}))`
+            : sql<null>`null`,
         hasGuardianHistory: profileHasGuardianHistory(),
         profile: { custodyKind: profiles.custodyKind, accountUserId: profiles.accountUserId },
         guardian: {
@@ -102,7 +114,12 @@ export class DrizzleGuardianAuthorizationRepository implements GuardianAuthoriza
       }
     }
     return GuardianAuthorizationDecisionSchema.parse({
-      ...request,
+      actor: request.actor,
+      profileId: request.profileId,
+      permission: request.permission,
+      ...(version !== null && row?.activityOwner
+        ? { activityFamilyAccountId: row.activityOwner }
+        : {}),
       allowed: version !== null,
       authorizationVersion: version,
       validUntil: new Date(until).toISOString(),

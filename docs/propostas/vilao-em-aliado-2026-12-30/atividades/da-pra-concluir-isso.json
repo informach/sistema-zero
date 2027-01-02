@@ -1,0 +1,41 @@
+{
+  "version": 5,
+  "courseSlug": "teste-atividades-familia",
+  "lessonSlug": "aula-7",
+  "title": "Dá pra concluir isso?",
+  "blocks": [
+    {
+      "key": "da-pra-concluir-isso",
+      "content": {
+        "kind": "interactive",
+        "title": "Dá pra concluir isso?",
+        "instructions": "O Dedé fez uma pergunta e apareceram três respostas. Em qual dá pra confiar?",
+        "required": false,
+        "collects": [],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "da-pra-concluir-isso"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte",
+      "title": "Dá pra concluir isso?",
+      "objective": "Usar uma pesquisa pra ajudar seu filho a descobrir em qual resposta dá pra confiar.",
+      "intent": "application",
+      "blockKeys": [
+        "da-pra-concluir-isso"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

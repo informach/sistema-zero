@@ -36,6 +36,12 @@ const CONFERENCIA = t.Object({
   ]),
 })
 
+const numero = t.Integer({ minimum: 0, maximum: 2147483646 })
+const troca = { operacao: UUID, digest: DIGEST, esperada: numero }
+const Publicar = t.Union([
+  t.Object({ ...troca, cenario: UUID, revisao: numero }, { additionalProperties: false }),
+  t.Object({ ...troca, restaurar: numero }, { additionalProperties: false }),
+])
 const Id = t.Object({ id: UUID })
 const EspacoId = t.Object({ espacoId: UUID })
 const NomeBody = t.Object({ nome: NOME })
@@ -97,6 +103,7 @@ const AtorBody = t.Object({
   usuarioId: UUID,
   contaId: UUID,
   equipe: t.Boolean(),
+  administrador: t.Optional(t.Boolean()),
   suporte: t.Boolean(),
   perfil: t.Optional(t.Boolean()),
 })
@@ -119,6 +126,21 @@ export function cenariosRoutes(deps: CenariosRoutesDeps) {
       app
         // Para o menu saber se mostra a ferramenta. Nunca recusa.
         .get('/acesso', async ({ headers }) => s.acesso(atorDe(headers)))
+        .get(
+          '/espacos/:espacoId/referencia',
+          ({ headers, params }) => s.referenciaDasIlhas(atorDe(headers), params.espacoId),
+          { params: EspacoId },
+        )
+        .get(
+          '/espacos/:espacoId/aventura',
+          ({ headers, params }) => s.painelDaAventura(atorDe(headers), params.espacoId),
+          { params: EspacoId },
+        )
+        .post(
+          '/espacos/:espacoId/aventura',
+          ({ headers, params, body }) => s.publicarAventura(atorDe(headers), params.espacoId, body),
+          { params: EspacoId, body: Publicar },
+        )
         .get('/espacos', ({ headers }) => s.espacos(atorDe(headers)))
         .get('/mundos/:id', ({ headers, params }) => s.abrirMundo(atorDe(headers), params.id), {
           params: Id,
@@ -531,6 +553,10 @@ export function cenariosRoutes(deps: CenariosRoutesDeps) {
     )
     .group('/members/internal/cenarios', (app) =>
       app
+        .post('/aventura', ({ headers }) => {
+          assertMemberShellConsumer(headers['x-consumer-id'])
+          return s.aventuraDoJogo()
+        })
         .post(
           '/conjuntos/miniatura',
           ({ headers, body }) => {

@@ -37,9 +37,10 @@ const mudarNome = (page) => page.getByTitle('Mudar o nome').click()
 const aba = (name) => (page) => page.getByRole('tab', { name, exact: true }).click()
 /** Na tela estreita, o que não cabe na barra fica em "Mais opções". */
 const daBarra = (name) => async (page) => {
-  // Nas três larguras do roteiro, a ação fica na barra em 1440 e no painel em
-  // 834 e 390. Não decidir pelo primeiro quadro, antes de o ResizeObserver medir.
-  if (page.viewportSize().width < 896) await botao(page, 'Mais opções').click()
+  // A barra também pode recolher ações em 1024 px, conforme a largura do título.
+  const mais = botao(page, 'Mais opções')
+  await botao(page, name).or(mais).first().waitFor()
+  if (!(await botao(page, name).isVisible())) await mais.click()
   await botao(page, name).click()
 }
 
@@ -458,6 +459,42 @@ async function duplicarDoZero({ novaPagina, origin }) {
   await page.close()
 }
 
+async function conferirMidi({ novaPagina, origin }) {
+  const page = await novaPagina()
+  page.setDefaultTimeout(10000)
+  for (const [faixa, cena] of [
+    ['visionario', 'mesa'],
+    ['realizador', 'aula'],
+    ['realizador', 'mesa'],
+  ]) {
+    await page.goto(`${origin}/?faixa=${faixa}&cena=${cena}`)
+    await page.locator('.sonora-piano').waitFor()
+    if (faixa !== 'realizador' || cena === 'aula') {
+      const mais = botao(page, 'Mais opções')
+      if (await mais.isVisible()) await mais.click()
+      assert.equal(await botao(page, 'MIDI').count(), 0)
+    }
+  }
+  await daBarra('MIDI')(page)
+  await page.getByRole('button', { name: /Experimentar com um exemplo/ }).click()
+  await page.getByLabel('Destino de Ritmo').selectOption('-1')
+  await page.getByText(/20 notas ·/).waitFor()
+  await botao(page, 'Ouvir prévia').click()
+  await botao(page, 'Importar música').click()
+  await page.locator('.son-midi').waitFor({ state: 'detached' })
+  await daBarra('Baixar')(page)
+  await botao(page, 'Baixar música em MIDI').click()
+  const download = page.waitForEvent('download')
+  await botao(page, 'Baixar MIDI').click()
+  const file = await download
+  assert.match(file.suggestedFilename(), /\.mid$/)
+  await aba('Importar')(page)
+  await page.locator('.son-midi input[type=file]').setInputFiles(await file.path())
+  await page.getByText(/20 notas ·/).waitFor()
+  await botao(page, 'Cancelar').click()
+  await page.close()
+}
+
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/sonora-browser.tsx',
@@ -468,6 +505,7 @@ await runKidsComponentBrowser(
   },
   async (navegador) => {
     if (!so && !soFaixa) {
+      await conferirMidi(navegador)
       await conferirEfeitos(navegador)
       await guardarNaoPerde(navegador)
       await editarPistas(navegador)

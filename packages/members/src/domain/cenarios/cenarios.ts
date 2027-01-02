@@ -25,7 +25,7 @@ import {
 export const LICENCAS = ['livre', 'propria', 'restrita'] as const
 export type Licenca = (typeof LICENCAS)[number]
 
-export const TIPOS_DE_ESPACO = ['conta', 'equipe'] as const
+export const TIPOS_DE_ESPACO = ['conta', 'equipe', 'oficial'] as const
 export type TipoDeEspaco = (typeof TIPOS_DE_ESPACO)[number]
 
 /** O que guarda cada arquivo: o `.glb` do modelo, o retrato dele ou a capa de um cenário. */
@@ -256,6 +256,8 @@ export interface Ator {
   contaId: string
   /** Equipe do Sistema Zero (superadmin, admin ou staff). */
   equipe: boolean
+  /** Administração ativa confirmada na fronteira HTTP. */
+  administrador?: boolean
   /** Sessão de suporte: alguém da equipe olhando a conta de outra pessoa. */
   suporte: boolean
   /** Sessão de um perfil (a criança no Kids). Ausente em pedido antigo: vale a comparação
@@ -267,6 +269,7 @@ export const MODOS_DOS_CENARIOS = ['desligado', 'equipe', 'lista', 'aberto'] as 
 export type ModoDosCenarios = (typeof MODOS_DOS_CENARIOS)[number]
 
 export interface AberturaDosCenarios {
+  staging?: boolean
   modo: ModoDosCenarios
   /** Contas liberadas no modo `lista`. */
   lista: ReadonlySet<string>
@@ -320,7 +323,13 @@ export function podeNoMundo(mundo: Mundo, espaco: Espaco, ator: Ator): boolean {
 }
 
 /** Este ator pode mexer neste espaço? */
+export function administraCenarios(ator: Ator): boolean {
+  return (
+    ator.administrador === true && equipeNaPropriaConta(ator) && ator.usuarioId === ator.contaId
+  )
+}
 export function podeNoEspaco(espaco: Espaco, ator: Ator): boolean {
+  if (espaco.tipo === 'oficial') return administraCenarios(ator)
   if (espaco.tipo === 'equipe') return equipeNaPropriaConta(ator)
   return espaco.contaId === ator.contaId
 }

@@ -894,7 +894,7 @@ test('equipe num perfil de criança usa a ferramenta, mas sem o espaço da equip
   expect((await servico.espacos(antigo)).map((e) => e.tipo)).toEqual(['conta'])
 })
 
-describe('o Arquipélago é só da equipe', () => {
+describe('o Arquipélago é exclusivo da administração', () => {
   const comCampo = (id: string, propriedades: Record<string, string>): ComandoDeCenario => ({
     tipo: 'marcador.definir',
     marcador: {
@@ -924,7 +924,7 @@ describe('o Arquipélago é só da equipe', () => {
       })
       .catch((e) => e)
     expect(recusa).toBeInstanceOf(CenarioInvalidoError)
-    expect(recusa.message + JSON.stringify(recusa.problemas ?? [])).toContain('arquipelago.')
+    expect(recusa.message + JSON.stringify(recusa.problemas ?? [])).toContain('Campo reservado')
     expect(
       await servico.editarCenario(cliente, c.id, {
         revisaoEsperada: 0,
@@ -934,17 +934,49 @@ describe('o Arquipélago é só da equipe', () => {
     ).toEqual({ revisao: 1 })
   })
 
-  test('no espaço da equipe os campos do Arquipélago entram', async () => {
+  test('a referência exige administrador no espaço oficial', async () => {
     const { servico } = montar('aberto')
-    const [, equipe] = await servico.espacos(ana)
-    const mundo = await servico.criarMundo(ana, equipe!.id, 'Arquipélago')
-    const c = await servico.criarCenario(ana, mundo.id, 'Faísca')
+    const admin = { ...ana, administrador: true }
+    const [pessoal, , oficial] = await servico.espacos(admin)
+    await expect(servico.referenciaDasIlhas(ana, oficial!.id)).rejects.toThrow()
+    await expect(servico.referenciaDasIlhas(admin, pessoal!.id)).rejects.toThrow()
+    expect((await servico.referenciaDasIlhas(admin, oficial!.id)).digest).toHaveLength(64)
+  })
+  test('no espaço oficial os campos do Arquipélago entram', async () => {
+    const { servico } = montar('aberto')
+    const admin = { ...ana, administrador: true }
+    const [, , equipe] = await servico.espacos(admin)
+    const mundo = await servico.criarMundo(admin, equipe!.id, 'Arquipélago')
+    const c = await servico.criarCenario(admin, mundo.id, 'Faísca')
     expect(
-      await servico.editarCenario(ana, c.id, {
+      await servico.editarCenario(admin, c.id, {
         revisaoEsperada: 0,
         operacaoId: 'arq-00003',
         comandos: [comCampo('placa', { 'arquipelago.sinal.texto': 'Horta' })],
       }),
     ).toEqual({ revisao: 1 })
   })
+})
+
+test('o espaço oficial é separado mesmo para a mesma conta, por lista, ID e exportação', async () => {
+  const { servico } = montar('aberto')
+  const admin = { ...ana, administrador: true }
+  const espacos = await servico.espacos(admin)
+  expect(espacos.map((e) => e.tipo)).toEqual(['conta', 'equipe', 'oficial'])
+  const oficial = espacos[2]!
+  const mundo = await servico.criarMundo(admin, oficial.id, 'Ilha')
+  const cena = await servico.criarCenario(admin, mundo.id, 'Praça')
+  expect(await servico.mundos(admin, espacos[0]!.id)).toEqual([])
+  for (const outro of [
+    ana,
+    { ...admin, perfil: true },
+    { ...admin, suporte: true },
+    { ...admin, usuarioId: OUTRA, perfil: false },
+    { ...admin, equipe: false },
+  ]) {
+    expect((await servico.espacos(outro)).some((e) => e.tipo === 'oficial')).toBe(false)
+    await expect(servico.mundos(outro, oficial.id)).rejects.toThrow()
+    await expect(servico.cenarios(outro, mundo.id)).rejects.toThrow()
+    await expect(servico.exportacao.preparar(outro, cena.id, 0)).rejects.toThrow()
+  }
 })

@@ -1,0 +1,274 @@
+.son-midi svg {
+  flex: none;
+}
+.son-midi-janela.kz-janela {
+  width: min(42rem, calc(100vw - 24px));
+  max-height: 94dvh;
+  overflow: auto;
+  padding: 22px 26px;
+}
+.son-midi {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 800;
+}
+.son-midi :is(h3, b) {
+  margin: 0;
+  font-weight: 1000;
+}
+.son-midi small,
+.son-midi .drop span,
+.son-midi .labels {
+  display: block;
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--sz-ink-muted);
+}
+.son-midi .drop {
+  background: var(--sz-over-action);
+  border: 2px dashed color-mix(in srgb, var(--sz-action) 45%, transparent);
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 25px 10px;
+  gap: 8px;
+}
+.son-midi .drop svg,
+.son-midi .notice svg,
+.son-midi .sample > svg {
+  color: var(--sz-action);
+}
+.son-midi .drop h3 {
+  font-size: 19px;
+}
+.son-midi .drop button {
+  margin-top: 8px;
+}
+.son-midi .drop button svg {
+  color: inherit;
+}
+.son-midi .drop.hot {
+  border-color: var(--sz-action);
+}
+.son-midi .notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--sz-surface-2);
+  font-size: 14px;
+  color: var(--sz-ink-muted);
+}
+.son-midi .sample,
+.son-midi .row,
+.son-midi .fields,
+.son-midi .buttons,
+.son-midi .timbre,
+.son-midi .labels,
+.son-midi .opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.son-midi .sample,
+.son-midi .row {
+  width: 100%;
+  border-radius: 13px;
+  border: 1px solid var(--sz-line);
+  padding: 10px 12px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: normal;
+  justify-content: start;
+  min-width: 0;
+}
+.son-midi .sample {
+  background: var(--sz-surface, #fff);
+  box-shadow: 0 3px var(--sz-line);
+  margin-bottom: 3px;
+  cursor: pointer;
+}
+.son-midi .sample:hover {
+  border-color: var(--sz-action);
+}
+.son-midi .mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--sz-action);
+  background: var(--sz-over-action);
+}
+.son-midi .m1 {
+  background: #ffefcf;
+  color: #994200;
+}
+.son-midi .m3 {
+  background: #d5f9ed;
+  color: #09604b;
+}
+.son-midi .row > div,
+.son-midi .sample > div,
+.son-midi .grow {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.son-midi .file {
+  background: var(--sz-surface-2);
+  border: 0;
+}
+.son-midi .file button,
+.son-midi .notice button {
+  color: var(--sz-action);
+  font-weight: 900;
+  padding-inline: 4px;
+  font-size: 14px;
+}
+.son-midi .fields label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  min-width: 0;
+}
+.son-midi input:not([type="checkbox"], [type="file"]),
+.son-midi select {
+  border: 1px solid var(--sz-line);
+  border-radius: 10px;
+  box-shadow: 0 2px var(--sz-line);
+  height: 41px;
+  min-height: 41px;
+  font: inherit;
+  color: inherit;
+  background: var(--sz-surface, #fff);
+  padding: 0 10px;
+  min-width: 0;
+  width: 100%;
+  font-size: 15px;
+}
+.son-midi input[type="number"] {
+  max-width: 90px;
+}
+.son-midi .fields {
+  flex-wrap: wrap;
+}
+.son-midi select,
+.son-midi .labels b:last-child {
+  width: 158px;
+}
+.son-midi .labels {
+  justify-content: space-between;
+  margin: 4px 12px -6px;
+}
+.son-midi .mappings {
+  display: grid;
+  gap: 7px;
+  max-height: 245px;
+  overflow: auto;
+  padding-bottom: 3px;
+}
+.son-midi .row {
+  padding: 7px 11px;
+}
+.son-midi .timbre {
+  justify-content: space-between;
+  padding: 0 12px;
+}
+.son-midi .opt {
+  min-height: 40px;
+}
+.son-midi input[type="checkbox"] {
+  width: 21px;
+  height: 21px;
+  accent-color: var(--sz-action);
+  cursor: pointer;
+}
+.son-midi summary {
+  cursor: pointer;
+  color: var(--sz-action);
+  padding: 6px 0;
+}
+.son-midi .buttons {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid var(--sz-line);
+  padding: 13px 0 5px;
+}
+.son-midi .buttons button {
+  font-size: 16px;
+}
+.son-midi [role="alert"] {
+  color: #9a331e;
+}
+.son-midi b[role="status"] {
+  color: var(--sz-action);
+}
+@media (max-width: 600px) {
+  .son-midi-janela.kz-janela {
+    padding: 16px 13px;
+  }
+  .son-midi {
+    font-size: 14px;
+    gap: 10px;
+  }
+  .son-midi .row,
+  .son-midi .sample {
+    gap: 7px;
+    padding: 7px;
+  }
+  .son-midi .mark {
+    width: 30px;
+    height: 32px;
+  }
+  .son-midi .row > svg {
+    display: none;
+  }
+  .son-midi select,
+  .son-midi .labels b:last-child {
+    width: 114px;
+    font-size: 13px;
+  }
+  .son-midi select {
+    padding: 0 4px;
+  }
+  .son-midi .labels {
+    margin-inline: 6px;
+  }
+  .son-midi .buttons button {
+    flex: auto;
+    font-size: 14px;
+    padding-inline: 9px;
+  }
+  .son-midi .buttons button:last-child {
+    flex-basis: 100%;
+  }
+  .son-midi .drop h3 {
+    font-size: 16px;
+  }
+  .son-midi .timbre {
+    padding: 0 7px;
+  }
+  .son-midi .mappings {
+    max-height: none;
+  }
+  .son-midi .file button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 650px) {
+  .son-midi .labels b:last-child {
+    width: 114px;
+    font-size: 12px;
+  }
+}

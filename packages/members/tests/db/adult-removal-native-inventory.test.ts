@@ -86,7 +86,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
     }
     const receipt = await purge(accountId)
     expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
-    expect(receipt.policy).toBe('members-adult-namespace-v11')
+    expect(receipt.policy).toBe('members-adult-namespace-v12')
     expect(receipt.privateCleanup).toMatchObject({
       state: 'confirmed',
       operationId: receipt.operationId,

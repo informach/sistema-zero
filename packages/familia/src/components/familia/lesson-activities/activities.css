@@ -1,0 +1,598 @@
+.fa-lesson {
+  container: fa / inline-size;
+  --blue: var(--sz-familia-part-aprender, #0061da);
+  --light: var(--sz-familia-part-aprender-surface, #e5efff);
+  --paper: #eef3fa;
+  --ink: var(--sz-familia-ink, #0e1b3d);
+  --line: var(--sz-familia-line-strong, #c0cee5);
+  color: var(--ink);
+  font:
+    400 1.0625rem / 1.45 var(--font-nunito, Nunito),
+    sans-serif;
+  padding: clamp(14px, 2vw, 28px);
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 3px 14px #142d5310;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+}
+.fa-lesson :is(h2, h3, b, strong) {
+  font-weight: 900;
+}
+.fa-lesson h2 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+.fa-lesson h3 {
+  font-size: 1.17rem;
+  line-height: 1.3;
+}
+.fa-lesson button,
+.fa-line,
+.fa-say,
+.fa-title,
+.fa-actions,
+.fa-goal,
+.fa-outcome > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fa-lesson button {
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  cursor: pointer;
+  font:
+    800 1rem / 1.32 var(--font-nunito, Nunito),
+    sans-serif;
+  text-align: left;
+  border-radius: 13px;
+  padding: 9px 13px;
+}
+.fa-lesson button:disabled {
+  cursor: default;
+}
+.fa-lesson button:focus-visible {
+  outline: 3px solid #0060dc;
+  outline-offset: 3px;
+}
+.fa-lesson button.sz-btn-outline,
+.fa-methods button,
+.fa-home button {
+  border: 1.5px solid var(--line);
+  background: white;
+  color: var(--ink);
+}
+.fa-lesson button.sz-btn {
+  background: var(--blue);
+  color: white;
+  padding: 12px 21px;
+  justify-content: center;
+}
+.fa-header,
+.fa-stack,
+.fa-options,
+.fa-two,
+.fa-methods,
+.fa-outcome,
+.fa-week,
+.fa-memory {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fa-header {
+  grid-template-areas: "title title" "goal goal" "child actions";
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px 6px;
+}
+.fa-title {
+  grid-area: title;
+  align-items: start;
+}
+.fa-title > span,
+.fa-outcome > div > span {
+  flex: none;
+  border-radius: 15px;
+  background: var(--light);
+  padding: 6px;
+}
+.fa-title p {
+  color: #4d5b7b;
+  font-size: 1rem;
+  margin-top: 4px;
+}
+.fa-goal {
+  grid-area: goal;
+  align-items: start;
+  color: #142d53;
+  font-size: 1rem;
+}
+.fa-goal svg,
+.fa-link {
+  color: var(--blue);
+}
+.fa-lesson :is(svg, img) {
+  flex: none;
+}
+.fa-actions {
+  grid-area: actions;
+  justify-content: end;
+  gap: 7px;
+}
+.fa-child {
+  grid-area: child;
+  min-width: 0;
+}
+.fa-child button {
+  border-radius: 28px;
+}
+.fa-line,
+.fa-legend {
+  flex-wrap: wrap;
+}
+.fa-line > div {
+  flex: 1 1 120px;
+}
+.fa-lesson
+  :is(.fa-methods, .fa-say, .fa-messages, .fa-home .fa-paper > div > p, .fa-title + .fa-actions)
+  b,
+.fa-outcome b,
+.fa-line > div > b {
+  display: block;
+}
+.fa-methods button {
+  font-size: 0.94rem;
+  font-weight: 400;
+  padding: 11px;
+  text-align: left;
+}
+.fa-methods b {
+  font-size: 1rem;
+}
+.fa-methods button > span {
+  flex: 1;
+}
+.fa-options {
+  gap: 10px;
+}
+.fa-options button {
+  background: #f9fbfd;
+  border: 1.5px solid var(--line);
+  padding: 12px 14px;
+  font-weight: 650;
+  align-items: start;
+}
+.fa-options button > span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--line);
+}
+.fa-lesson button[aria-pressed="true"] {
+  background: var(--light);
+  border-color: var(--blue);
+}
+.fa-options [aria-pressed="true"] > span,
+.fa-week button[aria-current] {
+  color: white;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.fa-week,
+.fa-memory {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.fa-week button {
+  display: block;
+  background: #ddf2e7;
+  text-align: center;
+  color: #095840;
+  padding: 8px 0;
+  font-size: 0.95rem;
+}
+.fa-week b {
+  line-height: 1.4;
+  display: block;
+}
+.fa-week svg {
+  margin-right: 3px;
+  display: inline;
+  vertical-align: middle;
+}
+.fa-week button:not([aria-current])[data-done="false"] {
+  background: var(--paper);
+  color: #455474;
+}
+.fa-tablet {
+  border: 11px solid #142d53;
+  border-radius: 23px;
+  overflow: hidden;
+  align-self: start;
+}
+.fa-memory {
+  background: #dbf3ff;
+  padding: 12px;
+}
+.fa-memory > span {
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  color: #9ccaff;
+  aspect-ratio: 1;
+  border-radius: 15%;
+  border: 2px solid transparent;
+}
+.fa-memory > span:has(img) {
+  background: white;
+  border-color: #0a805b;
+}
+.fa-question {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: #142d53;
+}
+.fa-scene {
+  align-items: center;
+}
+.fa-say {
+  align-items: start;
+}
+.fa-say > span {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  background: #dce9ff;
+  flex: none;
+}
+.fa-say img {
+  max-width: none !important;
+  height: auto;
+  align-self: start;
+}
+.fa-say p,
+.fa-messages p,
+.fa-paper,
+.fa-bar,
+.fa-response,
+.fa-summary,
+.fa-home,
+.fa-home .fa-paper p {
+  padding: 14px;
+  background: var(--paper);
+  border-radius: 15px;
+}
+.fa-say p {
+  border-top-left-radius: 3px;
+}
+.fa-messages {
+  background: #dde9f7;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.fa-response .fa-say p,
+.fa-messages p,
+.fa-bar,
+.fa-paper {
+  background: white;
+}
+.fa-bar,
+.fa-say,
+.fa-outcome,
+.fa-summary {
+  font-size: 1rem;
+}
+.fa-strip,
+.fa-legend {
+  display: flex;
+  gap: 5px;
+  margin: 10px 0;
+}
+.fa-strip span {
+  height: 13px;
+  border-radius: 4px;
+}
+.fa-legend {
+  gap: 10px 15px;
+  font-size: 0.95rem;
+}
+.fa-legend i {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+.fa-lesson [data-person] {
+  background: #657197;
+}
+.fa-lesson [data-person="Você"] {
+  background: #ffb100;
+}
+.fa-lesson [data-person="Debinha"],
+.fa-lesson [data-person="Dedé"] {
+  background: var(--blue);
+}
+.fa-lesson [data-person="A irmã"] {
+  background: #8253b8;
+}
+.fa-outcome {
+  background: var(--light);
+  border-radius: 17px;
+  gap: 0;
+}
+.fa-outcome > div {
+  align-items: start;
+  padding: 16px;
+}
+.fa-outcome > div + div {
+  border-top: 1px solid var(--line);
+}
+.fa-outcome > div > span {
+  background: var(--blue);
+  color: white;
+  padding: 9px;
+  border-radius: 12px;
+}
+.fa-outcome > div:nth-child(2) > span {
+  background: #002d70;
+}
+.fa-outcome > div:last-child > span {
+  background: #087a58;
+}
+.fa-home {
+  background: #fcead8;
+}
+.fa-home .fa-line:first-of-type ~ .fa-line button {
+  border-radius: 30px;
+}
+.fa-next,
+.fa-link {
+  justify-self: start;
+}
+.fa-stack {
+  scroll-margin-top: 115px;
+}
+@container fa (width < 640px) {
+  .fa-actions span,
+  .fa-child .child-pill-age {
+    display: none;
+  }
+  .fa-actions button,
+  .fa-child button {
+    padding: 7px;
+    font-size: 0.94rem;
+    gap: 5px;
+    justify-content: center;
+  }
+  .fa-title img {
+    width: 40px !important;
+  }
+  .fa-title h2 {
+    font-size: 1.24rem;
+  }
+  .fa-next {
+    width: 100%;
+  }
+  .fa-child .child-pill-name {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+}
+@container fa (width < 345px) {
+  .fa-header {
+    grid-template-areas: "title" "goal" "child" "actions";
+    grid-template-columns: 1fr;
+  }
+  .fa-header:has(.child-pill) {
+    grid-template-areas: "title title" "goal goal" "child actions";
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .fa-actions {
+    justify-content: start;
+  }
+  .fa-actions button {
+    padding: 6px;
+  }
+
+  .fa-response,
+  .fa-bar,
+  .fa-home {
+    padding: 10px;
+  }
+}
+@container fa (min-width: 640px) {
+  .fa-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .fa-methods,
+  .fa-outcome {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .fa-methods button {
+    padding: 9px;
+    gap: 6px;
+  }
+  .fa-methods button img {
+    width: 35px !important;
+  }
+  .fa-outcome > div + div {
+    border: 0;
+    border-left: 1px solid var(--line);
+  }
+  .fa-header {
+    grid-template-areas: "title actions" "goal child";
+    gap: 16px;
+  }
+  .fa-child {
+    justify-self: end;
+  }
+  .fa-title h2 {
+    font-size: 1.52rem;
+  }
+  .fa-lesson h3 {
+    font-size: 1.28rem;
+  }
+  .fa-header:after {
+    content: "";
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+.fa-summary .fa-bar {
+  background: transparent;
+  padding: 0;
+}
+.fa-summary .fa-strip {
+  margin: 0;
+}
+.fa-summary .fa-paper b {
+  color: var(--blue);
+}
+.fa-say img {
+  margin-top: -3px;
+}
+.fa-lesson .fa-home .fa-line button {
+  font-size: 0.94rem;
+  padding-inline: 10px;
+  gap: 5px;
+}
+.fa-child:has(.child-pill-name) {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 110px;
+}
+@container fa (min-width: 640px) {
+  .fa-child:has(.child-pill-name) {
+    width: auto;
+    container-type: normal;
+  }
+}
+@container fa (width < 290px) {
+  .fa-child .child-pill-face {
+    display: none;
+  }
+}
+
+.fa-legend > span {
+  position: relative;
+  padding-left: 20px;
+}
+.fa-legend i {
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+}
+.fa-methods button:not([aria-pressed="true"])::after {
+  content: "";
+  flex: none;
+  width: 18px;
+}
+.fa-lesson {
+  font-size: 1rem;
+}
+@container fa (width < 640px) {
+  .fa-goal,
+  .fa-title p {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .fa-header {
+    gap: 10px 5px;
+  }
+  .fa-week button {
+    padding: 5px 0;
+  }
+  .fa-stack {
+    gap: 12px;
+  }
+}
+
+.fa-result {
+  align-items: center;
+}
+.fa-result .fa-tablet {
+  align-self: center;
+}
+.fa-result .fa-say {
+  min-width: 0;
+}
+.fa-tablet > img {
+  display: block;
+}
+
+/* O player já emoldura a atividade. Em telas curtas, o rodapé da parte vem
+   logo após a prática para os controles não cobrirem a leitura. */
+.sz-lesson-sections .sz-lesson-block:has(.fa-lesson) {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+@media (max-width: 767px), (max-height: 660px) {
+  .sz-lesson-sections:has(.fa-lesson) .sz-lesson-nav-immersive {
+    position: static;
+    max-height: none;
+    padding-inline: 0;
+    background: transparent;
+  }
+  .fa-lesson {
+    gap: 12px;
+  }
+  .fa-lesson .fa-header {
+    gap: 6px;
+  }
+  .fa-lesson .fa-title h2 {
+    font-size: 1.1rem;
+  }
+  .fa-lesson .fa-week {
+    gap: 6px;
+  }
+}
+
+.fa-lesson .fa-summary.fa-blue {
+  background: var(--light);
+}
+.fa-blue a.sz-btn {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 13px;
+  background: var(--blue);
+  color: white;
+  font-weight: 800;
+  text-decoration: none;
+}
+.fa-phone {
+  max-width: 440px;
+  border: 10px solid var(--ink);
+  border-radius: 24px;
+  margin: auto;
+  overflow: hidden;
+  background: var(--ink);
+}
+.fa-phone img {
+  display: block;
+}
+.fa-home .fa-paper > p > b {
+  display: block;
+}

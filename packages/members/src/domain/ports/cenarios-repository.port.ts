@@ -1,3 +1,4 @@
+import type { Ativa, Publicar } from '@sistemazero/molda-cenarios-core/composicao'
 import type {
   ComandoDeCenario,
   DocumentoDeCenario,
@@ -142,10 +143,14 @@ export interface ConjuntosRepository {
  * duas importações simultâneas de passarem da cota juntas.
  */
 export interface CenariosRepository extends ConjuntosRepository {
+  aventura?: {
+    recentes(limite: number): Promise<Ativa[]>
+    gravar(autor: string, pedido: Publicar, ativa: Ativa): Promise<Ativa>
+  }
   /** O espaço da conta, criado na primeira vez. */
   espacoDaConta(contaId: string, limiteBytes: number, agora: Date): Promise<Espaco>
   /** O espaço único da equipe, criado na primeira vez. */
-  espacoDaEquipe(limiteBytes: number, agora: Date): Promise<Espaco>
+  espacoDaEquipe(limiteBytes: number, agora: Date, tipo?: 'oficial' | 'equipe'): Promise<Espaco>
   espaco(id: string): Promise<Espaco | null>
   /** Troca a cota do espaço de uma conta (a cota configurada vale também para os que já existem). */
   definirLimiteDaConta(espacoId: string, limiteBytes: number): Promise<void>

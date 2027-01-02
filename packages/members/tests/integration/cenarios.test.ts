@@ -481,7 +481,7 @@ describe('Molda Cenários: quem entra', () => {
       regioes: false,
     })
     const espacos = await json(await pedir(app, 'GET', '/members/cenarios/espacos'))
-    expect(espacos.map((e: { tipo: string }) => e.tipo)).toEqual(['conta', 'equipe'])
+    expect(espacos.map((e: { tipo: string }) => e.tipo)).toEqual(['conta', 'equipe', 'oficial'])
 
     expect(
       await json(await pedir(app, 'GET', '/members/cenarios/acesso', undefined, doCliente)),
@@ -1039,4 +1039,21 @@ describe('Molda Cenários: mundos e cenários', () => {
       404,
     )
   })
+})
+
+test('somente administração ativa na própria conta recebe o destino oficial', async () => {
+  const { app } = buildApp()
+  const path = '/members/cenarios/espacos'
+  const oficial = (
+    await json(
+      await pedir(app, 'GET', path, undefined, { ...daEquipe, 'x-auth-user-role': 'superadmin' }),
+    )
+  ).find((e: { tipo: string }) => e.tipo === 'oficial')
+  expect(oficial.nome).toBe('Arquipélago')
+  const staff = { ...daEquipe, 'x-auth-user-role': 'staff' }
+  const lista = await json(await pedir(app, 'GET', path, undefined, staff))
+  expect(lista.map((e: { tipo: string }) => e.tipo)).toEqual(['conta', 'equipe'])
+  expect(
+    (await pedir(app, 'GET', path + '/' + oficial.id + '/mundos', undefined, staff)).status,
+  ).toBe(404)
 })

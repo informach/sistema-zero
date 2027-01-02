@@ -6,6 +6,7 @@
   "private": true,
   "module": "src/index.ts",
   "exports": {
+    "./publicar-cenario": "./src/core/scene3d/publicar.ts",
     "./multiplayer-compiler": "./src/official-extensions/multiplayer/compiler/index.ts",
     "./multiplayer-saved-project": "./src/official-extensions/multiplayer/server/savedProjectRules.ts",
     "./multiplayer-room": "./src/official-extensions/multiplayer/roomPlayer/index.ts",

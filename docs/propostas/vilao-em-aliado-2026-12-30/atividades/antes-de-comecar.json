@@ -1,0 +1,41 @@
+{
+  "version": 5,
+  "courseSlug": "teste-atividades-familia",
+  "lessonSlug": "aula-1",
+  "title": "Antes de começar",
+  "blocks": [
+    {
+      "key": "antes-de-comecar",
+      "content": {
+        "kind": "interactive",
+        "title": "Antes de começar",
+        "instructions": "Quatro perguntas, dois minutos. No fim do curso você responde de novo e compara.",
+        "required": false,
+        "collects": [],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "antes-de-comecar"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte",
+      "title": "Antes de começar",
+      "objective": "",
+      "intent": "application",
+      "blockKeys": [
+        "antes-de-comecar"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

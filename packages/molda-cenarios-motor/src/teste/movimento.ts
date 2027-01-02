@@ -70,6 +70,15 @@ export class MovimentoDoTeste {
     this.velocidade.set(0, 0, 0)
     this.acumulado = 0
   }
+  transferir(ponto: Vector3) {
+    this.percurso.finalizar(this.posicao)
+    this.posicao.copy(ponto)
+    this.velocidade.set(0, 0, 0)
+    this.noChao = true
+    this.nadando = false
+    this.degrauEmCurso = null
+    this.acumulado = 0
+  }
   retomar() {
     this.percurso.finalizar(this.posicao)
     this.posicao.copy(this.inicio)
@@ -80,7 +89,11 @@ export class MovimentoDoTeste {
     this.caiu = false
     this.pausado = true
   }
-  avancar(delta: number, entrada: IntencaoDoMovimento) {
+  avancar(
+    delta: number,
+    entrada: IntencaoDoMovimento,
+    aoPasso?: (m: MovimentoDoTeste, mundo: MundoDoTeste) => void,
+  ) {
     if (this.pausado || this.caiu || !Number.isFinite(delta) || delta <= 0 || delta > 0.25) {
       this.acumulado = 0
       this.puloApertado = entrada.saltar
@@ -93,6 +106,7 @@ export class MovimentoDoTeste {
     while (this.acumulado >= PASSO) {
       this.acumulado -= PASSO
       this.passo(entrada, saltar && primeiro)
+      aoPasso?.(this, this.mundo)
       primeiro = false
     }
   }

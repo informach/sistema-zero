@@ -407,17 +407,27 @@ test('voltar uma versão vai pela rota interna com o ator da sessão e confere a
       via: 'hmac',
       path: '/members/internal/cenarios/publicacoes/voltar',
       body: {
-        ator: { usuarioId: PESSOA, contaId: PESSOA, equipe: true, suporte: false, perfil: false },
+        ator: {
+          usuarioId: PESSOA,
+          contaId: PESSOA,
+          equipe: true,
+          administrador: true,
+          suporte: false,
+          perfil: false,
+        },
         pedido: b.pedido,
       },
     },
   ])
-  // Sessão de perfil (a criança, ou a equipe testando o Kids): o ator diz isso ao members.
+  // A sessão de perfil é recusada antes de encaminhar a operação.
   const noPerfil = montarVersoes({
     user: { ...user, activeProfile: { id: PESSOA, accountId: ESPACO, name: 'Ana' } } as SessionUser,
   })
-  await noPerfil.voltar(noPerfil.pedido)
-  expect(noPerfil.chamadas[0]?.body).toMatchObject({ ator: { perfil: true, contaId: ESPACO } })
+  expect((await noPerfil.voltar(noPerfil.pedido)).status).toBe(404)
+  expect(noPerfil.chamadas).toEqual([])
+  const staff = montarVersoes({ user: { ...user, role: 'staff' } as SessionUser })
+  expect((await staff.listar()).status).toBe(404)
+  expect(staff.chamadas).toEqual([])
 })
 
 test('voltar recusa corpo inválido, sessão trocada, suporte só de leitura e resposta divergente', async () => {
@@ -502,7 +512,14 @@ test('o agente com token lista pelo próprio token e volta com o ator do token v
     {
       path: '/members/internal/cenarios/publicacoes/voltar',
       body: {
-        ator: { usuarioId: PESSOA, contaId: PESSOA, equipe: true, suporte: false, perfil: false },
+        ator: {
+          usuarioId: PESSOA,
+          contaId: PESSOA,
+          equipe: true,
+          administrador: true,
+          suporte: false,
+          perfil: false,
+        },
         pedido: b.pedido,
       },
     },

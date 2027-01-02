@@ -48,6 +48,7 @@ const ATOR = t.Object(
     usuarioId: UUID,
     contaId: UUID,
     equipe: t.Boolean(),
+    administrador: t.Optional(t.Boolean()),
     suporte: t.Boolean(),
     perfil: t.Optional(t.Boolean()),
   },

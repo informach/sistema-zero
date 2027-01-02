@@ -1,82 +1,267 @@
-# Uma ideia que é dele|Partir do que a criança gosta de fazer. Oferecer uma criação simples e deixar que ela tome uma decisão de verdade.|Ateliê de ideias|Monte uma proposta a partir de um interesse e de uma ação favorita. Experimente desenhar um recado que outra pessoa consiga entender.
-## Um assunto, três vontades|Perceber se o filho prefere desenhar, montar, explicar ou contar histórias antes de oferecer uma ferramenta.|sala|desenho
->Situação|tela|Dinossauro de novo?|dino|Debinha
-e@m “Helena, meu filho só assiste. Ele nunca chega dizendo que quer criar alguma coisa.” Pode ser que ele já invente um monte de coisa longe da tela. Olha o que a Debinha fez com o dinossauro dela.|Debinha na mesa com papel e lápis. A tela ainda não entrou. Mostrar primeiro o desenho com asas, sem revelar para que servem.
-b@p Pai, olha! Esse aqui eu inventei. Ele tem asa de borboleta.|Debinha mostra o desenho dela. Contorno irregular, seis manchas nas asas.
-j@p E com essa asa aí ele consegue voar?|Júlio olha o desenho na altura da filha.
-b@p Não. Ele abre pra assustar os grandões!|Ela abre os braços.
-w@m Uma outra criança talvez quisesse construir uma caverna pro boneco caber. Outra ia adorar gravar uma explicação sobre os dentes de um tiranossauro.|Mostrar cada possibilidade em separado, sem trocar o desenho original.
-?5@m Quando seu filho se interessa muito por um assunto, o que ele gosta de fazer com aquilo?|Voltar a Helena. Não exibir lista de respostas.
->Resposta|faixa|Olhe o que ele faz|desenho|Helena
-i@m Se ela desenha no papel, você pode oferecer uma foto do desenho pra ela testar outra cor na tela, sem perder o original. Se gosta de montar coisas, pode girar um modelo digital pra ver o outro lado. E se adora explicar, que tal gravar a própria voz, só pra família?|Manter as asas originais no papel e colorir só a cópia digital. Trocar os exemplos em sequência, um por vez.
-w@m Agora, se a Debinha tá feliz pintando no papel, deixa pintar. Se bater a dúvida, aí sim eu posso oferecer. “Quer ver como fica com a asa azul antes de mexer nesse aqui?” E ela pode escolher ficar com a cor que já tinha.|Dois desenhos com o mesmo contorno e cores distintas. A menina decide se quer testar. Não exigir passagem para o digital.
-p@m No Ateliê de ideias, comece pelo assunto que ele adora. Depois, escolha uma coisa que ele já gosta de fazer. Se não souber, observe na próxima brincadeira. Na página dez tem sugestões pra experimentar até com papel e lápis.|Apoio 10. Mostrar uma das combinações, sem exigir conta.
-## Um recado que dá pra testar|Ajudar a criança a planejar para outra pessoa, experimentar uma solução e melhorar a clareza.|sala|mapa
->Situação|tela|Cadê a entrada?|mapa|Dedé
-j@p Ih, o pessoal entrou pelos fundos de novo. E eu mandei o mapa!|Júlio segura o celular. Usar mapa fictício de dois portões, sem endereços.
-d@p Deixa eu ver, pai. Ah, você nem falou qual é o portão.|Dedé vê o desenho simplificado sem localização ou endereço.
-j@p É o azul. Dá pra entender isso aí?|Mostrar os dois portões sem seta.
-i@c O portão certo é o azul, do lado da árvore. O Dedé abriu no celular uma cópia do mapa do pai. Aqui, ó. Os dois portões aparecem. Quem nunca veio aqui vai saber por onde entrar?|Portão laranja à esquerda, azul à direita perto da árvore. Não desenhar seta antes da resposta.
-?5@c Se você pudesse acrescentar uma coisa nesse desenho, o que colocaria?|Nenhum portão selecionado.
->Resposta|faixa|Testar com outra pessoa|mapa|Dedé
-d@p Vou pôr uma seta aqui. Ô, Debinha, por onde você entrava?|Dedé desenha uma seta entre os dois portões. Sem indicar a cor à irmã.
-b@p É o laranja?|Debinha aponta para o portão laranja à esquerda. A seta permanece no meio.
-d@p Ih, ficou no meio. Peraí, vou puxar mais pra cá.|Ele move a ponta sobre o portão azul. A irmã acompanha.
-b@p Ah, o do lado da árvore!|Árvore junto ao azul desde o início. Ela indica o azul.
-w@m O Dedé sabia qual era o portão. Pra ele, a seta tava ótima. Mas, quando a irmã apontou pro outro lado, ele conseguiu enxergar o mapa com os olhos dela.|Mostrar a primeira posição ambígua e depois a corrigida.
-i@m Dois pesquisadores, Seymour Papert e Idit Harel, explicaram como a gente aprende fazendo algo que outra pessoa também pode experimentar. Aqui, a ideia do Dedé virou um desenho. E foi olhando a irmã usar o desenho que ele descobriu o que precisava mudar.|Crédito discreto. Seymour Papert e Idit Harel, 1991. Manter o mapa. Não exibir retratos, marcas ou citação literal.
-p@m Experimenta isso no Ateliê de ideias, na parte do mapa. Coloque a seta e, se tiver alguém por perto, passe o aparelho pra pessoa. Resista à vontade de explicar. Veja qual portão ela escolhe. Se estiver sozinho, dá pra testar também.|Exibir o botão para passar o aparelho e a opção de ensaiar sem outra pessoa. A tela do convidado omite destino e resposta.
->Aplicação|faixa|E na escola?|livro|Helena
-c@m Se seu filho escreveu uma instrução pra um trabalho, experimente fazer o que você entendeu. Se achou que era pra recortar quando era pra dobrar, conte isso pra ele. Deixe que ele escolha qual palavra ou desenho quer mudar. Na página doze tem exemplos com texto, conta e pesquisa.|Apoio 12. Um papel inteiro e uma dobra, sem tesoura em movimento.
-## Um truque com o celular|Planejar uma sequência curta, rever o resultado e manter a experiência privada.|sala|celular
->Situação|tela|O gato desapareceu|gato|Dedé
-w@m Lembra daquele vídeo do gato dentro do tênis? Imagina agora que o Dedé viu um truque. A pessoa estalava os dedos e um brinquedo desaparecia. Ele resolveu tentar com o gato de pelúcia dele.|Exibir só um gato de pelúcia no sofá e depois o mesmo sofá vazio. Sem pessoa no quadro.
-d@p Pai, segura o celular? Quero fazer o gato sumir.|Gato com gravata azul, celular apoiado em livros. Júlio segura o apoio.
-j@p Tá bom. O que eu faço primeiro?|Câmera parada, enquadrar só a almofada e a pelúcia.
-i@c Os dois querem gravar um truque sem mexer na câmera.|Manter o gato no sofá.
-?4@c Como você faria o gato sumir sem aparecer a mão de ninguém?|Sustentar a espera no mesmo plano, sem revelar o truque.
->Resposta|faixa|Na primeira tentativa|gato|Dedé
-d@p Grava um pouquinho. Agora para que eu vou tirar ele.|Júlio pausa tarde. Um pedaço da mão aparece.
-j@p Olha o cantinho aqui.|Reprodução curta. Congelar quando a mão aparece.
-d@p Ah, eu tirei antes! Me avisa quando parar.|Dedé recoloca o gato no mesmo lugar.
-p@c Agora o pai avisa, o Dedé tira o gato e só então o pai volta a gravar. Pronto! Se o aparelho não deixa pausar, façam duas fotos e passem de uma pra outra. O Dedé precisou decidir a ordem e depois segurar a vontade de tirar o gato antes do aviso.|Comparar a ordem. Manter enquadramento, iluminação e almofada.
->Fechamento|faixa|Só pra vocês|coracao|Helena
-w@m Na página onze, tem o truque desenhado. Antes de usar a câmera, confiram se não aparece ninguém, nem nome, uniforme, endereço ou reflexo. Dá pra assistir juntos e apagar depois. A graça pode ficar ali mesmo no sofá.|Apoio 11. Mostrar dois quadros em sequência e legenda de privacidade.
-e@m Desenhar, montar uma coisa em três dimensões ou gravar um truque já são projetos inteiros. Na próxima aula eu quero te mostrar uma criação que eu adoro ensinar. O que acontece quando quem inventou precisa esperar outra pessoa jogar?|Helena encerra com o desenho, o modelo e a foto no mesmo tamanho.
-# O que a criança descobre quando alguém joga?|Experimentar uma regra, prever o resultado e revisar as pistas. O jogo cabe em quatro cartas.|O esconderijo do filhote|Escolha o esconderijo e duas pistas. Se quiser, faça uma previsão em segredo. Teste uma rodada e confira o que aconteceu.
-## A ideia nasceu de um interesse|Reconhecer por que alguém pode gostar de criar um jogo mesmo sem experiência técnica.|sala|caderno
->Situação|tela|A vez de inventar|jogar|Helena
-w@m Quando o André era pequeno, gostava muito de jogar. Um dia, o Júlio e eu resolvemos ensinar ele a fazer os próprios jogos. O que eu mais lembro daquele primeiro jogo é a alegria dele de mostrar pra gente.|Helena conta a lembrança em primeira pessoa. Retomar uma experiência de autoria sem projetar resultados profissionais.
-i@m Lembra da seta que o Dedé desenhou? Pra ele tava claro onde era a entrada. Foi a Debinha que mostrou que dava pra entender de outro jeito. Inventar um jogo dá essa mesma oportunidade. Só que agora a criança também decide as regras. Olha a brincadeira que a Debinha inventou.|Helena vira as quatro cartas para baixo.
->Situação|faixa|Quatro lugares pra procurar|dino|Debinha
-b@p Pai, acha o filhote pela pista. Não vale chutar!|Debinha convida Júlio para uma brincadeira de esconder, situação ilustrativa distinta do relato de Helena.
-e@s Vamos jogar do jeito que a Debinha inventou? Tem quatro lugares. Uma árvore junto da água, outra longe da água, uma pedra junto da água e outra longe da água. O filhote tá escondido em um deles.|Grade fixa. Árvore e pedra na primeira linha, ambas com água. Mesma ordem embaixo, sem água. Filhote oculto.
-b@p Tá perto da água!|Ela dá a pista sem apontar.
-i@s Agora é a sua vez de olhar as quatro cartas.|Voltar à grade completa.
-?5@s Com essa pista, dá pra saber com certeza onde ele tá?|Segurar a grade completa, sem destaque, ao lado da menina.
->Resposta|faixa|Duas respostas servem|agua|Debinha
-j@p Eu posso ir na pedra ou na árvore. As duas tão perto da água.|Marcar toda a linha de cima.
-b@p Ah, eu esqueci! Ele tá atrás de uma árvore!|Cruzar as cartas das árvores com as da água. Abrir só a de cima à esquerda.
-p@m Você precisou guardar a primeira pista enquanto usava a segunda. É a memória de trabalho de novo. Chegou a uma resposta só. Agora olha a diferença entre o que você fez e o que a Debinha fez.|Helena ao lado do resultado, sem trocar cartas.
-## Mudar uma coisa e conferir|Contrastar acertar uma vez com testar se as pistas distinguem uma resposta.|sala|caderno
->Impasse|tela|Ele acertou por sorte?|busca|Helena
-t@m Se a brincadeira fosse adivinhar, duas respostas possíveis até podiam deixar o jogo mais divertido. Só que a Debinha quer que dê pra descobrir o esconderijo pelas pistas. Se o pai acerta de primeira por sorte, como é que ela vai perceber que faltou uma informação?|Mostrar por um instante as duas cartas válidas. A escolha da regra continua com a autora. Voltar à grade completa.
-i@s Agora você vai escolher uma pista. A primeira continua sendo “perto da água”. O filhote continua atrás da árvore lá de cima. Você quer que sobre um lugar só.|Exibir na visão de autor uma estrela discreta na árvore de cima e manter a grade.
-?6@s O que você acrescenta? “Na fileira de cima” ou “atrás de uma árvore”?|Mostrar as duas opções equivalentes. Não antecipar a eliminação.
->Resposta|faixa|O que a pista muda?|agua|Helena
-c@s A fileira de cima tem os mesmos dois lugares perto da água. Essa pista repete o que eu já sei. Atrás de uma árvore elimina a pedra. Sobra só um lugar. Dá pra conferir cobrindo com a mão as cartas que não combinam.|Mostrar os dois testes em sequência. Apagar a seleção anterior antes de cada teste.
-e@m Por isso eu gosto tanto de ensinar a criar jogos. Quem inventou sabe a resposta. Agora precisa imaginar o que o outro vai entender, esperar a jogada e, às vezes, mudar de ideia. Lembra da piscina que fechou? É a flexibilidade aparecendo de novo, agora na hora de rever uma regra.|Alternar planejar, esperar, rever. Um verbo por ação.
->Aplicação|faixa|O teste no papel|livro|Helena
-i@m Na página treze da apostila estão as quatro cartas. Escolha um esconderijo sem contar, invente uma pista e deixe a outra pessoa mostrar todos os lugares possíveis. Se ela apontar dois, antes de ajudar, tente entender por que os dois servem.|Apoio 13. Separar visão de autor da visão de jogador.
-## O que a tela acrescenta?|Entender a utilidade de instruções precisas e experimentar o ciclo de criação sem programar.|sala|controle
->Explicação|tela|Uma regra na tela|blocos|Helena
-c@m Na mesa, dá pra cobrir as cartas com a mão. Na tela, o computador pode fazer isso pra gente. Olha a regra que eu dei pra ele. A carta tem água? Se tem, ainda falta conferir uma coisa. Tem árvore também? Só fica à vista a carta que tem as duas.|Mostrar a mesma grade de quatro cartas. No bloco da água sobram as duas de cima. No bloco da árvore sobra a da esquerda em cima. Manter as posições e marcar o que saiu.
-t@m Quando você escreve as instruções que o computador vai seguir, você tá programando. Eu já deixei as instruções prontas pra você trocar as pistas. Vamos fazer uma previsão antes de ver o resultado?|Apontar os dois espaços para pistas. Restaurar todas as cartas antes de trocar as condições. Não mostrar a resposta.
-?4@m Se eu pedir uma carta com árvore e com pedra ao mesmo tempo, quantas vão servir?|Manter a grade, sem resultado.
->Resposta|faixa|Nenhuma também ensina|dino|Helena
-p@m Nenhuma! Olha o que aconteceu. A primeira pista deixou as duas árvores. A segunda pediu uma pedra. Nenhuma das duas tem pedra. Qual pista você mudaria pra salvar a rodada?|As duas árvores recebem uma marca, seguida das duas exclusões. Nenhuma carta muda de posição. Voltar aos campos editáveis.
-w@m Na prática O esconderijo do filhote, tem um desafio pra quem inventa as pistas. Antes de passar a vez, diga quantas cartas você acha que vão sobrar. Se deu diferente, olha em que pista a carta saiu. É ali que você pode mexer e testar outra vez.|A previsão de quem inventa fica oculta enquanto o outro joga. Mostrar apenas a comparação com o resultado depois do palpite.
->Fechamento|faixa|Quem decide o próximo teste?|fala|Helena
-i@m Numa aula da nossa plataforma Kids, por exemplo, a criança faz um passarinho sumir e aparecer. Se ele volta rápido demais, você pode dizer “Ué, eu nem vi ele sumir”.|Helena em quadro. O passarinho é só um exemplo oral. Sem logotipo, interface comercial ou convite. Crédito de autoria apenas na ficha interna.
-p@m Se eu falar “Aumenta o tempo”, eu já dei uma solução. Se digo “Nem vi ele sumir”, quem fez o jogo ainda pode pensar no que mudar. Nas cartas, é a mesma coisa. “Olha, eu ainda posso ir pra dois lugares.” Agora é a vez de quem inventou.|Voltar às duas cartas com água. Quem inventou escolhe se quer revisar.
-w@m Se ele quiser só jogar, jogue. Se preferir a conversa sobre aviões, você já sabe o quanto dá pra aproveitar ali. Agora vamos escolher uma coisa que caiba na sua semana.|Helena fecha com possibilidades de mesmo peso.
+# Quando a conversa acontece pela tela|Ensinar alguma coisa junto numa chamada, dar uma pista antes de a mensagem sair e escolher uma atividade em que seu filho treina a conversa.|Quem tá do outro lado?|Em cada cena, escolha o que você diria e veja o que seu filho pode responder. Se a chamada cair, comece por “A conversa ficou pra depois”.
+## Dobra esse pedacinho, vó!|Conversar do mesmo lado que o filho, emprestando as mãos e deixando as palavras com ele.|sala|celular
+>Explicação|O que muda quando a pessoa tá longe?|chamada|Helena
+w@m Hoje é a vez da conversa pela tela. Chamada com a avó, áudio pra tia, mensagem pro amigo. Parece a coisa mais simples do mundo, né? Só que tem um exercício enorme escondido ali.|Helena olha pra câmera. Três telas pequenas aparecem ao lado, uma por vez.
+c@m Em casa, seu filho pode falar pela metade que você entende. Você conhece os amigos dele e vê pra onde ele tá apontando. Quem tá do outro lado da tela não vê nada disso. Então ele precisa pensar. O que essa pessoa ainda não sabe? Por onde é que eu começo?|Na tela da chamada, a avó só enxerga o que cabe na câmera. O resto da sala fica apagado.
+>Explicação|Os dois do mesmo lado|coracao|Helena
+i@m O primeiro jeito é fazer junto. Numa conversa pela tela, você e seu filho ficam do mesmo lado, falando com alguém que tá longe. Você cuida de um pedaço, ele cuida do outro, e quem conta é ele.|Pai e filho sentados do mesmo lado do aparelho. Do outro lado, a avó.
+w@m E fica bem mais fácil quando o assunto é uma coisa que ele adora. O do Dedé, você já sabe.|Um avião de papel cruza o quadro.
+>Situação|Me ensina a fazer um?|aviao|Dedé
+i@c Lembra do aniversário da avó do Dedé? Depois dos parabéns, ele mostrou na câmera um avião de papel que tinha feito. A avó adorou, pegou uma folha e pediu pra aprender.|A mesma chamada da primeira aula. A avó aparece com uma folha em branco na mão.
+d@p Pai, me ajuda a ensinar a vó?|Dedé olha pro pai, com o avião na mão.
+j@p Ajudo! Você explica e eu vou dobrando aqui, na frente da câmera.|Júlio senta ao lado e pega uma folha. O celular fica apoiado na mesa.
+d@p Vó, deixa a folha em pé. Dobra no meio, que nem um livro.|A folha em pé na mesa. Júlio junta os dois lados compridos e passa o dedo na dobra. A fala espera a dobra ficar pronta.
+d@p Agora abre e dobra esse pedacinho aqui!|Júlio abre a folha. Fica um risco no meio, de cima até embaixo. Dedé aponta pra folha do pai, e o dedo dele fica fora do que a câmera mostra.
+i@c A avó olhou pro papel dela, olhou pra tela e perguntou “Que pedacinho, meu filho?”|A avó com cara de dúvida, segurando a folha com um vinco no meio.
+?4@c O que você acha que faltou na explicação?|A folha da avó e a folha do pai, lado a lado. Sem revelar o canto.
+>Resposta|O canto de cima|aviao|Dedé
+j@p Eu também fiquei na dúvida, filho. É esse canto aqui de baixo?|Júlio segura o canto de baixo da folha, esperando.
+d@p Não! É o canto de cima! Vó, leva ele até o risco do meio!|Dedé explica olhando pra câmera, sem apontar.
+j@p Assim, ó. Vou chegar o papel bem perto da câmera.|Júlio leva o canto de cima até o risco do meio e aproxima a folha da câmera.
+d@p Agora faz igual do outro lado, vó. Ficou um bico?|Na tela, a avó leva o segundo canto até o risco. Os dois cantos se encontram no meio e formam um bico.
+e@c Ficou! E a avó já levantou a folha, pronta pra jogar.|A avó segura a folha com o bico, animada. Ainda não tem asa.
+>Passo a passo|Ainda não voa!|aviao|Dedé
+d@p Peraí, vó! Ainda não voa!|Dedé faz sinal de esperar.
+j@p Ué, e o que falta?|Júlio olha pra folha dele, que tá igual à da avó.
+d@p Leva os dois lados do bico até o risco do meio, mais uma vez.|Júlio leva um lado do bico até o risco, depois o outro. O bico fica fininho.
+d@p Isso! Agora fecha o livro de novo.|Júlio fecha a folha pelo risco do meio. As dobras ficam pra dentro.
+j@p E a asa, filho? De onde é que ela sai?|Júlio vira a folha fechada de lado, com a dobra do meio embaixo, e para.
+d@p Deixa a dobra do meio embaixo. Agora abaixa um lado até encostar nela.|Júlio abaixa um lado da folha até a dobra do meio. A fala espera.
+d@p Isso é a asa! Vira e faz a outra!|Júlio vira a folha e abaixa o outro lado. As duas asas ficam do mesmo tamanho.
+e@c A avó abriu as asas do avião dela, meio tortas, e jogou. Ele foi parar em cima da geladeira.|Na tela, a avó abre as duas asas, segura por baixo e joga. O avião sai do quadro da chamada.
+d@p Voou, vó! Voou!|Dedé comemora com os braços pra cima. Júlio ri junto.
+>Explicação|A parte de cada um|coracao|Helena
+c@m Repara na parte de cada um. O Júlio emprestou as mãos. Dobrou na frente da câmera e, quando não entendeu, falou que não entendeu. O Dedé escolheu as palavras. “Esse pedacinho” virou “o canto de cima”.|Duas colunas, a do pai e a do filho. A expressão antiga troca pela nova.
+w@m Pra trocar uma palavra pela outra, ele precisou lembrar a ordem das dobras e imaginar o que a avó tava vendo. Organizar as ideias e pensar em quem escuta. É disso que ele vai precisar pra explicar pro médico onde dói ou pra escrever um texto que a professora entenda.|Um caderno e um balão de fala aparecem ao lado.
+i@m E a tela fez a parte dela. Juntou os três, mesmo com a avó longe. E, como ela só via o que cabia na câmera, o Dedé teve que caprichar na explicação.|A chamada inteira, com os dois aviões prontos.
+>Comparação|E se o pai explicasse?|fala|Helena
+t@m Agora imagina o Júlio falando “Dá aqui, filho, que eu explico pra ela”. O avião da avó ia ficar pronto bem mais rápido. Só que quem ia ensinar era o pai, e o Dedé ia ficar olhando.|O pai toma a frente da câmera e o filho some do quadro.
+c@m A gente faz isso sem perceber. O silêncio dura dois segundos e a gente já responde pelo filho. Nessa hora, empresta as mãos e deixa as palavras com ele.|O quadro volta a mostrar os dois do mesmo lado.
+>Passo a passo|Como fazer isso na próxima chamada?|chamada|Helena
+i@m Na sua casa, dá pra fazer assim. Primeiro, escolhe com ele uma pessoa e um assunto. Pode ser mostrar a coleção pro tio, ensinar uma dobradura pra madrinha ou contar pro primo como é um jogo.|Três ideias, uma por vez.
+i@m Depois, combina a parte de cada um. “Você fala e eu seguro o celular.” “Você explica e eu mostro.” Se você não entender alguma coisa, fala. A pessoa do outro lado também não deve ter entendido.|O celular na mão do pai e o objeto na mão do filho.
+i@m E, no fim, deixa ele conferir. “Deu pra fazer, vó?” Se não deu, ele tenta explicar de outro jeito.|A avó mostra o avião pra câmera.
+>Aplicação|E se ele tem vergonha?|gato|Helena
+w@m E se ele se esconde quando a câmera liga? Acontece muito. Aí você começa e deixa pra ele a parte mais gostosa. “Vó, ele fez uma coisa. Mostra, filho?” Ele pode só levantar o avião na frente da tela. Já é um jeito de conversar.|Só o avião de papel aparece na câmera, segurado por uma mão pequena.
+i@m E, se quem não gosta de câmera é você, nem precisa aparecer. Fica do lado, segura o celular e vai dobrando o papel.|As mãos do adulto em quadro. O rosto não aparece.
+>Aplicação|E com um filho adolescente?|tablet|Helena
+w@m Um filho mais velho pode ensinar a avó a usar um aplicativo novo. E você entra como ajudante, pra treinar antes. “Faz de conta que eu nunca vi essa tela. Onde é que eu aperto?” Sem poder apontar com o dedo, ele precisa achar as palavras.|Um celular com três botões sem nome.
+>Fechamento|Conversar junto pela tela, em poucas palavras|chamada|Helena
+p@m Então, guarda assim. Fazer junto numa chamada é ficar do mesmo lado que o seu filho, ajudando quem tá longe a entender o que ele quer contar.|Os três na chamada, com dois aviões.
+c@m A sua parte é emprestar as mãos e avisar quando não entendeu. A parte dele é escolher as palavras e explicar.|As duas partes aparecem lado a lado.
+w@m E sabe como você percebe que deu certo? Quando ele para no meio e fala “Peraí, vó, deixa eu explicar de outro jeito.”|Terminar com a avó sorrindo na tela.
+## Lê como se fosse o Léo|Dar uma pista quando o filho mostra uma mensagem ou um áudio, voltar pro que estava fazendo e deixar ele achar o que falta.|cozinha|celular
+>Explicação|O que não vai junto na mensagem?|convite|Helena
+w@m O segundo jeito é dar uma pista e esperar. Na conversa pela tela, ele serve praquela hora em que seu filho vem te mostrar uma mensagem e você tá no meio de outra coisa.|Uma pia com louça ao fundo. Um celular chega pelo canto do quadro.
+c@m E quase sempre a confusão tem o mesmo motivo. Numa mensagem, a pessoa não vê a cara de quem escreveu. No áudio, ela escuta a voz e não vê o que a gente tá apontando. Sempre falta um pedaço. A sua pista ajuda seu filho a achar esse pedaço.|Uma mensagem sem rosto. Depois, um áudio com um dedo apontando pra fora do quadro.
+>Situação|Ficou bravo comigo?|fala|Dedé
+i@c O Léo chamou o Dedé pra jogar aquela corrida. O Dedé respondeu “Não vou.” Só isso. Um minuto depois, chegou outra mensagem.|A conversa na tela, com a resposta curta.
+d@p Pai, o Léo perguntou se eu tô bravo com ele! Eu nem tô bravo!|Dedé chega na cozinha com o celular na mão.
+i@c O Júlio tá lavando a louça, com as mãos cheias de espuma. Não dá pra pegar o celular nem pra sentar.|Júlio na pia. Só vira o rosto.
+?4@c Que pista você daria, sem dizer o que ele tem que escrever?|A mensagem “Não vou.” em destaque.
+>Resposta|Parece que eu briguei|fala|Dedé
+j@p Lê de novo, filho, como se você fosse o Léo.|Júlio fala por cima do ombro, sem largar o prato.
+e@c E voltou pra espuma, porque ainda tinha muita panela.|Júlio de costas, na pia. Dedé sai da cozinha.
+d@p Não vou... Ih, parece que eu briguei com ele!|Só o Dedé em cena. Ele relê e franze a testa.
+d@p Eu só tô com dor de cabeça. Vou escrever isso!|Só o Dedé em cena. Ele começa a escrever.
+>Situação|Ele foi contar|fala|Dedé
+d@p Pai, o Léo falou pra eu melhorar logo! Amanhã a gente joga.|Dedé volta com o celular. Júlio enxuga o último prato.
+j@p Que bom, filho! E o que foi que você escreveu?|Júlio vira pra ele, curioso.
+d@p Que eu tava com dor de cabeça e que amanhã eu jogo!|A mensagem nova aparece inteira.
+>Explicação|O que aconteceu nesse minuto?|busca|Helena
+c@m Olha o que o Júlio fez. Disse uma frase só e voltou pra louça. Ele não ditou a mensagem. Mostrou de que lugar olhar.|A frase do pai em destaque. A pia ao lado.
+w@m O resto foi com o Dedé. Ele se colocou no lugar do amigo, achou o que faltava e escreveu de novo. Lembra daquele freio que ajuda a pensar antes de agir, o controle inibitório? Reler antes de enviar é um treino e tanto. Na escola, é o que ele faz quando relê a redação como se fosse a professora.|As duas mensagens lado a lado. Depois, um caderno.
+i@m E a tela fez a parte dela. Falou, já foi. Na mensagem, o que ele escreveu fica ali, e dá pra ler quantas vezes ele quiser.|A mensagem parada na tela, sendo relida.
+>Comparação|Escreve assim, filho|fala|Helena
+t@m Agora, na correria, o mais fácil é ditar. “Escreve assim. Oi, Léo, hoje não posso.” Resolve a mensagem de hoje. Só que, na próxima, ele vai precisar de você outra vez.|O dedo do adulto escrevendo no lugar da criança.
+>Impasse|E se eu não entendo essas conversas?|convite|Debinha
+w@m “Mas, Helena, eu não entendo nada do que eles escrevem. É figurinha, é abreviação.” Nem precisa entender. A mesma pista serve pra qualquer recado. Olha a Debinha, mandando um áudio pra tia.|Helena com um celular cheio de figurinhas.
+b@p Tia, você vem amanhã? É aqui, ó!|Debinha grava e aponta pro convite de papel.
+j@p Filha, escuta esse áudio como se você fosse a tia.|Júlio passa com a vassoura e continua andando.
+b@p É aqui, ó... Ih! Ela não viu o convite!|Só a Debinha em cena. Ela escuta e olha pro papel.
+w@m O Júlio nem sabia que convite era aquele. E a pista funcionou, porque a Debinha ouviu o próprio recado com os ouvidos da tia. Apagou e gravou de novo, com o lugar e a hora.|O áudio antigo some. Entra o novo, com um relógio e uma casa.
+>Passo a passo|Como dar essa pista na sua casa?|convite|Helena
+i@m Na sua casa, fica assim. Quando ele vier te mostrar uma mensagem, pede pra ele ler em voz alta ou escutar de novo. Só isso já ajuda a perceber muita coisa.|Um balão de fala e um áudio.
+i@m Depois, faz uma pergunta. “Se você recebesse isso, ia entender o quê?” “O que a pessoa não tá vendo?” “Será que ela sabe quem é o Pedro?” Uma só já basta.|As três perguntas, uma por vez.
+i@m E volta pro que você tava fazendo. Mais tarde, você quer saber “E aí, o que o Léo respondeu?”|Um relógio avança. A conversa volta mais tarde.
+>Aplicação|E se a resposta é sempre “foi boa”?|tenis|Helena
+t@m Tem também a criança que não conta nada. A avó pergunta como foi a escola, ela responde “Foi boa” e acabou a conversa. A pergunta é grande demais. É o dia inteiro ali dentro.|A avó na tela e um silêncio do outro lado.
+i@m Aí a sua pista vem antes da ligação. Enquanto o telefone chama, você diz “Da última vez, a vó tava plantando uma muda. Será que pegou?” E pronto, ele já entra na conversa querendo saber.|O vaso com a muda ao lado do telefone tocando.
+>Aplicação|E com um filho mais velho?|tablet|Helena
+w@m Com um filho adolescente, que vive em grupo de mensagem, experimenta “Se alguém de fora lesse isso, ia entender que é brincadeira?” Ele mesmo percebe quando uma piada pode machucar.|Um grupo com vários balões. Um deles fica em destaque.
+>Fechamento|Dar uma pista numa conversa, em poucas palavras|fala|Helena
+p@m Então, guarda assim. Dar uma pista numa conversa é convidar seu filho a ler ou escutar no lugar de quem vai receber.|As duas mensagens do Dedé, lado a lado.
+c@m A sua parte é fazer uma pergunta e deixar com ele. A parte dele é achar o que falta e decidir o que manda.|As duas partes aparecem uma ao lado da outra.
+w@m E sabe como você percebe que deu certo? Quando ele escreve uma mensagem, para, apaga e escreve de outro jeito, sem ninguém pedir.|Terminar com a mensagem nova na tela.
+## Quem pode ver essa foto?|Escolher uma atividade que orienta, pro filho treinar antes de mandar de verdade, e conversar com ele depois.|sala|celular
+>Explicação|E quando você não tá perto?|relogio|Helena
+w@m E quando não dá pra sentar do lado nem pra dar uma pista? Aí entra o terceiro jeito. Você escolhe uma atividade que orienta, e é ela que ajuda seu filho no seu lugar.|Um relógio e um celular na mesa. Ao fundo, Júlio trabalha.
+c@m Só que, numa conversa pela tela, essa ajuda precisa chegar antes. Na mensagem de verdade, ele aperta o botão e mandou, já foi. Então ele treina primeiro com uma foto de mentirinha. Se errar, é só tentar de novo.|Um envio que não volta. Depois, uma seta que volta pro começo.
+w@m É que nem andar de bicicleta. Primeiro na pracinha, depois na rua.|Uma bicicleta de criança numa praça.
+>Exemplo|A foto do tucano|kids-logo|Debinha
+e@m Existem plataformas com atividades assim. Olha essa aqui.|Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da atividade. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.
+i@d A Debinha desenhou um tucano e quer mostrar a foto só pra quem estuda com ela. Agora ela escolhe quem pode ver. Só ela, a turma ou todo mundo.|Tela real da atividade, sem nenhuma escolha feita. Destacar um botão por vez.
+b@p Todo mundo! Aí mais gente vê meu tucano!|Tela real. Debinha toca em Todo mundo.
+?4@p Se você tivesse do lado dela, o que ia dizer agora?|Tela real. O botão Todo mundo marcado, antes do recado.
+c@d Só que você não tá. Olha quem fala no seu lugar. A atividade mostra os rostos de quem ia ver a foto e avisa que gente de fora também vê. É essa interrogação aqui, no fim da fila.|Tela real com o recado da atividade. Aproximar da fila de rostos e parar na interrogação.
+b@p Gente que eu nem conheço? Então não. Só a turma!|Tela real. Debinha troca pra Turma. A interrogação some da fila.
+>Explicação|Quem ajudou a Debinha?|estrela|Helena
+c@m Reparou que o Júlio nem apareceu? Quem deu a pista foi a atividade. Ela mostrou o que ia acontecer e deixou a Debinha escolher de novo. Quem pensou e decidiu foi a Debinha.|Rever a primeira escolha e a última. Ao fundo, Júlio trabalha na mesa.
+w@m E agora ela tem uma pergunta pra levar pra foto de verdade. “Quem vai ver isso?” Parar pra pensar antes de apertar é aquele freio de novo, o controle inibitório. Ela vai usar isso a vida inteira, em cada foto e em cada mensagem.|A pergunta aparece ao lado de uma foto que ainda não foi enviada.
+i@m E a tela fez a parte dela. Deixou a Debinha errar e tentar de novo, sem nenhuma foto de verdade sair do celular.|A escolha volta pro começo.
+>Comparação|E se eu só falar “toma cuidado”?|fala|Helena
+t@m “Toma cuidado com o que você manda, hein?” A gente fala isso, e tá certo. Só que, pra criança, fica uma dúvida. Cuidado com o quê?|Um balão com um ponto de interrogação.
+c@m No treino, ela enxerga. Aperta um botão, e aparecem os rostos de quem ia receber. Aí ela entende do que você tava falando.|Os rostos aparecem embaixo da foto, um por um.
+>Passo a passo|Como fazer isso na sua casa?|busca|Helena
+i@m Na sua casa, fica assim. Primeiro, escolhe uma atividade em que ele treina mandar foto, recado ou áudio. Faz uma rodada você mesmo e olha aquelas três coisas. O que ele precisa descobrir, o que acontece quando ele erra e o que aparece quando ele pede ajuda.|Primeiro, a foto, o áudio e o desenho. Depois, as três coisas, uma por vez.
+i@m Depois, na primeira vez, faz com ele. Se ele é pequeno ou ainda não dá conta, continua por perto. Quando já der, deixa seguir sozinho.|Os três momentos, um por vez.
+i@m Daí em diante, a sua parte é acompanhar de longe. No fim do dia ou no fim de semana, puxa o assunto. “Quem é que podia ver a foto do tucano?” “E se fosse uma foto sua, pra quem você mandava?” Ele te conta o que pensou, e vocês já combinam como vai ser na conversa de verdade.|Um calendário e um balão de conversa.
+>Aplicação|E na conversa de verdade?|coracao|Helena
+w@m Aí o seu cuidado continua. Com os pequenos, é você que escolhe com quem eles falam. E olha se o aplicativo não abre conversa com estranhos nem pede foto, telefone ou endereço.|Um escudo ao lado de um balão de conversa.
+i@m Com um filho adolescente, abram as configurações juntos, uma vez, e escolham quem pode ver as fotos e quem pode mandar mensagem. Aquilo fica ali, ajudando a proteger, quando você não tá.|Uma tela de configurações, com duas escolhas feitas.
+>Fechamento|Treinar antes de mandar, em poucas palavras|estrela|Helena
+p@m Então, guarda assim. Quando você não pode tá do lado, escolhe uma atividade em que seu filho treina antes de mandar de verdade.|A tela da atividade e uma estrela.
+c@m A sua parte é escolher bem e conversar depois. A parte dele é pensar em quem vai receber e decidir.|As duas partes aparecem lado a lado.
+w@m E sabe como você percebe que deu certo? Quando ele vai mandar uma foto, para e pergunta “Peraí, quem é que vai ver isso?”|Terminar com o celular na mão da criança, ainda sem enviar.
+>Fechamento|Os três jeitos numa conversa|coracao|Helena
+w@m Agora olha os três jeitos juntos. Na chamada com a avó, o Júlio sentou do lado e emprestou as mãos. Na mensagem pro Léo, ele deu uma pista e voltou pra louça. Na foto do tucano, ele nem tava ali, e quem deu a pista foi a atividade.|Os três exemplos lado a lado.
+c@m Nos três, quem pensou em quem tava do outro lado foi o filho.|Helena fala de perto.
+e@m E quando ele faz uma pergunta e ninguém em casa sabe a resposta? Na próxima aula, a gente vai aproveitar esse “não sei”. Agora, faça a atividade “Quem tá do outro lado?”|Terminar com um ponto de interrogação ao lado de um avião de papel.
+# Como descobrir se a resposta faz sentido?|Pesquisar junto, dar uma pista quando o filho já achou uma resposta e escolher uma atividade em que ele treina a pesquisa.|Dá pra concluir isso?|Compare o que duas fontes mostram. Escolha o que já dá para afirmar e combine onde conferir.
+## Não sei, vamos ver?|Pesquisar do lado do filho, sem entregar a resposta.|sala|tablet
+>Explicação|Resposta não falta|busca|Helena
+w@m Hoje, qualquer pergunta tem resposta em dois segundos. Seu filho digita, fala com o celular, pergunta pra inteligência artificial e pronto. Resposta não falta.|Várias respostas aparecem ao mesmo tempo em volta de um celular.
+c@m O difícil é descobrir se ela faz sentido. E isso dá pra treinar em casa, com uma curiosidade qualquer, num sábado de manhã.|As respostas somem. Fica só um ponto de interrogação.
+>Explicação|Os dois sem saber|coracao|Helena
+i@m O primeiro jeito é fazer junto. Numa pesquisa, isso quer dizer que os dois procuram a mesma resposta. Você não vai dar aula. Vai procurar do lado dele.|Pai e filho olham pra mesma tela, do mesmo lado.
+w@m E o melhor assunto é uma curiosidade que ele já tem. Na casa do Dedé, adivinha? Avião.|Um avião pequeno cruza o céu lá no alto.
+>Situação|Que risco é aquele?|riscoceu|Dedé
+i@c Era sábado de manhã, e o Dedé tava na janela. Lá no alto passou um avião, e atrás dele foi ficando um risco branco no céu.|A janela aberta. O avião passa bem pequeno, e o risco cresce atrás dele.
+d@p Pai, por que o avião faz aquele risco no céu?|Dedé aponta pra janela.
+j@p Não sei, filho. O que você acha que é?|Júlio chega na janela e olha pra cima.
+d@p Fumaça do motor! Igual à do caminhão.|Dedé responde na hora, certo do que tá falando.
+j@p E eu acho que é uma nuvem. Como é que a gente descobre?|Júlio aperta os olhos pra enxergar melhor.
+?4@p E você, por onde começaria com o seu filho?|O risco no céu. Nenhuma resposta.
+>Resposta|Que palavras a gente escreve?|busca|Dedé
+d@p Lá em cima a gente não alcança. Vamos ver na internet!|Dedé corre pro tablet.
+j@p Boa! Que palavras a gente escreve?|Júlio senta do lado. O tablet fica com o filho.
+d@p Risco branco.|As duas palavras entram na busca.
+i@c Apareceu de tudo. Giz, faixa de rua, até um tênis. Nada do que eles queriam.|Resultados fictícios, desenhados, que não respondem à pergunta.
+d@p Ih, pai. Faltou falar do avião e do céu!|Dedé volta pra busca e completa as palavras.
+i@c Aí melhorou. Só que uma página dizia que o risco é fumaça, e outra dizia que é gelo. E agora?|Duas páginas fictícias, uma com fumaça e outra com um cristal de gelo.
+d@p Gelo? No céu?|Dedé arregala os olhos.
+>Situação|Quem é que estuda isso?|paginanuvem|Dedé
+j@p E quem será que estuda isso, filho?|Júlio olha pras duas páginas, sem escolher nenhuma.
+d@p Quem estuda nuvem, ué!|Dedé já volta pra busca.
+i@c Procuraram mais uma vez e acharam a página de gente que estuda as nuvens e a chuva. Ela explicava assim.|Uma página fictícia. O nome de quem publicou aparece em cima.
+i@c Do motor do avião sai um ar quente, com água misturada. Lá no alto faz tanto frio que essa água vira gelo na mesma hora. O risco é uma nuvem de gelinho.|O ar quente sai do motor. Um pouco atrás, aparecem os pontinhos de gelo.
+d@p Então não é fumaça! É gelo, pai!|Dedé aponta pra figura e depois pra janela.
+j@p Sai do motor, como você falou. E é nuvem, como eu falei!|Júlio ri.
+d@p Parece a fumacinha do congelador!|Dedé abre o congelador, e a fumacinha aparece.
+i@c E é parecido mesmo. Quando a porta abre, a água que tá no ar esfria e vira uma nuvenzinha.|A fumacinha sai do congelador aberto e desce.
+>Explicação|O que cada um fez?|coracao|Helena
+c@m Repara no Júlio. Ele falou “não sei”, deu o palpite dele e procurou junto. Em nenhum momento pegou o tablet pra resolver.|Duas colunas, a do pai e a do filho.
+w@m E o Dedé? Viu que a busca tava ruim e trocou as palavras. Quando achou uma explicação melhor, largou a ideia da fumaça. Lembra da flexibilidade cognitiva? É ela. Na escola, é o que ele precisa pra mudar de ideia numa experiência de Ciências ou corrigir uma conta que não bateu.|O palpite antigo e a figura do gelo, lado a lado.
+i@m E a tela fez a parte dela. Ninguém ali ia conseguir subir até o avião pra ver de perto. Ela trouxe quem já estudou isso.|A janela de um lado e a página do outro.
+>Comparação|Testar ou pesquisar?|dobras|Helena
+i@m E se a dúvida fosse qual avião de papel voa mais longe? Aí nem precisava de internet. Era só jogar os dois. A pesquisa entra quando não dá pra descobrir testando em casa.|Dois aviões de papel no ar. Depois, o risco lá no alto do céu.
+>Comparação|Eu já sei ou não sei?|fala|Helena
+t@m Agora imagina que o Júlio soubesse e contasse na hora. “Ah, filho, isso é uma nuvem de gelo.” E ele tava certo. Só que a pesquisa acabava ali, e o Dedé não aprendia a descobrir nada.|O pai responde, e o risco some do céu.
+c@m “Não sei, vamos ver?” parece pouca coisa. E é essa frase que faz seu filho procurar.|O risco volta a crescer no céu.
+>Passo a passo|Como pesquisar junto em casa?|livro|Helena
+i@m Primeiro, devolve a pergunta. “O que você acha que é?” E cada um dá um palpite. Quem arrisca um palpite procura com vontade de saber se acertou.|Dois balões, um com cada palpite.
+i@m Depois, escolham juntos as palavras da busca. Se vier coisa demais, pergunta “Que palavra tá faltando?” Com os pequenos, quem digita é você.|A busca com um espaço em branco.
+i@m E não parem na primeira resposta. Procurem quem estuda aquilo e vejam se mais alguém explica a mesma coisa.|Uma página com o nome de quem publicou. Depois, outra ao lado.
+>Aplicação|E se eu tô sem cabeça pra pesquisar?|relogio|Helena
+w@m E se você chegou do trabalho sem cabeça nenhuma pra isso? Deixa ele no comando. Você só senta do lado e vai fazendo pergunta. “Por que você escolheu essa página?” “O que você acha que vai dar?” Ele pesquisa e você faz companhia.|O filho com o tablet. O adulto sentado do lado, com uma xícara.
+i@m E pode ser rapidinho. “Será que peixe dorme?” Dois palpites, uma busca, e pronto. Procura essa com ele, que a resposta é boa.|Um peixe parado no aquário, de noite, com um ponto de interrogação.
+>Aplicação|E com um filho adolescente?|tablet|Helena
+i@m Com um filho mais velho, pesquisem uma coisa que a casa vai decidir. “Que celular vale a pena?” “Qual é o melhor caminho pro passeio?” Ele procura de um lado, você procura do outro, e depois vocês comparam.|Duas telas lado a lado, com listas diferentes.
+>Fechamento|Pesquisar junto, em poucas palavras|busca|Helena
+p@m Então, guarda assim. Pesquisar junto é trocar a resposta pronta por “não sei, vamos ver?”|O risco no céu e a busca.
+c@m A sua parte é dar o seu palpite e procurar do lado dele. A parte dele é dizer o que quer saber, escolher as palavras e conferir.|As duas partes aparecem lado a lado.
+w@m E sabe como você percebe que deu certo? Quando ele olha um resultado e fala “Não, não é isso que eu quero saber.”|Terminar com o filho apontando pra tela.
+## Mais rápido que quais?|Dar uma pista quando o filho já chegou com uma resposta, mesmo sem entender do assunto.|sala|tablet
+>Explicação|Alguém disse ou alguém mostrou?|fala|Helena
+w@m O segundo jeito é dar uma pista e esperar. Na pesquisa, ele serve praquela hora em que seu filho já achou a resposta e vem correndo te contar.|Uma criança chega com o tablet na mão.
+c@m Tem muita coisa que parece certa só porque tá bem contada. Voz bonita, vídeo bem feito, um monte de curtida. A sua pista é uma pergunta que faz ele olhar de novo. E dá pra fazer essa pergunta sem saber nada do assunto.|Um vídeo com muitos enfeites. Os enfeites somem e sobra um avião só.
+>Situação|O campeão do vídeo|videocampeao|Dedé
+i@c Uns dias depois, o Dedé achou um vídeo com música de suspense e uma letra enorme. “O avião mais rápido do mundo!” Era um avião preto, comprido, lindo.|O vídeo mostra só o avião preto, com um brilho em volta.
+d@p Pai, achei! Esse é o avião mais rápido do mundo!|Dedé mostra o tablet.
+i@c O Júlio tá com um pé pra fora de casa, indo buscar a Debinha. Não dá tempo nem de ver o vídeo.|Júlio na porta, com a chave na mão.
+?4@c O que você perguntaria, assim, na correria?|O vídeo parado, com um avião só.
+>Resposta|Ele só mostrou um|busca|Dedé
+j@p Mais rápido que quais, filho?|Júlio pergunta da porta.
+e@c E saiu. O Dedé voltou o vídeo.|A porta fecha. Dedé fica com o tablet.
+d@p Ué... Ele só mostrou um! Não falou de nenhum outro.|Só o Dedé em cena. Ele procura outro avião no vídeo.
+i@c Aí ele foi atrás dos outros. E achou a página de um museu de aviões, com a velocidade de cada um.|Uma página fictícia de museu, com dois aviões e duas barras.
+d@p Olha! Esse aqui é mais rápido ainda!|Só o Dedé em cena. Ele compara as duas barras.
+i@c Só que esse tem motor de foguete. E nem saía do chão sozinho. Subia preso embaixo da asa de um avião grandão e era solto lá no alto.|O avião grande leva o pequeno. Lá no alto, ele se solta e acende o motor.
+d@p Então depende! Sem foguete é um. Com foguete é outro!|Dedé levanta um dedo de cada mão.
+>Situação|E qual é o mais rápido?|museu|Dedé
+j@p E aí, filho, qual é o mais rápido?|Júlio volta e pendura a chave.
+d@p Depende, pai! Vale foguete ou não vale?|Dedé vira o tablet pro pai.
+j@p Foguete? Num avião?|Júlio para no meio da sala.
+d@p Senta aqui que eu te mostro!|Dedé abre espaço no sofá.
+>Explicação|O que essa pergunta fez?|busca|Helena
+c@m Repara que o Júlio não falou que o vídeo tava errado. Nem dava pra saber. Ele só perguntou dos aviões que não apareceram.|O vídeo com um avião só e um espaço vazio do lado.
+w@m O resto foi com o Dedé. Ele voltou, viu o que faltava, procurou em outro lugar e comparou. Isso é pensamento crítico. É o que ele vai usar pra fazer um trabalho da escola e, mais pra frente, pra não cair em golpe.|O vídeo e a página do museu lado a lado. Depois, um caderno.
+i@m E a tela fez a parte dela. Deixou ele voltar o vídeo e entrar num museu que fica em outro país.|O vídeo volta, e a página do museu abre ao lado.
+>Passo a passo|E se eu não entendo do assunto?|livro|Helena
+w@m “Mas, Helena, e se eu não entendo nada do que ele tá pesquisando?” Fica até melhor, porque aí você não corre o risco de responder por ele. Guarda essas três perguntas. Elas servem pra vídeo, notícia, trabalho da escola e propaganda.|Três cartões vazios.
+i@m Quem tá dizendo isso? O que essa pessoa mostrou? E o que ainda falta saber?|Os três cartões se preenchem, um por vez.
+i@m Escolhe uma, pergunta e volta pro que você tava fazendo. Quando der, você quer saber o que ele achou.|Um cartão passa pra mão da criança.
+>Exemplo|O dinossauro da ilha|dino|Debinha
+b@p Pai, acharam um dinossauro vivo numa ilha!|Debinha chega com o tablet.
+j@p Vivo? E quem foi que mostrou?|Júlio passa com o cesto de roupa e continua andando.
+b@p Foi um moço... Ih, tem nome de filme aqui embaixo!|Só a Debinha em cena. Ela olha de novo pra tela.
+c@m O Júlio usou a primeira pergunta. Não precisou falar que dinossauro não existe mais. Quem descobriu que era um filme foi ela.|A tela com um dinossauro e uma claquete.
+>Comparação|Dizer que é mentira ou perguntar?|fala|Helena
+t@m Se a gente fala “Isso é mentira”, o assunto morre ali. Ele fica chateado e, da próxima vez, precisa vir perguntar pra você de novo. Quando você pergunta, ele aprende a conferir sozinho.|A resposta do adulto apaga a tela. A pergunta acende de novo.
+>Aplicação|E quando a máquina faz tudo?|robo|Helena
+i@m Tem outra hora ótima pra uma pista. É quando ele fala “Já acabei! A inteligência artificial fez tudo.” O trabalho ficou pronto. Só que a máquina fez justamente a parte em que ele ia pensar.|Uma folha pronta ao lado de um robô simples.
+i@m Aí você pergunta “E do seu jeito, como você ia contar isso pra vó?” E deixa ele tentar com as palavras dele.|A folha fecha. Fica só um balão de fala.
+>Aplicação|E a notícia do grupo?|convite|Helena
+w@m Com um filho adolescente, pega aquela notícia que chegou no grupo da família. “Como é que a gente sabe se isso é verdade?” E deixa ele investigar. Ele vai adorar pegar um engano dos adultos.|Uma mensagem de grupo, com um ponto de interrogação.
+>Fechamento|Dar uma pista na pesquisa, em poucas palavras|busca|Helena
+p@m Então, guarda assim. Dar uma pista na pesquisa é perguntar do que não apareceu.|O vídeo com um avião só e o espaço vazio do lado.
+c@m A sua parte é fazer uma pergunta, sem dizer se é verdade ou mentira. A parte dele é olhar de novo e achar o que falta.|As duas partes aparecem lado a lado.
+w@m E sabe como você percebe que deu certo? Quando ele pergunta antes de você. “Pai, mas quem foi que falou isso?”|Terminar com a criança fazendo a pergunta.
+## O que o tucano come?|Escolher uma atividade de pesquisa que orienta, acompanhar de longe e conversar depois sobre o que o filho descobriu.|sala|tablet
+>Explicação|E quando ele pesquisa sozinho?|relogio|Helena
+w@m Agora, o terceiro jeito. Tem dia em que ele vai pesquisar sem você. A dúvida apareceu na hora em que você tá trabalhando, e ele não quer esperar.|Um relógio, um adulto trabalhando e uma criança com o tablet.
+c@m Nesse dia, o que ajuda é ele já ter treinado num lugar que orienta. Na busca de verdade vem tudo junto, propaganda, vídeo, notícia. Uma boa atividade tira esse barulho e deixa só a parte de pensar.|Muitos quadrinhos na tela. Eles vão sumindo até sobrar uma pergunta.
+>Exemplo|O que o tucano come?|kids-logo|Debinha
+e@m Existem plataformas com atividades assim. Olha essa aqui.|Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da atividade. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.
+i@d A Debinha quer descobrir o que o tucano come. Pra buscar, ela tem que escolher duas palavras.|Tela real da busca, ainda sem palavras.
+b@p Tucano e ninho! Eu adoro ninho!|Tela real. Ela escolhe Tucano e Ninho.
+?4@p Será que essa busca responde a pergunta dela?|Tela real. O resultado da busca, com a página ainda fechada.
+c@d Olha o que apareceu. Uma página sobre o ninho do tucano. A atividade não mostra a resposta. Pede pra ela conferir a ave e o assunto, e deixa buscar de novo.|Tela real com a página do ninho e o recado da atividade.
+b@p Ah, eu quero saber da comida! Tucano e comida!|Tela real. A busca agora traz a página da comida.
+i@d Agora, sim. Ela abre a página, lê e marca a resposta.|Tela real com o texto da página e as figuras pra marcar.
+b@p Ele come fruta! E bichinho pequeno também!|Tela real. A resposta marcada.
+>Exemplo|A figura que veio errada|robo|Debinha
+i@d E tem uma sobre a inteligência artificial. O pedido foi uma figura com um tucano e uma banana. O ajudante do computador mandou essa.|Tela real com o pedido e a figura.
+b@p A banana tá certa. Mas isso aí é uma arara!|Tela real. Debinha compara com o pedido.
+c@d Metade certa, metade errada, e tudo muito bonito. Ela só percebeu porque comparou com o que tinha sido pedido.|Tela real com o recado de que o ajudante também erra.
+>Explicação|Quem ajudou a Debinha?|estrela|Helena
+w@m O Júlio nem tava ali. A atividade avisou que faltava conferir e deixou ela tentar outra vez. Trocar a palavra, ler e comparar, isso foi tudo com ela.|Rever a primeira busca e a segunda. Ao fundo, Júlio trabalha na mesa.
+>Passo a passo|Como escolher onde ele pesquisa?|busca|Helena
+i@m Na hora de escolher, começa por um assunto que ele ama. Bicho, espaço, futebol. Tem enciclopédia pra criança, página de museu e atividade de pesquisa, como essa.|Três opções, uma por vez.
+i@m Depois, faz uma rodada você mesmo e olha aquelas três coisas. O que ele precisa descobrir, o que acontece quando ele erra e o que aparece quando ele pede ajuda. Se é só apertar e copiar, procura outra.|As três coisas, uma por vez.
+>Aplicação|E a inteligência artificial?|robo|Helena
+i@m Ela também pode ajudar, desde que o pedido mude. Em vez de “Faz pra mim”, ele pede “Me explica com um exemplo” ou “Me dá uma pista”. E confere em outro lugar, porque a máquina erra, como você acabou de ver.|O pedido antigo troca pelo novo.
+c@m Só olha antes a idade mínima do aplicativo. Com os menores, quem usa é você, com ele do lado. E nada de escrever nome, foto ou endereço.|Um escudo ao lado do robô.
+>Aplicação|A primeira vez e as outras|coracao|Helena
+w@m Na primeira vez, pesquisa com ele. Se ele é pequeno ou se perde no meio do caminho, continua por perto. Quando já der conta, deixa seguir sozinho. Um filho adolescente pode ir além e te mostrar dois lugares que dizem a mesma coisa.|Os três momentos, um por vez.
+>Passo a passo|Como acompanhar de longe?|calendario|Helena
+c@m Daí em diante, a sua parte é acompanhar de longe e querer saber.|Helena fala de perto.
+i@m No fim do dia ou no fim de semana, puxa o assunto. “O que você descobriu essa semana que eu não sei?” “Onde você achou isso?” “Era o que você tava pensando?” Ele conta com as palavras dele, e você ainda descobre o que o tucano come.|Um calendário e um balão de conversa.
+>Fechamento|Escolher onde ele pesquisa, em poucas palavras|estrela|Helena
+p@m Então, guarda assim. Escolher uma atividade de pesquisa é dar pro seu filho um lugar pra perguntar, procurar e conferir.|A busca do tucano e uma estrela.
+c@m A sua parte é escolher bem, acompanhar de longe e querer saber. A parte dele é procurar, ler e comparar.|As duas partes aparecem lado a lado.
+w@m E sabe como você percebe que deu certo? Quando ele consegue te explicar com a tela desligada.|Terminar com o tablet apagado e a criança falando.
+>Fechamento|Os três jeitos numa pesquisa|coracao|Helena
+w@m Agora olha os três jeitos juntos. Com o risco no céu, o Júlio procurou do lado do Dedé. Com o avião mais rápido do mundo, ele fez uma pergunta e saiu. Com o tucano, quem orientou foi a atividade, e a conversa ficou pra depois.|Os três exemplos lado a lado.
+c@m Nos três, quem descobriu foi o filho.|Helena fala de perto.
+e@m E quando ele quer fazer uma coisa que ainda nem existe? Essa é a conversa da próxima aula. Agora, faça a atividade “Dá pra concluir isso?”|Terminar com uma folha em branco ao lado de um lápis.

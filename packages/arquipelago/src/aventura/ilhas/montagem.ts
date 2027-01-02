@@ -53,6 +53,7 @@ const TAU = PI * 2
 
 import R from '@dimforge/rapier3d-compat'
 import { centroDoRio } from '../aguas'
+import { pintarPatiosDosCenarios } from '../cenarios/montagem'
 import { decorarPracas, matizesDaIlha, prepararPracas } from '../cenariosMapa'
 import { jardins } from '../cenariosSinais'
 import { camada, grupo } from '../fisica/camadas'
@@ -93,7 +94,8 @@ export function* montarIlha(
   const Z = offset(i),
     safe: [number, number, number][] = [],
     road: T.Vector3[] = [],
-    putL: Adicionar = (id, x, z, h, a = 0, b = 0, v = 0, d = 0) => put(id, x, z + Z, h, a, b, v, d)
+    putL: Adicionar = (id, x, z, h, a, b, v, d, implantacao) =>
+      put(id, x, z + Z, h, a, b, v, d, implantacao)
   function main(id: string, x: number, z: number, h: number, a = 0, block = 0.78) {
     const o = putL(id, x, z, h, a, block, -0.07, 195)
     safe.push([x, z, max(o.w, o.d) * 0.52])
@@ -231,6 +233,7 @@ export function* montarIlha(
   }
   yield 'mapa'
   matizesDaIlha(i, q)
+  pintarPatiosDosCenarios(i, q)
   pintarCaminhos(q, vias, originais, ilha)
   for (const [label, x, z] of sites[i]!) {
     if (label === 'Morada' || label === 'Cabana') continue
@@ -274,11 +277,12 @@ export function* montarIlha(
     putL('flowers', k * 5, z + 1.65, 0.7)
   }
   for (const a of [-1, 1]) {
+    const limite = i ? undefined : ({ cercaDoLote: true } as const)
     for (let j = 0; j < (a > 0 ? 3 : 4); j++)
-      putL('fence', lotX + (4.7 + j * 3.7) * a + 2.5, floor + 12.4, 1, 0, 0.82)
+      putL('fence', lotX + (4.7 + j * 3.7) * a + 2.5, floor + 12.4, 1, 0, 0.82, 0, 0, limite)
     for (let j = 0; j < 6; j++)
       if (a === -1 || j === 0 || j >= 3)
-        putL('fence', lotX + a * 16.45, floor + 10 - j * 4, 1, -PI / 2, 0.77)
+        putL('fence', lotX + a * 16.45, floor + 10 - j * 4, 1, -PI / 2, 0.77, 0, 0, limite)
     putL('post', -8.6 + 3.51 * a, floor + 13.25, 3, a > 0 ? PI : 0, 0.13)
     for (let j = 0; j < 8; j++) {
       const x = -8.5 + (4.1 + j * 0.92) * a
@@ -469,6 +473,7 @@ export function* montarIlha(
       piece.computeVertexNormals()
       const groundPart = mesh(piece, groundM.material, 0, 0, Z)
       groundPart.castShadow = false
+      groundPart.renderOrder = 1
       yield 'malhas'
     }
   if (!(pos.array instanceof Float32Array) || !geom.index)

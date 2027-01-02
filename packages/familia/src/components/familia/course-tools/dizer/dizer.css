@@ -1,0 +1,484 @@
+.dizer {
+  container-name: dizer;
+  --navy: #002a73;
+  --gold: #fff1cd;
+}
+.dizer :is(h1, h2, h3) {
+  font-weight: 900;
+  line-height: 1.2;
+}
+.dizer h2 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+.dizer h3 {
+  font-size: 1.18rem;
+}
+.dizer .sz-btn-outline,
+.dizer a,
+.dz-lesson {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 800;
+}
+.dizer .sz-btn-outline {
+  background: white;
+  padding: 8px 14px;
+  justify-content: center;
+}
+.dizer svg {
+  flex: none;
+  width: 20px;
+}
+.dz-loading,
+.dz-form {
+  margin: 20px auto;
+  max-width: 480px;
+  min-height: 280px;
+}
+.dz-start,
+.dz-body,
+.dz-skills,
+.dz-help {
+  margin-top: 16px;
+}
+.dz-uses,
+.dz-options,
+.dz-skills,
+.dz-time,
+.dz-say,
+.dz-warning,
+.dz-help,
+.dz-help ol,
+.dz-help section {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.dz-uses {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+}
+.dz-uses button,
+.dz-options button,
+.dz-time button {
+  border: 2px solid transparent;
+  border-radius: 16px;
+  font-weight: 800;
+  line-height: 1.22;
+}
+.dz-uses button {
+  position: relative;
+  grid-column: span 2;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 7px;
+  font-size: 0.9375rem;
+  min-height: 92px;
+  padding: 9px 0;
+}
+.dz-uses button:nth-child(n + 4) {
+  grid-column: span 3;
+}
+.dizer .dz-scene {
+  width: 76px;
+  height: auto;
+}
+.dz-uses svg {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  background: white;
+  border-radius: 50%;
+  color: var(--blue);
+}
+.dz-strip,
+.dz-card header,
+.dz-options button,
+.dz-skills > div,
+.dz-help li,
+.dz-shield {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.dz-strip {
+  padding: 6px 6px 6px 12px;
+  border-radius: 16px;
+  margin-bottom: 14px;
+  font-weight: 800;
+  flex-wrap: wrap;
+}
+.dz-strip button {
+  margin-left: auto;
+}
+.dz-options button {
+  min-height: 70px;
+  padding: 6px 10px;
+  border-color: var(--edge);
+  font-size: 1.05rem;
+  text-align: left;
+}
+.dz-options button span,
+.dz-card header div {
+  flex: 1;
+}
+.dz-options button[aria-pressed="true"],
+.dz-uses button[aria-pressed="true"],
+.dz-time button[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: #eaf3ff;
+  box-shadow: 0 0 0 2px var(--mist);
+}
+.dz-list p {
+  margin-top: 10px;
+  color: #415175;
+}
+.dz-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  border: 1px solid var(--edge);
+}
+.dz-card header {
+  padding: 9px 12px;
+  border-radius: 19px 19px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+.dz-card header .dz-scene,
+.dz-options .dz-scene {
+  max-width: 26%;
+}
+.dz-card header button {
+  padding-inline: 10px;
+}
+.dz-card strong,
+.dz-skills strong {
+  display: block;
+  font-weight: 800;
+}
+.dz-say,
+.dz-alt,
+.dz-warning {
+  padding: 14px 16px;
+  font-size: 1.0625rem;
+}
+.dz-say {
+  background: var(--gold);
+  color: var(--navy);
+  gap: 12px;
+}
+.dz-say > strong {
+  color: #6d4b00;
+  font-size: 1rem;
+}
+.dz-say blockquote {
+  font-weight: 900;
+  font-size: 1.28rem;
+  line-height: 1.28;
+  text-wrap: pretty;
+}
+.dz-say button {
+  justify-self: start;
+}
+.dz-time {
+  padding: 5px 12px 14px;
+}
+.dz-time button {
+  background: transparent;
+  padding: 6px;
+  color: var(--navy);
+  font-size: 0.9375rem;
+  border-radius: 12px;
+}
+.dz-time button[aria-pressed="true"] {
+  background: white;
+  box-shadow: none;
+}
+.dz-alt strong {
+  color: var(--blue);
+  font-size: 1rem;
+}
+.dz-warning {
+  background: #ffe4dc;
+}
+.dz-warning button {
+  text-align: left;
+}
+.dz-lesson {
+  padding: 6px 16px;
+  border-top: 1px solid var(--mist);
+}
+.dz-skills {
+  background: var(--mist);
+  border-radius: 16px;
+  gap: 0;
+}
+.dz-skills > div,
+.dz-help li {
+  align-items: flex-start;
+  padding: 14px 16px;
+}
+.dz-skills > div + div {
+  border-top: 1px solid var(--edge);
+}
+.dz-skills svg,
+.dz-help li span {
+  background: var(--blue);
+  color: white;
+  padding: 8px;
+  border-radius: 11px;
+  width: 38px;
+  height: 38px;
+}
+.dz-skills div:nth-child(2) svg,
+.dz-help li span {
+  background: var(--navy);
+}
+.dz-skills div:last-child svg {
+  background: #087958;
+}
+.dz-skills strong {
+  font-size: 0.9375rem;
+  color: #415175;
+}
+.dz-another {
+  width: 100%;
+  margin-top: 14px;
+}
+.dz-shield {
+  font-size: 1.4rem;
+}
+.dz-shield img {
+  background: #ffe6d5;
+  border-radius: 16px;
+  padding: 6px;
+}
+.dz-help {
+  gap: 20px;
+}
+.dz-help li {
+  background: #eef3fa;
+  border-radius: 16px;
+}
+.dz-help li:first-child {
+  background: var(--gold);
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: var(--navy);
+}
+.dz-help li span {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  font-weight: 900;
+  font-size: 1rem;
+}
+.dz-help section p + p {
+  margin-top: 8px;
+}
+.dz-help h2 {
+  margin: 0;
+}
+.dz-help a.sz-btn-outline {
+  color: inherit;
+}
+.dz-time > div {
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  background: #fffaf0;
+  border-radius: 15px;
+  grid-template-columns: 1fr 1fr;
+}
+.dizer .dz-scene {
+  aspect-ratio: 122 / 88;
+}
+@container dizer (width < 600px) {
+  .dizer .dz-card header h3 {
+    font-size: max(17px, 0.95rem);
+  }
+  .dizer .dz-card header .dz-scene {
+    max-width: 22%;
+  }
+  .dizer .dz-card header button {
+    padding-inline: 8px;
+  }
+  .dizer .dz-card header {
+    gap: 7px;
+    padding-inline: 9px;
+  }
+  .dizer .dz-time button {
+    font-size: max(15px, 0.84rem);
+    padding: 7px 5px;
+  }
+  .dizer:not([data-step="0"]) :is(.dz-start, .tool-purpose, .tool-actions),
+  .dizer[data-step="2"] .dz-list,
+  .dz-result > h2 {
+    display: none;
+  }
+  .dizer .dz-time {
+    order: 2;
+    background: var(--gold) !important;
+  }
+  .dz-say {
+    order: 1;
+  }
+  .dz-alt,
+  .dz-warning,
+  .dz-lesson {
+    order: 3;
+  }
+  .dz-uses button {
+    font-size: max(15px, 0.835rem);
+    padding-block: 6px;
+    min-height: 84px;
+  }
+  .dz-uses {
+    gap: 6px;
+  }
+  .dz-start {
+    margin-top: 10px;
+  }
+  .dizer .dz-start h2 {
+    font-size: max(17px, 0.95rem);
+    margin-bottom: 10px;
+  }
+  .dizer .tool-path > div {
+    padding-block: 2px;
+  }
+  .dizer .gj-main.sz-card {
+    padding: 13px;
+  }
+  .dizer .tool-name {
+    padding-inline: 7px;
+  }
+  .dizer .tool-name h1 {
+    font-size: 1rem;
+  }
+  .dizer .tool-actions button {
+    width: 100%;
+  }
+  .dizer .tool-actions {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--mist);
+  }
+  .dizer .tool-actions:empty {
+    display: none;
+  }
+}
+@container dizer (width < 316px) {
+  .dz-uses button {
+    grid-column: span 3;
+  }
+  .dz-uses button:last-child {
+    grid-column: 1 / -1;
+  }
+  .dz-card header .dz-scene {
+    display: none;
+  }
+  .dz-say blockquote {
+    font-size: 1.17rem;
+  }
+}
+@container dizer (width >= 600px) {
+  .dz-strip,
+  .dizer .dz-card header button,
+  .dizer .dz-another,
+  .dz-options button[aria-pressed="false"] svg:not(.dz-scene) {
+    display: none;
+  }
+  .dz-uses {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .dz-uses button:nth-child(n) {
+    grid-column: auto;
+    min-height: 106px;
+  }
+  .dz-uses:has([aria-pressed="true"]) [aria-pressed="false"] {
+    filter: saturate(0.6);
+  }
+  .dizer[data-step="1"] .dz-options {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dizer[data-step="2"] .dz-body,
+  .dz-help {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+    gap: 20px;
+  }
+  .dz-help {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .dz-skills {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dz-skills > div + div {
+    border-top: none;
+    border-left: 1px solid var(--edge);
+  }
+  .dz-card header {
+    padding: 14px 16px;
+  }
+  .dz-card header .dz-scene {
+    width: 106px;
+    max-width: 32%;
+  }
+  .dz-card header h3 {
+    font-size: 1.35rem;
+  }
+}
+@container dizer (width >= 880px) {
+  .dz-uses button,
+  .dz-options button {
+    font-size: 1.08rem;
+  }
+  .dz-say,
+  .dz-alt,
+  .dz-warning {
+    padding: 20px 22px;
+  }
+  .dz-say blockquote {
+    font-size: 1.48rem;
+  }
+  .dz-start,
+  .dz-body,
+  .dz-skills {
+    margin-top: 22px;
+  }
+  .dz-options button {
+    min-height: 76px;
+  }
+}
+@container dizer (width < 14rem) {
+  .dizer .dz-uses button:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+  .dizer .dz-time > div {
+    grid-template-columns: 1fr;
+  }
+  .dizer .dz-card header,
+  .dz-options button,
+  .dz-skills > div,
+  .dz-help li,
+  .dz-shield {
+    flex-wrap: wrap;
+  }
+  .dizer .dz-card header div,
+  .dz-options button span,
+  .dz-skills p,
+  .dz-help li div {
+    flex-basis: 100%;
+  }
+  .dizer .tool-name {
+    flex-basis: 70%;
+  }
+  .dizer .tool-child {
+    max-width: 100%;
+  }
+}

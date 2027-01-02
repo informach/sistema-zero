@@ -1,0 +1,43 @@
+{
+  "version": 5,
+  "courseSlug": "teste-atividades-familia",
+  "lessonSlug": "aula-3",
+  "title": "Três jeitos de ajudar",
+  "blocks": [
+    {
+      "key": "tres-jeitos-de-ajudar",
+      "content": {
+        "kind": "interactive",
+        "title": "Três jeitos de ajudar",
+        "instructions": "Quatro momentos de uma semana comum. Como você entra em cada um, e o que diz?",
+        "required": false,
+        "collects": [
+          "participar"
+        ],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "tres-jeitos-de-ajudar"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte",
+      "title": "Três jeitos de ajudar",
+      "objective": "Escolher a ajuda que faz a tela trabalhar a favor do seu filho, no tempo que você tem.",
+      "intent": "application",
+      "blockKeys": [
+        "tres-jeitos-de-ajudar"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

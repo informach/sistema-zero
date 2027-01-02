@@ -177,3 +177,11 @@ test('lista de exclusões indisponível mostra falha e permite nova conferência
   expect(screen.queryByRole('alert') !== null).toBe(true)
   expect(screen.queryByRole('button', { name: 'Conferir exclusões' }) !== null).toBe(true)
 })
+
+test('não oferece exclusões quando o Auth informa que o recurso está desligado', async () => {
+  serve(() => Response.json({ error: { code: 'LEARNER_REMOVAL_DISABLED' } }, { status: 404 }))
+  render(<PendingRemovals />)
+  await act(async () => {})
+  expect(screen.queryByRole('alert')).toBeNull()
+  expect(screen.queryByText('Exclusões marcadas')).toBeNull()
+})

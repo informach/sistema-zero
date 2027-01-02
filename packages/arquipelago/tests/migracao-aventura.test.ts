@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { gunzipSync } from 'node:zlib'
 import { arteDaAventura } from '../scripts/arte-da-aventura'
 import clipes from '../src/aventura/apresentacao/clipes.json'
+import fontesDosCenarios from '../src/aventura/cenarios/fontes.json'
 import { type ManifestoDaAventura, pacotesDaIlha } from '../src/aventura/recursos/manifesto'
 import { recursosDoAvatar } from '../src/aventura/recursos/vida-avatar'
 
@@ -13,7 +14,10 @@ test('a publicação e o playground compartilham os quatro pacotes e o mesmo Wor
   const recanto = await Bun.file(
     new URL('../src/aventura/recanto/arte.json', import.meta.url),
   ).json()
-  const fonte = { ...legado, ...recanto }
+  const cenarios = await Bun.file(
+    new URL('../src/aventura/cenarios/arte.json', import.meta.url),
+  ).json()
+  const fonte = { ...legado, ...recanto, ...cenarios }
   const encontrados: Record<string, string> = {}
   expect(arquivos.size).toBe(5)
   expect(m.worker).toMatch(/^parte-[a-z0-9]+\.js$/)
@@ -45,6 +49,8 @@ test('a publicação e o playground compartilham os quatro pacotes e o mesmo Wor
   expect(m.pacotes.find((p) => p.setor === 'faisca')!.ids).toEqual(
     expect.arrayContaining(Object.keys(recanto)),
   )
+  for (const [nome, { setor }] of Object.entries(fontesDosCenarios.modelos))
+    expect(m.pacotes.find((p) => p.setor === setor)?.ids).toContain(`cenario_${nome}`)
   for (const id of Object.keys(fonte)) expect(encontrados[id] === fonte[id]).toBe(true)
   m.pacotes.reverse()
   for (const [i, primeiro] of (['faisca', 'bosque'] as const).entries()) {

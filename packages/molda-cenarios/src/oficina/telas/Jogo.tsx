@@ -1,10 +1,14 @@
 import {
   alteracoesDaCamera,
+  type ComandoDeCenario,
   cameraDoMarcador,
+  conferirAtividades,
   type DocumentoDeCenario,
+  definirAtividade,
   type FonteDeAlturas,
   indiceDaOrganizacao,
   medidasDoMarcador,
+  pontoAtivo,
 } from '@sistemazero/molda-cenarios-core/v2'
 import type { Palco } from '@sistemazero/molda-cenarios-motor'
 import {
@@ -23,9 +27,12 @@ import {
 import { useState } from 'react'
 import { mudarApoioDoMarcador, NOMES_JOGO, tipoDoMarcador } from '../jogo-formulario'
 import type { useJogo } from '../useJogo'
+import { AtividadeDoMarcador } from './AtividadeDoMarcador'
 import { CampoVetor } from './CamposDoJogo'
+import { MapaDeJogo } from './MapaDeJogo'
 import { MarcadorParametros } from './MarcadorParametros'
 import { MarcadorPontos } from './MarcadorPontos'
+import { EditorMissao, ListaMissoes } from './Missoes'
 import { CampoNumero } from './Painel'
 import { Propriedades } from './Propriedades'
 
@@ -47,6 +54,7 @@ export const FERRAMENTAS_LUZ = [
 
 export function Jogo({
   jogo: t,
+  executar,
   documento,
   selecao,
   indisponivel,
@@ -58,6 +66,7 @@ export function Jogo({
   apenasLuzes = false,
   chavesDaEquipe,
 }: {
+  executar?: (comandos: ComandoDeCenario[]) => boolean
   jogo: ReturnType<typeof useJogo>
   documento: DocumentoDeCenario
   selecao: readonly string[]
@@ -89,6 +98,13 @@ export function Jogo({
       t.informarErro(erro instanceof Error ? erro.message : 'Não consegui usar esta vista.')
     }
   }
+  const marcas = documento.marcadores.filter((p) => !indice.flags.get(p.id)?.oculto)
+  const pontos = apenasLuzes
+    ? []
+    : documento.marcadores.flatMap((p) => {
+        const a = pontoAtivo(p)
+        return a && !indice.flags.get(p.id)?.oculto ? [a] : []
+      })
   let medida: string | null = null
   if (m?.configuracao?.tipo === 'regua' || m?.configuracao?.tipo === 'rota') {
     try {
@@ -131,9 +147,47 @@ export function Jogo({
               </button>
             ))}
           </div>
+          {!apenasLuzes && (
+            <ListaMissoes marcas={marcas} selecao={escolhido?.id} selecionar={aoSelecionar} />
+          )}
+          <MapaDeJogo pontos={pontos} selecionar={aoSelecionar} />
+          {pontos.length > 0 &&
+            conferirAtividades(pontos, alturaDoAvatar() * 0.17).map((erro) => (
+              <p className="mcn-recusa" key={erro}>
+                {erro}
+              </p>
+            ))}
           {escolhido ? (
             <section className="mcn-grupo" aria-label="Marcador escolhido">
               <h3>{escolhido.nome}</h3>
+              {executar && !apenasLuzes && marcas.includes(escolhido) && (
+                <EditorMissao
+                  key={JSON.stringify(['missao', escolhido.id, escolhido.propriedades])}
+                  oficial={!chavesDaEquipe}
+                  marcas={marcas}
+                  marcador={escolhido}
+                  pontos={pontos}
+                  bloqueado={indisponivel || !!indice.flags.get(escolhido.id)?.bloqueado}
+                  salvar={(marcador) => executar([{ tipo: 'marcador.definir', marcador }])}
+                />
+              )}
+              {executar && !apenasLuzes ? (
+                <AtividadeDoMarcador
+                  key={JSON.stringify([escolhido.id, escolhido.propriedades])}
+                  marcador={escolhido}
+                  bloqueado={indisponivel || !!indice.flags.get(escolhido.id)?.bloqueado}
+                  salvar={(a) =>
+                    tentar(() => {
+                      if (
+                        !executar([
+                          { tipo: 'marcador.definir', marcador: definirAtividade(escolhido, a) },
+                        ])
+                      )
+                        t.informarErro('Não foi possível alterar o objetivo.')
+                    })
+                  }
+                />
+              ) : null}
               <p className="text-sm text-mld-muted">
                 {NOMES_JOGO[tipoDoMarcador(escolhido)]} · use Mover e Girar no palco, ou abra os
                 parâmetros.

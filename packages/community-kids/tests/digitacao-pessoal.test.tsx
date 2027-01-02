@@ -120,6 +120,35 @@ test('pausa no fim do aquecimento, retoma na próxima rodada e guarda a lição 
   expect(localStorage.getItem('qa:b:digitacao:2')).toBe(null)
 })
 
+test('o aquecimento recupera erros de outras lições, separando números e vogais na Faísca', async () => {
+  const erros = { i: 2, '3': 1 }
+  const ontem = concluir(vazio, { id: 'a', dia: '2027-01-01', medida: { ...medida, erros } })
+  const hoje = concluir(ontem, { id: 'b', dia: '2027-01-02', medida: { ...medida, erros } })
+  localStorage.setItem('qa:rever:digitacao:2', JSON.stringify(hoje))
+  render(
+    <DigitacaoPessoal
+      janela={{ programa: { id: 'Digitação', nome: 'Digitação', cor: 'azul', icone: Keyboard } }}
+      faixa="faisca"
+      n={0}
+      perfil="rever"
+      chave="qa:rever"
+      ativo
+    />,
+  )
+  fireEvent.click(await screen.findByRole('button', { name: 'Começar treino' }))
+  for (const tecla of ['i', '3']) {
+    const teclado = await screen.findByRole('group', { name: 'Teclado' })
+    const botao = teclado.querySelector<HTMLButtonElement>(`button[data-tecla="${tecla}"]`)!
+    fireEvent.click(botao)
+    fireEvent.click(botao)
+    fireEvent.click(await screen.findByRole('button', { name: 'Próxima rodada' }))
+  }
+  expect(document.querySelector('.kz-dig-frase')?.getAttribute('aria-label')).toBe('aa')
+  const guardado = JSON.parse(localStorage.getItem('qa:rever:digitacao:2')!)
+  expect(guardado.registros).toHaveLength(4)
+  expect(guardado.sessao.etapa).toBe(1)
+})
+
 test('Faísca pode digitar 1, 2 e 3 no teclado da rodada numérica sem trocar para um campo', async () => {
   const janela = {
     programa: { id: 'Digitação', nome: 'Digitação', cor: 'azul', icone: Keyboard },

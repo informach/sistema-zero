@@ -1,0 +1,146 @@
+# O que o Plano Telas Aliadas usa com qualquer assunto.
+# Faixas: 7 (até 7 anos), 8 (de 8 a 11) e 12 (12 ou mais).
+# {quando} é a hora que a pessoa escolhe. {assunto} é o nome do interesse, em minúsculas.
+# ~ antes da palavra diz que aquele “ele” não é o filho.
+
+# ── “Outra frase”: serve quando a frase do assunto não combina com o que ele tá fazendo na hora.
+# Linha: faixa|dia|uso|frase|repare se
+@frases
+7|corrido|Assistir|Quando aparecer uma coisa engraçada, vem me contar!|ele conta quem fez a graça e o que aconteceu.
+7|corrido|Assistir|Que barulho tem aí? Vem fazer igual pra mim!|ele volta pra ouvir de novo antes de imitar.
+7|corrido|Jogar|Quando você conseguir, vem me mostrar como foi!|ele mostra com a mão o que fez primeiro.
+7|corrido|Jogar|Acha uma coisa bem pequenininha nesse jogo e vem me mostrar!|ele olha a tela toda antes de escolher.
+7|corrido|Comunicar|Faz uma pergunta pra vó e vem me contar o que ela falou!|ele espera a vó terminar de falar.
+7|corrido|Comunicar|Grava um recadinho pro vô. Depois a gente manda junto!|ele escuta o recado e quer gravar de novo.
+7|corrido|Pesquisar|Deixei umas fotos abertas pra você. Qual é a mais diferente? Vem me mostrar!|ele olha todas antes de escolher.
+7|corrido|Pesquisar|Escolhe uma foto e vem me contar o que tá acontecendo nela!|ele aponta uma pista da foto.
+7|corrido|Criar|Desenha na tela uma coisa que só existe na sua cabeça e vem me mostrar!|ele inventa um nome ou uma história pro desenho.
+7|corrido|Criar|Faz um bem grande e um bem pequenininho. Vem me mostrar os dois!|ele compara os dois antes de dizer que acabou.
+8|corrido|Assistir|Repara numa coisa que ninguém mais ia perceber e me conta {quando}.|ele volta o vídeo pra ter certeza.
+8|corrido|Assistir|Escolhe a melhor parte e me mostra {quando} por que é a melhor.|ele dá um motivo, e não só “porque é legal”.
+8|corrido|Jogar|Descobre um truque dessa fase e me ensina {quando}.|ele explica quando usar o truque.
+8|corrido|Jogar|Vê o que te fez perder e me conta {quando} o que você vai mudar.|ele fala do que fez, e não só da sorte.
+8|corrido|Comunicar|Pergunta uma coisa que você não sabe dessa pessoa e me conta {quando}.|a pergunta puxa uma história, e não só um “sim”.
+8|corrido|Comunicar|Conta num áudio a melhor parte do seu dia e me fala {quando} o que responderam.|ele começa pelo começo.
+8|corrido|Pesquisar|Descobre uma coisa sobre isso que eu não sei e me mostra {quando} onde você achou.|ele lembra onde leu.
+8|corrido|Pesquisar|Acha duas respostas pra mesma pergunta e me conta {quando} qual te convenceu.|ele compara quem escreveu cada uma.
+8|corrido|Criar|Faz uma versão, muda uma coisa só e me mostra as duas {quando}.|ele sabe dizer o que a mudança melhorou.
+8|corrido|Criar|Escolhe a parte que deu mais trabalho e me mostra {quando}.|ele conta o que tentou antes de dar certo.
+12|corrido|Assistir|Me manda um vídeo que você acha que eu ia gostar? Depois me fala por que escolheu esse.|ele pensa no seu gosto, e não só no dele.
+12|corrido|Assistir|Me atualiza {quando} sobre isso que você tá acompanhando? Do começo, que eu não sei nada.|ele escolhe o que você precisa saber primeiro.
+12|corrido|Jogar|Qual foi a jogada mais difícil de hoje? Me explica {quando} como você fez.|ele explica a decisão, e não só o resultado.
+12|corrido|Jogar|Se eu fosse começar esse jogo agora, qual seria a primeira dica? Me fala {quando}.|ele se põe no lugar de quem nunca jogou.
+12|corrido|Comunicar|Manda um áudio pra alguém da família que você não vê faz tempo e me fala {quando} como a pessoa tá.|ele faz uma pergunta e escuta a resposta.
+12|corrido|Comunicar|Como você ia explicar isso pro seu avô? Testa com ele e me fala {quando}.|ele troca uma gíria por uma palavra que o avô conhece.
+12|corrido|Pesquisar|Tô na dúvida se isso é verdade mesmo. Dá uma olhada e me fala {quando} onde você viu?|ele confere quem publicou.
+12|corrido|Pesquisar|Me ajuda com uma dúvida? Procura e me manda o que você achou mais confiável.|ele diz por que confia naquela página.
+12|corrido|Criar|Me mostra {quando} uma parte do que você tá fazendo? Só a que você quiser.|ele escolhe o que mostrar e conta por quê.
+12|corrido|Criar|Qual versão ficou melhor, a primeira ou a última? Me explica {quando}.|ele aponta uma mudança que fez diferença.
+7|tempo|Assistir|Posso ver com você? Me avisa quando chegar a parte boa!|ele avisa um pouquinho antes.
+7|tempo|Jogar|Depois da sua vez é a minha? Me mostra como faz!|ele mostra uma coisa de cada vez.
+7|tempo|Comunicar|Vamos ligar pra vó? Você conta e eu seguro o celular.|ele conta o começo antes do fim.
+7|tempo|Pesquisar|O que você quer saber hoje? Você fala e eu procuro.|ele faz uma pergunta que é só dele.
+7|tempo|Criar|Vamos fazer um bicho que não existe? Você manda e eu ajudo.|ele decide cada parte do bicho.
+8|tempo|Assistir|Me mostra o melhor pedaço? Quero ver o que você viu.|ele volta o vídeo pra te provar uma coisa.
+8|tempo|Jogar|Posso entrar? Você manda, e eu faço o que você falar.|ele explica melhor quando você erra.
+8|tempo|Comunicar|Vamos ligar pra alguém que a gente não vê faz tempo? Você começa.|ele percebe quando a pessoa não entendeu.
+8|tempo|Pesquisar|Vamos procurar uma coisa que nenhum de nós dois sabe?|ele troca as palavras da busca quando não acha.
+8|tempo|Criar|Me ensina a fazer um? Eu mexo e você me explica.|ele explica onde mexer sem pegar o aparelho.
+12|tempo|Assistir|Posso ver um episódio com você? Só me explica quem é quem.|ele resume só o que você precisa saber.
+12|tempo|Jogar|Me ensina a jogar isso? Só vai devagar comigo.|ele muda a explicação quando você não entende.
+12|tempo|Comunicar|Vamos ligar pro seu avô hoje? Ele vai gostar de saber disso por você.|ele escolhe o que contar e do que perguntar.
+12|tempo|Pesquisar|Eu acho uma coisa e você acha outra. Vamos ver o que a gente encontra?|ele muda de ideia se a prova for boa.
+12|tempo|Criar|Tô querendo fazer um vídeo pra família. Você me ajuda a montar?|ele te mostra como faz e espera você tentar.
+
+# ── O dia sem poder parar: o que deixar pronto, quando a pessoa ainda não guardou nada nas outras ferramentas.
+# Linha: faixa|uso|o que deixar pronto|como escolher|a pergunta pro fim do dia
+@prontas
+7|Assistir|Uma aula curta ou um desenho sobre {assunto} que faz pergunta pra criança|Veja dois minutos antes. A pergunta aparece e espera ele responder?|Qual foi a pergunta mais legal? Me mostra?
+7|Jogar|Um joguinho de encaixar, achar ou pôr em ordem, com {assunto}|Quando ele erra, o jogo mostra onde olhar e deixa tentar de novo?|Me mostra como você conseguiu?
+7|Comunicar|O gravador do celular, pra ele gravar um recado pra alguém da família|Mostre antes onde aperta pra gravar e pra ouvir. Vocês mandam juntos depois.|Vamos ouvir o seu recado antes de mandar?
+7|Pesquisar|Um livro digital infantil que lê em voz alta, já aberto na parte de {assunto}|Deixe na página certa, pra ele não precisar digitar nem ler sozinho.|Qual página você quer me mostrar?
+7|Criar|Um aplicativo de desenho infantil, com a folha já aberta|Ele consegue desfazer e trocar de cor sem chamar você?|Me conta a história desse desenho?
+8|Assistir|Uma aula curta sobre {assunto} que faz perguntas no caminho|Ela explica um pedacinho, pergunta e mostra no que deu a resposta?|O que essa aula falou que você ainda não sabia?
+8|Jogar|Um jogo com {assunto} que dá uma pista quando ele trava|Olhe uma rodada. Ele decide alguma coisa e vê na hora no que deu?|Onde você travou e como saiu de lá?
+8|Comunicar|Um áudio pra alguém da família contando uma novidade sobre {assunto}|Combine antes pra quem vai e peça pra ele ouvir o áudio antes de mandar.|O que você precisou explicar melhor?
+8|Pesquisar|Uma busca feita pra criança, com uma pergunta sobre {assunto} já combinada|Ela ajuda a conferir quem escreveu?|Qual resposta te convenceu? Por quê?
+8|Criar|Uma aula que ensina a desenhar, animar ou criar um jogo, um pedacinho de cada vez|A ferramenta fica do lado da aula, e a ideia é dele?|Qual parte é só sua?
+12|Assistir|Uma aula ou um documentário sobre {assunto}, escolhido por ele|Combine antes. Ele escolhe, e você quer saber se valeu a pena.|Vale a pena eu ver também? Por quê?
+12|Jogar|Um jogo de estratégia ou de construção, com uma meta que ele mesmo escolhe|Peça pra ele te mostrar uma rodada antes. Tem decisão de verdade ali?|Qual decisão mudou o jogo?
+12|Comunicar|Um trabalho ou projeto combinado por chamada com alguém que vocês conhecem|Combine com quem vai ser e como ele te chama se precisar. A conversa é dele.|Como vocês chegaram num acordo?
+12|Pesquisar|Uma dúvida de verdade da casa, como comparar dois modelos de alguma coisa que vocês precisam comprar|Diga o que importa pra família: preço, tamanho ou quanto dura.|Qual você escolheria, e por quê?
+12|Criar|Um curso curto de edição, desenho, música ou programação, com um projeto no fim|O curso mostra o caminho e deixa o projeto com ele?|Em que parte você ficou preso? Como resolveu?
+
+# ── O que a pessoa marcou na aula 2 entra em todo dia, com qualquer ideia.
+# Linha: habilidade|nome|quando vocês fazem junto|quando ele contar depois
+@treinar
+memoria|Memória|Antes de começar, combinem duas coisas pra ele lembrar até o fim.|Pergunte “O que apareceu primeiro? E depois?”
+atencao|Atenção|Combine uma coisa pra ele achar e peça pra te avisar quando aparecer.|Pergunte por um detalhe. “Onde tava? Como você percebeu?”
+freio|Controle do impulso|Antes do próximo toque, peça “Me conta o que você vai fazer.”|Pergunte “Teve uma hora em que você esperou antes de tocar?”
+persistir|Persistência|Quando der errado, pergunte “O que você vai mudar agora?”|Pergunte “Qual parte você precisou tentar mais de uma vez?”
+planejar|Planejamento|Antes de começar, pergunte “O que vem primeiro?”|Pergunte “Por onde você começou? Faria na mesma ordem?”
+mudar|Flexibilidade|Quando ele conseguir, pergunte “Dá pra fazer de outro jeito?”|Pergunte “Você mudou de ideia no meio? O que te fez mudar?”
+explicar|Explicar como pensou|Quando ele disser “esse aqui”, pergunte “Qual? Me explica sem apontar.”|Pergunte “Como você sabe?” e espere ele contar na ordem.
+pensar|Raciocínio|Antes de ver o que acontece, cada um dá o seu palpite.|Pergunte “O que te fez pensar isso?”
+sentir|Lidar com o que sente|Se ele se irritar, diga o que você viu. “Ficou chato porque caiu, né?”|Pergunte “Teve uma hora chata? O que te ajudou?”
+
+# ── O cuidado de cada idade em cada dia. Aparece no “Como fazer”.
+# Linha: faixa|dia|dica
+@idade
+7|tempo|Mostre uma vez e devolva a vez. Ele pode responder apontando ou imitando.
+7|corrido|Os pequenos esquecem logo. Deixe ele vir contar na hora, mesmo que você só escute um minutinho.
+7|parar|Só deixe pronto o que ele já usa sem ajuda. O que for novo fica pro dia com tempo.
+8|tempo|Dê tempo pra ele escolher e explicar. Se ele errar, deixe ele perceber antes de você falar.
+8|corrido|Combine a hora de ouvir e cumpra. Se não der, avise e escolha outra.
+8|parar|Faça a primeira vez junto, pra ele saber onde pedir uma dica.
+12|tempo|Pergunte se ele quer companhia. Se estiver com a turma, deixe pra depois.
+12|corrido|Mande por mensagem. Ele responde quando quiser, e não precisa ser na hora.
+12|parar|Deixe ele escolher a atividade. Depois, queira saber se valeu a pena.
+
+# ── A habilidade escrita em cada ideia, e o que ela treina na lista da aula 2.
+# A ideia que treina o que a pessoa marcou vem primeiro.
+@treina
+Comunicação|explicar
+Organização da fala|explicar memoria
+Vocabulário|explicar
+Perceber outro ponto de vista|explicar sentir mudar
+Escuta|atencao
+Atenção|atencao
+Memória|memoria
+Memória de trabalho|memoria
+Planejamento|planejar
+Ordenar etapas|planejar
+Estratégia|planejar
+Orientação espacial|planejar atencao
+Tomada de decisão|planejar freio
+Controle do impulso|freio sentir
+Flexibilidade|mudar
+Criatividade|mudar
+Revisar uma ideia|persistir mudar
+Comparação|pensar atencao
+Causa e efeito|pensar
+Levantar hipóteses|pensar
+Raciocínio lógico|pensar
+Interpretação|pensar
+Avaliar informações|pensar freio
+Classificação|pensar
+Reconhecer padrões|pensar atencao
+
+# ── O quadro do dia sem poder parar.
+# Linha: faixa|uso|a tela permite|habilidade
+@permite
+7|Assistir|Parar e voltar na parte que ele quiser ver de novo.|Atenção
+7|Jogar|Testar, ver na hora no que deu e tentar de outro jeito.|Raciocínio lógico
+7|Comunicar|Gravar, ouvir e gravar de novo antes de mandar.|Organização da fala
+7|Pesquisar|Ouvir a mesma página quantas vezes ele quiser.|Interpretação
+7|Criar|Desfazer, trocar a cor e continuar o mesmo desenho.|Criatividade
+8|Assistir|Parar, voltar e ver de novo a parte que ele não entendeu.|Atenção
+8|Jogar|Testar, ver na hora no que deu e tentar de outro jeito.|Planejamento
+8|Comunicar|Gravar, ouvir e gravar de novo antes de mandar.|Organização da fala
+8|Pesquisar|Abrir mais de uma resposta e comparar.|Avaliar informações
+8|Criar|Testar, desfazer e mudar sem começar do zero.|Criatividade
+12|Assistir|Parar, voltar e procurar na hora o que ele não entendeu.|Interpretação
+12|Jogar|Testar uma estratégia, ver no que deu e mudar o plano.|Planejamento
+12|Comunicar|Conversar e montar o trabalho junto, cada um na sua casa.|Perceber outro ponto de vista
+12|Pesquisar|Abrir os dois modelos lado a lado e comparar.|Comparação
+12|Criar|Seguir a aula e testar no projeto dele na mesma hora.|Planejamento

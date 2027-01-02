@@ -50,6 +50,7 @@ describe.skipIf(!url)('publicação versionada de cenários (PostgreSQL)', () =>
     usuarioId: contaDaEquipe,
     contaId: contaDaEquipe,
     equipe: true,
+    administrador: true,
     suporte: false,
     perfil: false,
   }
@@ -77,7 +78,8 @@ describe.skipIf(!url)('publicação versionada de cenários (PostgreSQL)', () =>
       (e) =>
         (e.idx >= 151 && e.idx <= 162) ||
         e.tag === '0164_cenarios_publicacoes' ||
-        e.tag === '0165_cenarios_blobs_saindo',
+        e.tag === '0165_cenarios_blobs_saindo' ||
+        e.tag === '0361_cenarios_oficial',
     )) {
       const ddl = readFileSync(new URL(`${entrada.tag}.sql`, base), 'utf8')
       for (const comando of ddl.split('--> statement-breakpoint'))
@@ -95,8 +97,31 @@ describe.skipIf(!url)('publicação versionada de cenários (PostgreSQL)', () =>
     await conn.sql.unsafe('truncate members.cenario_espacos cascade')
   })
 
+  test('a migração conserva o ID e distingue acervo comum de histórico oficial', async () => {
+    const legado = await autoria.espacoDaEquipe(500000, new Date())
+    const mundo = await cenarios.criarMundo(ator, legado.id, 'Área')
+    const cena = await cenarios.criarCenario(ator, mundo.id, 'Praça')
+    const sql = readFileSync(
+      new URL(
+        '../../src/infrastructure/persistence/drizzle/migrations/0361_cenarios_oficial.sql',
+        import.meta.url,
+      ),
+      'utf8',
+    )
+    const classificar = sql.split('--> statement-breakpoint').at(-1)!
+    await conn.sql.unsafe(classificar)
+    expect((await autoria.espaco(legado.id))?.tipo).toBe('equipe')
+    await conn.sql.unsafe(
+      'insert into members.cenario_revisoes (cenario_id,revisao,documento,created_at) select id,1,documento || \'{"arquipelago.teste":true}\'::jsonb,now() from members.cenario_cenarios where id=$1',
+      [cena.id],
+    )
+    await conn.sql.unsafe(classificar)
+    expect((await autoria.espaco(legado.id))?.tipo).toBe('oficial')
+    await expect(cenarios.cenarios({ ...ator, administrador: false }, mundo.id)).rejects.toThrow()
+    expect((await cenarios.cenarios(ator, mundo.id))[0]?.id).toBe(cena.id)
+  })
   async function preparar() {
-    const espaco = (await cenarios.espacos(ator)).find((e) => e.tipo === 'equipe')!
+    const espaco = (await cenarios.espacos(ator)).find((e) => e.tipo === 'oficial')!
     const mundo = await cenarios.criarMundo(ator, espaco.id, 'Faísca')
     const cenario = await cenarios.criarCenario(ator, mundo.id, 'Praça')
     const p = await cenarios.exportacao.preparar(ator, cenario.id, 0)

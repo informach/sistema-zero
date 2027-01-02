@@ -52,6 +52,7 @@ import type {
   LoteGravado,
 } from '../../../domain/ports/cenarios-repository.port'
 import { ValidationError } from '../../../domain/shared/errors'
+import { RevisoesDaAventura } from './aventura.repository'
 import {
   arrayDeDigestsSql,
   digestsDoDocumentoJson,
@@ -190,9 +191,11 @@ const paraTextura = (t: typeof cenarioTexturas.$inferSelect): Textura => ({
 })
 
 export class DrizzleCenariosRepository implements CenariosRepository {
+  readonly aventura: RevisoesDaAventura
   private readonly catalogoConjuntos: ConjuntosNoPostgres
   private readonly imagensDoHistorico: RetratosNoPostgres
   constructor(private readonly db: Database) {
+    this.aventura = new RevisoesDaAventura(db)
     this.imagensDoHistorico = new RetratosNoPostgres(db, {
       comTrava: (espacoId, tarefa) => this.comTrava(espacoId, tarefa),
       confirmarBlobs: (tx, espacoId, conferidos, agora) =>
@@ -271,13 +274,17 @@ export class DrizzleCenariosRepository implements CenariosRepository {
     return (await this.lerEspaco(this.db, condicao, agora))!
   }
 
-  async espacoDaEquipe(limiteBytes: number, agora: Date): Promise<Espaco> {
-    const condicao = eq(cenarioEspacos.tipo, 'equipe')
+  async espacoDaEquipe(
+    limiteBytes: number,
+    agora: Date,
+    tipo: 'equipe' | 'oficial' = 'equipe',
+  ): Promise<Espaco> {
+    const condicao = eq(cenarioEspacos.tipo, tipo)
     const existente = await this.lerEspaco(this.db, condicao, agora)
     if (existente) return existente
     await this.db
       .insert(cenarioEspacos)
-      .values({ id: randomUUID(), tipo: 'equipe', contaId: null, limiteBytes, createdAt: agora })
+      .values({ id: randomUUID(), tipo, contaId: null, limiteBytes, createdAt: agora })
       .onConflictDoNothing()
     return (await this.lerEspaco(this.db, condicao, agora))!
   }

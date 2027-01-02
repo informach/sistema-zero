@@ -142,3 +142,17 @@ describe('exclusão do perfil da criança: BFF do Família', () => {
     ).toBe(503)
   })
 })
+
+test('o desligamento explícito difere de um perfil ausente e de uma falha temporária', async () => {
+  for (const status of [404, 503]) {
+    const f = fixture(status, { error: { code: 'LEARNER_REMOVAL_DISABLED' } })
+    for (const res of [
+      await f.routes.list.GET(request('GET')),
+      await f.routes.removal.GET(request('GET'), context),
+    ]) {
+      expect((await res.json()).error.code).toBe(
+        status === 404 ? 'LEARNER_REMOVAL_DISABLED' : 'SERVICE_UNAVAILABLE',
+      )
+    }
+  }
+})

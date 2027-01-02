@@ -86,6 +86,7 @@ test('Sem curso, com perfil infantil ou em outra conta não se chega à ficha', 
   let mode = 'study',
     owner = 'm',
     active = true
+  let published = false
   let reads = 0
   const auth = {
     course: async () => ({
@@ -96,6 +97,7 @@ test('Sem curso, com perfil infantil ou em outra conta não se chega à ficha', 
     }),
   }
   const service = new CourseToolService(auth as never, {} as never, {
+    hasPublishedActivity: async () => published,
     unlocked: async () => [],
     access: async () => {
       reads++
@@ -114,6 +116,16 @@ test('Sem curso, com perfil infantil ou em outra conta não se chega à ficha', 
   active = false
   await expect(enter()).rejects.toThrow()
   expect(reads).toBe(0)
+  published = true
+  expect((await enter()).children.length).toBe(1)
+  await expect(
+    service.access({ actor: { userId: 'm', accountId: 'm' } } as never, 'teste', {
+      action: 'drop',
+      child: 'a',
+      id: 'b',
+    }),
+  ).rejects.toThrow()
+  expect(reads).toBe(1)
   active = true
   expect((await enter()).children.length).toBe(1)
 })

@@ -18,7 +18,10 @@ const CreationToolParam = t.Union([t.Literal('pinta'), t.Literal('molda')])
 
 /** Reporting is independent of purchase, creator login and the child's Study session. */
 export function guardianProgressRoutes(deps: {
-  service: Pick<GetGuardianCourseProgressService, 'execute'> | undefined
+  service:
+    | (Pick<GetGuardianCourseProgressService, 'execute'> &
+        Partial<Pick<GetGuardianCourseProgressService, 'gameDestination'>>)
+    | undefined
   dashboard?: Pick<GetGuardianDashboardService, 'execute'>
   games?: Pick<GetGuardianGamesService, 'execute'>
   /** "O que contou nas aulas": os registros recentes do que a criança escreveu ou falou na aula. */
@@ -544,6 +547,19 @@ export function guardianProgressRoutes(deps: {
             tool: CreationToolParam,
             creationId: t.String({ pattern: GUARDIAN_CREATION_ITEM_ID_PATTERN }),
           }),
+          query: t.Object({}, { additionalProperties: false }),
+        },
+      )
+      .get(
+        '/members/parents/children/:profileId/game-destination',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'Esta consulta não aceita filtros.')
+          if (!deps.service?.gameDestination) throw new ParentAuthorityUnavailableError()
+          return deps.service.gameDestination(actor, params.profileId)
+        },
+        {
+          params: t.Object({ profileId: t.String({ format: 'uuid' }) }),
           query: t.Object({}, { additionalProperties: false }),
         },
       )

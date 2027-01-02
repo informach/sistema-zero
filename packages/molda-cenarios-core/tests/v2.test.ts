@@ -3,6 +3,7 @@ import type { CatalogoDeCenario, ModeloDeCatalogo } from '../src/catalogo'
 import type { DocumentoDeCenario as DocumentoV1 } from '../src/documento'
 import {
   abrirDocumento,
+  abrirProjeto,
   alteracoesDoGesto,
   ConflitoDeCenario,
   conferirGlb,
@@ -14,6 +15,7 @@ import {
   migrarDaV1,
   posicaoNoMundo,
   resolverPeloCatalogo,
+  salvarProjeto,
   validarDocumento,
 } from '../src/v2'
 
@@ -362,6 +364,8 @@ describe('migração do piloto (v1)', () => {
   })
   test('abrir aceita as duas versões e devolve sempre a atual', () => {
     expect(abrirDocumento(v1(), resolver).versao).toBe(2)
+    const migrado = abrirProjeto(JSON.stringify(v1()), resolver).documento
+    expect(abrirProjeto(salvarProjeto(migrado)).documento).toEqual(migrado)
     expect(abrirDocumento(cenario()).versao).toBe(2)
     expect(() => abrirDocumento(v1())).toThrow('versão 1')
   })

@@ -3,10 +3,12 @@ import { movedCourseFromBody } from '@sistemazero/member-shell/lib/course-view'
 import { ArrowRight, Lock } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
+import { FamilyActivities } from '@/components/familia/lesson-activities'
 import { entradaCurso } from '@/lib/entrada-curso'
 import { getEnv } from '@/lib/env'
 import type { LessonOutlineView } from '@/lib/types'
 import { readAnotacoesDaAula } from '@/server/aprender-curso'
+import { suggestions } from '@/server/course-child-suggestions'
 import { courseReads } from '@/server/course-reads'
 import { getAvatarReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
@@ -94,7 +96,11 @@ export default async function LessonPage({
 
   const lesson = lessonRes.body
   if (course.viewMode === 'content_preview')
-    return <LessonContentPreview course={course} lesson={lesson} />
+    return (
+      <FamilyActivities>
+        <LessonContentPreview course={course} lesson={lesson} />
+      </FamilyActivities>
+    )
   if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
   const [avatarRes, anotacoes] = await Promise.all([
     getAvatarReadonly().catch(() => null),
@@ -112,39 +118,61 @@ export default async function LessonPage({
   const nextLessonHref = href(nextOutline)
 
   return (
-    <LessonPlayer
-      key={`${session?.id ?? 'anonymous'}:${session?.regularSessionId ?? 'no-session'}:${lesson.id}`}
-      course={course}
-      lesson={lesson}
-      nextLessonHref={nextLessonHref}
-      viewerWatermark={session?.email ?? null}
-      viewerId={session?.id ?? null}
-      viewerSessionId={session?.regularSessionId ?? null}
-      lessonDraftsEnabled={
-        getEnv().LESSON_DRAFTS_ENABLED &&
-        !session?.act &&
-        !session?.kids &&
-        !session?.activeProfile &&
-        Boolean(session?.regularSessionId)
-      }
-      creationSharingEnabled={Boolean(session?.id) && session?.act?.mode !== 'readonly'}
-      viewer={{
-        firstName: session?.firstName ?? null,
-        lastName: session?.lastName ?? null,
-        email: session?.email ?? null,
-        avatarUrl: avatarPhotoUrl,
+    <FamilyActivities
+      links={{
+        viewer: session?.id,
+        plan: course.courseTools?.enabled.includes('plano')
+          ? course.courseTools.gates.plano
+          : undefined,
+        ids: flat.map((l) => l.id),
       }}
-      // URL de compartilhar (env é server-only — resolve aqui, igual a /cursos).
-      shareUrl={course.salesPageUrl ?? getEnv().FUNNEL_URL ?? null}
-      anotacoes={anotacoes}
-      parents={parents}
-      entrada={
-        index === 0 &&
-        (process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ||
-          process.env.RAILWAY_ENVIRONMENT_NAME === 'production')
-          ? entradaCurso(course.slug)
-          : null
+      gate={
+        course.courseTools?.enabled.includes('jogo') ? course.courseTools.gates.jogo : undefined
       }
-    />
+      suggestions={
+        lesson.blocks.some(
+          (b) =>
+            b.kind === 'interactive' &&
+            (b.content as { activity?: { type?: string } } | null)?.activity?.type === 'platform',
+        )
+          ? await suggestions(session)
+          : []
+      }
+    >
+      <LessonPlayer
+        key={`${session?.id ?? 'anonymous'}:${session?.regularSessionId ?? 'no-session'}:${lesson.id}`}
+        course={course}
+        lesson={lesson}
+        nextLessonHref={nextLessonHref}
+        viewerWatermark={session?.email ?? null}
+        viewerId={session?.id ?? null}
+        viewerSessionId={session?.regularSessionId ?? null}
+        lessonDraftsEnabled={
+          getEnv().LESSON_DRAFTS_ENABLED &&
+          !session?.act &&
+          !session?.kids &&
+          !session?.activeProfile &&
+          Boolean(session?.regularSessionId)
+        }
+        creationSharingEnabled={Boolean(session?.id) && session?.act?.mode !== 'readonly'}
+        viewer={{
+          firstName: session?.firstName ?? null,
+          lastName: session?.lastName ?? null,
+          email: session?.email ?? null,
+          avatarUrl: avatarPhotoUrl,
+        }}
+        // URL de compartilhar (env é server-only — resolve aqui, igual a /cursos).
+        shareUrl={course.salesPageUrl ?? getEnv().FUNNEL_URL ?? null}
+        anotacoes={anotacoes}
+        parents={parents}
+        entrada={
+          index === 0 &&
+          (process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ||
+            process.env.RAILWAY_ENVIRONMENT_NAME === 'production')
+            ? entradaCurso(course.slug)
+            : null
+        }
+      />
+    </FamilyActivities>
   )
 }

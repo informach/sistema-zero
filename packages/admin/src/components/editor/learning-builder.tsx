@@ -41,7 +41,13 @@ import { lazy, Suspense, useId, useMemo, useRef, useState } from 'react'
 
 export { EMPTY_LEARNING, newLearningActivity } from '../../lib/learning-form-defaults'
 
-import { infoNames, infos, readyActivities, tools } from '@sistemazero/core/course-tools'
+import {
+  lessons as activityCopy,
+  infoNames,
+  infos,
+  readyActivities,
+  tools,
+} from '@sistemazero/core/course-tools'
 // ⚠️ Caminho relativo, e não o alias `@/`: o ensaio visual do kids compila este arquivo pelo
 // CAMINHO, e lá o alias do admin não existe.
 import { conferirMissao } from '../../lib/missoes-do-computador/conferir'
@@ -164,7 +170,7 @@ export const ACTIVITY_KINDS = [
         {
           type: 'platform' as const,
           label: 'Atividade pronta da plataforma',
-          hint: 'As perguntas do começo e do fim do curso, com voz e com o texto guardado.',
+          hint: 'Uma atividade feita para um curso, com o filho, o mapa e as ideias já ligados. Você só escolhe qual.',
         },
       ]
     : []),
@@ -257,6 +263,7 @@ export function LearningBuilder({
   // atravessava os do meio destruindo roteiro, HTML, áudio, impulso e a cena escolhida.
   const memoria = useRef<MemoriaDaAutoria>({})
   memoria.current = lembrar(memoria.current, value)
+  const [queryReady, searchReady] = useState('')
   const a = value.activity
   const activity = (next: LearningActivity) => onChange({ ...value, activity: next })
   const checkpoint = value.checkpoint
@@ -389,6 +396,8 @@ export function LearningBuilder({
                       onChange({
                         ...value,
                         activity: { type: 'platform', readyId: ready.id },
+                        title: ready.title,
+                        instructions: activityCopy[0].instructions,
                         collects: ready.collects,
                         prediction: undefined,
                         checkpoint: undefined,
@@ -611,28 +620,57 @@ export function LearningBuilder({
       {a.type === 'platform' && (
         <fieldset>
           <legend>Qual atividade?</legend>
-          {readyActivities.map((r) => (
-            <label key={r.id}>
-              <input
-                type="radio"
-                checked={a.readyId === r.id}
-                onChange={() =>
-                  onChange({
-                    ...value,
-                    activity: { type: 'platform', readyId: r.id },
-                    collects: r.collects,
-                  })
-                }
-              />
-              {r.title}
-            </label>
-          ))}
+          {readyActivities.length > 12 && (
+            <input
+              type="search"
+              aria-label="Procurar atividade"
+              value={queryReady}
+              onChange={(e) => searchReady(e.target.value)}
+              className="mb-3 w-full rounded-xl border p-3"
+            />
+          )}
+          <div className="grid gap-3 md:grid-cols-2">
+            {readyActivities
+              .filter((r) => r.title.toLowerCase().includes(queryReady.toLowerCase()))
+              .map((r) => (
+                <label
+                  key={r.id}
+                  className={
+                    'cursor-pointer flex items-start gap-3 rounded-2xl border p-4 ' +
+                    (a.readyId === r.id ? 'border-primary bg-primary/5' : 'bg-card')
+                  }
+                >
+                  <input
+                    type="radio"
+                    checked={a.readyId === r.id}
+                    onChange={() =>
+                      onChange({
+                        ...value,
+                        activity: { type: 'platform', readyId: r.id },
+                        title: r.title,
+                        instructions:
+                          activityCopy[readyActivities.indexOf(r)]?.instructions ??
+                          r.description ??
+                          r.title,
+                        collects: r.collects,
+                      })
+                    }
+                  />
+                  <span>
+                    <b className="block">{r.title}</b>
+                    <span className="text-sm text-muted-foreground">{r.description}</span>
+                  </span>
+                </label>
+              ))}
+          </div>
         </fieldset>
       )}
       <fieldset className="rounded-2xl border border-primary/30 bg-primary/5 p-5">
         <legend className="float-left w-full font-bold">O que esta atividade recolhe</legend>
         <p className="mb-3 text-sm text-muted-foreground">
-          Marque o que a pessoa responde aqui. As ferramentas do curso e as outras aulas aproveitam.
+          {a.type === 'platform'
+            ? 'A atividade já define o que recolhe.'
+            : 'Marque o que a pessoa responde aqui. As ferramentas do curso e as outras aulas aproveitam.'}
         </p>
         <div className="grid gap-2 sm:grid-cols-2">
           {infos.map((key) => {

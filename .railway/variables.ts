@@ -224,6 +224,7 @@ const common: Record<string, string[]> = {
     'RAILWAY_DOCKERFILE_PATH',
     'SENDGRID_API_KEY',
     'SENDGRID_WEBHOOK_PUBLIC_KEY',
+    'SENDGRID_STAGING_RELAY_SECRET',
   ],
   'marketing-app': [
     'ADMIN_APP_URL',
@@ -354,6 +355,8 @@ const common: Record<string, string[]> = {
   ],
   members: [
     'COURSE_PUBLICATION_ENVIRONMENT',
+    // Na staging, só o endereço autorizado recebe o lembrete do Plano.
+    'PLAN_REMINDER_TEST_EMAIL',
     'COURSE_PUBLICATION_ADMIN_URL',
     'COURSE_PUBLICATION_MEDIA_TOKEN',
     'COURSE_PUBLICATION_PEER_TOKEN',

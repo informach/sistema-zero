@@ -17,6 +17,17 @@ export class GetGuardianCourseProgressService {
     },
   ) {}
 
+  async gameDestination(actor: ParentProfileActor, profileId: string) {
+    const authorization = await authorizeGuardianAction(this.deps.authority, this.deps.clock, {
+      actor,
+      profileId,
+      permission: 'read_progress',
+    })
+    const current = captureGuardianActionWindow(authorization, 'read_progress', this.deps.clock)
+    const lessonId = await this.deps.reader.gameDestination?.(current.authorization)
+    current.assertCurrent()
+    return { lessonId: lessonId ?? null }
+  }
   async execute(actor: ParentProfileActor, profileId: string, courseInput: string) {
     const courseId = IdentityUuidSchema.parse(courseInput)
     const authorization = await authorizeGuardianAction(this.deps.authority, this.deps.clock, {

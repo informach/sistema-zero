@@ -147,6 +147,7 @@ export function PendingRemovals({ vazio = null }: { vazio?: ReactNode } = {}) {
         A sessão mudou. Reabra esta página na sua própria conta para conferir as exclusões.
       </p>
     )
+  if (error?.disabled && items === null && !uncertain) return null
   if (items?.length === 0 && !notice && !error) return vazio
   return (
     <section

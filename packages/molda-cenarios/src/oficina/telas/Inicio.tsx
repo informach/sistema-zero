@@ -1,4 +1,4 @@
-import { IconButton } from '@sistemazero/molda/ui'
+import { Button, IconButton } from '@sistemazero/molda/ui'
 import {
   Boxes,
   ChevronDown,
@@ -10,7 +10,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react'
-import { type JSX, type ReactNode, useMemo, useState } from 'react'
+import { type JSX, lazy, type ReactNode, Suspense, useMemo, useState } from 'react'
 import { COPY, plural, tamanhoLegivel } from '../copy'
 import { bibliotecaVivaDoMolda } from '../moldes'
 import {
@@ -89,6 +89,7 @@ export function Inicio({
   aoAbrirBiblioteca(id: string): void
   cabecalho?: ReactNode
 }): JSX.Element {
+  const [ilhas, mostrar] = useState(false)
   const [busca, setBusca] = useState('')
   const [janela, setJanela] = useState<Janela>(null)
   const [licenca, setLicenca] = useState<Licenca>('propria')
@@ -184,6 +185,21 @@ export function Inicio({
                   </button>
                 </div>
               </div>
+              {espaco.tipo === 'oficial' && host.referencia && aba === 'mundos' && (
+                <>
+                  <Button onClick={() => mostrar(true)}>Abrir ilhas do Arquipélago</Button>
+                  {ilhas && (
+                    <Suspense fallback={<p>Carregando…</p>}>
+                      <Ilhas
+                        key={espaco.id}
+                        host={host}
+                        espaco={espaco.id}
+                        fechar={() => mostrar(false)}
+                      />
+                    </Suspense>
+                  )}
+                </>
+              )}
               <div className="sz-tool-toolbar mt-7">
                 <div className="sz-tool-toolbar__start">
                   <fieldset className="sz-tool-chips">
@@ -342,11 +358,7 @@ export function Inicio({
             aoAbrirBiblioteca(biblioteca.id)
           }}
         >
-          <SeletorDeLicenca
-            valor={licenca}
-            aoMudar={setLicenca}
-            equipe={espaco.tipo === 'equipe'}
-          />
+          <SeletorDeLicenca valor={licenca} aoMudar={setLicenca} equipe={espaco.tipo !== 'conta'} />
           <label className="mcn-campo">
             Descrição
             <textarea
@@ -424,3 +436,4 @@ export function CartaoDaBiblioteca({
     </li>
   )
 }
+const Ilhas = lazy(() => import('./Ilhas'))

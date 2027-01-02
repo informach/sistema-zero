@@ -25,3 +25,10 @@
     justify-content: center;
   }
 }
+
+/* A mesma família do layout do app também na barra e no índice da aula. */
+.sz-app[data-lesson],
+.sz-app[data-lesson] .sz-community-chrome {
+  font-family: var(--font-nunito, Nunito), sans-serif;
+  --font-display: var(--font-nunito, Nunito), sans-serif;
+}

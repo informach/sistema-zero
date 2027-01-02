@@ -15,6 +15,7 @@ export const GuardianActionAuthorizationSchema = z
     actor: ParentProfileActorSchema,
     profileId: IdentityUuidSchema,
     permission: ProfileGuardianPermissionSchema,
+    activityFamilyAccountId: IdentityUuidSchema.optional(),
     validUntil: InstantSchema,
     authorizationVersion: VersionSchema,
   })

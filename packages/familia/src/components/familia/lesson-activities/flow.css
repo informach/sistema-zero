@@ -1,0 +1,446 @@
+[data-step],
+.fa-lesson h3 {
+  scroll-margin-top: 120px;
+}
+.fa-steps,
+.fa-steps button,
+.fa-steps span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.fa-steps button {
+  padding: 0;
+  border-radius: 22px;
+  font-size: 0.95rem;
+}
+.fa-steps span {
+  border-radius: 100%;
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  color: white;
+  background: #087a58;
+}
+.fa-steps [aria-current] span,
+.fa-kind {
+  background: var(--blue);
+  color: white;
+}
+.fa-steps button:disabled span {
+  background: var(--paper);
+  color: var(--ink);
+}
+.fa-kind {
+  background: #002d70;
+  padding: 5px 12px;
+  border-radius: 20px;
+  justify-self: start;
+  font-size: 0.94rem;
+}
+.fa-lesson .fa-chip {
+  border-radius: 50px;
+  border: 1.5px solid var(--line);
+  font-size: 1rem;
+}
+.fa-summary .fa-say p,
+.fa-well {
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+}
+.fa-call {
+  border: 10px solid #142d53;
+  border-radius: 18px;
+  background: #ffe1a8;
+  overflow: hidden;
+  position: relative;
+}
+.fa-call > img:first-child {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+.fa-recap,
+.fa-list {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fa-info {
+  background: #fff2ce;
+  padding: 14px;
+  border-radius: 16px;
+}
+.fa-lesson .fa-media {
+  background: #142d53;
+  color: white;
+  border-radius: 20px;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.fa-media > svg,
+.fa-film svg {
+  width: 100%;
+  border-radius: 12px;
+}
+.fa-lesson .fa-media button {
+  border: 1px solid #ffffff80;
+  padding: 6px;
+  font-size: 0.94rem;
+}
+.fa-lesson .fa-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.fa-lesson figure img {
+  border-radius: 14px;
+}
+.fa-lesson figure {
+  margin: 0;
+}
+.fa-lesson figcaption {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.fa-lesson .fa-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+@container fa (width < 640px) {
+  .fa-steps button:not([aria-current]) b {
+    display: none;
+  }
+  .fa-steps {
+    gap: 2px;
+  }
+  .fa-steps button {
+    font-size: 0.94rem;
+  }
+  .fa-steps button[aria-current] {
+    max-width: calc(100% - 140px);
+  }
+}
+@container fa (min-width: 620px) {
+  .fa-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fa-recap {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .fa-recap .fa-say {
+    display: grid;
+  }
+  .fa-recap article {
+    align-content: start;
+  }
+}
+
+.fa-kind {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  gap: 8px;
+}
+.fa-stack {
+  align-content: start;
+}
+.fa-lesson .fa-steps button {
+  transition-property: color, background-color;
+  padding: 0;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+.fa-steps span {
+  flex: none;
+}
+@container fa (width < 640px) {
+  .fa-steps {
+    flex-wrap: nowrap;
+  }
+  .fa-lesson .fa-steps button {
+    justify-content: center;
+    min-width: 44px;
+  }
+  .fa-lesson .fa-steps button:not([aria-current]) {
+    flex: 0 0 44px;
+  }
+  .fa-lesson .fa-steps button[aria-current] {
+    min-width: 44px;
+    max-width: none;
+    overflow-wrap: normal;
+    line-height: 1.15;
+  }
+}
+@container fa (width < 345px) {
+  .fa-steps {
+    flex-wrap: wrap;
+  }
+  .fa-lesson .fa-steps button[aria-current] {
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+  .fa-steps button[aria-current] b {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+.fa-lesson .fa-outcome b {
+  font-size: 0.94rem;
+  color: #52617c;
+  font-weight: 750;
+}
+.fa-lesson .fa-scene-card {
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  gap: 8px;
+}
+.fa-lesson .fa-scene-card button {
+  color: var(--ink);
+  font-weight: 400;
+  padding: 0;
+}
+.fa-lesson .fa-scene-card p:first-of-type {
+  background: var(--light);
+}
+.fa-scene-card img {
+  max-width: 35%;
+}
+.fa-lesson .fa-over h3 {
+  font-size: 1.55rem;
+}
+.fa-over .fa-kind {
+  background: var(--blue);
+  justify-self: center;
+  justify-content: center;
+}
+.fa-film {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.fa-film b {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  max-width: calc(100% - 16px);
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #0e1b3dd9;
+  font-size: 0.94rem;
+  text-shadow: 0 1px 3px #000;
+}
+.fa-track {
+  height: 4px;
+  margin: 6px;
+  background: white;
+  position: relative;
+  border-radius: 5px;
+}
+.fa-track span {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffc039;
+  top: -5px;
+  transform: translateX(-50%);
+}
+.fa-movie + p {
+  margin-top: 10px;
+}
+.fa-lesson .fa-movie button {
+  gap: 4px;
+}
+.fa-numbered {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+}
+.fa-numbered span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  font-weight: 900;
+  width: 32px;
+  height: 32px;
+}
+.fa-call > span {
+  position: absolute;
+  right: 2%;
+  bottom: 3%;
+  width: 23%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #e5efff;
+  border-radius: 12px;
+  border: 2px solid white;
+}
+.fa-call span img {
+  width: 215% !important;
+  max-width: none !important;
+  margin-left: -57.5%;
+  height: auto;
+}
+.fa-call p {
+  background: white;
+  border-radius: 12px;
+  padding: 6px 10px;
+  position: absolute;
+  bottom: 3%;
+  left: 2%;
+  width: 71%;
+  font-size: 0.94rem;
+}
+.fa-call > img:first-child {
+  aspect-ratio: 1.18;
+  object-position: center 20%;
+}
+@container fa (width < 380px) {
+  .fa-call > img:first-child {
+    aspect-ratio: 1.04;
+    object-position: top;
+    background: #ffe1a8;
+    object-fit: contain;
+    padding-bottom: 23%;
+  }
+  .fa-call p {
+    font-size: 0.94rem;
+  }
+}
+.fa-known .fa-line {
+  flex-wrap: nowrap;
+}
+.fa-known svg,
+.fa-verdict svg {
+  flex: none;
+}
+.fa-known [data-known="true"] {
+  color: #076747;
+}
+.fa-lesson .fa-messages:has([data-from]) {
+  border: 9px solid #142d53;
+  border-radius: 25px;
+  background: var(--paper);
+  max-width: 390px;
+  width: 100%;
+  justify-self: center;
+  padding: 12px;
+  gap: 10px;
+  display: grid;
+}
+.fa-messages p[data-from] {
+  background: white;
+  max-width: 87%;
+  justify-self: start;
+}
+.fa-messages p[data-from="dede"] {
+  background: #d5e8ff;
+  justify-self: end;
+}
+.fa-sent,
+.fa-verdict[data-ok="true"] {
+  background: #def5e8;
+  border-radius: 15px;
+  padding: 12px;
+  color: #075b40;
+}
+.fa-verdict {
+  display: flex;
+  gap: 7px;
+  background: #ffead4;
+  color: #753707;
+  padding: 12px;
+}
+.fa-source .fa-line {
+  flex-wrap: nowrap;
+}
+.fa-source img {
+  max-width: 34%;
+}
+@container fa (width < 620px) {
+  .fa-source[data-expanded="false"] .fa-full,
+  .fa-source[data-expanded="true"] .fa-compact {
+    display: none;
+  }
+}
+@container fa (width >= 620px) {
+  .fa-source .fa-compact,
+  .fa-lesson .fa-source .fa-toggle {
+    display: none;
+  }
+}
+
+.fa-lesson .fa-movie button {
+  background: #ffffff20;
+  border: 0;
+  padding-inline: 9px;
+}
+.fa-movie button svg {
+  flex-shrink: 0;
+}
+.fa-source {
+  background: white;
+  border: 1.5px solid var(--line);
+  align-content: start;
+}
+.fa-full > p:not(:first-child) {
+  padding: 10px;
+  background: var(--paper);
+  border-radius: 12px;
+}
+.fa-full > p strong {
+  font-size: 0.94rem;
+  color: #495a78;
+}
+.fa-toggle {
+  justify-content: space-between;
+  gap: 4px;
+}
+.fa-toggle .fa-info {
+  padding: 0;
+  gap: 4px;
+  background: transparent;
+  font-size: 0.94rem;
+}
+.fa-lesson .fa-toggle button {
+  padding: 0;
+  gap: 4px;
+}
+.fa-toggle [aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.fa-source .fa-line > strong {
+  min-width: 0;
+}
+.fa-lesson .fa-scene-card p:first-of-type {
+  background: var(--light);
+}
+.fa-known .fa-line[data-known="true"] {
+  background: #def5e8;
+}
+.fa-known .fa-line {
+  border-radius: 12px;
+  padding: 9px;
+  background: var(--paper);
+}
+.fa-known {
+  background: white;
+  padding: 0;
+  gap: 6px;
+}
+.fa-source .fa-line img {
+  flex-shrink: 0;
+}
