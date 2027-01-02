@@ -123,19 +123,15 @@ export class DecisionAuditWriter {
       this.pending.set(key, batch)
     }
     batch.rows.push(row)
-    if (batch.rows.length === (batch.busy ? BUSY_LIMIT : LIMIT)) {
-      // Juntar também a primeira página no mesmo turno, sem esperar outro temporizador.
-      // A identidade do lote protege o próximo se este alcançar o teto antes.
+    const pair = !batch.busy && (mapPair(batch.rows) || coursePair(batch.rows))
+    // O primeiro par segue imediatamente. Com uma gravação em curso, aproveitar
+    // os demais pares prontos neste turno, sem esperar a confirmação anterior.
+    if (batch.rows.length === BURST_LIMIT || (pair && !writing)) this.flush(key, map)
+    else if (pair || batch.rows.length === (batch.busy ? BUSY_LIMIT : LIMIT)) {
       queueMicrotask(() => {
         if (this.pending.get(key) === batch) this.flush(key, map)
       })
     }
-    if (
-      batch.rows.length === BURST_LIMIT ||
-      // Sob pressão, os pares também aproveitam a janela até o próximo commit.
-      (!batch.busy && (mapPair(batch.rows) || coursePair(batch.rows)))
-    )
-      this.flush(key, map)
     return batch.done.promise
   }
 

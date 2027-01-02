@@ -427,7 +427,7 @@ test('sob pressão, os pares de biblioteca não abrem um commit por atividade', 
   const pending = records.map((r) => writer.append(r).then(() => confirmed++))
   try {
     await Promise.resolve()
-    expect(writes.map((w) => w.length)).toEqual([2, 2, 16])
+    expect(writes.map((w) => w.length)).toEqual([2, 18])
     expect(writes.flat()).toEqual(records.map((r) => r.id))
     expect(confirmed).toBe(0)
   } finally {
@@ -520,4 +520,33 @@ test('a confirmação da página cheia libera a última biblioteca sem aguardar 
   await pending[0]
   expect(lengths).toEqual([48, 1])
   await Promise.all(pending)
+})
+
+test('pares de aula em rajada falham juntos sem repetir nem bloquear o primeiro curso', async () => {
+  const hold = Promise.withResolvers<void>()
+  const writes: string[][] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    writes.push(rows.map((item) => item.id))
+    if (writes.length === 1) await hold.promise
+    else throw new Error('falha no segundo lote')
+  })
+  const pair = () => {
+    const resource = { kind: 'course', courseId: randomUUID() } as const
+    return [
+      { ...row(), resource },
+      { ...row(), resource },
+    ]
+  }
+  const first = pair()
+  const pending = first.map((item) => writer.append(item))
+  try {
+    expect(writes).toEqual([first.map((item) => item.id)])
+    const next = [...pair(), ...pair()]
+    const results = await Promise.allSettled(next.map((item) => writer.append(item)))
+    expect(results.every((result) => result.status === 'rejected')).toBe(true)
+    expect(writes).toEqual([first, next].map((group) => group.map((item) => item.id)))
+  } finally {
+    hold.resolve()
+    await Promise.all(pending)
+  }
 })
