@@ -172,6 +172,30 @@ await runFamiliaComponentBrowser(
   async ({ page, origin, artifacts }) => {
     // A imagem do Linux pode vir sem vozes. Exercite a mesma detecção do aparelho com uma voz pt-BR de teste.
     await page.addInitScript(() => {
+      // Na falha de layout, registre os elementos medidos sem mudar as notificações.
+      const measures = []
+      const observe = ResizeObserver.prototype.observe
+      ResizeObserver.prototype.observe = function (element, options) {
+        measures.push([element.tagName, element.className, element.id])
+        return observe.call(this, element, options)
+      }
+      addEventListener('error', (event) => {
+        console.error(
+          'layout-plano',
+          JSON.stringify({
+            screen: document.querySelector('[data-screen]')?.dataset.screen,
+            active: document.activeElement?.className,
+            measures: measures.slice(-8),
+            size: [
+              innerWidth,
+              innerHeight,
+              document.documentElement.clientWidth,
+              document.documentElement.scrollHeight,
+            ],
+            reason: event.message,
+          }),
+        )
+      })
       // Os dois motores recebem a mesma voz de teste, inclusive no Linux sem pacote de fala.
       const synthesis = Object.assign(new EventTarget(), {
         getVoices: () => [
@@ -202,13 +226,17 @@ await runFamiliaComponentBrowser(
       assert.ok(values.get('nome'))
       return route.fulfill({ json: 'video-' + values.get('video') })
     })
+    page.on('console', (m) => {
+      if (m.text().startsWith('layout-plano')) console.error(m.text())
+    })
     let pathUnderTest = 'abertura'
     page.on('pageerror', (error) => console.error(pathUnderTest, error.message, error.stack))
     const wide = [360, 768, 1440]
     const sizes = process.env.PLAN_MATRIX ? [...wide, 320, 390, 1024] : wide
     const open = async (screen) => {
       state.children[0] = girls[screen] ?? demo
-      pathUnderTest = 'abrindo-' + screen + '-' + page.viewportSize().width
+      pathUnderTest =
+        pathUnderTest.split(' / ')[0] + ' / abrindo-' + screen + '-' + page.viewportSize().width
       current = fixtures[screen === 'historico' ? 'corrido' : screen]
       await page.goto(`${origin}/cursos/curso-teste/ferramentas/plano-telas-aliadas`)
       await page
