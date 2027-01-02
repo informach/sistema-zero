@@ -153,7 +153,7 @@ const L=[
  'O diário na plataforma ocupa o lugar do caderninho de papel.',
  'Sem atividade nova. A prática é com o Diário que a família começou na aula 2.','Usa o Diário'],
 ];
-$('path').innerHTML=L.map((l,i)=>`<div><b>${i+1}</b><span>${l[0]}</span><i class="${i==0?'n':''}">${l[5]}</i></div>`).join('');
+$('path').innerHTML=L.map((l,i)=>`<div><b>${i+1}</b><span>${l[0]}</span><i class="${i===0?'n':''}">${l[5]}</i></div>`).join('');
 $('les').innerHTML=L.map((l,i)=>`<article class="les"><div><h3>Aula ${i+1}. ${l[0]}</h3>${l[1]?`<p>${l[1]}</p>`:''}<p class="why">${l[3]}</p></div><div><ol>${l[2].map(v=>`<li><b>${v[0]}.</b> ${v[1]}</li>`).join('')}</ol><div class="end">${l[4]}</div></div></article>`).join('');
 
 const A=[

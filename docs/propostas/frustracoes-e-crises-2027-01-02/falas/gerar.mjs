@@ -1,12 +1,31 @@
 /** Falas do curso novo numa página só, pra ler: node falas/gerar.mjs → falas/index.html */
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
-const aqui = (f) => new URL(f, import.meta.url), le = (f) => readFileSync(aqui(f), 'utf8').trim().split(/\r?\n/)
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+
+const aqui = (f) => new URL(f, import.meta.url),
+  le = (f) => readFileSync(aqui(f), 'utf8').trim().split(/\r?\n/)
 const base = readFileSync(aqui('../index.html'), 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1]
-const aulas = readdirSync(aqui('.')).filter((f) => /^aula-\d\.txt$/.test(f)).sort().map((f) => { const a = { v: [] }
-  for (const l of le(f)) { if (l.startsWith('# ')) [a.n, a.t] = l.slice(2).split('|'); else if (l.startsWith('## ')) { const [t, o] = l.slice(3).split('|'); a.v.push({ t, o, f: [] }) } else { const [h, s, n] = l.split('|'); if (!n) throw Error(f + ': ' + l); a.v.at(-1).f.push([h, s, n]) } }
-  return a })
+const aulas = readdirSync(aqui('.'))
+  .filter((f) => /^aula-\d\.txt$/.test(f))
+  .sort()
+  .map((f) => {
+    const a = { v: [] }
+    for (const l of le(f)) {
+      if (l.startsWith('# ')) [a.n, a.t] = l.slice(2).split('|')
+      else if (l.startsWith('## ')) {
+        const [t, o] = l.slice(3).split('|')
+        a.v.push({ t, o, f: [] })
+      } else {
+        const [h, s, n] = l.split('|')
+        if (!n) throw Error(f + ': ' + l)
+        a.v.at(-1).f.push([h, s, n])
+      }
+    }
+    return a
+  })
 const min = (v) => Math.round(v.f.reduce((s, x) => s + x[1].split(/\s+/).length, 0) / 150)
-const grupos = []; for (const l of le('curso-antigo.txt')) l.startsWith('# ') ? grupos.push([l.slice(2), []]) : grupos.at(-1)[1].push(l.split('|'))
+const grupos = []
+for (const l of le('curso-antigo.txt'))
+  l.startsWith('# ') ? grupos.push([l.slice(2), []]) : grupos.at(-1)[1].push(l.split('|'))
 const total = grupos.reduce((s, g) => s + g[1].length, 0)
 const html = `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -32,9 +51,10 @@ ${aulas.map((a) => `<section><div class="in"><h2>Aula ${a.n}. ${a.t}</h2><p>${a.
 <section class="tint" id="antigo"><div class="in"><h2>O que veio do curso antigo</h2><p>São ${total} pontos, na mesma ordem de antes. Todos têm lugar no curso novo. A última coluna mostra o que cresce em volta deles.</p>
 ${grupos.map(([t, l]) => `<h3 class="g">${t}</h3><table class="out velho">${l.map(([p, de, pra, m]) => `<tr><th scope="row">${p}</th><td class="w">Antes: ${de.toLowerCase()}<br>Agora: ${pra.toLowerCase()}</td><td class="m">${m}</td></tr>`).join('')}</table>`).join('')}
 <h3 class="g">O que muda no jeito de contar</h3><ul style="margin-top:12px"><li>Antes, quase tudo acontecia na hora de parar de brincar pra jantar. Essa cena continua e abre o curso. Entram também banho, fila do mercado, festa, escola e lição.</li><li>A Vivi deixa de explicar os botões e a apostila durante a aula. A própria tela mostra pra onde seguir.</li></ul></div></section>
-<script>document.querySelectorAll('[data-notas]').forEach(b=>b.onclick=()=>{const s=document.body.classList.toggle('sem');document.querySelectorAll('[data-notas]').forEach(x=>{x.textContent=s?'Mostrar o que aparece na tela':'Ler só as falas';x.setAttribute('aria-pressed',s)})})</script>
+<script>document.querySelectorAll('[data-notas]').forEach(b=>{b.onclick=()=>{const s=document.body.classList.toggle('sem');document.querySelectorAll('[data-notas]').forEach(x=>{x.textContent=s?'Mostrar o que aparece na tela':'Ler só as falas';x.setAttribute('aria-pressed',s)})}})</script>
 </body>
 </html>
 `
 if (/[—–]/.test(html.replace(/<style>[\s\S]*?<\/style>/, ''))) throw Error('travessão')
-writeFileSync(aqui('index.html'), html); console.log(aulas.length, 'aula;', total, 'pontos do curso antigo;', html.length, 'letras')
+writeFileSync(aqui('index.html'), html)
+console.log(aulas.length, 'aula;', total, 'pontos do curso antigo;', html.length, 'letras')
