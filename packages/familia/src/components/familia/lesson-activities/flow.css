@@ -180,6 +180,19 @@
     line-height: 1.15;
   }
 }
+@container fa (width < 345px) {
+  .fa-steps {
+    flex-wrap: wrap;
+  }
+  .fa-lesson .fa-steps button[aria-current] {
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+  .fa-steps button[aria-current] b {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
 .fa-lesson .fa-outcome b {
   font-size: 0.94rem;
   color: #52617c;
