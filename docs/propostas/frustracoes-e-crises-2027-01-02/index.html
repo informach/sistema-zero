@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frustrações e crises: proposta</title>
-<meta name="claude:search" content="Proposta para refazer o curso sobre frustrações e crises de crianças autistas. Mostra as sete aulas, os vídeos, as quatro atividades, as três ferramentas com telas de exemplo, o que ficou de fora, a pesquisa e os pontos para a psicóloga confirmar.">
+<meta name="claude:search" content="Proposta para refazer o curso sobre frustrações e crises de crianças autistas. Mostra as sete aulas, os vídeos, as quatro atividades, as três ferramentas com telas de exemplo, o que ficou de fora, a pesquisa e os oito pontos clínicos conferidos por pesquisa.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c2329);--ink:light-dark(#12333b,#e9f4f4);--soft:light-dark(#4a666d,#a9c4c7);--deep:#0e4a57;--tint:light-dark(#e3f3f1,#14363e);--line:light-dark(#c5dcdb,#2b525a);--coral:#ff7d5c;--link:light-dark(#0b6273,#8fdbe3)}
@@ -58,7 +58,7 @@ nav{background:var(--bg);border-bottom:1px solid var(--line)}nav .scroll{display
 <p>O curso da Vivianne mantém o conteúdo e a ordem: entender a crise, descobrir de onde ela vem e saber o que fazer antes, durante e depois. O que cresce é a prática.</p>
 <div class="path" id="path"></div>
 </div></header>
-<nav><div class="in scroll"><a href="#pesquisa">Pesquisa</a><a href="#aulas">Aulas</a><a href="#atividades">Atividades</a><a href="#ferramentas">Ferramentas</a><a href="#exemplos">Exemplos</a><a href="#vivianne">Para a Vivianne</a><a href="#fontes">Fontes</a></div></nav>
+<nav><div class="in scroll"><a href="#pesquisa">Pesquisa</a><a href="#aulas">Aulas</a><a href="#atividades">Atividades</a><a href="#ferramentas">Ferramentas</a><a href="#exemplos">Exemplos</a><a href="#clinicos">Pontos clínicos</a><a href="#fontes">Fontes</a></div></nav>
 
 <section id="pesquisa"><div class="in">
 <h2>O que a pesquisa muda no curso</h2>
@@ -95,10 +95,11 @@ nav{background:var(--bg);border-bottom:1px solid var(--line)}nav .scroll{display
 <p style="margin-top:26px">As cenas saem do “parar de brincar pra jantar” e passam por banho, desligar o jogo, fila do mercado, festa de família, mudança de caminho, barulho na escola e lição que não sai.</p>
 </div></section>
 
-<section id="vivianne"><div class="in">
-<h2>O que a Vivianne precisa confirmar</h2>
-<p>São pontos clínicos. As falas que dependem deles só fecham depois da resposta dela.</p>
-<ol id="viv"></ol>
+<section id="clinicos"><div class="in">
+<h2>Os oito pontos clínicos, resolvidos por pesquisa</h2>
+<p>O material da Vivianne continua sendo a base. Cada ponto abaixo foi conferido em órgãos de saúde, organizações de autismo e estudos. Onde a base é fraca, o curso fala de um jeito mais simples e não dá número como regra.</p>
+<div id="cli"></div>
+<div class="end" style="max-width:none"><b>Três cuidados que valem pro curso inteiro.</b> A Vivi não conta caso de consultório nem diz “eu vejo muito isso nos meus pacientes”, porque ela não contou esses casos. A página do curso não diz que ela revisou esta versão. E o curso orienta a família em geral, sem ocupar o lugar de quem acompanha aquela criança.</div>
 </div></section>
 
 <section id="fontes" class="tint"><div class="in">
@@ -132,7 +133,7 @@ const L=[
  ['Esperar se aprende aos pouquinhos','Começa por uma espera que ele já consegue, mesmo que sejam segundos. Aumenta devagar e dá alguma coisa pra fazer enquanto espera.'],
  ['Quando alguma coisa dá errado','Pequenas frustrações do dia: perder, errar, a peça que não encaixa. Como ficar perto sem resolver tudo, e reconhecer o esforço na hora.']],
  'É o treino de pequenas frustrações dos slides, com o passo a passo que falta pra família conseguir fazer.',
- 'Atividade “Quanto ele aguenta hoje?”.','Atividade'],
+ 'Atividade “Quanto ele aguenta hoje?”. Se fica difícil, a resposta certa é sempre diminuir, nunca insistir.','Atividade'],
 ['Antes da crise: um jeito de pedir','',[
  ['Escolher o pedido','Ajuda, pausa, parar, esperar. Pode ser fala, figura, gesto ou aparelho. O melhor pedido é o que ele consegue fazer quando já está nervoso.'],
  ['Ensinar o pedido na calma','Mostrar, treinar e responder na hora, pra ele perceber que pedir funciona. E o que dizer quando a resposta precisa ser não.']],
@@ -215,16 +216,17 @@ $('exs').innerHTML=[
 ['Um cuidado com o Davi','Ele ajuda a mostrar que rotina, espera e pedido não são assunto só de criança pequena. Com adolescente, tudo é combinado junto com ele.'],
 ].map(a=>`<div><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join('');
 
-$('viv').innerHTML=[
-'A explicação da crise quieta e o que a família faz nessa hora.',
-'Os sinais de que a crise está subindo que ela mais vê no atendimento.',
-'Por quanto tempo começar o treino da espera, e quando a família deve parar o treino.',
-'O que dizer sobre abraço e toque durante a crise.',
-'A orientação de segurança. A proposta é a família afastar o perigo e não aprender a segurar a criança pelo curso.',
-'Quando chamar o SAMU (192) e quando procurar o CAPS infantil, o pediatra ou a equipe da criança.',
-'Se “reforço positivo” continua com esse nome ou se vira “reconhecer na hora o que ele conseguiu”.',
-'Os campos do Diário e do “Na hora da crise”, já que ela pode receber esses resumos no consultório.',
-].map(x=>`<li>${x}</li>`).join('');
+const K=[
+['Crise quieta','Aula 1','Boa','Pedir menos, perguntar menos e ficar por perto, com espaço. Frase curta e tempo pra ele voltar. A conversa fica pra depois, quando ele estiver bem.','Se ele para de responder de repente pela primeira vez, se os travamentos ficam longos ou frequentes, ou se ele perde coisas que já fazia, é caso de médico.','O texto do Ministério da Saúde e três organizações de autismo dizem o mesmo. São orientações e relatos, não um teste que comparou caminhos. O alerta médico existe porque alguns tipos de convulsão também parecem um “desligamento”.'],
+['Sinais de que está subindo','Aula 6','Boa','Andar de um lado pro outro, repetir a mesma pergunta, balançar, mexer as mãos sem parar, olhar perdido ou ficar parado demais. Quem consegue contar fala de calor, músculo duro e respiração rápida.','A lista é ponto de partida. A família procura quais são os sinais do filho dela.','A associação britânica de autismo e o Child Mind Institute descrevem esses sinais.'],
+['Treino da espera','Aula 4','Limitada','Começar por uma espera que ele já consegue. Três, cinco ou dez segundos são exemplos. Mostrar que é pra esperar, dar algo pra fazer e cumprir o combinado na hora. Só aumentar quando está indo bem.','Ficou difícil? Encerra com calma e, na próxima, volta pra uma espera menor. Nunca treinar durante uma crise. Se o treino aumenta as crises ou traz risco, a família para e procura a equipe.','Os estudos foram feitos com casos graves e com especialistas. Alguns guias mandam insistir e ignorar o protesto. O curso não adota isso, porque contraria o que ele ensina sobre escutar.'],
+['Abraço e toque','Aula 6','Boa','Não abraçar de surpresa. Oferecer e respeitar a resposta, mesmo que seja só um gesto. Descobrir na calma do que ele gosta e anotar no “Na hora da crise”.','O curso não ensina apertar, enrolar nem usar colete ou cobertor pesado.','O texto do Ministério pede pra evitar toque sem consentimento, e jovens autistas contam preferências diferentes. Sobre pressão profunda, os estudos não concordam entre si.'],
+['Segurança','Aula 6','Firme','Afastar objetos e irmãos, colocar algo macio entre a cabeça e a parede ou o chão, falar baixo e ficar perto. Machucar a si mesmo nunca é pra ignorar.','O curso não ensina a segurar nem a imobilizar. Num perigo imediato, como correr pra rua, o adulto tira a criança do perigo e solta assim que ela estiver segura.','Segurar o corpo pode dificultar a respiração e machucar, mesmo em posições que parecem seguras. O texto do Ministério trata a contenção como última escolha, só com risco iminente e equipe treinada. O exemplo da rua é bom senso nosso a partir dessa regra.'],
+['Quando pedir ajuda','Aula 6','Firme','SAMU 192: risco de morte, machucado grave, intoxicação, tentativa de suicídio, convulsão, ou quando a família não consegue manter todo mundo em segurança. CAPS: porta aberta, sem encaminhamento, e o CAPS infantil quando a cidade tem. Posto de saúde: o começo do acompanhamento e o caminho quando não há CAPS infantil.','Médico logo, mesmo sem emergência: mudança brusca de comportamento, suspeita de dor, batidas de cabeça frequentes ou perda de habilidades. Pra conversar num momento de muito sofrimento, CVV 188, 24 horas e de graça.','SAMU, CAPS, posto e CVV vêm de páginas oficiais do Ministério da Saúde. Os sinais pra procurar médico vêm de organizações de autismo. “Não consegue manter todo mundo em segurança” é a nossa leitura de “sofrimento intenso” e “crise aguda”, que são as palavras oficiais.'],
+['Reforço positivo','Aulas 4 e 7','Boa','O nome dos slides aparece uma vez e logo vira fala de casa: reconhecer na hora, dizendo exatamente o que ele conseguiu. “Você esperou eu terminar. Obrigada.”','Pedir ajuda ou pausa também merece reconhecimento. O curso não elogia a criança por esconder que está mal, e reconhecer não é dar prêmio no meio da crise.','O CDC orienta o elogio específico e logo depois. Pessoas autistas criticam treinos que só cobram obediência e fazem a criança disfarçar o que sente.'],
+['O que o Diário pergunta','Aulas 2 e 7','Boa','Quando, onde e com quem. O que aconteceu antes. O que ele fez, descrito como numa filmagem. O que os adultos fizeram e o que ajudou. Como estavam sono, corpo e fome, e se algo mudou no dia.','A tela sugere olhar o que se repete depois de umas duas semanas. Ela mostra quantas vezes apareceu e nunca dá a causa.','Três modelos ingleses usados com famílias pedem quase os mesmos campos. Um deles recomenda pelo menos duas semanas de registro.'],
+];
+$('cli').innerHTML=K.map(k=>`<article class="les"><div><h3>${k[0]}</h3><p class="why">${k[1]}<br>Base: <b>${k[2].toLowerCase()}</b></p></div><div><p><b>O que o curso diz:</b> ${k[3]}</p><p><b>O limite:</b> ${k[4]}</p><p class="why"><b>De onde vem:</b> ${k[5]}</p></div></article>`).join('');
 
 const u=(t,h,x)=>`<li><a href="${h}">${t}</a>. ${x}</li>`;
 $('src').innerHTML=[
@@ -241,6 +243,20 @@ u('Diretriz britânica NICE sobre autismo','https://www.nice.org.uk/guidance/cg1
 u('Sono, alimentação e agressividade, 2023','https://mdpi.com/2227-9067/10/2/253','Mostra que aparecem juntos, não que um causa o outro.'),
 u('Ministério da Saúde, texto em consulta pública de 2026','https://www.gov.br/saude/pt-br/acesso-a-informacao/participacao-social/consultas-publicas/2026/consulta-publica-revisao-e-atualizacao-do-guia-de-cuidado-integral-as-pessoas-com-tea/caderno-consulta-publica','Traz a crise quieta, frases curtas, menos estímulo, cuidado com o toque e a rede de atendimento. Ainda não é a versão final.'),
 u('Comunicação alternativa e fala, revisão','https://pubmed.ncbi.nlm.nih.gov/18663107/','Não encontrou prejuízo na fala. Os ganhos de fala foram modestos.'),
+u('Autoagressão, National Autistic Society','https://www.autism.org.uk/advice-and-guidance/behaviour/self-injurious-behaviour/all-audiences','Proteção, causas médicas e cuidado com contenção.'),
+u('Danos da contenção, Challenging Behaviour Foundation, 2026','https://www.challengingbehaviour.org.uk/wp-content/uploads/2026/03/Restrictive-Interventions-Statement.pdf','Trata de escolas, saúde e assistência, não da casa da família.'),
+u('Travamento que precisa de médico, National Autistic Society','https://www.autism.org.uk/advice-and-guidance/mental-health/catatonia/parents','Mudança marcada em movimento, rotina e autocuidado.'),
+u('SAMU 192, Ministério da Saúde','https://www.gov.br/saude/pt-br/composicao/saes/samu-192','Quando chamar.'),
+u('CAPS, Ministério da Saúde','https://www.gov.br/saude/pt-br/composicao/saes/desmad/raps/caps','Quem atende e como chegar.'),
+u('Autismo no SUS, Ministério da Saúde','https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/autismo/atencao-especializada','Começo no posto de saúde e rede de urgência.'),
+u('CVV 188 e prevenção do suicídio, Ministério da Saúde','https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/suicidio-prevencao','Onde buscar ajuda.'),
+u('Convulsão, serviço de saúde britânico','https://www.nhs.uk/conditions/epilepsy/symptoms/','Como aparece e quando é emergência.'),
+u('Como reduzir uma crise, Child Mind Institute','https://childmind.org/article/how-to-de-escalate-an-autistic-meltdown/','Sinais, pouca fala e tempo de recuperação.'),
+u('Ensinar a esperar, Universidade Vanderbilt','https://familiesfirst.vkcsites.org/?p=174','Começa com 5 a 10 segundos. O curso não segue a parte que manda insistir.'),
+u('Elogio específico, CDC','https://www.cdc.gov/parenting-toddlers/responding-to-behavior/using-rewards.html','Feito pra famílias de crianças pequenas em geral, não só autistas.'),
+u('Críticas de pessoas autistas à ABA, 2024','https://pmc.ncbi.nlm.nih.gov/articles/PMC11219658/','Artigo de revisão e posição.'),
+u('Diário de comportamento, hospital West Suffolk','https://www.wsh.nhs.uk/asset-library/behaviour-recording-charts-abc.pdf','Recomenda no mínimo duas semanas.'),
+u('Pressão profunda, revisão de 2017','https://doi.org/10.1155%2F2017%2F7534972','Conclui que as evidências são incertas.'),
 u('Plano de apoio por fases, modelo de um condado inglês','https://n-somerset.gov.uk/sites/default/files/2025-08/Positive%20Behaviour%20Support%20Plan%20-%20Traffic%20Lights%20Template.docx','Mostra que escolas e famílias já usam esse tipo de combinado.'),
 ].join('');
 }
