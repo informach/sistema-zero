@@ -110,9 +110,9 @@ await runFamiliaComponentBrowser(
     page.on('pageerror', (e) => console.error(e.stack ?? e.message))
     const issues = []
     let passed = false
-    await page.route('**/api/members/courses/*/lessons/*', async (route) => {
+    const readLesson = async (route) => {
       const model = await page.evaluate(() => window.model)
-      if (!model) return route.continue()
+      assert.ok(model)
       if (passed) {
         const progress = model.sectionProgress
         progress.completed = progress.total
@@ -121,17 +121,15 @@ await runFamiliaComponentBrowser(
         progress.sections.at(-1).pending = []
       }
       await route.fulfill({ json: model })
-    })
-    await page.route('**/learning-attempts', async (route) => {
-      if (await page.evaluate(() => !!window.valid)) {
-        passed = await page.evaluate(
-          (answers) => window.valid(answers),
-          route.request().postDataJSON().answers,
-        )
-        assert.equal(passed, true)
-      }
+    }
+    const gradeGame = async (route) => {
+      passed = await page.evaluate(
+        (answers) => window.valid(answers),
+        route.request().postDataJSON().answers,
+      )
+      assert.equal(passed, true)
       await route.continue()
-    })
+    }
     for (const width of [360, 768, 1440, 320, 390, 1024]) {
       await page.setViewportSize({ width, height: width < 600 ? 640 : 960 })
       async function photo(name) {
@@ -329,6 +327,10 @@ await runFamiliaComponentBrowser(
           assert.notEqual(await phrase.innerText(), selected)
         }
         if (n === 10) {
+          // Somente esta aula usa window.model e window.valid. As respostas das outras
+          // telas podem terminar de chegar quando o navegador já abriu outra aula.
+          await page.route('**/api/members/courses/*/lessons/*', readLesson)
+          await page.route('**/learning-attempts', gradeGame)
           const complete = page.getByRole('button', { name: 'Concluir aula', exact: true }).last()
           assert.equal(await complete.isDisabled(), true)
           await click('.fa-chip', 0)
@@ -384,6 +386,8 @@ await runFamiliaComponentBrowser(
           await play('Ir pra caverna')
           await game.getByText('Um tucano de chapéu').waitFor()
           await play('Sair do jogo')
+          await page.unroute('**/learning-attempts', gradeGame)
+          await page.unroute('**/api/members/courses/*/lessons/*', readLesson)
         }
         if (n === 4) {
           for (const [i, method] of [1, 1, 2, 0].entries()) {
