@@ -10,7 +10,7 @@ import { prepararExecucao } from './sessao/execucao'
 
 let rapier: Promise<void> | undefined
 
-// Somente a inicialização do WASM é compartilhada. Arquivos, DOM e avatar
+// O WASM e os vetores imutáveis de arte admitem reuso. Cena, DOM e avatar
 // pertencem à geração representada pelo AbortSignal do perfil.
 export async function montarIlhas(el: HTMLElement, origemDoPerfil: PerfilAventura) {
   if (origemDoPerfil.signal.aborted) return
@@ -29,7 +29,7 @@ export async function montarIlhas(el: HTMLElement, origemDoPerfil: PerfilAventur
     const origem = performance.now()
     const tela = montarTela(el, signal)
     const sessao = prepararExecucao(el, perfil, origem, tela, escopo.registrar)
-    void vestirAvatar(perfil.avatar, signal)
+    const vestir = vestirAvatar(perfil.avatar, signal)
       .then(sessao.vestir)
       .catch((erro) => {
         if (!signal.aborted) perfil.falhaAvatar(erro)
@@ -41,10 +41,17 @@ export async function montarIlhas(el: HTMLElement, origemDoPerfil: PerfilAventur
     const [lumi, , carga, diagnostico] = await Promise.all([
       carregarLumis(signal, sessao.fontes),
       rapier,
-      carregarAcervo(sessao.files, signal, sessao.ilha, sessao.temAvatar, async (dados) => {
-        const reserva = await vestirReserva(dados, signal)
-        sessao.reserva(reserva)
-      }),
+      carregarAcervo(
+        sessao.files,
+        signal,
+        sessao.ilha,
+        sessao.temAvatar,
+        async (dados) => {
+          const reserva = await vestirReserva(dados, signal)
+          sessao.reserva(reserva)
+        },
+        vestir,
+      ),
       inspecaoSolicitada(location) ? import('./inspecao') : undefined,
     ])
     signal.throwIfAborted()

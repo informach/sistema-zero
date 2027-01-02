@@ -43,3 +43,35 @@ test('o limite conserva receptores ao caminhar e girar entre seleções', () => 
   }
   expect(perdas).toBe(0)
 })
+
+import { Box3 } from 'three'
+import { alcanceNoCampo } from '../src/aventura/apresentacao/alcance-solar'
+
+test('caixa escalada fora do campo não descarta a sombra que chega à tela', () => {
+  const cam = new PerspectiveCamera(54, 0.55, 0.1, 500)
+  const f = campo(cam)
+  const caixa = new Box3(new Vector3(-1, -1, -1), new Vector3(1, 1, 1))
+  const m = new Matrix4().makeScale(0.1, 9, 0.5).setPosition(-8, 0, -10)
+  const s = new Sphere(new Vector3(-8, 0, -10), 16)
+  expect(f.intersectsSphere(s)).toBe(true)
+  expect(alcanceNoCampo(f, s, 13, 0.28, giro, caixa, m)).toBe('fora')
+  for (let i = 0; i < 36; i++) {
+    const mat = new Matrix4().makeRotationY(i * 0.2).scale(new Vector3(5, 0.05, 1))
+    const canto = caixa.max.clone().applyMatrix4(mat)
+    for (const t of [0, 0.1, 0.5]) {
+      const centro = new Vector3(0, 0, -10).sub(canto).addScaledVector(solDaIlha, t)
+      mat.setPosition(centro)
+      const resposta = alcanceNoCampo(
+        f,
+        new Sphere(centro, 6),
+        centro.length(),
+        0.28,
+        giro,
+        caixa,
+        mat,
+      )
+      if (t === 0) expect(resposta).toBe('camera')
+      else expect(resposta).not.toBe('fora')
+    }
+  }
+})

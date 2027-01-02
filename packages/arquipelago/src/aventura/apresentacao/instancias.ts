@@ -38,7 +38,7 @@ interface Vista {
 }
 
 import * as T from 'three'
-import { sombraNoCampo } from './alcance-solar'
+import { alcanceNoCampo } from './alcance-solar'
 import { atualizarMatriz, enviarFaixa } from './matrizes'
 import { agrupar } from './setores'
 
@@ -257,18 +257,26 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
             sphere.copy(m.geometry.boundingSphere!).applyMatrix4(a.m)
             const distancia = sphere.center.distanceTo(cam.position)
             const giro = Math.sqrt(limiteAngular)
-            const margem = deslocamento + giro * distancia
-            const raio = sphere.radius
-            sphere.radius += recortarSol ? margem + 0.01 : max(1.9, margem)
-            const fora = !view.intersectsSphere(sphere)
-            sphere.radius = raio
-            if (
-              fora &&
-              recortarSol &&
-              !sombraNoCampo(view, sphere, distancia, deslocamento, giro)
-            ) {
-              a.foraDoSol = true
-              continue
+            let fora: boolean
+            if (recortarSol) {
+              if (!m.geometry.boundingBox) m.geometry.computeBoundingBox()
+              const campo = alcanceNoCampo(
+                view,
+                sphere,
+                distancia,
+                deslocamento,
+                giro,
+                m.geometry.boundingBox!,
+                a.m,
+              )
+              if (campo === 'fora') {
+                a.foraDoSol = true
+                continue
+              }
+              fora = campo === 'sombra'
+            } else {
+              sphere.radius += max(1.9, deslocamento + giro * distancia)
+              fora = !view.intersectsSphere(sphere)
             }
             if (a.foraDoSol) {
               renovarSombra = true
