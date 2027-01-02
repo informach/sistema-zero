@@ -644,11 +644,32 @@ await runFamiliaComponentBrowser(
           await open('semana')
           await page.getByText('Uma pergunta rápida sobre a sua semana').waitFor()
           await page.getByText('Essa pergunta só aparece uma vez.').waitFor()
-          await capture('pergunta-sete-dias', width)
+          await capture('semana-com-pergunta', width)
           const question = page
             .getByRole('heading', { name: 'Uma pergunta rápida sobre a sua semana' })
             .locator('..')
-          for (const button of await question.getByRole('button').all()) {
+          // A captura longa duplica a barra fixa no meio do documento no celular.
+          // Guarde também a tela real, no ponto da leitura, sem reposicionar as barras.
+          if (width < 600)
+            await question.evaluate((el) =>
+              el.scrollIntoView({ block: 'start', behavior: 'instant' }),
+            )
+          await paint()
+          const answers = await question.getByRole('button').all()
+          assert.equal(answers.length, 4)
+          for (const button of answers) {
+            assert.ok(
+              await button.evaluate((el) => {
+                const r = el.getBoundingClientRect()
+                return [r.top + 4, r.bottom - 4].every((y) =>
+                  el.contains(document.elementFromPoint(r.x + r.width / 2, y)),
+                )
+              }),
+              'A barra cobre uma resposta em ' + width,
+            )
+          }
+          await page.screenshot({ path: join(artifacts, 'pergunta-sete-dias-' + width + '.png') })
+          for (const button of answers) {
             await button.evaluate((el) =>
               el.scrollIntoView({ block: 'center', behavior: 'instant' }),
             )

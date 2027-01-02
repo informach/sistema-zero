@@ -16,6 +16,7 @@ const readPlan = (file) =>
 const topics = [6, 0, 51]
 let reflection = {}
 let usages
+let skill
 const general = readPlan('geral')
 let daughter = false,
   guest = false
@@ -97,6 +98,7 @@ await runFamiliaComponentBrowser(
               nome: { first: daughter ? 'Lara' : 'Theo', pronoun: daughter ? 'ela' : 'ele' },
               idade: 8,
               assunto: topics,
+              exercitar: skill ? [skill] : undefined,
               participar,
             },
             source: {},
@@ -177,6 +179,15 @@ await runFamiliaComponentBrowser(
         passed = false
         daughter = n === 4
         guest = n === 3
+        // Aviões só treina freio num dia corrido. Mudar e persistir vêm dos outros dois assuntos.
+        skill =
+          n !== 11 || width === 1024
+            ? undefined
+            : width === 320
+              ? 'mudar'
+              : width === 390
+                ? 'persistir'
+                : 'freio'
         const gated = [1, 3, 10].includes(n)
         const complete = page.getByRole('button', { name: 'Concluir aula', exact: true }).last()
         if (gated) {
@@ -254,6 +265,20 @@ await runFamiliaComponentBrowser(
             await page.getByRole('button', { name: 'Ver o que mudou' }).click()
             await page.getByText(/Colocaria um vídeo/).waitFor()
             await page.locator('.fa-outcome').waitFor()
+            const recap = await page.locator('.fa-lesson').innerText()
+            assert.equal(recap.includes('e com o que você marcou na aula 2.'), !!skill)
+            if (skill)
+              assert.ok(
+                recap.includes(
+                  'Com ' +
+                    (skill === 'mudar'
+                      ? 'animais'
+                      : skill === 'persistir'
+                        ? 'blocos e encaixes'
+                        : 'aviões') +
+                    ',',
+                ),
+              )
             await photo('passo-lado')
             const [file] = await Promise.all([
               page.waitForEvent('download'),
