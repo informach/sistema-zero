@@ -10,6 +10,17 @@ export const useLabels = {
 }
 export const kinds = ['tempo', 'corrido', 'parar'] as const
 export type Kind = (typeof kinds)[number]
+
+export function planHint({ kind, sinal }: { kind: Kind; sinal: string }) {
+  if (kind === 'parar') return { rotulo: '', sinal }
+  return { rotulo: 'Repare se', sinal: sinal.charAt(0).toLocaleLowerCase('pt-BR') + sinal.slice(1) }
+}
+
+export function weeklyHint(day: { kind: Kind; sinal: string }) {
+  const { rotulo, sinal } = planHint(day)
+  return rotulo ? rotulo + ' ' + sinal : undefined
+}
+
 export type Band = '7' | '8' | '12'
 export const bandOf = (age: number): Band => (age <= 7 ? '7' : age <= 11 ? '8' : '12')
 

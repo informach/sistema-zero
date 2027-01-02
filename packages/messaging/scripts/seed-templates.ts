@@ -218,7 +218,7 @@ export const seeds = [
     channel: 'email' as const,
     name: 'Plano Telas Aliadas, lembrete do dia',
     subject: 'A frase de hoje do seu plano',
-    variables: ['saudacao', 'convite', 'frase', 'noite', 'sinal', 'link', 'parar'],
+    variables: ['saudacao', 'convite', 'frase', 'noite', 'rotulo', 'sinal', 'link', 'parar'],
     body: emailLayout({
       familia: true,
       preheader: 'Você pediu este lembrete no seu plano.',
@@ -228,7 +228,7 @@ export const seeds = [
         p('{{convite}}'),
         `<p style="margin:0 0 20px;padding:16px;border-radius:12px;background:#fff1cc;color:#09264d;font:700 19px/26px ${FONT};overflow-wrap:anywhere;">{{frase}}</p>`,
         p('{{noite}}'),
-        p('<strong>Repare se</strong> {{sinal}}'),
+        p('<strong>{{rotulo}}</strong> {{sinal}}'),
         `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0"><tr><td align="center" bgcolor="#005fcf" style="border-radius:12px"><a href="{{link}}" style="display:block;padding:14px 10px;color:#ffffff;text-decoration:none;font:700 16px/22px ${FONT};">Abrir o plano de hoje →</a></td></tr></table>`,
         p('Seu dia mudou? No plano, você troca a frase com um toque.'),
         divider,
