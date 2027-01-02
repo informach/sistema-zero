@@ -11,6 +11,10 @@ try {
   const p = await b.newPage({ viewport: { width: 1380, height: 900 } })
   p.setDefaultTimeout(16000)
   const erros = []
+  const leitores = new Set()
+  p.on('worker', (worker) => {
+    if (worker.url().includes('prancha.worker')) leitores.add(worker)
+  })
   p.on('pageerror', (e) => erros.push(e.message))
   p.on('console', (m) => {
     if (m.type() === 'error') erros.push(m.text().slice(0, 200))
@@ -53,6 +57,7 @@ try {
   await p.getByText(/Arraste para girar/).waitFor()
   const tela = p.locator('dialog canvas')
   const original = await tela.screenshot()
+  assert.equal(leitores.size, 1, 'A leitura das malhas deve sair da thread da interface')
   const destino = p.getByLabel('Área', { exact: true })
   await destino.selectOption('17')
   await p.getByText(/Arraste para girar/).waitFor()
@@ -61,6 +66,11 @@ try {
   await p.getByText(/Arraste para girar/).waitFor()
   assert.ok(original.equals(await tela.screenshot()), 'A revisão da área deve ser idêntica')
   await p.getByRole('slider').first().press('ArrowRight')
+  assert.equal(leitores.size, 1, 'Reutilizar o leitor na troca de áreas')
+  assert.ok(
+    p.workers().some((worker) => leitores.has(worker)),
+    'Leitor ativo após a troca',
+  )
   const parcial = await tela.screenshot()
   assert.ok(!original.equals(parcial), 'A peça deve se mover na imagem')
   // Remontar a mesma vista força uma pintura integral, sem o recorte do arraste.

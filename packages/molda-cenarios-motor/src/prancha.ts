@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { decodificar } from './malha-compacta'
+import { LeitorDaPrancha } from './leitor-prancha'
 import { QuadrosIniciais } from './quadros-iniciais'
 import { recortar } from './recorte'
 
@@ -56,25 +56,31 @@ export class RecursosDaPrancha {
   material = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })
   pisos = new Map<string, Piso>()
   modelos = new Map<string, Modelo>()
-  obter(id: string, dados: string, sinal: AbortSignal) {
-    const modelo = this.modelos.get(id)
-    if (!modelo) return this.carregar(id, dados, sinal)
-    this.modelos.delete(id)
-    this.modelos.set(id, modelo)
-    return undefined
-  }
-  private async carregar(id: string, dados: string, sinal: AbortSignal) {
-    const { indices, rgb, quadros, d } = await decodificar(id, dados)
-    sinal.throwIfAborted()
-    const { pos, normal } = quadros[0]!
-    const geo = new T.BufferGeometry().setIndex(new T.BufferAttribute(indices, 1))
-    geo.setAttribute('position', new T.BufferAttribute(pos, 3))
-    geo.setAttribute('normal', new T.BufferAttribute(normal, 3))
-    geo.setAttribute('color', new T.BufferAttribute(rgb, 3))
-    this.modelos.set(id, {
-      geo,
-      altura: d[1]!,
-      bytes: indices.byteLength + rgb.byteLength + pos.byteLength + normal.byteLength,
+  private leitor = new LeitorDaPrancha()
+  carregar(ids: Set<string>, arte: Record<string, string>, sinal: AbortSignal) {
+    const faltantes: [string, string][] = []
+    for (const id of ids) {
+      const m = this.modelos.get(id)
+      if (!m) faltantes.push([id, arte[id]!])
+      else {
+        this.modelos.delete(id)
+        this.modelos.set(id, m)
+      }
+    }
+    if (!faltantes.length) return
+    return this.leitor.ler(faltantes, sinal).then((lote) => {
+      sinal.throwIfAborted()
+      for (const { id, indices, rgb, altura, pos, normal } of lote) {
+        const geo = new T.BufferGeometry().setIndex(new T.BufferAttribute(indices, 1))
+        geo.setAttribute('position', new T.BufferAttribute(pos, 3))
+        geo.setAttribute('normal', new T.BufferAttribute(normal, 3))
+        geo.setAttribute('color', new T.BufferAttribute(rgb, 3))
+        this.modelos.set(id, {
+          geo,
+          altura,
+          bytes: indices.byteLength + rgb.byteLength + pos.byteLength + normal.byteLength,
+        })
+      }
     })
   }
   limitar() {
@@ -94,6 +100,7 @@ export class RecursosDaPrancha {
     this.destaque = undefined
   }
   liberar() {
+    this.leitor.liberar()
     this.soltarDestaque()
     this.amarelo.dispose()
     this.cone.dispose()
@@ -121,13 +128,9 @@ export async function montarVista(
   const { centro, pecas, arte, alturas } = v
   const ids = new Set(pecas.map((p) => p.modelo))
   if (v.teste) ids.add(v.teste.modelo)
-  const faltantes: Promise<void>[] = []
-  for (const id of ids) {
-    const carga = recursos.obter(id, arte[id]!, sinal)
-    if (carga) faltantes.push(carga)
-  }
-  if (faltantes.length || v.teste) aoAguardar?.()
-  if (faltantes.length) await Promise.all(faltantes)
+  const carga = recursos.carregar(ids, arte, sinal)
+  if (carga || v.teste) aoAguardar?.()
+  if (carga) await carga
   sinal.throwIfAborted()
   recursos.renderer ??= new T.WebGLRenderer({
     canvas,
