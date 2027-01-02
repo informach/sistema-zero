@@ -32,6 +32,7 @@ function cenario(x, z) {
   }
   return {
     cam,
+    grupo,
     atualizar,
     limpar() {
       geo.dispose()
@@ -67,6 +68,26 @@ test('o descarte conserva a borda que entra na imagem antes do próximo recálcu
     expect(n).toBe(1)
     cam.rotation.y = 0.3
     expect(atualizar()).toBe(0)
+  } finally {
+    limpar()
+  }
+})
+
+test('um objeto próximo atrás da câmera ainda projeta sombra e retorna após o giro', () => {
+  const { cam, atualizar, limpar, grupo } = cenario(0, 8)
+  try {
+    expect(atualizar()).toBe(1)
+    const m = grupo.mesh
+    expect(m.castShadow).toBe(true)
+    m.onBeforeRender(null, null, cam)
+    expect(m.count).toBe(0)
+    m.onAfterRender()
+    expect(m.count).toBe(1)
+    cam.rotation.y = Math.PI
+    atualizar()
+    m.onBeforeRender(null, null, cam)
+    expect(m.count).toBe(1)
+    m.onAfterRender()
   } finally {
     limpar()
   }

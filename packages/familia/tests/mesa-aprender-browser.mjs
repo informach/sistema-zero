@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
@@ -245,6 +246,32 @@ await runFamiliaComponentBrowser(
     },
   },
   async ({ page, origin, artifacts, assertFonts }) => {
+    const fromShell = createRequire(new URL('../../member-shell/package.json', import.meta.url))
+    const { PDFDocument, rgb } = fromShell('@cantoo/pdf-lib')
+    await page.route('**/pdfjs-dist/build/pdf.worker.min.mjs', (route) =>
+      route.fulfill({
+        path: fromShell.resolve('pdfjs-dist/build/pdf.worker.min.mjs'),
+        contentType: 'text/javascript',
+      }),
+    )
+    let failOnce = true
+    await page.route('**/api/certificates/*/download', async (route) => {
+      assert.equal(route.request().method(), 'GET')
+      const second = route.request().url().endsWith('000000000002/download')
+      if (second && failOnce) {
+        failOnce = false
+        return route.fulfill({ status: 503 })
+      }
+      const pdf = await PDFDocument.create()
+      pdf.addPage([420, 300]).drawRectangle({
+        x: 100,
+        y: 100,
+        width: 220,
+        height: 100,
+        color: second ? rgb(0, 0, 1) : rgb(1, 0, 0),
+      })
+      return route.fulfill({ contentType: 'application/pdf', body: Buffer.from(await pdf.save()) })
+    })
     let fontes = false
     for (const [nome, caminho, titulo] of TELAS_DA_PROVA) {
       for (const largura of [1440, 390]) {
@@ -328,8 +355,19 @@ await runFamiliaComponentBrowser(
             .waitFor()
           await main.getByText('com Vivianne Lima · 6 aulas', { exact: false }).first().waitFor()
           const previa = main.locator('figure')
-          await previa.getByText('Mariana Souza Lima').waitFor()
-          await previa.getByText('Certificado de conclusão').waitFor()
+          const pixel = () =>
+            previa
+              .locator('canvas:visible')
+              .evaluate((canvas) => [
+                ...canvas.getContext('2d').getImageData(canvas.width / 2, canvas.height / 2, 1, 1)
+                  .data,
+              ])
+          assert.deepEqual(await pixel(), [255, 0, 0, 255])
+          await main.getByRole('button', { name: /Ver a prévia: Histórias/ }).click()
+          if (largura === 1440) {
+            await previa.getByRole('button', { name: 'Tentar novamente' }).click()
+          }
+          assert.deepEqual(await pixel(), [0, 0, 255, 255])
           await main.getByText('Criando meu primeiro jogo').waitFor()
         }
         if (nome === 'percurso') {

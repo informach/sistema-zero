@@ -28,6 +28,10 @@ export class GuardianCoverageService {
       operations?: Pick<AccessRightsOperations, 'profileState'>
       clock: () => Date
       logger: Logger
+      communityOffer?: (
+        accountId: string,
+        now: Date,
+      ) => Promise<{ id: string; expiresAt: Date | null } | null>
     },
   ) {}
 
@@ -142,12 +146,21 @@ export class GuardianCoverageService {
     deadlines: Map<string, number>,
     viaDigitalCatalog = false,
   ): Promise<ProfileCoverage> {
+    let owner: string | undefined
+    const activity =
+      viaDigitalCatalog &&
+      request.resource.kind === 'activity_library' &&
+      request.resource.catalogAudience === 'family' &&
+      (request.action === 'read' || request.action === 'start') &&
+      !!this.deps.communityOffer
     try {
       const authorized = await authorizeGuardianAction(this.deps.guardian, this.deps.clock, {
         actor: request.actor,
         profileId,
         permission: 'read_progress',
+        ...(activity ? { activityFamily: true as const } : {}),
       })
+      owner = authorized.activityFamilyAccountId
       deadlines.set(profileId, Date.parse(authorized.validUntil))
     } catch (error) {
       if (error instanceof ContentNotFoundError) return { state: 'not_authorized', profileId }
@@ -179,6 +192,20 @@ export class GuardianCoverageService {
                 ),
               }
             : {}),
+        }
+      }
+      if (coverage.state === 'not_covered' && activity && owner && this.deps.communityOffer) {
+        const offer = await this.deps.communityOffer(owner, new Date(now))
+        if (offer) {
+          const validUntil = Math.min(until, offer.expiresAt?.getTime() ?? until)
+          deadlines.set(profileId, validUntil)
+          return {
+            state: 'covered',
+            profileId,
+            validUntil: new Date(validUntil).toISOString(),
+            sourceGrantIds: [offer.id],
+            viaDigitalCatalog: true,
+          }
         }
       }
       return coverage.state === 'unavailable'

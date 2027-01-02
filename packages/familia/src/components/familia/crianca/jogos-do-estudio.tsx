@@ -35,6 +35,7 @@ import {
   salvarNoAparelho,
 } from '@/lib/criacoes'
 import type { Read } from '@/lib/home-data'
+import { ListaCriacoes } from './lista-criacoes'
 import { NaoDeuParaLer, Secao } from './partes'
 
 const NOME_MAX = 60
@@ -225,7 +226,7 @@ export function JogosDoEstudio({
         ) : jogos.length === 0 && extras.length === 0 ? (
           <p className="text-[0.9rem] text-muted-foreground">{t.vazio}</p>
         ) : (
-          <ul className="grid gap-3 sm:grid-cols-2" aria-label={t.titulo}>
+          <ListaCriacoes key={profileId} className="grid gap-3 sm:grid-cols-2" titulo={t.titulo}>
             {jogos.map((jogo) => (
               <CartaoDoJogo
                 key={jogo.id}
@@ -239,7 +240,7 @@ export function JogosDoEstudio({
               />
             ))}
             {extras}
-          </ul>
+          </ListaCriacoes>
         )}
       </Secao>
       {leitura.state === 'ok' && tirados.length > 0 ? (
@@ -252,7 +253,7 @@ export function JogosDoEstudio({
               : 'As criações retiradas da galeria ficam aqui por 30 dias.'
           }
         >
-          <ul className="grid gap-3" aria-label={t.tiradosTitulo}>
+          <ListaCriacoes key={profileId} className="grid gap-3" titulo={t.tiradosTitulo}>
             {tirados.map((jogo) => (
               <JogoTirado
                 key={jogo.id}
@@ -263,7 +264,7 @@ export function JogosDoEstudio({
                 ferramenta={ferramenta}
               />
             ))}
-          </ul>
+          </ListaCriacoes>
         </Secao>
       ) : null}
     </>

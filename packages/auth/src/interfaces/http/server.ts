@@ -129,7 +129,11 @@ import { learnerCertificateIdentityRoutes } from './routes/learner-certificate-i
 import { learnerLegacyAccessOriginRoutes } from './routes/learner-legacy-access-origin.routes'
 import { learnerLegacyAccessOriginV2Routes } from './routes/learner-legacy-access-origin-v2.routes'
 import { learnerProfileDetailsRoutes } from './routes/learner-profile-details.routes'
-import { learnerRemovalPurposeRoutes, learnerRemovalRoutes } from './routes/learner-removal.routes'
+import {
+  disabledLearnerRemovalRoutes,
+  learnerRemovalPurposeRoutes,
+  learnerRemovalRoutes,
+} from './routes/learner-removal.routes'
 import { learnerStorageRoutes } from './routes/learner-storage.routes'
 import { learningEventDeliveryLifecycleRoutes } from './routes/learning-event-delivery-lifecycle.routes'
 import { ownParentSessionRoutes } from './routes/own-parent-session.routes'
@@ -418,6 +422,13 @@ export function createServer(deps: HttpDeps) {
         learnerRemovalRoutes({
           service: deps.familyManagement.guardians,
           removal: deps.learnerRemoval,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
+    else
+      app.use(
+        disabledLearnerRemovalRoutes({
+          service: deps.familyManagement.guardians,
           internalToken: deps.env.AUTH_INTERNAL_TOKEN,
         }),
       )

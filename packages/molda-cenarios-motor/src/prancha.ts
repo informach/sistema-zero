@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { decodificar } from './malha-compacta'
+import { recortar } from './recorte'
 
 type Ponto = { x: number; z: number }
 export type Caminho = { ilha: number; pontos: number[][]; largura: number; cor: string }
@@ -23,34 +24,100 @@ export type Vista = {
   teste?: { modelo: string; volumes: number[][] }
   realce?: string
 }
-export async function montarVista(canvas: HTMLCanvasElement, v: Vista, sinal: AbortSignal) {
+type Modelo = { geo: T.BufferGeometry; altura: number; bytes: number }
+type Piso = T.Mesh<T.PlaneGeometry, T.MeshLambertMaterial>
+
+function liberarPiso(piso: Piso) {
+  piso.material.map?.dispose()
+  piso.material.dispose()
+  piso.geometry.dispose()
+}
+
+// A vida útil é a de uma abertura do editor, com uma única base de arte.
+export class RecursosDaPrancha {
+  renderer?: T.WebGLRenderer
+  material = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })
+  pisos = new Map<string, Piso>()
+  modelos = new Map<string, Modelo>()
+  async obter(id: string, dados: string, sinal: AbortSignal) {
+    let modelo = this.modelos.get(id)
+    if (!modelo) {
+      const { indices, rgb, quadros, d } = await decodificar(id, dados)
+      sinal.throwIfAborted()
+      const { pos, normal } = quadros[0]!
+      const geo = new T.BufferGeometry().setIndex(new T.BufferAttribute(indices, 1))
+      geo.setAttribute('position', new T.BufferAttribute(pos, 3))
+      geo.setAttribute('normal', new T.BufferAttribute(normal, 3))
+      geo.setAttribute('color', new T.BufferAttribute(rgb, 3))
+      modelo = {
+        geo,
+        altura: d[1]!,
+        bytes: indices.byteLength + rgb.byteLength + pos.byteLength + normal.byteLength,
+      }
+    }
+    this.modelos.delete(id)
+    this.modelos.set(id, modelo)
+  }
+  limitar() {
+    let bytes = 0
+    for (const m of this.modelos.values()) bytes += m.bytes
+    for (const [id, m] of this.modelos) {
+      if (bytes <= 32 * 1024 * 1024) break
+      bytes -= m.bytes
+      m.geo.dispose()
+      this.modelos.delete(id)
+    }
+    this.renderer?.renderLists.dispose()
+  }
+  liberar() {
+    for (const m of this.modelos.values()) m.geo.dispose()
+    this.modelos.clear()
+    for (const piso of this.pisos.values()) liberarPiso(piso)
+    this.pisos.clear()
+    this.material.dispose()
+    this.renderer?.dispose()
+    this.renderer = undefined
+  }
+}
+
+export async function montarVista(
+  canvas: HTMLCanvasElement,
+  v: Vista,
+  sinal: AbortSignal,
+  recursos: RecursosDaPrancha,
+  chavePiso: string,
+) {
   const { centro, pecas, arte, alturas } = v
-  const modelos = await Promise.all(
-    [...new Set([...pecas.map((p) => p.modelo), ...(v.teste ? [v.teste.modelo] : [])])].map((id) =>
-      decodificar(id, arte[id]!),
-    ),
-  )
+  const ids = new Set(pecas.map((p) => p.modelo))
+  if (v.teste) ids.add(v.teste.modelo)
+  await Promise.all([...ids].map((id) => recursos.obter(id, arte[id]!, sinal)))
   sinal.throwIfAborted()
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true })
+  recursos.renderer ??= new T.WebGLRenderer({
+    canvas,
+    antialias: true,
+    preserveDrawingBuffer: true,
+  })
+  const renderer = recursos.renderer
+  const { modelos, material, pisos } = recursos
   const cena = new T.Scene(),
     camera = new T.PerspectiveCamera(42, 1, 0.1, 180)
   const controles = new OrbitControls(camera, canvas)
-  const geos = new Map<string, T.BufferGeometry>()
-  let textura: T.CanvasTexture | undefined
+  let terra: Piso | undefined
   let limpo = false
   const limpar = () => {
     if (limpo) return
     limpo = true
-    textura?.dispose()
+    if (terra) cena.remove(terra)
     observer.disconnect()
     controles.dispose()
     cena.traverse((m) => {
       if (m instanceof T.Mesh || m instanceof T.LineSegments) {
+        if (m.material === material) return
         m.geometry.dispose()
         m.material.dispose()
       }
     })
-    renderer.dispose()
+    recursos.limitar()
   }
   const desenhar = () => {
     const w = canvas.clientWidth,
@@ -58,65 +125,71 @@ export async function montarVista(canvas: HTMLCanvasElement, v: Vista, sinal: Ab
     if (!w || !h || sinal.aborted) return
     if (canvas.width !== w || canvas.height !== h) {
       renderer.setSize(w, h, false)
+    }
+    if (camera.aspect !== w / h) {
       camera.aspect = w / h
       camera.updateProjectionMatrix()
     }
     renderer.render(cena, camera)
   }
-  const observer = new ResizeObserver(desenhar)
+  const observer = new ResizeObserver(() => {
+    if (canvas.width !== canvas.clientWidth || canvas.height !== canvas.clientHeight) desenhar()
+  })
   sinal.addEventListener('abort', limpar, { once: true })
   try {
     cena.background = new T.Color(0xbfe8ff)
     const sol = new T.DirectionalLight(0xfff4dc, 2)
     sol.position.set(12, 24, 10)
     cena.add(sol, new T.HemisphereLight(0xffffff, 0xe1f5ff, 1.85))
-    const piso = new T.PlaneGeometry(50, 50, 50, 50).rotateX(-Math.PI / 2)
-    const pos = piso.getAttribute('position')
-    alturas.forEach((y, j) => {
-      pos.setY(j, y)
-    })
-    piso.computeVertexNormals()
-    const mapa = document.createElement('canvas')
-    mapa.width = mapa.height = 1024
-    const ctx = mapa.getContext('2d')!
-    ctx.scale(1024 / 50, 1024 / 50)
-    ctx.fillStyle = '#9edb58'
-    ctx.fillRect(0, 0, 50, 50)
-    ctx.translate(25 - centro.x, 25 - centro.z)
-    ctx.lineJoin = ctx.lineCap = 'round'
-    for (const via of v.caminhos) {
-      ctx.beginPath()
-      for (const p of via.pontos) ctx.lineTo(p[0]!, p[1]!)
-      ctx.strokeStyle = via.cor
-      ctx.lineWidth = via.largura
-      ctx.stroke()
+    terra = pisos.get(chavePiso)
+    pisos.delete(chavePiso)
+    if (!terra) {
+      const piso = new T.PlaneGeometry(50, 50, 50, 50).rotateX(-Math.PI / 2)
+      const pos = piso.getAttribute('position')
+      alturas.forEach((y, j) => {
+        pos.setY(j, y)
+      })
+      piso.computeVertexNormals()
+      const mapa = document.createElement('canvas')
+      mapa.width = mapa.height = 1024
+      const ctx = mapa.getContext('2d')!
+      ctx.scale(1024 / 50, 1024 / 50)
+      ctx.fillStyle = '#9edb58'
+      ctx.fillRect(0, 0, 50, 50)
+      ctx.translate(25 - centro.x, 25 - centro.z)
+      ctx.lineJoin = ctx.lineCap = 'round'
+      for (const via of v.caminhos) {
+        ctx.beginPath()
+        for (const p of via.pontos) ctx.lineTo(p[0]!, p[1]!)
+        ctx.strokeStyle = via.cor
+        ctx.lineWidth = via.largura
+        ctx.stroke()
+      }
+      for (const p of pecas) {
+        const x = p.matriz[12]!,
+          z = p.matriz[14]!
+        const r = Math.max(0.32, Math.min(3, Math.hypot(p.matriz[0]!, p.matriz[1]!, p.matriz[2]!)))
+        const g = ctx.createRadialGradient(x, z, 0, x, z, r)
+        g.addColorStop(0, '#21331565')
+        g.addColorStop(1, '#21331500')
+        ctx.fillStyle = g
+        ctx.fillRect(x - r, z - r, r * 2, r * 2)
+      }
+      const textura = new T.CanvasTexture(mapa)
+      textura.colorSpace = T.SRGBColorSpace
+      terra = new T.Mesh(piso, new T.MeshLambertMaterial({ map: textura }))
+      terra.position.set(centro.x, 0, centro.z)
     }
-    for (const p of pecas) {
-      const x = p.matriz[12]!,
-        z = p.matriz[14]!
-      const r = Math.max(0.32, Math.min(3, Math.hypot(p.matriz[0]!, p.matriz[1]!, p.matriz[2]!)))
-      const g = ctx.createRadialGradient(x, z, 0, x, z, r)
-      g.addColorStop(0, '#21331565')
-      g.addColorStop(1, '#21331500')
-      ctx.fillStyle = g
-      ctx.fillRect(x - r, z - r, r * 2, r * 2)
+    pisos.set(chavePiso, terra)
+    if (pisos.size > 4) {
+      const [k, p] = pisos.entries().next().value!
+      liberarPiso(p)
+      pisos.delete(k)
     }
-    textura = new T.CanvasTexture(mapa)
-    textura.colorSpace = T.SRGBColorSpace
-    const terra = new T.Mesh(piso, new T.MeshLambertMaterial({ map: textura }))
-    terra.position.set(centro.x, 0, centro.z)
     cena.add(terra)
-    for (const { id, indices, rgb, quadros } of modelos) {
-      const g = new T.BufferGeometry().setIndex(new T.BufferAttribute(indices, 1))
-      g.setAttribute('position', new T.BufferAttribute(quadros[0]!.pos, 3))
-      g.setAttribute('normal', new T.BufferAttribute(quadros[0]!.normal, 3))
-      g.setAttribute('color', new T.BufferAttribute(rgb, 3))
-      geos.set(id, g)
-    }
-    const material = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })
     const objetos = new Map<string, T.Mesh>()
     for (const p of pecas) {
-      const mesh = new T.Mesh(geos.get(p.modelo)!, material)
+      const mesh = new T.Mesh(modelos.get(p.modelo)!.geo, material)
       mesh.matrixAutoUpdate = false
       mesh.matrix.fromArray(p.matriz)
       objetos.set(p.id, mesh)
@@ -168,13 +241,16 @@ export async function montarVista(canvas: HTMLCanvasElement, v: Vista, sinal: Ab
     controles.minDistance = 3
     controles.maxDistance = 76
     controles.update()
-    controles.addEventListener('change', desenhar)
+    let seguindo = false
+    const aoGirar = () => {
+      if (!seguindo) desenhar()
+    }
     observer.observe(canvas)
     if (v.teste) {
       const { percurso } = await import('./percurso')
       const passo = await percurso(centro, alturas[1300]!, v.teste.volumes, sinal)
-      const ator = new T.Mesh(geos.get(v.teste.modelo)!, material)
-      const altura = modelos.find((m) => m.id === v.teste!.modelo)!.d[1]!
+      const ator = new T.Mesh(modelos.get(v.teste.modelo)!.geo, material)
+      const altura = modelos.get(v.teste.modelo)!.altura
       ator.scale.setScalar(1.75 / altura)
       cena.add(ator)
       const teclas = new Set<string>()
@@ -201,7 +277,6 @@ export async function montarVista(canvas: HTMLCanvasElement, v: Vista, sinal: Ab
         controles.target.z = p.z
         camera.position.x += dx
         camera.position.z += dz
-        controles.update()
       }
       const animar = (t: number) => {
         quadro = 0
@@ -218,6 +293,9 @@ export async function montarVista(canvas: HTMLCanvasElement, v: Vista, sinal: Ab
           mover(x, z)
           resto -= 1 / 60
         }
+        seguindo = true
+        controles.update()
+        seguindo = false
         desenhar()
         quadro = requestAnimationFrame(animar)
       }
@@ -245,16 +323,41 @@ export async function montarVista(canvas: HTMLCanvasElement, v: Vista, sinal: Ab
       canvas.addEventListener('keyup', (e) => teclas.delete(e.key), { signal: sinal })
       camera.position.set(centro.x, alturas[1300]! + 7, centro.z + 13)
       mover(0, 0)
+      controles.update()
     }
+    controles.addEventListener('change', aoGirar)
     let destaque: T.BoxHelper | undefined
+    let anteriores: Record<string, { x: number; z: number }> = {}
+    let anterior: string | undefined
+    let inicial = true
     return (
       movimentos: Record<string, { x: number; z: number }>,
       id?: string,
       pontos = v.pontos,
     ) => {
+      if (
+        !inicial &&
+        anteriores === movimentos &&
+        anterior === id &&
+        exibidos?.length === pontos.length &&
+        pontos.every((p, i) => p.x === exibidos![i]!.x && p.z === exibidos![i]!.z)
+      ) {
+        exibidos = pontos
+        return
+      }
+      const parcial =
+        !inicial &&
+        anterior === id &&
+        exibidos === pontos &&
+        canvas.width === canvas.clientWidth &&
+        canvas.height === canvas.clientHeight
+      const caixa = new T.Box3()
+      inicial = false
       marcar(pontos)
       for (const p of pecas) {
+        if (anteriores[p.id] === movimentos[p.id]) continue
         const m = objetos.get(p.id)!
+        if (parcial) caixa.expandByObject(m)
         m.matrix.fromArray(p.matriz)
         m.matrix.elements[12] += movimentos[p.id]?.x ?? 0
         m.matrix.elements[14] += movimentos[p.id]?.z ?? 0
@@ -269,8 +372,10 @@ export async function montarVista(canvas: HTMLCanvasElement, v: Vista, sinal: Ab
                 25
             ] ?? 0)
         m.matrixWorldNeedsUpdate = true
+        if (parcial) caixa.expandByObject(m)
       }
-      cena.updateMatrixWorld(true)
+      anteriores = movimentos
+      anterior = id
       if (destaque) {
         cena.remove(destaque)
         destaque.geometry.dispose()
@@ -281,7 +386,8 @@ export async function montarVista(canvas: HTMLCanvasElement, v: Vista, sinal: Ab
         destaque = new T.BoxHelper(objetos.get(id)!, 0xff8b00)
         cena.add(destaque)
       }
-      desenhar()
+      if (!parcial || caixa.isEmpty() || !recortar(renderer, cena, camera, caixa, objetos.values()))
+        desenhar()
     }
   } catch (e) {
     limpar()

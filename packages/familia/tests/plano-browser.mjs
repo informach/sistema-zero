@@ -101,35 +101,31 @@ const { state, fixtures, girls, emails } = JSON.parse(
 )
 const browser = process.env.PLAN_BROWSER ?? 'chromium'
 let emptyHistory = false
+let pendingPart
 let current
 const demo = state.children[0]
 const defects = []
-const cancelled = new Set()
-const intercepted = new Set()
 await runFamiliaComponentBrowser(
   {
     browser,
     entry: 'tests/fixtures/plano.tsx',
     measureNetwork: true,
-    expectedPageError(error) {
-      if (browser !== 'webkit') return false
-      const stack = error.stack ?? ''
-      const message = error.message || stack.split('\n')[0]
-      const url = /^Fetch API cannot load (\S+) due to access control checks\.$/.exec(message)?.[1]
-      if (
-        !url ||
-        !/\bat findPart \(/.test(stack) ||
-        !intercepted.has(url) ||
-        !cancelled.delete(url)
-      )
-        return false
-      console.log('WebKit confirmou cancelamento em findPart', url)
-      return true
-    },
     cache: 'familia-mesa',
     artifacts: `plano-${browser}`,
     sessionId: '66666666-aaaa-4666-8666-666666666666',
+    // Servir na mesma origem da página. No WebKit, trocar de dia durante o
+    // page.route da parte da aula podia interromper a resposta interceptada.
+    apiPaths: ['/cursos/curso-teste/ferramentas/plano-telas-aliadas/parte'],
     async api(request, url, send) {
+      if (url.pathname.endsWith('/plano-telas-aliadas/parte')) {
+        const values = url.searchParams
+        assert.match(values.get('aula') ?? '', /^aula-[4-8]$/)
+        assert.ok(values.get('video'))
+        assert.ok(values.get('nome'))
+        assert.equal(request.method, 'GET')
+        if (pendingPart) await pendingPart.promise
+        return send('video-' + values.get('video'))
+      }
       if (url.pathname.endsWith('/tools')) {
         if (request.method === 'GET') return send(state)
         let raw = ''
@@ -206,57 +202,7 @@ await runFamiliaComponentBrowser(
         })
       if (!window.MediaRecorder) Object.defineProperty(window, 'MediaRecorder', { value: class {} })
     })
-    const partPath = '/cursos/curso-teste/ferramentas/plano-telas-aliadas/parte'
-    let hold
-    if (browser === 'webkit') {
-      // Cada chamada tem sua própria identidade, mesmo ao reabrir a mesma aula.
-      await page.exposeFunction('reportPartAbort', (url) => {
-        cancelled.add(url)
-      })
-      await page.addInitScript((path) => {
-        const original = window.fetch.bind(window)
-        window.fetch = async (input, init) => {
-          const signal = init?.signal
-          if (typeof input !== 'string' || !signal) return original(input, init)
-          const url = new URL(input, location.href)
-          if (url.origin !== location.origin || url.pathname !== path) return original(input, init)
-          url.searchParams.set('qaPart', crypto.randomUUID())
-          try {
-            return await original(url, init)
-          } catch (error) {
-            if (
-              signal.aborted &&
-              signal.reason?.name === 'AbortError' &&
-              error?.name === 'AbortError'
-            ) {
-              await window.reportPartAbort(url.href)
-            }
-            throw error
-          }
-        }
-      }, partPath)
-    }
-    page.on('pageerror', (error) =>
-      console.error('Erro de página', page.url(), error.stack || error.message),
-    )
-    await page.route(/\/ferramentas\/plano-telas-aliadas\/parte\?/, async (route) => {
-      const url = new URL(route.request().url())
-      assert.equal(url.origin, origin)
-      assert.equal(url.pathname, partPath)
-      assert.equal(route.request().method(), 'GET')
-      const values = url.searchParams
-      assert.match(values.get('aula') ?? '', /^aula-[4-8]$/)
-      assert.ok(values.get('nome'))
-      if (browser === 'webkit') {
-        assert.ok(values.get('qaPart'))
-        intercepted.add(url.href)
-        if (hold) {
-          hold.urls.push(url.href)
-          await hold.release.promise
-        }
-      }
-      return route.fulfill({ json: 'video-' + values.get('video') })
-    })
+    page.on('pageerror', (error) => console.error(error.stack))
     const wide = [360, 768, 1440]
     const sizes = process.env.PLAN_MATRIX ? [...wide, 320, 390, 1024] : wide
     const open = async (screen) => {
@@ -270,6 +216,12 @@ await runFamiliaComponentBrowser(
         .waitFor({ timeout: 12000 })
       await page.evaluate(() => document.fonts.ready)
       await paint()
+      // A foto e a próxima navegação esperam o link devolvido pelo servidor.
+      if (await page.locator('.pl-guide').count())
+        await page
+          .locator('.pl-guide a[href*="#section=video-"]')
+          .first()
+          .waitFor({ state: 'attached', timeout: 5000 })
     }
 
     // WebKit termina a entrega de mudanças da barra no quadro seguinte ao redimensionamento.
@@ -366,15 +318,33 @@ await runFamiliaComponentBrowser(
       .getByRole('button', { name: /Falar em vez de escrever/i })
       .first()
     if (browser === 'webkit') {
-      // Segure a resposta até desmontar o guia de Hoje. A troca deve abortar esta busca.
-      hold = { urls: [], release: Promise.withResolvers() }
+      // Na primeira troca, segure a resposta na própria origem e observe o cancelamento
+      // do guia. Nenhum erro de página é descartado.
+      await page.addInitScript(() => {
+        if (location.search !== '?cancelar-parte') return
+        const original = window.fetch.bind(window)
+        window.fetch = async (input, init) => {
+          if (typeof input !== 'string' || !input.includes('/plano-telas-aliadas/parte?'))
+            return original(input, init)
+          try {
+            return await original(input, init)
+          } catch (error) {
+            window.partAborted = init?.signal?.aborted && error?.name === 'AbortError'
+            throw error
+          }
+        }
+      })
+      pendingPart = Promise.withResolvers()
+      current = fixtures.corrido
       try {
-        await open('corrido')
-        assert.ok(hold.urls.length > 0)
-        const pending = hold.urls.at(-1)
-        assert.ok(!cancelled.has(pending))
+        const request = page.waitForRequest(/\/plano-telas-aliadas\/parte\?/)
+        await page.goto(
+          origin + '/cursos/curso-teste/ferramentas/plano-telas-aliadas?cancelar-parte',
+        )
+        await request
         await page.locator('.pl-tabs button').last().click()
         await page.locator('[data-screen=historico]').waitFor()
+        await page.waitForFunction(() => window.partAborted === true)
         await paint()
         assert.equal(
           await page.evaluate(() =>
@@ -382,11 +352,10 @@ await runFamiliaComponentBrowser(
           ),
           '',
         )
-        assert.ok(cancelled.has(pending), 'A busca do guia deve ser cancelada ao abrir o histórico')
-        console.log('Troca Hoje → histórico: busca de parte cancelada com AbortError', pending)
+        console.log('Hoje → histórico em 1024 px: AbortError confirmado na busca da parte')
       } finally {
-        hold.release.resolve()
-        hold = undefined
+        pendingPart.resolve()
+        pendingPart = undefined
       }
     }
     for (const width of sizes) {

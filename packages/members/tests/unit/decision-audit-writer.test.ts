@@ -59,7 +59,7 @@ describe('gravação das decisões', () => {
       lengths.push(rows.length)
     })
     await Promise.all(Array.from({ length: 43 }, () => writer.append(row())))
-    expect(lengths).toEqual([4, 4, 16, 19])
+    expect(lengths).toEqual([4, 4, 35])
   })
 })
 
@@ -284,7 +284,7 @@ for (const map of [true, false]) {
     const pending = rows.map(append)
     // O restante não aguarda os dois primeiros commits.
     await Promise.all(pending.slice(firstTwo))
-    expect(writes.map((r) => r.length)).toEqual(map ? [1, 4, 16, 3] : [4, 4, 16])
+    expect(writes.map((r) => r.length)).toEqual(map ? [1, 4, 19] : [4, 4, 16])
     expect(writes.flat()).toEqual(rows.map((r) => r.id))
     wait.resolve()
     await Promise.all(pending)
@@ -325,6 +325,7 @@ test('três gravações lentas concentram a fila do perfil, sem bloquear outra c
   })
   // Primeiro mapa isolado, lote normal de quatro e lote de dezesseis sob pressão.
   const pending = Array.from({ length: 21 }, () => writer.append(mapRead(), 'map_read'))
+  await Promise.resolve()
   expect(batches.map((b) => b.length)).toEqual([1, 4, 16])
   await Bun.sleep(65)
   const a = mapRead(),
@@ -395,6 +396,7 @@ test('sob pressão, os pares de biblioteca não abrem um commit por atividade', 
   let confirmed = 0
   const pending = records.map((r) => writer.append(r).then(() => confirmed++))
   try {
+    await Promise.resolve()
     expect(writes.map((w) => w.length)).toEqual([2, 2, 16])
     expect(writes.flat()).toEqual(records.map((r) => r.id))
     expect(confirmed).toBe(0)
@@ -405,20 +407,20 @@ test('sob pressão, os pares de biblioteca não abrem um commit por atividade', 
   expect(confirmed).toBe(records.length)
 })
 
-test('rajada com três escritas em curso aproveita o mesmo turno sem antecipar a confirmação', async () => {
+test('rajada com duas escritas em curso aproveita o mesmo turno sem antecipar a confirmação', async () => {
   const wait = Promise.withResolvers<void>()
   const writes: string[][] = []
   const writer = new DecisionAuditWriter(async (rows) => {
     writes.push(rows.map((r) => r.id))
     await wait.promise
   })
-  const records = Array.from({ length: 21 + 48 + 24 }, () => mapRead())
+  const records = Array.from({ length: 5 + 48 + 40 }, () => mapRead())
   let confirmed = 0
   const pending = records.map((r) => writer.append(r, 'map_read').then(() => confirmed++))
   try {
-    expect(writes.map((w) => w.length)).toEqual([1, 4, 16, 48])
+    expect(writes.map((w) => w.length)).toEqual([1, 4, 48])
     await Promise.resolve()
-    expect(writes.map((w) => w.length)).toEqual([1, 4, 16, 48, 24])
+    expect(writes.map((w) => w.length)).toEqual([1, 4, 48, 40])
     expect(writes.flat()).toEqual(records.map((r) => r.id))
     expect(confirmed).toBe(0)
   } finally {
