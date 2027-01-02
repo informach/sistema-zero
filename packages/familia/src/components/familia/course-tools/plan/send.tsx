@@ -1,4 +1,4 @@
-import { useLabels, uses } from '@sistemazero/core/course-tools/plan'
+import { useLabels, uses, weeklyHint } from '@sistemazero/core/course-tools/plan'
 import { copiar } from '@sistemazero/member-shell/lib/copiar'
 import { FileDown, Send } from 'lucide-react'
 import { useState } from 'react'
@@ -70,7 +70,7 @@ export function ExportPlan({
         : view.days.map((d) => ({
             heading: dayName(d.date) + ' · ' + useLabels[d.use] + ' · ' + view.names[d.topic],
             text: d.kind === 'parar' ? d.frase + ' · ' + (d.pergunta ?? '') : d.frase,
-            hint: d.kind === 'parar' ? undefined : 'Repare se ' + d.sinal,
+            hint: weeklyHint(d),
           }))
       const data = await buildSheet({
         first: nome?.first ?? '',

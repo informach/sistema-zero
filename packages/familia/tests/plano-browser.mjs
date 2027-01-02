@@ -101,6 +101,7 @@ const { state, fixtures, girls, emails } = JSON.parse(
 )
 const browser = process.env.PLAN_BROWSER ?? 'chromium'
 let emptyHistory = false
+let pendingPart
 let current
 const demo = state.children[0]
 const defects = []
@@ -121,6 +122,8 @@ await runFamiliaComponentBrowser(
         assert.match(values.get('aula') ?? '', /^aula-[4-8]$/)
         assert.ok(values.get('video'))
         assert.ok(values.get('nome'))
+        assert.equal(request.method, 'GET')
+        if (pendingPart) await pendingPart.promise
         return send('video-' + values.get('video'))
       }
       if (url.pathname.endsWith('/tools')) {
@@ -251,6 +254,13 @@ await runFamiliaComponentBrowser(
       minimum = Infinity
     const inspect = async () => {
       const errors = await page.evaluate(medirLargura)
+      assert.equal(
+        await page.evaluate(() =>
+          document.documentElement.style.getPropertyValue('--sz-lesson-tabs-height'),
+        ),
+        '',
+        'Fora da aula, a barra inferior não deve publicar a altura do rodapé da aula',
+      )
       errors.push(
         ...(await page.evaluate(() => {
           const issues = []
@@ -322,6 +332,47 @@ await runFamiliaComponentBrowser(
       .locator('[data-screen=frase]')
       .getByRole('button', { name: /Falar em vez de escrever/i })
       .first()
+    if (browser === 'webkit') {
+      // Na primeira troca, segure a resposta na própria origem e observe o cancelamento
+      // do guia. Nenhum erro de página é descartado.
+      await page.addInitScript(() => {
+        if (location.search !== '?cancelar-parte') return
+        const original = window.fetch.bind(window)
+        window.fetch = async (input, init) => {
+          if (typeof input !== 'string' || !input.includes('/plano-telas-aliadas/parte?'))
+            return original(input, init)
+          try {
+            return await original(input, init)
+          } catch (error) {
+            window.partAborted = init?.signal?.aborted && error?.name === 'AbortError'
+            throw error
+          }
+        }
+      })
+      pendingPart = Promise.withResolvers()
+      current = fixtures.corrido
+      try {
+        const request = page.waitForRequest(/\/plano-telas-aliadas\/parte\?/)
+        await page.goto(
+          origin + '/cursos/curso-teste/ferramentas/plano-telas-aliadas?cancelar-parte',
+        )
+        await request
+        await page.locator('.pl-tabs button').last().click()
+        await page.locator('[data-screen=historico]').waitFor()
+        await page.waitForFunction(() => window.partAborted === true)
+        await paint()
+        assert.equal(
+          await page.evaluate(() =>
+            document.documentElement.style.getPropertyValue('--sz-lesson-tabs-height'),
+          ),
+          '',
+        )
+        console.log('Hoje → histórico em 1024 px: AbortError confirmado na busca da parte')
+      } finally {
+        pendingPart.resolve()
+        pendingPart = undefined
+      }
+    }
     for (const width of sizes) {
       const height = width === 360 ? 640 : width < 600 ? 800 : 1000
       await viewport({ width, height })
@@ -579,6 +630,8 @@ await runFamiliaComponentBrowser(
             i === 0 ? await panel.locator('[data-preview]').getAttribute('data-preview') : undefined
           await panel.locator(':scope > button').last().click()
           await page.locator('.pl-invite').waitFor({ timeout: 9000 })
+          // Antes da próxima navegação completa, confirme que o guia restaurado recebeu a parte.
+          await page.locator('.pl-guide a[href*="#section=video-"]').waitFor({ state: 'attached' })
           if (i === 0) {
             const planned = current.days.find((d) => d.date === chosenDate)
             assert.equal(planned?.pergunta ?? planned?.frase, shown)
@@ -651,9 +704,12 @@ await runFamiliaComponentBrowser(
           // A captura longa duplica a barra fixa no meio do documento no celular.
           // Guarde também a tela real, no ponto da leitura, sem reposicionar as barras.
           if (width < 600)
-            await question.evaluate((el) =>
-              el.scrollIntoView({ block: 'start', behavior: 'instant' }),
-            )
+            await question.evaluate((el) => {
+              // Mantenha o título abaixo do cabeçalho e todas as opções acima das abas.
+              const box = el.getBoundingClientRect()
+              const top = Math.min(72, Math.max(0, innerHeight - box.height - 74))
+              window.scrollBy({ top: box.top - top, behavior: 'instant' })
+            })
           await paint()
           const answers = await question.getByRole('button').all()
           assert.equal(answers.length, 4)
@@ -833,6 +889,11 @@ await runFamiliaComponentBrowser(
             .replaceAll('>', '&gt;')
         })
         await letter.setContent(html)
+        const body = await letter.locator('body').innerText()
+        const signals = body.match(/Repare se/g) ?? []
+        assert.equal(signals.length, kind === 'parar' ? 0 : 1)
+        if (kind === 'parar') assert.ok(body.includes(fields.sinal))
+        else assert.match(body, /Repare se \p{Ll}/u)
         await letter.evaluate(() => document.fonts.ready.then(() => true))
         for (const width of sizes) {
           await letter.setViewportSize({ width, height: 800 })

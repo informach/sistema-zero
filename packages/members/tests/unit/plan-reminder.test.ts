@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { weeklyHint } from '@sistemazero/core/course-tools/plan'
 import type { PlanDay, PlanSettings } from '@sistemazero/core/course-tools/plan-commands'
 import {
   checkStop,
@@ -36,6 +37,22 @@ test('o lembrete acompanha o uso e a idade da ficha', () => {
     noite: 'No fim do dia, pergunte: “Gostou?”',
   })
 })
+for (const kind of ['tempo', 'corrido', 'parar'] as const) {
+  test('O sinal do lembrete e do PDF respeita o dia ' + kind, () => {
+    const sinal = kind === 'parar' ? 'Deixe o jogo pronto.' : 'Ele lembra do vídeo.'
+    const day = { kind, use: 'Assistir', frase: 'Frase', sinal } as PlanDay
+    const email = reminderText(day, {})
+    if (kind === 'parar') {
+      expect(email.rotulo).toBe('')
+      expect(email.sinal).toBe('Deixe o jogo pronto.')
+      expect(weeklyHint(day)).toBeUndefined()
+    } else {
+      expect(email.rotulo).toBe('Repare se')
+      expect(email.sinal).toBe('ele lembra do vídeo.')
+      expect(weeklyHint(day)).toBe('Repare se ele lembra do vídeo.')
+    }
+  })
+}
 const grant = {
   accountId: crypto.randomUUID(),
   childId: crypto.randomUUID(),
