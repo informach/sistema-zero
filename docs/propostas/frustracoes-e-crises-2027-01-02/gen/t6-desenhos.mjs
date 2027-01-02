@@ -1,4 +1,4 @@
-/** As sessenta figuras do Agora e depois, separadas por momento, com menino, menina, rapaz e moça. */
+/** As sessenta e duas figuras do Agora e depois, separadas por momento, com menino, menina, rapaz e moça. */
 import { tela } from './base.mjs'
 import { MOMENTOS, nome, quadro } from './figuras.mjs'
 
@@ -6,7 +6,7 @@ const prancha = (quem) => (w) =>
   `<div class="tela" style="width:${w}px;background:#fff;padding:36px;box-sizing:border-box;display:grid;gap:34px">${MOMENTOS.map(([t, l]) => `<section style="display:grid;gap:16px"><h2 style="font-size:28px;color:#142d53">${t}</h2><ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 20px">${l.map((d) => `<li style="display:grid;gap:9px;align-content:start">${quadro(d, quem, 'border-radius:20px')}<b style="font-size:19px;line-height:1.2;color:#142d53;text-align:center">${nome(d)}</b></li>`).join('')}</ul></section>`).join('')}</div>`
 tela(
   'RotMenino',
-  'As 60 figuras, com menino',
+  'As 62 figuras, com menino',
   1440,
   prancha('m2'),
   'Cada figura mostra a criança no meio da ação: a água caindo, a colher na boca, a escova com espuma.\nO fundo muda de cor. Isso ajuda a achar rápido, mas ninguém precisa da cor pra entender.',

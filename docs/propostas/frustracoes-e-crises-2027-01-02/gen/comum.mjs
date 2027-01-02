@@ -32,17 +32,17 @@ export const F = {
     d: 'diario',
     abre: 2,
     curto: 'Anote uma crise em poucos toques',
-    pra: 'Descobrir o que costuma vir antes e o que ajuda.',
-    na: 'Conte o que veio antes e o que ajudou. O diário mostra o que se repete.',
+    pra: 'Descobrir o que se repete e testar um ajuste de cada vez.',
+    na: 'Conte o que veio antes, o que ajudou e o que deu certo. O diário mostra o que se repete.',
   },
   agora: {
     id: 'agora',
     nome: 'Agora e depois',
     d: 'agoradepois',
     abre: 3,
-    curto: 'Mostre o que vem em seguida',
-    pra: 'Ajudar seu filho a ver quanto falta e o que vem depois.',
-    na: 'Seu filho vê o que tá acontecendo, quanto falta e o que vem depois.',
+    curto: 'Mostre o dia e a hora de parar',
+    pra: 'Ajudar seu filho a ver o dia, quanto falta e o que vem depois.',
+    na: 'Seu filho vê o dia dele, quanto falta e o que vem depois.',
   },
   hora: {
     id: 'hora',
@@ -51,7 +51,7 @@ export const F = {
     abre: 6,
     curto: 'Um passo de cada vez',
     pra: 'Saber o que fazer na hora, do jeito que funciona com o seu filho.',
-    na: 'Você prepara na calma. Na hora, ela mostra um passo de cada vez.',
+    na: 'Você prepara na calma. Na hora, toca no que tá vendo e segue um passo de cada vez.',
   },
 }
 export const CASA = Object.values(F)

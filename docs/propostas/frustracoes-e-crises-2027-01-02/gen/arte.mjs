@@ -61,6 +61,29 @@ Object.assign(DES, {
     '<path d="M12 40c6-16 20-22 42-22s38 6 42 22c6 18-2 30-10 32-20 4-46 4-64 0C14 70 6 56 12 40z" fill="#B6A4F7"/><path d="M22 34l10 8M86 34l-10 8M24 62l9-5M84 62l-9-5"/>',
   pouca:
     '<path d="M14 12h80v46H50L32 74V58H14z" fill="#fff"/><path d="M34 36h40" stroke="#0B5CD6" stroke-width="7"/>',
+  naopode:
+    '<circle cx="54" cy="44" r="33" fill="#fff" stroke="#F4664F" stroke-width="8"/><path d="M31 67l46-46" stroke="#F4664F" stroke-width="8"/>',
+  tarefa:
+    '<path d="M18 10h54v68H18z" fill="#fff"/><path d="M30 26h30M30 40h18"/><path d="M52 66l30-34 12 10-30 34-15 4z" fill="#FFCB45"/><path d="M36 54q4-8 9-3 3 5-4 8M40 67v.5" stroke="#F0932B" stroke-width="5"/>',
+  bateu:
+    '<path d="M10 78h60"/><path d="M22 52c-6-10 2-22 14-20l20 2c8 1 10 12 4 16v10c0 8-6 12-14 12H34c-8 0-12-6-12-20z" fill="#FFC29C"/><path d="M36 34v12M47 35v12"/><path d="M74 20l8-12M82 32l15-5M80 46l14 5" stroke="#F4664F" stroke-width="6"/>',
+  acabou:
+    '<path d="M16 14h50v62H16z" fill="#fff"/><path d="M28 32h26M28 46h18"/><path d="M52 62l14 14 30-36" stroke="#0A7D5C" stroke-width="8"/>',
+  ganhou:
+    '<path d="M18 38h72v40H18z" fill="#F0559A"/><path d="M12 24h84v16H12z" fill="#FFCB45"/><path d="M54 24v54M54 24C40 4 22 12 34 24M54 24C68 4 86 12 74 24" />',
+  perto:
+    '<circle cx="34" cy="26" r="15" fill="#D2905F"/><path d="M10 80c0-26 8-36 24-36s24 10 24 36z" fill="#35B99A"/><circle cx="78" cy="42" r="12" fill="#FFD9B5"/><path d="M60 80c0-16 6-24 18-24s18 8 18 24z" fill="#5B9BFF"/>',
+  rua: '<path d="M8 80h92"/><path d="M14 36h80v44H14z" fill="#FFE9C2"/><path d="M8 18h92l-4 20H12z" fill="#F76B61"/><path d="M28 19l-2 18M44 19v18M62 19v18M80 19l2 18" stroke="#fff" stroke-width="6"/><path d="M26 50h22v30H26zM60 50h24v16H60z" fill="#8FD0FF"/>',
+  subindo:
+    '<path d="M10 74c22 0 26-10 38-26S72 22 92 20" stroke="#F0932B" stroke-width="9"/><path d="M76 10l18 9-11 17" stroke="#F0932B" stroke-width="9"/><path d="M8 82h92" />',
+  certo:
+    '<path d="M54 6l12 15 19-3 1 19 17 8-13 14 6 18-19 2-9 17-14-12-14 12-9-17-19-2 6-18L5 45l17-8 1-19 19 3z" fill="#FFCB45"/><path d="M36 46l13 13 24-26" stroke="#0A7D5C" stroke-width="8"/>',
+  cansado:
+    '<path d="M12 26h74v38H12zM86 38h8v14h-8z" fill="#fff"/><path d="M19 33h15v24H19z" fill="#F4664F" stroke="none"/><path d="M52 38l-6 10h10l-6 10" stroke="#F0932B" stroke-width="5"/>',
+  outra:
+    '<circle cx="54" cy="44" r="31" fill="#E3EDFF"/><path d="M54 29v30M39 44h30" stroke="#0B5CD6" stroke-width="7"/>',
+  igual:
+    '<path d="M16 14h76v60H16z" fill="#fff"/><path d="M34 36h40M34 52h40" stroke="#5A6885" stroke-width="7"/>',
   barquinho:
     '<path d="M10 56h88L82 76H26z" fill="#F76B61"/><path d="M54 56V10L84 46H54M48 18v32H28z" fill="#FFCB45"/><path d="M4 84q8-6 16 0t16 0 16 0 16 0 16 0 16 0"/>',
 })
