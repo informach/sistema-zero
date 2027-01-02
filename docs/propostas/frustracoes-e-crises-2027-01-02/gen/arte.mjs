@@ -214,3 +214,28 @@ export const lia = (o, alt) =>
       : `${casa()}${chaoClaro('#fff', 0.2)}${balao(70, 70, '#FFCB45')}${balao(124, 50, '#F76B61')}${balao(660, 60, '#5E95FF')}${mesaBolo}${caixaSom(634, o.som !== 0)}${o.chao ? em(164, 150, 0.64, sentado('lia', o.cara ?? 'brava', { pose: o.pose ?? ['rosto', 'rosto'] })) : em(150, 112, 0.66, gente('lia', o.cara, { pose: o.pose }))}${o.anda ? L('M118 384H92M136 396H84M372 384h26M356 396h52', 6, '#fff') : ''}${o.estouro ? `<g transform="translate(330 92)">${L('M0-34v-22M0 34v22M-34 0h-22M34 0h22M-24-24l-15-15M24-24l15-15M-24 24l-15 15M24 24l15 15', 7, '#F4664F')}</g>` : ''}`,
     alt,
   )
+/** As peças que as cenas das atividades usam (gen/arte-ativ.mjs). */
+export const PECAS = {
+  L0,
+  L,
+  T,
+  SEM,
+  chaoClaro,
+  casa,
+  sentado,
+  som,
+  mesa,
+  pratoG,
+  batedor,
+  porta,
+  balcao,
+  bolha,
+  potinho,
+  bracoAdulto,
+  pote,
+  folha,
+  falante,
+  balao,
+  caixaSom,
+  mesaBolo,
+}

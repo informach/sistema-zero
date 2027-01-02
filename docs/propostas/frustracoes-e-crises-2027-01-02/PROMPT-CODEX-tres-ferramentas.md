@@ -208,9 +208,12 @@ Guarde por conta, curso e filho, em tabelas próprias, como o plano (`adult_cour
 
 | Vem de | Informação | Quem usa |
 |---|---|---|
+| Aula 2 | A primeira anotação: quando foi, o que veio antes, o que a criança fez e o que veio depois, com os mesmos itens das listas do Diário | Diário das crises |
 | Aula 4 | O tamanho da primeira espera: "Quase nada", "Uns segundos" ou "Um minutinho" | Agora e depois |
-| Aula 5 | O que a criança pede (ajuda, pausa, parar ou mais tempo) e como pede | Na hora da crise |
+| Aula 5 | O que a criança pede (ajuda, pausa, "tô nervoso" ou "posso esperar") e como pede (falar uma palavra, entregar uma figura, fazer um gesto ou usar o aparelho) | Na hora da crise |
 | Aula 6 | Os sinais de que tá subindo e o que ajuda | Na hora da crise |
+
+A anotação da aula 2 entra no Diário como qualquer outra: dá para abrir, completar e apagar. Ela vem só com essas quatro partes, e o resto fica em branco. Se a pessoa mudar a resposta na atividade, atualize a mesma anotação, sem criar outra, a menos que ela já tenha sido mexida ou apagada no Diário. "Parecia dor" vira "Com dor" na parte do corpo. "Não sei" e "Não sei ainda" deixam o lugar vazio.
 
 A resposta da atividade só preenche o que está vazio, e nunca apaga o que a pessoa já escreveu na ferramenta. A linha "Na atividade da aula 4, você marcou…" só aparece quando a resposta veio de lá, com o número da aula lido do curso. Sem ela, a tela diz "Comece com o que ele já consegue." e abre em 3 segundos.
 

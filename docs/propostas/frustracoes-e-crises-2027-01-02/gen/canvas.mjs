@@ -18,14 +18,23 @@ const PAG = [
     '2. As quatro atividades',
     'Cada uma treina uma coisa que é difícil fazer só ouvindo: achar o que veio antes, acertar o tamanho da espera, escolher um pedido e agir na hora da crise.\nOs casos são novos. Nenhum aparece nos vídeos.\nNinguém lê “errado”. A pessoa vê o que a escolha faz com a criança e pode voltar.',
     [
-      ['Aula 2 · O que veio antes?', 'A2Abre A2Quarta A2Fim'],
-      ['Aula 2 · no celular e no tablet', 'A2C A2OutraC A2FimC A2T'],
-      ['Aula 4 · Quanto ele aguenta hoje?', 'A4Abre A4Demais A4Deu A4Fim'],
-      ['Aula 4 · no celular e no tablet', 'A4C A4DemaisC A4FimC A4T'],
-      ['Aula 5 · Qual pedido cabe aqui?', 'A5Leo A5Bia A5Fim'],
-      ['Aula 5 · no celular e no tablet', 'A5C A5FimC A5T'],
-      ['Aula 6 · Treino da hora difícil', 'A6Um A6Tres A6Fim'],
-      ['Aula 6 · no celular e no tablet', 'A6C A6FalaC A6FimC A6T'],
+      ['Aula 2 · O que veio antes?', 'A2Abre A2Volta A2Quarta A2Sabado A2Fim'],
+      ['Aula 2 · no celular e no tablet', 'A2C A2VoltaC A2OutraC A2SabadoC A2CasaC A2FimC A2T'],
+      ['Aula 4 · Quanto ele aguenta hoje?', 'A4Abre A4Corre A4Deu A4Ruim A4Errou A4Fim'],
+      [
+        'Aula 4 · no celular e no tablet',
+        'A4C A4EscolheC A4CorreC A4ParouC A4PassouC A4ErrouC A4Errou3C A4FimC A4T',
+      ],
+      ['Aula 5 · Qual pedido cabe aqui?', 'A5Abre A5Leo A5Bia A5Tito A5Fim'],
+      [
+        'Aula 5 · no celular e no tablet',
+        'A5C A5LeoC A5TestaC A5GritaC A5Grita2C A5TitoC A5FimC A5T',
+      ],
+      ['Aula 6 · Treino da hora difícil', 'A6Abre A6Um A6Tia A6Tres A6Avo A6Volta A6Fim'],
+      [
+        'Aula 6 · no celular e no tablet',
+        'A6C A6UmC A6TiaC A6RespiraC A6TresC A6AvoC A6FalaC A6VoltaC A6FimC A6T',
+      ],
     ],
   ],
   [
