@@ -211,6 +211,29 @@ describe('actual Railway boundary without remote I/O', () => {
     expect(f.queries.some((query) => query.startsWith('mutation'))).toBe(false)
   })
 
+  test('a fila do Railway pode passar de cinco minutos antes de liberar o diagnóstico', async () => {
+    const f = transport({
+      waitForStagingSwap: true,
+      reply: (_, call) => {
+        if (call === 1) return overlapping('INITIALIZING')
+        if (call <= 32) return overlapping('QUEUED')
+        if (call === 33) return overlapping('BUILDING')
+        if (call === 34) return overlapping('DEPLOYING')
+      },
+    })
+    await f.ports.preflight(900_000)
+    expect(f.elapsed()).toBe(340_000)
+    expect(f.commands.filter((call) => call[1] === 'ssh')).toHaveLength(2)
+    expect(f.queries.some((query) => query.startsWith('mutation'))).toBe(false)
+  })
+
+  test('a fila permanente não libera a prova nem renova o prazo', async () => {
+    const f = transport({ waitForStagingSwap: true, reply: () => overlapping('QUEUED') })
+    await expect(f.ports.preflight(900_000)).rejects.toThrow('versionado')
+    expect(f.elapsed()).toBe(720_000)
+    expect(f.commands.some((call) => call[1] === 'ssh')).toBe(false)
+  })
+
   test('duas versões persistentes bloqueiam a prova, sem escolher uma delas', async () => {
     const f = transport({ waitForStagingSwap: true, reply: () => overlapping() })
     await expect(f.ports.preflight(600_000)).rejects.toThrow('versionado')

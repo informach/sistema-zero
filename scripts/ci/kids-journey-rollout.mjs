@@ -479,12 +479,17 @@ export function createRailwayPorts(sha, env, identity, options = {}) {
     // Durante a troca, o Railway mantém as duas versões ativas por alguns minutos.
     // Só o diagnóstico de leitura do staging pode aguardar. Nunca escolher uma das duas.
     if (baseline && targetName === 'staging' && options.waitForStagingSwap === true) {
-      const until = Math.min(deadline, now() + 5 * 60_000)
+      // A fila pode consumir a janela inteira antes de começar o build.
+      // Limite fixo por serviço, sem reiniciar o relógio a cada mudança de estado.
+      const queued = rows.some((row) => ['INITIALIZING', 'QUEUED'].includes(row.status))
+      const until = Math.min(deadline, now() + (queued ? 12 : 5) * 60_000)
       while (
         rows.length === 2 &&
         rows.some((row) => row.status === 'SUCCESS') &&
         rows.every((row) =>
-          ['SUCCESS', 'BUILDING', 'DEPLOYING', 'REMOVING'].includes(row.status),
+          ['SUCCESS', 'INITIALIZING', 'QUEUED', 'BUILDING', 'DEPLOYING', 'REMOVING'].includes(
+            row.status,
+          ),
         ) &&
         now() < until
       ) {
