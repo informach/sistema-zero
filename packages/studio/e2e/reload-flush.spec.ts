@@ -70,8 +70,14 @@ function bigSkyFile(): { name: string; mimeType: string; buffer: Buffer } {
 
 async function createProject(page: Page): Promise<void> {
   await page.goto(HOLD_AUTOSAVE)
-  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
-  await page.getByRole('button', { name: 'Criar e abrir' }).click()
+  // Ative pelo teclado para que o preparo não dependa da posição do
+  // botão enquanto a galeria termina de carregar no WebKit.
+  const novo = page.getByRole('button', { name: 'Novo projeto', exact: true }).first()
+  await expect(novo).toBeVisible()
+  await novo.press('Enter')
+  const janela = page.getByRole('dialog', { name: 'Novo projeto' })
+  await expect(janela).toBeVisible()
+  await janela.getByRole('button', { name: 'Criar e abrir', exact: true }).click()
   await expect(page).toHaveURL(/\/editor\//)
 }
 
@@ -441,8 +447,13 @@ test('desfazer um bloco e esconder a aba na mesma tarefa: a cópia de saída já
   await createProject(page)
   await dragAreaFromFlyout(page, 'Ao iniciar')
   await expect(topBlocks).toHaveCount(1)
+  // O SVG aparece antes de o Blockly notificar a edição. Parta de uma
+  // revisão salva para confirmar que a segunda área chegou ao editor.
+  await expect(saveStatus(page, 'Alterações não salvas')).toBeVisible()
+  await saveNow(page)
   await dragAreaFromFlyout(page, 'Quando acontecer')
   await expect(topBlocks).toHaveCount(2)
+  await expect(saveStatus(page, 'Alterações não salvas')).toBeVisible()
   await saveNow(page)
   await recordExitCopies(page)
 

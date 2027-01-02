@@ -140,6 +140,9 @@ test.describe('jogos completos dos primeiros cursos, somente com Jogo 2D', () =>
     expect(await value(page, scope, 'achados')).toBe(3)
     await page.screenshot({ path: info.outputPath('cade-todo-mundo-vitoria.png') })
     await restart(page)
+    // O contador é zerado antes do primeiro desenho da nova partida. Só
+    // sprites já desenhados participam da detecção do clique.
+    await expect.poll(() => value(page, scope, 'esconderijo1', '_paintOrder')).toBeGreaterThan(0)
     await expect.poll(() => value(page, scope, 'achados')).toBe(0)
     for (const index of [1, 2, 3]) {
       expect(await value(page, scope, `esconderijo${index}`, 'opacity')).not.toBe(0)
