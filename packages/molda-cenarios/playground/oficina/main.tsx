@@ -144,7 +144,7 @@ async function montarDemonstracao(host: CenariosHost): Promise<RotaDosCenarios |
   return { tela: 'oficina', mundoId: mundo.id, cenarioId: cenario.id }
 }
 
-const host = criarHostEmMemoria({ equipe: true })
+const host = criarHostEmMemoria({ equipe: true, administrador: true })
 const raiz = createRoot(document.getElementById('root')!)
 
 async function abrir() {

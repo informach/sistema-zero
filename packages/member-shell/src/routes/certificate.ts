@@ -255,36 +255,47 @@ export function createCertificateRoutes(deps: {
         await storage.put({ key, body: Buffer.from(bytes), contentType: 'application/pdf' })
       }
       let current = first
-      if (clock() < started) return unavailable()
-      if (clock() >= first.deadline) {
-        // Nova leitura factual perto da entrega: nunca estende o recibo anterior nem repete emissão/prêmio.
-        const nextStarted = clock(),
-          next = await members.exportOwnCertificate(certificate.id)
-        if (next.status !== 200 || !next.body)
-          return NextResponse.json(next.body ?? { error: { code: 'CERTIFICATE_UNAVAILABLE' } }, {
-            status: next.status === 200 ? 502 : next.status,
-          })
-        const proof = capture(next.body, nextStarted)
-        if (!proof) return unavailable()
-        if (
-          proof.actorKey !== first.actorKey ||
-          proof.certificate.id !== certificate.id ||
-          canonicalJson([proof.certificate, next.body.config]) !== contents
-        )
-          return changed()
-        current = proof
+      const refreshIfExpired = async () => {
+        request.signal.throwIfAborted()
+        if (clock() < started) return unavailable()
+        if (clock() >= current.deadline) {
+          // Nova leitura factual perto da entrega: nunca estende o recibo anterior nem repete emissão/prêmio.
+          const nextStarted = clock(),
+            next = await members.exportOwnCertificate(certificate.id)
+          if (next.status !== 200 || !next.body)
+            return NextResponse.json(next.body ?? { error: { code: 'CERTIFICATE_UNAVAILABLE' } }, {
+              status: next.status === 200 ? 502 : next.status,
+            })
+          const proof = capture(next.body, nextStarted)
+          if (!proof) return unavailable()
+          if (
+            proof.actorKey !== first.actorKey ||
+            proof.certificate.id !== certificate.id ||
+            canonicalJson([proof.certificate, next.body.config]) !== contents
+          )
+            return changed()
+          current = proof
+        }
+        return null
       }
+      const denied = await refreshIfExpired()
+      if (denied) return denied
       request.signal.throwIfAborted()
       current.assertCurrent()
       const object = await storage.get(key)
+      let delivered = false
       try {
+        // O GET do armazenamento também pode atravessar o prazo do recibo.
+        const failure = await refreshIfExpired()
+        if (failure) return failure
         request.signal.throwIfAborted()
         current.assertCurrent()
-      } catch (error) {
-        await object.body.cancel().catch(() => undefined)
-        throw error
+        const response = new NextResponse(object.body, { status: 200, headers })
+        delivered = true
+        return response
+      } finally {
+        if (!delivered) await object.body.cancel().catch(() => undefined)
       }
-      return new NextResponse(object.body, { status: 200, headers })
     } catch {
       return unavailable()
     }

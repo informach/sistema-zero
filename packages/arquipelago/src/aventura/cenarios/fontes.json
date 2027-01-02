@@ -1,0 +1,373 @@
+{
+  "repositorio": "informach/artes-3d",
+  "revisoes": {
+    "biblioteca": "727155d0182f4f3899ece1dddef8bb3e7a198c7f",
+    "biblioteca_aventura": "3c2ccd1583104aab88e0710615388f9b9b666a4a"
+  },
+  "modelos": {
+    "arbusto": {
+      "fonte": "arbusto",
+      "arquivo": "biblioteca/cidade/vegetacao/glb/arbusto_redondo.glb",
+      "blobGit": "da3347ca7d636f7507247767e7365029ea54d416",
+      "sha256": "13b5588191883cf7a77eebc9dfc980c5c5dc7a29099b50d733fe276d9a5ec8c7",
+      "setor": "comum"
+    },
+    "arbustoBaixo": {
+      "fonte": "arbustoBaixo",
+      "arquivo": "biblioteca/cidade/vegetacao/glb/cerca_viva.glb",
+      "blobGit": "629c7d75c8ba381f1e3e645be18285d339a72a37",
+      "sha256": "2507058ea70b85a2caedd58b5afdcc9ba4e107ca696e35dba66bc5e221643714",
+      "setor": "bosque"
+    },
+    "argola": {
+      "fonte": "argola",
+      "arquivo": "biblioteca/cidade/props_camping/glb/poste_amarracao_argola.glb",
+      "blobGit": "c3604a04500261d870a30ddb0e80a1a5ae94b554",
+      "sha256": "ec90d44fbea494578099c1356b7961897214b0573d2d1f8e7b2daebb1149c9af",
+      "setor": "comum"
+    },
+    "arvore": {
+      "fonte": "arvore",
+      "arquivo": "biblioteca/cidade/vegetacao/glb/arvore_florida_rosa.glb",
+      "blobGit": "c903e485e3cde5112edac539396efc66e55716d7",
+      "sha256": "bafed09de00b0277cb358167ec890212590009b43c6b88c4e906428a98e6e7b4",
+      "setor": "comum"
+    },
+    "banco": {
+      "fonte": "banco",
+      "arquivo": "biblioteca/cidade/mobiliario_urbano/glb/banco_praca_madeira.glb",
+      "blobGit": "b2bcd5bd78cf784cf5836299cf4b6ba8d967036e",
+      "sha256": "9ee57a76d8bfca02cf241724133479fa8a586222470e621c5f995d530e86b74f",
+      "setor": "comum"
+    },
+    "barracaAmarela": {
+      "fonte": "barracaAmarela",
+      "arquivo": "biblioteca/cidade/props_camping/glb/barraca_cabana_4p_amarela.glb",
+      "blobGit": "78231dbbf3f7cb53ff2227087362606720e4e25c",
+      "sha256": "0cce5fcc1cc8c13ab3ce3e17a5944a837ac08d7f206cc1596cc24880d5d110a3",
+      "setor": "bosque"
+    },
+    "barracaPraia": {
+      "fonte": "barracaPraia",
+      "arquivo": "biblioteca/cidade/props_praia/glb/barraca_praia_mesa.glb",
+      "blobGit": "82eeaec578e685c257df658a2d12ceedb9a3fad4",
+      "sha256": "0d327aadf67811e3dea1cbd7f57a98c44d19bf91d2422756b81f98ea87490dff",
+      "setor": "faisca"
+    },
+    "barracaVerde": {
+      "fonte": "barracaVerde",
+      "arquivo": "biblioteca/cidade/props_camping/glb/barraca_cabana_4p_verde.glb",
+      "blobGit": "85469270f36a3997d350e716b99f606d6ced4e61",
+      "sha256": "1504798b9fd5bbf880c330d15f033c4d5c1a0d708b8096137b8d089670dc1b60",
+      "setor": "bosque"
+    },
+    "baseFriso": {
+      "fonte": "baseFriso",
+      "arquivo": "biblioteca_aventura/templo/templo/glb/plataforma_friso_7x7.glb",
+      "blobGit": "823f7788787d71270356a49f820d25ec7f70f32a",
+      "sha256": "c07bbf9d4e31a7a8d8674db7fc4207ce9942ea14844e0c8d271517b42757ef0c",
+      "setor": "faisca"
+    },
+    "bicho": {
+      "fonte": "bicho",
+      "arquivo": "biblioteca/bichos/cervo.glb",
+      "blobGit": "4a3b2139f54ec1c323fa619cafafdbeacbfe7be2",
+      "sha256": "617dead5e53855e9ae856a41112dd60bcf9f1ccefc7b2c4d604f0722c405e9c4",
+      "setor": "bosque"
+    },
+    "cadeira": {
+      "fonte": "cadeira",
+      "arquivo": "biblioteca/cidade/props_praia/glb/espreguicadeira_madeira.glb",
+      "blobGit": "217a612c98715b224cc76c02859b74b26a3fb253",
+      "sha256": "bec331f8895c0f6f3d94ce764e2bb34993cb5edcd18548df244333fa1fd92c5a",
+      "setor": "faisca"
+    },
+    "caixote": {
+      "fonte": "caixote",
+      "arquivo": "biblioteca/cidade/fazenda/glb/caixote_aboboras.glb",
+      "blobGit": "303abcc191dfeb999dd34bc3e8d5a2d8c2f63dd8",
+      "sha256": "ab2a8b680d36824b31bcf7149859adde9a420372601ba725d55c926674973a43",
+      "setor": "faisca"
+    },
+    "carrinho": {
+      "fonte": "carrinho",
+      "arquivo": "biblioteca/cidade/fazenda/glb/carrinho_mao_vermelho.glb",
+      "blobGit": "d5c47da11d59fe27f505c5139c7beef22dc50949",
+      "sha256": "b300b7d9d6fded175732564b5f357e68e5779581f6d45839c0c8a55ce1397fa1",
+      "setor": "faisca"
+    },
+    "casaCogumelo": {
+      "fonte": "casaCogumelo",
+      "arquivo": "biblioteca/cidade/predios_magicos/glb/casa_cogumelo_vermelho.glb",
+      "blobGit": "b80f5a78f6d0b49c71884eff5acafad9ab99ffcb",
+      "sha256": "caa5f4e9336c7a701acd79134df3db40f2cf2db1c8863c33029a2a7ea5ca3c41",
+      "setor": "bosque"
+    },
+    "casaCogumeloLilas": {
+      "fonte": "casaCogumeloLilas",
+      "arquivo": "biblioteca/cidade/predios_magicos/glb/casa_cogumelo_lilas.glb",
+      "blobGit": "4806016befebb93306a9969c97a1cf0525ace479",
+      "sha256": "1c2a1cdb8614df1ff5388b9748e15f4ae38a2b9d1f46bdbc95328e86b2501977",
+      "setor": "bosque"
+    },
+    "catavento": {
+      "fonte": "catavento",
+      "arquivo": "biblioteca/cidade/fazenda/glb/catavento_torre.glb",
+      "blobGit": "97365ced15c909fe7b49289138ae528a49b7aa2c",
+      "sha256": "483024b435eeb09ce131d1c7ef8f38fdcdf6bc2186434d5a1175872be8702b38",
+      "setor": "faisca"
+    },
+    "celeiro": {
+      "fonte": "celeiro",
+      "arquivo": "biblioteca/cidade/fazenda/glb/celeiro_vermelho_grande.glb",
+      "blobGit": "04847744339f0d641d49186de487ccc242b027cb",
+      "sha256": "a30ac29cc7f224003b5920864f7c1f2717f7e782e7398d5c8ebc2931de203a81",
+      "setor": "faisca"
+    },
+    "cesta": {
+      "fonte": "cesta",
+      "arquivo": "biblioteca/cidade/props_praia/glb/cesta_piquenique.glb",
+      "blobGit": "73f73f32ae7ed396f1ed81c082882da21c11f4c0",
+      "sha256": "467a9ac8c4b0b6671790fcba0eee4d7f042f99959778f2c9887b469a96f8296c",
+      "setor": "comum"
+    },
+    "cogumelo": {
+      "fonte": "cogumelo",
+      "arquivo": "biblioteca/cidade/vegetacao/glb/cogumelo_pintado_vermelho.glb",
+      "blobGit": "86897ba8cb2e5fe62a392bad2c498ab1d282ba14",
+      "sha256": "dd3923e408d4bd9243f579d760ab90a24d5c228e0c42b3b43c078df99c6271e8",
+      "setor": "bosque"
+    },
+    "colmeia": {
+      "fonte": "colmeia",
+      "arquivo": "biblioteca/cidade/fazenda/glb/colmeia_caixa_menta.glb",
+      "blobGit": "42f5a5d16772dba266495c173dc9f901ac3adca1",
+      "sha256": "a1470456fcefb229c2d221e652de3bb91d8c3ddf781a818c743c74f713388e2d",
+      "setor": "faisca"
+    },
+    "colunaCaida": {
+      "fonte": "colunaCaida",
+      "arquivo": "biblioteca_aventura/templo/templo/glb/coluna_caida.glb",
+      "blobGit": "ed20c6d9bf2af85b678ba27fdbd419cfc2da94ab",
+      "sha256": "1df5230f4b8d460bd824e804455b25fcffa08647244dd387dc9ce3e4df812dc9",
+      "setor": "bosque"
+    },
+    "copa": {
+      "fonte": "copa",
+      "arquivo": "biblioteca/cidade/vegetacao/glb/arvore_redonda_grande.glb",
+      "blobGit": "3a0dae1ec44d94873739755d30421fe5cf6aa82d",
+      "sha256": "4065f32206ee592ac94e29acf25850f3d57446e3a9cf84b81450df54089be5ea",
+      "setor": "faisca"
+    },
+    "estufaVazia": {
+      "fonte": "estufaVazia",
+      "arquivo": "biblioteca/cidade/fazenda/glb/estufa_pequena.glb",
+      "blobGit": "981ce0fe5d714525902f0c67a479631e90a2cb6a",
+      "sha256": "19d63d7f4dec0661c30b1fa0dd99346d420e639e990bf461f58f14d47983fcfb",
+      "setor": "faisca"
+    },
+    "farol": {
+      "fonte": "farol",
+      "arquivo": "biblioteca/cidade/cenario/glb/farol.glb",
+      "blobGit": "f3d1e3816137e0e5775fcc0d92b4658210b681a0",
+      "sha256": "54ebdf11398a943a6e27468689e5a1a477f52f8b06f7aff938fc8414a528f039",
+      "setor": "faisca"
+    },
+    "farolFaixa": {
+      "fonte": "farolFaixa",
+      "arquivo": "biblioteca_aventura/decoracao/glb/farol_01_pacote.glb",
+      "blobGit": "c8c7e1b589a3c2c4a67d46b92030392d7afb9f63",
+      "sha256": "eb9fb74939717975db9c85758324d0e21466cf6a8b6a23ce47f23f19d884c305",
+      "setor": "faisca"
+    },
+    "flora": {
+      "fonte": "flora",
+      "arquivo": "biblioteca/cidade/vegetacao/glb/touceira_capim_flor.glb",
+      "blobGit": "bbceded6c1b24a77f305bd5beed98ee9f8a922cb",
+      "sha256": "3cfdbdc9e2e767bdab3eb1bba7767f05c40f395de1656f52ebce7981b0e58d7b",
+      "setor": "comum"
+    },
+    "fogueira": {
+      "fonte": "fogueira",
+      "arquivo": "biblioteca/cidade/props_camping/glb/fogueira_pedras.glb",
+      "blobGit": "0de7435e1a8041fa8059b48c148e7e647b387f05",
+      "sha256": "2ac592a32d750880a8a885de388837a47e1d8b894c2085cbed1efa0ec9e68004",
+      "setor": "bosque"
+    },
+    "fonte": {
+      "fonte": "fonte",
+      "arquivo": "biblioteca/cidade/parque_objetos/glb/fonte_estatua.glb",
+      "blobGit": "b2ea360b29980e2ecd25cc5182b7780378809ced",
+      "sha256": "14938a13cd351d65798d5691da69750aa4d548a0b910a348ac45ab1d0652fcd4",
+      "setor": "faisca"
+    },
+    "guarda7": {
+      "fonte": "guarda7",
+      "arquivo": "biblioteca_aventura/faroeste/terreno/glb/guarda_corpo_7m.glb",
+      "blobGit": "42cafd0f68c6274adf47ae1ae8a021e8dc0f7a8b",
+      "sha256": "fbfffebc5e13156f178d58c387ce9a468d30c12ae8cc0ad936ee261cf28b572c",
+      "setor": "faisca"
+    },
+    "guardaSol": {
+      "fonte": "guardaSol",
+      "arquivo": "biblioteca/cidade/props_praia/glb/guarda_sol_praia_azul.glb",
+      "blobGit": "60ab05ad88ed84355281ad2df01f9453850dec42",
+      "sha256": "beb529b29b44c5d7f5e193660062c3d3a4c7563179203c9ee1bae2c9bcb980da",
+      "setor": "faisca"
+    },
+    "guardaSolLaranja": {
+      "fonte": "guardaSolLaranja",
+      "arquivo": "biblioteca/cidade/props_praia/glb/guarda_sol_praia_laranja.glb",
+      "blobGit": "8484b64cb4b4dc84ba81247ec8806d506d84bfb2",
+      "sha256": "067d116579ecb54e6bab61739d62e06eab8beaac9e2bd72e7d8a5fde20ae9cd6",
+      "setor": "faisca"
+    },
+    "guiche": {
+      "fonte": "guiche",
+      "arquivo": "biblioteca/cidade/parque_construcoes/glb/cabine_informacao.glb",
+      "blobGit": "bccdf747223ba3253dcc83d291924fd576dc3ab4",
+      "sha256": "d07221f3edf1f3c71e3f885ce0a539def036bbde99e2a5835aa67f05c3705cc6",
+      "setor": "faisca"
+    },
+    "lanterna": {
+      "fonte": "lanterna",
+      "arquivo": "biblioteca/cidade/props_camping/glb/lampiao_camping_azul.glb",
+      "blobGit": "c0b7dab0a095d739e1e7f2a1d7fb3e244aa48a9e",
+      "sha256": "9ba2f757e44c78da9c11b522e63a587e98a609468f28c033eb37b4603081e85e",
+      "setor": "bosque"
+    },
+    "luzPedra": {
+      "fonte": "luzPedra",
+      "arquivo": "biblioteca/cidade/props_lazer/glb/lanterna_pedra.glb",
+      "blobGit": "c57dbb6c95c159b82ae1e479b4dc10e8e7bc0325",
+      "sha256": "eb2b3b2f6eed805e34e2f031aa67a0719f9ce49a06aaa6baf13d7df26ebc312f",
+      "setor": "comum"
+    },
+    "mapa": {
+      "fonte": "mapa",
+      "arquivo": "biblioteca/cidade/props_camping/glb/painel_mapa_trilha.glb",
+      "blobGit": "32ef5e275ebf11e4d4cb1fd9d82431765078ba87",
+      "sha256": "481d147e0d800a8fb8b52c97858d7753129c0b944f7d8444c122a0dc1be33f20",
+      "setor": "comum"
+    },
+    "mesaAmarela": {
+      "fonte": "mesaAmarela",
+      "arquivo": "biblioteca/cidade/parque_objetos/glb/guarda_sol_mesa_amarelo.glb",
+      "blobGit": "b6e2956351e5932a8478ba02c91aab53d2e30010",
+      "sha256": "497f599dbe2e8551295d0b57c5d2c779460b6241374e10329e8a13b72510ab00",
+      "setor": "faisca"
+    },
+    "mesaTrabalho": {
+      "fonte": "mesaTrabalho",
+      "arquivo": "biblioteca/cidade/props_camping/glb/mesa_dobravel_madeira.glb",
+      "blobGit": "d00f355550d514d8cd8e320fc11085e925fbffd6",
+      "sha256": "10b6c989f85561aaaa41f1ed409bfd4ebc5c55baf7e53a121c57ba182add9709",
+      "setor": "faisca"
+    },
+    "moinho": {
+      "fonte": "moinho",
+      "arquivo": "biblioteca/cidade/fazenda/glb/moinho_vento_pedra.glb",
+      "blobGit": "7365070deeb023dd38e248c356164deae1e635fd",
+      "sha256": "55152087bcc70e8508d2fc50cb5ba29fdb712119c16e05cef1b33bbf19c084be",
+      "setor": "faisca"
+    },
+    "muretaPedra": {
+      "fonte": "muretaPedra",
+      "arquivo": "biblioteca/cidade/parque_objetos/glb/mureta_pilares.glb",
+      "blobGit": "f8d940f4a7b43e5069fd14cc5da6b5c779a81531",
+      "sha256": "ad5579dd8be74b1a67c889a0007b06ba0b7ae1e32cdef4cc2560b812aec02e2f",
+      "setor": "comum"
+    },
+    "muroRuina": {
+      "fonte": "muroRuina",
+      "arquivo": "biblioteca_aventura/templo/templo/glb/muro_ruina_7m.glb",
+      "blobGit": "c29293dafb86256a768914a6c4c78d4cca6307b6",
+      "sha256": "0320dd6afe86d7f99e6b47ea03602e7b88c796ab80496ad0b250f014af64cb3f",
+      "setor": "bosque"
+    },
+    "pavilhao": {
+      "fonte": "pavilhao",
+      "arquivo": "biblioteca/cidade/props_lazer/glb/mesa_piquenique_coberta.glb",
+      "blobGit": "650bd4bd954b143149eb83e972ff5c6c87129ea1",
+      "sha256": "5fc83407efaf192a8994ab7296921a98747cbfc6181fd9fabbdb64b745441632",
+      "setor": "comum"
+    },
+    "pedra": {
+      "fonte": "pedra",
+      "arquivo": "biblioteca/cidade/vegetacao/glb/pedra_media_musgo.glb",
+      "blobGit": "e8772428aee059a07500382a9d6ec5f3644ce79c",
+      "sha256": "dbb7b718e3d26e960207d39df3b32b4eac2f365626a665ba982627e1a17561c0",
+      "setor": "comum"
+    },
+    "pilar": {
+      "fonte": "pilar",
+      "arquivo": "biblioteca_aventura/templo/templo/glb/pilar_glifo_curto.glb",
+      "blobGit": "ba40ca856990067a2d651598c7d0fd30d9f4001f",
+      "sha256": "fe9e8de1b406629de78bc570a7303772c02876f3ed147122cdc4841ec784e4d6",
+      "setor": "comum"
+    },
+    "pinheiro": {
+      "fonte": "pinheiro",
+      "arquivo": "biblioteca/cidade/vegetacao/glb/pinheiro.glb",
+      "blobGit": "49e0cf5b55219cfd1f47db7d638f121f573caa91",
+      "sha256": "143d0688f7b29171eddf336bad19c90d5dabfb7e163fc82364b3ccd703dbe3b6",
+      "setor": "bosque"
+    },
+    "pipa": {
+      "fonte": "pipa",
+      "arquivo": "biblioteca/moveis/brinquedos/glb/pipa_colorida.glb",
+      "blobGit": "17840a1a0edfbd9bb8b1ec4169a33d816387da01",
+      "sha256": "a8f2cddac71a8edd3661bbf7d571cd940025c37a5d7ad3e29b7df2acb931b505",
+      "setor": "faisca"
+    },
+    "ponteTrecho": {
+      "fonte": "ponteTrecho",
+      "arquivo": "biblioteca_aventura/construcao/glb/ponte_trecho_01_pacote.glb",
+      "blobGit": "726260f811b9c11e17e9d120607f0b66df8d5470",
+      "sha256": "49726207d3a5232d73bbaab8d147058e751a40d07eacd551ded27329cadcc097",
+      "setor": "faisca"
+    },
+    "portaoAberto": {
+      "fonte": "portao",
+      "arquivo": "biblioteca/cidade/parque_construcoes/glb/portao_parque_sem_texto.glb",
+      "blobGit": "86390edf958c770e0c837df11bd196f46bde3f06",
+      "sha256": "4191f3089490afe7cb462ff4306ce5abecacffe7aff80803145e5562b0c5c26f",
+      "setor": "faisca"
+    },
+    "quiosque": {
+      "fonte": "quiosque",
+      "arquivo": "biblioteca/cidade/predios_tropicais/glb/quiosque_sucos.glb",
+      "blobGit": "354582941f439e135ac7fc3d1dd8135324f268d7",
+      "sha256": "53e020082b257792c445c1364949f51c24fd52699253e2f8d46c86c4cb11fba9",
+      "setor": "faisca"
+    },
+    "rega": {
+      "fonte": "rega",
+      "arquivo": "biblioteca/cidade/fazenda/glb/regador_grande_laranja.glb",
+      "blobGit": "dcfe3695c2f520a1154c3b2f1489607b02fbc8b1",
+      "sha256": "ad4ca5a06e97a85b94891e3e70fbfe8d60ff7082af7f6c87d179601e436c1e9d",
+      "setor": "faisca"
+    },
+    "rosaCogumelo": {
+      "fonte": "rosaCogumelo",
+      "arquivo": "biblioteca_aventura/reino/natureza/glb/cogumelo_rosa_02.glb",
+      "blobGit": "08dcfe74894b18987c3bd1adcb7e26d53288401d",
+      "sha256": "7cdb9d299177ad7ec6b4d1675c6b19feb72b1fbd7c9a83488f0d2ffbd995dd1e",
+      "setor": "bosque"
+    },
+    "ruina": {
+      "fonte": "ruina",
+      "arquivo": "biblioteca_aventura/templo/templo/glb/portico_ruina.glb",
+      "blobGit": "c2c0cdd9c7f1c3f53fe62ece134023111fbd4d04",
+      "sha256": "f3c1b2e0579487d0ba90ff28b0f86ce6ee3fa98a262857dcab54539773b9a81b",
+      "setor": "bosque"
+    },
+    "tronco": {
+      "fonte": "tronco",
+      "arquivo": "biblioteca/cidade/vegetacao/glb/tronco_caido_galhos_musgo.glb",
+      "blobGit": "90b0cb47fe335fb3b1c6807850002940f608e6b3",
+      "sha256": "085a9e97d963226fd508861cff3d17e8392570ab7daa0fe44e26f790976485e8",
+      "setor": "bosque"
+    }
+  }
+}

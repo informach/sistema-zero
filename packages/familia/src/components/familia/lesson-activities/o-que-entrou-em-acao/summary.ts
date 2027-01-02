@@ -1,0 +1,56 @@
+export const summary = [
+  [
+    'gato',
+    'A Debinha achou o par no jogo da memória.',
+    'Memória de trabalho',
+    'Conferir o par na hora, sem ninguém pra dizer.',
+    'Lembrar da pergunta enquanto faz a conta.',
+  ],
+  [
+    'carro',
+    'O Dedé esperou o sinal abrir pra largar.',
+    'Controle inibitório',
+    'Ver na hora se largou cedo e tentar de novo.',
+    'Esperar o colega terminar de falar.',
+  ],
+  [
+    'mapa',
+    'O caminho fechou, e a Debinha achou outro.',
+    'Flexibilidade cognitiva',
+    'Testar outro caminho sem perder o que já fez.',
+    'Refazer a conta de outro jeito quando não dá certo.',
+  ],
+  [
+    'filme',
+    'O Dedé pôs as cenas do vídeo em ordem antes de gravar.',
+    'Planejamento',
+    'Trocar uma cena de lugar e ver como ficou.',
+    'Montar um trabalho com começo, meio e fim.',
+  ],
+  [
+    'desenho',
+    'A Debinha inventou um peixe com rodas, pra ele passear na rua.',
+    'Criatividade',
+    'Mudar e apagar sem medo de estragar o desenho.',
+    'Inventar outro final pra uma história.',
+  ],
+  [
+    'trofeu',
+    'O Dedé perdeu três vezes, respirou e voltou pro jogo.',
+    'Regulação emocional',
+    'Tentar outra vez na hora, sem bronca.',
+    'Errar uma questão e continuar a prova.',
+  ],
+] as const
+export const icons = [
+  'mochila',
+  'busca',
+  'vento',
+  'volta',
+  'blocos',
+  'mapa',
+  'fala',
+  'chave',
+  'robo',
+  'trofeu',
+] as const

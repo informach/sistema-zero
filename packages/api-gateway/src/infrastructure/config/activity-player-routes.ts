@@ -130,6 +130,17 @@ export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Ro
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 1024,
     },
+    // O endereço de saída vem assinado. Só o botão na página faz o POST.
+    {
+      id: 'members-public-plan-stop',
+      methods: ['POST'],
+      pathPattern: '/members/public/plan-reminders/stop',
+      service: 'members',
+      auth: 'public',
+      transforms,
+      rateLimit: { max: 12, windowMs: 60_000, by: 'ip' },
+      maxBodyBytes: 1024,
+    },
     // A página pública do link do resumo: sem login. O token vai no CORPO (o `gateway.access`
     // grava o caminho; como no convite das instituições). Limite por IP; o Members responde o
     // mesmo 404 para token ruim, vencido ou desfeito.

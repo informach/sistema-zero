@@ -35,7 +35,16 @@ export type Adicionar = (
   bloco?: number,
   y?: number,
   distancia?: number,
+  implantacao?: ImplantacaoEstatica,
 ) => Instancia
+export interface ImplantacaoEstatica {
+  cercaDoLote?: true
+  largura?: number
+  profundidade?: number
+  inclinacao?: number
+  ordem?: 'XYZ' | 'YXZ'
+  copa?: boolean
+}
 export interface Distrito {
   main: Adicionar
   putL: Adicionar

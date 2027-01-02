@@ -100,7 +100,13 @@ export function Treinar({
         ? Math.round((12000 * frase.length) / tempo.tempoMs)
         : 0
     ritmo(velocidade)
-    // O texto escrito em Livre pertence à pessoa. Guardar somente as contagens.
+    // Guarde apenas contagens por tecla, sem o texto livre ou a ordem dos erros.
+    const porTecla: Medida['erros'] = {}
+    if (teclado) {
+      for (const tecla of [...falhas].sort()) {
+        if (tecla !== ' ') porTecla[tecla] = Math.min(500, (porTecla[tecla] ?? 0) + 1)
+      }
+    }
     onResultado?.({
       ...tempo,
       entrada: modo,
@@ -108,7 +114,7 @@ export function Treinar({
       dePrimeira: teclado ? [...primeiras.current.values()].filter(Boolean).length : null,
       ...(toques === undefined ? {} : { toques: Math.min(10000, toques) }),
       ...(comTempo && velocidade ? { ritmo: velocidade } : {}),
-      erros: {},
+      erros: porTecla,
       comDica: false,
     })
     if (atual > melhor) {

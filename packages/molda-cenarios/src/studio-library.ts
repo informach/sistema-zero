@@ -17,6 +17,7 @@ export async function listarCenariosParaStudio(
   sinal.throwIfAborted()
   const resultado: CenaDisponivelParaStudio[] = []
   for (const espaco of await host.espacos()) {
+    if (espaco.tipo === 'oficial') continue
     sinal.throwIfAborted()
     for (const jogo of await host.listarMundos(espaco.id)) {
       sinal.throwIfAborted()
@@ -50,6 +51,7 @@ export async function prepararCenarioParaStudio(
   revisao: number,
   opcoes: {
     sinal: AbortSignal
+    apenasPessoal?: boolean
     juntar?: boolean
     tamanhoDaRegiao?: number
     progresso?: (p: ProgressoDaCompilacao) => void
@@ -70,6 +72,14 @@ export async function prepararCenarioParaStudio(
     revisao,
   )
   sinal.throwIfAborted()
+  if (
+    !(await host.espacos()).some(
+      (e) =>
+        e.id === preparo.espacoId &&
+        (opcoes.apenasPessoal ? e.tipo === 'conta' : e.tipo !== 'oficial'),
+    )
+  )
+    throw new Error('Cenário indisponível neste projeto.')
   return naFilaDeCompilacao(sinal, async () => {
     const { compilarCenario } = await import('@sistemazero/molda-cenarios-motor/compilar')
     sinal.throwIfAborted()

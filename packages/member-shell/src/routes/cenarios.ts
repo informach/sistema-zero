@@ -53,6 +53,9 @@ const TETO_DA_CONSULTA: Readonly<Record<string, number>> = { ids: 200 * 37 }
 
 const REPASSES: readonly Repasse[] = [
   { metodo: 'GET', caminho: exato('acesso') },
+  { metodo: 'GET', caminho: exato(`espacos/${U}/referencia`) },
+  { metodo: 'GET', caminho: exato(`espacos/${U}/aventura`) },
+  { metodo: 'POST', caminho: exato(`espacos/${U}/aventura`) },
   { metodo: 'GET', caminho: exato('espacos') },
   { metodo: 'POST', caminho: exato('publicacoes/preparar') },
   { metodo: 'GET', caminho: exato(`espacos/${U}/bibliotecas`) },
@@ -276,6 +279,12 @@ function atorDe(user: SessionUser) {
     usuarioId: user.id,
     contaId: user.activeProfile?.accountId ?? user.id,
     equipe: isPrivilegedRole(user.role) && user.status === 'active',
+    ...(user.status === 'active' &&
+    (user.role === 'admin' || user.role === 'superadmin') &&
+    !user.activeProfile &&
+    !isSupportSession(user)
+      ? { administrador: true }
+      : {}),
     suporte: isSupportSession(user),
     // Sessão de perfil (a criança no Kids): o acervo da equipe e a publicação ficam de fora.
     perfil: Boolean(user.activeProfile),
@@ -600,6 +609,14 @@ export function createCenariosRoutes(deps: {
     const semSessao = () => erro(401, 'UNAUTHENTICATED', 'Entre de novo para continuar.')
     const jogo = await leituraDoJogo(metodo, caminho, req, user)
     if (jogo) return jogo
+    if (
+      (caminho.startsWith('publicacoes/') ||
+        caminho.endsWith('/referencia') ||
+        caminho.endsWith('/aventura')) &&
+      user &&
+      !atorDe(user).administrador
+    )
+      return erro(404, 'NOT_FOUND', 'Recurso não encontrado.')
     const publicada = await publicacoes(metodo, caminho, req, user)
     if (publicada) return publicada
 

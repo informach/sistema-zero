@@ -36,6 +36,23 @@ do Família, conta adulta e armazenamento separado.
 - A galeria, as versões e os arquivos da conta mantêm o envelope `v: 1`. O servidor valida
   o mesmo esquema no envio. Publicar o avaliador no Members antes dos editores Kids e Família.
 
+## Arquivos MIDI
+
+Na criação livre do Realizador (Kids e Família), a barra e a janela Baixar abrem
+`janela-midi.jsx` sob demanda. A leitura do arquivo e a prévia acontecem no navegador.
+A confirmação cria outra música com ID próprio e passa pela biblioteca e pela galeria
+do perfil. A aula e as outras faixas não oferecem essas ações.
+
+- `validar-midi.ts` limita o arquivo a 1 MiB, 64 pistas e 50 mil eventos antes de
+  decodificar os blocos do arquivo. Aceitamos SMF 0 e 1 com pulsos por tempo e 4/4.
+- `midi.js` separa as pistas por canal, converte as posições para 960 PPQ e reparte
+  o trecho escolhido a cada oito compassos. A prévia informa adaptações. Não há
+  automações de pedal nem mudanças de andamento na representação do Sonora.
+- A saída SMF 1 inclui tempo, compasso e uma pista para cada destino selecionado.
+  A percussão usa o canal 10. O laboratório de efeitos continua disponível em WAV.
+- A validação da nova música inclui o banco de efeitos e o limite de 1 MiB do JSON
+  da conta. O arquivo MIDI original não é enviado nem guardado na galeria.
+
 ## Verificação
 
 Rodar os testes de Sonora no core e no member-shell, `tests/sonora-livre.test.tsx` e

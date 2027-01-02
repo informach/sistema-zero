@@ -61,15 +61,27 @@ export function resumirReferencia(
   referencia: NonNullable<Medida['referencia']>,
 ): Medida {
   const primeira = partes[0]!
+  const erros: Medida['erros'] = {}
+  for (const parte of partes) {
+    for (const [tecla, quantidade] of Object.entries(parte.erros)) {
+      erros[tecla] = Math.min(500, (erros[tecla] ?? 0) + quantidade)
+    }
+  }
   return {
     entrada: partes.every((p) => p.entrada === primeira.entrada) ? primeira.entrada : 'mista',
     alvos: partes.reduce((n, p) => n + p.alvos, 0),
     dePrimeira: partes.some((p) => p.dePrimeira === null)
       ? null
       : partes.reduce((n, p) => n + (p.dePrimeira ?? 0), 0),
-    toques: partes.reduce((n, p) => n + (p.toques ?? 0), 0),
-    tempoMs: partes.reduce((n, p) => n + (p.tempoMs ?? 0), 0),
-    erros: {},
+    toques: Math.min(
+      10_000,
+      partes.reduce((n, p) => n + (p.toques ?? 0), 0),
+    ),
+    tempoMs: Math.min(
+      86_400_000,
+      partes.reduce((n, p) => n + (p.tempoMs ?? 0), 0),
+    ),
+    erros,
     interrompida: partes.some((p) => p.interrompida),
     comDica: partes.some((p) => p.comDica),
     referencia,

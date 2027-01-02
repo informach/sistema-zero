@@ -1,15 +1,21 @@
 import {
   applyToolCommand,
+  currentChild,
+  gameTool,
   type Info,
+  planTool,
   readyActivities,
+  type Tool,
   type ToolCommand,
   type ToolState,
   topicSchema,
 } from '@sistemazero/core/course-tools'
+import type { PlanCommand, PlanView } from '@sistemazero/core/course-tools/plan-commands'
 import { ValidationError } from '@sistemazero/core/errors'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { CourseNotFoundError, LessonLockedError } from '../../domain/course/course.errors'
+import { planCatalog } from '../../domain/learning/plan-catalog'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type {
   LearningCourseAuthorization,
@@ -28,7 +34,7 @@ export function withMap(state: ToolState, topics: number[] = []): ToolState {
   const owner = state.mapOwner === undefined ? state.children[0]?.id : state.mapOwner
   if (!owner) return state.mapOwner === null ? state : { ...state, ...initialState(topics) }
   const map = initialState(topics).legacy
-  if (!map) return state
+  if (!map || state.children.find((c) => c.id === owner)?.usos) return state
   return {
     ...state,
     children: state.children.map((ch) =>
@@ -52,11 +58,22 @@ export function withMap(state: ToolState, topics: number[] = []): ToolState {
 export function changeState(state: ToolState, cmd: ToolCommand, at: string) {
   return applyToolCommand(state, cmd, at, invalid)
 }
-export function requireGameGrant(grants: readonly string[]) {
-  if (!grants.includes('jogo'))
-    throw new LessonLockedError('Conclua a aula que libera “Criar um jogo”.')
+export function requiredTool(cmd?: ToolCommand | PlanCommand) {
+  if (cmd?.action === 'plan') return planTool
+  if (cmd?.action === 'save' || cmd?.action === 'drop') return gameTool
+}
+export function requireToolGrant(tool: Tool, grants: readonly string[]) {
+  if (!grants.includes(tool.id))
+    throw new LessonLockedError(`Conclua a aula que libera “${tool.title}”.`)
 }
 export interface ToolStore {
+  hasPublishedActivity?(courseId: string): Promise<boolean>
+  plan?(
+    context: LearningStorageContext,
+    courseId: string,
+    cmd: PlanCommand,
+    staff: boolean,
+  ): Promise<PlanView>
   unlocked(context: LearningStorageContext, courseId: string): Promise<string[]>
   access(
     context: LearningStorageContext,
@@ -71,7 +88,10 @@ export class CourseToolService {
     private courses: Pick<CourseRepository, 'findLessonWithContent'>,
     private store: ToolStore,
   ) {}
-  async access(request: LearningCourseRequest, slug: string, cmd?: ToolCommand) {
+  access(request: LearningCourseRequest, slug: string, cmd?: ToolCommand): Promise<ToolState>
+  access(request: LearningCourseRequest, slug: string, cmd: PlanCommand): Promise<PlanView>
+  async access(request: LearningCourseRequest, slug: string, cmd?: ToolCommand | PlanCommand) {
+    const tool = requiredTool(cmd)
     if (request.actor.contentPreview || request.actor.userId !== request.actor.accountId)
       throw new ForbiddenError('Entre com a sua conta no Família.')
     const access = await this.auth.course(request, { kind: 'slug', slug })
@@ -82,7 +102,7 @@ export class CourseToolService {
     )
       throw new ForbiddenError('Entre com a sua conta no Família.')
     const { course, context } = access
-    if (cmd?.action === 'activity') {
+    if (cmd?.action === 'activity' || cmd?.action === 'survey' || cmd?.action === 'map') {
       const lesson = await this.courses.findLessonWithContent(cmd.lessonId)
       const block = lesson?.blocks.find((b) => b.id === cmd.blockId && b.kind === 'interactive')
       const content = block?.content as
@@ -95,21 +115,48 @@ export class CourseToolService {
       if (
         !lesson?.isPublished ||
         lesson.courseId !== course.id ||
-        !keys?.length ||
-        Object.keys(cmd.data).some((x) => !keys.includes(x as Info))
+        (cmd.action === 'activity'
+          ? !keys?.length || Object.keys(cmd.data).some((x) => !keys.includes(x as Info))
+          : content?.activity?.type !== 'platform' ||
+            content.activity.readyId !==
+              (cmd.action === 'map'
+                ? 'mapa-de-interesses'
+                : cmd.phase === 'start'
+                  ? 'antes-de-comecar'
+                  : 'antes-de-ir'))
       )
         invalid()
+    } else if (tool) {
+      if (!course.courseTools?.enabled.includes(tool.id)) throw new CourseNotFoundError()
     } else if (
-      !course.courseTools?.enabled.length ||
-      ((cmd?.action === 'save' || cmd?.action === 'drop') &&
-        !course.courseTools.enabled.includes('jogo'))
-    )
+      !course.courseTools?.enabled.length &&
+      !(await this.store.hasPublishedActivity?.(course.id))
+    ) {
       throw new CourseNotFoundError()
+    }
     access.assertCurrent()
     const staff = access.accessReason === 'staff'
-    if (!staff && (cmd?.action === 'save' || cmd?.action === 'drop')) {
-      requireGameGrant(await this.store.unlocked(context, course.id))
+    if (!staff && tool) {
+      requireToolGrant(tool, await this.store.unlocked(context, course.id))
       access.assertCurrent()
+    }
+    if (cmd?.action === 'plan') {
+      if (!this.store.plan) invalid()
+      const result = await this.store.plan(context, course.id, cmd, staff)
+      access.assertCurrent()
+      return result
+    }
+    if (cmd?.action === 'ideas') {
+      const state = await this.store.access(context, course.id, undefined, staff)
+      access.assertCurrent()
+      const child = currentChild(state)
+      const ids = child?.answers.assunto ?? state.legacy ?? []
+      const { topics, help, alternatives, ready, trains } = planCatalog(
+        ids,
+        child?.answers.idade ?? 8,
+        child?.answers.nome?.pronoun ?? 'ele',
+      )
+      return { children: [], ideas: { topics, help, alternatives, ready, trains } }
     }
     const state = await this.store.access(context, course.id, cmd, staff)
     access.assertCurrent()

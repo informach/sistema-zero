@@ -1,10 +1,12 @@
 import type { ToolCommand, ToolState } from '@sistemazero/core/course-tools'
+import type { PlanCommand } from '@sistemazero/core/course-tools/plan-commands'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { and, eq, isNull, sql } from 'drizzle-orm'
 import {
   changeState,
-  requireGameGrant,
+  requiredTool,
+  requireToolGrant,
   type ToolStore,
   withMap,
 } from '../../../application/learning/course-tools'
@@ -12,12 +14,52 @@ import { resolveGrants } from './course-tool-grants'
 import type { Database } from './db'
 import { readFamilyInterests } from './learning-activity-store'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
-import { activeLessonBlocks as blocks, lessons, adultCourseTools as tools } from './schema'
+import { executePlan, lockTools, planScope } from './plan.repository'
+import {
+  adultCoursePlans,
+  activeLessonBlocks as blocks,
+  lessons,
+  modules,
+  adultCourseTools as tools,
+} from './schema'
 export class CourseToolsRepository implements ToolStore {
   constructor(
     private db: Database,
     private clock: () => Date,
   ) {}
+  // Um curso com blocos prontos pode usar a ficha mesmo sem bônus configurado.
+  async hasPublishedActivity(courseId: string) {
+    const [row] = await this.db
+      .select({ id: lessons.id })
+      .from(lessons)
+      .innerJoin(blocks, eq(blocks.lessonId, lessons.id))
+      .where(
+        and(
+          eq(lessons.courseId, courseId),
+          eq(lessons.isPublished, true),
+          isNull(lessons.archivedAt),
+          eq(blocks.kind, 'interactive'),
+          sql`${blocks.content}#>>'{activity,type}' = 'platform'`,
+        ),
+      )
+      .limit(1)
+    return !!row
+  }
+  async plan(context: LearningStorageContext, courseId: string, cmd: PlanCommand, staff: boolean) {
+    if (context.kind !== 'adult_account') throw new ForbiddenError('A ficha é da conta adulta.')
+    const { accountId } = context
+    const tool = requiredTool(cmd)
+    if (!tool) throw new ForbiddenError('Confira a ferramenta.')
+    return withLearningStorageWrite(this.db, context, this.clock, async (tx, _, at, budget) => {
+      await budget()
+      await lockTools(tx, accountId, courseId)
+      await budget()
+      const grants = await resolveGrants(tx, accountId, courseId, at, tool.id)
+      if (!staff) requireToolGrant(tool, grants)
+      await budget()
+      return executePlan(tx, accountId, courseId, cmd, at, budget)
+    })
+  }
   async unlocked(context: LearningStorageContext, courseId: string) {
     if (context.kind !== 'adult_account') throw new ForbiddenError('A ficha é da conta adulta.')
     return withLearningStorageWrite(this.db, context, this.clock, async (tx, _, at, budget) => {
@@ -47,19 +89,35 @@ export class CourseToolsRepository implements ToolStore {
         courseId,
       )
       const rows = await tx
-        .select({ id: lessons.id })
+        .select({
+          id: lessons.id,
+          skill: sql<boolean>`${blocks.content}->'collects' @> '["exercitar"]'::jsonb`,
+          readyId: sql<
+            string | null
+          >`case when ${blocks.content}#>>'{activity,type}' = 'platform' then ${blocks.content}#>>'{activity,readyId}' end`,
+        })
         .from(blocks)
         .innerJoin(lessons, eq(lessons.id, blocks.lessonId))
+        .innerJoin(modules, eq(modules.id, lessons.moduleId))
+        .orderBy(modules.sortOrder, lessons.sortOrder, lessons.id)
         .where(
           and(
             eq(lessons.courseId, courseId),
             eq(lessons.isPublished, true),
             isNull(lessons.archivedAt),
             eq(blocks.kind, 'interactive'),
-            sql`${blocks.content}->'collects' @> '["exercitar"]'::jsonb`,
           ),
         )
-      return { ...withMap(state, map?.topics), skillLessons: rows.map((row) => row.id) }
+      return {
+        ...withMap(state, map?.topics),
+        legacyUses: map?.uses,
+        weekDue:
+          !!state.reflection?.due &&
+          state.reflection.due <= this.clock().toISOString() &&
+          state.reflection.week === undefined,
+        skillLessons: rows.filter((row) => row.skill).map((row) => row.id),
+        activityLessons: rows.flatMap(({ id, readyId }) => (readyId ? [{ id, readyId }] : [])),
+      }
     }
     if (!cmd)
       return withLearningStorageRead(this.db, context, this.clock, async (tx, _, budget) => {
@@ -68,20 +126,26 @@ export class CourseToolsRepository implements ToolStore {
       })
     return withLearningStorageWrite(this.db, context, this.clock, async (tx, _, at, budget) => {
       await budget()
-      await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${accountId + ':' + courseId},0))`,
-      )
+      await lockTools(tx, accountId, courseId)
       await budget()
-      if (!staff && (cmd.action === 'save' || cmd.action === 'drop'))
-        requireGameGrant(await resolveGrants(tx, accountId, courseId, at, 'jogo'))
-      const state = changeState(await read(tx), cmd, at.toISOString())
+      const tool = requiredTool(cmd)
+      if (tool && !staff)
+        requireToolGrant(tool, await resolveGrants(tx, accountId, courseId, at, tool.id))
+      if (cmd.action === 'remove')
+        await tx.delete(adultCoursePlans).where(planScope(accountId, courseId, cmd.child))
+      const previous = await read(tx)
+      const active = previous.active
+      const state = changeState(previous, cmd, at.toISOString())
+      // A seleção já foi validada sob a trava da conta e do curso.
+      if (cmd.action === 'select' && active === cmd.child) return present(tx, state)
       await budget()
       await tx
         .insert(tools)
         .values({ accountId, courseId, state, updatedAt: at })
         .onConflictDoUpdate({
           target: [tools.accountId, tools.courseId],
-          set: { state, updatedAt: at },
+          set: { state: sql`excluded.state`, updatedAt: at },
+          setWhere: sql`${tools.state} is distinct from excluded.state`,
         })
       return present(tx, state)
     })

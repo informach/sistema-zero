@@ -604,7 +604,11 @@ export function Biblioteca({
           <SeletorDeLicenca
             valor={licenca}
             aoMudar={setLicenca}
-            equipe={cota.dados?.tipo === 'equipe' || licenca === 'restrita'}
+            equipe={
+              cota.dados?.tipo === 'equipe' ||
+              cota.dados?.tipo === 'oficial' ||
+              licenca === 'restrita'
+            }
           />
           <label className="mcn-campo">
             Descrição

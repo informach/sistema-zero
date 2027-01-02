@@ -3,6 +3,7 @@ import type { CustosDaCena } from '../diagnostico/custos'
 
 type Item = Instancia & { oculta?: boolean; distante?: boolean }
 interface Grupo {
+  naCamera: number
   mesh: T.InstancedMesh
   troncos?: T.InstancedMesh
   setores: ReturnType<typeof agrupar<Item>>
@@ -63,9 +64,22 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
       const geometria = modelo?.frames[0]
       if (!geometria) throw Error('Modelo sem geometria: ' + id)
       const m = new T.InstancedMesh(geometria, common, b.items.length)
-      const grupo: Grupo = Object.assign(b, { mesh: m, setores: agrupar(b.items, maior) })
+      const grupo: Grupo = Object.assign(b, {
+        mesh: m,
+        naCamera: 0,
+        setores: agrupar(b.items, maior),
+      })
       grupos.push(grupo)
-      m.frustumCulled = false
+      // O passe de sombra usa o lote completo. Na imagem, pule a cauda
+      // de objetos próximos que só podem projetar sombra fora da câmera.
+      let total = 0
+      m.onBeforeRender = (_renderer, _scene, camera) => {
+        total = m.count
+        if (camera === ultimaCamera) m.count = grupo.naCamera
+      }
+      m.onAfterRender = () => {
+        m.count = total
+      }
       m.castShadow = m.receiveShadow = true
       m.instanceMatrix.setUsage(T.DynamicDrawUsage)
       scene.add(m)
@@ -99,6 +113,7 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
   const view = new T.Frustum(),
     projecao = new T.Matrix4(),
     sphere = new T.Sphere()
+  const soSombra: Item[] = []
   let ultimaCamera: T.Camera | undefined
   function atualizar(
     cam: T.Camera,
@@ -134,6 +149,7 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
     for (const b of grupos) {
       if (b.troncos) b.troncos.count = 0
       const m = b.mesh
+      soSombra.length = 0
       let inicio = Infinity,
         fim = 0,
         inicioTronco = Infinity,
@@ -147,7 +163,7 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
           (abs(setor.x - user.x) > setor.margem || abs(setor.z - user.z) > setor.margem)
         )
           continue
-        const antes = n + (b.troncos?.count ?? 0)
+        const antes = n + soSombra.length + (b.troncos?.count ?? 0)
         for (const a of setor.itens) {
           if (
             !a.visible ||
@@ -220,14 +236,33 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
             }
           }
           nearest = min(nearest, d)
+          if (observado?.item === a) observado.mostrar(false)
+          if (d <= 380) {
+            // Use os limites reais do modelo, inclusive pivôs deslocados.
+            if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere()
+            sphere.copy(m.geometry.boundingSphere!).applyMatrix4(a.m)
+            sphere.radius += max(
+              1.9,
+              deslocamento +
+                Math.sqrt(limiteAngular * sphere.center.distanceToSquared(cam.position)),
+            )
+            if (!view.intersectsSphere(sphere)) {
+              soSombra.push(a)
+              continue
+            }
+          }
           if (atualizarMatriz(m, n, a.m)) {
             inicio = min(inicio, n)
             fim = n + 1
           }
           n++
-          if (observado?.item === a) observado.mostrar(false)
         }
-        custos?.setor(setor.x, setor.z, setor.itens.length, n + (b.troncos?.count ?? 0) - antes)
+        custos?.setor(
+          setor.x,
+          setor.z,
+          setor.itens.length,
+          n + soSombra.length + (b.troncos?.count ?? 0) - antes,
+        )
       }
       if (b.troncos) {
         b.troncos.visible = b.troncos.count > 0
@@ -235,7 +270,17 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
         if (custos) custos.quadro.matrizes += enviadas
       }
       m.castShadow = nearest < (m.castShadow ? 1000 : 940)
+      b.naCamera = n
+      for (const a of soSombra) {
+        if (atualizarMatriz(m, n, a.m)) {
+          inicio = min(inicio, n)
+          fim = n + 1
+        }
+        n++
+      }
+      const mudouLimite = m.count !== n || fim > 0 || !m.boundingSphere
       m.count = n
+      if (n && mudouLimite) m.computeBoundingSphere()
       m.visible = !!n
       const enviadas = enviarFaixa(m, inicio, fim)
       if (custos) custos.quadro.matrizes += enviadas

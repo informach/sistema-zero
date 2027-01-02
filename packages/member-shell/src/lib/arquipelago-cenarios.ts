@@ -16,6 +16,7 @@ export function criarPortaDeCenariosPublicados(
       headers: { 'x-sz-viewer': perfilId },
     })
   return {
+    aventura: (sinal) => ler('aventura', sinal),
     perfil: (ilha, sinal) => ler(`perfis/${encodeURIComponent(ilha)}`, sinal),
     arquivo: (publicacaoId, digest, sinal) =>
       ler(

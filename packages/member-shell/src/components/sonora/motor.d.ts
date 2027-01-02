@@ -34,10 +34,12 @@ export function tocarNota(
 ): { data: Float32Array; vol: number; pan: number }
 export function onda(p: Projeto, unico?: Toque | null): [Float32Array, Float32Array]
 export function gains(volume: number, pan: number): [number, number]
+export function conectarSaida(ctx: BaseAudioContext, master: GainNode): void
 export function codificarWav(
   tracks: [Float32Array, Float32Array],
   mix?: [Float32Array, Float32Array],
   paraJogo?: boolean,
+  normalizar?: boolean,
 ): ArrayBuffer
 export function wav(
   p: Projeto,

@@ -75,3 +75,27 @@ export function learnerRemovalPurposeRoutes(deps: {
       body: LearnerRemovalPurposeRequestSchema.unwrap(),
     })
 }
+
+/** Só as consultas. Desligar o recurso nunca monta os caminhos de escrita. */
+export function disabledLearnerRemovalRoutes(deps: {
+  service: GuardianService
+  internalToken: string | undefined
+}) {
+  const disabled = async (headers: Record<string, string | undefined>) => {
+    await resolveParentGatewaySession(headers, deps)
+    return Response.json(
+      {
+        error: {
+          code: 'LEARNER_REMOVAL_DISABLED',
+          message: 'A exclusão de perfis está desativada.',
+        },
+      },
+      { status: 404, headers: { 'cache-control': 'private, no-store' } },
+    )
+  }
+  return new Elysia()
+    .get('/auth/parents/removals', ({ headers }) => disabled(headers))
+    .get('/auth/parents/profiles/:id/removal', ({ headers }) => disabled(headers), {
+      params: t.Object({ id: t.String({ pattern: IDENTITY_UUID_PATTERN }) }),
+    })
+}

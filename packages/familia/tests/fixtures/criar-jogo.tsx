@@ -1,5 +1,6 @@
 import {
   defaultTitle,
+  dizerTool,
   games,
   gameTool,
   releaseView,
@@ -81,47 +82,23 @@ const progress = (n: number) => ({
   lastCompletedAt: null,
 })
 const last = mode === 'last'
+const plan = tools.find((t) => t.id === 'plano') ?? {
+  ...gameTool,
+  id: 'plano',
+  slug: 'plano-telas-aliadas',
+  title: 'Plano Telas Aliadas',
+  description: 'A semana pronta, com a frase de cada dia e os cinco usos da tela.',
+  art: 'plano',
+  duration: '3 minutos',
+}
+const catalog = [dizerTool, gameTool, plan]
 if (count >= 0) {
-  const extra = (id: string, title: string, description: string, duration: string) => ({
-    ...gameTool,
-    id,
-    slug: id,
-    art: id,
-    title,
-    description,
-    duration,
-  })
-  const list =
-    count === 4
-      ? [
-          extra(
-            'ideia',
-            'Ideia pra agora',
-            'Um jeito de aproveitar o que ele tá vendo, jogando ou criando.',
-            '1 minuto',
-          ),
-          extra(
-            'lupa',
-            'O que isso exercita?',
-            'Olhe um jogo, vídeo ou aplicativo e descubra o que ele desenvolve.',
-            '3 minutos',
-          ),
-          gameTool,
-          extra(
-            'plano',
-            'Plano Telas Aliadas',
-            'O seu jeito de usar a tela nesta semana, e como foi.',
-            '5 minutos',
-          ),
-        ]
-      : count === 1
-        ? [gameTool]
-        : []
-  if (count === 4) (tools as Tool[]).push(...list.filter((x) => x.id !== 'jogo'))
+  const list = count === 1 ? [gameTool] : catalog.slice(0, count)
+  if (count === 3 && !tools.includes(plan)) (tools as Tool[]).push(plan)
   const release = Object.fromEntries(
     list.map((t) => [
       t.id,
-      ({ ideia: 'a', jogo: 'e', lupa: 'i', plano: 'j' } as Record<string, string>)[t.id] ?? null,
+      ({ dizer: 'c', jogo: 'e', plano: 'j' } as Record<string, string>)[t.id] ?? null,
     ]),
   )
   data.course.modules[0]!.lessons = lessons
@@ -200,23 +177,12 @@ function Fixture() {
                   suggestions={[]}
                 />
               )}
-              {mode && ['one', 'two', 'last', 'none'].includes(mode) && (
+              {mode && ['one', 'two', 'three', 'last', 'none'].includes(mode) && (
                 <LessonCelebration
                   gifts={
                     mode === 'none'
                       ? undefined
-                      : mode === 'two'
-                        ? [
-                            gameTool,
-                            {
-                              ...gameTool,
-                              art: 'plano',
-                              title: 'Plano Telas Aliadas',
-                              slug: 'plano',
-                              description: 'O seu jeito de usar a tela nesta semana, e como foi.',
-                            },
-                          ]
-                        : [gameTool]
+                      : catalog.slice(0, mode === 'three' ? 3 : mode === 'two' ? 2 : 1)
                   }
                   progressBefore={progress(last ? 9 : 4)}
                   progressAfter={progress(last ? 10 : 5)}

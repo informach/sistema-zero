@@ -11,19 +11,37 @@ export function liberarDecoracao(
   abranger: (x: number, z: number, raio: number) => boolean,
   preservar = (_id: string, _x: number, _z: number) => false,
 ) {
-  const removidos = new Set<string>()
-  for (const [id, lote] of Object.entries(batch)) {
-    if (
-      !/^(pine2?|tree|oak|sakura|palm|orchard|bush|rock|grass|pink|red|tulip|daisy|flowers|stone)$/.test(
+  retirarInstancias(
+    { batch, shadows },
+    { world, solids },
+    navegante,
+    (id, { x, z, w, d }) =>
+      /^(pine2?|tree|oak|sakura|palm|orchard|bush|rock|grass|pink|red|tulip|daisy|flowers|stone)$/.test(
         id,
-      )
-    )
-      continue
+      ) &&
+      !preservar(id, x, z) &&
+      abranger(x, z, Math.hypot(w, d) / 2),
+  )
+}
+
+export function retirarInstancias(
+  { batch, shadows }: Pick<ReturnType<typeof objetosDaIlha>, 'batch' | 'shadows'>,
+  { world, solids }: { world: Pick<MundoDasIlhas, 'removeCollider'>; solids: Volume[] },
+  navegante: Pick<ReturnType<typeof navegacao>, 'remover'>,
+  retirar: (id: string, item: import('../contratos').Instancia) => boolean,
+) {
+  const removidos = new Map<number, Set<number>>()
+  for (const [id, lote] of Object.entries(batch)) {
     for (let i = lote.items.length - 1; i >= 0; i--) {
-      const { x, z, w, d, collider } = lote.items[i]!
-      if (preservar(id, x, z)) continue
-      if (!abranger(x, z, Math.hypot(w, d) / 2)) continue
-      removidos.add(x + ',' + z)
+      const item = lote.items[i]!
+      if (!retirar(id, item)) continue
+      const { x, z, collider } = item
+      let linha = removidos.get(x)
+      if (!linha) {
+        linha = new Set()
+        removidos.set(x, linha)
+      }
+      linha.add(z)
       lote.items.splice(i, 1)
       if (!collider) continue
       const j = solids.findIndex((v) => v.hit === collider)
@@ -31,8 +49,12 @@ export function liberarDecoracao(
       world.removeCollider(collider, false)
     }
   }
-  for (let i = shadows.length - 1; i >= 0; i--) {
-    const [x, z] = shadows[i]!
-    if (removidos.has(x + ',' + z)) shadows.splice(i, 1)
+  if (!removidos.size) return
+  // Preservar a ordem e a referência da lista usada na pintura da ilha.
+  let destino = 0
+  for (const sombra of shadows) {
+    if (removidos.get(sombra[0])?.has(sombra[1])) continue
+    shadows[destino++] = sombra
   }
+  shadows.length = destino
 }

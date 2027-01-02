@@ -1,0 +1,92 @@
+.fa-together {
+  position: relative;
+  aspect-ratio: 1.4;
+  max-width: 460px;
+  width: 100%;
+  justify-self: center;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #dcebff center / cover;
+}
+.fa-together img {
+  position: absolute;
+  max-width: none;
+  height: 104%;
+  width: auto;
+  left: -12%;
+  bottom: -42%;
+}
+.fa-together img + img {
+  height: 116%;
+  right: -16%;
+  left: auto;
+  bottom: -46%;
+}
+.fa-together span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: auto 23% 5%;
+  background: #d9f2ff;
+  border: 10px solid #142d53;
+  color: var(--blue);
+  border-radius: 20px;
+  padding: 12px;
+}
+.fa-survey textarea {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 14px;
+  padding: 13px;
+  border: 1.5px solid var(--line);
+  resize: vertical;
+}
+.fa-number {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  margin-top: 8px;
+}
+.fa-number span {
+  background: var(--blue);
+  color: white;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+.fa-advice {
+  display: grid;
+  background: #fff1cc;
+  border-radius: 14px;
+  gap: 10px;
+  padding: 16px;
+}
+.fa-lesson p {
+  overflow-wrap: anywhere;
+}
+@container fa (min-width: 700px) {
+  .fa-survey .fa-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.fa-comparison {
+  display: grid;
+  gap: 10px;
+}
+.fa-comparison .fa-between {
+  display: none;
+  color: var(--blue);
+}
+@container fa (min-width: 600px) {
+  .fa-comparison {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .fa-comparison .fa-between {
+    display: block;
+    align-self: center;
+  }
+}

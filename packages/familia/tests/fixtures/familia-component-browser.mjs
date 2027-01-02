@@ -4,6 +4,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   statSync,
@@ -14,6 +15,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { basename, dirname, extname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { gzipSync } from 'node:zlib'
 // As mesmas letras do Kids (Baloo 2 e Nunito, `src/lib/lesson-fonts.ts`): a prova das fontes é a dele.
 import {
   assertKidsBrowserFonts,
@@ -63,6 +65,8 @@ export async function runFamiliaComponentBrowser(options, verify) {
       [
         'build',
         options.entry,
+        // A medição em rede limitada precisa manter o PDF sob demanda, como no Next.
+        ...(options.measureNetwork ? ['--minify', '--splitting'] : []),
         '--target',
         'browser',
         '--define',
@@ -78,10 +82,18 @@ export async function runFamiliaComponentBrowser(options, verify) {
       ],
       { cwd: appRoot, stdio: 'pipe' },
     )
-    const js = readFileSync(join(temp, 'fixture.js'))
+    const assets = new Map()
+    function asset(path, type, body) {
+      assets.set(path, { type, body, gzip: options.measureNetwork ? gzipSync(body) : undefined })
+    }
+    for (const name of readdirSync(temp).filter((file) => file.endsWith('.js'))) {
+      asset('/' + name, 'text/javascript', readFileSync(join(temp, name)))
+    }
+    for (const [path, body] of fonts.assets) asset(path, 'font/woff2', body)
     const ownCss = existsSync(join(temp, 'fixture.css'))
       ? readFileSync(join(temp, 'fixture.css'), 'utf8')
       : ''
+    asset('/style.css', 'text/css', fonts.css + css + ownCss)
     server = createServer(async (request, response) => {
       const url = new URL(request.url, 'http://local')
       requests.push(request.url)
@@ -96,18 +108,19 @@ export async function runFamiliaComponentBrowser(options, verify) {
         response.end(JSON.stringify(body))
       }
       try {
-        if (url.pathname.startsWith('/api/')) return await options.api(request, url, send)
-        if (url.pathname === '/fixture.js') {
-          response.writeHead(200, { 'content-type': 'text/javascript' })
-          return response.end(js)
-        }
-        if (url.pathname === '/style.css') {
-          response.writeHead(200, { 'content-type': 'text/css' })
-          return response.end(fonts.css + css + ownCss)
-        }
-        if (fonts.assets.has(url.pathname)) {
-          response.writeHead(200, { 'content-type': 'font/woff2' })
-          return response.end(fonts.assets.get(url.pathname))
+        if (url.pathname.startsWith('/api/') || options.apiPaths?.includes(url.pathname))
+          return await options.api(request, url, send)
+        const entry = assets.get(url.pathname)
+        if (entry) {
+          const gzip =
+            entry.gzip &&
+            request.headers['accept-encoding']?.split(',').some((v) => v.trim() === 'gzip')
+          response.writeHead(200, {
+            'content-type': entry.type,
+            ...(entry.gzip ? { vary: 'Accept-Encoding' } : {}),
+            ...(gzip ? { 'content-encoding': 'gzip' } : {}),
+          })
+          return response.end(gzip ? entry.gzip : entry.body)
         }
         if (url.pathname.startsWith('/fonts/')) {
           const base = resolve(appRoot, 'public'),
@@ -180,9 +193,13 @@ export async function runFamiliaComponentBrowser(options, verify) {
     assert.deepEqual(errors, [])
     assert.equal(larguras.length, 0, 'Há tela com defeito em alguma largura. Veja as linhas acima.')
   } catch (cause) {
-    if (page) {
-      await page.screenshot({ path: join(artifacts, 'falha.png'), fullPage: true })
-      writeFileSync(join(artifacts, 'falha.html'), await page.content())
+    if (page && !page.isClosed()) {
+      try {
+        await page.screenshot({ path: join(artifacts, 'falha.png'), fullPage: true })
+        writeFileSync(join(artifacts, 'falha.html'), await page.content())
+      } catch (error) {
+        console.error('Falha ao guardar a tela', error)
+      }
     }
     throw cause
   } finally {

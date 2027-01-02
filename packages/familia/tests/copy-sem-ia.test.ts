@@ -39,6 +39,17 @@ const TEM_IA = (texto: string) =>
 
 const PERMITIDOS: readonly { arquivo: string; trecho: string; motivo: string }[] = [
   {
+    arquivo: 'familia/src/components/familia/lesson-activities/da-pra-concluir-isso/index.tsx',
+    trecho: 'Inteligência artificial',
+    motivo:
+      'A aula 7 ensina a comparar fontes. É o assunto estudado e identifica a terceira resposta.',
+  },
+  {
+    arquivo: 'familia/src/components/familia/lesson-activities/da-pra-concluir-isso/index.tsx',
+    trecho: 'Resposta de uma inteligência artificial',
+    motivo: 'Título da terceira fonte no quadro de comparação da aula 7.',
+  },
+  {
     arquivo: 'familia/src/components/community/profile/ai-credits-panel.tsx',
     trecho:
       'O Zappy é um assistente virtual feito com inteligência artificial, disponível também na ajuda opcional do Pensa. Quem responde não é uma pessoa da equipe.',

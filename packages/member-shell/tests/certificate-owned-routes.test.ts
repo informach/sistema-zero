@@ -225,3 +225,35 @@ test('layout nulo mantém a comparação factual durante nova leitura sem renova
   expect((await f.execute()).status).toBe(200)
   expect(f.counters().gets).toBe(1)
 })
+test('GET lento revalida antes de entregar e cancela se o certificado mudou', async () => {
+  for (const changed of [false, true]) {
+    const f = fixture()
+    const storage = f.deps.storage!
+    const get = storage.get
+    let cancelled = false
+    storage.get = async (key) => {
+      const object = await get(key)
+      f.advance(1053)
+      if (changed) {
+        const original = f.deps.members.exportOwnCertificate
+        f.deps.members.exportOwnCertificate = async (id) => {
+          const result = await original(id)
+          return { ...result, body: { ...result.body, config: { title: 'Alterado' } } }
+        }
+        return {
+          ...object,
+          body: new ReadableStream<Uint8Array>({
+            cancel() {
+              cancelled = true
+            },
+          }),
+        }
+      }
+      return object
+    }
+    const response = await f.execute()
+    expect(response.status).toBe(changed ? 409 : 200)
+    expect(cancelled).toBe(changed)
+    expect(f.counters()).toEqual({ reads: 2, gets: 1, headCalls: 1 })
+  }
+})

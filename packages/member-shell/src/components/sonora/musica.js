@@ -2,6 +2,7 @@ import { pulsosPorTempo as ppq } from '@sistemazero/core/activity-games/sonora'
 import { efeito } from './efeitos'
 import {
   audivel,
+  conectarSaida,
   duracao,
   gains,
   novoCompasso,
@@ -170,6 +171,10 @@ export function transport(audio, p, start, loop, draw, finish) {
 
 // A mesma síntese e o mesmo relógio para o arquivo e a biblioteca síncrona do Estúdio.
 export function renderWav(p, track = -1, paraJogo = false) {
+  const tracks = renderTracks(p, track)
+  return wav(tracks, tracks, paraJogo)
+}
+function renderTracks(p, track) {
   const { events, total, seconds } = timeline(p)
   const count = Math.ceil(total * seconds * SR)
   const tracks = [new Float32Array(count), new Float32Array(count)]
@@ -188,7 +193,27 @@ export function renderWav(p, track = -1, paraJogo = false) {
       tracks[1][inicio + i] += valor * r
     }
   }
-  return wav(tracks, tracks, paraJogo)
+  return tracks
+}
+
+// O compressor Web Audio introduz 6 ms de atraso. Remover apenas esse
+// atraso mantém o início e a duração da música, inclusive nas pistas soltas.
+export async function wavDaPrevia(p, track, volume) {
+  const tracks = renderTracks(p, track)
+  const length = tracks[0].length
+  const delay = Math.floor(0.006 * SR)
+  const ctx = new OfflineAudioContext(2, length + delay, SR)
+  const src = ctx.createBufferSource()
+  src.buffer = ctx.createBuffer(2, length, SR)
+  for (let i = 0; i < 2; i++) src.buffer.copyToChannel(tracks[i], i)
+  const master = ctx.createGain()
+  master.gain.value = volume
+  src.connect(master)
+  conectarSaida(ctx, master)
+  src.start()
+  const out = await ctx.startRendering()
+  const mix = [out.getChannelData(0).subarray(delay), out.getChannelData(1).subarray(delay)]
+  return wav(mix, mix, false, false)
 }
 
 export function somDoPiano(p, fx) {

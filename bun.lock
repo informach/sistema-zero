@@ -899,6 +899,7 @@
         "dompurify": "^3.5.3",
         "jose": "^6.1.0",
         "lucide-react": "^0.546.0",
+        "midi-file": "1.2.4",
         "pdfjs-dist": "^6.2.108",
         "qrcode": "^1.5.4",
         "react-resizable-panels": "^2.1.9",
@@ -1076,6 +1077,7 @@
       "name": "@sistemazero/molda-cenarios-motor",
       "version": "0.1.0",
       "dependencies": {
+        "@dimforge/rapier3d-compat": "0.19.2",
         "@sistemazero/molda": "workspace:*",
         "@sistemazero/molda-cenarios-core": "workspace:*",
         "three": "^0.184.0",
@@ -3750,6 +3752,8 @@
     "micromark-util-symbol": ["micromark-util-symbol@2.0.1", "", {}, "sha512-vs5t8Apaud9N28kgCrRUdEed4UJ+wWNvicHLPxCa9ENlYuAY31M0ETy5y1vA33YoNPDFTghEbnh6efaE8h4x0Q=="],
 
     "micromark-util-types": ["micromark-util-types@2.0.2", "", {}, "sha512-Yw0ECSpJoViF1qTU4DC6NwtC4aWGt1EkzaQB8KPPyCRR8z9TWeV0HbEFGTO+ZY1wB22zmxnJqhPyTpOVCpeHTA=="],
+
+    "midi-file": ["midi-file@1.2.4", "", {}, "sha512-B5SnBC6i2bwJIXTY9MElIydJwAmnKx+r5eJ1jknTLetzLflEl0GWveuBB6ACrQpecSRkOB6fhTx1PwXk2BVxnA=="],
 
     "mime": ["mime@2.6.0", "", { "bin": { "mime": "cli.js" } }, "sha512-USPkMeET31rOMiarsBNIHZKLGgvKc/LrjofAnBlOttf5ajRvqiRA8QsenbcooctK6d6Ts6aqZXBA+XbkKthiQg=="],
 

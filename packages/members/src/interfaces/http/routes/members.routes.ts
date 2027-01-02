@@ -1,5 +1,6 @@
 import { InstantSchema } from '@sistemazero/core/contracts'
 import { toolCommandSchema } from '@sistemazero/core/course-tools'
+import { planCommandSchema } from '@sistemazero/core/course-tools/plan-commands'
 import { creativeToolAccessRef } from '@sistemazero/core/creations'
 import { ValidationError } from '@sistemazero/core/errors'
 import { CourseHelpRequestSchema } from '@sistemazero/core/learning/course-help'
@@ -1443,6 +1444,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         ({ headers, params, body, set }) => {
           set.headers['cache-control'] = 'private, no-store'
           if (!deps.courseExecution.tools) throw new LearningIdentityUnavailableError()
+          if (typeof body === 'object' && body && 'action' in body && body.action === 'plan') {
+            const plan = planCommandSchema.safeParse(body)
+            if (!plan.success) throw new ValidationError('Confira o plano.')
+            return deps.courseExecution.tools.access(courseRequest(headers), params.slug, plan.data)
+          }
           const cmd = toolCommandSchema.safeParse(body)
           if (!cmd.success) throw new ValidationError('Confira a ficha.')
           return deps.courseExecution.tools.access(courseRequest(headers), params.slug, cmd.data)

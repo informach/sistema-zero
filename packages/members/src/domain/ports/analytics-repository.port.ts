@@ -24,6 +24,7 @@ export interface LessonFunnelRow {
  * matrícula/chave-mestra (o foco é engajamento/funil, não acesso). Read-only.
  */
 export interface AnalyticsRepository {
+  reflectionCounts?(courseId: string): Promise<Record<string, number[]>>
   /** Cursos não-rascunho com a contagem de aulas publicadas (ordenado por título). */
   coursesWithLessonCounts(): Promise<CourseLessonCount[]>
   /** courseId → nº de aprendizes que concluíram ≥1 aula publicada (engajaram). */

@@ -1,3 +1,4 @@
+@import "./midi.css";
 @import "./iniciacao.css";
 @import "./piano.css";
 /* O Sonora com uma música aberta, nas sete faixas: na galeria livre, na aula e nas bibliotecas. A
@@ -1391,5 +1392,15 @@
   }
   .sonora[data-sequencia] .son-pistas.kz-abas button {
     padding-inline: 0.5rem;
+  }
+}
+
+/* No notebook baixo, reservar as três linhas e a sombra dos controles de reprodução. */
+@media (min-width: 1100px) and (max-height: 700px) {
+  .sonora[data-sequencia][data-band="faisca"] .son-palco {
+    min-height: 7rem;
+  }
+  .sonora[data-sequencia][data-band="faisca"] .son-barra {
+    min-height: 44px;
   }
 }

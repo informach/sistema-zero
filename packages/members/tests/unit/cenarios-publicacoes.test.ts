@@ -16,6 +16,7 @@ const equipe: Ator = {
   usuarioId: '11111111-1111-4111-8111-111111111111',
   contaId: '11111111-1111-4111-8111-111111111111',
   equipe: true,
+  administrador: true,
   suporte: false,
 }
 const agora = new Date('2026-11-19T18:00:00Z')
@@ -26,7 +27,7 @@ async function montar(privado = false) {
   const repo = new CenariosEmMemoria()
   const cenarios = new CenariosService(repo, () => agora, { modo: 'equipe', lista: new Set() })
   const espacos = await cenarios.espacos(equipe)
-  const espaco = espacos.find((e) => e.tipo === (privado ? 'conta' : 'equipe'))!
+  const espaco = espacos.find((e) => e.tipo === (privado ? 'conta' : 'oficial'))!
   const mundo = await cenarios.criarMundo(equipe, espaco.id, 'Arquipélago')
   const cenario = await cenarios.criarCenario(equipe, mundo.id, 'Praça')
   const preparo = await cenarios.exportacao.preparar(equipe, cenario.id, 0)
@@ -85,6 +86,7 @@ test('somente equipe sem suporte publica; fonte privada não pode virar mundo co
   const b = await montar()
   for (const ator of [
     { ...equipe, equipe: false },
+    { ...equipe, administrador: false },
     { ...equipe, suporte: true },
   ])
     await expect(
@@ -94,7 +96,7 @@ test('somente equipe sem suporte publica; fonte privada não pode virar mundo co
   const privada = await montar(true)
   await expect(
     privada.servico.publicarConferido(equipe, privada.pedido, privada.resumo, privada.conferidos),
-  ).rejects.toThrow(/equipe/i)
+  ).rejects.toThrow(/indisponível|oficial/i)
   expect(privada.publicacoes.versoes.size).toBe(0)
 })
 
@@ -264,7 +266,7 @@ test('ferramenta desligada bloqueia publicação mesmo para equipe e operações
     () => agora,
   )
   await expect(fechado.publicarConferido(equipe, b.pedido, b.resumo, b.conferidos)).rejects.toThrow(
-    /equipe/i,
+    /indisponível|oficial/i,
   )
   expect(b.publicacoes.versoes.size).toBe(1)
 })
@@ -325,7 +327,9 @@ test('não reserva arquivos se o perfil já mudou ou a origem é privada', async
     b.servico.reservarManifesto(equipe, { ...b.pedido, operacaoId: crypto.randomUUID() }),
   ).rejects.toThrow(/destino/i)
   const privada = await montar(true)
-  await expect(privada.servico.reservarManifesto(equipe, privada.pedido)).rejects.toThrow(/equipe/i)
+  await expect(privada.servico.reservarManifesto(equipe, privada.pedido)).rejects.toThrow(
+    /indisponível|oficial/i,
+  )
   expect((await privada.repo.espaco(privada.espaco.id))!.usadoBytes).toBe(0)
 })
 
@@ -461,13 +465,16 @@ test('listar e voltar exigem a equipe na própria conta, fora de suporte e de pe
   const filho = crypto.randomUUID()
   for (const ator of [
     { ...equipe, equipe: false },
+    { ...equipe, administrador: false },
     { ...equipe, suporte: true },
     { ...equipe, perfil: true },
     // Perfil de criança de alguém da equipe: o usuário não é a conta.
     { ...equipe, usuarioId: filho },
   ]) {
-    await expect(b.servico.listarVersoes(ator, b.pedido.perfil)).rejects.toThrow(/equipe/i)
-    await expect(b.servico.voltarParaVersao(ator, b.volta)).rejects.toThrow(/equipe/i)
+    await expect(b.servico.listarVersoes(ator, b.pedido.perfil)).rejects.toThrow(
+      /indisponível|oficial/i,
+    )
+    await expect(b.servico.voltarParaVersao(ator, b.volta)).rejects.toThrow(/indisponível|oficial/i)
   }
   expect(b.publicacoes.versoes.size).toBe(2)
   expect((await b.publicacoes.atual(b.pedido.perfil))?.id).toBe(b.v2.id)

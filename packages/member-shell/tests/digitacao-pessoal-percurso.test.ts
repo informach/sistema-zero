@@ -2,6 +2,8 @@ import { expect, mock, test } from 'bun:test'
 import {
   concluir,
   type Medida,
+  medidaSchema,
+  teclasParaRever,
   vazio,
 } from '../src/components/simulador/pessoal/digitacao/historico'
 import {
@@ -12,6 +14,7 @@ import {
 } from '../src/components/simulador/pessoal/digitacao/percurso'
 import {
   relogioDaRodada,
+  resumirReferencia,
   toquesPorMinuto,
 } from '../src/components/simulador/pessoal/digitacao/ritmo'
 import type { SessionUser } from '../src/lib/types'
@@ -41,6 +44,36 @@ test('cronômetro desconta pausa, preserva segundos ativos e não compara a roda
   expect(toquesPorMinuto(medicao)).toBe(72)
   expect(toquesPorMinuto({ ...medicao, entrada: 'mista' })).toBe(null)
   expect(toquesPorMinuto({ ...medicao, comDica: true })).toBe(null)
+})
+
+test('os erros de cada bloco contam para revisão em dias distintos', () => {
+  const medida = resumirReferencia(
+    [
+      { ...medicao, erros: { ã: 2, ç: 1 } },
+      { ...medicao, erros: { ã: 1 } },
+    ],
+    'abnt2',
+  )
+  expect(medida.erros).toEqual({ ã: 3, ç: 1 })
+  const ontem = concluir(vazio, { dia: '2027-01-01', id: 'a', medida })
+  expect(teclasParaRever(ontem)).toEqual([])
+  const hoje = concluir(ontem, {
+    dia: '2027-01-02',
+    id: 'b',
+    medida: { ...medicao, erros: { ã: 1 } },
+  })
+  expect(teclasParaRever(hoje)).toEqual(['ã'])
+})
+
+test('a soma dos blocos continua válida nos limites do histórico', () => {
+  const bloco = { ...medicao, erros: { ç: 400 }, tempoMs: 50_000_000, toques: 6000 }
+  const resumo = resumirReferencia([bloco, { ...bloco, interrompida: true }], 'abnt2')
+  expect(medidaSchema.parse(resumo)).toMatchObject({
+    tempoMs: 86_400_000,
+    toques: 10_000,
+    erros: { ç: 500 },
+  })
+  expect(toquesPorMinuto(resumo)).toBeNull()
 })
 
 function mediu(dia: string, id: string, ritmo = 36) {

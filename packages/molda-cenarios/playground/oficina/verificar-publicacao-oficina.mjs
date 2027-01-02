@@ -40,7 +40,7 @@ try {
         motor: modulo('packages/molda-cenarios-motor/src/index.ts'),
         autoria: fixture.autoria,
         recursos: fixture.recursosDeAutoria,
-        espaco: 'equipe',
+        espaco: 'oficial',
       })
       await pagina.evaluate(() => {
         const h = window.__cenarios.host,
@@ -74,7 +74,7 @@ try {
           return r
         }
       })
-      await pagina.getByRole('combobox', { name: 'De quem são' }).selectOption('equipe')
+      await pagina.getByRole('combobox', { name: 'De quem são' }).selectOption('oficial')
       await pagina.getByRole('button', { name: 'Abrir Mundo de exportação', exact: true }).click()
       const abrir = async () => {
         await pagina.getByRole('button', { name: `Exportar: ${ids.nome}`, exact: true }).click()
