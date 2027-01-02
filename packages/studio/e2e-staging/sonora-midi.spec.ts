@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { copyFileSync, readFileSync, writeFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import {
   borda,
@@ -31,6 +31,14 @@ for (const audience of ['Kids', 'Família'])
       token = ''
     try {
       await p.setViewportSize({ width: 1440, height: 960 })
+      await p.addInitScript(() => {
+        const original = AudioNode.prototype.connect
+        AudioNode.prototype.connect = function (this: AudioNode, ...args: any[]) {
+          if (this instanceof DynamicsCompressorNode && args[0] instanceof AudioDestinationNode)
+            (window as any).master = this
+          return (original as any).apply(this, args)
+        } as typeof original
+      })
       step('entrar')
       if (audience === 'Kids') {
         token = await entrarNaBorda(contas, contas.admin, 'equipe')
@@ -102,14 +110,44 @@ for (const audience of ['Kids', 'Família'])
       await p.getByRole('button', { name: /Experimentar com um exemplo/ }).click()
       await p.getByText(/31 notas ·/).waitFor()
       await p.getByLabel('Nome da nova música').fill(`${nome} teste`)
-      await p.getByLabel('Destino de Ritmo').selectOption('-1')
-      await p.getByText(/20 notas ·/).waitFor()
+
+      await p.getByText(/31 notas ·/).waitFor()
+      step('capturar a saída do compressor durante a prévia')
+      await p.evaluate(() => {
+        const proto = AudioBufferSourceNode.prototype
+        const original = proto.start
+        proto.start = function (...args: Parameters<typeof original>) {
+          const w = window as any
+          if (!w.recording) {
+            const ctx = this.context as AudioContext
+            const dst = ctx.createMediaStreamDestination()
+            const recorder = new MediaRecorder(dst.stream, {
+              mimeType: 'audio/webm;codecs=opus',
+              audioBitsPerSecond: 192000,
+            })
+            const chunks: Blob[] = []
+            recorder.ondataavailable = (e) => chunks.push(e.data)
+            w.recording = new Promise((resolve) => {
+              recorder.onstop = async () =>
+                resolve(Array.from(new Uint8Array(await new Blob(chunks).arrayBuffer())))
+            })
+            const master = w.master
+            if (master) master.connect(dst)
+            w.hasMaster = !!master
+            recorder.start()
+            setTimeout(() => recorder.stop(), 2850)
+          }
+          return original.apply(this, args)
+        }
+      })
       await b('Ouvir prévia').click()
-      await p.waitForTimeout(300)
-      await p.screenshot({ path: `${RAIZ}/${audience}-entrada.png`, animations: 'disabled' })
-      await expect(
-        p.locator('.son-midi').getByRole('button', { name: 'Parar', exact: true }),
-      ).toBeVisible()
+      await p.waitForTimeout(3500)
+      const capture = await p.evaluate(async () => {
+        const w = window as any
+        return w.hasMaster ? await w.recording : null
+      })
+      if (capture) writeFileSync(RAIZ + '/' + audience + '.webm', Buffer.from(capture))
+      registrar('audio', { audience, capturou: !!capture })
       await b('Importar música').click()
       await p.locator('.son-midi').waitFor({ state: 'detached' })
       await p.waitForTimeout(1600)
@@ -124,7 +162,7 @@ for (const audience of ['Kids', 'Família'])
         const lista = JSON.parse(localStorage.getItem(key) ?? '{}').lista
         const nova = lista.find((m: { nome: string }) => m.nome === `${nome} teste`)
         return (
-          nova?.partes[0]?.piano?.notes?.length === 20 &&
+          nova?.partes[0]?.piano?.notes?.length === 31 &&
           lista.some((m: { nome: string }) => m.nome === nome)
         )
       }, nome)
@@ -133,20 +171,114 @@ for (const audience of ['Kids', 'Família'])
       if (!(await b('Baixar').isVisible()) && (await b('Mais opções').isVisible()))
         await b('Mais opções').click()
       await b('Baixar').click()
+      const [wav] = await Promise.all([
+        p.waitForEvent('download'),
+        b('Baixar música em WAV').click(),
+      ])
+      copyFileSync(await wav.path(), RAIZ + '/' + audience + '.wav')
       await b('Baixar música em MIDI').click()
       await p.screenshot({ path: `${RAIZ}/${audience}-saida.png`, animations: 'disabled' })
       const [download] = await Promise.all([p.waitForEvent('download'), b('Baixar MIDI').click()])
       const path = await download.path()
       if (!path || readFileSync(path).toString('ascii', 0, 4) !== 'MThd') throw Error('MIDI')
+      copyFileSync(path, RAIZ + '/' + audience + '.mid')
       step('reabrir')
       await p.getByRole('tab', { name: 'Importar' }).click()
       await p.locator('.son-midi input[type=file]').setInputFiles(path)
-      await p.getByText(/20 notas ·/).waitFor()
+      await p.getByText(/31 notas ·/).waitFor()
       await p.setViewportSize({ width: 390, height: 844 })
       const janela = p.getByRole('dialog', { name: 'Preparar importação' })
       expect(await janela.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBeTruthy()
       await p.screenshot({ path: `${RAIZ}/${audience}-movel.png`, animations: 'disabled' })
       await b('Cancelar').click()
+      const snapshot = async (page: typeof p) =>
+        page.evaluate((nome) => {
+          const key = Object.keys(localStorage).find(
+            (k) =>
+              k.startsWith('sz-sonora-v1:') &&
+              k.endsWith(':realizador') &&
+              localStorage.getItem(k)?.includes(nome),
+          )
+          if (!key) return null
+          const db = JSON.parse(localStorage.getItem(key) ?? '{}')
+          const music = db.lista.find((m: { nome: string }) => m.nome === nome + ' teste')
+          if (!music) return null
+          const state = db.nuvem?.[music.id]
+          return {
+            id: music.id,
+            partes: music.partes,
+            bpm: music.bpm,
+            ok: !!state?.revisao && state?.pendente === false,
+          }
+        }, nome)
+      step('aguardando envio A')
+      await expect.poll(async () => (await snapshot(p))?.ok, { timeout: 60000 }).toBeTruthy()
+      const primeira = await snapshot(p)
+      if (!primeira) throw Error('sem música')
+      const link =
+        (audience === 'Kids' ? contas.kids : site) +
+        '/sonora?musica=' +
+        encodeURIComponent(primeira.id)
+      const segundo = await browser.newContext({ viewport: { width: 1280, height: 840 } })
+      try {
+        const q = await segundo.newPage()
+        step('login independente B')
+        if (audience === 'Kids') {
+          const codigo = await codigoDeAcesso(
+            contas,
+            token,
+            { name: nome, profileId: perfil },
+            'realizador',
+          )
+          await q.goto(contas.kids + '/sonora')
+          await q.getByRole('textbox', { name: 'Código de acesso' }).fill(codigo)
+          await q.getByRole('button', { name: 'Entrar', exact: true }).first().click()
+          await q.waitForURL((url) => url.pathname === '/sonora')
+        } else {
+          await q.goto(site + '/login')
+          if (new URL(q.url()).origin !== site) throw Error('origem')
+          const status = await q.evaluate(
+            async (corpo) =>
+              (
+                await fetch('/api/auth/login', {
+                  method: 'POST',
+                  headers: { 'content-type': 'application/json', accept: 'application/json' },
+                  body: JSON.stringify(corpo),
+                  cache: 'no-store',
+                  redirect: 'error',
+                })
+              ).status,
+            { email: contas.admin.email, password: contas.admin.password },
+          )
+          expect(status).toBe(200)
+        }
+        step('conferir notas A para B')
+        await q.goto(link)
+        await q.locator('.sonora-piano').waitFor()
+        await expect.poll(() => snapshot(q)).toEqual(primeira)
+        registrar('sincronia', {
+          audience,
+          sentido: 'A-B',
+          notas: primeira.partes[0].piano.notes.length,
+          bpm: primeira.bpm,
+        })
+        await q.getByRole('button', { name: 'Mais devagar', exact: true }).click()
+        step('aguardando envio B')
+        await expect
+          .poll(() => snapshot(q), { timeout: 60000 })
+          .toEqual({ ...primeira, bpm: primeira.bpm - 1 })
+        step('reabrir em A')
+        await p.setViewportSize({ width: 1440, height: 960 })
+        await p.goto(link)
+        await p.locator('.sonora-piano').waitFor()
+        await expect
+          .poll(() => snapshot(p), { timeout: 40000 })
+          .toEqual({ ...primeira, bpm: primeira.bpm - 1 })
+        await b('115 BPM').waitFor()
+        registrar('sincronia', { audience, sentido: 'B-A', bpm: 115 })
+      } finally {
+        await segundo.close()
+      }
       expect(pessoa.erros.filter((e) => !e.startsWith('console:')).length).toBe(0)
       expect(conferido).toBeTruthy()
       step('concluido')
