@@ -134,7 +134,7 @@ export async function executeCrisis(
     }
   }
   const common = { revision, person, now }
-  if (diary) return { ...common, entries, trial }
+  if (diary) return { ...common, entries, trial, method: settings.method }
   if (cmd.tool === 'agora') return { ...common, entries: [], routine, wait: settings.wait }
   return {
     ...common,

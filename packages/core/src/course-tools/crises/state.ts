@@ -84,6 +84,10 @@ export function updateCrisis(state: CrisisState, cmd: CrisisCommand, now: number
       }
       break
     }
+    case 'close':
+      if (current?.mode !== 'stop') throw Error('Escolha a hora de parar.')
+      next.routine = { ...routine, current: undefined, deadline: undefined }
+      break
     case 'finish':
       next.routine = { ...routine, deadline: now }
       break

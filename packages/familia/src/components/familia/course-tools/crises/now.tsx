@@ -83,7 +83,7 @@ export function Now(c: Context) {
             go('build')
             return
           }
-          if (await act({ op: 'finish' })) {
+          if (r.current?.mode === 'wait' || (await act({ op: 'close' }))) {
             rate(hard ? 'hard' : 'same')
             go('result')
           }
@@ -107,7 +107,7 @@ export function Now(c: Context) {
                 )
               }
             >
-              <span className="cr-thumbs">
+              <span aria-hidden="true" className="cr-thumbs">
                 {(i === 0
                   ? ['blocos', 'banho']
                   : i === 1

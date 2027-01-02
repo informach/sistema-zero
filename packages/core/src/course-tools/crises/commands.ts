@@ -111,6 +111,7 @@ const routine = z.discriminatedUnion('op', [
   }),
   z.strictObject({ op: z.literal('feedback'), feedback: z.enum(['hard', 'same', 'easy']) }),
   z.strictObject({ op: z.literal('finish') }),
+  z.strictObject({ op: z.literal('close') }),
 ])
 const care = z.discriminatedUnion('op', [
   ...basic,

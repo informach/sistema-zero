@@ -60,6 +60,23 @@ test('a edição comum do diário protege o registro importado contra novas resp
   expect(deleted.entries).toHaveLength(0)
   expect(deleted.firstEntry?.protected).toBe(true)
 })
+test('a confirmação encerra o relógio e mantém a montagem recente', () => {
+  const assembly = { mode: 'stop', now: 'blocos', next: 'banho', minutes: 5, stop: 0 }
+  const cmd = { ...base, tool: 'agora' }
+  const start = updateCrisis(
+    emptyCrisis(at),
+    crisisCommand.parse({ ...cmd, edit: { op: 'start', assembly } }),
+    at,
+  )
+  const closed = updateCrisis(
+    start,
+    crisisCommand.parse({ ...cmd, revision: start.revision, edit: { op: 'close' } }),
+    at + 301000,
+  )
+  expect(closed.routine?.deadline).toBeUndefined()
+  expect(closed.routine?.current).toBeUndefined()
+  expect(closed.routine?.recent).toEqual(start.routine?.recent)
+})
 test('lembretes no horário de Brasília', () => {
   expect(reminderAt('evening', at).toISOString()).toBe('2027-01-03T23:00:00.000Z')
   expect(reminderAt('evening', at - 60000).toISOString()).toBe('2027-01-02T23:00:00.000Z')
