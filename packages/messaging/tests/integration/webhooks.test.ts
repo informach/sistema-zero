@@ -170,11 +170,11 @@ describe('POST /messaging/webhooks/sendgrid — assinatura + anti-replay', () =>
     const post = (signature = sign(payload, fresh)) =>
       prod.app.handle(signedRequest(payload, fresh, signature))
     const original = globalThis.fetch
-    const requests: Request[] = []
+    const requests: Array<{ url: string; init: RequestInit }> = []
     try {
       globalThis.fetch = (async (url: string, init: RequestInit) => {
         const request = new Request(url, init)
-        requests.push(request.clone())
+        requests.push({ url, init })
         if (requests.length === 1) return new Response(null, { status: 503 })
         return stage.app.handle(request)
       }) as unknown as typeof fetch
@@ -190,8 +190,8 @@ describe('POST /messaging/webhooks/sendgrid — assinatura + anti-replay', () =>
       expect(requests).toHaveLength(3)
       expect(await stage.suppressions.isSuppressed('email', 'staging@example.com')).toBe(true)
       expect(await prod.suppressions.isSuppressed('email', 'other@example.com')).toBe(false)
-      const request = requests[1]!
-      const raw = await request.clone().text()
+      const { url, init } = requests[1]!
+      const raw = String(init.body)
       expect(JSON.parse(raw)).toEqual([
         {
           sg_event_id: 'test',
@@ -200,11 +200,11 @@ describe('POST /messaging/webhooks/sendgrid — assinatura + anti-replay', () =>
           sz_environment: 'staging',
         },
       ])
-      expect((await prod.app.handle(request.clone())).status).toBe(401)
-      const tampered = new Request(request.clone(), { body: raw.replace('bounce', 'delivered') })
+      expect((await prod.app.handle(new Request(url, init))).status).toBe(401)
+      const tampered = new Request(url, { ...init, body: raw.replace('bounce', 'delivered') })
       expect((await stage.app.handle(tampered)).status).toBe(401)
       const later = buildApp({ ...config, environment: 'staging', now: new Date(+NOW + 601000) })
-      expect((await later.app.handle(request)).status).toBe(401)
+      expect((await later.app.handle(new Request(url, init))).status).toBe(401)
     } finally {
       globalThis.fetch = original
     }
