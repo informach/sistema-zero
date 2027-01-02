@@ -1,137 +1,172 @@
-/** Agora e depois: a família monta em três toques, e o filho vê numa tela limpa. */
-import { btn, des, duas, img, ix, prim, tela } from './base.mjs'
+/** Agora e depois: quem aparece vem da ficha do filho, a família monta com três toques, e o filho vê numa tela limpa. */
+import { btn, duas, FILHO, ix, prim, quieto, tela } from './base.mjs'
 import { F, ferramenta } from './comum.mjs'
+import { alturaVe, figs, MOMENTOS, par, quadro, ve } from './figuras.mjs'
+import { caraRot } from './rotina.mjs'
 
 const f = F.agora,
-  P = (w) => w < 720
-const COR = {
-  blocos: '#FFD25A',
-  banho: '#8FC4FF',
-  jogar: '#C9B8FF',
-  escrita: '#A6E3CB',
-  prato: '#FFC79A',
-  cama: '#B9B0F7',
-  espera: '#FFD25A',
-  bola: '#FFC79A',
-}
-const esc = (t, l, on) =>
-  `<section class="esc"><h3${t === 'Agora' ? ' data-primeira' : ''}>${t}</h3><div class="fig">${l.map(([d, x], i) => `<button type="button" aria-pressed="${i === on}"${i === on ? ' class="on"' : ''}>${d === '+' ? `<span style="display:grid;place-items:center;height:42px;color:var(--blue)">${ix('plus', 30, 2.6)}</span>` : des(d, 52)}${x}</button>`).join('')}</div></section>`
-const tempo = `<section class="esc"><h3>Quanto falta</h3><div class="seg cabe">${['2 min', '5 min', '10 min', 'Outro'].map((t, i) => `<button type="button" aria-pressed="${i === 1}"${i === 1 ? ' class="on"' : ''}>${t}</button>`).join('')}</div></section>`
-const ponto = `<section class="esc"><h3>Um bom ponto de parada</h3><div class="seg">${['Terminar a torre', 'Guardar três peças', 'Sem ponto'].map((t, i) => `<button type="button" aria-pressed="${i === 0}"${i === 0 ? ' class="on"' : ''}>${t}</button>`).join('')}</div></section>`
-const leva = `<section class="esc"><h3>Alguma coisa boa no banho?</h3><div class="seg">${['Levar o barquinho', 'Escolher a toalha', 'Agora não'].map((t, i) => `<button type="button" aria-pressed="${i === 0}"${i === 0 ? ' class="on"' : ''}>${t}</button>`).join('')}</div></section>`
-/** O que o filho vê. Sem menu, sem número correndo, sem som. r: quanto da cor ainda resta. */
-const figura = (d, t, o) =>
-  `<div style="position:relative;overflow:hidden;border-radius:${o.g ? 34 : 26}px;border:${o.g ? 6 : 4}px solid ${o.g ? '#142d53' : '#C6D2E8'};background:#fff;display:grid;justify-items:center;align-content:center;gap:${o.g ? 14 : 8}px;${o.st ?? ''}">${o.r == null ? '' : `<span style="position:absolute;left:0;right:0;bottom:0;height:${o.r}%;background:${COR[d]}"></span>`}<span style="position:relative;display:grid;place-items:center;background:#fff;border-radius:50%;width:${o.s * 1.32}px;height:${o.s * 1.32}px">${des(d, o.s)}</span><b style="position:relative;font-size:${o.f}px;line-height:1.1;color:#142d53;background:#fff;border-radius:99px;padding:6px ${o.g ? 22 : 16}px">${t}</b></div>`
-const crianca = (w, h, a, d, r, o = {}) => {
-  const de = w > h,
-    c = w < 500,
-    g = de ? Math.round(h * 0.74) : Math.round(h * 0.5)
-  return `<div class="tela${c ? ' cel' : ''}" style="width:${w}px;height:${h}px;background:#F3F7FF;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:${c ? 12 : 18}px;padding:${c ? '14px 18px 18px' : '22px 34px 28px'};box-sizing:border-box"><div class="row" style="justify-content:space-between"><b style="font-size:${c ? 25 : 32}px;color:#142d53">${o.t ?? 'Agora'}</b><button type="button" class="btn btn-q" aria-label="Sair, segurando o botão" style="color:var(--ink-2)">${ix('lock', 18, 2.3)}Segure pra sair</button></div>
-<div style="display:grid;${de ? 'grid-template-columns:minmax(0,1.5fr) auto minmax(0,1fr);align-items:center' : 'grid-template-rows:minmax(0,1.9fr) auto minmax(0,1fr)'};gap:${c ? 10 : 18}px;min-height:0">${figura(a[0], a[1], { g: 1, r, s: c ? 138 : de ? 190 : 230, f: c ? 31 : 42, st: `height:${de ? g + 'px' : '100%'}` })}<div style="display:flex;align-items:center;gap:10px;justify-content:center;color:#142d53;font-weight:900;font-size:${c ? 21 : 27}px;${de ? 'flex-direction:column' : ''}">${ix(de ? 'arrow-right' : 'arrow-down', c ? 26 : 36, 3)}Depois</div>${figura(d[0], d[1], { s: c ? 74 : 120, f: c ? 22 : 30, st: `height:${de ? Math.round(g * 0.72) + 'px' : '100%'}` })}</div>
-${o.pe ?? `<div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:${c ? 'wrap' : 'nowrap'}">${o.faz ? `<p class="row" style="gap:12px;font-weight:800;font-size:${c ? 19 : 24}px;color:#142d53">${des(o.faz[0], c ? 46 : 62)}${o.faz[1]}</p>` : ''}${prim('Terminei', { i: 'check', st: `min-height:${c ? 58 : 68}px;font-size:${c ? 20 : 24}px;${c ? 'width:100%' : 'padding:0 38px'}` })}</div>`}</div>`
-}
+  P = (w) => w < 720,
+  DONO = 'm2',
+  NINA = ['Nina', '14 anos', '#7A4FC0'],
+  BARCO = ['barquinho', 'Levar o barquinho']
+const esc = (t, l, on, n) =>
+  `<section class="esc"><h3${t === 'Agora' ? ' data-primeira' : ''}>${t}</h3>${figs(l, on, DONO, n)}</section>`
+const seg = (t, l, on, cabe) =>
+  `<section class="esc" style="align-content:start"><h3>${t}</h3><div class="seg${cabe ? ' cabe' : ''}">${l.map((x, i) => `<button type="button" aria-pressed="${i === on}"${i === on ? ' class="on"' : ''}>${x}</button>`).join('')}</div></section>`
+const largo = 'width:100%;min-height:56px;font-size:18px'
+/** A ficha que já existe na Família: nome, menino ou menina e idade. */
+const ficha = (w) =>
+  ferramenta(
+    w,
+    f,
+    `<section><h3 style="font-size:22px" data-primeira>Pra quem é?</h3><p style="font-size:16.500px;line-height:1.45;margin-top:3px">Com isso, os desenhos já aparecem do jeito dele.</p></section><section class="esc"><label style="font-weight:800;font-size:17px">Primeiro nome<input value="${FILHO}" readonly style="display:block;width:100%;box-sizing:border-box;min-height:56px;margin:8px 0;border:2px solid var(--line-2);border-radius:16px;padding:12px 14px;font:inherit;font-size:18px;color:var(--ink);background:#fff"></label><p class="miudo">Pode ser o apelido que vocês usam em casa.</p></section>${seg('É menino ou menina?', ['Menino', 'Menina'], 0, 1)}<section class="esc"><h3>Quantos anos ele tem?</h3><div class="row" style="gap:16px">${btn('', { i: 'minus' }).replace('<button', '<button aria-label="Diminuir idade"')}<b style="font-size:24px;color:var(--navy)">8 anos</b>${btn('', { i: 'plus' }).replace('<button', '<button aria-label="Aumentar idade"')}</div></section>${prim('Continuar', { d: 'arrow-right', st: largo })}`,
+    { semPra: 1, semFilho: 1 },
+  )
+/** Três opções, já no menino ou na menina e na idade da ficha. */
+const quem = (ks, on, pra, filho) => (w) =>
+  ferramenta(
+    w,
+    f,
+    `<section class="esc"><h3 data-primeira>Quem mais parece com ${pra}?</h3><div class="fig" style="grid-template-columns:repeat(3,minmax(0,1fr))">${ks.map((k, i) => `<button type="button" aria-pressed="${i === on}" aria-label="Opção ${i + 1}"${i === on ? ' class="on"' : ''} style="min-height:0;padding:6px;justify-items:center">${caraRot(k, w < 380 ? 74 : 88)}</button>`).join('')}</div>${quieto('Ver outras opções', 'users')}</section><section class="esc"><h3>Vai ficar assim</h3><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${['banho', 'comer', 'musica', 'tenis'].map((d) => quadro(d, ks[on], 'border-radius:14px')).join('')}</div></section>${prim('Usar esses desenhos', { i: 'check', st: largo })}`,
+    { semPra: 1, quem: filho },
+  )
+const AGORA = ['blocos', 'jogar', 'video', 'licao', 'parque', '+'],
+  DEPOIS = ['banho', 'comer', 'dentes', 'dormir', 'escola', '+']
 const monta = (w) => {
   const c = P(w),
-    A = esc(
-      'Agora',
-      [
-        ['blocos', 'Blocos'],
-        ['jogar', 'Jogo'],
-        ['filme', 'Vídeo'],
-        ['escrita', 'Lição'],
-        ['bola', 'Bola'],
-        ['+', 'Outra'],
-      ],
-      0,
-    ),
-    D = esc(
-      'Depois',
-      [
-        ['banho', 'Banho'],
-        ['prato', 'Comer'],
-        ['cama', 'Dormir'],
-        ['dente', 'Escovar os dentes'],
-        ['mochila', 'Escola'],
-        ['+', 'Outra'],
-      ],
-      0,
-    ),
-    B = prim('Mostrar pro Theo', {
-      i: 'play',
-      st: c
-        ? 'width:100%;min-height:56px;font-size:18px'
-        : 'min-height:56px;font-size:18px;padding:0 30px;align-self:flex-start',
-    })
+    n = c ? 0 : 3,
+    A = esc('Agora', AGORA, 0, n),
+    D = esc('Depois', DEPOIS, 0, n),
+    R = `${seg('Quanto falta', ['2 min', '5 min', '10 min', 'Outro'], 1, 1)}${seg('Um bom ponto de parada', ['Terminar a torre', 'Guardar três peças', 'Sem ponto'], 0)}${seg('Alguma coisa boa no banho?', ['Levar o barquinho', 'Escolher a toalha', 'Agora não'], 0)}`
   return ferramenta(
     w,
     f,
     c
-      ? `${A}${D}${tempo}${ponto}${leva}${B}`
-      : `<div style="${duas(0, '1fr', '1fr')};gap:30px">${A}${D}</div><div style="display:grid;grid-template-columns:${w < 1200 ? '1fr' : 'repeat(3,minmax(0,1fr))'};gap:24px">${tempo}${ponto}${leva}</div>${B}`,
+      ? `${A}${D}${R}${prim(`Mostrar pro ${FILHO}`, { i: 'play', st: largo })}`
+      : `<div style="${duas(0, '1fr', '1fr')};gap:30px">${A}${D}</div><div style="display:grid;grid-template-columns:${w < 1200 ? '1fr' : 'repeat(3,minmax(0,1fr))'};gap:24px">${R}</div>${prim(`Mostrar pro ${FILHO}`, { i: 'play', st: 'min-height:56px;font-size:18px;padding:0 30px;align-self:flex-start' })}`,
     { semPra: c },
   )
 }
-const repete = (w) =>
+/** “Outra”: todas as figuras, um momento de cada vez. */
+const outra = (k, on) => (w) => {
+  const c = P(w),
+    [t, l] = MOMENTOS[k]
+  return ferramenta(
+    w,
+    f,
+    `<section><h3 style="font-size:22px" data-primeira>O que vem depois?</h3></section><div class="seg" role="group" aria-label="Momentos">${MOMENTOS.map(([m], i) => `<button type="button" aria-pressed="${i === k}"${i === k ? ' class="on"' : ''} style="flex:0 1 auto;min-height:46px;font-size:15.500px;padding:6px 13px">${m}</button>`).join('')}</div><section class="esc"><h3>${t}</h3>${figs([...l, '+foto'], on, DONO, c ? 0 : w < 1200 ? 4 : 5)}</section><div class="pe-f">${btn('Voltar', { i: 'arrow-left' })}${prim('Usar essa', { i: 'check' })}</div>`,
+    { semPra: 1 },
+  )
+}
+const foto = (w) =>
   ferramenta(
+    w,
+    f,
+    `<section><h3 style="font-size:22px" data-primeira>Usar uma foto de casa</h3><p style="font-size:16.500px;line-height:1.45;margin-top:4px">Pode ajudar quando ele reconhece melhor o lugar ou o objeto de verdade.</p></section><div style="aspect-ratio:5/4;border:2.500px dashed #9FB4DE;border-radius:20px;background:var(--blue-50);display:grid;place-content:center;justify-items:center;gap:10px;color:var(--blue);font-weight:800;font-size:17px">${ix('image', 54, 1.8)}A foto aparece aqui</div><div class="pe-f">${btn('Tirar foto', { i: 'camera', st: 'flex:1' })}${btn('Escolher', { i: 'image', st: 'flex:1' })}</div><section class="esc"><label style="font-weight:800;font-size:17px">Como vocês chamam?<input placeholder="Casa da vó Lúcia" style="display:block;width:100%;box-sizing:border-box;min-height:56px;margin-top:8px;border:2px solid var(--line-2);border-radius:16px;padding:12px 14px;font:inherit;font-size:18px;background:#fff"></label></section><p class="miudo">Mostre uma coisa só, de perto e com o fundo limpo. A foto fica só na sua conta.</p>${prim('Guardar', { i: 'check', st: largo })}`,
+    { semPra: 1 },
+  )
+const repete = (w) => {
+  const u = w < 340 ? 62 : 74
+  return ferramenta(
     w,
     f,
     `<section class="esc"><h3 data-primeira>Usar de novo</h3><ul class="reg">${[
       ['blocos', 'banho', 'Blocos, depois banho', '5 minutos · levar o barquinho'],
-      ['jogar', 'prato', 'Jogo, depois comer', '10 minutos · terminar a fase'],
-      ['dente', 'cama', 'Escovar os dentes, depois dormir', '2 minutos'],
+      ['jogar', 'comer', 'Videogame, depois comer', '10 minutos · terminar a fase'],
+      ['dentes', 'dormir', 'Escovar os dentes, depois dormir', '2 minutos'],
     ]
       .map(
         ([a, b, t, s]) =>
-          `<li><button type="button"><span class="row" style="gap:4px;flex:none">${des(a, 40)}${ix('arrow-right', 16, 3)}${des(b, 40)}</span><span><b>${t}</b><small>${s}</small></span></button></li>`,
+          `<li><button type="button" style="${P(w) ? 'display:grid;gap:9px' : ''}">${par(a, b, DONO, P(w) ? (w < 340 ? 104 : 122) : u)}<span><b>${t}</b><small>${s}</small></span></button></li>`,
       )
       .join(
         '',
-      )}</ul></section>${btn('Montar outro', { i: 'plus', st: 'width:100%' })}<section class="pista"><div class="row" style="gap:12px">${des('espera', 44)}<h3>Treinar uma espera</h3></div><p>A mesma tela mostra uma espera curtinha, como na aula 4.</p>${btn('Começar com 5 segundos', { i: 'play', st: 'background:#fff;justify-self:start' })}</section>`,
+      )}</ul></section>${btn('Montar outro', { i: 'plus', st: 'width:100%' })}<section class="pista"><div class="row" style="gap:12px">${quadro('esperar', DONO, 'width:92px;flex:none')}<h3>Treinar uma espera</h3></div><p>A mesma tela mostra uma espera curtinha, como na aula 4.</p>${btn('Começar com 5 segundos', { i: 'play', st: 'background:#fff;justify-self:start' })}</section>${quieto('Mudar quem aparece', 'users')}`,
   )
+}
 const mesmo = (w) =>
   ferramenta(
     w,
     f,
-    `<section><h3 style="font-size:22px" data-primeira>O jogo é neste celular?</h3><p style="font-size:17px;line-height:1.5;margin-top:6px">Quando o jogo abre, ele cobre esta tela. Escolha um jeito de o Theo continuar vendo.</p></section><div class="ops"><button type="button" class="op on" aria-pressed="true"><i>${ix('check', 15, 3.4)}</i><span>Deixar em outro aparelho<small>No tablet, no computador ou no celular de alguém, perto dele.</small></span></button><button type="button" class="op" aria-pressed="false"><i></i><span>Mostrar antes de abrir o jogo<small>Ele vê o que vem depois. Você volta aqui quando faltar pouco.</small></span></button></div><div class="pista"><p><b>Pra abrir no outro aparelho,</b> entre na sua conta da Família nele. O que você montou já vai estar lá.</p></div>${prim('Continuar', { d: 'arrow-right', st: 'width:100%' })}`,
+    `<section><h3 style="font-size:22px" data-primeira>O jogo é neste celular?</h3><p style="font-size:17px;line-height:1.5;margin-top:6px">Quando o jogo abre, ele cobre esta tela. Escolha um jeito de o ${FILHO} continuar vendo.</p></section>${quadro('celular', DONO, 'border-radius:18px')}<div class="ops"><button type="button" class="op on" aria-pressed="true"><i>${ix('check', 15, 3.4)}</i><span>Deixar em outro aparelho<small>No tablet, no computador ou no celular de alguém, perto dele.</small></span></button><button type="button" class="op" aria-pressed="false"><i></i><span>Mostrar antes de abrir o jogo<small>Ele vê o que vem depois. Você volta aqui quando faltar pouco.</small></span></button></div><div class="pista"><p><b>Pra abrir no outro aparelho,</b> entre na sua conta da Família nele. O que você montou já vai estar lá.</p></div>${prim('Continuar', { d: 'arrow-right', st: 'width:100%' })}`,
     { semPra: 1 },
   )
+tela(
+  'AgoraFichaC',
+  'A ficha do filho',
+  390,
+  ficha,
+  'Esta ficha já existe na Família: nome, menino ou menina e idade. Só aparece pra quem ainda não preencheu. Quem já preencheu vai direto pra próxima tela.',
+)
+tela(
+  'AgoraQuemC',
+  'Quem aparece',
+  390,
+  quem(['m1', 'm2', 'm3'], 1, `o ${FILHO}`),
+  'Como a ficha diz que o Theo é menino e tem 8 anos, a tela já traz três meninos. A família só escolhe o mais parecido.\nAparece na primeira vez. Dá pra trocar quando quiser.',
+)
+tela(
+  'AgoraQuemMocaC',
+  'Quem aparece, com uma adolescente',
+  390,
+  quem(['u1', 'u2', 'u3'], 2, 'a Nina', NINA),
+  'A Nina tem 14 anos. Dos 12 em diante, os desenhos mostram adolescente, com cores mais calmas.',
+)
 tela(
   'AgoraMontaC',
   'Montar, no celular',
   390,
   monta,
-  'O que já vem marcado é o último que a família usou. Quem tem pressa só toca no botão do fim.\nAs figuras são nossas. Em “Outra”, a pessoa escolhe mais figuras ou usa uma foto de casa.',
+  'O que já vem marcado é o último que a família usou. Quem tem pressa só toca no botão do fim.',
+)
+tela(
+  'AgoraOutraC',
+  'Quando toca em “Outra”',
+  390,
+  outra(0, 2),
+  'As 60 figuras ficam separadas em nove momentos. Assim a pessoa acha rápido, sem rolar tudo.',
+)
+tela(
+  'AgoraFotoC',
+  'Usar uma foto de casa',
+  390,
+  foto,
+  'Pra quando a figura não basta: o sofá da avó, o prato dele, a escola de verdade.',
 )
 tela(
   'AgoraVeC',
   'O que o filho vê',
   390,
-  () =>
-    crianca(390, 760, ['blocos', 'Blocos'], ['banho', 'Banho'], 62, {
-      faz: ['barquinho', 'Levar o barquinho'],
-    }),
-  'Essa é a tela da criança. Não tem menu, som nem número correndo. A cor vai baixando até acabar.\nPra sair, o adulto segura o botão. Assim um toque sem querer não fecha.',
+  (w) => ve(w, alturaVe(w), 'blocos', 'banho', 64, { leva: BARCO }),
+  'Essa é a tela da criança. Não tem menu, som nem número correndo. A cor embaixo vai diminuindo até acabar.\nPra sair, o adulto segura o botão. Assim um toque sem querer não fecha.',
 )
 tela(
   'AgoraPoucoC',
   'Quando falta pouco',
   390,
-  () =>
-    crianca(390, 760, ['blocos', 'Blocos'], ['banho', 'Banho'], 16, {
-      t: 'Terminar a torre',
-      faz: ['barquinho', 'Levar o barquinho'],
-    }),
+  (w) => ve(w, alturaVe(w), 'blocos', 'banho', 15, { t: 'Terminar a torre', leva: BARCO }),
   'Perto do fim, o alto da tela mostra o ponto de parada que a família escolheu. É a hora de o adulto chegar perto.',
 )
 tela(
   'AgoraTrocaC',
   'Depois do “Terminei”',
   390,
-  () =>
-    crianca(390, 760, ['banho', 'Banho'], ['prato', 'Comer'], null, {
-      faz: ['barquinho', 'Levar o barquinho'],
-    }),
+  (w) => ve(w, alturaVe(w), 'banho', 'pijama', null, { leva: BARCO }),
   'O que era depois vira agora. A criança vê que a mudança chegou, do jeito que foi combinado.',
+)
+tela(
+  'AgoraVeMocaC',
+  'O que a Nina vê',
+  390,
+  (w) => ve(w, alturaVe(w), 'celular', 'licao', 40, { quem: 'u3' }),
+  'É a mesma tela, com adolescente nos desenhos. Nada aqui parece de criança pequena.',
+)
+tela(
+  'AgoraVeT',
+  'O que o filho vê, no tablet deitado',
+  1024,
+  (w) => ve(w, w === 1024 ? 700 : alturaVe(w), 'blocos', 'banho', 64, { leva: BARCO }),
+  'No tablet, dá pra entender de longe, com ele apoiado na estante.',
 )
 tela(
   'AgoraRepeteC',
@@ -148,13 +183,4 @@ tela(
   'O jogo cobre a tela, e não dá pra mostrar as duas coisas juntas. Por isso ela pergunta antes e oferece duas saídas que funcionam.',
 )
 tela('Agora', 'Montar, no computador', 1440, monta)
-tela(
-  'AgoraVeT',
-  'O que o filho vê, no tablet deitado',
-  1024,
-  () =>
-    crianca(1024, 700, ['blocos', 'Blocos'], ['banho', 'Banho'], 62, {
-      faz: ['barquinho', 'Levar o barquinho'],
-    }),
-  'No tablet, a figura aparece de longe. A família pode deixar apoiado perto dele.',
-)
+tela('AgoraOutra', 'Quando toca em “Outra”, no computador', 1440, outra(2, 5))

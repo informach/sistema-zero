@@ -43,9 +43,10 @@ const PAG = [
     '4. Agora e depois',
     'Abre quando a pessoa conclui a aula 3.\nA família monta, e o filho vê: o que tá acontecendo, quanto falta e o que vem depois.',
     [
-      ['Montar', 'AgoraMontaC AgoraRepeteC AgoraMesmoC'],
-      ['O que o filho vê', 'AgoraVeC AgoraPoucoC AgoraTrocaC AgoraVeT'],
-      ['No computador', 'Agora'],
+      ['Quem aparece nos desenhos', 'AgoraFichaC AgoraQuemC AgoraQuemMocaC'],
+      ['Montar', 'AgoraMontaC AgoraOutraC AgoraFotoC AgoraRepeteC AgoraMesmoC'],
+      ['O que o filho vê', 'AgoraVeC AgoraPoucoC AgoraTrocaC AgoraVeMocaC AgoraVeT'],
+      ['No computador', 'Agora AgoraOutra'],
     ],
   ],
   [
@@ -61,11 +62,10 @@ const PAG = [
   [
     'desenhos',
     '6. Os desenhos do Agora e depois',
-    'Doze desenhos, pra escolher o estilo antes dos outros.\nEm todos, uma criança aparece fazendo a ação. É uma ideia por desenho, com fundo limpo, pra ela olhar e saber o que é mesmo sem ler.\nA família escolhe quem aparece, e todos os desenhos mudam juntos.',
+    'São 60 figuras, separadas em nove momentos do dia.\nEm todas, alguém aparece fazendo a ação. É uma ideia por figura, com fundo limpo, pra criança olhar e saber o que é mesmo sem ler.\nA ficha do filho diz se é menino ou menina e a idade, e as figuras já aparecem assim. Cada um tem três opções de pele e cabelo.',
     [
-      ['Os doze desenhos', 'RotMenino RotMenina'],
-      ['Com adolescente', 'RotTeen'],
-      ['Na ferramenta', 'RotQuemC RotMontaC RotVeC RotPoucoC RotVeT'],
+      ['Criança', 'RotMenino RotMenina'],
+      ['Adolescente', 'RotRapaz RotMoca'],
       ['O teste: sem o nome, no tamanho do celular', 'RotSemNomeC'],
     ],
   ],
@@ -195,7 +195,7 @@ writeFileSync(
     v: 3,
     createdOnFiles: { v: 1, at: new Date().toISOString() },
     title: 'Frustrações e crises: atividades e ferramentas',
-    launch: { view: 'canvas', page: 'desenhos' },
+    launch: { view: 'canvas', page: 'agora' },
     pages,
     boards,
     order,
