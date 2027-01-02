@@ -3224,6 +3224,9 @@ jobs:
         with:
           fetch-depth: 0 # ancestralidade e diff desde a última onda bem-sucedida
 
+      - name: Recusar revisão de staging superada durante os testes
+        run: node scripts/ci/staging-head.mjs "$GITHUB_SHA"
+
       - name: Resolver baseline verificado antes de acessar provedores
         id: staging-baseline
         env:
@@ -3257,6 +3260,9 @@ jobs:
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
           RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
         run: node scripts/ci/kids-journey-rollout.mjs preflight "$GITHUB_SHA"
+
+      - name: Revalidar staging depois das verificações externas
+        run: node scripts/ci/staging-head.mjs "$GITHUB_SHA"
 
       - name: Aplicar configuração de staging antes dos deployments
         env:
@@ -3461,6 +3467,7 @@ jobs:
           declare -A DEP=()
           disparar() {
             local s="$1"
+            node scripts/ci/staging-head.mjs "$GITHUB_SHA" || return 1
             BODY=$(jq -nc --arg sid "${SVC_ID[$s]}" --arg eid "$STAGING_ENV_ID" --arg sha "$GITHUB_SHA" \
               '{query:"mutation($s:String!,$e:String!,$c:String){serviceInstanceDeployV2(serviceId:$s,environmentId:$e,commitSha:$c)}",variables:{s:$sid,e:$eid,c:$sha}}')
             RESP=$(gql "$BODY")

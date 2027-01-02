@@ -13,6 +13,7 @@ import {
 import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { requireStagingHead } from './staging-head.mjs'
 import {
   initialProductionApplicationIds,
   productionApplicationIds,
@@ -972,6 +973,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         { mode, sha },
         createRailwayPorts(sha, process.env, ssh.identity, {
           waitForStagingSwap: mode === 'preflight',
+          beforeDeploy: () => requireStagingHead(sha),
         }),
       )
       console.log(JSON.stringify({ kind: 'kids-journey-release-barrier', ...result }))

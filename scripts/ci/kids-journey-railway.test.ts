@@ -18,6 +18,7 @@ const adoption = { id: newId, commitSha: sha, imageDigest, previousIds: [oldId] 
 
 function transport(
   options: {
+    beforeDeploy?: (service: string) => void
     waitForStagingSwap?: boolean
     relayOnly?: boolean
     unversioned?: boolean
@@ -57,6 +58,7 @@ function transport(
     },
     '/isolated/identity',
     {
+      beforeDeploy: options.beforeDeploy,
       waitForStagingSwap: options.waitForStagingSwap,
       ...(options.target ? { target: options.target } : {}),
       ...(options.adoption ? { adoptDeployments: { members: options.adoption } } : {}),
@@ -169,6 +171,23 @@ function transport(
 }
 
 describe('actual Railway boundary without remote I/O', () => {
+  test('staging avançou enquanto o Members terminava: não publicar o Auth antigo', async () => {
+    const checks: string[] = []
+    const f = transport({
+      retire: true,
+      beforeDeploy(service) {
+        checks.push(service)
+        if (service === 'auth') throw new Error('staging avançou')
+      },
+    })
+    await f.ports.preflight()
+    const id = await f.ports.deploy('members')
+    await f.ports.waitRetired('members', id)
+    await expect(f.ports.deploy('auth')).rejects.toThrow()
+    expect(checks).toEqual(['members', 'auth'])
+    expect(f.queries.filter((query) => query.startsWith('mutation'))).toHaveLength(1)
+  })
+
   const overlapping = (status = 'SUCCESS') =>
     Response.json({
       data: {
