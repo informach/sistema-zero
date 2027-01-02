@@ -1,8 +1,9 @@
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { Elysia } from 'elysia'
-import type {
-  ApplyDeliveryStatusService,
-  StatusAction,
+import {
+  type ApplyDeliveryStatusService,
+  type StatusAction,
+  WebhookMessagePendingError,
 } from '../../../application/apply-delivery-status/apply-delivery-status.service'
 import type { SetInstanceConnectionService } from '../../../application/instances/instance-admin.service'
 import type { Clock } from '../../../domain/ports/clock.port'
@@ -11,6 +12,12 @@ import {
   SENDGRID_TIMESTAMP_HEADER,
   verifySendGridSignature,
 } from '../../../infrastructure/gateways/sendgrid/sendgrid.webhook'
+import {
+  relaySignature,
+  relayTimestamp,
+  relayToStaging,
+  signRelay,
+} from '../../../infrastructure/gateways/sendgrid/staging-relay'
 import type { Logger } from '../../../infrastructure/logging/logger'
 import { safeEqual } from '../auth'
 import { getRawBody } from '../raw-body'
@@ -22,6 +29,8 @@ export interface WebhooksRoutesDeps {
   clock: Clock
   /** Chave pública (base64) do Signed Event Webhook do SendGrid. Ausente → não verifica (dev). */
   sendgridPublicKey: string | undefined
+  environment?: string
+  relaySecret?: string
   /** Segredo `?token=` exigido no webhook da Evolution. Ausente → não exige (dev). */
   webhookToken: string | undefined
   /** Janela (s) de tolerância do timestamp assinado do SendGrid (anti-replay). */
@@ -70,7 +79,24 @@ function evolutionAction(status: unknown): StatusAction {
 export function webhooksRoutes(deps: WebhooksRoutesDeps) {
   return new Elysia()
     .post('/messaging/webhooks/sendgrid', async ({ request, body, set }) => {
-      if (deps.sendgridPublicKey) {
+      const relay = request.headers.has(relaySignature) || request.headers.has(relayTimestamp)
+      if (relay) {
+        const timestamp = request.headers.get(relayTimestamp) ?? ''
+        const skew = Math.abs(deps.clock.now().getTime() / 1000 - Number(timestamp))
+        if (
+          deps.environment !== 'staging' ||
+          !deps.relaySecret ||
+          !/^\d+$/.test(timestamp) ||
+          skew > deps.timestampToleranceSeconds ||
+          !safeEqual(
+            request.headers.get(relaySignature) ?? '',
+            signRelay(deps.relaySecret, timestamp, getRawBody(request)),
+          ) ||
+          !Array.isArray(body) ||
+          !body.every((ev) => asRecord(ev).sz_environment === 'staging')
+        )
+          throw new UnauthorizedError('Repasse do SendGrid inválido')
+      } else if (deps.sendgridPublicKey) {
         const timestamp = request.headers.get(SENDGRID_TIMESTAMP_HEADER) ?? ''
         const ok = verifySendGridSignature({
           publicKeyBase64: deps.sendgridPublicKey,
@@ -88,26 +114,62 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
       }
 
       const events = Array.isArray(body) ? body : []
+      const staging: Record<string, unknown>[] = []
+      let pending: WebhookMessagePendingError | undefined
+      let invalidEnvironment = false
       let processed = 0
       for (const raw of events) {
         const ev = asRecord(raw)
+        // Sem marca: preservar a busca local dos envios antigos, sem sondar o outro banco.
+        if (ev.sz_environment !== undefined && ev.sz_environment !== deps.environment) {
+          if (
+            deps.environment === 'production' &&
+            ev.sz_environment === 'staging' &&
+            deps.sendgridPublicKey
+          ) {
+            staging.push(ev)
+          } else {
+            invalidEnvironment = true
+          }
+          continue
+        }
         const eventType = str(ev.event) ?? 'unknown'
         // sg_message_id no webhook = <X-Message-Id>.<sufixo>; casamos pela base.
         const base = str(ev.sg_message_id)?.split('.')[0] ?? null
         const ts = typeof ev.timestamp === 'number' ? ev.timestamp : null
-        await deps.applyStatus.execute({
-          provider: 'sendgrid',
-          providerEventId: str(ev.sg_event_id) ?? `${base}:${eventType}:${ts ?? ''}`,
-          eventType,
-          providerMessageId: base,
-          action: sendgridAction(eventType, ev),
-          occurredAt: ts ? new Date(ts * 1000) : deps.clock.now(),
-          payload: ev,
-        })
-        processed += 1
+        try {
+          await deps.applyStatus.execute({
+            provider: 'sendgrid',
+            providerEventId: str(ev.sg_event_id) ?? `${base}:${eventType}:${ts ?? ''}`,
+            eventType,
+            providerMessageId: base,
+            action: sendgridAction(eventType, ev),
+            occurredAt: ts ? new Date(ts * 1000) : deps.clock.now(),
+            payload: ev,
+          })
+          processed += 1
+        } catch (error) {
+          // Um id ainda não persistido não deve bloquear o restante do lote.
+          if (!(error instanceof WebhookMessagePendingError)) throw error
+          pending = error
+        }
       }
-      set.status = 200
-      return { ok: true, processed }
+      if (
+        staging.length &&
+        (!deps.relaySecret || !(await relayToStaging(staging, deps.relaySecret, deps.clock.now())))
+      ) {
+        deps.logger.warn('sendgrid.staging_relay_pending', { count: staging.length })
+        set.status = 503
+        return { ok: false, processed }
+      }
+      if (pending) throw pending
+      if (invalidEnvironment) {
+        set.status = 400
+        return { ok: false, processed }
+      }
+      return relay
+        ? { ok: true, relayed: processed }
+        : { ok: true, processed: processed + staging.length }
     })
     .post('/messaging/webhooks/evolution', async ({ body, query, headers, set }) => {
       // Header preferido (não aparece em logs de acesso/proxies); query mantido

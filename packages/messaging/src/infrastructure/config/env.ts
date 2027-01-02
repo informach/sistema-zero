@@ -61,6 +61,7 @@ const EnvSchema = z
     AUTH_CONSUMER_ID: z.string().min(1).max(100).default('auth'),
 
     // ── Provedores (opcionais no boot; o worker falha o envio se faltar) ────────
+    SENDGRID_STAGING_RELAY_SECRET: optionalSecret('SENDGRID_STAGING_RELAY_SECRET', 32),
     SENDGRID_API_KEY: z.string().optional(),
     SENDGRID_WEBHOOK_PUBLIC_KEY: z.string().optional(),
     // Isola um número de homologação sem consumir os demais itens da fila.

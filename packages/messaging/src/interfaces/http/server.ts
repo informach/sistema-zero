@@ -209,6 +209,8 @@ export function createServer(deps: HttpDeps) {
         setConnection: deps.setConnection,
         logger: deps.logger,
         clock: deps.clock,
+        environment: deps.env.RAILWAY_ENVIRONMENT_NAME,
+        relaySecret: deps.env.SENDGRID_STAGING_RELAY_SECRET,
         sendgridPublicKey: deps.env.SENDGRID_WEBHOOK_PUBLIC_KEY,
         webhookToken: deps.env.MESSAGING_WEBHOOK_TOKEN,
         timestampToleranceSeconds: deps.env.WEBHOOK_TIMESTAMP_TOLERANCE_SECONDS,

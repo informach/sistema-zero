@@ -570,3 +570,20 @@ O modelo `plano-telas-aliadas` entra na carga de modelos do serviço. Members fo
 ## Atividades prontas da Família
 
 O modelo plano-pergunta-semana de scripts/seed-templates.ts recebe o tratamento do filho e os links do plano e de cancelamento. Registre o modelo no ambiente de teste antes do ensaio. O agendamento e a limitação ao destinatário de teste fora de produção pertencem ao Members.
+
+## SendGrid compartilhado (02/01/2027)
+
+O envio define `custom_args.sz_environment` pelo `RAILWAY_ENVIRONMENT_NAME`.
+O webhook público do SendGrid continua em produção. Depois de validar a assinatura e a
+data do provedor, Messaging processa os eventos locais e encaminha os de staging ao
+Gateway HTTPS de staging. Só o serviço messaging de staging aceita o repasse assinado.
+O segredo `SENDGRID_STAGING_RELAY_SECRET` deve ser exclusivo desse fluxo, gerado com
+32 bytes aleatórios e igual nos dois serviços. Configure antes da promoção. Não reutilize
+a chave de envio ou o token interno. Implante o receptor em staging antes de produção.
+Mantenha a rota e os headers `x-sz-sendgrid-relay` e `x-sz-sendgrid-time` no Gateway.
+
+Sem confirmação do lote, produção devolve 503 e registra `sendgrid.staging_relay_pending`.
+O SendGrid pode reenviar o lote completo. Os eventos já aplicados são deduplicados.
+Eventos antigos sem a marca continuam locais. Nunca envie um evento sem marca a staging
+por falta de correspondência em produção. Em rollback, mantenha o receptor de staging
+até cessarem as reentregas marcadas. Testes em `tests/integration/webhooks.test.ts`.

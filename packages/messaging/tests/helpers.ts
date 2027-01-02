@@ -39,6 +39,8 @@ export interface BuildAppOptions {
   requireAdmin?: boolean
   internalToken?: string
   sendgridPublicKey?: string
+  environment?: string
+  relaySecret?: string
   webhookToken?: string
   metricsToken?: string
   maxRequestBodyBytes?: number
@@ -65,6 +67,8 @@ export function buildApp(opts: BuildAppOptions = {}) {
     REQUIRE_ADMIN: opts.requireAdmin ?? false,
     MESSAGING_INTERNAL_TOKEN: opts.internalToken,
     SENDGRID_WEBHOOK_PUBLIC_KEY: opts.sendgridPublicKey,
+    RAILWAY_ENVIRONMENT_NAME: opts.environment,
+    SENDGRID_STAGING_RELAY_SECRET: opts.relaySecret,
     MESSAGING_WEBHOOK_TOKEN: opts.webhookToken,
     METRICS_TOKEN: opts.metricsToken,
     WEBHOOK_TIMESTAMP_TOLERANCE_SECONDS: 600,
