@@ -157,7 +157,8 @@ function Escolhas({
       : precisaAceite || zappy?.state === 'denied' || zappy?.state === 'withdrawn'
         ? 'Veja a decisão em Conversa com o Zappy.'
         : null
-  const [podeLer] = useState(() => voz?.state === 'pending' && !voz.versionChanged)
+  const [consultando, setConsultando] = useState(false)
+  const podeLer = voz?.state === 'pending' && !voz.versionChanged && !vozSalva
   useLearningRequestInstance(`permissoes:${crianca.id}`, () => {
     vida.current?.abort()
     fechar(false)
@@ -165,6 +166,13 @@ function Escolhas({
   useEffect(() => {
     const ctrl = new AbortController()
     vida.current = ctrl
+    return () => ctrl.abort()
+  }, [])
+  useEffect(() => {
+    const ctrl = new AbortController()
+    setTexto(null)
+    setErroVoz('')
+    setDitar(false)
     if (podeLer) {
       void sessionFetch(
         `/api/familia/children/${crianca.id}/consents?purpose=voice_messages&contextKind=platform`,
@@ -289,7 +297,7 @@ function Escolhas({
           <button
             type="button"
             className="sz-btn min-h-11"
-            disabled={salvando || (!mudarIA && !mudarVoz && !liberarDitado)}
+            disabled={salvando || consultando || (!mudarIA && !mudarVoz && !liberarDitado)}
             onClick={() => void salvar()}
           >
             {salvando ? 'Salvando…' : 'Salvar escolhas'}
@@ -314,12 +322,31 @@ function Escolhas({
                       : 'Conferindo o texto da autorização…')
                   : voz
                     ? 'Confira a decisão antes de alterar o ditado.'
-                    : 'Não foi possível consultar a permissão do ditado.',
+                    : visao.state === 'ok'
+                      ? 'O ditado para recados ainda não está disponível. Falta publicar o texto de autorização.'
+                      : 'Não foi possível consultar a permissão do ditado.',
             vozSalva || voz?.state === 'allowed' || ditar,
             setDitar,
             !texto || !podeLer || vozSalva,
           )}
-          {voz && (!podeLer || erroVoz) ? (
+          {!voz && !vozSalva ? (
+            <button
+              type="button"
+              className="sz-btn-outline mb-4 min-h-11 text-sm"
+              disabled={salvando || consultando}
+              onClick={async () => {
+                setConsultando(true)
+                try {
+                  await reler()
+                } finally {
+                  setConsultando(false)
+                }
+              }}
+            >
+              {consultando ? 'Consultando…' : 'Consultar ditado novamente'}
+            </button>
+          ) : null}
+          {voz && !vozSalva && (!podeLer || erroVoz) ? (
             <button
               type="button"
               className="sz-btn-outline mb-4 min-h-11 text-sm"

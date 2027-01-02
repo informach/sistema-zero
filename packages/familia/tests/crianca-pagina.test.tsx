@@ -785,6 +785,56 @@ describe('permissões em uma página', () => {
       expect(chamadas.some((c) => c.url.endsWith('/overview'))).toBe(false)
     }
   })
+  test('ditado sem texto, falha de leitura e publicação durante a consulta', async () => {
+    const pagina = paginaDoTheo({ aba: 'limites' })
+    const dados = pagina.autorizacoes
+    if (dados?.visao.state !== 'ok') throw Error('sem visão')
+    const visao = dados.visao
+    const voz = visao.value.items.find((item) => item.purpose === 'voice_messages')
+    if (!voz) throw Error('sem voz')
+    const inicial = {
+      ...pagina,
+      autorizacoes: { ...dados, visao: { ...visao, value: { ...visao.value, items: [] } } },
+    }
+    let publicada = false
+    const chamadas = install(({ url }) => {
+      if (!url.endsWith('/overview')) return Response.json(revisar('voice_messages'))
+      if (!publicada) return Response.json({}, { status: 503 })
+      return Response.json({
+        ...visao.value,
+        items: [
+          {
+            ...voz,
+            state: 'pending',
+            effective: { state: 'pending', reason: 'missing_consent' },
+            ownDecision: null,
+            lastDecision: null,
+          },
+        ],
+      })
+    })
+    render(<CriancaPaginaView pagina={inicial} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Voz e Zappy' }))
+    const modal = within(screen.getByRole('dialog'))
+    const ditado = () => modal.getByRole<HTMLInputElement>('checkbox', { name: /Falar em vez/ })
+    const consultar = () =>
+      fireEvent.click(modal.getByRole('button', { name: 'Consultar ditado novamente' }))
+    modal.getByText(/Falta publicar o texto/)
+    expect(ditado().disabled).toBe(true)
+    fireEvent.click(modal.getByRole('checkbox', { name: /Gravar a voz/ }))
+    consultar()
+    await modal.findByText(/Não foi possível consultar a permissão/)
+    expect(ditado().disabled).toBe(true)
+    publicada = true
+    consultar()
+    await modal.findByText('Texto do aceite atual.')
+    expect(ditado().disabled).toBe(false)
+    expect(ditado().checked).toBe(false)
+    expect(modal.getByRole<HTMLInputElement>('checkbox', { name: /Gravar a voz/ }).checked).toBe(
+      true,
+    )
+    expect(chamadas.every((c) => c.method === 'GET')).toBe(true)
+  })
   test('ditado salvo e controle indisponível: tentar de novo não duplica o aceite', async () => {
     const pagina = paginaDoTheo({ aba: 'limites' })
     const visao = pagina.autorizacoes?.visao
