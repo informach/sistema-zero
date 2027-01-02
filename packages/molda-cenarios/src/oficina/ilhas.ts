@@ -4,6 +4,7 @@ import {
   type Territorio,
 } from '@sistemazero/molda-cenarios-core/atlas'
 import type { ComandoDeCenario } from '@sistemazero/molda-cenarios-core/v2'
+import { bytes as lerBytes } from '@sistemazero/molda-cenarios-motor/malha-compacta'
 import type { Caminho, Item } from '@sistemazero/molda-cenarios-motor/prancha'
 import type { CenarioAberto, CenariosHost } from './portas'
 export type Ensaio = {
@@ -61,7 +62,7 @@ import {
   type Publicar,
 } from '@sistemazero/molda-cenarios-core/composicao'
 export async function conferir({ digest, conteudo }: { digest: string; conteudo: string }) {
-  const bytes = Uint8Array.from(atob(conteudo), (c) => c.charCodeAt(0))
+  const bytes = lerBytes(conteudo)
   const raw = await new Response(
     new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')),
   ).arrayBuffer()

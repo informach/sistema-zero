@@ -5,6 +5,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./malha-compacta": "./src/malha-compacta.ts",
     "./prancha": "./src/prancha.ts",
     ".": "./src/index.ts",
     "./compilar": "./src/compilar/index.ts",

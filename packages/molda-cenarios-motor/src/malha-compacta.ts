@@ -6,7 +6,8 @@ interface MalhaCompacta {
   v: string[]
   n: string[]
 }
-function bytes(texto: string) {
+export function bytes(texto: string) {
+  // Um único vetor de destino, sem expandir a referência em um array de números.
   const s = atob(texto),
     b = new Uint8Array(s.length)
   for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i)

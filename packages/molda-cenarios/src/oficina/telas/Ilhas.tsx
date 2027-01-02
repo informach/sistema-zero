@@ -1,6 +1,6 @@
 import { Button } from '@sistemazero/molda/ui'
 import { montarVista, RecursosDaPrancha } from '@sistemazero/molda-cenarios-motor/prancha'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { abrirBase, livre, type Mudancas } from '../ilhas'
 import { Dialogo } from '../pecas'
 import type { CenariosHost } from '../portas'
@@ -65,7 +65,7 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
   const [ocupado, aguardar] = useState(false)
   const [erro, avisar] = useState('')
   const recursos = useMemo(() => new RecursosDaPrancha(), [])
-  useEffect(() => () => recursos.liberar(), [recursos])
+  useLayoutEffect(() => () => recursos.liberar(), [recursos])
   const canvas = useRef<HTMLCanvasElement>(null)
   const atualizarVista = useRef<Awaited<ReturnType<typeof montarVista>> | null>(null)
   const a = d.areas[indice]!,
@@ -84,7 +84,30 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
     [a, perfil, fase],
   )
   const recanto = a.id === 'f17'
-  const opcoes = useMemo(() => d.pecas.filter((p) => p.area === a.id && livre(p)), [a, d])
+  const proximas = useMemo(() => {
+    const indice = new Map<string, typeof d.pecas>()
+    return (area: typeof a) => {
+      let lista = indice.get(area.id)
+      if (!lista) {
+        lista = d.pecas.filter(
+          (p) => Math.max(Math.abs(p.matriz[12]! - area.x), Math.abs(p.matriz[14]! - area.z)) < 25,
+        )
+        indice.set(area.id, lista)
+      }
+      return lista
+    }
+  }, [d])
+  const livres = useMemo(() => {
+    const porArea = new Map<string, typeof d.pecas>()
+    for (const p of d.pecas) {
+      if (!livre(p)) continue
+      const lista = porArea.get(p.area) ?? []
+      lista.push(p)
+      porArea.set(p.area, lista)
+    }
+    return porArea
+  }, [d])
+  const opcoes = livres.get(a.id) ?? []
   const atual = opcoes.find((p) => p.id === id) ?? opcoes[0]
   const delta = (atual && mudancas[atual.id]) || { x: 0, z: 0 }
   const selecao = atual?.id
@@ -99,10 +122,17 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
     return pontos
   }, [missoes, recanto, perfil, d, a])
   const [pronto, mostrar] = useState(false)
-  useEffect(() => {
+  const pintura = useRef({ movimentos: antes ? {} : mudancas, selecao, alvos })
+  // As limpezas de layout removem a vista anterior antes de aplicar o novo estado.
+  // Uma troca já preparada não precisa desmontar e remontar os controles.
+  useLayoutEffect(() => {
+    const movimentos = antes ? {} : mudancas
+    pintura.current = { movimentos, selecao, alvos }
+    atualizarVista.current?.(movimentos, selecao, alvos)
+  }, [antes, mudancas, selecao, alvos])
+  useLayoutEffect(() => {
     const ctrl = new AbortController()
     avisar('')
-    mostrar(false)
     const perto = (x: number, z: number) => Math.max(Math.abs(x - a.x), Math.abs(z - a.z)) < 25
     void montarVista(
       canvas.current!,
@@ -114,10 +144,7 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
         caminhos: d.caminhos.filter((c) => c.ilha === a.ilha),
         alturas: d.terreno[indice]!,
         arte: d.arte,
-        pecas: d.pecas.filter(
-          (p) =>
-            (!p.fase || p.fase.split(',').includes(fase)) && perto(p.matriz[12]!, p.matriz[14]!),
-        ),
+        pecas: proximas(a).filter((p) => !p.fase || p.fase.split(',').includes(fase)),
         volumes: verVolumes
           ? d.volumes.filter((v) => (!v[8] || fase === 'festa') && perto(v[0]!, v[1]!))
           : [],
@@ -125,26 +152,28 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
       },
       ctrl.signal,
       recursos,
-      indice + '-' + fase,
-    ).then(
-      (fn) => {
+      `${indice}-${fase}`,
+      () => mostrar(false),
+    )
+      .then((fn) => {
         if (!ctrl.signal.aborted) {
           atualizarVista.current = fn
+          const estado = pintura.current
+          fn(estado.movimentos, estado.selecao, estado.alvos)
           mostrar(true)
         }
-      },
-      () => {
-        if (!ctrl.signal.aborted) avisar('Não foi possível abrir a vista 3D. Confira o WebGL.')
-      },
-    )
+      })
+      .catch(() => {
+        if (!ctrl.signal.aborted) {
+          mostrar(false)
+          avisar('Não foi possível abrir a vista 3D. Confira o WebGL.')
+        }
+      })
     return () => {
       atualizarVista.current = null
       ctrl.abort()
     }
-  }, [a, d, indice, fase, verVolumes, passear, recursos])
-  useEffect(() => {
-    if (pronto) atualizarVista.current?.(antes ? {} : mudancas, selecao, alvos)
-  }, [pronto, antes, mudancas, selecao, alvos])
+  }, [a, d, indice, fase, verVolumes, passear, recursos, proximas])
   async function guardar() {
     aguardar(true)
     dizer('Guardando…')
@@ -156,6 +185,33 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
       aguardar(false)
     }
   }
+  const areas = useMemo(
+    () =>
+      d.areas.map((v, i) => (
+        <option key={v.id} value={i}>
+          {base.atlas?.ilha(v.ilha).nome ?? ['Faísca', 'Bosque'][v.ilha]} · {v.nome}
+        </option>
+      )),
+    [base, d],
+  )
+  const faixas = useMemo(
+    () =>
+      d.perfis.map((v, i) => (
+        <option key={v.faixa} value={i}>
+          {v.faixa}
+        </option>
+      )),
+    [d],
+  )
+  const decoracoes = useMemo(
+    () =>
+      opcoes.map((p) => (
+        <option value={p.id} key={p.id}>
+          {`${p.modelo.replace('cenario_', '')} · ${p.id}`}
+        </option>
+      )),
+    [opcoes],
+  )
   const diferencas = Object.values(mudancas).filter((m) => m.x || m.z).length
   return (
     <div className="grid gap-3 text-sm">
@@ -169,11 +225,7 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
             selecionar('')
           }}
         >
-          {d.areas.map((v, i) => (
-            <option key={v.id} value={i}>
-              {base.atlas?.ilha(v.ilha).nome ?? ['Faísca', 'Bosque'][v.ilha]} · {v.nome}
-            </option>
-          ))}
+          {areas}
         </select>
         <select
           className="sz-tool-select"
@@ -181,11 +233,7 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
           value={f}
           onChange={(e) => trocar(+e.target.value)}
         >
-          {d.perfis.map((v, i) => (
-            <option key={v.faixa} value={i}>
-              {v.faixa}
-            </option>
-          ))}
+          {faixas}
         </select>
         <select
           className="sz-tool-select"
@@ -268,11 +316,7 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
                 value={atual.id}
                 onChange={(e) => selecionar(e.target.value)}
               >
-                {opcoes.map((p) => (
-                  <option value={p.id} key={p.id}>
-                    {p.modelo.replace('cenario_', '')} · {p.id}
-                  </option>
-                ))}
+                {decoracoes}
               </select>
               {(['x', 'z'] as const).map((k) => (
                 <label key={k} className="flex items-center gap-2">
