@@ -13,7 +13,6 @@ import {
 import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { requireStagingHead } from './staging-head.mjs'
 import {
   initialProductionApplicationIds,
   productionApplicationIds,
@@ -22,6 +21,7 @@ import {
   uuidPattern,
 } from '../release/kids-journey-targets.mjs'
 import { railwayReadQuery } from './railway-read-query.mjs'
+import { requireStagingHead } from './staging-head.mjs'
 
 // Deployment orchestration only; product/test execution budgets are independent.
 export const STAGING_ROLLOUT_TIMEOUT_MS = 140 * 60 * 1000
