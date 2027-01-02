@@ -139,6 +139,112 @@ describe('POST /messaging/webhooks/sendgrid — assinatura + anti-replay', () =>
     })
   }
 
+  it('isola o lote misto, tenta novamente se staging falhar e recusa repasses adulterados', async () => {
+    const { publicKeyBase64, sign } = makeSigner()
+    const config = { sendgridPublicKey: publicKeyBase64, relaySecret: 'r'.repeat(32) }
+    const prod = buildApp({ ...config, environment: 'production' })
+    const stage = buildApp({ ...config, environment: 'staging' })
+    const p = seedSent(prod, 'email', 'p', { email: 'prod@example.com' })
+    const old = seedSent(prod, 'email', 'old', { email: 'legacy@example.com' })
+    const collision = seedSent(prod, 'email', 's', { email: 'other@example.com' })
+    const s = seedSent(stage, 'email', 's', { email: 'staging@example.com' })
+    const fresh = String(NOW.getTime() / 1000)
+    const payload = JSON.stringify([
+      {
+        sg_event_id: 'test',
+        sg_message_id: 's.suffix',
+        event: 'bounce',
+        sz_environment: 'staging',
+        email: 'staging@example.com',
+        reason: 'private',
+      },
+      {
+        sg_event_id: 'real',
+        sg_message_id: 'p.suffix',
+        event: 'delivered',
+        sz_environment: 'production',
+        email: 'prod@example.com',
+      },
+      { sg_event_id: 'legacy', sg_message_id: 'old.suffix', event: 'delivered' },
+    ])
+    const post = (signature = sign(payload, fresh)) =>
+      prod.app.handle(signedRequest(payload, fresh, signature))
+    const original = globalThis.fetch
+    const requests: Request[] = []
+    try {
+      globalThis.fetch = (async (url: string, init: RequestInit) => {
+        const request = new Request(url, init)
+        requests.push(request.clone())
+        if (requests.length === 1) return new Response(null, { status: 503 })
+        return stage.app.handle(request)
+      }) as unknown as typeof fetch
+      expect((await post('invalid')).status).toBe(401)
+      expect(requests).toHaveLength(0)
+      expect((await post()).status).toBe(503)
+      expect(prod.messages.store.get(p.id)?.status).toBe('DELIVERED')
+      expect(prod.messages.store.get(old.id)?.status).toBe('DELIVERED')
+      expect(prod.messages.store.get(collision.id)?.status).toBe('SENT')
+      expect(stage.messages.store.get(s.id)?.status).toBe('SENT')
+      expect((await post()).status).toBe(200)
+      expect((await post()).status).toBe(200)
+      expect(requests).toHaveLength(3)
+      expect(await stage.suppressions.isSuppressed('email', 'staging@example.com')).toBe(true)
+      expect(await prod.suppressions.isSuppressed('email', 'other@example.com')).toBe(false)
+      const request = requests[1]!
+      const raw = await request.clone().text()
+      expect(JSON.parse(raw)).toEqual([
+        {
+          sg_event_id: 'test',
+          sg_message_id: 's.suffix',
+          event: 'bounce',
+          sz_environment: 'staging',
+        },
+      ])
+      expect((await prod.app.handle(request.clone())).status).toBe(401)
+      const tampered = new Request(request.clone(), { body: raw.replace('bounce', 'delivered') })
+      expect((await stage.app.handle(tampered)).status).toBe(401)
+      const later = buildApp({ ...config, environment: 'staging', now: new Date(+NOW + 601000) })
+      expect((await later.app.handle(request)).status).toBe(401)
+    } finally {
+      globalThis.fetch = original
+    }
+  })
+
+  it('um envio ainda não localizado não bloqueia o restante e mantém a reentrega', async () => {
+    const ctx = buildApp({ environment: 'production' })
+    const msg = seedSent(ctx, 'email', 'later', { email: 'other@example.com' })
+    const events = ['pending', 'later'].map((id) => ({
+      event: 'delivered',
+      sg_event_id: id,
+      sg_message_id: id,
+      sz_environment: 'production',
+    }))
+    expect((await ctx.app.handle(postJson('/messaging/webhooks/sendgrid', events))).status).toBe(
+      503,
+    )
+    expect(ctx.messages.store.get(msg.id)?.status).toBe('DELIVERED')
+    expect(await ctx.webhookInbox.alreadyReceived('sendgrid', 'pending')).toBe(false)
+  })
+
+  it('sem segredo não confirma staging nem aplica o evento na produção', async () => {
+    const { publicKeyBase64, sign } = makeSigner()
+    const ctx = buildApp({ sendgridPublicKey: publicKeyBase64, environment: 'production' })
+    const msg = seedSent(ctx, 'email', 'sg', { email: 'prod@example.com' })
+    for (const [environment, status] of [
+      ['staging', 503],
+      ['other', 400],
+    ] as const) {
+      const payload = JSON.stringify([
+        { event: 'delivered', sg_message_id: 'sg', sz_environment: environment },
+      ])
+      const ts = String(NOW.getTime() / 1000)
+      expect((await ctx.app.handle(signedRequest(payload, ts, sign(payload, ts)))).status).toBe(
+        status,
+      )
+      expect(ctx.messages.store.get(msg.id)?.status).toBe('SENT')
+    }
+  })
+
   it('timestamp DENTRO da janela → 200; FORA (replay de payload antigo) → 401', async () => {
     const { publicKeyBase64, sign } = makeSigner()
     const ctx = buildApp({ sendgridPublicKey: publicKeyBase64 })

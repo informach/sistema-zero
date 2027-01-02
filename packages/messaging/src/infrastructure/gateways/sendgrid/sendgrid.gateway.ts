@@ -14,6 +14,7 @@ export interface InlineImage {
 }
 
 export interface SendGridConfig {
+  environment?: string
   apiKey?: string
   baseUrl?: string
   timeoutMs?: number
@@ -42,7 +43,12 @@ export class SendGridEmailGateway implements EmailGateway {
   private readonly timeoutMs: number
   private readonly inlineImages: InlineImage[]
 
+  private readonly environment?: 'production' | 'staging'
+
   constructor(cfg: SendGridConfig) {
+    if (cfg.environment === 'production' || cfg.environment === 'staging') {
+      this.environment = cfg.environment
+    }
     this.apiKey = cfg.apiKey ?? ''
     this.baseUrl = cfg.baseUrl ?? 'https://api.sendgrid.com'
     this.timeoutMs = cfg.timeoutMs ?? 15_000
@@ -77,6 +83,7 @@ export class SendGridEmailGateway implements EmailGateway {
     const attachments = [...inlineAttachments, ...fileAttachments]
 
     const body = {
+      ...(this.environment ? { custom_args: { sz_environment: this.environment } } : {}),
       personalizations: [
         { to: [input.toName ? { email: input.to, name: input.toName } : { email: input.to }] },
       ],

@@ -39,6 +39,18 @@ function send(gateway: SendGridEmailGateway, html: string) {
   })
 }
 
+it('marca o envio com o ambiente do serviço, sem expor dados do destinatário na marca', async () => {
+  const { bodies } = captureFetch()
+  for (const environment of ['production', 'staging', 'development']) {
+    await send(new SendGridEmailGateway({ apiKey: 'test', environment }), 'mensagem')
+  }
+  expect(bodies.map((body) => body.custom_args)).toEqual([
+    { sz_environment: 'production' },
+    { sz_environment: 'staging' },
+    undefined,
+  ])
+})
+
 describe('SendGridEmailGateway — imagens inline (cid:)', () => {
   it('anexa SÓ as imagens referenciadas por cid: no html, com disposition inline', async () => {
     const captured = captureFetch()

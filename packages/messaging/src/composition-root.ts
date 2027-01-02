@@ -133,7 +133,11 @@ export function createApplication(env: Env): Application {
   ].filter((i): i is InlineImage => i !== null)
 
   // Adapters de provedor + worker de envio (ritmo anti-ban + rotação de números)
-  const emailGateway = new SendGridEmailGateway({ apiKey: env.SENDGRID_API_KEY, inlineImages })
+  const emailGateway = new SendGridEmailGateway({
+    apiKey: env.SENDGRID_API_KEY,
+    inlineImages,
+    environment: env.RAILWAY_ENVIRONMENT_NAME,
+  })
   // Anexos por URL (e-mail): o worker busca os bytes no envio — teto de tamanho
   // + allowlist de hosts (anti-SSRF; vazia = dev liberado).
   const attachmentFetcher = new HttpAttachmentFetcher({
