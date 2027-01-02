@@ -74,10 +74,33 @@ await runFamiliaComponentBrowser(
     const options = story.locator('.fc-body .fa-options button:visible')
     const shotStyle =
       '#root{position:relative}.kids-menu.sticky{position:relative!important}.sz-lesson-nav-immersive{position:static!important}nav[aria-label="Principal"].fixed,#kids-lesson-outline{position:absolute!important}'
-    for (const width of [360, 768, 1440]) {
-      await page.setViewportSize({ width, height: width === 360 ? 640 : 960 })
+    let passed = false
+    await page.route('**/api/members/courses/*/lessons/*', async (route) => {
+      const model = await page.evaluate(() => window.model)
+      if (passed) {
+        const p = model.sectionProgress
+        p.completed = p.total
+        p.percent = 100
+        p.sections.at(-1).status = 'completed'
+        p.sections.at(-1).pending = []
+      }
+      await route.fulfill({ json: model })
+    })
+    await page.route('**/learning-attempts', async (route) => {
+      const valid = await page.evaluate(
+        (answers) => window.valid(answers),
+        route.request().postDataJSON().answers,
+      )
+      if (!valid) failures.push('Tentativa antes de completar a história')
+      passed = valid
+      await route.continue()
+    })
+    const complete = page.getByRole('button', { name: 'Concluir aula', exact: true }).last()
+    for (const width of [360, 768, 1440, 320, 390, 1024]) {
+      await page.setViewportSize({ width, height: width < 600 ? 640 : 960 })
 
       for (let kind = 0; kind < 4; kind++) {
+        passed = false
         const label = (n) => String(kind + 1) + '-' + n + '-' + width
         console.log(browser, width, kind)
         async function photo(n) {
@@ -122,19 +145,54 @@ await runFamiliaComponentBrowser(
           await page.evaluate(() => {
             window.scrollTo({ top: 0, behavior: 'instant' })
           })
-          await page.screenshot({
-            path: join(artifacts, label(n) + '.png'),
-            fullPage: true,
-            style: shotStyle,
-          })
+          const style = await page.addStyleTag({ content: shotStyle })
+          try {
+            await page.evaluate(async () => {
+              const lesson = document.querySelector('.kids-aula')
+              if (!lesson) return
+              lesson.getBoundingClientRect()
+              await Promise.all(lesson.getAnimations().map((a) => a.finished.catch(() => {})))
+            })
+            if (width >= 1024) {
+              const covered = await page.evaluate(() => {
+                const panel = document.querySelector(
+                  '#kids-lesson-outline:not([aria-hidden="true"])',
+                )
+                if (!panel || !panel.getClientRects().length) return false
+                const edge = panel.getBoundingClientRect().left
+                return [
+                  document.querySelector('.fc-story'),
+                  ...Array.from(document.querySelectorAll('button')).filter((b) =>
+                    b.innerText.includes('Texto maior'),
+                  ),
+                ].some((el) => el && el.getBoundingClientRect().right > edge + 1)
+              })
+              if (covered) failures.push([label(n), 'Aulas do curso cobre a página'])
+            }
+            if ([360, 768, 1440].includes(width))
+              await page.screenshot({ path: join(artifacts, label(n) + '.png'), fullPage: true })
+          } finally {
+            await style.evaluate((el) => el.remove())
+          }
           await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), saved)
         }
         try {
           await page.emulateMedia({ reducedMotion: kind === 1 ? 'no-preference' : 'reduce' })
           await page.goto(origin + '/?lesson=' + (kind + 12) + '&width=' + width)
           await story.waitFor()
+          assert.equal(await complete.isDisabled(), true)
           await photo('01')
           await main()
+          async function unlocked() {
+            await page
+              .locator('button:enabled')
+              .filter({ hasText: 'Concluir aula' })
+              .last()
+              .waitFor({ timeout: 12000 })
+            assert.equal(passed, true)
+            assert.equal(await complete.isEnabled(), true)
+            await photo('liberada')
+          }
           async function pick(good, show, wrong) {
             if (wrong) {
               await options.nth(good === 0 ? 1 : 0).click()
@@ -145,6 +203,10 @@ await runFamiliaComponentBrowser(
             await options.nth(good).click()
             await clickWait('Ver o que as outras mostram')
             if (show) await photo(show)
+            if (!(await story.locator('.fc-home').count())) {
+              assert.equal(passed, false)
+              assert.equal(await complete.isDisabled(), true)
+            }
             await main()
           }
           function clickWait(name) {
@@ -160,6 +222,7 @@ await runFamiliaComponentBrowser(
               await pick(routes[0][i], i === 2 ? '04' : null, i === 0 ? '03' : null)
             }
             await story.locator('.fc-home').waitFor()
+            await unlocked()
             await photo('05')
             for (let i = 0; i < 3; i++) await options.nth([1, 0, 3][i]).click()
             await click('Ontem')
@@ -211,6 +274,7 @@ await runFamiliaComponentBrowser(
           }
           if (kind) {
             await story.locator('.fc-home').waitFor()
+            await unlocked()
             await options.nth(kind === 1 ? 1 : 0).click()
             if (kind === 3) await options.nth(1).click()
             await options.nth(kind === 3 ? 6 : kind === 2 ? 5 : 4).click()

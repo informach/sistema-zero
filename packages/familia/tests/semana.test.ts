@@ -262,15 +262,25 @@ import { readyActivities } from '../../core/src/course-tools'
 import { isLearningManifest } from '../../core/src/learning'
 import { advice } from '../src/components/familia/lesson-activities/survey-copy'
 
-test('as doze atividades prontas são importáveis e recolhem só o que declaram', () => {
-  expect(readyActivities.length).toBe(12)
+test('as dezesseis atividades prontas são importáveis e recolhem só o que declaram', () => {
+  expect(readyActivities.length).toBe(16)
   for (const [i, r] of readyActivities.entries()) {
     const file = new URL(
-      '../../../docs/propostas/vilao-em-aliado-2026-12-30/atividades/' + r.id + '.json',
+      '../../../docs/propostas/' +
+        (i < 12
+          ? 'vilao-em-aliado-2026-12-30/atividades/'
+          : 'frustracoes-e-crises-2027-01-02/atividades/blocos/') +
+        r.id +
+        '.json',
       import.meta.url,
     )
     const manifest = JSON.parse(readFileSync(file, 'utf8'))
-    expect(manifest.blocks[0].content.instructions).toBe(lessons[i]?.instructions)
+    expect(manifest.blocks[0].content.instructions).toBe(r.instructions)
+    if (i < 12) expect(r.instructions).toBe(lessons[i]?.instructions)
+    else {
+      expect(r.collects).toEqual([])
+      expect(manifest.sections[0].objective).toBe(r.goal)
+    }
     expect(isLearningManifest(manifest)).toBe(true)
     manifest.blocks[0].content.collects = ['inexistente']
     expect(isLearningManifest(manifest)).toBe(false)
@@ -323,5 +333,5 @@ test('as dez aulas de teste incluem os doze blocos uma única vez e em ordem', (
     expect(isLearningManifest(doc)).toBe(true)
     for (const block of doc.blocks) ids.push(block.content.activity.readyId)
   }
-  expect(ids).toEqual(readyActivities.map((a) => a.id))
+  expect(ids).toEqual(readyActivities.slice(0, 12).map((a) => a.id))
 })

@@ -2853,4 +2853,6 @@ A rota o-que-eu-digo-agora lê os textos no servidor depois de conferir o acesso
 
 ## Atividades prontas da Família
 
+Frustrações e crises reúne quatro atividades em `lesson-activities/crises`. A chegada a Na sua casa libera a parte obrigatória. A anotação ou o combinado continua opcional. Confira a espera em 360 × 640 antes de medir controles, pois a medição rola a tela. A prova `tests/crises-browser.mjs` abre o player nas seis larguras. As 88 cenas incluem a escolha em que o adulto segura o potinho sem o Beto tentar.
+
 A rota da aula injeta FamilyActivities apenas na Família. Em lesson-activities, cada tela usa o identificador do registro de course-tools. A ficha é comum às ferramentas e o catálogo se limita aos assuntos da pessoa. A reflexão de abertura é opcional. O comparativo aparece só depois da resposta final. A prova dez-atividades-browser.mjs usa dados fictícios e captura 360, 768 e 1440 px em Chromium e WebKit. Confira também 320, 390 e 1024 px.

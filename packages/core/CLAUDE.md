@@ -3405,4 +3405,4 @@ Dizer é a primeira opção do catálogo. Use dizerTool e mantenha a ativação 
 
 ## Atividades prontas da Família
 
-O registro readyActivities em course-tools define as doze chaves, os dados recolhidos e as descrições. A ordem acompanha lesson-copy. Mantenha as chaves ao revisar textos. O importador de learning confere readyId e collects e platformCompleted interpreta as respostas. Confira os exemplos em docs/propostas/vilao-em-aliado-2026-12-30/atividades.
+O registro readyActivities em course-tools define as dezesseis chaves, os dados recolhidos e as descrições. Cada entrada traz as instruções e o objetivo. As quatro atividades de frustrações têm coleta vazia e só concluem ao chegar a Na sua casa. Mantenha as chaves ao revisar textos. O importador de learning confere readyId e collects e platformCompleted interpreta as respostas. Confira os exemplos em docs/propostas/vilao-em-aliado-2026-12-30/atividades.

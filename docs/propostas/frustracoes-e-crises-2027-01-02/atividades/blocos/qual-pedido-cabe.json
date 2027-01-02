@@ -1,0 +1,43 @@
+{
+  "version": 5,
+  "courseSlug": "teste-frustracoes-e-crises",
+  "lessonSlug": "aula-5",
+  "title": "Qual pedido cabe aqui?",
+  "blocks": [
+    {
+      "key": "qual-pedido-cabe",
+      "content": {
+        "kind": "interactive",
+        "title": "Qual pedido cabe aqui?",
+        "instructions": "O Léo, a Bia e o Tito, cada um com o seu jeito de se comunicar.",
+        "required": true,
+        "collects": [],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "qual-pedido-cabe"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte",
+      "title": "Qual pedido cabe aqui?",
+      "objective": "Escolher um pedido que a criança consiga fazer mesmo nervosa, e atender na hora.",
+      "intent": "application",
+      "blockKeys": [
+        "qual-pedido-cabe"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "qual-pedido-cabe"
+        ]
+      }
+    }
+  ]
+}

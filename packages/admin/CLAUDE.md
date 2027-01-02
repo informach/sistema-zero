@@ -3037,3 +3037,7 @@ O que eu digo agora? usa a chave dizer e requer nome, idade e assunto no verific
 ## Atividades prontas da Família
 
 Em Exploração interativa, selecione Atividade pronta da plataforma. Título e instrução são editáveis. Os campos de coleta vêm do registro. A aba Ferramentas avisa se falta uma das duas reflexões e apresenta apenas totais autorizados pelo servidor. Confira o seletor com tests/curso-ferramentas-browser.mjs.
+
+## Atividades de frustrações e crises
+
+O editor usa as instruções da atividade selecionada em readyActivities. Os quatro exemplos ficam em docs/propostas/frustracoes-e-crises-2027-01-02/atividades/blocos. Cada exemplo exige chegar a Na sua casa e dispensa a anotação pessoal.

@@ -36,14 +36,6 @@ const stories = [
   'treino-da-hora-dificil',
 ]
 
-// Registro de conferência isolado, enquanto o cadastro no admin aguarda aprovação.
-if (Number(new URLSearchParams(location.search).get('lesson')) >= 12) {
-  for (const [i, item] of activities.entries()) {
-    const id = stories[i]
-    if (id && !readyActivities.some((entry) => entry.id === id) && Array.isArray(readyActivities))
-      readyActivities.push({ id, title: item.nome, description: item.sub, collects: [] })
-  }
-}
 const titles = [
   'A tela é mesmo a vilã?',
   'O que meu filho precisa desenvolver?',
@@ -64,7 +56,7 @@ function Fixture() {
   const story = activities[n - 12]
   const storyId = stories[n - 12]
   const ready = storyId
-    ? { id: storyId, collects: [] }
+    ? readyActivities.find((entry) => entry.id === storyId)
     : n === 9
       ? readyActivities.find((a) => a.id === 'atelie-de-ideias')
       : n === 10
@@ -106,7 +98,7 @@ function Fixture() {
     const last = parts?.[slot]
     if (!last || !lesson.sectionProgress) throw Error('Parte da atividade ausente')
     // Mapa e habilidades são essenciais nos manifestos. Exercitamos também o jogo como obrigatório.
-    const required = n === 1 || n === 3 || n === 10
+    const required = Boolean(story) || n === 1 || n === 3 || n === 10
     const model: typeof lesson = {
       ...lesson,
       title: courseTitles[position - 1] ?? item.title,

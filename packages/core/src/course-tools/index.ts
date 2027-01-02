@@ -184,8 +184,13 @@ export function releaseView(
   }
   return { ...config, gates }
 }
-export { lessons } from './lesson-copy'
+
+import { lessons } from './lesson-copy'
+
+export { lessons }
 export interface ReadyActivity {
+  instructions: string
+  goal: string
   id: string
   title: string
   collects: Info[]
@@ -194,6 +199,8 @@ export interface ReadyActivity {
 }
 export const readyActivities: readonly ReadyActivity[] = [
   {
+    instructions: lessons[0].instructions,
+    goal: lessons[0].goal,
     id: 'antes-de-comecar',
     pair: 'antes-de-ir',
     title: 'Antes de começar',
@@ -201,70 +208,124 @@ export const readyActivities: readonly ReadyActivity[] = [
     collects: [],
   },
   {
+    instructions: lessons[1].instructions,
+    goal: lessons[1].goal,
     id: 'mapa-de-interesses',
     title: 'Mapa de interesses do meu filho',
     description: 'Quem é o filho, do que ele gosta e o que faz na tela.',
     collects: ['nome', 'idade', 'assunto'],
   },
   {
+    instructions: lessons[2].instructions,
+    goal: lessons[2].goal,
     id: 'o-que-entrou-em-acao',
     title: 'O que entrou em ação?',
     description: 'Seis cenas para reconhecer a habilidade.',
     collects: [],
   },
   {
+    instructions: lessons[3].instructions,
+    goal: lessons[3].goal,
     id: 'o-que-treinar',
     title: 'O que a tela pode ajudar seu filho a treinar',
     description: 'A pessoa escolhe uma ou duas dificuldades do filho.',
     collects: ['exercitar'],
   },
   {
+    instructions: lessons[4].instructions,
+    goal: lessons[4].goal,
     id: 'tres-jeitos-de-ajudar',
     title: 'Três jeitos de ajudar',
     description: 'Quatro momentos da semana, com o jeito e a frase.',
     collects: ['participar'],
   },
   {
+    instructions: lessons[5].instructions,
+    goal: lessons[5].goal,
     id: 'assiste-comigo',
     title: 'Assiste comigo?',
     description: 'Um desenho de um minuto e três conversas.',
     collects: [],
   },
   {
+    instructions: lessons[6].instructions,
+    goal: lessons[6].goal,
     id: 'uma-rodada-do-seu-lado',
     title: 'Uma rodada do seu lado',
     description: 'Observar uma partida e escolher a pista.',
     collects: [],
   },
   {
+    instructions: lessons[7].instructions,
+    goal: lessons[7].goal,
     id: 'quem-ta-do-outro-lado',
     title: 'Quem tá do outro lado?',
     description: 'Uma chamada, uma mensagem e uma foto.',
     collects: [],
   },
   {
+    instructions: lessons[8].instructions,
+    goal: lessons[8].goal,
     id: 'da-pra-concluir-isso',
     title: 'Dá pra concluir isso?',
     description: 'Três respostas para a mesma pergunta.',
     collects: [],
   },
   {
+    instructions: lessons[9].instructions,
+    goal: lessons[9].goal,
     id: 'atelie-de-ideias',
     title: 'Ateliê de ideias',
     description: 'O pedido que deixa a ideia com a criança.',
     collects: [],
   },
   {
+    instructions: lessons[10].instructions,
+    goal: lessons[10].goal,
     id: 'esconderijo-do-filhote',
     title: 'O esconderijo do filhote',
     description: 'A pessoa cria um jogo de três telas.',
     collects: [],
   },
   {
+    instructions: lessons[11].instructions,
+    goal: lessons[11].goal,
     id: 'antes-de-ir',
     pair: 'antes-de-comecar',
     title: 'Antes de ir',
     description: 'As mesmas perguntas no fim, com as duas respostas lado a lado.',
+    collects: [],
+  },
+  {
+    id: 'o-que-veio-antes',
+    title: 'O que veio antes?',
+    instructions: 'A Luna empurra o prato em três dias. Descubra o que pesou em cada um.',
+    goal: 'Treinar o olhar pro que aconteceu antes, em vez de ficar só na reação.',
+    description: 'Três dias da Luna e a primeira anotação do Diário.',
+    collects: [],
+  },
+  {
+    id: 'quanto-ele-aguenta',
+    title: 'Quanto ele aguenta hoje?',
+    instructions: 'Treine uma espera com o Beto, de quatro anos.',
+    goal: 'Acertar o tamanho da espera e perceber a hora de parar.',
+    description: 'Uma espera que corre de verdade e a hora de parar.',
+    collects: [],
+  },
+  {
+    id: 'qual-pedido-cabe',
+    title: 'Qual pedido cabe aqui?',
+    instructions: 'O Léo, a Bia e o Tito, cada um com o seu jeito de se comunicar.',
+    goal: 'Escolher um pedido que a criança consiga fazer mesmo nervosa, e atender na hora.',
+    description: 'Três crianças, e o pedido que cada uma consegue fazer.',
+    collects: [],
+  },
+  {
+    id: 'treino-da-hora-dificil',
+    title: 'Treino da hora difícil',
+    instructions: 'Uma festa de aniversário, com a Lia, de seis anos. Você decide o que fazer.',
+    goal: 'Ensaiar com calma o que você vai precisar fazer com o coração disparado.',
+    description: 'Cinco momentos de uma crise numa festa.',
     collects: [],
   },
 ]
@@ -280,7 +341,7 @@ export function checkTools(
   enabled: string[],
   activities: Source[],
   catalog = tools,
-  ready = readyActivities,
+  ready: readonly Omit<ReadyActivity, 'instructions' | 'goal'>[] = readyActivities,
   release: Record<string, number | undefined> = {},
 ) {
   const sorted = [...activities].sort((a, b) => a.lesson - b.lesson)

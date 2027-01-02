@@ -1,0 +1,43 @@
+{
+  "version": 5,
+  "courseSlug": "teste-frustracoes-e-crises",
+  "lessonSlug": "aula-4",
+  "title": "Quanto ele aguenta hoje?",
+  "blocks": [
+    {
+      "key": "quanto-ele-aguenta",
+      "content": {
+        "kind": "interactive",
+        "title": "Quanto ele aguenta hoje?",
+        "instructions": "Treine uma espera com o Beto, de quatro anos.",
+        "required": true,
+        "collects": [],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "quanto-ele-aguenta"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte",
+      "title": "Quanto ele aguenta hoje?",
+      "objective": "Acertar o tamanho da espera e perceber a hora de parar.",
+      "intent": "application",
+      "blockKeys": [
+        "quanto-ele-aguenta"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "quanto-ele-aguenta"
+        ]
+      }
+    }
+  ]
+}

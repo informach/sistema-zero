@@ -1,0 +1,43 @@
+{
+  "version": 5,
+  "courseSlug": "teste-frustracoes-e-crises",
+  "lessonSlug": "aula-2",
+  "title": "O que veio antes?",
+  "blocks": [
+    {
+      "key": "o-que-veio-antes",
+      "content": {
+        "kind": "interactive",
+        "title": "O que veio antes?",
+        "instructions": "A Luna empurra o prato em três dias. Descubra o que pesou em cada um.",
+        "required": true,
+        "collects": [],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "o-que-veio-antes"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte",
+      "title": "O que veio antes?",
+      "objective": "Treinar o olhar pro que aconteceu antes, em vez de ficar só na reação.",
+      "intent": "application",
+      "blockKeys": [
+        "o-que-veio-antes"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "o-que-veio-antes"
+        ]
+      }
+    }
+  ]
+}

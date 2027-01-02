@@ -1,0 +1,43 @@
+{
+  "version": 5,
+  "courseSlug": "teste-frustracoes-e-crises",
+  "lessonSlug": "aula-6",
+  "title": "Treino da hora difícil",
+  "blocks": [
+    {
+      "key": "treino-da-hora-dificil",
+      "content": {
+        "kind": "interactive",
+        "title": "Treino da hora difícil",
+        "instructions": "Uma festa de aniversário, com a Lia, de seis anos. Você decide o que fazer.",
+        "required": true,
+        "collects": [],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "treino-da-hora-dificil"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte",
+      "title": "Treino da hora difícil",
+      "objective": "Ensaiar com calma o que você vai precisar fazer com o coração disparado.",
+      "intent": "application",
+      "blockKeys": [
+        "treino-da-hora-dificil"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "treino-da-hora-dificil"
+        ]
+      }
+    }
+  ]
+}

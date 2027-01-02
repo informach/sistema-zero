@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { applyToolCommand, type ToolState } from '@sistemazero/core/course-tools'
+import { applyToolCommand, readyActivities, type ToolState } from '@sistemazero/core/course-tools'
 import {
   isLearningAnswers,
   type LearningAnswers,
@@ -46,7 +46,7 @@ describe('Histórias em família', () => {
       expect(homeAnswers(answers, id).read('variant')).toBe(i)
     expect(homeAnswers(answers).read('variant')).toBeUndefined()
   })
-  test('22 perguntas e 87 cenas com nomes para leitura', () => {
+  test('22 perguntas e 88 cenas com nomes para leitura', () => {
     const scenes = new Set<string>()
     function check(value: unknown) {
       if (typeof value === 'string')
@@ -63,7 +63,7 @@ describe('Histórias em família', () => {
     check(activities)
     const all: Question[] = activities.flatMap<Question>((item) => item.questions)
     expect(all).toHaveLength(22)
-    expect(scenes.size).toBe(87)
+    expect(scenes.size).toBe(88)
     for (const q of all) {
       expect(q.l.filter((a) => a.boa)).toHaveLength(1)
       expect(new Set(q.l.map((a) => a.id)).size).toBe(q.l.length)
@@ -77,6 +77,12 @@ describe('Histórias em família', () => {
   test('as quatro conclusões exigem as escolhas e aceitam outra tentativa', () => {
     activities.forEach((activity, i) => {
       const id = ids[i] ?? ''
+      expect(readyActivities.find((item) => item.id === id)).toMatchObject({
+        title: activity.nome,
+        instructions: activity.sub,
+        goal: activity.pra,
+        collects: [],
+      })
       const answers: Record<string, string | boolean> = { completed: true }
       expect(platformCompleted(id, answers)).toBeFalse()
       if (i === 1) Object.assign(answers, { day: 'deu', night: 'amanha' })
@@ -104,8 +110,8 @@ describe('Histórias em família', () => {
           expect(observe(day, p, h, 0, true).end).toBe('cedo')
           for (const [i, r] of [0, 0.4, 0.8, 1].entries()) {
             const o = observe(day, 60, h, max * r, true)
-            expect(o.signal).toBe(i)
-            expect(o.end).toBe(['cedo', 'cedo', 'parou', 'passou'][i] ?? null)
+            expect(Number(o.signal)).toBe(i)
+            expect(o.end).toBe((['cedo', 'cedo', 'parou', 'passou'] as const)[i] ?? null)
             expect(report(o.end, 60, h, o.time, o.signal)).not.toContain('undefined')
           }
         }

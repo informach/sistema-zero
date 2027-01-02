@@ -41,13 +41,7 @@ import { lazy, Suspense, useId, useMemo, useRef, useState } from 'react'
 
 export { EMPTY_LEARNING, newLearningActivity } from '../../lib/learning-form-defaults'
 
-import {
-  lessons as activityCopy,
-  infoNames,
-  infos,
-  readyActivities,
-  tools,
-} from '@sistemazero/core/course-tools'
+import { infoNames, infos, readyActivities, tools } from '@sistemazero/core/course-tools'
 // ⚠️ Caminho relativo, e não o alias `@/`: o ensaio visual do kids compila este arquivo pelo
 // CAMINHO, e lá o alias do admin não existe.
 import { conferirMissao } from '../../lib/missoes-do-computador/conferir'
@@ -397,7 +391,7 @@ export function LearningBuilder({
                         ...value,
                         activity: { type: 'platform', readyId: ready.id },
                         title: ready.title,
-                        instructions: activityCopy[0].instructions,
+                        instructions: ready.instructions,
                         collects: ready.collects,
                         prediction: undefined,
                         checkpoint: undefined,
@@ -648,10 +642,7 @@ export function LearningBuilder({
                         ...value,
                         activity: { type: 'platform', readyId: r.id },
                         title: r.title,
-                        instructions:
-                          activityCopy[readyActivities.indexOf(r)]?.instructions ??
-                          r.description ??
-                          r.title,
+                        instructions: r.instructions,
                         collects: r.collects,
                       })
                     }

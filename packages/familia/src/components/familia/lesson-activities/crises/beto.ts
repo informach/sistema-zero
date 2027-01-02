@@ -288,8 +288,8 @@ export const beto = {
           h: 'Não derrama mais, e ele não tenta mais',
           p: 'A ajuda ficou maior do que ele precisava. Ofereça só um pedaço e deixe o resto com ele.',
           scene: {
-            src: 'beto/derramou-2-a',
-            alt: 'O adulto segura o potinho',
+            src: 'beto/derramou-3-c',
+            alt: 'O adulto segura o potinho, e o Beto só olha',
           },
         },
       ],

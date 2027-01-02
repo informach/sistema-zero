@@ -81,6 +81,17 @@
   font-weight: 900;
   font-size: 1rem;
 }
+.fc-art .fc-count {
+  right: auto;
+  left: 52%;
+  transform: translateX(-50%);
+}
+.fc-art[data-scene="bia/passo-3"] > span {
+  right: 1.5%;
+  top: 7%;
+  padding: 0.15em 0.3em;
+  font-size: clamp(0.75rem, 3.6cqw, 1rem);
+}
 .fc-art .fc-left {
   left: 3%;
   right: auto;

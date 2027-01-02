@@ -47,7 +47,7 @@ export function PictureView({
     }
   }, [paths])
   return (
-    <div className="fc-art">
+    <div className="fc-art" data-scene={scene.src}>
       <img
         width="720"
         height="405"
@@ -57,7 +57,12 @@ export function PictureView({
         srcSet={url(scene.src) + ' 720w, ' + url(scene.src, true) + ' 1440w'}
       />
       {(scene.speech || number !== undefined) && (
-        <span className={scene.src.startsWith('luna/') ? 'fc-left' : ''} data-read="">
+        <span
+          className={
+            number !== undefined ? 'fc-count' : scene.src.startsWith('luna/') ? 'fc-left' : ''
+          }
+          data-read=""
+        >
           {scene.speech ?? number}
         </span>
       )}

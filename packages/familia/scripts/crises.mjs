@@ -17,7 +17,8 @@ const files = source
   .split(/\r?\n/)
   .slice(1)
   .map((line) => line.split(' | ')[0])
-assert.equal(new Set(files).size, 87)
+files.push('beto/derramou-3-c')
+assert.equal(new Set(files).size, 88)
 const hashes = new Map()
 for (const key of files) {
   for (const width of [720, 1440]) {
