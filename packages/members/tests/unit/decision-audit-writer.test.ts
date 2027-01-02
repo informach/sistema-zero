@@ -59,7 +59,7 @@ describe('gravação das decisões', () => {
       lengths.push(rows.length)
     })
     await Promise.all(Array.from({ length: 43 }, () => writer.append(row())))
-    expect(lengths).toEqual([4, 4, 35])
+    expect(lengths).toEqual([4, 39])
   })
 })
 
@@ -195,6 +195,7 @@ test('rajada de mapas mantém todas as decisões, perfis e confirmações indepe
   const maps = Array.from({ length: 5 }, () => mapRead())
   let count = 0
   const pending = maps.map((m) => writer.append(m, 'map_read').then(() => count++))
+  await Promise.resolve()
   const other = mapRead(randomUUID()),
     child = mapRead(actorUserId, randomUUID())
   await Promise.all([other, child].map((m) => writer.append(m, 'map_read')))
@@ -297,15 +298,15 @@ for (const map of [true, false]) {
     const writes: string[][] = []
     const writer = new DecisionAuditWriter(async (rows) => {
       writes.push(rows.map((r) => r.id))
-      if (writes.length <= 2) await wait.promise
+      if (writes.length === 1) await wait.promise
     })
     const rows = Array.from({ length: 24 }, () => (map ? mapRead() : row()))
     const append = (r: (typeof rows)[number]) => writer.append(r, map ? 'map_read' : undefined)
     const firstTwo = map ? 5 : 8
     const pending = rows.map(append)
-    // O restante não aguarda os dois primeiros commits.
-    await Promise.all(pending.slice(firstTwo))
-    expect(writes.map((r) => r.length)).toEqual(map ? [1, 4, 19] : [4, 4, 16])
+    // O restante não aguarda o primeiro commit.
+    await Promise.all(pending.slice(map ? 1 : 4))
+    expect(writes.map((r) => r.length)).toEqual(map ? [1, 23] : [4, 20])
     expect(writes.flat()).toEqual(rows.map((r) => r.id))
     wait.resolve()
     await Promise.all(pending)
@@ -324,6 +325,7 @@ for (const map of [true, false]) {
     })
     const append = () => writer.append(map ? mapRead() : row(), map ? 'map_read' : undefined)
     const pending = Array.from({ length: map ? 5 : 8 }, append)
+    await Promise.resolve()
     expect(writes).toHaveLength(2)
     const a = append()
     await Bun.sleep(5)
@@ -345,7 +347,10 @@ test('três gravações lentas concentram a fila do perfil, sem bloquear outra c
     if (batches.length <= 3) await wait.promise
   })
   // Primeiro mapa isolado, lote normal de quatro e lote de dezesseis sob pressão.
-  const pending = Array.from({ length: 21 }, () => writer.append(mapRead(), 'map_read'))
+  const append = () => writer.append(mapRead(), 'map_read')
+  const pending = Array.from({ length: 5 }, append)
+  await Promise.resolve()
+  pending.push(...Array.from({ length: 16 }, append))
   await Promise.resolve()
   expect(batches.map((b) => b.length)).toEqual([1, 4, 16])
   await Bun.sleep(65)
@@ -428,7 +433,7 @@ test('sob pressão, os pares de biblioteca não abrem um commit por atividade', 
   expect(confirmed).toBe(records.length)
 })
 
-test('rajada com duas escritas em curso aproveita o mesmo turno sem antecipar a confirmação', async () => {
+test('rajada com uma escrita em curso aproveita o mesmo turno sem antecipar a confirmação', async () => {
   const wait = Promise.withResolvers<void>()
   const writes: string[][] = []
   const writer = new DecisionAuditWriter(async (rows) => {
@@ -439,9 +444,9 @@ test('rajada com duas escritas em curso aproveita o mesmo turno sem antecipar a 
   let confirmed = 0
   const pending = records.map((r) => writer.append(r, 'map_read').then(() => confirmed++))
   try {
-    expect(writes.map((w) => w.length)).toEqual([1, 4, 48])
+    expect(writes.map((w) => w.length)).toEqual([1, 48])
     await Promise.resolve()
-    expect(writes.map((w) => w.length)).toEqual([1, 4, 48, 40])
+    expect(writes.map((w) => w.length)).toEqual([1, 48, 44])
     expect(writes.flat()).toEqual(records.map((r) => r.id))
     expect(confirmed).toBe(0)
   } finally {
@@ -449,4 +454,25 @@ test('rajada com duas escritas em curso aproveita o mesmo turno sem antecipar a 
     await Promise.all(pending)
   }
   expect(confirmed).toBe(records.length)
+})
+
+test('uma falha na segunda gravação rejeita a rajada sem repetir o primeiro mapa', async () => {
+  const hold = Promise.withResolvers<void>()
+  const writes: string[][] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    writes.push(rows.map((r) => r.id))
+    if (writes.length === 1) await hold.promise
+    else throw new Error('falha de gravação')
+  })
+  const first = mapRead()
+  const pending = writer.append(first, 'map_read')
+  try {
+    const rows = Array.from({ length: 7 }, () => mapRead())
+    const results = await Promise.allSettled(rows.map((r) => writer.append(r, 'map_read')))
+    expect(results.every((r) => r.status === 'rejected')).toBe(true)
+    expect(writes).toEqual([[first.id], rows.map((r) => r.id)])
+  } finally {
+    hold.resolve()
+    await pending
+  }
 })

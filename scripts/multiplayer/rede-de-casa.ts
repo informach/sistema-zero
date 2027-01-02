@@ -165,7 +165,7 @@ function montarImagem(pacote: string, motor: string) {
   for (const arquivo of ['requisitos-multiplayer.txt', ...extras])
     writeFileSync(join(contexto, arquivo), readFileSync(join(pacote, arquivo)))
   const pip =
-    '/venv/bin/python -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all:'
+    '/venv/bin/python -m pip install --timeout 45 --disable-pip-version-check --no-cache-dir --only-binary=:all:'
   writeFileSync(
     join(contexto, 'Dockerfile'),
     [
@@ -182,7 +182,7 @@ function montarImagem(pacote: string, motor: string) {
       '',
     ].join('\n'),
   )
-  docker(['build', '-q', '-t', IMAGEM, contexto])
+  docker(['build', '--progress=plain', '-t', IMAGEM, contexto])
 }
 
 const PROVA_SEM_INTERNET = [

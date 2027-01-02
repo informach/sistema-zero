@@ -3,6 +3,7 @@ import type { accessDecisionAudit } from './schema'
 
 type Row = typeof accessDecisionAudit.$inferInsert
 type Pending = {
+  concurrent: boolean
   busy: boolean
   rows: Row[]
   done: {
@@ -115,6 +116,7 @@ export class DecisionAuditWriter {
           ? PAGE_WINDOW_MS
           : WINDOW_MS
       batch = {
+        concurrent: !!writing,
         busy,
         rows: [],
         done: Promise.withResolvers<void>(),
@@ -123,14 +125,15 @@ export class DecisionAuditWriter {
       this.pending.set(key, batch)
     }
     batch.rows.push(row)
-    if (batch.busy && batch.rows.length === BUSY_LIMIT) {
-      // Manter o prazo do lote de 16 e não descarregar o lote seguinte por engano.
+    if (batch.concurrent && batch.rows.length === (batch.busy ? BUSY_LIMIT : LIMIT)) {
+      // Com um INSERT em voo, juntar o que já está pronto no mesmo turno.
+      // A identidade do lote protege o próximo se este alcançar o teto antes.
       queueMicrotask(() => {
         if (this.pending.get(key) === batch) this.flush(key, map)
       })
     }
     if (
-      batch.rows.length === (batch.busy ? BURST_LIMIT : LIMIT) ||
+      batch.rows.length === (batch.concurrent ? BURST_LIMIT : LIMIT) ||
       // Sob pressão, os pares também aproveitam a janela até o próximo commit.
       (!batch.busy && (mapPair(batch.rows) || coursePair(batch.rows)))
     )
