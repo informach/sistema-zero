@@ -58,6 +58,17 @@ const PAG = [
       ['Depois, socorro e quem ajuda', 'HoraPassouC HoraSocorroC HoraMandarC'],
     ],
   ],
+  [
+    'desenhos',
+    '6. Os desenhos do Agora e depois',
+    'Doze desenhos, pra escolher o estilo antes dos outros.\nEm todos, uma criança aparece fazendo a ação. É uma ideia por desenho, com fundo limpo, pra ela olhar e saber o que é mesmo sem ler.\nA família escolhe quem aparece, e todos os desenhos mudam juntos.',
+    [
+      ['Os doze desenhos', 'RotMenino RotMenina'],
+      ['Com adolescente', 'RotTeen'],
+      ['Na ferramenta', 'RotQuemC RotMontaC RotVeC RotPoucoC RotVeT'],
+      ['O teste: sem o nome, no tamanho do celular', 'RotSemNomeC'],
+    ],
+  ],
 ]
 const PJ = RAIZ + 'out/canvas/project/'
 rmSync(RAIZ + 'out/canvas', { recursive: true, force: true })
@@ -184,7 +195,7 @@ writeFileSync(
     v: 3,
     createdOnFiles: { v: 1, at: new Date().toISOString() },
     title: 'Frustrações e crises: atividades e ferramentas',
-    launch: { view: 'canvas', page: 'onde' },
+    launch: { view: 'canvas', page: 'desenhos' },
     pages,
     boards,
     order,
