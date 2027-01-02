@@ -36,6 +36,14 @@ const stories = [
   'treino-da-hora-dificil',
 ]
 
+// Registro de conferência isolado, enquanto o cadastro no admin aguarda aprovação.
+if (Number(new URLSearchParams(location.search).get('lesson')) >= 12) {
+  for (const [i, item] of activities.entries()) {
+    const id = stories[i]
+    if (id && !readyActivities.some((entry) => entry.id === id) && Array.isArray(readyActivities))
+      readyActivities.push({ id, title: item.nome, description: item.sub, collects: [] })
+  }
+}
 const titles = [
   'A tela é mesmo a vilã?',
   'O que meu filho precisa desenvolver?',
@@ -65,6 +73,8 @@ function Fixture() {
   const item = story ? { title: story.nome, instructions: story.sub } : lessons[n]
   if (ready && item) {
     const { course, lesson } = aulaDeExemplo()
+    if (story)
+      course.title = 'Como ajudar seu filho autista a lidar com frustrações e evitar crises'
     const position = [2, 4, 5, 6][n - 12] ?? (n <= 1 ? 1 : Math.max(2, n - 1))
     const module = course.modules[0]
     if (!module) throw Error('Curso sem aulas')
