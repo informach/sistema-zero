@@ -1,0 +1,64 @@
+name: Medir scripts iniciais do Família
+on:
+  push:
+    branches: [verificacao/mapas-candidata-20270102]
+permissions:
+  contents: read
+jobs:
+  medir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        source: ['a1a60755c50735aeedd6e40e1ec439230f8dfd8d','e5157ec9551521f014f3711aebb91c07bc3f1487']
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ matrix.source }}
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.24.0
+      - run: bun install --frozen-lockfile
+      - name: Build real do Família
+        working-directory: packages/familia
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+          RAILWAY_GIT_COMMIT_SHA: ${{ matrix.source }}
+          MULTIPLAYER_SOCKET_URL: https://borda.test
+          APP_PUBLIC_URL: https://127.0.0.1:5420
+          GATEWAY_URL: http://127.0.0.1:3000
+          JWT_ISSUER: sz-ensaio-auth
+          JWT_AUDIENCE: sz-ensaio
+          JWT_JWKS_URL: http://127.0.0.1:3000/auth/.well-known/jwks.json
+          MEMBER_SHELL_HMAC_SECRET: segredo-hmac-do-member-shell-de-teste-0001
+          CREATION_CLEANUP_CRON_SECRET: segredo-da-limpeza-do-ensaio-das-salas
+          PARENT_GATE_HMAC_SECRET: segredo-do-portao-dos-pais-do-ensaio-das-salas
+          COMMUNITY_URL: http://127.0.0.1:3999
+        run: npm run build
+      - name: Conferir manifesto e somar bytes por rota
+        working-directory: packages/familia/.next
+        run: |
+          node --input-type=commonjs <<'JS'
+          const fs=require('node:fs'),vm=require('node:vm'),z=require('node:zlib')
+          let n=0
+          for(const path of fs.readdirSync('server/app',{recursive:true})){
+            if(!path.endsWith('page_client-reference-manifest.js'))continue
+            if(!path.includes('cursos/') && !['(app)','(app)/aprender/bibliotecas/experimentar','(app)/cursos/[slug]/ferramentas/criar-um-jogo','(auth)/login','(app)/criar','(app)/estudio'].includes(path.split('/').slice(0,-1).join('/')))continue
+            const ctx={}
+            vm.runInNewContext(fs.readFileSync('server/app/'+path,'utf8'),ctx)
+            const m=Object.values(ctx.__RSC_MANIFEST)[0]
+            const names=Object.values(m.entryJSFiles||{}).flat().map(x=>typeof x==='string'?x:x.path)
+            const files=Array.from(new Set(names)).filter(x=>x.endsWith('.js'))
+            const sizes=files.map(f=>z.gzipSync(fs.readFileSync(f.replace(/^.*?static\//,'static/'))).length)
+            console.log("MAPA",path,files.length,sizes.reduce((a,b)=>a+b,0),Math.max(...sizes),Object.keys(m))
+            if(files.length)n++
+          }
+          const csp=require('./routes-manifest.json').headers.flatMap(r=>r.headers).filter(h=>h.key.toLowerCase()==='content-security-policy').map(h=>h.value)
+          console.log('SOCKET',csp.length,csp.filter(x=>x.includes('wss://borda.test')).length)
+          if(n<4)throw Error('mapa')
+          JS
