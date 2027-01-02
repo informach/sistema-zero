@@ -506,3 +506,18 @@ test('a última rajada publica um resumo agregado mesmo sem nova decisão', asyn
     expect.objectContaining({ decisions: 1, inserts: 1, mapReads: 1 }),
   ])
 })
+
+test('a confirmação da página cheia libera a última biblioteca sem aguardar a janela', async () => {
+  const hold = Promise.withResolvers<void>()
+  const lengths: number[] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    lengths.push(rows.length)
+    if (lengths.length === 1) await hold.promise
+  })
+  const pending = Array.from({ length: 49 }, () => writer.append(mapRead()))
+  expect(lengths).toEqual([48])
+  hold.resolve()
+  await pending[0]
+  expect(lengths).toEqual([48, 1])
+  await Promise.all(pending)
+})

@@ -150,7 +150,7 @@ export class DecisionAuditWriter {
       if (!active.count) this.writing.delete(key)
       else active.since = performance.now()
       // Cada lote é independente. Mesmo um erro libera o próximo, sem reenvio.
-      if (map || this.pending.get(key)?.busy) this.flush(key, map)
+      if (map || rows.length === BURST_LIMIT || this.pending.get(key)?.busy) this.flush(key, map)
     }
   }
 
