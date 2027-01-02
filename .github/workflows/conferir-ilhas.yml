@@ -1,0 +1,53 @@
+name: Abertura completa sem atraso de rede
+on:
+  push:
+    branches: [verificacao/ilhas-fria-20270102]
+permissions:
+  contents: read
+jobs:
+  ilhas:
+    timeout-minutes: 38
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: 'e5157ec9551521f014f3711aebb91c07bc3f1487'
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/arquipelago
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Medir do início do jogo à primeira ação visível com o mesmo navegador de teste
+        working-directory: packages/arquipelago
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          src=Path('playground/verificar-aventura.mjs').read_text()
+          src=src.replace("      if (modo !== 'contexto') await p.evaluate((f) => start(f), f)",'      const began=Date.now(); await p.evaluate((f) => start(f), f)')
+          src=src.replace("      console.log('open', f, await p.locator('.mundo').getAttribute('data-faixa'))",'''      await p.locator('.mundo #load').waitFor({ state: 'detached' }); const elapsed=Date.now()-began;
+                const resources=await p.evaluate(()=>performance.getEntriesByType('resource').map(x=>new URL(x.name).pathname.slice(1)))
+                const sizes=[...new Set(resources)].filter(k=>k&&!k.includes('/')&&fs.existsSync(dist+k)&&fs.statSync(dist+k).isFile()).map(k=>fs.readFileSync(dist+k))
+                const {gzipSync}=await import('node:zlib')
+                console.log("ABERTURA",process.env.DIST,f,elapsed,sizes.length,sizes.reduce((a,b)=>a+b.length,0),sizes.reduce((a,b)=>a+gzipSync(b).length,0))
+                break''')
+          assert src.count('await import(`/${entrada}`)')==1
+          src=src.replace('await import(`/${entrada}`)','')
+          assert 'ABERTURA' in src
+          Path('playground/medir814.mjs').write_text(src)
+          PY
+          for rev in a1a60755c50735aeedd6e40e1ec439230f8dfd8d e5157ec9551521f014f3711aebb91c07bc3f1487; do
+            git switch --detach "$rev"
+            bun install --frozen-lockfile
+            bun run build
+            cp -r dist/cliente "$RUNNER_TEMP/$rev"
+            node -e 'const fs=require("node:fs"),z=require("node:zlib"),p="dist/cliente/",m=JSON.parse(fs.readFileSync(p+"manifesto.json")),s=fs.readFileSync(p+m.entrada);console.log("ILHAS",m.entrada,s.length,z.gzipSync(s).length)'
+          done
+          for rev in a1a60755c50735aeedd6e40e1ec439230f8dfd8d e5157ec9551521f014f3711aebb91c07bc3f1487 e5157ec9551521f014f3711aebb91c07bc3f1487 a1a60755c50735aeedd6e40e1ec439230f8dfd8d a1a60755c50735aeedd6e40e1ec439230f8dfd8d e5157ec9551521f014f3711aebb91c07bc3f1487 e5157ec9551521f014f3711aebb91c07bc3f1487 a1a60755c50735aeedd6e40e1ec439230f8dfd8d a1a60755c50735aeedd6e40e1ec439230f8dfd8d e5157ec9551521f014f3711aebb91c07bc3f1487 e5157ec9551521f014f3711aebb91c07bc3f1487 a1a60755c50735aeedd6e40e1ec439230f8dfd8d a1a60755c50735aeedd6e40e1ec439230f8dfd8d e5157ec9551521f014f3711aebb91c07bc3f1487 e5157ec9551521f014f3711aebb91c07bc3f1487 a1a60755c50735aeedd6e40e1ec439230f8dfd8d; do
+            DIST="$RUNNER_TEMP/$rev" VIS=1 ANIMAR=1 LIST=explorador node playground/medir814.mjs
+          done
