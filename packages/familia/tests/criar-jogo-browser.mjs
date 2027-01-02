@@ -71,6 +71,18 @@ await runFamiliaComponentBrowser(
       for (const name of lessons) {
         const lesson = JSON.parse(readFileSync(new URL(name, path), 'utf8'))
         for (const { content } of lesson.blocks) {
+          // Na versão da plataforma o fluxo do mapa roda em dez-atividades-browser.
+          // Aqui conferimos o vínculo da aula com os campos usados na ficha do jogo.
+          if (
+            content?.activity?.type === 'platform' &&
+            content.activity.readyId === 'mapa-de-interesses'
+          ) {
+            maps++
+            assert.equal(lessons.length, 10)
+            assert.equal(content.required, true)
+            assert.deepEqual(content.collects, ['nome', 'idade', 'assunto'])
+            continue
+          }
           if (content?.activity?.type !== 'html') continue
           await page.goto('about:blank')
           await page.setContent(
