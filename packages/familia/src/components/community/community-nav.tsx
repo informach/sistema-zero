@@ -425,9 +425,9 @@ export function CommunityTabs({
   const pathname = usePathname() ?? ''
   const navigation = useRef<HTMLElement>(null)
 
-  // O rodapé fixo da aula fica logo acima destas abas: elas publicam a altura medida (a mesma régua
-  // da barra do Kids, no member-shell).
-  useLessonTabsHeight(navigation)
+  // Só a aula posiciona o rodapé pela altura das abas. Nas outras páginas a barra
+  // pode alternar entre visível e oculta ao surgir a rolagem no limite de 1024 px.
+  useLessonTabsHeight(lesson ? navigation : null)
 
   const tabs = navParaPessoa(MOBILE_TABS, temCrianca)
   const tabClass = (active: boolean) =>

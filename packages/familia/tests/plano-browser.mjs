@@ -209,78 +209,6 @@ await runFamiliaComponentBrowser(
     const partPath = '/cursos/curso-teste/ferramentas/plano-telas-aliadas/parte'
     let hold
     if (browser === 'webkit') {
-      await page.exposeFunction('traceResize', (data) =>
-        console.log('PLANO-RO', JSON.stringify(data)),
-      )
-      await page.addInitScript(() => {
-        const targets = new Map()
-        const events = []
-        const label = (el) =>
-          [
-            el.tagName,
-            el.id,
-            el.getAttribute('class'),
-            el.parentElement?.className,
-            el.getAttribute('type'),
-          ]
-            .join('|')
-            .slice(0, 180)
-        const size = (el) => [el.offsetWidth, el.offsetHeight, el.clientWidth, el.clientHeight]
-        const info = () => [
-          innerWidth,
-          innerHeight,
-          document.querySelector('[data-screen]')?.dataset.screen,
-          document.fonts.status,
-          Math.round(performance.now()),
-        ]
-        window.ResizeObserver = class extends ResizeObserver {
-          constructor(fn) {
-            super((entries, obs) => {
-              events.push(
-                entries.map((e) => [
-                  Math.round(performance.now()),
-                  label(e.target),
-                  e.contentRect.width,
-                  e.contentRect.height,
-                ]),
-              )
-              if (events.length > 6) events.shift()
-              fn(entries, obs)
-            })
-          }
-          observe(el, options) {
-            targets.set(el, new Error().stack?.slice(0, 380))
-            super.observe(el, options)
-          }
-        }
-        addEventListener('error', (e) => {
-          if (!e.message?.includes('ResizeObserver')) return
-          const nodes = [
-            ...document.querySelectorAll(
-              'main,header,nav,textarea,input,select,video,iframe,canvas,[data-screen],.pl-today,.pl-guide,details,progress,audio,[contenteditable]',
-            ),
-          ]
-          const snapshot = () => nodes.map((el) => [label(el), size(el)])
-          const start = snapshot()
-          window.traceResize({
-            where: info(),
-            targets: [...targets].map(([el, stack]) => [label(el), size(el), stack]),
-            events,
-            start,
-          })
-          let frames = 0
-          const check = () => {
-            window.traceResize({
-              frame: ++frames,
-              where: info(),
-              changed: snapshot().filter((pair, i) => String(pair[1]) !== String(start[i][1])),
-              events,
-            })
-            if (frames < 3) requestAnimationFrame(check)
-          }
-          requestAnimationFrame(check)
-        })
-      })
       // Cada chamada tem sua própria identidade, mesmo ao reabrir a mesma aula.
       await page.exposeFunction('reportPartAbort', (url) => {
         cancelled.add(url)
@@ -364,6 +292,13 @@ await runFamiliaComponentBrowser(
       minimum = Infinity
     const inspect = async () => {
       const errors = await page.evaluate(medirLargura)
+      assert.equal(
+        await page.evaluate(() =>
+          document.documentElement.style.getPropertyValue('--sz-lesson-tabs-height'),
+        ),
+        '',
+        'Fora da aula, a barra inferior não deve publicar a altura do rodapé da aula',
+      )
       errors.push(
         ...(await page.evaluate(() => {
           const issues = []
@@ -441,6 +376,12 @@ await runFamiliaComponentBrowser(
         await page.locator('.pl-tabs button').last().click()
         await page.locator('[data-screen=historico]').waitFor()
         await paint()
+        assert.equal(
+          await page.evaluate(() =>
+            document.documentElement.style.getPropertyValue('--sz-lesson-tabs-height'),
+          ),
+          '',
+        )
         assert.ok(cancelled.has(pending), 'A busca do guia deve ser cancelada ao abrir o histórico')
         console.log('Troca Hoje → histórico: busca de parte cancelada com AbortError', pending)
       } finally {
@@ -705,6 +646,8 @@ await runFamiliaComponentBrowser(
             i === 0 ? await panel.locator('[data-preview]').getAttribute('data-preview') : undefined
           await panel.locator(':scope > button').last().click()
           await page.locator('.pl-invite').waitFor({ timeout: 9000 })
+          // Antes da próxima navegação completa, confirme que o guia restaurado recebeu a parte.
+          await page.locator('.pl-guide a[href*="#section=video-"]').waitFor({ state: 'attached' })
           if (i === 0) {
             const planned = current.days.find((d) => d.date === chosenDate)
             assert.equal(planned?.pergunta ?? planned?.frase, shown)
