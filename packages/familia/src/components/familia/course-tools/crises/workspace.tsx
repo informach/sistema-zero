@@ -66,8 +66,8 @@ export function Workspace(props: Props) {
           <ChildForm profile={profile} child={child} />
         ) : (
           <Body
-            {...props}
             key={child.id}
+            {...props}
             memory={memory.current}
             id={child.id}
             name={child.answers.nome.first}

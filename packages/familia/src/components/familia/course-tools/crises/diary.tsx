@@ -5,7 +5,7 @@ import { Option, Picture, Speech } from './parts'
 import type { Context } from './workspace'
 
 const prior = { ...T.CORPO, ...T.ANTES }
-const label = (v: string | string[]) => (typeof v === 'string' ? v : (v[0] ?? ''))
+const label = (v: string | (string | null)[]) => (typeof v === 'string' ? v : (v[0] ?? ''))
 function describe(e: T.Entry) {
   return e.success
     ? label(T.CERTO[e.success])
@@ -60,8 +60,8 @@ export function Diary(c: Context) {
     (b.date + b.time).localeCompare(a.date + a.time),
   )
   const report = T.patterns(entries, today, !!state.trial)
-  const [clue, pick] = useState<T.Clue>(
-    report?.before.find((r) => r.key !== 'dor')?.key ?? 'barulho',
+  const [clue, pick] = useState<Exclude<T.Clue, 'bem' | 'dor'>>(
+    report?.before.map((r) => r.key).find((key) => key !== 'dor' && key !== 'bem') ?? 'barulho',
   )
   const [own, custom] = useState(false)
   const [text, type] = useState('')
@@ -125,7 +125,7 @@ export function Diary(c: Context) {
   )
   function choices<K extends 'body' | 'before' | 'action' | 'after' | 'help'>(
     key: K,
-    list: Record<string, string | string[]>,
+    list: Record<string, string | (string | null)[]>,
     alone?: string,
   ) {
     const values: string[] = entry[key]
@@ -319,7 +319,7 @@ export function Diary(c: Context) {
         <h2>Qual ajuste vocês vão testar?</h2>
         <p>Um só, por duas semanas. Assim dá pra ver se ajudou.</p>
         {report?.before.map(({ key, count }) =>
-          key === 'dor' ? (
+          key === 'bem' ? null : key === 'dor' ? (
             <p key={key}>Vale marcar uma consulta.</p>
           ) : (
             <Option
