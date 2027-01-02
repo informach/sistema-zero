@@ -4,6 +4,7 @@ import type { accessDecisionAudit } from './schema'
 type Row = typeof accessDecisionAudit.$inferInsert
 type Pending = {
   busy: boolean
+  microtaskLimit: number
   rows: Row[]
   done: {
     promise: Promise<void>
@@ -116,6 +117,8 @@ export class DecisionAuditWriter {
           : WINDOW_MS
       batch = {
         busy,
+        // Sob fila persistente, aguardar a primeira confirmação, o teto ou o timer já armado.
+        microtaskLimit: backlog ? BURST_LIMIT : busy ? BUSY_LIMIT : LIMIT,
         rows: [],
         done: Promise.withResolvers<void>(),
         timer: setTimeout(() => this.flush(key, map), wait),
@@ -127,7 +130,7 @@ export class DecisionAuditWriter {
     // O primeiro par segue imediatamente. Com uma gravação em curso, aproveitar
     // os demais pares prontos neste turno, sem esperar a confirmação anterior.
     if (batch.rows.length === BURST_LIMIT || (pair && !writing)) this.flush(key, map)
-    else if (pair || batch.rows.length === (batch.busy ? BUSY_LIMIT : LIMIT)) {
+    else if (pair || batch.rows.length === batch.microtaskLimit) {
       queueMicrotask(() => {
         if (this.pending.get(key) === batch) this.flush(key, map)
       })
