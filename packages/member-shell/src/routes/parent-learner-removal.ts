@@ -47,6 +47,8 @@ function upstreamError(result: GatewayResponse) {
       )
     return error('FORBIDDEN', 'Este perfil não está disponível para sua conta.', 403)
   }
+  if (result.status === 404 && code === 'LEARNER_REMOVAL_DISABLED')
+    return error(code, 'A exclusão de perfis está desativada.', 404)
   if (result.status === 404)
     return error('PROFILE_NOT_FOUND', 'Este perfil não está disponível.', 404)
   if (result.status === 409) {

@@ -227,6 +227,7 @@ export const GuardianAuthorizationRequestSchema = z
     actor: ParentProfileActorSchema,
     profileId: IdentityUuidSchema,
     permission: ProfileGuardianPermissionSchema,
+    activityFamily: z.literal(true).optional(),
   })
   .readonly()
 export type GuardianAuthorizationRequest = z.infer<typeof GuardianAuthorizationRequestSchema>
@@ -235,6 +236,7 @@ export const GuardianAuthorizationDecisionSchema = z
     actor: ParentProfileActorSchema,
     profileId: IdentityUuidSchema,
     permission: ProfileGuardianPermissionSchema,
+    activityFamilyAccountId: IdentityUuidSchema.optional(),
     allowed: z.boolean(),
     authorizationVersion: VersionSchema.nullable(),
     validUntil: InstantSchema,

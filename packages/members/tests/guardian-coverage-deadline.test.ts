@@ -167,3 +167,54 @@ test('a página confere 20 licenças mas só consulta a guarda uma vez por leva 
   expect((await read()).profiles[0]?.state).toBe('not_covered')
   expect(auth).toBe(11)
 })
+
+test('biblioteca da Família aceita a mesma oferta Kids só com a origem do perfil atestada e vigente', async () => {
+  const actor = { userId: randomUUID(), sessionId: randomUUID() },
+    profileId = randomUUID(),
+    owner = randomUUID(),
+    id = randomUUID()
+  const input = {
+    actor,
+    profileIds: [profileId],
+    resource: {
+      kind: 'activity_library' as const,
+      libraryId: randomUUID(),
+      catalogAudience: 'family' as const,
+    },
+    action: 'read' as const,
+  }
+  let origin = true,
+    offered = true
+  const service = new GuardianCoverageService({
+    guardian: {
+      authorize: async (request) => ({
+        actor: request.actor,
+        permission: request.permission,
+        profileId: request.profileId,
+        allowed: true,
+        authorizationVersion: 1,
+        validUntil: new Date(start + 2000).toISOString(),
+        ...(origin && request.activityFamily ? { activityFamilyAccountId: owner } : {}),
+      }),
+    },
+    rights: { evidence: async () => [] },
+    communityOffer: async (account) => {
+      expect(account).toBe(owner)
+      return offered ? { id, expiresAt: new Date(start + 500) } : null
+    },
+    clock: () => new Date(start),
+    logger: createLogger({ level: 'error' }),
+  })
+  const read = async () => (await service.coverage(input, { viaDigitalCatalog: true })).profiles[0]
+  expect((await service.coverage(input)).profiles[0]?.state).toBe('not_covered')
+  expect(await read()).toMatchObject({
+    state: 'covered',
+    validUntil: new Date(start + 500).toISOString(),
+    viaDigitalCatalog: true,
+  })
+  origin = false
+  expect((await read())?.state).toBe('not_covered')
+  origin = true
+  offered = false
+  expect((await read())?.state).toBe('not_covered')
+})

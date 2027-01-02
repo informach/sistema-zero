@@ -10,8 +10,9 @@ import {
 
 function scenario(
   delay: number,
-  phase: 'before' | 'save' | 'after' | 'denied' | 'confirmed' = 'before',
+  phase: 'before' | 'save' | 'after' | 'denied' | 'confirmed' | 'ok' = 'before',
   revoked = false,
+  adulto = false,
 ) {
   let time = 0
   const checks: unknown[] = []
@@ -49,7 +50,19 @@ function scenario(
       },
     },
   }
+  let admissions = 0
+  if (adulto)
+    Object.assign(request.actor, {
+      userId: 'account',
+      session: { app: 'familia', subjectKind: 'adult_account', schoolStaff: false },
+      regularSessionId: 'sid',
+      sessionExpiresAt: '2030-01-01T00:00:00Z',
+    })
   const service = new LearningExecutionService({
+    parentAdmission: async () => {
+      expect(writes).toBe(0)
+      admissions++
+    },
     clock: () => new Date(time),
     authorization: {
       async lesson(_actor: unknown, provider: unknown) {
@@ -58,15 +71,17 @@ function scenario(
         return {
           privileged: false,
           course: { sequentialLock: false },
-          context: {
-            kind: 'learner_profile',
-            scope: {
-              identity: { profileId: checks.length === 1 ? 'profile' : profileId },
-              actor: { userId: 'account' },
-              authorizationVersion: 1,
-              verifiedActor: { familyId: 'family' },
-            },
-          },
+          context: adulto
+            ? { kind: 'adult_account', accountId: 'account' }
+            : {
+                kind: 'learner_profile',
+                scope: {
+                  identity: { profileId: checks.length === 1 ? 'profile' : profileId },
+                  actor: { userId: 'account' },
+                  authorizationVersion: 1,
+                  verifiedActor: { familyId: 'family' },
+                },
+              },
           assertCurrent() {
             time += delay
             if (phase === 'denied') throw new ForbiddenError('Sem acesso.')
@@ -119,6 +134,7 @@ function scenario(
   return {
     request,
     checks,
+    admissions: () => admissions,
     writes: () => writes,
     stored,
     reads: () => reads,
@@ -238,4 +254,11 @@ test('navegação: só confirma a mesma seção da mesma publicação', async ()
     expect(f.writes()).toBe(1)
     expect(f.reads()).toBe(1)
   }
+})
+
+test('Família confirma a conta antes da primeira escrita também no curso compartilhado', async () => {
+  const f = scenario(0, 'ok', false, true)
+  await f.run()
+  expect(f.admissions()).toBeGreaterThan(0)
+  expect(f.writes()).toBe(1)
 })

@@ -57,6 +57,7 @@ export function LearnerRemovalPanel({
     }
     await flow.load()
   }
+  if (flow.error?.disabled && !open && !removal) return null
   const error = flow.error ? (
     <AuthAlert tone="error">
       {flow.error.message}

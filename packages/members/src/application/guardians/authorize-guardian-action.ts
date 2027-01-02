@@ -37,7 +37,12 @@ export async function authorizeGuardianAction(
   if (!decision.allowed) throw new ContentNotFoundError('Perfil não encontrado.')
   if (decision.authorizationVersion === null) throw new ParentAuthorityUnavailableError()
   return GuardianActionAuthorizationSchema.parse({
-    ...request,
+    actor: request.actor,
+    profileId: request.profileId,
+    permission: request.permission,
+    ...(request.activityFamily && decision.activityFamilyAccountId
+      ? { activityFamilyAccountId: decision.activityFamilyAccountId }
+      : {}),
     validUntil: decision.validUntil,
     authorizationVersion: decision.authorizationVersion,
   })
