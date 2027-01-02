@@ -473,6 +473,7 @@ export function* montarIlha(
       piece.computeVertexNormals()
       const groundPart = mesh(piece, groundM.material, 0, 0, Z)
       groundPart.castShadow = false
+      groundPart.renderOrder = 1
       yield 'malhas'
     }
   if (!(pos.array instanceof Float32Array) || !geom.index)
