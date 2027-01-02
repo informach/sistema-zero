@@ -42,22 +42,7 @@ jobs:
       - working-directory: packages/studio
         run: bun node_modules/@playwright/test/cli.js install --with-deps ${{ matrix.engine }}
       - run: bun test ./packages/familia/src/components/familia/lesson-activities/crises/story.test.ts
-      - name: Preparar guias temporários na prova de desenvolvimento
-        run: |
-          node --input-type=module <<'NODE'
-          import {createRequire} from 'node:module'
-          import {mkdirSync} from 'node:fs'
-          import {dirname} from 'node:path'
-          import {CENA} from './docs/propostas/frustracoes-e-crises-2027-01-02/gen/arte-ativ.mjs'
-          import {CENAS} from './docs/propostas/frustracoes-e-crises-2027-01-02/atividades/cenas.mjs'
-          const sharp=createRequire(process.cwd()+'/packages/admin/package.json')('sharp')
-          for(const [name,[child,{fala,...o}]] of Object.entries(CENAS)){
-            const file='packages/familia/public/atividades/crises/'+name
-            mkdirSync(dirname(file),{recursive:true})
-            const image=sharp(Buffer.from(CENA[child](o).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace(/ style="[^"]*"/,'')))
-            for(const suffix of ['','-720'])await image.webp().toFile(file+suffix+'.webp')
-          }
-          NODE
+      - run: node packages/familia/scripts/crises.mjs
       - run: node packages/familia/tests/crises-browser.mjs
         env:
           ENGINE: ${{ matrix.engine }}

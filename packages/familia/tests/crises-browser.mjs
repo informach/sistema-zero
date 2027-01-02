@@ -87,12 +87,17 @@ await runFamiliaComponentBrowser(
               [...document.querySelectorAll('.fc-story img')].map((img) => img.decode()),
             )
           })
-          const issues = await page.evaluate(medirLargura)
-          if (issues.length) failures.push([label(n), issues])
           if (width === 360 && n === '03' && kind === 1) {
             const stop = await story.locator('.fc-stop').boundingBox()
             if (!stop || stop.y < 56 || stop.y + stop.height > 576 || stop.height < 60)
               failures.push(['Paro aqui', stop])
+            const reachable = await story.locator('.fc-stop').evaluate((button) => {
+              const r = button.getBoundingClientRect()
+              return button.contains(
+                document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2),
+              )
+            })
+            if (!reachable) failures.push(['Paro aqui coberto', stop])
             await page.screenshot({ path: join(artifacts, 'espera-360x640.png') })
           }
           if (
@@ -110,10 +115,12 @@ await runFamiliaComponentBrowser(
             })
             if (size > 640) failures.push([label(n), 'altura', size])
           }
-          const saved = await page.evaluate(() => {
-            const y = window.scrollY
+          // medirLargura rola até os controles pequenos. Fotografe a espera antes disso.
+          const saved = await page.evaluate(() => window.scrollY)
+          const issues = await page.evaluate(medirLargura)
+          if (issues.length) failures.push([label(n), issues])
+          await page.evaluate(() => {
             window.scrollTo({ top: 0, behavior: 'instant' })
-            return y
           })
           await page.screenshot({
             path: join(artifacts, label(n) + '.png'),
