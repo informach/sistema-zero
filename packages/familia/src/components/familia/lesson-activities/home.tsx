@@ -52,7 +52,7 @@ export function useCatalog(activity: Props, profile: Profile) {
 }
 export function Home({ activity }: { activity: Props }) {
   const context = useContext(FamilyContext)
-  if (!context || (context.index !== 1 && context.index < 5)) return null
+  if (!context || context.index === 10 || (context.index !== 1 && context.index < 5)) return null
   return <Ideas key={context.profile.child?.id ?? 'guest'} activity={activity} {...context} />
 }
 function Ideas({ activity, profile, index }: { activity: Props; profile: Profile; index: number }) {
@@ -73,7 +73,7 @@ function Ideas({ activity, profile, index }: { activity: Props; profile: Profile
       ? Number(answers.lastUse) || 0
       : index === 6 && answers.genre === 5
         ? 0
-        : ([0, 1, 2, 3, 4, 4][index - 5] ?? 0)
+        : ([0, 1, 2, 3, 4][index - 5] ?? 0)
   if (failed)
     return (
       <p role="alert">

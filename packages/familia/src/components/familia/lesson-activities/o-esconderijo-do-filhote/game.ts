@@ -37,6 +37,7 @@ export function game(a: LearningAnswers) {
   const bad = good ? paths.find((p) => p !== good) : undefined
   return {
     paths,
+    fixed: a.fix === 1,
     good,
     bad,
     home: places[Number(good)] ?? places[0],

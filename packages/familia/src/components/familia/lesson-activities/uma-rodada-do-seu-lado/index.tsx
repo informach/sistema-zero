@@ -272,28 +272,32 @@ export default function Basketball(activity: Props) {
                   ]}
                   texts={genre.outcome.map(text)}
                 />
-                {gate && (gate.open || gate.lessonId === activity.lessonId) && (
-                  <div className="fa-info">
-                    <h3>Quer um jogo do jeito {of}?</h3>
-                    {gate.open ? (
-                      <>
-                        <p>O “Criar um jogo” já tá aberto pra você.</p>
-                        <a
-                          className="sz-btn"
-                          href={cursoHref(activity.courseSlug) + '/ferramentas/criar-um-jogo'}
-                        >
-                          Abrir o Criar um jogo
-                        </a>
-                      </>
-                    ) : (
-                      <p>
-                        Conclua a aula e libere o “Criar um jogo”. Você responde três perguntas, e
-                        ele sai pronto.
-                      </p>
-                    )}
-                  </div>
-                )}
-                <Again activity={activity} />
+                <Again activity={activity}>
+                  {gate && (gate.open || gate.lessonId === activity.lessonId) && (
+                    <div className="fa-summary fa-blue fa-line">
+                      <Art id="puzzle" size={54} />
+                      <div className="fa-stack">
+                        <h3>Quer um jogo do jeito {of}?</h3>
+                        {gate.open ? (
+                          <>
+                            <p>O “Criar um jogo” já tá aberto pra você.</p>
+                            <a
+                              className="sz-btn"
+                              href={cursoHref(activity.courseSlug) + '/ferramentas/criar-um-jogo'}
+                            >
+                              Abrir o Criar um jogo
+                            </a>
+                          </>
+                        ) : (
+                          <p>
+                            Conclua a aula e libere o “Criar um jogo”. Você responde três perguntas,
+                            e ele sai pronto.
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </Again>
               </Reveal>
             )}
           </>

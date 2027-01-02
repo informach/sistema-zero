@@ -167,6 +167,7 @@ function WeekQuestion({ profile }: { profile: ReturnType<typeof useProfiles> }) 
         {child.answers.nome?.pronoun === 'ela' ? 'da' : 'do'} {child.answers.nome?.first} pra ajudar{' '}
         {child.answers.nome?.pronoun ?? 'ele'} a pensar, explicar ou inventar?
       </p>
+      <p>Essa pergunta só aparece uma vez.</p>
       <div className="flex flex-wrap gap-2">
         {times.map((label, i) => (
           <button

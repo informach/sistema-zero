@@ -76,3 +76,21 @@
     min-height: 328px;
   }
 }
+
+.fa-initial {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #087a58;
+  color: white;
+  font-weight: 800;
+}
+.fa-map {
+  gap: 112px 8px;
+  min-height: 360px;
+}
+.fa-map > div {
+  line-height: 1.12;
+}

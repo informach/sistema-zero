@@ -73,6 +73,8 @@ function Fixture() {
     const slot = n === 0 ? 0 : 2
     const last = parts?.[slot]
     if (!last || !lesson.sectionProgress) throw Error('Parte da atividade ausente')
+    // Mapa e habilidades são essenciais nos manifestos. Exercitamos também o jogo como obrigatório.
+    const required = n === 1 || n === 3 || n === 10
     const model: typeof lesson = {
       ...lesson,
       title: titles[position - 1] ?? item.title,
@@ -80,12 +82,12 @@ function Fixture() {
       sectionProgress: {
         ...lesson.sectionProgress,
         total: 3,
-        completed: n === 10 ? 2 : 3,
-        percent: n === 10 ? 67 : 100,
+        completed: required ? 2 : 3,
+        percent: required ? 67 : 100,
         sections: lesson.sectionProgress.sections.slice(0, 3).map((s, i) => ({
           ...s,
           title: i === slot ? item.title : s.title,
-          status: i < 2 || n !== 10 ? 'completed' : 'available',
+          status: i < 2 || !required ? 'completed' : 'available',
         })),
       },
       learningProgress: { sectionId: last.id, blocks: [] },
@@ -100,7 +102,7 @@ function Fixture() {
           sortOrder: n === 0 ? 501 : 504,
           content: {
             kind: 'interactive',
-            required: n === 10,
+            required,
             hints: [],
             title: item.title,
             instructions: item.instructions,
@@ -110,7 +112,7 @@ function Fixture() {
         },
       ],
     }
-    if (n === 10)
+    if (required)
       Object.assign(window, {
         model,
         valid: (answers: LearningAnswers) => platformCompleted(ready.id, answers),
@@ -135,7 +137,7 @@ function Fixture() {
                     lesson={model}
                     nextLessonHref={null}
                     viewerWatermark={null}
-                    viewerId={n === 10 ? user.id : null}
+                    viewerId={required ? user.id : null}
                     viewerSessionId={null}
                     lessonDraftsEnabled={false}
                     creationSharingEnabled={false}

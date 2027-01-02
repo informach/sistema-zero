@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { Pencil, RotateCcw, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Art, Listen, Options } from '../shared'
 import { type Game, obstacles } from './game'
@@ -37,7 +37,9 @@ export function Play({ model, close }: { model: Game; close: () => void }) {
       </header>
       <main className="fa-stack">
         <h2 className="fa-line" id="forest-title" tabIndex={-1}>
-          <Art id="dino" size={60} />
+          <span className="forest-cub">
+            <Art id="floresta-festa" size={180} />
+          </span>
           {stage === 'won' ? 'Achou!' : stage === 'ready' ? 'Pronto!' : 'Cadê o filhote?'}
         </h2>
         {stage === 'start' && (
@@ -57,7 +59,7 @@ export function Play({ model, close }: { model: Game; close: () => void }) {
             <p>{model.prize?.[1]}</p>
             {parent ? (
               <button type="button" className="sz-btn" onClick={() => set('start')}>
-                Jogar de novo
+                <RotateCcw size={18} /> Jogar de novo
               </button>
             ) : (
               <>
@@ -69,7 +71,7 @@ export function Play({ model, close }: { model: Game; close: () => void }) {
                 />
                 {choice === 3 && (
                   <div>
-                    <label htmlFor="forest-idea">Outra ideia minha</label>
+                    <label htmlFor="forest-idea">Escreva ou fale a sua ideia</label>
                     <input
                       id="forest-idea"
                       autoComplete="off"
@@ -78,17 +80,19 @@ export function Play({ model, close }: { model: Game; close: () => void }) {
                       value={idea}
                       onChange={(e) => write(e.target.value)}
                     />
-                    <LocalVoice write={write} />
-                    <Listen read={() => idea} />
+                    <div className="fa-line" style={{ marginTop: 12 }}>
+                      <LocalVoice write={write} />
+                      <Listen read={() => idea} />
+                    </div>
                   </div>
                 )}
                 {choice !== undefined && (choice !== 3 || idea.trim()) && (
                   <button type="button" className="sz-btn" onClick={() => set('ready')}>
-                    Mudar a {model.away[0].toLowerCase()}
+                    <Pencil size={18} /> Mudar a {model.away[0].toLowerCase()}
                   </button>
                 )}
                 <button type="button" className="fa-link" onClick={() => set('start')}>
-                  Jogar de novo
+                  <RotateCcw size={18} /> Jogar de novo
                 </button>
               </>
             )}

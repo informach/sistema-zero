@@ -11,6 +11,21 @@ import { Art, Listen, Next, Outcome, type Profile, type Props } from './shared'
 import { ChildSuggestions } from './suggestions'
 import './map.css'
 const ids = topicIds as readonly (string | null)[]
+const featured = [
+  'janelas',
+  'gato',
+  'pecas',
+  'dino',
+  'bola',
+  'carro',
+  'musica',
+  'jogar',
+  'arte',
+  'espaco',
+  'hq',
+  'cozinha',
+]
+const topicArt = (id: number) => (ids[id] === 'pecas' ? 'blocos' : 'assuntos/' + id)
 const themes = matchingThemes('')
 const name = (id: number) => themes.find((t) => t.key === ids[id])?.name
 export default function MapPage(activity: Props) {
@@ -92,7 +107,7 @@ function Picker({ activity, profile }: { activity: Props; profile: Profile }) {
     else if (selected.length >= 3) warn(true)
     else pick([...selected, t])
   }
-  const visible = query.trim() ? matchingThemes(query) : themes.slice(0, 12)
+  const visible = query.trim() ? matchingThemes(query).map((t) => t.key) : featured
   return (
     <>
       <Steps
@@ -130,7 +145,7 @@ function Picker({ activity, profile }: { activity: Props; profile: Profile }) {
             />
           </label>
           <div className="fa-topics">
-            {[...new Set([...selected, ...visible.map((t) => ids.indexOf(t.key))])]
+            {[...new Set([...selected, ...visible.map((key) => ids.indexOf(key))])]
               .filter((t) => t >= 0)
               .map((t) => (
                 <button
@@ -139,7 +154,7 @@ function Picker({ activity, profile }: { activity: Props; profile: Profile }) {
                   aria-pressed={selected.includes(t)}
                   onClick={() => toggle(t)}
                 >
-                  <Art id={'assuntos/' + t} size={52} />
+                  <Art id={topicArt(t)} size={52} />
                   {name(t)}
                   {selected.includes(t) && <Check size={17} />}
                 </button>
@@ -173,28 +188,38 @@ function Picker({ activity, profile }: { activity: Props; profile: Profile }) {
             <h3>Leve pra casa</h3>
             <div className="fa-paper fa-stack">
               <b>“Do que você queria me mostrar outro dia?”</b>
-              <p>Depois · Veja junto por um minutinho, sem olhar outra coisa.</p>
-              <p>Repare se {pronoun} se anima e começa a explicar.</p>
-              <Listen
-                read={() =>
-                  'Do que você queria me mostrar outro dia? Veja junto por um minutinho, sem olhar outra coisa. Repare se ' +
-                  pronoun +
-                  ' se anima e começa a explicar.'
-                }
-              />
+              <p>
+                <b>Depois</b>Veja junto por um minutinho, sem olhar outra coisa.
+              </p>
+              <p>
+                <b>Repare se</b>
+                {pronoun} se anima e começa a explicar.
+              </p>
+              <div className="fa-line">
+                {' '}
+                <button
+                  type="button"
+                  className="sz-btn"
+                  disabled={agreement.pending || answers.agreed === true}
+                  onClick={() => agreement.remember(0, true, () => update({ agreed: true }))}
+                >
+                  {answers.agreed ? 'Combinado. A gente pergunta como foi.' : 'Vou tentar'}
+                </button>
+                {agreement.notice}
+                <Listen
+                  read={() =>
+                    'Do que você queria me mostrar outro dia? Veja junto por um minutinho, sem olhar outra coisa. Repare se ' +
+                    pronoun +
+                    ' se anima e começa a explicar.'
+                  }
+                />
+              </div>
             </div>
           </div>
-          <button
-            type="button"
-            className="sz-btn"
-            disabled={agreement.pending || answers.agreed === true}
-            onClick={() => agreement.remember(0, true, () => update({ agreed: true }))}
-          >
-            {answers.agreed ? 'Combinado. A gente pergunta como foi.' : 'Vou tentar'}
-          </button>
-          {agreement.notice}
           <p>Quando souber, volte aqui e marque.</p>
-          <Next label="Escolher os assuntos" go={() => go(1)} />
+          <button type="button" className="sz-btn-outline" onClick={() => go(1)}>
+            Escolher os assuntos
+          </button>
         </>
       ) : (
         <>
@@ -214,17 +239,23 @@ function Picker({ activity, profile }: { activity: Props; profile: Profile }) {
                   })
                 }
               >
-                <Art id={'assuntos/' + t} size={38} />
+                <Art id={topicArt(t)} size={38} />
                 {name(t)}
               </button>
             ))}
             <div>
+              <span className="fa-initial" aria-hidden="true">
+                {child?.answers.nome?.first[0]?.toLocaleUpperCase('pt-BR')}
+              </span>
               <strong>{child?.answers.nome?.first}</strong>
               {child?.answers.idade} {child?.answers.idade === 1 ? 'ano' : 'anos'}
             </div>
           </div>
-          <div className="fa-info fa-stack">
-            <h3>{name(topic)}</h3>
+          <div className="fa-summary fa-blue fa-stack">
+            <h3 className="fa-line">
+              <Art id={topicArt(topic)} size={40} />
+              {name(topic)}
+            </h3>
             <b>O que {pronoun} faz com isso na tela?</b>
             <p>Pode marcar mais de um.</p>
             <div className="fa-line">

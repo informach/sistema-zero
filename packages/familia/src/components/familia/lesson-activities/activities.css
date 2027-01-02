@@ -7,7 +7,7 @@
   --line: var(--sz-familia-line-strong, #c0cee5);
   color: var(--ink);
   font:
-    400 1.0625rem / 1.45 Nunito,
+    400 1.0625rem / 1.45 var(--font-nunito, Nunito),
     sans-serif;
   padding: clamp(14px, 2vw, 28px);
   background: white;
@@ -46,7 +46,7 @@
   white-space: normal;
   cursor: pointer;
   font:
-    800 1rem / 1.32 Nunito,
+    800 1rem / 1.32 var(--font-nunito, Nunito),
     sans-serif;
   text-align: left;
   border-radius: 13px;
@@ -564,4 +564,34 @@
   .fa-lesson .fa-week {
     gap: 6px;
   }
+}
+
+.fa-lesson .fa-summary.fa-blue {
+  background: var(--light);
+}
+.fa-blue a.sz-btn {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 13px;
+  background: var(--blue);
+  color: white;
+  font-weight: 800;
+  text-decoration: none;
+}
+.fa-phone {
+  max-width: 440px;
+  border: 10px solid var(--ink);
+  border-radius: 24px;
+  margin: auto;
+  overflow: hidden;
+  background: var(--ink);
+}
+.fa-phone img {
+  display: block;
+}
+.fa-home .fa-paper > p > b {
+  display: block;
 }

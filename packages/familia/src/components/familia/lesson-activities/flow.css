@@ -415,7 +415,7 @@
 .fa-lesson .fa-scene-card p:first-of-type {
   background: var(--light);
 }
-.fa-known [data-known="true"] {
+.fa-known .fa-line[data-known="true"] {
   background: #def5e8;
 }
 .fa-known .fa-line {

@@ -84,8 +84,10 @@ export default function Messages(activity: Props) {
                     <Circle aria-label="Ainda não contou" />
                   )}
                   <div>
-                    <p>{line}</p>
-                    {i < count && <b>{i && pick === 0 ? 'Você contou' : 'A Debinha contou'}</b>}
+                    <p>{i < count ? <strong>{line}</strong> : line}</p>
+                    {i < count && (
+                      <span>{i && pick === 0 ? 'Você contou' : 'A Debinha contou'}</span>
+                    )}
                   </div>
                 </div>
               ))}
@@ -110,7 +112,9 @@ export default function Messages(activity: Props) {
         )}
         {step === 2 && (
           <figure>
-            <Art id="medalha" size={420} alt="Medalha na quadra com o nome da escola" />
+            <div className="fa-phone">
+              <Art id="medalha" size={420} alt="Medalha na quadra com o nome da escola" />
+            </div>
             <figcaption>A foto que a atividade deu pra ele preparar</figcaption>
           </figure>
         )}

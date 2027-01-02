@@ -1,4 +1,4 @@
-import { Check, Eye, Gamepad2, MessageCircle, RotateCcw, Search, Users } from 'lucide-react'
+import { Check, Compass, Eye, MessageCircle, RotateCcw, Search, Users } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { FamilyContext, Home, LastIdea } from './home'
 import { lessons } from './language'
@@ -20,14 +20,21 @@ export function activityPage(
   render: (profile: Profile) => ReactNode,
 ) {
   const item = lessons[index] ?? lessons[2]
+  const comparison = index === 11 && activity.answers.compared === true
   return (
     <Frame
-      activity={activity}
+      activity={
+        comparison
+          ? { ...activity, instructions: 'O que você disse na primeira aula e o que diz hoje.' }
+          : activity
+      }
       art={art}
       title={
-        index === 3
-          ? (p) => 'O que a tela pode ajudar ' + childInfo(p).who + ' a treinar'
-          : item.title
+        comparison
+          ? 'Suas respostas, lado a lado'
+          : index === 3
+            ? (p) => 'O que a tela pode ajudar ' + childInfo(p).who + ' a treinar'
+            : item.title
       }
       goal={item.goal}
     >
@@ -89,11 +96,12 @@ export function Steps({
     </nav>
   )
 }
-export function Again({ activity }: { activity: Props }) {
+export function Again({ activity, children }: { activity: Props; children?: ReactNode }) {
   return (
     <>
       {' '}
       <Home activity={activity} />
+      {children}
       <button
         type="button"
         className="fa-link"
@@ -108,7 +116,7 @@ export function Again({ activity }: { activity: Props }) {
   )
 }
 function MethodIcon({ kind }: { kind: number }) {
-  const Icon = [Users, Search, Gamepad2, MessageCircle][kind] ?? MessageCircle
+  const Icon = [Users, Search, Compass, MessageCircle][kind] ?? MessageCircle
   return <Icon aria-hidden="true" size={18} style={{ flexShrink: 0 }} />
 }
 export function Context({ kind, text }: { kind: number; text: string }) {

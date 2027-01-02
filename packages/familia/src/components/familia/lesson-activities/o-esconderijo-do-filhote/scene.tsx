@@ -36,6 +36,11 @@ export function Scene({
           </div>
         )
       )}
+      {!back && side === 'lost' && model.fixed && (
+        <span className="forest-arrow" aria-hidden="true">
+          <ArrowLeft size="100%" />
+        </span>
+      )}
       {back && (
         <button type="button" className="forest-back" onClick={back}>
           <ArrowLeft />

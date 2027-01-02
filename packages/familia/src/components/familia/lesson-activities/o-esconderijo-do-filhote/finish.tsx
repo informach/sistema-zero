@@ -1,9 +1,9 @@
-import { CircleCheck } from 'lucide-react'
+import { CircleCheck, CodeXml, Gamepad2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { assinarHref, cursoHref } from '@/lib/familia-routes'
 import { KidsHandoffButton } from '../../parents/kids-handoff-button'
 import { Again } from '../flow'
-import { Art, Next, Outcome, type Props } from '../shared'
+import { Art, Listen, Outcome, type Props } from '../shared'
 import type { Game } from './game'
 import { Play } from './play'
 
@@ -67,6 +67,10 @@ export function Finish({
 }) {
   const [play, set] = useState(false)
   const child = girl ? 'sua filha' : 'seu filho'
+  const pronoun = girl ? 'ela' : 'ele'
+  const phrase = 'Fiz um jogo pra você! Duvido que ache o filhote de primeira.'
+  const after = `Depois que ${pronoun} jogar, quem muda o jogo é ${pronoun}. Pergunte só “E se a pessoa for ${model.away[3]}?”`
+  const notice = pronoun + ' fala “E se a pessoa fizer isso?” antes de você perguntar.'
   const skills = [
     [
       'Quando você criou',
@@ -125,7 +129,30 @@ export function Finish({
           'Quando escreve um texto pra outra pessoa entender.',
         ]}
       />
-      <Next label={'Passar ' + to} go={() => set(true)} />
+      <section className="fa-home fa-stack">
+        <div className="fa-line">
+          <Art id="lar" />
+          <div style={{ flex: '1 1 160px' }}>
+            <h3>Leve pra casa</h3>
+            <p>Pra jogar com {pronoun}, neste aparelho.</p>
+          </div>
+        </div>
+        <div className="fa-paper fa-stack">
+          <h3>“{phrase}”</h3>
+          <p>{after}</p>
+          <p>
+            <b>Repare se</b>
+            {notice}
+          </p>
+          <div className="fa-line">
+            <button className="sz-btn" type="button" onClick={() => set(true)}>
+              <Gamepad2 size={21} />
+              Passar {to}
+            </button>
+            <Listen read={() => [phrase, after, 'Repare se', notice].join(' ')} />
+          </div>
+        </div>
+      </section>
       {play && <Play model={model} close={() => set(false)} />}
       <h3>Ninguém te deu aula antes, e saiu um jogo</h3>
       <p>
@@ -135,14 +162,16 @@ export function Finish({
       <div className="fa-list">
         {signals.map(([title, text]) => (
           <div key={title} className="fa-summary">
-            <CircleCheck color="#087a58" />
-            <b>{title}</b>
+            <b className="fa-line" style={{ flexWrap: 'nowrap' }}>
+              <CircleCheck style={{ flexShrink: 0 }} color="#087a58" />
+              {title}
+            </b>
             <p>{text}</p>
           </div>
         ))}
       </div>
       <div className="fa-summary fa-line">
-        <Art id="dino" size={52} />
+        <CodeXml size={46} color="var(--blue)" aria-hidden="true" />
         <p style={{ flex: '1 1 240px' }}>
           <b>
             {girl ? 'Se ela quiser criar um jogo só dela,' : 'Se ele quiser criar um jogo só dele,'}

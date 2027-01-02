@@ -173,7 +173,23 @@ await runFamiliaComponentBrowser(
         passed = false
         daughter = n === 4
         guest = n === 3
-        if (n === 10) await page.route('**/api/members/courses/*/lessons/*', readLesson)
+        const gated = [1, 3, 10].includes(n)
+        const complete = page.getByRole('button', { name: 'Concluir aula', exact: true }).last()
+        if (gated) {
+          await page.route('**/api/members/courses/*/lessons/*', readLesson)
+          await page.route('**/learning-attempts', gradeGame)
+        }
+        async function completed() {
+          await page
+            .locator('button:enabled')
+            .filter({ hasText: 'Concluir aula' })
+            .last()
+            .waitFor({ timeout: 12000 })
+          assert.equal(passed, true)
+          assert.equal(await complete.isEnabled(), true)
+          await page.unroute('**/learning-attempts', gradeGame)
+          await page.unroute('**/api/members/courses/*/lessons/*', readLesson)
+        }
         await page.goto(origin + '/?lesson=' + n)
         await page
           .locator('.fa-lesson')
@@ -190,6 +206,25 @@ await runFamiliaComponentBrowser(
           await page.screenshot({ path: join(artifacts, 'abertura-' + n + '.png') })
         if (n === 0 || n === 11) await page.locator('.fa-survey').waitFor()
         if (n === 1) await page.locator('.fa-next').waitFor()
+        if (gated) assert.equal(await complete.isDisabled(), true)
+        assert.equal(
+          await page.getByText('Leve uma ideia para casa', { exact: true }).count(),
+          [0, 3, 11].includes(n) ? 1 : 0,
+        )
+        assert.ok(await page.getByText('Parar e anotar onde parei', { exact: true }).count())
+        if (width === 1440 && n === 1) {
+          for (const sel of [
+            'header.sz-community-chrome b',
+            '#kids-lesson-outline',
+            '.fa-lesson',
+          ]) {
+            const font = await page
+              .locator(sel)
+              .first()
+              .evaluate((el) => getComputedStyle(el).fontFamily)
+            assert.match(font, /Nunito/)
+          }
+        }
         await photo('aula-' + n)
         if (n === 0 || n === 11) {
           await click('.fa-options button', n === 0 ? 0 : 3)
@@ -232,9 +267,11 @@ await runFamiliaComponentBrowser(
           await page.locator('.fa-topics button[aria-pressed=false]').first().click()
           await page.getByText(/Você já escolheu três/).waitFor()
           await page.getByText('Continuar com 3 assuntos').click()
+          assert.equal(await complete.isDisabled(), true)
           await click('.fa-map button', 1)
           await click('.fa-chip', 0)
           await page.locator('[data-idea]').waitFor()
+          await completed()
           await photo('passo-mapa')
           await click('.fa-chip', 3)
           await page.getByRole('heading', { name: /O que uma pesquisa/ }).waitFor()
@@ -256,6 +293,7 @@ await runFamiliaComponentBrowser(
         if (n === 3) {
           for (const opt of [7, 8, 2]) await click('.fa-methods button', opt)
           assert.equal(await page.locator('.fa-methods [aria-pressed=true]').count(), 2)
+          await completed()
           await photo('passo-duas')
         }
         if (n === 5 || n === 7) {
@@ -328,11 +366,6 @@ await runFamiliaComponentBrowser(
           assert.notEqual(await phrase.innerText(), selected)
         }
         if (n === 10) {
-          // Somente esta aula usa window.model e window.valid. As respostas das outras
-          // telas podem terminar de chegar quando o navegador já abriu outra aula.
-          await page.route('**/learning-attempts', gradeGame)
-          const complete = page.getByRole('button', { name: 'Concluir aula', exact: true }).last()
-          assert.equal(await complete.isDisabled(), true)
           await click('.fa-chip', 0)
           await click('.fa-chip', 1)
           await click('.fa-options button', 1)
@@ -351,16 +384,11 @@ await runFamiliaComponentBrowser(
           await photo('passo-seta')
           assert.equal(await complete.isDisabled(), true)
           await click('.fa-next')
-          await page
-            .locator('button:enabled')
-            .filter({ hasText: 'Concluir aula' })
-            .last()
-            .waitFor({ timeout: 12000 })
-          assert.equal(passed, true)
-          assert.equal(await complete.isEnabled(), true)
-          await page.locator('[data-idea]').waitFor()
+          await completed()
+          await page.getByText(/Fiz um jogo pra você/).waitFor()
+          assert.equal(await page.locator('.fa-home').getByText('Vou tentar').count(), 0)
           await photo('passo-concluir')
-          await click('.fa-next')
+          await page.getByRole('button', { name: 'Passar pro Theo' }).click()
           const game = page.getByRole('dialog')
           const play = (label) => game.getByRole('button', { name: label, exact: true }).click()
           async function childPhoto(key) {
@@ -386,8 +414,6 @@ await runFamiliaComponentBrowser(
           await play('Ir pra caverna')
           await game.getByText('Um tucano de chapéu').waitFor()
           await play('Sair do jogo')
-          await page.unroute('**/learning-attempts', gradeGame)
-          await page.unroute('**/api/members/courses/*/lessons/*', readLesson)
         }
         if (n === 4) {
           for (const [i, method] of [1, 1, 2, 0].entries()) {

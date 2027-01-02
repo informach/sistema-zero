@@ -1,7 +1,6 @@
 'use client'
 import { tools } from '@sistemazero/core/course-tools'
-
-import { lessonCompletionRequirements } from '@sistemazero/core/learning'
+import { isPublicInteractiveBlock, lessonCompletionRequirements } from '@sistemazero/core/learning'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
 import {
   type LessonPlayerContextValue,
@@ -344,6 +343,15 @@ function ResumedLessonPlayer({
                   : null
 
   const parte = sectionPosition?.index ?? 0
+  const currentPart = lesson.sections?.[parte]
+  const hasTakeaway = lesson.blocks.some(
+    ({ id, kind, content }) =>
+      (!currentPart || currentPart.blockIds.includes(id)) &&
+      kind === 'interactive' &&
+      isPublicInteractiveBlock(content) &&
+      content.activity.type === 'platform' &&
+      takeaways.has(content.activity.readyId),
+  )
   const gomos = gomosDaAula(
     lesson.sectionProgress?.sections ??
       (lesson.sections ?? []).map((section) => ({ id: section.id })),
@@ -446,7 +454,12 @@ function ResumedLessonPlayer({
           </section>
         )}
         {notas.state === 'ok' ? (
-          <div className="sz-community-chrome mx-auto grid w-full max-w-[860px] gap-4 md:grid-cols-2">
+          <div
+            className={
+              'sz-community-chrome mx-auto grid w-full max-w-[860px] gap-4' +
+              (hasTakeaway ? '' : ' md:grid-cols-2')
+            }
+          >
             <AnotacaoDaAula
               kind="onde-parei"
               courseSlug={course.slug}
@@ -455,13 +468,15 @@ function ResumedLessonPlayer({
               inicial={notas.value.ondeParei}
               onSaved={() => router.push(courseHref)}
             />
-            <AnotacaoDaAula
-              kind="ideia"
-              courseSlug={course.slug}
-              lessonId={lesson.id}
-              viewerId={viewerId}
-              inicial={notas.value.ideia}
-            />
+            {!hasTakeaway && (
+              <AnotacaoDaAula
+                kind="ideia"
+                courseSlug={course.slug}
+                lessonId={lesson.id}
+                viewerId={viewerId}
+                inicial={notas.value.ideia}
+              />
+            )}
           </div>
         ) : (
           <section
@@ -503,3 +518,15 @@ function ResumedLessonPlayer({
     </LessonPlayerProvider>
   )
 }
+
+const takeaways = new Set([
+  'mapa-de-interesses',
+  'o-que-entrou-em-acao',
+  'tres-jeitos-de-ajudar',
+  'assiste-comigo',
+  'uma-rodada-do-seu-lado',
+  'quem-ta-do-outro-lado',
+  'da-pra-concluir-isso',
+  'atelie-de-ideias',
+  'esconderijo-do-filhote',
+])

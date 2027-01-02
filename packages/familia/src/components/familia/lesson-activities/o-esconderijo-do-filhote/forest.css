@@ -198,3 +198,27 @@
 .forest-map .forest-sprite {
   pointer-events: none;
 }
+
+.forest-arrow {
+  position: absolute;
+  left: 4%;
+  bottom: 6%;
+  width: 22%;
+  aspect-ratio: 1.4;
+  display: grid;
+  place-items: center;
+  background: #ffca43;
+  border-radius: 8px;
+  color: #142d53;
+}
+.forest-cub {
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+}
+.forest-cub img {
+  flex: none;
+  max-width: none !important;
+  transform: translate(-32%, -4%);
+}

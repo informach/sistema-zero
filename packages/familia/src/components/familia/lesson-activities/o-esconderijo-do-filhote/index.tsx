@@ -39,7 +39,13 @@ function MapView({ model }: { model: Game }) {
                 )}
                 <figcaption>
                   <strong>{model.good ? (won ? 'Se acertar' : 'Se errar') : 'Caminho'}</strong>
-                  {model.good && <p>{won ? model.prize?.[1] : model.other?.[0]}</p>}
+                  {model.good && (
+                    <p>
+                      {won
+                        ? model.prize?.[1]
+                        : model.other?.[0] + (model.fixed ? ' e uma seta pra voltar.' : '')}
+                    </p>
+                  )}
                 </figcaption>
               </figure>
             </div>
@@ -91,9 +97,13 @@ function Test({ activity, model, to }: { activity: Props; model: Game; to: strin
               {
                 [
                   'A ' + name + ' ficou vazia, e a pessoa continua presa lá dentro.',
-                  'Agora dá pra voltar e tentar a ' +
-                    model.home[0].toLowerCase() +
-                    '. Todo jogo trava em algum lugar. Você refez o caminho, achou onde parou e mudou uma coisa só.',
+                  <span key="fixed">
+                    <strong style={{ display: 'block' }}>
+                      Agora dá pra voltar e tentar a {model.home[0].toLowerCase()}
+                    </strong>
+                    Todo jogo trava em algum lugar. Você refez o caminho, achou onde parou e mudou
+                    uma coisa só.
+                  </span>,
                   'Não precisa. O resto do jogo tá funcionando. Falta uma coisa só nesta tela.',
                 ][answers.fix]
               }

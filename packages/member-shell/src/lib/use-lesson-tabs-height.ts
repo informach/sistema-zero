@@ -14,9 +14,9 @@ import { type RefObject, useEffect } from 'react'
  * abas (a aula dos cursos para pais, a sala ao vivo do adulto), deixava o rodapé solto 56px acima
  * do pé da tela, com a aula passando por baixo. Moldura sem abas declara `0px` no `<main>` da aula.
  */
-export function useLessonTabsHeight(ref: RefObject<HTMLElement | null>) {
+export function useLessonTabsHeight(ref: RefObject<HTMLElement | null> | null) {
   useEffect(() => {
-    const barra = ref.current
+    const barra = ref?.current
     if (!barra || typeof ResizeObserver === 'undefined') return
     const raiz = document.documentElement
     const publicar = () =>

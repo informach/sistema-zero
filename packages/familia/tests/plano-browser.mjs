@@ -172,30 +172,6 @@ await runFamiliaComponentBrowser(
   async ({ page, origin, artifacts }) => {
     // A imagem do Linux pode vir sem vozes. Exercite a mesma detecção do aparelho com uma voz pt-BR de teste.
     await page.addInitScript(() => {
-      // Na falha de layout, registre os elementos medidos sem mudar as notificações.
-      const measures = []
-      const observe = ResizeObserver.prototype.observe
-      ResizeObserver.prototype.observe = function (element, options) {
-        measures.push([element.tagName, element.className, element.id])
-        return observe.call(this, element, options)
-      }
-      addEventListener('error', (event) => {
-        console.error(
-          'layout-plano',
-          JSON.stringify({
-            screen: document.querySelector('[data-screen]')?.dataset.screen,
-            active: document.activeElement?.className,
-            measures: measures.slice(-8),
-            size: [
-              innerWidth,
-              innerHeight,
-              document.documentElement.clientWidth,
-              document.documentElement.scrollHeight,
-            ],
-            reason: event.message,
-          }),
-        )
-      })
       // Os dois motores recebem a mesma voz de teste, inclusive no Linux sem pacote de fala.
       const synthesis = Object.assign(new EventTarget(), {
         getVoices: () => [
@@ -225,9 +201,6 @@ await runFamiliaComponentBrowser(
       assert.match(values.get('aula') ?? '', /^aula-[4-8]$/)
       assert.ok(values.get('nome'))
       return route.fulfill({ json: 'video-' + values.get('video') })
-    })
-    page.on('console', (m) => {
-      if (m.text().startsWith('layout-plano')) console.error(m.text())
     })
     let pathUnderTest = 'abertura'
     page.on('pageerror', (error) => console.error(pathUnderTest, error.message, error.stack))
@@ -660,7 +633,17 @@ await runFamiliaComponentBrowser(
         try {
           await open('semana')
           await page.getByText('Uma pergunta rápida sobre a sua semana').waitFor()
+          await page.getByText('Essa pergunta só aparece uma vez.').waitFor()
           await capture('pergunta-sete-dias', width)
+          const question = page
+            .getByRole('heading', { name: 'Uma pergunta rápida sobre a sua semana' })
+            .locator('..')
+          for (const button of await question.getByRole('button').all()) {
+            await button.evaluate((el) =>
+              el.scrollIntoView({ block: 'center', behavior: 'instant' }),
+            )
+            await button.click({ trial: true, timeout: 5000 })
+          }
           await page.getByRole('button', { name: 'Duas ou três', exact: true }).click()
           await page.getByText(/Na primeira aula, você marcou/).waitFor()
           assert.equal(state.reflection.week, 2)

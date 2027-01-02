@@ -1,7 +1,8 @@
 import type { Survey } from '@sistemazero/core/course-tools'
 import { uses } from '@sistemazero/core/course-tools/plan'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
-import { Play } from 'lucide-react'
+import { ToolArt } from '@sistemazero/ui/course-tools'
+import { ArrowRight, Download, Play } from 'lucide-react'
 import { useContext, useEffect, useId, useRef, useState } from 'react'
 import { cursoHref } from '@/lib/familia-routes'
 import { activityPage, childInfo } from './flow'
@@ -279,12 +280,17 @@ function Comparison({
   ]
   const tip = advice(data, who, girl)
   const { data: catalog } = useCatalog(activity, profile)
-  const subject = catalog?.topics[profile.child?.answers.assunto?.[0] ?? -1]
-  const items = subject ? uses.map((u) => subject.ideas[u].tempo) : []
-  const match = items.find((i) =>
-    profile.child?.answers.exercitar?.some((s) => catalog?.trains[i.habilidade ?? '']?.includes(s)),
-  )
-  const idea = match ?? items[0]
+  const subjects = (profile.child?.answers.assunto ?? []).flatMap((id) => catalog?.topics[id] ?? [])
+  const skills = profile.child?.answers.exercitar
+  const match = subjects
+    .flatMap((subject) =>
+      uses.flatMap((use) =>
+        [subject.ideas[use].tempo, subject.ideas[use].corrido].map((idea) => ({ subject, idea })),
+      ),
+    )
+    .find(({ idea }) => skills?.some((s) => catalog?.trains[idea.habilidade ?? '']?.includes(s)))
+  const subject = match?.subject ?? subjects[0]
+  const idea = match?.idea ?? subject?.ideas.Assistir.tempo
   const skill = idea?.habilidade ?? ''
   const lines = [idea?.permite ?? '', skill + '. ' + practice[skill], catalog?.help[skill] ?? '']
   async function pdf() {
@@ -310,21 +316,23 @@ function Comparison({
   }
   return (
     <>
-      <h3>Suas respostas, lado a lado</h3>
       {!before && <p>No começo do curso, você não respondeu. Fica guardado o de hoje.</p>}
       {headings.map((h, i) => (
         <div className="fa-stack" key={h}>
           <b>{h}</b>
-          <div className={before ? 'fa-two' : ''}>
+          <div className={before ? 'fa-comparison' : ''}>
             {before && (
               <div className="fa-summary">
                 <b>Na primeira aula</b>
                 <p>{before[i]}</p>
               </div>
             )}
-            <div className="fa-info">
+            {before && <ArrowRight className="fa-between" aria-hidden="true" />}
+            <div className="fa-summary fa-blue">
               <b>Hoje</b>
-              <p>{today[i]}</p>
+              <p>
+                <strong>{today[i]}</strong>
+              </p>
             </div>
           </div>
         </div>
@@ -354,27 +362,31 @@ function Comparison({
         </>
       )}
       {plan && (
-        <div className="fa-info fa-stack">
-          {plan.open ? (
-            <>
-              <b>O seu Plano Telas Aliadas já tá aberto.</b>
-              <a
-                className="sz-btn"
-                href={cursoHref(activity.courseSlug) + '/ferramentas/plano-telas-aliadas'}
-              >
-                Abrir o meu plano
-              </a>
-            </>
-          ) : (
-            <>
-              <b>Falta só escolher por onde começar</b>
-              <p>Conclua a aula e libere o seu Plano Telas Aliadas.</p>
-            </>
-          )}
+        <div className="fa-summary fa-blue fa-line">
+          <ToolArt art="plano" />
+          <div className="fa-stack">
+            {plan.open ? (
+              <>
+                <b>O seu Plano Telas Aliadas já tá aberto.</b>
+                <a
+                  className="sz-btn"
+                  href={cursoHref(activity.courseSlug) + '/ferramentas/plano-telas-aliadas'}
+                >
+                  Abrir o meu plano
+                </a>
+              </>
+            ) : (
+              <>
+                <b>Falta só escolher por onde começar</b>
+                <p>Conclua a aula e libere o seu Plano Telas Aliadas.</p>
+              </>
+            )}
+          </div>
         </div>
       )}
       <div className="fa-line">
         <button type="button" className="sz-btn-outline" onClick={pdf}>
+          <Download size={19} />
           Baixar em PDF
         </button>
         <button type="button" className="fa-link" onClick={edit}>
