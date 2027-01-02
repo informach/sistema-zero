@@ -3,7 +3,6 @@ import type { accessDecisionAudit } from './schema'
 
 type Row = typeof accessDecisionAudit.$inferInsert
 type Pending = {
-  concurrent: boolean
   busy: boolean
   rows: Row[]
   done: {
@@ -21,7 +20,7 @@ const WINDOW_MS = 2
 // linhas na mesma rajada. Manter cada perfil em uma fila independente.
 const BUSY_MS = 25
 const BUSY_LIMIT = 16
-// Com gravação lenta ou concorrente, reunir também as decisões
+// Em qualquer lote, reunir também as decisões
 // que já estão prontas no mesmo turno, sem aumentar a espera do lote.
 const BURST_LIMIT = 48
 // Só aumentar a janela se três commits do perfil estiverem concorrendo e
@@ -72,7 +71,6 @@ function mapPair(rows: Row[]) {
 export class DecisionAuditWriter {
   private readonly pending = new Map<string, Pending>()
   private readonly writing = new Map<string, { count: number; since: number }>()
-  private since = performance.now()
   private rows = 0
   private writes = 0
   private slow = 0
@@ -90,6 +88,7 @@ export class DecisionAuditWriter {
   constructor(
     private readonly insert: (rows: Row[]) => Promise<void>,
     private readonly logger?: Logger,
+    private readonly reportIntervalMs = 60_000,
   ) {}
 
   append(row: Row, dispatch?: 'map_read'): Promise<void> {
@@ -116,7 +115,6 @@ export class DecisionAuditWriter {
           ? PAGE_WINDOW_MS
           : WINDOW_MS
       batch = {
-        concurrent: !!writing,
         busy,
         rows: [],
         done: Promise.withResolvers<void>(),
@@ -125,15 +123,15 @@ export class DecisionAuditWriter {
       this.pending.set(key, batch)
     }
     batch.rows.push(row)
-    if (batch.concurrent && batch.rows.length === (batch.busy ? BUSY_LIMIT : LIMIT)) {
-      // Com um INSERT em voo, juntar o que já está pronto no mesmo turno.
+    if (batch.rows.length === (batch.busy ? BUSY_LIMIT : LIMIT)) {
+      // Juntar também a primeira página no mesmo turno, sem esperar outro temporizador.
       // A identidade do lote protege o próximo se este alcançar o teto antes.
       queueMicrotask(() => {
         if (this.pending.get(key) === batch) this.flush(key, map)
       })
     }
     if (
-      batch.rows.length === (batch.concurrent ? BURST_LIMIT : LIMIT) ||
+      batch.rows.length === BURST_LIMIT ||
       // Sob pressão, os pares também aproveitam a janela até o próximo commit.
       (!batch.busy && (mapPair(batch.rows) || coursePair(batch.rows)))
     )
@@ -195,8 +193,13 @@ export class DecisionAuditWriter {
       if (elapsed >= 500) this.slowLibraryReads++
       this.peakLibraryRead = Math.max(this.peakLibraryRead, elapsed)
     }
-    if (end - this.since < 60_000) return
-    this.logger.info('access.audit.writes', {
+    // Publicar a janela mesmo que não haja outra decisão após a rajada.
+    // Apenas um temporizador por janela com tráfego, sem consultar o banco.
+    if (this.writes === 1) setTimeout(() => this.report(), this.reportIntervalMs).unref()
+  }
+
+  private report() {
+    const summary = {
       decisions: this.rows,
       inserts: this.writes,
       slowInserts: this.slow,
@@ -210,11 +213,11 @@ export class DecisionAuditWriter {
       mapInserts: this.mapInserts,
       slowMapReads: this.slowMapReads,
       peakMapReadMs: Math.round(this.peakMapRead),
-    })
+    }
     this.rows = this.writes = this.slow = this.peak = 0
     this.courseReads = this.courseInserts = 0
     this.libraryReads = this.slowLibraryReads = this.peakLibraryRead = 0
     this.mapInserts = this.mapReads = this.slowMapReads = this.peakMapRead = 0
-    this.since = end
+    this.logger?.info('access.audit.writes', summary)
   }
 }

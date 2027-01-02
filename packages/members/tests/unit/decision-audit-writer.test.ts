@@ -58,8 +58,8 @@ describe('gravação das decisões', () => {
     const writer = new DecisionAuditWriter(async (rows) => {
       lengths.push(rows.length)
     })
-    await Promise.all(Array.from({ length: 43 }, () => writer.append(row())))
-    expect(lengths).toEqual([4, 39])
+    await Promise.all(Array.from({ length: 87 }, () => writer.append(row())))
+    expect(lengths).toEqual([48, 39])
   })
 })
 
@@ -303,7 +303,9 @@ for (const map of [true, false]) {
     const rows = Array.from({ length: 24 }, () => (map ? mapRead() : row()))
     const append = (r: (typeof rows)[number]) => writer.append(r, map ? 'map_read' : undefined)
     const firstTwo = map ? 5 : 8
-    const pending = rows.map(append)
+    const pending = rows.slice(0, map ? 1 : 4).map(append)
+    await Promise.resolve()
+    pending.push(...rows.slice(map ? 1 : 4).map(append))
     // O restante não aguarda o primeiro commit.
     await Promise.all(pending.slice(map ? 1 : 4))
     expect(writes.map((r) => r.length)).toEqual(map ? [1, 23] : [4, 20])
@@ -311,7 +313,7 @@ for (const map of [true, false]) {
     wait.resolve()
     await Promise.all(pending)
     await Promise.all(rows.slice(0, firstTwo).map(append))
-    expect(writes.slice(-2).map((r) => r.length)).toEqual(map ? [1, 4] : [4, 4])
+    expect(writes.slice(2).map((r) => r.length)).toEqual(map ? [1, 4] : [8])
   })
 }
 
@@ -324,7 +326,9 @@ for (const map of [true, false]) {
       if (writes.length <= 2) await wait.promise
     })
     const append = () => writer.append(map ? mapRead() : row(), map ? 'map_read' : undefined)
-    const pending = Array.from({ length: map ? 5 : 8 }, append)
+    const pending = Array.from({ length: map ? 1 : 4 }, append)
+    await Promise.resolve()
+    pending.push(...Array.from({ length: 4 }, append))
     await Promise.resolve()
     expect(writes).toHaveLength(2)
     const a = append()
@@ -475,4 +479,30 @@ test('uma falha na segunda gravação rejeita a rajada sem repetir o primeiro ma
     hold.resolve()
     await pending
   }
+})
+
+test('a última rajada publica um resumo agregado mesmo sem nova decisão', async () => {
+  const reports: unknown[] = []
+  const logger = {
+    info: (message: string, fields?: Record<string, unknown>) => reports.push([message, fields]),
+    debug() {},
+    warn() {},
+    error() {},
+  }
+  const writer = new DecisionAuditWriter(async () => {}, logger, 15)
+  await Promise.all(Array.from({ length: 8 }, () => writer.append(row())))
+  expect(reports).toHaveLength(0)
+  await Bun.sleep(45)
+  expect(reports).toEqual([
+    ['access.audit.writes', expect.objectContaining({ decisions: 8, inserts: 1 })],
+  ])
+  expect(JSON.stringify(reports)).not.toContain(actorUserId)
+  expect(JSON.stringify(reports)).not.toContain(profileId)
+  await writer.append(mapRead(), 'map_read')
+  await Bun.sleep(40)
+  expect(reports).toHaveLength(2)
+  expect(reports[1]).toEqual([
+    'access.audit.writes',
+    expect.objectContaining({ decisions: 1, inserts: 1, mapReads: 1 }),
+  ])
 })
