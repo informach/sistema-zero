@@ -1,0 +1,454 @@
+.crises {
+  container-type: inline-size;
+  color: #10284f;
+}
+.crises .tool-purpose {
+  display: none;
+}
+.crises .tool-path > div {
+  padding-block: 0;
+}
+.cr-shell {
+  padding: clamp(10px, 2cqi, 24px);
+  container-type: inline-size;
+}
+.cr {
+  --blue: #0061da;
+  display: grid;
+  gap: 12px;
+  color: #10284f;
+  font-family: Nunito, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.38;
+  font-weight: 650;
+  min-width: 0;
+  margin-top: 10px;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.cr * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.cr :is(section, footer, .cr-stack, .cr-menu, .cr-form, fieldset) {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.cr h1,
+.cr h2,
+.cr h3,
+.cr b,
+.cr strong {
+  font-weight: 900;
+  line-height: 1.17;
+}
+.cr h2 {
+  font-size: 22px;
+}
+.cr h3 {
+  font-size: 19px;
+}
+.cr small {
+  font-size: 15px;
+  display: block;
+  line-height: 1.32;
+  margin-top: 3px;
+}
+.cr :is(button, a, select, input:not([type="checkbox"]), textarea) {
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 9px 10px;
+  border: 2px solid #c5d4ea;
+  border-radius: 14px;
+  background: white;
+  color: #10284f;
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  white-space: normal;
+}
+.cr :focus-visible {
+  outline: 3px solid #1654a3;
+  outline-offset: 3px;
+}
+.cr :is(input:not([type="checkbox"]), select, textarea) {
+  width: 100%;
+  margin-block: 4px;
+  cursor: auto;
+}
+.cr input[type="checkbox"] {
+  width: 23px;
+  height: 23px;
+  vertical-align: middle;
+}
+.cr label {
+  font-size: 15px;
+  font-weight: 800;
+}
+.cr button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.cr :is(button, a).cr-primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+  width: 100%;
+  min-height: 50px;
+  font-size: 18px;
+  font-weight: 900;
+}
+.cr button.cr-link {
+  border-color: transparent;
+  color: var(--blue);
+  background: transparent;
+}
+.cr button[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: #e6f0ff;
+}
+.cr button[aria-pressed="true"]:not(.cr-option)::after {
+  content: "✓";
+  position: absolute;
+  right: 2px;
+  top: 1px;
+  background: var(--blue);
+  color: white;
+  font-size: 12px;
+  border-radius: 50%;
+  padding: 0 3px;
+}
+.cr button {
+  position: relative;
+}
+.cr .cr-option {
+  justify-content: flex-start;
+  text-align: left;
+}
+.cr .cr-option > svg {
+  color: var(--blue);
+  flex: none;
+  margin-left: auto;
+}
+.cr :is(.cr-two, .cr-three, .cr-grid) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.cr :is(.cr-three, .cr-grid) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cr .cr-grid button,
+.cr .cr-three button,
+.cr button.cr-fig {
+  flex-direction: column;
+  padding: 6px 3px;
+  font-size: 15px;
+  text-align: center;
+  gap: 5px;
+}
+.cr .cr-grid .cr-option svg,
+.cr .cr-three .cr-option svg {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  background: white;
+  border-radius: 50%;
+}
+.cr .cr-grid .cr-art {
+  max-height: 60px;
+}
+.cr .cr-art {
+  display: block;
+  width: 100%;
+  max-height: 210px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.cr .cr-fig {
+  align-items: stretch;
+  justify-content: start;
+}
+.cr .cr-fig strong {
+  color: var(--blue);
+  font-size: 15px;
+}
+.cr .cr-fig .cr-art {
+  height: clamp(65px, 20cqi, 164px);
+}
+.cr .cr-menu button,
+.cr button.cr-gate {
+  justify-content: flex-start;
+  text-align: left;
+  gap: 12px;
+  min-height: 76px;
+}
+.cr .cr-thumbs {
+  width: 32%;
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.cr .cr-thumbs img {
+  flex: 1;
+  max-height: 80px;
+}
+.cr .cr-gate img {
+  width: 52px;
+  flex: none;
+}
+.cr .cr-gate svg {
+  margin-left: auto;
+  flex: none;
+}
+.cr .subindo {
+  background: #fff6e3;
+  border-color: #f0b35a;
+}
+.cr .crise {
+  background: #ffefea;
+  border-color: #f0937f;
+}
+.cr .travada {
+  background: #eef3ff;
+  border-color: #9fb4de;
+}
+.cr :is(.cr-row, header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cr .cr-row > * {
+  flex: 1 1 44px;
+  text-align: center;
+}
+.cr .cr-row .cr-primary {
+  flex: 3;
+}
+.cr .cr-row button {
+  padding-inline: 5px;
+  font-size: 15px;
+}
+.cr :is(.cr-hint, .cr-avoid, .cr-green) {
+  padding: 15px;
+  border-radius: 18px;
+  background: #eef3fb;
+  display: grid;
+  gap: 7px;
+}
+.cr .cr-avoid {
+  background: #fff0dd;
+}
+.cr .cr-green {
+  background: #ddf4ec;
+}
+.cr progress {
+  width: 100%;
+  accent-color: var(--blue);
+  height: 12px;
+}
+.cr .cr-form > .cr-stack:not(.active),
+.cr .cr-wide {
+  display: none;
+}
+.cr .cr-alert {
+  color: #b42b16;
+  border-color: #e98470;
+}
+@container (min-width: 550px) {
+  .cr .cr-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .cr .cr-menu {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cr .cr-menu button {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cr .cr-thumbs {
+    width: 100%;
+  }
+}
+@container (min-width: 780px) {
+  .cr :is(.cr-setup, .cr-form) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+  .cr .cr-form > .cr-stack:not(.active) {
+    display: grid;
+  }
+  .cr .cr-mobile {
+    display: none;
+  }
+  .cr .cr-wide {
+    display: flex;
+  }
+  .cr .cr-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.cr-full:not([open]) {
+  display: none;
+}
+dialog.cr-full {
+  inset: 0;
+  margin: 0;
+  background: white;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  padding: 0;
+  border: 0;
+  display: block;
+  overflow: auto;
+  overscroll-behavior: contain;
+  container-type: inline-size;
+}
+body:has(dialog.cr-full[open]) {
+  overflow: hidden;
+}
+.cr-full > section {
+  max-width: 760px;
+  margin: auto;
+  padding: clamp(12px, 3cqi, 28px);
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  min-height: 100dvh;
+}
+.cr-full h1 {
+  font-size: clamp(27px, 8cqi, 44px);
+}
+.cr-full .cr-step,
+.cr-full .cr-child {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: clamp(18px, 5cqi, 24px);
+  line-height: 1.35;
+}
+.cr-step > .cr-art {
+  width: clamp(60px, 18cqi, 115px);
+}
+.cr-step footer {
+  margin-top: auto;
+}
+.cr-step footer button.cr-primary {
+  min-height: 56px;
+  font-size: 20px;
+}
+.cr-full .cr-people {
+  background: #ffcc46;
+  align-content: space-between;
+  max-width: none;
+}
+.cr-people h1 {
+  font-size: clamp(34px, 10cqi, 90px);
+}
+.cr-breath {
+  display: block;
+  width: 62px;
+  height: 62px;
+  max-width: 62px;
+  border-radius: 50%;
+  border: 10px solid #b5d1ff;
+  background: #1660ca;
+  animation: cr-breathe 10s ease-in-out infinite;
+}
+@keyframes cr-breathe {
+  0%,
+  100% {
+    transform: scale(0.54);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cr-breath {
+    display: none;
+  }
+}
+.cr-full .cr-child {
+  height: 100dvh;
+}
+.cr-child > .cr-big {
+  flex: 1;
+  min-height: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.cr-big .cr-art {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  height: 0;
+  object-fit: contain;
+}
+.cr-child .cr-next {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.cr-next .cr-art,
+.cr-child .cr-row .cr-art {
+  width: 45%;
+  max-height: 19dvh;
+}
+.cr-child .cr-row .cr-art {
+  margin: auto;
+}
+.cr-child progress {
+  height: 24px;
+  flex: none;
+}
+.cr-dots {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.cr-dots span {
+  border: 2px solid #153364;
+  border-radius: 50%;
+  width: clamp(23px, 8cqi, 50px);
+  aspect-ratio: 1;
+  text-align: center;
+}
+@media (max-height: 440px) and (orientation: landscape) {
+  .cr-full .cr-child {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: stretch;
+    gap: 5px;
+  }
+  .cr-child header {
+    grid-column: span 2;
+  }
+  .cr-child > .cr-big {
+    grid-row: span 4;
+  }
+  .cr-full .cr-step {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .cr-step header,
+  .cr-step footer,
+  .cr-step progress {
+    grid-column: span 2;
+  }
+  .cr-step > .cr-art {
+    display: none;
+  }
+}

@@ -66,6 +66,8 @@ export const answersSchema = z.strictObject({
 })
 export type Answers = Partial<z.infer<typeof answersSchema>>
 export interface Tool {
+  subject?: 'Ele' | 'Ela' | 'O plano'
+  purpose?: string
   id: string
   slug: string
   title: string
@@ -76,6 +78,7 @@ export interface Tool {
   requires: Info[]
 }
 export const gameTool: Tool = {
+  subject: 'Ele',
   id: 'jogo',
   slug: 'criar-um-jogo',
   title: 'Criar um jogo',
@@ -86,6 +89,7 @@ export const gameTool: Tool = {
   requires: ['nome', 'idade', 'assunto', 'exercitar'],
 }
 export const planTool: Tool = {
+  subject: 'O plano',
   id: 'plano',
   slug: 'plano-telas-aliadas',
   title: 'Plano Telas Aliadas',
@@ -96,6 +100,7 @@ export const planTool: Tool = {
   requires: ['nome', 'idade', 'assunto', 'exercitar', 'participar'],
 }
 export const dizerTool: Tool = {
+  subject: 'Ela',
   id: 'dizer',
   slug: 'o-que-eu-digo-agora',
   title: 'O que eu digo agora?',
@@ -105,7 +110,47 @@ export const dizerTool: Tool = {
   audience: 'Feita para cursos de quem tem filho',
   requires: ['nome', 'idade', 'assunto'],
 }
-export const tools: readonly Tool[] = [dizerTool, gameTool, planTool]
+export const crisisTools = {
+  diario: {
+    id: 'diario',
+    slug: 'diario-das-crises',
+    title: 'Diário das crises',
+    art: 'diario',
+    subject: 'Ele',
+    description:
+      'Conte o que veio antes, o que ajudou e o que deu certo. O diário mostra o que se repete.',
+    purpose: 'Descobrir o que se repete e testar um ajuste de cada vez.',
+    duration: '1 minuto',
+    requires: ['nome', 'idade'],
+    audience: 'Feita para cursos de quem tem filho',
+  },
+  agora: {
+    id: 'agora',
+    slug: 'agora-e-depois',
+    title: 'Agora e depois',
+    art: 'agoradepois',
+    subject: 'Ela',
+    description: 'Seu filho vê o dia dele, quanto falta e o que vem depois.',
+    purpose: 'Ajudar seu filho a ver o dia, quanto falta e o que vem depois.',
+    duration: '',
+    requires: ['nome', 'idade'],
+    audience: 'Feita para cursos de quem tem filho',
+  },
+  hora: {
+    id: 'hora',
+    slug: 'na-hora-da-crise',
+    title: 'Na hora da crise',
+    art: 'hora',
+    subject: 'Ela',
+    description:
+      'Você prepara na calma. Na hora, toca no que tá vendo e segue um passo de cada vez.',
+    purpose: 'Saber o que fazer na hora, do jeito que funciona com o seu filho.',
+    duration: '',
+    requires: ['nome', 'idade'],
+    audience: 'Feita para cursos de quem tem filho',
+  },
+} satisfies Record<string, Tool>
+export const tools: readonly Tool[] = [dizerTool, gameTool, planTool, ...Object.values(crisisTools)]
 export const defaultTitle = 'Use a tela a favor do seu filho'
 export const configSchema = (catalog: readonly Tool[] = tools) =>
   z

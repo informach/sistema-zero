@@ -21,8 +21,7 @@ export function LockedGame({
         <p className="text-sm font-bold text-muted-foreground">{title}</p>
         <h1 className="sz-display text-2xl">“{tool.title}” ainda não abriu</h1>
         <p>
-          {tool.id === 'dizer' ? 'Ela' : tool.id === 'plano' ? 'O plano' : 'Ele'} abre quando você
-          concluir a aula {gate.number}.
+          {tool.subject ?? 'Ele'} abre quando você concluir a aula {gate.number}.
           {left !== undefined &&
             ' ' +
               (gate.started

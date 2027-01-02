@@ -22,6 +22,37 @@ concurrency:
   group: familia-larguras-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  crises:
+    name: Frustrações e crises (${{ matrix.browser }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/studio
+        run: bun node_modules/@playwright/test/cli.js install --with-deps ${{ matrix.browser }}
+      - run: node packages/familia/tests/fixtures/crises-guides.mjs
+      - run: node packages/familia/tests/crises-browser.mjs
+        env:
+          CRISIS_BROWSER: ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crises-${{ matrix.browser }}
+          path: .cache/familia-mesa/crises-${{ matrix.browser }}/
+          include-hidden-files: true
+          retention-days: 14
+
   plano:
     name: Plano Telas Aliadas (${{ matrix.browser }})
     runs-on: ubuntu-24.04

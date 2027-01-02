@@ -13,7 +13,39 @@ export function ToolArt({ art }: { art: string }) {
         strokeWidth="1.4"
         strokeLinejoin="round"
       >
-        {art === 'fala' ? (
+        {art === 'diario' || art === 'agoradepois' || art === 'hora' ? (
+          <g
+            transform="translate(0 3) scale(.333)"
+            strokeWidth="3.4"
+            fill="none"
+            strokeLinecap="round"
+          >
+            {art === 'diario' ? (
+              <>
+                <path d="M22 8h60c5 0 8 3 8 8v56c0 5-3 8-8 8H22z" fill="#5B9BFF" />
+                <path d="M22 8v72M14 22h14M14 38h14M14 54h14M14 68h14" />
+                <path d="M40 20h38v20H40z" fill="#fff" />
+                <path d="M42 54l8 8 22-16" stroke="#fff" strokeWidth="6" />
+              </>
+            ) : art === 'agoradepois' ? (
+              <>
+                <path d="M6 16h40v56H6z" fill="#FFD25A" />
+                <path d="M62 16h40v56H62z" fill="#DDF3FF" />
+                <path d="M6 46h40v26H6z" fill="#FF9F43" />
+                <circle cx="82" cy="44" r="10" fill="#5B9BFF" />
+                <path d="M49 44h10M55 39l5 5-5 5" />
+              </>
+            ) : (
+              <>
+                <path
+                  d="M54 80C24 62 8 46 8 29 8 14 20 6 32 8c10 1 18 8 22 16 4-8 12-15 22-16 12-2 24 6 24 21 0 17-16 33-46 51z"
+                  fill="#F76B61"
+                />
+                <path d="M34 42h12l6-12 8 24 6-12h10" stroke="#fff" strokeWidth="5.5" />
+              </>
+            )}
+          </g>
+        ) : art === 'fala' ? (
           <g
             transform="translate(0 3) scale(.333)"
             stroke="#142d53"
@@ -223,7 +255,7 @@ export function ToolCards({
                     Abrir <ArrowRight size={19} />
                   </span>
                 )}
-                <small>{t.duration}</small>
+                {t.duration && <small>{t.duration}</small>}
               </footer>
             </article>
           ),

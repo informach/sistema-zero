@@ -1,6 +1,12 @@
 import type { LibraryLearnerPresentation } from '@sistemazero/core/activity-library'
 import type { ToolConfig, ToolState } from '@sistemazero/core/course-tools'
-import type { Entry, Inputs, Trial } from '@sistemazero/core/course-tools/crises'
+import type {
+  Agreement,
+  Entry,
+  Inputs,
+  Routine,
+  Trial,
+} from '@sistemazero/core/course-tools/crises'
 import type { PlanDay, PlanSettings } from '@sistemazero/core/course-tools/plan-commands'
 import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { activityAttemptObjects } from './activity-attempt-objects.schema'
@@ -1972,8 +1978,8 @@ export const adultCrisisProfiles = members.table(
     person: text('person'),
     settings: jsonb('settings').$type<Omit<Inputs, 'entries'>>().notNull(),
     trial: jsonb('trial').$type<Trial>(),
-    routine: jsonb('routine').$type<Record<string, unknown>>(),
-    agreement: jsonb('agreement').$type<Record<string, unknown>>(),
+    routine: jsonb('routine').$type<Routine>(),
+    agreement: jsonb('agreement').$type<Agreement>(),
     shareDigest: text('share_digest').unique(),
     sharedAt: timestamp('shared_at', { withTimezone: true }),
     disabledAt: timestamp('disabled_at', { withTimezone: true }),

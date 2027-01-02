@@ -1,4 +1,6 @@
 import type { ToolCommand, ToolState } from '@sistemazero/core/course-tools'
+import { crisisTools } from '@sistemazero/core/course-tools'
+import type { CrisisCommand } from '@sistemazero/core/course-tools/crises'
 import type { PlanCommand } from '@sistemazero/core/course-tools/plan-commands'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
@@ -11,6 +13,7 @@ import {
   withMap,
 } from '../../../application/learning/course-tools'
 import { resolveGrants } from './course-tool-grants'
+import { executeCrisis } from './crises.repository'
 import type { Database } from './db'
 import { readFamilyInterests } from './learning-activity-store'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
@@ -45,6 +48,23 @@ export class CourseToolsRepository implements ToolStore {
       )
       .limit(1)
     return !!row
+  }
+  async crisis(
+    context: LearningStorageContext,
+    courseId: string,
+    cmd: CrisisCommand,
+    staff: boolean,
+  ) {
+    if (context.kind !== 'adult_account') throw new ForbiddenError('A ficha é da conta adulta.')
+    const { accountId } = context
+    return withLearningStorageWrite(this.db, context, this.clock, async (tx, _, at, budget) => {
+      await budget()
+      await lockTools(tx, accountId, courseId)
+      const grants = await resolveGrants(tx, accountId, courseId, at, cmd.tool)
+      if (!staff) requireToolGrant(crisisTools[cmd.tool], grants)
+      await budget()
+      return executeCrisis(tx, accountId, courseId, cmd, at)
+    })
   }
   async plan(context: LearningStorageContext, courseId: string, cmd: PlanCommand, staff: boolean) {
     if (context.kind !== 'adult_account') throw new ForbiddenError('A ficha é da conta adulta.')

@@ -1,5 +1,6 @@
 import {
   applyToolCommand,
+  crisisTools,
   currentChild,
   gameTool,
   type Info,
@@ -10,6 +11,7 @@ import {
   type ToolState,
   topicSchema,
 } from '@sistemazero/core/course-tools'
+import type { CrisisCommand, CrisisState } from '@sistemazero/core/course-tools/crises'
 import type { PlanCommand, PlanView } from '@sistemazero/core/course-tools/plan-commands'
 import { ValidationError } from '@sistemazero/core/errors'
 import { ForbiddenError } from '@sistemazero/core/http'
@@ -58,7 +60,8 @@ export function withMap(state: ToolState, topics: number[] = []): ToolState {
 export function changeState(state: ToolState, cmd: ToolCommand, at: string) {
   return applyToolCommand(state, cmd, at, invalid)
 }
-export function requiredTool(cmd?: ToolCommand | PlanCommand) {
+export function requiredTool(cmd?: ToolCommand | PlanCommand | CrisisCommand) {
+  if (cmd?.action === 'crisis') return crisisTools[cmd.tool]
   if (cmd?.action === 'plan') return planTool
   if (cmd?.action === 'save' || cmd?.action === 'drop') return gameTool
 }
@@ -67,6 +70,12 @@ export function requireToolGrant(tool: Tool, grants: readonly string[]) {
     throw new LessonLockedError(`Conclua a aula que libera “${tool.title}”.`)
 }
 export interface ToolStore {
+  crisis?(
+    context: LearningStorageContext,
+    courseId: string,
+    cmd: CrisisCommand,
+    staff: boolean,
+  ): Promise<CrisisState>
   hasPublishedActivity?(courseId: string): Promise<boolean>
   plan?(
     context: LearningStorageContext,
@@ -90,7 +99,12 @@ export class CourseToolService {
   ) {}
   access(request: LearningCourseRequest, slug: string, cmd?: ToolCommand): Promise<ToolState>
   access(request: LearningCourseRequest, slug: string, cmd: PlanCommand): Promise<PlanView>
-  async access(request: LearningCourseRequest, slug: string, cmd?: ToolCommand | PlanCommand) {
+  access(request: LearningCourseRequest, slug: string, cmd: CrisisCommand): Promise<CrisisState>
+  async access(
+    request: LearningCourseRequest,
+    slug: string,
+    cmd?: ToolCommand | PlanCommand | CrisisCommand,
+  ) {
     const tool = requiredTool(cmd)
     if (request.actor.contentPreview || request.actor.userId !== request.actor.accountId)
       throw new ForbiddenError('Entre com a sua conta no Família.')
@@ -139,6 +153,12 @@ export class CourseToolService {
     if (!staff && tool) {
       requireToolGrant(tool, await this.store.unlocked(context, course.id))
       access.assertCurrent()
+    }
+    if (cmd?.action === 'crisis') {
+      if (!this.store.crisis) invalid()
+      const result = await this.store.crisis(context, course.id, cmd, staff)
+      access.assertCurrent()
+      return result
     }
     if (cmd?.action === 'plan') {
       if (!this.store.plan) invalid()

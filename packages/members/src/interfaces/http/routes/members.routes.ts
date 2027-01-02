@@ -1,5 +1,6 @@
 import { InstantSchema } from '@sistemazero/core/contracts'
 import { toolCommandSchema } from '@sistemazero/core/course-tools'
+import { crisisCommand } from '@sistemazero/core/course-tools/crises'
 import { planCommandSchema } from '@sistemazero/core/course-tools/plan-commands'
 import { creativeToolAccessRef } from '@sistemazero/core/creations'
 import { ValidationError } from '@sistemazero/core/errors'
@@ -1448,6 +1449,15 @@ export function membersRoutes(deps: MembersRoutesDeps) {
             const plan = planCommandSchema.safeParse(body)
             if (!plan.success) throw new ValidationError('Confira o plano.')
             return deps.courseExecution.tools.access(courseRequest(headers), params.slug, plan.data)
+          }
+          if (typeof body === 'object' && body && 'action' in body && body.action === 'crisis') {
+            const parsed = crisisCommand.safeParse(body)
+            if (!parsed.success) throw new ValidationError('Confira as opções.')
+            return deps.courseExecution.tools.access(
+              courseRequest(headers),
+              params.slug,
+              parsed.data,
+            )
           }
           const cmd = toolCommandSchema.safeParse(body)
           if (!cmd.success) throw new ValidationError('Confira a ficha.')
