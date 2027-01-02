@@ -1,9 +1,9 @@
 import { expect, type Page, test } from '@playwright/test'
+import { abrirProjetoPadrao } from './helpers/abrirProjetoPadrao'
 
 async function createProject(page: Page): Promise<void> {
   await page.goto('/')
-  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
-  await page.getByRole('button', { name: 'Criar e abrir' }).click()
+  await abrirProjetoPadrao(page)
   await expect(page).toHaveURL(/\/editor\//, { timeout: 15_000 })
 }
 

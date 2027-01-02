@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { expect, type Page, test } from '@playwright/test'
+import { abrirProjetoPadrao } from './abrirProjetoPadrao'
 import { maiorAtrasoDaPagina, replaceBridgeScript } from './bridgeEditor'
 
 export { maiorAtrasoDaPagina, replaceBridgeScript }
@@ -85,8 +86,7 @@ export async function createProject(
   opcoes: { segurarAutosave?: boolean } = {},
 ): Promise<void> {
   await page.goto(opcoes.segurarAutosave ? '/?casca=1&autosave-ms=600000' : '/?casca=1')
-  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
-  await page.getByRole('button', { name: 'Criar e abrir' }).click()
+  await abrirProjetoPadrao(page)
   await expect(page).toHaveURL(/\/editor\//, { timeout: 15_000 })
   await page.getByRole('tab', { name: /^Mensagens do jogo/ }).click()
 }
