@@ -17,6 +17,12 @@ export function Wait({ state }: { state: State }) {
   const ready = size >= 0 && (help >= 0 || !seconds)
   const [manual, setManual] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [running, run] = useState(false)
+  useEffect(() => {
+    if (!running) return
+    const section = root.current?.closest('.fc-story')
+    section?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    window.speechSynthesis?.cancel()
+  }, [running])
   const [elapsed, setElapsed] = useState(0)
   const origin = useRef(0)
   const result = observe(day, seconds, help, Number(a[name + 'Time']) || 0, true)
@@ -28,7 +34,7 @@ export function Wait({ state }: { state: State }) {
   const root = useRef<HTMLDivElement>(null)
   function align() {
     requestAnimationFrame(() =>
-      root.current?.closest('.fc-story')?.scrollIntoView({ block: 'start' }),
+      root.current?.closest('.fc-story')?.scrollIntoView({ block: 'start', behavior: 'instant' }),
     )
   }
   function tick(time: number, stop = false) {

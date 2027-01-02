@@ -76,7 +76,7 @@ await runFamiliaComponentBrowser(
       '#root{position:relative}.kids-menu.sticky{position:relative!important}.sz-lesson-nav-immersive{position:static!important}nav[aria-label="Principal"].fixed,#kids-lesson-outline{position:absolute!important}'
     for (const width of [360, 768, 1440]) {
       await page.setViewportSize({ width, height: width === 360 ? 640 : 960 })
-      await page.emulateMedia({ reducedMotion: 'reduce' })
+
       for (let kind = 0; kind < 4; kind++) {
         const label = (n) => String(kind + 1) + '-' + n + '-' + width
         console.log(browser, width, kind)
@@ -91,14 +91,14 @@ await runFamiliaComponentBrowser(
           if (issues.length) failures.push([label(n), issues])
           if (width === 360 && n === '03' && kind === 1) {
             const stop = await story.locator('.fc-stop').boundingBox()
-            if (!stop || stop.y + stop.height > 640 || stop.height < 60)
+            if (!stop || stop.y + stop.height > 576 || stop.height < 60)
               failures.push(['Paro aqui', stop])
             await page.screenshot({ path: join(artifacts, 'espera-360x640.png') })
           }
           if (
             width === 360 &&
             (await options.count()) &&
-            !(await story.locator('.fc-feedback').count())
+            !(await story.locator('.fc-feedback,.fc-home').count())
           ) {
             const size = await story.evaluate((el) => {
               const list = [...el.querySelectorAll('.fc-body .fa-options button')].filter(
@@ -110,14 +110,20 @@ await runFamiliaComponentBrowser(
             })
             if (size > 640) failures.push([label(n), 'altura', size])
           }
-          await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+          const saved = await page.evaluate(() => {
+            const y = window.scrollY
+            window.scrollTo({ top: 0, behavior: 'instant' })
+            return y
+          })
           await page.screenshot({
             path: join(artifacts, label(n) + '.png'),
             fullPage: true,
             style: shotStyle,
           })
+          await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), saved)
         }
         try {
+          await page.emulateMedia({ reducedMotion: kind === 1 ? 'no-preference' : 'reduce' })
           await page.goto(origin + '/?lesson=' + (kind + 12) + '&width=' + width)
           await story.waitFor()
           await photo('01')
@@ -159,8 +165,11 @@ await runFamiliaComponentBrowser(
             await options.nth(2).click()
             await options.nth(3).click()
             await photo('02')
-            await click('Ir de segundo em segundo')
-            for (let i = 0; i < 11; i++) await click('Mais um segundo')
+            await click('Começar a espera')
+            await story
+              .locator('.fc-signal [aria-current=step]')
+              .filter({ hasText: 'Ficando difícil' })
+              .waitFor({ timeout: 13000 })
             await photo('03')
             await click('Paro aqui')
             await photo('04')
