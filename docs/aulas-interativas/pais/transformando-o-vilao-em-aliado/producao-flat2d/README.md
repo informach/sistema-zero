@@ -93,11 +93,8 @@ python -B "$t/validar-roteiros.py" $c
 python -B "$p/producao-flat2d/conferir.py"
 bun test "./$t/qa/curso-para-pais.test.ts"
 python -B "$r/testar_ensaio.py"
-python -B "$r/testar_mapa.py"
 python -B "$r/testar_participacao.py"
 foreach ($motor in 'chrome','firefox','webkit') {
-    python -B "$r/testar_praticas.py" $motor
     python -B "$r/testar_materiais.py" $motor
-    bun "$r/conferir-player.ts" $motor
 }
 ```

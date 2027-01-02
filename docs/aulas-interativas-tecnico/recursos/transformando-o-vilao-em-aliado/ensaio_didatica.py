@@ -128,7 +128,7 @@ def publicar(ensaios, prod, fontes, put):
     cenas3['O que olhar antes de escolher?'][3]['painel']='carta-dica'
     objetos('E qual é a minha parte?',f1='tablet',f3='relogio')
     mostrar('Atividade que orienta, em poucas palavras',f1='carta-parou carta-dica')
-    mostrar('Como isso cabe na minha casa?',f1='dedos dedo dica',f3='chegada carta-chegou')
+    mostrar('Como isso cabe na minha casa?',f1='dedos dedo dica',f3='chegada carta-chegou',f5='cel-liberou-dizer cel-curso-dizer cel-dizer-lista cel-dizer-frase')
     aplicar(ensaios,artes)
     artes['ambiente']=imagem('art/aulas/estudio/jantar-casa.svg')
     for n, aula in enumerate(ensaios,1):

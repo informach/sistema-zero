@@ -12,14 +12,10 @@ Pesquisar junto, dar uma pista quando o filho já achou uma resposta e escolher 
 
 ### Dá pra concluir isso?
 
-Compare o que duas fontes mostram. Escolha o que já dá para afirmar e combine onde conferir.
+O Dedé fez uma pergunta e apareceram três respostas. Em qual dá pra confiar? Opcional.
+
+### O que fica desta aula
 
 Com tempo, fale “não sei, vamos ver?” e procurem juntos. Na correria, faça uma pergunta e saia. Quem tá dizendo isso? O que essa pessoa mostrou? O que ainda falta saber? Quando ele pesquisar sozinho, depois peça pra ele te contar o que descobriu.
 
-[Experimentar a prática](index.html#7) · [Roteiro](transformando-o-vilao-em-aliado-aula-7.roteiro.md)
-
-Para concluir, assista aos vídeos. A prática é opcional.
-
-[Registrar minha resposta da aula 7](index.html#plano-7)
-
-Quando surge uma pergunta, por onde ele começa?
+[Roteiro](transformando-o-vilao-em-aliado-aula-7.roteiro.md)

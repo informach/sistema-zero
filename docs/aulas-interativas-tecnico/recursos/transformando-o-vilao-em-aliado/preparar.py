@@ -77,6 +77,13 @@ REMIND = [
     'Com tempo, abra um programa de slides e pergunte que jogo ele quer criar. O que a pessoa vê primeiro? E se ela acertar? E se ela errar? Se o jogo dele travar e você não puder parar, deixe uma pista. Faz de conta que você nunca viu esse jogo. E, se uma aula ensinar seu filho a criar, seja o primeiro a jogar.',
     'No dia com tempo, façam uma coisa juntos. No dia corrido, deixe uma frase. Pro dia em que você não pode parar, deixe uma atividade escolhida antes. Comece por um só. Se ele disser não, o convite continua de pé.',
 ]
+# As atividades são prontas da plataforma (pacote da Família). Cada número é a parte da aula em que ela entra, depois do vídeo.
+PRONTAS=ROOT/'docs/propostas/vilao-em-aliado-2026-12-30/atividades'
+ATIVIDADES=[{'mapa-de-interesses':2},{'o-que-entrou-em-acao':1,'o-que-treinar':2},{'tres-jeitos-de-ajudar':3},{'assiste-comigo':3},
+    {'uma-rodada-do-seu-lado':4},{'quem-ta-do-outro-lado':3},{'da-pra-concluir-isso':3},{'atelie-de-ideias':3},{'esconderijo-do-filhote':3},{'antes-de-ir':3}]
+def pronta(chave):
+    return json.loads((PRONTAS/(chave+'.json')).read_text(encoding='utf8'))['blocks'][0]['content']
+
 def put(path, content):
     path.parent.mkdir(exist_ok=True, parents=True)
     if not isinstance(content,str):
@@ -197,7 +204,7 @@ def generate():
         meta,*parts=re.split('^## ',lesson.strip(),flags=re.M)
         title,goal,name,instructions=meta.strip().split('|')
         parte_pratica=1 if n==2 else len(parts)
-        ensaio=dict(titulo=title,objetivo=goal,pratica=name,praticaAposParte=parte_pratica,titulos=[p.split('|')[0].strip() for p in parts],cenas=[])
+        ensaio=dict(titulo=title,objetivo=goal,pratica=name,convite=instructions,praticaAposParte=parte_pratica,titulos=[p.split('|')[0].strip() for p in parts],cenas=[])
         ensaios.append(ensaio)
         slug=f'{SLUG}-aula-{n}'
         desc=[f'# Aula {n}. {title}',goal,f'[Percorrer as cenas](producao-flat2d/ensaio.html#{n})','| Parte | O que você vai experimentar |\n|---|---|']
@@ -206,7 +213,8 @@ def generate():
         reading.extend([f'## {n}. {title}',goal,f'Esta aula tem {[0,1,"dois","três","quatro"][len(parts)]} vídeos, um para cada parte.'])
         manifest=dict(version=5,courseSlug=SLUG,lessonSlug=slug,title=title,blocks=[],sections=[])
         blocks=manifest['blocks']
-        if n<=len(RETIRED) and RETIRED[n-1]: manifest['retireBlockKeys']=RETIRED[n-1].split()
+        # As práticas, os registros do plano e o banco de ideias da edição anterior saem da aula.
+        manifest['retireBlockKeys']=[*(RETIRED[n-1].split() if n<=len(RETIRED) else []),f'pratica-a{n}',f'plano-a{n}',*(['banco-de-ideias'] if n==10 else [])]
         for j,(part,key) in enumerate(zip(parts,KEYS[n-1].split(),strict=True),1):
             cid=f'video-a{n}-{key}'
             clip,ss,sc,obj,speech=scene(n,j,cid,part.strip())
@@ -230,11 +238,11 @@ def generate():
                 reading.append(f'{character} pergunta “{sentence}”' if character and sentence.endswith('?') else f'{character} diz “{sentence}”' if character else sentence)
                 if n==2 and j==1 and 'Mapa de Interesses do Meu Filho' in sentence:
                     beat['falas'][-1]['retomarMapa']=True
-                    reading.append('[Voltar ao mapa da aula 1](index.html#1)')
+                    reading.append('Atividade para rever, na plataforma: Mapa de interesses do meu filho, da aula 1')
             if n==1 and j==1: reading.append('[Baixar a apostila do curso](apostila.pdf)')
             if j==parte_pratica and j<len(parts):
                 beat['falas'][-1]['praticar']=True
-                reading.append(f'[Fazer a atividade {name}](index.html#{n})')
+                reading.append(f'Atividade desta parte, na plataforma: {name}')
             desc[-1]+=f'\n| {j}. {t} | {obj} |'
             blocks.append(dict(key=cid,plannedVideo=f'Título: {t}\n\n{obj} Nova gravação flat 2D. Ver {slug}.roteiro.md, parte {j}.'))
             section=dict(key=key,title=t,objective=obj,intent='delivery' if n==10 and j==3 else 'explanation',
@@ -274,7 +282,7 @@ def generate():
                 modulos=['variacoes.js','antes.js','demonstracoes.js','semana.js',*({2:['reconhecer.js'],3:['duas-pistas.js','cinco-perguntas.js','tres-formas.js'],5:['jogo-em-casa.js']}.get(n,[])),'componentes.js','familia.js']
             codigo='\n'.join((HERE/nome).read_text('utf8').rstrip('\n') if nome=='componentes.js' else (HERE/nome).read_text('utf8') for nome in modulos)
             resumo=n==1 and not banco
-            titulo='Banco de ideias da família' if banco else name
+            titulo='Banco de ideias da família' if banco else nome_previa
             if n==1:
                 # A prática de abertura nem recebe as propostas do fim do curso.
                 dados=json.dumps([grupos,[t[:4]+pistas[t[1]] for t in temas]],ensure_ascii=False) if resumo else catalogo
@@ -300,21 +308,16 @@ def generate():
         if n==1:
             banco_html=montar_atividade(True)
             put(OUT/'banco-de-ideias.html',frame(banco_html).replace('<body>','<title>Banco de ideias da família</title><body>'))
-        practice=montar_atividade()
-        index.append((name,practice))
-        def incluir_plano():
-            atividade=plano.replace('data-etapa="10"',f'data-etapa="{n}"',1)
-            add('plano-a'+str(n),kind='interactive',title='Plano Telas Aliadas',
-                instructions=CONVITES[n-1]+' Registro opcional, sem nota. As escolhas ficam no progresso do responsável.',
-                hints=[],required=False,activity=dict(type='html',html=atividade))
-        if n==10: incluir_plano()
-        add('pratica-a'+str(n),apos=parte_pratica,kind='interactive',title=name,instructions=instructions+('' if n==1 else ' Depois da primeira tentativa, toque em “E se a situação mudar?” para experimentar outro caso.')+' Prática opcional, sem nota.',hints=[],required=False,activity=dict(type='html',html=practice),**({'collects':['assunto']} if n==1 else {}))
-        if n!=10: incluir_plano()
-        add('resumo-a'+str(n),kind='rich_text',markdown=('## O que fica desta aula\n\n' if n==2 else '## Para experimentar em casa\n\n')+REMIND[n-1])
+        # A prévia local guarda as práticas da edição anterior, só pra consulta. O que vai pra aula são as prontas.
+        nome_previa='Meu combinado da semana' if n==10 else name
+        index.append((nome_previa,montar_atividade()))
+        for chave,parte in ATIVIDADES[n-1].items():
+            conteudo=pronta(chave)
+            add(chave,apos=parte,**conteudo)
+            if conteudo['required']: manifest['sections'][parte-1]['completion']['blockIds'].append(chave)
+        add('resumo-a'+str(n),kind='rich_text',markdown='## O que fica desta aula\n\n'+REMIND[n-1])
         if n==1: add('apostila',apos=1,kind='materials',title='Apostila do curso: '+TITLE,bookPreview=True,items=[])
         if n==10:
-            add('banco-de-ideias',kind='interactive',title='Banco de ideias da família',
-                instructions='Se quiser outro exemplo para o seu combinado, busque o assunto do seu filho e escolha só uma das ideias.',hints=[],required=False,activity=dict(type='html',html=banco_html))
             receipt=json.loads((ROOT/'docs/qa/certificados-2026-11-30/vilao-producao.json').read_text(encoding='utf8'))
             assert receipt['slug']==SLUG and receipt['workloadHours']==2
             official=receipt['configuration']
@@ -322,21 +325,20 @@ def generate():
                 signatures=official['signatures'],accentColor=official['accentColor'],baseImageUrl=official['baseImageUrl'],
                 bodyText='Explorou como apoiar o filho ao assistir, jogar, se comunicar, pesquisar e criar.')
             section['completion']['blockIds'].append('certificado')
-        end=['### '+name,instructions,REMIND[n-1]]
-        if parte_pratica<len(parts): end[0]+=f' · Após a parte {parte_pratica}'
-        desc+=end+['[Experimentar a prática](index.html#'+str(n)+') · [Roteiro](%s.roteiro.md)'%slug+(' · [Apostila](apostila.pdf)' if n==1 else ''),
-            'Para concluir, assista aos vídeos'+(' e emita seu certificado' if n==10 else '')+'. A prática é opcional.']
-        if n==10: desc.append('[Banco de ideias da família](banco-de-ideias.html)')
         if n==1:
-            reading.append('[Abrir o mapa](index.html#1)')
-        elif parte_pratica==len(parts) and n!=10:
-            reading.append(f'[Fazer a atividade {name}](index.html#{n})')
-        plano_url='index.html#plano'+('-'+str(n) if n<10 else '')
-        rotulo='Guardar meu mapa' if n==1 else 'Abrir meu Plano Telas Aliadas' if n==10 else 'Registrar minha resposta da aula '+str(n)
-        plano_link=f'[{rotulo}]({plano_url})'
-        if n==10: reading.append('A atividade “Antes de ir” repete as quatro perguntas do começo do curso. Ela e as ferramentas da página do curso já têm as telas desenhadas e ainda vão ser programadas.')
-        desc.extend([plano_link,CONVITES[n-1]])
-        reading.append(plano_link)
+            # A primeira parte da primeira aula são as quatro perguntas, antes de qualquer vídeo.
+            abre='antes-de-comecar'
+            conteudo=pronta(abre)
+            blocks.insert(0,dict(key=abre,content=conteudo))
+            manifest['sections'].insert(0,dict(key=abre,title=conteudo['title'],objective='Contar como você vê as telas hoje, pra comparar no fim do curso.',intent='application',
+                blockKeys=[abre],workspaceKey=None,externalTool=None,pendingMedia=[],completion=dict(version=1,blockIds=[])))
+        desc+=[f"### {c['title']}\n\n{c['instructions']} "+('Conta para concluir a aula.' if c['required'] else 'Opcional.')
+               for c in map(pronta,[*(['antes-de-comecar'] if n==1 else []),*ATIVIDADES[n-1]])]
+        desc+=['### O que fica desta aula',REMIND[n-1],'[Roteiro](%s.roteiro.md)'%slug+(' · [Apostila](apostila.pdf)' if n==1 else '')]
+        if n==10: desc.append('Para concluir, assista aos vídeos e emita seu certificado.')
+        if n==1: reading.insert(next(i for i,x in enumerate(reading) if x.startswith('### Parte 1')),'Antes do primeiro vídeo, a aula abre com a atividade Antes de começar. São quatro perguntas.')
+        fim='O que a tela pode ajudar seu filho a treinar' if n==2 else name
+        if n==2 or parte_pratica==len(parts): reading.append(f'Atividade desta parte, na plataforma: {fim}')
         catalog.extend([f'### Aula {n}. {title}',goal+f' [Abrir aula]({slug}.md)'])
         for suffix,lines in [('.md',desc),('.roteiro.md',script)]: put(OUT/(slug+suffix),'\n\n'.join(lines))
         put(PROD/f'aula-{n}.storyboard.md','\n\n'.join(story))

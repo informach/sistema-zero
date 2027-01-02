@@ -12,14 +12,10 @@ Ensinar alguma coisa junto numa chamada, dar uma pista antes de a mensagem sair 
 
 ### Quem tá do outro lado?
 
-Em cada cena, escolha o que você diria e veja o que seu filho pode responder. Se a chamada cair, comece por “A conversa ficou pra depois”.
+Três conversas que acontecem pela tela. Em cada uma, escolha o que você diz. Opcional.
+
+### O que fica desta aula
 
 Numa chamada, empreste as mãos e deixe as palavras com ele. Antes de uma mensagem sair, peça “Lê de novo, como se você fosse o seu amigo.” Pra quando você não pode ficar perto, deixe ele treinar numa atividade e, no fim do dia, pergunte quem mandou a coisa mais engraçada.
 
-[Experimentar a prática](index.html#6) · [Roteiro](transformando-o-vilao-em-aliado-aula-6.roteiro.md)
-
-Para concluir, assista aos vídeos. A prática é opcional.
-
-[Registrar minha resposta da aula 6](index.html#plano-6)
-
-Lembre de uma conversa que aconteceu pela tela.
+[Roteiro](transformando-o-vilao-em-aliado-aula-6.roteiro.md)

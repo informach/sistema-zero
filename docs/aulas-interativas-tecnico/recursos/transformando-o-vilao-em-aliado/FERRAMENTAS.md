@@ -54,7 +54,7 @@ A pessoa compra o curso. **As ferramentas são um bônus de quem faz o curso** (
 - **Antes de abrir**, a ferramenta já aparece na página do curso, com cadeado e “Abre quando você concluir a aula 5”. A próxima da fila mostra quantas aulas faltam.
 - **Na hora em que abre**, a comemoração de fim de aula mostra “Você liberou uma ferramenta”, com o botão “Abrir agora”. “Próxima aula” continua sendo o botão principal.
 - **Depois de aberta, não fecha mais**, nem quando o curso acaba, nem se a aula for trocada no admin.
-- **O que conta pra concluir a aula:** os vídeos, como hoje. O Mapa de Interesses também conta, na aula 1, e a pergunta “onde ele mais precisa da sua ajuda”, na aula 2, porque o “Criar um jogo” usa as duas respostas. As outras atividades continuam opcionais. Hoje a plataforma recusa uma atividade deste formato como condição da aula: isso muda junto com a liberação das ferramentas.
+- **O que conta pra concluir a aula:** os vídeos, como hoje. O Mapa de Interesses também conta, na aula 1, e a pergunta “onde ele mais precisa da sua ajuda”, na aula 2, porque o “Criar um jogo” usa as duas respostas. As outras atividades continuam opcionais. As dez aulas já trazem as atividades prontas desde 02/01/2027.
 
 O **Plano Telas Aliadas é ferramenta**. Ele não faz parte da aula 10, que só apresenta. A atividade da aula 10 é “Antes de ir”.
 

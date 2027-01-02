@@ -13,14 +13,10 @@ Jogar junto ou observar de perto, dar uma pista mesmo sem entender do jogo e esc
 
 ### Uma rodada do seu lado
 
-Compare as duas tentativas na curva. Depois teste a sua. Se quiser montar uma partida para seu filho, escolha Criar um jogo.
+O Dedé tá num jogo que você nunca viu. Olhe uma rodada inteira e escolha o que dizer. Opcional.
+
+### O que fica desta aula
 
 Com tempo, jogue junto ou sente do lado e pergunte por que ele escolheu aquilo. Só tem um minuto? Espere a rodada acabar e mostre onde olhar. Não pode parar? Deixe um jogo que orienta e, no fim do dia, pergunte qual foi a parte mais difícil.
 
-[Experimentar a prática](index.html#5) · [Roteiro](transformando-o-vilao-em-aliado-aula-5.roteiro.md)
-
-Para concluir, assista aos vídeos. A prática é opcional.
-
-[Registrar minha resposta da aula 5](index.html#plano-5)
-
-Que jogo ele costuma escolher? Você também pode marcar que ele não joga.
+[Roteiro](transformando-o-vilao-em-aliado-aula-5.roteiro.md)

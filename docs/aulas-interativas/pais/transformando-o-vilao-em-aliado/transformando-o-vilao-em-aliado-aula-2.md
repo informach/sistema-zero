@@ -9,16 +9,16 @@ Reconheça as habilidades que seu filho usa para se organizar, pensar e resolver
 | 1. As funções executivas | Entender como a criança mantém um objetivo em mente, segura um impulso, muda de plano e organiza os próprios passos. |
 | 2. Lógica e raciocínio | Entender como a criança compara, explica, investiga uma causa e testa uma ideia. Descobrir o que o celular acrescentou à investigação. |
 
-### O que entrou em ação? · Após a parte 1
+### O que entrou em ação?
 
-Experimente lembrar de um pedido enquanto resolve outra coisa. Depois, observe o que muda quando a criança precisa esperar, mudar de plano ou organizar uma tarefa.
+Seis cenas de crianças usando a tela. O que cada uma tá exercitando? Opcional.
+
+### O que a tela pode ajudar seu filho a treinar
+
+Marque uma ou duas coisas que ele ainda acha difíceis. Conta para concluir a aula.
+
+### O que fica desta aula
 
 Planejar, decidir e resolver problemas são habilidades que seu filho usa na escola e na vida. Ele precisa de oportunidades pra praticar. Ao rever o vídeo, a Debinha percebeu por que a cabana caiu e pôde testar uma ideia dela.
 
-[Experimentar a prática](index.html#2) · [Roteiro](transformando-o-vilao-em-aliado-aula-2.roteiro.md)
-
-Para concluir, assista aos vídeos. A prática é opcional.
-
-[Registrar minha resposta da aula 2](index.html#plano-2)
-
-Pense no mesmo filho do mapa. Registre uma ou duas situações em que ele precisa de ajuda.
+[Roteiro](transformando-o-vilao-em-aliado-aula-2.roteiro.md)

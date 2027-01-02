@@ -416,7 +416,7 @@
     "id": "a1",
     "n": 1,
     "title": "Mapa de interesses do meu filho",
-    "lead": "Esta página é sobre o seu filho. O que você marcar no mapa da aula 1 também serve pro Plano Telas Aliadas, que abre quando você concluir a aula 10.",
+    "lead": "Esta página é sobre o seu filho. O que você marcar no mapa da aula 1 fica guardado e serve pras ferramentas que vão abrindo na página do curso.",
     "blocos": [
       {
         "t": "titulo",
@@ -1730,13 +1730,19 @@
         "titulo": "Dá pra mudar no meio",
         "texto": "Você começa junto e ele fala “Agora deixa comigo”. Dê um tempo. Se ele chamar de novo, talvez uma pista já resolva.",
         "icone": "volta"
+      },
+      {
+        "t": "dica",
+        "titulo": "Faltou a frase na hora?",
+        "texto": "Quando você conclui a aula 3, **O que eu digo agora?** abre na página do curso. Toque no que aconteceu, e ela te dá uma frase pronta pra falar com ele.",
+        "icone": "fala"
       }
     ],
     "fields": [
       "O que meu filho quer conseguir fazer?",
       "Como eu vou ajudar? Que parte posso deixar com ele?"
     ],
-    "letra": 18
+    "letra": 17
   },
   {
     "id": "cap4",
@@ -3366,7 +3372,7 @@
       },
       {
         "t": "helena",
-        "texto": "O Júlio nunca tinha feito um jogo na vida. Começou por um bem pequeno, com duas caixas e quatro etiquetas.",
+        "texto": "O Júlio nunca tinha feito um jogo na vida. Começou por um bem pequeno, com duas caixas e quatro bagagens.",
         "pose": "helena-feliz"
       }
     ],
@@ -3388,7 +3394,7 @@
           [
             "treino-robo-parou",
             "Planejar um caminho",
-            "O robô bateu na parede. Por onde ele vai agora?"
+            "O robô bateu na pedra. Por onde ele vai agora?"
           ],
           [
             "treino-nina-tenis",
@@ -3439,7 +3445,7 @@
         "cab": ["Idade", "O jogo"],
         "linhas": [
           ["Até 6 anos", "Separar bicho grande e bicho pequeno, com você do lado."],
-          ["7 a 10 anos", "Levar o robô até o tesouro, com uma parede a mais a cada vez."],
+          ["7 a 10 anos", "Levar o robô até o tesouro, com uma pedra a mais a cada vez."],
           [
             "11 anos ou mais",
             "Uma história em que ele escolhe o que o personagem faz e vê no que dá. A próxima, quem monta é ele."
@@ -7209,15 +7215,15 @@
           ["tablet", "Dia sem tempo nenhum", "Deixe uma atividade pronta. Página {pag:c10-dias}."],
           [
             "convite",
-            "Plano Telas Aliadas",
-            "Abra na página do curso ou escreva na página {pag:plano}."
+            "Faltou a frase, um jogo ou um plano",
+            "Abra **O que eu digo agora?**, **Criar um jogo** ou **Plano Telas Aliadas** na página do curso. O plano também tá na página {pag:plano}."
           ]
         ],
         "largo": true
       }
     ],
     "fields": [],
-    "letra": 17.4,
+    "letra": 15.8,
     "curto": "Pra consultar depois"
   }
 ]

@@ -748,6 +748,6 @@ Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor
 
 Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade “Antes de ir” e veja o que mudou. Depois, conclua a aula, abra o seu plano e marque o seu primeiro dia.
 
-[Prática · Meu combinado da semana](../index.html#10)
+[Prática · Antes de ir](../index.html#10)
 
 [Plano Telas Aliadas](../index.html#plano)

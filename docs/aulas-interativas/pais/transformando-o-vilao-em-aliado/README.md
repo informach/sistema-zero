@@ -1,26 +1,25 @@
 # Transformando o vilão em aliado
 
-**Edição de trabalho de 01/01/2027.** Dez aulas para responsáveis. As duas primeiras têm duas partes cada, a aula 5 tem quatro e as demais têm três. **Cada parte é um vídeo**, com a sua ideia, a sua cena e o seu fechamento. A leitura e o ensaio mostram “Parte 1 de 3 · Vídeo 1” antes de cada uma. São 29 vídeos. Esta edição ainda não tem vídeos, áudio ou publicação.
+**Edição de trabalho de 02/01/2027.** Dez aulas para responsáveis. As duas primeiras têm duas partes cada, a aula 5 tem quatro e as demais têm três. **Cada parte é um vídeo**, com a sua ideia, a sua cena e o seu fechamento. A leitura e o ensaio mostram “Parte 1 de 3 · Vídeo 1” antes de cada uma. São 29 vídeos. Esta edição ainda não tem vídeos, áudio ou publicação.
 
-Para avaliar no seu computador, abra [COMECE-AQUI.html](COMECE-AQUI.html) nesta pasta com o navegador. Escolha **Começar pela aula 1** para acompanhar as cenas desde o início ou selecione uma aula para testar a prática. Depois da última fala da aula 1, **Abrir o mapa** leva à atividade. Quando terminar, escolha **Guardar meu mapa**, selecione o símbolo e a faixa de idade, guarde as respostas e siga para **Ver a aula 2**. Ao fim da primeira parte da aula 2, escolha **Fazer a atividade**. Depois da prática, selecione **Continuar a aula 2 · Parte 2** para voltar à história da Debinha. O percurso funciona sem servidor e sem login. Os links para as fontes externas precisam de internet.
+Para avaliar no seu computador, abra [COMECE-AQUI.html](COMECE-AQUI.html) nesta pasta com o navegador e escolha **Começar pela aula 1**. O percurso mostra as falas e as cenas, sem servidor e sem login. As atividades funcionam só na plataforma.
 
-[Abrir o percurso](producao-flat2d/percurso.html) · [Ler as falas](leitura.html) · [Ensaiar as cenas](producao-flat2d/ensaio.html) · [Praticar](index.html) · [Consultar a pesquisa](pesquisa.html)
+[Abrir o percurso](producao-flat2d/percurso.html) · [Ler as falas](leitura.html) · [Ensaiar as cenas](producao-flat2d/ensaio.html) · [Consultar a pesquisa](pesquisa.html)
 
-## Plano Telas Aliadas
+## As atividades
 
-O plano é uma **ferramenta**, e não uma atividade da aula. A atividade é pra aprender e fica dentro da aula. A ferramenta é pra usar com o filho, fica na página do curso, abre quando a pessoa conclui a aula escolhida e continua depois do curso. A Helena apresenta o plano no último vídeo, e a atividade da aula 10 é “Antes de ir”. As telas novas estão na [proposta](../../../propostas/vilao-em-aliado-2026-12-30/README.md) e no [guia das ferramentas](../../../aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/FERRAMENTAS.md), e ainda vão ser programadas. Até lá, vale o que está descrito aqui embaixo: os registros dentro das aulas e o plano que se abre pelo link.
+São doze atividades prontas da plataforma, programadas no aplicativo da Família. O manifesto só diz qual entra em cada parte. Elas vêm de [atividades](../../../propostas/vilao-em-aliado-2026-12-30/atividades/).
 
-[Abrir o plano](index.html#plano) · [Começar pelo mapa](index.html#1) · [Ler a análise e as fontes](pesquisa.md)
+- A aula 1 abre com **Antes de começar**, antes do primeiro vídeo, e termina no **Mapa de interesses do meu filho**.
+- A aula 2 tem **O que entrou em ação?** depois do primeiro vídeo e **O que a tela pode ajudar seu filho a treinar** depois do segundo.
+- As aulas 3 a 10 têm uma atividade cada, depois do último vídeo.
+- Para concluir a aula contam os vídeos, o mapa (aula 1) e a escolha do que treinar (aula 2). As outras são opcionais.
 
-Na primeira aula, pense em um filho por vez. Confirme os interesses e os usos em **Ver meu resultado**. Em **Guardar meu mapa**, escolha um símbolo que lembre seu filho e marque a faixa de idade. O símbolo serve para reconhecer as respostas sem pedir o nome. Nas aulas seguintes, confira o símbolo, a faixa de idade e os interesses no alto de **Respostas da família**.
+As práticas da edição anterior, os registros do plano dentro das aulas e o banco de ideias saíram. A [prévia antiga](index.html) fica só para consulta.
 
-Se você tem mais de um filho, use **Outro filho** e **Adicionar outro filho** para começar com um símbolo livre. Em **Trocar de filho**, escolha de quem quer ver as respostas. Cada filho tem o próprio plano.
+## As três ferramentas
 
-Na segunda aula, escolha até duas situações de casa. Na terceira, indique o que cabe hoje. Você pode combinar os três jeitos na mesma brincadeira. Da quarta à nona, vale registrar os formatos que fazem sentido para o seu filho. O que você escolhe no lugar de Júlio nas cenas serve só para ensaiar.
-
-No fim do curso, abra o plano e escolha um momento e uma ideia. A partir dos sete anos, você pode comparar os três jeitos de ajudar no plano sem alterar o que marcou na aula 3. Você pode voltar às respostas, guardar o plano como página para usar sem internet ou imprimir em PDF. Depois de experimentar, use **Contar como foi**. O plano guarda as dez respostas mais recentes daquele filho. O [combinado da semana](index.html#10) é um ensaio opcional, que a aula não cita na fala.
-
-Na prévia, abra sempre o mesmo arquivo no mesmo navegador. A cópia que você baixar serve para consulta. Para editar, volte às respostas no curso. Se o navegador bloquear o armazenamento, mantenha a página aberta e baixe o plano antes de sair. Apagar as respostas de um filho e apagar o mapa são ações separadas. Quem usa o mesmo navegador pode ver os registros. Na sala do curso, as escolhas acompanham o progresso da conta do responsável.
+A atividade é pra aprender e fica dentro da aula. A ferramenta é pra usar com o filho, fica na página do curso, abre quando a pessoa conclui a aula escolhida e continua depois do curso. **O que eu digo agora?** abre na aula 3, **Criar um jogo** na aula 5 e o **Plano Telas Aliadas** na aula 10. Quem liga cada uma é a equipe, no Admin, em **Ferramentas**. O passo a passo está no [guia das ferramentas](../../../aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/FERRAMENTAS.md).
 
 ## A ideia do curso
 
@@ -28,42 +27,26 @@ Dedé pede pra assistir um pouco enquanto Júlio prepara o jantar. Helena parte 
 
 A primeira aula parte do que desperta a curiosidade do filho. Na segunda, o adulto descobre que habilidades entram em ação na rotina. Na terceira, experimenta fazer junto, dar uma pista e escolher uma atividade que orienta. Depois, vê como aplicar esses três jeitos de ajudar quando o filho assiste, joga, conversa, pesquisa e cria. Pode experimentar tudo sem comprar outro curso, publicar ou cadastrar a criança.
 
-| Aula | O que a família vai praticar | Material |
+| Aula | Atividade | Material |
 | --- | --- | --- |
-| [1. A tela é mesmo a vilã?](leitura.html#a1) | [Registrar os interesses e os usos da tela no mapa](index.html#1) | [Páginas 4 a 10](apostila.html#cap1) |
-| [2. O que meu filho precisa desenvolver?](leitura.html#a2) | [Guardar um pedido e reconhecer o que cada cena exige](index.html#2) | [Páginas 11 a 19](apostila.html#cap2) |
-| [3. Como ajudar meu filho a desenvolver essas habilidades?](leitura.html#a3) | [Experimentar três jeitos de ajudar](index.html#3) | [Páginas 20 a 31](apostila.html#cap3) |
-| [4. Quando ele diz “vem ver esse vídeo”](leitura.html#a4) | [Se aproximar mesmo sem convite e respeitar quando a criança quer silêncio](index.html#4) | [Páginas 32 a 43](apostila.html#cap4) |
-| [5. Quando ele quer jogar](leitura.html#a5) | [Observar uma partida, dar uma pista e perceber o que mudou](index.html#5) | [Páginas 44 a 60](apostila.html#cap5) |
-| [6. Quando a conversa acontece pela tela](leitura.html#a6) | [Ajudar o filho a se fazer entender numa chamada, num áudio e numa mensagem](index.html#6) | [Páginas 61 a 73](apostila.html#cap6) |
-| [7. Como descobrir se a resposta faz sentido?](leitura.html#a7) | [Comparar duas fontes e descobrir o que ainda falta conferir](index.html#7) | [Páginas 74 a 84](apostila.html#cap7) |
-| [8. Uma ideia que é dele](leitura.html#a8) | [Testar uma ideia no mapa, com ou sem convidado](index.html#8) | [Páginas 85 a 97](apostila.html#cap8) |
-| [9. Quando ele cria o próprio jogo](leitura.html#a9) | [Criar uma rodada de um jogo, testar e consertar a regra](index.html#9) | [Páginas 98 a 110](apostila.html#cap9) |
-| [10. E na minha casa, por onde eu começo?](leitura.html#a10) | “Antes de ir”, ainda por programar. Depois, [abrir o Plano Telas Aliadas](index.html#plano) | [Páginas 111 a 124](apostila.html#cap10) |
+| [1. A tela é mesmo a vilã?](leitura.html#a1) | Antes de começar e Mapa de interesses do meu filho | [Páginas 4 a 10](apostila.html#cap1) |
+| [2. O que meu filho precisa desenvolver?](leitura.html#a2) | O que entrou em ação? e O que a tela pode ajudar seu filho a treinar | [Páginas 11 a 19](apostila.html#cap2) |
+| [3. Como ajudar meu filho a desenvolver essas habilidades?](leitura.html#a3) | Três jeitos de ajudar | [Páginas 20 a 31](apostila.html#cap3) |
+| [4. Quando ele diz “vem ver esse vídeo”](leitura.html#a4) | Assiste comigo? | [Páginas 32 a 43](apostila.html#cap4) |
+| [5. Quando ele quer jogar](leitura.html#a5) | Uma rodada do seu lado | [Páginas 44 a 60](apostila.html#cap5) |
+| [6. Quando a conversa acontece pela tela](leitura.html#a6) | Quem tá do outro lado? | [Páginas 61 a 73](apostila.html#cap6) |
+| [7. Como descobrir se a resposta faz sentido?](leitura.html#a7) | Dá pra concluir isso? | [Páginas 74 a 84](apostila.html#cap7) |
+| [8. Uma ideia que é dele](leitura.html#a8) | Ateliê de ideias | [Páginas 85 a 97](apostila.html#cap8) |
+| [9. Quando ele cria o próprio jogo](leitura.html#a9) | O esconderijo do filhote | [Páginas 98 a 110](apostila.html#cap9) |
+| [10. E na minha casa, por onde eu começo?](leitura.html#a10) | Antes de ir | [Páginas 111 a 124](apostila.html#cap10) |
 
 ## Como usar o curso quando há pouco tempo
 
-Pense em uma situação de casa. Veja uma cena e experimente uma resposta. A partir da aula 2, abra **E se a situação mudar?** para comparar duas maneiras de lidar com um imprevisto. Se precisar parar, salve a página do ensaio nos favoritos. O endereço guarda sua posição na leitura das cenas.
+Pense em uma situação de casa. Veja uma cena e experimente uma resposta. Se precisar parar, salve a página do ensaio nos favoritos. O endereço guarda sua posição na leitura das cenas.
 
-No [Mapa de interesses do meu filho](index.html#1), marque até três dos 84 assuntos ilustrados. Vale escrever **Outro assunto** ou escolher **Ainda vou descobrir**. O texto que você digitar fica só nesta visita. Evite dados pessoais.
-
-Se preferirem olhar juntos no papel, [imprima as duas folhas ilustradas **Do que você gosta?**](mapa-de-interesses.pdf). Seu filho pode só apontar. Deixe que ele mostre o detalhe que chamou a atenção dele.
-
-Na prévia local, as opções do mapa ficam neste navegador se ele permitir o armazenamento. Se você divide o computador com alguém, pode usar **Apagar mapa deste navegador** no fim da página.
-
-Na segunda pergunta, marque o que seu filho costuma fazer nas telas. Pode escolher várias opções. Se a rotina varia muito, pense na última semana. Não precisa contar minutos.
-
-Em **Ver meu resultado**, toque no interesse que quiser pra ver uma conversa entre Júlio e Dedé. Repare no que o pai faz depois de ouvir o filho. Experimente em casa e anote o que ele fez ou disse na página 10.
-
-Nas aulas 2 e 3, volte à sua anotação. Na plataforma, as escolhas do mapa ficam no seu progresso. Se quiser mudar alguma resposta, toque em **Rever minhas escolhas** e confirme em **Ver meu resultado**. Na aula 10, compare com uma nova tentativa. O [Banco de ideias da família](index.html#banco) reúne 420 sugestões, uma para cada combinação de assunto e uso. Na primeira visita, o banco já marca os interesses ilustrados que você confirmou na aula 1. Você pode trocar os temas ali sem mexer no mapa.
+Se preferirem olhar juntos no papel, [imprima as duas folhas ilustradas **Do que você gosta?**](mapa-de-interesses.pdf). Seu filho pode só apontar.
 
 As aulas não citam estudos nem instituições. As fontes ficam na pesquisa, para a equipe conferir: [limites e os 5 Cs](pesquisa.html#fonte1), [funções executivas e contexto escolar](pesquisa.html#fonte2), [o relatório da UNESCO](pesquisa.html#fonte3), [uso acompanhado](pesquisa.html#fonte4), [emoções e jogos](pesquisa.html#fonte5), [trocas na conversa](pesquisa.html#fonte6), [fontes e IA](pesquisa.html#fonte7), [Seymour Papert e Idit Harel](pesquisa.html#fonte8), [programação](pesquisa.html#fonte9) e [aplicação em casa](pesquisa.html#fonte10).
-
-Se uma atividade tem a etiqueta “educativo”, abra [Três jeitos de ajudar](index.html#3), escolha **Jogo orientado** e experimente as duas pistas. Em uma, a marca ensina onde tocar. Na outra, é você que descobre a direção. Use [Cinco perguntas](index.html#3-perguntas) para identificar uma oportunidade de escolha, sem dar nota à atividade.
-
-Na aula 5, [Criar um jogo](index.html#5-jogo) permite montar três rodadas de completar quantidades. Escolha um tema, um total de 5, 10 ou 20 e se a criança começa com os espaços à vista ou tenta de cabeça. Não precisa instalar nada. É uma versão provisória. O “Criar um jogo” que a Helena mostra no quarto vídeo da aula 5 é a ferramenta da página do curso, com três perguntas e o jogo pronto, que ainda vai ser programada. Na [aula 10](index.html#10), a disponibilidade da semana muda o plano. O apoio continua dependendo do que seu filho precisa.
-
-Quando a dúvida é como se aproximar, abra [Assiste comigo?](index.html#4) e escolha **Sem convite**. Você pode voltar e escolher outra fala. Observe tanto o que acontece quando o filho aceita companhia quanto quando prefere ficar sozinho.
 
 ## Materiais da família
 
@@ -73,7 +56,7 @@ A [apostila para celular](apostila.html) permite baixar anotações e recuperá-
 
 A carga cadastrada de **duas horas** vem do [registro de 30/11](../../../qa/certificados-2026-11-30/vilao-producao.json). O manifesto conserva o fundo e as referências de assinatura de Júlio Felipe pela Informach e de Helena Oliveira, ministrante e engenheira de software. A prévia usa os nomes e o fundo local, sem imagens de assinatura, emissão ou código de validação. Conferir o [histórico da configuração](../../../plans/2026-11-30-certificados-producao.md) se o ambiente divergir.
 
-[Modelo de conferência](certificado-modelo.pdf). Os 29 vídeos somam cerca de 148 minutos previstos com as pausas para pensar. Só eles já cobrem as duas horas cadastradas, sem contar as atividades. Estimativa a conferir com a voz gravada. A participação nas práticas é opcional. Quando as ferramentas entrarem no ar, o Mapa de Interesses passa a contar para concluir a aula 1.
+[Modelo de conferência](certificado-modelo.pdf). Os 29 vídeos somam cerca de 148 minutos previstos com as pausas para pensar. Só eles já cobrem as duas horas cadastradas, sem contar as atividades. Estimativa a conferir com a voz gravada. O mapa da aula 1 e a escolha da aula 2 contam para concluir. As outras atividades são opcionais.
 
 ## Para a equipe
 

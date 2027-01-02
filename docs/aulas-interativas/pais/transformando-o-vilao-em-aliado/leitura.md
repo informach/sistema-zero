@@ -8,6 +8,8 @@ Entender como a tela pode ajudar no desenvolvimento do seu filho e registrar os 
 
 Esta aula tem dois vídeos, um para cada parte.
 
+Antes do primeiro vídeo, a aula abre com a atividade Antes de começar. São quatro perguntas.
+
 ### Parte 1 de 2 · Vídeo 1 · A tela como ferramenta
 
 Cerca de 6 min
@@ -144,9 +146,7 @@ Se você tem mais de um filho, escolha um deles pra começar. O que você marcar
 
 Agora, abre o mapa e marca os assuntos que interessam ao seu filho e o que ele costuma fazer nas telas.
 
-[Abrir o mapa](index.html#1)
-
-[Guardar meu mapa](index.html#plano-1)
+Atividade desta parte, na plataforma: Mapa de interesses do meu filho
 
 ## 2. O que meu filho precisa desenvolver?
 
@@ -166,7 +166,7 @@ Você já registrou os interesses do seu filho? É muito importante fazer isso. 
 
 Se ainda não registrou, pausa aqui, volta à aula um e preenche o Mapa de Interesses do Meu Filho. Depois, volta pra cá.
 
-[Voltar ao mapa da aula 1](index.html#1)
+Atividade para rever, na plataforma: Mapa de interesses do meu filho, da aula 1
 
 Agora, pensa comigo. Quando a gente fala em aproveitar esse interesse pra ajudar no desenvolvimento do nosso filho, de que habilidades a gente tá falando?
 
@@ -256,7 +256,7 @@ Na correria a gente costuma ver o resultado. “Esqueceu de novo.” “Me inter
 
 Agora é a sua vez. Faça a atividade “O que entrou em ação?”
 
-[Fazer a atividade O que entrou em ação?](index.html#2)
+Atividade desta parte, na plataforma: O que entrou em ação?
 
 ### Parte 2 de 2 · Vídeo 2 · Lógica e raciocínio
 
@@ -360,7 +360,7 @@ E pra ajudar seu filho a praticar, será que você precisa ficar o tempo todo do
 
 Agora, pense no seu filho e registre em que situação do dia a dia ele mais precisa da sua ajuda.
 
-[Registrar minha resposta da aula 2](index.html#plano-2)
+Atividade desta parte, na plataforma: O que a tela pode ajudar seu filho a treinar
 
 ## 3. Como ajudar meu filho a desenvolver essas habilidades?
 
@@ -642,9 +642,7 @@ E você já pode começar a praticar. Quando concluir esta aula, vai liberar a �
 
 Agora, faça a atividade “Três jeitos de ajudar”.
 
-[Fazer a atividade Três jeitos de ajudar](index.html#3)
-
-[Registrar minha resposta da aula 3](index.html#plano-3)
+Atividade desta parte, na plataforma: Três jeitos de ajudar
 
 ## 4. Quando ele diz “vem ver esse vídeo”
 
@@ -940,9 +938,7 @@ E, se amanhã passar um avião e você disser “Olhei pro motor dessa vez, hein
 
 Agora é a sua vez. Faça a atividade “Assiste comigo?”
 
-[Fazer a atividade Assiste comigo?](index.html#4)
-
-[Registrar minha resposta da aula 4](index.html#plano-4)
+Atividade desta parte, na plataforma: Assiste comigo?
 
 ## 5. Quando ele quer jogar
 
@@ -1272,11 +1268,11 @@ Dedé diz “Ué... Ficaram a mala grande e a mochila pequena. Ah! É o tamanho!
 
 Grande de um lado, pequena do outro. Ele testou uma ideia, viu que não servia e trocou por outra. Isso é raciocínio, e quem puxou foi um jogo que o pai dele fez.
 
-#### Três paredes e um tesouro
+#### Três pedras e um tesouro
 
-Dá pra exercitar outras coisas também. Nesse aqui, o robô precisa chegar no tesouro. Só que tem parede no meio, e a criança monta o caminho inteiro antes de ele andar.
+Dá pra exercitar outras coisas também. Nesse aqui, o robô precisa chegar no tesouro. Só que tem pedra no meio, e a criança monta o caminho inteiro antes de ele andar.
 
-Bateu na parede? O robô volta pro começo, e ela pensa de novo por onde ir.
+Bateu na pedra? O robô volta pro começo, e ela pensa de novo por onde ir.
 
 Aí ele chega. Planejar, testar e corrigir, tudo num jogo que você montou.
 
@@ -1326,9 +1322,7 @@ E sabe como você percebe que deu certo? Quando ele termina e fala “Faz mais u
 
 E quando a própria conversa acontece pela tela? Na próxima aula, a gente vai voltar ao aniversário da avó do Dedé. Agora, faça a atividade “Uma rodada do seu lado”.
 
-[Fazer a atividade Uma rodada do seu lado](index.html#5)
-
-[Registrar minha resposta da aula 5](index.html#plano-5)
+Atividade desta parte, na plataforma: Uma rodada do seu lado
 
 ## 6. Quando a conversa acontece pela tela
 
@@ -1598,9 +1592,7 @@ Nos três, quem pensou em quem tava do outro lado foi o filho.
 
 E quando ele faz uma pergunta e ninguém em casa sabe a resposta? Na próxima aula, a gente vai aproveitar esse “não sei”. Agora, faça a atividade “Quem tá do outro lado?”
 
-[Fazer a atividade Quem tá do outro lado?](index.html#6)
-
-[Registrar minha resposta da aula 6](index.html#plano-6)
+Atividade desta parte, na plataforma: Quem tá do outro lado?
 
 ## 7. Como descobrir se a resposta faz sentido?
 
@@ -1888,9 +1880,7 @@ Nos três, quem descobriu foi o filho.
 
 E quando ele quer fazer uma coisa que ainda nem existe? Essa é a conversa da próxima aula. Agora, faça a atividade “Dá pra concluir isso?”
 
-[Fazer a atividade Dá pra concluir isso?](index.html#7)
-
-[Registrar minha resposta da aula 7](index.html#plano-7)
+Atividade desta parte, na plataforma: Dá pra concluir isso?
 
 ## 8. Uma ideia que é dele
 
@@ -2156,9 +2146,7 @@ Nos três, a ideia foi do filho. E a tela ajudou a ideia a existir.
 
 E, já que o bichinho foi parar num jogo, na próxima aula a gente vai ver o que acontece quando quem inventa o jogo é a criança. Agora, faça a atividade “Ateliê de ideias”.
 
-[Fazer a atividade Ateliê de ideias](index.html#8)
-
-[Registrar minha resposta da aula 8](index.html#plano-8)
+Atividade desta parte, na plataforma: Ateliê de ideias
 
 ## 9. Quando ele cria o próprio jogo
 
@@ -2464,9 +2452,7 @@ Uma coisa puxa a outra. Por isso, pra mim, criar um jogo é uma atividade tão c
 
 Agora você tem todas as peças. Na última aula, a gente vai juntar tudo num plano pra sua casa. Antes, faça a atividade “O esconderijo do filhote”.
 
-[Fazer a atividade O esconderijo do filhote](index.html#9)
-
-[Registrar minha resposta da aula 9](index.html#plano-9)
+Atividade desta parte, na plataforma: O esconderijo do filhote
 
 ## 10. E na minha casa, por onde eu começo?
 
@@ -2846,6 +2832,4 @@ Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor
 
 Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade “Antes de ir” e veja o que mudou. Depois, conclua a aula, abra o seu plano e marque o seu primeiro dia.
 
-A atividade “Antes de ir” repete as quatro perguntas do começo do curso. Ela e as ferramentas da página do curso já têm as telas desenhadas e ainda vão ser programadas.
-
-[Abrir meu Plano Telas Aliadas](index.html#plano)
+Atividade desta parte, na plataforma: Antes de ir
