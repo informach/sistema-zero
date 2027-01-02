@@ -190,7 +190,7 @@ export const aula = (w, a, k, x, o = {}) => {
   const n = PARTES[a - 1],
     c = cel(w)
   if (c)
-    return `<div class="tela cel" style="width:${w}px"><header style="background:var(--navy);color:#fff;padding:10px 14px 12px;display:grid;gap:10px"><div class="row" style="gap:10px"><a class="btn" href="#" aria-label="Voltar ao curso" style="${CLARO};width:44px;padding:0">${ix('arrow-left', 20, 2.4)}</a><div style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:800;color:var(--navy-ink)">Aula ${a} de 7</span><b style="font-size:16px;line-height:1.25;display:block">${AULAS[a - 1]}</b></div></div><div class="barra">${[
+    return `<div class="tela cel${w < 380 ? ' apertada' : ''}${w < 350 ? ' pq' : ''}" style="width:${w}px"><header style="background:var(--navy);color:#fff;padding:10px 14px 12px;display:grid;gap:10px"><div class="row" style="gap:10px"><a class="btn" href="#" aria-label="Voltar ao curso" style="${CLARO};width:44px;padding:0">${ix('arrow-left', 20, 2.4)}</a><div style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:800;color:var(--navy-ink)">Aula ${a} de 7</span><b style="font-size:16px;line-height:1.25;display:block">${AULAS[a - 1]}</b></div></div><div class="barra">${[
       ['a-large-small', 'Texto maior'],
       ['volume-2', 'Ouvir esta parte'],
       ['list-ordered', 'Aulas'],
