@@ -2,11 +2,15 @@
 
 Guia de **Transformando o vilão em aliado**. Serve para quem grava, para quem programa e para quem atende a família. As telas estão na [proposta](../../../propostas/vilao-em-aliado-2026-12-30/README.md).
 
-A primeira ferramenta implementada é **Criar um jogo**, com 18 jogos e 85 assuntos. Ela fica desligada até a equipe escolher um curso no Admin, abrir **Ferramentas**, ligar e escolher **Libera ao concluir**. Faça a conferência em um curso de teste. A aula indicada para este curso é a 5. Essa configuração continua pendente no curso real.
+**Criar um jogo** oferece 18 jogos e 85 assuntos. Ela fica desligada até a equipe escolher um curso no Admin, abrir **Ferramentas**, ligar e escolher **Libera ao concluir**. Faça a conferência em um curso de teste. A aula indicada para este curso é a 5. Essa configuração continua pendente no curso real.
 
-Na Família, o cartão fechado indica a aula que libera o bônus. A conclusão mostra **Abrir agora** na comemoração. A liberação vale para a conta no curso, mesmo ao corrigir fichas ou trocar a aula no Admin. Escolha **Desde o começo do curso** para acesso imediato. Uma aula arquivada ou fora do ar também dá acesso imediato, com aviso à equipe.
+**Plano Telas Aliadas** também aparece em **Ferramentas**. Para conferir, escolha um curso de teste na staging e marque a aula 10 em **Libera ao concluir**. Quem já concluiu abre o plano na página do curso. Quem ainda precisa concluir vê qual aula abre o plano. A equipe decide quando configurar o curso real.
 
-O verificador distingue informações ausentes, opcionais e tardias. A participação conta nas atividades de coleta que forem marcadas como critério, inclusive se a pessoa responder “ainda não sei”. O mapa da aula 1 fornece os assuntos apenas para a primeira ficha. O convite da pergunta 2 só aparece se uma aula publicada recolher a habilidade. A aula atual ainda não a recolhe. As demais ferramentas e as telas de atividades prontas abaixo são propostas.
+O plano começa com os interesses do mapa da aula 1. O verificador avisa sobre as duas respostas que faltam no curso, as habilidades a exercitar e o jeito de participar. A pessoa pode escolher as habilidades e mudar o tipo de cada dia na própria ferramenta. O aviso permite guardar a configuração.
+
+Na Família, o cartão fechado indica a aula que libera o bônus. Na aula 10, a comemoração oferece **Abrir o meu plano**. Para o jogo, a conclusão mostra **Abrir agora** na comemoração. A liberação vale para a conta no curso, mesmo ao corrigir fichas ou trocar a aula no Admin. Escolha **Desde o começo do curso** para acesso imediato. Uma aula arquivada ou fora do ar também dá acesso imediato, com aviso à equipe.
+
+O verificador distingue informações ausentes, opcionais e tardias. A participação conta nas atividades de coleta que forem marcadas como critério, inclusive se a pessoa responder “ainda não sei”. O mapa da aula 1 fornece os assuntos apenas para a primeira ficha. O convite da pergunta 2 só aparece se uma aula publicada recolher a habilidade. A aula atual ainda não a recolhe. Ideia pra agora e O que isso exercita? continuam na proposta.
 
 Para ampliar o catálogo, cadastre a ferramenta em tools no core e crie sua tela na Família. Uma informação precisa de nome em infoNames e validação em answersSchema. Uma atividade pronta entra em readyActivities com as chaves que recolhe e ganha uma tela em platform-activity.tsx do member-shell.
 
@@ -50,7 +54,7 @@ A pessoa compra o curso. **As ferramentas são um bônus de quem faz o curso** (
 - **Antes de abrir**, a ferramenta já aparece na página do curso, com cadeado e “Abre quando você concluir a aula 5”. A próxima da fila mostra quantas aulas faltam.
 - **Na hora em que abre**, a comemoração de fim de aula mostra “Você liberou uma ferramenta”, com o botão “Abrir agora”. “Próxima aula” continua sendo o botão principal.
 - **Depois de aberta, não fecha mais**, nem quando o curso acaba, nem se a aula for trocada no admin.
-- **O que conta pra concluir a aula:** os vídeos, como hoje. O Mapa de Interesses também conta, na aula 1, e a pergunta “onde ele mais precisa da sua ajuda”, na aula 2, porque o “Criar um jogo” usa as duas respostas. As outras atividades continuam opcionais. Hoje a plataforma recusa uma atividade deste formato como condição da aula: isso muda junto com a liberação das ferramentas.
+- **O que conta pra concluir a aula:** os vídeos, como hoje. O Mapa de Interesses também conta, na aula 1, e a pergunta “onde ele mais precisa da sua ajuda”, na aula 2, porque o “Criar um jogo” usa as duas respostas. As outras atividades continuam opcionais. As dez aulas já trazem as atividades prontas desde 02/01/2027.
 
 O **Plano Telas Aliadas é ferramenta**. Ele não faz parte da aula 10, que só apresenta. A atividade da aula 10 é “Antes de ir”.
 
@@ -458,7 +462,18 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 
 ## Para quem programa
 
-- O mapa, o nome, menino ou menina e a idade passam a chegar em todas as atividades. Hoje só o plano e o banco de ideias recebem o mapa.
+### O que eu digo agora?
+
+- A chave é `dizer`. Só o curso que a habilitar exibe a ferramenta. O servidor libera as frases depois de conferir a matrícula e a aula escolhida no Admin. A página “Aconteceu algo estranho” fica acessível desde o primeiro dia.
+- Rode `bun packages/familia/scripts/dizer.mjs` ao editar `situacoes.txt`, os assuntos ou a arte. Confira com `--check`. Os interesses 7 e 8 usam “uma coisa que você adora”.
+- Os cinco grupos de desenhos chegam em segundo plano. A situação e o tempo vivem só na memória da tela. O histórico registra o passo. Não envie a escolha para logs, métricas, voz remota ou servidor.
+- A linha da aula usa o identificador da atividade e a ordem do curso. Confira as telas e a navegação sem internet no fluxo `familia-larguras`, em Chromium e WebKit.
+
+### Dados das atividades
+
+- O provedor FamilyActivities recebe os dados do curso e a ficha ativa. O mapa guarda até três assuntos e os usos por assunto. A primeira ficha pode aproveitar o mapa antigo. Cada filho mantém seus jogos e combinados.
+- Os blocos usam `activity.type = platform` e um `readyId` do registro em core/course-tools. Os exemplos ficam em `docs/propostas/vilao-em-aliado-2026-12-30/atividades`. As aulas agrupadas ficam em `aulas-teste`.
+- As respostas inicial, final e semanal ficam na ficha privada da conta por curso. O Admin recebe contagens de opções a partir de cinco respostas em cada pergunta. A fila do plano envia o convite uma vez a partir do sétimo dia, com tolerância de três dias. O teste exige o modelo `plano-pergunta-semana` e um destinatário de teste autorizado.
 - Todo texto que fala do filho tem a versão com “ele” e a versão com “ela”.
 - As 425 ideias já estão revisadas em `interesses.txt`: o último campo diz o que a tela permite. `ideias.ts` lê o arquivo e faz a versão com “ela”; o sinal ~ marca o “ele” que não é o filho. “Onde isso ajuda” vem do texto por habilidade que já existe em `mapa-interesses.js`.
 - As 425 frases do dia corrido estão em `pistas.txt`, uma para cada ideia. Cada linha traz o uso, “onde olhar”, “me conta depois” e o que reparar. `lerPistas` e `fraseDaPista`, em `ideias.ts`, leem o arquivo e montam a frase. A marca `{quando}` é a hora que a pessoa escolhe na ferramenta (no jantar, no carro, antes de dormir, quando eu acabar). A vírgula no fim de “onde olhar” é da frase inteira e não aparece no campo.

@@ -12,14 +12,10 @@ Usar um vídeo pra seu filho observar, comparar, descobrir e explicar o que ente
 
 ### Assiste comigo?
 
-Escolha uma situação e veja o que seu filho pode responder. Se ele quase nunca chama, comece por “Sem convite”.
+Um desenho de um minuto e três momentos com a Debinha. Em cada um, escolha o que você diz. Opcional.
+
+### O que fica desta aula
 
 Quando ele te mostrar um vídeo, conte o que você viu e pergunte onde ele tá olhando. Não dá pra sentar agora? Deixe uma pista, volte pro que tava fazendo e depois peça pra ele contar o que descobriu.
 
-[Experimentar a prática](index.html#4) · [Roteiro](transformando-o-vilao-em-aliado-aula-4.roteiro.md)
-
-Para concluir, assista aos vídeos. A prática é opcional.
-
-[Registrar minha resposta da aula 4](index.html#plano-4)
-
-Qual tipo de vídeo prende a atenção do seu filho?
+[Roteiro](transformando-o-vilao-em-aliado-aula-4.roteiro.md)

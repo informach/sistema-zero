@@ -80,10 +80,10 @@ const noDiaADia = {
   'Levantar hipóteses':
     'Antes de plantar um feijão, ele pode imaginar qual semente vai brotar primeiro e depois conferir.',
   Interpretação:
-    'Em uma história, uma reação do personagem pode dar uma pista do que ele sentiu, mesmo sem dizer nada.',
+    'Em uma história, uma reação do personagem pode dar uma pista do que ~ele sentiu, mesmo sem dizer nada.',
   Planejamento: 'Pra sair na hora, ele precisa pensar no que pode deixar pronto na noite anterior.',
   Escuta:
-    'Quando um amigo conta um problema, ouvir até o fim ajuda a entender se ele quer um conselho ou companhia.',
+    'Quando um amigo conta um problema, ouvir até o fim ajuda a entender se ~ele quer um conselho ou companhia.',
   'Raciocínio lógico':
     'Se o material não coube na mochila, ele pode descobrir o motivo olhando a largura da pasta e da abertura.',
   'Memória de trabalho':

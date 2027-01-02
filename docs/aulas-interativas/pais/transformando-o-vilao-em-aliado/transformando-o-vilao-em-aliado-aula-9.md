@@ -12,14 +12,10 @@ Criar um jogo na tela junto com o filho, dar uma pista quando o jogo não funcio
 
 ### O esconderijo do filhote
 
-Agora quem cria o jogo é você. Escolha o esconderijo e duas pistas, teste uma rodada e conserte se precisar.
+Um jogo de três telas pro seu filho jogar. Você responde as perguntas, e ele vai aparecendo. Opcional.
+
+### O que fica desta aula
 
 Com tempo, abra um programa de slides e pergunte que jogo ele quer criar. O que a pessoa vê primeiro? E se ela acertar? E se ela errar? Se o jogo dele travar e você não puder parar, deixe uma pista. Faz de conta que você nunca viu esse jogo. E, se uma aula ensinar seu filho a criar, seja o primeiro a jogar.
 
-[Experimentar a prática](index.html#9) · [Roteiro](transformando-o-vilao-em-aliado-aula-9.roteiro.md)
-
-Para concluir, assista aos vídeos. A prática é opcional.
-
-[Registrar minha resposta da aula 9](index.html#plano-9)
-
-Inventar um jogo faz sentido na sua casa? É só uma opção.
+[Roteiro](transformando-o-vilao-em-aliado-aula-9.roteiro.md)

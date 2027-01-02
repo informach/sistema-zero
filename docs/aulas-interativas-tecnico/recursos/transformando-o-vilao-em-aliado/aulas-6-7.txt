@@ -1,4 +1,4 @@
-# Quando a conversa acontece pela tela|Ensinar alguma coisa junto numa chamada, dar uma pista antes de a mensagem sair e escolher uma atividade em que seu filho treina a conversa.|Quem tá do outro lado?|Em cada cena, escolha o que você diria e veja o que seu filho pode responder. Se a chamada cair, comece por “A conversa ficou pra depois”.
+# Quando a conversa acontece pela tela|Ensinar alguma coisa junto numa chamada, dar uma pista antes de a mensagem sair e escolher uma atividade em que seu filho treina a conversa.|Quem tá do outro lado?|Três conversas que acontecem pela tela. Em cada uma, escolha o que você diz.
 ## Dobra esse pedacinho, vó!|Conversar do mesmo lado que o filho, emprestando as mãos e deixando as palavras com ele.|sala|celular
 >Explicação|O que muda quando a pessoa tá longe?|chamada|Helena
 w@m Hoje é a vez da conversa pela tela. Chamada com a avó, áudio pra tia, mensagem pro amigo. Parece a coisa mais simples do mundo, né? Só que tem um exercício enorme escondido ali.|Helena olha pra câmera. Três telas pequenas aparecem ao lado, uma por vez.
@@ -127,7 +127,7 @@ w@m E sabe como você percebe que deu certo? Quando ele vai mandar uma foto, par
 w@m Agora olha os três jeitos juntos. Na chamada com a avó, o Júlio sentou do lado e emprestou as mãos. Na mensagem pro Léo, ele deu uma pista e voltou pra louça. Na foto do tucano, ele nem tava ali, e quem deu a pista foi a atividade.|Os três exemplos lado a lado.
 c@m Nos três, quem pensou em quem tava do outro lado foi o filho.|Helena fala de perto.
 e@m E quando ele faz uma pergunta e ninguém em casa sabe a resposta? Na próxima aula, a gente vai aproveitar esse “não sei”. Agora, faça a atividade “Quem tá do outro lado?”|Terminar com um ponto de interrogação ao lado de um avião de papel.
-# Como descobrir se a resposta faz sentido?|Pesquisar junto, dar uma pista quando o filho já achou uma resposta e escolher uma atividade em que ele treina a pesquisa.|Dá pra concluir isso?|Compare o que duas fontes mostram. Escolha o que já dá para afirmar e combine onde conferir.
+# Como descobrir se a resposta faz sentido?|Pesquisar junto, dar uma pista quando o filho já achou uma resposta e escolher uma atividade em que ele treina a pesquisa.|Dá pra concluir isso?|O Dedé fez uma pergunta e apareceram três respostas. Em qual dá pra confiar?
 ## Não sei, vamos ver?|Pesquisar do lado do filho, sem entregar a resposta.|sala|tablet
 >Explicação|Resposta não falta|busca|Helena
 w@m Hoje, qualquer pergunta tem resposta em dois segundos. Seu filho digita, fala com o celular, pergunta pra inteligência artificial e pronto. Resposta não falta.|Várias respostas aparecem ao mesmo tempo em volta de um celular.

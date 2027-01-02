@@ -1,4 +1,4 @@
-# Quando ele diz “vem ver esse vídeo”|Usar um vídeo pra seu filho observar, comparar, descobrir e explicar o que entendeu. Entrar na conversa mesmo sem convite.|Assiste comigo?|Escolha uma situação e veja o que seu filho pode responder. Se ele quase nunca chama, comece por “Sem convite”.
+# Quando ele diz “vem ver esse vídeo”|Usar um vídeo pra seu filho observar, comparar, descobrir e explicar o que entendeu. Entrar na conversa mesmo sem convite.|Assiste comigo?|Um desenho de um minuto e três momentos com a Debinha. Em cada um, escolha o que você diz.
 ## Olha o motor, pai|Entender o que é assistir junto, reconhecer o que o filho exercita ao comparar e explicar e saber como entrar na conversa, com ou sem convite.|sala|celular
 >Pergunta|O que dá pra aprender assistindo?|filme|Helena
 w@m Na aula passada, a gente viu três jeitos de ajudar. Fazer junto, dar uma pista e escolher uma atividade que orienta. Hoje a gente vai usar os três numa coisa que acontece em quase toda casa. Assistir a um vídeo.|Retomar as três cenas da estrada, uma por vez. Terminar no celular parado, sem vídeo.
@@ -141,7 +141,7 @@ w@m Agora olha os três jeitos juntos. No vídeo do avião, o Júlio assistiu ju
 p@m E, se amanhã passar um avião e você disser “Olhei pro motor dessa vez, hein?”, seu filho vai saber que você prestou atenção. Às vezes a melhor parte do vídeo é a conversa que sobra depois que ele acaba.|Pai e filho olham o avião.
 i@m Agora é a sua vez. Faça a atividade “Assiste comigo?”|Encerrar no acesso à prática.
 
-# Quando ele quer jogar|Jogar junto ou observar de perto, dar uma pista mesmo sem entender do jogo e escolher um jogo que já orienta seu filho.|Uma rodada do seu lado|Compare as duas tentativas na curva. Depois teste a sua. Se quiser montar uma partida para seu filho, escolha Criar um jogo.
+# Quando ele quer jogar|Jogar junto ou observar de perto, dar uma pista mesmo sem entender do jogo e escolher um jogo que já orienta seu filho.|Uma rodada do seu lado|O Dedé tá num jogo que você nunca viu. Olhe uma rodada inteira e escolha o que dizer.
 ## Você pilota e eu leio o mapa|Entrar no jogo como parceiro do filho, ou sentar do lado e perguntar sobre as decisões dele.|sala|controle
 >Pergunta|O que um jogo tem de bom?|jogar|Helena
 w@m Na aula passada, a gente usou os três jeitos de ajudar com um vídeo. Hoje é a vez dos jogos. E você não precisa saber jogar.|Dedé no sofá, visto de costas, com o tablet. A câmera se aproxima da tela.

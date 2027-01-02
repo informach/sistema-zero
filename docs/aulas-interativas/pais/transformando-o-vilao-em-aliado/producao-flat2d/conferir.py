@@ -27,6 +27,7 @@ assert sum('zappy' in c['elenco'] for c in clips)==0
 for filename,body in lotes(clips).items():
     assert read(course/'vozes'/filename)==body
 assert len(list((course/'vozes').glob('*.txt')))==3
+ATIVIDADES=[['antes-de-comecar','mapa-de-interesses'],['o-que-entrou-em-acao','o-que-treinar'],['tres-jeitos-de-ajudar'],['assiste-comigo'],['uma-rodada-do-seu-lado'],['quem-ta-do-outro-lado'],['da-pra-concluir-isso'],['atelie-de-ideias'],['esconderijo-do-filhote'],['antes-de-ir']]
 for n in range(1,11):
     name=f'{slug}-aula-{n}'
     script=read(course/(name+'.roteiro.md'))
@@ -50,15 +51,23 @@ for n in range(1,11):
     blocks={b['key']:b for b in m['blocks']}
     assert not set(blocks).intersection(m.get('retireBlockKeys',[]))
     assert not any(b.get('content',{}).get('kind')=='gift' for b in blocks.values())
-    practice=blocks[f'pratica-a{n}']['content']
-    assert practice['required'] is False and practice['activity']['type']=='html'
-    assert 'window.learning?.save' in practice['activity']['html']
-    assert not re.search(r'fetch\(|localStorage|sessionStorage|XMLHttpRequest|<script src',practice['activity']['html'])
+    # As atividades são as prontas da plataforma, cada uma na parte em que a fala chama por ela.
+    prontas=ATIVIDADES[n-1]
+    assert [b['content']['activity'] for b in blocks.values() if b.get('content',{}).get('kind')=='interactive']==[dict(type='platform',readyId=x) for x in prontas],n
+    for x in prontas:
+        original=load(root/'docs/propostas/vilao-em-aliado-2026-12-30/atividades'/(x+'.json'))['blocks'][0]['content']
+        dona=next(s for s in sections if x in s['blockKeys'])
+        assert blocks[x]['content']==original and (x in dona['completion']['blockIds'])==original['required'],x
+        assert original['required']==(x in ('mapa-de-interesses','o-que-treinar')),x
+    if n==1:
+        assert sections[0]['blockKeys']==['antes-de-comecar']
+        sections=sections[1:]
+    practice=blocks[{1:'mapa-de-interesses',10:'antes-de-ir'}.get(n,prontas[0])]['content']
     texts=[]
     for c,section,p in zip(cs,sections,parts,strict=True):
         cid=c['clipe']
         final=cid=='video-a10-semana'
-        assert section['completion']['blockIds']==[cid]+(['certificado'] if final else [])
+        assert [x for x in section['completion']['blockIds'] if x not in prontas]==[cid]+(['certificado'] if final else [])
         assert c['titulo']==section['title'] and cid in section['blockKeys'] and cid in story
         assert '**Clipe:** `'+cid+'`' in p and blocks[cid]['plannedVideo'].startswith('Título: '+c['titulo']+'\n')
         raw=p.split('```text\n')[1].split('```')[0].strip()
@@ -96,7 +105,6 @@ for n in range(1,11):
     # O aplicativo aparece só pela marca, na imagem. A apostila fica nos materiais da aula 1, sem citação na fala.
     assert not re.search(r'\b(kids|sistema zero|nossa plataforma|nosso aplicativo|alunos?|unesco|estudos (mostram|dizem)|pesquisas mostram|apostila|guia de bolso|junto desta aula)\b',fala),n
     assert not re.search(r'\b(assine|cadastre|compre|mensalidade|clique aqui|assinante|desconto|cupom)\b',fala),n
-    if n!=1: assert 'E se a situação mudar?' in practice['activity']['html']
     if n==1:
         assert not any(x in fala for x in ['ver situações','ainda vou descobrir','até três','toque em'])
         dialogo=[(e['alvo'],e['ancora']) for e in cs[1]['eventos'] if e.get('pose')=='falando' and e['alvo'] in ('julio','dede-inventor')]
@@ -107,16 +115,12 @@ for n in range(1,11):
         parte=texts[1].casefold().strip()
         assert not any(x in parte for x in ['vídeo de dinossauros','pesquisar','quer desenhar','próxima aula','hoje a gente viu','pra te ajudar a perceber'])
         assert parte.endswith('agora, abre o mapa e marca os assuntos que interessam ao seu filho e o que ele costuma fazer nas telas.')
-        assert sections[1]['blockKeys'][:2]==[cs[1]['clipe'],'pratica-a1']
+        assert sections[1]['blockKeys'][:2]==[cs[1]['clipe'],'mapa-de-interesses']
         assert 'sociedade brasileira de pediatria' not in fala
         assert 'apostila' not in ' '.join(texts[:2]).lower() and 'lápis' not in fala
         assert all('30 min' not in text for text in texts)
         assert [e['alvo'] for e in cs[0]['eventos'] if e.get('pose')=='falando'][:2]==['dede-inventor','julio']
         assert lookup[cs[0]['clipe']]['identificacaoVisual']['ancora'].startswith('Oi, eu sou a Helena')
-        assert all(t in practice['activity']['html'] for t in ['Assistir','Jogar','Comunicar','Pesquisar','Criar'])
-        mapa=practice['activity']['html']
-        assert all(x in mapa for x in ['Mapa de interesses do meu filho','Ainda vou descobrir','Outro assunto','Buscar nos','Do que seu filho gosta','Volte ao assunto outro dia','Escolha um interesse','Rever minhas escolhas'])
-        assert not any(x in mapa for x in ['Ver meu guia','Guardar meu guia','Ver exemplo com','O que ele voltou a procurar', 'E na vez anterior', 'RETRATO DE AGORA','Ver cartão pra guardar','Antes de ligar','Ver situações','No site de um museu','E se a situação mudar?'])
         assert m['title']=='A tela é mesmo a vilã?'
     if n==2:
         inicio,fim=(t.casefold().strip() for t in texts)
@@ -124,9 +128,8 @@ for n in range(1,11):
         assert 'tudo bem' not in inicio and 'no fim desta aula' not in inicio
         assert inicio.endswith('faça a atividade o que entrou em ação?')
         assert 'uma pista de cada vez' not in fala and 'que pista você daria' not in fala
-        assert 'restaurarRotina' in practice['activity']['html']
-        assert sections[0]['blockKeys']==[cs[0]['clipe'],'pratica-a2']
-        assert sections[1]['blockKeys']==[cs[1]['clipe'],'plano-a2','resumo-a2']
+        assert sections[0]['blockKeys']==[cs[0]['clipe'],'o-que-entrou-em-acao']
+        assert sections[1]['blockKeys']==[cs[1]['clipe'],'o-que-treinar','resumo-a2']
         assert list(blocks)==[k for section in sections for k in section['blockKeys']]
         assert 'lembra da debinha' in fim[:75] and 'toalha seca' in fim[:300]
         assert not any(x in fim for x in ['na primeira aula','na aula passada','mapa de interesses','ficou com uma pergunta','levar esse mesmo raciocínio pra tela'])
@@ -139,7 +142,6 @@ for n in range(1,11):
         didatica=read(here/'aula-2.didatica.md')
         assert didatica.index('[Prática · O que entrou em ação?]')<didatica.index('Parte 2 ·')
     if n==3:
-        assert all(x in practice['activity']['html'] for x in ('perguntasDaFamilia','Uma pista de cada vez','duasPistas','Quero uma pista','Jogo orientado'))
         assert [s['title'] for s in sections]==['Fazer junto','Dar uma pista e esperar','Escolher uma atividade que orienta']
         assert all('bandeir' in t.casefold() for t in texts)
         assert 'cabana' not in texts[0].casefold() and 'debinha' not in texts[0].casefold()
@@ -186,7 +188,6 @@ for n in range(1,11):
         assert 'pela minha experiência' in baixos[0] and 'pra mim' in baixos[0] and 'pra mim, criar um jogo é uma atividade tão completa' in baixos[2] and 'melhor coisa' not in baixos[2]
     if n==5:
         assert 'não gosta de jogar' in texts[0].lower() and 'não entendo nada de jogo' in texts[1].lower()
-        assert all(x in practice['activity']['html'] for x in ['Criar um jogo','Tentar de cabeça','Quero ver o quadro'])
         # O quarto vídeo completa o terceiro jeito. Montar um jogo é um convite, e escolher um pronto vale do mesmo jeito.
         montar=baixos[3]
         assert all(x in montar for x in ['continua sendo o terceiro jeito','se você quiser','existem lugares em que você mesmo monta o jogo','fica do jeitinho dele','quando você concluir esta aula, vai liberar uma ferramenta na página do curso, em cima das aulas. é o criar um jogo','três perguntas','montando peça por peça','isso leva um tempinho','aprende a montar com os blocos','escolher um jogo que já existe ajuda do mesmo jeito','o jogo não resolve a raiva','na primeira vez, vocês jogam juntos'])
@@ -195,8 +196,6 @@ for n in range(1,11):
         assert [any(mark['arte']=='familia-logo' for mark in c['marcos']) for c in cs]==[False,False,False,True]
     else:
         assert not any(mark['arte']=='familia-logo' for c in cs for mark in c['marcos']),n
-    if n==10:
-        assert 'Quanto consigo acompanhar' in practice['activity']['html']
     assert not re.search(r'página (cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|dezesseis|dezessete|dezoito) ',fala),n
     # O plano é ferramenta: a fala apresenta e manda abrir, e a atividade da aula 10 é outra.
     if n==10:
@@ -206,7 +205,6 @@ for n in range(1,11):
     if n==10: assert 'meu combinado da semana' not in fala and 'faça a atividade plano' not in fala
     if n==7:
         assert 'lembra do tubarão' not in fala
-        assert 'tubarão-azul' in practice['activity']['html']
     objetivos=[
       ['posso assistir','quando o jantar','oi, eu sou a helena','tempo demais','vamos fazer uma experiência','documentário','tablet','lanchonete','avó','conviver com essa vilã','ferramenta muito poderosa','cozinha','fogo','parabéns','desenvolvimento','assistir, jogar, se comunicar, pesquisar e criar','por dois motivos','interessa ao nosso filho','vídeo de bicho','bem diferente','todos iguais','janelinhas','exercitando a comunicação','as janelinhas','assunto em comum','o que deixou seu filho curioso','o que ele queria te mostrar','mapa de interesses','ficar guardado','abre o mapa'],
       ['toalha','memória de trabalho','na escola','controle inibitório','regulação emocional','flexibilidade cognitiva','criatividade','funções executivas','planejamento','o que entrou em ação','primeira parte desta aula','toalha certa','organizar o pensamento','cabana','filma','apaga','empurrei a cadeira','quer ver antes de apagar','pontinha','dos dois lados','deu certo','hipótese','lógica','fez o teste','celular','o que mudou foi o uso','funções executivas e o raciocínio','vida inteira','precisam ser exercitadas','planejar','resolver problemas','aliada','interesses do seu filho','recursos da tecnologia','na próxima aula'],
@@ -223,19 +221,9 @@ for n in range(1,11):
     for acao in objetivos:
         pos=fala.find(acao,pos+1)
         assert pos>=0,(n,acao)
-    plano=blocks[f'plano-a{n}']['content']
-    assert not plano['required'] and plano['title']=='Plano Telas Aliadas'
-    assert f'<main data-plano-telas="1" data-etapa="{n}">' in plano['activity']['html']
-    assert len(plano['activity']['html']) < 500000
-    assert ('banco-de-ideias' in blocks)==(n==10)
-    if n==10:
-        banco=blocks['banco-de-ideias']['content']
-        assert not banco['required'] and banco['activity']['html'] in read(course/'banco-de-ideias.html')
-        assert 'Ver situações' in banco['activity']['html']
     assert ('certificado' in blocks)==(n==10)
     assert ('apostila' in blocks)==(n==1) and (n!=1 or 'apostila' in sections[0]['blockKeys'])
     assert all('postila' not in json.dumps(b.get('content',{}),ensure_ascii=False) for k,b in blocks.items() if k!='apostila'),n
-    assert ('Exemplos por idade' in practice['activity']['html'])==(n!=1)
     assert '““' not in fala and '””' not in fala
     assert not re.search(r'\b(de da|da de|de de|uma uma|o o|ele ele)\b',fala)
 recursos=root/'docs/aulas-interativas-tecnico/recursos'/slug
@@ -258,5 +246,5 @@ leitura=read(course/'leitura.md')
 assert not re.search('[–—]',leitura)
 assert 'Guardar na ficha' not in leitura
 for n in range(3,10):
-    assert f'](index.html#{n})' in leitura and f'](index.html#plano-{n})' in leitura
-print('10 aulas, 29 clipes, 10 práticas opcionais e 10 registros do plano. Fala, âncoras, direção, lotes, critérios e certificado conferidos.')
+    assert 'index.html#' not in leitura and 'Atividade desta parte, na plataforma: ' in leitura
+print('10 aulas, 29 clipes, 12 atividades da plataforma. Fala, âncoras, direção, lotes, critérios e certificado conferidos.')

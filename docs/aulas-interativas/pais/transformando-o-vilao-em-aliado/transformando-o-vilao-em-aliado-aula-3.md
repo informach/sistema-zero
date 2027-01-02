@@ -12,14 +12,10 @@ Conheça três jeitos de usar as telas como aliadas pra ajudar seu filho a trein
 
 ### Três jeitos de ajudar
 
-Na estrada do Dedé, escolha o que você diria e repare no que ele ainda precisa decidir. Experimente os três jeitos e compare.
+Quatro momentos de uma semana comum. Como você entra em cada um, e o que diz? Opcional.
+
+### O que fica desta aula
 
 Se ele quer companhia ou não sabe por onde começar, façam juntos. Se travou num detalhe, dê uma pista e espere. Se a atividade já orienta, deixe ele experimentar e depois peça pra ele mostrar como fez. Nos três jeitos, quem pensa, escolhe e testa é o seu filho.
 
-[Experimentar a prática](index.html#3) · [Roteiro](transformando-o-vilao-em-aliado-aula-3.roteiro.md)
-
-Para concluir, assista aos vídeos. A prática é opcional.
-
-[Registrar minha resposta da aula 3](index.html#plano-3)
-
-Pense em como você pode participar hoje. Em outro momento, sua ajuda pode mudar.
+[Roteiro](transformando-o-vilao-em-aliado-aula-3.roteiro.md)
