@@ -71,7 +71,11 @@ export function Editor({
   const guardada = rascunho ?? db.lista[0] ?? lugar
   const p = useMemo(() => naFaixa(guardada, faixa), [guardada, faixa])
   const atual = useRef(p)
-  const [naMesa, irParaMesa] = useState(() => Boolean(musica) && p.id === musica)
+  // No link direto, aguarde a conciliação antes de proteger a música como aberta.
+  const aguardarRevisao = faixa === 'realizador' && Boolean(musica) && !db.bloqueada
+  const [naMesa, irParaMesa] = useState(
+    () => !aguardarRevisao && Boolean(musica) && p.id === musica,
+  )
   /** Cada visita à mesa começa do zero: a pista, a parte e o Desfazer. */
   const [efeito, selecionarEfeito] = useState(null)
   const [visita, setVisita] = useState(0)
@@ -88,7 +92,7 @@ export function Editor({
   const falhaLocal = useRef(false)
   const reler = useRef(null)
   // O `?musica=` vale uma vez: se ela não estiver aqui nem na conta, fica a galeria.
-  const pedida = useRef(p.id === musica ? undefined : musica)
+  const pedida = useRef(faixa !== 'realizador' && p.id === musica ? undefined : musica)
   // A galeria é imutável. Reabrir a música atual não exige serializar o histórico dela.
   const persistida = useRef(db)
 
@@ -119,7 +123,7 @@ export function Editor({
       if (editando.current && !mudouId) return
       const chegou = base.lista.some((m) => m.id === pedida.current)
       const nova = naFrente(base, chegou ? pedida.current : mudouId ? duplicada.nova : id)
-      if (chegou) {
+      if (chegou && faixa !== 'realizador') {
         pedida.current = undefined
         irParaMesa(true)
       }
@@ -138,7 +142,17 @@ export function Editor({
         setFalhou(!ok)
         // A primeira lista pode chegar antes do envio de outro aparelho. Só a
         // primeira leitura abre a mesa. Depois disso, quem decide é a criança.
-        if (ok && pedida.current) setAusente(pedida.current)
+        // Uma notificação de outra música pode chegar antes da revisão pedida.
+        // Se a conta estiver indisponível, a cópia local continua acessível.
+        if (
+          pedida.current &&
+          faixa === 'realizador' &&
+          !editando.current &&
+          persistida.current.lista.some((m) => m.id === pedida.current)
+        ) {
+          receber(persistida.current)
+          irParaMesa(true)
+        } else if (ok && pedida.current) setAusente(pedida.current)
         pedida.current = undefined
       })
     }
@@ -209,6 +223,7 @@ export function Editor({
   })
 
   function entrar(base, nova = null, uid = null) {
+    pedida.current = undefined
     setAusente(null)
     selecionarEfeito(uid)
     informarCopia(null)

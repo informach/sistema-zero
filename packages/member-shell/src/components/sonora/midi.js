@@ -74,6 +74,30 @@ export function demo() {
 function fail(s) {
   throw new Error(s)
 }
+// O LMMS pode escrever todas as pistas no canal 1 sem indicar o instrumento.
+function destino(r, title, varias) {
+  if (r.channel === 9) return 1
+  if (r.program !== undefined) return r.program >= 32 && r.program <= 39 ? 3 : 0
+  const nome = title.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replaceAll('_', ' ')
+  if (
+    /\b(bass drum|kick|snare|drums?|drumkit|percussao|percussion|bateria|ritmo|rhythm)\b/.test(nome)
+  )
+    return 1
+  if (/\b(baixo|contrabaixo|bass|bassline)\b/.test(nome)) return 3
+  // Sem identificação, só sugerir bateria com vários sons típicos
+  // simultâneos em uma pista separada. Uma linha grave pode ser melodia.
+  if (
+    varias &&
+    (!nome || /^(track|pista) *[0-9]+$/.test(nome)) &&
+    r.notes.length >= 6 &&
+    r.notes.every((n) => drums.includes(n.k)) &&
+    new Set(r.notes.map((n) => n.k)).size >= 3 &&
+    new Set(r.notes.map((n) => n.start)).size < r.notes.length
+  )
+    return 1
+  return 0
+}
+
 export function read(bytes, name) {
   let data
   try {
@@ -113,7 +137,7 @@ export function read(bytes, name) {
         tempos.push([time, Math.round(6e7 / e.microsecondsPerBeat)])
       if (e.channel == null) continue
       if (!map.has(e.channel))
-        map.set(e.channel, { channel: e.channel, program: 0, notes: [], open: new Map() })
+        map.set(e.channel, { channel: e.channel, program: undefined, notes: [], open: new Map() })
       const r = map.get(e.channel),
         k = e.noteNumber
       if (e.type === 'programChange') {
@@ -138,7 +162,8 @@ export function read(bytes, name) {
       if (!r.notes.length) continue
       r.key = `${i}:${r.channel}`
       r.name = title || `Pista ${i + 1}`
-      r.dest = r.channel === 9 ? 1 : r.program >= 32 && r.program <= 39 ? 3 : 0
+      r.dest = destino(r, title, tracks.length > 1)
+      r.program ??= 0
       rows.push(r)
     }
   }
