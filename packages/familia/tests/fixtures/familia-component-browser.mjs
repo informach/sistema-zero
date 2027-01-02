@@ -108,7 +108,8 @@ export async function runFamiliaComponentBrowser(options, verify) {
         response.end(JSON.stringify(body))
       }
       try {
-        if (url.pathname.startsWith('/api/')) return await options.api(request, url, send)
+        if (url.pathname.startsWith('/api/') || options.apiPaths?.includes(url.pathname))
+          return await options.api(request, url, send)
         const entry = assets.get(url.pathname)
         if (entry) {
           const gzip =
