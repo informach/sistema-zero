@@ -93,22 +93,18 @@ async function openLab(page: Page, engine: Engine, errors: string[]) {
 
 /** Joga quando a fase é `playing`; um problema reprova já, com a frase e os detalhes. */
 async function waitPlaying(page: Page) {
-  await expect
-    .poll(
-      async () => {
-        const phase = await status(page).getAttribute('data-phase')
-        if (phase === 'failed') {
-          const details = await page
-            .locator('details pre')
-            .textContent()
-            .catch(() => '')
-          return `failed: ${await status(page).textContent()} ${details}`
-        }
-        return phase
-      },
-      { timeout: 240_000, intervals: [500] },
-    )
-    .toBe('playing')
+  await expect(status(page)).toHaveAttribute('data-phase', /^(playing|failed)$/, {
+    timeout: 240_000,
+  })
+  await checkPlaying(page)
+}
+
+async function checkPlaying(page: Page) {
+  const panel = status(page)
+  if ((await panel.getAttribute('data-phase')) !== 'playing') {
+    const details = await page.locator('details pre').allTextContents()
+    throw new Error(`${await panel.textContent()} ${details.join(' ')}`)
+  }
 }
 
 async function screen(page: Page, slot: number): Promise<Frame> {
@@ -278,10 +274,25 @@ for (const engine of ['raylib2d', 'raylib3d'] as const) {
     const errors: string[] = []
     await openLab(page, engine, errors)
     const started = Date.now()
+    const restart = page.getByRole('button', { name: 'Recomeçar', exact: true })
     for (let cycle = 0; cycle < cycles; cycle++) {
-      await page.getByRole('button', { name: 'Recomeçar', exact: true }).click()
-      await waitPlaying(page)
-      await expect(page.locator('iframe[title^="Tela do Jogador"]')).toHaveCount(4)
+      await test.step(`Recomeço ${cycle + 1} de ${cycles}`, async () => {
+        // A sala entra em playing antes do primeiro desenho do WebGL. Confirme
+        // o jogador de cada tela antes de desmontar as quatro execuções.
+        for (const slot of [1, 2, 3, 4]) {
+          const frame = await screen(page, slot)
+          await expect.poll(() => centroid(frame, slot)).not.toBeNull()
+        }
+        await checkPlaying(page)
+        try {
+          await restart.click({ timeout: 30_000 })
+        } catch (error) {
+          await checkPlaying(page)
+          throw error
+        }
+        await waitPlaying(page)
+        await expect(page.locator('iframe[title^="Tela do Jogador"]')).toHaveCount(4)
+      })
     }
     await everyoneOnEveryScreen(page)
     await page.getByRole('button', { name: 'Encerrar', exact: true }).click()
