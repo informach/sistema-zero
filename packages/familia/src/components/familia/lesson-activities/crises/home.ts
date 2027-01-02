@@ -1,7 +1,27 @@
+import { isLearningAnswers, type LearningAnswers } from '@sistemazero/core/learning'
 import { beto } from './beto'
 import { lia } from './lia'
 import { luna } from './luna'
 import { pedidos } from './pedidos'
+
+// Uma entrada por ficha. Os campos da história continuam disponíveis à validação da aula.
+export function homeAnswers(answers: LearningAnswers, child?: string) {
+  const key = 'home_' + (child ?? 'guest')
+  const value = answers[key]
+  let current: LearningAnswers = {}
+  if (typeof value === 'string') {
+    try {
+      const decoded: unknown = JSON.parse(value)
+      if (isLearningAnswers(decoded)) current = decoded
+    } catch {
+      // Uma anotação incompleta não impede a abertura das outras fichas.
+    }
+  }
+  return {
+    read: (field: string) => current[field],
+    change: (changes: LearningAnswers) => ({ [key]: JSON.stringify({ ...current, ...changes }) }),
+  }
+}
 export const activities = [luna, beto, pedidos, lia] as const
 export const homeKeys = [
   [
@@ -28,7 +48,7 @@ export function personal(text: string, girl: boolean, first?: string) {
         .replace(/\bele\b/g, 'ela')
         .replace(/\bEle\b/g, 'Ela')
         .replace(/\bdele\b/g, 'dela')
-        .replace(/\b(nele|dele)\b/g, 'nela')
+        .replace(/\bnele\b/g, 'nela')
         .replace(/\b(nervos|tranquil|parad|sozinh)o\b/g, '$1a')
     : text
   return s.replace(/\b(do|o) Theo\b/g, (_, prep) =>

@@ -7,7 +7,7 @@ export function observe(day: Day, seconds: number, support: number, elapsed: num
   const time = Math.max(0, Math.min(elapsed, max, seconds))
   const ratio = time / max
   const signal = ratio >= 1 ? 3 : ratio >= beto.sinalEm[1] ? 2 : ratio >= beto.sinalEm[0] ? 1 : 0
-  const end =
+  const end: keyof typeof beto.fins | 'deu' | null =
     seconds === 0
       ? 'amanha'
       : time >= max
@@ -21,7 +21,7 @@ export function observe(day: Day, seconds: number, support: number, elapsed: num
               ? 'parou'
               : 'cedo'
             : null
-  return { time, signal, end }
+  return { time, signal, end } as const
 }
 export function report(
   end: ReturnType<typeof observe>['end'],

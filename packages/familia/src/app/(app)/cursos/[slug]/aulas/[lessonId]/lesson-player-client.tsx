@@ -520,6 +520,10 @@ function ResumedLessonPlayer({
 }
 
 const takeaways = new Set([
+  'o-que-veio-antes',
+  'quanto-ele-aguenta',
+  'qual-pedido-cabe',
+  'treino-da-hora-dificil',
   'mapa-de-interesses',
   'o-que-entrou-em-acao',
   'tres-jeitos-de-ajudar',

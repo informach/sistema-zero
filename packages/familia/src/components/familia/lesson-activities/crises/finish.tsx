@@ -4,7 +4,16 @@ import { ChildForm, ChildSelector } from '../../course-tools/profiles'
 import { Next, Options, type Profile, type Props, Reveal } from '../shared'
 import { ChildSuggestions } from '../suggestions'
 import { beto } from './beto'
-import { activities, homeKeys, localDate, personal, plan, toggle, validEntry } from './home'
+import {
+  activities,
+  homeAnswers,
+  homeKeys,
+  localDate,
+  personal,
+  plan,
+  toggle,
+  validEntry,
+} from './home'
 import { lia } from './lia'
 import { luna } from './luna'
 import { Choice, PictureView, type Question, type State } from './parts'
@@ -20,10 +29,8 @@ const recaps = [
 ]
 function forChild({ profile, state }: Context) {
   const n = profile.child?.answers.nome
-  const prefix = 'home_' + (profile.child?.id ?? 'guest') + '_'
-  const read = (key: string) => state.activity.answers[prefix + key]
-  const save = (changes: Props['answers']) =>
-    state.update(Object.fromEntries(Object.entries(changes).map(([k, v]) => [prefix + k, v])))
+  const { read, change } = homeAnswers(state.activity.answers, profile.child?.id)
+  const save = (changes: Props['answers']) => state.update(change(changes))
   return { read, save, say: (text: string) => personal(text, n?.pronoun === 'ela', n?.first) }
 }
 export function Finish(props: Context) {

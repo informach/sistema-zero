@@ -10,7 +10,7 @@ export function Film({ state }: { state: State }) {
     page,
   } = state
   const d = luna.questions[page - 1] ?? luna.questions[0]
-  const picked = d.l.some((x) => x.id === answers['pick' + page])
+  const picked = answers.retry !== 'pick' + page && d.l.some((x) => x.id === answers['pick' + page])
   const key = 'frames' + page
   const count = Math.min(3, Number(answers[key]) || 0)
   const [view, show] = useState<number>()

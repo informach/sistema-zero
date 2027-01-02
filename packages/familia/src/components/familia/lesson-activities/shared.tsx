@@ -9,6 +9,23 @@ import { feminine } from './language'
 
 function narration(root: HTMLElement | null) {
   if (!root) return ''
+  if (root.classList.contains('fc-story')) {
+    const section = root.querySelector('.fc-body')
+    if (!section) return ''
+    const content =
+      section.querySelector('.fc-feedback') && !section.querySelector('.fc-home')
+        ? section.querySelectorAll('.fc-feedback, .fc-other>div>p')
+        : section.querySelectorAll(
+            'h3,h4,p,button[aria-pressed],[data-read],.fc-signal [aria-current]',
+          )
+    return Array.from(content)
+      .filter((node) => node.getClientRects().length > 0)
+      .map((node) =>
+        node instanceof HTMLElement ? node.innerText.trim() : node.textContent?.trim(),
+      )
+      .filter(Boolean)
+      .join('. ')
+  }
   const copy = root.cloneNode(true) as HTMLElement
   for (const el of copy.querySelectorAll(
     '.fa-actions,.fa-child,.fa-title p,nav,.fa-link,.fa-next,.fa-home button,button:not([aria-pressed]),[aria-hidden=true],svg',

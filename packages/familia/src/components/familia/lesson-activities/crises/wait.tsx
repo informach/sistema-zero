@@ -14,7 +14,7 @@ export function Wait({ state }: { state: State }) {
   const size = sizes.findIndex((x) => x === a[name + 'Size'])
   const help = supports.findIndex((x) => x === a[name + 'Help'])
   const seconds = beto.segundos[day][size] ?? 0
-  const ready = size >= 0 && (help >= 0 || !seconds)
+  const ready = size >= 0 && help >= 0 && seconds > 0
   const [manual, setManual] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [running, run] = useState(false)
   useEffect(() => {
@@ -26,7 +26,7 @@ export function Wait({ state }: { state: State }) {
   const [elapsed, setElapsed] = useState(0)
   const origin = useRef(0)
   const result = observe(day, seconds, help, Number(a[name + 'Time']) || 0, true)
-  const done = a[name] && result.end === a[name] ? result.end : null
+  const done = !a[name + 'Retry'] && a[name] && result.end === a[name] ? result.end : null
   const live = observe(day, seconds, help, elapsed)
   const signal = done ? result.signal : live.signal
   const scene = beto.wait[signal * 2 + Number(!good)] ?? beto.wait[0]
@@ -42,7 +42,12 @@ export function Wait({ state }: { state: State }) {
     setElapsed(status.time)
     if (status.end) {
       run(false)
-      update({ [name]: status.end, [name + 'Time']: status.time, ...(good ? { pick1: null } : {}) })
+      update({
+        [name]: status.end,
+        [name + 'Time']: status.time,
+        [name + 'Retry']: false,
+        ...(good ? { retry: status.end === 'deu' ? 'pick1' : null } : {}),
+      })
       align()
     }
   }
@@ -94,7 +99,20 @@ export function Wait({ state }: { state: State }) {
   }
   const text = report(done, seconds, help, result.time, signal)
   const pictures = beto.wait.filter((_, i) => i % 2 === Number(!good) && i < 8)
-  if (done === 'deu') return <Ask state={state} q={beto.questions[0]} next={title} tx={text} />
+  function retry() {
+    update({ [name + 'Retry']: true, ...(done === 'amanha' ? { nightSize: 'short' } : {}) })
+    setElapsed(0)
+    align()
+  }
+  if (done === 'deu')
+    return (
+      <>
+        <Ask state={state} q={beto.questions[0]} next={title} tx={text} />
+        <button type="button" className="fa-link" onClick={retry}>
+          Tentar outro tamanho
+        </button>
+      </>
+    )
   if (done) {
     const [h, p, f] = beto.fins[done]
     const effect = done === 'parou' || done === 'passou'
@@ -116,16 +134,8 @@ export function Wait({ state }: { state: State }) {
           </p>
         </section>
         <div className="fa-line">
-          <button
-            type="button"
-            className="sz-btn"
-            onClick={() => {
-              update({ [name]: null })
-              setElapsed(0)
-              align()
-            }}
-          >
-            Tentar outro tamanho
+          <button type="button" className="sz-btn" onClick={retry}>
+            {done === 'amanha' ? 'Tentar 1 segundo' : 'Tentar outro tamanho'}
           </button>
           <button type="button" className="fa-link" onClick={() => go(page + 1)}>
             {title}
@@ -173,7 +183,7 @@ export function Wait({ state }: { state: State }) {
           value={size}
           choose={(i) => {
             if (!good && i === 2) {
-              update({ nightSize: 'minute', night: 'amanha', nightTime: 0 })
+              update({ nightSize: 'tomorrow', night: 'amanha', nightTime: 0, nightRetry: false })
               align()
             } else update({ [name + 'Size']: sizes[i] ?? null })
           }}

@@ -1,13 +1,51 @@
 import { describe, expect, test } from 'bun:test'
 import { applyToolCommand, type ToolState } from '@sistemazero/core/course-tools'
-import { platformCompleted } from '@sistemazero/core/learning'
+import {
+  isLearningAnswers,
+  type LearningAnswers,
+  platformCompleted,
+} from '@sistemazero/core/learning'
 import { beto } from './beto'
 import { observe, report } from './clock'
-import { activities, homeKeys, localDate, personal, plan, toggle, validEntry } from './home'
+import {
+  activities,
+  homeAnswers,
+  homeKeys,
+  localDate,
+  personal,
+  plan,
+  toggle,
+  validEntry,
+} from './home'
 import type { Question } from './parts'
 
 const ids = ['o-que-veio-antes', 'quanto-ele-aguenta', 'qual-pedido-cabe', 'treino-da-hora-dificil']
 describe('Histórias em família', () => {
+  test('trocar a ficha, reabrir e repetir guardar mantém uma anotação por filho', () => {
+    let answers: LearningAnswers = { step: 4, completed: true }
+    const children = Array.from({ length: 8 }, () => crypto.randomUUID())
+    for (const [i, id] of children.entries()) {
+      for (let j = 0; j < 2; j++)
+        answers = {
+          ...answers,
+          ...homeAnswers(answers, id).change({
+            answer0: 'dor',
+            answer1: 'chao',
+            answer2: 'sair',
+            step: 3,
+            saved: true,
+            date: '2027-01-01',
+            time: '09:00',
+            variant: i,
+          }),
+        }
+    }
+    expect(isLearningAnswers(answers)).toBeTrue()
+    expect(Object.keys(answers)).toHaveLength(10)
+    for (const [i, id] of children.entries())
+      expect(homeAnswers(answers, id).read('variant')).toBe(i)
+    expect(homeAnswers(answers).read('variant')).toBeUndefined()
+  })
   test('22 perguntas e 87 cenas com nomes para leitura', () => {
     const scenes = new Set<string>()
     function check(value: unknown) {

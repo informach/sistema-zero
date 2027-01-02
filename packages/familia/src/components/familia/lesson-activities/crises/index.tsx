@@ -134,6 +134,9 @@ function Story({ activity, kind }: { activity: Props; kind: 0 | 1 | 2 | 3 }) {
   const page = Number.isInteger(step) && step >= 0 && step <= last ? step : 0
   const response =
     String(answers['pick' + page] ?? '') +
+    String(answers.retry ?? '') +
+    String(answers.day ?? '') +
+    String(answers.night ?? '') +
     String(answers.breathed ?? '') +
     String(answers['frames' + page] ?? '')
   const go: State['go'] = (next, data) =>

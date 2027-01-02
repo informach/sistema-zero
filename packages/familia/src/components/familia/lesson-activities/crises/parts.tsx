@@ -150,11 +150,12 @@ export function Ask({
 }) {
   const { activity, page, go, update, last } = state
   const key = 'pick' + page
-  const picked = q.l.find((a) => a.id === activity.answers[key])
+  const picked =
+    activity.answers.retry === key ? undefined : q.l.find((a) => a.id === activity.answers[key])
   const [open, toggle] = useState(false)
   function choose(value: string) {
     toggle(false)
-    update({ [key]: value })
+    update(value ? { [key]: value, retry: null } : { retry: key })
   }
   const proceed = () => go(page + 1)
   const label = next ?? (page + 1 === last ? 'Agora, na sua casa' : 'Continuar')
