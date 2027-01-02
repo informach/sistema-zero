@@ -173,6 +173,7 @@ await runFamiliaComponentBrowser(
         passed = false
         daughter = n === 4
         guest = n === 3
+        if (n === 10) await page.route('**/api/members/courses/*/lessons/*', readLesson)
         await page.goto(origin + '/?lesson=' + n)
         await page
           .locator('.fa-lesson')
@@ -329,7 +330,6 @@ await runFamiliaComponentBrowser(
         if (n === 10) {
           // Somente esta aula usa window.model e window.valid. As respostas das outras
           // telas podem terminar de chegar quando o navegador já abriu outra aula.
-          await page.route('**/api/members/courses/*/lessons/*', readLesson)
           await page.route('**/learning-attempts', gradeGame)
           const complete = page.getByRole('button', { name: 'Concluir aula', exact: true }).last()
           assert.equal(await complete.isDisabled(), true)
