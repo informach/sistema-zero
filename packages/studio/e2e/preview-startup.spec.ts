@@ -1,4 +1,4 @@
-import { expect, type Frame, test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import type { PreviewServer } from 'vite'
 import { CONSERTADO, parar, previewPixel, replaceBridgeScript, rodar } from './helpers/previewShell'
 import { startWorkspaceFixture, stopWorkspaceFixture } from './helpers/workspaceFixture'
@@ -24,26 +24,18 @@ test('stops native work in the first startup before load and preserves the edito
   page,
 }) => {
   test.setTimeout(90_000)
-  // Only the hostile script calls this binding. Keep the signal in the test
-  // process so the blocked renderer need not flush its console or heartbeat.
-  const events = new Map<Frame, string[]>()
-  await page.exposeBinding('__szStartup', ({ frame }, event: string) => {
-    const seen = events.get(frame) ?? []
-    seen.push(event)
-    events.set(frame, seen)
-  })
   const address = server.httpServer.address()
   if (!address || typeof address === 'string') throw new Error('Servidor indisponível')
   await page.goto(`http://127.0.0.1:${address.port}/?startup=1&noTutor=1`, {
     waitUntil: 'domcontentloaded',
   })
+  const blockedFrame = await page.locator('iframe[data-startup="started"]').elementHandle({
+    timeout: 15_000,
+  })
   await expect(page.getByText('O jogo parece travado', { exact: true })).toBeVisible({
     timeout: 15_000,
   })
-  const blockedFrame = await page.locator('iframe[title="Pré-visualização"]').elementHandle()
-  const child = await blockedFrame.contentFrame()
-  if (!child) throw new Error('Prévia sem documento')
-  expect(events.get(child)).toEqual(['startup-first-run'])
+  expect(await blockedFrame.getAttribute('data-startup')).toBe('started')
   await parar(page).click()
   await expect.poll(() => blockedFrame.evaluate((node) => node.isConnected)).toBe(false)
   const buffers = await inspectWorkspaceBuffers(page)

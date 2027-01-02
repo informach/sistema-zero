@@ -220,12 +220,12 @@ const startupProject = createEmptyProject('startup-hostile-browser', 'Primeira e
 startupProject.mode = 'bridge'
 startupProject.bridgeCodeAhead = true
 startupProject.files['script.js'] = [
-  'window.addEventListener("load", () => window.__szStartup("loaded"));',
-  'window.__szStartup("startup-first-run");',
+  'window.parent.postMessage("startup-first-run", "*");',
   'const dados = Array.from({ length: 300000 }, (_, i) => (i * 7919) % 10007);',
   'const fim = Date.now() + 30000;',
   'function gastar() { if (Date.now() < fim) { dados.slice().sort((a, b) => a - b); gastar(); } }',
-  'gastar();',
+  // Finish the task that posts the marker, then block before the window load.
+  'document.addEventListener("DOMContentLoaded", gastar, { once: true });',
 ].join('\n')
 const tutor: StudioTutorConfig = {
   adapter: {
@@ -331,6 +331,24 @@ function Fixture() {
     </div>
   )
 }
+// Listen in the editor before React mounts the first preview. The sandboxed
+// document can start before Playwright has installed bindings in that frame.
+if (new URLSearchParams(location.search).has('startup')) {
+  window.addEventListener('message', (event) => {
+    if (event.data !== 'startup-first-run') return
+    const frame = document.querySelector<HTMLIFrameElement>('iframe[title="Pré-visualização"]')
+    if (!frame || event.source !== frame.contentWindow) return
+    frame.dataset.startup = 'started'
+    frame.addEventListener(
+      'load',
+      () => {
+        frame.dataset.startup = 'loaded'
+      },
+      { once: true },
+    )
+  })
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Fixture />
