@@ -587,4 +587,3 @@ O SendGrid pode reenviar o lote completo. Os eventos já aplicados são deduplic
 Eventos antigos sem a marca continuam locais. Nunca envie um evento sem marca a staging
 por falta de correspondência em produção. Em rollback, mantenha o receptor de staging
 até cessarem as reentregas marcadas. Testes em `tests/integration/webhooks.test.ts`.
-
