@@ -1,4 +1,5 @@
 import type * as T from 'three'
+import { solDaIlha } from '../apresentacao/alcance-solar'
 import type { instancias } from '../apresentacao/instancias'
 import type { criarEditor } from '../construcao/editor'
 import type * as C from '../contratos'
@@ -60,16 +61,17 @@ export function prepararRenderizacao({
       const sx = Math.round(alvo.x / texel) * texel,
         sz = Math.round(alvo.z / texel) * texel
       const sy = Math.round(alvo.y * 4) / 4
-      visao.sun.position.set(sx + 23, sy + 37, sz + 18)
+      visao.sun.position.set(sx, sy, sz).add(solDaIlha)
       visao.sun.target.position.set(sx, sy, sz)
       visao.renderer.shadowMap.needsUpdate = true
       visao.ultimaSombra.copy(visao.hero.position)
       visao.lastShadow = t
     }
     const inicio = custos ? performance.now() : 0
-    visibilidade.atualizar(
+    const renovarSombra = visibilidade.atualizar(
       visibleCam,
       {
+        recortarSol: true,
         user,
         yaw: mov.yaw,
         mirante: atividade.ride?.type === 'mirante',
@@ -82,11 +84,12 @@ export function prepararRenderizacao({
       },
       custos,
     )
+    if (renovarSombra) visao.renderer.shadowMap.needsUpdate = true
     if (custos) custos.quadro.culling = performance.now() - inicio
     visao.camDirty = false
     ciclo.painel?.antes(visao.hero, visibleCam, atividade.ride?.type ?? modoAtual())
     visao.renderer.render(scene, visibleCam)
-    ciclo.painel?.fim(sim.intervalo, sombra)
+    ciclo.painel?.fim(sim.intervalo, sombra || (renovarSombra ? 'cena' : ''))
     if (ciclo.snapshot) {
       ciclo.snapshot()
       ciclo.snapshot = null

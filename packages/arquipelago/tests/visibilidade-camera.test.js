@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import * as T from 'three'
 import { instancias } from '../src/aventura/apresentacao/instancias'
 
-function cenario(x, z) {
+function cenario(x, z, recortarSol = false) {
   const item = {
     x,
     y: 0,
@@ -27,7 +27,13 @@ function cenario(x, z) {
   v.montar()
   const cam = new T.PerspectiveCamera(60, 1, 0.1, 500)
   const atualizar = () => {
-    v.atualizar(cam, { user: { x: 0, y: 0, z: 0 }, yaw: 0, qualidade: 0, camDirty: false })
+    v.atualizar(cam, {
+      recortarSol,
+      user: { x: 0, y: 0, z: 0 },
+      yaw: 0,
+      qualidade: 0,
+      camDirty: false,
+    })
     return grupo.mesh.count
   }
   return {
@@ -88,6 +94,17 @@ test('um objeto próximo atrás da câmera ainda projeta sombra e retorna após 
     m.onBeforeRender(null, null, cam)
     expect(m.count).toBe(1)
     m.onAfterRender()
+  } finally {
+    limpar()
+  }
+})
+
+test('a poda do sol devolve a instância quando a câmera gira para ela', () => {
+  const { cam, atualizar, limpar } = cenario(-12, 0, true)
+  try {
+    expect(atualizar()).toBe(0)
+    cam.rotation.y = Math.PI / 2
+    expect(atualizar()).toBe(1)
   } finally {
     limpar()
   }

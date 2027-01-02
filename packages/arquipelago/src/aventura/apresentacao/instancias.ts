@@ -1,7 +1,7 @@
 import type { Instancia, Ponto, Posicao } from '../contratos'
 import type { CustosDaCena } from '../diagnostico/custos'
 
-type Item = Instancia & { oculta?: boolean; distante?: boolean }
+type Item = Instancia & { oculta?: boolean; distante?: boolean; foraDoSol?: boolean }
 interface Grupo {
   naCamera: number
   mesh: T.InstancedMesh
@@ -33,10 +33,12 @@ interface Vista {
   projetos: { aerea: number; atual: number | undefined }
   qualidade: number
   camDirty: boolean
+  recortarSol?: boolean
   mirante?: boolean
 }
 
 import * as T from 'three'
+import { sombraNoCampo } from './alcance-solar'
 import { atualizarMatriz, enviarFaixa } from './matrizes'
 import { agrupar } from './setores'
 
@@ -117,7 +119,18 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
   let ultimaCamera: T.Camera | undefined
   function atualizar(
     cam: T.Camera,
-    { user, yaw, editing, editI, mission, projetos, qualidade, camDirty, mirante }: Vista,
+    {
+      user,
+      yaw,
+      editing,
+      editI,
+      mission,
+      projetos,
+      qualidade,
+      camDirty,
+      mirante,
+      recortarSol,
+    }: Vista,
     custos?: CustosDaCena,
   ) {
     cam.updateMatrixWorld()
@@ -136,6 +149,7 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
       abs(yaw - lastAngle) < 0.11
     )
       return
+    let renovarSombra = false
     lastX = user.x
     lastZ = user.z
     lastAngle = yaw
@@ -237,16 +251,30 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
           }
           nearest = min(nearest, d)
           if (observado?.item === a) observado.mostrar(false)
-          if (d <= 380) {
+          if (d <= 380 || recortarSol) {
             // Use os limites reais do modelo, inclusive pivôs deslocados.
             if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere()
             sphere.copy(m.geometry.boundingSphere!).applyMatrix4(a.m)
-            sphere.radius += max(
-              1.9,
-              deslocamento +
-                Math.sqrt(limiteAngular * sphere.center.distanceToSquared(cam.position)),
-            )
-            if (!view.intersectsSphere(sphere)) {
+            const distancia = sphere.center.distanceTo(cam.position)
+            const giro = Math.sqrt(limiteAngular)
+            const margem = deslocamento + giro * distancia
+            const raio = sphere.radius
+            sphere.radius += recortarSol ? margem + 0.01 : max(1.9, margem)
+            const fora = !view.intersectsSphere(sphere)
+            sphere.radius = raio
+            if (
+              fora &&
+              recortarSol &&
+              !sombraNoCampo(view, sphere, distancia, deslocamento, giro)
+            ) {
+              a.foraDoSol = true
+              continue
+            }
+            if (a.foraDoSol) {
+              renovarSombra = true
+              a.foraDoSol = false
+            }
+            if (fora) {
               soSombra.push(a)
               continue
             }
@@ -285,6 +313,7 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
       const enviadas = enviarFaixa(m, inicio, fim)
       if (custos) custos.quadro.matrizes += enviadas
     }
+    return renovarSombra
   }
 
   return {
