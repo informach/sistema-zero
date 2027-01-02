@@ -133,6 +133,14 @@ await runFamiliaComponentBrowser(
         await photo('2-0' + i)
         if (i < 4) await click('Continuar')
       }
+      // Cada largura começa em uma família sem rascunho. Primeiro comprovamos a retomada.
+      await page.reload()
+      await page.getByText('Passo 4 de 4', { exact: true }).waitFor()
+      await page.evaluate(() => {
+        const keys = Object.keys(localStorage).filter((key) => key.startsWith('cr-draft:'))
+        if (keys.length !== 1) throw Error('Esperava um rascunho do Diário')
+        localStorage.removeItem(keys[0])
+      })
       await visit('hora')
       await photo('3-07', '.travada')
       await click(/Montar o combinado/)
