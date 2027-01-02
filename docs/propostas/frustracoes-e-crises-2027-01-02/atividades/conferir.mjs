@@ -45,6 +45,32 @@ A6.momentos.forEach((m, i) => {
   escolha(m, `A6 ${i + 1}`)
   if (m.depois) escolha(m.depois, `A6 ${i + 1}b`)
 })
+/* a espera do Beto: cada dia, tamanho e ajuda leva a um fim que tem texto, e dá tempo de ver o sinal */
+for (const dia of ['bom', 'ruim'])
+  A4.segundos[dia].forEach((p, i) => {
+    if (!p) return
+    A4.aguenta[dia].forEach((max, m) => {
+      const t = [
+        A4.conta.deu(p, m, p / max > A4.sinalEm[1]),
+        A4.conta.parou(Math.floor(max * 0.8)),
+        A4.conta.cedo(Math.floor(max * 0.3)),
+        A4.conta.passou(Math.floor(max), p, m),
+      ]
+      for (const x of t) anda(x, `A4 conta ${dia} ${i} ${m}`)
+      if (i === 0 && p / max > 0.7) erros.push(`A4 ${dia}: o primeiro tamanho fica apertado (${m})`)
+      if (dia === 'bom' && max * (1 - A4.sinalEm[1]) < 2)
+        erros.push(`A4 ${dia}: pouco tempo pra ver o sinal (${m})`)
+    })
+  })
+for (const [nome, l, o] of [
+  ['A4 depois', A4.casa.l2, A4.casa.depois],
+  ['A4 frase', A4.casa.l1, A4.casa.frase],
+  ['A5 frase', A5.casa.l1, A5.casa.frase],
+  ['A5 depois', A5.casa.l1, A5.casa.depois],
+  ['A5 outras', A5.casa.l1, A5.casa.outras],
+  ['A5 como', A5.casa.l2, A5.casa.como],
+])
+  for (const k of l) if (!o[k]) erros.push(`${nome}: falta “${k}”`)
 /* a resposta boa não pode ficar sempre no mesmo lugar */
 const lugar = [0, 0, 0, 0]
 ;[
