@@ -550,3 +550,35 @@ test('pares de aula em rajada falham juntos sem repetir nem bloquear o primeiro 
     await Promise.all(pending)
   }
 })
+
+test('fila persistente reúne três ondas de dezesseis sem confirmar antes da gravação', async () => {
+  const first = Promise.withResolvers<void>()
+  const last = Promise.withResolvers<void>()
+  const batches: string[][] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    batches.push(rows.map((r) => r.id))
+    await (batches.length <= 3 ? first : last).promise
+  })
+  const rows = Array.from({ length: 69 }, () => mapRead())
+  const append = (start: number, end: number) =>
+    rows.slice(start, end).map((r) => writer.append(r, 'map_read'))
+  const pending = append(0, 5)
+  await Promise.resolve()
+  pending.push(...append(5, 21))
+  await Bun.sleep(65)
+  for (const start of [21, 37, 53]) {
+    pending.push(...append(start, start + 16))
+    await Promise.resolve()
+  }
+  let confirmed = false
+  const done = Promise.all(pending).then(() => {
+    confirmed = true
+  })
+  first.resolve()
+  await Bun.sleep(1)
+  expect(confirmed).toBe(false)
+  last.resolve()
+  await done
+  expect(batches.flat()).toEqual(rows.map((r) => r.id))
+  expect(batches.map((b) => b.length)).toEqual([1, 4, 16, 48])
+})

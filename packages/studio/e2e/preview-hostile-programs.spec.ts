@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import { abrirProjetoPadrao } from './helpers/abrirProjetoPadrao'
 import { maiorAtrasoDaPagina, replaceBridgeScript } from './helpers/bridgeEditor'
 import { applyCpuThrottle } from './helpers/cpuThrottle'
 import {
@@ -31,8 +32,7 @@ async function createProject(
 ): Promise<void> {
   // `segurarAutosave`: só o Salvar explícito grava (ver `salvarDuranteOPior`).
   await page.goto(opcoes.segurarAutosave ? '/?autosave-ms=600000' : '/')
-  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
-  await page.getByRole('button', { name: 'Criar e abrir' }).click()
+  await abrirProjetoPadrao(page)
   await expect(page).toHaveURL(/\/editor\//, { timeout: 15_000 })
 }
 

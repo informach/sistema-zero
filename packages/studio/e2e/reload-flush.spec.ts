@@ -3,6 +3,7 @@ import { expect, type Page, test } from '@playwright/test'
 import { nativeRecovery } from '../src/state/projectRecoveryGuards'
 import { PROJECT_STORAGE_VERSION, projectBlocksKey } from '../src/state/projectStorageKeys'
 import { decodeProjectStorageValue } from '../src/state/projectStorageTransport'
+import { abrirProjetoPadrao } from './helpers/abrirProjetoPadrao'
 import { attachMenuInteractions, recordMenuInteractions } from './helpers/menuInteractionTrace'
 import {
   disposeNativeInputTrace,
@@ -70,14 +71,7 @@ function bigSkyFile(): { name: string; mimeType: string; buffer: Buffer } {
 
 async function createProject(page: Page): Promise<void> {
   await page.goto(HOLD_AUTOSAVE)
-  // Ative pelo teclado para que o preparo não dependa da posição do
-  // botão enquanto a galeria termina de carregar no WebKit.
-  const novo = page.getByRole('button', { name: 'Novo projeto', exact: true }).first()
-  await expect(novo).toBeVisible()
-  await novo.press('Enter')
-  const janela = page.getByRole('dialog', { name: 'Novo projeto' })
-  await expect(janela).toBeVisible()
-  await janela.getByRole('button', { name: 'Criar e abrir', exact: true }).click()
+  await abrirProjetoPadrao(page)
   await expect(page).toHaveURL(/\/editor\//)
 }
 
