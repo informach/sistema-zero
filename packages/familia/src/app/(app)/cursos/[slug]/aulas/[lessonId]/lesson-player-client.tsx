@@ -175,7 +175,8 @@ function ResumedLessonPlayer({
   const [outlineOpen, setOutlineOpen] = useState<boolean | null>(null)
   const [desktopList, setDesktopList] = useState<boolean | null>(null)
   useEffect(() => {
-    const layout = window.matchMedia('(min-width: 64rem)')
+    const layout = window.matchMedia?.('(min-width: 1024px)')
+    if (!layout) return
     const reset = () => {
       setDesktopList(layout.matches)
       setOutlineOpen(null)
