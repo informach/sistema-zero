@@ -91,7 +91,7 @@ await runFamiliaComponentBrowser(
           if (issues.length) failures.push([label(n), issues])
           if (width === 360 && n === '03' && kind === 1) {
             const stop = await story.locator('.fc-stop').boundingBox()
-            if (!stop || stop.y + stop.height > 576 || stop.height < 60)
+            if (!stop || stop.y < 56 || stop.y + stop.height > 576 || stop.height < 60)
               failures.push(['Paro aqui', stop])
             await page.screenshot({ path: join(artifacts, 'espera-360x640.png') })
           }

@@ -19,8 +19,6 @@ export function Wait({ state }: { state: State }) {
   const [running, run] = useState(false)
   useEffect(() => {
     if (!running) return
-    const section = root.current?.closest('.fc-story')
-    section?.scrollIntoView({ block: 'start', behavior: 'instant' })
     window.speechSynthesis?.cancel()
   }, [running])
   const [elapsed, setElapsed] = useState(0)
@@ -33,9 +31,19 @@ export function Wait({ state }: { state: State }) {
   const title = good ? 'Ir pro outro dia' : 'Ver quando dá errado'
   const root = useRef<HTMLDivElement>(null)
   function align() {
-    requestAnimationFrame(() =>
-      root.current?.closest('.fc-story')?.scrollIntoView({ block: 'start', behavior: 'instant' }),
-    )
+    requestAnimationFrame(() => {
+      const section = root.current?.closest('.fc-story')
+      if (!section) return
+      const stop = section.querySelector('.fc-stop')
+      if (!stop) {
+        section.scrollIntoView({ block: 'start', behavior: 'instant' })
+        return
+      }
+      // Na espera, mantenha o botão acima da navegação mesmo com texto maior.
+      const top = section.getBoundingClientRect().top - 64
+      const overflow = stop.getBoundingClientRect().bottom + 72 - window.innerHeight
+      window.scrollBy({ top: Math.max(top, overflow), behavior: 'instant' })
+    })
   }
   function tick(time: number, stop = false) {
     const status = observe(day, seconds, help, time, stop)
