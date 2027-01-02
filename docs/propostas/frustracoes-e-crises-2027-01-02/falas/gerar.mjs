@@ -4,6 +4,11 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 const aqui = (f) => new URL(f, import.meta.url),
   le = (f) => readFileSync(aqui(f), 'utf8').trim().split(/\r?\n/)
 const base = readFileSync(aqui('../index.html'), 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1]
+const VOZ = new Set(
+  JSON.parse(
+    readFileSync(aqui('../../../aulas-interativas-tecnico/qa/direcoes-voz.json'), 'utf8'),
+  ).map((t) => t.slice(1, -1)),
+)
 const aulas = readdirSync(aqui('.'))
   .filter((f) => /^aula-\d\.txt$/.test(f))
   .sort()
@@ -16,7 +21,9 @@ const aulas = readdirSync(aqui('.'))
         a.v.push({ t, o, f: [] })
       } else {
         const [h, s, n] = l.split('|')
-        if (!n) throw Error(f + ': ' + l)
+        if (!n || !VOZ.has(h)) throw Error(f + ': ' + l)
+        if (/[—–]|apostila|estudo|pesquisa|aluno|pacientes?\b(?!ência)/i.test(s))
+          throw Error(f + ', fala proibida: ' + s)
         a.v.at(-1).f.push([h, s, n])
       }
     }
@@ -33,7 +40,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frustrações e crises: falas das aulas</title>
-<meta name="claude:search" content="Falas da Vivianne para o curso novo sobre frustrações e crises, com a aula 1 completa em três vídeos, as notas do que aparece na tela e a conferência ponto por ponto do que veio do curso antigo.">
+<meta name="claude:search" content="Falas da Vivianne para o curso novo sobre frustrações e crises, com as sete aulas completas, as notas do que aparece na tela e a conferência ponto por ponto do que veio do curso antigo.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>${base}
 .video{padding:34px 0;border-top:1px solid var(--line)}.video>p{color:var(--soft)}
@@ -42,12 +49,13 @@ const html = `<!DOCTYPE html>
 button{font:600 16px Figtree,system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media(min-width:601px){.velho th{width:42%}.velho .w{width:21%}}.velho .w{white-space:nowrap}.velho .m{color:var(--soft);font-size:16px}
 h3.g{margin:38px 0 0}
+section{scroll-margin-top:12px}.pula{display:grid;gap:2px;margin-top:26px;max-width:620px}.pula a{display:flex;gap:14px;align-items:baseline;min-height:44px;padding:10px 0;color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.pula b{min-width:14px}
 @media(max-width:800px){.fl{grid-template-columns:minmax(0,1fr);padding:15px 0}.velho .w{white-space:normal}}@media(max-width:600px){.out.velho th,.out.velho td{width:auto}}
 </style>
 </head>
 <body>
-<header><div class="in"><h1>As falas do curso novo</h1><p>Por enquanto, a aula 1. As outras seis entram aqui depois que essa estiver do jeito que você quer. No fim da página, a conferência de tudo o que veio do curso antigo.</p></div></header>
-${aulas.map((a) => `<section><div class="in"><h2>Aula ${a.n}. ${a.t}</h2><p>${a.v.length} vídeos, perto de ${a.v.reduce((s, v) => s + min(v), 0)} minutos de fala. Quem fala é sempre a Vivi.</p><p><button type="button" data-notas aria-pressed="false">Ler só as falas</button></p>${a.v.map((v, i) => `<article class="video"><h3 style="font-size:27px">Vídeo ${i + 1}. ${v.t}</h3><p>${v.o}</p>${v.f.map(([, s, n]) => `<div class="fl"><p class="d">${s}</p><p class="t">${n}</p></div>`).join('')}</article>`).join('')}</div></section>`).join('')}
+<header><div class="in"><h1>As falas do curso novo</h1><p>As sete aulas, do começo ao fim. Cada aula abre com o que ela ensina, vídeo por vídeo. No fim da página, a conferência de tudo o que veio do curso antigo.</p><div class="pula" role="navigation" aria-label="Aulas">${aulas.map((a) => `<a href="#aula-${a.n}"><b>${a.n}</b>${a.t}</a>`).join('')}<a href="#antigo">O que veio do curso antigo</a></div></div></header>
+${aulas.map((a) => `<section id="aula-${a.n}"><div class="in"><h2>Aula ${a.n}. ${a.t}</h2><p>${a.v.length} vídeos, perto de ${a.v.reduce((s, v) => s + min(v), 0)} minutos de fala. Quem fala é sempre a Vivi.</p><p><button type="button" data-notas aria-pressed="false">Ler só as falas</button></p>${a.v.map((v, i) => `<article class="video"><h3 style="font-size:27px">Vídeo ${i + 1}. ${v.t}</h3><p>${v.o}</p>${v.f.map(([, s, n]) => `<div class="fl"><p class="d">${s}</p><p class="t">${n}</p></div>`).join('')}</article>`).join('')}</div></section>`).join('')}
 <section class="tint" id="antigo"><div class="in"><h2>O que veio do curso antigo</h2><p>São ${total} pontos, na mesma ordem de antes. Todos têm lugar no curso novo. A última coluna mostra o que cresce em volta deles.</p>
 ${grupos.map(([t, l]) => `<h3 class="g">${t}</h3><table class="out velho">${l.map(([p, de, pra, m]) => `<tr><th scope="row">${p}</th><td class="w">Antes: ${de.toLowerCase()}<br>Agora: ${pra.toLowerCase()}</td><td class="m">${m}</td></tr>`).join('')}</table>`).join('')}
 <h3 class="g">O que muda no jeito de contar</h3><ul style="margin-top:12px"><li>Antes, quase tudo acontecia na hora de parar de brincar pra jantar. Essa cena continua e abre o curso. Entram também banho, fila do mercado, festa, escola e lição.</li><li>A Vivi deixa de explicar os botões e a apostila durante a aula. A própria tela mostra pra onde seguir.</li></ul></div></section>
