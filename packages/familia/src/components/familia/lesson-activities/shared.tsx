@@ -45,6 +45,7 @@ export function Listen({ read }: { read: () => string }) {
     <button
       type="button"
       className="sz-btn-outline"
+      aria-label="Ouvir"
       onClick={() => {
         speechSynthesis.cancel()
         const speech = new SpeechSynthesisUtterance(read())
@@ -53,7 +54,7 @@ export function Listen({ read }: { read: () => string }) {
       }}
     >
       <Volume2 size={19} />
-      Ouvir
+      <span>Ouvir</span>
     </button>
   )
 }
@@ -62,12 +63,14 @@ export function Frame({
   title,
   art,
   goal,
+  story,
   activity,
   children,
 }: {
   title: string | ((profile: Profile) => string)
   art: string
   goal: string
+  story?: { page: number; response?: string; restart: () => void; icon: ReactNode }
   activity: Props
   children: (profile: Profile) => ReactNode
 }) {
@@ -78,31 +81,40 @@ export function Frame({
   const female = profile.child?.answers.nome?.pronoun === 'ela'
   return (
     <section
-      className="fa-lesson sz-card"
+      className={story ? 'fa-lesson sz-card fc-story' : 'fa-lesson sz-card'}
+      data-page={story?.page}
       ref={root}
       aria-label={typeof title === 'string' ? title : title(profile)}
     >
       <div className="fa-header">
         <div className="fa-title">
-          {goal && (
-            <span>
-              <Art id={art} size={60} />
-            </span>
+          {story ? (
+            <span>{story.icon}</span>
+          ) : (
+            goal && (
+              <span>
+                <Art id={art} size={60} />
+              </span>
+            )
           )}
           <div>
             <h2>{typeof title === 'string' ? title : title(profile)}</h2>
-            <p>{female ? feminine(activity.instructions) : activity.instructions}</p>
+            <p>{female && !story ? feminine(activity.instructions) : activity.instructions}</p>
           </div>
         </div>
         <div className="fa-actions">
-          <Listen read={() => narration(root.current)} />
+          <Listen
+            key={story && story.page + String(story.response)}
+            read={() => narration(root.current)}
+          />
           {goal && art !== 'chave' && (
             <button
               aria-label="Fazer de novo"
               className="sz-btn-outline"
               type="button"
               onClick={() => {
-                activity.onChange({})
+                if (story) story.restart()
+                else activity.onChange({})
                 root.current?.scrollIntoView({ block: 'start' })
               }}
             >
@@ -111,15 +123,15 @@ export function Frame({
             </button>
           )}
         </div>
-        {goal && (
+        {goal && !story?.page && (
           <p className="fa-goal">
             <Target size={21} />
             <span>
-              <b>Pra quê:</b> {female ? feminine(goal) : goal}
+              <b>Pra quê:</b> {female && !story ? feminine(goal) : goal}
             </span>
           </p>
         )}
-        {goal && (art !== 'mapa' || profile.child) && (
+        {!story && goal && (art !== 'mapa' || profile.child) && (
           <div className="fa-child">
             {profile.child ? (
               <ChildSelector suggestions={suggestions} profile={profile} />

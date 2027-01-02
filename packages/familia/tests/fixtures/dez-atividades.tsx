@@ -25,8 +25,16 @@ import { LessonPlayer } from '../../src/app/(app)/cursos/[slug]/aulas/[lessonId]
 import { CommunityFrame } from '../../src/components/community/community-frame'
 import { AdultGamificationProvider } from '../../src/components/community/gamification-provider'
 import { FamilyActivities } from '../../src/components/familia/lesson-activities'
+import { activities } from '../../src/components/familia/lesson-activities/crises/home'
 import { lessons } from '../../src/components/familia/lesson-activities/language'
 import { aulaDeExemplo } from './aprender-cursos-exemplo'
+
+const stories = [
+  'o-que-veio-antes',
+  'quanto-ele-aguenta',
+  'qual-pedido-cabe',
+  'treino-da-hora-dificil',
+]
 
 const titles = [
   'A tela é mesmo a vilã?',
@@ -45,19 +53,33 @@ function Fixture() {
   const [answers, onChange] = useState<LearningAnswers>({})
   const query = new URLSearchParams(location.search)
   const n = Number(query.get('lesson') ?? -1)
-  const ready =
-    n === 9
+  const story = activities[n - 12]
+  const storyId = stories[n - 12]
+  const ready = storyId
+    ? { id: storyId, collects: [] }
+    : n === 9
       ? readyActivities.find((a) => a.id === 'atelie-de-ideias')
       : n === 10
         ? readyActivities.find((a) => a.id === 'esconderijo-do-filhote')
         : readyActivities[n]
-  const item = lessons[n]
+  const item = story ? { title: story.nome, instructions: story.sub } : lessons[n]
   if (ready && item) {
     const { course, lesson } = aulaDeExemplo()
-    const position = n <= 1 ? 1 : Math.max(2, n - 1)
+    const position = [2, 4, 5, 6][n - 12] ?? (n <= 1 ? 1 : Math.max(2, n - 1))
     const module = course.modules[0]
     if (!module) throw Error('Curso sem aulas')
-    module.lessons = titles.map((title, i) => ({
+    const courseTitles = story
+      ? [
+          'Frustrações e crises',
+          'De onde vem a frustração',
+          'Antes da crise',
+          'Antes da crise: treinar a espera num dia bom',
+          'Antes da crise: um jeito de pedir',
+          'Durante a crise: a intervenção inteligente',
+          'Depois da crise',
+        ]
+      : titles
+    module.lessons = courseTitles.map((title, i) => ({
       title,
       id: i + 1 === position ? lesson.id : 'demo-' + i,
       slug: 'aula-' + (i + 1),
@@ -66,9 +88,9 @@ function Fixture() {
       locked: false,
       estimatedMinutes: null,
     }))
-    course.progress.totalLessons = titles.length
+    course.progress.totalLessons = courseTitles.length
     course.progress.completedLessons = position - 1
-    course.progress.percent = (position - 1) * 10
+    course.progress.percent = Math.round(((position - 1) * 100) / courseTitles.length)
     const parts = lesson.sections?.slice(0, 3)
     const slot = n === 0 ? 0 : 2
     const last = parts?.[slot]
@@ -77,7 +99,7 @@ function Fixture() {
     const required = n === 1 || n === 3 || n === 10
     const model: typeof lesson = {
       ...lesson,
-      title: titles[position - 1] ?? item.title,
+      title: courseTitles[position - 1] ?? item.title,
       sections: parts?.map((s, i) => (i === slot ? { ...s, title: item.title } : s)),
       sectionProgress: {
         ...lesson.sectionProgress,

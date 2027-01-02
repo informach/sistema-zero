@@ -425,6 +425,7 @@ export type Game = z.infer<typeof gameSchema>
 const id = z.uuid()
 const data = answersSchema.partial()
 const takeawaySchema = z.strictObject({
+  practice: z.enum(['wait', 'request']).optional(),
   lessonId: id,
   topic: topicSchema.nullable(),
   use: z.number().int().min(0).max(4),
@@ -526,9 +527,11 @@ export interface Child {
   >
   usos?: Record<number, number>
   takeaway?: Takeaway
+  practiceIdea?: Takeaway
   games: SavedGame[]
 }
 export interface ToolState {
+  practiceIdea?: Takeaway
   guestIdea?: Takeaway
   reflection?: Reflection
   legacyUses?: number
@@ -594,6 +597,17 @@ export function applyToolCommand(
       active: id,
       children: [...state.children, child],
     }
+  }
+  if (cmd.action === 'takeaway' && cmd.idea.practice) {
+    const owner = cmd.child ? state.children.find((c) => c.id === cmd.child) : state
+    if (!owner) invalid()
+    if (cmd.operation === 'agree') owner.practiceIdea = cmd.idea
+    else if (
+      owner.practiceIdea &&
+      Object.entries(cmd.idea).every(([key, v]) => Reflect.get(owner.practiceIdea!, key) === v)
+    )
+      delete owner.practiceIdea
+    return state
   }
   if (cmd.action === 'takeaway' && !cmd.child) {
     if (cmd.operation === 'agree') state.guestIdea = cmd.idea

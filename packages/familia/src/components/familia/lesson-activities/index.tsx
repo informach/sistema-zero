@@ -49,6 +49,10 @@ function screen(load: () => Promise<{ default: ComponentType<PlatformActivityPro
   }
 }
 const screens: PlatformActivityScreens = {
+  'o-que-veio-antes': screen(() => import('./crises').then((m) => ({ default: m.Camera }))),
+  'quanto-ele-aguenta': screen(() => import('./crises').then((m) => ({ default: m.Waiting }))),
+  'qual-pedido-cabe': screen(() => import('./crises').then((m) => ({ default: m.Request }))),
+  'treino-da-hora-dificil': screen(() => import('./crises').then((m) => ({ default: m.Party }))),
   'mapa-de-interesses': screen(() => import('./mapa-de-interesses')),
   'antes-de-comecar': screen(() => import('./survey')),
   'antes-de-ir': screen(() => import('./survey').then((m) => ({ default: m.Final }))),

@@ -506,6 +506,45 @@ export function platformCompleted(id: string, answers: LearningAnswers) {
     return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < max
   }
   switch (id) {
+    case 'o-que-veio-antes':
+      return [
+        ['tv', 'pai', 'mistura'],
+        ['copo', 'motor', 'voz'],
+        ['rosto', 'prato', 'campainha'],
+      ].every((choices, n) => choices.includes(String(answers['pick' + (n + 1)])))
+    case 'quanto-ele-aguenta':
+      return (
+        [
+          ['acolher', 'comprar', 'negar'],
+          ['encher', 'distrair', 'aguardar'],
+          ['dica', 'decidir', 'assumir'],
+        ].every((choices, n) => choices.includes(String(answers['pick' + (n + 3)]))) &&
+        ['deu', 'cedo', 'parou', 'passou'].includes(String(answers.day)) &&
+        ['pouco', 'cedo', 'parou', 'passou', 'amanha'].includes(String(answers.night)) &&
+        (answers.day !== 'deu' ||
+          ['carinho', 'vontade', 'descricao'].includes(String(answers.pick1)))
+      )
+    case 'qual-pedido-cabe':
+      return [
+        ['ajuda', 'pausa', 'nervoso', 'vez'],
+        ['falar', 'geladeira', 'entregar'],
+        ['abrir', 'esperar', 'exigir'],
+        ['ajuda', 'pausa', 'nervoso', 'vez'],
+        ['cartao', 'explicar', 'levantar'],
+        ['exigir', 'aceitar', 'terminar'],
+        ['canto', 'perguntar', 'puxar'],
+        ['ajuda', 'pausa', 'nervoso', 'vez'],
+        ['gesto', 'falar', 'aparelho'],
+      ].every((choices, n) => choices.includes(String(answers['pick' + (n + 1)])))
+    case 'treino-da-hora-dificil':
+      return [
+        ['aguardar', 'varanda', 'brincar'],
+        ['obedecer', 'permitir', 'proteger'],
+        ['espaco', 'toque', 'dizer'],
+        ['discutir', 'calar', 'pedir'],
+        ['presenca', 'bolo', 'perguntar'],
+        ['festa', 'agua', 'conversar'],
+      ].every((choices, n) => choices.includes(String(answers['pick' + (n + 1)])))
     case 'antes-de-comecar':
       return answers.responded === true
     case 'antes-de-ir':
