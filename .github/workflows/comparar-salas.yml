@@ -1,0 +1,41 @@
+name: Comparar as salas no mesmo runner
+on:
+  push:
+    branches: [verificacao/salas-longas-20270102]
+permissions:
+  contents: read
+jobs:
+  par:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      matrix:
+        rooms: [2]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 120e99eec7f5fd04d1680fea0075bc2080cc9e92
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: lscpu | head -24
+      - run: bun install --frozen-lockfile
+      - name: candidata
+        id: candidata
+        if: ${{ !cancelled() }}
+        run: |
+          git switch --detach 120e99eec7f5fd04d1680fea0075bc2080cc9e92
+          bun install --frozen-lockfile
+          bun --no-env-file scripts/multiplayer/test-load.ts --mode soak --protocolo 2 --soak-seconds 660 --soak-rooms ${{ matrix.rooms }} --out .cache/comparar/candidata
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: medicoes-salas-${{ matrix.rooms }}
+          path: .cache/comparar/*/*.md
+          retention-days: 7
