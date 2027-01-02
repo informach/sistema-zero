@@ -208,6 +208,7 @@ await runFamiliaComponentBrowser(
     const sizes = process.env.PLAN_MATRIX ? [...wide, 320, 390, 1024] : wide
     const open = async (screen) => {
       state.children[0] = girls[screen] ?? demo
+      pathUnderTest = 'abrindo-' + screen + '-' + page.viewportSize().width
       current = fixtures[screen === 'historico' ? 'corrido' : screen]
       await page.goto(`${origin}/cursos/curso-teste/ferramentas/plano-telas-aliadas`)
       await page
@@ -579,6 +580,11 @@ await runFamiliaComponentBrowser(
         await page.locator('.pl-tabs button').last().click()
         await page.locator('[data-screen=historico]').waitFor({ timeout: 8000 })
         await capture('sem-historico', width)
+        // O histórico vazio é mais curto que o histórico preenchido. Encerre a
+        // navegação anterior antes de trocar os dados e recalcular a barra lateral.
+        await paint()
+        await page.goto('about:blank')
+        await paint()
         emptyHistory = false
         await open('corrido')
         await page.locator('.pl-tabs button').last().click()
