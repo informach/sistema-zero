@@ -173,9 +173,14 @@ function ResumedLessonPlayer({
   const [completing, setCompleting] = useState(false)
   // O CSS escolhe entre coluna e gaveta. Só um toque pode abrir a gaveta.
   const [outlineOpen, setOutlineOpen] = useState<boolean | null>(null)
+  const [desktopList, setDesktopList] = useState<boolean | null>(null)
   useEffect(() => {
     const layout = window.matchMedia('(min-width: 64rem)')
-    const reset = () => setOutlineOpen(null)
+    const reset = () => {
+      setDesktopList(layout.matches)
+      setOutlineOpen(null)
+    }
+    reset()
     layout.addEventListener('change', reset)
     return () => layout.removeEventListener('change', reset)
   }, [])
@@ -363,7 +368,7 @@ function ResumedLessonPlayer({
           numero={numeros.get(lesson.id) ?? null}
           total={course.progress.totalLessons}
           textosParaOuvir={textosDaParte(lesson, parte)}
-          listaAberta={outlineOpen}
+          listaAberta={outlineOpen ?? desktopList}
           onLista={() =>
             setOutlineOpen(
               document.getElementById('kids-lesson-outline')?.getClientRects().length === 0,

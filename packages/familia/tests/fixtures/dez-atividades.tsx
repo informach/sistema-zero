@@ -70,29 +70,34 @@ function Fixture() {
     course.progress.completedLessons = position - 1
     course.progress.percent = (position - 1) * 10
     const parts = lesson.sections?.slice(0, 3)
-    const last = parts?.[2]
+    const slot = n === 0 ? 0 : 2
+    const last = parts?.[slot]
     if (!last || !lesson.sectionProgress) throw Error('Parte da atividade ausente')
     const model: typeof lesson = {
       ...lesson,
       title: titles[position - 1] ?? item.title,
-      sections: parts,
+      sections: parts?.map((s, i) => (i === slot ? { ...s, title: item.title } : s)),
       sectionProgress: {
         ...lesson.sectionProgress,
         total: 3,
         completed: n === 10 ? 2 : 3,
         percent: n === 10 ? 67 : 100,
-        sections: lesson.sectionProgress.sections
-          .slice(0, 3)
-          .map((s, i) => ({ ...s, status: i < 2 || n !== 10 ? 'completed' : 'available' })),
+        sections: lesson.sectionProgress.sections.slice(0, 3).map((s, i) => ({
+          ...s,
+          title: i === slot ? item.title : s.title,
+          status: i < 2 || n !== 10 ? 'completed' : 'available',
+        })),
       },
       learningProgress: { sectionId: last.id, blocks: [] },
       blocks: [
-        ...lesson.blocks.filter((b) => parts?.slice(0, 2).some((s) => s.blockIds.includes(b.id))),
+        ...lesson.blocks.filter((b) =>
+          parts?.some((s, i) => i !== slot && s.blockIds.includes(b.id)),
+        ),
         {
           id: last.blockIds[0] ?? 'atividade',
           kind: 'interactive',
           blockRevision: 'r1',
-          sortOrder: 504,
+          sortOrder: n === 0 ? 501 : 504,
           content: {
             kind: 'interactive',
             required: n === 10,

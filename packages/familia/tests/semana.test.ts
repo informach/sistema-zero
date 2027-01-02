@@ -277,10 +277,10 @@ test('as doze atividades prontas são importáveis e recolhem só o que declaram
   }
 })
 test('a devolutiva usa a primeira regra aplicável', () => {
-  for (const belief of [0, 1, 2, 3])
+  for (const belief of [0, 1, 2, 3] as const)
     for (const recognize of [0, 1, 2]) {
       const tip = advice({ belief, recognize }, 'a Lara', true)
-      expect(tip.lesson).toBe([1, 5, 4, recognize === 0 ? 2 : 0][belief])
+      expect(tip.lesson).toBe(([1, 5, 4, recognize === 0 ? 2 : 0] as const)[belief])
       expect(tip.text).not.toMatch(/\bele\b|Theo/)
     }
 })
