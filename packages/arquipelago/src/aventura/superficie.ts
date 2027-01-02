@@ -11,8 +11,9 @@ import {
   perfilDaAgua,
   rio,
 } from './aguas'
+import { limitarFaixas } from './apresentacao/faixas'
 import type * as C from './contratos'
-import { setoresDoMar } from './malha-do-mar'
+import { AMPLITUDE_MAXIMA_DO_MAR, setoresDoMar } from './malha-do-mar'
 
 const vertice = `
 uniform float tempo, forca;
@@ -216,6 +217,7 @@ export function montarAgua({
     const o = mesh(g, lago ? aguaDoLago : mar, 0, 0, 0)
     o.renderOrder = 1
     o.castShadow = false
+    limitarFaixas(o, AMPLITUDE_MAXIMA_DO_MAR)
     if (lago) superficieDoLago = o
   }
   const queda = new T.ShaderMaterial({

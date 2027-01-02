@@ -1,3 +1,4 @@
+import { limitarFaixas } from '../apresentacao/faixas'
 import type {
   Adicionar,
   Distrito,
@@ -474,6 +475,7 @@ export function* montarIlha(
       const groundPart = mesh(piece, groundM.material, 0, 0, Z)
       groundPart.castShadow = false
       groundPart.renderOrder = 1
+      limitarFaixas(groundPart)
       yield 'malhas'
     }
   if (!(pos.array instanceof Float32Array) || !geom.index)

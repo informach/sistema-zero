@@ -1,6 +1,7 @@
 import R from '@dimforge/rapier3d-compat'
 import * as T from 'three'
 import { atoresDaMissao } from '../apresentacao/capi'
+import { prepararNuvens } from '../apresentacao/nuvens'
 import { criarRenderizador } from '../apresentacao/renderizador'
 import { retrato } from '../apresentacao/retrato'
 import { bracoCamera } from '../contato'
@@ -110,6 +111,11 @@ export function prepararCena({
         mtx.updateMatrix()
         clouds.setMatrixAt(k * 5 + j, mtx.matrix)
       }
+    }
+    const filtrarNuvens = prepararNuvens(clouds)
+    // Matrizes atualizadas pelo Three antes de projetar os objetos.
+    scene.onBeforeRender = (_r, _c, camera) => {
+      if (visao.sky.visible) filtrarNuvens(camera)
     }
     colisao.world = new MundoDasIlhas()
     registrarRecurso(() => colisao.world.free())
