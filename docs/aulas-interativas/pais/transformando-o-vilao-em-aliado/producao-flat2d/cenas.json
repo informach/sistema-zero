@@ -5402,7 +5402,7 @@
           "ancora": "Ela conta como um desenho viaja de um aparelho pro outro.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Trecho real da videoaula. O desenho ganha a grade, e os números 1 e 0 aparecem embaixo dos quadradinhos. Gravar só quando o vídeo dessa aula estiver pronto no aplicativo."
+          "detalhe": "Trecho real da videoaula. O desenho ganha a grade, e os números 1 e 0 aparecem ao lado dos quadradinhos. O vídeo já está pronto: Construtor, Computação, aula 6, “O recado em pixels”, primeira parte."
         },
         {
           "ancora": "E, logo em seguida, vem a atividade.",
@@ -12515,7 +12515,7 @@
           "ancora": "De um lado, a professora mostra como coloca uma forma na folha da tela.",
           "alvo": "computador",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da aula no computador, inteira. O vídeo da professora toca à esquerda. À direita, o programa de desenho, com a folha vazia."
+          "detalhe": "Tela real da aula no computador, inteira. O vídeo da professora toca à esquerda. À direita, o programa de desenho, com a folha vazia. O vídeo já está pronto: Explorador, “Meu jogo de explorador”, aula 1."
         },
         {
           "ancora": "Do outro, a Debinha já vai colocando a dela, do tamanho que ela quer.",
@@ -14161,7 +14161,7 @@
           "ancora": "De um lado, a professora ensina uma parte de cada vez.",
           "alvo": "computador",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da aula no computador, inteira. O vídeo da professora toca à esquerda. À direita, a mesa em que a Debinha encaixa os comandos."
+          "detalhe": "Tela real da aula no computador, inteira. O vídeo da professora toca à esquerda. À direita, a mesa em que a Debinha encaixa os comandos. O vídeo já está pronto: Explorador, “Cadê o pássaro?”, aula 2."
         },
         {
           "ancora": "Começar... sumir. Vai, passarinho!",
@@ -16289,7 +16289,7 @@
           "ancora": "Pra quem assiste, aquela videoaula de como um desenho viaja de um aparelho pro outro.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Trecho real da videoaula. Em seguida, a tela real da atividade, com o desenho montado. Gravar só quando o vídeo dessa aula estiver pronto no aplicativo."
+          "detalhe": "Trecho real da videoaula. Em seguida, a tela real da atividade, com o desenho montado. O vídeo já está pronto: Construtor, Computação, aula 6, “O recado em pixels”, primeira parte."
         },
         {
           "ancora": "Pra quem joga, o trem dos carimbos mostrou o vagão que ficou vazio.",

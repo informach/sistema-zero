@@ -103,7 +103,7 @@ i@m Você não precisa ensinar. É pra isso que serve o terceiro jeito. Tem plat
 c@m Programar é dizer pro computador o que fazer, na ordem certa. E ele não adivinha o que a gente quis dizer. Faz exatamente o que a gente mandou. Por isso a criança precisa pensar direitinho no que quer, e explicar sem pular nenhum pedaço.|Três comandos em ordem na tela. O computador faz um por vez.
 >Exemplo|Cadê o passarinho?|kids-logo|Debinha
 e@m Olha uma plataforma que tem aulas assim.|Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da aula. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.
-i@d De um lado, a professora ensina uma parte de cada vez. Do outro, a Debinha vai montando o jogo dela. É um esconde-esconde. O passarinho some e depois aparece.|Tela real da aula no computador, inteira. O vídeo da professora toca à esquerda. À direita, a mesa em que a Debinha encaixa os comandos.
+i@d De um lado, a professora ensina uma parte de cada vez. Do outro, a Debinha vai montando o jogo dela. É um esconde-esconde. O passarinho some e depois aparece.|Tela real da aula no computador, inteira. O vídeo da professora toca à esquerda. À direita, a mesa em que a Debinha encaixa os comandos. O vídeo já está pronto: Explorador, “Cadê o pássaro?”, aula 2.
 b@p Começar... sumir. Vai, passarinho!|Tela real da ferramenta, aberta maior. Debinha encaixa Sumir e testa.
 b@p Ué! Ele sumiu e não voltou mais!|Tela real sem o passarinho.
 ?4@p O que você acha que faltou ela pedir pro computador?|Tela real parada. Nenhuma resposta marcada.
@@ -276,7 +276,7 @@ c@c Passo quatro. O que ele vai fazer na tela? Criar um jogo, numa aula que ensi
 i@c E o passo cinco fica pra mais tarde, quando o Júlio sair da reunião. Daqui a pouco a gente volta nele.|A linha 5 acesa, em branco.
 >Exemplo|A ajuda que já vem dentro|kids-logo|Helena
 e@m E que atividade pode ser essa? Lembra das que você viu aqui no curso? Tem uma pra cada uso.|Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, as telas reais, uma por vez. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.
-i@d Pra quem assiste, aquela videoaula de como um desenho viaja de um aparelho pro outro. Ele assiste e, logo depois, é a vez dele de montar um desenho e mandar.|Trecho real da videoaula. Em seguida, a tela real da atividade, com o desenho montado. Gravar só quando o vídeo dessa aula estiver pronto no aplicativo.
+i@d Pra quem assiste, aquela videoaula de como um desenho viaja de um aparelho pro outro. Ele assiste e, logo depois, é a vez dele de montar um desenho e mandar.|Trecho real da videoaula. Em seguida, a tela real da atividade, com o desenho montado. O vídeo já está pronto: Construtor, Computação, aula 6, “O recado em pixels”, primeira parte.
 i@d Pra quem joga, o trem dos carimbos mostrou o vagão que ficou vazio.|Tela real do trem com um vagão vazio.
 i@d Pra quem conversa, a foto do tucano mostrou quem ia conseguir ver.|Tela real da foto com a lista de quem vê.
 i@d Pra quem pesquisa, a busca avisou que ainda faltava conferir o assunto.|Tela real da busca com o recado.
