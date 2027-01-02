@@ -1,12 +1,24 @@
 import type { LearningAnswers } from '@sistemazero/core/learning'
-import type { ComponentType } from 'react'
+import { type ComponentType, createContext, useContext } from 'react'
 
-interface Props {
+export interface PlatformActivityProps {
+  courseSlug: string
+  lessonId: string
+  blockId: string
+  preview: boolean
+  instructions: string
   answers: LearningAnswers
   onChange: (value: LearningAnswers) => void
 }
-const screens: Readonly<Record<string, ComponentType<Props>>> = {}
-export function PlatformActivityView({ id, ...props }: Props & { id: string }) {
-  const Screen = screens[id]
+export type PlatformActivityScreens = Readonly<Record<string, ComponentType<PlatformActivityProps>>>
+
+export const PlatformScreens = createContext<PlatformActivityScreens>({})
+export function PlatformActivityView({
+  id,
+  screens,
+  ...props
+}: PlatformActivityProps & { id: string; screens?: PlatformActivityScreens }) {
+  const registry = useContext(PlatformScreens)
+  const Screen = (screens ?? registry)[id]
   return Screen ? <Screen {...props} /> : <p role="alert">Não foi possível abrir esta atividade.</p>
 }

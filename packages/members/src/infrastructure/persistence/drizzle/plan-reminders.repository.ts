@@ -1,5 +1,5 @@
 import type { ToolState } from '@sistemazero/core/course-tools'
-import { asc, lte } from 'drizzle-orm'
+import { and, asc, eq, lte, sql } from 'drizzle-orm'
 import { localDay } from '../../../application/learning/plan'
 import {
   nextReminder,
@@ -7,11 +7,12 @@ import {
   type ReminderQueue,
   SkipReminder,
   shouldSend,
+  weekEligible,
 } from '../../../application/learning/plan-reminder'
 import { resolveGrants } from './course-tool-grants'
 import type { Database } from './db'
 import { executePlan, lockTools, planScope } from './plan.repository'
-import { adultCoursePlans as plans } from './schema'
+import { adultCoursePlans as plans, adultCourseTools as tools } from './schema'
 export function reminderQueue(db: Database): ReminderQueue {
   return {
     async due(at) {
@@ -26,7 +27,52 @@ export function reminderQueue(db: Database): ReminderQueue {
         .where(lte(plans.nextReminderAt, at))
         .orderBy(asc(plans.nextReminderAt))
         .limit(200)
-      return rows.flatMap((r) => (r.due ? [{ ...r, due: r.due }] : []))
+      const due: Pending[] = rows.flatMap((r) => (r.due ? [{ ...r, due: r.due }] : []))
+      const pending = await db
+        .select({
+          accountId: tools.accountId,
+          courseId: tools.courseId,
+          childId: sql<string>`state#>>'{reflection,child}'`,
+          iso: sql<string>`state#>>'{reflection,due}'`,
+        })
+        .from(tools)
+        .where(sql`state#>>'{reflection,due}' between ${new Date(at.getTime() - 259200000).toISOString()} and ${at.toISOString()}
+        and state#>>'{reflection,child}' is not null and state#>>'{reflection,consent}' is not null
+        and state#>>'{reflection,week}' is null and state#>>'{reflection,sent}' is null`)
+        .orderBy(sql`state#>>'{reflection,due}'`)
+        .limit(100)
+      for (const { accountId, courseId, childId, iso } of pending)
+        due.push({ accountId, courseId, childId, due: new Date(iso), weekly: true })
+      return due
+    },
+    async attemptWeek(candidate, clock, deliver) {
+      const { accountId, courseId, childId, due } = candidate
+      await db.transaction(async (tx) => {
+        await lockTools(tx, accountId, courseId)
+        const where = and(eq(tools.accountId, accountId), eq(tools.courseId, courseId))
+        const [row] = await tx.select({ state: tools.state }).from(tools).where(where).for('update')
+        const r = row?.state.reflection
+        if (
+          !row ||
+          !r?.consent ||
+          r.sent ||
+          r.week !== undefined ||
+          r.child !== childId ||
+          r.due !== due.toISOString() ||
+          !weekEligible(due, clock())
+        )
+          return
+        const child = row.state.children.find((c) => c.id === childId)
+        if (child && (await resolveGrants(tx, accountId, courseId, clock())).includes('plano')) {
+          try {
+            await deliver(r.consent, child.answers)
+          } catch (e) {
+            if (!(e instanceof SkipReminder)) throw e
+          }
+        }
+        r.sent = true
+        await tx.update(tools).set({ state: row.state, updatedAt: clock() }).where(where)
+      })
     },
     async attempt(candidate: Pending, clock, deliver) {
       const { accountId, courseId, childId, due } = candidate
@@ -95,6 +141,16 @@ export function reminderQueue(db: Database): ReminderQueue {
         const { accountId, courseId, childId } = token
         const scope = planScope(accountId, courseId, childId)
         await lockTools(tx, accountId, courseId)
+        const where = and(eq(tools.accountId, accountId), eq(tools.courseId, courseId))
+        const [row] = await tx.select({ state: tools.state }).from(tools).where(where).for('update')
+        if (
+          row?.state.reflection?.child === childId &&
+          row.state.reflection.consent === token.consent
+        ) {
+          delete row.state.reflection.consent
+          await tx.update(tools).set({ state: row.state, updatedAt: new Date() }).where(where)
+          return
+        }
         const [plan] = await tx
           .select({ settings: plans.settings })
           .from(plans)

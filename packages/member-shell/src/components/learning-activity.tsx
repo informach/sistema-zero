@@ -19,6 +19,7 @@ import type { LessonBlockView } from '../lib/types'
 import { FaiscaGameMomentos } from './faisca-game-lesson'
 import { useLearningExecution } from './learning-execution-context'
 import { LearningHtml } from './learning-html'
+import { useLessonContentLocation } from './lesson-content-location'
 import { useLessonCopy } from './lesson-copy-context'
 import { useLessonPlayer } from './lesson-player-context'
 import { useLessonPreview } from './lesson-preview-context'
@@ -71,6 +72,7 @@ function Activity({
 }) {
   const kids = usePecasDoKids()
   const player = useLessonPlayer()
+  const location = useLessonContentLocation()
   const execution = useLearningExecution()
   const rehearsal = useLessonPreview()
   const { erroDoServidor } = useLessonCopy()
@@ -239,7 +241,7 @@ function Activity({
       }
   }
   function change(next: LearningAnswers, nextHints = hintsUsed) {
-    if (busy || !isLearningAnswers(next)) return
+    if ((busy && content.activity.type !== 'platform') || !isLearningAnswers(next)) return
     requestId.current = null
     setAnswers(next)
     setHintsUsed(nextHints)
@@ -329,7 +331,10 @@ function Activity({
   const checkRef = useRef(check)
   checkRef.current = check
   const a = content.activity
-  const gameComplete = a.type === 'project-play' && projectPlayComplete(a, answers)
+  const gameComplete =
+    a.type === 'platform'
+      ? answers.completed === true
+      : a.type === 'project-play' && projectPlayComplete(a, answers)
   useEffect(() => {
     // Um navegador pode ser fechado depois do último achado, mas antes de o
     // servidor confirmar. Ao recuperar os achados, conclua a tentativa uma vez.
@@ -418,11 +423,38 @@ function Activity({
     etapaFamilia === '1'
       ? execution?.progress.map((p) => confirmedFamilyInterests(p.answers)).find(Boolean)
       : undefined
+  if (a.type === 'platform')
+    return (
+      <fieldset className="min-w-0" aria-busy={busy}>
+        <PlatformActivityView
+          id={a.readyId}
+          courseSlug={player?.courseSlug ?? location?.courseSlug ?? ''}
+          lessonId={player?.lessonId ?? location?.lessonId ?? execution?.scopeId ?? ''}
+          blockId={block.id}
+          preview={!execution || Boolean(rehearsal)}
+          instructions={content.instructions}
+          answers={answers}
+          onChange={set}
+        />
+        {(error || (gameComplete && tentouGuardar && !result?.passed && !busy)) && (
+          <p role="alert">
+            Não deu pra guardar agora. Suas escolhas continuam aqui.{' '}
+            <button
+              className="sz-btn-outline"
+              type="button"
+              onClick={() => {
+                if (gameComplete && !result?.passed) void check()
+                else tentarDeNovo()
+              }}
+            >
+              Tentar guardar
+            </button>
+          </p>
+        )}
+      </fieldset>
+    )
   const body = (
     <fieldset disabled={busy && !jogo && !faisca} className="min-w-0 space-y-5">
-      {a.type === 'platform' && (
-        <PlatformActivityView id={a.readyId} answers={answers} onChange={set} />
-      )}
       {a.type === 'html' && (
         <LearningHtml
           html={a.html}

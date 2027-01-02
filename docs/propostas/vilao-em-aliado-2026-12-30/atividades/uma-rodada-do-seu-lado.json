@@ -1,0 +1,41 @@
+{
+  "version": 5,
+  "courseSlug": "teste-atividades-familia",
+  "lessonSlug": "aula-5",
+  "title": "Uma rodada do seu lado",
+  "blocks": [
+    {
+      "key": "uma-rodada-do-seu-lado",
+      "content": {
+        "kind": "interactive",
+        "title": "Uma rodada do seu lado",
+        "instructions": "O Dedé tá num jogo que você nunca viu. Olhe uma rodada inteira e escolha o que dizer.",
+        "required": false,
+        "collects": [],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "uma-rodada-do-seu-lado"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte",
+      "title": "Uma rodada do seu lado",
+      "objective": "Treinar a pista que ajuda seu filho num jogo, mesmo sem entender do jogo.",
+      "intent": "application",
+      "blockKeys": [
+        "uma-rodada-do-seu-lado"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

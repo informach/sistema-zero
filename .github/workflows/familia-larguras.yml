@@ -123,7 +123,43 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && matrix.provas == 'dizer'
         with:
+          name: ferramentas-admin
+          path: .cache/fase1-familias/ferramentas-do-curso/*.png
+          include-hidden-files: true
+          retention-days: 10
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.provas == 'dizer'
+        with:
           name: dizer
           path: .cache/familia-mesa/dizer-*/
           include-hidden-files: true
           retention-days: 10
+
+  atividades:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/studio
+        run: bun node_modules/@playwright/test/cli.js install --with-deps ${{ matrix.engine }}
+      - run: node packages/familia/tests/dez-atividades-browser.mjs
+        env:
+          ENGINE: ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atividades-${{ matrix.engine }}
+          path: .cache/familia-mesa/atividades-${{ matrix.engine }}/*.png
+          include-hidden-files: true
+          retention-days: 7

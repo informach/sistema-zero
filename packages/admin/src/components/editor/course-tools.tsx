@@ -121,6 +121,84 @@ export function ReviewTools({ courseId, id, doc }: { courseId: string; id: strin
     </>
   )
 }
+function Changes({ id }: { id: string }) {
+  const [stats, show] = useState<Record<string, number[]>>()
+  const [failed, fail] = useState(false)
+  useEffect(() => {
+    let current = true
+    apiGet<{ reflection?: Record<string, number[]> }>('/api/members/analytics/courses/' + id)
+      .then((result) => {
+        if (current) show(result.reflection ?? {})
+      })
+      .catch(() => {
+        if (current) fail(true)
+      })
+    return () => {
+      current = false
+    }
+  }, [id])
+  const questions = [
+    {
+      id: 'belief',
+      title: 'Como a pessoa enxerga as telas',
+      labels: ['Atrapalham', 'Diversão', 'Não sei como usar', 'Sei como usar'],
+    },
+    {
+      id: 'recognize',
+      title: 'Reconhece o que o filho exercita',
+      labels: ['Ainda não', 'Desconfia', 'Dá um exemplo'],
+    },
+    {
+      id: 'times',
+      title: 'Quantas vezes ajudou na semana',
+      labels: ['Nenhuma', 'Uma', 'Duas ou três', 'Quase todo dia'],
+    },
+  ]
+  return (
+    <section className="col-span-full rounded-3xl border bg-card p-6">
+      <h2 className="text-lg font-bold">O que mudou para quem fez o curso</h2>
+      {failed ? (
+        <p role="alert">Não foi possível consultar os números.</p>
+      ) : !stats ? (
+        <p>Consultando…</p>
+      ) : !Object.keys(stats).length ? (
+        <p>Ainda há poucas respostas.</p>
+      ) : (
+        <div className="mt-4 grid gap-4 lg:grid-cols-3">
+          {questions.map((q) => (
+            <div className="rounded-2xl border p-4" key={q.id}>
+              <h3 className="font-bold">{q.title}</h3>
+              {['start', q.id === 'times' ? 'week' : 'end'].map((phase) => {
+                const data = stats[phase + '.' + q.id]
+                return (
+                  <div key={phase} className="mt-3 text-sm">
+                    <b>
+                      {phase === 'start'
+                        ? 'No começo'
+                        : phase === 'week'
+                          ? 'Depois de sete dias'
+                          : 'No fim'}
+                    </b>
+                    {data ? (
+                      q.labels.map((label, i) => (
+                        <div key={label} className="flex justify-between gap-2 py-1">
+                          <span>{label}</span>
+                          <strong>{data[i] ?? 0}</strong>
+                        </div>
+                      ))
+                    ) : (
+                      <p>Ainda há poucas respostas.</p>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}
 export function ToolsTab({
   course,
   canWrite,
@@ -229,6 +307,9 @@ export function ToolsTab({
   if (!rows) return <p role="status">Conferindo as atividades…</p>
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
+      {rows.some((x) => x.readyId === 'antes-de-comecar' || x.readyId === 'antes-de-ir') && (
+        <Changes id={course.id} />
+      )}
       <fieldset
         disabled={!canWrite || busy}
         className="min-w-0 rounded-3xl border bg-card p-6 text-sm"

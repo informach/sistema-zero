@@ -214,6 +214,27 @@ const adultGiftOrigin = (campaign: boolean) =>
 
 export const seeds = [
   {
+    key: 'plano-pergunta-semana',
+    channel: 'email' as const,
+    name: 'Plano Telas Aliadas, pergunta dos sete dias',
+    subject: 'Uma pergunta rápida sobre a sua semana',
+    variables: ['filho', 'pronome', 'link', 'parar'],
+    body: emailLayout({
+      familia: true,
+      preheader: 'Faz uma semana que você terminou o curso.',
+      title: 'Uma pergunta rápida sobre a sua semana',
+      content: [
+        p(
+          'Faz uma semana que você terminou o curso. Quantas vezes você aproveitou um vídeo ou um jogo {{filho}} pra ajudar {{pronome}} a pensar, explicar ou inventar? É um toque só.',
+        ),
+        '<a href="{{link}}" style="display:inline-block;padding:14px 18px;border-radius:12px;background:#005fcf;color:#fff;text-decoration:none;font-weight:bold">Responder no meu plano</a>',
+        divider,
+        p('<a href="{{parar}}">Parar de receber</a>'),
+      ].join(''),
+      footerNote: 'Plano Telas Aliadas',
+    }),
+  },
+  {
     key: 'plano-telas-aliadas',
     channel: 'email' as const,
     name: 'Plano Telas Aliadas, lembrete do dia',

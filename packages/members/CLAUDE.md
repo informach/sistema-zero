@@ -9114,3 +9114,7 @@ O ciclo do lembrete verifica a fila a cada minuto. A hora é opcional. O envio c
 ### O que eu digo agora?
 
 A leitura da ficha devolve activityLessons com identificadores de atividades da plataforma e das aulas publicadas. O cliente cruza essa lista com a ordem e a conclusão das aulas. Não grave a lista na ficha nem receba a situação escolhida.
+
+## Atividades prontas da Família
+
+CourseToolService valida conta adulta, curso, aula publicada e bloco de origem. A ficha em adult_course_tools guarda usos por assunto e filho, além de reflection por conta e curso. A exclusão da conta remove a linha inteira. Só reflectionCounts fornece contagens ao Admin, com cinco respostas por pergunta e etapa. A fila do plano verifica acesso, vencimento, cancelamento e resposta antes de enviar o convite semanal.

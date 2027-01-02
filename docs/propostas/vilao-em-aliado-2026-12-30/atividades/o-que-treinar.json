@@ -1,0 +1,45 @@
+{
+  "version": 5,
+  "courseSlug": "teste-atividades-familia",
+  "lessonSlug": "aula-2",
+  "title": "O que a tela pode ajudar seu filho a treinar",
+  "blocks": [
+    {
+      "key": "o-que-treinar",
+      "content": {
+        "kind": "interactive",
+        "title": "O que a tela pode ajudar seu filho a treinar",
+        "instructions": "Marque uma ou duas coisas que ele ainda acha difíceis.",
+        "required": true,
+        "collects": [
+          "exercitar"
+        ],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "o-que-treinar"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte",
+      "title": "O que a tela pode ajudar seu filho a treinar",
+      "objective": "Escolher a habilidade que a tela vai ajudar seu filho a treinar.",
+      "intent": "application",
+      "blockKeys": [
+        "o-que-treinar"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "o-que-treinar"
+        ]
+      }
+    }
+  ]
+}

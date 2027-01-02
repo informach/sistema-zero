@@ -288,6 +288,7 @@ export function PainelDasAulas({
       <button
         type="button"
         onClick={onFechar}
+        data-lesson-backdrop=""
         aria-label="Fechar a lista de aulas"
         aria-hidden={!aberto}
         inert={!aberto}

@@ -107,3 +107,13 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
 ## O que eu digo agora?
 
 A ferramenta usa 26 situações, 156 frases e 52 ilustrações. Para revisar o material, rode `bun packages/familia/scripts/dizer.mjs --check`. A prova `dizer-browser.mjs` confere os desenhos sem internet nos dois navegadores. O Admin escolhe a aula por curso. Em “Transformando o vilão em aliado”, a escolha para staging é a aula 3. “Aconteceu algo estranho” acompanha o curso desde a habilitação. Nenhuma situação fica na ficha.
+
+## Como conferir as doze atividades
+
+Abra [as dez aulas de teste](aulas-teste/) para importar uma aula por vez em um curso de teste isolado. A primeira traz a reflexão opcional antes do mapa. A segunda traz as cenas e a escolha das dificuldades. As outras oito têm uma atividade cada. [Os doze blocos avulsos](atividades/) servem de exemplo. Importar dois arquivos avulsos na mesma aula pode substituir o primeiro.
+
+No Admin, abra a exploração interativa e escolha **Atividade pronta da plataforma**. Confira a descrição e os dados que a atividade recolhe. Faça a prévia sem gravar. Para testar a sequência, use apenas o curso de teste com as ferramentas configuradas. Os arquivos não contêm os vídeos nem publicam o curso.
+
+Na Família, confira o mapa com dois filhos, tente uma frase diferente em **Leve pra casa**, reabra a atividade e compare as respostas na última aula. Sete dias depois, abra **A semana** no plano. A resposta entra na comparação. As respostas escritas ficam privadas.
+
+As provas do fluxo familia-larguras usam contas simuladas. Os testes de banco e de exclusão rodam no CI completo. O teste no domínio de staging, a medição em 4G e o envio controlado de e-mail dependem da aprovação visual e da configuração do ambiente.

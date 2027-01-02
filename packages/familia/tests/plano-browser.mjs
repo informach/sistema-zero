@@ -131,6 +131,13 @@ await runFamiliaComponentBrowser(
         let raw = ''
         for await (const chunk of request) raw += chunk
         const cmd = JSON.parse(raw)
+        if (cmd.action === 'week') {
+          assert.equal(cmd.child, state.active)
+          assert.equal(state.weekDue, true)
+          state.weekDue = false
+          state.reflection.week = cmd.times
+          return send(state)
+        }
         assert.equal(cmd.action, 'plan')
         assert.equal(cmd.child, state.active)
         if (
@@ -202,11 +209,14 @@ await runFamiliaComponentBrowser(
         })
       if (!window.MediaRecorder) Object.defineProperty(window, 'MediaRecorder', { value: class {} })
     })
-    page.on('pageerror', (error) => console.error(error.stack))
+    let pathUnderTest = 'abertura'
+    page.on('pageerror', (error) => console.error(pathUnderTest, error.message, error.stack))
     const wide = [360, 768, 1440]
     const sizes = process.env.PLAN_MATRIX ? [...wide, 320, 390, 1024] : wide
     const open = async (screen) => {
       state.children[0] = girls[screen] ?? demo
+      pathUnderTest =
+        pathUnderTest.split(' / ')[0] + ' / abrindo-' + screen + '-' + page.viewportSize().width
       current = fixtures[screen === 'historico' ? 'corrido' : screen]
       await page.goto(`${origin}/cursos/curso-teste/ferramentas/plano-telas-aliadas`)
       await page
@@ -287,8 +297,12 @@ await runFamiliaComponentBrowser(
     // Uma falha em um caminho não deve apagar a prova dos demais. Todas reprovam no final.
     page.setDefaultTimeout(9000)
     async function prove(step, width, work) {
+      pathUnderTest = step + '-' + width
       try {
         await work()
+        // A última captura pode ter mudado a barra de rolagem. Deixe o navegador
+        // entregar as medições antes de desmontar a tela e iniciar a próxima.
+        await paint()
       } catch (error) {
         const photo = step + '-' + width
         const message = String(error?.stack ?? error).slice(0, 1000)
@@ -304,6 +318,7 @@ await runFamiliaComponentBrowser(
       }
     }
     const capture = async (label, width) => {
+      pathUnderTest = label + '-' + width
       await page.evaluate(async () => {
         await Promise.all([...document.images].map((img) => img.decode().catch(() => null)))
         window.scrollTo(0, 0)
@@ -629,6 +644,11 @@ await runFamiliaComponentBrowser(
         await page.locator('.pl-tabs button').last().click()
         await page.locator('[data-screen=historico]').waitFor({ timeout: 8000 })
         await capture('sem-historico', width)
+        // O histórico vazio é mais curto que o histórico preenchido. Encerre a
+        // navegação anterior antes de trocar os dados e recalcular a barra lateral.
+        await paint()
+        await page.goto('about:blank')
+        await paint()
         emptyHistory = false
         await open('corrido')
         await page.locator('.pl-tabs button').last().click()
@@ -668,6 +688,57 @@ await runFamiliaComponentBrowser(
           )
           const { writeFile } = await import('node:fs/promises')
           await writeFile(join(artifacts, 'usos.pdf'), Buffer.from(bytes))
+        }
+      })
+      await prove('pergunta-sete-dias', width, async () => {
+        state.weekDue = true
+        state.reflection = { child: state.active, start: { times: 0 } }
+        try {
+          await open('semana')
+          await page.getByText('Uma pergunta rápida sobre a sua semana').waitFor()
+          await page.getByText('Essa pergunta só aparece uma vez.').waitFor()
+          await capture('semana-com-pergunta', width)
+          const question = page
+            .getByRole('heading', { name: 'Uma pergunta rápida sobre a sua semana' })
+            .locator('..')
+          // A captura longa duplica a barra fixa no meio do documento no celular.
+          // Guarde também a tela real, no ponto da leitura, sem reposicionar as barras.
+          if (width < 600)
+            await question.evaluate((el) => {
+              // Mantenha o título abaixo do cabeçalho e todas as opções acima das abas.
+              const box = el.getBoundingClientRect()
+              const top = Math.min(72, Math.max(0, innerHeight - box.height - 74))
+              window.scrollBy({ top: box.top - top, behavior: 'instant' })
+            })
+          await paint()
+          const answers = await question.getByRole('button').all()
+          assert.equal(answers.length, 4)
+          for (const button of answers) {
+            assert.ok(
+              await button.evaluate((el) => {
+                const r = el.getBoundingClientRect()
+                return [r.top + 4, r.bottom - 4].every((y) =>
+                  el.contains(document.elementFromPoint(r.x + r.width / 2, y)),
+                )
+              }),
+              'A barra cobre uma resposta em ' + width,
+            )
+          }
+          await page.screenshot({ path: join(artifacts, 'pergunta-sete-dias-' + width + '.png') })
+          for (const button of answers) {
+            await button.evaluate((el) =>
+              el.scrollIntoView({ block: 'center', behavior: 'instant' }),
+            )
+            await button.click({ trial: true, timeout: 5000 })
+          }
+          await page.getByRole('button', { name: 'Duas ou três', exact: true }).click()
+          await page.getByText(/Na primeira aula, você marcou/).waitFor()
+          assert.equal(state.reflection.week, 2)
+          await open('semana')
+          assert.equal(await page.getByText('Uma pergunta rápida sobre a sua semana').count(), 0)
+        } finally {
+          delete state.weekDue
+          delete state.reflection
         }
       })
       await prove('editar-semana', width, async () => {

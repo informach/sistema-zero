@@ -26,6 +26,7 @@ export interface LessonFunnelView {
 }
 
 export interface CourseFunnelView {
+  reflection?: Record<string, number[]>
   courseId: string
   started: number
   completed: number
@@ -68,12 +69,14 @@ export class GetCourseAnalyticsService {
   async funnel(courseId: string): Promise<CourseFunnelView> {
     // started/completed por-curso (filtrado por courseId) em vez de recomputar os
     // mapas globais de todos os cursos só p/ extrair um — ver overview() p/ o global.
-    const [lessons, totals] = await Promise.all([
+    const [lessons, totals, reflection] = await Promise.all([
       this.analytics.lessonFunnel(courseId),
       this.analytics.startedAndCompletedForCourse(courseId),
+      this.analytics.reflectionCounts?.(courseId),
     ])
     return {
       courseId,
+      ...(reflection ? { reflection } : {}),
       started: totals.started,
       completed: totals.completed,
       lessons: lessons.map((l) => ({

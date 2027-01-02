@@ -497,6 +497,70 @@ export function isPublicInteractiveBlock(value: unknown): value is PublicInterac
 }
 export type LearningValue = string | number | boolean | null | string[] | Record<string, number>
 export type LearningAnswers = Record<string, LearningValue>
+
+// Participar é opcional. O resumo só existe depois das quatro decisões e frases.
+export function platformCompleted(id: string, answers: LearningAnswers) {
+  if (answers.completed !== true) return false
+  function valid(key: string, max = 3) {
+    const v = answers[key]
+    return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < max
+  }
+  switch (id) {
+    case 'antes-de-comecar':
+      return answers.responded === true
+    case 'antes-de-ir':
+      return answers.compared === true
+    case 'mapa-de-interesses':
+      return answers.unknown === true || answers.hasUse === true
+    case 'o-que-entrou-em-acao':
+      return [0, 1, 2, 3, 4, 5].every((i) => valid('scene' + i, 4))
+    case 'o-que-treinar': {
+      const s = answers.selection
+      return (
+        Array.isArray(s) &&
+        s.length > 0 &&
+        s.length <= 2 &&
+        new Set(s).size === s.length &&
+        s.every((i) => /^[0-9]$/.test(i))
+      )
+    }
+    case 'assiste-comigo':
+    case 'quem-ta-do-outro-lado':
+      return [0, 1, 2].every((i) => valid('pick' + i))
+    case 'uma-rodada-do-seu-lado':
+      return valid('look') && valid('reply') && valid('genre', 6)
+    case 'atelie-de-ideias':
+      return valid('request') && valid('response') && valid('partner', 4)
+    case 'esconderijo-do-filhote': {
+      const paths = answers.paths
+      return (
+        Array.isArray(paths) &&
+        paths.length === 2 &&
+        new Set(paths).size === 2 &&
+        paths.every((x) => /^[0-3]$/.test(x)) &&
+        typeof answers.good === 'string' &&
+        paths.includes(answers.good) &&
+        valid('ending') &&
+        valid('other') &&
+        answers.fix === 1
+      )
+    }
+    case 'da-pra-concluir-isso':
+      return (
+        valid('reply') && [0, 1, 2].every((i) => [0, 1, 2].every((j) => answers['q' + i + j] === 0))
+      )
+    case 'tres-jeitos-de-ajudar':
+      break
+    default:
+      return false
+  }
+  return ['method', 'phrase'].every((prefix) =>
+    [0, 1, 2, 3].every((i) => {
+      const value = answers[prefix + i]
+      return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value < 3
+    }),
+  )
+}
 /** Contexto de leitura. Não faz parte da resposta da atividade que o recebe. */
 export interface FamilyInterestMap {
   topics: number[]
@@ -904,13 +968,10 @@ export function evaluateLearning(
       momento: conferido.momento,
     }
   }
-  if (a.type === 'platform' && readyActivities.some((r) => r.id === a.readyId))
-    return {
-      passed: answers.completed === true,
-      participated: answers.completed === true,
-      feedback: '',
-      verifiedBy: 'server',
-    }
+  if (a.type === 'platform') {
+    const completed = platformCompleted(a.readyId, answers)
+    return { passed: completed, participated: completed, feedback: '', verifiedBy: 'server' }
+  }
   if (a.type !== 'html')
     return {
       passed: false,

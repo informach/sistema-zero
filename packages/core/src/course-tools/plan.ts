@@ -24,7 +24,7 @@ export function weeklyHint(day: { kind: Kind; sinal: string }) {
 export type Band = '7' | '8' | '12'
 export const bandOf = (age: number): Band => (age <= 7 ? '7' : age <= 11 ? '8' : '12')
 
-const mapBits = {
+export const mapBits = {
   Assistir: 1 | (1 << 5),
   Jogar: 1 << 1,
   Comunicar: 1 << 3,
@@ -80,6 +80,7 @@ export interface Preferences {
   skills: string[]
   games?: readonly { id: string; topic: number; title: string; skill?: string }[]
   used?: readonly string[]
+  usos?: Record<number, number>
   uses?: number
   usual?: Kind
 }
@@ -191,9 +192,11 @@ export function makeWeek(
         topics.map((topic) => suggest(catalog, prefs, { kind, use, topic, when }, history)),
       )
       const score = (day: Day) => {
-        if (!i && day.use !== firstUse(prefs.uses)) return -100
+        const mask = prefs.usos?.[day.topic]
+        if (!i && !mask && day.use !== firstUse(prefs.uses)) return -100
         return (
           (day.topic === previous && prefs.topics.length > 1 ? -32 : 0) +
+          (mask && mask & mapBits[day.use] ? 32 : 0) +
           (day.gameId ? 16 : 0) +
           (history.includes(day.key) ? 0 : 8) +
           (day.key.startsWith('other:') ? 0 : 4) +

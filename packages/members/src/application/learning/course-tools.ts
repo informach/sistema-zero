@@ -1,5 +1,6 @@
 import {
   applyToolCommand,
+  currentChild,
   gameTool,
   type Info,
   planTool,
@@ -14,6 +15,7 @@ import { ValidationError } from '@sistemazero/core/errors'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { CourseNotFoundError, LessonLockedError } from '../../domain/course/course.errors'
+import { planCatalog } from '../../domain/learning/plan-catalog'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type {
   LearningCourseAuthorization,
@@ -32,7 +34,7 @@ export function withMap(state: ToolState, topics: number[] = []): ToolState {
   const owner = state.mapOwner === undefined ? state.children[0]?.id : state.mapOwner
   if (!owner) return state.mapOwner === null ? state : { ...state, ...initialState(topics) }
   const map = initialState(topics).legacy
-  if (!map) return state
+  if (!map || state.children.find((c) => c.id === owner)?.usos) return state
   return {
     ...state,
     children: state.children.map((ch) =>
@@ -65,6 +67,7 @@ export function requireToolGrant(tool: Tool, grants: readonly string[]) {
     throw new LessonLockedError(`Conclua a aula que libera “${tool.title}”.`)
 }
 export interface ToolStore {
+  hasPublishedActivity?(courseId: string): Promise<boolean>
   plan?(
     context: LearningStorageContext,
     courseId: string,
@@ -99,7 +102,7 @@ export class CourseToolService {
     )
       throw new ForbiddenError('Entre com a sua conta no Família.')
     const { course, context } = access
-    if (cmd?.action === 'activity') {
+    if (cmd?.action === 'activity' || cmd?.action === 'survey' || cmd?.action === 'map') {
       const lesson = await this.courses.findLessonWithContent(cmd.lessonId)
       const block = lesson?.blocks.find((b) => b.id === cmd.blockId && b.kind === 'interactive')
       const content = block?.content as
@@ -112,15 +115,25 @@ export class CourseToolService {
       if (
         !lesson?.isPublished ||
         lesson.courseId !== course.id ||
-        !keys?.length ||
-        Object.keys(cmd.data).some((x) => !keys.includes(x as Info))
+        (cmd.action === 'activity'
+          ? !keys?.length || Object.keys(cmd.data).some((x) => !keys.includes(x as Info))
+          : content?.activity?.type !== 'platform' ||
+            content.activity.readyId !==
+              (cmd.action === 'map'
+                ? 'mapa-de-interesses'
+                : cmd.phase === 'start'
+                  ? 'antes-de-comecar'
+                  : 'antes-de-ir'))
       )
         invalid()
+    } else if (tool) {
+      if (!course.courseTools?.enabled.includes(tool.id)) throw new CourseNotFoundError()
     } else if (
-      !course.courseTools?.enabled.length ||
-      (tool && !course.courseTools.enabled.includes(tool.id))
-    )
+      !course.courseTools?.enabled.length &&
+      !(await this.store.hasPublishedActivity?.(course.id))
+    ) {
       throw new CourseNotFoundError()
+    }
     access.assertCurrent()
     const staff = access.accessReason === 'staff'
     if (!staff && tool) {
@@ -132,6 +145,18 @@ export class CourseToolService {
       const result = await this.store.plan(context, course.id, cmd, staff)
       access.assertCurrent()
       return result
+    }
+    if (cmd?.action === 'ideas') {
+      const state = await this.store.access(context, course.id, undefined, staff)
+      access.assertCurrent()
+      const child = currentChild(state)
+      const ids = child?.answers.assunto ?? state.legacy ?? []
+      const { topics, help, alternatives, ready, trains } = planCatalog(
+        ids,
+        child?.answers.idade ?? 8,
+        child?.answers.nome?.pronoun ?? 'ele',
+      )
+      return { children: [], ideas: { topics, help, alternatives, ready, trains } }
     }
     const state = await this.store.access(context, course.id, cmd, staff)
     access.assertCurrent()

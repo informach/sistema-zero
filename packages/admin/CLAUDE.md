@@ -3033,3 +3033,7 @@ A aba ?aba=ferramentas usa o registro do core, os rascunhos e a prévia ToolCard
 ### O que eu digo agora?
 
 O que eu digo agora? usa a chave dizer e requer nome, idade e assunto no verificador. A ferramenta também funciona sem um interesse preenchido. Habilitar e escolher a aula são ações explícitas por curso.
+
+## Atividades prontas da Família
+
+Em Exploração interativa, selecione Atividade pronta da plataforma. Título e instrução são editáveis. Os campos de coleta vêm do registro. A aba Ferramentas avisa se falta uma das duas reflexões e apresenta apenas totais autorizados pelo servidor. Confira o seletor com tests/curso-ferramentas-browser.mjs.

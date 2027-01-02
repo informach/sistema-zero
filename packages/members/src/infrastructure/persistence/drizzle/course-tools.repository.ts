@@ -19,6 +19,7 @@ import {
   adultCoursePlans,
   activeLessonBlocks as blocks,
   lessons,
+  modules,
   adultCourseTools as tools,
 } from './schema'
 export class CourseToolsRepository implements ToolStore {
@@ -26,6 +27,24 @@ export class CourseToolsRepository implements ToolStore {
     private db: Database,
     private clock: () => Date,
   ) {}
+  // Um curso com blocos prontos pode usar a ficha mesmo sem bônus configurado.
+  async hasPublishedActivity(courseId: string) {
+    const [row] = await this.db
+      .select({ id: lessons.id })
+      .from(lessons)
+      .innerJoin(blocks, eq(blocks.lessonId, lessons.id))
+      .where(
+        and(
+          eq(lessons.courseId, courseId),
+          eq(lessons.isPublished, true),
+          isNull(lessons.archivedAt),
+          eq(blocks.kind, 'interactive'),
+          sql`${blocks.content}#>>'{activity,type}' = 'platform'`,
+        ),
+      )
+      .limit(1)
+    return !!row
+  }
   async plan(context: LearningStorageContext, courseId: string, cmd: PlanCommand, staff: boolean) {
     if (context.kind !== 'adult_account') throw new ForbiddenError('A ficha é da conta adulta.')
     const { accountId } = context
@@ -79,6 +98,8 @@ export class CourseToolsRepository implements ToolStore {
         })
         .from(blocks)
         .innerJoin(lessons, eq(lessons.id, blocks.lessonId))
+        .innerJoin(modules, eq(modules.id, lessons.moduleId))
+        .orderBy(modules.sortOrder, lessons.sortOrder, lessons.id)
         .where(
           and(
             eq(lessons.courseId, courseId),
@@ -89,6 +110,11 @@ export class CourseToolsRepository implements ToolStore {
         )
       return {
         ...withMap(state, map?.topics),
+        legacyUses: map?.uses,
+        weekDue:
+          !!state.reflection?.due &&
+          state.reflection.due <= this.clock().toISOString() &&
+          state.reflection.week === undefined,
         skillLessons: rows.filter((row) => row.skill).map((row) => row.id),
         activityLessons: rows.flatMap(({ id, readyId }) => (readyId ? [{ id, readyId }] : [])),
       }

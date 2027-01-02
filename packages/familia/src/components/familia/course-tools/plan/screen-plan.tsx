@@ -120,6 +120,7 @@ export function ScreenPlan(props: Props) {
               <p>Abra o plano pela página do curso pra escolher os dias.</p>
             ) : (
               <Workspace
+                profile={profile}
                 showIntro={showIntro}
                 key={child.id}
                 child={child}
@@ -140,12 +141,70 @@ export interface Content {
   child: Child
   act: PlanAction
 }
+function WeekQuestion({ profile }: { profile: ReturnType<typeof useProfiles> }) {
+  const [answer, save] = useState<number>()
+  const [error, fail] = useState(false)
+  const [sending, send] = useState(false)
+  const { state, child } = profile
+  const r = state?.reflection
+  if (!child || !r || (r.child && r.child !== child.id)) return null
+  const times = ['Nenhuma vez', 'Uma vez', 'Duas ou três', 'Quase todo dia']
+  const first = r.start?.times
+  if (answer !== undefined)
+    return (
+      <p role="status">
+        {first === undefined
+          ? 'Guardado. Valeu por contar!'
+          : 'Na primeira aula, você marcou “' + times[first]?.toLowerCase() + '”.'}
+      </p>
+    )
+  if (!state?.weekDue) return null
+  return (
+    <section className="sz-card space-y-3 p-5">
+      <h2 className="text-xl font-black">Uma pergunta rápida sobre a sua semana</h2>
+      <p>
+        Nos últimos sete dias, quantas vezes você aproveitou um vídeo ou um jogo{' '}
+        {child.answers.nome?.pronoun === 'ela' ? 'da' : 'do'} {child.answers.nome?.first} pra ajudar{' '}
+        {child.answers.nome?.pronoun ?? 'ele'} a pensar, explicar ou inventar?
+      </p>
+      <p>Essa pergunta só aparece uma vez.</p>
+      <div className="flex flex-wrap gap-2">
+        {times.map((label, i) => (
+          <button
+            type="button"
+            className="sz-btn-outline"
+            disabled={sending}
+            key={label}
+            onClick={async () => {
+              send(true)
+              fail(false)
+              try {
+                await profile.send({ action: 'week', child: child.id, times: i })
+                save(i)
+              } catch {
+                fail(true)
+              } finally {
+                send(false)
+              }
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {error && <p role="alert">Não deu pra guardar. Tente de novo.</p>}
+    </section>
+  )
+}
 function Workspace({
+  profile,
   slug,
   child,
   outline,
   showIntro,
-}: Pick<Props, 'slug' | 'outline'> & { child: Child } & { showIntro: (first: boolean) => void }) {
+}: Pick<Props, 'slug' | 'outline'> & { profile: ReturnType<typeof useProfiles>; child: Child } & {
+  showIntro: (first: boolean) => void
+}) {
   const [view, setView] = useState<PlanView>()
   const [tab, select] = useState<'today' | 'week' | 'start' | 'past'>()
   const [busy, wait] = useState(false)
@@ -345,6 +404,12 @@ function Workspace({
           <div className="pl-notice" role="status">
             {notice}
           </div>
+          {tab === 'week' ||
+          view.review?.length ||
+          tab === 'start' ||
+          (typeof location !== 'undefined' && location.hash === '#semana') ? (
+            <WeekQuestion profile={profile} />
+          ) : null}
           <CourseSlug.Provider value={slug}>
             <OpenPhrase.Provider
               value={(day) => {

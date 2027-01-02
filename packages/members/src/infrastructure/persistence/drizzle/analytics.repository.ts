@@ -1,14 +1,37 @@
-import { and, asc, count, countDistinct, eq, gte, ne } from 'drizzle-orm'
+import { and, asc, count, countDistinct, eq, gte, ne, sql } from 'drizzle-orm'
 import type {
   AnalyticsRepository,
   CourseLessonCount,
   LessonFunnelRow,
 } from '../../../domain/ports/analytics-repository.port'
 import type { Database } from './db'
-import { courses, lessonCompletions, lessons, modules } from './schema'
+import { adultCourseTools, courses, lessonCompletions, lessons, modules } from './schema'
 
 export class DrizzleAnalyticsRepository implements AnalyticsRepository {
   constructor(private readonly db: Database) {}
+
+  async reflectionCounts(courseId: string) {
+    // Só as opções fechadas. A barreira de cinco é independente por pergunta e etapa.
+    const counts = await this.db.execute(sql`
+      with options as (
+        select key,value from ${adultCourseTools} t
+        cross join lateral (values
+          ('start.belief',state#>>'{reflection,start,belief}'),('start.recognize',state#>>'{reflection,start,recognize}'),
+          ('start.times',state#>>'{reflection,start,times}'),('end.belief',state#>>'{reflection,end,belief}'),
+          ('end.recognize',state#>>'{reflection,end,recognize}'),('week.times',state#>>'{reflection,week}')
+        ) as responses(key,value)
+        where course_id=${courseId} and value in ('0','1','2','3')
+      ) select key,value,count(*)::integer as amount from options
+      where key in (select key from options group by key having count(*)>=5) group by key,value`)
+    const result: Record<string, number[]> = {}
+    for (const row of counts) {
+      const key = String(row.key)
+      const data = result[key] ?? Array<number>(key.endsWith('recognize') ? 3 : 4).fill(0)
+      data[Number(row.value)] = Number(row.amount)
+      result[key] = data
+    }
+    return result
+  }
 
   async coursesWithLessonCounts(): Promise<CourseLessonCount[]> {
     // LEFT join em aulas publicadas → `count(lessons.id)` ignora o NULL do curso sem

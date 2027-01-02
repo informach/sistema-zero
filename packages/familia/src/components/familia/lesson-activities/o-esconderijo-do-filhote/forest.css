@@ -1,0 +1,224 @@
+.forest {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  container-type: inline-size;
+  background: var(--light);
+}
+.forest img {
+  display: block;
+  width: 100% !important;
+}
+.forest-sign,
+.forest-sprite,
+.forest p {
+  position: absolute;
+}
+.forest-sign {
+  top: 65%;
+  left: 27%;
+  font-size: 3.65cqw;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.forest-sign:last-child {
+  left: 72%;
+}
+.forest-sprite {
+  inset: 0;
+}
+.forest[data-place="1"] .forest-sprite {
+  transform: translate(21%, 0);
+}
+.forest[data-place="2"] .forest-sprite {
+  transform: translate(-5%, -4%) scale(0.88);
+}
+.forest p {
+  top: 20%;
+  left: 12%;
+  right: 12%;
+  padding: 8px;
+  background: white;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.forest .forest-back {
+  position: absolute;
+  left: 3%;
+  bottom: 3%;
+  background: #ffca43;
+  color: #142d53;
+}
+
+.forest-map > figure {
+  width: min(64%, 290px);
+  justify-self: center;
+}
+.forest-map figure {
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.forest-map > figure {
+  border-color: var(--blue);
+}
+.forest-map figcaption {
+  padding: 8px 10px;
+  margin: 0;
+}
+.forest-map .forest {
+  border-radius: 0;
+}
+.forest-label,
+.forest-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 0.94rem;
+}
+.forest-label {
+  color: var(--blue);
+  min-height: 52px;
+  line-height: 1.12;
+}
+.forest-empty {
+  background: var(--paper);
+  min-height: 95px;
+  text-align: center;
+}
+.forest-game .forest {
+  border: 6px solid #142d53;
+}
+.forest-game .forest:has(.forest-idea) {
+  aspect-ratio: auto;
+  display: grid;
+}
+.forest-game .forest:has(.forest-idea) img,
+.forest-game p.forest-idea {
+  grid-area: 1 / 1;
+}
+.forest-game p.forest-idea {
+  position: static;
+  align-self: center;
+  margin: 8px 8px 58px;
+  z-index: 1;
+}
+.fa-lesson.forest-game {
+  margin: 0;
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+  align-content: start;
+  background: var(--light);
+  padding-top: 0;
+}
+.forest-game header {
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: var(--light);
+  z-index: 2;
+  padding: 10px 0;
+}
+.forest-game main {
+  width: min(100%, 640px);
+  justify-self: center;
+  font-size: 1.15rem;
+  text-align: center;
+}
+.forest-game main .fa-line {
+  justify-content: center;
+}
+.forest-game input {
+  display: block;
+  width: 100%;
+  font-size: 1.1rem;
+  border-radius: 14px;
+  background: white;
+  padding: 12px;
+  border: 2px solid var(--blue);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .forest-sprite[data-action="festa"] img {
+    animation: forest-jump 0.55s 2;
+  }
+  .forest-sprite[data-action="abraco"] img {
+    animation: forest-run 0.8s;
+  }
+  .forest-sprite[data-action="susto"] img {
+    animation: forest-surprise 0.85s;
+  }
+  @keyframes forest-jump {
+    50% {
+      transform: translateY(-14%) rotate(6deg);
+    }
+  }
+  @keyframes forest-run {
+    from {
+      transform: translateX(-30%) scale(0.55);
+    }
+  }
+  @keyframes forest-surprise {
+    0% {
+      transform: scale(0.5);
+    }
+    35% {
+      transform: scale(1.3);
+    }
+    60%,
+    85% {
+      transform: rotate(-7deg);
+    }
+    75% {
+      transform: rotate(7deg);
+    }
+  }
+}
+
+.fa-lesson .forest-kids {
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  background: white;
+  color: var(--ink);
+  font-weight: 800;
+}
+.forest-game .forest-sprite,
+.forest-map .forest-sprite {
+  pointer-events: none;
+}
+
+.forest-arrow {
+  position: absolute;
+  left: 4%;
+  bottom: 6%;
+  width: 22%;
+  aspect-ratio: 1.4;
+  display: grid;
+  place-items: center;
+  background: #ffca43;
+  border-radius: 8px;
+  color: #142d53;
+}
+.forest-cub {
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+}
+.forest-cub img {
+  flex: none;
+  max-width: none !important;
+  transform: translate(-32%, -4%);
+}

@@ -566,3 +566,7 @@ template desativado e não envia email. Guia em demonstracoes-adultas.md.
 ## Lembrete do Plano Telas Aliadas
 
 O modelo `plano-telas-aliadas` entra na carga de modelos do serviço. Members fornece a frase do dia, o sinal, o endereço para abrir Hoje e o link de cancelamento. O envio é transacional e usa a chave de repetição da ficha por data. A prova de largura do Família abre o HTML do modelo com texto de teste e bloqueia os pedidos externos.
+
+## Atividades prontas da Família
+
+O modelo plano-pergunta-semana de scripts/seed-templates.ts recebe o tratamento do filho e os links do plano e de cancelamento. Registre o modelo no ambiente de teste antes do ensaio. O agendamento e a limitação ao destinatário de teste fora de produção pertencem ao Members.

@@ -3402,3 +3402,7 @@ Use o ponto de entrada @sistemazero/core/course-tools. Nova ferramenta entra em 
 ### O que eu digo agora?
 
 Dizer é a primeira opção do catálogo. Use dizerTool e mantenha a ativação explícita por curso. O índice 7 representa Outro assunto e o índice 8 a escolha em aberto. Os dois usam a frase sem assunto.
+
+## Atividades prontas da Família
+
+O registro readyActivities em course-tools define as doze chaves, os dados recolhidos e as descrições. A ordem acompanha lesson-copy. Mantenha as chaves ao revisar textos. O importador de learning confere readyId e collects e platformCompleted interpreta as respostas. Confira os exemplos em docs/propostas/vilao-em-aliado-2026-12-30/atividades.
