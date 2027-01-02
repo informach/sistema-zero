@@ -1,0 +1,79 @@
+# As cenas do "Diário das crises" e do "Na hora da crise". Uma por linha: id | onde aparece | o que o desenho mostra
+# As 62 cenas do "Agora e depois" não estão aqui: elas já têm desenho-guia, em gen/rotina*.mjs.
+# "A criança" é quem a família escolheu em "Quem aparece". "O adulto" tem o mesmo tom de pele dela.
+
+## Diário · Como tava hoje?
+bem | Tava bem | A criança de pé, relaxada, com um sorriso calmo.
+sono | Dormiu mal | A criança sentada na cama, de noite, com os olhos abertos e cara de cansaço.
+fome | Com fome | A criança com a mão na barriga, olhando um prato vazio.
+dor | Com dor | A criança com a mão no rosto, sobre a bochecha, e a expressão de dor.
+diferente | Dia diferente | A criança de mochila na porta de um lugar que não conhece, olhando pra dentro.
+cansado | Cansado | A criança largada no sofá, com os ombros caídos e os olhos quase fechando.
+
+## Diário · O que aconteceu logo antes?
+barulho | Barulho | Um liquidificador ligado bem perto, e a criança apertando os ouvidos.
+parar | Hora de parar | A mão de um adulto fecha a caixa de blocos, e a criança ainda segura um bloco.
+mudou | Mudança de planos | A criança pronta pro parquinho, com o balde na mão, e a chuva caindo na janela.
+espera | Espera | A criança numa fila, atrás de dois adultos, na ponta do pé pra ver.
+nao | Ouviu um não | A criança estica o braço pra um pacote, e a mão de um adulto faz "não".
+tarefa | Tarefa difícil | A criança debruçada numa folha cheia de contas, com a mão na testa.
+errou | Errou ou perdeu | A torre de blocos acabou de cair, e a criança olha pras peças.
+dizer | Não conseguiu dizer | A criança puxa a mão do adulto, e o adulto não entende o que ela quer.
+gente | Muita gente | A criança pequena no meio de muitas pernas e sacolas.
+luz | Luz ou cheiro | Uma lâmpada muito forte em cima, e a criança cobre os olhos com o braço.
+
+## Diário · O que a criança fez?
+grito | Gritou ou chorou | A criança com a boca aberta e lágrimas.
+chao | Foi pro chão | A criança deitada no tapete, com as pernas no ar.
+ouvido | Tapou os ouvidos | A criança de olhos fechados, com as duas mãos nos ouvidos.
+bateu | Bateu ou jogou | A criança joga um bloco, e ele aparece no ar.
+correu | Saiu correndo | A criança corre em direção a uma porta aberta.
+travou | Travou e ficou quieto | A criança encolhida num canto, abraçada nos joelhos, com o olhar parado.
+machucou | Se machucou | Um curativo no braço da criança, e ela olha pra ele. Sem sangue e sem mostrar o momento.
+
+## Diário · O que veio logo depois?
+saiu | Saiu do lugar | O adulto e a criança saem juntos por uma porta, e a confusão fica pra trás.
+acabou | A tarefa acabou | O caderno fechado, com o lápis em cima, e a criança afastada da mesa.
+ganhou | Ganhou o que queria | A criança segura o pacote que queria.
+perto | Alguém chegou perto | O adulto sentado no chão, ao lado da criança.
+sozinho | Ficou sozinho | A criança sentada no quarto, e a porta encostada.
+nada | Nada mudou | A mesma cena de "gritou ou chorou", com um relógio na parede.
+
+## Diário · O que ajudou?
+quieto | Lugar quieto | A criança numa cabana de lençol, com a luz baixa, tranquila.
+pouco | Falar pouco | O adulto sentado de lado, de boca fechada, perto da criança.
+som | Desligar o som | A mão de um adulto desliga a televisão, e a criança olha.
+colo | Colo ou abraço | A criança encostada no adulto, e é ela quem abraça.
+fone | Fone | A criança com um fone grande, de olhos fechados e rosto calmo.
+tempo | Dar tempo | O adulto espera sentado, com uma ampulheta do lado, e a criança respira.
+
+## Diário · O que deu certo hoje?
+pediu | Pediu do jeito dele | A criança entrega uma figura na mão do adulto.
+esperou | Esperou | O adulto conta nos dedos, e a criança espera sorrindo.
+parou | Parou na hora combinada | A torre pronta, e a criança se levanta com um bloco na mão.
+aceitou | Aceitou a mudança | A criança troca uma figura por outra num quadro, com o adulto.
+voltou | Errou e voltou | A criança reconstrói a torre que caiu.
+outra | Outra coisa | A mão da criança faz "toca aqui" com a mão do adulto.
+
+## Na hora da crise · as três entradas
+subindo | Tá começando | A criança anda de um lado pro outro, puxando a gola da blusa.
+crise | Tá em crise | A criança no chão, chorando, com um braço no ar.
+travada | Travou | A criança encolhida, com o capuz na cabeça e o olhar parado.
+
+## Na hora da crise · os passos
+diminua | Diminua | O adulto baixa o volume e abre a porta pra fora, com a mão estendida, sem puxar.
+atenda | Atenda o pedido | A criança entrega a figura, e o adulto recebe na mesma hora.
+lado | Fique do lado | O adulto sentado ao lado da criança oferece um copo de água, sem falar.
+seguro | Deixe o lugar seguro | O adulto afasta um copo e uma mesinha, e já tem uma almofada no chão, perto da cabeça da criança.
+baixe | Baixe o som e a luz | O adulto desliga a televisão e apaga a luz, com a criança no tapete.
+espere | Espere | O adulto sentado de lado, baixo, a um passo da criança, com o corpo relaxado.
+passos | Dê um ou dois passos pra trás | A criança com o braço no ar, e o adulto fora do alcance, com as mãos abertas e baixas.
+espaco | Abra espaço (na rua) | No corredor do mercado, o adulto empurra o carrinho pro lado, e a criança está no chão.
+canto | Vá pra um canto quieto (na rua) | O adulto anda ao lado da criança até perto da porta do mercado. Ninguém segura ninguém.
+menos | Peça menos | O caderno fechado e o adulto em silêncio, a um passo da criança encolhida.
+fora | "Tô aqui fora" | O adulto sentado no corredor, encostado na parede, ao lado de uma porta encostada.
+confira | Dê tempo | O adulto olha de longe pela fresta da porta, e a criança está deitada, respirando.
+
+## Na hora da crise · o que sobra
+frase | O que você vai falar? | O adulto abaixado, de lado, com um balão de fala vazio.
+chama | Quem você chama? | Uma pessoa mais velha atende o telefone, sorrindo.

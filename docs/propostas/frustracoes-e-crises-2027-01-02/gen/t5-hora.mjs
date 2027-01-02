@@ -86,7 +86,7 @@ const prepara = (w) =>
   )
 /* ── quando abre ── */
 const entra = (d, t, x, cor, fundo) =>
-  `<button type="button" style="display:flex;align-items:center;gap:14px;width:100%;min-height:92px;text-align:left;border:2.500px solid ${cor};border-radius:20px;background:${fundo};padding:12px 14px;font:inherit;color:var(--navy)">${des(d, 62)}<span style="flex:1;min-width:0"><b style="display:block;font-size:22px;line-height:1.15">${t}</b><span style="font-size:16px;line-height:1.3;font-weight:700;color:var(--ink)">${x}</span></span>${ix('chevron-right', 24, 2.8)}</button>`
+  `<button type="button" style="display:flex;align-items:center;gap:10px;width:100%;min-height:92px;text-align:left;border:2.500px solid ${cor};border-radius:20px;background:${fundo};padding:12px;font:inherit;color:var(--navy)">${des(d, 54)}<span style="flex:1;min-width:0"><b style="display:block;font-size:21px;line-height:1.15">${t}</b><span style="font-size:16px;line-height:1.3;font-weight:700;color:var(--ink)">${x}</span></span>${ix('chevron-right', 24, 2.8)}</button>`
 const aOnde = (on) =>
   `<div class="seg cabe" role="group" aria-label="Onde vocês estão">${[
     ['house', 'Em casa'],
@@ -131,7 +131,7 @@ const passo =
     const c = w < 500,
       pq = w < 380,
       q = o.de ?? 'o Theo'
-    return `<div class="tela${c ? ' cel' : ''}" style="width:${w}px;min-height:${c ? (pq ? 640 : 760) : 940}px;background:#fff;display:flex;flex-direction:column;gap:${c ? (pq ? 11 : 15) : 24}px;padding:${c ? '10px 18px 16px' : '30px 60px 36px'};box-sizing:border-box"><div class="row" style="justify-content:space-between;gap:8px"><button type="button" class="btn btn-q" aria-label="Fechar" style="width:44px;min-width:44px;padding:0;margin-left:-8px">${ix('x', 24, 2.6)}</button><span class="row" style="gap:${w < 340 ? 6 : 8}px"><button type="button" class="btn btn-s" style="padding:0 ${w < 340 ? 9 : 12}px">${ix('phone', 18, 2.4)}Vó Lúcia</button><button type="button" class="btn btn-s" style="color:#A3311B;border-color:#F0B4A6;padding:0 ${w < 340 ? 9 : 12}px">${ix('siren', 18, 2.4)}Socorro</button></span></div><div class="trilho" role="img" aria-label="Passo ${k} de ${n}">${Array.from({ length: n }, (_, i) => `<i${i < k ? ' class="f"' : ''}></i>`).join('')}</div><div style="display:grid;gap:${c ? 8 : 18}px;justify-items:start">${o.ar ? ar(c) : des(d, c ? (pq ? 92 : 150) : 210)}<h2 style="font-size:${pq ? 29 : c ? 34 : 56}px;line-height:1.08;letter-spacing:-.01em" data-primeira>${t}</h2><p style="font-size:${c ? (pq ? 18.5 : 20) : 27}px;line-height:1.36;font-weight:700;color:var(--ink)">${tx}</p></div>${o.ajuda ? caixa(c, o.rot ?? `Com ${q}, ajuda`, o.ajuda, '#DDF3EA', '#0B5B40') : ''}${o.evite ? caixa(c, 'Evite', o.evite, '#FFF1E0', '#8A4300') : ''}${o.meio ? btn(o.meio[0], { i: o.meio[1], st: `width:100%;min-height:${c ? 52 : 68}px;font-size:${c ? 17 : 22}px;white-space:normal` }) : ''}<span style="flex:1"></span>${o.pe ?? `<div style="display:grid;grid-template-columns:${k > 1 ? `${c ? 64 : 80}px minmax(0,1fr)` : 'minmax(0,1fr)'};gap:10px">${k > 1 ? `<button type="button" class="btn btn-s" aria-label="Passo anterior" style="padding:0;min-height:${c ? 64 : 80}px;border-radius:18px">${ix('arrow-left', 26, 2.6)}</button>` : ''}${prim('Próximo', { d: 'arrow-right', st: `width:100%;min-height:${c ? 64 : 80}px;font-size:${c ? 22 : 28}px;border-radius:18px` })}</div>`}</div>`
+    return `<div class="tela${c ? ' cel' : ''}" style="width:${w}px;min-height:${c ? (pq ? 640 : 760) : 940}px;background:#fff;display:flex;flex-direction:column;gap:${c ? (pq ? 11 : 15) : 24}px;padding:${c ? '10px 18px 16px' : w < 1000 ? '30px 60px 36px' : `30px ${(w - 800) / 2}px 36px`};box-sizing:border-box"><div class="row" style="justify-content:space-between;gap:8px"><button type="button" class="btn btn-q" aria-label="Fechar" style="width:44px;min-width:44px;padding:0;margin-left:-8px">${ix('x', 24, 2.6)}</button><span class="row" style="gap:${w < 340 ? 6 : 8}px"><button type="button" class="btn btn-s" style="padding:0 ${w < 340 ? 9 : 12}px">${ix('phone', 18, 2.4)}Vó Lúcia</button><button type="button" class="btn btn-s" style="color:#A3311B;border-color:#F0B4A6;padding:0 ${w < 340 ? 9 : 12}px">${ix('siren', 18, 2.4)}Socorro</button></span></div><div class="trilho" role="img" aria-label="Passo ${k} de ${n}">${Array.from({ length: n }, (_, i) => `<i${i < k ? ' class="f"' : ''}></i>`).join('')}</div><div style="display:grid;gap:${c ? 8 : 18}px;justify-items:start">${o.ar ? ar(c) : des(d, c ? (pq ? 92 : 150) : 210)}<h2 style="font-size:${pq ? 29 : c ? 34 : 56}px;line-height:1.08;letter-spacing:-.01em" data-primeira>${t}</h2><p style="font-size:${c ? (pq ? 18.5 : 20) : 27}px;line-height:1.36;font-weight:700;color:var(--ink)">${tx}</p></div>${o.ajuda ? caixa(c, o.rot ?? `Com ${q}, ajuda`, o.ajuda, '#DDF3EA', '#0B5B40') : ''}${o.evite ? caixa(c, 'Evite', o.evite, '#FFF1E0', '#8A4300') : ''}${o.meio ? btn(o.meio[0], { i: o.meio[1], st: `width:100%;min-height:${c ? 52 : 68}px;font-size:${c ? 17 : 22}px;white-space:normal` }) : ''}<span style="flex:1"></span>${o.pe ?? `<div style="display:grid;grid-template-columns:${k > 1 ? `${c ? 64 : 80}px minmax(0,1fr)` : 'minmax(0,1fr)'};gap:10px">${k > 1 ? `<button type="button" class="btn btn-s" aria-label="Passo anterior" style="padding:0;min-height:${c ? 64 : 80}px;border-radius:18px">${ix('arrow-left', 26, 2.6)}</button>` : ''}${prim('Próximo', { d: 'arrow-right', st: `width:100%;min-height:${c ? 64 : 80}px;font-size:${c ? 22 : 28}px;border-radius:18px` })}</div>`}</div>`
   }
 const pe2 = (a, b) =>
   `<div style="display:grid;gap:10px">${btn(a[0], { i: a[1], st: 'width:100%;min-height:56px;font-size:18px' })}${prim(b[0], { i: b[1], st: 'width:100%;min-height:64px;font-size:22px;border-radius:18px' })}</div>`
@@ -144,7 +144,10 @@ const s1 = passo(
   'barulho',
   'Diminua',
   'Menos barulho, menos pedido, menos gente. Se der, saia de onde vocês estão.',
-  { ajuda: 'Ir pro quarto e usar o fone.', evite: 'Mandar parar de balançar ou de perguntar.' },
+  {
+    ajuda: 'Ir pro quarto, usar o fone e ficar perto.',
+    evite: 'Mandar parar de balançar ou de perguntar.',
+  },
 )
 const s2 = passo(
   2,
@@ -152,7 +155,7 @@ const s2 = passo(
   'dizer',
   'Atenda o pedido dele',
   'Se ele pedir ajuda ou pausa, responda na hora, mesmo que venha com grito.',
-  { rot: 'O pedido do Theo', ajuda: 'Ele entrega a figura da mão. Quer dizer pausa.' },
+  { rot: 'O pedido do Theo', ajuda: 'Ele entrega a figura: a mão de pausa. Atenda na hora.' },
 )
 const s3 = passo(
   3,
@@ -177,7 +180,7 @@ const p2 = passo(
   'luz',
   'Baixe o som e a luz',
   'Desligue a televisão. Peça pras outras pessoas saírem.',
-  { ajuda: 'Ir pro quarto e usar o fone.', meio: BATE },
+  { ajuda: 'Ir pro quarto, usar o fone e ficar perto.', meio: BATE },
 )
 const p3 = passo(3, 4, 'pouca', '“Tô aqui.”', TRES, {
   ar: 1,
@@ -230,12 +233,12 @@ const r2 = passo(
   'sair',
   'Vá pra um canto quieto',
   'Se ele consegue andar, vá com ele pra perto da porta. Se não consegue, fique do lado dele.',
-  { ajuda: 'Usar o fone.', meio: BATE },
+  { ajuda: 'Usar o fone e ficar perto.', meio: BATE },
 )
 const frase = (w) => {
   const c = w < 500,
     pq = w < 380
-  return `<div class="tela${c ? ' cel' : ''}" style="width:${w}px;min-height:${pq ? 620 : 660}px;background:#FFCB45;display:flex;flex-direction:column;gap:18px;padding:12px 20px 18px;box-sizing:border-box"><div class="row"><button type="button" class="btn btn-q" style="color:#142d53;padding:0 6px">${ix('x', 22, 2.6)}Fechar</button></div><p style="margin-top:${pq ? 26 : 46}px;font-size:${pq ? 43 : 48}px;line-height:1.12;font-weight:900;letter-spacing:-.01em;color:#142d53" data-primeira>${FRASE}</p><span style="flex:1"></span>${btn('Falar em voz alta', { i: 'volume-2', st: 'width:100%;min-height:60px;font-size:19px;background:#fff' })}</div>`
+  return `<div class="tela${c ? ' cel' : ''}" style="width:${w}px;min-height:${pq ? 620 : 660}px;background:#FFCB45;display:flex;flex-direction:column;gap:18px;padding:12px 20px 18px;box-sizing:border-box"><div class="row"><button type="button" class="btn btn-q" style="color:#142d53;padding:0 6px">${ix('x', 22, 2.6)}Fechar</button></div><p style="margin-top:${pq ? 26 : 46}px;font-size:${pq ? 43 : c ? 48 : w < 1000 ? 84 : 112}px;line-height:1.12;font-weight:900;letter-spacing:-.01em;color:#142d53" data-primeira>${FRASE}</p><span style="flex:1"></span>${btn('Falar em voz alta', { i: 'volume-2', st: 'width:100%;min-height:60px;font-size:19px;background:#fff' })}</div>`
 }
 /* travou */
 const TR = { de: 'a Nina' }
@@ -292,8 +295,8 @@ const socorro = (w) =>
 /* ── o combinado: a página que vai pros outros e a imagem que fica no celular ── */
 const COMB = [
   ['subindo', 'Tá subindo quando', 'repete a pergunta ou tapa os ouvidos.'],
-  ['sozinho', 'Ajuda', 'ir pro quarto, usar o fone e alguém ficar perto.'],
-  ['dizer', 'Ele pede pausa', 'entregando a figura da mão. Dê a pausa na hora.'],
+  ['sozinho', 'Ajuda', 'ir pro quarto, usar o fone e ficar perto.'],
+  ['dizer', 'Ele pede pausa', 'entregando a figura: a mão de pausa. Atenda na hora.'],
   ['pouca', 'Diga só', '“Tô aqui.”'],
   ['naopode', 'Evite', 'abraçar de surpresa, segurar e fazer perguntas.'],
 ]
@@ -317,7 +320,7 @@ const imagem = (w) => {
   const pq = w < 380
   return `<div class="tela cel" style="width:${w}px;min-height:${Math.round((w * 16) / 9)}px;background:#fff;display:flex;flex-direction:column;gap:${pq ? 9 : 12}px;padding:18px;box-sizing:border-box"><h2 style="font-size:${pq ? 23 : 26}px;line-height:1.12" data-primeira>Na hora da crise · Theo</h2><ol style="list-style:none;margin:0;padding:0;display:grid;gap:${pq ? 8 : 10}px">${[
     ['escudo', 'Deixe o lugar seguro', 'Tire o que machuca. Não segure com força.'],
-    ['luz', 'Baixe o som e a luz', 'Quarto e fone ajudam.'],
+    ['luz', 'Baixe o som e a luz', 'Ajuda ir pro quarto, usar o fone e ficar perto.'],
     ['pouca', '“Tô aqui.”', 'Respire, abaixe e fale só isso.'],
     ['espera', 'Espere com ele', 'Sem explicar, ameaçar ou prometer.'],
   ]
@@ -327,7 +330,7 @@ const imagem = (w) => {
     )
     .join(
       '',
-    )}</ol><div style="background:#DDF3EA;border-radius:16px;padding:10px 14px;font-size:17px;line-height:1.35"><b>Ele pede pausa</b> com a figura da mão. Dê na hora.</div><div style="background:#FFF1E0;border-radius:16px;padding:10px 14px;font-size:17px;line-height:1.35"><b>Se ele bater,</b> dê um ou dois passos pra trás e fique onde ele te vê.</div><span style="flex:1"></span><p style="font-size:18px;line-height:1.45;font-weight:800;color:var(--navy)">Vó Lúcia: (31) 90000-0000<br>SAMU: 192</p></div>`
+    )}</ol><div style="background:#DDF3EA;border-radius:16px;padding:10px 14px;font-size:17px;line-height:1.35"><b>Ele pede pausa</b> com a figura: a mão de pausa. Atenda na hora.</div><div style="background:#FFF1E0;border-radius:16px;padding:10px 14px;font-size:17px;line-height:1.35"><b>Se ele bater,</b> dê um ou dois passos pra trás e fique onde ele te vê.</div><span style="flex:1"></span><p style="font-size:18px;line-height:1.45;font-weight:800;color:var(--navy)">Vó Lúcia: (31) 90000-0000<br>SAMU: 192</p></div>`
 }
 tela(
   'HoraPrepara1C',

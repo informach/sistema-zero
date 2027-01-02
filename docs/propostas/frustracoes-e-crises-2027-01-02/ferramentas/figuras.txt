@@ -1,0 +1,67 @@
+# As 62 figuras do "Agora e depois". Uma por linha, sete campos separados por |
+# id | no dia | depois ... | ele ... (o que fez) | em ... | pontos de parada | coisas boas
+# Ponto de parada: rótulo / frase do aviso / frase do fim. Vários se separam com ;
+# Coisa boa: desenho: texto. Com * na frente, só aparece até os 11 anos.
+# {masculino/feminino} escolhe pelo filho. Campo vazio = não se aplica.
+banho | Banho | é o banho | foi pro banho | no banho | Enxaguar o cabelo / Você enxágua o cabelo / Você enxaguou o cabelo | *barco: Levar o barquinho; toalha: Escolher a toalha; musica: Ouvir uma música
+dentes | Dentes | é escovar os dentes | foi escovar os dentes | na hora dos dentes | Escovar os de trás / Você escova os de trás / Você escovou os de trás | escova: Escolher a escova; companhia: Escovar junto com você
+maos | Lavar as mãos | é lavar as mãos | foi lavar as mãos | na hora das mãos | Tirar todo o sabão / Você tira todo o sabão / Você tirou todo o sabão | *espuma: Fazer bastante espuma; toalha: Escolher a toalha
+banheiro | Banheiro | é o banheiro | foi ao banheiro | no banheiro | | livro: Levar um livrinho; musica: Ouvir uma música
+pentear | Cabelo | é pentear o cabelo | foi pentear o cabelo | na hora do cabelo | | espelho: Segurar o espelho; escolher: Escolher o pente
+unha | Unha | é cortar a unha | foi cortar a unha | na hora da unha | Terminar esta mão / A gente termina esta mão / Você terminou esta mão | escolher: Escolher o primeiro dedo; musica: Ouvir uma música
+cabelo | Cortar o cabelo | é cortar o cabelo | foi cortar o cabelo | no corte do cabelo | | fone: Levar o fone; *brinquedo: Levar um brinquedo; musica: Ouvir uma música
+trocar | Trocar de roupa | é trocar de roupa | foi trocar de roupa | na hora da roupa | | camiseta: Escolher a camiseta
+tenis | Tênis | é calçar o tênis | foi calçar o tênis | na hora do tênis | | escolher: Escolher o primeiro pé
+casaco | Casaco | é colocar o casaco | foi colocar o casaco | na hora do casaco | | *brinquedo: Levar um brinquedo no bolso; escolher: Escolher o casaco
+cafe | Café da manhã | é o café da manhã | foi tomar o café da manhã | no café da manhã | Dar a última mordida / Você dá a última mordida / Você deu a última mordida | copo: Usar o copo preferido; escolher: Ajudar a servir
+lanche | Lanche | tem o lanche | foi lanchar | no lanche | Dar a última mordida / Você dá a última mordida / Você deu a última mordida | copo: Usar o copo preferido; escolher: Ajudar a servir
+comer | Comer | é hora de comer | foi comer | na hora de comer | Dar a última garfada / Você dá a última garfada / Você deu a última garfada | copo: Usar o copo preferido; *brinquedo: Levar um carrinho pra mesa
+jantar | Jantar | é o jantar | foi jantar | no jantar | Dar a última garfada / Você dá a última garfada / Você deu a última garfada | copo: Usar o copo preferido; *brinquedo: Levar um carrinho pra mesa; escolher: Ajudar a servir
+agua | Água | é beber água | foi beber água | na hora da água | | copo: Usar o copo preferido
+blocos | Blocos | tem os blocos | foi brincar de blocos | nos blocos | Terminar a torre / Você termina a torre / Você terminou a torre; Colocar mais três peças / Você coloca mais três peças / Você colocou as três peças | escolher: Escolher a primeira peça
+carrinhos | Carrinhos | tem os carrinhos | foi brincar de carrinho | nos carrinhos | Colocar mais três na fila / Você coloca mais três na fila / Você colocou os três na fila; Estacionar os carrinhos / Você estaciona os carrinhos / Você estacionou os carrinhos | escolher: Escolher o primeiro carrinho
+boneca | Boneca | tem a boneca | foi brincar de boneca | na boneca | Pôr a boneca pra dormir / Você põe a boneca pra dormir / Você pôs a boneca pra dormir | escolher: Escolher a roupa da boneca
+massinha | Massinha | tem a massinha | foi brincar de massinha | na massinha | Terminar este bichinho / Você termina este bichinho / Você terminou o bichinho; Fechar os potes / Você fecha os potes / Você fechou os potes | escolher: Escolher a cor
+desenhar | Desenho | é desenhar | foi desenhar | no desenho | Terminar este desenho / Você termina este desenho / Você terminou o desenho; Pintar só mais uma parte / Você pinta só mais uma parte / Você pintou a última parte | escolher: Escolher a cor
+bola | Bola | tem a bola | foi jogar bola | na bola | Dar mais três chutes / Você dá mais três chutes / Você deu os três chutes | *companhia: Jogar junto com você; escolher: Dar o primeiro chute
+quebra | Quebra-cabeça | tem o quebra-cabeça | foi montar o quebra-cabeça | no quebra-cabeça | Encaixar mais três peças / Você encaixa mais três peças / Você encaixou as três peças | escolher: Escolher a primeira peça; companhia: Montar junto com você
+cabaninha | Cabaninha | é cabaninha | foi brincar de cabaninha | na cabaninha | Contar mais uma história / A gente conta mais uma história / Você ouviu a última história | almofada: Levar a almofada; *pelucia: Levar o bichinho de pelúcia
+bici | Bicicleta | tem a bicicleta | foi andar de bicicleta | na bicicleta | Dar a última volta / Você dá a última volta / Você deu a última volta | escolher: Escolher o caminho
+pular | Cama elástica | tem a cama elástica | foi pular na cama elástica | na cama elástica | Dar mais dez pulos / Você dá mais dez pulos / Você deu os dez pulos | companhia: Contar os pulos com você
+parque | Parquinho | tem o parquinho | foi ao parquinho | no parquinho | Descer mais duas vezes / Você desce mais duas vezes no escorregador / Você desceu as duas vezes | escolher: Escolher o primeiro brinquedo; *brinquedo: Levar o baldinho
+musica | Música | é ouvir música | foi ouvir música | na música | Ouvir esta até o fim / Você ouve esta música até o fim / Você ouviu a música até o fim | escolher: Escolher a música
+cachorro | Passear com o cachorro | é passear com o cachorro | foi passear com o cachorro | no passeio | Chegar até a esquina / A gente chega até a esquina / Você foi até a esquina | escolher: Segurar a guia
+video | Vídeo | tem o vídeo | foi ver o vídeo | no vídeo | Ver este até o fim / Você vê este vídeo até o fim / Você viu o vídeo até o fim | escolher: Escolher o vídeo
+jogar | Videogame | tem o videogame | foi jogar videogame | no videogame | Terminar esta partida / Você termina esta partida / Você terminou a partida; Terminar esta fase / Você termina esta fase / Você terminou a fase | escolher: Escolher o jogo
+celular | Jogo no celular | tem o jogo no celular | foi jogar no celular | no jogo | Terminar esta partida / Você termina esta partida / Você terminou a partida; Terminar esta fase / Você termina esta fase / Você terminou a fase | escolher: Escolher o jogo
+computador | Computador | tem o computador | foi usar o computador | no computador | Salvar e fechar / Você salva e fecha / Você salvou e fechou; Terminar esta parte / Você termina esta parte / Você terminou a parte | escolher: Escolher o que abrir
+desligar | Desligar a tela | é desligar a tela | desligou a tela | na hora de desligar | | escolher: Apertar o botão
+escola | Escola | é a escola | foi pra escola | na escola | | *brinquedo: Levar um chaveiro preferido; musica: Ouvir uma música no caminho
+van | Van | é a van | foi pra van | na van | | fone: Levar o fone; janela: Ir na janela
+mochila | Mochila | é arrumar a mochila | foi arrumar a mochila | na hora da mochila | Guardar o último caderno / Você guarda o último caderno / Você guardou o último caderno | escolher: Escolher o estojo; musica: Ouvir uma música
+licao | Lição | é a lição | foi fazer a lição | na lição | Terminar esta linha / Você termina esta linha / Você terminou a linha; Terminar esta conta / Você termina esta conta / Você terminou a conta | escolher: Escolher por onde começar; lapis: Usar o lápis preferido
+ler | Livro | tem o livro | foi ler | no livro | Ler até o fim da página / Você lê até o fim da página / Você leu até o fim da página | livro: Escolher o livro; almofada: Ler na almofada
+carro | Carro | é o carro | foi pro carro | no carro | | musica: Escolher a música; janela: Ir na janela
+onibus | Ônibus | é o ônibus | foi pro ônibus | no ônibus | | janela: Ir na janela; fone: Levar o fone
+mercado | Mercado | é o mercado | foi ao mercado | no mercado | Pegar a última coisa / A gente pega a última coisa / Você pegou a última coisa | escolher: Escolher uma fruta; lista: Riscar a lista; fone: Levar o fone
+loja | Loja | é a loja | foi à loja | na loja | | fone: Levar o fone; *brinquedo: Levar um brinquedo
+restaurante | Restaurante | é o restaurante | foi ao restaurante | no restaurante | Dar a última garfada / Você dá a última garfada / Você deu a última garfada | lapis: Levar coisas de desenhar; fone: Levar o fone
+piscina | Piscina | tem a piscina | foi à piscina | na piscina | Dar o último mergulho / Você dá o último mergulho / Você deu o último mergulho | *boia: Levar a boia; toalha: Escolher a toalha
+festa | Festa | tem a festa | foi à festa | na festa | Comer o bolo / Você come o bolo / Você comeu o bolo | fone: Levar o fone; quieto: Combinar um canto quieto
+cinema | Cinema | é o cinema | foi ao cinema | no cinema | Ver o filme até o fim / Você vê o filme até o fim / Você viu o filme até o fim | fone: Levar o fone; escolher: Escolher o lugar
+avo | Vovó | é a casa da vó | foi pra casa da vó | na casa da vó | Dar tchau pra vó / Você dá tchau pra vó / Você deu tchau pra vó | *brinquedo: Levar um brinquedo; livro: Levar um livro
+casa | Casa | é a nossa casa | foi pra casa | em casa | | almofada: Descansar na almofada; *brinquedo: Voltar pro brinquedo que ficou
+medico | Médico | é o médico | foi ao médico | no médico | | *brinquedo: Levar um brinquedo; fone: Levar o fone; companhia: Segurar a sua mão
+dentista | Dentista | é o dentista | foi ao dentista | no dentista | | fone: Levar o fone; companhia: Segurar a sua mão
+remedio | Remédio | é o remédio | tomou o remédio | na hora do remédio | | copo: Beber água depois
+vacina | Vacina | é a vacina | tomou a vacina | na vacina | | companhia: Segurar a sua mão; musica: Ouvir uma música
+sangue | Tirar sangue | é tirar sangue | tirou sangue | na hora de tirar sangue | | companhia: Segurar a sua mão; musica: Ouvir uma música
+terapia | Terapia | é a terapia | foi à terapia | na terapia | Guardar a última peça / Você guarda a última peça / Você guardou a última peça | *brinquedo: Levar um brinquedo; escolher: Escolher por onde começar
+visita | Visita | tem visita | foi receber a visita | com a visita | Dar tchau / Você dá tchau / Você deu tchau | quieto: Ir pro quarto quando quiser; *brinquedo: Mostrar um brinquedo
+guardar | Guardar os brinquedos | é guardar os brinquedos | foi guardar os brinquedos | na hora de guardar | Guardar os três últimos / Você guarda os três últimos / Você guardou os três últimos | companhia: Guardar junto com você; musica: Ouvir uma música
+esperar | Esperar | é esperar um pouquinho | esperou um pouquinho | na espera | | *brinquedo: Levar um brinquedo; musica: Ouvir uma música; lapis: Levar coisas de desenhar
+quieto | Canto quieto | é o canto quieto | foi pro canto quieto | no canto quieto | | almofada: Levar a almofada; fone: Levar o fone
+pijama | Pijama | é pôr o pijama | foi pôr o pijama | na hora do pijama | | escolher: Escolher o pijama
+historia | História | tem a história | foi ouvir a história | na história | Ler até o fim da página / A gente lê até o fim da página / Você ouviu até o fim da página | livro: Escolher o livro; *pelucia: Levar o bichinho de pelúcia
+dormir | Dormir | é dormir | foi dormir | na hora de dormir | | *pelucia: Levar o bichinho de pelúcia; musica: Ouvir uma música baixinha
+acordar | Acordar | é acordar | acordou | na hora de acordar | | musica: Ouvir uma música; janela: Abrir a janela

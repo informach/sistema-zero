@@ -95,7 +95,7 @@ const dificil = (w) =>
   ferramenta(
     w,
     f,
-    `<section><h3 style="font-size:22px" data-primeira>Como foi a troca?</h3></section>${seg('', ['Ele conseguiu', 'Foi difícil'], 1, 1).replace('<h3></h3>', '')}<section class="pista"><h3>Agora</h3><p>Fique perto e fale pouco. O banho continua sendo a próxima coisa, sem sermão e sem mais dez minutos.</p></section><section class="esc"><h3>Da próxima vez, mude uma coisa só</h3><div class="ops"><button type="button" class="op on" aria-pressed="true"><i>${ix('check', 15, 3.4)}</i><span>Avisar mais cedo<small>Dez minutos, em vez de cinco.</small></span></button><button type="button" class="op" aria-pressed="false"><i></i><span>Escolher outro ponto de parada<small>Um que chegue mais rápido.</small></span></button></div></section>${prim('Deixar pronto pra próxima', { i: 'check', st: largo })}${btn('Virou uma crise', { i: 'heart-pulse', st: 'width:100%' })}`,
+    `<section><h3 style="font-size:22px" data-primeira>Como foi a troca?</h3></section>${seg('', ['Ele conseguiu', 'Foi difícil'], 1, 1).replace('<h3></h3>', '')}<section class="pista"><h3>Agora</h3><p>Fique perto e fale pouco. O combinado continua valendo, sem sermão e sem mais dez minutos.</p></section><section class="esc"><h3>Da próxima vez, mude uma coisa só</h3><div class="ops"><button type="button" class="op on" aria-pressed="true"><i>${ix('check', 15, 3.4)}</i><span>Avisar mais cedo<small>Dez minutos, em vez de cinco.</small></span></button><button type="button" class="op" aria-pressed="false"><i></i><span>Escolher outro ponto de parada<small>Um que chegue mais rápido.</small></span></button></div></section>${prim('Deixar pronto pra próxima', { i: 'check', st: largo })}${btn('Virou uma crise', { i: 'heart-pulse', st: 'width:100%' })}`,
     { semPra: 1 },
   )
 /** O dia com duas ou três figuras, igual a Vivi faz na aula 3. */
@@ -260,7 +260,7 @@ tela(
   'AgoraTrocaC',
   'Quando a cor acaba',
   390,
-  (w) => ve(w, alturaVe(w), 'banho', 'pijama', null, { leva: BARCO }),
+  (w) => ve(w, alturaVe(w), 'banho', null, null, { leva: BARCO }),
   'O que era depois vira agora, quando o tempo acaba ou quando alguém toca em “Terminei”. A criança vê que a mudança chegou, do jeito que foi combinado.',
 )
 tela(
