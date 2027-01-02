@@ -160,7 +160,11 @@ const a2fim = (w) => {
     `${cabF(w, A2.fim)}${tres(A2.fim.l.map((x, i) => [[A2.dias[i].antes[1][1], A2.dias[i].antes[1][1], A2.dias[i].antes[1][1]][i], ...x]))}${casa(
       A2.casa.pronto,
       'A última vez que ficou difícil com o Theo.',
-      `<div class="frase"><div class="tres3">${l.map(([a, [d, t]]) => `<div>${des(d, 52)}<small>${a}</small><b>${t}</b></div>`).join('')}</div>${grupo('Quando foi?', ['Hoje', 'Ontem', 'Outro dia'], [1])}<div class="ac">${prim(A2.casa.guarda, { i: 'check' })}${btn('Mudar', { i: 'pencil' })}</div></div>${obs(A2.casa.obs)}`,
+      `<div class="frase"><div class="tres3">${l.map(([a, [d, t]]) => `<div>${des(d, 52)}<small>${a}</small><b>${t}</b></div>`).join('')}</div>${grupo(A2.casa.quando.t, A2.casa.quando.l, [1])}${grupo(
+        A2.casa.quando.t2,
+        A2.casa.quando.l2.map(([t]) => t),
+        [2],
+      )}<div class="ac">${prim(A2.casa.guarda, { i: 'check' })}${btn('Mudar', { i: 'pencil' })}</div></div>${obs(A2.casa.obs)}`,
     )}`,
     3,
   )
@@ -291,7 +295,7 @@ const a4fins = (k, sin, tx, meio, outro) => (w) => {
 const a4elogio = (k) => (w) => {
   const m = {
     ...A4.elogio,
-    tx: 'Três segundos, contando nos dedos. Ele ficou calmo até o fim.',
+    tx: A4.conta.deu(3, 0),
     c: ['beto', { cara: 'alegre', solta: 1, alt: 'O Beto recebe a bolha' }],
   }
   return a4(w, momento(w, m, k, 'Ir pro outro dia'), 0)
@@ -382,19 +386,13 @@ tela(
   'A4ParouC',
   'Parou no sinal',
   390,
-  a4fins('parou', 2, 'Você parou em 11 segundos e entregou a bolha.', 0, 'Ir pro outro dia'),
+  a4fins('parou', 2, A4.conta.parou(11), 0, 'Ir pro outro dia'),
 )
 tela(
   'A4PassouC',
   'Passou do ponto',
   390,
-  a4fins(
-    'passou',
-    3,
-    'Você pediu um minuto. Aos 6 segundos, em silêncio, ficou demais pra ele.',
-    2,
-    'Ir pro outro dia',
-  ),
+  a4fins('passou', 3, A4.conta.passou(6, 60, 2), 2, 'Ir pro outro dia'),
   'Sem bronca. A tela conta o que fazer agora e mostra que a ajuda do meio muda o quanto ele aguenta.',
 )
 tela('A4ErrouC', 'Deu errado: depois da resposta', 390, a4errou(0, 2))
@@ -455,7 +453,7 @@ const boaDe = (g, i) => A5.gente[g].passos[i].l.find((x) => x.boa).c
 const casa5 = casa(
   A5.casa.h,
   '',
-  `${grupo(A5.casa.t1, A5.casa.l1, [0])}${grupo(A5.casa.t2, A5.casa.l2, [1])}${frase(A5.casa.frase.Ajuda, `${A5.casa.depois.Ajuda} ${A5.casa.como['Entregar uma figura']}`, A5.casa.repare)}<p class="miudo" style="color:#6B3A12">Se ele já usa figura ou aparelho, continue com o mesmo e leve o pedido novo pra quem acompanha ele.</p>${obs(A5.casa.obs)}`,
+  `${grupo(A5.casa.t1, A5.casa.l1, [0])}${grupo(A5.casa.t2, A5.casa.l2, [1])}${frase(A5.casa.frase.Ajuda, `${A5.casa.depois.Ajuda} ${A5.casa.como['Entregar uma figura']}`, A5.casa.repare)}<p class="miudo" style="color:#6B3A12">${A5.casa.jaUsa}</p>${obs(A5.casa.obs)}`,
 )
 const a5fim = (w) =>
   a5(
@@ -532,7 +530,16 @@ const a6 = (w, x, k, ini) =>
   )
 const a6m = (i, k, b) => (w) => {
   const m = b ? A6.momentos[i].depois : A6.momentos[i]
-  return a6(w, momento(w, m, k, i === 4 ? 'Agora, na sua casa' : 'Próximo momento'), i)
+  return a6(
+    w,
+    momento(
+      w,
+      m,
+      k,
+      i === 4 ? 'Agora, na sua casa' : i === 3 && !b ? 'Continuar' : 'Próximo momento',
+    ),
+    i,
+  )
 }
 const a6abre = (w) =>
   a6(

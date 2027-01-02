@@ -212,7 +212,28 @@ export const A2 = {
     pronto: 'Você já tem a primeira anotação',
     guarda: 'Guardar no Diário',
     obs: 'O Diário das crises abre quando você concluir esta aula. Ela já vai estar lá.',
+    obsAberta: 'Ela vai pro Diário das crises, que já tá aberto pra você.',
+    guardou: 'Guardado.',
+    /** Com a ferramenta desligada no curso, o botão é este, e a linha do Diário não aparece. */
+    guardaSo: 'Guardar',
+    /** O Diário pede a hora. Aqui basta o pedaço do dia, e ela vira a hora ao lado. Se cair no futuro, use a hora de agora. */
+    quando: {
+      t: 'Quando foi?',
+      l: ['Hoje', 'Ontem', 'Outro dia'],
+      t2: 'Mais ou menos a que horas?',
+      l2: [
+        ['De manhã', '09:00'],
+        ['À tarde', '15:00'],
+        ['À noite', '20:00'],
+        ['De madrugada', '03:00'],
+      ],
+    },
+    semFilho: 'Pra guardar, diga primeiro quem é o seu filho.',
     semLembrar: 'Não lembro agora',
+    pulou: [
+      'Tudo bem, fica pra próxima',
+      'Quando ficar difícil de novo, repare em três coisas: o que veio antes, o que ele fez e o que veio depois. Depois, volte aqui e marque.',
+    ],
   },
 }
 
@@ -230,6 +251,10 @@ export const A4 = {
   ],
   /** Quantos segundos ele aguenta, em cada dia e com cada ajuda. Quem programa usa esta conta. */
   aguenta: { bom: [12, 5, 6], ruim: [2.5, 1.5, 1.5] },
+  /** Em que pedaço desse tempo cada sinal aparece: até 35% calmo, até 60% ainda dá, até 100% ficando difícil, e daí passou do ponto. */
+  sinalEm: [0.35, 0.6, 1],
+  segundos: { bom: [3, 5, 60], ruim: [1, 5, 0] },
+  passo: ['Ir de segundo em segundo', 'Mais um segundo'],
   esperas: {
     bom: {
       t: 'Hoje ele dormiu bem. Quanto você vai pedir?',
@@ -270,6 +295,26 @@ export const A4 = {
       'Num dia ruim, o copo já tá cheio. Você entrega a bolha e brinca com ele. O treino espera.',
       'Escolha uma hora em que ele tenha dormido e comido bem.',
     ],
+    /** No dia ruim, quando um segundo dá certo. */
+    pouco: [
+      'Um segundo também conta',
+      'Num dia difícil, o Beto conseguiu uma espera bem pequena, e você entregou na hora.',
+      'Quando ele tiver dormido mal, diminua antes de começar.',
+    ],
+  },
+  /** No dia ruim, a linha “Da próxima vez” de parou e passou troca por esta. */
+  fazRuim: 'Num dia assim, peça um segundo ou deixe pra amanhã.',
+  /** O que a tela conta depois da espera. n: segundos inteiros. p: o tamanho pedido. m: a ajuda escolhida. */
+  conta: {
+    deu: (p, m, dificil) =>
+      `${p === 3 ? 'Três segundos' : p === 5 ? 'Cinco segundos' : 'Um segundo'}, ${['contando nos dedos', 'com você explicando', 'em silêncio'][m]}. ${dificil ? 'Já tava ficando difícil, mas ele chegou até o fim.' : 'Ele ficou calmo até o fim.'}`,
+    parou: (n) => `Você parou em ${n < 2 ? '1 segundo' : `${n} segundos`} e entregou a bolha.`,
+    cedo: (n) =>
+      n < 1
+        ? 'Você parou logo no começo e entregou a bolha.'
+        : `Você parou em ${n < 2 ? '1 segundo' : `${n} segundos`}, e ele ainda tava calmo.`,
+    passou: (n, p, m) =>
+      `Você pediu ${p === 60 ? 'um minuto' : `${p} segundos`}. ${n < 2 ? 'Em 1 segundo' : `Aos ${n} segundos`}, ${['mesmo contando nos dedos', 'no meio da explicação', 'em silêncio'][m]}, ficou demais pra ele.`,
   },
   elogio: {
     t: 'Você entregou na hora combinada. O que você diz?',
@@ -929,7 +974,20 @@ export const A5 = {
       'Usar o aparelho': 'Combine o botão com a fono e deixe o aparelho sempre com ele.',
     },
     repare: 'ele pede sem você apontar pra nada.',
+    /** “Outra ideia” troca a linha “Depois” por esta, e volta pra primeira. */
+    outras: {
+      Ajuda: 'Treine com um pote que ele não abre sozinho, na hora do lanche. Ajude na mesma hora.',
+      Pausa: 'Treine no meio da lição, antes de ele cansar. Ele pede, e vocês param um pouquinho.',
+      'Tô nervoso':
+        'Treine vendo um desenho: “Olha, ele ficou nervoso.” E mostre o sinal que vocês combinaram.',
+      'Posso esperar':
+        'Treine num jogo de vez: a sua, bem rapidinha, e depois a dele. Avise quando chegar a vez dele.',
+    },
+    jaUsa:
+      'Se ele já usa figura ou aparelho, continue com o mesmo e leve o pedido novo pra quem acompanha ele.',
+    /** O número da aula vem do curso. */
     obs: 'O pedido já fica no combinado do “Na hora da crise”, que abre na aula 6.',
+    obsAberta: 'O pedido já fica no combinado do “Na hora da crise”.',
   },
 }
 
@@ -1290,6 +1348,7 @@ export const A6 = {
     ],
     repare: 'aparece um sinal que você ainda não tinha notado.',
     obs: 'O que você marcou já vai estar no “Na hora da crise”, que abre quando você concluir esta aula.',
+    obsAberta: 'O que você marcou já fica no “Na hora da crise”.',
   },
 }
 

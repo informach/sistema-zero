@@ -1,0 +1,88 @@
+# As cenas das quatro atividades. arquivo | o que mostra | balão que a página desenha por cima | onde mais aparece
+luna/segunda-antes-1 | A Luna na mesa, com a televisão ligada |  | 
+luna/segunda-antes-2 | O prato da Luna com o feijão por cima do arroz |  | 
+luna/segunda-antes-3 | O pai senta do lado da Luna |  | 
+luna/segunda-ela-fez | A Luna empurra o prato |  | 
+luna/segunda-depois | A Luna come, com o arroz e o feijão separados |  | 
+luna/quarta-antes-1 | A Luna com um copo verde na mesa |  | 
+luna/quarta-antes-2 | O liquidificador ligado, perto da Luna |  | 
+luna/quarta-antes-3 | O pai chama, e a Luna tá com as mãos no rosto | Come, filha! | 
+luna/quarta-ela-fez | A Luna empurra o prato |  | 
+luna/quarta-depois | O liquidificador desligado, e a Luna calma |  | 
+luna/sabado-antes-1 | A Luna com o prato de sempre |  | 
+luna/sabado-antes-2 | A Luna com a mão na bochecha |  | 
+luna/sabado-antes-3 | A campainha toca, e a Luna continua com a mão na bochecha |  | 
+luna/sabado-ela-fez | A Luna empurra o prato |  | 
+luna/sabado-depois | A Luna come iogurte, com a mão na bochecha |  | 
+beto/espera-calmo | O Beto: calmo |  | 
+beto/dormiu-mal-calmo | O Beto, com sono: calmo |  | 
+beto/espera-ainda-da | O Beto: ainda dá |  | 
+beto/dormiu-mal-ainda-da | O Beto, com sono: ainda dá |  | 
+beto/espera-ficando-dificil | O Beto: ficando difícil |  | 
+beto/dormiu-mal-ficando-dificil | O Beto, com sono: ficando difícil |  | 
+beto/espera-passou-do-ponto | O Beto: passou do ponto |  | 
+beto/dormiu-mal-passou-do-ponto | O Beto, com sono: passou do ponto |  | 
+beto/dormiu-mal-comeco | O Beto com cara de sono |  | 
+beto/recebeu-calmo | O Beto recebe a bolha |  | 
+beto/dormiu-mal-recebeu | O Beto com sono, brincando com a bolha |  | 
+beto/elogio-a | O Beto sorri no meio das bolhas |  | 
+beto/elogio-b | O Beto em dúvida, no meio das bolhas |  | 
+beto/elogio-c | O Beto de braços pra cima, no meio das bolhas |  | 
+beto/derramou-1 | O potinho virado e o Beto bravo | Estragou! | 
+beto/derramou-1-a | O adulto perto do Beto |  | 
+beto/derramou-1-b | O Beto triste, olhando a poça |  | beto/derramou-2, beto/derramou-3-a
+beto/derramou-1-c | O Beto mais bravo, do lado da poça |  | 
+beto/derramou-2-a | O adulto enche o potinho de novo |  | beto/derramou-3-c
+beto/derramou-2-b | O Beto olha sem entender, e a poça continua ali | Passarinho! | 
+beto/derramou-2-c | O Beto respira, com você do lado |  | beto/derramou-3
+beto/derramou-3-b | O Beto escolhe encher o potinho |  | 
+leo/passo-1 | O Léo, bravo, e o pote de massinha no chão |  | leo/passo-3-b
+leo/passo-2 | O Léo calmo, e o pote no chão |  | 
+leo/passo-2-a | O Léo bravo, sem conseguir falar | … | 
+leo/passo-2-b | O Léo na sala, longe da figura que fica na geladeira |  | 
+leo/passo-2-c | O Léo entrega o pote na sua mão |  | 
+leo/passo-3 | O Léo põe o pote na sua mão e espera |  | 
+leo/passo-3-a | O pote aberto e o Léo contente |  | 
+leo/passo-3-c | O Léo triste, com o pote no chão | Como se fala? | 
+bia/passo-1 | A Bia e a folha de lição rasgada |  | 
+bia/passo-2 | A Bia calma, com a folha na mesa |  | 
+bia/passo-2-a | A Bia mostra o cartão de pausa |  | 
+bia/passo-2-b | A Bia nervosa, sem achar as palavras | … | 
+bia/passo-2-c | A Bia com a mão levantada, e ninguém vê |  | 
+bia/passo-3 | A Bia grita pausa e joga o cartão | PAUSA! | 
+bia/passo-3-a | A Bia rasga a folha |  | 
+bia/passo-3-b | A Bia se acalma, com você do lado | Pausa, tá bom. | 
+bia/passo-3-c | A Bia com as mãos no rosto |  | 
+tito/passo-1 | O Tito parado no museu barulhento, olhando pro chão |  | 
+tito/passo-1-a | O Tito sentado num banco, num canto quieto |  | 
+tito/passo-1-b | O Tito se encolhe com as perguntas | O que foi? | 
+tito/passo-1-c | O Tito se assusta com a mão no braço |  | 
+tito/passo-2 | O Tito em casa, com o aparelho de falar |  | 
+tito/passo-3 | O Tito usa o aparelho, contente |  | 
+tito/passo-3-a | O Tito em dúvida, tentando lembrar do sinal |  | 
+tito/passo-3-b | O Tito calado, no museu barulhento | … | 
+tito/passo-3-c | O Tito no museu, com o aparelho na mão |  | 
+lia/momento-1 | A Lia anda de um lado pro outro, perto da caixa de som |  | 
+lia/momento-1-a | A Lia com as mãos no rosto, perto do som |  | 
+lia/momento-1-b | A Lia na varanda, mais calma |  | 
+lia/momento-1-c | A Lia irritada com a pergunta | O que foi? | 
+lia/momento-2 | A tia chega de braços abertos, e a Lia fica em dúvida |  | 
+lia/momento-2-a | A Lia abraça sem querer |  | 
+lia/momento-2-b | A Lia assustada com o abraço |  | 
+lia/momento-2-c | Você fica entre a Lia e a tia |  | 
+lia/momento-3 | A Lia no chão, perto da mesa do bolo, e as crianças olhando |  | 
+lia/momento-3-a | A Lia no chão, com espaço em volta dela |  | 
+lia/momento-3-b | A Lia se debate, com você muito perto |  | 
+lia/momento-3-c | A Lia no chão, e a fala não chega | Já passou… | 
+lia/momento-4 | A avó chega perto da Lia, que tá no chão |  | 
+lia/momento-4-a | A conversa fica alta, perto da Lia |  | 
+lia/momento-4-b | A avó continua ali, esperando resposta |  | 
+lia/momento-4-c | A Lia no chão, sem ninguém em volta |  | 
+lia/momento-4-pra-lia | Você abaixado, a um passo da Lia |  | 
+lia/momento-4-pra-lia-a | A Lia chora mais baixo, com você do lado | Tô aqui. | 
+lia/momento-4-pra-lia-b | A Lia grita de novo |  | 
+lia/momento-4-pra-lia-c | A Lia não responde | Me conta? | 
+lia/momento-5 | A Lia sentada, cansada, na sala quieta |  | 
+lia/momento-5-a | A Lia de volta pro barulho da festa |  | 
+lia/momento-5-b | A Lia calma, com um copo de água e você do lado |  | 
+lia/momento-5-c | A Lia baixa a cabeça | Vamos conversar? | 
