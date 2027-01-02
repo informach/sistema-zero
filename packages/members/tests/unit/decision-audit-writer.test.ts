@@ -260,7 +260,7 @@ test('banco ocupado limita os commits sem segurar a rajada até o fim da primeir
       .slice(1)
       .map((b) => b.length)
       .sort((a, b) => a - b),
-  ).toEqual([1, 7, 16])
+  ).toEqual([1, 23])
   expect(batches).toContainEqual([sibling.id])
   expect(batches.slice(1).flat().sort()).toEqual([...rows, sibling].map((r) => r.id).sort())
   hold.resolve()
@@ -268,6 +268,27 @@ test('banco ocupado limita os commits sem segurar a rajada até o fim da primeir
   const normal = Array.from({ length: 5 }, () => mapRead())
   await Promise.all(normal.map((r) => writer.append(r, 'map_read')))
   expect(batches.slice(-2).map((b) => b.length)).toEqual([1, 4])
+})
+
+test('falha da rajada após um único INSERT lento rejeita todas as decisões do lote', async () => {
+  const hold = Promise.withResolvers<void>()
+  const writes: number[] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    writes.push(rows.length)
+    if (writes.length === 1) await hold.promise
+    else throw new Error('falha')
+  })
+  const first = writer.append(mapRead(), 'map_read')
+  try {
+    await Bun.sleep(35)
+    const pending = Array.from({ length: 23 }, () => writer.append(mapRead(), 'map_read'))
+    const results = await Promise.allSettled(pending)
+    expect(results.every((r) => r.status === 'rejected')).toBe(true)
+    expect(writes).toEqual([1, 23])
+  } finally {
+    hold.resolve()
+    await first
+  }
 })
 
 for (const map of [true, false]) {
