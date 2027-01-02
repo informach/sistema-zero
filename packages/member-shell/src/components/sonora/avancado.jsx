@@ -70,8 +70,10 @@ import {
   silence,
   sound,
   transport,
+  wavDaPrevia,
 } from './musica'
 import { lengths, lerGrade, nomeDuracao, PassosNota } from './passos'
+import { VOLUME } from './tempo'
 
 const Midi = lazy(() => import('./janela-midi'))
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)),
@@ -127,6 +129,7 @@ function Range({ label, value, set, min = 0, max = 100 }) {
     />
   )
 }
+
 export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, aoMudar, livre }) {
   const apoios = useContext(ApoiosDaGaleriaContexto)
   const inventor = faixa === 'inventor',
@@ -546,7 +549,16 @@ export function Estudio({ p: musica, faixa, audio, volume, ajustar, bloqueado, a
     U(true)
     try {
       const a = document.createElement('a')
-      a.href = URL.createObjectURL(new Blob([await renderWav(p, track)], { type: 'audio/wav' }))
+      a.href = URL.createObjectURL(
+        new Blob(
+          [
+            realizador && livre
+              ? await wavDaPrevia(p, track, volume || VOLUME)
+              : renderWav(p, track),
+          ],
+          { type: 'audio/wav' },
+        ),
+      )
       a.download = `${p.nome + (track === -1 ? '' : ` - ${canais[track]}`)}.wav`
       a.click()
       setTimeout(() => URL.revokeObjectURL(a.href), 3000)
