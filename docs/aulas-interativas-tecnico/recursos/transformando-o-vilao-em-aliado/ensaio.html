@@ -138,6 +138,8 @@ function quadro(c,f){
        const largura=total===1?69:grade?(total===4?36:31):total===2?47:89/total
        const altura=total===1?54:total===2?44:30
        icon.style.cssText='position:static;background:white;border-radius:3cqw;padding:1%;width:'+largura+'%;height:'+(art[k].startsWith('data:image/webp')?'auto':altura+'cqw')
+       // As telas do celular ficam de pé, todas da mesma altura, como cabem no quadro.
+       if(k.startsWith('cel-')){const l=Math.min(29,(95-2*(total-1))/total);icon.style.cssText='position:static;border-radius:1.6cqw;box-shadow:0 .4cqw 1.4cqw #0b1f4433;width:'+l+'%;height:auto'}
        fila.append(icon)
      }
      stage.append(fila)

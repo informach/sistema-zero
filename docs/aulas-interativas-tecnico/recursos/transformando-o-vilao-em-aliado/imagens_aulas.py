@@ -4,6 +4,7 @@ A chave é o título da cena. O número é a posição da fala na cena.
 `ver('a b')` ocupa o quadro inteiro com os desenhos. `perto('x')` põe o desenho ao lado de quem fala.
 `so('Dedé','x')` faz o mesmo, com uma pessoa só em cena, pra quando a outra já saiu.
 `so('Dedé Debinha','x')` deixa os dois irmãos em cena, sem o Júlio.
+As telas `cel-` são das três ferramentas, no celular. Nascem do canvas, por `gen/telas-dos-videos.mjs` da proposta.
 `telas(...)` são fotos do aplicativo, na ordem das falas: a primeira é a marca, que depois fica no canto.
 """
 def ver(x): return ('ver',x)
@@ -83,7 +84,7 @@ IMAGENS={
  'Três pedras e um tesouro':telas('treino-robo','treino-robo-parou','treino-robo-chegou'),
  'A corrida da Nina':telas('treino-nina','treino-nina-tenis')|{3:perto('coracao'),4:('tela','treino-nina-contou')},
  'O jogo resolve a raiva?':{1:perto('coracao'),2:ver('aviao robo coracao')},
- 'Por onde eu começo?':{1:perto('tablet'),2:ver('aviao busca coracao')},
+ 'Por onde eu começo?':{1:ver('cel-liberou-jogo cel-curso-jogo'),2:ver('cel-jogo-assunto cel-jogo-exercitar cel-jogo-hoje cel-jogo-pronto')},
  'Dá pra inventar de tudo?':{1:perto('blocos')},
  'E depois, se eu gostar?':{1:ver('jogar blocos')},
  'E na hora de jogar?':{1:perto('jogar')},
@@ -261,7 +262,7 @@ IMAGENS={
  'Me mostra o que você fez?':{1:ver('planqui5'),2:perto('tablet'),3:perto('pistanoite'),4:perto('pistanoite'),5:perto('pistaescura'),6:ver('calendario fala')},
  'Três dias, um do lado do outro':{1:ver('plansabiguais planteriguais planquiiguais'),2:ver('plansabmuda plantermuda planquimuda'),3:ver('plansab planter planqui')},
  'A sua primeira semana':{1:ver('semanadois semanacorrida'),2:ver('semanaum'),3:ver('semanavazia')},
- 'O plano que já vem montado':{1:perto('planvoce'),2:ver('planvoce3 semana3'),3:ver('planvocepronto cincousos'),4:perto('frasecel')},
+ 'O plano que já vem montado':{1:ver('cel-liberou-plano cel-curso-plano'),2:ver('cel-plano-sabe cel-plano-dias'),3:ver('cel-plano-semana cel-plano-troca'),4:ver('cel-plano-hoje cel-plano-mudou cel-plano-foi')},
  'O que aconteceu de verdade?':{1:perto('perguntascel'),2:ver('aerocerta esconde perguntascel'),3:perto('mochila')},
  'O dia em que não dá pra parar, em poucas palavras':{1:perto('separada'),3:perto('tablet')},
  'A mesma cozinha':{1:perto('panela'),2:perto('telefone'),3:perto('panela'),4:perto('aviaoagua'),5:perto('aviaoagua')},

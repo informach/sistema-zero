@@ -3726,7 +3726,7 @@
           "ancora": "E você já pode começar a praticar.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da comemoração de fim de aula, com “Você liberou uma ferramenta”. Depois, a página do curso, com a ferramenta em cima da lista de aulas. Gravar com a ferramenta ligada no curso."
+          "detalhe": "No celular, uma tela por vez: a comemoração de fim de aula, com “Você liberou uma ferramenta”; a página do curso, com a ferramenta em cima da lista de aulas; o toque em “Travou na mesma parte”; e a frase pronta."
         },
         {
           "ancora": "Agora, faça a atividade Três jeitos de ajudar.",
@@ -7717,7 +7717,7 @@
           "ancora": "Então, pra você já começar, eu tenho um presente.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da comemoração de fim de aula, com “Você liberou uma ferramenta”. Depois, a página do curso, com a ferramenta em cima da lista de aulas. Gravar com a ferramenta ligada no curso."
+          "detalhe": "No celular, a comemoração de fim de aula, com “Você liberou uma ferramenta”. Depois, a página do curso, com a ferramenta em cima da lista de aulas."
         },
         {
           "ancora": "Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje.",
@@ -7729,7 +7729,7 @@
           "ancora": "Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da ferramenta. As três perguntas, uma por vez, e o jogo pronto no fim."
+          "detalhe": "No celular, as três perguntas, uma por vez, e o jogo pronto no fim."
         },
         {
           "ancora": "Se você gostar dessa ideia de criar jogo, aí sim.",
@@ -16555,7 +16555,7 @@
           "ancora": "E você não precisa montar isso tudo de cabeça.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da ferramenta, na página do curso. Gravar com a ferramenta ligada no curso."
+          "detalhe": "No celular, a comemoração de fim de aula com o plano liberado. Depois, o plano na página do curso."
         },
         {
           "ancora": "O um e o dois ele já sabe, porque usa o que você contou durante o curso, até a idade do seu filho.",
@@ -16567,7 +16567,7 @@
           "ancora": "O um e o dois ele já sabe, porque usa o que você contou durante o curso, até a idade do seu filho.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real. O que o filho gosta e o que vale a pena exercitar já vêm marcados. Depois, os dias são marcados, um por vez. Gravar com a ferramenta ligada no curso."
+          "detalhe": "No celular, o que o filho gosta e o que vale a pena exercitar já vêm marcados. Depois, os dias são marcados, um por vez."
         },
         {
           "ancora": "Aí o quatro e o cinco já vêm prontos, com uma ideia e uma frase pra cada dia.",
@@ -16579,7 +16579,7 @@
           "ancora": "Aí o quatro e o cinco já vêm prontos, com uma ideia e uma frase pra cada dia.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real. A semana pronta. Um toque troca o uso, e a frase muda. Gravar com a ferramenta ligada no curso."
+          "detalhe": "No celular, a semana pronta. Um toque em “Assistir” troca o uso, e a frase muda."
         },
         {
           "ancora": "E, na hora da correria, é só abrir e ler a frase de hoje.",
@@ -16591,7 +16591,7 @@
           "ancora": "E, na hora da correria, é só abrir e ler a frase de hoje.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real. A frase de hoje, grande, e os três botões de como foi. Gravar com a ferramenta ligada no curso."
+          "detalhe": "No celular, a frase do sábado com tempo. Um toque em “Corrido”, e a frase muda. Depois, os três botões de como foi."
         },
         {
           "ancora": "No domingo, para um minutinho e pensa em duas coisas.",
