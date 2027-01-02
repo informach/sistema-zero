@@ -41,6 +41,7 @@ export function transport(
   draw: (parte: number, local: number, posicao: number) => void,
   finish: () => void,
 ): () => void
+export function wavDaPrevia(p: Piano, track: number, volume: number): Promise<ArrayBuffer>
 export function renderWav(p: Piano, track?: number, paraJogo?: boolean): ArrayBuffer
 /** A galeria do Estúdio usa o arranjo completo ou o efeito indicado, sempre em WAV. */
 export function somDoPiano(p: Projeto, fx?: number): ArrayBuffer

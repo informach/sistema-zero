@@ -280,7 +280,7 @@ export function wav(p, solo = null, paraJogo = false, pista = -1) {
   const { mix, tracks } = renderizar(p, solo, pista)
   return codificarWav(tracks, mix, paraJogo)
 }
-export function codificarWav(tracks, mix = tracks, paraJogo = false) {
+export function codificarWav(tracks, mix = tracks, paraJogo = false, normalizar = true) {
   const // Reduzir a taxa apenas em músicas longas destinadas ao Estúdio.
     salto =
       paraJogo && tracks[0].length > 1250000
@@ -307,7 +307,7 @@ export function codificarWav(tracks, mix = tracks, paraJogo = false) {
   u32(40, n * 4)
   let peak = 0.001
   for (const ch of mix) for (let i = 0; i < ch.length; i++) peak = Math.max(peak, Math.abs(ch[i]))
-  const scale = Math.min(2, 0.86 / peak)
+  const scale = Math.min(normalizar ? 2 : 1, 0.86 / peak)
   for (let i = 0; i < n; i++)
     for (let c = 0; c < 2; c++)
       v.setInt16(
@@ -329,6 +329,15 @@ export function codificarWav(tracks, mix = tracks, paraJogo = false) {
   return v.buffer
 }
 
+export function conectarSaida(ctx, master) {
+  const lim = ctx.createDynamicsCompressor()
+  lim.threshold.value = -8
+  lim.ratio.value = 12
+  lim.attack.value = 0.003
+  lim.release.value = 0.12
+  master.connect(lim).connect(ctx.destination)
+}
+
 export class AudioSonora {
   volume = 0.54
   cache = new WeakMap()
@@ -337,12 +346,7 @@ export class AudioSonora {
       const ctx = new AudioContext()
       this.ctx = ctx
       this.master = ctx.createGain()
-      const lim = ctx.createDynamicsCompressor()
-      lim.threshold.value = -8
-      lim.ratio.value = 12
-      lim.attack.value = 0.003
-      lim.release.value = 0.12
-      this.master.connect(lim).connect(ctx.destination)
+      conectarSaida(ctx, this.master)
       this.master.gain.value = this.volume
       this.pistas = tipos.map(() => {
         const ganho = ctx.createGain(),

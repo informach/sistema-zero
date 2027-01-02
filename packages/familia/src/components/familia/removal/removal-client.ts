@@ -56,7 +56,11 @@ export function parentLearnerRemovalClient(profileId: string): LearnerRemovalCli
   }
 }
 
-export function removalFailure(cause: unknown): { message: string; reauthenticate: boolean } {
+export function removalFailure(cause: unknown): {
+  message: string
+  reauthenticate: boolean
+  disabled?: boolean
+} {
   const code = cause && typeof cause === 'object' && 'code' in cause ? cause.code : null
   const messages: Record<string, string> = {
     PARENT_REAUTH_REQUIRED: 'Confirme seu acesso antes de continuar.',
@@ -71,6 +75,7 @@ export function removalFailure(cause: unknown): { message: string; reauthenticat
     message:
       (typeof code === 'string' && Object.hasOwn(messages, code) ? messages[code] : undefined) ??
       'Não foi possível confirmar a operação. Confira o estado atual ou repita o mesmo pedido.',
+    ...(code === 'LEARNER_REMOVAL_DISABLED' ? { disabled: true } : {}),
     reauthenticate: code === 'PARENT_REAUTH_REQUIRED',
   }
 }

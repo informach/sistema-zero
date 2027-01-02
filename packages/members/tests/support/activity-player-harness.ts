@@ -140,7 +140,9 @@ export async function openActivityPlayerHarness(
         const allowed = state.guardians.get(body.actor.userId)?.has(body.profileId) ?? false
         return Response.json(
           GuardianAuthorizationDecisionSchema.parse({
-            ...body,
+            actor: body.actor,
+            profileId: body.profileId,
+            permission: body.permission,
             allowed,
             authorizationVersion: allowed ? 3 : null,
             validUntil: new Date(at + 1_000).toISOString(),

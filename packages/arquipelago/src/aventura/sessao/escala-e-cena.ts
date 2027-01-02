@@ -85,6 +85,8 @@ export function prepararCena({
       0,
     )
     visao.sky.castShadow = false
+    // O teste de profundidade descarta o céu coberto pelos opacos.
+    visao.sky.renderOrder = 2
     const clouds = new T.InstancedMesh(
       new T.SphereGeometry(1, 9, 7),
       new T.MeshBasicMaterial({ color: 0xfffcf4, fog: false }),

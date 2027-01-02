@@ -112,7 +112,17 @@ await runFamiliaComponentBrowser(
     cache: 'familia-mesa',
     artifacts: `plano-${browser}`,
     sessionId: '66666666-aaaa-4666-8666-666666666666',
+    // Servir na mesma origem da página. No WebKit, trocar de dia durante o
+    // page.route da parte da aula podia interromper a resposta interceptada.
+    apiPaths: ['/cursos/curso-teste/ferramentas/plano-telas-aliadas/parte'],
     async api(request, url, send) {
+      if (url.pathname.endsWith('/plano-telas-aliadas/parte')) {
+        const values = url.searchParams
+        assert.match(values.get('aula') ?? '', /^aula-[4-8]$/)
+        assert.ok(values.get('video'))
+        assert.ok(values.get('nome'))
+        return send('video-' + values.get('video'))
+      }
       if (url.pathname.endsWith('/tools')) {
         if (request.method === 'GET') return send(state)
         let raw = ''
@@ -196,12 +206,6 @@ await runFamiliaComponentBrowser(
         })
       if (!window.MediaRecorder) Object.defineProperty(window, 'MediaRecorder', { value: class {} })
     })
-    await page.route(/\/ferramentas\/plano-telas-aliadas\/parte\?/, (route) => {
-      const values = new URL(route.request().url()).searchParams
-      assert.match(values.get('aula') ?? '', /^aula-[4-8]$/)
-      assert.ok(values.get('nome'))
-      return route.fulfill({ json: 'video-' + values.get('video') })
-    })
     let pathUnderTest = 'abertura'
     page.on('pageerror', (error) => console.error(pathUnderTest, error.message, error.stack))
     const wide = [360, 768, 1440]
@@ -219,6 +223,12 @@ await runFamiliaComponentBrowser(
         .waitFor({ timeout: 12000 })
       await page.evaluate(() => document.fonts.ready)
       await paint()
+      // A foto e a próxima navegação esperam o link devolvido pelo servidor.
+      if (await page.locator('.pl-guide').count())
+        await page
+          .locator('.pl-guide a[href*="#section=video-"]')
+          .first()
+          .waitFor({ state: 'attached', timeout: 5000 })
     }
 
     // WebKit termina a entrega de mudanças da barra no quadro seguinte ao redimensionamento.

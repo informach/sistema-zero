@@ -102,3 +102,21 @@ test('Rejeita MIDI truncado, tamanho excessivo, comprimento inválido, tipo 2 e 
   ])
     expect(() => read(a, 'teste.mid')).toThrow()
 })
+
+test('LMMS com canal único e sem programas preserva as três pistas e o BPM do arquivo', () => {
+  const data = parseMidi(encode(convert(demo(), { ...options, dest: [0, 1, 3] }).p, [0, 1, 3]))
+  data.tracks = data.tracks.map((track) =>
+    track
+      .filter((e) => e.type !== 'programChange')
+      .map((e) => (e.channel == null ? e : { ...e, channel: 0 })),
+  )
+  const f = read(Uint8Array.from(writeMidi(data)), 'lmms.mid')
+  expect(f.rows.map((r) => r.dest)).toEqual([0, 1, 3])
+  expect(f.bpm).toBe(120)
+  expect(convert(f, { ...options, dest: f.rows.map((r) => r.dest) }).count).toBe(31)
+  for (const t of data.tracks)
+    for (const e of t) if (e.type === 'trackName' && e.text === 'Ritmo') e.text = 'Track 2'
+  expect(read(Uint8Array.from(writeMidi(data)), 'sem-nome.mid').rows.map((r) => r.dest)).toEqual([
+    0, 1, 3,
+  ])
+})

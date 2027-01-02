@@ -1,5 +1,5 @@
 import { Button } from '@sistemazero/molda/ui'
-import { montarVista } from '@sistemazero/molda-cenarios-motor/prancha'
+import { montarVista, RecursosDaPrancha } from '@sistemazero/molda-cenarios-motor/prancha'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { abrirBase, livre, type Mudancas } from '../ilhas'
 import { Dialogo } from '../pecas'
@@ -64,6 +64,8 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
   const [texto, dizer] = useState('')
   const [ocupado, aguardar] = useState(false)
   const [erro, avisar] = useState('')
+  const recursos = useMemo(() => new RecursosDaPrancha(), [])
+  useEffect(() => () => recursos.liberar(), [recursos])
   const canvas = useRef<HTMLCanvasElement>(null)
   const atualizarVista = useRef<Awaited<ReturnType<typeof montarVista>> | null>(null)
   const a = d.areas[indice]!,
@@ -82,7 +84,7 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
     [a, perfil, fase],
   )
   const recanto = a.id === 'f17'
-  const opcoes = d.pecas.filter((p) => p.area === a.id && livre(p))
+  const opcoes = useMemo(() => d.pecas.filter((p) => p.area === a.id && livre(p)), [a, d])
   const atual = opcoes.find((p) => p.id === id) ?? opcoes[0]
   const delta = (atual && mudancas[atual.id]) || { x: 0, z: 0 }
   const selecao = atual?.id
@@ -122,6 +124,8 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
         pontos: [],
       },
       ctrl.signal,
+      recursos,
+      indice + '-' + fase,
     ).then(
       (fn) => {
         if (!ctrl.signal.aborted) {
@@ -137,7 +141,7 @@ function Editor({ base, atualizar }: { base: Base; atualizar: () => void }) {
       atualizarVista.current = null
       ctrl.abort()
     }
-  }, [a, d, indice, fase, verVolumes, passear])
+  }, [a, d, indice, fase, verVolumes, passear, recursos])
   useEffect(() => {
     if (pronto) atualizarVista.current?.(antes ? {} : mudancas, selecao, alvos)
   }, [pronto, antes, mudancas, selecao, alvos])

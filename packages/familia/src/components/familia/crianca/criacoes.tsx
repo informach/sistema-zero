@@ -40,6 +40,7 @@ import type { CriacoesDaCrianca, CriancaPagina } from '@/lib/crianca-data'
 import type { Read } from '@/lib/home-data'
 import { useInterativo } from '@/lib/use-interativo'
 import { JogosDoEstudio } from './jogos-do-estudio'
+import { ListaCriacoes } from './lista-criacoes'
 import { NaoDeuParaLer, Secao } from './partes'
 
 const FERRAMENTAS: readonly GuardianCreationTool[] = ['pinta', 'molda']
@@ -201,11 +202,11 @@ function ListaDaFerramenta({
       ) : leitura.value.items.length === 0 ? (
         <p className="text-[0.9rem] text-muted-foreground">{textos.vazio}</p>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2" aria-label={textos.titulo}>
+        <ListaCriacoes key={profileId} className="grid gap-3 sm:grid-cols-2" titulo={textos.titulo}>
           {leitura.value.items.map((item) => (
             <CartaoDaCriacao key={item.id} profileId={profileId} tool={tool} item={item} />
           ))}
-        </ul>
+        </ListaCriacoes>
       )}
     </Secao>
   )

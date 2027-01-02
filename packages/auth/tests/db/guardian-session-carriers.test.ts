@@ -386,6 +386,31 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
     const home = await household(parent.id)
     const regular = await regularSession(parent)
 
+    const request = {
+      actor: { userId: parent.id, sessionId: regular.sid },
+      profileId: home.profileId,
+      permission: 'read_progress' as const,
+    }
+    const authorityReader = new DrizzleGuardianAuthorizationRepository(current().db)
+    expect(
+      (await authorityReader.authorize(request, new Date())).activityFamilyAccountId,
+    ).toBeUndefined()
+    expect(
+      (await authorityReader.authorize({ ...request, activityFamily: true }, new Date()))
+        .activityFamilyAccountId,
+    ).toBe(parent.id)
+    expect(
+      (
+        await authorityReader.authorize(
+          {
+            ...request,
+            activityFamily: true,
+            actor: { ...request.actor, sessionId: randomUUID() },
+          },
+          new Date(),
+        )
+      ).activityFamilyAccountId,
+    ).toBeUndefined()
     const viaRegular = await authority(parent.id, regular.sid, home)
     expect(viaRegular).toMatchObject({
       session: true,

@@ -5,15 +5,15 @@ import {
   CertificateDownloadError,
   downloadCertificateFile,
 } from '@sistemazero/member-shell/lib/certificate-download'
+import { renderCertificatePreview } from '@sistemazero/member-shell/lib/certificate-preview'
 import {
   type PublicOwnCertificateList,
   PublicOwnCertificateListSchema,
 } from '@sistemazero/member-shell/lib/certificate-state'
 import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
-import { SystemLogo } from '@sistemazero/ui/system-logo'
 import { Download, Link2, Star } from 'lucide-react'
 import Link from 'next/link'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { Vazio } from '@/components/familia/estados'
 import {
@@ -146,7 +146,10 @@ export function Certificados({ dados }: { dados: CertificadosDados }) {
   }
 
   const certificados = lista.state === 'ok' ? lista.value.certificates : []
-  const previa = certificadoDaPrevia(certificados, escolhido)
+  const previa = certificadoDaPrevia(
+    certificados.filter((item) => !indisponiveis.has(item.id)),
+    escolhido,
+  )
   return (
     <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,31rem)]">
       <section
@@ -224,7 +227,7 @@ export function Certificados({ dados }: { dados: CertificadosDados }) {
           formação profissional.
         </p>
       </section>
-      {previa ? <Previa certificado={previa} /> : null}
+      {previa ? <Previa key={previa.id} certificado={previa} capture={capture} /> : null}
     </div>
   )
 }
@@ -354,31 +357,71 @@ function EmAndamento({ cursos }: { cursos: Read<readonly CursoEmAndamento[]> }) 
   )
 }
 
-/** A prévia do PDF, com os dados reais do certificado (o nome completo vai no certificado). */
-function Previa({ certificado }: { certificado: CertificadoDaLista }) {
+function Previa({
+  certificado,
+  capture,
+}: {
+  certificado: CertificadoDaLista
+  capture: () => () => boolean
+}) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const [estado, setEstado] = useState<'carregando' | 'pronto' | 'erro'>('carregando')
+  const [tentativa, setTentativa] = useState(0)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: cada tentativa inicia uma nova leitura do mesmo PDF.
+  useEffect(() => {
+    const alvo = canvas.current
+    if (!alvo) return
+    const controller = new AbortController()
+    const isCurrent = capture()
+    const atual = () => !controller.signal.aborted && isCurrent()
+    void renderCertificatePreview(certificado.id, alvo, controller.signal, atual).then(
+      () => {
+        if (atual()) setEstado('pronto')
+      },
+      () => {
+        if (atual()) setEstado('erro')
+      },
+    )
+    return () => controller.abort()
+  }, [certificado.id, capture, tentativa])
   return (
     <figure className="m-0 flex min-w-0 flex-col">
-      <div className="relative flex aspect-[1.414/1] flex-col justify-between overflow-hidden rounded-[18px] border border-border bg-(--card) py-6 pr-6 pl-10 shadow-(--sombra-cartao) max-sm:aspect-auto max-sm:gap-5 max-sm:pl-8">
-        <span aria-hidden className="absolute inset-y-0 left-0 w-3.5 bg-(--parte-conta)" />
-        <div className="flex items-center justify-between gap-3">
-          <SystemLogo system="familia" surface="claro" label="" className="h-[18px] w-auto" />
-          <Star aria-hidden className="size-7 fill-(--estrela) text-(--estrela)" />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <span className="sz-kicker">Certificado de conclusão</span>
-          <span className="font-black text-[1.45rem] leading-tight [overflow-wrap:anywhere]">
-            {certificado.studentName}
-          </span>
-          <span className="text-[0.85rem]">concluiu o curso</span>
-          <b className="[overflow-wrap:anywhere]">{certificado.courseTitle}</b>
-          <span className="text-[0.85rem] text-muted-foreground">{linhaDaPrevia(certificado)}</span>
-        </div>
-        <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-[0.85rem] text-muted-foreground">
-          <span>Série {certificado.serial}</span>
-          <span className="[overflow-wrap:anywhere]">Confira em {validarHref(certificado.id)}</span>
-        </div>
+      <div className="overflow-hidden rounded-lg border border-border bg-(--card) shadow-(--sombra-cartao)">
+        <canvas
+          ref={canvas}
+          aria-hidden
+          className={estado === 'pronto' ? 'block h-auto w-full' : 'hidden'}
+        />
+        {estado !== 'pronto' && (
+          <div
+            role="status"
+            className="flex aspect-[1.414/1] flex-col items-center justify-center gap-2 p-4 text-center"
+          >
+            {estado === 'carregando' ? (
+              'Carregando certificado…'
+            ) : (
+              <>
+                Não deu para mostrar a prévia.
+                <button
+                  type="button"
+                  className="sz-btn-quiet min-h-11"
+                  onClick={() => {
+                    setEstado('carregando')
+                    setTentativa((n) => n + 1)
+                  }}
+                >
+                  Tentar novamente
+                </button>
+              </>
+            )}
+          </div>
+        )}
       </div>
       <figcaption className="px-1 pt-2 text-[0.85rem] text-muted-foreground">
+        <span className="sr-only">
+          Certificado de conclusão de {certificado.studentName} no curso {certificado.courseTitle}.{' '}
+          {linhaDaPrevia(certificado)}. Série {certificado.serial}.{' '}
+        </span>
         O certificado usa seu nome completo. Na Comunidade, você usa seu apelido.{' '}
         <Link
           href="/conta#dados"

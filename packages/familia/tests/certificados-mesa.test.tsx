@@ -1,6 +1,6 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, spyOn, test } from 'bun:test'
 import type { PublicOwnCertificateList } from '@sistemazero/member-shell/lib/certificate-state'
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import type { ReactNode } from 'react'
 import { Certificados } from '../src/components/familia/aprender/certificados'
@@ -76,35 +76,49 @@ describe('as frases dos certificados', () => {
 })
 
 describe('a tela dos certificados', () => {
-  test('lista, prévia com o nome completo e os cursos em andamento', () => {
-    render(
-      comRoteador(
-        <Certificados
-          dados={{
-            lista: lista([
-              certificado({}),
-              certificado({ id: ID_B, courseTitle: 'Jogos em família', presenterName: null }),
-            ]),
-            emAndamento: {
-              state: 'ok',
-              value: [
-                { slug: 'ritmo', titulo: 'Ritmo da casa', feitas: 2, total: 6, continuar: null },
-              ],
-            },
-          }}
-        />,
-      ),
+  test('lista, prévia com o nome completo e os cursos em andamento', async () => {
+    const fetchPdf = spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(null, { status: 503 }),
     )
-    expect(screen.getByRole('button', { name: 'Baixar PDF: Telas em casa' })).toBeTruthy()
-    expect(
-      screen.getByRole('button', { name: 'Copiar link de validação: Jogos em família' }),
-    ).toBeTruthy()
-    const previa = screen.getByText('Certificado de conclusão').closest('figure') as HTMLElement
-    expect(within(previa).getByText('Mariana Souza Lima')).toBeTruthy()
-    expect(within(previa).getByText(`Confira em /validar/${ID_A}`)).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Ver a prévia: Jogos em família' }))
-    expect(within(previa).getByText(`Confira em /validar/${ID_B}`)).toBeTruthy()
-    expect(screen.getByText('Ritmo da casa')).toBeTruthy()
+    try {
+      render(
+        comRoteador(
+          <Certificados
+            dados={{
+              lista: lista([
+                certificado({}),
+                certificado({ id: ID_B, courseTitle: 'Jogos em família', presenterName: null }),
+              ]),
+              emAndamento: {
+                state: 'ok',
+                value: [
+                  { slug: 'ritmo', titulo: 'Ritmo da casa', feitas: 2, total: 6, continuar: null },
+                ],
+              },
+            }}
+          />,
+        ),
+      )
+      expect(screen.getByRole('button', { name: 'Baixar PDF: Telas em casa' })).toBeTruthy()
+      expect(
+        screen.getByRole('button', { name: 'Copiar link de validação: Jogos em família' }),
+      ).toBeTruthy()
+      const previa = screen.getByRole('figure')
+      expect(previa.textContent).toContain('Mariana Souza Lima no curso Telas em casa')
+      expect(previa.querySelector('canvas')).toBeTruthy()
+      fireEvent.click(screen.getByRole('button', { name: 'Ver a prévia: Jogos em família' }))
+      const outra = screen.getByRole('figure')
+      expect(outra.textContent).toContain('Mariana Souza Lima no curso Jogos em família')
+      expect(outra.querySelector('canvas')).not.toBe(previa.querySelector('canvas'))
+      expect(screen.getByText('Ritmo da casa')).toBeTruthy()
+      await screen.findByRole('button', { name: 'Tentar novamente' })
+      expect(fetchPdf.mock.calls.map(([url]) => url)).toEqual([
+        `/api/certificates/${ID_A}/download`,
+        `/api/certificates/${ID_B}/download`,
+      ])
+    } finally {
+      fetchPdf.mockRestore()
+    }
   })
 
   test('a lista que não pôde ser lida diz que falhou, nunca "nenhum certificado"', () => {
