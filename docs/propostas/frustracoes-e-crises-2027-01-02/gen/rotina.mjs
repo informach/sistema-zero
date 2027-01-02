@@ -1,6 +1,7 @@
 /** As ilustrações da rotina (560 × 448): sempre uma criança fazendo a ação, uma ideia por desenho, fundo liso.
     A mesma cena serve para qualquer criança: ROT[cena](quem). Quem olha é a criança; por isso nada aqui pode dar dúvida sem o nome embaixo. */
 import { C, E, P, R, tenis, traco } from '../../vilao-em-aliado-2026-12-30/gen/arte-treino.mjs'
+import { feicao } from '../../vilao-em-aliado-2026-12-30/gen/feicao.mjs'
 
 const T = '#142d53',
   SEM = 'stroke="none"',
@@ -33,7 +34,50 @@ const PUFE = P(
   PT,
 )
 const TOUCA = P('M61 124q-6-88 89-88t89 88q-8-34-36-48-28 10-53-8-25 18-53 8-28 14-36 48z', PT)
-/** Quem pode aparecer. A família escolhe uma vez, e todas as figuras mudam juntas. */
+const FRENTE_T = (c, b) =>
+    P(
+      'M58 138q-16-108 84-110 32-12 56 8 54 14 44 102-8-8-13-30-20 4-30-18-40 26-86 14-24 2-32 10-12 8-23 24z',
+      c,
+    ) + L('M92 62q20-18 50-20', 6, b),
+  FRENTE_M = (c, b) =>
+    P('M58 142q-12-110 92-110t92 110q-4-44-58-76-20 40-104 44-18 8-22 32z', c) +
+    L('M102 52q18-10 40-10', 6, b),
+  TRAS_M = (c) => P('M50 116q-10-92 100-92t100 92l14 116q-10 22-40 12H76q-30 10-40-12z', c)
+/** Adolescentes, nos mesmos três tons: t1 a t3, rapaz; u1 a u3, moça. */
+function teens() {
+  const r = { teen: 1, roupa: '#4C5F8A', calca: '#2F3A57', tenis: '#E9EEF9' },
+    m = { ...r, roupa: '#7A6A9E' }
+  return {
+    t1: { ...r, pele: '#FFD3AC', cab: CA, sob: CA, frente: FRENTE_T(CA, '#A66E54') },
+    t2: { ...r, pele: '#DDA274', cab: PT, sob: PT, frente: FRENTE_T(PT, '#5C4B6B') },
+    t3: { ...r, pele: '#9C5F42', cab: PT, sob: PT, frente: CRESPO + CACHOS },
+    u1: {
+      ...m,
+      pele: '#FFD3AC',
+      cab: '#B5652F',
+      sob: '#8A4B2C',
+      tras: TRAS_M('#B5652F'),
+      frente: FRENTE_M('#B5652F', '#E09A5E'),
+    },
+    u2: {
+      ...m,
+      pele: '#DDA274',
+      cab: PT,
+      sob: PT,
+      tras: TRAS_M(PT),
+      frente: FRENTE_M(PT, '#5C4B6B'),
+    },
+    u3: {
+      ...m,
+      pele: '#9C5F42',
+      cab: PT,
+      sob: PT,
+      tras: TRAS_M(PT),
+      frente: FRENTE_M(PT, '#5C4B6B'),
+    },
+  }
+}
+/** Quem pode aparecer. Vem da idade e de menino ou menina; a família só acerta o tom. */
 export const QUEM = {
   m1: {
     pele: '#FFD3AC',
@@ -94,33 +138,7 @@ export const QUEM = {
     tenis: '#35B99A',
     bochecha: '#E8705F',
   },
-  t1: {
-    teen: 1,
-    pele: '#DDA274',
-    cab: PT,
-    sob: PT,
-    roupa: '#4C5F8A',
-    calca: '#2F3A57',
-    tenis: '#E9EEF9',
-    frente:
-      P(
-        'M58 138q-16-108 84-110 32-12 56 8 54 14 44 102-8-8-13-30-20 4-30-18-40 26-86 14-24 2-32 10-12 8-23 24z',
-        PT,
-      ) + L('M92 62q20-18 50-20', 6, '#5C4B6B'),
-  },
-  t2: {
-    teen: 1,
-    pele: '#9C5F42',
-    cab: PT,
-    sob: PT,
-    roupa: '#7A6A9E',
-    calca: '#2F3A57',
-    tenis: '#E9EEF9',
-    tras: P('M50 116q-10-92 100-92t100 92l14 116q-10 22-40 12H76q-30 10-40-12z', PT),
-    frente:
-      P('M58 142q-12-110 92-110t92 110q-4-44-58-76-20 40-104 44-18 8-22 32z', PT) +
-      L('M102 52q18-10 40-10', 6, '#5C4B6B'),
-  },
+  ...teens(),
 }
 /* ── o rosto: o que ele tá fazendo aparece no olhar e na boca ── */
 const rosto = (t, q, dx = 0, dy = 0) => {
@@ -155,6 +173,36 @@ const rosto = (t, q, dx = 0, dy = 0) => {
       P('M112 162q38 12 76 0-2 34-38 34t-38-34z', '#fff') +
       L('M116 177q34 9 68 0M137 167v26M163 167v26', 4, '#9FB4DE'),
   }
+  F.grito =
+    dois((x) => L(x < 150 ? `M${x - 16} 122l30 12-30 12` : `M${x + 16} 122l-30 12 30 12`, 7)) +
+    L('M88 104l34 10M212 104l-34 10', 8, q.sob) +
+    P('M118 162q32-10 64 0 8 42-32 42t-32-42z', '#8E2F3E') +
+    P('M134 192q16-12 32 0-8 9-16 9t-16-9z', '#FF8F9C', SEM) +
+    P(
+      'M76 146q11 16 11 25a11 11 0 0 1-22 0q0-9 11-25zM226 146q11 16 11 25a11 11 0 0 1-22 0q0-9 11-25z',
+      '#8FD6FF',
+      'stroke-width="4"',
+    )
+  F.dor =
+    dois((x) => L(x < 150 ? `M${x - 16} 124l28 10-28 10` : `M${x + 16} 124l-28 10 28 10`, 7)) +
+    L('M90 112l32-10M210 112l-32-10', 7, q.sob) +
+    L('M126 180q8-10 16 0t16 0 16 0', 6)
+  F.cansado =
+    dois(
+      (x) =>
+        E(x, 136, 12, 11, T, SEM) +
+        C(x + 4, 139, 3.5, '#fff', SEM) +
+        L(`M${x - 17} 127h34`, 7) +
+        L(`M${x - 12} 156q12 7 24 0`, 4.5),
+    ) +
+    sobr(108) +
+    L('M134 180q16-10 32 0', 6)
+  F.vazio =
+    dois((x) => E(x, 140, 12, 13, T, SEM) + C(x + 3, 146, 4, '#fff', SEM)) +
+    sobr(108) +
+    L('M138 178h24', 6)
+  if (['triste', 'brava', 'medo', 'duvida'].includes(t))
+    return `<g transform="translate(${dx} ${dy})">${feicao(t, { sob: q.sob, bochecha: q.bochecha ?? '#FF8F86' })}</g>`
   return `<g transform="translate(${dx} ${dy})">${q.teen ? '' : E(86 - Math.min(0, dx), 166, 14, 10, q.bochecha ?? '#FF8F86', SEM + ' opacity=".55"') + E(214 - Math.max(0, dx) * 1.5, 166, 14, 10, q.bochecha ?? '#FF8F86', SEM + ' opacity=".55"')}${L('M144 151q6 6 12 0', 5)}${F[t]}</g>`
 }
 /** A cabeça em x,y. a: o que fica atrás do corpo. f: o resto. */
@@ -205,7 +253,7 @@ const cena =
   (o = {}) =>
     `<svg viewBox="0 0 560 448" role="img" aria-label="${nome}" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%;${o.st ?? ''}">${R(0, 0, 560, 448, 0, o.sobrio ? '#E6EBF4' : fundo, SEM)}${chao ? R(0, 372, 560, 76, 0, o.sobrio ? '#CDD6E6' : chao, SEM) : ''}${traco(x(o.q), 6)}</svg>`
 const mesa = (y = 330, c = '#E8B36A') =>
-  R(-20, y, 600, 130, 0, c) + R(-20, y, 600, 20, 0, '#F4CF9C')
+  R(-20, y, 600, 220, 0, c) + R(-20, y, 600, 20, 0, '#F4CF9C')
 const bloco = (x, y, s, f) =>
   R(x, y, s, s, 9, f) +
   R(x + s * 0.24, y + s * 0.24, s * 0.52, s * 0.52, 6, '#fff', SEM + ' opacity=".45"')
@@ -216,6 +264,187 @@ const gota = (x, y, s = 1) =>
     'stroke-width="4"',
   )
 const espuma = (l) => l.map(([x, y, r]) => C(x, y, r, '#fff', 'stroke-width="5"')).join('')
+/* ── a criança inteira, a partir da cabeça em 0,0: ombros em 80, quadril em 190, pés em 310 ── */
+const PERNAS = {
+  0: () => '',
+  pe: (q) =>
+    perna(q, [-22, 186], [-25, 236], [-24, 288]) +
+    perna(q, [22, 186], [25, 236], [24, 288]) +
+    sapato(-9, 282, 0.64, q.tenis, 1) +
+    sapato(9, 282, 0.64, q.tenis),
+  anda: (q) =>
+    perna(q, [-16, 186], [-34, 240], [-72, 276]) +
+    `<g transform="rotate(24 -72 284)">${sapato(-92, 274, 0.64, q.tenis)}</g>` +
+    perna(q, [16, 186], [52, 228], [48, 288]) +
+    sapato(33, 282, 0.64, q.tenis),
+  corre: (q) =>
+    perna(q, [-16, 186], [-50, 232], [-106, 222]) +
+    `<g transform="rotate(70 -110 222)">${sapato(-132, 212, 0.64, q.tenis)}</g>` +
+    perna(q, [16, 186], [84, 200], [74, 268]) +
+    sapato(60, 262, 0.64, q.tenis),
+  chuta: (q) =>
+    perna(q, [-16, 186], [-26, 240], [-24, 288]) +
+    sapato(-9, 282, 0.64, q.tenis, 1) +
+    perna(q, [18, 186], [70, 206], [112, 250]) +
+    `<g transform="rotate(-24 112 256)">${sapato(98, 244, 0.64, q.tenis)}</g>`,
+  pula: (q) =>
+    perna(q, [-20, 186], [-70, 214], [-46, 258]) +
+    perna(q, [20, 186], [70, 214], [46, 258]) +
+    sapato(-30, 252, 0.64, q.tenis, 1) +
+    sapato(30, 252, 0.64, q.tenis),
+  senta: (q) =>
+    perna(q, [-24, 190], [-36, 206], [-32, 262], 0.9, 36) +
+    perna(q, [24, 190], [36, 206], [32, 262], 0.9, 36) +
+    sapato(-17, 254, 0.64, q.tenis, 1) +
+    sapato(17, 254, 0.64, q.tenis),
+  x: (q) =>
+    P('M-50 184q-56 6-60 42 0 34 46 30l64-20 64 20q46 4 46-30-4-36-60-42z', q.calca) +
+    L('M0 236l-38-16M0 236l38-16', 5) +
+    sapato(-64, 236, 0.74, q.tenis, 1) +
+    sapato(64, 236, 0.74, q.tenis),
+}
+/** e e d: [curva x, curva y, mão x, mão y]. bf: os braços passam na frente da cabeça. meio: o que fica entre o corpo e os braços. */
+const fig = (q, x, y, s, cara, o = {}) => {
+  const h = cabeca(q, 0, 0, 1, cara, o),
+    e = o.e ?? [-76, 140, -62, 186],
+    d = o.d ?? [76, 140, 62, 186],
+    bo = { manga: o.manga, nu: o.nu, w: o.w, mao: o.mao },
+    be = o.semE
+      ? ''
+      : braco(o.longa ? { ...q, teen: 1 } : q, [-36, 97], [e[0], e[1]], [e[2], e[3]], bo),
+    bd = o.semD
+      ? ''
+      : braco(o.longa ? { ...q, teen: 1 } : q, [36, 97], [d[0], d[1]], [d[2], d[3]], bo),
+    b = (o.meio ?? '') + be + bd + (o.cimaMao ?? '')
+  if (o.soBracos) return `<g transform="translate(${x} ${y}) scale(${s})">${b}</g>`
+  return `<g transform="translate(${x} ${y}) ${o.gira ? `rotate(${o.gira})` : ''} scale(${o.vira ? -s : s} ${s})">${o.tras ?? ''}${h.a}${PERNAS[o.p ?? 'pe'](q)}${tronco(q, 0, 78, o.h ?? 112, { liso: o.liso, f: o.f })}${o.sobre ?? ''}${o.bf ? '' : b}${h.f}${o.bf ? b : ''}</g>`
+}
+/* ── os adultos têm a pele da criança quando são da família ── */
+const LONGO = (c) => P('M52 120q-8-90 98-90t98 90l10 92q-14 20-42 10H84q-30 10-42-10z', c)
+const adultoQ = (pele, o) => ({ teen: 1, pele, sob: PT, calca: '#33405F', tenis: '#33405F', ...o })
+const GENTE = {
+  mae: (q) =>
+    adultoQ(q.pele, {
+      tras: LONGO(q.cab),
+      frente: FRANJA(q.cab, '#ffffff33'),
+      sob: q.sob,
+      roupa: '#F2B632',
+    }),
+  pai: (q) => adultoQ(q.pele, { frente: LISO(q.cab, '#ffffff33'), sob: q.sob, roupa: '#5B7FD6' }),
+  vo: (q) =>
+    adultoQ(q.pele, {
+      sob: '#9AA3B8',
+      roupa: '#B784D8',
+      calca: '#6B5A94',
+      tras: C(150, 28, 36, '#DCE2EE'),
+      frente:
+        FRANJA('#DCE2EE', '#fff') +
+        `<g stroke="#4F46E5" stroke-width="7">${C(108, 132, 27)}${C(192, 132, 27)}</g>` +
+        L('M135 130q15-8 30 0', 6, '#4F46E5'),
+    }),
+  enf: () =>
+    adultoQ('#C58760', {
+      tras: C(150, 26, 34, PT),
+      frente: FRANJA(PT, '#5C4B6B'),
+      roupa: '#35B99A',
+      calca: '#35B99A',
+    }),
+  ter: () =>
+    adultoQ('#E8B48A', {
+      tras: LONGO('#8A4B2C'),
+      frente: FRANJA('#8A4B2C', '#C27C50'),
+      sob: '#8A4B2C',
+      roupa: '#4FA3D9',
+    }),
+  moco: () => adultoQ('#9C5F42', { frente: LISO(PT, '#5C4B6B'), roupa: '#fff' }),
+}
+/* ── coisas que se repetem ── */
+const janela = (x, y, noite, w = 124, h = 112) =>
+  R(x, y, w, h, 12, noite ? '#22306B' : '#BFE7FF') +
+  (noite
+    ? P(
+        `M${x + w * 0.66} ${y + 24}q-30 2-32 30t30 36q-46 5-51-32t53-34z`,
+        '#FFE28A',
+        'stroke-width="4"',
+      ) +
+      C(x + w - 22, y + 26, 4, '#fff', SEM) +
+      C(x + w - 28, y + h - 24, 4, '#fff', SEM)
+    : C(x + w / 2, y + h / 2, 25, '#FFD25A', 'stroke-width="4"') +
+      L(
+        [0, 45, 90, 135, 180, 225, 270, 315]
+          .map((a) => {
+            const r = (a * Math.PI) / 180
+            return `M${(x + w / 2 + Math.cos(r) * 35).toFixed(1)} ${(y + h / 2 + Math.sin(r) * 35).toFixed(1)}L${(x + w / 2 + Math.cos(r) * 43).toFixed(1)} ${(y + h / 2 + Math.sin(r) * 43).toFixed(1)}`
+          })
+          .join(''),
+        6,
+        '#F2A516',
+      ))
+const relogio = (x, y, s = 44) =>
+  C(x, y, s, '#fff') +
+  L(`M${x} ${y}V${y - s * 0.58}M${x} ${y}l${s * 0.42} ${s * 0.22}`, 7) +
+  [0, 90, 180, 270]
+    .map((a) =>
+      C(
+        x + Math.cos((a * Math.PI) / 180) * s * 0.78,
+        y + Math.sin((a * Math.PI) / 180) * s * 0.78,
+        3,
+        T,
+        SEM,
+      ),
+    )
+    .join('')
+const vapor = (x, y) => L(`M${x} ${y}q-9-12 0-22t0-22M${x + 24} ${y}q-9-12 0-22t0-22`, 6, '#fff')
+const maoG = (x0, y0, xc, yc, x, y, f, manga, w = 40) =>
+  L(`M${x0} ${y0}Q${xc} ${yc} ${x} ${y}`, w + 12) +
+  L(`M${x0} ${y0}Q${xc} ${yc} ${x} ${y}`, w, manga) +
+  C(x, y, w * 0.62, f)
+const capacete = (f) =>
+  P('M54 112q-4-96 96-96t96 96q-96-30-192 0z', f) +
+  L('M112 84q4-30 14-52M188 84q-4-30-14-52', 6, '#fff')
+const fone = (f = '#8A7BEF') =>
+  L('M54 128Q46 14 150 14t96 114', 24) +
+  L('M54 128Q46 14 150 14t96 114', 12, f) +
+  R(32, 110, 40, 66, 18, f) +
+  R(228, 110, 40, 66, 18, f)
+const clipe = (n, forma, x) =>
+  `<clipPath id="ROTj${n}">${forma}</clipPath><g clip-path="url(#ROTj${n})">${x}</g>`
+
+export {
+  bloco,
+  braco,
+  C,
+  CA,
+  cabeca,
+  capacete,
+  clipe,
+  E,
+  espuma,
+  FRANJA,
+  fig,
+  fone,
+  GENTE,
+  gota,
+  janela,
+  L,
+  LISO,
+  LONGO,
+  maoG,
+  membro,
+  mesa,
+  P,
+  PT,
+  perna,
+  R,
+  relogio,
+  SEM,
+  sapato,
+  sombra,
+  T,
+  tronco,
+  vapor,
+}
+
 const A = {}
 A.blocos = [
   'Brincar de blocos',
@@ -434,24 +663,28 @@ ${k.f}${a.f}${braco(pa, [350, 222], [292, 318], [204, 272], { w: 26, manga: '#ff
   },
 ]
 let K = 0
-/** ROT.banho('m2') → o desenho. o.sobrio: fundo neutro, para adolescente. */
-export const ROT = Object.fromEntries(
-  Object.entries(A).map(([id, [nome, f, c, x]]) => [
-    id,
-    (quem = 'm2', o = {}) =>
+/** ROT.banho('m2') → o desenho. Adolescente: fundo neutro. */
+export const ROT = {},
+  NOME_ROT = {},
+  COR_ROT = {}
+export const registra = (lista) => {
+  for (const [id, [nome, f, c, x]] of Object.entries(lista)) {
+    if (ROT[id]) throw Error('desenho repetido: ' + id)
+    NOME_ROT[id] = nome
+    COR_ROT[id] = f
+    ROT[id] = (quem = 'm2', o = {}) =>
       cena(
         f,
         c,
         x,
         nome,
-      )({ ...o, q: QUEM[quem], sobrio: id !== 'dormir' && QUEM[quem].teen }).replaceAll(
+      )({ ...o, q: QUEM[quem], sobrio: f !== '#3D4F8C' && QUEM[quem].teen }).replaceAll(
         'ROTj',
         'rj' + K++,
-      ),
-  ]),
-)
-export const NOME_ROT = Object.fromEntries(Object.entries(A).map(([id, [n]]) => [id, n]))
-export const COR_ROT = Object.fromEntries(Object.entries(A).map(([id, [, f]]) => [id, f]))
+      )
+  }
+}
+registra(A)
 /** O rosto de quem aparece, para a escolha. */
 export const caraRot = (quem, s = 72) => {
   const q = QUEM[quem],

@@ -79,7 +79,7 @@ tela(
   'RotTeen',
   'Os mesmos desenhos, com adolescente',
   1440,
-  prancha('t2', ['video', 'licao', 'banho', 'comer', 'dentes', 'dormir', 'tenis', 'jogar']),
+  prancha('u3', ['video', 'licao', 'banho', 'comer', 'dentes', 'dormir', 'tenis', 'jogar']),
   'Pra adolescente, as cores são mais calmas, a roupa muda e o ursinho sai da cama. A cena continua a mesma.',
 )
 tela(
