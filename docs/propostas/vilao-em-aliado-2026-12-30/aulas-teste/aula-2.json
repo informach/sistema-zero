@@ -1,0 +1,76 @@
+{
+  "version": 5,
+  "courseSlug": "teste-atividades-familia",
+  "lessonSlug": "aula-2",
+  "title": "O que entrou em ação?",
+  "blocks": [
+    {
+      "key": "o-que-entrou-em-acao",
+      "content": {
+        "kind": "interactive",
+        "title": "O que entrou em ação?",
+        "instructions": "Seis cenas de crianças usando a tela. O que cada uma tá exercitando?",
+        "required": false,
+        "collects": [],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "o-que-entrou-em-acao"
+        }
+      }
+    },
+    {
+      "key": "o-que-treinar",
+      "content": {
+        "kind": "interactive",
+        "title": "O que a tela pode ajudar seu filho a treinar",
+        "instructions": "Marque uma ou duas coisas que ele ainda acha difíceis.",
+        "required": true,
+        "collects": [
+          "exercitar"
+        ],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "o-que-treinar"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "o-que-entrou-em-acao",
+      "title": "O que entrou em ação?",
+      "objective": "Reconhecer, no que seu filho faz na tela, as habilidades que ele precisa desenvolver.",
+      "intent": "application",
+      "blockKeys": [
+        "o-que-entrou-em-acao"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    },
+    {
+      "key": "o-que-treinar",
+      "title": "O que a tela pode ajudar seu filho a treinar",
+      "objective": "Escolher a habilidade que a tela vai ajudar seu filho a treinar.",
+      "intent": "application",
+      "blockKeys": [
+        "o-que-treinar"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "o-que-treinar"
+        ]
+      }
+    }
+  ]
+}

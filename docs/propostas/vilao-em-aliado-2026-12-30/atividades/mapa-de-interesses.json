@@ -1,0 +1,47 @@
+{
+  "version": 5,
+  "courseSlug": "teste-atividades-familia",
+  "lessonSlug": "aula-1",
+  "title": "Mapa de interesses do meu filho",
+  "blocks": [
+    {
+      "key": "mapa-de-interesses",
+      "content": {
+        "kind": "interactive",
+        "title": "Mapa de interesses do meu filho",
+        "instructions": "Diga quem é seu filho e do que ele gosta. O curso inteiro vai usar o que você marcar aqui.",
+        "required": true,
+        "collects": [
+          "nome",
+          "idade",
+          "assunto"
+        ],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "mapa-de-interesses"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte",
+      "title": "Mapa de interesses do meu filho",
+      "objective": "Descobrir o interesse que vai fazer a tela trabalhar a favor do seu filho.",
+      "intent": "application",
+      "blockKeys": [
+        "mapa-de-interesses"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "mapa-de-interesses"
+        ]
+      }
+    }
+  ]
+}

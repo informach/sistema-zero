@@ -1,0 +1,41 @@
+{
+  "version": 5,
+  "courseSlug": "teste-atividades-familia",
+  "lessonSlug": "aula-9",
+  "title": "O esconderijo do filhote",
+  "blocks": [
+    {
+      "key": "esconderijo-do-filhote",
+      "content": {
+        "kind": "interactive",
+        "title": "O esconderijo do filhote",
+        "instructions": "Um jogo de três telas pro seu filho jogar. Você responde as perguntas, e ele vai aparecendo.",
+        "required": false,
+        "collects": [],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "esconderijo-do-filhote"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte",
+      "title": "O esconderijo do filhote",
+      "objective": "Sentir o que seu filho exercita quando cria um jogo, criando um.",
+      "intent": "application",
+      "blockKeys": [
+        "esconderijo-do-filhote"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

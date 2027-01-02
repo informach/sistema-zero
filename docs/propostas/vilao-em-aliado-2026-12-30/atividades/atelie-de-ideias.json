@@ -1,0 +1,41 @@
+{
+  "version": 5,
+  "courseSlug": "teste-atividades-familia",
+  "lessonSlug": "aula-8",
+  "title": "Ateliê de ideias",
+  "blocks": [
+    {
+      "key": "atelie-de-ideias",
+      "content": {
+        "kind": "interactive",
+        "title": "Ateliê de ideias",
+        "instructions": "Veja três pedidos, responda um “ficou bom?” e leve um pedido pronto pra casa.",
+        "required": false,
+        "collects": [],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "atelie-de-ideias"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte",
+      "title": "Ateliê de ideias",
+      "objective": "Treinar o pedido e a pista que deixam a ideia com o seu filho.",
+      "intent": "application",
+      "blockKeys": [
+        "atelie-de-ideias"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

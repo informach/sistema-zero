@@ -1,0 +1,41 @@
+{
+  "version": 5,
+  "courseSlug": "teste-atividades-familia",
+  "lessonSlug": "aula-4",
+  "title": "Assiste comigo?",
+  "blocks": [
+    {
+      "key": "assiste-comigo",
+      "content": {
+        "kind": "interactive",
+        "title": "Assiste comigo?",
+        "instructions": "Um desenho de um minuto e três momentos com a Debinha. Em cada um, escolha o que você diz.",
+        "required": false,
+        "collects": [],
+        "hints": [],
+        "activity": {
+          "type": "platform",
+          "readyId": "assiste-comigo"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "assiste-comigo",
+      "title": "Assiste comigo?",
+      "objective": "Treinar o que dizer pro seu filho voltar o vídeo, descobrir e explicar.",
+      "intent": "application",
+      "blockKeys": [
+        "assiste-comigo"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}
